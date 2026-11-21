@@ -1,0 +1,693 @@
+{
+  "format": "dl25-development-bo3-map-link-v1",
+  "input": {
+    "listing": {
+      "provider": "dltv",
+      "meetingId": "418273",
+      "url": "https://dltv.org/matches/418273/chimera-vs-team-spirit-dreamleague-season-25",
+      "mapIds": [
+        "8195843134",
+        "8196015197",
+        "8196103081"
+      ]
+    },
+    "valve": {
+      "source": {
+        "path": ".tools/s3-01-e1-valve-league.json",
+        "sha256": "a68314d2ce0d563e270338d12a0ba82a4be500e7ae3d327814b8ff6a5cb65e26",
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=17765&delay_seconds=0",
+        "fetchedAt": "2026-11-01T22:00:26.555Z"
+      },
+      "node": {
+        "nodeId": "87",
+        "providerSeriesId": "953894",
+        "leagueId": "17765",
+        "bestOf": 3,
+        "teams": [
+          "7119388",
+          "9634742"
+        ],
+        "matches": [
+          {
+            "id": "8195843134",
+            "winner": "9634742",
+            "duration": 4295
+          },
+          {
+            "id": "8196015197",
+            "winner": "7119388",
+            "duration": 1508
+          },
+          {
+            "id": "8196103081",
+            "winner": "7119388",
+            "duration": 4937
+          }
+        ],
+        "mapIds": [
+          "8195843134",
+          "8196015197",
+          "8196103081"
+        ],
+        "score": [
+          2,
+          1
+        ],
+        "reportedNodeStartAt": "2025-03-01T13:55:08.000Z",
+        "reportedSeriesStartAt": "2025-03-01T13:56:10.000Z",
+        "reasons": []
+      },
+      "seriesInfo": {
+        "series_id": 953894,
+        "series_type": 1,
+        "start_time": 1740837370,
+        "match_ids": [
+          "8195843134",
+          "8196015197",
+          "8196103081"
+        ],
+        "team_id_1": 7119388,
+        "team_id_2": 9634742
+      },
+      "bo3Slots": [
+        {
+          "nodeId": "89",
+          "durations": [
+            2648,
+            2458,
+            2133
+          ]
+        },
+        {
+          "nodeId": "90",
+          "durations": [
+            2601,
+            3355,
+            2523
+          ]
+        },
+        {
+          "nodeId": "91",
+          "durations": [
+            2142,
+            2847
+          ]
+        },
+        {
+          "nodeId": "92",
+          "durations": [
+            2224
+          ]
+        },
+        {
+          "nodeId": "93",
+          "durations": [
+            2402,
+            2373
+          ]
+        },
+        {
+          "nodeId": "94",
+          "durations": [
+            1490,
+            2631
+          ]
+        },
+        {
+          "nodeId": "95",
+          "durations": [
+            2752,
+            1731
+          ]
+        },
+        {
+          "nodeId": "96",
+          "durations": [
+            2407,
+            2110
+          ]
+        },
+        {
+          "nodeId": "97",
+          "durations": [
+            2494,
+            1606
+          ]
+        },
+        {
+          "nodeId": "98",
+          "durations": [
+            1757,
+            2116
+          ]
+        },
+        {
+          "nodeId": "99",
+          "durations": [
+            1953,
+            1965
+          ]
+        },
+        {
+          "nodeId": "100",
+          "durations": [
+            2336,
+            2583
+          ]
+        },
+        {
+          "nodeId": "101",
+          "durations": [
+            2406,
+            2984,
+            1975
+          ]
+        },
+        {
+          "nodeId": "102",
+          "durations": [
+            2880,
+            885
+          ]
+        },
+        {
+          "nodeId": "103",
+          "durations": [
+            2899,
+            1978
+          ]
+        },
+        {
+          "nodeId": "104",
+          "durations": [
+            2144,
+            1634,
+            1550
+          ]
+        },
+        {
+          "nodeId": "105",
+          "durations": [
+            1950,
+            3440,
+            1635
+          ]
+        },
+        {
+          "nodeId": "106",
+          "durations": [
+            2188,
+            2425,
+            4399
+          ]
+        },
+        {
+          "nodeId": "107",
+          "durations": [
+            1789,
+            3520
+          ]
+        },
+        {
+          "nodeId": "108",
+          "durations": [
+            2056,
+            3287,
+            2989
+          ]
+        },
+        {
+          "nodeId": "109",
+          "durations": [
+            3777,
+            3351,
+            2113
+          ]
+        },
+        {
+          "nodeId": "110",
+          "durations": [
+            1742,
+            2131
+          ]
+        },
+        {
+          "nodeId": "111",
+          "durations": [
+            2360,
+            2047,
+            3199
+          ]
+        },
+        {
+          "nodeId": "112",
+          "durations": [
+            2460,
+            2397
+          ]
+        },
+        {
+          "nodeId": "113",
+          "durations": [
+            2018,
+            2713
+          ]
+        },
+        {
+          "nodeId": "114",
+          "durations": [
+            2150,
+            1746
+          ]
+        },
+        {
+          "nodeId": "115",
+          "durations": [
+            2160,
+            2359,
+            2190
+          ]
+        },
+        {
+          "nodeId": "116",
+          "durations": [
+            1853,
+            3362
+          ]
+        },
+        {
+          "nodeId": "85",
+          "durations": [
+            1771,
+            3125,
+            1669
+          ]
+        },
+        {
+          "nodeId": "87",
+          "durations": [
+            4295,
+            1508,
+            4937
+          ]
+        },
+        {
+          "nodeId": "88",
+          "durations": [
+            2967,
+            3866
+          ]
+        }
+      ]
+    },
+    "panda": {
+      "url": "https://api.pandascore.co/leagues/4125/matches/past?range%5Bbegin_at%5D=2025-03-01T00%3A00%3A00Z%2C2025-03-02T00%3A00%3A00Z&per_page=100",
+      "fetchedAt": "2026-11-21T21:21:49.972Z",
+      "responseSha256": "86e996796b0dfe96a90a14d9722925d6930fdf0aebe22da577de775b0c060a52",
+      "total": 2,
+      "meetingId": "1126260",
+      "editionId": "9047",
+      "stage": "Playoffs",
+      "stageId": "16073",
+      "bestOf": 3,
+      "scheduledAt": "2025-03-01T14:00:00Z",
+      "opponents": [
+        {
+          "id": "1669",
+          "name": "Team Spirit"
+        },
+        {
+          "id": "134133",
+          "name": "CHIMERA"
+        }
+      ],
+      "games": [
+        {
+          "id": "721777",
+          "parent": "1126260",
+          "position": 1,
+          "duration": 4295,
+          "winner": "134133",
+          "beginAt": "2025-03-01T14:02:33Z",
+          "finished": true,
+          "forfeit": false
+        },
+        {
+          "id": "721778",
+          "parent": "1126260",
+          "position": 2,
+          "duration": 1508,
+          "winner": "1669",
+          "beginAt": "2025-03-01T15:47:22Z",
+          "finished": true,
+          "forfeit": false
+        },
+        {
+          "id": "721779",
+          "parent": "1126260",
+          "position": 3,
+          "duration": 4937,
+          "winner": "1669",
+          "beginAt": "2025-03-01T16:46:55Z",
+          "finished": true,
+          "forfeit": false
+        }
+      ]
+    },
+    "canonical": {
+      "maps": [
+        {
+          "id": "8195843134",
+          "series": "953894",
+          "league": "17765",
+          "is_pro": true,
+          "ingest_state": "accepted",
+          "started_at": "2025-03-01T13:56:10.000Z",
+          "duration": 4295,
+          "radiant_win": false,
+          "best_of": 3,
+          "radiant": "7119388",
+          "dire": "9634742"
+        },
+        {
+          "id": "8196015197",
+          "series": "953894",
+          "league": "17765",
+          "is_pro": true,
+          "ingest_state": "accepted",
+          "started_at": "2025-03-01T15:40:08.000Z",
+          "duration": 1508,
+          "radiant_win": true,
+          "best_of": 3,
+          "radiant": "7119388",
+          "dire": "9634742"
+        },
+        {
+          "id": "8196103081",
+          "series": "953894",
+          "league": "17765",
+          "is_pro": true,
+          "ingest_state": "accepted",
+          "started_at": "2025-03-01T16:40:07.000Z",
+          "duration": 4937,
+          "radiant_win": true,
+          "best_of": 3,
+          "radiant": "7119388",
+          "dire": "9634742"
+        }
+      ],
+      "players": [
+        {
+          "slot": 0,
+          "side": "radiant",
+          "account": "321580662",
+          "linked_account": "321580662",
+          "player": "20",
+          "team": "7119388"
+        },
+        {
+          "slot": 1,
+          "side": "radiant",
+          "account": "113331514",
+          "linked_account": "113331514",
+          "player": "83",
+          "team": "7119388"
+        },
+        {
+          "slot": 2,
+          "side": "radiant",
+          "account": "106305042",
+          "linked_account": "106305042",
+          "player": "14",
+          "team": "7119388"
+        },
+        {
+          "slot": 3,
+          "side": "radiant",
+          "account": "847565596",
+          "linked_account": "847565596",
+          "player": "21",
+          "team": "7119388"
+        },
+        {
+          "slot": 4,
+          "side": "radiant",
+          "account": "302214028",
+          "linked_account": "302214028",
+          "player": "130",
+          "team": "7119388"
+        },
+        {
+          "slot": 128,
+          "side": "dire",
+          "account": "108958769",
+          "linked_account": "108958769",
+          "player": "172",
+          "team": "9634742"
+        },
+        {
+          "slot": 129,
+          "side": "dire",
+          "account": "181267255",
+          "linked_account": "181267255",
+          "player": "43",
+          "team": "9634742"
+        },
+        {
+          "slot": 130,
+          "side": "dire",
+          "account": "96183976",
+          "linked_account": "96183976",
+          "player": "169",
+          "team": "9634742"
+        },
+        {
+          "slot": 131,
+          "side": "dire",
+          "account": "210053851",
+          "linked_account": "210053851",
+          "player": "124",
+          "team": "9634742"
+        },
+        {
+          "slot": 132,
+          "side": "dire",
+          "account": "177411785",
+          "linked_account": "177411785",
+          "player": "183",
+          "team": "9634742"
+        }
+      ],
+      "receipts": [
+        {
+          "id": "782",
+          "map": "8195843134",
+          "sha256": "f24501fe88b791321d97e07bed4137a12d0c5bdc6a19474ed69db2f0360b2733",
+          "fetched_at": "2026-11-01T21:49:36.021Z",
+          "known_at": null,
+          "sourceMap": "8195843134",
+          "series": "953894",
+          "league": "17765",
+          "startedAt": "2025-03-01T13:56:10.000Z",
+          "duration": 4295,
+          "radiantWin": false,
+          "radiant": "7119388",
+          "dire": "9634742",
+          "players": [
+            {
+              "slot": 0,
+              "account": "321580662"
+            },
+            {
+              "slot": 1,
+              "account": "113331514"
+            },
+            {
+              "slot": 2,
+              "account": "106305042"
+            },
+            {
+              "slot": 3,
+              "account": "847565596"
+            },
+            {
+              "slot": 4,
+              "account": "302214028"
+            },
+            {
+              "slot": 128,
+              "account": "108958769"
+            },
+            {
+              "slot": 129,
+              "account": "181267255"
+            },
+            {
+              "slot": 130,
+              "account": "96183976"
+            },
+            {
+              "slot": 131,
+              "account": "210053851"
+            },
+            {
+              "slot": 132,
+              "account": "177411785"
+            }
+          ]
+        },
+        {
+          "id": "1370",
+          "map": "8195843134",
+          "sha256": "f24501fe88b791321d97e07bed4137a12d0c5bdc6a19474ed69db2f0360b2733",
+          "fetched_at": "2026-11-01T21:49:36.021Z",
+          "known_at": null,
+          "sourceMap": "8195843134",
+          "series": "953894",
+          "league": "17765",
+          "startedAt": "2025-03-01T13:56:10.000Z",
+          "duration": 4295,
+          "radiantWin": false,
+          "radiant": "7119388",
+          "dire": "9634742",
+          "players": [
+            {
+              "slot": 0,
+              "account": "321580662"
+            },
+            {
+              "slot": 1,
+              "account": "113331514"
+            },
+            {
+              "slot": 2,
+              "account": "106305042"
+            },
+            {
+              "slot": 3,
+              "account": "847565596"
+            },
+            {
+              "slot": 4,
+              "account": "302214028"
+            },
+            {
+              "slot": 128,
+              "account": "108958769"
+            },
+            {
+              "slot": 129,
+              "account": "181267255"
+            },
+            {
+              "slot": 130,
+              "account": "96183976"
+            },
+            {
+              "slot": 131,
+              "account": "210053851"
+            },
+            {
+              "slot": 132,
+              "account": "177411785"
+            }
+          ]
+        },
+        {
+          "id": "784",
+          "map": "8196015197",
+          "sha256": "35d8699a87b95d467c3d05201700b8c4286d36d6c7a32d775efe8a0b8effe436",
+          "fetched_at": "2026-11-01T21:49:37.654Z",
+          "known_at": null,
+          "sourceMap": "8196015197",
+          "series": "953894",
+          "league": "17765",
+          "startedAt": "2025-03-01T15:40:08.000Z",
+          "duration": 1508,
+          "radiantWin": true,
+          "radiant": "7119388",
+          "dire": "9634742"
+        },
+        {
+          "id": "1372",
+          "map": "8196015197",
+          "sha256": "35d8699a87b95d467c3d05201700b8c4286d36d6c7a32d775efe8a0b8effe436",
+          "fetched_at": "2026-11-01T21:49:37.654Z",
+          "known_at": null,
+          "sourceMap": "8196015197",
+          "series": "953894",
+          "league": "17765",
+          "startedAt": "2025-03-01T15:40:08.000Z",
+          "duration": 1508,
+          "radiantWin": true,
+          "radiant": "7119388",
+          "dire": "9634742"
+        },
+        {
+          "id": "786",
+          "map": "8196103081",
+          "sha256": "eb45982dce0760af0247668d8dfd6d0869a1c2c580d478fee56aaf94796987db",
+          "fetched_at": "2026-11-01T21:49:39.848Z",
+          "known_at": null,
+          "sourceMap": "8196103081",
+          "series": "953894",
+          "league": "17765",
+          "startedAt": "2025-03-01T16:40:07.000Z",
+          "duration": 4937,
+          "radiantWin": true,
+          "radiant": "7119388",
+          "dire": "9634742"
+        },
+        {
+          "id": "1374",
+          "map": "8196103081",
+          "sha256": "eb45982dce0760af0247668d8dfd6d0869a1c2c580d478fee56aaf94796987db",
+          "fetched_at": "2026-11-01T21:49:39.848Z",
+          "known_at": null,
+          "sourceMap": "8196103081",
+          "series": "953894",
+          "league": "17765",
+          "startedAt": "2025-03-01T16:40:07.000Z",
+          "duration": 4937,
+          "radiantWin": true,
+          "radiant": "7119388",
+          "dire": "9634742"
+        }
+      ]
+    }
+  },
+  "result": {
+    "seriesId": "953894",
+    "firstMapId": "8195843134",
+    "canonicalStart": "2025-03-01T13:56:10.000Z",
+    "pandaScheduleMinusStartSeconds": 230,
+    "pandaGameOneMinusStartSeconds": 383,
+    "valveBo3Checked": 31,
+    "matchingOrderedDurations": 1,
+    "binding": {
+      "dltv": "explicit_native_map_ids",
+      "valve": "explicit_native_map_ids",
+      "panda": "unique_ordered_durations_and_winners_no_shared_map_key"
+    },
+    "firstFives": {
+      "radiant": [
+        "321580662",
+        "113331514",
+        "106305042",
+        "847565596",
+        "302214028"
+      ],
+      "dire": [
+        "108958769",
+        "181267255",
+        "96183976",
+        "210053851",
+        "177411785"
+      ]
+    },
+    "historicalLineup": true,
+    "preStartLineupVerified": false,
+    "independent": false,
+    "issuedForecast": false
+  }
+}
