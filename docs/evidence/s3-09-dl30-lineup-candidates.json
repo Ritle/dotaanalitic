@@ -1,0 +1,1243 @@
+{
+  "purpose": "DreamLeague 30 scenario input coverage; no forecast or owner selection",
+  "asOf": "2026-11-21T23:46:14.083Z",
+  "observedAt": {
+    "recentTeamMapQuery": {
+      "at": "2026-11-21T23:41:08.427Z",
+      "url": "https://api.opendota.com/api/explorer?sql=WITH+sides+AS+%28SELECT+tm.team_id%2Cm.match_id%2Cm.leagueid%2Cm.start_time%2Cm.duration%2Ctm.radiant%2C+row_number%28%29+OVER+%28PARTITION+BY+tm.team_id+ORDER+BY+m.start_time+DESC%2Cm.match_id+DESC%29+AS+rn+FROM+team_match+tm+JOIN+matches+m+USING%28match_id%29+WHERE+tm.team_id+IN+%289640842%2C10208071%2C8261500%2C9691969%2C9928636%2C5017210%2C10207984%2C10019843%2C10251974%2C10149530%2C10292188%29+AND+m.duration%3E0+AND+m.start_time+%2B+m.duration+%3C+1795304467+AND+m.leagueid%3E0+%29+SELECT+s.team_id%3A%3Atext%2Cs.match_id%3A%3Atext%2Cs.start_time%2Cs.duration%2Cs.leagueid%3A%3Atext%2Cs.radiant%2Cp.player_slot%2Cp.account_id%3A%3Atext%2Cn.name+FROM+sides+s+JOIN+player_matches+p+ON+p.match_id%3Ds.match_id+AND+%28%28s.radiant+AND+p.player_slot+BETWEEN+0+AND+4%29+OR+%28NOT+s.radiant+AND+p.player_slot+BETWEEN+128+AND+132%29%29+LEFT+JOIN+notable_players+n+ON+n.account_id%3Dp.account_id+WHERE+rn%3C%3D3+ORDER+BY+s.team_id%2Cs.start_time+DESC%2Cp.player_slot"
+    },
+    "tideboundAndResilience": {
+      "at": "2026-11-21T23:42:19.139Z",
+      "urls": [
+        "https://api.opendota.com/api/matches/9048812069",
+        "https://api.opendota.com/api/matches/9048758065",
+        "https://api.opendota.com/api/matches/9048685760"
+      ]
+    },
+    "direbornQualifier": {
+      "at": "2026-11-21T23:44:53.999Z",
+      "url": "https://api.opendota.com/api/explorer?sql=WITH+sides+AS+%28SELECT+tm.team_id%2Cm.match_id%2Cm.leagueid%2Cm.start_time%2Cm.duration%2Ctm.radiant%2C+row_number%28%29+OVER+%28PARTITION+BY+tm.team_id+ORDER+BY+m.start_time+DESC%2Cm.match_id+DESC%29+AS+rn+FROM+team_match+tm+JOIN+matches+m+USING%28match_id%29+WHERE+tm.team_id+IN+%2810150434%29+AND+m.duration%3E0+AND+m.start_time+%2B+m.duration+%3C+1795304693+AND+m.leagueid%3E0+AND+m.leagueid%3D20359%29+SELECT+s.team_id%3A%3Atext%2Cs.match_id%3A%3Atext%2Cs.start_time%2Cs.duration%2Cs.leagueid%3A%3Atext%2Cs.radiant%2Cp.player_slot%2Cp.account_id%3A%3Atext%2Cn.name+FROM+sides+s+JOIN+player_matches+p+ON+p.match_id%3Ds.match_id+AND+%28%28s.radiant+AND+p.player_slot+BETWEEN+0+AND+4%29+OR+%28NOT+s.radiant+AND+p.player_slot+BETWEEN+128+AND+132%29%29+LEFT+JOIN+notable_players+n+ON+n.account_id%3Dp.account_id+WHERE+rn%3C%3D3+ORDER+BY+s.team_id%2Cs.start_time+DESC%2Cp.player_slot"
+    }
+  },
+  "snapshot": "835679583d59b60e80f9b9d9520302425f704bf9aae53ecd2ca6b76b57f1baf7",
+  "featureHistorySha256": "d5850a94ffc25c1615ceb28e210b0b42f53fc245d34a1e8d75d3721ba23667a1",
+  "minMaps": 5,
+  "teams": [
+    {
+      "team": "Team Tidebound",
+      "teamId": "9640842",
+      "sample": [
+        {
+          "id": "9048812069",
+          "leagueId": "20389",
+          "start": "2026-10-17T09:11:12.000Z",
+          "side": "dire",
+          "accounts": [
+            "320252024",
+            "173978074",
+            "139937922",
+            "150961567",
+            "111114687"
+          ]
+        },
+        {
+          "id": "9048758065",
+          "leagueId": "20389",
+          "start": "2026-10-17T08:16:00.000Z",
+          "side": "dire",
+          "accounts": [
+            "320252024",
+            "173978074",
+            "139937922",
+            "150961567",
+            "111114687"
+          ]
+        },
+        {
+          "id": "9048685760",
+          "leagueId": "20389",
+          "start": "2026-10-17T07:17:20.000Z",
+          "side": "radiant",
+          "accounts": [
+            "320252024",
+            "173978074",
+            "139937922",
+            "150961567",
+            "111114687"
+          ]
+        }
+      ],
+      "players": [
+        {
+          "name": "shiro",
+          "accountId": "320252024",
+          "localPlayerId": "444",
+          "maps": 123,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "NothingToSay",
+          "accountId": "173978074",
+          "localPlayerId": "115",
+          "maps": 171,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "Yang",
+          "accountId": "139937922",
+          "localPlayerId": "102",
+          "maps": 46,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "planet",
+          "accountId": "150961567",
+          "localPlayerId": "374",
+          "maps": 70,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "y`",
+          "accountId": "111114687",
+          "localPlayerId": "81",
+          "maps": 123,
+          "reason": null,
+          "otherOwnerTeams": []
+        }
+      ]
+    },
+    {
+      "team": "Xtreme Gaming",
+      "teamId": "8261500",
+      "sample": [
+        {
+          "id": "9100047324",
+          "leagueId": "20208",
+          "start": "2026-11-21T19:14:55.000Z",
+          "side": "radiant",
+          "accounts": [
+            "898754153",
+            "137129583",
+            "147767183",
+            "157475523",
+            "207829314"
+          ]
+        },
+        {
+          "id": "9099951595",
+          "leagueId": "20208",
+          "start": "2026-11-21T18:07:46.000Z",
+          "side": "radiant",
+          "accounts": [
+            "898754153",
+            "137129583",
+            "147767183",
+            "157475523",
+            "207829314"
+          ]
+        },
+        {
+          "id": "9098067582",
+          "leagueId": "20208",
+          "start": "2026-11-20T14:44:07.000Z",
+          "side": "radiant",
+          "accounts": [
+            "898754153",
+            "137129583",
+            "147767183",
+            "157475523",
+            "207829314"
+          ]
+        }
+      ],
+      "players": [
+        {
+          "name": "Ame",
+          "accountId": "898754153",
+          "localPlayerId": "141",
+          "maps": 202,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "Xm",
+          "accountId": "137129583",
+          "localPlayerId": "97",
+          "maps": 148,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "zeal",
+          "accountId": "147767183",
+          "localPlayerId": "176",
+          "maps": 61,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "XinQ",
+          "accountId": "157475523",
+          "localPlayerId": "108",
+          "maps": 95,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "BoBoKa",
+          "accountId": "207829314",
+          "localPlayerId": "187",
+          "maps": 80,
+          "reason": null,
+          "otherOwnerTeams": []
+        }
+      ]
+    },
+    {
+      "team": "Team Nemesis",
+      "teamId": "9691969",
+      "sample": [
+        {
+          "id": "9099614690",
+          "leagueId": "20208",
+          "start": "2026-11-21T14:50:01.000Z",
+          "side": "radiant",
+          "accounts": [
+            "100471531",
+            "218367241",
+            "392565237",
+            "152859296",
+            "343084576"
+          ]
+        },
+        {
+          "id": "9099515151",
+          "leagueId": "20208",
+          "start": "2026-11-21T13:42:04.000Z",
+          "side": "radiant",
+          "accounts": [
+            "100471531",
+            "218367241",
+            "392565237",
+            "152859296",
+            "343084576"
+          ]
+        },
+        {
+          "id": "9097868416",
+          "leagueId": "20208",
+          "start": "2026-11-20T12:23:01.000Z",
+          "side": "radiant",
+          "accounts": [
+            "100471531",
+            "218367241",
+            "392565237",
+            "152859296",
+            "343084576"
+          ]
+        }
+      ],
+      "players": [
+        {
+          "name": "J",
+          "accountId": "100471531",
+          "localPlayerId": "73",
+          "maps": 70,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "Ken",
+          "accountId": "218367241",
+          "localPlayerId": "418",
+          "maps": 3,
+          "reason": "INSUFFICIENT_PLAYER_HISTORY",
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "JACKBOYS",
+          "accountId": "392565237",
+          "localPlayerId": "193",
+          "maps": 69,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "Jhocam",
+          "accountId": "152859296",
+          "localPlayerId": "377",
+          "maps": 51,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "NARMAN",
+          "accountId": "343084576",
+          "localPlayerId": "450",
+          "maps": 49,
+          "reason": null,
+          "otherOwnerTeams": []
+        }
+      ]
+    },
+    {
+      "team": "Team Lynx",
+      "teamId": "9928636",
+      "sample": [
+        {
+          "id": "9059343082",
+          "leagueId": "19944",
+          "start": "2026-10-24T10:18:37.000Z",
+          "side": "dire",
+          "accounts": [
+            "125445069",
+            "40805086",
+            "148612029",
+            "276449590",
+            "1048617659"
+          ]
+        },
+        {
+          "id": "9059251035",
+          "leagueId": "19944",
+          "start": "2026-10-24T09:04:14.000Z",
+          "side": "radiant",
+          "accounts": [
+            "125445069",
+            "40805086",
+            "148612029",
+            "276449590",
+            "1048617659"
+          ]
+        },
+        {
+          "id": "9058294483",
+          "leagueId": "19944",
+          "start": "2026-10-23T16:43:10.000Z",
+          "side": "dire",
+          "accounts": [
+            "125445069",
+            "40805086",
+            "148612029",
+            "276449590",
+            "1048617659"
+          ]
+        }
+      ],
+      "players": [
+        {
+          "name": "v1olent–",
+          "accountId": "125445069",
+          "localPlayerId": "354",
+          "maps": 12,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "mellojul",
+          "accountId": "40805086",
+          "localPlayerId": "503",
+          "maps": 0,
+          "reason": "INSUFFICIENT_PLAYER_HISTORY",
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "htiviy_vladik",
+          "accountId": "148612029",
+          "localPlayerId": "373",
+          "maps": 2,
+          "reason": "INSUFFICIENT_PLAYER_HISTORY",
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "QBFY",
+          "accountId": "276449590",
+          "localPlayerId": "432",
+          "maps": 2,
+          "reason": "INSUFFICIENT_PLAYER_HISTORY",
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "kreker",
+          "accountId": "1048617659",
+          "localPlayerId": "494",
+          "maps": 2,
+          "reason": "INSUFFICIENT_PLAYER_HISTORY",
+          "otherOwnerTeams": []
+        }
+      ]
+    },
+    {
+      "team": "Team Resilience",
+      "teamId": "5017210",
+      "sample": [
+        {
+          "id": "9048812069",
+          "leagueId": "20389",
+          "start": "2026-10-17T09:11:12.000Z",
+          "side": "radiant",
+          "accounts": [
+            "170896543",
+            "315272623",
+            "145957968",
+            "391423488",
+            "249835593"
+          ]
+        },
+        {
+          "id": "9048758065",
+          "leagueId": "20389",
+          "start": "2026-10-17T08:16:00.000Z",
+          "side": "radiant",
+          "accounts": [
+            "170896543",
+            "315272623",
+            "145957968",
+            "391423488",
+            "249835593"
+          ]
+        },
+        {
+          "id": "9048685760",
+          "leagueId": "20389",
+          "start": "2026-10-17T07:17:20.000Z",
+          "side": "dire",
+          "accounts": [
+            "170896543",
+            "315272623",
+            "145957968",
+            "391423488",
+            "249835593"
+          ]
+        }
+      ],
+      "players": [
+        {
+          "name": "YSR-04E",
+          "accountId": "170896543",
+          "localPlayerId": "114",
+          "maps": 35,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "Echozz",
+          "accountId": "315272623",
+          "localPlayerId": "443",
+          "maps": 31,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "niu",
+          "accountId": "145957968",
+          "localPlayerId": "175",
+          "maps": 45,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "TK",
+          "accountId": "391423488",
+          "localPlayerId": "464",
+          "maps": 7,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "zzq",
+          "accountId": "249835593",
+          "localPlayerId": "127",
+          "maps": 29,
+          "reason": null,
+          "otherOwnerTeams": []
+        }
+      ]
+    },
+    {
+      "team": "RISE",
+      "teamId": "10292188",
+      "sample": [
+        {
+          "id": "9049021991",
+          "leagueId": "20359",
+          "start": "2026-10-17T11:52:33.000Z",
+          "side": "radiant",
+          "accounts": [
+            "206642367",
+            "155494381",
+            "94296097",
+            "132309493",
+            "116585378"
+          ]
+        },
+        {
+          "id": "9048930795",
+          "leagueId": "20359",
+          "start": "2026-10-17T10:46:00.000Z",
+          "side": "radiant",
+          "accounts": [
+            "206642367",
+            "155494381",
+            "94296097",
+            "132309493",
+            "116585378"
+          ]
+        },
+        {
+          "id": "9048823435",
+          "leagueId": "20359",
+          "start": "2026-10-17T09:15:39.000Z",
+          "side": "dire",
+          "accounts": [
+            "206642367",
+            "155494381",
+            "94296097",
+            "132309493",
+            "116585378"
+          ]
+        }
+      ],
+      "players": [
+        {
+          "name": "Ghost",
+          "accountId": "206642367",
+          "localPlayerId": "415",
+          "maps": 78,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "TIMS",
+          "accountId": "155494381",
+          "localPlayerId": "180",
+          "maps": 115,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "xNova",
+          "accountId": "94296097",
+          "localPlayerId": "330",
+          "maps": 169,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "Raven",
+          "accountId": "132309493",
+          "localPlayerId": "94",
+          "maps": 33,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "MidOne",
+          "accountId": "116585378",
+          "localPlayerId": "343",
+          "maps": 97,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "woMy",
+          "accountId": "292829433",
+          "localPlayerId": "439",
+          "maps": 4,
+          "reason": "INSUFFICIENT_PLAYER_HISTORY",
+          "otherOwnerTeams": [],
+          "sourceMatchId": "9047220381",
+          "sourceTeamId": "10150434",
+          "mapAlias": "wota2",
+          "basis": "reported stand-in"
+        }
+      ],
+      "sampleTeamName": "Royal Bear",
+      "binding": "SEA qualifier slot and roster comparison, no native RISE alias asserted"
+    },
+    {
+      "team": "IC x Insanity",
+      "teamId": "10251974",
+      "sample": [
+        {
+          "id": "9098485245",
+          "leagueId": "20511",
+          "start": "2026-11-20T19:15:14.000Z",
+          "side": "dire",
+          "accounts": [
+            "234119750",
+            "1153798101",
+            "187123736",
+            "1172719712",
+            "343909498"
+          ]
+        },
+        {
+          "id": "9098388229",
+          "leagueId": "20511",
+          "start": "2026-11-20T17:59:45.000Z",
+          "side": "radiant",
+          "accounts": [
+            "234119750",
+            "1153798101",
+            "187123736",
+            "1172719712",
+            "343909498"
+          ]
+        },
+        {
+          "id": "9098302205",
+          "leagueId": "20511",
+          "start": "2026-11-20T17:01:14.000Z",
+          "side": "dire",
+          "accounts": [
+            "1153798101",
+            "234119750",
+            "187123736",
+            "1172719712",
+            "343909498"
+          ]
+        }
+      ],
+      "players": [
+        {
+          "name": "yowaai",
+          "accountId": "234119750",
+          "localPlayerId": "243",
+          "maps": 12,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "Ethereal",
+          "accountId": "1153798101",
+          "localPlayerId": "268",
+          "maps": 12,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "Norma",
+          "accountId": "187123736",
+          "localPlayerId": "234",
+          "maps": 6,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "Fernans",
+          "accountId": "1172719712",
+          "localPlayerId": "269",
+          "maps": 17,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "Hyuga",
+          "accountId": "343909498",
+          "localPlayerId": "253",
+          "maps": 16,
+          "reason": null,
+          "otherOwnerTeams": []
+        }
+      ]
+    },
+    {
+      "team": "HULIGANI",
+      "teamId": "10149530",
+      "sample": [
+        {
+          "id": "9096888698",
+          "leagueId": "20511",
+          "start": "2026-11-19T16:05:50.000Z",
+          "side": "dire",
+          "accounts": [
+            "96183976",
+            "140251702",
+            "331711578",
+            "206097366",
+            "122817493"
+          ]
+        },
+        {
+          "id": "9096778696",
+          "leagueId": "20511",
+          "start": "2026-11-19T14:48:10.000Z",
+          "side": "dire",
+          "accounts": [
+            "96183976",
+            "140251702",
+            "331711578",
+            "206097366",
+            "122817493"
+          ]
+        },
+        {
+          "id": "9096648942",
+          "leagueId": "20511",
+          "start": "2026-11-19T13:26:32.000Z",
+          "side": "radiant",
+          "accounts": [
+            "96183976",
+            "140251702",
+            "331711578",
+            "206097366",
+            "122817493"
+          ]
+        }
+      ],
+      "players": [
+        {
+          "name": "naive-",
+          "accountId": "96183976",
+          "localPlayerId": "169",
+          "maps": 57,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "Mirage`雨",
+          "accountId": "140251702",
+          "localPlayerId": "199",
+          "maps": 44,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "elmo^^",
+          "accountId": "331711578",
+          "localPlayerId": "202",
+          "maps": 26,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "queezy",
+          "accountId": "206097366",
+          "localPlayerId": "200",
+          "maps": 35,
+          "reason": null,
+          "otherOwnerTeams": []
+        },
+        {
+          "name": "Rein",
+          "accountId": "122817493",
+          "localPlayerId": "198",
+          "maps": 45,
+          "reason": null,
+          "otherOwnerTeams": []
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "participants": "https://pro.eslgaming.com/dreamleague/",
+    "rosters": "https://liquipedia.net/dota2/DreamLeague/30",
+    "matches": "https://api.opendota.com/api/matches/{id}",
+    "womyAccount": "https://liquipedia.net/dota2/Module:IngameID/data"
+  },
+  "historyFrom": "2024-01-01T00:00:00.000Z",
+  "previousOwnerTemplates": {
+    "asOf": "2026-11-21T23:36:35.644Z",
+    "inventoryFingerprint": "050bd57525cd15578e3f6fb95fdfdf7e33f292d0a980b7b52f728c92deb4bdb9",
+    "teams": 16,
+    "distinctEligibleAccounts": 80
+  },
+  "earlierMapScreen": {
+    "observedAt": "2026-11-21T23:47:51.058Z",
+    "source": "https://api.opendota.com/api/explorer?sql=WITH+sides+AS+%28SELECT+tm.team_id%2Cm.match_id%2Cm.leagueid%2Cm.start_time%2Cm.duration%2Ctm.radiant%2C+row_number%28%29+OVER+%28PARTITION+BY+tm.team_id+ORDER+BY+m.start_time+DESC%2Cm.match_id+DESC%29+AS+rn+FROM+team_match+tm+JOIN+matches+m+USING%28match_id%29+WHERE+tm.team_id+IN+%289928636%2C9691969%2C10150434%29+AND+m.duration%3E0+AND+m.start_time+%2B+m.duration+%3C+1795304870+AND+m.start_time+%3C+1793491200+AND+m.leagueid%3E0+%29+SELECT+s.team_id%3A%3Atext%2Cs.match_id%3A%3Atext%2Cs.start_time%2Cs.duration%2Cs.leagueid%3A%3Atext%2Cs.radiant%2Cp.player_slot%2Cp.account_id%3A%3Atext%2Cn.name+FROM+sides+s+JOIN+player_matches+p+ON+p.match_id%3Ds.match_id+AND+%28%28s.radiant+AND+p.player_slot+BETWEEN+0+AND+4%29+OR+%28NOT+s.radiant+AND+p.player_slot+BETWEEN+128+AND+132%29%29+LEFT+JOIN+notable_players+n+ON+n.account_id%3Dp.account_id+WHERE+rn%3C%3D12+ORDER+BY+s.team_id%2Cs.start_time+DESC%2Cp.player_slot",
+    "before": "2026-11-01T00:00:00.000Z",
+    "semantics": "Provider participation only. Null localMatch means no matches row. Import eligibility and full-series exclusion checks pending.",
+    "checkedAt": "2026-11-21T23:48:07.791Z",
+    "list": [
+      {
+        "matchId": "9025923903",
+        "teamId": "9691969",
+        "leagueId": "19102",
+        "start": "2026-10-02T14:07:02.000Z",
+        "targetAccounts": [
+          "218367241"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9025821355",
+        "teamId": "9691969",
+        "leagueId": "19102",
+        "start": "2026-10-02T12:56:06.000Z",
+        "targetAccounts": [
+          "218367241"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9023297641",
+        "teamId": "9691969",
+        "leagueId": "19102",
+        "start": "2026-09-30T16:29:01.000Z",
+        "targetAccounts": [
+          "218367241"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9023195630",
+        "teamId": "9691969",
+        "leagueId": "19102",
+        "start": "2026-09-30T15:25:01.000Z",
+        "targetAccounts": [
+          "218367241"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9023089203",
+        "teamId": "9691969",
+        "leagueId": "19102",
+        "start": "2026-09-30T14:19:03.000Z",
+        "targetAccounts": [
+          "218367241"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9021556632",
+        "teamId": "9691969",
+        "leagueId": "19102",
+        "start": "2026-09-29T12:26:44.000Z",
+        "targetAccounts": [
+          "218367241"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9021470896",
+        "teamId": "9691969",
+        "leagueId": "19102",
+        "start": "2026-09-29T11:12:46.000Z",
+        "targetAccounts": [
+          "218367241"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9021397355",
+        "teamId": "9691969",
+        "leagueId": "19102",
+        "start": "2026-09-29T09:55:59.000Z",
+        "targetAccounts": [
+          "218367241"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9059343082",
+        "teamId": "9928636",
+        "leagueId": "19944",
+        "start": "2026-10-24T10:18:37.000Z",
+        "targetAccounts": [
+          "40805086",
+          "148612029",
+          "276449590",
+          "1048617659"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9059251035",
+        "teamId": "9928636",
+        "leagueId": "19944",
+        "start": "2026-10-24T09:04:14.000Z",
+        "targetAccounts": [
+          "40805086",
+          "148612029",
+          "276449590",
+          "1048617659"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9058294483",
+        "teamId": "9928636",
+        "leagueId": "19944",
+        "start": "2026-10-23T16:43:10.000Z",
+        "targetAccounts": [
+          "40805086",
+          "148612029",
+          "276449590",
+          "1048617659"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9058197429",
+        "teamId": "9928636",
+        "leagueId": "19944",
+        "start": "2026-10-23T15:48:57.000Z",
+        "targetAccounts": [
+          "40805086",
+          "148612029",
+          "276449590",
+          "1048617659"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9056536159",
+        "teamId": "9928636",
+        "leagueId": "19944",
+        "start": "2026-10-22T13:18:38.000Z",
+        "targetAccounts": [
+          "40805086",
+          "148612029",
+          "276449590",
+          "1048617659"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9056426458",
+        "teamId": "9928636",
+        "leagueId": "19944",
+        "start": "2026-10-22T12:03:28.000Z",
+        "targetAccounts": [
+          "40805086",
+          "148612029",
+          "276449590",
+          "1048617659"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9053787295",
+        "teamId": "9928636",
+        "leagueId": "19944",
+        "start": "2026-10-20T13:04:14.000Z",
+        "targetAccounts": [
+          "40805086",
+          "148612029",
+          "276449590",
+          "1048617659"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9053699308",
+        "teamId": "9928636",
+        "leagueId": "19944",
+        "start": "2026-10-20T12:01:41.000Z",
+        "targetAccounts": [
+          "40805086",
+          "148612029",
+          "276449590",
+          "1048617659"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9052852685",
+        "teamId": "9928636",
+        "leagueId": "20334",
+        "start": "2026-10-19T17:48:04.000Z",
+        "targetAccounts": [
+          "40805086",
+          "148612029",
+          "276449590",
+          "1048617659"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9052757072",
+        "teamId": "9928636",
+        "leagueId": "20334",
+        "start": "2026-10-19T16:42:34.000Z",
+        "targetAccounts": [
+          "40805086",
+          "148612029",
+          "276449590",
+          "1048617659"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9052605658",
+        "teamId": "9928636",
+        "leagueId": "20334",
+        "start": "2026-10-19T15:07:30.000Z",
+        "targetAccounts": [
+          "40805086",
+          "148612029",
+          "276449590",
+          "1048617659"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9049414927",
+        "teamId": "9928636",
+        "leagueId": "20359",
+        "start": "2026-10-17T15:40:42.000Z",
+        "targetAccounts": [
+          "40805086",
+          "148612029",
+          "276449590",
+          "1048617659"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9047220381",
+        "teamId": "10150434",
+        "leagueId": "20359",
+        "start": "2026-10-16T09:07:25.000Z",
+        "targetAccounts": [
+          "292829433"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9047166980",
+        "teamId": "10150434",
+        "leagueId": "20359",
+        "start": "2026-10-16T08:01:24.000Z",
+        "targetAccounts": [
+          "292829433"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9046074705",
+        "teamId": "10150434",
+        "leagueId": "20359",
+        "start": "2026-10-15T13:07:59.000Z",
+        "targetAccounts": [
+          "292829433"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9045972816",
+        "teamId": "10150434",
+        "leagueId": "20359",
+        "start": "2026-10-15T11:57:07.000Z",
+        "targetAccounts": [
+          "292829433"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9045648434",
+        "teamId": "10150434",
+        "leagueId": "20359",
+        "start": "2026-10-15T04:53:13.000Z",
+        "targetAccounts": [
+          "292829433"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "9045617974",
+        "teamId": "10150434",
+        "leagueId": "20359",
+        "start": "2026-10-15T04:02:44.000Z",
+        "targetAccounts": [
+          "292829433"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "8996384883",
+        "teamId": "10150434",
+        "leagueId": "20144",
+        "start": "2026-09-13T04:37:21.000Z",
+        "targetAccounts": [
+          "292829433"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "8996322528",
+        "teamId": "10150434",
+        "leagueId": "20144",
+        "start": "2026-09-13T03:17:13.000Z",
+        "targetAccounts": [
+          "292829433"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "8996259155",
+        "teamId": "10150434",
+        "leagueId": "20144",
+        "start": "2026-09-13T02:00:08.000Z",
+        "targetAccounts": [
+          "292829433"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "8994571666",
+        "teamId": "10150434",
+        "leagueId": "20144",
+        "start": "2026-09-12T05:59:41.000Z",
+        "targetAccounts": [
+          "292829433"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "8994513206",
+        "teamId": "10150434",
+        "leagueId": "20144",
+        "start": "2026-09-12T05:00:00.000Z",
+        "targetAccounts": [
+          "292829433"
+        ],
+        "localMatch": null
+      },
+      {
+        "matchId": "8973653314",
+        "teamId": "10150434",
+        "leagueId": "20143",
+        "start": "2026-08-30T07:12:15.000Z",
+        "targetAccounts": [
+          "292829433"
+        ],
+        "localMatch": null
+      }
+    ],
+    "perPlayer": [
+      {
+        "name": "Ken",
+        "accountId": "218367241",
+        "missingFromLocal": [
+          "9025923903",
+          "9025821355",
+          "9023297641",
+          "9023195630",
+          "9023089203",
+          "9021556632",
+          "9021470896",
+          "9021397355"
+        ],
+        "alreadyInLocal": 0
+      },
+      {
+        "name": "mellojul",
+        "accountId": "40805086",
+        "missingFromLocal": [
+          "9059343082",
+          "9059251035",
+          "9058294483",
+          "9058197429",
+          "9056536159",
+          "9056426458",
+          "9053787295",
+          "9053699308",
+          "9052852685",
+          "9052757072",
+          "9052605658",
+          "9049414927"
+        ],
+        "alreadyInLocal": 0
+      },
+      {
+        "name": "htiviy_vladik",
+        "accountId": "148612029",
+        "missingFromLocal": [
+          "9059343082",
+          "9059251035",
+          "9058294483",
+          "9058197429",
+          "9056536159",
+          "9056426458",
+          "9053787295",
+          "9053699308",
+          "9052852685",
+          "9052757072",
+          "9052605658",
+          "9049414927"
+        ],
+        "alreadyInLocal": 0
+      },
+      {
+        "name": "QBFY",
+        "accountId": "276449590",
+        "missingFromLocal": [
+          "9059343082",
+          "9059251035",
+          "9058294483",
+          "9058197429",
+          "9056536159",
+          "9056426458",
+          "9053787295",
+          "9053699308",
+          "9052852685",
+          "9052757072",
+          "9052605658",
+          "9049414927"
+        ],
+        "alreadyInLocal": 0
+      },
+      {
+        "name": "kreker",
+        "accountId": "1048617659",
+        "missingFromLocal": [
+          "9059343082",
+          "9059251035",
+          "9058294483",
+          "9058197429",
+          "9056536159",
+          "9056426458",
+          "9053787295",
+          "9053699308",
+          "9052852685",
+          "9052757072",
+          "9052605658",
+          "9049414927"
+        ],
+        "alreadyInLocal": 0
+      },
+      {
+        "name": "woMy",
+        "accountId": "292829433",
+        "missingFromLocal": [
+          "9047220381",
+          "9047166980",
+          "9046074705",
+          "9045972816",
+          "9045648434",
+          "9045617974",
+          "8996384883",
+          "8996322528",
+          "8996259155",
+          "8994571666",
+          "8994513206",
+          "8973653314"
+        ],
+        "alreadyInLocal": 0
+      }
+    ]
+  },
+  "selectionBasis": "Scenario candidates from three sampled completed maps per team; slot order identifies sides only. The sixth SEA player was checked separately as a reported stand-in. No template revisions or match predictions issued.",
+  "localHistory": {
+    "featureBuilder": "createV1FeatureBuilder",
+    "cohort": "eligible earlier professional maps; conditional lineup input audit",
+    "requiredMinimumPerPlayer": 5,
+    "exclusions": [
+      "s3-09-wallachia-bo3-registration",
+      "s3-09-four-edition-bo3-registration"
+    ],
+    "checks": [
+      "allowedMaps",
+      "earlierMaps",
+      "rawRecordedBy"
+    ],
+    "countMeaning": "Eligible local maps at asOf; 0 is a measured local count."
+  }
+}
