@@ -20,7 +20,7 @@ const sources = {
 const load = key => pinned(prefix + key + '.json', sources[key]);
 const minimum = V1_FEATURE_POLICY.minCompletedProMapsPerPlayer;
 
-function context(prepared, reserved) {
+export function context(prepared, reserved) {
   const { history, inventory } = prepared;
   assert.equal(history.syntheticOnly, false);
   return {
@@ -29,7 +29,7 @@ function context(prepared, reserved) {
   };
 }
 
-function evaluate(ctx, scenario) {
+export function evaluate(ctx, scenario) {
   const members = [...scenario.teamA, ...scenario.teamB];
   assert.equal(scenario.lineup.basis, 'actual_lineup_reconstructed');
   assert.equal(new Set(members.map(p => p.accountId)).size, 10);
