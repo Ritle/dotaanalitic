@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
+import {execFile} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
+import {promisify} from 'node:util';
 import {CatalogIdSchema} from '../../packages/contracts/dist/catalog.js';
 import {parseMetadata} from './series-independent-scope.mjs';
 import {screenPriorSeries} from './review-series-exposure.mjs';
@@ -16,7 +18,7 @@ const count=z.number().int().nonnegative().safe();
 const id=CatalogIdSchema;
 const digest=z.string().regex(/^[a-f0-9]{64}$/);
 const evidenceRef=z.object({path:z.string().min(1),sha256:digest}).strict();
-const planSchema=z.object({
+const legacyPlan=z.object({
   format:z.literal('bo3-prospective-scope-plan-v1'),
   exposure:z.object({inventory:evidenceRef,historicalWallachia:evidenceRef.optional()}).strict().optional(),
   editions:z.array(z.object({
@@ -26,6 +28,16 @@ const planSchema=z.object({
     }).strict().nullable()
   }).strict()).nonempty()
 }).strict();
+const directRecipe={
+  path:'docs/evidence/s3-09-bo3-direct-protocol-replay.json',
+  sha256:'e9b26b21bf5a37c9fe9ac7581a35f81c4d18db83ac26c6876b2d31ce3b82e222'
+};
+const directPlan=legacyPlan.extend({
+  format:z.literal('bo3-direct-prospective-scope-plan-v1'),
+  preparedAt:time,
+  candidateRecipe:z.object({path:z.literal(directRecipe.path),sha256:z.literal(directRecipe.sha256)}).strict()
+});
+const planSchema=z.discriminatedUnion('format',[legacyPlan,directPlan]);
 const schedule={from:time.nullable(),until:time.nullable()};
 const catalogSchema=z.object({
   format:z.literal('pandascore-edition-metadata-audit-v1'),
@@ -57,6 +69,26 @@ async function checkedEvidence(ref,loadEvidence) {
   const bytes=await loadEvidence(ref.path);
   assert(sha256(bytes)===ref.sha256,'evidence digest mismatch: '+ref.path);
   return bytes.toString('utf8');
+}
+
+async function verifyDirectCandidate(plan,policy,loadEvidence) {
+  const recipe=JSON.parse(await checkedEvidence(plan.candidateRecipe,loadEvidence));
+  const protocol=JSON.parse(await checkedEvidence({path:recipe.policyPath,sha256:recipe.policySha256},loadEvidence));
+  assert.deepEqual(policy,JSON.parse(await checkedEvidence(protocol.sourcePolicies.quality,loadEvidence)),
+    'registration quality policy differs from the direct Elo protocol');
+  const runner='tools/research/bo3-direct-protocol-replay.mjs';
+  await checkedEvidence({path:runner,sha256:recipe.replaySha256},loadEvidence);
+  const {runtime}=JSON.parse(await checkedEvidence(recipe.sharedRuntime,loadEvidence));
+  assert(process.version===runtime.node && process.platform===runtime.platform && process.arch===runtime.arch,
+    'direct Elo replay requires '+[runtime.node,runtime.platform,runtime.arch].join(' '));
+  // Use the fixed local verifier, which replays both probes and checks the shared executable closure.
+  const {stdout}=await promisify(execFile)(process.execPath,[runner,'verify'],{
+    cwd:fileURLToPath(root),timeout:30000,windowsHide:true
+  });
+  assert.equal(stdout.trim(),'verify '+plan.candidateRecipe.sha256,'direct Elo replay digest mismatch');
+  return {candidateId:recipe.candidateId,recipeSha256:plan.candidateRecipe.sha256,
+    protocolSha256:recipe.policySha256,sharedRuntimeSha256:recipe.sharedRuntime.sha256,
+    node:runtime.node,syntheticReplayVerified:true};
 }
 
 async function reviewExposure(refs,asOf,loadEvidence) {
@@ -111,6 +143,11 @@ export async function reviewSeriesRegistration(rawPlan,policy,asOf,loadEvidence=
   const checkedAt=millis(time.parse(asOf));
   const {registration,evaluation}=policy;
   assert.equal(policy.format,'series-validation-policy-v1');
+  let candidate;
+  if(plan.format==='bo3-direct-prospective-scope-plan-v1') {
+    assert(millis(plan.preparedAt)<=checkedAt,'direct candidate plan unavailable as of review');
+    candidate=await verifyDirectCandidate(plan,policy,loadEvidence);
+  }
   mustBeUnique(plan.editions.map(edition=>edition.name),'duplicate planned edition name');
   mustBeUnique(plan.editions.flatMap(({binding})=>binding ? [binding.editionId] : []),'duplicate provider edition ID');
   for(const edition of plan.editions) {
@@ -136,6 +173,7 @@ export async function reviewSeriesRegistration(rawPlan,policy,asOf,loadEvidence=
   const pendingRegistration=['registeredAt','eventEditionIds','from','until','assessmentAt',
     'candidateManifestSha256','exposureInventorySha256'].filter(field=>registration[field]==null);
   return {
+    ...(candidate ? {candidate} : {}),
     asOf:new Date(checkedAt).toISOString(),
     reviewBefore:new Date(deadline).toISOString(),
     remainingMs:Math.max(0,deadline-checkedAt),

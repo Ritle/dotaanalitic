@@ -134,3 +134,39 @@ test('later observations and altered bytes cannot confirm a reviewed edition',as
   assert.deepEqual((await review()).editions[0].issues,['EDITION_NOT_IN_CATALOG_AS_OF']);
   await assert.rejects(review(checkedAt,Buffer.from('different catalog')),/catalog digest mismatch/);
 });
+
+const directPlanPath='tools/research/bo3-direct-esl-registration-plan.json';
+const directPlan=JSON.parse(await readFile(new URL(directPlanPath,root),'utf8'));
+test('the direct Elo plan refuses a different recipe, changed verifier, quality rules or a backdated review',async()=>{
+  const run=(plan=directPlan,rules=policy)=>reviewSeriesRegistration(plan,rules,plan.preparedAt);
+  const changed=structuredClone(directPlan);
+  changed.candidateRecipe.sha256='0'.repeat(64);
+  await assert.rejects(run(changed));
+  const missing=structuredClone(directPlan);
+  delete missing.candidateRecipe;
+  await assert.rejects(run(missing));
+  const otherRules=structuredClone(policy);
+  otherRules.evaluation.minimumSeriesPerFormat=99;
+  await assert.rejects(run(directPlan,otherRules),/quality policy differs/);
+  await assert.rejects(reviewSeriesRegistration(directPlan,policy,directPlan.preparedAt,
+    path=>path==='tools/research/bo3-direct-protocol-replay.mjs' ? Buffer.from('changed') : readFile(new URL(path,root))),
+    /evidence digest mismatch/);
+  await assert.rejects(reviewSeriesRegistration(directPlan,policy,new Date(Date.parse(directPlan.preparedAt)-1).toISOString()),
+    /unavailable as of review/);
+});
+
+test('the new plan verifies the frozen candidate and preserves outstanding registration gates',async()=>{
+  const run=()=>reviewSeriesRegistration(directPlan,policy,directPlan.preparedAt);
+  if(process.version!=='v22.15.0' || process.platform!=='win32' || process.arch!=='x64') {
+    await assert.rejects(run(),/direct Elo replay requires/);
+    return;
+  }
+  const review=await run();
+  assert.equal(review.candidate.candidateId,'bo3-direct-player-mean-elo-v1');
+  assert.equal(review.candidate.recipeSha256,directPlan.candidateRecipe.sha256);
+  assert.equal(review.candidate.syntheticReplayVerified,true);
+  assert.equal(review.scopeReady,false);
+  assert.equal(review.collectionAllowed,false);
+  assert(review.registrationIssues.includes('EXPOSURE_INVENTORY_INCOMPLETE'));
+  assert(review.pendingRegistration.includes('registeredAt'));
+});
