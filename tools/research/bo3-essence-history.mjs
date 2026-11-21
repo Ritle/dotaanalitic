@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { canonicalContextJson, createDatabase, prepareReleaseHistory, sql } from '../../packages/db/dist/index.js';
+import { canonicalContextJson, createDatabase, prepareReleaseHistory } from '../../packages/db/dist/index.js';
 import { buildV1Features, V1_FEATURE_POLICY } from '../../packages/prediction/dist/v1-features.js';
 import { sha } from './bo3-gap-source.mjs';
 import { pinned, saveOnce } from './bo3-history-queue-details.mjs';
 import { allowedMaps, earlierMaps } from './bo3-uniform-history.mjs';
 import { directRehearsalScore } from './series-forecast-postgres.mjs';
+import { bindBo3Lineups, readBo3Replay } from './bo3-schedule-binding.mjs';
 
 const prefix = 'docs/evidence/s3-09-';
 const output = prefix + 'essence-history.json';
@@ -44,13 +45,14 @@ async function report() {
     }
   }
   const db = createDatabase(process.env.DATABASE_URL);
-  let snapshot;
+  let replay;
   try {
-    const { rows: [row] } = await sql`SELECT snapshot_text FROM v1_runtime_snapshots
-      WHERE prediction_id=${local.predictionId}`.execute(db);
-    assert.equal(sha(row.snapshot_text), local.snapshotSha256);
-    snapshot = JSON.parse(row.snapshot_text);
+    replay = await readBo3Replay(db, local.predictionId, local.snapshotSha256);
   } finally { await db.destroy(); }
+  const teams = bindBo3Lineups(replay), { snapshot } = replay;
+  for (const { providerTeamId, lineup } of teams) {
+    assert.deepEqual(lineup, local.teams.find(t => t.providerTeamId === providerTeamId)?.lineup);
+  }
   const { history, inventory } = prepareReleaseHistory(snapshot.source);
   assert.equal(history.syntheticOnly, false);
   const original = snapshot.features.scenario;
@@ -59,12 +61,6 @@ async function report() {
   assert.equal(original.cutoffAtUs, cutoff.toString());
   assert.equal(history.snapshotAtUs, cutoff.toString());
   assert(selected < cutoff && cutoff <= utcUs(local.issuedAt) && utcUs(local.issuedAt) < utcUs(prematch.result.firstStart));
-  const teams = ['A', 'B'].map((side, i) => {
-    const team = local.teams[i];
-    assert.deepEqual(original['team' + side], team.lineup);
-    return { ...team, teamId: snapshot.scenario.input['team' + side + 'Id'] };
-  }).sort((a,b) => BigInt(a.teamId) < BigInt(b.teamId) ? -1 : 1);
-  assert(BigInt(teams[0].teamId) < BigInt(teams[1].teamId));
   const scenario = { ...original, teamA: teams[0].lineup, teamB: teams[1].lineup };
   const candidates = new Map(inventory.source.candidates.map(m => [m.matchId, m]));
   const scoped = earlierMaps(allowedMaps(history.maps, inventory.metadata, reserved), original.cutoffAtUs);
