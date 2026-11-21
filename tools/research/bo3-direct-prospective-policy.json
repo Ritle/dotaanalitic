@@ -1,0 +1,45 @@
+{
+  "format": "bo3-direct-prospective-policy-v1",
+  "status": "prepared_not_registered",
+  "target": "winner_of_whole_professional_BO3_before_first_map",
+  "candidate": {
+    "id": "bo3-direct-player-mean-elo-v1",
+    "featureProfile": "player-mean-elo-completed-strict-v1",
+    "initialRating": 1500,
+    "k": 32,
+    "scale": 400,
+    "minimumCompletedProMapsPerPlayer": 5,
+    "teamA": "lower numeric canonical team ID",
+    "score": "eloLink(teamAMeanElo - teamBMeanElo)",
+    "fittedParameters": false
+  },
+  "sourcePolicies": {
+    "quality": {"path": "tools/research/series-validation-policy.json", "sha256": "2c3e6dbabac4301329c022af637050d3dff1ada81a662ce41dc4272d1a57edaa"},
+    "history": {"path": "tools/research/bo3-uniform-history-policy.json", "sha256": "6db92b8ef7cce2f414a80f7778291f1ef53628392b8095a717fff87ddfc5f0f5"}
+  },
+  "registration": {
+    "requiresBeforeWindow": ["native main edition and stage IDs and reviewed Tier 1 scope", "fixed UTC window, warmup start, outcome grace and assessment time", "complete exposure inventory and whole-series exclusions", "candidate, protocol, executable/runtime and assessment digests", "schedule, identity, history, primary-issuance and outcome evidence sources"],
+    "registeredAt": null,
+    "collectTargetOutcomes": false,
+    "activationAllowed": false
+  },
+  "prospectiveInput": {
+    "schedule": "fresh pre-start observation with series, edition, stage, BO3, both native teams bound to canonical IDs and scheduled start",
+    "lineup": "one manual or expected scenario; exactly five distinct verified accounts per team and ten distinct players in total; freeze both fives, evidence sources, selection times and scenario revision",
+    "history": "one uniform local inventory per decision; use the pinned history policy; exclude all registered editions, target siblings and unknown leagues; preserve warmup, inventory hash and identity revision; all used maps completed strictly before cutoff and verified locally by snapshot",
+    "clocks": "lineup and schedule known by cutoff; snapshot <= cutoff <= durable issuance; issuance strictly before scheduled start as observed and later verified actual first map; preserve original observation clocks",
+    "primary": "earliest eligible durably committed research forecast per native series, ties by ascending immutable journal ID; retain later revisions only for audit; apply this selection before comparing played fives or outcomes",
+    "missing": "no eligible issuance, unknown identity, late confirmation or short history gets a reason and no issued probability"
+  },
+  "terminalAssessment": {
+    "unit": "one verified completed BO3, one winner; resolve complete ordered map membership, canonical teams and terminal score with no advantage or technical result",
+    "denominator": "all played BO3 in the registered scope; retain unavailable, late, disputed and excluded series with reasons; incomplete inventory makes the assessment insufficient",
+    "lineupChanges": "primary conditional cohort requires both frozen fives to match verified first-map participants by account; mismatch or unknown stays in the denominator and forecast audit; also report all timely issued forecasts with verified winners separately; retain later-map substitutions as a stratum without changing the primary selection",
+    "quality": "inherit all numeric thresholds, bins, bootstrap, clipping, chronological halves, and single terminal assessment from sourcePolicies.quality.evaluation; replace its baselineGate with the two paired tests below",
+    "baselines": [
+      {"id": "constant-half", "score": "0.5", "metric": "upper95 of candidate minus baseline for both Brier and log loss", "condition": "< 0"},
+      {"id": "iid-map-bo3", "score": "seriesCandidateProbability(eloLink(eloDifference), 3)", "metric": "upper95 of candidate minus baseline for both Brier and log loss", "condition": "<= 0.01"}
+    ],
+    "decision": "all gates must pass on the same prospective rows; report ties in accuracy separately, all valid probabilities in proper scores; no interim metrics or extension after inspection; a pass requires separate explicit activation"
+  }
+}

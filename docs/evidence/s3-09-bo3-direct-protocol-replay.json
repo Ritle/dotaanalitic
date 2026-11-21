@@ -1,0 +1,43 @@
+{
+  "format": "bo3-direct-prospective-recipe-v1",
+  "candidateId": "bo3-direct-player-mean-elo-v1",
+  "policyPath": "tools/research/bo3-direct-prospective-policy.json",
+  "policySha256": "86ead7f8fabac1fd123507bde200d58f9ebf1c3ae6b09f8c548bf55774cf2fa6",
+  "replaySha256": "801ebc35396f45972c0fd576112ec2a3920431a722fbf42d9cc31407636f94bb",
+  "sharedRuntime": {
+    "path": "docs/evidence/s3-09-bo3-candidate-manifest.json",
+    "sha256": "5d31f20f03bf2cd1e6802f990e54ee3bc8f6cebaddfffb324cdc000a22043afb"
+  },
+  "registered": false,
+  "deployable": false,
+  "probes": {
+    "ready": {
+      "syntheticOnly": true,
+      "issued": false,
+      "preparedAt": "2026-11-21T00:00:00.000000Z",
+      "inputSha256": "af251ba5f77e1f513630618e49ad31de43dcdec5cd5c32e5643e2f51675b73cb",
+      "featureSha256": "bdfae926df21a963fc1b83d3e237f600abd63d2bffa5c67952beb6282056f5df",
+      "status": "ready",
+      "reasons": [],
+      "eloDifference": 100.42087131031167,
+      "direct": 0.6406229630820881,
+      "iidBo3": 0.7053728576914344,
+      "constant": 0.5
+    },
+    "unavailable": {
+      "syntheticOnly": true,
+      "issued": false,
+      "preparedAt": "2026-11-21T00:00:00.000000Z",
+      "inputSha256": "86e96ce4c8a7807449ca9dbacbb082e5721234aa5d4868beffca69ef71cd4e05",
+      "featureSha256": "290379e790c22777ad3c712fd0a8af72415494ef87fbddb5dcfa2fcbd01f5eb3",
+      "status": "unavailable",
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "eloDifference": null,
+      "direct": null,
+      "iidBo3": null,
+      "constant": null
+    }
+  }
+}
