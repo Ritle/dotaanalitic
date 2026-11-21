@@ -1,0 +1,299 @@
+{
+  "format": "bo3-eight-map-membership-v1",
+  "capturedAt": "2026-11-21T23:13:52.684Z",
+  "sources": {
+    "docs/evidence/s3-09-bo3-2026-map-series-links.json": "140dd54bf22ba36253ff726f52401dd5fc91f1e2fc97a82eebe80e04de136f20",
+    "docs/evidence/s3-09-eight-map-membership-sources.json.gz": "51150745448f0d1184b8508f671c8c394abdfd6c2180eed595e419a5aeadcd05",
+    "docs/evidence/s3-09-series-exposure-review-r7.json": "e36c2b5671db60a9491ccb3e62d85975a31e8f7ed188ea349d75afdca5777536"
+  },
+  "editions": [
+    {
+      "leagueId": "19269",
+      "openDotaRows": 195,
+      "valveNodes": 89,
+      "observedWinnerMaps": 194
+    },
+    {
+      "leagueId": "19422",
+      "openDotaRows": 142,
+      "valveNodes": 69,
+      "observedWinnerMaps": 143
+    },
+    {
+      "leagueId": "19696",
+      "openDotaRows": 185,
+      "valveNodes": 81,
+      "observedWinnerMaps": 187
+    },
+    {
+      "leagueId": "19719",
+      "openDotaRows": 147,
+      "valveNodes": 66,
+      "observedWinnerMaps": 147
+    },
+    {
+      "leagueId": "20279",
+      "openDotaRows": 114,
+      "valveNodes": 47,
+      "observedWinnerMaps": 112
+    }
+  ],
+  "links": [
+    {
+      "leagueId": "19269",
+      "mapId": "8696203572",
+      "bestOf": 2,
+      "valveNodeId": "29",
+      "valveSeriesId": "1065897",
+      "directOpenDotaSeriesId": null,
+      "openDotaSeriesId": "1065897",
+      "seriesInParent": true,
+      "otherMaps": [
+        {
+          "map": "8696286823",
+          "inParent": true
+        }
+      ],
+      "sourceWarnings": []
+    },
+    {
+      "leagueId": "19269",
+      "mapId": "8706393740",
+      "bestOf": 3,
+      "valveNodeId": "79",
+      "valveSeriesId": "1068510",
+      "directOpenDotaSeriesId": null,
+      "openDotaSeriesId": "1068510",
+      "seriesInParent": true,
+      "otherMaps": [
+        {
+          "map": "8706315543",
+          "inParent": true
+        }
+      ],
+      "sourceWarnings": []
+    },
+    {
+      "leagueId": "19422",
+      "mapId": "8741939284",
+      "bestOf": 2,
+      "valveNodeId": "3",
+      "valveSeriesId": "1078482",
+      "directOpenDotaSeriesId": null,
+      "openDotaSeriesId": "1078482",
+      "seriesInParent": true,
+      "otherMaps": [
+        {
+          "map": "8741845487",
+          "inParent": true
+        }
+      ],
+      "sourceWarnings": []
+    },
+    {
+      "leagueId": "19422",
+      "mapId": "8747660830",
+      "bestOf": 3,
+      "valveNodeId": "59",
+      "valveSeriesId": "1080088",
+      "directOpenDotaSeriesId": null,
+      "openDotaSeriesId": "1080088",
+      "seriesInParent": true,
+      "otherMaps": [
+        {
+          "map": "8747822091",
+          "inParent": true
+        }
+      ],
+      "sourceWarnings": []
+    },
+    {
+      "leagueId": "19696",
+      "mapId": "8818365999",
+      "bestOf": 3,
+      "valveNodeId": "121",
+      "valveSeriesId": "1099664",
+      "directOpenDotaSeriesId": null,
+      "openDotaSeriesId": "1099664",
+      "seriesInParent": true,
+      "otherMaps": [
+        {
+          "map": "8818236072",
+          "inParent": true
+        },
+        {
+          "map": "8818298714",
+          "inParent": true
+        }
+      ],
+      "sourceWarnings": []
+    },
+    {
+      "leagueId": "19696",
+      "mapId": "8821169334",
+      "bestOf": 3,
+      "valveNodeId": "126",
+      "valveSeriesId": "1100511",
+      "directOpenDotaSeriesId": null,
+      "openDotaSeriesId": "1100511",
+      "seriesInParent": true,
+      "otherMaps": [
+        {
+          "map": "8820939983",
+          "inParent": true
+        },
+        {
+          "map": "8821039753",
+          "inParent": true
+        }
+      ],
+      "sourceWarnings": []
+    },
+    {
+      "leagueId": "19719",
+      "mapId": "8955197224",
+      "bestOf": 3,
+      "valveNodeId": "14",
+      "valveSeriesId": "1132142",
+      "directOpenDotaSeriesId": null,
+      "openDotaSeriesId": "1132142",
+      "seriesInParent": true,
+      "otherMaps": [
+        {
+          "map": "8955247801",
+          "inParent": true
+        }
+      ],
+      "sourceWarnings": []
+    },
+    {
+      "leagueId": "20279",
+      "mapId": "9010695250",
+      "bestOf": 3,
+      "valveNodeId": "39",
+      "valveSeriesId": "1145355",
+      "directOpenDotaSeriesId": null,
+      "openDotaSeriesId": "1145355",
+      "seriesInParent": true,
+      "otherMaps": [
+        {
+          "map": "9010744805",
+          "inParent": true
+        },
+        {
+          "map": "9010797995",
+          "inParent": true
+        }
+      ],
+      "sourceWarnings": []
+    }
+  ],
+  "extraMaps": [
+    {
+      "leagueId": "19269",
+      "mapId": "8707751012",
+      "bestOf": 3,
+      "valveNodeId": "77",
+      "valveSeriesId": "1068799",
+      "directOpenDotaSeriesId": null,
+      "openDotaSeriesId": "1068799",
+      "seriesInParent": true,
+      "otherMaps": [
+        {
+          "map": "8707575685",
+          "inParent": true
+        },
+        {
+          "map": "8707662784",
+          "inParent": true
+        },
+        {
+          "map": "8707774059",
+          "inParent": true
+        }
+      ],
+      "sourceWarnings": [
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    },
+    {
+      "leagueId": "19422",
+      "mapId": "8740098341",
+      "bestOf": 2,
+      "valveNodeId": "29",
+      "valveSeriesId": "1077859",
+      "directOpenDotaSeriesId": null,
+      "openDotaSeriesId": "1077859",
+      "seriesInParent": true,
+      "otherMaps": [
+        {
+          "map": "8740037610",
+          "inParent": true
+        },
+        {
+          "map": "8740113631",
+          "inParent": true
+        }
+      ],
+      "sourceWarnings": [
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    },
+    {
+      "leagueId": "19696",
+      "mapId": "8809794923",
+      "bestOf": 3,
+      "valveNodeId": "30",
+      "valveSeriesId": "1097135",
+      "directOpenDotaSeriesId": null,
+      "openDotaSeriesId": "1097135",
+      "seriesInParent": true,
+      "otherMaps": [
+        {
+          "map": "8809696561",
+          "inParent": true
+        },
+        {
+          "map": "8809802771",
+          "inParent": true
+        },
+        {
+          "map": "8809888784",
+          "inParent": true
+        }
+      ],
+      "sourceWarnings": [
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    },
+    {
+      "leagueId": "19696",
+      "mapId": "8813780451",
+      "bestOf": 3,
+      "valveNodeId": "24",
+      "valveSeriesId": "1098307",
+      "directOpenDotaSeriesId": null,
+      "openDotaSeriesId": "1098307",
+      "seriesInParent": true,
+      "otherMaps": [
+        {
+          "map": "8813604844",
+          "inParent": true
+        },
+        {
+          "map": "8813707883",
+          "inParent": true
+        },
+        {
+          "map": "8813802531",
+          "inParent": true
+        }
+      ],
+      "sourceWarnings": [
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    }
+  ],
+  "newSeriesKeys": [],
+  "registrationAllowed": false
+}
