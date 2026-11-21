@@ -1,0 +1,188 @@
+{
+  "format": "blast-ix-native-map-review-v1",
+  "capturedAt": "2026-11-21T23:22:36.111Z",
+  "sources": {
+    "docs/evidence/s3-09-blast-ix-native-map-sources.json": "ee6512484b5a8e8ab2864f8b46abcd8f2fe4aa310680e9c12546a90f1fc3de6b",
+    "docs/evidence/s3-09-blast-nov20-results.json": "0372cce9fa4780e325851ee0a985c9fae2a6cace981729707dfb9cba67f5b762",
+    "docs/evidence/s3-09-blast-ix-stage-membership-audit.json": "3a1107026b6823cd1754a388da251f3e99fac18c827b2f2bc85177e1a15baa19",
+    "docs/evidence/s3-09-series-exposure-review-r8.json": "ddc9ecb7d29f097235907c5229e08ee380602aa4f7ea6db447992bb770a8ba01"
+  },
+  "links": [
+    {
+      "meeting": "1816442",
+      "teams": [
+        "Team Yandex",
+        "PlayTime"
+      ],
+      "openDotaSeriesId": "1170508",
+      "card": "https://dotascore.org/matches/team-yandex-vs-playtime-blast-slam-ix-2026-11-20-5013",
+      "maps": [
+        {
+          "position": 1,
+          "nativeMapId": "9097783398",
+          "pandaGameId": "741915",
+          "directSeriesId": null,
+          "durationSeconds": 2693,
+          "providerStartOffsetSeconds": 200
+        },
+        {
+          "position": 2,
+          "nativeMapId": "9097870389",
+          "pandaGameId": "741916",
+          "directSeriesId": "1170508",
+          "durationSeconds": 1516,
+          "providerStartOffsetSeconds": 132
+        }
+      ]
+    },
+    {
+      "meeting": "1816443",
+      "teams": [
+        "Natus Vincere",
+        "OG"
+      ],
+      "openDotaSeriesId": "1170540",
+      "card": null,
+      "maps": [
+        {
+          "position": 1,
+          "nativeMapId": "9097940178",
+          "pandaGameId": "741918",
+          "directSeriesId": "1170540",
+          "durationSeconds": 2825,
+          "providerStartOffsetSeconds": 322
+        },
+        {
+          "position": 2,
+          "nativeMapId": "9098054405",
+          "pandaGameId": "741919",
+          "directSeriesId": "1170540",
+          "durationSeconds": 2173,
+          "providerStartOffsetSeconds": 324
+        },
+        {
+          "position": 3,
+          "nativeMapId": "9098169261",
+          "pandaGameId": "741920",
+          "directSeriesId": "1170540",
+          "durationSeconds": 2428,
+          "providerStartOffsetSeconds": 296
+        }
+      ]
+    },
+    {
+      "meeting": "1816452",
+      "teams": [
+        "Team Spirit",
+        "Team Nemesis"
+      ],
+      "openDotaSeriesId": "1170507",
+      "card": "https://dotascore.org/matches/team-spirit-vs-team-nemesis-blast-slam-ix-2026-11-20-5037",
+      "maps": [
+        {
+          "position": 1,
+          "nativeMapId": "9097789980",
+          "pandaGameId": "741930",
+          "directSeriesId": null,
+          "durationSeconds": 3059,
+          "providerStartOffsetSeconds": 307
+        },
+        {
+          "position": 2,
+          "nativeMapId": "9097868416",
+          "pandaGameId": "741931",
+          "directSeriesId": "1170507",
+          "durationSeconds": 2496,
+          "providerStartOffsetSeconds": 346
+        }
+      ]
+    },
+    {
+      "meeting": "1816453",
+      "teams": [
+        "GamerLegion",
+        "Xtreme Gaming"
+      ],
+      "openDotaSeriesId": "1170553",
+      "card": "https://dotascore.org/matches/gamerlegion-vs-xtreme-gaming-blast-slam-ix-2026-11-20-5038",
+      "maps": [
+        {
+          "position": 1,
+          "nativeMapId": "9097973005",
+          "pandaGameId": "741933",
+          "directSeriesId": "1170553",
+          "durationSeconds": 2004,
+          "providerStartOffsetSeconds": 286
+        },
+        {
+          "position": 2,
+          "nativeMapId": "9098067582",
+          "pandaGameId": "741934",
+          "directSeriesId": "1170553",
+          "durationSeconds": 2256,
+          "providerStartOffsetSeconds": 285
+        }
+      ]
+    },
+    {
+      "meeting": "1816457",
+      "teams": [
+        "PARIVISION",
+        "LEGION"
+      ],
+      "openDotaSeriesId": "1170610",
+      "card": null,
+      "maps": [
+        {
+          "position": 1,
+          "nativeMapId": "9098185996",
+          "pandaGameId": "741945",
+          "directSeriesId": "1170610",
+          "durationSeconds": 2509,
+          "providerStartOffsetSeconds": 298
+        },
+        {
+          "position": 2,
+          "nativeMapId": "9098298585",
+          "pandaGameId": "741946",
+          "directSeriesId": "1170610",
+          "durationSeconds": 2494,
+          "providerStartOffsetSeconds": 309
+        }
+      ]
+    },
+    {
+      "meeting": "1816458",
+      "teams": [
+        "Team Liquid",
+        "DO KONCA"
+      ],
+      "openDotaSeriesId": "1170627",
+      "card": null,
+      "maps": [
+        {
+          "position": 1,
+          "nativeMapId": "9098273104",
+          "pandaGameId": "741948",
+          "directSeriesId": "1170627",
+          "durationSeconds": 2237,
+          "providerStartOffsetSeconds": 311
+        },
+        {
+          "position": 2,
+          "nativeMapId": "9098373280",
+          "pandaGameId": "741949",
+          "directSeriesId": "1170627",
+          "durationSeconds": 2161,
+          "providerStartOffsetSeconds": 347
+        }
+      ]
+    }
+  ],
+  "added": {
+    "maps": 13,
+    "openDotaSeries": 6,
+    "pandaScoreSeries": 3
+  },
+  "registrationAllowed": false
+}

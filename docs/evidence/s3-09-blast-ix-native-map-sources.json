@@ -1,0 +1,587 @@
+{
+  "format": "blast-ix-first-day-source-projections-v1",
+  "sources": {
+    "od": {
+      "url": "https://api.opendota.com/api/explorer?sql=SELECT+m.leagueid%3A%3Atext%2Cl.name+AS+league%2Cm.match_id%3A%3Atext%2Cm.series_id%3A%3Atext%2Cm.series_type%2Cm.start_time%2Cm.duration%2Cm.radiant_win%2Cm.radiant_team_id%3A%3Atext%2Cm.dire_team_id%3A%3Atext%2Ccoalesce%28nullif%28m.radiant_team_name%2C%27%27%29%2Cr.name%29+AS+radiant%2Ccoalesce%28nullif%28m.dire_team_name%2C%27%27%29%2Cd.name%29+AS+dire%2Ccount%28*%29+OVER+%28%29%3A%3Aint+AS+total+FROM+matches+m+JOIN+leagues+l+ON+l.leagueid%3Dm.leagueid+LEFT+JOIN+teams+r+ON+r.team_id%3Dm.radiant_team_id+LEFT+JOIN+teams+d+ON+d.team_id%3Dm.dire_team_id+WHERE+m.leagueid%3D20208+AND+m.start_time%3E%3D1795132800+AND+m.start_time%3C1795219200+ORDER+BY+m.start_time%2Cm.match_id+LIMIT+100",
+      "fetchedAt": "2026-11-21T23:20:05.845Z",
+      "sha256": "e93063e1b0392450d92dc63d270c1b9728781516562ef759306e5faaac338b82",
+      "rows": [
+        {
+          "leagueid": "20208",
+          "league": "BLAST SLAM IX",
+          "match_id": "9097789980",
+          "series_id": null,
+          "series_type": null,
+          "start_time": 1795172270,
+          "duration": 3059,
+          "radiant_win": true,
+          "radiant_team_id": "9691969",
+          "dire_team_id": "7119388",
+          "radiant": "Team Nemesis",
+          "dire": "Team Spirit",
+          "total": 13
+        },
+        {
+          "leagueid": "20208",
+          "league": "BLAST SLAM IX",
+          "match_id": "9097783398",
+          "series_id": null,
+          "series_type": null,
+          "start_time": 1795172382,
+          "duration": 2693,
+          "radiant_win": true,
+          "radiant_team_id": "9823272",
+          "dire_team_id": "10020555",
+          "radiant": "Team Yandex",
+          "dire": "PlayTime",
+          "total": 13
+        },
+        {
+          "leagueid": "20208",
+          "league": "BLAST SLAM IX",
+          "match_id": "9097870389",
+          "series_id": "1170508",
+          "series_type": 1,
+          "start_time": 1795177080,
+          "duration": 1516,
+          "radiant_win": false,
+          "radiant_team_id": "10020555",
+          "dire_team_id": "9823272",
+          "radiant": "PlayTime",
+          "dire": "Team Yandex",
+          "total": 13
+        },
+        {
+          "leagueid": "20208",
+          "league": "BLAST SLAM IX",
+          "match_id": "9097868416",
+          "series_id": "1170507",
+          "series_type": 1,
+          "start_time": 1795177381,
+          "duration": 2496,
+          "radiant_win": true,
+          "radiant_team_id": "9691969",
+          "dire_team_id": "7119388",
+          "radiant": "Team Nemesis",
+          "dire": "Team Spirit",
+          "total": 13
+        },
+        {
+          "leagueid": "20208",
+          "league": "BLAST SLAM IX",
+          "match_id": "9097940178",
+          "series_id": "1170540",
+          "series_type": 1,
+          "start_time": 1795180293,
+          "duration": 2825,
+          "radiant_win": true,
+          "radiant_team_id": "36",
+          "dire_team_id": "2586976",
+          "radiant": "Natus Vincere",
+          "dire": "OG",
+          "total": 13
+        },
+        {
+          "leagueid": "20208",
+          "league": "BLAST SLAM IX",
+          "match_id": "9097973005",
+          "series_id": "1170553",
+          "series_type": 1,
+          "start_time": 1795181911,
+          "duration": 2004,
+          "radiant_win": false,
+          "radiant_team_id": "8261500",
+          "dire_team_id": "9964962",
+          "radiant": "Xtreme Gaming",
+          "dire": "GamerLegion",
+          "total": 13
+        },
+        {
+          "leagueid": "20208",
+          "league": "BLAST SLAM IX",
+          "match_id": "9098054405",
+          "series_id": "1170540",
+          "series_type": 1,
+          "start_time": 1795185007,
+          "duration": 2173,
+          "radiant_win": false,
+          "radiant_team_id": "36",
+          "dire_team_id": "2586976",
+          "radiant": "Natus Vincere",
+          "dire": "OG",
+          "total": 13
+        },
+        {
+          "leagueid": "20208",
+          "league": "BLAST SLAM IX",
+          "match_id": "9098067582",
+          "series_id": "1170553",
+          "series_type": 1,
+          "start_time": 1795185847,
+          "duration": 2256,
+          "radiant_win": false,
+          "radiant_team_id": "8261500",
+          "dire_team_id": "9964962",
+          "radiant": "Xtreme Gaming",
+          "dire": "GamerLegion",
+          "total": 13
+        },
+        {
+          "leagueid": "20208",
+          "league": "BLAST SLAM IX",
+          "match_id": "9098169261",
+          "series_id": "1170540",
+          "series_type": 1,
+          "start_time": 1795189196,
+          "duration": 2428,
+          "radiant_win": true,
+          "radiant_team_id": "36",
+          "dire_team_id": "2586976",
+          "radiant": "Natus Vincere",
+          "dire": "OG",
+          "total": 13
+        },
+        {
+          "leagueid": "20208",
+          "league": "BLAST SLAM IX",
+          "match_id": "9098185996",
+          "series_id": "1170610",
+          "series_type": 1,
+          "start_time": 1795190124,
+          "duration": 2509,
+          "radiant_win": true,
+          "radiant_team_id": "9824702",
+          "dire_team_id": "10291652",
+          "radiant": "PARIVISION",
+          "dire": "LEGION",
+          "total": 13
+        },
+        {
+          "leagueid": "20208",
+          "league": "BLAST SLAM IX",
+          "match_id": "9098273104",
+          "series_id": "1170627",
+          "series_type": 1,
+          "start_time": 1795193489,
+          "duration": 2237,
+          "radiant_win": false,
+          "radiant_team_id": "10331139",
+          "dire_team_id": "2163",
+          "radiant": "DO KONCA",
+          "dire": "Team Liquid",
+          "total": 13
+        },
+        {
+          "leagueid": "20208",
+          "league": "BLAST SLAM IX",
+          "match_id": "9098298585",
+          "series_id": "1170610",
+          "series_type": 1,
+          "start_time": 1795194782,
+          "duration": 2494,
+          "radiant_win": false,
+          "radiant_team_id": "10291652",
+          "dire_team_id": "9824702",
+          "radiant": "LEGION",
+          "dire": "PARIVISION",
+          "total": 13
+        },
+        {
+          "leagueid": "20208",
+          "league": "BLAST SLAM IX",
+          "match_id": "9098373280",
+          "series_id": "1170627",
+          "series_type": 1,
+          "start_time": 1795197714,
+          "duration": 2161,
+          "radiant_win": false,
+          "radiant_team_id": "10331139",
+          "dire_team_id": "2163",
+          "radiant": "DO KONCA",
+          "dire": "Team Liquid",
+          "total": 13
+        }
+      ]
+    },
+    "panda": {
+      "url": "https://api.pandascore.co/series/11187/matches?range%5Bbegin_at%5D=2026-11-20T00%3A00%3A00Z%2C2026-11-20T23%3A59%3A59Z&per_page=100&page=1&sort=id",
+      "fetchedAt": "2026-11-21T23:20:06.912Z",
+      "sha256": "02e59aa7be0e996c8cce3521f4f4eb10890c35f71347f057f34cfb34a9600820",
+      "rows": [
+        {
+          "id": "1816442",
+          "league": "5319",
+          "edition": "11187",
+          "stage": "22404",
+          "bestOf": 3,
+          "status": "finished",
+          "forfeit": false,
+          "winner": "137073",
+          "beginAt": "2026-11-20T11:03:02Z",
+          "endAt": "2026-11-20T13:10:53Z",
+          "teams": [
+            {
+              "id": "137073",
+              "name": "Team Yandex"
+            },
+            {
+              "id": "137885",
+              "name": "PlayTime"
+            }
+          ],
+          "results": [
+            {
+              "team": "137073",
+              "wins": 2
+            },
+            {
+              "team": "137885",
+              "wins": 0
+            }
+          ],
+          "games": [
+            {
+              "id": "741915",
+              "parent": "1816442",
+              "position": 1,
+              "duration": 2693,
+              "status": "finished",
+              "finished": true,
+              "forfeit": false,
+              "beginAt": "2026-11-20T11:03:02Z",
+              "winner": "137073"
+            },
+            {
+              "id": "741916",
+              "parent": "1816442",
+              "position": 2,
+              "duration": 1516,
+              "status": "finished",
+              "finished": true,
+              "forfeit": false,
+              "beginAt": "2026-11-20T12:20:12Z",
+              "winner": "137073"
+            }
+          ]
+        },
+        {
+          "id": "1816443",
+          "league": "5319",
+          "edition": "11187",
+          "stage": "22404",
+          "bestOf": 3,
+          "status": "finished",
+          "forfeit": false,
+          "winner": "1699",
+          "beginAt": "2026-11-20T13:16:55Z",
+          "endAt": "2026-11-20T16:40:48Z",
+          "teams": [
+            {
+              "id": "1699",
+              "name": "Natus Vincere"
+            },
+            {
+              "id": "1654",
+              "name": "OG"
+            }
+          ],
+          "results": [
+            {
+              "team": "1699",
+              "wins": 2
+            },
+            {
+              "team": "1654",
+              "wins": 1
+            }
+          ],
+          "games": [
+            {
+              "id": "741918",
+              "parent": "1816443",
+              "position": 1,
+              "duration": 2825,
+              "status": "finished",
+              "finished": true,
+              "forfeit": false,
+              "beginAt": "2026-11-20T13:16:55Z",
+              "winner": "1699"
+            },
+            {
+              "id": "741919",
+              "parent": "1816443",
+              "position": 2,
+              "duration": 2173,
+              "status": "finished",
+              "finished": true,
+              "forfeit": false,
+              "beginAt": "2026-11-20T14:35:31Z",
+              "winner": "1654"
+            },
+            {
+              "id": "741920",
+              "parent": "1816443",
+              "position": 3,
+              "duration": 2428,
+              "status": "finished",
+              "finished": true,
+              "forfeit": false,
+              "beginAt": "2026-11-20T15:44:52Z",
+              "winner": "1699"
+            }
+          ]
+        },
+        {
+          "id": "1816452",
+          "league": "5319",
+          "edition": "11187",
+          "stage": "22405",
+          "bestOf": 3,
+          "status": "finished",
+          "forfeit": false,
+          "winner": "136650",
+          "beginAt": "2026-11-20T11:02:56Z",
+          "endAt": "2026-11-20T13:27:18Z",
+          "teams": [
+            {
+              "id": "1669",
+              "name": "Team Spirit"
+            },
+            {
+              "id": "136650",
+              "name": "Team Nemesis"
+            }
+          ],
+          "results": [
+            {
+              "team": "1669",
+              "wins": 0
+            },
+            {
+              "team": "136650",
+              "wins": 2
+            }
+          ],
+          "games": [
+            {
+              "id": "741930",
+              "parent": "1816452",
+              "position": 1,
+              "duration": 3059,
+              "status": "finished",
+              "finished": true,
+              "forfeit": false,
+              "beginAt": "2026-11-20T11:02:57Z",
+              "winner": "136650"
+            },
+            {
+              "id": "741931",
+              "parent": "1816452",
+              "position": 2,
+              "duration": 2496,
+              "status": "finished",
+              "finished": true,
+              "forfeit": false,
+              "beginAt": "2026-11-20T12:28:47Z",
+              "winner": "136650"
+            }
+          ]
+        },
+        {
+          "id": "1816453",
+          "league": "5319",
+          "edition": "11187",
+          "stage": "22405",
+          "bestOf": 3,
+          "status": "finished",
+          "forfeit": false,
+          "winner": "137588",
+          "beginAt": "2026-11-20T13:43:17Z",
+          "endAt": "2026-11-20T15:44:30Z",
+          "teams": [
+            {
+              "id": "137588",
+              "name": "GamerLegion"
+            },
+            {
+              "id": "128329",
+              "name": "Xtreme Gaming"
+            }
+          ],
+          "results": [
+            {
+              "team": "137588",
+              "wins": 2
+            },
+            {
+              "team": "128329",
+              "wins": 0
+            }
+          ],
+          "games": [
+            {
+              "id": "741933",
+              "parent": "1816453",
+              "position": 1,
+              "duration": 2004,
+              "status": "finished",
+              "finished": true,
+              "forfeit": false,
+              "beginAt": "2026-11-20T13:43:17Z",
+              "winner": "137588"
+            },
+            {
+              "id": "741934",
+              "parent": "1816453",
+              "position": 2,
+              "duration": 2256,
+              "status": "finished",
+              "finished": true,
+              "forfeit": false,
+              "beginAt": "2026-11-20T14:48:52Z",
+              "winner": "137588"
+            }
+          ]
+        },
+        {
+          "id": "1816457",
+          "league": "5319",
+          "edition": "11187",
+          "stage": "22406",
+          "bestOf": 3,
+          "status": "finished",
+          "forfeit": false,
+          "winner": "135712",
+          "beginAt": "2026-11-20T16:00:21Z",
+          "endAt": "2026-11-20T18:15:12Z",
+          "teams": [
+            {
+              "id": "135712",
+              "name": "PARIVISION"
+            },
+            {
+              "id": "139340",
+              "name": "LEGION"
+            }
+          ],
+          "results": [
+            {
+              "team": "135712",
+              "wins": 2
+            },
+            {
+              "team": "139340",
+              "wins": 0
+            }
+          ],
+          "games": [
+            {
+              "id": "741945",
+              "parent": "1816457",
+              "position": 1,
+              "duration": 2509,
+              "status": "finished",
+              "finished": true,
+              "forfeit": false,
+              "beginAt": "2026-11-20T16:00:22Z",
+              "winner": "135712"
+            },
+            {
+              "id": "741946",
+              "parent": "1816457",
+              "position": 2,
+              "duration": 2494,
+              "status": "finished",
+              "finished": true,
+              "forfeit": false,
+              "beginAt": "2026-11-20T17:18:11Z",
+              "winner": "135712"
+            }
+          ]
+        },
+        {
+          "id": "1816458",
+          "league": "5319",
+          "edition": "11187",
+          "stage": "22406",
+          "bestOf": 3,
+          "status": "finished",
+          "forfeit": false,
+          "winner": "1647",
+          "beginAt": "2026-11-20T16:56:39Z",
+          "endAt": "2026-11-20T18:59:58Z",
+          "teams": [
+            {
+              "id": "1647",
+              "name": "Team Liquid"
+            },
+            {
+              "id": "139547",
+              "name": "DO KONCA"
+            }
+          ],
+          "results": [
+            {
+              "team": "1647",
+              "wins": 2
+            },
+            {
+              "team": "139547",
+              "wins": 0
+            }
+          ],
+          "games": [
+            {
+              "id": "741948",
+              "parent": "1816458",
+              "position": 1,
+              "duration": 2237,
+              "status": "finished",
+              "finished": true,
+              "forfeit": false,
+              "beginAt": "2026-11-20T16:56:40Z",
+              "winner": "1647"
+            },
+            {
+              "id": "741949",
+              "parent": "1816458",
+              "position": 2,
+              "duration": 2161,
+              "status": "finished",
+              "finished": true,
+              "forfeit": false,
+              "beginAt": "2026-11-20T18:07:41Z",
+              "winner": "1647"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "cards": [
+    {
+      "meeting": "1816442",
+      "url": "https://dotascore.org/matches/team-yandex-vs-playtime-blast-slam-ix-2026-11-20-5013",
+      "gameIds": [
+        "9097783398",
+        "9097870389"
+      ]
+    },
+    {
+      "meeting": "1816452",
+      "url": "https://dotascore.org/matches/team-spirit-vs-team-nemesis-blast-slam-ix-2026-11-20-5037",
+      "gameIds": [
+        "9097789980",
+        "9097868416"
+      ]
+    },
+    {
+      "meeting": "1816453",
+      "url": "https://dotascore.org/matches/gamerlegion-vs-xtreme-gaming-blast-slam-ix-2026-11-20-5038",
+      "gameIds": [
+        "9097973005",
+        "9098067582"
+      ]
+    }
+  ]
+}
