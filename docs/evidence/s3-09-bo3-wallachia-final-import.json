@@ -1,0 +1,149 @@
+{
+  "format": "bo3-wallachia-final-import-v1",
+  "previousHash": "7afb0e7a7ffe3352a1a74be6291b052e08f839bcf8bbe17ee8e53dbe9f7b26bd",
+  "code": {
+    "path": "tools/research/bo3-wallachia-final-history.mjs",
+    "sha256": "2a218415c900423657eeffce6ce125bbbbd221646ceeadf49764456645bab3f6"
+  },
+  "archive": {
+    "path": ".tools/s309-wallachia-replayed-inventory-profiles.json",
+    "sha256": "a48a89f8c05f8edaee7ff3183dc688d8a0c9054ef1437de4658c1d69079bfab1",
+    "editions": [
+      "17891",
+      "18058",
+      "18358"
+    ]
+  },
+  "accountId": "1150772339",
+  "priorHistory": [
+    {
+      "seriesId": "956060",
+      "cutoffAtUs": "1741507338000000",
+      "before": [
+        "8138566223"
+      ],
+      "archived": [
+        "8138566223",
+        "8143334361",
+        "8143798704",
+        "8145248822",
+        "8145363518"
+      ]
+    },
+    {
+      "seriesId": "956489",
+      "cutoffAtUs": "1741611002000000",
+      "before": [
+        "8138566223"
+      ],
+      "archived": [
+        "8138566223",
+        "8143334361",
+        "8143798704",
+        "8145248822",
+        "8145363518"
+      ]
+    },
+    {
+      "seriesId": "956687",
+      "cutoffAtUs": "1741680134000000",
+      "before": [
+        "8138566223"
+      ],
+      "archived": [
+        "8138566223",
+        "8143334361",
+        "8143798704",
+        "8145248822",
+        "8145363518"
+      ]
+    }
+  ],
+  "mapEvidence": [
+    {
+      "matchId": "8143334361",
+      "seriesKey": "opendota:943570",
+      "startedAtUs": "1737727879000000",
+      "completedAtUs": "1737729332000000",
+      "payloadSha256": "2919b39e20423d63476826ec8d53a30629ce73214d0c9ce7998f9d4e274fc8ba",
+      "fetchedAt": "2026-11-20T02:04:04.778Z"
+    },
+    {
+      "matchId": "8143798704",
+      "seriesKey": "opendota:943645",
+      "startedAtUs": "1737745407000000",
+      "completedAtUs": "1737746988000000",
+      "payloadSha256": "811399e85dba451903698f1a48c0b0165db74583ace07595646746e27acaa9e1",
+      "fetchedAt": "2026-11-20T02:04:06.250Z"
+    },
+    {
+      "matchId": "8145248822",
+      "seriesKey": "opendota:943884",
+      "startedAtUs": "1737824853000000",
+      "completedAtUs": "1737827681000000",
+      "payloadSha256": "577e693ad98fc92212d190d6bce2e218702afc9971b6d81ac910c3addce718b8",
+      "fetchedAt": "2026-11-20T02:04:08.697Z"
+    },
+    {
+      "matchId": "8145363518",
+      "seriesKey": "opendota:943884",
+      "startedAtUs": "1737829201000000",
+      "completedAtUs": "1737830871000000",
+      "payloadSha256": "ee57963c06cd1774dc55b3b8339168e96d68fbba159241de4e25aadbfd7d87ac",
+      "fetchedAt": "2026-11-20T02:04:10.022Z"
+    }
+  ],
+  "baseline": {
+    "maps": 2448,
+    "eligibleSha256": "6162a98b4df3471647d569973351f86701d1ea3da73ca88599b66148b491506b",
+    "candidateIdsSha256": "9f289662b0d6319e2c9e732f0dad60f3fa0f5dfbf8a0d1d9a2eac02f2d0ba981",
+    "identityLinksSha256": "44a13f543e0b9aa88bf540afae4ceaea470fb448f920afc027674622db53072a",
+    "metadataSha256": "7c8dbc325f2cefcf9358ea1a6f9ccd5fe6dd33e56d672054d04e4573cf81128a",
+    "warmupFromAtUs": "1704067200000000"
+  },
+  "history": {
+    "maps": 2452,
+    "eligibleSha256": "38d3c16d644e03a1f5668c7eefed7ea34485c2b42e96c65f7a039ed78d0cc3bd",
+    "candidateIdsSha256": "796d6cbf5f245105fb5e3f77029a69adb4c9d1aec65a7cbc30924e0aa547ac6a",
+    "identityLinksSha256": "44a13f543e0b9aa88bf540afae4ceaea470fb448f920afc027674622db53072a",
+    "metadataSha256": "bb95a60798d755408b23060b441c9f06cdcaa8362e84abf9b881f18473ee9f66",
+    "warmupFromAtUs": "1704067200000000"
+  },
+  "inventory": {
+    "path": ".tools/s309-bo3-final-6b7daf74a28110cd.json",
+    "sha256": "6b7daf74a28110cd65b3ef2f54028adde1aad455b2c7aafd38bfc073ebfeae40"
+  },
+  "sourceBeforeAndAfter": {
+    "maps": 2292,
+    "series": 1115,
+    "receipts": 7122,
+    "players": 573,
+    "claims": 577,
+    "slots": 22920,
+    "artifacts": 1,
+    "predictions": 12
+  },
+  "before": {
+    "maps": 2520,
+    "series": 1259,
+    "receipts": 7802,
+    "players": 581,
+    "claims": 585,
+    "slots": 25200,
+    "artifacts": 1,
+    "predictions": 12
+  },
+  "after": {
+    "maps": 2524,
+    "series": 1262,
+    "receipts": 7814,
+    "players": 581,
+    "claims": 585,
+    "slots": 25240,
+    "artifacts": 1,
+    "predictions": 12
+  },
+  "duplicatesVerified": 4,
+  "targetSeriesScored": 0,
+  "activated": false
+}

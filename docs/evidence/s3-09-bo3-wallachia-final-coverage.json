@@ -1,0 +1,2505 @@
+{
+  "format": "bo3-wallachia-final-coverage-v1",
+  "previousHash": "7afb0e7a7ffe3352a1a74be6291b052e08f839bcf8bbe17ee8e53dbe9f7b26bd",
+  "receiptSha256": "7aa5e3bff2084e5770f426ee0cc3241d6799509b54df9b5629be3fa52dfb1c23",
+  "denominator": 268,
+  "registered": 215,
+  "baselineReady": 212,
+  "ready": 215,
+  "recovered": 3,
+  "lost": 0,
+  "preStartReady": 0,
+  "targetSeriesScored": 0,
+  "activated": false,
+  "rows": [
+    {
+      "seriesId": "955788",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741421040000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "158ce015c10b9d9037bb29c5aa3642088fed426b4aa427b20238a705254cd22d",
+      "blockers": []
+    },
+    {
+      "seriesId": "955790",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741420851000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "00230c29c47d8aebecc247c29c6949be125a5cde4c4449a172ab666f191a3d7b",
+      "blockers": []
+    },
+    {
+      "seriesId": "955804",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741429902000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "0b4d4028afe7700461e25408b8e8e4afdb65ca2bef6fafacc9e793dadb3d5268",
+      "blockers": []
+    },
+    {
+      "seriesId": "955802",
+      "edition": "17891",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "955841",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741440730000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "b7a6a8a780e1ab7e2352d361ec71abbd3bdfd290032fb4b339b6dc7d5ffe6cf1",
+      "blockers": []
+    },
+    {
+      "seriesId": "955820",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741435378000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "52b6a30808818b01a5d252641d23d4dc173de52b008ff91af5d7849e015268ef",
+      "blockers": []
+    },
+    {
+      "seriesId": "955888",
+      "edition": "17891",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "955857",
+      "edition": "17891",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "956061",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741507167000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "c040b0048f4c37754c4951c60a5cd02c6e192fbb1751758d98ef9419cdf2b995",
+      "blockers": []
+    },
+    {
+      "seriesId": "956060",
+      "edition": "17891",
+      "before": "insufficient_history",
+      "cutoffAtUs": "1741507338000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "77ff380c95f3f82360b962787636f63b03fcd4f955aa4ab34f0d15071b7d05fd",
+      "blockers": [],
+      "playerHistory": [
+        "8138566223",
+        "8143334361",
+        "8143798704",
+        "8145248822",
+        "8145363518"
+      ]
+    },
+    {
+      "seriesId": "956134",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741524052000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "2b1a46677bfb2b3703d662eec71c81bf6ecf0e10f0dae2bfca14242f6444e943",
+      "blockers": []
+    },
+    {
+      "seriesId": "956092",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741516141000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "11c3658ed12bb949486d10fa11a429fd40a874ea6cb79b602193873a42a1c61b",
+      "blockers": []
+    },
+    {
+      "seriesId": "956212",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741537328000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "658ecae7fd6a60545fce29792488b90aba59bfcfc103963df8ee2fa5134a272d",
+      "blockers": []
+    },
+    {
+      "seriesId": "956169",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741529877000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "a7d273ad270422a50ceb6bbc1458cac374f8c1dba21a1eff8867ccf6037f44b2",
+      "blockers": []
+    },
+    {
+      "seriesId": "956306",
+      "edition": "17891",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "956250",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741543299000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "0a2168205d8ad3920aadb5f29d45f6a081db23e6cb3fb7132c6807b6723b99c7",
+      "blockers": []
+    },
+    {
+      "seriesId": "956463",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741593612000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "6ee1aa5ed485fc276d4757b3ed555e79eab05be6282c1305145227d52f86949f",
+      "blockers": []
+    },
+    {
+      "seriesId": "956462",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741593770000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "fda654e77c26b8ff551870646d828433d5d4157d5ff83f896cd68528a7dc1fff",
+      "blockers": []
+    },
+    {
+      "seriesId": "956472",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741603566000000",
+      "status": "history_ready",
+      "minimumMaps": 16,
+      "fingerprint": "3d04dabeb03a2d88f4b5fbe7abe7eefd6884ab69663fadbc483fb32b8f0df868",
+      "blockers": []
+    },
+    {
+      "seriesId": "956475",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741602723000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "a1d5baf7c7ba35ade464095687423d5fb91be81f2bd47eae7f8c98ed54fcfc60",
+      "blockers": []
+    },
+    {
+      "seriesId": "956487",
+      "edition": "17891",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "956489",
+      "edition": "17891",
+      "before": "insufficient_history",
+      "cutoffAtUs": "1741611002000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "79919e00c417327f7412d48b5474d4d6523480aaeabc198cff862e3d7366aab1",
+      "blockers": [],
+      "playerHistory": [
+        "8138566223",
+        "8143334361",
+        "8143798704",
+        "8145248822",
+        "8145363518"
+      ]
+    },
+    {
+      "seriesId": "956504",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741619709000000",
+      "status": "history_ready",
+      "minimumMaps": 34,
+      "fingerprint": "4a7cef26e6d6259b68143d95bbce5ca660aa42604ed4116a2a11a2badfd7cc59",
+      "blockers": []
+    },
+    {
+      "seriesId": "956520",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741623661000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "a774f13707994a2e54eb7a967fba03528c9d19b9b390ff27c0ff16593db0892b",
+      "blockers": []
+    },
+    {
+      "seriesId": "956686",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741680066000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "464850e88ea6ef0fe41f922bd1ab91fba26bffa5188c5d8a4e61a794d892e1a6",
+      "blockers": []
+    },
+    {
+      "seriesId": "956687",
+      "edition": "17891",
+      "before": "insufficient_history",
+      "cutoffAtUs": "1741680134000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "8c74fc54494a9c36be722d5118c327df7ed70a1a7dd7aea0c27894eb49677c9b",
+      "blockers": [],
+      "playerHistory": [
+        "8138566223",
+        "8143334361",
+        "8143798704",
+        "8145248822",
+        "8145363518"
+      ]
+    },
+    {
+      "seriesId": "956694",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741688111000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "978f7bd0d067b271c8ca1f37ffc02190bb63afe35be51a234d57eaff4847cf17",
+      "blockers": []
+    },
+    {
+      "seriesId": "956701",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741693749000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "66c01d396c08d1b9b28dd5f3ac028fd0dfb795b86ea30503e90c1de3d2413af9",
+      "blockers": []
+    },
+    {
+      "seriesId": "956715",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741696421000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "c9fd0e1e7d8445f6586d1d401f2c775117b477aee8d75fadc9fa9744a83a8c67",
+      "blockers": []
+    },
+    {
+      "seriesId": "956737",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741703800000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "ca8f77b5ae86fb072d4ed5fd4739522053ea6d1943d13c50525d5e681f0e29d0",
+      "blockers": []
+    },
+    {
+      "seriesId": "956962",
+      "edition": "17891",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "956976",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741775555000000",
+      "status": "history_ready",
+      "minimumMaps": 18,
+      "fingerprint": "716d8d6f3628f62ff32b6af82841580c8455635f21f3ef255f4da00d18eb1a41",
+      "blockers": []
+    },
+    {
+      "seriesId": "957002",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741783761000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "fd0d47f2dd8c9ea6b32e6502d84404197114df6977b6d293a3c936533eade6ee",
+      "blockers": []
+    },
+    {
+      "seriesId": "957248",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741852835000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "ab02f469590365446fe61d2e971a8619fac19f61ea3448592b89f5331326ae30",
+      "blockers": []
+    },
+    {
+      "seriesId": "957260",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741861485000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "d8ff7bcc88281fb0501c4653c26a750a620177cb561a2ea40679aced6cfefa81",
+      "blockers": []
+    },
+    {
+      "seriesId": "957304",
+      "edition": "17891",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "957323",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741884294000000",
+      "status": "history_ready",
+      "minimumMaps": 17,
+      "fingerprint": "10a9081ee55a3c49f6e4b8ab5eb6a6d44e8197655ae7d3e7357316a821861c48",
+      "blockers": []
+    },
+    {
+      "seriesId": "957659",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741964064000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "acd904dd975999a2971803385ada68476c962eb116b9d4d07c9daef383abcab2",
+      "blockers": []
+    },
+    {
+      "seriesId": "957814",
+      "edition": "17891",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "958030",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1742047250000000",
+      "status": "history_ready",
+      "minimumMaps": 18,
+      "fingerprint": "1ffaa1f1345521a66e7f68aa35931af87cfdca4f424bc6fa043ec7a9519aaffe",
+      "blockers": []
+    },
+    {
+      "seriesId": "957590",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1741939264000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "72cf701a1397a96b1161721d4af7d7ec1aae85fa337a40f50771f618b2c08f34",
+      "blockers": []
+    },
+    {
+      "seriesId": "957606",
+      "edition": "17891",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "957980",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1742036277000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "2c513161c004a74683b36ebaa96f0edc477b61bdcb53a08ff156cfe9a571869d",
+      "blockers": []
+    },
+    {
+      "seriesId": "957937",
+      "edition": "17891",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "958089",
+      "edition": "17891",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "958284",
+      "edition": "17891",
+      "before": "history_ready",
+      "cutoffAtUs": "1742115729000000",
+      "status": "history_ready",
+      "minimumMaps": 18,
+      "fingerprint": "70a6bea2fed5c9fa846bfa1002fb994ed6f5247f3c50f195273113d32b6a85f5",
+      "blockers": []
+    },
+    {
+      "seriesId": "968837",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745046084000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "b004a8ea24d8ac1965f4d1ea6fb74dbe9ff8cc748838c4386f5d12eab1c8bdb8",
+      "blockers": []
+    },
+    {
+      "seriesId": "968836",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745046113000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "abe3813fcbbb03cd75c5ec2b1d16d92d574babb5e495118ef1ca38348fb37256",
+      "blockers": []
+    },
+    {
+      "seriesId": "968909",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745058731000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "641be4de319751889ea1b3d23b6dbd9b2fd4af86831452afd7a2ff34baf8a0e5",
+      "blockers": []
+    },
+    {
+      "seriesId": "968919",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745060015000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "ab57a07bc41c996829bcc0dd0e5c220ee7d9e7c66790d329d2593a6ce22b82d1",
+      "blockers": []
+    },
+    {
+      "seriesId": "968989",
+      "edition": "18058",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "969006",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745071218000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "6d2856937492557a1fb16435c8715491ea81f4bf58f3b775e265c51f0f0fdb60",
+      "blockers": []
+    },
+    {
+      "seriesId": "969082",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745081023000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "88cb66476433d4c5d4848ba44018838b0074767a65db1b3d25aa30926afaaa48",
+      "blockers": []
+    },
+    {
+      "seriesId": "969060",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745076614000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "67be76592f445c1b6d2cf3fe6ba34bda4d41a079b4e9dba3667050cab1a02b7e",
+      "blockers": []
+    },
+    {
+      "seriesId": "969246",
+      "edition": "18058",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "969247",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745132482000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "c04da40ec2ca9ed694e984812d4ff24f6777eb6284fde9e5ccf9bd08f9a1b8e9",
+      "blockers": []
+    },
+    {
+      "seriesId": "969288",
+      "edition": "18058",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "969267",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745139602000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "5503d579df656c3cd4d0dca0f8664f55f53b94781183e05e9daee483c2c6a341",
+      "blockers": []
+    },
+    {
+      "seriesId": "969323",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745150936000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "379df7839078308c3ce27ef0016fa94bc7fb4bb5d3fef954c2a09417d72e75da",
+      "blockers": []
+    },
+    {
+      "seriesId": "969315",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745149546000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "6159b1ce11552798527718b046aaa6d8693095609ee4e1b8b3ea0c7f087726ed",
+      "blockers": []
+    },
+    {
+      "seriesId": "969383",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745161588000000",
+      "status": "history_ready",
+      "minimumMaps": 19,
+      "fingerprint": "e8d1e4bfa921d725d3a5f6dbe2eee66af816dc48802d81cc81e16b3e19c71343",
+      "blockers": []
+    },
+    {
+      "seriesId": "969365",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745158488000000",
+      "status": "history_ready",
+      "minimumMaps": 16,
+      "fingerprint": "db19880c4408b907367c84893b4f0c7c0699e71d30a4d178a098159ba92ef26f",
+      "blockers": []
+    },
+    {
+      "seriesId": "969592",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745218791000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "59c9854812e4b02d324b6458fd94dd534d828e21b1f9c40515fd571a0ecced1a",
+      "blockers": []
+    },
+    {
+      "seriesId": "969593",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745218791000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "5b55e9b09da8675c9aa8a52c6594f0af7123ea325d1de19c8e7625ec02af5000",
+      "blockers": []
+    },
+    {
+      "seriesId": "969608",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745226563000000",
+      "status": "history_ready",
+      "minimumMaps": 15,
+      "fingerprint": "1b6c71aa69edba628d943b805d9174f062d20ac9c9931c1cc7a62ef80c9d59de",
+      "blockers": []
+    },
+    {
+      "seriesId": "969607",
+      "edition": "18058",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "969616",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745237792000000",
+      "status": "history_ready",
+      "minimumMaps": 19,
+      "fingerprint": "4b8010567265f7bb7bb10684df12d54bf3e47b50bf8dd4a5beecdad3e1a4c199",
+      "blockers": []
+    },
+    {
+      "seriesId": "969621",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745239653000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "5f5055174784c6c52daf6b2f35fb5204373d3681e00f23acc807ce4bff36fb07",
+      "blockers": []
+    },
+    {
+      "seriesId": "969641",
+      "edition": "18058",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "969646",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745247848000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "7082dbdb4445e7c92c88d725da6ed929ff6b9fb659a2852cf55ee37b4992cc12",
+      "blockers": []
+    },
+    {
+      "seriesId": "969793",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745305220000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "7b5015ec6ce19dfda1a186a945a6c84184253b66efe391828c4b4a5a9d335f94",
+      "blockers": []
+    },
+    {
+      "seriesId": "969815",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745314221000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "fb32c2c29f4be44c25be72eb028a4ceb4e9082d179d775498e31b602cb9c44f1",
+      "blockers": []
+    },
+    {
+      "seriesId": "969792",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745305212000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "e2616ca394c1e0ef8910ea9814e87d9a72bceb92ab52928307c073cdfc33a9f3",
+      "blockers": []
+    },
+    {
+      "seriesId": "969816",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745314935000000",
+      "status": "history_ready",
+      "minimumMaps": 15,
+      "fingerprint": "14ef6917324b82362f45b433986f2032484add16e80c722b9771bbaf254b21a6",
+      "blockers": []
+    },
+    {
+      "seriesId": "969851",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745328315000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "f3f90f59a4ec209afd578506371d9f5a494d2c3f5f2ed0e576f6bfc0f78e1370",
+      "blockers": []
+    },
+    {
+      "seriesId": "969829",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745322183000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "51bf95e87362a216cabc02cde0ecb8b0410f38663f6f7039242cd61eb84cbc74",
+      "blockers": []
+    },
+    {
+      "seriesId": "970113",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745391627000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "6c4bb99ab379d52a5a521c2a9bc084e84efdc841f5a5fcda02d84f892edc570f",
+      "blockers": []
+    },
+    {
+      "seriesId": "970122",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745400528000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "53dac0dbcc9fb7dfa9c5578ed9869f30406fe3fa0c3555776dcd3686a58f48ff",
+      "blockers": []
+    },
+    {
+      "seriesId": "970138",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745409477000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "294ba540291b1a37ef589d212a2bfc036f0230dde05734069bc003889be318bd",
+      "blockers": []
+    },
+    {
+      "seriesId": "970355",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745478028000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "14f524e041674d3bd8c7c192943cd6037b42f33beb2aa0671eebb12880cd5f4a",
+      "blockers": []
+    },
+    {
+      "seriesId": "970376",
+      "edition": "18058",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "970410",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745499679000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "c7371a7c1961f927b8fc2a98987ac647c5317196d333f377909d2f8f1531184c",
+      "blockers": []
+    },
+    {
+      "seriesId": "970445",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745507381000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "23337881f4555952d670d24ef07ddbeb6fcc75154f38506ad5240132dbf5cf97",
+      "blockers": []
+    },
+    {
+      "seriesId": "970725",
+      "edition": "18058",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "970766",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745597062000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "c075caae061d33f98f5faac307e96bb59f635a9ad8c9e090e243d08a5449b860",
+      "blockers": []
+    },
+    {
+      "seriesId": "971121",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745672950000000",
+      "status": "history_ready",
+      "minimumMaps": 36,
+      "fingerprint": "4203ee6802cb5097e96021ff4f8ab9dcf96c2e4227d69cc858b188e44d97bb16",
+      "blockers": []
+    },
+    {
+      "seriesId": "970675",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745564450000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "b3db6464300bdca3df38d1e9e9a9f9c173c432f9ad746b749b941b66e76cb17d",
+      "blockers": []
+    },
+    {
+      "seriesId": "970689",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745575002000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "ae91570227f4e825f85203890f3426b7bdd7856ad3d0230a82a96cf4545e1dea",
+      "blockers": []
+    },
+    {
+      "seriesId": "971009",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745659309000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "ea5eec933f9fb9d47ad06af7fca6f94034999941273668c9d8935b80834421b5",
+      "blockers": []
+    },
+    {
+      "seriesId": "970954",
+      "edition": "18058",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "971213",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745685419000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "1f434a06721ee5c0037ef760e14ffc7283c69decb9354835f1a0f7aa3645d664",
+      "blockers": []
+    },
+    {
+      "seriesId": "971400",
+      "edition": "18058",
+      "before": "history_ready",
+      "cutoffAtUs": "1745740916000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "4faf894ae2160ac7fd313f7a24513c64b658d1e613f34aad71c708301fb61843",
+      "blockers": []
+    },
+    {
+      "seriesId": "987267",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750489259000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "2db94e0cc3d485cc37c0c09a4086a3e89a598123dc9c5f6119c0f0988c5a6162",
+      "blockers": []
+    },
+    {
+      "seriesId": "987268",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750489249000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "c3c998c47216aa3a92eabfcd30b1f6b0432ec421aafdc7d55b1d07c6ee39f456",
+      "blockers": []
+    },
+    {
+      "seriesId": "987279",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750496539000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "45636ecccd62cc6950a418f2d0430df8910789e736dc7c1e4f2df45fec7a2bfc",
+      "blockers": []
+    },
+    {
+      "seriesId": "987281",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750498072000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "e040b049e26114efa547652fd838ec563de31e040bbf15a759e6f8f94ea1f6ad",
+      "blockers": []
+    },
+    {
+      "seriesId": "987320",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750508851000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "1ba08d164a1b56f165449332fc0d4920980b11d5776845654fdde5452c3c852c",
+      "blockers": []
+    },
+    {
+      "seriesId": "987323",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750509213000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "cd04b9d4bfb7b4041e21bda40cc48e20f20f9efe50553879790dfc2eb41b7a1b",
+      "blockers": []
+    },
+    {
+      "seriesId": "987399",
+      "edition": "18358",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "987391",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750520890000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "d894260e3f0d64c81949d4956e71194fa86a20433058ef5ba467d9ea197075dd",
+      "blockers": []
+    },
+    {
+      "seriesId": "987579",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750575616000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "27de823175a031e3e1b3ba2d36f25054d90683a6868b5fccb7e07a3402342d33",
+      "blockers": []
+    },
+    {
+      "seriesId": "987578",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750575731000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "052b1f893f263b0439ebeaee38cbf09df96f3907e89ba038548f06b877298d5e",
+      "blockers": []
+    },
+    {
+      "seriesId": "987609",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750583506000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "e1ecfbbf0237bb2d51da833a3ad39b764874361adbceca989bd29d3026f24794",
+      "blockers": []
+    },
+    {
+      "seriesId": "987620",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750584287000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "dc28dfbbcaf8efeeb56aa044e3f244fc30af217cea1306b6a08f3e481a10b8b6",
+      "blockers": []
+    },
+    {
+      "seriesId": "987678",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750596019000000",
+      "status": "history_ready",
+      "minimumMaps": 10,
+      "fingerprint": "b6a153c1de011536f67d554f9bef1d9950826177a199ba0c020c1b18f19abe69",
+      "blockers": []
+    },
+    {
+      "seriesId": "987648",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750591437000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "7e05655da70ae6a6c140752efa328e5c563986c98a1ea18af22c6adc681e5386",
+      "blockers": []
+    },
+    {
+      "seriesId": "987708",
+      "edition": "18358",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "987722",
+      "edition": "18358",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "987931",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750662012000000",
+      "status": "history_ready",
+      "minimumMaps": 17,
+      "fingerprint": "27dc910f6c9554aa27f2476057920432aa382dd64b70242e443ade6a53e83255",
+      "blockers": []
+    },
+    {
+      "seriesId": "987932",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750662024000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "fac4f137411086ed83509ff0c49f66707b4035a24bf5f6f0fcf842a06a18d7f9",
+      "blockers": []
+    },
+    {
+      "seriesId": "987941",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750669486000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "90ae7434cacf071d9fd57dcde8d7f06ed9eb5acf899bdc509f76bd9c0f095d07",
+      "blockers": []
+    },
+    {
+      "seriesId": "987942",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750669754000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "870b7cbfbed1300517edda3d9d23d7c0b10541225cdd28140df9b7527d3eb81d",
+      "blockers": []
+    },
+    {
+      "seriesId": "987957",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750678468000000",
+      "status": "history_ready",
+      "minimumMaps": 10,
+      "fingerprint": "f5d6e9e159a31fa1485641d2d48fb429bdcff51ac7b45bffa72a19d4d8a3f78d",
+      "blockers": []
+    },
+    {
+      "seriesId": "987956",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750677592000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "1595ffcd8a7813505ce55e0cea30ddc61d73ed90176ce7627c1dc47616bcab6b",
+      "blockers": []
+    },
+    {
+      "seriesId": "987993",
+      "edition": "18358",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "987996",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750686803000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "bb6f3d52b66859b8482f7ef65da607d3eb6bb36a534340aa82cc34e2fd623c1d",
+      "blockers": []
+    },
+    {
+      "seriesId": "988164",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750748416000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "b96198308bdc855763d1f0d0e6543cc9fac8595bf2248dbacd280d32e49842f0",
+      "blockers": []
+    },
+    {
+      "seriesId": "988165",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750748405000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "9e7012fcba500c3b93bbe8fcac5694b6dae79b228f81a9091506d2c6f83c8ad7",
+      "blockers": []
+    },
+    {
+      "seriesId": "988173",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750757434000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "123be78b525c96d70512c35d2d0473e8d68d75d43a46afaa28af69afe68d9557",
+      "blockers": []
+    },
+    {
+      "seriesId": "988169",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750755854000000",
+      "status": "history_ready",
+      "minimumMaps": 14,
+      "fingerprint": "8191463af38c451f4ae34f26b79d74a4d3ac5541af26017666d052ecf6df98e3",
+      "blockers": []
+    },
+    {
+      "seriesId": "988228",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750772737000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "64707003bbe7d6c4b8b15df0f4f9eef0d9caf7d67385a2c0e3a758a4214c014d",
+      "blockers": []
+    },
+    {
+      "seriesId": "988193",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750766532000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "ab2c069cd5d88e9e253ca1b8b7bc5871ca4073116d2b82185aa97d1818c5b85f",
+      "blockers": []
+    },
+    {
+      "seriesId": "988399",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750834875000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "2fb7c2f1cc8b6491bd0ee40646139f7faba176ec79508a57e560e7459ac5669d",
+      "blockers": []
+    },
+    {
+      "seriesId": "988413",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750848701000000",
+      "status": "history_ready",
+      "minimumMaps": 17,
+      "fingerprint": "3bddc6e98141093ec2d4005f53b5dd9bdc9118388125dcc8c0331dea05627408",
+      "blockers": []
+    },
+    {
+      "seriesId": "988439",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750858724000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "d8174b68da5a5c3ced87cc527e62b2d8f7e7f51b5e84266cc070e649cbf1ba2a",
+      "blockers": []
+    },
+    {
+      "seriesId": "988592",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750921298000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "57686e532b3a7d9fce2d2bfe4d05d0f3a561f6e90b5e799da7052466855b4665",
+      "blockers": []
+    },
+    {
+      "seriesId": "988606",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750935922000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "5c203e1e3645f28726241835839f4ba584895d938f223eefb87c7352eb5df2f7",
+      "blockers": []
+    },
+    {
+      "seriesId": "988675",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1750949184000000",
+      "status": "history_ready",
+      "minimumMaps": 10,
+      "fingerprint": "83da7205150cf20d774a23c7e8ea7809b4afcc57e4e8b0bd6792331eb1cdb64c",
+      "blockers": []
+    },
+    {
+      "seriesId": "988712",
+      "edition": "18358",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "988911",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1751025676000000",
+      "status": "history_ready",
+      "minimumMaps": 17,
+      "fingerprint": "c08afb4c217fd35fc5a210698064924f9e4cf13aae1052921b6211497f666754",
+      "blockers": []
+    },
+    {
+      "seriesId": "988960",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1751034140000000",
+      "status": "history_ready",
+      "minimumMaps": 38,
+      "fingerprint": "a29947556261ce288457cbe4b77c1ecd9205d2fe00a1a24d81d12efae959df58",
+      "blockers": []
+    },
+    {
+      "seriesId": "989168",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1751111389000000",
+      "status": "history_ready",
+      "minimumMaps": 21,
+      "fingerprint": "9e8064f2419e7f9fbfe9c8dbd9ed59099fe453f7f11930784eea8e799db469e8",
+      "blockers": []
+    },
+    {
+      "seriesId": "988891",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1751007704000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "f6f5acfb5326d201df876cfdb02ee54c5a45856c28d32d29c8342ff7c8016974",
+      "blockers": []
+    },
+    {
+      "seriesId": "988902",
+      "edition": "18358",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "989150",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1751103042000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "a22fdb868c2991e40028f2167173aa95ad41be9bc98b8ba06c60fc6d8088d6ed",
+      "blockers": []
+    },
+    {
+      "seriesId": "989140",
+      "edition": "18358",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "989245",
+      "edition": "18358",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "989471",
+      "edition": "18358",
+      "before": "history_ready",
+      "cutoffAtUs": "1751184379000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "bf9deb106f6db262605d14ef94cbb44ac30ebb169188dcdafc72eb84655d67e2",
+      "blockers": []
+    },
+    {
+      "seriesId": "992562",
+      "edition": "18375",
+      "before": "history_ready",
+      "cutoffAtUs": "1752248401000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "15fbe057a2d52794efd67cfa7308bb4d4f9d89c67ae385bc4007ea13af5e3796",
+      "blockers": []
+    },
+    {
+      "seriesId": "992565",
+      "edition": "18375",
+      "before": "history_ready",
+      "cutoffAtUs": "1752248435000000",
+      "status": "history_ready",
+      "minimumMaps": 35,
+      "fingerprint": "7840de2cca5b367f67774d4a6fc7636582eae7c39dfccb23ad7abe4d919c0987",
+      "blockers": []
+    },
+    {
+      "seriesId": "992768",
+      "edition": "18375",
+      "before": "history_ready",
+      "cutoffAtUs": "1752310800000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "c888e36a7bd28aad7441005e258c78e227c59aeb3088b6887f38b502fa88f4be",
+      "blockers": []
+    },
+    {
+      "seriesId": "992798",
+      "edition": "18375",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "992797",
+      "edition": "18375",
+      "before": "history_ready",
+      "cutoffAtUs": "1752323402000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "ae3963985d10a3d829f467304a2e9e6c48a71e2e0118f7289235dd3a6335cdf3",
+      "blockers": []
+    },
+    {
+      "seriesId": "992888",
+      "edition": "18375",
+      "before": "history_ready",
+      "cutoffAtUs": "1752336001000000",
+      "status": "history_ready",
+      "minimumMaps": 5,
+      "fingerprint": "7866b8cbc9537af88ab356d8aa382b0cc59418c9834431e2e810ef6cb9378341",
+      "blockers": []
+    },
+    {
+      "seriesId": "993134",
+      "edition": "18375",
+      "before": "history_ready",
+      "cutoffAtUs": "1752397204000000",
+      "status": "history_ready",
+      "minimumMaps": 17,
+      "fingerprint": "ec9fea7ce5fd0df6ccd34f6cacb265b3fdf043d597f04066d8b0ad0638b5ef1d",
+      "blockers": []
+    },
+    {
+      "seriesId": "993234",
+      "edition": "18375",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "993229",
+      "edition": "18375",
+      "before": "history_ready",
+      "cutoffAtUs": "1752409803000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "5fd1417bfdb1a1843e49b23bc7acec010662d21018e288f0d6538660c8c3e491",
+      "blockers": []
+    },
+    {
+      "seriesId": "993315",
+      "edition": "18375",
+      "before": "history_ready",
+      "cutoffAtUs": "1752422401000000",
+      "status": "history_ready",
+      "minimumMaps": 11,
+      "fingerprint": "77fabc997b7a1eefe7604151de84d5fc3bd92cdb3cae5b17363eddd87fb0ab00",
+      "blockers": []
+    },
+    {
+      "seriesId": "993978",
+      "edition": "18375",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "994000",
+      "edition": "18375",
+      "before": "history_ready",
+      "cutoffAtUs": "1752669984000000",
+      "status": "history_ready",
+      "minimumMaps": 12,
+      "fingerprint": "3f9553900451ee4a2370c07df91cc8f58ca13842e6a67317878b8d2711b8ccc4",
+      "blockers": []
+    },
+    {
+      "seriesId": "994193",
+      "edition": "18375",
+      "before": "history_ready",
+      "cutoffAtUs": "1752742907000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "c201968cd5e305e9c662e304cc9de75ef7091e3359ed08d4bb5a1ca6fa842bce",
+      "blockers": []
+    },
+    {
+      "seriesId": "994239",
+      "edition": "18375",
+      "before": "history_ready",
+      "cutoffAtUs": "1752759399000000",
+      "status": "history_ready",
+      "minimumMaps": 21,
+      "fingerprint": "3e0e46dfa5acab921e9bc79fcf6db3513646f6081df4effa2f4341cb199e4c48",
+      "blockers": []
+    },
+    {
+      "seriesId": "994486",
+      "edition": "18375",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "994512",
+      "edition": "18375",
+      "before": "history_ready",
+      "cutoffAtUs": "1752845601000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "9b0b911bbb0707dde1a8a35d3c314731177849ed8f52f97b86eee3c070118bbf",
+      "blockers": []
+    },
+    {
+      "seriesId": "994742",
+      "edition": "18375",
+      "before": "history_ready",
+      "cutoffAtUs": "1752919198000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "d316bb9c5b3d05aa83601cd2dbf3756ba91f0bc6e36c19c1d09ae940c3726c6a",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008275",
+      "edition": "18324",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1008276",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1756973140000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "d0c5103aa198aa03f96bbbf5242e4c4e72534c65febbf6205fe2789063047be0",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008274",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1756973144000000",
+      "status": "history_ready",
+      "minimumMaps": 12,
+      "fingerprint": "4c3bc57f707f1910c75f73002da0e4925a0b0d3aecad3497530a65f866dd3f2d",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008277",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1756973357000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "7133c3f875a779c05701a22eba6aff593c636a919fc1d84ac7706a25cf341b00",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008284",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1756981242000000",
+      "status": "history_ready",
+      "minimumMaps": 14,
+      "fingerprint": "5b732d983e4b2a7c2b74d4813e19863504032276099bef9742c743e5c2e83867",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008285",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1756982604000000",
+      "status": "history_ready",
+      "minimumMaps": 35,
+      "fingerprint": "ad55bc603cce6dcee9ad829a5059425e5e75857e1841d5846f6160ab2a1f7ca4",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008288",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1756984807000000",
+      "status": "history_ready",
+      "minimumMaps": 11,
+      "fingerprint": "bb1a276f4ad4b0a345bc19934520b10f0d92fd59caaeefd2d9c5e446212dc711",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008291",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1756987264000000",
+      "status": "history_ready",
+      "minimumMaps": 15,
+      "fingerprint": "b401914c689af41b46fb6d2acf8759e28edae54b9f87500e82f36330ecb7591c",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008312",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1756992618000000",
+      "status": "history_ready",
+      "minimumMaps": 10,
+      "fingerprint": "67bf1ed3f58d7a30435d2fbe9183641148073e367fd390ccbe185f83957edf43",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008326",
+      "edition": "18324",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1008330",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1756997323000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "15e0de56bcddda8fb327aacd879d76c019f9f6b8bf99249009d4cebcd688cb7b",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008357",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757004304000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "f7bc074d646fcb0e25c84873549241955082332904cd43714c80e8ae6e815d41",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008365",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757007449000000",
+      "status": "history_ready",
+      "minimumMaps": 15,
+      "fingerprint": "24530df4d60ba976b9ab4edb95c6ccfd2ad3c3d9fff2940c24614ae0cff64a57",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008370",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757008706000000",
+      "status": "history_ready",
+      "minimumMaps": 11,
+      "fingerprint": "a38a66406624c20d99534d4acccdb27e2bc6c3ce0cfd6cac6644d7fa6321777d",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008371",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757008860000000",
+      "status": "history_ready",
+      "minimumMaps": 14,
+      "fingerprint": "6403f8fcc9f4cdbe94208fd8a68f5e35bf7b7b568f1f9675c948f8b8898b9aef",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008390",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757012819000000",
+      "status": "history_ready",
+      "minimumMaps": 14,
+      "fingerprint": "c837ab9d3b49fa5c3c38a23ea16b2c897f372f2a17a1cd9e1da9f9cde679289d",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008480",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757059241000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "674e3e19798b77f51201d8b60582520fc42c6752c69fb4131aedac7af47fe392",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008478",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757059262000000",
+      "status": "history_ready",
+      "minimumMaps": 12,
+      "fingerprint": "1e5ffc6be8eb9475dfa1a295a58ceb758c2758a430d1826f634c2df6e797aee6",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008477",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757059344000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "a75019131586149bb9887978bb4c3f81e11a02a2c41420b2b05b5c141bdc7b28",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008479",
+      "edition": "18324",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1008485",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757066538000000",
+      "status": "history_ready",
+      "minimumMaps": 14,
+      "fingerprint": "86906c0789fc086bb111c1a54abc295f77619dbbbfd955ac9bb683ba4507c1cc",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008487",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757067866000000",
+      "status": "history_ready",
+      "minimumMaps": 11,
+      "fingerprint": "e655348db27a74a7ccc7dd43d68b157a9051509e96f50917be3c495d2b173766",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008498",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757072781000000",
+      "status": "history_ready",
+      "minimumMaps": 15,
+      "fingerprint": "09f7c4a73a391bd0805924b34fe58249c41feb1bfecb6878ac2beafa84a60925",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008512",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757077153000000",
+      "status": "history_ready",
+      "minimumMaps": 14,
+      "fingerprint": "d1afc911de29e5557444ceeb48103e187fb0efb48000ae6d8ca7d32fc7671ba1",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008539",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757086780000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "3513d5a0b71eddba280c5e75da0006cabd7050425770d881cd16e0c7089a7078",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008543",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757088571000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "9c37fce7f1210b6d9495e22919274e4d51e57ced3caf8beea21122e59307af49",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008549",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757088595000000",
+      "status": "history_ready",
+      "minimumMaps": 10,
+      "fingerprint": "ef68c1f8d82a02b6594f332aba82b73b208a6695677bc1a362950af3ae9d24b3",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008557",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757089151000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "58cd6571b70d5c1c7a291d66cf4f0afd417fb3c6534ae999dd200a92649d59e5",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008680",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757145612000000",
+      "status": "history_ready",
+      "minimumMaps": 12,
+      "fingerprint": "cf3bd947fb6c5469d49f37ec08abf35fe245621de8438f62612c59d2701abd25",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008681",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757145668000000",
+      "status": "history_ready",
+      "minimumMaps": 25,
+      "fingerprint": "7866c56b567385e47bee72aae4159f47b53ece320e9fc56ffcafb9617577c472",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008678",
+      "edition": "18324",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1008679",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757145737000000",
+      "status": "history_ready",
+      "minimumMaps": 15,
+      "fingerprint": "88a662bdbb7414d1e504ba077229f0d05f9c16858766ef63447fa78fcb96389c",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008708",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757154588000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "dcec8aa5407fa134da7c24075db6b556c1769858459170a2c4958cded217ef45",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008710",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757155566000000",
+      "status": "history_ready",
+      "minimumMaps": 11,
+      "fingerprint": "0a6e958a63a09041b2bcf35a64ef10c6b37de5917cee6b91f5ac893f904519b6",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008718",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757157507000000",
+      "status": "history_ready",
+      "minimumMaps": 10,
+      "fingerprint": "f18ec76c4264369ddaabbbea103c221acfd19ef6eb0944c493ea30b7a81ea983",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008719",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757157592000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "84320356432c6f4ddf6cb3f133f4f5fe9037da3e04ee18ef01c1ba0f5d10763b",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008747",
+      "edition": "18324",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1008760",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757169359000000",
+      "status": "history_ready",
+      "minimumMaps": 47,
+      "fingerprint": "a6c356c335a907da04fd55203a48b37d4e3cc0c9370b597833f402b5fd84ce6f",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008759",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757169417000000",
+      "status": "history_ready",
+      "minimumMaps": 14,
+      "fingerprint": "bbcf2924557ffb692bd3f6989ea7d8daade955f6264bbd6865549f0b9504c616",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008850",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757187804000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "4a97abb4531052a615db4e8d04c05f953a15b2fda882ae3eb2388236ff9f6373",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008945",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757232059000000",
+      "status": "history_ready",
+      "minimumMaps": 15,
+      "fingerprint": "a294ebeb0b54fad3e427fbc52d27a75acb624e2784d85f037a5da3f5b79cfdec",
+      "blockers": []
+    },
+    {
+      "seriesId": "1008979",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757246747000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "479c6eada1a5747dbe1f550e3757e626127368a6c2b96fa59237daf4fbfafff0",
+      "blockers": []
+    },
+    {
+      "seriesId": "1009049",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757256376000000",
+      "status": "history_ready",
+      "minimumMaps": 10,
+      "fingerprint": "3a9eb301fcbfca3231655e507f795e646818be2d6c3ef5d1d2bc3c401526cf75",
+      "blockers": []
+    },
+    {
+      "seriesId": "1009134",
+      "edition": "18324",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1009970",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757579584000000",
+      "status": "history_ready",
+      "minimumMaps": 10,
+      "fingerprint": "7498447d8e75d650473ad691aaa0e346fa50d2f735067f4dd355db13a0094ea0",
+      "blockers": []
+    },
+    {
+      "seriesId": "1009984",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757590806000000",
+      "status": "history_ready",
+      "minimumMaps": 35,
+      "fingerprint": "98042b63cc149c685a1d870859c4b3bc63e135230c8a6a598c0b513d661067c2",
+      "blockers": []
+    },
+    {
+      "seriesId": "1010019",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757602045000000",
+      "status": "history_ready",
+      "minimumMaps": 14,
+      "fingerprint": "2ca859cd35570a68088a9f00b3296b55f8ba211b6d63c6090cc3ff7e5b97185b",
+      "blockers": []
+    },
+    {
+      "seriesId": "1010058",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757612407000000",
+      "status": "history_ready",
+      "minimumMaps": 15,
+      "fingerprint": "2e6dbf18400f178dddc4db9860f3ca4056ffe06a0a81ff0e1b43db29439ad088",
+      "blockers": []
+    },
+    {
+      "seriesId": "1010199",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757664696000000",
+      "status": "history_ready",
+      "minimumMaps": 10,
+      "fingerprint": "2e96d4d9771d7af4c917c923526edc8c29330dd7303fdda53aa3600b3b8be41b",
+      "blockers": []
+    },
+    {
+      "seriesId": "1010213",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757674623000000",
+      "status": "history_ready",
+      "minimumMaps": 14,
+      "fingerprint": "09bd8d51e289c93c4a22ef374dab25c61adc5d759e56b6613c8f2ec737ce9ad2",
+      "blockers": []
+    },
+    {
+      "seriesId": "1010237",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757683223000000",
+      "status": "history_ready",
+      "minimumMaps": 12,
+      "fingerprint": "7da0e1e969ca8d3a3d54ff35cb6c624d5efdc47b48f40c6906258dfa0065db4f",
+      "blockers": []
+    },
+    {
+      "seriesId": "1010268",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757693574000000",
+      "status": "history_ready",
+      "minimumMaps": 25,
+      "fingerprint": "77f0d89e67b5ad1b92b31156903a3800bf47ab8fd15b6f2721c8f6d336182a42",
+      "blockers": []
+    },
+    {
+      "seriesId": "1010392",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757750941000000",
+      "status": "history_ready",
+      "minimumMaps": 12,
+      "fingerprint": "27300ae279f7b4fec818c69f95543b9c11630fcd933ed138326236b8d032c3d4",
+      "blockers": []
+    },
+    {
+      "seriesId": "1010424",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757760703000000",
+      "status": "history_ready",
+      "minimumMaps": 35,
+      "fingerprint": "f87b2a4811ee3aa67d55b124a535763af315e4cb4da87598c69b132f59993b44",
+      "blockers": []
+    },
+    {
+      "seriesId": "1010499",
+      "edition": "18324",
+      "before": "history_ready",
+      "cutoffAtUs": "1757775551000000",
+      "status": "history_ready",
+      "minimumMaps": 25,
+      "fingerprint": "872ff351c479ca4b1d2e1c99165bbd1718bc04bdac078277bb08b0efd7c01a9a",
+      "blockers": []
+    },
+    {
+      "seriesId": "1010577",
+      "edition": "18324",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1010684",
+      "edition": "18324",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1024932",
+      "edition": "17419",
+      "before": "history_ready",
+      "cutoffAtUs": "1760871478000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "e5ce9bb5a1e7d0005c070e22c7d40c17fae80726808c728c2c1f4dc7a7b49797",
+      "blockers": []
+    },
+    {
+      "seriesId": "1024931",
+      "edition": "17419",
+      "before": "history_ready",
+      "cutoffAtUs": "1760871617000000",
+      "status": "history_ready",
+      "minimumMaps": 7,
+      "fingerprint": "2eb05d81a04d73e02920d7ecf016e14d2992e466607684e24584e3a2fcb58f32",
+      "blockers": []
+    },
+    {
+      "seriesId": "1024997",
+      "edition": "17419",
+      "before": "history_ready",
+      "cutoffAtUs": "1760879479000000",
+      "status": "history_ready",
+      "minimumMaps": 11,
+      "fingerprint": "f2d6aeaf385959e4116852af7ebc49800cd4d7e4cdcb89d475bac1a8547581d1",
+      "blockers": []
+    },
+    {
+      "seriesId": "1025042",
+      "edition": "17419",
+      "before": "history_ready",
+      "cutoffAtUs": "1760884106000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "d98d0ed80dd10ebf0aa9a465f5e22466a6ac8b5f83a77113d1d4dff7068755fe",
+      "blockers": []
+    },
+    {
+      "seriesId": "1025128",
+      "edition": "17419",
+      "before": "history_ready",
+      "cutoffAtUs": "1760892737000000",
+      "status": "history_ready",
+      "minimumMaps": 10,
+      "fingerprint": "81b83a596fec547cbe1cd8836b3b091f4662e0bc472d8a3e78eb6c2c3731e845",
+      "blockers": []
+    },
+    {
+      "seriesId": "1025165",
+      "edition": "17419",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1032405",
+      "edition": "17419",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1032436",
+      "edition": "17419",
+      "before": "history_ready",
+      "cutoffAtUs": "1762515793000000",
+      "status": "history_ready",
+      "minimumMaps": 11,
+      "fingerprint": "632ba091686c2513d2bab4a9c41eb172f21f0c20cc0f284765af78e287abaa5b",
+      "blockers": []
+    },
+    {
+      "seriesId": "1032762",
+      "edition": "17419",
+      "before": "history_ready",
+      "cutoffAtUs": "1762585268000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "fa738d5dbf1dd461c755d086809246eec6336c3feaf86e41359e92e0251b3687",
+      "blockers": []
+    },
+    {
+      "seriesId": "1032843",
+      "edition": "17419",
+      "before": "history_ready",
+      "cutoffAtUs": "1762601214000000",
+      "status": "history_ready",
+      "minimumMaps": 11,
+      "fingerprint": "4b2f54d065af1e029adb8909b010b464ef44713a577615d18a08f51acbc39c02",
+      "blockers": []
+    },
+    {
+      "seriesId": "1035697",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763193634000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "a6cba13e43efcf871afcc2e98cb3fc8561c0e5e1541d0ba779b1dd1da6881083",
+      "blockers": []
+    },
+    {
+      "seriesId": "1035696",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763193701000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "0279dc7f56df92c44b25e0a5b4ba6f0608eff3cfd6cdd822e12dd568a5986257",
+      "blockers": []
+    },
+    {
+      "seriesId": "1035741",
+      "edition": "18920",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1035763",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763204549000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "fca97128949ddcd81a2eac8674c3454c8493e1efd3b689de11ee24b3a6a2c7e2",
+      "blockers": []
+    },
+    {
+      "seriesId": "1035800",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763208190000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "ab57ced75f8754a4f229db7a78ce7182e362b9278684e396762810555f80bc01",
+      "blockers": []
+    },
+    {
+      "seriesId": "1035901",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763216976000000",
+      "status": "history_ready",
+      "minimumMaps": 11,
+      "fingerprint": "f6b77fcefbda58ebaea06d3eea07d4ad1e96e4676d6c32e74b6074679f85aa5e",
+      "blockers": []
+    },
+    {
+      "seriesId": "1035897",
+      "edition": "18920",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1035992",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763229184000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "dd50b4a4e40d6ff297e38fe4767c8e193652ff4bfe013af783ede0cc6a06ea72",
+      "blockers": []
+    },
+    {
+      "seriesId": "1036199",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763280032000000",
+      "status": "history_ready",
+      "minimumMaps": 10,
+      "fingerprint": "6f4cf5ee0ebd4d351a75d30658da0a7648fdce6e074b7bb2410616d125d4b160",
+      "blockers": []
+    },
+    {
+      "seriesId": "1036200",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763280077000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "c1434c5c4e998a76e92620476eb99c96cbfbc1543b358c49675ea01b3a94419e",
+      "blockers": []
+    },
+    {
+      "seriesId": "1036255",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763288168000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "d7856c76e8c9f1e49a962c7a5a27eb3e807bf3b213545050c0783c7b07c56541",
+      "blockers": []
+    },
+    {
+      "seriesId": "1036285",
+      "edition": "18920",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1036346",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763297350000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "6addf2c3078ca8e3bbe2c7141a79baa53746e8acb3db44623d3e3a764f9a2563",
+      "blockers": []
+    },
+    {
+      "seriesId": "1036417",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763304970000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "6893570be91e913cc8e012cc8820131da68a9832048e0136ef5529a0d80e6fb3",
+      "blockers": []
+    },
+    {
+      "seriesId": "1036420",
+      "edition": "18920",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1036491",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763314366000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "62b92ebfcb87953ca5b1f73fc510517769f8b2098176c22e182a30f76db4c567",
+      "blockers": []
+    },
+    {
+      "seriesId": "1036704",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763366424000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "8c8ab29f925e6ab595c68bdbea88a3925ea3f6a92e9ea8ca67b5747d4eee7391",
+      "blockers": []
+    },
+    {
+      "seriesId": "1036703",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763366503000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "00e0f34e49a284947a2d01edfe67ee92b14bfbeaa011adafa34cfbe778810005",
+      "blockers": []
+    },
+    {
+      "seriesId": "1036716",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763374920000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "7a8aa6848f74b5a4380514a47d2a78950981dce608e449d0445b811de103cbcc",
+      "blockers": []
+    },
+    {
+      "seriesId": "1036725",
+      "edition": "18920",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1036756",
+      "edition": "18920",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1036777",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763386143000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "e6b6381bea2734288e5dbc8db49e89f9ccc07939f368d51e3129c077be73932c",
+      "blockers": []
+    },
+    {
+      "seriesId": "1036811",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763392638000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "a55954d81f6214554857cced2b0011b0d4358758d0f1b6daa3cf932ade57d3bc",
+      "blockers": []
+    },
+    {
+      "seriesId": "1036827",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763396260000000",
+      "status": "history_ready",
+      "minimumMaps": 10,
+      "fingerprint": "b4fac1fca9e7969941b1518d86173e763fc3415862d9c52f1b3b769cc908299f",
+      "blockers": []
+    },
+    {
+      "seriesId": "1037020",
+      "edition": "18920",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1037021",
+      "edition": "18920",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1037040",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763465486000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "651e6a2b3bb403f83a2b95ffa28668898f94f056a97bfe4a918f2c8362b844a9",
+      "blockers": []
+    },
+    {
+      "seriesId": "1037044",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763466025000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "1ffc7afbdb68a3677cd6c6083ab33a7ee1e523b9e3532ba05297c48d0b69809f",
+      "blockers": []
+    },
+    {
+      "seriesId": "1037104",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763474831000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "2d35c8976068457ee5dbcba849639b1131f5cbeee5b634428015fe4cb2730688",
+      "blockers": []
+    },
+    {
+      "seriesId": "1037129",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763478416000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "53316e3337e1f5da7f4e48f1221250213ef4c214751b189e5a67a4dd13b72040",
+      "blockers": []
+    },
+    {
+      "seriesId": "1037406",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763539225000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "6159f9783198a134063f20f0c0980735377f9a74422da604a35cc14bc97d006f",
+      "blockers": []
+    },
+    {
+      "seriesId": "1037415",
+      "edition": "18920",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1037478",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763559662000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "9c0f67f3786633654c9b793c7993634c7c0019ce498584448c1ccc22ab2523c3",
+      "blockers": []
+    },
+    {
+      "seriesId": "1037733",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763625772000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "75ae59c17ac0c2d9557c2b90f63b0d837b7a68c2dc8da4570d96050726031807",
+      "blockers": []
+    },
+    {
+      "seriesId": "1037746",
+      "edition": "18920",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1037800",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763645654000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "4dc7ccb6377640e0a93cd0e2f35c56933a28402904d47d8f63ad3fa2cc4dc182",
+      "blockers": []
+    },
+    {
+      "seriesId": "1037873",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763658155000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "170f85cecd1b2f28dede8139624974c0bd2f3abddabe7a65e5bb99571fabdcbd",
+      "blockers": []
+    },
+    {
+      "seriesId": "1038129",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763712004000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "11a341b38a426b3181fcbd02b2dee79a900c96aac92ac64a74e8ec63d25142e5",
+      "blockers": []
+    },
+    {
+      "seriesId": "1038145",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763719938000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "d7cd85fd8ba334dadc382003f44507e5800adb84813851cd97e97dfdb7c4b316",
+      "blockers": []
+    },
+    {
+      "seriesId": "1038192",
+      "edition": "18920",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1038288",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763746854000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "741c78178ceb1ab424e51b71af8c6171169e630110e46b4b10f02e38d78e15f1",
+      "blockers": []
+    },
+    {
+      "seriesId": "1038555",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763798414000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "dff71c51794f13b59c7358c4cecae8628c1894ca753489c563a20fe34c9e603b",
+      "blockers": []
+    },
+    {
+      "seriesId": "1038621",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763810353000000",
+      "status": "history_ready",
+      "minimumMaps": 6,
+      "fingerprint": "2837ae26e903f52dc7fad39d4ce5a947ad935ba0916bd68498c25f35ff3d9d10",
+      "blockers": []
+    },
+    {
+      "seriesId": "1038719",
+      "edition": "18920",
+      "before": "no_registered_scenario",
+      "status": "no_registered_scenario"
+    },
+    {
+      "seriesId": "1038820",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763831115000000",
+      "status": "history_ready",
+      "minimumMaps": 8,
+      "fingerprint": "137bb64f83dcf5380b24f606460123fec9eba2583cda4bdfdc6b8704a4977bdd",
+      "blockers": []
+    },
+    {
+      "seriesId": "1039062",
+      "edition": "18920",
+      "before": "history_ready",
+      "cutoffAtUs": "1763888685000000",
+      "status": "history_ready",
+      "minimumMaps": 9,
+      "fingerprint": "6528f18978c0a15bf4eddc907461df8c5f8726fe07dc40dc8ab34d4311796e08",
+      "blockers": []
+    }
+  ]
+}
