@@ -1,0 +1,416 @@
+{
+  "format": "essence-development-prematch-v1",
+  "input": {
+    "local": {
+      "predictionId": "25290370-25ee-464a-9e24-4fa946f5abab",
+      "snapshotSha256": "45fe93ae8819cb820da6801a89806f1fac5ac070c9cec1d90e1d85bf2356d698",
+      "targetSha256": "90ca908ead3556e4f0910a0147cc59db89fdced5bfe07b0a8eec8c51a96623d5",
+      "matchId": "1793320",
+      "scenarioId": "4c1203eb-4e20-4eaf-9545-ac5f0a49cf9a",
+      "revision": 1,
+      "scheduleFetchedAt": "2026-11-12T00:00:10.248Z",
+      "scheduleRecordedAt": "2026-11-12T00:00:10.256764Z",
+      "targetSelectedAt": "2026-11-12T00:01:03.939089Z",
+      "lineupKnownAt": "2026-11-12T00:01:11.252Z",
+      "lineupRecordedAt": "2026-11-12T00:01:11.252Z",
+      "issuedAt": "2026-11-12T00:02:09.197563Z",
+      "teams": [
+        {
+          "providerTeamId": "133882",
+          "lineup": [
+            {
+              "playerId": "6",
+              "accountId": "100058342"
+            },
+            {
+              "playerId": "128",
+              "accountId": "256156323"
+            },
+            {
+              "playerId": "129",
+              "accountId": "301750126"
+            },
+            {
+              "playerId": "222",
+              "accountId": "126842529"
+            },
+            {
+              "playerId": "249",
+              "accountId": "320219866"
+            }
+          ]
+        },
+        {
+          "providerTeamId": "137588",
+          "lineup": [
+            {
+              "playerId": "22",
+              "accountId": "90423751"
+            },
+            {
+              "playerId": "24",
+              "accountId": "154974246"
+            },
+            {
+              "playerId": "25",
+              "accountId": "160119017"
+            },
+            {
+              "playerId": "26",
+              "accountId": "177203952"
+            },
+            {
+              "playerId": "27",
+              "accountId": "191362875"
+            }
+          ]
+        }
+      ],
+      "links": [
+        {
+          "playerId": "128",
+          "accountId": "256156323",
+          "status": "verified",
+          "knownAt": "2026-11-01T15:50:43.622Z",
+          "fetchedAt": "2026-11-01T15:50:43.622Z",
+          "observationId": "proof:128"
+        },
+        {
+          "playerId": "129",
+          "accountId": "301750126",
+          "status": "verified",
+          "knownAt": "2026-11-01T15:50:43.622Z",
+          "fetchedAt": "2026-11-01T15:50:43.622Z",
+          "observationId": "proof:129"
+        },
+        {
+          "playerId": "22",
+          "accountId": "90423751",
+          "status": "verified",
+          "knownAt": "2026-11-01T15:50:43.622Z",
+          "fetchedAt": "2026-11-01T15:50:43.622Z",
+          "observationId": "proof:22"
+        },
+        {
+          "playerId": "222",
+          "accountId": "126842529",
+          "status": "verified",
+          "knownAt": "2026-11-04T21:02:36.955Z",
+          "fetchedAt": "2026-11-04T21:02:36.955Z",
+          "observationId": "proof:222"
+        },
+        {
+          "playerId": "24",
+          "accountId": "154974246",
+          "status": "verified",
+          "knownAt": "2026-11-01T15:50:43.622Z",
+          "fetchedAt": "2026-11-01T15:50:43.622Z",
+          "observationId": "proof:24"
+        },
+        {
+          "playerId": "249",
+          "accountId": "320219866",
+          "status": "verified",
+          "knownAt": "2026-11-04T21:02:36.955Z",
+          "fetchedAt": "2026-11-04T21:02:36.955Z",
+          "observationId": "proof:249"
+        },
+        {
+          "playerId": "25",
+          "accountId": "160119017",
+          "status": "verified",
+          "knownAt": "2026-11-01T15:50:43.622Z",
+          "fetchedAt": "2026-11-01T15:50:43.622Z",
+          "observationId": "proof:25"
+        },
+        {
+          "playerId": "26",
+          "accountId": "177203952",
+          "status": "verified",
+          "knownAt": "2026-11-01T15:50:43.622Z",
+          "fetchedAt": "2026-11-01T15:50:43.622Z",
+          "observationId": "proof:26"
+        },
+        {
+          "playerId": "27",
+          "accountId": "191362875",
+          "status": "verified",
+          "knownAt": "2026-11-01T15:50:43.622Z",
+          "fetchedAt": "2026-11-01T15:50:43.622Z",
+          "observationId": "proof:27"
+        },
+        {
+          "playerId": "6",
+          "accountId": "100058342",
+          "status": "verified",
+          "knownAt": "2023-04-11T21:06:28.000Z",
+          "fetchedAt": "2026-10-31T22:57:24.392Z",
+          "observationId": "proof:6"
+        }
+      ],
+      "terminal": {
+        "receiptSha256": "0f106abe7c3a0a24315bdf8cadfc43212a1643f028cac701a460166db09723ac",
+        "source": {
+          "provider": "pandascore",
+          "adapterVersion": "pandascore-result-probe-v1",
+          "endpoint": "/matches/1793320",
+          "fetchedAt": "2026-11-16T00:38:01.512Z",
+          "knownAt": null,
+          "payloadSha256": "fa423305d4aa1a4ee337ec321d8869594dfd2c5ce0aa90c860ff620108024485",
+          "attempts": 1,
+          "rateLimitRemaining": 989
+        },
+        "games": [
+          {
+            "id": "741497",
+            "position": 1,
+            "beginAt": "2026-11-12T13:04:37Z",
+            "duration": 1822,
+            "winner": "137588"
+          },
+          {
+            "id": "741498",
+            "position": 2,
+            "beginAt": "2026-11-12T14:02:44Z",
+            "duration": 2759,
+            "winner": "133882"
+          },
+          {
+            "id": "741499",
+            "position": 3,
+            "beginAt": "2026-11-12T15:16:58Z",
+            "duration": 2179,
+            "winner": "133882"
+          }
+        ]
+      }
+    },
+    "listing": {
+      "url": "https://dotascore.org/matches/gamerlegion-vs-aurora-gaming-1win-essence-iii-2026-11-12-4692",
+      "mapIds": [
+        "9086875606",
+        "9086957012",
+        "9087068600"
+      ],
+      "firstRadiant": "133882",
+      "firstDire": "137588"
+    },
+    "valve": {
+      "receipt": {
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20486&delay_seconds=0",
+        "fetchedAt": "2026-11-21T21:31:56.743Z",
+        "sha256": "d7b662d311c39ed094e52cc7a1286fe1375b0eb025d333635c0edd3327a3a502"
+      },
+      "node": {
+        "nodeId": "28",
+        "providerSeriesId": "1167468",
+        "leagueId": "20486",
+        "bestOf": 3,
+        "teams": [
+          "9467224",
+          "9964962"
+        ],
+        "matches": [
+          {
+            "id": "9086875606",
+            "winner": "9964962",
+            "duration": 1822
+          },
+          {
+            "id": "9086957012",
+            "winner": "9467224",
+            "duration": 2759
+          },
+          {
+            "id": "9087068600",
+            "winner": "9467224",
+            "duration": 2179
+          }
+        ],
+        "mapIds": [
+          "9086875606",
+          "9086957012",
+          "9087068600"
+        ],
+        "score": [
+          2,
+          1
+        ],
+        "reportedNodeStartAt": "2026-11-12T13:04:10.000Z",
+        "reportedSeriesStartAt": "2026-11-12T13:04:10.000Z",
+        "reasons": []
+      },
+      "seriesInfo": {
+        "series_id": 1167468,
+        "series_type": 1,
+        "start_time": 1794488650,
+        "match_ids": [
+          "9086875606",
+          "9086957012",
+          "9087068600"
+        ],
+        "team_id_1": 9467224,
+        "team_id_2": 9964962
+      }
+    },
+    "openDota": {
+      "receipt": {
+        "url": "https://api.opendota.com/api/explorer?sql=SELECT+m.match_id%3A%3Atext%2C+m.series_id%3A%3Atext%2C+m.series_type%2C+m.leagueid%3A%3Atext%2C+m.start_time%2C+m.duration%2C+m.radiant_win%2C+m.radiant_team_id%3A%3Atext%2C+m.dire_team_id%3A%3Atext%2C+p.player_slot%2C+p.account_id%3A%3Atext+FROM+matches+m+JOIN+player_matches+p+ON+p.match_id%3Dm.match_id+WHERE+m.leagueid%3D20486+AND+m.series_id%3D1167468+ORDER+BY+m.start_time%2Cm.match_id%2Cp.player_slot+LIMIT+40",
+        "fetchedAt": "2026-11-21T21:31:56.527Z",
+        "sha256": "3da85d6b46906db5b10bd9121d9af434b0c4b93b2b8c9c64fb0ab7bef91cea26"
+      },
+      "returnedMapIds": [
+        "9086875606",
+        "9087068600"
+      ]
+    },
+    "first": [
+      {
+        "match_id": "9086875606",
+        "series_id": "1167468",
+        "series_type": 1,
+        "leagueid": "20486",
+        "start_time": 1794488650,
+        "duration": 1822,
+        "radiant_win": false,
+        "radiant_team_id": "9467224",
+        "dire_team_id": "9964962",
+        "player_slot": 0,
+        "account_id": "100058342"
+      },
+      {
+        "match_id": "9086875606",
+        "series_id": "1167468",
+        "series_type": 1,
+        "leagueid": "20486",
+        "start_time": 1794488650,
+        "duration": 1822,
+        "radiant_win": false,
+        "radiant_team_id": "9467224",
+        "dire_team_id": "9964962",
+        "player_slot": 1,
+        "account_id": "301750126"
+      },
+      {
+        "match_id": "9086875606",
+        "series_id": "1167468",
+        "series_type": 1,
+        "leagueid": "20486",
+        "start_time": 1794488650,
+        "duration": 1822,
+        "radiant_win": false,
+        "radiant_team_id": "9467224",
+        "dire_team_id": "9964962",
+        "player_slot": 2,
+        "account_id": "126842529"
+      },
+      {
+        "match_id": "9086875606",
+        "series_id": "1167468",
+        "series_type": 1,
+        "leagueid": "20486",
+        "start_time": 1794488650,
+        "duration": 1822,
+        "radiant_win": false,
+        "radiant_team_id": "9467224",
+        "dire_team_id": "9964962",
+        "player_slot": 3,
+        "account_id": "256156323"
+      },
+      {
+        "match_id": "9086875606",
+        "series_id": "1167468",
+        "series_type": 1,
+        "leagueid": "20486",
+        "start_time": 1794488650,
+        "duration": 1822,
+        "radiant_win": false,
+        "radiant_team_id": "9467224",
+        "dire_team_id": "9964962",
+        "player_slot": 4,
+        "account_id": "320219866"
+      },
+      {
+        "match_id": "9086875606",
+        "series_id": "1167468",
+        "series_type": 1,
+        "leagueid": "20486",
+        "start_time": 1794488650,
+        "duration": 1822,
+        "radiant_win": false,
+        "radiant_team_id": "9467224",
+        "dire_team_id": "9964962",
+        "player_slot": 128,
+        "account_id": "177203952"
+      },
+      {
+        "match_id": "9086875606",
+        "series_id": "1167468",
+        "series_type": 1,
+        "leagueid": "20486",
+        "start_time": 1794488650,
+        "duration": 1822,
+        "radiant_win": false,
+        "radiant_team_id": "9467224",
+        "dire_team_id": "9964962",
+        "player_slot": 129,
+        "account_id": "154974246"
+      },
+      {
+        "match_id": "9086875606",
+        "series_id": "1167468",
+        "series_type": 1,
+        "leagueid": "20486",
+        "start_time": 1794488650,
+        "duration": 1822,
+        "radiant_win": false,
+        "radiant_team_id": "9467224",
+        "dire_team_id": "9964962",
+        "player_slot": 130,
+        "account_id": "90423751"
+      },
+      {
+        "match_id": "9086875606",
+        "series_id": "1167468",
+        "series_type": 1,
+        "leagueid": "20486",
+        "start_time": 1794488650,
+        "duration": 1822,
+        "radiant_win": false,
+        "radiant_team_id": "9467224",
+        "dire_team_id": "9964962",
+        "player_slot": 131,
+        "account_id": "160119017"
+      },
+      {
+        "match_id": "9086875606",
+        "series_id": "1167468",
+        "series_type": 1,
+        "leagueid": "20486",
+        "start_time": 1794488650,
+        "duration": 1822,
+        "radiant_win": false,
+        "radiant_team_id": "9467224",
+        "dire_team_id": "9964962",
+        "player_slot": 132,
+        "account_id": "191362875"
+      }
+    ]
+  },
+  "result": {
+    "firstStart": "2026-11-12T13:04:10.000Z",
+    "matched": [
+      {
+        "team": "133882",
+        "matchedAccounts": 5
+      },
+      {
+        "team": "137588",
+        "matchedAccounts": 5
+      }
+    ],
+    "selectedScope": "first_map_manual_lineup",
+    "independentSeries": 0,
+    "issuedBo3Forecasts": 0
+  }
+}
