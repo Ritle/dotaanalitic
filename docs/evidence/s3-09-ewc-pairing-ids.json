@@ -1,0 +1,57 @@
+{
+  "url": "https://api.opendota.com/api/explorer?sql=SELECT+m.match_id%3A%3Atext%2C+m.series_id%3A%3Atext%2C+m.start_time%2C%0A+r.name+AS+radiant%2C+d.name+AS+dire+FROM+matches+m%0A+LEFT+JOIN+teams+r+ON+r.team_id%3Dm.radiant_team_id+LEFT+JOIN+teams+d+ON+d.team_id%3Dm.dire_team_id%0A+WHERE+m.leagueid%3D18375+AND+m.series_type%3D1+AND+%28lower%28r.name%29+IN+%28%27team+spirit%27%2C%27gaimin+gladiators%27%29%0A+OR+lower%28d.name%29+IN+%28%27team+spirit%27%2C%27gaimin+gladiators%27%29%29+ORDER+BY+m.start_time%2Cm.match_id+LIMIT+201",
+  "fetchedAt": "2026-11-20T16:47:00.197Z",
+  "sha256": "132a60f97dd95a46fcd3a4e96605a45c84d972b037b080bab9c2b806ae67c3b3",
+  "rows": [
+    {
+      "map": "8372868887",
+      "series": "993234",
+      "start": 1752409802,
+      "clubs": [
+        "gaimin gladiators"
+      ]
+    },
+    {
+      "map": "8372946230",
+      "series": "993234",
+      "start": 1752413340,
+      "clubs": [
+        "gaimin gladiators"
+      ]
+    },
+    {
+      "map": "8376447504",
+      "series": "993978",
+      "start": 1752657712,
+      "clubs": [
+        "gaimin gladiators",
+        "team spirit"
+      ]
+    },
+    {
+      "map": "8376562101",
+      "series": "993978",
+      "start": 1752663661,
+      "clubs": [
+        "gaimin gladiators",
+        "team spirit"
+      ]
+    },
+    {
+      "map": "8378959607",
+      "series": "994486",
+      "start": 1752833125,
+      "clubs": [
+        "team spirit"
+      ]
+    },
+    {
+      "map": "8379050330",
+      "series": "994486",
+      "start": 1752837825,
+      "clubs": [
+        "team spirit"
+      ]
+    }
+  ]
+}

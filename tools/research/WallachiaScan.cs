@@ -10,12 +10,28 @@ using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
 // Standalone Windows reader for the same public ID manifest as screen-wallachia-folder.py.
-internal static class WallachiaScan
+internal static partial class WallachiaScan
 {
+#if FOUR_DUMPS
+    private const string ResultName = "four-edition-dump-fields-result";
+#elif FOUR_FIELDS
+    private const string ResultName = "four-edition-bo3-fields-result";
+#elif FOUR_EDITIONS
+    private const string ResultName = "four-edition-bo3-result";
+#elif ARCHIVE_REVIEW
+    private const string ResultName = "wallachia-archives-result";
+#elif RECEIPT_REVIEW
+    private const string ResultName = "wallachia-receipts-result";
+#elif FIELD_REVIEW
+    private const string ResultName = "wallachia-fields-result";
+#else
     private const string ResultName = "wallachia-folder-result";
+#endif
+#if !FOUR_EDITIONS && !FOUR_FIELDS && !FOUR_DUMPS
     private const string ManifestDigest = "ec9c331975ade2b640667902d0920743e699ec2827fa28e9817e741ff24c9f3b";
-    private static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
     private static readonly Regex Seasons = new Regex(@"\bwallachia[\s#:_-]*(?:season|сезон|s)?[\s#:_-]*([345])(?!\d)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+#endif
+    private static readonly JavaScriptSerializer Json = new JavaScriptSerializer { MaxJsonLength = int.MaxValue };
     private static readonly HashSet<string> SkipDirs = Set(".git .venv node_modules .pnpm .pnpm-store pnpm-store corepack pgsql pgdata postgres-data dist __pycache__ .aws .ssh .codex");
     private static readonly HashSet<string> Formats = Set(".json .jsonl .ndjson .csv .md .txt .log .sql .yaml .yml .ts .js .mjs .ps1 .py .html .xml .tsv .ipynb");
     private static readonly HashSet<string> Archives = Set(".zip .7z .rar .gz .tar .bak .dump .sqlite .db");
@@ -35,7 +51,28 @@ internal static class WallachiaScan
 
     private sealed class Report
     {
+#if FOUR_FIELDS
+        public string format { get { return "four-edition-bo3-fields-v1"; } }
+        public string firstReportSha256 { get { return FirstReportSha; } }
+#elif FOUR_EDITIONS
+        public string format { get { return "four-edition-bo3-folder-and-dumps-v1"; } }
+        public Dictionary<string,DumpResult> dumpProfiles { get; set; }
+        public List<object> archiveInventory { get; set; }
+#elif ARCHIVE_REVIEW
+#if FOUR_DUMPS
+        public string format { get { return "four-edition-dump-field-digests-v1"; } }
+#else
+        public string format { get { return "wallachia-archived-files-v1"; } }
+#endif
+        public Dictionary<string,DumpResult> dumpProfiles { get; set; }
+#elif RECEIPT_REVIEW
+        public string format { get { return "wallachia-original-receipts-v1"; } }
+#elif FIELD_REVIEW
+        public string format { get { return "wallachia-fields-screen-v1"; } }
+        public string firstReportSha256 { get { return FirstReportSha; } }
+#else
         public string format { get { return "wallachia-folder-screen-v1"; } }
+#endif
         public string manifestSha256 { get { return ManifestDigest; } }
         public bool globalInventoryComplete { get { return false; } }
         public Dictionary<string,int> counts { get; private set; }
@@ -100,6 +137,9 @@ internal static class WallachiaScan
                     }
                     if (name.StartsWith(".env") || new[] {"credential","secret","passwd","password","token"}.Any(name.Contains))
                     { report.Count("sensitiveSkipped"); continue; }
+#if FOUR_EDITIONS
+                    if (Regex.IsMatch(name, @"^four-edition-bo3-result(?:-[0-9]+)?\.json$")) continue;
+#endif
                     if (name == "wallachia-archive-targets.json" || Regex.IsMatch(name, @"^wallachia-folder-result(?:-[0-9]+)?\.json$")) continue;
                     string ext = Path.GetExtension(name);
                     if (Archives.Contains(ext)) { report.archivesForReview.Add(relative); continue; }
@@ -173,7 +213,21 @@ internal static class WallachiaScan
             }
             else input = args[0];
             Console.WriteLine("Идёт проверка папки " + input);
+#if FOUR_EDITIONS
             var report = Scan(input);
+            var containers = ScanArchives(input, interactive, report.archivesForReview.ToArray());
+            report.dumpProfiles = containers.dumpProfiles;
+            report.archiveInventory = containers.hits;
+            report.unread.AddRange(containers.unread);
+#elif ARCHIVE_REVIEW
+            var report = ScanArchives(input, interactive);
+#elif RECEIPT_REVIEW
+            var report = ScanReceipts(input);
+#elif FIELD_REVIEW
+            var report = ScanFields(input);
+#else
+            var report = Scan(input);
+#endif
             string directory = args.Length == 2 ? Path.GetFullPath(args[1]) : AppDomain.CurrentDomain.BaseDirectory;
             string output;
             try { output = Save(report, directory); }
@@ -186,8 +240,17 @@ internal static class WallachiaScan
                     output = Save(report, dialog.SelectedPath);
                 }
             }
+#if ARCHIVE_REVIEW
+            string message = "Архивов с контрольной суммой: " + report.hits.Count +
+                ". Ошибок чтения или проверки: " + report.unread.Count + ".\n\nОтчёт сохранён:\n" + output;
+#else
             string message = "Проверено текстовых файлов: " + report.counts["textFiles"] +
+#if FIELD_REVIEW
+                ". Требуют разбора: " + report.unread.Count + ".\n\nОтчёт сохранён:\n" + output;
+#else
                 ". Файлов с совпадениями: " + report.hits.Count + ".\n\nОтчёт сохранён:\n" + output;
+#endif
+#endif
             Console.WriteLine(message);
             if (interactive) MessageBox.Show(message, "Проверка BO3 завершена", MessageBoxButtons.OK, MessageBoxIcon.Information);
             return 0;

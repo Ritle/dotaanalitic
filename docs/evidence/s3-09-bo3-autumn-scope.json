@@ -1,0 +1,4184 @@
+{
+  "format": "bo3-autumn-2025-scope-v1",
+  "source": {
+    "query": "SELECT leagueid, match_id::text, series_id::text, series_type, start_time FROM matches WHERE leagueid IN (18324,18863,18920,18988) AND start_time >= 1756684800 AND start_time < 1767225600 ORDER BY leagueid,match_id LIMIT 1001",
+    "fetchedAt": "2026-11-20T16:28:20.947Z",
+    "responseSha256": "6cef2ca9a0fc0010e170ca444c65799a8ffb711b5808f18354d5fd68c091a679",
+    "rows": [
+      {
+        "leagueid": 18324,
+        "match_id": "8446311496",
+        "series_id": "1008274",
+        "series_type": 1,
+        "start_time": 1756973144
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446311513",
+        "series_id": "1008275",
+        "series_type": 1,
+        "start_time": 1756973096
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446311725",
+        "series_id": "1008276",
+        "series_type": 1,
+        "start_time": 1756973140
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446312823",
+        "series_id": "1008277",
+        "series_type": 1,
+        "start_time": 1756973357
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446350616",
+        "series_id": "1008276",
+        "series_type": 1,
+        "start_time": 1756976830
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446357694",
+        "series_id": "1008277",
+        "series_type": 1,
+        "start_time": 1756977221
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446364519",
+        "series_id": "1008275",
+        "series_type": 1,
+        "start_time": 1756977902
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446366051",
+        "series_id": "1008274",
+        "series_type": 1,
+        "start_time": 1756977942
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446401276",
+        "series_id": "1008276",
+        "series_type": 1,
+        "start_time": 1756981231
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446403094",
+        "series_id": "1008284",
+        "series_type": 1,
+        "start_time": 1756981242
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446405148",
+        "series_id": "1008277",
+        "series_type": 1,
+        "start_time": 1756981416
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446415005",
+        "series_id": "1008285",
+        "series_type": 1,
+        "start_time": 1756982604
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446450509",
+        "series_id": "1008288",
+        "series_type": 1,
+        "start_time": 1756984807
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446486254",
+        "series_id": "1008284",
+        "series_type": 1,
+        "start_time": 1756987119
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446490976",
+        "series_id": "1008291",
+        "series_type": 1,
+        "start_time": 1756987264
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446507420",
+        "series_id": "1008285",
+        "series_type": 1,
+        "start_time": 1756988370
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446519006",
+        "series_id": "1008288",
+        "series_type": 1,
+        "start_time": 1756988891
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446581353",
+        "series_id": "1008284",
+        "series_type": 1,
+        "start_time": 1756991705
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446587536",
+        "series_id": "1008312",
+        "series_type": 1,
+        "start_time": 1756992618
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446591860",
+        "series_id": "1008288",
+        "series_type": 1,
+        "start_time": 1756992563
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446611170",
+        "series_id": "1008291",
+        "series_type": 1,
+        "start_time": 1756993211
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446677650",
+        "series_id": "1008326",
+        "series_type": 1,
+        "start_time": 1756996209
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446684731",
+        "series_id": "1008312",
+        "series_type": 1,
+        "start_time": 1756996642
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446694029",
+        "series_id": "1008330",
+        "series_type": 1,
+        "start_time": 1756997323
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446737464",
+        "series_id": "1008291",
+        "series_type": 1,
+        "start_time": 1756998838
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446776806",
+        "series_id": "1008326",
+        "series_type": 1,
+        "start_time": 1757000579
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446788561",
+        "series_id": "1008312",
+        "series_type": 1,
+        "start_time": 1757000834
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446796205",
+        "series_id": "1008330",
+        "series_type": 1,
+        "start_time": 1757001201
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446857575",
+        "series_id": "1008330",
+        "series_type": 1,
+        "start_time": 1757004559
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446859471",
+        "series_id": "1008357",
+        "series_type": 1,
+        "start_time": 1757004304
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446865588",
+        "series_id": "1008326",
+        "series_type": 1,
+        "start_time": 1757004487
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446928498",
+        "series_id": "1008365",
+        "series_type": 1,
+        "start_time": 1757007449
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446944434",
+        "series_id": "1008357",
+        "series_type": 1,
+        "start_time": 1757008215
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446946642",
+        "series_id": "1008370",
+        "series_type": 1,
+        "start_time": 1757008706
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8446950240",
+        "series_id": "1008371",
+        "series_type": 1,
+        "start_time": 1757008860
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447014435",
+        "series_id": "1008365",
+        "series_type": 1,
+        "start_time": 1757012069
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447025936",
+        "series_id": "1008370",
+        "series_type": 1,
+        "start_time": 1757012748
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447028829",
+        "series_id": "1008390",
+        "series_type": 1,
+        "start_time": 1757012819
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447045854",
+        "series_id": "1008371",
+        "series_type": 1,
+        "start_time": 1757013576
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447103373",
+        "series_id": "1008390",
+        "series_type": 1,
+        "start_time": 1757017198
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447554337",
+        "series_id": "1008477",
+        "series_type": 1,
+        "start_time": 1757059344
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447554972",
+        "series_id": "1008478",
+        "series_type": 1,
+        "start_time": 1757059262
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447555180",
+        "series_id": "1008479",
+        "series_type": 1,
+        "start_time": 1757059425
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447555480",
+        "series_id": "1008480",
+        "series_type": 1,
+        "start_time": 1757059241
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447594081",
+        "series_id": "1008480",
+        "series_type": 1,
+        "start_time": 1757062551
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447600831",
+        "series_id": "1008477",
+        "series_type": 1,
+        "start_time": 1757063174
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447604181",
+        "series_id": "1008479",
+        "series_type": 1,
+        "start_time": 1757063584
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447613945",
+        "series_id": "1008478",
+        "series_type": 1,
+        "start_time": 1757064283
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447645427",
+        "series_id": "1008485",
+        "series_type": 1,
+        "start_time": 1757066538
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447659831",
+        "series_id": "1008479",
+        "series_type": 1,
+        "start_time": 1757067988
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447659966",
+        "series_id": "1008487",
+        "series_type": 1,
+        "start_time": 1757067866
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447689339",
+        "series_id": "1008485",
+        "series_type": 1,
+        "start_time": 1757070435
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447703577",
+        "series_id": "1008478",
+        "series_type": 1,
+        "start_time": 1757071200
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447715678",
+        "series_id": "1008487",
+        "series_type": 1,
+        "start_time": 1757071874
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447726611",
+        "series_id": "1008498",
+        "series_type": 1,
+        "start_time": 1757072781
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447804654",
+        "series_id": "1008498",
+        "series_type": 1,
+        "start_time": 1757077000
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447807379",
+        "series_id": "1008512",
+        "series_type": 1,
+        "start_time": 1757077153
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447908059",
+        "series_id": "1008512",
+        "series_type": 1,
+        "start_time": 1757081266
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8447914552",
+        "series_id": "1008498",
+        "series_type": 1,
+        "start_time": 1757081560
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8448038524",
+        "series_id": "1008539",
+        "series_type": 1,
+        "start_time": 1757086780
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8448069484",
+        "series_id": "1008543",
+        "series_type": 1,
+        "start_time": 1757088571
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8448084548",
+        "series_id": "1008549",
+        "series_type": 1,
+        "start_time": 1757088595
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8448101385",
+        "series_id": "1008557",
+        "series_type": 1,
+        "start_time": 1757089151
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8448140804",
+        "series_id": "1008539",
+        "series_type": 1,
+        "start_time": 1757090834
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8448175133",
+        "series_id": "1008543",
+        "series_type": 1,
+        "start_time": 1757092669
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8448189915",
+        "series_id": "1008557",
+        "series_type": 1,
+        "start_time": 1757092694
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8448225319",
+        "series_id": "1008549",
+        "series_type": 1,
+        "start_time": 1757094428
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8448290176",
+        "series_id": "1008557",
+        "series_type": 1,
+        "start_time": 1757097192
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8448323081",
+        "series_id": "1008549",
+        "series_type": 1,
+        "start_time": 1757098745
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8448961876",
+        "series_id": "1008678",
+        "series_type": 1,
+        "start_time": 1757145693
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8448961898",
+        "series_id": "1008679",
+        "series_type": 1,
+        "start_time": 1757145737
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8448961923",
+        "series_id": "1008680",
+        "series_type": 1,
+        "start_time": 1757145612
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8448961997",
+        "series_id": "1008681",
+        "series_type": 1,
+        "start_time": 1757145668
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449030528",
+        "series_id": "1008680",
+        "series_type": 1,
+        "start_time": 1757149815
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449034111",
+        "series_id": "1008679",
+        "series_type": 1,
+        "start_time": 1757149882
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449036139",
+        "series_id": "1008681",
+        "series_type": 1,
+        "start_time": 1757150313
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449042316",
+        "series_id": "1008678",
+        "series_type": 1,
+        "start_time": 1757150500
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449114098",
+        "series_id": "1008708",
+        "series_type": 1,
+        "start_time": 1757154588
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449132115",
+        "series_id": "1008710",
+        "series_type": 1,
+        "start_time": 1757155566
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449168759",
+        "series_id": "1008718",
+        "series_type": 1,
+        "start_time": 1757157507
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449171637",
+        "series_id": "1008719",
+        "series_type": 1,
+        "start_time": 1757157592
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449186733",
+        "series_id": "1008708",
+        "series_type": 1,
+        "start_time": 1757158307
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449262405",
+        "series_id": "1008710",
+        "series_type": 1,
+        "start_time": 1757161035
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449262800",
+        "series_id": "1008718",
+        "series_type": 1,
+        "start_time": 1757161097
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449266258",
+        "series_id": "1008719",
+        "series_type": 1,
+        "start_time": 1757161682
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449325870",
+        "series_id": "1008708",
+        "series_type": 1,
+        "start_time": 1757163812
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449364249",
+        "series_id": "1008719",
+        "series_type": 1,
+        "start_time": 1757164989
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449367944",
+        "series_id": "1008710",
+        "series_type": 1,
+        "start_time": 1757165123
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449373051",
+        "series_id": "1008747",
+        "series_type": 1,
+        "start_time": 1757165426
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449465357",
+        "series_id": "1008759",
+        "series_type": 1,
+        "start_time": 1757169417
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449477805",
+        "series_id": "1008760",
+        "series_type": 1,
+        "start_time": 1757169359
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449478853",
+        "series_id": "1008747",
+        "series_type": 1,
+        "start_time": 1757169493
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449596871",
+        "series_id": "1008760",
+        "series_type": 1,
+        "start_time": 1757173660
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449657829",
+        "series_id": "1008759",
+        "series_type": 1,
+        "start_time": 1757176006
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449730523",
+        "series_id": "1008760",
+        "series_type": 1,
+        "start_time": 1757178744
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449812647",
+        "series_id": "1008759",
+        "series_type": 1,
+        "start_time": 1757182316
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8449938910",
+        "series_id": "1008850",
+        "series_type": 1,
+        "start_time": 1757187804
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8450028444",
+        "series_id": "1008850",
+        "series_type": 1,
+        "start_time": 1757192019
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8450578598",
+        "series_id": "1008945",
+        "series_type": 1,
+        "start_time": 1757232059
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8450676946",
+        "series_id": "1008945",
+        "series_type": 1,
+        "start_time": 1757236885
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8450801018",
+        "series_id": "1008945",
+        "series_type": 1,
+        "start_time": 1757242816
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8450892039",
+        "series_id": "1008979",
+        "series_type": 1,
+        "start_time": 1757246747
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8451015743",
+        "series_id": "1008979",
+        "series_type": 1,
+        "start_time": 1757251038
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8451163837",
+        "series_id": "1009049",
+        "series_type": 1,
+        "start_time": 1757256376
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8451320602",
+        "series_id": "1009049",
+        "series_type": 1,
+        "start_time": 1757261547
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8451467455",
+        "series_id": "1009049",
+        "series_type": 1,
+        "start_time": 1757267675
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8451547891",
+        "series_id": "1009134",
+        "series_type": 1,
+        "start_time": 1757271305
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8451671758",
+        "series_id": "1009134",
+        "series_type": 1,
+        "start_time": 1757278081
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8456356386",
+        "series_id": "1009970",
+        "series_type": 1,
+        "start_time": 1757579584
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8456408416",
+        "series_id": "1009970",
+        "series_type": 1,
+        "start_time": 1757584905
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8456498646",
+        "series_id": "1009984",
+        "series_type": 1,
+        "start_time": 1757590806
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8456620817",
+        "series_id": "1009984",
+        "series_type": 1,
+        "start_time": 1757596539
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8456770626",
+        "series_id": "1010019",
+        "series_type": 1,
+        "start_time": 1757602045
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8456886907",
+        "series_id": "1010019",
+        "series_type": 1,
+        "start_time": 1757606824
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8457023058",
+        "series_id": "1010058",
+        "series_type": 1,
+        "start_time": 1757612407
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8457152687",
+        "series_id": "1010058",
+        "series_type": 1,
+        "start_time": 1757618281
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8457241577",
+        "series_id": "1010058",
+        "series_type": 1,
+        "start_time": 1757622894
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8457701049",
+        "series_id": "1010199",
+        "series_type": 1,
+        "start_time": 1757664696
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8457758995",
+        "series_id": "1010199",
+        "series_type": 1,
+        "start_time": 1757668891
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8457856206",
+        "series_id": "1010213",
+        "series_type": 1,
+        "start_time": 1757674623
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8457933650",
+        "series_id": "1010213",
+        "series_type": 1,
+        "start_time": 1757678438
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8458048475",
+        "series_id": "1010237",
+        "series_type": 1,
+        "start_time": 1757683223
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8458145799",
+        "series_id": "1010237",
+        "series_type": 1,
+        "start_time": 1757687077
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8458323214",
+        "series_id": "1010268",
+        "series_type": 1,
+        "start_time": 1757693574
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8458460625",
+        "series_id": "1010268",
+        "series_type": 1,
+        "start_time": 1757698448
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8458567498",
+        "series_id": "1010268",
+        "series_type": 1,
+        "start_time": 1757702342
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8459315753",
+        "series_id": "1010392",
+        "series_type": 1,
+        "start_time": 1757750941
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8459402480",
+        "series_id": "1010392",
+        "series_type": 1,
+        "start_time": 1757755534
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8459506710",
+        "series_id": "1010424",
+        "series_type": 1,
+        "start_time": 1757760703
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8459601896",
+        "series_id": "1010424",
+        "series_type": 1,
+        "start_time": 1757765555
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8459739606",
+        "series_id": "1010424",
+        "series_type": 1,
+        "start_time": 1757769703
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8459915275",
+        "series_id": "1010499",
+        "series_type": 1,
+        "start_time": 1757775551
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8460035179",
+        "series_id": "1010499",
+        "series_type": 1,
+        "start_time": 1757780038
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8460164236",
+        "series_id": "1010499",
+        "series_type": 1,
+        "start_time": 1757783877
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8460339590",
+        "series_id": "1010577",
+        "series_type": 1,
+        "start_time": 1757790768
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8460471023",
+        "series_id": "1010577",
+        "series_type": 1,
+        "start_time": 1757796434
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8461076257",
+        "series_id": "1010684",
+        "series_type": 1,
+        "start_time": 1757837307
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8461153370",
+        "series_id": "1010684",
+        "series_type": 1,
+        "start_time": 1757841854
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8461254706",
+        "series_id": "1010684",
+        "series_type": 1,
+        "start_time": 1757845957
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8461476910",
+        "series_id": "1010717",
+        "series_type": 2,
+        "start_time": 1757854950
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8461613337",
+        "series_id": "1010717",
+        "series_type": 2,
+        "start_time": 1757860095
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8461735141",
+        "series_id": "1010717",
+        "series_type": 2,
+        "start_time": 1757864338
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8461854486",
+        "series_id": "1010717",
+        "series_type": 2,
+        "start_time": 1757868772
+      },
+      {
+        "leagueid": 18324,
+        "match_id": "8461956309",
+        "series_id": "1010717",
+        "series_type": 2,
+        "start_time": 1757872818
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524223314",
+        "series_id": "1026442",
+        "series_type": 1,
+        "start_time": 1761206631
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524227494",
+        "series_id": "1026443",
+        "series_type": 1,
+        "start_time": 1761206488
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524279497",
+        "series_id": "1026442",
+        "series_type": 1,
+        "start_time": 1761210583
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524282610",
+        "series_id": "1026443",
+        "series_type": 1,
+        "start_time": 1761211048
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524344903",
+        "series_id": "1026452",
+        "series_type": 1,
+        "start_time": 1761215914
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524359859",
+        "series_id": "1026443",
+        "series_type": 1,
+        "start_time": 1761216074
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524424099",
+        "series_id": "1026452",
+        "series_type": 1,
+        "start_time": 1761219761
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524466226",
+        "series_id": "1026464",
+        "series_type": 1,
+        "start_time": 1761221746
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524526299",
+        "series_id": "1026475",
+        "series_type": 1,
+        "start_time": 1761224523
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524582731",
+        "series_id": "1026464",
+        "series_type": 1,
+        "start_time": 1761226521
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524635400",
+        "series_id": "1026475",
+        "series_type": 1,
+        "start_time": 1761228632
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524727225",
+        "series_id": "1026516",
+        "series_type": 1,
+        "start_time": 1761231900
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524739657",
+        "series_id": "1026475",
+        "series_type": 1,
+        "start_time": 1761232414
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524839031",
+        "series_id": "1026516",
+        "series_type": 1,
+        "start_time": 1761235956
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524864184",
+        "series_id": "1026538",
+        "series_type": 1,
+        "start_time": 1761237477
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524945673",
+        "series_id": "1026516",
+        "series_type": 1,
+        "start_time": 1761240348
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8524964454",
+        "series_id": "1026538",
+        "series_type": 1,
+        "start_time": 1761241621
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8525084966",
+        "series_id": "1026538",
+        "series_type": 1,
+        "start_time": 1761246500
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8525092804",
+        "series_id": "1026627",
+        "series_type": 1,
+        "start_time": 1761246899
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8525176208",
+        "series_id": "1026627",
+        "series_type": 1,
+        "start_time": 1761250875
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8525624195",
+        "series_id": "1026854",
+        "series_type": 1,
+        "start_time": 1761292806
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8525624245",
+        "series_id": "1026855",
+        "series_type": 1,
+        "start_time": 1761292871
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8525675271",
+        "series_id": "1026854",
+        "series_type": 1,
+        "start_time": 1761296402
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8525701054",
+        "series_id": "1026855",
+        "series_type": 1,
+        "start_time": 1761297917
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8525750149",
+        "series_id": "1026855",
+        "series_type": 1,
+        "start_time": 1761301336
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8525767585",
+        "series_id": "1026874",
+        "series_type": 1,
+        "start_time": 1761302296
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8525837322",
+        "series_id": "1026874",
+        "series_type": 1,
+        "start_time": 1761306061
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8525841888",
+        "series_id": "1026887",
+        "series_type": 1,
+        "start_time": 1761306618
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8525923442",
+        "series_id": "1026874",
+        "series_type": 1,
+        "start_time": 1761309961
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8525964685",
+        "series_id": "1026887",
+        "series_type": 1,
+        "start_time": 1761311620
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8526048356",
+        "series_id": "1026921",
+        "series_type": 1,
+        "start_time": 1761315001
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8526077489",
+        "series_id": "1026887",
+        "series_type": 1,
+        "start_time": 1761315839
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8526162093",
+        "series_id": "1026921",
+        "series_type": 1,
+        "start_time": 1761318840
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8526253311",
+        "series_id": "1026959",
+        "series_type": 1,
+        "start_time": 1761321767
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8526287192",
+        "series_id": "1026975",
+        "series_type": 1,
+        "start_time": 1761323441
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8526364023",
+        "series_id": "1026959",
+        "series_type": 1,
+        "start_time": 1761325919
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8526395799",
+        "series_id": "1026975",
+        "series_type": 1,
+        "start_time": 1761327182
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8526490115",
+        "series_id": "1027046",
+        "series_type": 1,
+        "start_time": 1761331078
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8526490218",
+        "series_id": "1026975",
+        "series_type": 1,
+        "start_time": 1761330840
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8526600683",
+        "series_id": "1027046",
+        "series_type": 1,
+        "start_time": 1761335680
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8527204055",
+        "series_id": "1027229",
+        "series_type": 1,
+        "start_time": 1761379202
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8527206687",
+        "series_id": "1027233",
+        "series_type": 1,
+        "start_time": 1761379239
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8527277198",
+        "series_id": "1027233",
+        "series_type": 1,
+        "start_time": 1761382796
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8527314625",
+        "series_id": "1027229",
+        "series_type": 1,
+        "start_time": 1761384780
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8527386933",
+        "series_id": "1027291",
+        "series_type": 1,
+        "start_time": 1761388538
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8527395643",
+        "series_id": "1027229",
+        "series_type": 1,
+        "start_time": 1761388980
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8527489896",
+        "series_id": "1027291",
+        "series_type": 1,
+        "start_time": 1761393061
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8527509209",
+        "series_id": "1027327",
+        "series_type": 1,
+        "start_time": 1761394380
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8527608636",
+        "series_id": "1027291",
+        "series_type": 1,
+        "start_time": 1761397693
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8527610890",
+        "series_id": "1027327",
+        "series_type": 1,
+        "start_time": 1761397549
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8527739518",
+        "series_id": "1027411",
+        "series_type": 1,
+        "start_time": 1761402120
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8527782901",
+        "series_id": "1027424",
+        "series_type": 1,
+        "start_time": 1761403677
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8527867067",
+        "series_id": "1027411",
+        "series_type": 1,
+        "start_time": 1761406200
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8527923420",
+        "series_id": "1027424",
+        "series_type": 1,
+        "start_time": 1761408176
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8528036450",
+        "series_id": "1027498",
+        "series_type": 1,
+        "start_time": 1761412140
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8528068483",
+        "series_id": "1027424",
+        "series_type": 1,
+        "start_time": 1761412860
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8528159562",
+        "series_id": "1027498",
+        "series_type": 1,
+        "start_time": 1761416220
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8528227419",
+        "series_id": "1027553",
+        "series_type": 1,
+        "start_time": 1761419096
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8528334065",
+        "series_id": "1027553",
+        "series_type": 1,
+        "start_time": 1761423354
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8528426776",
+        "series_id": "1027553",
+        "series_type": 1,
+        "start_time": 1761427917
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8529172703",
+        "series_id": "1027828",
+        "series_type": 1,
+        "start_time": 1761476400
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8529178164",
+        "series_id": "1027829",
+        "series_type": 1,
+        "start_time": 1761476426
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8529257007",
+        "series_id": "1027828",
+        "series_type": 1,
+        "start_time": 1761479340
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8529291504",
+        "series_id": "1027829",
+        "series_type": 1,
+        "start_time": 1761480966
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8529370680",
+        "series_id": "1027828",
+        "series_type": 1,
+        "start_time": 1761483480
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8529399494",
+        "series_id": "1027829",
+        "series_type": 1,
+        "start_time": 1761484434
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8529560732",
+        "series_id": "1027925",
+        "series_type": 1,
+        "start_time": 1761489841
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8529571832",
+        "series_id": "1027927",
+        "series_type": 1,
+        "start_time": 1761489795
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8529703221",
+        "series_id": "1027925",
+        "series_type": 1,
+        "start_time": 1761494340
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8529703467",
+        "series_id": "1027927",
+        "series_type": 1,
+        "start_time": 1761494279
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8529834731",
+        "series_id": "1027927",
+        "series_type": 1,
+        "start_time": 1761499142
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8529852915",
+        "series_id": "1028001",
+        "series_type": 1,
+        "start_time": 1761499642
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8529940681",
+        "series_id": "1028001",
+        "series_type": 1,
+        "start_time": 1761503040
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8529979269",
+        "series_id": "1028044",
+        "series_type": 1,
+        "start_time": 1761504894
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8530106006",
+        "series_id": "1028044",
+        "series_type": 1,
+        "start_time": 1761510233
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8530181004",
+        "series_id": "1028044",
+        "series_type": 1,
+        "start_time": 1761514193
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8530762989",
+        "series_id": "1028251",
+        "series_type": 1,
+        "start_time": 1761562815
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8530855505",
+        "series_id": "1028251",
+        "series_type": 1,
+        "start_time": 1761566930
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8531000461",
+        "series_id": "1028291",
+        "series_type": 1,
+        "start_time": 1761572880
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8531103673",
+        "series_id": "1028291",
+        "series_type": 1,
+        "start_time": 1761576420
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8531221816",
+        "series_id": "1028291",
+        "series_type": 1,
+        "start_time": 1761580800
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8531359648",
+        "series_id": "1028386",
+        "series_type": 1,
+        "start_time": 1761586260
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8531504889",
+        "series_id": "1028386",
+        "series_type": 1,
+        "start_time": 1761592500
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8531584014",
+        "series_id": "1028386",
+        "series_type": 1,
+        "start_time": 1761596280
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8532090226",
+        "series_id": "1028562",
+        "series_type": 1,
+        "start_time": 1761642001
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8532150044",
+        "series_id": "1028562",
+        "series_type": 1,
+        "start_time": 1761645600
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8532223085",
+        "series_id": "1028562",
+        "series_type": 1,
+        "start_time": 1761649850
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8532316401",
+        "series_id": "1028595",
+        "series_type": 1,
+        "start_time": 1761655258
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8532434830",
+        "series_id": "1028595",
+        "series_type": 1,
+        "start_time": 1761659520
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8532579398",
+        "series_id": "1028649",
+        "series_type": 1,
+        "start_time": 1761664683
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8532692032",
+        "series_id": "1028649",
+        "series_type": 1,
+        "start_time": 1761668725
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8532803539",
+        "series_id": "1028712",
+        "series_type": 1,
+        "start_time": 1761673500
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8532910112",
+        "series_id": "1028712",
+        "series_type": 1,
+        "start_time": 1761678120
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8533017234",
+        "series_id": "1028712",
+        "series_type": 1,
+        "start_time": 1761682980
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8533754138",
+        "series_id": "1028992",
+        "series_type": 1,
+        "start_time": 1761741000
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8533849342",
+        "series_id": "1028992",
+        "series_type": 1,
+        "start_time": 1761744768
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8533940290",
+        "series_id": "1028992",
+        "series_type": 1,
+        "start_time": 1761748213
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8534125414",
+        "series_id": "1029061",
+        "series_type": 1,
+        "start_time": 1761755163
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8534224202",
+        "series_id": "1029061",
+        "series_type": 1,
+        "start_time": 1761759225
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8534290019",
+        "series_id": "1029061",
+        "series_type": 1,
+        "start_time": 1761762233
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8536499892",
+        "series_id": "1029680",
+        "series_type": 1,
+        "start_time": 1761908403
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8536597199",
+        "series_id": "1029680",
+        "series_type": 1,
+        "start_time": 1761912605
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8536705879",
+        "series_id": "1029680",
+        "series_type": 1,
+        "start_time": 1761917211
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8536926646",
+        "series_id": "1029803",
+        "series_type": 1,
+        "start_time": 1761925115
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8537079939",
+        "series_id": "1029803",
+        "series_type": 1,
+        "start_time": 1761930845
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8537191281",
+        "series_id": "1029803",
+        "series_type": 1,
+        "start_time": 1761935400
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8537328580",
+        "series_id": "1029914",
+        "series_type": 1,
+        "start_time": 1761942180
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8537408983",
+        "series_id": "1029928",
+        "series_type": 1,
+        "start_time": 1761946069
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8537466319",
+        "series_id": "1029928",
+        "series_type": 1,
+        "start_time": 1761949960
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8538032560",
+        "series_id": "1030053",
+        "series_type": 1,
+        "start_time": 1761994800
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8538145798",
+        "series_id": "1030053",
+        "series_type": 1,
+        "start_time": 1761998944
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8538284384",
+        "series_id": "1030053",
+        "series_type": 1,
+        "start_time": 1762004352
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8538454488",
+        "series_id": "1030170",
+        "series_type": 1,
+        "start_time": 1762010404
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8538597819",
+        "series_id": "1030170",
+        "series_type": 1,
+        "start_time": 1762014778
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8538716056",
+        "series_id": "1030170",
+        "series_type": 1,
+        "start_time": 1762019039
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8538849304",
+        "series_id": "1030306",
+        "series_type": 1,
+        "start_time": 1762025943
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8538982213",
+        "series_id": "1030306",
+        "series_type": 1,
+        "start_time": 1762030441
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8539067262",
+        "series_id": "1030306",
+        "series_type": 1,
+        "start_time": 1762035184
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8539809790",
+        "series_id": "1030603",
+        "series_type": 1,
+        "start_time": 1762084800
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8539982033",
+        "series_id": "1030603",
+        "series_type": 1,
+        "start_time": 1762089718
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8540189130",
+        "series_id": "1030738",
+        "series_type": 2,
+        "start_time": 1762098123
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8540357223",
+        "series_id": "1030738",
+        "series_type": 2,
+        "start_time": 1762102852
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8540450895",
+        "series_id": "1030738",
+        "series_type": 2,
+        "start_time": 1762106640
+      },
+      {
+        "leagueid": 18863,
+        "match_id": "8540545264",
+        "series_id": "1030738",
+        "series_type": 2,
+        "start_time": 1762110707
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8559446424",
+        "series_id": "1035696",
+        "series_type": 1,
+        "start_time": 1763193701
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8559446465",
+        "series_id": "1035697",
+        "series_type": 1,
+        "start_time": 1763193634
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8559508113",
+        "series_id": "1035697",
+        "series_type": 1,
+        "start_time": 1763197029
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8559540162",
+        "series_id": "1035696",
+        "series_type": 1,
+        "start_time": 1763198393
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8559581280",
+        "series_id": "1035741",
+        "series_type": 1,
+        "start_time": 1763200600
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8559667418",
+        "series_id": "1035763",
+        "series_type": 1,
+        "start_time": 1763204549
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8559668848",
+        "series_id": "1035741",
+        "series_type": 1,
+        "start_time": 1763204502
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8559752687",
+        "series_id": "1035763",
+        "series_type": 1,
+        "start_time": 1763207683
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8559761804",
+        "series_id": "1035800",
+        "series_type": 1,
+        "start_time": 1763208190
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8559865390",
+        "series_id": "1035763",
+        "series_type": 1,
+        "start_time": 1763211848
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8559906209",
+        "series_id": "1035800",
+        "series_type": 1,
+        "start_time": 1763213169
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8560015897",
+        "series_id": "1035897",
+        "series_type": 1,
+        "start_time": 1763217160
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8560020571",
+        "series_id": "1035901",
+        "series_type": 1,
+        "start_time": 1763216976
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8560168584",
+        "series_id": "1035901",
+        "series_type": 1,
+        "start_time": 1763221243
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8560217159",
+        "series_id": "1035897",
+        "series_type": 1,
+        "start_time": 1763222709
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8560307167",
+        "series_id": "1035897",
+        "series_type": 1,
+        "start_time": 1763225655
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8560413451",
+        "series_id": "1035992",
+        "series_type": 1,
+        "start_time": 1763229184
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8560525197",
+        "series_id": "1035992",
+        "series_type": 1,
+        "start_time": 1763233046
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8561344901",
+        "series_id": "1036199",
+        "series_type": 1,
+        "start_time": 1763280032
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8561344949",
+        "series_id": "1036200",
+        "series_type": 1,
+        "start_time": 1763280077
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8561413841",
+        "series_id": "1036200",
+        "series_type": 1,
+        "start_time": 1763283301
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8561445240",
+        "series_id": "1036199",
+        "series_type": 1,
+        "start_time": 1763284746
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8561497040",
+        "series_id": "1036200",
+        "series_type": 1,
+        "start_time": 1763287098
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8561521952",
+        "series_id": "1036255",
+        "series_type": 1,
+        "start_time": 1763288168
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8561623439",
+        "series_id": "1036285",
+        "series_type": 1,
+        "start_time": 1763292258
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8561629941",
+        "series_id": "1036255",
+        "series_type": 1,
+        "start_time": 1763292433
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8561739800",
+        "series_id": "1036285",
+        "series_type": 1,
+        "start_time": 1763296295
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8561770671",
+        "series_id": "1036346",
+        "series_type": 1,
+        "start_time": 1763297350
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8561865161",
+        "series_id": "1036285",
+        "series_type": 1,
+        "start_time": 1763300111
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8561894402",
+        "series_id": "1036346",
+        "series_type": 1,
+        "start_time": 1763301011
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8562031459",
+        "series_id": "1036417",
+        "series_type": 1,
+        "start_time": 1763304970
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8562039870",
+        "series_id": "1036420",
+        "series_type": 1,
+        "start_time": 1763305262
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8562149011",
+        "series_id": "1036417",
+        "series_type": 1,
+        "start_time": 1763308725
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8562189069",
+        "series_id": "1036420",
+        "series_type": 1,
+        "start_time": 1763309861
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8562314380",
+        "series_id": "1036491",
+        "series_type": 1,
+        "start_time": 1763314366
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8562458587",
+        "series_id": "1036491",
+        "series_type": 1,
+        "start_time": 1763319803
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8562561579",
+        "series_id": "1036491",
+        "series_type": 1,
+        "start_time": 1763324012
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563095438",
+        "series_id": "1036703",
+        "series_type": 1,
+        "start_time": 1763366503
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563095458",
+        "series_id": "1036704",
+        "series_type": 1,
+        "start_time": 1763366424
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563144244",
+        "series_id": "1036704",
+        "series_type": 1,
+        "start_time": 1763370390
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563147439",
+        "series_id": "1036703",
+        "series_type": 1,
+        "start_time": 1763370216
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563191677",
+        "series_id": "1036703",
+        "series_type": 1,
+        "start_time": 1763373599
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563210674",
+        "series_id": "1036716",
+        "series_type": 1,
+        "start_time": 1763374920
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563268789",
+        "series_id": "1036725",
+        "series_type": 1,
+        "start_time": 1763378168
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563281917",
+        "series_id": "1036716",
+        "series_type": 1,
+        "start_time": 1763378949
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563350554",
+        "series_id": "1036725",
+        "series_type": 1,
+        "start_time": 1763381938
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563390941",
+        "series_id": "1036756",
+        "series_type": 1,
+        "start_time": 1763383624
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563461204",
+        "series_id": "1036777",
+        "series_type": 1,
+        "start_time": 1763386143
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563511304",
+        "series_id": "1036756",
+        "series_type": 1,
+        "start_time": 1763388030
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563567049",
+        "series_id": "1036777",
+        "series_type": 1,
+        "start_time": 1763389804
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563648513",
+        "series_id": "1036811",
+        "series_type": 1,
+        "start_time": 1763392638
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563649022",
+        "series_id": "1036777",
+        "series_type": 1,
+        "start_time": 1763392627
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563753696",
+        "series_id": "1036827",
+        "series_type": 1,
+        "start_time": 1763396260
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563765883",
+        "series_id": "1036811",
+        "series_type": 1,
+        "start_time": 1763396823
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8563854851",
+        "series_id": "1036827",
+        "series_type": 1,
+        "start_time": 1763400246
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8564599807",
+        "series_id": "1037020",
+        "series_type": 1,
+        "start_time": 1763452813
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8564599835",
+        "series_id": "1037021",
+        "series_type": 1,
+        "start_time": 1763452989
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8564647553",
+        "series_id": "1037021",
+        "series_type": 1,
+        "start_time": 1763456343
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8564653658",
+        "series_id": "1037020",
+        "series_type": 1,
+        "start_time": 1763456764
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8564700209",
+        "series_id": "1037020",
+        "series_type": 1,
+        "start_time": 1763460108
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8564717509",
+        "series_id": "1037021",
+        "series_type": 1,
+        "start_time": 1763461224
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8564790199",
+        "series_id": "1037040",
+        "series_type": 1,
+        "start_time": 1763465486
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8564803818",
+        "series_id": "1037044",
+        "series_type": 1,
+        "start_time": 1763466025
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8564890979",
+        "series_id": "1037044",
+        "series_type": 1,
+        "start_time": 1763469793
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8564902816",
+        "series_id": "1037040",
+        "series_type": 1,
+        "start_time": 1763470216
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8564999206",
+        "series_id": "1037044",
+        "series_type": 1,
+        "start_time": 1763473718
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8565032937",
+        "series_id": "1037104",
+        "series_type": 1,
+        "start_time": 1763474831
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8565136926",
+        "series_id": "1037129",
+        "series_type": 1,
+        "start_time": 1763478416
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8565187933",
+        "series_id": "1037104",
+        "series_type": 1,
+        "start_time": 1763480108
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8565317670",
+        "series_id": "1037129",
+        "series_type": 1,
+        "start_time": 1763484970
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8566063733",
+        "series_id": "1037406",
+        "series_type": 1,
+        "start_time": 1763539225
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8566115708",
+        "series_id": "1037406",
+        "series_type": 1,
+        "start_time": 1763543243
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8566178407",
+        "series_id": "1037415",
+        "series_type": 1,
+        "start_time": 1763547626
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8566249805",
+        "series_id": "1037415",
+        "series_type": 1,
+        "start_time": 1763551636
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8566338044",
+        "series_id": "1037415",
+        "series_type": 1,
+        "start_time": 1763555680
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8566440025",
+        "series_id": "1037478",
+        "series_type": 1,
+        "start_time": 1763559662
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8566575682",
+        "series_id": "1037478",
+        "series_type": 1,
+        "start_time": 1763564535
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8566721284",
+        "series_id": "1037478",
+        "series_type": 1,
+        "start_time": 1763570159
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8567510660",
+        "series_id": "1037733",
+        "series_type": 1,
+        "start_time": 1763625772
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8567561632",
+        "series_id": "1037733",
+        "series_type": 1,
+        "start_time": 1763629628
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8567602441",
+        "series_id": "1037733",
+        "series_type": 1,
+        "start_time": 1763632661
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8567657243",
+        "series_id": "1037746",
+        "series_type": 1,
+        "start_time": 1763636214
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8567739646",
+        "series_id": "1037746",
+        "series_type": 1,
+        "start_time": 1763640427
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8567870841",
+        "series_id": "1037800",
+        "series_type": 1,
+        "start_time": 1763645654
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8568000516",
+        "series_id": "1037800",
+        "series_type": 1,
+        "start_time": 1763650233
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8568096717",
+        "series_id": "1037800",
+        "series_type": 1,
+        "start_time": 1763653866
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8568207580",
+        "series_id": "1037873",
+        "series_type": 1,
+        "start_time": 1763658155
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8568316530",
+        "series_id": "1037873",
+        "series_type": 1,
+        "start_time": 1763662553
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8568979829",
+        "series_id": "1038129",
+        "series_type": 1,
+        "start_time": 1763712004
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8569028066",
+        "series_id": "1038129",
+        "series_type": 1,
+        "start_time": 1763715553
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8569093169",
+        "series_id": "1038145",
+        "series_type": 1,
+        "start_time": 1763719938
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8569161346",
+        "series_id": "1038145",
+        "series_type": 1,
+        "start_time": 1763723763
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8569237006",
+        "series_id": "1038145",
+        "series_type": 1,
+        "start_time": 1763727479
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8569364606",
+        "series_id": "1038192",
+        "series_type": 1,
+        "start_time": 1763732337
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8569460372",
+        "series_id": "1038192",
+        "series_type": 1,
+        "start_time": 1763735590
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8569592391",
+        "series_id": "1038192",
+        "series_type": 1,
+        "start_time": 1763739946
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8569788728",
+        "series_id": "1038288",
+        "series_type": 1,
+        "start_time": 1763746854
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8569914503",
+        "series_id": "1038288",
+        "series_type": 1,
+        "start_time": 1763751836
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8570012520",
+        "series_id": "1038288",
+        "series_type": 1,
+        "start_time": 1763755972
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8570633976",
+        "series_id": "1038555",
+        "series_type": 1,
+        "start_time": 1763798414
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8570710804",
+        "series_id": "1038555",
+        "series_type": 1,
+        "start_time": 1763802495
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8570776037",
+        "series_id": "1038555",
+        "series_type": 1,
+        "start_time": 1763805718
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8570874935",
+        "series_id": "1038621",
+        "series_type": 1,
+        "start_time": 1763810353
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8570969478",
+        "series_id": "1038621",
+        "series_type": 1,
+        "start_time": 1763814076
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8571126998",
+        "series_id": "1038719",
+        "series_type": 1,
+        "start_time": 1763819427
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8571247569",
+        "series_id": "1038719",
+        "series_type": 1,
+        "start_time": 1763823160
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8571364449",
+        "series_id": "1038719",
+        "series_type": 1,
+        "start_time": 1763826709
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8571495717",
+        "series_id": "1038820",
+        "series_type": 1,
+        "start_time": 1763831115
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8571606565",
+        "series_id": "1038820",
+        "series_type": 1,
+        "start_time": 1763834953
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8571700292",
+        "series_id": "1038820",
+        "series_type": 1,
+        "start_time": 1763838454
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8572546517",
+        "series_id": "1039062",
+        "series_type": 1,
+        "start_time": 1763888685
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8572646777",
+        "series_id": "1039062",
+        "series_type": 1,
+        "start_time": 1763892992
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8572758153",
+        "series_id": "1039062",
+        "series_type": 1,
+        "start_time": 1763897576
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8572973892",
+        "series_id": "1039213",
+        "series_type": 2,
+        "start_time": 1763904686
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8573136306",
+        "series_id": "1039213",
+        "series_type": 2,
+        "start_time": 1763909614
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8573257030",
+        "series_id": "1039213",
+        "series_type": 2,
+        "start_time": 1763913464
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8573374192",
+        "series_id": "1039213",
+        "series_type": 2,
+        "start_time": 1763917561
+      },
+      {
+        "leagueid": 18920,
+        "match_id": "8573489164",
+        "series_id": "1039213",
+        "series_type": 2,
+        "start_time": 1763921777
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598614413",
+        "series_id": "1045205",
+        "series_type": 1,
+        "start_time": 1765364201
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598615034",
+        "series_id": "1045206",
+        "series_type": 1,
+        "start_time": 1765364188
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598616570",
+        "series_id": "1045207",
+        "series_type": 1,
+        "start_time": 1765364512
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598618322",
+        "series_id": "1045209",
+        "series_type": 1,
+        "start_time": 1765364421
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598681318",
+        "series_id": "1045207",
+        "series_type": 1,
+        "start_time": 1765368180
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598682516",
+        "series_id": "1045205",
+        "series_type": 1,
+        "start_time": 1765368001
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598695323",
+        "series_id": "1045209",
+        "series_type": 1,
+        "start_time": 1765368861
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598716877",
+        "series_id": "1045206",
+        "series_type": 1,
+        "start_time": 1765369883
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598808366",
+        "series_id": "1045206",
+        "series_type": 1,
+        "start_time": 1765373651
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598861477",
+        "series_id": "1045266",
+        "series_type": 1,
+        "start_time": 1765376702
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598883977",
+        "series_id": "1045271",
+        "series_type": 1,
+        "start_time": 1765376708
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598888081",
+        "series_id": "1045274",
+        "series_type": 1,
+        "start_time": 1765376828
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598918355",
+        "series_id": "1045279",
+        "series_type": 1,
+        "start_time": 1765378205
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598982946",
+        "series_id": "1045271",
+        "series_type": 1,
+        "start_time": 1765380300
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8598987393",
+        "series_id": "1045266",
+        "series_type": 1,
+        "start_time": 1765380361
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599036653",
+        "series_id": "1045279",
+        "series_type": 1,
+        "start_time": 1765382130
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599037388",
+        "series_id": "1045274",
+        "series_type": 1,
+        "start_time": 1765382220
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599091798",
+        "series_id": "1045266",
+        "series_type": 1,
+        "start_time": 1765384741
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599202972",
+        "series_id": "1045333",
+        "series_type": 1,
+        "start_time": 1765389301
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599203083",
+        "series_id": "1045335",
+        "series_type": 1,
+        "start_time": 1765389307
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599208552",
+        "series_id": "1045339",
+        "series_type": 1,
+        "start_time": 1765389301
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599219039",
+        "series_id": "1045338",
+        "series_type": 1,
+        "start_time": 1765389388
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599269948",
+        "series_id": "1045333",
+        "series_type": 1,
+        "start_time": 1765392481
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599294530",
+        "series_id": "1045339",
+        "series_type": 1,
+        "start_time": 1765393141
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599300834",
+        "series_id": "1045338",
+        "series_type": 1,
+        "start_time": 1765393507
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599308014",
+        "series_id": "1045335",
+        "series_type": 1,
+        "start_time": 1765393988
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599982169",
+        "series_id": "1045541",
+        "series_type": 1,
+        "start_time": 1765450500
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599992855",
+        "series_id": "1045543",
+        "series_type": 1,
+        "start_time": 1765450595
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599997748",
+        "series_id": "1045545",
+        "series_type": 1,
+        "start_time": 1765450505
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8599998293",
+        "series_id": "1045547",
+        "series_type": 1,
+        "start_time": 1765450562
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600066945",
+        "series_id": "1045545",
+        "series_type": 1,
+        "start_time": 1765454523
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600068614",
+        "series_id": "1045543",
+        "series_type": 1,
+        "start_time": 1765454882
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600072883",
+        "series_id": "1045547",
+        "series_type": 1,
+        "start_time": 1765454760
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600079155",
+        "series_id": "1045541",
+        "series_type": 1,
+        "start_time": 1765455361
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600165105",
+        "series_id": "1045545",
+        "series_type": 1,
+        "start_time": 1765459076
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600178151",
+        "series_id": "1045547",
+        "series_type": 1,
+        "start_time": 1765459330
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600242335",
+        "series_id": "1045599",
+        "series_type": 1,
+        "start_time": 1765463101
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600272071",
+        "series_id": "1045603",
+        "series_type": 1,
+        "start_time": 1765463163
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600296260",
+        "series_id": "1045607",
+        "series_type": 1,
+        "start_time": 1765463882
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600296592",
+        "series_id": "1045608",
+        "series_type": 1,
+        "start_time": 1765464060
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600366031",
+        "series_id": "1045599",
+        "series_type": 1,
+        "start_time": 1765466821
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600392329",
+        "series_id": "1045603",
+        "series_type": 1,
+        "start_time": 1765467423
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600397564",
+        "series_id": "1045608",
+        "series_type": 1,
+        "start_time": 1765467722
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600403650",
+        "series_id": "1045607",
+        "series_type": 1,
+        "start_time": 1765467488
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600459259",
+        "series_id": "1045599",
+        "series_type": 1,
+        "start_time": 1765470601
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600472700",
+        "series_id": "1045607",
+        "series_type": 1,
+        "start_time": 1765470839
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600488743",
+        "series_id": "1045603",
+        "series_type": 1,
+        "start_time": 1765471620
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600568696",
+        "series_id": "1045658",
+        "series_type": 1,
+        "start_time": 1765475701
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600578717",
+        "series_id": "1045661",
+        "series_type": 1,
+        "start_time": 1765475698
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600597239",
+        "series_id": "1045662",
+        "series_type": 1,
+        "start_time": 1765475907
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600597494",
+        "series_id": "1045666",
+        "series_type": 1,
+        "start_time": 1765476541
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600679706",
+        "series_id": "1045666",
+        "series_type": 1,
+        "start_time": 1765480622
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600683075",
+        "series_id": "1045658",
+        "series_type": 1,
+        "start_time": 1765480621
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600691524",
+        "series_id": "1045661",
+        "series_type": 1,
+        "start_time": 1765481104
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600724673",
+        "series_id": "1045662",
+        "series_type": 1,
+        "start_time": 1765482547
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600768084",
+        "series_id": "1045658",
+        "series_type": 1,
+        "start_time": 1765484881
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8600824688",
+        "series_id": "1045662",
+        "series_type": 1,
+        "start_time": 1765488300
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601388908",
+        "series_id": "1045819",
+        "series_type": 1,
+        "start_time": 1765536900
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601389598",
+        "series_id": "1045820",
+        "series_type": 1,
+        "start_time": 1765536900
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601391721",
+        "series_id": "1045821",
+        "series_type": 1,
+        "start_time": 1765537007
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601394847",
+        "series_id": "1045822",
+        "series_type": 1,
+        "start_time": 1765536958
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601448564",
+        "series_id": "1045821",
+        "series_type": 1,
+        "start_time": 1765540260
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601455148",
+        "series_id": "1045819",
+        "series_type": 1,
+        "start_time": 1765540800
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601469482",
+        "series_id": "1045820",
+        "series_type": 1,
+        "start_time": 1765541279
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601486244",
+        "series_id": "1045822",
+        "series_type": 1,
+        "start_time": 1765542180
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601593521",
+        "series_id": "1045822",
+        "series_type": 1,
+        "start_time": 1765546560
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601693261",
+        "series_id": "1045856",
+        "series_type": 1,
+        "start_time": 1765549813
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601697720",
+        "series_id": "1045863",
+        "series_type": 1,
+        "start_time": 1765549964
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601713100",
+        "series_id": "1045868",
+        "series_type": 1,
+        "start_time": 1765550472
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601742840",
+        "series_id": "1045873",
+        "series_type": 1,
+        "start_time": 1765551460
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601802928",
+        "series_id": "1045856",
+        "series_type": 1,
+        "start_time": 1765554299
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601823184",
+        "series_id": "1045868",
+        "series_type": 1,
+        "start_time": 1765554125
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601832066",
+        "series_id": "1045863",
+        "series_type": 1,
+        "start_time": 1765554421
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601850047",
+        "series_id": "1045873",
+        "series_type": 1,
+        "start_time": 1765555021
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601935358",
+        "series_id": "1045856",
+        "series_type": 1,
+        "start_time": 1765558496
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8601973291",
+        "series_id": "1045868",
+        "series_type": 1,
+        "start_time": 1765559945
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8602040130",
+        "series_id": "1045929",
+        "series_type": 1,
+        "start_time": 1765562201
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8602058022",
+        "series_id": "1045930",
+        "series_type": 1,
+        "start_time": 1765562262
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8602073392",
+        "series_id": "1045940",
+        "series_type": 1,
+        "start_time": 1765563487
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8602105739",
+        "series_id": "1045951",
+        "series_type": 1,
+        "start_time": 1765565101
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8602157582",
+        "series_id": "1045930",
+        "series_type": 1,
+        "start_time": 1765566240
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8602181486",
+        "series_id": "1045929",
+        "series_type": 1,
+        "start_time": 1765567264
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8602183326",
+        "series_id": "1045940",
+        "series_type": 1,
+        "start_time": 1765568292
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8602246766",
+        "series_id": "1045951",
+        "series_type": 1,
+        "start_time": 1765569720
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8602309910",
+        "series_id": "1045929",
+        "series_type": 1,
+        "start_time": 1765571664
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8602376621",
+        "series_id": "1045951",
+        "series_type": 1,
+        "start_time": 1765574758
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603054525",
+        "series_id": "1046184",
+        "series_type": 1,
+        "start_time": 1765623300
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603056442",
+        "series_id": "1046185",
+        "series_type": 1,
+        "start_time": 1765623320
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603059957",
+        "series_id": "1046187",
+        "series_type": 1,
+        "start_time": 1765623300
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603074586",
+        "series_id": "1046189",
+        "series_type": 1,
+        "start_time": 1765623614
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603132303",
+        "series_id": "1046185",
+        "series_type": 1,
+        "start_time": 1765627081
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603138581",
+        "series_id": "1046184",
+        "series_type": 1,
+        "start_time": 1765627021
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603145326",
+        "series_id": "1046187",
+        "series_type": 1,
+        "start_time": 1765627140
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603199591",
+        "series_id": "1046189",
+        "series_type": 1,
+        "start_time": 1765629001
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603371981",
+        "series_id": "1046271",
+        "series_type": 1,
+        "start_time": 1765636287
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603371983",
+        "series_id": "1046272",
+        "series_type": 1,
+        "start_time": 1765635901
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603372377",
+        "series_id": "1046274",
+        "series_type": 1,
+        "start_time": 1765635901
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603380188",
+        "series_id": "1046276",
+        "series_type": 1,
+        "start_time": 1765635973
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603488410",
+        "series_id": "1046271",
+        "series_type": 1,
+        "start_time": 1765639861
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603495438",
+        "series_id": "1046274",
+        "series_type": 1,
+        "start_time": 1765639983
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603500020",
+        "series_id": "1046276",
+        "series_type": 1,
+        "start_time": 1765640280
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603501608",
+        "series_id": "1046272",
+        "series_type": 1,
+        "start_time": 1765640282
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603604691",
+        "series_id": "1046276",
+        "series_type": 1,
+        "start_time": 1765643880
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603614526",
+        "series_id": "1046274",
+        "series_type": 1,
+        "start_time": 1765644654
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603709082",
+        "series_id": "1046354",
+        "series_type": 1,
+        "start_time": 1765648622
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603714760",
+        "series_id": "1046356",
+        "series_type": 1,
+        "start_time": 1765648500
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603724740",
+        "series_id": "1046361",
+        "series_type": 1,
+        "start_time": 1765648507
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603728193",
+        "series_id": "1046363",
+        "series_type": 1,
+        "start_time": 1765648500
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603810835",
+        "series_id": "1046363",
+        "series_type": 1,
+        "start_time": 1765652100
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603847906",
+        "series_id": "1046361",
+        "series_type": 1,
+        "start_time": 1765653601
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603850215",
+        "series_id": "1046354",
+        "series_type": 1,
+        "start_time": 1765653978
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603884585",
+        "series_id": "1046356",
+        "series_type": 1,
+        "start_time": 1765655042
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603895710",
+        "series_id": "1046363",
+        "series_type": 1,
+        "start_time": 1765655880
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8603931041",
+        "series_id": "1046361",
+        "series_type": 1,
+        "start_time": 1765657441
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8604733543",
+        "series_id": "1046613",
+        "series_type": 1,
+        "start_time": 1765709785
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8604733776",
+        "series_id": "1046614",
+        "series_type": 1,
+        "start_time": 1765709712
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8604734208",
+        "series_id": "1046615",
+        "series_type": 1,
+        "start_time": 1765709703
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8604735932",
+        "series_id": "1046616",
+        "series_type": 1,
+        "start_time": 1765709700
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8604809016",
+        "series_id": "1046613",
+        "series_type": 1,
+        "start_time": 1765713060
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8604819918",
+        "series_id": "1046615",
+        "series_type": 1,
+        "start_time": 1765713361
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8604847489",
+        "series_id": "1046616",
+        "series_type": 1,
+        "start_time": 1765714080
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8604851194",
+        "series_id": "1046614",
+        "series_type": 1,
+        "start_time": 1765714502
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8604888305",
+        "series_id": "1046613",
+        "series_type": 1,
+        "start_time": 1765716061
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8604935721",
+        "series_id": "1046615",
+        "series_type": 1,
+        "start_time": 1765717740
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8604941293",
+        "series_id": "1046614",
+        "series_type": 1,
+        "start_time": 1765717560
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8604974662",
+        "series_id": "1046616",
+        "series_type": 1,
+        "start_time": 1765718820
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605069135",
+        "series_id": "1046710",
+        "series_type": 1,
+        "start_time": 1765722301
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605069558",
+        "series_id": "1046711",
+        "series_type": 1,
+        "start_time": 1765722841
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605070909",
+        "series_id": "1046712",
+        "series_type": 1,
+        "start_time": 1765722303
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605115782",
+        "series_id": "1046722",
+        "series_type": 1,
+        "start_time": 1765723500
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605190938",
+        "series_id": "1046712",
+        "series_type": 1,
+        "start_time": 1765726623
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605192234",
+        "series_id": "1046710",
+        "series_type": 1,
+        "start_time": 1765726440
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605207735",
+        "series_id": "1046711",
+        "series_type": 1,
+        "start_time": 1765726876
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605215449",
+        "series_id": "1046722",
+        "series_type": 1,
+        "start_time": 1765727103
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605308834",
+        "series_id": "1046710",
+        "series_type": 1,
+        "start_time": 1765730763
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605323294",
+        "series_id": "1046712",
+        "series_type": 1,
+        "start_time": 1765731604
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605403905",
+        "series_id": "1046793",
+        "series_type": 1,
+        "start_time": 1765734904
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605411433",
+        "series_id": "1046798",
+        "series_type": 1,
+        "start_time": 1765734970
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605437813",
+        "series_id": "1046808",
+        "series_type": 1,
+        "start_time": 1765735988
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605445080",
+        "series_id": "1046812",
+        "series_type": 1,
+        "start_time": 1765736521
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605513023",
+        "series_id": "1046793",
+        "series_type": 1,
+        "start_time": 1765739641
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605514511",
+        "series_id": "1046798",
+        "series_type": 1,
+        "start_time": 1765739580
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605532351",
+        "series_id": "1046808",
+        "series_type": 1,
+        "start_time": 1765740300
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605543293",
+        "series_id": "1046812",
+        "series_type": 1,
+        "start_time": 1765740900
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8605626905",
+        "series_id": "1046808",
+        "series_type": 1,
+        "start_time": 1765744741
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606200519",
+        "series_id": "1046986",
+        "series_type": 1,
+        "start_time": 1765796103
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606204577",
+        "series_id": "1046988",
+        "series_type": 1,
+        "start_time": 1765796123
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606206987",
+        "series_id": "1046989",
+        "series_type": 1,
+        "start_time": 1765796100
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606207935",
+        "series_id": "1046990",
+        "series_type": 1,
+        "start_time": 1765796143
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606267682",
+        "series_id": "1046988",
+        "series_type": 1,
+        "start_time": 1765799701
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606284643",
+        "series_id": "1046990",
+        "series_type": 1,
+        "start_time": 1765800915
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606288088",
+        "series_id": "1046986",
+        "series_type": 1,
+        "start_time": 1765800541
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606298412",
+        "series_id": "1046989",
+        "series_type": 1,
+        "start_time": 1765801201
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606379791",
+        "series_id": "1046989",
+        "series_type": 1,
+        "start_time": 1765804888
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606394749",
+        "series_id": "1046990",
+        "series_type": 1,
+        "start_time": 1765805463
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606477178",
+        "series_id": "1047029",
+        "series_type": 1,
+        "start_time": 1765808701
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606484740",
+        "series_id": "1047032",
+        "series_type": 1,
+        "start_time": 1765808701
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606495310",
+        "series_id": "1047034",
+        "series_type": 1,
+        "start_time": 1765809900
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606503226",
+        "series_id": "1047036",
+        "series_type": 1,
+        "start_time": 1765809781
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606576805",
+        "series_id": "1047029",
+        "series_type": 1,
+        "start_time": 1765812757
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606591627",
+        "series_id": "1047034",
+        "series_type": 1,
+        "start_time": 1765813142
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606592816",
+        "series_id": "1047032",
+        "series_type": 1,
+        "start_time": 1765813041
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606610716",
+        "series_id": "1047036",
+        "series_type": 1,
+        "start_time": 1765813981
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606659200",
+        "series_id": "1047029",
+        "series_type": 1,
+        "start_time": 1765815962
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606735701",
+        "series_id": "1047036",
+        "series_type": 1,
+        "start_time": 1765818844
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606774407",
+        "series_id": "1047075",
+        "series_type": 1,
+        "start_time": 1765821306
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606776029",
+        "series_id": "1047077",
+        "series_type": 1,
+        "start_time": 1765821306
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606794209",
+        "series_id": "1047079",
+        "series_type": 1,
+        "start_time": 1765821444
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606840720",
+        "series_id": "1047091",
+        "series_type": 1,
+        "start_time": 1765823461
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606872326",
+        "series_id": "1047077",
+        "series_type": 1,
+        "start_time": 1765825382
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606878914",
+        "series_id": "1047079",
+        "series_type": 1,
+        "start_time": 1765825260
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606918837",
+        "series_id": "1047075",
+        "series_type": 1,
+        "start_time": 1765827421
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8606931541",
+        "series_id": "1047091",
+        "series_type": 1,
+        "start_time": 1765828081
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8608974467",
+        "series_id": "1047499",
+        "series_type": 1,
+        "start_time": 1765968902
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8609085945",
+        "series_id": "1047499",
+        "series_type": 1,
+        "start_time": 1765974265
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8609256354",
+        "series_id": "1047543",
+        "series_type": 1,
+        "start_time": 1765981499
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8609420125",
+        "series_id": "1047543",
+        "series_type": 1,
+        "start_time": 1765987556
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8609577898",
+        "series_id": "1047598",
+        "series_type": 1,
+        "start_time": 1765994135
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8609658039",
+        "series_id": "1047598",
+        "series_type": 1,
+        "start_time": 1765998237
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8610327187",
+        "series_id": "1047760",
+        "series_type": 1,
+        "start_time": 1766055297
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8610407872",
+        "series_id": "1047760",
+        "series_type": 1,
+        "start_time": 1766059255
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8610508424",
+        "series_id": "1047760",
+        "series_type": 1,
+        "start_time": 1766063814
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8610608932",
+        "series_id": "1047793",
+        "series_type": 1,
+        "start_time": 1766068139
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8610733410",
+        "series_id": "1047793",
+        "series_type": 1,
+        "start_time": 1766072333
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8610908761",
+        "series_id": "1047837",
+        "series_type": 1,
+        "start_time": 1766080493
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8610997048",
+        "series_id": "1047837",
+        "series_type": 1,
+        "start_time": 1766084215
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8611101416",
+        "series_id": "1047837",
+        "series_type": 1,
+        "start_time": 1766089195
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8611704029",
+        "series_id": "1048004",
+        "series_type": 1,
+        "start_time": 1766141701
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8611813882",
+        "series_id": "1048004",
+        "series_type": 1,
+        "start_time": 1766147170
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8611968266",
+        "series_id": "1048038",
+        "series_type": 1,
+        "start_time": 1766154300
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8612073954",
+        "series_id": "1048038",
+        "series_type": 1,
+        "start_time": 1766158142
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8612296716",
+        "series_id": "1048097",
+        "series_type": 1,
+        "start_time": 1766166969
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8612387534",
+        "series_id": "1048097",
+        "series_type": 1,
+        "start_time": 1766170800
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8613199952",
+        "series_id": "1048319",
+        "series_type": 1,
+        "start_time": 1766228169
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8613296700",
+        "series_id": "1048319",
+        "series_type": 1,
+        "start_time": 1766231942
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8613407484",
+        "series_id": "1048319",
+        "series_type": 1,
+        "start_time": 1766236500
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8613524044",
+        "series_id": "1048404",
+        "series_type": 1,
+        "start_time": 1766241062
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8613669497",
+        "series_id": "1048404",
+        "series_type": 1,
+        "start_time": 1766245501
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8613871238",
+        "series_id": "1048503",
+        "series_type": 1,
+        "start_time": 1766253306
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8613974929",
+        "series_id": "1048503",
+        "series_type": 1,
+        "start_time": 1766257981
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8614840952",
+        "series_id": "1048711",
+        "series_type": 1,
+        "start_time": 1766314605
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8614983405",
+        "series_id": "1048747",
+        "series_type": 1,
+        "start_time": 1766320501
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8615212174",
+        "series_id": "1048811",
+        "series_type": 2,
+        "start_time": 1766328901
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8615341751",
+        "series_id": "1048811",
+        "series_type": 2,
+        "start_time": 1766333161
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8615442050",
+        "series_id": "1048811",
+        "series_type": 2,
+        "start_time": 1766337481
+      },
+      {
+        "leagueid": 18988,
+        "match_id": "8615531269",
+        "series_id": "1048811",
+        "series_type": 2,
+        "start_time": 1766341021
+      }
+    ]
+  },
+  "archiveSha256": "ddffc46af97c411bba20e5d3c407a30584f8be076e8511f866df3eb73173c9e3",
+  "reviewSha256": "86cee1b6ad83ab110f7f0bd4f3f4b898ff92057303601e4b5a424219d52a7b18",
+  "counts": [
+    {
+      "league": "18324",
+      "observedBo3": 57,
+      "knownOverlap": 8,
+      "remainingUpperBound": 49
+    },
+    {
+      "league": "18863",
+      "observedBo3": 47,
+      "knownOverlap": 14,
+      "remainingUpperBound": 33
+    },
+    {
+      "league": "18920",
+      "observedBo3": 46,
+      "knownOverlap": 12,
+      "remainingUpperBound": 34
+    },
+    {
+      "league": "18988",
+      "observedBo3": 86,
+      "knownOverlap": 40,
+      "remainingUpperBound": 46
+    }
+  ],
+  "mapsWithoutSeriesId": 0,
+  "registrationAllowed": false
+}

@@ -1,0 +1,464 @@
+{
+  "format": "essence-ii-scope-v1",
+  "purpose": "independent_scope_screen",
+  "gitBase": "525110947ad71771229ca7a43369e77154ec01ac",
+  "archiveScope": "Known ID ledgers, two inventory snapshots and Git textual docs/reports up to baseline; global exposure unresolved",
+  "tierSource": "https://liquipedia.net/dota2/Tier_1_Tournaments",
+  "exposure": "A tier listing disclosed a champion name fragment. Hold all Essence II BO3 of the matching club.",
+  "editions": {
+    "20009": {
+      "sourceSha256": "4ee233748554740e1acc9e6b936ece94b343c661780cee265ba2d34fd1a5c08a",
+      "edition": {
+        "id": "10832",
+        "slug": "dota-2-1win-essence-2-2026",
+        "from": "2026-07-30T09:00:00Z",
+        "until": "2026-08-05T21:15:00Z"
+      },
+      "rows": [
+        {
+          "series": "1127197",
+          "maps": [
+            "8927998383",
+            "8928118730",
+            "8928216556"
+          ],
+          "node": "5",
+          "panda": "1607192",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 22,
+          "reasons": [
+            "placement_fragment_exposure"
+          ]
+        },
+        {
+          "series": "1127136",
+          "maps": [
+            "8927668869",
+            "8927786392"
+          ],
+          "node": "6",
+          "panda": "1607191",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 25,
+          "reasons": []
+        },
+        {
+          "series": "1127423",
+          "maps": [
+            "8929260132",
+            "8929364604"
+          ],
+          "node": "7",
+          "panda": "1607193",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 32,
+          "reasons": [
+            "placement_fragment_exposure"
+          ]
+        },
+        {
+          "series": "1127050",
+          "maps": [
+            "8927177084",
+            "8927232410"
+          ],
+          "node": "9",
+          "panda": "1607199",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 32,
+          "reasons": []
+        },
+        {
+          "series": "1127063",
+          "maps": [
+            "8927374543",
+            "8927466440"
+          ],
+          "node": "10",
+          "panda": "1607200",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 31,
+          "reasons": [
+            "prior_archive_or_database"
+          ]
+        },
+        {
+          "series": "1127383",
+          "maps": [
+            "8929037896",
+            "8929156216"
+          ],
+          "node": "11",
+          "panda": "1607197",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 37,
+          "reasons": []
+        },
+        {
+          "series": "1127333",
+          "maps": [
+            "8928712123",
+            "8928813748",
+            "8928916055"
+          ],
+          "node": "12",
+          "panda": "1607198",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 27,
+          "reasons": []
+        },
+        {
+          "series": "1127604",
+          "maps": [
+            "8930248124",
+            "8930324653",
+            "8930387649"
+          ],
+          "node": "13",
+          "panda": "1607196",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 48,
+          "reasons": []
+        },
+        {
+          "series": "1127656",
+          "maps": [
+            "8930545836",
+            "8930664368"
+          ],
+          "node": "14",
+          "panda": "1607195",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 40,
+          "reasons": [
+            "placement_fragment_exposure"
+          ]
+        }
+      ],
+      "unmatchedOpenDotaGroups": [],
+      "archivedPaths": [],
+      "league": "20009",
+      "observed": 9,
+      "upper": 5
+    },
+    "17419": {
+      "sourceSha256": "54ba4d27e46f0eca8ba63e1c1b39914d6bb71ef81cffd99d7e1bd3a4c518f143",
+      "edition": {
+        "id": "9779",
+        "slug": "dota-2-blast-slam-4-2025",
+        "from": "2025-10-14T04:00:00Z",
+        "until": "2025-11-09T13:33:00Z"
+      },
+      "rows": [
+        {
+          "series": "1024931",
+          "maps": [
+            "8518553647",
+            "8518659830",
+            "8518809970"
+          ],
+          "node": "67",
+          "panda": "1253462",
+          "stage": "Play-In",
+          "firstStartDeltaSeconds": 180,
+          "reasons": []
+        },
+        {
+          "series": "1024932",
+          "maps": [
+            "8518560731",
+            "8518676242"
+          ],
+          "node": "68",
+          "panda": "1253461",
+          "stage": "Play-In",
+          "firstStartDeltaSeconds": 133,
+          "reasons": []
+        },
+        {
+          "series": "1025042",
+          "maps": [
+            "8518927868",
+            "8519065594"
+          ],
+          "node": "69",
+          "panda": "1253464",
+          "stage": "Play-In",
+          "firstStartDeltaSeconds": 997,
+          "reasons": []
+        },
+        {
+          "series": "1024997",
+          "maps": [
+            "8518787853",
+            "8518915783",
+            "8519106301"
+          ],
+          "node": "70",
+          "panda": "1253463",
+          "stage": "Play-In",
+          "firstStartDeltaSeconds": 374,
+          "reasons": []
+        },
+        {
+          "series": "1025128",
+          "maps": [
+            "8519216231",
+            "8519308618"
+          ],
+          "node": "71",
+          "panda": "1253466",
+          "stage": "Play-In",
+          "firstStartDeltaSeconds": 404,
+          "reasons": []
+        },
+        {
+          "series": "1025165",
+          "maps": [
+            "8519267160",
+            "8519360897",
+            "8519475558"
+          ],
+          "node": "72",
+          "panda": "1253465",
+          "stage": "Play-In",
+          "firstStartDeltaSeconds": 441,
+          "reasons": [
+            "prior_archive_or_database"
+          ]
+        },
+        {
+          "series": "1032405",
+          "maps": [
+            "8546708485",
+            "8546764667",
+            "8546822765"
+          ],
+          "node": "84",
+          "panda": "1256341",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 74,
+          "reasons": [
+            "prior_archive_or_database"
+          ]
+        },
+        {
+          "series": "1032436",
+          "maps": [
+            "8546927307",
+            "8547022523"
+          ],
+          "node": "80",
+          "panda": "1256342",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 425,
+          "reasons": []
+        },
+        {
+          "series": "1032762",
+          "maps": [
+            "8548193692",
+            "8548286989",
+            "8548375305"
+          ],
+          "node": "81",
+          "panda": "1256343",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 43,
+          "reasons": []
+        },
+        {
+          "series": "1032843",
+          "maps": [
+            "8548474254",
+            "8548606633"
+          ],
+          "node": "82",
+          "panda": "1256344",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 103,
+          "reasons": []
+        }
+      ],
+      "unmatchedOpenDotaGroups": [],
+      "archivedPaths": [],
+      "league": "17419",
+      "observed": 10,
+      "upper": 8
+    },
+    "17420": {
+      "sourceSha256": "370d07d31c01ca414b6f6bfd1a31eb667b895978c339b13e42bee0e2bb137225",
+      "edition": {
+        "id": "9889",
+        "slug": "dota-2-blast-slam-5-2025",
+        "from": "2025-11-25T08:00:00Z",
+        "until": "2025-12-07T11:33:00Z"
+      },
+      "rows": [
+        {
+          "series": "1041689",
+          "maps": [
+            "8583743794",
+            "8583851046",
+            "8583955565"
+          ],
+          "node": "67",
+          "panda": "1269996",
+          "stage": "Play-In",
+          "firstStartDeltaSeconds": 288,
+          "reasons": []
+        },
+        {
+          "series": "1041687",
+          "maps": [
+            "8583736672",
+            "8583867438"
+          ],
+          "node": "68",
+          "panda": "1269997",
+          "stage": "Play-In",
+          "firstStartDeltaSeconds": 297,
+          "reasons": []
+        },
+        {
+          "series": "1041783",
+          "maps": [
+            "8584089737",
+            "8584197263"
+          ],
+          "node": "69",
+          "panda": "1269998",
+          "stage": "Play-In",
+          "firstStartDeltaSeconds": 149,
+          "reasons": []
+        },
+        {
+          "series": "1041765",
+          "maps": [
+            "8584006279",
+            "8584125715"
+          ],
+          "node": "70",
+          "panda": "1269999",
+          "stage": "Play-In",
+          "firstStartDeltaSeconds": 514,
+          "reasons": []
+        },
+        {
+          "series": "1041827",
+          "maps": [
+            "8584303494",
+            "8584411768",
+            "8584493873"
+          ],
+          "node": "71",
+          "panda": "1270001",
+          "stage": "Play-In",
+          "firstStartDeltaSeconds": 80,
+          "reasons": []
+        },
+        {
+          "series": "1041817",
+          "maps": [
+            "8584248639",
+            "8584357150",
+            "8584468848"
+          ],
+          "node": "72",
+          "panda": "1270000",
+          "stage": "Play-In",
+          "firstStartDeltaSeconds": 285,
+          "reasons": [
+            "prior_archive_or_database"
+          ]
+        },
+        {
+          "series": "1043252",
+          "maps": [
+            "8590666286",
+            "8590723458",
+            "8590773850"
+          ],
+          "node": "73",
+          "panda": "1270661",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 251,
+          "reasons": [
+            "prior_archive_or_database"
+          ]
+        },
+        {
+          "series": "1043291",
+          "maps": [
+            "8590894249",
+            "8590957766"
+          ],
+          "node": "75",
+          "panda": "1270662",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 683,
+          "reasons": []
+        },
+        {
+          "series": "1043584",
+          "maps": [
+            "8592220102",
+            "8592272555"
+          ],
+          "node": "86",
+          "panda": "1270663",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 70,
+          "reasons": [
+            "prior_archive_or_database"
+          ]
+        },
+        {
+          "series": "1043623",
+          "maps": [
+            "8592409166",
+            "8592494459"
+          ],
+          "node": "87",
+          "panda": "1270664",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 80,
+          "reasons": []
+        }
+      ],
+      "unmatchedOpenDotaGroups": [
+        "1044029"
+      ],
+      "archivedPaths": [],
+      "league": "17420",
+      "observed": 10,
+      "upper": 7
+    }
+  },
+  "originalWindow": {
+    "leagues": [
+      "18324",
+      "18920",
+      "18375",
+      "20009"
+    ],
+    "denominator": 129,
+    "upper": 101,
+    "required": 104
+  },
+  "possible": [
+    {
+      "leagues": [
+        "18324",
+        "18920",
+        "18375",
+        "17419"
+      ],
+      "denominator": 130,
+      "upper": 104,
+      "required": 104
+    }
+  ],
+  "registered": false,
+  "scored": 0
+}

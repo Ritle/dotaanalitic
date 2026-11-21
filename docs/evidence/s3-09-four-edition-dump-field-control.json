@@ -1,0 +1,10 @@
+{
+  "format": "four-edition-dump-field-digests-v1",
+  "manifestSha256": "b0c547f338ad9c34b892ddf965a4a8b945e18c9dde8f4a3ab3d34c14683cf763",
+  "controlDumpSha256": "6403c3a93354e248d844f0a9fe15732f47be9d2d8c40ede5d2ebd9afccd98668",
+  "matches": {
+    "plan/ae582d4f361e2467d7323bfa3316285c4c228baf57dea49cd6a939f0413f9ee2": 2,
+    "plan/c2e769978be86dcfd58f12abe716f72b611d1e13f1c26ea3540ec311dfea3bb3": 2,
+    "plan/ee3a958c65f0751fb605fab353db9459b620c7fb79597d3ca708fe33322e2b13": 2
+  }
+}

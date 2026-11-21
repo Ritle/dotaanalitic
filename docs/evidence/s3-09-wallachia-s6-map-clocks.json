@@ -1,0 +1,17 @@
+{
+  "url": "https://api.pandascore.co/matches/1268718",
+  "fetchedAt": "2026-11-20T17:08:39.590Z",
+  "payloadSha256": "610f2516e0ee51c96da0a92db763afb3743e08fc3c245367725b9120a88a3456",
+  "id": "1268718",
+  "fixtureStart": "2025-11-18T14:45:31Z",
+  "games": [
+    {
+      "position": 1,
+      "start": "2025-11-18T14:45:34Z"
+    },
+    {
+      "position": 2,
+      "start": "2025-11-18T15:35:32Z"
+    }
+  ]
+}

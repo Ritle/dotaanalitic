@@ -97,6 +97,26 @@ export function verifyPrior(id, observation, priors) {
   for (const row of rows) assert(match.players.some(p=>p.player_slot===row.player_slot && String(p.account_id)===row.account_id));
 }
 
+export async function captureCached(key,runtime,priors) {
+  let obs;
+  try {obs=await cached(key);}
+  catch(error) {
+    if(error.code!=='ENOENT' || !runtime) throw error;
+    const load=()=>key==='leagues'?runtime.client.getLeagues():key==='heroes'?runtime.client.getHeroes():runtime.client.getMatchSource(key);
+    try {obs=await load();}
+    catch (reason) {
+      if (reason.code!=='source_rate_limited' || !Number.isFinite(reason.retryAfterMs) || reason.retryAfterMs<=0 || reason.retryAfterMs>60000) throw reason;
+      await wait(reason.retryAfterMs+100);
+      obs=await load();
+    }
+    assert.equal(sha(obs.rawBody),obs.source.payloadSha256);
+    if(priors.has(key)) verifyPrior(key,obs,priors);
+    await writeFile(`${cache}/${key}.json.gz`,gzipSync(JSON.stringify(obs)),{flag:'wx'});
+  }
+  if(priors.has(key)) verifyPrior(key,obs,priors);
+  return obs;
+}
+
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
   const mode=process.argv[2];
   assert(['plan','capture'].includes(mode));
@@ -115,22 +135,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.met
     const runtime=createProviderRuntime(process.env,200);
     try {
       for (const key of ['leagues','heroes',...selection.missing]) {
-        let obs;
-        try {obs=await cached(key);}
-        catch(error) {
-          if(error.code!=='ENOENT') throw error;
-          const load=()=>key==='leagues'?runtime.client.getLeagues():key==='heroes'?runtime.client.getHeroes():runtime.client.getMatchSource(key);
-          try {obs=await load();}
-          catch (reason) {
-            if (reason.code!=='source_rate_limited' || !Number.isFinite(reason.retryAfterMs) || reason.retryAfterMs<=0 || reason.retryAfterMs>60000) throw reason;
-            await wait(reason.retryAfterMs+100);
-            obs=await load();
-          }
-          assert.equal(sha(obs.rawBody),obs.source.payloadSha256);
-          if(priors.has(key)) verifyPrior(key,obs,priors);
-          await writeFile(`${cache}/${key}.json.gz`,gzipSync(JSON.stringify(obs)),{flag:'wx'});
-        }
-        if(priors.has(key)) verifyPrior(key,obs,priors);
+        await captureCached(key,runtime,priors);
       }
     } finally {await runtime.close();}
   }

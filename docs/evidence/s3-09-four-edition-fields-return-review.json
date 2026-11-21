@@ -1,0 +1,45 @@
+{
+  "commit": "039a39eb8c2558aaa7ae2c60cb95a4929acba3ac",
+  "sha256": "334e794089820fa3379568f66d94146c21719a697370e36073cf8e92afaf1c5c",
+  "firstReportSha256": "a3cbb141528bd423511ca85dbcd4f214d924547c103e406648203e619ac8a16f",
+  "filesMatchedToPlan": 42,
+  "previouslyUnreadFilesRead": 9,
+  "timestampOccurrences": {
+    ".tools/s304-corpus-quality.json": 6,
+    ".tools/s309-corpus-r1.json": 9,
+    ".tools/s309-corpus-r2.json": 9
+  },
+  "priorPlanTimestampOccurrences": 6,
+  "patchNewsTitleChecks": [
+    {
+      "sha256": "b9ba753e65015e8b7d01604f3c761d551845bf748d30663ab5ab675e407919e1",
+      "matchingTitles": 6
+    },
+    {
+      "sha256": "d3d2790996de34446ccea0652a25deac92caef5521298721d1f823e7e29ac89d",
+      "matchingTitles": 6
+    },
+    {
+      "sha256": "f50b77f31782baf3ccf1cd15050e4259ce324a97dc539e79ff1115df3d049049",
+      "matchingTitles": 6
+    }
+  ],
+  "resolvedTextHold": "994000",
+  "inputReady": 104,
+  "denominator": 130,
+  "dumpProfilesAwaitingFieldProof": [
+    "05cde680dc9672117575e2780ed0ac9b4b9134f819d97e36b63b76c1098483ac",
+    "2eebe380fc66dfd71a39d9e33c788f490d338f460b575916a0c624bce542bc89",
+    "2f1f49596dc4f6d9bc45deb6391e74f49e0b728fe6fac64ede76cf4a3a8adef1",
+    "605dde08a8d97b7a2c790e07064a81967f267756040ed578c6e0d0df5e18a474",
+    "908f3f3a0aff51d8d975675afc8107ad700a5c917850c8de669011834208b9fc",
+    "ae874566f46862b4f5a464bc96104bc84ae2156771f8f84a26d6df501172e703",
+    "b0fcc078c11afca0e077908df14a85b980198e53913154885dc5bdc6d1cf0573",
+    "b1af42a7eecf93a06b7646c9f49b03b1b5d35958a71c135e6e86cf623325e485",
+    "cf506cd672736d40dca53dd6aba936d2951a6842234a2623b3f3e10a3990a7d6",
+    "d14eb71fa7e417090fc25e523a3365096c56257c69f6fa208e7fdc3810d11b28",
+    "eb6c2e45c0aa02e5915aad311ee4dde4ce9af4fd483befab2d9afe21a801333b"
+  ],
+  "registered": false,
+  "targetSeriesScored": 0
+}

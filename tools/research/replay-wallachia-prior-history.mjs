@@ -9,11 +9,12 @@ import {IngestionService} from '../../packages/ingestion/dist/index.js';
 import {assertIsolatedTarget} from './post-draft-history-replay.mjs';
 import {cached,publicInputs,plan,sha,verifyPrior} from './wallachia-prior-replay-inputs.mjs';
 
-const [revision,...extra]=process.argv.slice(2);
+const [revision,repeatLabel,...extra]=process.argv.slice(2);
 const extended=['extended','profiles'].includes(revision);
 assert(!extra.length && (revision===undefined || extended || /^r[1-9]\d*$/.test(revision)));
+assert(repeatLabel===undefined || (revision==='profiles' && ['ti-s6','four-edition'].includes(repeatLabel)));
 const {priors}=await publicInputs(extended?'extended':'original');
-const suffix=revision?'-'+revision:'';
+const suffix=[revision,repeatLabel].filter(Boolean).map(s=>'-'+s).join('');
 const inventoryPath='.tools/s309-wallachia-replayed-inventory'+suffix+'.json';
 const reportPath='.tools/s309-wallachia-replayed-import'+suffix+'.json';
 for (const path of [inventoryPath,reportPath]) {
@@ -60,7 +61,7 @@ try {
   const actual=(await sql`SELECT current_database() AS name`.execute(clone)).rows[0].name;
   assertIsolatedTarget(sourceUrl.toString(),copyUrl.toString(),name,actual);
   assert.deepEqual(await protectedState(clone),before);
-  let profileAudit;
+  let profileAudit,extension;
   if (revision==='profiles') {
     const {profileReviews}=await import('./wallachia-profile-history.mjs');
     const {profiles,maps}=await profileReviews();
@@ -74,12 +75,25 @@ try {
     const previous=await identityCounts(source);
     assert.deepEqual(await identityCounts(clone),previous);
     const provisioner=new IdentityProvisioner(clone);
+    if(repeatLabel==='four-edition') {
+      const {selectedEvidence}=await import('./four-edition-prior-import.mjs');
+      extension=await selectedEvidence(null);
+      const saved=JSON.parse(await readFile('docs/evidence/s3-09-four-edition-prior-import-plan.json'));
+      assert.deepEqual(extension.report,saved);
+      profiles.push(...extension.profiles);
+      for(const [id,rows] of extension.priors){
+        assert(!priors.has(id));
+        priors.set(id,rows);
+        maps.push(id);
+      }
+    }
     for (const {review} of profiles.filter(p=>p.review)) {
       const preview=await provisioner.preview(review);
       assert.notEqual(preview.status,'blocked');
       await provisioner.apply(review,preview.fingerprint);
     }
     const resolved=await plan(clone,priors);
+    if(extension) assert(extension.report.maps.every(id=>resolved.missing.includes(id)),'new maps require ten verified identities in copy');
     for (const id of maps.filter(id=>resolved.missing.includes(id) && !observations.has(id))) {
       const obs=await cached(id);
       verifyPrior(id,obs,priors);
@@ -124,6 +138,8 @@ try {
   assert.equal(after.predictions,before.predictions);
   assert.deepEqual(await protectedState(source),before);
   const report={snapshotAt,before,after,fetchedMapHashes:refs,unboundMaps:selection.unbound,
+    ...(extension?{fourEdition:{profiles:extension.report.profiles.map(p=>p.id),requested:extension.report.maps,
+      eligible:extension.report.maps.filter(id=>eligible.has(id))}}:{}),
     sourceSeriesCreated:createdSeries,blockedSeries,accepted,declined,...(profileAudit?{profileAudit}:{}),
     newEligible:accepted.filter(id=>eligible.has(id)),excluded:assessments.filter(a=>accepted.includes(a.matchId)&&!eligible.has(a.matchId)),
     inventory:{path:inventoryPath,sha256:sha(bytes)},workingBusinessWrites:0,targetSeriesScored:0};

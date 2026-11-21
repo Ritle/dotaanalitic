@@ -1,0 +1,1326 @@
+{
+  "format": "ti-wallachia-s6-bracket-screen-v1",
+  "editions": {
+    "18324": {
+      "sourceSha256": "5d1266d6ca7c5bb098fa72aee9ce58653bb786c7d6d1f382bfad32e31f296d04",
+      "edition": {
+        "id": "9555",
+        "slug": "the-international-2025",
+        "from": "2025-09-04T08:00:00Z",
+        "until": "2025-09-14T19:18:00Z"
+      },
+      "observed": 57,
+      "maps": 139,
+      "unmatchedGroups": [],
+      "upper": 49,
+      "remainingTextHits": [],
+      "rows": [
+        {
+          "series": "1008850",
+          "maps": [
+            "8449938910",
+            "8450028444"
+          ],
+          "node": "58",
+          "panda": "1233420",
+          "stage": "Elimination Phase",
+          "firstStartDeltaSeconds": 123,
+          "excluded": false
+        },
+        {
+          "series": "1008945",
+          "maps": [
+            "8450578598",
+            "8450676946",
+            "8450801018"
+          ],
+          "node": "59",
+          "panda": "1233421",
+          "stage": "Elimination Phase",
+          "firstStartDeltaSeconds": 174,
+          "excluded": false
+        },
+        {
+          "series": "1008979",
+          "maps": [
+            "8450892039",
+            "8451015743"
+          ],
+          "node": "60",
+          "panda": "1233422",
+          "stage": "Elimination Phase",
+          "firstStartDeltaSeconds": 56,
+          "excluded": false
+        },
+        {
+          "series": "1009049",
+          "maps": [
+            "8451163837",
+            "8451320602",
+            "8451467455"
+          ],
+          "node": "61",
+          "panda": "1233423",
+          "stage": "Elimination Phase",
+          "firstStartDeltaSeconds": 109,
+          "excluded": false
+        },
+        {
+          "series": "1009134",
+          "maps": [
+            "8451547891",
+            "8451671758"
+          ],
+          "node": "62",
+          "panda": "1233424",
+          "stage": "Elimination Phase",
+          "firstStartDeltaSeconds": 140,
+          "excluded": true
+        },
+        {
+          "series": "1008274",
+          "maps": [
+            "8446311496",
+            "8446366051"
+          ],
+          "node": "63",
+          "panda": "1233327",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 338,
+          "excluded": false
+        },
+        {
+          "series": "1008276",
+          "maps": [
+            "8446311725",
+            "8446350616",
+            "8446401276"
+          ],
+          "node": "64",
+          "panda": "1233324",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 117,
+          "excluded": false
+        },
+        {
+          "series": "1008275",
+          "maps": [
+            "8446311513",
+            "8446364519"
+          ],
+          "node": "65",
+          "panda": "1233325",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 102,
+          "excluded": true
+        },
+        {
+          "series": "1008277",
+          "maps": [
+            "8446312823",
+            "8446357694",
+            "8446405148"
+          ],
+          "node": "66",
+          "panda": "1233326",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 189,
+          "excluded": false
+        },
+        {
+          "series": "1008291",
+          "maps": [
+            "8446490976",
+            "8446611170",
+            "8446737464"
+          ],
+          "node": "67",
+          "panda": "1233329",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 92,
+          "excluded": false
+        },
+        {
+          "series": "1008284",
+          "maps": [
+            "8446403094",
+            "8446486254",
+            "8446581353"
+          ],
+          "node": "68",
+          "panda": "1233328",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 249,
+          "excluded": false
+        },
+        {
+          "series": "1008285",
+          "maps": [
+            "8446415005",
+            "8446507420"
+          ],
+          "node": "69",
+          "panda": "1233331",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 358,
+          "excluded": false
+        },
+        {
+          "series": "1008288",
+          "maps": [
+            "8446450509",
+            "8446519006",
+            "8446591860"
+          ],
+          "node": "70",
+          "panda": "1233330",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 164,
+          "excluded": false
+        },
+        {
+          "series": "1008326",
+          "maps": [
+            "8446677650",
+            "8446776806",
+            "8446865588"
+          ],
+          "node": "71",
+          "panda": "1233336",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 99,
+          "excluded": true
+        },
+        {
+          "series": "1008312",
+          "maps": [
+            "8446587536",
+            "8446684731",
+            "8446788561"
+          ],
+          "node": "72",
+          "panda": "1233332",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 159,
+          "excluded": false
+        },
+        {
+          "series": "1008357",
+          "maps": [
+            "8446859471",
+            "8446944434"
+          ],
+          "node": "73",
+          "panda": "1233337",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 174,
+          "excluded": false
+        },
+        {
+          "series": "1008330",
+          "maps": [
+            "8446694029",
+            "8446796205",
+            "8446857575"
+          ],
+          "node": "74",
+          "panda": "1233338",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 61,
+          "excluded": false
+        },
+        {
+          "series": "1008365",
+          "maps": [
+            "8446928498",
+            "8447014435"
+          ],
+          "node": "75",
+          "panda": "1233334",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 39,
+          "excluded": false
+        },
+        {
+          "series": "1008371",
+          "maps": [
+            "8446950240",
+            "8447045854"
+          ],
+          "node": "76",
+          "panda": "1233333",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 126,
+          "excluded": false
+        },
+        {
+          "series": "1008390",
+          "maps": [
+            "8447028829",
+            "8447103373"
+          ],
+          "node": "77",
+          "panda": "1233339",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 126,
+          "excluded": false
+        },
+        {
+          "series": "1008370",
+          "maps": [
+            "8446946642",
+            "8447025936"
+          ],
+          "node": "78",
+          "panda": "1233340",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 54,
+          "excluded": false
+        },
+        {
+          "series": "1008478",
+          "maps": [
+            "8447554972",
+            "8447613945",
+            "8447703577"
+          ],
+          "node": "79",
+          "panda": "1233341",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 80,
+          "excluded": false
+        },
+        {
+          "series": "1008479",
+          "maps": [
+            "8447555180",
+            "8447604181",
+            "8447659831"
+          ],
+          "node": "80",
+          "panda": "1233344",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 60,
+          "excluded": true
+        },
+        {
+          "series": "1008477",
+          "maps": [
+            "8447554337",
+            "8447600831"
+          ],
+          "node": "81",
+          "panda": "1233343",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 36,
+          "excluded": false
+        },
+        {
+          "series": "1008480",
+          "maps": [
+            "8447555480",
+            "8447594081"
+          ],
+          "node": "82",
+          "panda": "1233347",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 166,
+          "excluded": false
+        },
+        {
+          "series": "1008512",
+          "maps": [
+            "8447807379",
+            "8447908059"
+          ],
+          "node": "83",
+          "panda": "1233342",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 88,
+          "excluded": false
+        },
+        {
+          "series": "1008498",
+          "maps": [
+            "8447726611",
+            "8447804654",
+            "8447914552"
+          ],
+          "node": "84",
+          "panda": "1233346",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 190,
+          "excluded": false
+        },
+        {
+          "series": "1008487",
+          "maps": [
+            "8447659966",
+            "8447715678"
+          ],
+          "node": "85",
+          "panda": "1233345",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 60,
+          "excluded": false
+        },
+        {
+          "series": "1008485",
+          "maps": [
+            "8447645427",
+            "8447689339"
+          ],
+          "node": "86",
+          "panda": "1233348",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 203,
+          "excluded": false
+        },
+        {
+          "series": "1008680",
+          "maps": [
+            "8448961923",
+            "8449030528"
+          ],
+          "node": "87",
+          "panda": "1233350",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 152,
+          "excluded": false
+        },
+        {
+          "series": "1008678",
+          "maps": [
+            "8448961876",
+            "8449042316"
+          ],
+          "node": "88",
+          "panda": "1233356",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 83,
+          "excluded": true
+        },
+        {
+          "series": "1008681",
+          "maps": [
+            "8448961997",
+            "8449036139"
+          ],
+          "node": "89",
+          "panda": "1233351",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 355,
+          "excluded": false
+        },
+        {
+          "series": "1008679",
+          "maps": [
+            "8448961898",
+            "8449034111"
+          ],
+          "node": "90",
+          "panda": "1233353",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 38,
+          "excluded": false
+        },
+        {
+          "series": "1008549",
+          "maps": [
+            "8448084548",
+            "8448225319",
+            "8448323081"
+          ],
+          "node": "91",
+          "panda": "1233355",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 54,
+          "excluded": false
+        },
+        {
+          "series": "1008557",
+          "maps": [
+            "8448101385",
+            "8448189915",
+            "8448290176"
+          ],
+          "node": "92",
+          "panda": "1233354",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 301,
+          "excluded": false
+        },
+        {
+          "series": "1008543",
+          "maps": [
+            "8448069484",
+            "8448175133"
+          ],
+          "node": "93",
+          "panda": "1233357",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 33,
+          "excluded": false
+        },
+        {
+          "series": "1008539",
+          "maps": [
+            "8448038524",
+            "8448140804"
+          ],
+          "node": "94",
+          "panda": "1233349",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 147,
+          "excluded": false
+        },
+        {
+          "series": "1008759",
+          "maps": [
+            "8449465357",
+            "8449657829",
+            "8449812647"
+          ],
+          "node": "95",
+          "panda": "1233365",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 164,
+          "excluded": false
+        },
+        {
+          "series": "1008760",
+          "maps": [
+            "8449477805",
+            "8449596871",
+            "8449730523"
+          ],
+          "node": "96",
+          "panda": "1233360",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 238,
+          "excluded": false
+        },
+        {
+          "series": "1008747",
+          "maps": [
+            "8449373051",
+            "8449478853"
+          ],
+          "node": "97",
+          "panda": "1233361",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 380,
+          "excluded": true
+        },
+        {
+          "series": "1008718",
+          "maps": [
+            "8449168759",
+            "8449262800"
+          ],
+          "node": "98",
+          "panda": "1233362",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 128,
+          "excluded": false
+        },
+        {
+          "series": "1008719",
+          "maps": [
+            "8449171637",
+            "8449266258",
+            "8449364249"
+          ],
+          "node": "99",
+          "panda": "1233369",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 53,
+          "excluded": false
+        },
+        {
+          "series": "1008710",
+          "maps": [
+            "8449132115",
+            "8449262405",
+            "8449367944"
+          ],
+          "node": "100",
+          "panda": "1233364",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 422,
+          "excluded": false
+        },
+        {
+          "series": "1008708",
+          "maps": [
+            "8449114098",
+            "8449186733",
+            "8449325870"
+          ],
+          "node": "101",
+          "panda": "1233368",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 270,
+          "excluded": false
+        },
+        {
+          "series": "1009970",
+          "maps": [
+            "8456356386",
+            "8456408416"
+          ],
+          "node": "21",
+          "panda": "1233426",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 179,
+          "excluded": false
+        },
+        {
+          "series": "1009984",
+          "maps": [
+            "8456498646",
+            "8456620817"
+          ],
+          "node": "22",
+          "panda": "1233427",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 129,
+          "excluded": false
+        },
+        {
+          "series": "1010019",
+          "maps": [
+            "8456770626",
+            "8456886907"
+          ],
+          "node": "23",
+          "panda": "1233428",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 124,
+          "excluded": false
+        },
+        {
+          "series": "1010058",
+          "maps": [
+            "8457023058",
+            "8457152687",
+            "8457241577"
+          ],
+          "node": "24",
+          "panda": "1233429",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 107,
+          "excluded": false
+        },
+        {
+          "series": "1010237",
+          "maps": [
+            "8458048475",
+            "8458145799"
+          ],
+          "node": "25",
+          "panda": "1233430",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 103,
+          "excluded": false
+        },
+        {
+          "series": "1010268",
+          "maps": [
+            "8458323214",
+            "8458460625",
+            "8458567498"
+          ],
+          "node": "26",
+          "panda": "1233431",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 94,
+          "excluded": false
+        },
+        {
+          "series": "1010499",
+          "maps": [
+            "8459915275",
+            "8460035179",
+            "8460164236"
+          ],
+          "node": "27",
+          "panda": "1233432",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 80,
+          "excluded": false
+        },
+        {
+          "series": "1010199",
+          "maps": [
+            "8457701049",
+            "8457758995"
+          ],
+          "node": "29",
+          "panda": "1233438",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 139,
+          "excluded": false
+        },
+        {
+          "series": "1010213",
+          "maps": [
+            "8457856206",
+            "8457933650"
+          ],
+          "node": "30",
+          "panda": "1233439",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 63,
+          "excluded": false
+        },
+        {
+          "series": "1010424",
+          "maps": [
+            "8459506710",
+            "8459601896",
+            "8459739606"
+          ],
+          "node": "31",
+          "panda": "1233436",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 53,
+          "excluded": false
+        },
+        {
+          "series": "1010392",
+          "maps": [
+            "8459315753",
+            "8459402480"
+          ],
+          "node": "32",
+          "panda": "1233437",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 127,
+          "excluded": false
+        },
+        {
+          "series": "1010577",
+          "maps": [
+            "8460339590",
+            "8460471023"
+          ],
+          "node": "33",
+          "panda": "1233435",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 130,
+          "excluded": true
+        },
+        {
+          "series": "1010684",
+          "maps": [
+            "8461076257",
+            "8461153370",
+            "8461254706"
+          ],
+          "node": "34",
+          "panda": "1233434",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 170,
+          "excluded": true
+        }
+      ]
+    },
+    "18920": {
+      "sourceSha256": "b0af9d399c21c745422081d5bd9b6a6b508df944feaf2b77aad5f309ebe8b77a",
+      "edition": {
+        "id": "9857",
+        "slug": "pgl-wallachia-6-2025",
+        "from": "2025-11-15T08:00:00Z",
+        "until": "2025-11-23T22:00:00Z"
+      },
+      "observed": 46,
+      "maps": 113,
+      "unmatchedGroups": [],
+      "upper": 34,
+      "remainingTextHits": [],
+      "rows": [
+        {
+          "series": "1035696",
+          "maps": [
+            "8559446424",
+            "8559540162"
+          ],
+          "node": "1",
+          "panda": "1268689",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 884,
+          "excluded": false
+        },
+        {
+          "series": "1035697",
+          "maps": [
+            "8559446465",
+            "8559508113"
+          ],
+          "node": "2",
+          "panda": "1268690",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 431,
+          "excluded": false
+        },
+        {
+          "series": "1035763",
+          "maps": [
+            "8559667418",
+            "8559752687",
+            "8559865390"
+          ],
+          "node": "3",
+          "panda": "1268691",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 156,
+          "excluded": false
+        },
+        {
+          "series": "1035741",
+          "maps": [
+            "8559581280",
+            "8559668848"
+          ],
+          "node": "4",
+          "panda": "1268692",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 85,
+          "excluded": true
+        },
+        {
+          "series": "1035897",
+          "maps": [
+            "8560015897",
+            "8560217159",
+            "8560307167"
+          ],
+          "node": "5",
+          "panda": "1268693",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 94,
+          "excluded": true
+        },
+        {
+          "series": "1035800",
+          "maps": [
+            "8559761804",
+            "8559906209"
+          ],
+          "node": "6",
+          "panda": "1268694",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 149,
+          "excluded": false
+        },
+        {
+          "series": "1035992",
+          "maps": [
+            "8560413451",
+            "8560525197"
+          ],
+          "node": "7",
+          "panda": "1268695",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 259,
+          "excluded": false
+        },
+        {
+          "series": "1035901",
+          "maps": [
+            "8560020571",
+            "8560168584"
+          ],
+          "node": "8",
+          "panda": "1268696",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 98,
+          "excluded": false
+        },
+        {
+          "series": "1036200",
+          "maps": [
+            "8561344949",
+            "8561413841",
+            "8561497040"
+          ],
+          "node": "9",
+          "panda": "1268697",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 127,
+          "excluded": false
+        },
+        {
+          "series": "1036199",
+          "maps": [
+            "8561344901",
+            "8561445240"
+          ],
+          "node": "10",
+          "panda": "1268701",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 175,
+          "excluded": false
+        },
+        {
+          "series": "1036285",
+          "maps": [
+            "8561623439",
+            "8561739800",
+            "8561865161"
+          ],
+          "node": "11",
+          "panda": "1268698",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 89,
+          "excluded": true
+        },
+        {
+          "series": "1036255",
+          "maps": [
+            "8561521952",
+            "8561629941"
+          ],
+          "node": "12",
+          "panda": "1268702",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 151,
+          "excluded": false
+        },
+        {
+          "series": "1036417",
+          "maps": [
+            "8562031459",
+            "8562149011"
+          ],
+          "node": "13",
+          "panda": "1268699",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 77,
+          "excluded": false
+        },
+        {
+          "series": "1036346",
+          "maps": [
+            "8561770671",
+            "8561894402"
+          ],
+          "node": "14",
+          "panda": "1268703",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 156,
+          "excluded": false
+        },
+        {
+          "series": "1036491",
+          "maps": [
+            "8562314380",
+            "8562458587",
+            "8562561579"
+          ],
+          "node": "15",
+          "panda": "1268700",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 262,
+          "excluded": false
+        },
+        {
+          "series": "1036420",
+          "maps": [
+            "8562039870",
+            "8562189069"
+          ],
+          "node": "16",
+          "panda": "1268704",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 618,
+          "excluded": true
+        },
+        {
+          "series": "1036704",
+          "maps": [
+            "8563095458",
+            "8563144244"
+          ],
+          "node": "17",
+          "panda": "1268708",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 76,
+          "excluded": false
+        },
+        {
+          "series": "1036703",
+          "maps": [
+            "8563095438",
+            "8563147439",
+            "8563191677"
+          ],
+          "node": "18",
+          "panda": "1268707",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 67,
+          "excluded": false
+        },
+        {
+          "series": "1036716",
+          "maps": [
+            "8563210674",
+            "8563281917"
+          ],
+          "node": "19",
+          "panda": "1268710",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 367,
+          "excluded": false
+        },
+        {
+          "series": "1036725",
+          "maps": [
+            "8563268789",
+            "8563350554"
+          ],
+          "node": "20",
+          "panda": "1268709",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 426,
+          "excluded": true
+        },
+        {
+          "series": "1036756",
+          "maps": [
+            "8563390941",
+            "8563511304"
+          ],
+          "node": "21",
+          "panda": "1268705",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 505,
+          "excluded": true
+        },
+        {
+          "series": "1036777",
+          "maps": [
+            "8563461204",
+            "8563567049",
+            "8563649022"
+          ],
+          "node": "22",
+          "panda": "1268711",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 147,
+          "excluded": false
+        },
+        {
+          "series": "1036811",
+          "maps": [
+            "8563648513",
+            "8563765883"
+          ],
+          "node": "23",
+          "panda": "1268706",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 342,
+          "excluded": false
+        },
+        {
+          "series": "1036827",
+          "maps": [
+            "8563753696",
+            "8563854851"
+          ],
+          "node": "24",
+          "panda": "1268712",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 186,
+          "excluded": false
+        },
+        {
+          "series": "1037020",
+          "maps": [
+            "8564599807",
+            "8564653658",
+            "8564700209"
+          ],
+          "node": "25",
+          "panda": "1268713",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 44,
+          "excluded": true
+        },
+        {
+          "series": "1037021",
+          "maps": [
+            "8564599835",
+            "8564647553",
+            "8564717509"
+          ],
+          "node": "26",
+          "panda": "1268716",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 44,
+          "excluded": true
+        },
+        {
+          "series": "1037044",
+          "maps": [
+            "8564803818",
+            "8564890979",
+            "8564999206"
+          ],
+          "node": "27",
+          "panda": "1268714",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 202,
+          "excluded": false
+        },
+        {
+          "series": "1037040",
+          "maps": [
+            "8564790199",
+            "8564902816"
+          ],
+          "node": "28",
+          "panda": "1268717",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 34,
+          "excluded": false
+        },
+        {
+          "series": "1037129",
+          "maps": [
+            "8565136926",
+            "8565317670"
+          ],
+          "node": "29",
+          "panda": "1268715",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 30,
+          "excluded": false
+        },
+        {
+          "series": "1037104",
+          "maps": [
+            "8565032937",
+            "8565187933"
+          ],
+          "node": "30",
+          "panda": "1268718",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 2303,
+          "excluded": false
+        },
+        {
+          "series": "1037406",
+          "maps": [
+            "8566063733",
+            "8566115708"
+          ],
+          "node": "31",
+          "panda": "1268719",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 25,
+          "excluded": false
+        },
+        {
+          "series": "1037415",
+          "maps": [
+            "8566178407",
+            "8566249805",
+            "8566338044"
+          ],
+          "node": "32",
+          "panda": "1268720",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 54,
+          "excluded": true
+        },
+        {
+          "series": "1037478",
+          "maps": [
+            "8566440025",
+            "8566575682",
+            "8566721284"
+          ],
+          "node": "33",
+          "panda": "1268721",
+          "stage": "Group Stage",
+          "firstStartDeltaSeconds": 121,
+          "excluded": false
+        },
+        {
+          "series": "1037733",
+          "maps": [
+            "8567510660",
+            "8567561632",
+            "8567602441"
+          ],
+          "node": "34",
+          "panda": "1268725",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 431,
+          "excluded": false
+        },
+        {
+          "series": "1037746",
+          "maps": [
+            "8567657243",
+            "8567739646"
+          ],
+          "node": "35",
+          "panda": "1268726",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 44,
+          "excluded": true
+        },
+        {
+          "series": "1037800",
+          "maps": [
+            "8567870841",
+            "8568000516",
+            "8568096717"
+          ],
+          "node": "36",
+          "panda": "1268727",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 53,
+          "excluded": false
+        },
+        {
+          "series": "1037873",
+          "maps": [
+            "8568207580",
+            "8568316530"
+          ],
+          "node": "37",
+          "panda": "1268728",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 167,
+          "excluded": false
+        },
+        {
+          "series": "1038192",
+          "maps": [
+            "8569364606",
+            "8569460372",
+            "8569592391"
+          ],
+          "node": "38",
+          "panda": "1268731",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 30,
+          "excluded": true
+        },
+        {
+          "series": "1038288",
+          "maps": [
+            "8569788728",
+            "8569914503",
+            "8570012520"
+          ],
+          "node": "39",
+          "panda": "1268732",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 1746,
+          "excluded": false
+        },
+        {
+          "series": "1038719",
+          "maps": [
+            "8571126998",
+            "8571247569",
+            "8571364449"
+          ],
+          "node": "40",
+          "panda": "1268736",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 40,
+          "excluded": true
+        },
+        {
+          "series": "1038129",
+          "maps": [
+            "8568979829",
+            "8569028066"
+          ],
+          "node": "42",
+          "panda": "1268729",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 17,
+          "excluded": false
+        },
+        {
+          "series": "1038145",
+          "maps": [
+            "8569093169",
+            "8569161346",
+            "8569237006"
+          ],
+          "node": "43",
+          "panda": "1268730",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 59,
+          "excluded": false
+        },
+        {
+          "series": "1038621",
+          "maps": [
+            "8570874935",
+            "8570969478"
+          ],
+          "node": "44",
+          "panda": "1268733",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 20,
+          "excluded": false
+        },
+        {
+          "series": "1038555",
+          "maps": [
+            "8570633976",
+            "8570710804",
+            "8570776037"
+          ],
+          "node": "45",
+          "panda": "1268734",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 23,
+          "excluded": false
+        },
+        {
+          "series": "1038820",
+          "maps": [
+            "8571495717",
+            "8571606565",
+            "8571700292"
+          ],
+          "node": "46",
+          "panda": "1268735",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 65,
+          "excluded": false
+        },
+        {
+          "series": "1039062",
+          "maps": [
+            "8572546517",
+            "8572646777",
+            "8572758153"
+          ],
+          "node": "47",
+          "panda": "1268737",
+          "stage": "Playoffs",
+          "firstStartDeltaSeconds": 17,
+          "excluded": false
+        }
+      ]
+    }
+  },
+  "denominator": 130,
+  "upper": 104,
+  "required": 104,
+  "gitBase": "525110947ad71771229ca7a43369e77154ec01ac",
+  "globalExposureComplete": false,
+  "registered": false,
+  "targetSeriesScored": 0
+}

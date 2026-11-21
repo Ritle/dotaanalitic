@@ -1,0 +1,407 @@
+{
+  "url": "https://api.opendota.com/api/explorer?sql=SELECT+match_id%3A%3Atext%2Cplayer_slot%2Caccount_id%3A%3Atext+FROM+player_matches%0A++++WHERE+match_id+IN+%288518553647%2C8518560731%2C8518927868%2C8518787853%2C8519216231%2C8546927307%2C8548193692%2C8548474254%29+ORDER+BY+match_id%2Cplayer_slot+LIMIT+101",
+  "fetchedAt": "2026-11-20T16:58:15.231Z",
+  "sha256": "f7ee39e4580243e08baf9653e1744dac59c3a1e78e1dc5175e635563f9872b77",
+  "rows": [
+    {
+      "match_id": "8518553647",
+      "player_slot": 0,
+      "account_id": "168028715"
+    },
+    {
+      "match_id": "8518553647",
+      "player_slot": 1,
+      "account_id": "202217968"
+    },
+    {
+      "match_id": "8518553647",
+      "player_slot": 2,
+      "account_id": "147767183"
+    },
+    {
+      "match_id": "8518553647",
+      "player_slot": 3,
+      "account_id": "207829314"
+    },
+    {
+      "match_id": "8518553647",
+      "player_slot": 4,
+      "account_id": "76904792"
+    },
+    {
+      "match_id": "8518553647",
+      "player_slot": 128,
+      "account_id": "16497807"
+    },
+    {
+      "match_id": "8518553647",
+      "player_slot": 129,
+      "account_id": "97590558"
+    },
+    {
+      "match_id": "8518553647",
+      "player_slot": 130,
+      "account_id": "201358612"
+    },
+    {
+      "match_id": "8518553647",
+      "player_slot": 131,
+      "account_id": "77490514"
+    },
+    {
+      "match_id": "8518553647",
+      "player_slot": 132,
+      "account_id": "152962063"
+    },
+    {
+      "match_id": "8518560731",
+      "player_slot": 0,
+      "account_id": "172099728"
+    },
+    {
+      "match_id": "8518560731",
+      "player_slot": 1,
+      "account_id": "480412663"
+    },
+    {
+      "match_id": "8518560731",
+      "player_slot": 2,
+      "account_id": "165564598"
+    },
+    {
+      "match_id": "8518560731",
+      "player_slot": 3,
+      "account_id": "317880638"
+    },
+    {
+      "match_id": "8518560731",
+      "player_slot": 4,
+      "account_id": "196878136"
+    },
+    {
+      "match_id": "8518560731",
+      "player_slot": 128,
+      "account_id": "100616105"
+    },
+    {
+      "match_id": "8518560731",
+      "player_slot": 129,
+      "account_id": "173378701"
+    },
+    {
+      "match_id": "8518560731",
+      "player_slot": 130,
+      "account_id": "337575662"
+    },
+    {
+      "match_id": "8518560731",
+      "player_slot": 131,
+      "account_id": "399862798"
+    },
+    {
+      "match_id": "8518560731",
+      "player_slot": 132,
+      "account_id": "389022189"
+    },
+    {
+      "match_id": "8518787853",
+      "player_slot": 0,
+      "account_id": "124801257"
+    },
+    {
+      "match_id": "8518787853",
+      "player_slot": 1,
+      "account_id": "301750126"
+    },
+    {
+      "match_id": "8518787853",
+      "player_slot": 2,
+      "account_id": "431770905"
+    },
+    {
+      "match_id": "8518787853",
+      "player_slot": 3,
+      "account_id": "256156323"
+    },
+    {
+      "match_id": "8518787853",
+      "player_slot": 4,
+      "account_id": "101259972"
+    },
+    {
+      "match_id": "8518787853",
+      "player_slot": 128,
+      "account_id": "835864135"
+    },
+    {
+      "match_id": "8518787853",
+      "player_slot": 129,
+      "account_id": "185590374"
+    },
+    {
+      "match_id": "8518787853",
+      "player_slot": 130,
+      "account_id": "111030315"
+    },
+    {
+      "match_id": "8518787853",
+      "player_slot": 131,
+      "account_id": "130991304"
+    },
+    {
+      "match_id": "8518787853",
+      "player_slot": 132,
+      "account_id": "957204049"
+    },
+    {
+      "match_id": "8518927868",
+      "player_slot": 0,
+      "account_id": "91730177"
+    },
+    {
+      "match_id": "8518927868",
+      "player_slot": 1,
+      "account_id": "190826739"
+    },
+    {
+      "match_id": "8518927868",
+      "player_slot": 2,
+      "account_id": "127617979"
+    },
+    {
+      "match_id": "8518927868",
+      "player_slot": 3,
+      "account_id": "9403474"
+    },
+    {
+      "match_id": "8518927868",
+      "player_slot": 4,
+      "account_id": "116585378"
+    },
+    {
+      "match_id": "8518927868",
+      "player_slot": 128,
+      "account_id": "100594231"
+    },
+    {
+      "match_id": "8518927868",
+      "player_slot": 129,
+      "account_id": "155494381"
+    },
+    {
+      "match_id": "8518927868",
+      "player_slot": 130,
+      "account_id": "324277900"
+    },
+    {
+      "match_id": "8518927868",
+      "player_slot": 131,
+      "account_id": "146711951"
+    },
+    {
+      "match_id": "8518927868",
+      "player_slot": 132,
+      "account_id": "355168766"
+    },
+    {
+      "match_id": "8519216231",
+      "player_slot": 0,
+      "account_id": "16497807"
+    },
+    {
+      "match_id": "8519216231",
+      "player_slot": 1,
+      "account_id": "97590558"
+    },
+    {
+      "match_id": "8519216231",
+      "player_slot": 2,
+      "account_id": "201358612"
+    },
+    {
+      "match_id": "8519216231",
+      "player_slot": 3,
+      "account_id": "77490514"
+    },
+    {
+      "match_id": "8519216231",
+      "player_slot": 4,
+      "account_id": "152962063"
+    },
+    {
+      "match_id": "8519216231",
+      "player_slot": 128,
+      "account_id": "177203952"
+    },
+    {
+      "match_id": "8519216231",
+      "player_slot": 129,
+      "account_id": "292921272"
+    },
+    {
+      "match_id": "8519216231",
+      "player_slot": 130,
+      "account_id": "138880576"
+    },
+    {
+      "match_id": "8519216231",
+      "player_slot": 131,
+      "account_id": "157989498"
+    },
+    {
+      "match_id": "8519216231",
+      "player_slot": 132,
+      "account_id": "81306398"
+    },
+    {
+      "match_id": "8546927307",
+      "player_slot": 0,
+      "account_id": "177203952"
+    },
+    {
+      "match_id": "8546927307",
+      "player_slot": 1,
+      "account_id": "292921272"
+    },
+    {
+      "match_id": "8546927307",
+      "player_slot": 2,
+      "account_id": "138880576"
+    },
+    {
+      "match_id": "8546927307",
+      "player_slot": 3,
+      "account_id": "157989498"
+    },
+    {
+      "match_id": "8546927307",
+      "player_slot": 4,
+      "account_id": "81306398"
+    },
+    {
+      "match_id": "8546927307",
+      "player_slot": 128,
+      "account_id": "124801257"
+    },
+    {
+      "match_id": "8546927307",
+      "player_slot": 129,
+      "account_id": "301750126"
+    },
+    {
+      "match_id": "8546927307",
+      "player_slot": 130,
+      "account_id": "431770905"
+    },
+    {
+      "match_id": "8546927307",
+      "player_slot": 131,
+      "account_id": "256156323"
+    },
+    {
+      "match_id": "8546927307",
+      "player_slot": 132,
+      "account_id": "101259972"
+    },
+    {
+      "match_id": "8548193692",
+      "player_slot": 0,
+      "account_id": "91730177"
+    },
+    {
+      "match_id": "8548193692",
+      "player_slot": 1,
+      "account_id": "190826739"
+    },
+    {
+      "match_id": "8548193692",
+      "player_slot": 2,
+      "account_id": "127617979"
+    },
+    {
+      "match_id": "8548193692",
+      "player_slot": 3,
+      "account_id": "9403474"
+    },
+    {
+      "match_id": "8548193692",
+      "player_slot": 4,
+      "account_id": "116585378"
+    },
+    {
+      "match_id": "8548193692",
+      "player_slot": 128,
+      "account_id": "86698277"
+    },
+    {
+      "match_id": "8548193692",
+      "player_slot": 129,
+      "account_id": "346412363"
+    },
+    {
+      "match_id": "8548193692",
+      "player_slot": 130,
+      "account_id": "136829091"
+    },
+    {
+      "match_id": "8548193692",
+      "player_slot": 131,
+      "account_id": "93618577"
+    },
+    {
+      "match_id": "8548193692",
+      "player_slot": 132,
+      "account_id": "331855530"
+    },
+    {
+      "match_id": "8548474254",
+      "player_slot": 0,
+      "account_id": "177203952"
+    },
+    {
+      "match_id": "8548474254",
+      "player_slot": 1,
+      "account_id": "292921272"
+    },
+    {
+      "match_id": "8548474254",
+      "player_slot": 2,
+      "account_id": "138880576"
+    },
+    {
+      "match_id": "8548474254",
+      "player_slot": 3,
+      "account_id": "157989498"
+    },
+    {
+      "match_id": "8548474254",
+      "player_slot": 4,
+      "account_id": "81306398"
+    },
+    {
+      "match_id": "8548474254",
+      "player_slot": 128,
+      "account_id": "10366616"
+    },
+    {
+      "match_id": "8548474254",
+      "player_slot": 129,
+      "account_id": "100058342"
+    },
+    {
+      "match_id": "8548474254",
+      "player_slot": 130,
+      "account_id": "898455820"
+    },
+    {
+      "match_id": "8548474254",
+      "player_slot": 131,
+      "account_id": "183719386"
+    },
+    {
+      "match_id": "8548474254",
+      "player_slot": 132,
+      "account_id": "25907144"
+    }
+  ]
+}

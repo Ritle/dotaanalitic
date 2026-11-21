@@ -1,0 +1,1258 @@
+{
+  "format": "bo3-summer-2025-screen-v1",
+  "inputs": {
+    "docs/evidence/s3-09-bo3-summer-sources.json.gz": "a131421473f606c5467dcf2f64d2a6814bc97c43d4c62d00957459da3f789127",
+    ".tools/s304-series-reconciliation-r1.json": "ddffc46af97c411bba20e5d3c407a30584f8be076e8511f866df3eb73173c9e3",
+    ".tools/s304-dl30-exposure-ids-r2.json": "d59ce0535a1a522b7ba517d62bd85a6fa7059b6d6a465359892718ba7c46b8d7",
+    "docs/evidence/s3-09-series-exposure-review-r3.json": "86cee1b6ad83ab110f7f0bd4f3f4b898ff92057303601e4b5a424219d52a7b18",
+    "docs/evidence/s3-09-ewc-pairing-ids.json": "00bf8c0dddec33abfa22db0a826968d1c0d028120a557a4bfbf79f596bad7f0b",
+    "docs/evidence/s3-09-wallachia-profile-elo.json": "e71559718585653f53b114662212398a46ee09cac96ddbdf3738486038aec610",
+    ".tools/s309-wallachia-replayed-inventory-profiles.json": "a48a89f8c05f8edaee7ff3183dc688d8a0c9054ef1437de4658c1d69079bfab1",
+    ".tools/s309-summer-history-current.json": "715e476233bb31c6ee5ca5480489f8d5908edca970de525ea45a68ea3d5b8d87",
+    "docs/evidence/s3-09-bo3-autumn-scope.json": "054d6ec7208f6b448140c731704390aa19da3e97d1f4d135ae43906b78f8c361",
+    "tools/research/series-validation-policy.json": "2c3e6dbabac4301329c022af637050d3dff1ada81a662ce41dc4272d1a57edaa",
+    "docs/evidence/s3-09-bo3-2026-candidates.json": "c3ac114260db137598e7af0578acec97080dc5c55961dcf7db4264de7d483904",
+    "docs/evidence/s3-09-bo3-2026-membership-and-rosters.json": "41f941d433d6f4ce19e455c23ef077d9050dffdff88ceae7b45fd2ddb8ea2082"
+  },
+  "snapshotAt": "2026-11-20T16:43:03.537Z",
+  "exposureNotes": {
+    "18359": "Public search returned scores and final placements. Exclude entire edition from independent evaluation.",
+    "18375": {
+      "reason": "Search disclosed a playoff pairing. Exclude its series and all earlier observed BO3 of either team.",
+      "revealedSeries": [
+        "993234",
+        "993978"
+      ]
+    }
+  },
+  "editions": {
+    "18359": {
+      "name": "Clavision DOTA2 Masters 2025: Snow-Ruyi",
+      "editionExposed": true,
+      "observedBo3": 35,
+      "valveBo3Records": 37,
+      "completedBo3Nodes": 0,
+      "nodesWithoutMaps": 0,
+      "overlap": 5,
+      "localInputsReady": 4,
+      "potentialWithHistory": 0,
+      "rows": [
+        {
+          "seriesId": "997604",
+          "mapIds": [
+            "8392295840"
+          ],
+          "firstMapId": "8392295840",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": true,
+            "reasons": [],
+            "minimumPriorMaps": 17
+          }
+        },
+        {
+          "seriesId": "997608",
+          "mapIds": [
+            "8392306732",
+            "8392352902",
+            "8392390684"
+          ],
+          "firstMapId": "8392306732",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "997617",
+          "mapIds": [
+            "8392339200"
+          ],
+          "firstMapId": "8392339200",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": true,
+            "reasons": [],
+            "minimumPriorMaps": 17
+          }
+        },
+        {
+          "seriesId": "997626",
+          "mapIds": [
+            "8392385254",
+            "8392421360"
+          ],
+          "firstMapId": "8392385254",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "997635",
+          "mapIds": [
+            "8392438234",
+            "8392483273"
+          ],
+          "firstMapId": "8392438234",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "997639",
+          "mapIds": [
+            "8392458387",
+            "8392528607",
+            "8392583515"
+          ],
+          "firstMapId": "8392458387",
+          "archiveOverlap": true,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "997645",
+          "mapIds": [
+            "8392541266"
+          ],
+          "firstMapId": "8392541266",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "997652",
+          "mapIds": [
+            "8392611784",
+            "8392674471"
+          ],
+          "firstMapId": "8392611784",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "997856",
+          "mapIds": [
+            "8393647341",
+            "8393691152",
+            "8393728241"
+          ],
+          "firstMapId": "8393647341",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "997854",
+          "mapIds": [
+            "8393651518",
+            "8393686593"
+          ],
+          "firstMapId": "8393651518",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "997868",
+          "mapIds": [
+            "8393728114",
+            "8393772442",
+            "8393817141"
+          ],
+          "firstMapId": "8393728114",
+          "archiveOverlap": true,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "997870",
+          "mapIds": [
+            "8393767215",
+            "8393819593",
+            "8393873756"
+          ],
+          "firstMapId": "8393767215",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "997882",
+          "mapIds": [
+            "8393882299",
+            "8393938493"
+          ],
+          "firstMapId": "8393882299",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "997888",
+          "mapIds": [
+            "8393936614",
+            "8393997734"
+          ],
+          "firstMapId": "8393936614",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "997893",
+          "mapIds": [
+            "8394004720",
+            "8394100070",
+            "8394170729"
+          ],
+          "firstMapId": "8394004720",
+          "archiveOverlap": true,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "997898",
+          "mapIds": [
+            "8394056329",
+            "8394149145",
+            "8394236611"
+          ],
+          "firstMapId": "8394056329",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998129",
+          "mapIds": [
+            "8394984170",
+            "8395036601",
+            "8395089062"
+          ],
+          "firstMapId": "8394984170",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998130",
+          "mapIds": [
+            "8394985299",
+            "8395032932"
+          ],
+          "firstMapId": "8394985299",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998153",
+          "mapIds": [
+            "8395069663",
+            "8395110761"
+          ],
+          "firstMapId": "8395069663",
+          "archiveOverlap": true,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998161",
+          "mapIds": [
+            "8395122290",
+            "8395166973"
+          ],
+          "firstMapId": "8395122290",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998166",
+          "mapIds": [
+            "8395159337",
+            "8395205594",
+            "8395247968"
+          ],
+          "firstMapId": "8395159337",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998169",
+          "mapIds": [
+            "8395216971",
+            "8395269156"
+          ],
+          "firstMapId": "8395216971",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998382",
+          "mapIds": [
+            "8396318798",
+            "8396360258",
+            "8396410029"
+          ],
+          "firstMapId": "8396318798",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998407",
+          "mapIds": [
+            "8396483277",
+            "8396565081"
+          ],
+          "firstMapId": "8396483277",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": true,
+            "reasons": [],
+            "minimumPriorMaps": 17
+          }
+        },
+        {
+          "seriesId": "998418",
+          "mapIds": [
+            "8396647993",
+            "8396708130"
+          ],
+          "firstMapId": "8396647993",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998435",
+          "mapIds": [
+            "8396812326",
+            "8397080022"
+          ],
+          "firstMapId": "8396812326",
+          "archiveOverlap": true,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998612",
+          "mapIds": [
+            "8397605965",
+            "8397648250"
+          ],
+          "firstMapId": "8397605965",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998633",
+          "mapIds": [
+            "8397698062",
+            "8397762037",
+            "8397830316"
+          ],
+          "firstMapId": "8397698062",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998653",
+          "mapIds": [
+            "8397916998",
+            "8398038407",
+            "8398117370"
+          ],
+          "firstMapId": "8397916998",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998705",
+          "mapIds": [
+            "8398224091",
+            "8398342136"
+          ],
+          "firstMapId": "8398224091",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998873",
+          "mapIds": [
+            "8398937779",
+            "8399002603"
+          ],
+          "firstMapId": "8398937779",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998901",
+          "mapIds": [
+            "8399069725",
+            "8399138071"
+          ],
+          "firstMapId": "8399069725",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": true,
+            "reasons": [],
+            "minimumPriorMaps": 17
+          }
+        },
+        {
+          "seriesId": "998930",
+          "mapIds": [
+            "8399234434",
+            "8399312388"
+          ],
+          "firstMapId": "8399234434",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "998987",
+          "mapIds": [
+            "8399395274",
+            "8399478592",
+            "8399572812"
+          ],
+          "firstMapId": "8399395274",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "999262",
+          "mapIds": [
+            "8400528634",
+            "8400594503"
+          ],
+          "firstMapId": "8400528634",
+          "archiveOverlap": false,
+          "exactMembership": false,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        }
+      ]
+    },
+    "18375": {
+      "name": "Esports World Cup 2025",
+      "editionExposed": false,
+      "observedBo3": 17,
+      "valveBo3Records": 17,
+      "completedBo3Nodes": 24,
+      "nodesWithoutMaps": 7,
+      "overlap": 4,
+      "localInputsReady": 4,
+      "potentialWithHistory": 2,
+      "rows": [
+        {
+          "seriesId": "992562",
+          "mapIds": [
+            "8370281197",
+            "8370366920",
+            "8370455176"
+          ],
+          "firstMapId": "8370281197",
+          "archiveOverlap": false,
+          "exactMembership": true,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "992565",
+          "mapIds": [
+            "8370290489",
+            "8370372201",
+            "8370461722"
+          ],
+          "firstMapId": "8370290489",
+          "archiveOverlap": false,
+          "exactMembership": true,
+          "input": {
+            "ready": true,
+            "reasons": [],
+            "minimumPriorMaps": 32
+          }
+        },
+        {
+          "seriesId": "992768",
+          "mapIds": [
+            "8371179457",
+            "8371247065"
+          ],
+          "firstMapId": "8371179457",
+          "archiveOverlap": false,
+          "exactMembership": true,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "TEN_VERIFIED_IDENTITIES_REQUIRED"
+            ]
+          }
+        },
+        {
+          "seriesId": "992798",
+          "mapIds": [
+            "8371404972",
+            "8371535428"
+          ],
+          "firstMapId": "8371404972",
+          "archiveOverlap": true,
+          "exactMembership": true,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "992797",
+          "mapIds": [
+            "8371402059",
+            "8371514783"
+          ],
+          "firstMapId": "8371402059",
+          "archiveOverlap": false,
+          "exactMembership": true,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "992888",
+          "mapIds": [
+            "8371707904",
+            "8371781385"
+          ],
+          "firstMapId": "8371707904",
+          "archiveOverlap": false,
+          "exactMembership": true,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "993134",
+          "mapIds": [
+            "8372628095",
+            "8372703609"
+          ],
+          "firstMapId": "8372628095",
+          "archiveOverlap": false,
+          "exactMembership": true,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 1
+          }
+        },
+        {
+          "seriesId": "993234",
+          "mapIds": [
+            "8372868887",
+            "8372946230"
+          ],
+          "firstMapId": "8372868887",
+          "archiveOverlap": true,
+          "exactMembership": true,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "993229",
+          "mapIds": [
+            "8372859638",
+            "8372950733"
+          ],
+          "firstMapId": "8372859638",
+          "archiveOverlap": false,
+          "exactMembership": true,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "993315",
+          "mapIds": [
+            "8373160243",
+            "8373265358"
+          ],
+          "firstMapId": "8373160243",
+          "archiveOverlap": false,
+          "exactMembership": true,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "993978",
+          "mapIds": [
+            "8376447504",
+            "8376562101"
+          ],
+          "firstMapId": "8376447504",
+          "archiveOverlap": true,
+          "exactMembership": true,
+          "input": {
+            "ready": true,
+            "reasons": [],
+            "minimumPriorMaps": 17
+          }
+        },
+        {
+          "seriesId": "994000",
+          "mapIds": [
+            "8376656642",
+            "8376740079",
+            "8376851427"
+          ],
+          "firstMapId": "8376656642",
+          "archiveOverlap": false,
+          "exactMembership": true,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "994193",
+          "mapIds": [
+            "8377669081",
+            "8377750403",
+            "8377832610"
+          ],
+          "firstMapId": "8377669081",
+          "archiveOverlap": false,
+          "exactMembership": true,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "994239",
+          "mapIds": [
+            "8377943264",
+            "8378089737"
+          ],
+          "firstMapId": "8377943264",
+          "archiveOverlap": false,
+          "exactMembership": true,
+          "input": {
+            "ready": true,
+            "reasons": [],
+            "minimumPriorMaps": 14
+          }
+        },
+        {
+          "seriesId": "994486",
+          "mapIds": [
+            "8378959607",
+            "8379050330"
+          ],
+          "firstMapId": "8378959607",
+          "archiveOverlap": true,
+          "exactMembership": true,
+          "input": {
+            "ready": true,
+            "reasons": [],
+            "minimumPriorMaps": 35
+          }
+        },
+        {
+          "seriesId": "994512",
+          "mapIds": [
+            "8379168521",
+            "8379310046"
+          ],
+          "firstMapId": "8379168521",
+          "archiveOverlap": false,
+          "exactMembership": true,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        },
+        {
+          "seriesId": "994742",
+          "mapIds": [
+            "8380303096",
+            "8380423919"
+          ],
+          "firstMapId": "8380303096",
+          "archiveOverlap": false,
+          "exactMembership": true,
+          "input": {
+            "ready": false,
+            "reasons": [
+              "INSUFFICIENT_PLAYER_HISTORY"
+            ],
+            "minimumPriorMaps": 0
+          }
+        }
+      ]
+    }
+  },
+  "ceiling": [
+    {
+      "league": "18324",
+      "observed": 57,
+      "upper": 49
+    },
+    {
+      "league": "18863",
+      "observed": 47,
+      "upper": 33
+    },
+    {
+      "league": "18920",
+      "observed": 46,
+      "upper": 34
+    },
+    {
+      "league": "18988",
+      "observed": 86,
+      "upper": 46
+    },
+    {
+      "league": "18375",
+      "observed": 17,
+      "upper": 13
+    }
+  ],
+  "candidateWindows": [
+    {
+      "leagues": [
+        "18324",
+        "18863"
+      ],
+      "observed": 104,
+      "upper": 82,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18324",
+        "18920"
+      ],
+      "observed": 103,
+      "upper": 83,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18863",
+        "18920"
+      ],
+      "observed": 93,
+      "upper": 67,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18324",
+        "18863",
+        "18920"
+      ],
+      "observed": 150,
+      "upper": 116,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18324",
+        "18988"
+      ],
+      "observed": 143,
+      "upper": 95,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18863",
+        "18988"
+      ],
+      "observed": 133,
+      "upper": 79,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18324",
+        "18863",
+        "18988"
+      ],
+      "observed": 190,
+      "upper": 128,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18920",
+        "18988"
+      ],
+      "observed": 132,
+      "upper": 80,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18324",
+        "18920",
+        "18988"
+      ],
+      "observed": 189,
+      "upper": 129,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18863",
+        "18920",
+        "18988"
+      ],
+      "observed": 179,
+      "upper": 113,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18324",
+        "18863",
+        "18920",
+        "18988"
+      ],
+      "observed": 236,
+      "upper": 162,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18324",
+        "18375"
+      ],
+      "observed": 74,
+      "upper": 62,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18863",
+        "18375"
+      ],
+      "observed": 64,
+      "upper": 46,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18324",
+        "18863",
+        "18375"
+      ],
+      "observed": 121,
+      "upper": 95,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18920",
+        "18375"
+      ],
+      "observed": 63,
+      "upper": 47,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18324",
+        "18920",
+        "18375"
+      ],
+      "observed": 120,
+      "upper": 96,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18863",
+        "18920",
+        "18375"
+      ],
+      "observed": 110,
+      "upper": 80,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18324",
+        "18863",
+        "18920",
+        "18375"
+      ],
+      "observed": 167,
+      "upper": 129,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18988",
+        "18375"
+      ],
+      "observed": 103,
+      "upper": 59,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18324",
+        "18988",
+        "18375"
+      ],
+      "observed": 160,
+      "upper": 108,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18863",
+        "18988",
+        "18375"
+      ],
+      "observed": 150,
+      "upper": 92,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18324",
+        "18863",
+        "18988",
+        "18375"
+      ],
+      "observed": 207,
+      "upper": 141,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18920",
+        "18988",
+        "18375"
+      ],
+      "observed": 149,
+      "upper": 93,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18324",
+        "18920",
+        "18988",
+        "18375"
+      ],
+      "observed": 206,
+      "upper": 142,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18863",
+        "18920",
+        "18988",
+        "18375"
+      ],
+      "observed": 196,
+      "upper": 126,
+      "viable": false
+    },
+    {
+      "leagues": [
+        "18324",
+        "18863",
+        "18920",
+        "18988",
+        "18375"
+      ],
+      "observed": 253,
+      "upper": 175,
+      "viable": false
+    }
+  ],
+  "crossYear": {
+    "additional": [
+      {
+        "league": "20009",
+        "observed": 9,
+        "upper": 8
+      },
+      {
+        "league": "19102",
+        "observed": 33,
+        "upper": 19
+      },
+      {
+        "league": "20395",
+        "observed": 36,
+        "upper": 0
+      }
+    ],
+    "possible": [
+      {
+        "leagues": [
+          "18324",
+          "18920",
+          "18375",
+          "20009"
+        ],
+        "observed": 129,
+        "upper": 104,
+        "viable": true
+      }
+    ],
+    "lineupCoverageVerified": false
+  },
+  "targetSeriesScored": 0,
+  "registered": false
+}

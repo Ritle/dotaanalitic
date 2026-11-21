@@ -6,7 +6,7 @@ import {setTimeout as wait} from 'node:timers/promises';
 import {createProviderRuntime,prepareCurrentProfile} from '../../packages/ingestion/dist/index.js';
 import {profileScope,sha} from './wallachia-prior-replay-inputs.mjs';
 
-async function loadProfile(id,runtime) {
+export async function loadProfile(id,runtime) {
   const path='.tools/s309-wallachia-prior-replay/profile-'+id+'.json';
   let bytes;
   try {bytes=await readFile(path);} catch(e) {

@@ -1,0 +1,3350 @@
+{
+  "format": "wallachia-terminal-historical-bo3-v1",
+  "assessedAt": "2026-11-20T16:15:24.581Z",
+  "registrationSha256": "eb5b489664890ac9d5d80efc81963394b05183c4ee5997d95d39e9a4b4ca6a3c",
+  "outcomeSourcesSha256": "35f16b78df76f3361000a60d2782ee14adec1d9586627c7f8345ba664f790eae",
+  "evaluator": {
+    "tools/research/wallachia-bo3-assessment.mjs": "63bf232c3348d4b03d12fef8a5f2baed39db7b41a639052c27d3021e05cad4d4",
+    "tools/research/series-membership-core.mjs": "4513f8424dec37270aca9e9923d6cae377bdf27366a1dde988a7756c9354a8fa",
+    "tools/research/exposure-namespace-core.mjs": "3b6164e6127fb96904351ab0b972f24640c9cb20f5d613f8a6dcc6e5be0d12a2",
+    "packages/analytics/dist/forecast-metrics.js": "7d143ba959d2a57875efd290cefe5bc6af33111adb246fd6d192c5fbac9e1ecb",
+    "packages/prediction/dist/v1-candidate.js": "601c4e696d496b04bc8b57fa3c367f34385688a849692f2a8303d32a44709ba3",
+    "packages/prediction/dist/series/candidate.js": "fb8ba6799ac62950128f7d382f885eae9eb542a3a52026f9c3ba1b78ede6f097"
+  },
+  "runnerSha256": "221c04f7523cd8a3ea56deb3865e0831c3a46e5fcd60fb216bd82094a1cdb491",
+  "sources": [
+    {
+      "edition": "17891",
+      "provider": "opendota",
+      "url": "https://api.opendota.com/api/explorer?sql=SELECT+m.match_id%3A%3Atext%2Cm.series_id%3A%3Atext%2Cm.leagueid%3A%3Atext%2Cm.series_type%2Cm.start_time%2Cm.duration%2C%0A++++m.radiant_team_id%3A%3Atext%2Cm.dire_team_id%3A%3Atext%2Cm.radiant_win%2Cl.tier%2C%0A++++array_agg%28p.player_slot+ORDER+BY+p.player_slot%29+AS+slots%2Carray_agg%28p.account_id%3A%3Atext+ORDER+BY+p.player_slot%29+AS+players%0A++++FROM+matches+m+JOIN+leagues+l+ON+l.leagueid%3Dm.leagueid+LEFT+JOIN+player_matches+p+ON+p.match_id%3Dm.match_id%0A++++WHERE+m.leagueid%3D17891+AND+m.match_id+IN+%288205206446%2C8205286610%2C8205211360%2C8205272217%2C8205361261%2C8205418745%2C8205497202%2C8205590613%2C8205691679%2C8205465591%2C8205553550%2C8206726486%2C8206802365%2C8206934001%2C8206721926%2C8206800696%2C8207070503%2C8207209254%2C8207316087%2C8206894484%2C8207015157%2C8207111865%2C8207408904%2C8207487821%2C8207568805%2C8207227338%2C8207340815%2C8207439622%2C8207545681%2C8207629824%2C8207717670%2C8208151727%2C8208196614%2C8208151112%2C8208202202%2C8208259205%2C8208328257%2C8208265637%2C8208324872%2C8208407309%2C8208515724%2C8208616510%2C8208615303%2C8208722061%2C8208709408%2C8208799154%2C8209410527%2C8209454775%2C8209412397%2C8209457835%2C8209507662%2C8209503483%2C8209573340%2C8209590208%2C8209707363%2C8209637479%2C8209728559%2C8209859326%2C8209813804%2C8209912301%2C8210774204%2C8210840286%2C8210928862%2C8211043335%2C8211943918%2C8211992469%2C8212044680%2C8212111878%2C8212197855%2C8212525165%2C8212611306%2C8212701685%2C8213673199%2C8213792937%2C8215072930%2C8215196222%2C8213219488%2C8213279829%2C8213323545%2C8214815404%2C8214882914%2C8214981397%2C8216274527%2C8216362560%29%0A++++GROUP+BY+m.match_id%2Cm.series_id%2Cm.leagueid%2Cm.series_type%2Cm.start_time%2Cm.duration%2Cm.radiant_team_id%2Cm.dire_team_id%2Cm.radiant_win%2Cl.tier%0A++++ORDER+BY+m.match_id+LIMIT+85",
+      "fetchedAt": "2026-11-20T16:15:05.997Z",
+      "sha256": "adc5af0d7ad492dd04d5cfe61de90485e7822ed98b3fc9eb3f6699447a827204"
+    },
+    {
+      "edition": "17891",
+      "provider": "valve",
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=17891&delay_seconds=0",
+      "fetchedAt": "2026-11-20T16:15:06.899Z",
+      "sha256": "f2381cedd621ff789758575adbe8d6244aa5d13df134e0c0ed9574bdb4e6f9da"
+    },
+    {
+      "edition": "18058",
+      "provider": "opendota",
+      "url": "https://api.opendota.com/api/explorer?sql=SELECT+m.match_id%3A%3Atext%2Cm.series_id%3A%3Atext%2Cm.leagueid%3A%3Atext%2Cm.series_type%2Cm.start_time%2Cm.duration%2C%0A++++m.radiant_team_id%3A%3Atext%2Cm.dire_team_id%3A%3Atext%2Cm.radiant_win%2Cl.tier%2C%0A++++array_agg%28p.player_slot+ORDER+BY+p.player_slot%29+AS+slots%2Carray_agg%28p.account_id%3A%3Atext+ORDER+BY+p.player_slot%29+AS+players%0A++++FROM+matches+m+JOIN+leagues+l+ON+l.leagueid%3Dm.leagueid+LEFT+JOIN+player_matches+p+ON+p.match_id%3Dm.match_id%0A++++WHERE+m.leagueid%3D18058+AND+m.match_id+IN+%288260393036%2C8260448757%2C8260520686%2C8260392197%2C8260472131%2C8260549063%2C8260595904%2C8260668978%2C8260757598%2C8260617860%2C8260697818%2C8260851339%2C8260982716%2C8261097962%2C8261208455%2C8261324016%2C8260992196%2C8261079483%2C8261832223%2C8261900521%2C8261950535%2C8262023025%2C8262101590%2C8262173274%2C8262262487%2C8262139890%2C8262234049%2C8262319980%2C8262435050%2C8262544526%2C8262355859%2C8262481311%2C8263188088%2C8263220936%2C8263188126%2C8263228818%2C8263271927%2C8263323811%2C8263380750%2C8263438413%2C8263508529%2C8263478361%2C8263573962%2C8263670960%2C8263784977%2C8263883193%2C8264388448%2C8264426709%2C8264482418%2C8264567058%2C8264635798%2C8264388384%2C8264431247%2C8264492499%2C8264533747%2C8264710589%2C8264802865%2C8264905771%2C8264593441%2C8264688137%2C8264766445%2C8265556672%2C8265596440%2C8265651162%2C8265699842%2C8265765707%2C8265842142%2C8266713450%2C8266754563%2C8266811718%2C8266997760%2C8267098354%2C8267177847%2C8267291299%2C8268439526%2C8268537458%2C8268628762%2C8269575719%2C8269676933%2C8269797398%2C8267884608%2C8267941933%2C8268001532%2C8268051434%2C8268118234%2C8269317305%2C8269406691%2C8269487199%2C8269883556%2C8269971961%2C8270074047%2C8270636459%2C8270701730%29%0A++++GROUP+BY+m.match_id%2Cm.series_id%2Cm.leagueid%2Cm.series_type%2Cm.start_time%2Cm.duration%2Cm.radiant_team_id%2Cm.dire_team_id%2Cm.radiant_win%2Cl.tier%0A++++ORDER+BY+m.match_id+LIMIT+94",
+      "fetchedAt": "2026-11-20T16:15:07.171Z",
+      "sha256": "1c8f439c857b46aa5e1a8bf1972b372a4c82e1614208995166519c0b5a96393f"
+    },
+    {
+      "edition": "18058",
+      "provider": "valve",
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=18058&delay_seconds=0",
+      "fetchedAt": "2026-11-20T16:15:07.936Z",
+      "sha256": "df1ef278e70b6c42ac58cd0698823509a8f9cbb479c2f6b5a18efb857986b9ab"
+    },
+    {
+      "edition": "18358",
+      "provider": "opendota",
+      "url": "https://api.opendota.com/api/explorer?sql=SELECT+m.match_id%3A%3Atext%2Cm.series_id%3A%3Atext%2Cm.leagueid%3A%3Atext%2Cm.series_type%2Cm.start_time%2Cm.duration%2C%0A++++m.radiant_team_id%3A%3Atext%2Cm.dire_team_id%3A%3Atext%2Cm.radiant_win%2Cl.tier%2C%0A++++array_agg%28p.player_slot+ORDER+BY+p.player_slot%29+AS+slots%2Carray_agg%28p.account_id%3A%3Atext+ORDER+BY+p.player_slot%29+AS+players%0A++++FROM+matches+m+JOIN+leagues+l+ON+l.leagueid%3Dm.leagueid+LEFT+JOIN+player_matches+p+ON+p.match_id%3Dm.match_id%0A++++WHERE+m.leagueid%3D18358+AND+m.match_id+IN+%288343373163%2C8343426799%2C8343373252%2C8343435301%2C8343485696%2C8343556598%2C8343631881%2C8343509938%2C8343581768%2C8343640986%2C8343705315%2C8343820821%2C8343936640%2C8343717060%2C8343813326%2C8343915886%2C8344009421%2C8344105841%2C8344181922%2C8344851804%2C8344921523%2C8344851788%2C8344929486%2C8344986665%2C8345062950%2C8345152574%2C8345002924%2C8345073843%2C8345242715%2C8345339046%2C8345140225%2C8345245687%2C8345336921%2C8346288771%2C8346321736%2C8346288794%2C8346334592%2C8346376080%2C8346422039%2C8346379709%2C8346430978%2C8346502952%2C8346565970%2C8346490774%2C8346579796%2C8346681807%2C8346775035%2C8346893969%2C8347555793%2C8347598015%2C8347555803%2C8347599405%2C8347662424%2C8347728041%2C8347812621%2C8347641930%2C8347720251%2C8347930251%2C8348061758%2C8348169109%2C8347800900%2C8347888740%2C8347988030%2C8348814462%2C8348856467%2C8348928549%2C8348987197%2C8349062942%2C8349178884%2C8349274933%2C8349374547%2C8350065447%2C8350133577%2C8350191116%2C8350256686%2C8350324469%2C8350406925%2C8350525703%2C8350615853%2C8350698344%2C8351581412%2C8351671662%2C8351766645%2C8351873273%2C8351977685%2C8352960592%2C8353058756%2C8351333765%2C8351376797%2C8352813519%2C8352883265%2C8354175878%2C8354257768%29%0A++++GROUP+BY+m.match_id%2Cm.series_id%2Cm.leagueid%2Cm.series_type%2Cm.start_time%2Cm.duration%2Cm.radiant_team_id%2Cm.dire_team_id%2Cm.radiant_win%2Cl.tier%0A++++ORDER+BY+m.match_id+LIMIT+94",
+      "fetchedAt": "2026-11-20T16:15:08.219Z",
+      "sha256": "e81615ce5e3cd157b0ebb5a913181fa4b9a4659d7574aeb34bb65dfc348f1fe7"
+    },
+    {
+      "edition": "18358",
+      "provider": "valve",
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=18358&delay_seconds=0",
+      "fetchedAt": "2026-11-20T16:15:09.175Z",
+      "sha256": "ee11ff7d9a53ddf73d77adcbbb1d287412fa668d810233c17cd7d2fe6f656390"
+    }
+  ],
+  "denominator": 138,
+  "registeredInputs": 111,
+  "verifiedMaps": 270,
+  "assessment": {
+    "passed": false,
+    "checks": {
+      "sample": true,
+      "events": true,
+      "coverage": true,
+      "brier": false,
+      "logLoss": false,
+      "ece": false,
+      "bias": false,
+      "eceUpper95": false,
+      "constantBaseline": false,
+      "mapBaseline": false,
+      "chronologicalStability": true
+    },
+    "coverage": 0.8043478260869565,
+    "model": {
+      "n": 111,
+      "accuracyN": 111,
+      "correct": 65,
+      "accuracy": 0.5855855855855856,
+      "ties": 0,
+      "brier": 0.24832063138127441,
+      "logLoss": 0.695110489274839,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "n": 10,
+          "meanProbability": 0.13915800318391952,
+          "observedWinRate": 0.4
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 21,
+          "meanProbability": 0.31612847322441084,
+          "observedWinRate": 0.5714285714285714
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 36,
+          "meanProbability": 0.5046722021165921,
+          "observedWinRate": 0.6111111111111112
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 37,
+          "meanProbability": 0.6900308942758976,
+          "observedWinRate": 0.6216216216216216
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "n": 7,
+          "meanProbability": 0.8350805358658192,
+          "observedWinRate": 1
+        }
+      ],
+      "absoluteMeanBias": 0.09391726049533258,
+      "ece": 0.1395234422648499
+    },
+    "map": {
+      "n": 111,
+      "accuracyN": 111,
+      "correct": 65,
+      "accuracy": 0.5855855855855856,
+      "ties": 0,
+      "brier": 0.24028651382932187,
+      "logLoss": 0.6733848229869257,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "n": 1,
+          "meanProbability": 0.16007738114921535,
+          "observedWinRate": 0
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 23,
+          "meanProbability": 0.3081622641112228,
+          "observedWinRate": 0.5652173913043478
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 55,
+          "meanProbability": 0.5094169327769212,
+          "observedWinRate": 0.6
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 31,
+          "meanProbability": 0.6698177907998681,
+          "observedWinRate": 0.6774193548387096
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "n": 1,
+          "meanProbability": 0.8148767404998549,
+          "observedWinRate": 1
+        }
+      ],
+      "absoluteMeanBias": 0.10049577465104702,
+      "ece": 0.10338005178887073
+    },
+    "constant": {
+      "n": 111,
+      "accuracyN": 0,
+      "correct": 0,
+      "accuracy": null,
+      "ties": 111,
+      "brier": 0.25,
+      "logLoss": 0.6931471805599461,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 111,
+          "meanProbability": 0.5,
+          "observedWinRate": 0.6126126126126126
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        }
+      ],
+      "absoluteMeanBias": 0.11261261261261261,
+      "ece": 0.11261261261261259
+    },
+    "upper95": {
+      "constantBrier": 0.02820890208871871,
+      "constantLogLoss": 0.07185183139553185,
+      "mapBrier": 0.01694936950987809,
+      "mapLogLoss": 0.04626671835471209,
+      "ece": 0.2158202365786312
+    },
+    "halves": [
+      {
+        "n": 55,
+        "brierDelta": -0.0037307468368993624,
+        "logLossDelta": -0.004017285391743952
+      },
+      {
+        "n": 56,
+        "brierDelta": 0.0003353778455522094,
+        "logLossDelta": 0.007837106498199908
+      }
+    ],
+    "strata": {
+      "same_fives": 111,
+      "changed": 0,
+      "unknown": 0
+    },
+    "byEdition": {
+      "17891": {
+        "n": 35,
+        "accuracyN": 35,
+        "correct": 20,
+        "accuracy": 0.5714285714285714,
+        "ties": 0,
+        "brier": 0.25920097164413214,
+        "logLoss": 0.7229015611460368,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 3,
+            "meanProbability": 0.157283034992184,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 4,
+            "meanProbability": 0.2926839126345913,
+            "observedWinRate": 0.75
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 15,
+            "meanProbability": 0.48220766226116313,
+            "observedWinRate": 0.5333333333333333
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 11,
+            "meanProbability": 0.6699954271704206,
+            "observedWinRate": 0.7272727272727273
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 2,
+            "meanProbability": 0.8392114021199641,
+            "observedWinRate": 1
+          }
+        ],
+        "absoluteMeanBias": 0.14502650878437373,
+        "ece": 0.14502650878437373
+      },
+      "18058": {
+        "n": 38,
+        "accuracyN": 38,
+        "correct": 23,
+        "accuracy": 0.6052631578947368,
+        "ties": 0,
+        "brier": 0.2216215039846212,
+        "logLoss": 0.6269983315303418,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 4,
+            "meanProbability": 0.12622505459944855,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 8,
+            "meanProbability": 0.34874093520014326,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 9,
+            "meanProbability": 0.53794088097637,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 15,
+            "meanProbability": 0.6930448252846712,
+            "observedWinRate": 0.5333333333333333
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 2,
+            "meanProbability": 0.8593225653124759,
+            "observedWinRate": 1
+          }
+        ],
+        "absoluteMeanBias": 0.006595082596876023,
+        "ece": 0.14606663306985349
+      },
+      "18358": {
+        "n": 38,
+        "accuracyN": 38,
+        "correct": 22,
+        "accuracy": 0.5789473684210527,
+        "ties": 0,
+        "brier": 0.264998392746348,
+        "logLoss": 0.7376256071379699,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 3,
+            "meanProbability": 0.1382769028216164,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 9,
+            "meanProbability": 0.29755942284145726,
+            "observedWinRate": 0.5555555555555556
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 12,
+            "meanProbability": 0.5078013677910451,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 11,
+            "meanProbability": 0.7059564554603202,
+            "observedWinRate": 0.6363636363636364
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 3,
+            "meanProbability": 0.8161652720652848,
+            "observedWinRate": 1
+          }
+        ],
+        "absoluteMeanBias": 0.14735529595289792,
+        "ece": 0.1876458754299253
+      }
+    }
+  },
+  "labels": [
+    {
+      "seriesId": "955788",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8205206446",
+          "winner": "2163",
+          "startedAt": "2025-03-08T08:04:00.000Z",
+          "completedAt": "2025-03-08T08:46:11.000Z"
+        },
+        {
+          "mapId": "8205286610",
+          "winner": "2163",
+          "startedAt": "2025-03-08T09:16:38.000Z",
+          "completedAt": "2025-03-08T09:57:13.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "955790",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8205211360",
+          "winner": "8261500",
+          "startedAt": "2025-03-08T08:00:51.000Z",
+          "completedAt": "2025-03-08T08:37:30.000Z"
+        },
+        {
+          "mapId": "8205272217",
+          "winner": "8261500",
+          "startedAt": "2025-03-08T09:04:26.000Z",
+          "completedAt": "2025-03-08T09:38:59.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "955804",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8205361261",
+          "winner": "9651185",
+          "startedAt": "2025-03-08T10:31:42.000Z",
+          "completedAt": "2025-03-08T10:54:41.000Z"
+        },
+        {
+          "mapId": "8205418745",
+          "winner": "9467224",
+          "startedAt": "2025-03-08T11:21:58.000Z",
+          "completedAt": "2025-03-08T11:55:39.000Z"
+        },
+        {
+          "mapId": "8205497202",
+          "winner": "9467224",
+          "startedAt": "2025-03-08T12:23:34.000Z",
+          "completedAt": "2025-03-08T12:57:22.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "955841",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8205590613",
+          "winner": "9247354",
+          "startedAt": "2025-03-08T13:32:10.000Z",
+          "completedAt": "2025-03-08T14:05:55.000Z"
+        },
+        {
+          "mapId": "8205691679",
+          "winner": "9247354",
+          "startedAt": "2025-03-08T14:37:58.000Z",
+          "completedAt": "2025-03-08T15:33:39.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "955820",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8205465591",
+          "winner": "9640842",
+          "startedAt": "2025-03-08T12:02:58.000Z",
+          "completedAt": "2025-03-08T12:39:05.000Z"
+        },
+        {
+          "mapId": "8205553550",
+          "winner": "9640842",
+          "startedAt": "2025-03-08T13:09:10.000Z",
+          "completedAt": "2025-03-08T14:01:51.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956061",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8206726486",
+          "winner": "9247354",
+          "startedAt": "2025-03-09T07:59:27.000Z",
+          "completedAt": "2025-03-09T08:42:55.000Z"
+        },
+        {
+          "mapId": "8206802365",
+          "winner": "8261500",
+          "startedAt": "2025-03-09T09:08:51.000Z",
+          "completedAt": "2025-03-09T10:28:20.000Z"
+        },
+        {
+          "mapId": "8206934001",
+          "winner": "9247354",
+          "startedAt": "2025-03-09T11:00:35.000Z",
+          "completedAt": "2025-03-09T12:07:43.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956060",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8206721926",
+          "winner": "9303484",
+          "startedAt": "2025-03-09T08:02:18.000Z",
+          "completedAt": "2025-03-09T08:40:13.000Z"
+        },
+        {
+          "mapId": "8206800696",
+          "winner": "9303484",
+          "startedAt": "2025-03-09T09:09:03.000Z",
+          "completedAt": "2025-03-09T09:54:12.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956134",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8207070503",
+          "winner": "9467224",
+          "startedAt": "2025-03-09T12:40:52.000Z",
+          "completedAt": "2025-03-09T13:33:29.000Z"
+        },
+        {
+          "mapId": "8207209254",
+          "winner": "2163",
+          "startedAt": "2025-03-09T14:05:53.000Z",
+          "completedAt": "2025-03-09T14:44:35.000Z"
+        },
+        {
+          "mapId": "8207316087",
+          "winner": "2163",
+          "startedAt": "2025-03-09T15:13:59.000Z",
+          "completedAt": "2025-03-09T15:47:50.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956092",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8206894484",
+          "winner": "36",
+          "startedAt": "2025-03-09T10:29:01.000Z",
+          "completedAt": "2025-03-09T11:27:27.000Z"
+        },
+        {
+          "mapId": "8207015157",
+          "winner": "7554697",
+          "startedAt": "2025-03-09T11:57:26.000Z",
+          "completedAt": "2025-03-09T12:34:24.000Z"
+        },
+        {
+          "mapId": "8207111865",
+          "winner": "7554697",
+          "startedAt": "2025-03-09T13:05:19.000Z",
+          "completedAt": "2025-03-09T13:44:47.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956212",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8207408904",
+          "winner": "8291895",
+          "startedAt": "2025-03-09T16:22:08.000Z",
+          "completedAt": "2025-03-09T16:49:37.000Z"
+        },
+        {
+          "mapId": "8207487821",
+          "winner": "9640842",
+          "startedAt": "2025-03-09T17:17:59.000Z",
+          "completedAt": "2025-03-09T17:50:13.000Z"
+        },
+        {
+          "mapId": "8207568805",
+          "winner": "8291895",
+          "startedAt": "2025-03-09T18:18:55.000Z",
+          "completedAt": "2025-03-09T19:00:48.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956169",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8207227338",
+          "winner": "9699533",
+          "startedAt": "2025-03-09T14:17:57.000Z",
+          "completedAt": "2025-03-09T15:03:10.000Z"
+        },
+        {
+          "mapId": "8207340815",
+          "winner": "9498970",
+          "startedAt": "2025-03-09T15:32:06.000Z",
+          "completedAt": "2025-03-09T16:14:30.000Z"
+        },
+        {
+          "mapId": "8207439622",
+          "winner": "9498970",
+          "startedAt": "2025-03-09T16:39:40.000Z",
+          "completedAt": "2025-03-09T17:29:57.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956250",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8207545681",
+          "winner": "9651185",
+          "startedAt": "2025-03-09T18:01:39.000Z",
+          "completedAt": "2025-03-09T18:35:30.000Z"
+        },
+        {
+          "mapId": "8207629824",
+          "winner": "2586976",
+          "startedAt": "2025-03-09T19:08:55.000Z",
+          "completedAt": "2025-03-09T19:51:03.000Z"
+        },
+        {
+          "mapId": "8207717670",
+          "winner": "9651185",
+          "startedAt": "2025-03-09T20:21:06.000Z",
+          "completedAt": "2025-03-09T20:50:04.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956463",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8208151727",
+          "winner": "8261500",
+          "startedAt": "2025-03-10T08:00:12.000Z",
+          "completedAt": "2025-03-10T08:39:14.000Z"
+        },
+        {
+          "mapId": "8208196614",
+          "winner": "8261500",
+          "startedAt": "2025-03-10T09:07:00.000Z",
+          "completedAt": "2025-03-10T09:53:55.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956462",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8208151112",
+          "winner": "9467224",
+          "startedAt": "2025-03-10T08:02:50.000Z",
+          "completedAt": "2025-03-10T08:44:29.000Z"
+        },
+        {
+          "mapId": "8208202202",
+          "winner": "9467224",
+          "startedAt": "2025-03-10T09:12:22.000Z",
+          "completedAt": "2025-03-10T09:58:45.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956472",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8208259205",
+          "winner": "8599101",
+          "startedAt": "2025-03-10T10:46:06.000Z",
+          "completedAt": "2025-03-10T11:11:54.000Z"
+        },
+        {
+          "mapId": "8208328257",
+          "winner": "8599101",
+          "startedAt": "2025-03-10T11:39:55.000Z",
+          "completedAt": "2025-03-10T12:04:09.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956475",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8208265637",
+          "winner": "9640842",
+          "startedAt": "2025-03-10T10:32:03.000Z",
+          "completedAt": "2025-03-10T11:03:50.000Z"
+        },
+        {
+          "mapId": "8208324872",
+          "winner": "9640842",
+          "startedAt": "2025-03-10T11:34:17.000Z",
+          "completedAt": "2025-03-10T12:14:39.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956489",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8208407309",
+          "winner": "9651814",
+          "startedAt": "2025-03-10T12:50:02.000Z",
+          "completedAt": "2025-03-10T13:33:27.000Z"
+        },
+        {
+          "mapId": "8208515724",
+          "winner": "2586976",
+          "startedAt": "2025-03-10T14:03:34.000Z",
+          "completedAt": "2025-03-10T14:42:55.000Z"
+        },
+        {
+          "mapId": "8208616510",
+          "winner": "9651814",
+          "startedAt": "2025-03-10T15:11:52.000Z",
+          "completedAt": "2025-03-10T15:49:59.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956504",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8208615303",
+          "winner": "2163",
+          "startedAt": "2025-03-10T15:15:09.000Z",
+          "completedAt": "2025-03-10T15:59:57.000Z"
+        },
+        {
+          "mapId": "8208722061",
+          "winner": "2163",
+          "startedAt": "2025-03-10T16:30:30.000Z",
+          "completedAt": "2025-03-10T17:08:53.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956520",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8208709408",
+          "winner": "36",
+          "startedAt": "2025-03-10T16:21:01.000Z",
+          "completedAt": "2025-03-10T17:03:13.000Z"
+        },
+        {
+          "mapId": "8208799154",
+          "winner": "36",
+          "startedAt": "2025-03-10T17:32:14.000Z",
+          "completedAt": "2025-03-10T18:29:05.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956686",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8209410527",
+          "winner": "9640842",
+          "startedAt": "2025-03-11T08:01:06.000Z",
+          "completedAt": "2025-03-11T08:33:32.000Z"
+        },
+        {
+          "mapId": "8209454775",
+          "winner": "9640842",
+          "startedAt": "2025-03-11T09:06:38.000Z",
+          "completedAt": "2025-03-11T09:38:30.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956687",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8209412397",
+          "winner": "7554697",
+          "startedAt": "2025-03-11T08:02:14.000Z",
+          "completedAt": "2025-03-11T08:34:08.000Z"
+        },
+        {
+          "mapId": "8209457835",
+          "winner": "9651814",
+          "startedAt": "2025-03-11T09:06:38.000Z",
+          "completedAt": "2025-03-11T09:46:26.000Z"
+        },
+        {
+          "mapId": "8209507662",
+          "winner": "9651814",
+          "startedAt": "2025-03-11T10:14:33.000Z",
+          "completedAt": "2025-03-11T11:15:36.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956694",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8209503483",
+          "winner": "8599101",
+          "startedAt": "2025-03-11T10:15:11.000Z",
+          "completedAt": "2025-03-11T10:55:37.000Z"
+        },
+        {
+          "mapId": "8209573340",
+          "winner": "8599101",
+          "startedAt": "2025-03-11T11:26:16.000Z",
+          "completedAt": "2025-03-11T11:56:23.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956701",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8209590208",
+          "winner": "9303484",
+          "startedAt": "2025-03-11T11:49:09.000Z",
+          "completedAt": "2025-03-11T12:51:25.000Z"
+        },
+        {
+          "mapId": "8209707363",
+          "winner": "9303484",
+          "startedAt": "2025-03-11T13:25:06.000Z",
+          "completedAt": "2025-03-11T14:01:06.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956715",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8209637479",
+          "winner": "8291895",
+          "startedAt": "2025-03-11T12:33:41.000Z",
+          "completedAt": "2025-03-11T13:09:10.000Z"
+        },
+        {
+          "mapId": "8209728559",
+          "winner": "8261500",
+          "startedAt": "2025-03-11T13:37:04.000Z",
+          "completedAt": "2025-03-11T14:42:34.000Z"
+        },
+        {
+          "mapId": "8209859326",
+          "winner": "8261500",
+          "startedAt": "2025-03-11T15:08:30.000Z",
+          "completedAt": "2025-03-11T15:50:56.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956737",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8209813804",
+          "winner": "36",
+          "startedAt": "2025-03-11T14:36:40.000Z",
+          "completedAt": "2025-03-11T15:15:56.000Z"
+        },
+        {
+          "mapId": "8209912301",
+          "winner": "36",
+          "startedAt": "2025-03-11T15:45:22.000Z",
+          "completedAt": "2025-03-11T16:47:13.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "956976",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8210774204",
+          "winner": "9247354",
+          "startedAt": "2025-03-12T10:32:35.000Z",
+          "completedAt": "2025-03-12T11:05:52.000Z"
+        },
+        {
+          "mapId": "8210840286",
+          "winner": "9247354",
+          "startedAt": "2025-03-12T11:38:59.000Z",
+          "completedAt": "2025-03-12T12:11:50.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "957002",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8210928862",
+          "winner": "8291895",
+          "startedAt": "2025-03-12T12:49:21.000Z",
+          "completedAt": "2025-03-12T13:38:52.000Z"
+        },
+        {
+          "mapId": "8211043335",
+          "winner": "8291895",
+          "startedAt": "2025-03-12T14:09:07.000Z",
+          "completedAt": "2025-03-12T14:30:50.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "957248",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8211943918",
+          "winner": "8261500",
+          "startedAt": "2025-03-13T08:00:35.000Z",
+          "completedAt": "2025-03-13T08:42:21.000Z"
+        },
+        {
+          "mapId": "8211992469",
+          "winner": "8261500",
+          "startedAt": "2025-03-13T09:10:59.000Z",
+          "completedAt": "2025-03-13T09:49:46.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "957260",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8212044680",
+          "winner": "9467224",
+          "startedAt": "2025-03-13T10:24:45.000Z",
+          "completedAt": "2025-03-13T11:00:45.000Z"
+        },
+        {
+          "mapId": "8212111878",
+          "winner": "2163",
+          "startedAt": "2025-03-13T11:32:09.000Z",
+          "completedAt": "2025-03-13T12:16:50.000Z"
+        },
+        {
+          "mapId": "8212197855",
+          "winner": "2163",
+          "startedAt": "2025-03-13T12:47:36.000Z",
+          "completedAt": "2025-03-13T13:32:25.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "957323",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8212525165",
+          "winner": "8599101",
+          "startedAt": "2025-03-13T16:44:54.000Z",
+          "completedAt": "2025-03-13T17:19:35.000Z"
+        },
+        {
+          "mapId": "8212611306",
+          "winner": "8291895",
+          "startedAt": "2025-03-13T17:48:36.000Z",
+          "completedAt": "2025-03-13T18:30:23.000Z"
+        },
+        {
+          "mapId": "8212701685",
+          "winner": "8291895",
+          "startedAt": "2025-03-13T19:00:44.000Z",
+          "completedAt": "2025-03-13T19:48:52.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "957659",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8213673199",
+          "winner": "2163",
+          "startedAt": "2025-03-14T14:54:24.000Z",
+          "completedAt": "2025-03-14T15:49:29.000Z"
+        },
+        {
+          "mapId": "8213792937",
+          "winner": "2163",
+          "startedAt": "2025-03-14T16:19:30.000Z",
+          "completedAt": "2025-03-14T17:19:44.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "958030",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8215072930",
+          "winner": "2163",
+          "startedAt": "2025-03-15T14:00:50.000Z",
+          "completedAt": "2025-03-15T14:38:11.000Z"
+        },
+        {
+          "mapId": "8215196222",
+          "winner": "2163",
+          "startedAt": "2025-03-15T15:08:03.000Z",
+          "completedAt": "2025-03-15T16:23:33.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "957590",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8213219488",
+          "winner": "9467224",
+          "startedAt": "2025-03-14T08:01:04.000Z",
+          "completedAt": "2025-03-14T08:50:01.000Z"
+        },
+        {
+          "mapId": "8213279829",
+          "winner": "9640842",
+          "startedAt": "2025-03-14T09:22:10.000Z",
+          "completedAt": "2025-03-14T09:49:30.000Z"
+        },
+        {
+          "mapId": "8213323545",
+          "winner": "9467224",
+          "startedAt": "2025-03-14T10:15:31.000Z",
+          "completedAt": "2025-03-14T11:00:51.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "957980",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8214815404",
+          "winner": "8291895",
+          "startedAt": "2025-03-15T10:57:57.000Z",
+          "completedAt": "2025-03-15T11:19:14.000Z"
+        },
+        {
+          "mapId": "8214882914",
+          "winner": "9467224",
+          "startedAt": "2025-03-15T11:49:52.000Z",
+          "completedAt": "2025-03-15T12:32:03.000Z"
+        },
+        {
+          "mapId": "8214981397",
+          "winner": "8291895",
+          "startedAt": "2025-03-15T13:01:03.000Z",
+          "completedAt": "2025-03-15T13:23:57.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "958284",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8216274527",
+          "winner": "8291895",
+          "startedAt": "2025-03-16T09:02:09.000Z",
+          "completedAt": "2025-03-16T09:46:37.000Z"
+        },
+        {
+          "mapId": "8216362560",
+          "winner": "8291895",
+          "startedAt": "2025-03-16T10:20:37.000Z",
+          "completedAt": "2025-03-16T11:11:29.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "968837",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8260393036",
+          "winner": "9467224",
+          "startedAt": "2025-04-19T07:01:24.000Z",
+          "completedAt": "2025-04-19T07:34:42.000Z"
+        },
+        {
+          "mapId": "8260448757",
+          "winner": "9017006",
+          "startedAt": "2025-04-19T08:04:11.000Z",
+          "completedAt": "2025-04-19T08:48:40.000Z"
+        },
+        {
+          "mapId": "8260520686",
+          "winner": "9467224",
+          "startedAt": "2025-04-19T09:16:33.000Z",
+          "completedAt": "2025-04-19T09:55:12.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "968836",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8260392197",
+          "winner": "9741253",
+          "startedAt": "2025-04-19T07:01:53.000Z",
+          "completedAt": "2025-04-19T07:59:27.000Z"
+        },
+        {
+          "mapId": "8260472131",
+          "winner": "8261500",
+          "startedAt": "2025-04-19T08:28:30.000Z",
+          "completedAt": "2025-04-19T09:19:45.000Z"
+        },
+        {
+          "mapId": "8260549063",
+          "winner": "9741253",
+          "startedAt": "2025-04-19T09:47:04.000Z",
+          "completedAt": "2025-04-19T10:22:12.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "968909",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8260595904",
+          "winner": "9640842",
+          "startedAt": "2025-04-19T10:32:11.000Z",
+          "completedAt": "2025-04-19T11:09:17.000Z"
+        },
+        {
+          "mapId": "8260668978",
+          "winner": "8255888",
+          "startedAt": "2025-04-19T11:40:12.000Z",
+          "completedAt": "2025-04-19T12:25:12.000Z"
+        },
+        {
+          "mapId": "8260757598",
+          "winner": "9640842",
+          "startedAt": "2025-04-19T12:51:30.000Z",
+          "completedAt": "2025-04-19T13:25:06.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "968919",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8260617860",
+          "winner": "9572001",
+          "startedAt": "2025-04-19T10:53:35.000Z",
+          "completedAt": "2025-04-19T11:33:02.000Z"
+        },
+        {
+          "mapId": "8260697818",
+          "winner": "9572001",
+          "startedAt": "2025-04-19T12:03:55.000Z",
+          "completedAt": "2025-04-19T12:44:27.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969006",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8260851339",
+          "winner": "2163",
+          "startedAt": "2025-04-19T14:00:18.000Z",
+          "completedAt": "2025-04-19T14:54:43.000Z"
+        },
+        {
+          "mapId": "8260982716",
+          "winner": "2163",
+          "startedAt": "2025-04-19T15:24:55.000Z",
+          "completedAt": "2025-04-19T16:09:59.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969082",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8261097962",
+          "winner": "9247354",
+          "startedAt": "2025-04-19T16:43:43.000Z",
+          "completedAt": "2025-04-19T17:35:43.000Z"
+        },
+        {
+          "mapId": "8261208455",
+          "winner": "8597976",
+          "startedAt": "2025-04-19T18:04:22.000Z",
+          "completedAt": "2025-04-19T19:09:32.000Z"
+        },
+        {
+          "mapId": "8261324016",
+          "winner": "9247354",
+          "startedAt": "2025-04-19T19:41:16.000Z",
+          "completedAt": "2025-04-19T20:28:01.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969060",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8260992196",
+          "winner": "8291895",
+          "startedAt": "2025-04-19T15:30:14.000Z",
+          "completedAt": "2025-04-19T15:57:30.000Z"
+        },
+        {
+          "mapId": "8261079483",
+          "winner": "8291895",
+          "startedAt": "2025-04-19T16:29:51.000Z",
+          "completedAt": "2025-04-19T17:16:41.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969247",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8261832223",
+          "winner": "8255888",
+          "startedAt": "2025-04-20T07:01:22.000Z",
+          "completedAt": "2025-04-20T07:39:49.000Z"
+        },
+        {
+          "mapId": "8261900521",
+          "winner": "8255888",
+          "startedAt": "2025-04-20T08:07:36.000Z",
+          "completedAt": "2025-04-20T08:24:20.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969267",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8261950535",
+          "winner": "7554697",
+          "startedAt": "2025-04-20T09:00:02.000Z",
+          "completedAt": "2025-04-20T09:28:48.000Z"
+        },
+        {
+          "mapId": "8262023025",
+          "winner": "9498970",
+          "startedAt": "2025-04-20T09:58:56.000Z",
+          "completedAt": "2025-04-20T10:40:47.000Z"
+        },
+        {
+          "mapId": "8262101590",
+          "winner": "7554697",
+          "startedAt": "2025-04-20T11:08:45.000Z",
+          "completedAt": "2025-04-20T11:35:28.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969323",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8262173274",
+          "winner": "8261500",
+          "startedAt": "2025-04-20T12:08:56.000Z",
+          "completedAt": "2025-04-20T12:47:44.000Z"
+        },
+        {
+          "mapId": "8262262487",
+          "winner": "8261500",
+          "startedAt": "2025-04-20T13:14:55.000Z",
+          "completedAt": "2025-04-20T13:42:20.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969315",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8262139890",
+          "winner": "8291895",
+          "startedAt": "2025-04-20T11:45:46.000Z",
+          "completedAt": "2025-04-20T12:23:16.000Z"
+        },
+        {
+          "mapId": "8262234049",
+          "winner": "9467224",
+          "startedAt": "2025-04-20T12:51:33.000Z",
+          "completedAt": "2025-04-20T13:22:59.000Z"
+        },
+        {
+          "mapId": "8262319980",
+          "winner": "9467224",
+          "startedAt": "2025-04-20T13:51:28.000Z",
+          "completedAt": "2025-04-20T14:35:04.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969383",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8262435050",
+          "winner": "9247354",
+          "startedAt": "2025-04-20T15:06:28.000Z",
+          "completedAt": "2025-04-20T15:52:40.000Z"
+        },
+        {
+          "mapId": "8262544526",
+          "winner": "9247354",
+          "startedAt": "2025-04-20T16:24:13.000Z",
+          "completedAt": "2025-04-20T17:11:30.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969365",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8262355859",
+          "winner": "39",
+          "startedAt": "2025-04-20T14:14:48.000Z",
+          "completedAt": "2025-04-20T15:03:55.000Z"
+        },
+        {
+          "mapId": "8262481311",
+          "winner": "39",
+          "startedAt": "2025-04-20T15:37:26.000Z",
+          "completedAt": "2025-04-20T16:26:42.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969592",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8263188088",
+          "winner": "8255888",
+          "startedAt": "2025-04-21T06:59:51.000Z",
+          "completedAt": "2025-04-21T07:22:02.000Z"
+        },
+        {
+          "mapId": "8263220936",
+          "winner": "8255888",
+          "startedAt": "2025-04-21T07:49:48.000Z",
+          "completedAt": "2025-04-21T08:34:19.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969593",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8263188126",
+          "winner": "9640842",
+          "startedAt": "2025-04-21T06:59:51.000Z",
+          "completedAt": "2025-04-21T07:34:53.000Z"
+        },
+        {
+          "mapId": "8263228818",
+          "winner": "9640842",
+          "startedAt": "2025-04-21T08:02:26.000Z",
+          "completedAt": "2025-04-21T08:36:02.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969608",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8263271927",
+          "winner": "8261500",
+          "startedAt": "2025-04-21T09:09:23.000Z",
+          "completedAt": "2025-04-21T09:48:07.000Z"
+        },
+        {
+          "mapId": "8263323811",
+          "winner": "2163",
+          "startedAt": "2025-04-21T10:16:38.000Z",
+          "completedAt": "2025-04-21T10:53:06.000Z"
+        },
+        {
+          "mapId": "8263380750",
+          "winner": "2163",
+          "startedAt": "2025-04-21T11:20:00.000Z",
+          "completedAt": "2025-04-21T11:41:28.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969616",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8263438413",
+          "winner": "9572001",
+          "startedAt": "2025-04-21T12:16:32.000Z",
+          "completedAt": "2025-04-21T12:40:35.000Z"
+        },
+        {
+          "mapId": "8263508529",
+          "winner": "9572001",
+          "startedAt": "2025-04-21T13:11:26.000Z",
+          "completedAt": "2025-04-21T13:45:30.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969621",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8263478361",
+          "winner": "9017006",
+          "startedAt": "2025-04-21T12:47:33.000Z",
+          "completedAt": "2025-04-21T13:21:33.000Z"
+        },
+        {
+          "mapId": "8263573962",
+          "winner": "9017006",
+          "startedAt": "2025-04-21T13:55:39.000Z",
+          "completedAt": "2025-04-21T14:32:48.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969646",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8263670960",
+          "winner": "9498970",
+          "startedAt": "2025-04-21T15:04:08.000Z",
+          "completedAt": "2025-04-21T15:57:54.000Z"
+        },
+        {
+          "mapId": "8263784977",
+          "winner": "9303484",
+          "startedAt": "2025-04-21T16:27:38.000Z",
+          "completedAt": "2025-04-21T17:20:34.000Z"
+        },
+        {
+          "mapId": "8263883193",
+          "winner": "9303484",
+          "startedAt": "2025-04-21T17:49:36.000Z",
+          "completedAt": "2025-04-21T18:41:47.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969793",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8264388448",
+          "winner": "2163",
+          "startedAt": "2025-04-22T07:00:20.000Z",
+          "completedAt": "2025-04-22T07:35:01.000Z"
+        },
+        {
+          "mapId": "8264426709",
+          "winner": "2163",
+          "startedAt": "2025-04-22T08:03:34.000Z",
+          "completedAt": "2025-04-22T08:53:05.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969815",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8264482418",
+          "winner": "9247354",
+          "startedAt": "2025-04-22T09:30:21.000Z",
+          "completedAt": "2025-04-22T10:43:18.000Z"
+        },
+        {
+          "mapId": "8264567058",
+          "winner": "8291895",
+          "startedAt": "2025-04-22T11:14:36.000Z",
+          "completedAt": "2025-04-22T11:51:11.000Z"
+        },
+        {
+          "mapId": "8264635798",
+          "winner": "8291895",
+          "startedAt": "2025-04-22T12:22:35.000Z",
+          "completedAt": "2025-04-22T12:50:06.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969792",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8264388384",
+          "winner": "9017006",
+          "startedAt": "2025-04-22T07:00:12.000Z",
+          "completedAt": "2025-04-22T07:37:32.000Z"
+        },
+        {
+          "mapId": "8264431247",
+          "winner": "9017006",
+          "startedAt": "2025-04-22T08:07:12.000Z",
+          "completedAt": "2025-04-22T09:07:49.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969816",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8264492499",
+          "winner": "8261500",
+          "startedAt": "2025-04-22T09:42:15.000Z",
+          "completedAt": "2025-04-22T10:07:56.000Z"
+        },
+        {
+          "mapId": "8264533747",
+          "winner": "8261500",
+          "startedAt": "2025-04-22T10:39:33.000Z",
+          "completedAt": "2025-04-22T11:12:30.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969851",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8264710589",
+          "winner": "8255888",
+          "startedAt": "2025-04-22T13:25:15.000Z",
+          "completedAt": "2025-04-22T14:03:52.000Z"
+        },
+        {
+          "mapId": "8264802865",
+          "winner": "9467224",
+          "startedAt": "2025-04-22T14:30:18.000Z",
+          "completedAt": "2025-04-22T15:14:57.000Z"
+        },
+        {
+          "mapId": "8264905771",
+          "winner": "8255888",
+          "startedAt": "2025-04-22T15:45:46.000Z",
+          "completedAt": "2025-04-22T16:27:24.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "969829",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8264593441",
+          "winner": "9303484",
+          "startedAt": "2025-04-22T11:43:03.000Z",
+          "completedAt": "2025-04-22T12:36:22.000Z"
+        },
+        {
+          "mapId": "8264688137",
+          "winner": "9741253",
+          "startedAt": "2025-04-22T13:06:32.000Z",
+          "completedAt": "2025-04-22T13:37:02.000Z"
+        },
+        {
+          "mapId": "8264766445",
+          "winner": "9303484",
+          "startedAt": "2025-04-22T14:05:53.000Z",
+          "completedAt": "2025-04-22T14:51:15.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "970113",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8265556672",
+          "winner": "9640842",
+          "startedAt": "2025-04-23T07:00:27.000Z",
+          "completedAt": "2025-04-23T07:39:37.000Z"
+        },
+        {
+          "mapId": "8265596440",
+          "winner": "9640842",
+          "startedAt": "2025-04-23T08:07:32.000Z",
+          "completedAt": "2025-04-23T09:00:19.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "970122",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8265651162",
+          "winner": "9017006",
+          "startedAt": "2025-04-23T09:28:48.000Z",
+          "completedAt": "2025-04-23T10:09:13.000Z"
+        },
+        {
+          "mapId": "8265699842",
+          "winner": "9017006",
+          "startedAt": "2025-04-23T10:40:49.000Z",
+          "completedAt": "2025-04-23T11:20:34.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "970138",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8265765707",
+          "winner": "9467224",
+          "startedAt": "2025-04-23T11:57:57.000Z",
+          "completedAt": "2025-04-23T12:30:51.000Z"
+        },
+        {
+          "mapId": "8265842142",
+          "winner": "9467224",
+          "startedAt": "2025-04-23T13:02:22.000Z",
+          "completedAt": "2025-04-23T13:43:34.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "970355",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8266713450",
+          "winner": "2163",
+          "startedAt": "2025-04-24T07:00:28.000Z",
+          "completedAt": "2025-04-24T07:37:25.000Z"
+        },
+        {
+          "mapId": "8266754563",
+          "winner": "8291895",
+          "startedAt": "2025-04-24T08:05:04.000Z",
+          "completedAt": "2025-04-24T09:03:27.000Z"
+        },
+        {
+          "mapId": "8266811718",
+          "winner": "2163",
+          "startedAt": "2025-04-24T09:32:04.000Z",
+          "completedAt": "2025-04-24T10:14:12.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "970410",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8266997760",
+          "winner": "9572001",
+          "startedAt": "2025-04-24T13:01:19.000Z",
+          "completedAt": "2025-04-24T13:41:59.000Z"
+        },
+        {
+          "mapId": "8267098354",
+          "winner": "9572001",
+          "startedAt": "2025-04-24T14:11:22.000Z",
+          "completedAt": "2025-04-24T14:37:28.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "970445",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8267177847",
+          "winner": "9467224",
+          "startedAt": "2025-04-24T15:09:41.000Z",
+          "completedAt": "2025-04-24T16:08:05.000Z"
+        },
+        {
+          "mapId": "8267291299",
+          "winner": "9467224",
+          "startedAt": "2025-04-24T16:37:15.000Z",
+          "completedAt": "2025-04-24T17:09:41.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "970766",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8268439526",
+          "winner": "9467224",
+          "startedAt": "2025-04-25T16:04:22.000Z",
+          "completedAt": "2025-04-25T16:48:21.000Z"
+        },
+        {
+          "mapId": "8268537458",
+          "winner": "9572001",
+          "startedAt": "2025-04-25T17:17:38.000Z",
+          "completedAt": "2025-04-25T18:01:02.000Z"
+        },
+        {
+          "mapId": "8268628762",
+          "winner": "9572001",
+          "startedAt": "2025-04-25T18:29:21.000Z",
+          "completedAt": "2025-04-25T19:21:13.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "971121",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8269575719",
+          "winner": "9572001",
+          "startedAt": "2025-04-26T13:09:10.000Z",
+          "completedAt": "2025-04-26T13:46:46.000Z"
+        },
+        {
+          "mapId": "8269676933",
+          "winner": "2163",
+          "startedAt": "2025-04-26T14:15:25.000Z",
+          "completedAt": "2025-04-26T15:06:28.000Z"
+        },
+        {
+          "mapId": "8269797398",
+          "winner": "9572001",
+          "startedAt": "2025-04-26T15:36:10.000Z",
+          "completedAt": "2025-04-26T16:04:35.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "970675",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8267884608",
+          "winner": "8291895",
+          "startedAt": "2025-04-25T07:00:50.000Z",
+          "completedAt": "2025-04-25T08:01:05.000Z"
+        },
+        {
+          "mapId": "8267941933",
+          "winner": "8291895",
+          "startedAt": "2025-04-25T08:30:10.000Z",
+          "completedAt": "2025-04-25T09:22:59.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "970689",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8268001532",
+          "winner": "8255888",
+          "startedAt": "2025-04-25T09:56:42.000Z",
+          "completedAt": "2025-04-25T10:30:56.000Z"
+        },
+        {
+          "mapId": "8268051434",
+          "winner": "9640842",
+          "startedAt": "2025-04-25T10:57:50.000Z",
+          "completedAt": "2025-04-25T11:37:58.000Z"
+        },
+        {
+          "mapId": "8268118234",
+          "winner": "9640842",
+          "startedAt": "2025-04-25T12:07:05.000Z",
+          "completedAt": "2025-04-25T12:59:44.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "971009",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8269317305",
+          "winner": "8291895",
+          "startedAt": "2025-04-26T09:21:49.000Z",
+          "completedAt": "2025-04-26T10:20:36.000Z"
+        },
+        {
+          "mapId": "8269406691",
+          "winner": "9467224",
+          "startedAt": "2025-04-26T10:48:40.000Z",
+          "completedAt": "2025-04-26T11:29:00.000Z"
+        },
+        {
+          "mapId": "8269487199",
+          "winner": "8291895",
+          "startedAt": "2025-04-26T11:59:01.000Z",
+          "completedAt": "2025-04-26T12:32:34.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "971213",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8269883556",
+          "winner": "8291895",
+          "startedAt": "2025-04-26T16:36:59.000Z",
+          "completedAt": "2025-04-26T17:12:14.000Z"
+        },
+        {
+          "mapId": "8269971961",
+          "winner": "9640842",
+          "startedAt": "2025-04-26T17:45:16.000Z",
+          "completedAt": "2025-04-26T18:40:13.000Z"
+        },
+        {
+          "mapId": "8270074047",
+          "winner": "8291895",
+          "startedAt": "2025-04-26T19:07:02.000Z",
+          "completedAt": "2025-04-26T19:42:03.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "971400",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8270636459",
+          "winner": "2163",
+          "startedAt": "2025-04-27T08:01:56.000Z",
+          "completedAt": "2025-04-27T08:38:39.000Z"
+        },
+        {
+          "mapId": "8270701730",
+          "winner": "2163",
+          "startedAt": "2025-04-27T09:17:35.000Z",
+          "completedAt": "2025-04-27T09:59:22.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987267",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8343373163",
+          "winner": "9640842",
+          "startedAt": "2025-06-21T07:00:59.000Z",
+          "completedAt": "2025-06-21T07:33:09.000Z"
+        },
+        {
+          "mapId": "8343426799",
+          "winner": "9640842",
+          "startedAt": "2025-06-21T08:02:27.000Z",
+          "completedAt": "2025-06-21T08:28:19.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987268",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8343373252",
+          "winner": "8599101",
+          "startedAt": "2025-06-21T07:00:49.000Z",
+          "completedAt": "2025-06-21T07:41:24.000Z"
+        },
+        {
+          "mapId": "8343435301",
+          "winner": "8599101",
+          "startedAt": "2025-06-21T08:12:02.000Z",
+          "completedAt": "2025-06-21T08:55:15.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987279",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8343485696",
+          "winner": "8261500",
+          "startedAt": "2025-06-21T09:02:19.000Z",
+          "completedAt": "2025-06-21T09:48:54.000Z"
+        },
+        {
+          "mapId": "8343556598",
+          "winner": "8291895",
+          "startedAt": "2025-06-21T10:17:31.000Z",
+          "completedAt": "2025-06-21T10:55:55.000Z"
+        },
+        {
+          "mapId": "8343631881",
+          "winner": "8261500",
+          "startedAt": "2025-06-21T11:22:15.000Z",
+          "completedAt": "2025-06-21T11:51:14.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987281",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8343509938",
+          "winner": "2586976",
+          "startedAt": "2025-06-21T09:27:52.000Z",
+          "completedAt": "2025-06-21T10:09:10.000Z"
+        },
+        {
+          "mapId": "8343581768",
+          "winner": "9467224",
+          "startedAt": "2025-06-21T10:38:45.000Z",
+          "completedAt": "2025-06-21T11:01:32.000Z"
+        },
+        {
+          "mapId": "8343640986",
+          "winner": "9467224",
+          "startedAt": "2025-06-21T11:30:45.000Z",
+          "completedAt": "2025-06-21T12:00:57.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987320",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8343705315",
+          "winner": "9303484",
+          "startedAt": "2025-06-21T12:27:31.000Z",
+          "completedAt": "2025-06-21T13:16:54.000Z"
+        },
+        {
+          "mapId": "8343820821",
+          "winner": "2163",
+          "startedAt": "2025-06-21T13:49:37.000Z",
+          "completedAt": "2025-06-21T14:31:41.000Z"
+        },
+        {
+          "mapId": "8343936640",
+          "winner": "2163",
+          "startedAt": "2025-06-21T15:01:07.000Z",
+          "completedAt": "2025-06-21T15:41:41.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987323",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8343717060",
+          "winner": "8255888",
+          "startedAt": "2025-06-21T12:33:33.000Z",
+          "completedAt": "2025-06-21T13:11:18.000Z"
+        },
+        {
+          "mapId": "8343813326",
+          "winner": "9741253",
+          "startedAt": "2025-06-21T13:39:47.000Z",
+          "completedAt": "2025-06-21T14:18:42.000Z"
+        },
+        {
+          "mapId": "8343915886",
+          "winner": "9741253",
+          "startedAt": "2025-06-21T14:45:12.000Z",
+          "completedAt": "2025-06-21T15:16:32.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987391",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8344009421",
+          "winner": "36",
+          "startedAt": "2025-06-21T15:48:10.000Z",
+          "completedAt": "2025-06-21T16:27:54.000Z"
+        },
+        {
+          "mapId": "8344105841",
+          "winner": "7554697",
+          "startedAt": "2025-06-21T16:54:35.000Z",
+          "completedAt": "2025-06-21T17:23:38.000Z"
+        },
+        {
+          "mapId": "8344181922",
+          "winner": "36",
+          "startedAt": "2025-06-21T17:50:16.000Z",
+          "completedAt": "2025-06-21T18:45:53.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987579",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8344851804",
+          "winner": "8599101",
+          "startedAt": "2025-06-22T07:00:16.000Z",
+          "completedAt": "2025-06-22T07:41:49.000Z"
+        },
+        {
+          "mapId": "8344921523",
+          "winner": "8599101",
+          "startedAt": "2025-06-22T08:09:08.000Z",
+          "completedAt": "2025-06-22T08:37:41.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987578",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8344851788",
+          "winner": "8291895",
+          "startedAt": "2025-06-22T07:02:11.000Z",
+          "completedAt": "2025-06-22T07:46:27.000Z"
+        },
+        {
+          "mapId": "8344929486",
+          "winner": "8291895",
+          "startedAt": "2025-06-22T08:18:14.000Z",
+          "completedAt": "2025-06-22T08:53:12.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987609",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8344986665",
+          "winner": "36",
+          "startedAt": "2025-06-22T09:11:46.000Z",
+          "completedAt": "2025-06-22T09:48:12.000Z"
+        },
+        {
+          "mapId": "8345062950",
+          "winner": "2163",
+          "startedAt": "2025-06-22T10:17:37.000Z",
+          "completedAt": "2025-06-22T11:01:40.000Z"
+        },
+        {
+          "mapId": "8345152574",
+          "winner": "36",
+          "startedAt": "2025-06-22T11:29:30.000Z",
+          "completedAt": "2025-06-22T12:02:33.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987620",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8345002924",
+          "winner": "8255888",
+          "startedAt": "2025-06-22T09:24:47.000Z",
+          "completedAt": "2025-06-22T10:00:11.000Z"
+        },
+        {
+          "mapId": "8345073843",
+          "winner": "8255888",
+          "startedAt": "2025-06-22T10:25:41.000Z",
+          "completedAt": "2025-06-22T10:54:08.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987678",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8345242715",
+          "winner": "9467224",
+          "startedAt": "2025-06-22T12:40:19.000Z",
+          "completedAt": "2025-06-22T13:14:25.000Z"
+        },
+        {
+          "mapId": "8345339046",
+          "winner": "9467224",
+          "startedAt": "2025-06-22T13:40:42.000Z",
+          "completedAt": "2025-06-22T14:13:52.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987648",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8345140225",
+          "winner": "9651185",
+          "startedAt": "2025-06-22T11:23:57.000Z",
+          "completedAt": "2025-06-22T12:13:42.000Z"
+        },
+        {
+          "mapId": "8345245687",
+          "winner": "9303484",
+          "startedAt": "2025-06-22T12:39:50.000Z",
+          "completedAt": "2025-06-22T13:11:28.000Z"
+        },
+        {
+          "mapId": "8345336921",
+          "winner": "9651185",
+          "startedAt": "2025-06-22T13:40:50.000Z",
+          "completedAt": "2025-06-22T14:17:16.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987931",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8346288771",
+          "winner": "8255888",
+          "startedAt": "2025-06-23T07:00:12.000Z",
+          "completedAt": "2025-06-23T07:25:47.000Z"
+        },
+        {
+          "mapId": "8346321736",
+          "winner": "8255888",
+          "startedAt": "2025-06-23T07:51:04.000Z",
+          "completedAt": "2025-06-23T08:34:07.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987932",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8346288794",
+          "winner": "9640842",
+          "startedAt": "2025-06-23T07:00:24.000Z",
+          "completedAt": "2025-06-23T07:37:53.000Z"
+        },
+        {
+          "mapId": "8346334592",
+          "winner": "9640842",
+          "startedAt": "2025-06-23T08:06:54.000Z",
+          "completedAt": "2025-06-23T08:36:21.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987941",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8346376080",
+          "winner": "2163",
+          "startedAt": "2025-06-23T09:04:46.000Z",
+          "completedAt": "2025-06-23T09:31:12.000Z"
+        },
+        {
+          "mapId": "8346422039",
+          "winner": "2163",
+          "startedAt": "2025-06-23T10:03:46.000Z",
+          "completedAt": "2025-06-23T10:50:44.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987942",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8346379709",
+          "winner": "8291895",
+          "startedAt": "2025-06-23T09:09:14.000Z",
+          "completedAt": "2025-06-23T09:40:29.000Z"
+        },
+        {
+          "mapId": "8346430978",
+          "winner": "8291895",
+          "startedAt": "2025-06-23T10:10:32.000Z",
+          "completedAt": "2025-06-23T10:46:49.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987957",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8346502952",
+          "winner": "8599101",
+          "startedAt": "2025-06-23T11:34:28.000Z",
+          "completedAt": "2025-06-23T11:59:58.000Z"
+        },
+        {
+          "mapId": "8346565970",
+          "winner": "8599101",
+          "startedAt": "2025-06-23T12:28:47.000Z",
+          "completedAt": "2025-06-23T13:02:49.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987956",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8346490774",
+          "winner": "9303484",
+          "startedAt": "2025-06-23T11:19:52.000Z",
+          "completedAt": "2025-06-23T12:04:58.000Z"
+        },
+        {
+          "mapId": "8346579796",
+          "winner": "9303484",
+          "startedAt": "2025-06-23T12:36:53.000Z",
+          "completedAt": "2025-06-23T13:12:30.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "987996",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8346681807",
+          "winner": "7554697",
+          "startedAt": "2025-06-23T13:53:23.000Z",
+          "completedAt": "2025-06-23T14:31:23.000Z"
+        },
+        {
+          "mapId": "8346775035",
+          "winner": "9729720",
+          "startedAt": "2025-06-23T14:56:20.000Z",
+          "completedAt": "2025-06-23T15:53:56.000Z"
+        },
+        {
+          "mapId": "8346893969",
+          "winner": "7554697",
+          "startedAt": "2025-06-23T16:20:17.000Z",
+          "completedAt": "2025-06-23T16:53:11.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988164",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8347555793",
+          "winner": "9467224",
+          "startedAt": "2025-06-24T07:00:16.000Z",
+          "completedAt": "2025-06-24T07:35:05.000Z"
+        },
+        {
+          "mapId": "8347598015",
+          "winner": "9467224",
+          "startedAt": "2025-06-24T08:06:25.000Z",
+          "completedAt": "2025-06-24T08:51:50.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988165",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8347555803",
+          "winner": "9651185",
+          "startedAt": "2025-06-24T07:00:05.000Z",
+          "completedAt": "2025-06-24T07:35:43.000Z"
+        },
+        {
+          "mapId": "8347599405",
+          "winner": "9651185",
+          "startedAt": "2025-06-24T08:06:11.000Z",
+          "completedAt": "2025-06-24T08:34:00.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988173",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8347662424",
+          "winner": "9640842",
+          "startedAt": "2025-06-24T09:30:34.000Z",
+          "completedAt": "2025-06-24T10:21:44.000Z"
+        },
+        {
+          "mapId": "8347728041",
+          "winner": "2163",
+          "startedAt": "2025-06-24T10:49:43.000Z",
+          "completedAt": "2025-06-24T11:43:42.000Z"
+        },
+        {
+          "mapId": "8347812621",
+          "winner": "2163",
+          "startedAt": "2025-06-24T12:13:39.000Z",
+          "completedAt": "2025-06-24T13:08:10.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988169",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8347641930",
+          "winner": "8261500",
+          "startedAt": "2025-06-24T09:04:14.000Z",
+          "completedAt": "2025-06-24T10:09:50.000Z"
+        },
+        {
+          "mapId": "8347720251",
+          "winner": "8261500",
+          "startedAt": "2025-06-24T10:39:49.000Z",
+          "completedAt": "2025-06-24T11:33:26.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988228",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8347930251",
+          "winner": "36",
+          "startedAt": "2025-06-24T13:45:37.000Z",
+          "completedAt": "2025-06-24T14:46:59.000Z"
+        },
+        {
+          "mapId": "8348061758",
+          "winner": "8255888",
+          "startedAt": "2025-06-24T15:16:39.000Z",
+          "completedAt": "2025-06-24T16:07:22.000Z"
+        },
+        {
+          "mapId": "8348169109",
+          "winner": "36",
+          "startedAt": "2025-06-24T16:36:50.000Z",
+          "completedAt": "2025-06-24T17:09:57.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988193",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8347800900",
+          "winner": "9741253",
+          "startedAt": "2025-06-24T12:02:12.000Z",
+          "completedAt": "2025-06-24T12:46:24.000Z"
+        },
+        {
+          "mapId": "8347888740",
+          "winner": "9303484",
+          "startedAt": "2025-06-24T13:14:44.000Z",
+          "completedAt": "2025-06-24T13:56:57.000Z"
+        },
+        {
+          "mapId": "8347988030",
+          "winner": "9303484",
+          "startedAt": "2025-06-24T14:25:06.000Z",
+          "completedAt": "2025-06-24T15:06:34.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988399",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8348814462",
+          "winner": "8291895",
+          "startedAt": "2025-06-25T07:01:15.000Z",
+          "completedAt": "2025-06-25T07:38:21.000Z"
+        },
+        {
+          "mapId": "8348856467",
+          "winner": "9651185",
+          "startedAt": "2025-06-25T08:04:36.000Z",
+          "completedAt": "2025-06-25T09:04:34.000Z"
+        },
+        {
+          "mapId": "8348928549",
+          "winner": "8291895",
+          "startedAt": "2025-06-25T09:40:47.000Z",
+          "completedAt": "2025-06-25T10:14:54.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988413",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8348987197",
+          "winner": "8261500",
+          "startedAt": "2025-06-25T10:51:41.000Z",
+          "completedAt": "2025-06-25T11:36:09.000Z"
+        },
+        {
+          "mapId": "8349062942",
+          "winner": "8261500",
+          "startedAt": "2025-06-25T12:04:22.000Z",
+          "completedAt": "2025-06-25T13:05:43.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988439",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8349178884",
+          "winner": "8255888",
+          "startedAt": "2025-06-25T13:38:44.000Z",
+          "completedAt": "2025-06-25T14:19:39.000Z"
+        },
+        {
+          "mapId": "8349274933",
+          "winner": "9640842",
+          "startedAt": "2025-06-25T14:47:11.000Z",
+          "completedAt": "2025-06-25T15:30:26.000Z"
+        },
+        {
+          "mapId": "8349374547",
+          "winner": "8255888",
+          "startedAt": "2025-06-25T16:00:05.000Z",
+          "completedAt": "2025-06-25T16:50:17.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988592",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8350065447",
+          "winner": "8291895",
+          "startedAt": "2025-06-26T07:01:38.000Z",
+          "completedAt": "2025-06-26T07:37:41.000Z"
+        },
+        {
+          "mapId": "8350133577",
+          "winner": "8599101",
+          "startedAt": "2025-06-26T08:44:21.000Z",
+          "completedAt": "2025-06-26T09:22:25.000Z"
+        },
+        {
+          "mapId": "8350191116",
+          "winner": "8599101",
+          "startedAt": "2025-06-26T09:52:13.000Z",
+          "completedAt": "2025-06-26T10:32:20.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988606",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        1,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8350256686",
+          "winner": "36",
+          "startedAt": "2025-06-26T11:05:22.000Z",
+          "completedAt": "2025-06-26T11:44:23.000Z"
+        },
+        {
+          "mapId": "8350324469",
+          "winner": "8261500",
+          "startedAt": "2025-06-26T12:10:10.000Z",
+          "completedAt": "2025-06-26T12:49:51.000Z"
+        },
+        {
+          "mapId": "8350406925",
+          "winner": "8261500",
+          "startedAt": "2025-06-26T13:16:23.000Z",
+          "completedAt": "2025-06-26T14:09:55.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988675",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8350525703",
+          "winner": "9467224",
+          "startedAt": "2025-06-26T14:46:24.000Z",
+          "completedAt": "2025-06-26T15:21:00.000Z"
+        },
+        {
+          "mapId": "8350615853",
+          "winner": "2163",
+          "startedAt": "2025-06-26T15:48:00.000Z",
+          "completedAt": "2025-06-26T16:21:23.000Z"
+        },
+        {
+          "mapId": "8350698344",
+          "winner": "2163",
+          "startedAt": "2025-06-26T16:51:46.000Z",
+          "completedAt": "2025-06-26T17:28:45.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988911",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8351581412",
+          "winner": "8599101",
+          "startedAt": "2025-06-27T12:01:16.000Z",
+          "completedAt": "2025-06-27T12:42:41.000Z"
+        },
+        {
+          "mapId": "8351671662",
+          "winner": "8599101",
+          "startedAt": "2025-06-27T13:10:24.000Z",
+          "completedAt": "2025-06-27T13:51:34.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988960",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        1
+      ],
+      "maps": [
+        {
+          "mapId": "8351766645",
+          "winner": "2163",
+          "startedAt": "2025-06-27T14:22:20.000Z",
+          "completedAt": "2025-06-27T15:01:52.000Z"
+        },
+        {
+          "mapId": "8351873273",
+          "winner": "8255888",
+          "startedAt": "2025-06-27T15:32:22.000Z",
+          "completedAt": "2025-06-27T16:22:34.000Z"
+        },
+        {
+          "mapId": "8351977685",
+          "winner": "2163",
+          "startedAt": "2025-06-27T16:49:42.000Z",
+          "completedAt": "2025-06-27T17:35:04.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "989168",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8352960592",
+          "winner": "8599101",
+          "startedAt": "2025-06-28T11:49:49.000Z",
+          "completedAt": "2025-06-28T12:34:07.000Z"
+        },
+        {
+          "mapId": "8353058756",
+          "winner": "8599101",
+          "startedAt": "2025-06-28T13:07:14.000Z",
+          "completedAt": "2025-06-28T13:42:58.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "988891",
+      "status": "verified",
+      "teamAWon": true,
+      "score": [
+        2,
+        0
+      ],
+      "maps": [
+        {
+          "mapId": "8351333765",
+          "winner": "36",
+          "startedAt": "2025-06-27T07:01:44.000Z",
+          "completedAt": "2025-06-27T07:34:17.000Z"
+        },
+        {
+          "mapId": "8351376797",
+          "winner": "36",
+          "startedAt": "2025-06-27T08:03:33.000Z",
+          "completedAt": "2025-06-27T08:45:24.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "989150",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8352813519",
+          "winner": "8255888",
+          "startedAt": "2025-06-28T09:30:42.000Z",
+          "completedAt": "2025-06-28T10:11:37.000Z"
+        },
+        {
+          "mapId": "8352883265",
+          "winner": "8255888",
+          "startedAt": "2025-06-28T10:38:25.000Z",
+          "completedAt": "2025-06-28T11:13:06.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    },
+    {
+      "seriesId": "989471",
+      "status": "verified",
+      "teamAWon": false,
+      "score": [
+        0,
+        2
+      ],
+      "maps": [
+        {
+          "mapId": "8354175878",
+          "winner": "8255888",
+          "startedAt": "2025-06-29T08:06:19.000Z",
+          "completedAt": "2025-06-29T08:48:43.000Z"
+        },
+        {
+          "mapId": "8354257768",
+          "winner": "8255888",
+          "startedAt": "2025-06-29T09:17:36.000Z",
+          "completedAt": "2025-06-29T09:46:56.000Z"
+        }
+      ],
+      "lineupStratum": "same_fives"
+    }
+  ],
+  "cohort": "historical_conditional_first_map_lineup",
+  "prospective": false,
+  "activated": false
+}

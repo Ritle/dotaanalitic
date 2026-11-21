@@ -1,0 +1,3767 @@
+{
+  "format": "four-edition-bo3-history-screen-v1",
+  "inputs": {
+    "docs/evidence/s3-09-ti-wallachia-s6-scope.json": "ccaa630f3bd658cba00a1396363982c36b1ebdc3e4a57f789d31ea9f5ccac3fe",
+    "docs/evidence/s3-09-bo3-summer-screen.json": "9f06e677ec444be4a2e36dae0694b108219abb9589e186a251c10b623e45c834",
+    "docs/evidence/s3-09-bo3-summer-sources.json.gz": "a131421473f606c5467dcf2f64d2a6814bc97c43d4c62d00957459da3f789127",
+    "docs/evidence/s3-09-essence-ii-scope.json": "6d01056e818b7e28cfaa2445702cb2264b44d40a015ff6ed8a955c82f9b2a1c2",
+    "docs/evidence/s3-09-ti-2025-membership.json.gz": "5d1266d6ca7c5bb098fa72aee9ce58653bb786c7d6d1f382bfad32e31f296d04",
+    "docs/evidence/s3-09-wallachia-s6-membership.json.gz": "b0af9d399c21c745422081d5bd9b6a6b508df944feaf2b77aad5f309ebe8b77a",
+    "docs/evidence/s3-09-slam-iv-membership.json.gz": "54ba4d27e46f0eca8ba63e1c1b39914d6bb71ef81cffd99d7e1bd3a4c518f143",
+    "docs/evidence/s3-09-four-edition-first-lineups.json": "142d471c88b90a8aac34dfe0bdb6d6df4806180aec01944d178b0b98e1460674",
+    ".tools/s309-wallachia-replayed-import-profiles-four-edition.json": "868e29735738d84e25db79b682bd4814ef8b82b9455e1e4dbaf97b34cadb0870",
+    ".tools/s309-four-edition-working.json": "d25e578799fdd9faf6c9c9640af6d6cf435bc162bb32df825feb9f3cfd56e22e",
+    ".tools/s309-wallachia-replayed-inventory-profiles-four-edition.json": "66da6d7b3a739ef0e9ee23b5cbb5113667ad7883264881b5560b7792f033eebd",
+    "docs/evidence/s3-09-four-edition-local-history.json": "6818e6cef9c09bd17786e958991fbb423e9c14c23c6dc5fd2f50bd862448889e"
+  },
+  "denominator": 130,
+  "required": 104,
+  "potential": 104,
+  "restoredEligibleMaps": 205,
+  "working": {
+    "snapshotAt": "2026-11-20T17:11:36.945Z",
+    "eligible": 9,
+    "rows": [
+      {
+        "edition": "18324",
+        "series": "1008850",
+        "first": "8449938910",
+        "start": 1757187804,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "139031324",
+            "maps": 1
+          },
+          {
+            "accountId": "168028715",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008945",
+        "first": "8450578598",
+        "start": 1757232059,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "101356886",
+            "maps": 0
+          },
+          {
+            "accountId": "140297552",
+            "maps": 0
+          },
+          {
+            "accountId": "152168157",
+            "maps": 0
+          },
+          {
+            "accountId": "206642367",
+            "maps": 0
+          },
+          {
+            "accountId": "256156323",
+            "maps": 2
+          },
+          {
+            "accountId": "431770905",
+            "maps": 2
+          },
+          {
+            "accountId": "858106446",
+            "maps": 2
+          },
+          {
+            "accountId": "124801257",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008979",
+        "first": "8450892039",
+        "start": 1757246747,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "90423751",
+            "maps": 0
+          },
+          {
+            "accountId": "154974246",
+            "maps": 0
+          },
+          {
+            "accountId": "160119017",
+            "maps": 0
+          },
+          {
+            "accountId": "191362875",
+            "maps": 0
+          },
+          {
+            "accountId": "81475303",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1009049",
+        "first": "8451163837",
+        "start": 1757256376,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "127617979",
+            "maps": 0
+          },
+          {
+            "accountId": "140288368",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008274",
+        "first": "8446311496",
+        "start": 1756973144,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "129958758",
+            "maps": 1
+          },
+          {
+            "accountId": "157475523",
+            "maps": 1
+          },
+          {
+            "accountId": "94296097",
+            "maps": 0
+          },
+          {
+            "accountId": "256156323",
+            "maps": 2
+          },
+          {
+            "accountId": "431770905",
+            "maps": 2
+          },
+          {
+            "accountId": "858106446",
+            "maps": 2
+          },
+          {
+            "accountId": "124801257",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008276",
+        "first": "8446311725",
+        "start": 1756973140,
+        "ready": false,
+        "reasons": [
+          "TEN_VERIFIED_IDENTITIES_REQUIRED"
+        ],
+        "unboundAccounts": [
+          "100598959"
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008277",
+        "first": "8446312823",
+        "start": 1756973357,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "139031324",
+            "maps": 1
+          },
+          {
+            "accountId": "168028715",
+            "maps": 0
+          },
+          {
+            "accountId": "127617979",
+            "maps": 0
+          },
+          {
+            "accountId": "140288368",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008291",
+        "first": "8446490976",
+        "start": 1756987264,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "101356886",
+            "maps": 0
+          },
+          {
+            "accountId": "140297552",
+            "maps": 0
+          },
+          {
+            "accountId": "152168157",
+            "maps": 0
+          },
+          {
+            "accountId": "206642367",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008284",
+        "first": "8446403094",
+        "start": 1756981242,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "164532005",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008285",
+        "first": "8446415005",
+        "start": 1756982604,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008288",
+        "first": "8446450509",
+        "start": 1756984807,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111030315",
+            "maps": 0
+          },
+          {
+            "accountId": "130991304",
+            "maps": 0
+          },
+          {
+            "accountId": "185590374",
+            "maps": 0
+          },
+          {
+            "accountId": "835864135",
+            "maps": 0
+          },
+          {
+            "accountId": "957204049",
+            "maps": 0
+          },
+          {
+            "accountId": "111114687",
+            "maps": 2
+          },
+          {
+            "accountId": "118134220",
+            "maps": 2
+          },
+          {
+            "accountId": "173978074",
+            "maps": 2
+          },
+          {
+            "accountId": "150961567",
+            "maps": 2
+          },
+          {
+            "accountId": "320252024",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008312",
+        "first": "8446587536",
+        "start": 1756992618,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "127617979",
+            "maps": 0
+          },
+          {
+            "accountId": "140288368",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008357",
+        "first": "8446859471",
+        "start": 1757004304,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "256156323",
+            "maps": 2
+          },
+          {
+            "accountId": "431770905",
+            "maps": 2
+          },
+          {
+            "accountId": "858106446",
+            "maps": 2
+          },
+          {
+            "accountId": "124801257",
+            "maps": 2
+          },
+          {
+            "accountId": "90423751",
+            "maps": 0
+          },
+          {
+            "accountId": "154974246",
+            "maps": 0
+          },
+          {
+            "accountId": "160119017",
+            "maps": 0
+          },
+          {
+            "accountId": "191362875",
+            "maps": 0
+          },
+          {
+            "accountId": "81475303",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008330",
+        "first": "8446694029",
+        "start": 1756997323,
+        "ready": false,
+        "reasons": [
+          "TEN_VERIFIED_IDENTITIES_REQUIRED"
+        ],
+        "unboundAccounts": [
+          "100598959"
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008365",
+        "first": "8446928498",
+        "start": 1757007449,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "101356886",
+            "maps": 0
+          },
+          {
+            "accountId": "140297552",
+            "maps": 0
+          },
+          {
+            "accountId": "152168157",
+            "maps": 0
+          },
+          {
+            "accountId": "206642367",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008371",
+        "first": "8446950240",
+        "start": 1757008860,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111114687",
+            "maps": 2
+          },
+          {
+            "accountId": "118134220",
+            "maps": 2
+          },
+          {
+            "accountId": "173978074",
+            "maps": 2
+          },
+          {
+            "accountId": "150961567",
+            "maps": 2
+          },
+          {
+            "accountId": "320252024",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008390",
+        "first": "8447028829",
+        "start": 1757012819,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "164532005",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008370",
+        "first": "8446946642",
+        "start": 1757008706,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111030315",
+            "maps": 0
+          },
+          {
+            "accountId": "130991304",
+            "maps": 0
+          },
+          {
+            "accountId": "185590374",
+            "maps": 0
+          },
+          {
+            "accountId": "835864135",
+            "maps": 0
+          },
+          {
+            "accountId": "957204049",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008478",
+        "first": "8447554972",
+        "start": 1757059262,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "129958758",
+            "maps": 1
+          },
+          {
+            "accountId": "157475523",
+            "maps": 1
+          },
+          {
+            "accountId": "94296097",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008477",
+        "first": "8447554337",
+        "start": 1757059344,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "139031324",
+            "maps": 1
+          },
+          {
+            "accountId": "168028715",
+            "maps": 0
+          },
+          {
+            "accountId": "256156323",
+            "maps": 2
+          },
+          {
+            "accountId": "431770905",
+            "maps": 2
+          },
+          {
+            "accountId": "858106446",
+            "maps": 2
+          },
+          {
+            "accountId": "124801257",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008480",
+        "first": "8447555480",
+        "start": 1757059241,
+        "ready": false,
+        "reasons": [
+          "TEN_VERIFIED_IDENTITIES_REQUIRED"
+        ],
+        "unboundAccounts": [
+          "100598959"
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008512",
+        "first": "8447807379",
+        "start": 1757077153,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111114687",
+            "maps": 2
+          },
+          {
+            "accountId": "118134220",
+            "maps": 2
+          },
+          {
+            "accountId": "173978074",
+            "maps": 2
+          },
+          {
+            "accountId": "150961567",
+            "maps": 2
+          },
+          {
+            "accountId": "320252024",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008498",
+        "first": "8447726611",
+        "start": 1757072781,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "101356886",
+            "maps": 0
+          },
+          {
+            "accountId": "140297552",
+            "maps": 0
+          },
+          {
+            "accountId": "152168157",
+            "maps": 0
+          },
+          {
+            "accountId": "206642367",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008487",
+        "first": "8447659966",
+        "start": 1757067866,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111030315",
+            "maps": 0
+          },
+          {
+            "accountId": "130991304",
+            "maps": 0
+          },
+          {
+            "accountId": "185590374",
+            "maps": 0
+          },
+          {
+            "accountId": "835864135",
+            "maps": 0
+          },
+          {
+            "accountId": "957204049",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008485",
+        "first": "8447645427",
+        "start": 1757066538,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "164532005",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008680",
+        "first": "8448961923",
+        "start": 1757145612,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "129958758",
+            "maps": 1
+          },
+          {
+            "accountId": "157475523",
+            "maps": 1
+          },
+          {
+            "accountId": "94296097",
+            "maps": 0
+          },
+          {
+            "accountId": "111114687",
+            "maps": 2
+          },
+          {
+            "accountId": "118134220",
+            "maps": 2
+          },
+          {
+            "accountId": "173978074",
+            "maps": 2
+          },
+          {
+            "accountId": "150961567",
+            "maps": 2
+          },
+          {
+            "accountId": "320252024",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008681",
+        "first": "8448961997",
+        "start": 1757145668,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008679",
+        "first": "8448961898",
+        "start": 1757145737,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "256156323",
+            "maps": 2
+          },
+          {
+            "accountId": "431770905",
+            "maps": 2
+          },
+          {
+            "accountId": "858106446",
+            "maps": 2
+          },
+          {
+            "accountId": "124801257",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008549",
+        "first": "8448084548",
+        "start": 1757088595,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111030315",
+            "maps": 0
+          },
+          {
+            "accountId": "130991304",
+            "maps": 0
+          },
+          {
+            "accountId": "185590374",
+            "maps": 0
+          },
+          {
+            "accountId": "835864135",
+            "maps": 0
+          },
+          {
+            "accountId": "957204049",
+            "maps": 0
+          },
+          {
+            "accountId": "127617979",
+            "maps": 0
+          },
+          {
+            "accountId": "140288368",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008557",
+        "first": "8448101385",
+        "start": 1757089151,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "101356886",
+            "maps": 0
+          },
+          {
+            "accountId": "140297552",
+            "maps": 0
+          },
+          {
+            "accountId": "152168157",
+            "maps": 0
+          },
+          {
+            "accountId": "206642367",
+            "maps": 0
+          },
+          {
+            "accountId": "139031324",
+            "maps": 1
+          },
+          {
+            "accountId": "168028715",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008543",
+        "first": "8448069484",
+        "start": 1757088571,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "90423751",
+            "maps": 0
+          },
+          {
+            "accountId": "154974246",
+            "maps": 0
+          },
+          {
+            "accountId": "160119017",
+            "maps": 0
+          },
+          {
+            "accountId": "191362875",
+            "maps": 0
+          },
+          {
+            "accountId": "81475303",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008539",
+        "first": "8448038524",
+        "start": 1757086780,
+        "ready": false,
+        "reasons": [
+          "TEN_VERIFIED_IDENTITIES_REQUIRED"
+        ],
+        "unboundAccounts": [
+          "100598959"
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008759",
+        "first": "8449465357",
+        "start": 1757169417,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111114687",
+            "maps": 2
+          },
+          {
+            "accountId": "118134220",
+            "maps": 2
+          },
+          {
+            "accountId": "173978074",
+            "maps": 2
+          },
+          {
+            "accountId": "150961567",
+            "maps": 2
+          },
+          {
+            "accountId": "320252024",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008760",
+        "first": "8449477805",
+        "start": 1757169359,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008718",
+        "first": "8449168759",
+        "start": 1757157507,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "127617979",
+            "maps": 0
+          },
+          {
+            "accountId": "140288368",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008719",
+        "first": "8449171637",
+        "start": 1757157592,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "139031324",
+            "maps": 1
+          },
+          {
+            "accountId": "168028715",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008710",
+        "first": "8449132115",
+        "start": 1757155566,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "101356886",
+            "maps": 0
+          },
+          {
+            "accountId": "140297552",
+            "maps": 0
+          },
+          {
+            "accountId": "152168157",
+            "maps": 0
+          },
+          {
+            "accountId": "206642367",
+            "maps": 0
+          },
+          {
+            "accountId": "111030315",
+            "maps": 0
+          },
+          {
+            "accountId": "130991304",
+            "maps": 0
+          },
+          {
+            "accountId": "185590374",
+            "maps": 0
+          },
+          {
+            "accountId": "835864135",
+            "maps": 0
+          },
+          {
+            "accountId": "957204049",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1008708",
+        "first": "8449114098",
+        "start": 1757154588,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "164532005",
+            "maps": 0
+          },
+          {
+            "accountId": "90423751",
+            "maps": 0
+          },
+          {
+            "accountId": "154974246",
+            "maps": 0
+          },
+          {
+            "accountId": "160119017",
+            "maps": 0
+          },
+          {
+            "accountId": "191362875",
+            "maps": 0
+          },
+          {
+            "accountId": "81475303",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1009970",
+        "first": "8456356386",
+        "start": 1757579584,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "129958758",
+            "maps": 1
+          },
+          {
+            "accountId": "157475523",
+            "maps": 1
+          },
+          {
+            "accountId": "94296097",
+            "maps": 0
+          },
+          {
+            "accountId": "127617979",
+            "maps": 0
+          },
+          {
+            "accountId": "140288368",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1009984",
+        "first": "8456498646",
+        "start": 1757590806,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1010019",
+        "first": "8456770626",
+        "start": 1757602045,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111114687",
+            "maps": 2
+          },
+          {
+            "accountId": "118134220",
+            "maps": 2
+          },
+          {
+            "accountId": "173978074",
+            "maps": 2
+          },
+          {
+            "accountId": "150961567",
+            "maps": 2
+          },
+          {
+            "accountId": "320252024",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1010058",
+        "first": "8457023058",
+        "start": 1757612407,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "101356886",
+            "maps": 0
+          },
+          {
+            "accountId": "140297552",
+            "maps": 0
+          },
+          {
+            "accountId": "152168157",
+            "maps": 0
+          },
+          {
+            "accountId": "206642367",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1010237",
+        "first": "8458048475",
+        "start": 1757683223,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "129958758",
+            "maps": 1
+          },
+          {
+            "accountId": "157475523",
+            "maps": 1
+          },
+          {
+            "accountId": "94296097",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1010268",
+        "first": "8458323214",
+        "start": 1757693574,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1010499",
+        "first": "8459915275",
+        "start": 1757775551,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1010199",
+        "first": "8457701049",
+        "start": 1757664696,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "127617979",
+            "maps": 0
+          },
+          {
+            "accountId": "140288368",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1010213",
+        "first": "8457856206",
+        "start": 1757674623,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111114687",
+            "maps": 2
+          },
+          {
+            "accountId": "118134220",
+            "maps": 2
+          },
+          {
+            "accountId": "173978074",
+            "maps": 2
+          },
+          {
+            "accountId": "150961567",
+            "maps": 2
+          },
+          {
+            "accountId": "320252024",
+            "maps": 2
+          },
+          {
+            "accountId": "101356886",
+            "maps": 0
+          },
+          {
+            "accountId": "140297552",
+            "maps": 0
+          },
+          {
+            "accountId": "152168157",
+            "maps": 0
+          },
+          {
+            "accountId": "206642367",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18324",
+        "series": "1010424",
+        "first": "8459506710",
+        "start": 1757760703,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1010392",
+        "first": "8459315753",
+        "start": 1757750941,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "129958758",
+            "maps": 1
+          },
+          {
+            "accountId": "157475523",
+            "maps": 1
+          },
+          {
+            "accountId": "94296097",
+            "maps": 0
+          },
+          {
+            "accountId": "101356886",
+            "maps": 0
+          },
+          {
+            "accountId": "140297552",
+            "maps": 0
+          },
+          {
+            "accountId": "152168157",
+            "maps": 0
+          },
+          {
+            "accountId": "206642367",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1035696",
+        "first": "8559446424",
+        "start": 1763193701,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "355168766",
+            "maps": 0
+          },
+          {
+            "accountId": "146711951",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1035697",
+        "first": "8559446465",
+        "start": 1763193634,
+        "ready": false,
+        "reasons": [
+          "TEN_VERIFIED_IDENTITIES_REQUIRED"
+        ],
+        "unboundAccounts": [
+          "250547284"
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1035763",
+        "first": "8559667418",
+        "start": 1763204549,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          },
+          {
+            "accountId": "129958758",
+            "maps": 1
+          },
+          {
+            "accountId": "173978074",
+            "maps": 2
+          },
+          {
+            "accountId": "94296097",
+            "maps": 0
+          },
+          {
+            "accountId": "352545711",
+            "maps": 2
+          },
+          {
+            "accountId": "425588742",
+            "maps": 1
+          },
+          {
+            "accountId": "1031547092",
+            "maps": 1
+          },
+          {
+            "accountId": "1171243748",
+            "maps": 2
+          },
+          {
+            "accountId": "248180032",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1035800",
+        "first": "8559761804",
+        "start": 1763208190,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111114687",
+            "maps": 2
+          },
+          {
+            "accountId": "150961567",
+            "maps": 2
+          },
+          {
+            "accountId": "315272623",
+            "maps": 0
+          },
+          {
+            "accountId": "320252024",
+            "maps": 2
+          },
+          {
+            "accountId": "172099728",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1035992",
+        "first": "8560413451",
+        "start": 1763229184,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "140288368",
+            "maps": 0
+          },
+          {
+            "accountId": "140297552",
+            "maps": 0
+          },
+          {
+            "accountId": "152168157",
+            "maps": 0
+          },
+          {
+            "accountId": "346412363",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1035901",
+        "first": "8560020571",
+        "start": 1763216976,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "138880576",
+            "maps": 2
+          },
+          {
+            "accountId": "111030315",
+            "maps": 0
+          },
+          {
+            "accountId": "130991304",
+            "maps": 0
+          },
+          {
+            "accountId": "185590374",
+            "maps": 0
+          },
+          {
+            "accountId": "835864135",
+            "maps": 0
+          },
+          {
+            "accountId": "957204049",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1036200",
+        "first": "8561344949",
+        "start": 1763280077,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          },
+          {
+            "accountId": "129958758",
+            "maps": 1
+          },
+          {
+            "accountId": "173978074",
+            "maps": 2
+          },
+          {
+            "accountId": "94296097",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1036199",
+        "first": "8561344901",
+        "start": 1763280032,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "352545711",
+            "maps": 2
+          },
+          {
+            "accountId": "425588742",
+            "maps": 1
+          },
+          {
+            "accountId": "1031547092",
+            "maps": 1
+          },
+          {
+            "accountId": "1171243748",
+            "maps": 2
+          },
+          {
+            "accountId": "248180032",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1036255",
+        "first": "8561521952",
+        "start": 1763288168,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111114687",
+            "maps": 2
+          },
+          {
+            "accountId": "150961567",
+            "maps": 2
+          },
+          {
+            "accountId": "315272623",
+            "maps": 0
+          },
+          {
+            "accountId": "320252024",
+            "maps": 2
+          },
+          {
+            "accountId": "168028715",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1036417",
+        "first": "8562031459",
+        "start": 1763304970,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "172099728",
+            "maps": 0
+          },
+          {
+            "accountId": "111030315",
+            "maps": 0
+          },
+          {
+            "accountId": "130991304",
+            "maps": 0
+          },
+          {
+            "accountId": "185590374",
+            "maps": 0
+          },
+          {
+            "accountId": "835864135",
+            "maps": 0
+          },
+          {
+            "accountId": "957204049",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1036346",
+        "first": "8561770671",
+        "start": 1763297350,
+        "ready": false,
+        "reasons": [
+          "TEN_VERIFIED_IDENTITIES_REQUIRED"
+        ],
+        "unboundAccounts": [
+          "250547284"
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1036491",
+        "first": "8562314380",
+        "start": 1763314366,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "355168766",
+            "maps": 0
+          },
+          {
+            "accountId": "146711951",
+            "maps": 0
+          },
+          {
+            "accountId": "346412363",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1036704",
+        "first": "8563095458",
+        "start": 1763366424,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111114687",
+            "maps": 2
+          },
+          {
+            "accountId": "150961567",
+            "maps": 2
+          },
+          {
+            "accountId": "315272623",
+            "maps": 0
+          },
+          {
+            "accountId": "320252024",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1036703",
+        "first": "8563095438",
+        "start": 1763366503,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          },
+          {
+            "accountId": "129958758",
+            "maps": 1
+          },
+          {
+            "accountId": "173978074",
+            "maps": 2
+          },
+          {
+            "accountId": "94296097",
+            "maps": 0
+          },
+          {
+            "accountId": "9403474",
+            "maps": 0
+          },
+          {
+            "accountId": "320219866",
+            "maps": 0
+          },
+          {
+            "accountId": "116585378",
+            "maps": 0
+          },
+          {
+            "accountId": "190826739",
+            "maps": 0
+          },
+          {
+            "accountId": "206642367",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1036716",
+        "first": "8563210674",
+        "start": 1763374920,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "138880576",
+            "maps": 2
+          },
+          {
+            "accountId": "346412363",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1036777",
+        "first": "8563461204",
+        "start": 1763386143,
+        "ready": false,
+        "reasons": [
+          "TEN_VERIFIED_IDENTITIES_REQUIRED"
+        ],
+        "unboundAccounts": [
+          "250547284"
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1036811",
+        "first": "8563648513",
+        "start": 1763392638,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "355168766",
+            "maps": 0
+          },
+          {
+            "accountId": "146711951",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1036827",
+        "first": "8563753696",
+        "start": 1763396260,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "352545711",
+            "maps": 2
+          },
+          {
+            "accountId": "425588742",
+            "maps": 1
+          },
+          {
+            "accountId": "1031547092",
+            "maps": 1
+          },
+          {
+            "accountId": "1171243748",
+            "maps": 2
+          },
+          {
+            "accountId": "248180032",
+            "maps": 2
+          },
+          {
+            "accountId": "140288368",
+            "maps": 0
+          },
+          {
+            "accountId": "140297552",
+            "maps": 0
+          },
+          {
+            "accountId": "152168157",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1037044",
+        "first": "8564803818",
+        "start": 1763466025,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "355168766",
+            "maps": 0
+          },
+          {
+            "accountId": "146711951",
+            "maps": 0
+          },
+          {
+            "accountId": "138880576",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1037040",
+        "first": "8564790199",
+        "start": 1763465486,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111114687",
+            "maps": 2
+          },
+          {
+            "accountId": "150961567",
+            "maps": 2
+          },
+          {
+            "accountId": "315272623",
+            "maps": 0
+          },
+          {
+            "accountId": "320252024",
+            "maps": 2
+          },
+          {
+            "accountId": "346412363",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1037129",
+        "first": "8565136926",
+        "start": 1763478416,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "172099728",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1037104",
+        "first": "8565032937",
+        "start": 1763474831,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          },
+          {
+            "accountId": "129958758",
+            "maps": 1
+          },
+          {
+            "accountId": "173978074",
+            "maps": 2
+          },
+          {
+            "accountId": "94296097",
+            "maps": 0
+          },
+          {
+            "accountId": "140288368",
+            "maps": 0
+          },
+          {
+            "accountId": "140297552",
+            "maps": 0
+          },
+          {
+            "accountId": "152168157",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1037406",
+        "first": "8566063733",
+        "start": 1763539225,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111030315",
+            "maps": 0
+          },
+          {
+            "accountId": "130991304",
+            "maps": 0
+          },
+          {
+            "accountId": "185590374",
+            "maps": 0
+          },
+          {
+            "accountId": "835864135",
+            "maps": 0
+          },
+          {
+            "accountId": "957204049",
+            "maps": 0
+          },
+          {
+            "accountId": "346412363",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1037478",
+        "first": "8566440025",
+        "start": 1763559662,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          },
+          {
+            "accountId": "129958758",
+            "maps": 1
+          },
+          {
+            "accountId": "173978074",
+            "maps": 2
+          },
+          {
+            "accountId": "94296097",
+            "maps": 0
+          },
+          {
+            "accountId": "138880576",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1037733",
+        "first": "8567510660",
+        "start": 1763625772,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "9403474",
+            "maps": 0
+          },
+          {
+            "accountId": "127617979",
+            "maps": 0
+          },
+          {
+            "accountId": "320219866",
+            "maps": 0
+          },
+          {
+            "accountId": "116585378",
+            "maps": 0
+          },
+          {
+            "accountId": "190826739",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1037800",
+        "first": "8567870841",
+        "start": 1763645654,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "172099728",
+            "maps": 0
+          },
+          {
+            "accountId": "355168766",
+            "maps": 0
+          },
+          {
+            "accountId": "146711951",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1037873",
+        "first": "8568207580",
+        "start": 1763658155,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "346412363",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1038288",
+        "first": "8569788728",
+        "start": 1763746854,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "355168766",
+            "maps": 0
+          },
+          {
+            "accountId": "146711951",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1038129",
+        "first": "8568979829",
+        "start": 1763712004,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "138880576",
+            "maps": 2
+          },
+          {
+            "accountId": "9403474",
+            "maps": 0
+          },
+          {
+            "accountId": "127617979",
+            "maps": 0
+          },
+          {
+            "accountId": "320219866",
+            "maps": 0
+          },
+          {
+            "accountId": "116585378",
+            "maps": 0
+          },
+          {
+            "accountId": "190826739",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1038145",
+        "first": "8569093169",
+        "start": 1763719938,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "172099728",
+            "maps": 0
+          },
+          {
+            "accountId": "346412363",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1038621",
+        "first": "8570874935",
+        "start": 1763810353,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "9403474",
+            "maps": 0
+          },
+          {
+            "accountId": "127617979",
+            "maps": 0
+          },
+          {
+            "accountId": "320219866",
+            "maps": 0
+          },
+          {
+            "accountId": "116585378",
+            "maps": 0
+          },
+          {
+            "accountId": "190826739",
+            "maps": 0
+          },
+          {
+            "accountId": "355168766",
+            "maps": 0
+          },
+          {
+            "accountId": "146711951",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1038555",
+        "first": "8570633976",
+        "start": 1763798414,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "172099728",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1038820",
+        "first": "8571495717",
+        "start": 1763831115,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "172099728",
+            "maps": 0
+          },
+          {
+            "accountId": "9403474",
+            "maps": 0
+          },
+          {
+            "accountId": "127617979",
+            "maps": 0
+          },
+          {
+            "accountId": "320219866",
+            "maps": 0
+          },
+          {
+            "accountId": "116585378",
+            "maps": 0
+          },
+          {
+            "accountId": "190826739",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18920",
+        "series": "1039062",
+        "first": "8572546517",
+        "start": 1763888685,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "9403474",
+            "maps": 0
+          },
+          {
+            "accountId": "127617979",
+            "maps": 0
+          },
+          {
+            "accountId": "320219866",
+            "maps": 0
+          },
+          {
+            "accountId": "116585378",
+            "maps": 0
+          },
+          {
+            "accountId": "190826739",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "17419",
+        "series": "1024931",
+        "first": "8518553647",
+        "start": 1760871617,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "168028715",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "17419",
+        "series": "1024932",
+        "first": "8518560731",
+        "start": 1760871478,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "172099728",
+            "maps": 0
+          },
+          {
+            "accountId": "100616105",
+            "maps": 0
+          },
+          {
+            "accountId": "173378701",
+            "maps": 0
+          },
+          {
+            "accountId": "337575662",
+            "maps": 0
+          },
+          {
+            "accountId": "389022189",
+            "maps": 0
+          },
+          {
+            "accountId": "399862798",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "17419",
+        "series": "1025042",
+        "first": "8518927868",
+        "start": 1760884106,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "9403474",
+            "maps": 0
+          },
+          {
+            "accountId": "91730177",
+            "maps": 1
+          },
+          {
+            "accountId": "127617979",
+            "maps": 0
+          },
+          {
+            "accountId": "116585378",
+            "maps": 0
+          },
+          {
+            "accountId": "190826739",
+            "maps": 0
+          },
+          {
+            "accountId": "355168766",
+            "maps": 0
+          },
+          {
+            "accountId": "146711951",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "17419",
+        "series": "1024997",
+        "first": "8518787853",
+        "start": 1760879479,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "256156323",
+            "maps": 2
+          },
+          {
+            "accountId": "301750126",
+            "maps": 0
+          },
+          {
+            "accountId": "431770905",
+            "maps": 2
+          },
+          {
+            "accountId": "124801257",
+            "maps": 2
+          },
+          {
+            "accountId": "111030315",
+            "maps": 0
+          },
+          {
+            "accountId": "130991304",
+            "maps": 0
+          },
+          {
+            "accountId": "185590374",
+            "maps": 0
+          },
+          {
+            "accountId": "835864135",
+            "maps": 0
+          },
+          {
+            "accountId": "957204049",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "17419",
+        "series": "1025128",
+        "first": "8519216231",
+        "start": 1760892737,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "138880576",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "17419",
+        "series": "1032436",
+        "first": "8546927307",
+        "start": 1762515793,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "138880576",
+            "maps": 2
+          },
+          {
+            "accountId": "256156323",
+            "maps": 2
+          },
+          {
+            "accountId": "301750126",
+            "maps": 0
+          },
+          {
+            "accountId": "431770905",
+            "maps": 2
+          },
+          {
+            "accountId": "124801257",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "17419",
+        "series": "1032762",
+        "first": "8548193692",
+        "start": 1762585268,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "9403474",
+            "maps": 0
+          },
+          {
+            "accountId": "91730177",
+            "maps": 1
+          },
+          {
+            "accountId": "127617979",
+            "maps": 0
+          },
+          {
+            "accountId": "116585378",
+            "maps": 0
+          },
+          {
+            "accountId": "190826739",
+            "maps": 0
+          },
+          {
+            "accountId": "346412363",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "17419",
+        "series": "1032843",
+        "first": "8548474254",
+        "start": 1762601214,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "138880576",
+            "maps": 2
+          }
+        ]
+      },
+      {
+        "edition": "18375",
+        "series": "992562",
+        "first": "8370281197",
+        "start": 1752248401,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "256156323",
+            "maps": 0
+          },
+          {
+            "accountId": "431770905",
+            "maps": 0
+          },
+          {
+            "accountId": "858106446",
+            "maps": 0
+          },
+          {
+            "accountId": "124801257",
+            "maps": 0
+          },
+          {
+            "accountId": "127617979",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18375",
+        "series": "992565",
+        "first": "8370290489",
+        "start": 1752248435,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "992768",
+        "first": "8371179457",
+        "start": 1752310800,
+        "ready": false,
+        "reasons": [
+          "TEN_VERIFIED_IDENTITIES_REQUIRED"
+        ],
+        "unboundAccounts": [
+          "861414087"
+        ]
+      },
+      {
+        "edition": "18375",
+        "series": "992797",
+        "first": "8371402059",
+        "start": 1752323402,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "184950344",
+            "maps": 0
+          },
+          {
+            "accountId": "301750126",
+            "maps": 0
+          },
+          {
+            "accountId": "375507918",
+            "maps": 1
+          },
+          {
+            "accountId": "126842529",
+            "maps": 0
+          },
+          {
+            "accountId": "152859296",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18375",
+        "series": "992888",
+        "first": "8371707904",
+        "start": 1752336001,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "161839895",
+            "maps": 0
+          },
+          {
+            "accountId": "122817493",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18375",
+        "series": "993134",
+        "first": "8372628095",
+        "start": 1752397204,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "129958758",
+            "maps": 1
+          },
+          {
+            "accountId": "157475523",
+            "maps": 1
+          }
+        ]
+      },
+      {
+        "edition": "18375",
+        "series": "993229",
+        "first": "8372859638",
+        "start": 1752409803,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "184950344",
+            "maps": 0
+          },
+          {
+            "accountId": "301750126",
+            "maps": 0
+          },
+          {
+            "accountId": "375507918",
+            "maps": 1
+          },
+          {
+            "accountId": "126842529",
+            "maps": 0
+          },
+          {
+            "accountId": "152859296",
+            "maps": 0
+          },
+          {
+            "accountId": "127617979",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18375",
+        "series": "993315",
+        "first": "8373160243",
+        "start": 1752422401,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "111030315",
+            "maps": 0
+          },
+          {
+            "accountId": "130991304",
+            "maps": 0
+          },
+          {
+            "accountId": "185590374",
+            "maps": 0
+          },
+          {
+            "accountId": "835864135",
+            "maps": 0
+          },
+          {
+            "accountId": "957204049",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18375",
+        "series": "994000",
+        "first": "8376656642",
+        "start": 1752669984,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "256156323",
+            "maps": 0
+          },
+          {
+            "accountId": "431770905",
+            "maps": 0
+          },
+          {
+            "accountId": "858106446",
+            "maps": 0
+          },
+          {
+            "accountId": "124801257",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18375",
+        "series": "994193",
+        "first": "8377669081",
+        "start": 1752742907,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "127617979",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18375",
+        "series": "994239",
+        "first": "8377943264",
+        "start": 1752759399,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "994512",
+        "first": "8379168521",
+        "start": 1752845601,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "127617979",
+            "maps": 0
+          }
+        ]
+      },
+      {
+        "edition": "18375",
+        "series": "994742",
+        "first": "8380303096",
+        "start": 1752919198,
+        "ready": false,
+        "reasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "shortHistory": [
+          {
+            "accountId": "127617979",
+            "maps": 0
+          }
+        ]
+      }
+    ]
+  },
+  "isolated": {
+    "snapshotAt": "2026-11-20T17:27:21.778Z",
+    "eligible": 104,
+    "rows": [
+      {
+        "edition": "18324",
+        "series": "1008850",
+        "first": "8449938910",
+        "start": 1757187804,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008945",
+        "first": "8450578598",
+        "start": 1757232059,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008979",
+        "first": "8450892039",
+        "start": 1757246747,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1009049",
+        "first": "8451163837",
+        "start": 1757256376,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008274",
+        "first": "8446311496",
+        "start": 1756973144,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008276",
+        "first": "8446311725",
+        "start": 1756973140,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008277",
+        "first": "8446312823",
+        "start": 1756973357,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008291",
+        "first": "8446490976",
+        "start": 1756987264,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008284",
+        "first": "8446403094",
+        "start": 1756981242,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008285",
+        "first": "8446415005",
+        "start": 1756982604,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008288",
+        "first": "8446450509",
+        "start": 1756984807,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008312",
+        "first": "8446587536",
+        "start": 1756992618,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008357",
+        "first": "8446859471",
+        "start": 1757004304,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008330",
+        "first": "8446694029",
+        "start": 1756997323,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008365",
+        "first": "8446928498",
+        "start": 1757007449,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008371",
+        "first": "8446950240",
+        "start": 1757008860,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008390",
+        "first": "8447028829",
+        "start": 1757012819,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008370",
+        "first": "8446946642",
+        "start": 1757008706,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008478",
+        "first": "8447554972",
+        "start": 1757059262,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008477",
+        "first": "8447554337",
+        "start": 1757059344,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008480",
+        "first": "8447555480",
+        "start": 1757059241,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008512",
+        "first": "8447807379",
+        "start": 1757077153,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008498",
+        "first": "8447726611",
+        "start": 1757072781,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008487",
+        "first": "8447659966",
+        "start": 1757067866,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008485",
+        "first": "8447645427",
+        "start": 1757066538,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008680",
+        "first": "8448961923",
+        "start": 1757145612,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008681",
+        "first": "8448961997",
+        "start": 1757145668,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008679",
+        "first": "8448961898",
+        "start": 1757145737,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008549",
+        "first": "8448084548",
+        "start": 1757088595,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008557",
+        "first": "8448101385",
+        "start": 1757089151,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008543",
+        "first": "8448069484",
+        "start": 1757088571,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008539",
+        "first": "8448038524",
+        "start": 1757086780,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008759",
+        "first": "8449465357",
+        "start": 1757169417,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008760",
+        "first": "8449477805",
+        "start": 1757169359,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008718",
+        "first": "8449168759",
+        "start": 1757157507,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008719",
+        "first": "8449171637",
+        "start": 1757157592,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008710",
+        "first": "8449132115",
+        "start": 1757155566,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1008708",
+        "first": "8449114098",
+        "start": 1757154588,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1009970",
+        "first": "8456356386",
+        "start": 1757579584,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1009984",
+        "first": "8456498646",
+        "start": 1757590806,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1010019",
+        "first": "8456770626",
+        "start": 1757602045,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1010058",
+        "first": "8457023058",
+        "start": 1757612407,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1010237",
+        "first": "8458048475",
+        "start": 1757683223,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1010268",
+        "first": "8458323214",
+        "start": 1757693574,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1010499",
+        "first": "8459915275",
+        "start": 1757775551,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1010199",
+        "first": "8457701049",
+        "start": 1757664696,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1010213",
+        "first": "8457856206",
+        "start": 1757674623,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1010424",
+        "first": "8459506710",
+        "start": 1757760703,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18324",
+        "series": "1010392",
+        "first": "8459315753",
+        "start": 1757750941,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1035696",
+        "first": "8559446424",
+        "start": 1763193701,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1035697",
+        "first": "8559446465",
+        "start": 1763193634,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1035763",
+        "first": "8559667418",
+        "start": 1763204549,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1035800",
+        "first": "8559761804",
+        "start": 1763208190,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1035992",
+        "first": "8560413451",
+        "start": 1763229184,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1035901",
+        "first": "8560020571",
+        "start": 1763216976,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1036200",
+        "first": "8561344949",
+        "start": 1763280077,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1036199",
+        "first": "8561344901",
+        "start": 1763280032,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1036255",
+        "first": "8561521952",
+        "start": 1763288168,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1036417",
+        "first": "8562031459",
+        "start": 1763304970,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1036346",
+        "first": "8561770671",
+        "start": 1763297350,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1036491",
+        "first": "8562314380",
+        "start": 1763314366,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1036704",
+        "first": "8563095458",
+        "start": 1763366424,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1036703",
+        "first": "8563095438",
+        "start": 1763366503,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1036716",
+        "first": "8563210674",
+        "start": 1763374920,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1036777",
+        "first": "8563461204",
+        "start": 1763386143,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1036811",
+        "first": "8563648513",
+        "start": 1763392638,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1036827",
+        "first": "8563753696",
+        "start": 1763396260,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1037044",
+        "first": "8564803818",
+        "start": 1763466025,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1037040",
+        "first": "8564790199",
+        "start": 1763465486,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1037129",
+        "first": "8565136926",
+        "start": 1763478416,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1037104",
+        "first": "8565032937",
+        "start": 1763474831,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1037406",
+        "first": "8566063733",
+        "start": 1763539225,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1037478",
+        "first": "8566440025",
+        "start": 1763559662,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1037733",
+        "first": "8567510660",
+        "start": 1763625772,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1037800",
+        "first": "8567870841",
+        "start": 1763645654,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1037873",
+        "first": "8568207580",
+        "start": 1763658155,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1038288",
+        "first": "8569788728",
+        "start": 1763746854,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1038129",
+        "first": "8568979829",
+        "start": 1763712004,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1038145",
+        "first": "8569093169",
+        "start": 1763719938,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1038621",
+        "first": "8570874935",
+        "start": 1763810353,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1038555",
+        "first": "8570633976",
+        "start": 1763798414,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1038820",
+        "first": "8571495717",
+        "start": 1763831115,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18920",
+        "series": "1039062",
+        "first": "8572546517",
+        "start": 1763888685,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "17419",
+        "series": "1024931",
+        "first": "8518553647",
+        "start": 1760871617,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "17419",
+        "series": "1024932",
+        "first": "8518560731",
+        "start": 1760871478,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "17419",
+        "series": "1025042",
+        "first": "8518927868",
+        "start": 1760884106,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "17419",
+        "series": "1024997",
+        "first": "8518787853",
+        "start": 1760879479,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "17419",
+        "series": "1025128",
+        "first": "8519216231",
+        "start": 1760892737,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "17419",
+        "series": "1032436",
+        "first": "8546927307",
+        "start": 1762515793,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "17419",
+        "series": "1032762",
+        "first": "8548193692",
+        "start": 1762585268,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "17419",
+        "series": "1032843",
+        "first": "8548474254",
+        "start": 1762601214,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "992562",
+        "first": "8370281197",
+        "start": 1752248401,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "992565",
+        "first": "8370290489",
+        "start": 1752248435,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "992768",
+        "first": "8371179457",
+        "start": 1752310800,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "992797",
+        "first": "8371402059",
+        "start": 1752323402,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "992888",
+        "first": "8371707904",
+        "start": 1752336001,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "993134",
+        "first": "8372628095",
+        "start": 1752397204,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "993229",
+        "first": "8372859638",
+        "start": 1752409803,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "993315",
+        "first": "8373160243",
+        "start": 1752422401,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "994000",
+        "first": "8376656642",
+        "start": 1752669984,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "994193",
+        "first": "8377669081",
+        "start": 1752742907,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "994239",
+        "first": "8377943264",
+        "start": 1752759399,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "994512",
+        "first": "8379168521",
+        "start": 1752845601,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      },
+      {
+        "edition": "18375",
+        "series": "994742",
+        "first": "8380303096",
+        "start": 1752919198,
+        "ready": true,
+        "reasons": [],
+        "shortHistory": []
+      }
+    ]
+  },
+  "targetSeriesScored": 0,
+  "registered": false,
+  "extension": {
+    "before": 69,
+    "profiles": [
+      "100598959",
+      "250547284",
+      "861414087",
+      "107803494"
+    ],
+    "importedMaps": 46,
+    "eligibleMaps": 46
+  }
+}

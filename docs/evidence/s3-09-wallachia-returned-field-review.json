@@ -1,0 +1,205 @@
+{
+  "afterProvisionalHolds": 108,
+  "alreadyExposedSeries": [
+    "956487",
+    "987993",
+    "989245"
+  ],
+  "archivesListedOutsideFieldReview": 153,
+  "commit": "24c72dc9e4caea9b6859b6b1b4630386bfcc12a1",
+  "denominator": 138,
+  "digestFieldOnly": [
+    "1163840",
+    "955841",
+    "955857",
+    "956134",
+    "956520",
+    "987957",
+    "987996"
+  ],
+  "files": 85,
+  "format": "wallachia-returned-field-review-v1",
+  "frozenInput": {
+    "matches": {
+      "1163840/digest/hex64/substring": 1,
+      "955857/digest/hex64/substring": 1,
+      "956520/digest/hex64/substring": 1,
+      "season-3/name/edition_name": 7,
+      "season-4/name/edition_name": 6
+    },
+    "sha256": "654087e06004bb646344252e84e37a98f74dc2f3c40514a983f276aeed5ef212"
+  },
+  "gitBlobOnly": [
+    "956687",
+    "956715"
+  ],
+  "globalInventoryComplete": false,
+  "historicalNumericTokens": 17,
+  "inferredPandaLinks": {
+    "1138814": {
+      "edition": "17891",
+      "nativeSeries": "955857",
+      "offsetSeconds": [
+        127,
+        124
+      ],
+      "teams": [
+        {
+          "name": "Tundra Esports",
+          "nativeTeam": 8291895,
+          "otherMeetings": 6
+        },
+        {
+          "name": "AVULUS",
+          "nativeTeam": 9498970,
+          "otherMeetings": 2
+        }
+      ]
+    },
+    "1138841": {
+      "edition": "17891",
+      "nativeSeries": "956487",
+      "offsetSeconds": [
+        163,
+        247
+      ],
+      "teams": [
+        {
+          "name": "Team Falcons",
+          "nativeTeam": 9247354,
+          "otherMeetings": 7
+        },
+        {
+          "name": "Team Spirit",
+          "nativeTeam": 7119388,
+          "otherMeetings": 5
+        }
+      ]
+    },
+    "1198359": {
+      "edition": "18358",
+      "nativeSeries": "987267",
+      "offsetSeconds": [
+        76,
+        139
+      ],
+      "teams": [
+        {
+          "name": "All Gamers Global",
+          "nativeTeam": 9640842,
+          "otherMeetings": 4
+        },
+        {
+          "name": "Virtus.pro",
+          "nativeTeam": 9729720,
+          "otherMeetings": 1
+        }
+      ]
+    },
+    "1198839": {
+      "edition": "18358",
+      "nativeSeries": "987609",
+      "offsetSeconds": [
+        185,
+        90,
+        243
+      ],
+      "teams": [
+        {
+          "name": "Team Liquid",
+          "nativeTeam": 2163,
+          "otherMeetings": 6
+        },
+        {
+          "name": "Natus Vincere",
+          "nativeTeam": 36,
+          "otherMeetings": 6
+        }
+      ]
+    },
+    "1198848": {
+      "edition": "18358",
+      "nativeSeries": "987993",
+      "offsetSeconds": [
+        94,
+        135,
+        171
+      ],
+      "teams": [
+        {
+          "name": "Team Spirit",
+          "nativeTeam": 7119388,
+          "otherMeetings": 5
+        },
+        {
+          "name": "Natus Vincere",
+          "nativeTeam": 36,
+          "otherMeetings": 6
+        }
+      ]
+    },
+    "1198893": {
+      "edition": "18358",
+      "nativeSeries": "989245",
+      "offsetSeconds": [
+        113,
+        169,
+        63
+      ],
+      "teams": [
+        {
+          "name": "Team Spirit",
+          "nativeTeam": 7119388,
+          "otherMeetings": 5
+        },
+        {
+          "name": "BetBoom Team",
+          "nativeTeam": 8255888,
+          "otherMeetings": 8
+        }
+      ]
+    }
+  },
+  "inputReady": 113,
+  "priorHashesMatched": 82,
+  "provisionalOnly": true,
+  "provisionalReadySeries": [
+    "955857",
+    "969082",
+    "969246",
+    "987267",
+    "987609"
+  ],
+  "provisionalTokens": [
+    "1138814",
+    "1138841",
+    "1198359",
+    "1198839",
+    "1198848",
+    "1198893",
+    "969082",
+    "969246"
+  ],
+  "registered": false,
+  "required": 111,
+  "sha256": "c7bc23f2d3e613cf415744a578d0bf610730c57960bcc0cbed29d95f757c61bb",
+  "targetSeriesScored": 0,
+  "treeProof": {
+    "matches": {
+      "956687": {
+        "blobIds": [
+          "eb6cdcf4648b286a814af956687ac9fd59441615"
+        ],
+        "occurrences": 2
+      },
+      "956715": {
+        "blobIds": [
+          "21e19d5df3a12365bb41281e956715bf3b5cba09"
+        ],
+        "occurrences": 4
+      }
+    },
+    "sha256": "f006aa817c39472c8ebf96070400cbc906fa1e028e5d196dcc3f42cb6a8e3a6e",
+    "url": "https://api.github.com/repos/SteamTracking/GameTracking-Dota2/git/trees/ee99709f8b6b2cc1a4644c842645c3839ef043b0?recursive=1"
+  }
+}

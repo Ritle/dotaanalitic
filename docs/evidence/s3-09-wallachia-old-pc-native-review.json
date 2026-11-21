@@ -1,0 +1,156 @@
+{
+  "format": "wallachia-old-pc-native-review-v1",
+  "transferCommit": "17a03214abd2067d08f9d8f07b904039442714cb",
+  "scannerReportSha256": "c803460d1089ddaed9624d67e6b91eb5931e8737352b6568ac5d02117541756f",
+  "ledgerSha256": "ddffc46af97c411bba20e5d3c407a30584f8be076e8511f866df3eb73173c9e3",
+  "verified": [
+    {
+      "path": ".tools/player-history-details.json",
+      "sha256": "3ad3141d66642263c70b342d1a85ab6af1052ff1d42901aadb30d295041a9986",
+      "projections": 4,
+      "projectedRows": 4,
+      "uniqueMaps": 4,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/s1-08-expansion-capture.json",
+      "sha256": "23155cb42202978fc12b6a8b1250ed902f01d5a31ab00ff94fa5a8305b0f6c87",
+      "projections": 20,
+      "projectedRows": 20,
+      "uniqueMaps": 20,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/s1-13-current-history-capture.json",
+      "sha256": "18bb97dbf8676c966066dbe2347210c333b3d992878be67f42c3049c79622f65",
+      "projections": 12,
+      "projectedRows": 2007,
+      "uniqueMaps": 1965,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/s1-21-history-capture.json",
+      "sha256": "b4e1a8a176f7c6979d4045a4a586632cbad939d2b4269ac4ec35dd6b2fb645a2",
+      "projections": 12,
+      "projectedRows": 299,
+      "uniqueMaps": 289,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/s304-r2-dataset-r1.json",
+      "sha256": "0bbcf34030232ea6f067d5de61bf096eaef3efb8eae1ab6b4e11b153dfff6fe0",
+      "projections": 1,
+      "projectedRows": 2232,
+      "uniqueMaps": 2232,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/v1-retest-collection-20261106/store/outcomes/map-8169168507.1.json",
+      "sha256": "dfd7e961ada383df29cada5b7f1a87a7b2b42c3dbd016f30d157c2c789d0adb0",
+      "projections": 1,
+      "projectedRows": 1,
+      "uniqueMaps": 1,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/v1-retest-collection-20261106/store/outcomes/map-8606288088.1.json",
+      "sha256": "e8ceed761bc0ad563f1fceff70432c28a20274d02b2107a15a54843a6b82723e",
+      "projections": 1,
+      "projectedRows": 1,
+      "uniqueMaps": 1,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/v1-retest-collection-20261106/store/outcomes/map-8697789792.1.json",
+      "sha256": "c9c0f19984905c952c1576fff09243f20f1eaa84c1998f52872608b2b643b680",
+      "projections": 1,
+      "projectedRows": 1,
+      "uniqueMaps": 1,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/v1-retest-collection-20261106/store/outcomes/map-8719688162.1.json",
+      "sha256": "1b48dbe719c80bdfc4272773a962d059bc22e045eb5c95d82cc59138a4814dc4",
+      "projections": 1,
+      "projectedRows": 1,
+      "uniqueMaps": 1,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/v1-retest-collection-20261106/cache/map-8909780227.json",
+      "sha256": "65b3c790e5123a4b6dbd743e59b27339c1c586285b6efad4fa7ddeae034bba98",
+      "projections": 1,
+      "projectedRows": 1,
+      "uniqueMaps": 1,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/v1-retest-collection-20261106/cache/map-8920668670.json",
+      "sha256": "b37e1f96f77c77c1a8a72e152d63760cb088ab53e6212b6c0be40c1be4732032",
+      "projections": 1,
+      "projectedRows": 1,
+      "uniqueMaps": 1,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/v1-retest-collection-20261106/cache/map-8922940920.json",
+      "sha256": "93ab36ab6d21e1d5a85edc79d405742fd9b3efe017fc1df6907e971542c5e2e7",
+      "projections": 1,
+      "projectedRows": 1,
+      "uniqueMaps": 1,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/v1-historical-collection-20261106/store/records/map-8909780227.json",
+      "sha256": "5c12b5cf1e8881f65f7b1dbdddfbd7176ddef18ad5dbc94d786e9bc6c1da47fc",
+      "projections": 1,
+      "projectedRows": 1,
+      "uniqueMaps": 1,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/v1-historical-collection-20261106/store/records/map-8920668670.json",
+      "sha256": "cfcc3264a5d7a3b3ab5fceb6d3a573697bb413a2eed2c32636587f0ab7f0fba2",
+      "projections": 1,
+      "projectedRows": 1,
+      "uniqueMaps": 1,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/v1-historical-collection-20261106/store/records/map-8922940920.json",
+      "sha256": "972e6fd6252442b7b16d3df2bf01ee8e2261fee0d3fe9b4d54b7fe41bc746d9a",
+      "projections": 1,
+      "projectedRows": 1,
+      "uniqueMaps": 1,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    },
+    {
+      "path": ".tools/evaluation-discovery-e1-20261102-retry/receipt-002.json",
+      "sha256": "ec8170be252032c32fccc83c42228cdc2cba0e0cf5277e933aa337e57e8c9315",
+      "projections": 1,
+      "projectedRows": 476,
+      "uniqueMaps": 476,
+      "nativeMapMatches": [],
+      "nativeSeriesMatches": []
+    }
+  ],
+  "uniqueSourceFiles": 16,
+  "projectedRows": 5048,
+  "globalInventoryComplete": false,
+  "targetSeriesScored": 0
+}

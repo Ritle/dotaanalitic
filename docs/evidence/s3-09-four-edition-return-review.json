@@ -1,0 +1,102 @@
+{
+  "format": "four-edition-old-pc-review-v1",
+  "commit": "99e0bc27bba09ddb775568d337e9ff459d698788",
+  "sha256": "a3cbb141528bd423511ca85dbcd4f214d924547c103e406648203e619ac8a16f",
+  "localReportSha256": "47099c1d9eda3ab33e4c1410eb5ee30dbb53e656500bd137c7b88316b5c3d1a9",
+  "textFiles": 30438,
+  "matchingFiles": 48,
+  "matchingNativeProjections": [
+    ".tools/player-history-details.json",
+    ".tools/s1-08-expansion-capture.json",
+    ".tools/s1-13-current-history-capture.json",
+    ".tools/s1-21-history-capture.json",
+    ".tools/v1-retest-collection-20261106/store/outcomes/map-8460339590.1.json",
+    ".tools/v1-retest-collection-20261106/store/outcomes/map-8460471023.1.json",
+    ".tools/v1-retest-collection-20261106/store/outcomes/map-8461076257.1.json",
+    ".tools/v1-retest-collection-20261106/store/outcomes/map-8461153370.1.json",
+    ".tools/v1-retest-collection-20261106/store/outcomes/map-8461254706.1.json",
+    ".tools/v1-retest-collection-20261106/store/outcomes/map-8461476910.1.json",
+    ".tools/v1-retest-collection-20261106/store/outcomes/map-8461613337.1.json",
+    ".tools/v1-retest-collection-20261106/store/outcomes/map-8461735141.1.json",
+    ".tools/v1-retest-collection-20261106/store/outcomes/map-8461854486.1.json",
+    ".tools/v1-retest-collection-20261106/store/outcomes/map-8461956309.1.json",
+    ".tools/v1-retest-collection-20261106/store/outcomes/map-8681759092.1.json"
+  ],
+  "outcomeFilesByScope": {
+    "excludedTiBo3": 5,
+    "tiBo5": 5,
+    "outsideTi": 1
+  },
+  "archivesWithKnownBytes": 160,
+  "nonemptyDumpProfiles": 40,
+  "emptyDumpFiles": 1,
+  "dumpProfilesIdenticalToLocal": 2,
+  "dumpProfilesWithOtherNumber": 12,
+  "fileReadIssues": [
+    {
+      "path": ".tools/service-api-20261120-163249.stderr.log",
+      "reason": "IOException"
+    },
+    {
+      "path": ".tools/service-api-20261120-163249.stdout.log",
+      "reason": "IOException"
+    },
+    {
+      "path": ".tools/service-postgres-start.log",
+      "reason": "IOException"
+    },
+    {
+      "path": ".tools/service-web-20261120-163249.stderr.log",
+      "reason": "IOException"
+    },
+    {
+      "path": ".tools/service-web-20261120-163249.stdout.log",
+      "reason": "IOException"
+    },
+    {
+      "path": ".tools/steam-archived-event.html",
+      "reason": "DecoderFallbackException"
+    },
+    {
+      "path": ".tools/valve-archived-notes.html",
+      "reason": "DecoderFallbackException"
+    },
+    {
+      "path": ".tools/v1-retest-freeze-20261110/bundle/frozen/input.json",
+      "reason": "sizeLimit"
+    },
+    {
+      "path": ".tools/uv-cache/archive-v0/W9D2VmGzsxQ3sbOy/joblib/test/test_func_inspect_special_encoding.py",
+      "reason": "DecoderFallbackException"
+    },
+    {
+      "path": ".tools/backups/restore-c78117fb9b81d77d0aa86704/database.dump",
+      "reason": "incomplete_public_copy"
+    }
+  ],
+  "numericTargetFiles": 6,
+  "reproducedPlans": {
+    "1059539": {
+      "sha256": "395f5b22d47e1c2c03c83c5dc4af359d6591a947b20f30c461e7da6e3e871480",
+      "receiptTimestampMatches": 2
+    },
+    "1068197": {
+      "sha256": "beaebf52dc6cf6ae34637e7cc88170e66b8edcbc01865e843aac4acb2b6af9d3",
+      "receiptTimestampMatches": 2
+    },
+    "1090104": {
+      "sha256": "9462308c103ff6a9caf7d485cda3f69b1a0059396150d8d81d9e790938f02520",
+      "receiptTimestampMatches": 2
+    }
+  },
+  "unresolvedNumberFiles": [
+    ".tools/s304-corpus-quality.json",
+    ".tools/s309-corpus-r1.json",
+    ".tools/s309-corpus-r2.json"
+  ],
+  "heldSeries": [
+    "994000"
+  ],
+  "registrationAllowed": false,
+  "targetSeriesScored": 0
+}

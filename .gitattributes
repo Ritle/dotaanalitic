@@ -5,6 +5,9 @@ packages/contracts/package.json text eol=crlf
 
 packages/db/migrations/*.sql text eol=lf
 docs/evidence/*.json text eol=lf
+# The original BO3 registration records the SHA-256 of these CRLF files.
+docs/evidence/s3-09-wallachia-archive-counterparts.json text eol=crlf
+tools/research/wallachia_receipt_review.py text eol=crlf
 reports/s1-07-valve-source-*.json text eol=lf
 pnpm-lock.yaml text eol=lf
 *.sh text eol=lf

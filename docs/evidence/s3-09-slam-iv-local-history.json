@@ -1,0 +1,253 @@
+{
+  "format": "slam-iv-conditional-input-screen-v1",
+  "scopeSha256": "6d01056e818b7e28cfaa2445702cb2264b44d40a015ff6ed8a955c82f9b2a1c2",
+  "lineupsSha256": "7b928f58c72ae307efc69b354f0ba5c2f1c46bc77ae2bca80e2d514364e69d14",
+  "snapshotPath": ".tools/s309-slam-iv-history.json",
+  "snapshotSha256": "f9926edd525be679a11c598a6e3bc75f59e53d6c8d89c2be257e05f49a5b4c86",
+  "snapshotAt": "2026-11-20T16:58:25.416Z",
+  "ready": 0,
+  "rows": [
+    {
+      "series": "1024931",
+      "first": "8518553647",
+      "start": 1760871617,
+      "ready": false,
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "minimumPriorMaps": 0,
+      "shortHistory": [
+        {
+          "accountId": "168028715",
+          "earlierMaps": 0
+        }
+      ]
+    },
+    {
+      "series": "1024932",
+      "first": "8518560731",
+      "start": 1760871478,
+      "ready": false,
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "minimumPriorMaps": 0,
+      "shortHistory": [
+        {
+          "accountId": "172099728",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "100616105",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "173378701",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "337575662",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "389022189",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "399862798",
+          "earlierMaps": 0
+        }
+      ]
+    },
+    {
+      "series": "1025042",
+      "first": "8518927868",
+      "start": 1760884106,
+      "ready": false,
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "minimumPriorMaps": 0,
+      "shortHistory": [
+        {
+          "accountId": "9403474",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "91730177",
+          "earlierMaps": 1
+        },
+        {
+          "accountId": "127617979",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "116585378",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "190826739",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "355168766",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "146711951",
+          "earlierMaps": 0
+        }
+      ]
+    },
+    {
+      "series": "1024997",
+      "first": "8518787853",
+      "start": 1760879479,
+      "ready": false,
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "minimumPriorMaps": 0,
+      "shortHistory": [
+        {
+          "accountId": "256156323",
+          "earlierMaps": 2
+        },
+        {
+          "accountId": "301750126",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "431770905",
+          "earlierMaps": 2
+        },
+        {
+          "accountId": "124801257",
+          "earlierMaps": 2
+        },
+        {
+          "accountId": "111030315",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "130991304",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "185590374",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "835864135",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "957204049",
+          "earlierMaps": 0
+        }
+      ]
+    },
+    {
+      "series": "1025128",
+      "first": "8519216231",
+      "start": 1760892737,
+      "ready": false,
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "minimumPriorMaps": 2,
+      "shortHistory": [
+        {
+          "accountId": "138880576",
+          "earlierMaps": 2
+        }
+      ]
+    },
+    {
+      "series": "1032436",
+      "first": "8546927307",
+      "start": 1762515793,
+      "ready": false,
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "minimumPriorMaps": 0,
+      "shortHistory": [
+        {
+          "accountId": "138880576",
+          "earlierMaps": 2
+        },
+        {
+          "accountId": "256156323",
+          "earlierMaps": 2
+        },
+        {
+          "accountId": "301750126",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "431770905",
+          "earlierMaps": 2
+        },
+        {
+          "accountId": "124801257",
+          "earlierMaps": 2
+        }
+      ]
+    },
+    {
+      "series": "1032762",
+      "first": "8548193692",
+      "start": 1762585268,
+      "ready": false,
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "minimumPriorMaps": 0,
+      "shortHistory": [
+        {
+          "accountId": "9403474",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "91730177",
+          "earlierMaps": 1
+        },
+        {
+          "accountId": "127617979",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "116585378",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "190826739",
+          "earlierMaps": 0
+        },
+        {
+          "accountId": "346412363",
+          "earlierMaps": 0
+        }
+      ]
+    },
+    {
+      "series": "1032843",
+      "first": "8548474254",
+      "start": 1762601214,
+      "ready": false,
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "minimumPriorMaps": 2,
+      "shortHistory": [
+        {
+          "accountId": "138880576",
+          "earlierMaps": 2
+        }
+      ]
+    }
+  ],
+  "targetSeriesScored": 0,
+  "registered": false
+}

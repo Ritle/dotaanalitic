@@ -1,0 +1,97 @@
+[
+  {
+    "id": "8606288088",
+    "token": "969246",
+    "series": "1046986",
+    "league": "18988",
+    "source": "/matches/8606288088",
+    "fetchedAt": "2026-11-20T13:14:44.696Z",
+    "sha256": "8439a8037b4d602163c996ebf2836a042e2cb157ac88750bc6fe615149d52a1e",
+    "archiveSha256": "3b6a31dacae035f30ab6e140facfe0d7af9a780961ec8d2e2f7e223f60d4e9ec",
+    "sameBytes": false,
+    "fields": [
+      "players.[].stuns"
+    ],
+    "occurrences": 1
+  },
+  {
+    "id": "8697789792",
+    "token": "1198839",
+    "series": "1066280",
+    "league": "19269",
+    "source": "/matches/8697789792",
+    "fetchedAt": "2026-11-20T13:14:47.546Z",
+    "sha256": "578ac875a597fbbe973c0e4143d674d7e34da70165fc4fb07126558c5d502c8c",
+    "archiveSha256": "e4fcd7828f7d202925d342ff9393250f126f8834e239eed327f50cb86791943f",
+    "sameBytes": false,
+    "fields": [
+      "players.[].obs_log.[].ehandle",
+      "players.[].obs_left_log.[].ehandle"
+    ],
+    "occurrences": 2
+  },
+  {
+    "id": "8719688162",
+    "token": "1198359",
+    "series": "1071905",
+    "league": "19435",
+    "source": "/matches/8719688162",
+    "fetchedAt": "2026-11-20T13:14:50.210Z",
+    "sha256": "2d84ba13172e8065b9a697927a2d9192ab74456f75f5c507483c7d4e10ec52be",
+    "archiveSha256": "55cce071f67598fdb71761429fa6adccf311e73304d89c2f2443db76aeec5e88",
+    "sameBytes": false,
+    "fields": [
+      "players.[].sen_log.[].ehandle",
+      "players.[].sen_left_log.[].ehandle"
+    ],
+    "occurrences": 2
+  },
+  {
+    "id": "8909780227",
+    "token": "1198848",
+    "series": "1123216",
+    "league": "19944",
+    "source": "/matches/8909780227",
+    "fetchedAt": "2026-11-20T13:14:53.025Z",
+    "sha256": "089bec82b890a5d098c938f713fbcff00f8fe00a5e05c10196c621c7e2d2c07b",
+    "archiveSha256": "ae3af996b16bfe28a5532dc78d694b4f00d79bab67ebd9ca9e32f28f6cecd381",
+    "sameBytes": false,
+    "fields": [
+      "players.[].sen_log.[].ehandle",
+      "players.[].sen_left_log.[].ehandle"
+    ],
+    "occurrences": 2
+  },
+  {
+    "id": "8920668670",
+    "token": "1198893",
+    "series": "1125715",
+    "league": "20009",
+    "source": "/matches/8920668670",
+    "fetchedAt": "2026-11-20T13:14:56.299Z",
+    "sha256": "fa4901bfe39bf223a00174109b26a4fe8b7b838fdbb6437bd44a36ce0e0ca5c8",
+    "archiveSha256": "02f22166585590eeb7a0dd255fc568517015628a5a9fe23099601a2fd60135ed",
+    "sameBytes": false,
+    "fields": [
+      "players.[].sen_log.[].ehandle",
+      "players.[].sen_left_log.[].ehandle"
+    ],
+    "occurrences": 2
+  },
+  {
+    "id": "8922940920",
+    "token": "969082",
+    "series": "1126150",
+    "league": "19917",
+    "source": "/matches/8922940920",
+    "fetchedAt": "2026-11-20T13:14:59.773Z",
+    "sha256": "bd393e703dc552999e448c82309978d234f8e90e695b25fa882ddfc486cae645",
+    "archiveSha256": "6f118015fb82032d5ac888c81c1bfb211ec3f00a56aedd56d0fbb44ffb0e38f2",
+    "sameBytes": false,
+    "fields": [
+      "players.[].obs_log.[].ehandle",
+      "players.[].obs_left_log.[].ehandle"
+    ],
+    "occurrences": 2
+  }
+]

@@ -1,0 +1,1646 @@
+{
+  "format": "s309-isolated-gap-import-v1",
+  "scope": "four-edition",
+  "detailsSha256": "1713ea1dc16a69b7d150730f9283f42e9331cd1975837b3d23d6710785a80fb1",
+  "codeSha256": "93995aef3016c0c022523b930606555003c28db5325c91f18d338bf2caeed5f5",
+  "baselineManifestSha256": "868e29735738d84e25db79b682bd4814ef8b82b9455e1e4dbaf97b34cadb0870",
+  "originalInventorySha256": "66da6d7b3a739ef0e9ee23b5cbb5113667ad7883264881b5560b7792f033eebd",
+  "baseline": {
+    "maps": 2425,
+    "eligibleSha256": "f72fb4ec6e1e8a020be6836c5366164dcb6ae44011679d7d0c775d8d86d1ba10",
+    "candidateIdsSha256": "cf43c3e799ae19e8b200626932bdfd470f7a43613eb9cb5563fb460e853846e9",
+    "identityLinksSha256": "835f756d2acd88527b7b00aaab11974b65712c8d4176de46ef569903b368ca7a",
+    "metadataSha256": "76f3c3f8d170cdf902822aa7b03b5e2072c3234fada766034e36ac2ca7a5ff9a",
+    "warmupFromAtUs": "1704067200000000"
+  },
+  "sourceBeforeAndAfter": {
+    "maps": 2292,
+    "series": 1115,
+    "receipts": 7122,
+    "players": 573,
+    "claims": 577,
+    "slots": 22920,
+    "artifacts": 1,
+    "predictions": 12
+  },
+  "copyAfter": {
+    "maps": 2522,
+    "series": 1234,
+    "receipts": 7811,
+    "players": 590,
+    "claims": 596,
+    "slots": 25220,
+    "artifacts": 1,
+    "predictions": 12
+  },
+  "accounts": [
+    "197849259",
+    "94738847",
+    "183378746",
+    "106809101",
+    "1041276674",
+    "860414909",
+    "384854668",
+    "371495800",
+    "34505203",
+    "194979527"
+  ],
+  "requested": [
+    "8038509716",
+    "8265596440",
+    "8303335846",
+    "8330049925",
+    "8351376797",
+    "8352741566",
+    "8354699290",
+    "8360095741",
+    "8360916524",
+    "8361323379",
+    "8415858734",
+    "8429456455",
+    "8431600692",
+    "8439986678",
+    "8489728652",
+    "8496594872",
+    "8506811438",
+    "8507593632",
+    "8522310779",
+    "8529370680",
+    "8531221816",
+    "8536705879",
+    "8540545264",
+    "8548686626"
+  ],
+  "imported": {
+    "accepted": [
+      "8038509716",
+      "8265596440",
+      "8303335846",
+      "8330049925",
+      "8351376797",
+      "8352741566",
+      "8354699290",
+      "8360095741",
+      "8360916524",
+      "8361323379",
+      "8415858734",
+      "8429456455",
+      "8431600692",
+      "8439986678",
+      "8489728652",
+      "8496594872",
+      "8506811438",
+      "8507593632",
+      "8522310779",
+      "8529370680",
+      "8531221816",
+      "8536705879",
+      "8540545264",
+      "8548686626"
+    ],
+    "declined": [],
+    "blocks": [],
+    "duplicatesVerified": 24
+  },
+  "eligible": [
+    "8038509716",
+    "8265596440",
+    "8303335846",
+    "8330049925",
+    "8351376797",
+    "8352741566",
+    "8354699290",
+    "8360095741",
+    "8360916524",
+    "8361323379",
+    "8415858734",
+    "8429456455",
+    "8431600692",
+    "8439986678",
+    "8489728652",
+    "8496594872",
+    "8506811438",
+    "8507593632",
+    "8522310779",
+    "8529370680",
+    "8531221816",
+    "8536705879",
+    "8540545264",
+    "8548686626"
+  ],
+  "ineligible": [],
+  "otherNewlyEligible": [],
+  "lostPreviouslyEligible": [],
+  "uses": [
+    {
+      "series": "992562",
+      "account": "256156323",
+      "matchId": "8360916524",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992562",
+      "account": "431770905",
+      "matchId": "8360916524",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992562",
+      "account": "858106446",
+      "matchId": "8360916524",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992562",
+      "account": "108958769",
+      "matchId": "8360916524",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992562",
+      "account": "124801257",
+      "matchId": "8360916524",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992565",
+      "account": "177203952",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992565",
+      "account": "292921272",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992565",
+      "account": "81306398",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992565",
+      "account": "131303632",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992565",
+      "account": "157989498",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992768",
+      "account": "76904792",
+      "matchId": "8352741566",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992797",
+      "account": "177203952",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992797",
+      "account": "292921272",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992797",
+      "account": "81306398",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992797",
+      "account": "131303632",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992797",
+      "account": "157989498",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "992888",
+      "account": "898455820",
+      "matchId": "8303335846",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "993134",
+      "account": "76904792",
+      "matchId": "8352741566",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "993229",
+      "account": "86698277",
+      "matchId": "8351376797",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "993229",
+      "account": "136829091",
+      "matchId": "8351376797",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "993229",
+      "account": "103735745",
+      "matchId": "8351376797",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "993229",
+      "account": "127617979",
+      "matchId": "8351376797",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "993229",
+      "account": "93618577",
+      "matchId": "8351376797",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "993315",
+      "account": "898455820",
+      "matchId": "8303335846",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994000",
+      "account": "256156323",
+      "matchId": "8360916524",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994000",
+      "account": "431770905",
+      "matchId": "8360916524",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994000",
+      "account": "858106446",
+      "matchId": "8360916524",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994000",
+      "account": "108958769",
+      "matchId": "8360916524",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994000",
+      "account": "124801257",
+      "matchId": "8360916524",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994193",
+      "account": "165564598",
+      "matchId": "8354699290",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994193",
+      "account": "196878136",
+      "matchId": "8354699290",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994193",
+      "account": "331855530",
+      "matchId": "8354699290",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994193",
+      "account": "317880638",
+      "matchId": "8354699290",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994193",
+      "account": "480412663",
+      "matchId": "8354699290",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994239",
+      "account": "898455820",
+      "matchId": "8303335846",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994512",
+      "account": "898455820",
+      "matchId": "8303335846",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994742",
+      "account": "86698277",
+      "matchId": "8351376797",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994742",
+      "account": "136829091",
+      "matchId": "8351376797",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994742",
+      "account": "103735745",
+      "matchId": "8351376797",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994742",
+      "account": "127617979",
+      "matchId": "8351376797",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "994742",
+      "account": "93618577",
+      "matchId": "8351376797",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008276",
+      "account": "898455820",
+      "matchId": "8431600692",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008274",
+      "account": "157475523",
+      "matchId": "8352741566",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008277",
+      "account": "140288368",
+      "matchId": "8361323379",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008285",
+      "account": "177203952",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008285",
+      "account": "292921272",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008285",
+      "account": "81306398",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008285",
+      "account": "131303632",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008285",
+      "account": "157989498",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008291",
+      "account": "165564598",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008291",
+      "account": "196878136",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008291",
+      "account": "331855530",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008291",
+      "account": "317880638",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008291",
+      "account": "480412663",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008312",
+      "account": "140288368",
+      "matchId": "8361323379",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008357",
+      "account": "90423751",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008357",
+      "account": "154974246",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008357",
+      "account": "160119017",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008357",
+      "account": "191362875",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008357",
+      "account": "81475303",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008370",
+      "account": "177203952",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008370",
+      "account": "292921272",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008370",
+      "account": "81306398",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008370",
+      "account": "131303632",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008370",
+      "account": "157989498",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008390",
+      "account": "165564598",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008390",
+      "account": "196878136",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008390",
+      "account": "331855530",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008390",
+      "account": "317880638",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008390",
+      "account": "480412663",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008480",
+      "account": "90423751",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008480",
+      "account": "154974246",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008480",
+      "account": "160119017",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008480",
+      "account": "191362875",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008480",
+      "account": "81475303",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008478",
+      "account": "898455820",
+      "matchId": "8431600692",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008485",
+      "account": "177203952",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008485",
+      "account": "292921272",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008485",
+      "account": "81306398",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008485",
+      "account": "131303632",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008485",
+      "account": "157989498",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008487",
+      "account": "165564598",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008487",
+      "account": "196878136",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008487",
+      "account": "331855530",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008487",
+      "account": "317880638",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008487",
+      "account": "480412663",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008543",
+      "account": "90423751",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008543",
+      "account": "154974246",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008543",
+      "account": "160119017",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008543",
+      "account": "191362875",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008543",
+      "account": "81475303",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008549",
+      "account": "140288368",
+      "matchId": "8361323379",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008680",
+      "account": "157475523",
+      "matchId": "8352741566",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008681",
+      "account": "898455820",
+      "matchId": "8431600692",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008679",
+      "account": "165564598",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008679",
+      "account": "196878136",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008679",
+      "account": "331855530",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008679",
+      "account": "317880638",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008679",
+      "account": "480412663",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008708",
+      "account": "90423751",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008708",
+      "account": "154974246",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008708",
+      "account": "160119017",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008708",
+      "account": "191362875",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008708",
+      "account": "81475303",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008718",
+      "account": "140288368",
+      "matchId": "8361323379",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008760",
+      "account": "165564598",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008760",
+      "account": "196878136",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008760",
+      "account": "331855530",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008760",
+      "account": "317880638",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008760",
+      "account": "480412663",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008759",
+      "account": "898455820",
+      "matchId": "8431600692",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008850",
+      "account": "177203952",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008850",
+      "account": "292921272",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008850",
+      "account": "81306398",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008850",
+      "account": "131303632",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008850",
+      "account": "157989498",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008979",
+      "account": "90423751",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008979",
+      "account": "154974246",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008979",
+      "account": "160119017",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008979",
+      "account": "191362875",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1008979",
+      "account": "81475303",
+      "matchId": "8415858734",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1009049",
+      "account": "140288368",
+      "matchId": "8361323379",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1009970",
+      "account": "140288368",
+      "matchId": "8361323379",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1009984",
+      "account": "177203952",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1009984",
+      "account": "292921272",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1009984",
+      "account": "81306398",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1009984",
+      "account": "131303632",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1009984",
+      "account": "157989498",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010019",
+      "account": "898455820",
+      "matchId": "8431600692",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010058",
+      "account": "165564598",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010058",
+      "account": "196878136",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010058",
+      "account": "331855530",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010058",
+      "account": "317880638",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010058",
+      "account": "480412663",
+      "matchId": "8429456455",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010199",
+      "account": "140288368",
+      "matchId": "8361323379",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010237",
+      "account": "157475523",
+      "matchId": "8352741566",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010268",
+      "account": "898455820",
+      "matchId": "8431600692",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010392",
+      "account": "157475523",
+      "matchId": "8352741566",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010424",
+      "account": "177203952",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010424",
+      "account": "292921272",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010424",
+      "account": "81306398",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010424",
+      "account": "131303632",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010424",
+      "account": "157989498",
+      "matchId": "8360095741",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1010499",
+      "account": "898455820",
+      "matchId": "8431600692",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1024932",
+      "account": "172099728",
+      "matchId": "8439986678",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1024931",
+      "account": "76904792",
+      "matchId": "8489728652",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1024997",
+      "account": "301750126",
+      "matchId": "8506811438",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1025042",
+      "account": "146711951",
+      "matchId": "8496594872",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1032436",
+      "account": "301750126",
+      "matchId": "8531221816",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1032762",
+      "account": "331855530",
+      "matchId": "8536705879",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1032843",
+      "account": "898455820",
+      "matchId": "8540545264",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1035697",
+      "account": "138857296",
+      "matchId": "8330049925",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1035696",
+      "account": "146711951",
+      "matchId": "8496594872",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1035763",
+      "account": "101695162",
+      "matchId": "8038509716",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1035800",
+      "account": "172099728",
+      "matchId": "8540545264",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1035901",
+      "account": "111030315",
+      "matchId": "8507593632",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1035901",
+      "account": "130991304",
+      "matchId": "8507593632",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1035901",
+      "account": "185590374",
+      "matchId": "8507593632",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1035901",
+      "account": "835864135",
+      "matchId": "8507593632",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1035901",
+      "account": "957204049",
+      "matchId": "8507593632",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1035992",
+      "account": "140288368",
+      "matchId": "8529370680",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1036199",
+      "account": "425588742",
+      "matchId": "8522310779",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1036200",
+      "account": "101695162",
+      "matchId": "8038509716",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1036255",
+      "account": "158847773",
+      "matchId": "8265596440",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1036346",
+      "account": "138857296",
+      "matchId": "8330049925",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1036417",
+      "account": "172099728",
+      "matchId": "8540545264",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1036491",
+      "account": "146711951",
+      "matchId": "8496594872",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1036703",
+      "account": "101695162",
+      "matchId": "8038509716",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1036716",
+      "account": "331855530",
+      "matchId": "8536705879",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1036777",
+      "account": "138857296",
+      "matchId": "8330049925",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1036811",
+      "account": "146711951",
+      "matchId": "8496594872",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1036827",
+      "account": "140288368",
+      "matchId": "8529370680",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1037040",
+      "account": "331855530",
+      "matchId": "8536705879",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1037044",
+      "account": "146711951",
+      "matchId": "8496594872",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1037104",
+      "account": "101695162",
+      "matchId": "8038509716",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1037129",
+      "account": "172099728",
+      "matchId": "8540545264",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1037406",
+      "account": "331855530",
+      "matchId": "8536705879",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1037478",
+      "account": "101695162",
+      "matchId": "8038509716",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1037733",
+      "account": "320219866",
+      "matchId": "8548686626",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1037800",
+      "account": "146711951",
+      "matchId": "8496594872",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1037873",
+      "account": "331855530",
+      "matchId": "8536705879",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1038129",
+      "account": "320219866",
+      "matchId": "8548686626",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1038145",
+      "account": "172099728",
+      "matchId": "8540545264",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1038288",
+      "account": "146711951",
+      "matchId": "8496594872",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1038555",
+      "account": "172099728",
+      "matchId": "8540545264",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1038621",
+      "account": "146711951",
+      "matchId": "8496594872",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1038820",
+      "account": "172099728",
+      "matchId": "8540545264",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    },
+    {
+      "series": "1039062",
+      "account": "320219866",
+      "matchId": "8548686626",
+      "used": true,
+      "featureStatus": "ready",
+      "reasons": []
+    }
+  ],
+  "inventory": {
+    "path": ".tools/s309-bo3-gap-import-four-edition-5e2007125c5190e7.json",
+    "sha256": "5e2007125c5190e7f409b2c19856e2562ce99850099c73623622868112e1938c"
+  },
+  "targetSeriesScored": 0,
+  "activated": false
+}

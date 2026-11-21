@@ -1,0 +1,109 @@
+{
+  "asOf": "2026-11-20T15:59:20.808Z",
+  "url": "https://api.pandascore.co/series/11187/matches?per_page=100&sort=scheduled_at,id",
+  "bodySha256": "b59eecfc9083924e0ca32e4b5ec8c617fcb0c341ef6bdec22773f40362971da5",
+  "completed": [
+    {
+      "id": "1816442",
+      "bestOf": 3,
+      "beginAt": "2026-11-20T11:03:02Z",
+      "endAt": "2026-11-20T13:10:53Z",
+      "forfeit": false,
+      "teams": [
+        {
+          "id": "137073",
+          "name": "Team Yandex",
+          "wins": 2
+        },
+        {
+          "id": "137885",
+          "name": "PlayTime",
+          "wins": 0
+        }
+      ],
+      "winner": "137073",
+      "maps": [
+        {
+          "position": 1,
+          "status": "finished",
+          "winner": 137073,
+          "forfeit": false
+        },
+        {
+          "position": 2,
+          "status": "finished",
+          "winner": 137073,
+          "forfeit": false
+        }
+      ]
+    },
+    {
+      "id": "1816452",
+      "bestOf": 3,
+      "beginAt": "2026-11-20T11:02:56Z",
+      "endAt": "2026-11-20T13:27:18Z",
+      "forfeit": false,
+      "teams": [
+        {
+          "id": "1669",
+          "name": "Team Spirit",
+          "wins": 0
+        },
+        {
+          "id": "136650",
+          "name": "Team Nemesis",
+          "wins": 2
+        }
+      ],
+      "winner": "136650",
+      "maps": [
+        {
+          "position": 1,
+          "status": "finished",
+          "winner": 136650,
+          "forfeit": false
+        },
+        {
+          "position": 2,
+          "status": "finished",
+          "winner": 136650,
+          "forfeit": false
+        }
+      ]
+    },
+    {
+      "id": "1816453",
+      "bestOf": 3,
+      "beginAt": "2026-11-20T13:43:17Z",
+      "endAt": "2026-11-20T15:44:30Z",
+      "forfeit": false,
+      "teams": [
+        {
+          "id": "137588",
+          "name": "GamerLegion",
+          "wins": 2
+        },
+        {
+          "id": "128329",
+          "name": "Xtreme Gaming",
+          "wins": 0
+        }
+      ],
+      "winner": "137588",
+      "maps": [
+        {
+          "position": 1,
+          "status": "finished",
+          "winner": 137588,
+          "forfeit": false
+        },
+        {
+          "position": 2,
+          "status": "finished",
+          "winner": 137588,
+          "forfeit": false
+        }
+      ]
+    }
+  ]
+}
