@@ -1,0 +1,3316 @@
+{
+  "format": "bo3-queue-calibration-sensitivity-v1",
+  "developmentOnly": true,
+  "activated": false,
+  "source": "docs/evidence/s3-09-bo3-queue-quality.json",
+  "sourceSha256": "98d000236d80d2ad5cced1529da03a2431a8c66ec6b930f54f8280b376e33357",
+  "codeSha256": "8a5529fdff5a1fbc08c7f5fd247214122438a99e3b48bea72bc071e29e6f7366",
+  "denominator": 268,
+  "excluded": 69,
+  "signedBias": "mean_probability_minus_observed_rate",
+  "lineupBasis": "actual_lineup_reconstructed",
+  "pooled": {
+    "n": 199,
+    "before": {
+      "ties": 0,
+      "teamA": {
+        "n": 199,
+        "wins": 121,
+        "meanProbability": 0.5165863559296393,
+        "observedWinRate": 0.6080402010050251,
+        "signedBias": -0.09145384507538584,
+        "ece": 0.09145384507538587,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 4,
+            "wins": 1,
+            "meanProbability": 0.1815556741820143,
+            "observedWinRate": 0.25
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 36,
+            "wins": 19,
+            "meanProbability": 0.3120822950672233,
+            "observedWinRate": 0.5277777777777778
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 103,
+            "wins": 60,
+            "meanProbability": 0.512176481552472,
+            "observedWinRate": 0.5825242718446602
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 54,
+            "wins": 39,
+            "meanProbability": 0.674860887087904,
+            "observedWinRate": 0.7222222222222222
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 2,
+            "wins": 2,
+            "meanProbability": 0.8214170040993454,
+            "observedWinRate": 1
+          }
+        ]
+      },
+      "teamATenthsEce": 0.0977896647571963,
+      "favorite": {
+        "n": 199,
+        "wins": 119,
+        "meanProbability": 0.616440619024373,
+        "observedWinRate": 0.5979899497487438,
+        "signedBias": 0.018450669275629283,
+        "ece": 0.03729728875396322,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 103,
+            "wins": 58,
+            "meanProbability": 0.549005306738377,
+            "observedWinRate": 0.5631067961165048
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 57,
+            "wins": 31,
+            "meanProbability": 0.6411740670867447,
+            "observedWinRate": 0.543859649122807
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 33,
+            "wins": 25,
+            "meanProbability": 0.7472910138297668,
+            "observedWinRate": 0.7575757575757576
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 6,
+            "wins": 5,
+            "meanProbability": 0.8194352185784389,
+            "observedWinRate": 0.8333333333333334
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "favoriteWhenA": {
+        "n": 119,
+        "wins": 80,
+        "meanProbability": 0.6112284370413802,
+        "observedWinRate": 0.6722689075630253,
+        "signedBias": -0.06104047052164507,
+        "ece": 0.07163566477946258,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 63,
+            "wins": 39,
+            "meanProbability": 0.5500136840790274,
+            "observedWinRate": 0.6190476190476191
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 34,
+            "wins": 21,
+            "meanProbability": 0.63618864877471,
+            "observedWinRate": 0.6176470588235294
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 20,
+            "wins": 18,
+            "meanProbability": 0.7406036922203338,
+            "observedWinRate": 0.9
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 2,
+            "wins": 2,
+            "meanProbability": 0.8214170040993454,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "favoriteWhenB": {
+        "n": 80,
+        "wins": 39,
+        "meanProbability": 0.6241937397240752,
+        "observedWinRate": 0.4875,
+        "signedBias": 0.13669373972407522,
+        "ece": 0.13669373972407525,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 40,
+            "wins": 19,
+            "meanProbability": 0.547417112426853,
+            "observedWinRate": 0.475
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 23,
+            "wins": 10,
+            "meanProbability": 0.64854381589584,
+            "observedWinRate": 0.43478260869565216
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 13,
+            "wins": 7,
+            "meanProbability": 0.757579200921203,
+            "observedWinRate": 0.5384615384615384
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 4,
+            "wins": 3,
+            "meanProbability": 0.8184443258179858,
+            "observedWinRate": 0.75
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      }
+    },
+    "after": {
+      "ties": 0,
+      "teamA": {
+        "n": 199,
+        "wins": 121,
+        "meanProbability": 0.5125361655396538,
+        "observedWinRate": 0.6080402010050251,
+        "signedBias": -0.09550403546537135,
+        "ece": 0.09550403546537138,
+        "bins": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 34,
+            "wins": 18,
+            "meanProbability": 0.30413004938473476,
+            "observedWinRate": 0.5294117647058824
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 111,
+            "wins": 65,
+            "meanProbability": 0.5004326173913656,
+            "observedWinRate": 0.5855855855855856
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 54,
+            "wins": 38,
+            "meanProbability": 0.6686343469049729,
+            "observedWinRate": 0.7037037037037037
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "teamATenthsEce": 0.11808945235241089,
+      "favorite": {
+        "n": 199,
+        "wins": 126,
+        "meanProbability": 0.609270984132654,
+        "observedWinRate": 0.6331658291457286,
+        "signedBias": -0.023894845013074643,
+        "ece": 0.08692441070096635,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 111,
+            "wins": 72,
+            "meanProbability": 0.5538657007982936,
+            "observedWinRate": 0.6486486486486487
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 56,
+            "wins": 30,
+            "meanProbability": 0.6477043176061648,
+            "observedWinRate": 0.5357142857142857
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 32,
+            "wins": 24,
+            "meanProbability": 0.7341997271200731,
+            "observedWinRate": 0.75
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "favoriteWhenA": {
+        "n": 104,
+        "wins": 76,
+        "meanProbability": 0.6165366480037945,
+        "observedWinRate": 0.7307692307692307,
+        "signedBias": -0.11423258276543631,
+        "ece": 0.1471707579451467,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 50,
+            "wins": 38,
+            "meanProbability": 0.5602711331905218,
+            "observedWinRate": 0.76
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 37,
+            "wins": 22,
+            "meanProbability": 0.6408860840363498,
+            "observedWinRate": 0.5945945945945946
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 17,
+            "wins": 16,
+            "meanProbability": 0.7290276249131528,
+            "observedWinRate": 0.9411764705882353
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "favoriteWhenB": {
+        "n": 95,
+        "wins": 50,
+        "meanProbability": 0.6013169942105634,
+        "observedWinRate": 0.5263157894736842,
+        "signedBias": 0.07500120473687918,
+        "ece": 0.08625307570352109,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 61,
+            "wins": 34,
+            "meanProbability": 0.5486153463784347,
+            "observedWinRate": 0.5573770491803278
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 19,
+            "wins": 8,
+            "meanProbability": 0.6609819303473832,
+            "observedWinRate": 0.42105263157894735
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 15,
+            "wins": 8,
+            "meanProbability": 0.7400614429545823,
+            "observedWinRate": 0.5333333333333333
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      }
+    }
+  },
+  "omissions": [
+    {
+      "omittedEdition": "17419",
+      "omittedCount": 8,
+      "n": 191,
+      "before": {
+        "ties": 0,
+        "teamA": {
+          "n": 191,
+          "wins": 115,
+          "meanProbability": 0.516154500781327,
+          "observedWinRate": 0.6020942408376964,
+          "signedBias": -0.08593974005636933,
+          "ece": 0.08593974005636933,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 4,
+              "wins": 1,
+              "meanProbability": 0.1815556741820143,
+              "observedWinRate": 0.25
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 36,
+              "wins": 19,
+              "meanProbability": 0.3120822950672233,
+              "observedWinRate": 0.5277777777777778
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 97,
+              "wins": 56,
+              "meanProbability": 0.5128095552827933,
+              "observedWinRate": 0.5773195876288659
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 52,
+              "wins": 37,
+              "meanProbability": 0.6776723742203026,
+              "observedWinRate": 0.7115384615384616
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 2,
+              "wins": 2,
+              "meanProbability": 0.8214170040993454,
+              "observedWinRate": 1
+            }
+          ]
+        },
+        "teamATenthsEce": 0.10088099256997199,
+        "favorite": {
+          "n": 191,
+          "wins": 112,
+          "meanProbability": 0.6184504869655961,
+          "observedWinRate": 0.5863874345549738,
+          "signedBias": 0.032063052410622246,
+          "ece": 0.03649012290430873,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 97,
+              "wins": 53,
+              "meanProbability": 0.5484889779579643,
+              "observedWinRate": 0.5463917525773195
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 55,
+              "wins": 29,
+              "meanProbability": 0.6426072251027886,
+              "observedWinRate": 0.5272727272727272
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 33,
+              "wins": 25,
+              "meanProbability": 0.7472910138297668,
+              "observedWinRate": 0.7575757575757576
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 6,
+              "wins": 5,
+              "meanProbability": 0.8194352185784389,
+              "observedWinRate": 0.8333333333333334
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 114,
+          "wins": 75,
+          "meanProbability": 0.612761195875712,
+          "observedWinRate": 0.6578947368421053,
+          "signedBias": -0.045133540966393264,
+          "ece": 0.07016669210760484,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 60,
+              "wins": 36,
+              "meanProbability": 0.5495496477029457,
+              "observedWinRate": 0.6
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 32,
+              "wins": 19,
+              "meanProbability": 0.638340300470283,
+              "observedWinRate": 0.59375
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 20,
+              "wins": 18,
+              "meanProbability": 0.7406036922203338,
+              "observedWinRate": 0.9
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 2,
+              "wins": 2,
+              "meanProbability": 0.8214170040993454,
+              "observedWinRate": 1
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 77,
+          "wins": 37,
+          "meanProbability": 0.6268735932545155,
+          "observedWinRate": 0.4805194805194805,
+          "signedBias": 0.146354112735035,
+          "ece": 0.14635411273503507,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 37,
+              "wins": 17,
+              "meanProbability": 0.5467689729661027,
+              "observedWinRate": 0.4594594594594595
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 23,
+              "wins": 10,
+              "meanProbability": 0.64854381589584,
+              "observedWinRate": 0.43478260869565216
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 13,
+              "wins": 7,
+              "meanProbability": 0.757579200921203,
+              "observedWinRate": 0.5384615384615384
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 4,
+              "wins": 3,
+              "meanProbability": 0.8184443258179858,
+              "observedWinRate": 0.75
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      },
+      "after": {
+        "ties": 0,
+        "teamA": {
+          "n": 191,
+          "wins": 115,
+          "meanProbability": 0.5120134476191837,
+          "observedWinRate": 0.6020942408376964,
+          "signedBias": -0.09008079321851263,
+          "ece": 0.09008079321851259,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 34,
+              "wins": 18,
+              "meanProbability": 0.30413004938473476,
+              "observedWinRate": 0.5294117647058824
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 104,
+              "wins": 60,
+              "meanProbability": 0.4996941004022222,
+              "observedWinRate": 0.5769230769230769
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 53,
+              "wins": 37,
+              "meanProbability": 0.669546422157585,
+              "observedWinRate": 0.6981132075471698
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "teamATenthsEce": 0.11368900217856265,
+        "favorite": {
+          "n": 191,
+          "wins": 119,
+          "meanProbability": 0.6114635535465412,
+          "observedWinRate": 0.6230366492146597,
+          "signedBias": -0.011573095668118405,
+          "ece": 0.08121861846841885,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 104,
+              "wins": 66,
+              "meanProbability": 0.5542692310780611,
+              "observedWinRate": 0.6346153846153846
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 55,
+              "wins": 29,
+              "meanProbability": 0.6482026804987036,
+              "observedWinRate": 0.5272727272727272
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 32,
+              "wins": 24,
+              "meanProbability": 0.7341997271200731,
+              "observedWinRate": 0.75
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 99,
+          "wins": 71,
+          "meanProbability": 0.6191116526396642,
+          "observedWinRate": 0.7171717171717171,
+          "signedBias": -0.09806006453205303,
+          "ece": 0.14033260495282904,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 46,
+              "wins": 34,
+              "meanProbability": 0.5610020268907552,
+              "observedWinRate": 0.7391304347826086
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 36,
+              "wins": 21,
+              "meanProbability": 0.6414580764119003,
+              "observedWinRate": 0.5833333333333334
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 17,
+              "wins": 16,
+              "meanProbability": 0.7290276249131528,
+              "observedWinRate": 0.9411764705882353
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 92,
+          "wins": 48,
+          "meanProbability": 0.603233533870246,
+          "observedWinRate": 0.5217391304347826,
+          "signedBias": 0.08149440343546342,
+          "ece": 0.08501816875842817,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 58,
+              "wins": 32,
+              "meanProbability": 0.5489294275024763,
+              "observedWinRate": 0.5517241379310345
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 19,
+              "wins": 8,
+              "meanProbability": 0.6609819303473832,
+              "observedWinRate": 0.42105263157894735
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 15,
+              "wins": 8,
+              "meanProbability": 0.7400614429545823,
+              "observedWinRate": 0.5333333333333333
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "omittedEdition": "17891",
+      "omittedCount": 32,
+      "n": 167,
+      "before": {
+        "ties": 0,
+        "teamA": {
+          "n": 167,
+          "wins": 99,
+          "meanProbability": 0.5192055226737732,
+          "observedWinRate": 0.592814371257485,
+          "signedBias": -0.07360884858371183,
+          "ece": 0.07360884858371179,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 4,
+              "wins": 1,
+              "meanProbability": 0.1815556741820143,
+              "observedWinRate": 0.25
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 30,
+              "wins": 15,
+              "meanProbability": 0.31543190910866997,
+              "observedWinRate": 0.5
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 85,
+              "wins": 48,
+              "meanProbability": 0.5151846239913259,
+              "observedWinRate": 0.5647058823529412
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 46,
+              "wins": 33,
+              "meanProbability": 0.6757525058493605,
+              "observedWinRate": 0.717391304347826
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 2,
+              "wins": 2,
+              "meanProbability": 0.8214170040993454,
+              "observedWinRate": 1
+            }
+          ]
+        },
+        "teamATenthsEce": 0.0792411341121388,
+        "favorite": {
+          "n": 167,
+          "wins": 100,
+          "meanProbability": 0.6181976765029576,
+          "observedWinRate": 0.5988023952095808,
+          "signedBias": 0.01939528129337684,
+          "ece": 0.033406614188821335,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 85,
+              "wins": 47,
+              "meanProbability": 0.5494205019848566,
+              "observedWinRate": 0.5529411764705883
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 49,
+              "wins": 27,
+              "meanProbability": 0.640999148423746,
+              "observedWinRate": 0.5510204081632653
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 27,
+              "wins": 21,
+              "meanProbability": 0.7486185082609979,
+              "observedWinRate": 0.7777777777777778
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 6,
+              "wins": 5,
+              "meanProbability": 0.8194352185784389,
+              "observedWinRate": 0.8333333333333334
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 104,
+          "wins": 68,
+          "meanProbability": 0.6103189147236253,
+          "observedWinRate": 0.6538461538461539,
+          "signedBias": -0.04352723912252857,
+          "ece": 0.052571389922983464,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 56,
+              "wins": 33,
+              "meanProbability": 0.5490306759640671,
+              "observedWinRate": 0.5892857142857143
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 29,
+              "wins": 18,
+              "meanProbability": 0.6369067531594365,
+              "observedWinRate": 0.6206896551724138
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 17,
+              "wins": 15,
+              "meanProbability": 0.7420187898498194,
+              "observedWinRate": 0.8823529411764706
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 2,
+              "wins": 2,
+              "meanProbability": 0.8214170040993454,
+              "observedWinRate": 1
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 63,
+          "wins": 32,
+          "meanProbability": 0.6312038864243953,
+          "observedWinRate": 0.5079365079365079,
+          "signedBias": 0.12326737848788737,
+          "ece": 0.12326737848788734,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 29,
+              "wins": 14,
+              "meanProbability": 0.5501732694732778,
+              "observedWinRate": 0.4827586206896552
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 20,
+              "wins": 9,
+              "meanProbability": 0.6469331215569942,
+              "observedWinRate": 0.45
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 10,
+              "wins": 6,
+              "meanProbability": 0.7598380295600016,
+              "observedWinRate": 0.6
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 4,
+              "wins": 3,
+              "meanProbability": 0.8184443258179858,
+              "observedWinRate": 0.75
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      },
+      "after": {
+        "ties": 0,
+        "teamA": {
+          "n": 167,
+          "wins": 99,
+          "meanProbability": 0.5140463744493015,
+          "observedWinRate": 0.592814371257485,
+          "signedBias": -0.0787679968081836,
+          "ece": 0.07876799680818355,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 29,
+              "wins": 15,
+              "meanProbability": 0.3062835448038603,
+              "observedWinRate": 0.5172413793103449
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 91,
+              "wins": 52,
+              "meanProbability": 0.5008490491877403,
+              "observedWinRate": 0.5714285714285714
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 47,
+              "wins": 32,
+              "meanProbability": 0.6677927288858942,
+              "observedWinRate": 0.6808510638297872
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "teamATenthsEce": 0.11659088872336419,
+        "favorite": {
+          "n": 167,
+          "wins": 105,
+          "meanProbability": 0.6109978962794347,
+          "observedWinRate": 0.6287425149700598,
+          "signedBias": -0.01774461869062515,
+          "ece": 0.09429435543843634,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 91,
+              "wins": 59,
+              "meanProbability": 0.555303441981764,
+              "observedWinRate": 0.6483516483516484
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 50,
+              "wins": 26,
+              "meanProbability": 0.6478380603688447,
+              "observedWinRate": 0.52
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 26,
+              "wins": 20,
+              "meanProbability": 0.735082016918571,
+              "observedWinRate": 0.7692307692307693
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 89,
+          "wins": 63,
+          "meanProbability": 0.6173168157960615,
+          "observedWinRate": 0.7078651685393258,
+          "signedBias": -0.09054835274326438,
+          "ece": 0.13854579874429046,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 42,
+              "wins": 31,
+              "meanProbability": 0.5608318654336296,
+              "observedWinRate": 0.7380952380952381
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 33,
+              "wins": 19,
+              "meanProbability": 0.6404814044559292,
+              "observedWinRate": 0.5757575757575758
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 14,
+              "wins": 13,
+              "meanProbability": 0.7321694221850975,
+              "observedWinRate": 0.9285714285714286
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 78,
+          "wins": 42,
+          "meanProbability": 0.6037878470873864,
+          "observedWinRate": 0.5384615384615384,
+          "signedBias": 0.065326308625848,
+          "ece": 0.09153977344307641,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 49,
+              "wins": 28,
+              "meanProbability": 0.5505647933087365,
+              "observedWinRate": 0.5714285714285714
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 17,
+              "wins": 7,
+              "meanProbability": 0.6621186277292103,
+              "observedWinRate": 0.4117647058823529
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 12,
+              "wins": 7,
+              "meanProbability": 0.738480044107623,
+              "observedWinRate": 0.5833333333333334
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "omittedEdition": "18058",
+      "omittedCount": 38,
+      "n": 161,
+      "before": {
+        "ties": 0,
+        "teamA": {
+          "n": 161,
+          "wins": 101,
+          "meanProbability": 0.5160895512786163,
+          "observedWinRate": 0.6273291925465838,
+          "signedBias": -0.11123964126796751,
+          "ece": 0.11123964126796751,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 3,
+              "wins": 1,
+              "meanProbability": 0.18868104445268905,
+              "observedWinRate": 0.3333333333333333
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 28,
+              "wins": 16,
+              "meanProbability": 0.30831940456715146,
+              "observedWinRate": 0.5714285714285714
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 87,
+              "wins": 52,
+              "meanProbability": 0.5110623849437662,
+              "observedWinRate": 0.5977011494252874
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 41,
+              "wins": 30,
+              "meanProbability": 0.6777114584466482,
+              "observedWinRate": 0.7317073170731707
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 2,
+              "wins": 2,
+              "meanProbability": 0.8214170040993454,
+              "observedWinRate": 1
+            }
+          ]
+        },
+        "teamATenthsEce": 0.11370821784618647,
+        "favorite": {
+          "n": 161,
+          "wins": 96,
+          "meanProbability": 0.6153460997969583,
+          "observedWinRate": 0.5962732919254659,
+          "signedBias": 0.019072807871492455,
+          "ece": 0.045896351672270866,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 87,
+              "wins": 50,
+              "meanProbability": 0.5498931577475556,
+              "observedWinRate": 0.5747126436781609
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 42,
+              "wins": 23,
+              "meanProbability": 0.6431238220976432,
+              "observedWinRate": 0.5476190476190477
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 27,
+              "wins": 19,
+              "meanProbability": 0.7460009607530117,
+              "observedWinRate": 0.7037037037037037
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 5,
+              "wins": 4,
+              "meanProbability": 0.8153581749681248,
+              "observedWinRate": 0.8
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 96,
+          "wins": 66,
+          "meanProbability": 0.6102142699123309,
+          "observedWinRate": 0.6875,
+          "signedBias": -0.0772857300876691,
+          "ece": 0.08142573872405723,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 53,
+              "wins": 34,
+              "meanProbability": 0.5500295491900471,
+              "observedWinRate": 0.6415094339622641
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 24,
+              "wins": 15,
+              "meanProbability": 0.6332800172727762,
+              "observedWinRate": 0.625
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 17,
+              "wins": 15,
+              "meanProbability": 0.7404381989274086,
+              "observedWinRate": 0.8823529411764706
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 2,
+              "wins": 2,
+              "meanProbability": 0.8214170040993454,
+              "observedWinRate": 1
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 65,
+          "wins": 30,
+          "meanProbability": 0.6229254177804082,
+          "observedWinRate": 0.46153846153846156,
+          "signedBias": 0.16138695624194668,
+          "ece": 0.16138695624194657,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 34,
+              "wins": 16,
+              "meanProbability": 0.5496805475577892,
+              "observedWinRate": 0.47058823529411764
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 18,
+              "wins": 8,
+              "meanProbability": 0.6562488951974659,
+              "observedWinRate": 0.4444444444444444
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 10,
+              "wins": 4,
+              "meanProbability": 0.7554576558565376,
+              "observedWinRate": 0.4
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 3,
+              "wins": 2,
+              "meanProbability": 0.8113189555473109,
+              "observedWinRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      },
+      "after": {
+        "ties": 0,
+        "teamA": {
+          "n": 161,
+          "wins": 101,
+          "meanProbability": 0.5128644838473095,
+          "observedWinRate": 0.6273291925465838,
+          "signedBias": -0.11446470869927428,
+          "ece": 0.11446470869927428,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 28,
+              "wins": 16,
+              "meanProbability": 0.30455064409604515,
+              "observedWinRate": 0.5714285714285714
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 90,
+              "wins": 54,
+              "meanProbability": 0.501654587020844,
+              "observedWinRate": 0.6
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 43,
+              "wins": 31,
+              "meanProbability": 0.6719732798337585,
+              "observedWinRate": 0.7209302325581395
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "teamATenthsEce": 0.13500812343608312,
+        "favorite": {
+          "n": 161,
+          "wins": 103,
+          "meanProbability": 0.6093480171698988,
+          "observedWinRate": 0.639751552795031,
+          "signedBias": -0.030403535625132212,
+          "ece": 0.09707972193770797,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 90,
+              "wins": 60,
+              "meanProbability": 0.552639975179904,
+              "observedWinRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 43,
+              "wins": 23,
+              "meanProbability": 0.6469024596880057,
+              "observedWinRate": 0.5348837209302325
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 28,
+              "wins": 20,
+              "meanProbability": 0.7339509725563608,
+              "observedWinRate": 0.7142857142857143
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 83,
+          "wins": 63,
+          "meanProbability": 0.6185314015889795,
+          "observedWinRate": 0.7590361445783133,
+          "signedBias": -0.14050474298933383,
+          "ece": 0.16335022138622118,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 40,
+              "wins": 32,
+              "meanProbability": 0.5610813824758418,
+              "observedWinRate": 0.8
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 28,
+              "wins": 17,
+              "meanProbability": 0.6410031197668152,
+              "observedWinRate": 0.6071428571428571
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 15,
+              "wins": 14,
+              "meanProbability": 0.729784245292053,
+              "observedWinRate": 0.9333333333333333
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 78,
+          "wins": 40,
+          "meanProbability": 0.5995759542624162,
+          "observedWinRate": 0.5128205128205128,
+          "signedBias": 0.0867554414419033,
+          "ece": 0.10484922433529507,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 50,
+              "wins": 28,
+              "meanProbability": 0.5458868493431543,
+              "observedWinRate": 0.56
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 15,
+              "wins": 6,
+              "meanProbability": 0.6579145608742285,
+              "observedWinRate": 0.4
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 13,
+              "wins": 6,
+              "meanProbability": 0.7387587347844082,
+              "observedWinRate": 0.46153846153846156
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "omittedEdition": "18324",
+      "omittedCount": 45,
+      "n": 154,
+      "before": {
+        "ties": 0,
+        "teamA": {
+          "n": 154,
+          "wins": 98,
+          "meanProbability": 0.5160181292739324,
+          "observedWinRate": 0.6363636363636364,
+          "signedBias": -0.1203455070897039,
+          "ece": 0.1203455070897039,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 2,
+              "wins": 1,
+              "meanProbability": 0.16822392616275006,
+              "observedWinRate": 0.5
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 30,
+              "wins": 16,
+              "meanProbability": 0.3145398891926635,
+              "observedWinRate": 0.5333333333333333
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 79,
+              "wins": 49,
+              "meanProbability": 0.5123219715240633,
+              "observedWinRate": 0.620253164556962
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 42,
+              "wins": 31,
+              "meanProbability": 0.6766428671030305,
+              "observedWinRate": 0.7380952380952381
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 1,
+              "wins": 1,
+              "meanProbability": 0.8017112113519129,
+              "observedWinRate": 1
+            }
+          ]
+        },
+        "teamATenthsEce": 0.13130213226235882,
+        "favorite": {
+          "n": 154,
+          "wins": 93,
+          "meanProbability": 0.6148757120346866,
+          "observedWinRate": 0.6038961038961039,
+          "signedBias": 0.010979608138582678,
+          "ece": 0.061491860889394845,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 79,
+              "wins": 46,
+              "meanProbability": 0.5473771209084551,
+              "observedWinRate": 0.5822784810126582
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 44,
+              "wins": 23,
+              "meanProbability": 0.6389781762756331,
+              "observedWinRate": 0.5227272727272727
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 28,
+              "wins": 22,
+              "meanProbability": 0.7452772852292682,
+              "observedWinRate": 0.7857142857142857
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 3,
+              "wins": 2,
+              "meanProbability": 0.8217544530088042,
+              "observedWinRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 91,
+          "wins": 64,
+          "meanProbability": 0.6107563272611393,
+          "observedWinRate": 0.7032967032967034,
+          "signedBias": -0.09254037603556403,
+          "ece": 0.11108235709698012,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 48,
+              "wins": 32,
+              "meanProbability": 0.5491273781475933,
+              "observedWinRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 25,
+              "wins": 15,
+              "meanProbability": 0.6337464055317773,
+              "observedWinRate": 0.6
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 17,
+              "wins": 16,
+              "meanProbability": 0.7397258988254617,
+              "observedWinRate": 0.9411764705882353
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 1,
+              "wins": 1,
+              "meanProbability": 0.8017112113519129,
+              "observedWinRate": 1
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 63,
+          "wins": 29,
+          "meanProbability": 0.6208259344853663,
+          "observedWinRate": 0.4603174603174603,
+          "signedBias": 0.16050847416790595,
+          "ece": 0.16050847416790584,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 31,
+              "wins": 14,
+              "meanProbability": 0.544667045183338,
+              "observedWinRate": 0.45161290322580644
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 19,
+              "wins": 8,
+              "meanProbability": 0.6458620851491276,
+              "observedWinRate": 0.42105263157894735
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 11,
+              "wins": 6,
+              "meanProbability": 0.7538567005806063,
+              "observedWinRate": 0.5454545454545454
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 2,
+              "wins": 1,
+              "meanProbability": 0.8317760738372499,
+              "observedWinRate": 0.5
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      },
+      "after": {
+        "ties": 0,
+        "teamA": {
+          "n": 154,
+          "wins": 98,
+          "meanProbability": 0.5131182780239919,
+          "observedWinRate": 0.6363636363636364,
+          "signedBias": -0.12324535833964444,
+          "ece": 0.12324535833964445,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 26,
+              "wins": 15,
+              "meanProbability": 0.30095924307932376,
+              "observedWinRate": 0.5769230769230769
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 86,
+              "wins": 53,
+              "meanProbability": 0.5010131431243178,
+              "observedWinRate": 0.6162790697674418
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 42,
+              "wins": 30,
+              "meanProbability": 0.6692415282605002,
+              "observedWinRate": 0.7142857142857143
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "teamATenthsEce": 0.1446113291126393,
+        "favorite": {
+          "n": 154,
+          "wins": 97,
+          "meanProbability": 0.608927473040939,
+          "observedWinRate": 0.6298701298701299,
+          "signedBias": -0.02094265682919089,
+          "ece": 0.08955569406138048,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 86,
+              "wins": 56,
+              "meanProbability": 0.5522282207142558,
+              "observedWinRate": 0.6511627906976745
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 43,
+              "wins": 23,
+              "meanProbability": 0.6496198817725336,
+              "observedWinRate": 0.5348837209302325
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 25,
+              "wins": 18,
+              "meanProbability": 0.733981958026386,
+              "observedWinRate": 0.72
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 81,
+          "wins": 61,
+          "meanProbability": 0.6160188003950577,
+          "observedWinRate": 0.7530864197530864,
+          "signedBias": -0.13706761935802872,
+          "ece": 0.17768934156841398,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 39,
+              "wins": 31,
+              "meanProbability": 0.5587020165399659,
+              "observedWinRate": 0.7948717948717948
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 29,
+              "wins": 17,
+              "meanProbability": 0.6429372327420898,
+              "observedWinRate": 0.5862068965517241
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 13,
+              "wins": 13,
+              "meanProbability": 0.727920341340031,
+              "observedWinRate": 1
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 73,
+          "wins": 36,
+          "meanProbability": 0.601059013921985,
+          "observedWinRate": 0.4931506849315068,
+          "signedBias": 0.1079083289904782,
+          "ece": 0.10790832899047823,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 47,
+              "wins": 25,
+              "meanProbability": 0.5468563475822836,
+              "observedWinRate": 0.5319148936170213
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 14,
+              "wins": 6,
+              "meanProbability": 0.6634625119070242,
+              "observedWinRate": 0.42857142857142855
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 12,
+              "wins": 5,
+              "meanProbability": 0.7405487094366036,
+              "observedWinRate": 0.4166666666666667
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "omittedEdition": "18358",
+      "omittedCount": 38,
+      "n": 161,
+      "before": {
+        "ties": 0,
+        "teamA": {
+          "n": 161,
+          "wins": 96,
+          "meanProbability": 0.5185721507157166,
+          "observedWinRate": 0.5962732919254659,
+          "signedBias": -0.07770114120974926,
+          "ece": 0.07770114120974923,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 4,
+              "wins": 1,
+              "meanProbability": 0.1815556741820143,
+              "observedWinRate": 0.25
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 27,
+              "wins": 14,
+              "meanProbability": 0.3163489811275748,
+              "observedWinRate": 0.5185185185185185
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 85,
+              "wins": 48,
+              "meanProbability": 0.5130055178391247,
+              "observedWinRate": 0.5647058823529412
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 43,
+              "wins": 31,
+              "meanProbability": 0.6738178617100815,
+              "observedWinRate": 0.7209302325581395
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 2,
+              "wins": 2,
+              "meanProbability": 0.8214170040993454,
+              "observedWinRate": 1
+            }
+          ]
+        },
+        "teamATenthsEce": 0.08357279080090006,
+        "favorite": {
+          "n": 161,
+          "wins": 96,
+          "meanProbability": 0.614935706568278,
+          "observedWinRate": 0.5962732919254659,
+          "signedBias": 0.01866241464281217,
+          "ece": 0.03573695326174597,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 85,
+              "wins": 47,
+              "meanProbability": 0.5488857868580367,
+              "observedWinRate": 0.5529411764705883
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 46,
+              "wins": 25,
+              "meanProbability": 0.6386771547025418,
+              "observedWinRate": 0.5434782608695652
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 24,
+              "wins": 19,
+              "meanProbability": 0.7522331852821695,
+              "observedWinRate": 0.7916666666666666
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 6,
+              "wins": 5,
+              "meanProbability": 0.8194352185784389,
+              "observedWinRate": 0.8333333333333334
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 97,
+          "wins": 64,
+          "meanProbability": 0.6107977578490882,
+          "observedWinRate": 0.6597938144329897,
+          "signedBias": -0.04899605658390154,
+          "ece": 0.058741784255811634,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 52,
+              "wins": 31,
+              "meanProbability": 0.5505842394159491,
+              "observedWinRate": 0.5961538461538461
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 29,
+              "wins": 18,
+              "meanProbability": 0.6369885445547463,
+              "observedWinRate": 0.6206896551724138
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 14,
+              "wins": 13,
+              "meanProbability": 0.7501071615318475,
+              "observedWinRate": 0.9285714285714286
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 2,
+              "wins": 2,
+              "meanProbability": 0.8214170040993454,
+              "observedWinRate": 1
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 64,
+          "wins": 32,
+          "meanProbability": 0.6212072850957996,
+          "observedWinRate": 0.5,
+          "signedBias": 0.12120728509579959,
+          "ece": 0.12120728509579959,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 33,
+              "wins": 16,
+              "meanProbability": 0.546209437372841,
+              "observedWinRate": 0.48484848484848486
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 17,
+              "wins": 7,
+              "meanProbability": 0.6415577249546631,
+              "observedWinRate": 0.4117647058823529
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 10,
+              "wins": 6,
+              "meanProbability": 0.7552096185326206,
+              "observedWinRate": 0.6
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 4,
+              "wins": 3,
+              "meanProbability": 0.8184443258179858,
+              "observedWinRate": 0.75
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      },
+      "after": {
+        "ties": 0,
+        "teamA": {
+          "n": 161,
+          "wins": 96,
+          "meanProbability": 0.5149454026812658,
+          "observedWinRate": 0.5962732919254659,
+          "signedBias": -0.08132788924420012,
+          "ece": 0.08132788924420012,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 26,
+              "wins": 13,
+              "meanProbability": 0.3088090038379055,
+              "observedWinRate": 0.5
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 92,
+              "wins": 52,
+              "meanProbability": 0.5023364487311427,
+              "observedWinRate": 0.5652173913043478
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 43,
+              "wins": 31,
+              "meanProbability": 0.6665633127589095,
+              "observedWinRate": 0.7209302325581395
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "teamATenthsEce": 0.10763455549963365,
+        "favorite": {
+          "n": 161,
+          "wins": 104,
+          "meanProbability": 0.6057490415394136,
+          "observedWinRate": 0.6459627329192547,
+          "signedBias": -0.04021369137984111,
+          "ece": 0.10226736341735136,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 92,
+              "wins": 60,
+              "meanProbability": 0.5531783406412828,
+              "observedWinRate": 0.6521739130434783
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 45,
+              "wins": 24,
+              "meanProbability": 0.6443404577559906,
+              "observedWinRate": 0.5333333333333333
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 24,
+              "wins": 20,
+              "meanProbability": 0.7349111562428328,
+              "observedWinRate": 0.8333333333333334
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 85,
+          "wins": 62,
+          "meanProbability": 0.6143047383501729,
+          "observedWinRate": 0.7294117647058823,
+          "signedBias": -0.11510702635570955,
+          "ece": 0.125846171330506,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 42,
+              "wins": 31,
+              "meanProbability": 0.5608019121697995,
+              "observedWinRate": 0.7380952380952381
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 29,
+              "wins": 18,
+              "meanProbability": 0.6364280572906499,
+              "observedWinRate": 0.6206896551724138
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 14,
+              "wins": 13,
+              "meanProbability": 0.7289863419431614,
+              "observedWinRate": 0.9285714285714286
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 76,
+          "wins": 42,
+          "meanProbability": 0.5961801701063277,
+          "observedWinRate": 0.5526315789473685,
+          "signedBias": 0.043548591158959295,
+          "ece": 0.08726630095194744,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 50,
+              "wins": 29,
+              "meanProbability": 0.546774540557329,
+              "observedWinRate": 0.58
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 16,
+              "wins": 6,
+              "meanProbability": 0.6586816835994205,
+              "observedWinRate": 0.375
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 10,
+              "wins": 7,
+              "meanProbability": 0.7432058962623729,
+              "observedWinRate": 0.7
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "omittedEdition": "18375",
+      "omittedCount": 12,
+      "n": 187,
+      "before": {
+        "ties": 0,
+        "teamA": {
+          "n": 187,
+          "wins": 113,
+          "meanProbability": 0.5122555423568127,
+          "observedWinRate": 0.6042780748663101,
+          "signedBias": -0.0920225325094975,
+          "ece": 0.0920225325094975,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 4,
+              "wins": 1,
+              "meanProbability": 0.1815556741820143,
+              "observedWinRate": 0.25
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 35,
+              "wins": 19,
+              "meanProbability": 0.31151825588446475,
+              "observedWinRate": 0.5428571428571428
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 97,
+              "wins": 56,
+              "meanProbability": 0.5119472917866221,
+              "observedWinRate": 0.5773195876288659
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 49,
+              "wins": 35,
+              "meanProbability": 0.670626601153849,
+              "observedWinRate": 0.7142857142857143
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 2,
+              "wins": 2,
+              "meanProbability": 0.8214170040993454,
+              "observedWinRate": 1
+            }
+          ]
+        },
+        "teamATenthsEce": 0.09570177952262725,
+        "favorite": {
+          "n": 187,
+          "wins": 112,
+          "meanProbability": 0.6159405868389222,
+          "observedWinRate": 0.5989304812834224,
+          "signedBias": 0.017010105555499727,
+          "ece": 0.046707161830407413,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 97,
+              "wins": 56,
+              "meanProbability": 0.5495537518229433,
+              "observedWinRate": 0.5773195876288659
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 54,
+              "wins": 29,
+              "meanProbability": 0.6405989079221429,
+              "observedWinRate": 0.5370370370370371
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 30,
+              "wins": 22,
+              "meanProbability": 0.7455074490928868,
+              "observedWinRate": 0.7333333333333333
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 6,
+              "wins": 5,
+              "meanProbability": 0.8194352185784389,
+              "observedWinRate": 0.8333333333333334
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 110,
+          "wins": 74,
+          "meanProbability": 0.6089667098163748,
+          "observedWinRate": 0.6727272727272727,
+          "signedBias": -0.06376056291089792,
+          "ece": 0.0700152828332185,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 59,
+              "wins": 37,
+              "meanProbability": 0.5505559426282022,
+              "observedWinRate": 0.6271186440677966
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 32,
+              "wins": 20,
+              "meanProbability": 0.6357502998664885,
+              "observedWinRate": 0.625
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 17,
+              "wins": 15,
+              "meanProbability": 0.7362761094594691,
+              "observedWinRate": 0.8823529411764706
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 2,
+              "wins": 2,
+              "meanProbability": 0.8214170040993454,
+              "observedWinRate": 1
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 77,
+          "wins": 38,
+          "meanProbability": 0.6259032682997047,
+          "observedWinRate": 0.4935064935064935,
+          "signedBias": 0.1323967747932112,
+          "ece": 0.1323967747932112,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 38,
+              "wins": 19,
+              "meanProbability": 0.547997718730568,
+              "observedWinRate": 0.5
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 22,
+              "wins": 9,
+              "meanProbability": 0.647651428730368,
+              "observedWinRate": 0.4090909090909091
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 13,
+              "wins": 7,
+              "meanProbability": 0.757579200921203,
+              "observedWinRate": 0.5384615384615384
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 4,
+              "wins": 3,
+              "meanProbability": 0.8184443258179858,
+              "observedWinRate": 0.75
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      },
+      "after": {
+        "ties": 0,
+        "teamA": {
+          "n": 187,
+          "wins": 113,
+          "meanProbability": 0.5091927707434375,
+          "observedWinRate": 0.6042780748663101,
+          "signedBias": -0.09508530412287268,
+          "ece": 0.09508530412287272,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 33,
+              "wins": 18,
+              "meanProbability": 0.3049320194586329,
+              "observedWinRate": 0.5454545454545454
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 106,
+              "wins": 61,
+              "meanProbability": 0.5003884871899554,
+              "observedWinRate": 0.5754716981132075
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 48,
+              "wins": 34,
+              "meanProbability": 0.6690648300990133,
+              "observedWinRate": 0.7083333333333334
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "teamATenthsEce": 0.11484476234834262,
+        "favorite": {
+          "n": 187,
+          "wins": 117,
+          "meanProbability": 0.6084886529991826,
+          "observedWinRate": 0.6256684491978609,
+          "signedBias": -0.0171797961986783,
+          "ece": 0.08191086788442974,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 106,
+              "wins": 68,
+              "meanProbability": 0.5541039897002773,
+              "observedWinRate": 0.6415094339622641
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 52,
+              "wins": 28,
+              "meanProbability": 0.6490978394947843,
+              "observedWinRate": 0.5384615384615384
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 29,
+              "wins": 21,
+              "meanProbability": 0.7344575016858267,
+              "observedWinRate": 0.7241379310344828
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 95,
+          "wins": 69,
+          "meanProbability": 0.6158232959993156,
+          "observedWinRate": 0.7263157894736842,
+          "signedBias": -0.1104924934743686,
+          "ece": 0.13563840878233704,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 47,
+              "wins": 35,
+              "meanProbability": 0.561448963301752,
+              "observedWinRate": 0.7446808510638298
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 33,
+              "wins": 20,
+              "meanProbability": 0.6422554841554091,
+              "observedWinRate": 0.6060606060606061
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 15,
+              "wins": 14,
+              "meanProbability": 0.7280453911749426,
+              "observedWinRate": 0.9333333333333333
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 92,
+          "wins": 48,
+          "meanProbability": 0.600914836857741,
+          "observedWinRate": 0.5217391304347826,
+          "signedBias": 0.07917570642295842,
+          "ece": 0.0933730622262831,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 59,
+              "wins": 33,
+              "meanProbability": 0.548252909034696,
+              "observedWinRate": 0.559322033898305
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 19,
+              "wins": 8,
+              "meanProbability": 0.6609819303473832,
+              "observedWinRate": 0.42105263157894735
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 14,
+              "wins": 7,
+              "meanProbability": 0.7413276200903451,
+              "observedWinRate": 0.5
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      }
+    },
+    {
+      "omittedEdition": "18920",
+      "omittedCount": 26,
+      "n": 173,
+      "before": {
+        "ties": 0,
+        "teamA": {
+          "n": 173,
+          "wins": 104,
+          "meanProbability": 0.5183362121054246,
+          "observedWinRate": 0.6011560693641619,
+          "signedBias": -0.08281985725873722,
+          "ece": 0.08917771168385334,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 3,
+              "wins": 0,
+              "meanProbability": 0.18331813592418242,
+              "observedWinRate": 0
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 30,
+              "wins": 15,
+              "meanProbability": 0.30660514629263885,
+              "observedWinRate": 0.5
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 88,
+              "wins": 51,
+              "meanProbability": 0.5089957515636065,
+              "observedWinRate": 0.5795454545454546
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 51,
+              "wins": 37,
+              "meanProbability": 0.6723785679067176,
+              "observedWinRate": 0.7254901960784313
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 1,
+              "wins": 1,
+              "meanProbability": 0.8411227968467777,
+              "observedWinRate": 1
+            }
+          ]
+        },
+        "teamATenthsEce": 0.08948107529901853,
+        "favorite": {
+          "n": 173,
+          "wins": 105,
+          "meanProbability": 0.6168781728997423,
+          "observedWinRate": 0.6069364161849711,
+          "signedBias": 0.00994175671477126,
+          "ece": 0.029728126081856786,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 88,
+              "wins": 49,
+              "meanProbability": 0.5492682153195202,
+              "observedWinRate": 0.5568181818181818
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 52,
+              "wins": 30,
+              "meanProbability": 0.6429124011905447,
+              "observedWinRate": 0.5769230769230769
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 29,
+              "wins": 22,
+              "meanProbability": 0.7469554383639688,
+              "observedWinRate": 0.7586206896551724
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 4,
+              "wins": 4,
+              "meanProbability": 0.8227920972685577,
+              "observedWinRate": 1
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 102,
+          "wins": 69,
+          "meanProbability": 0.6146671010092839,
+          "observedWinRate": 0.6764705882352942,
+          "signedBias": -0.06180348722601021,
+          "ece": 0.06231801571055504,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 50,
+              "wins": 31,
+              "meanProbability": 0.5512722908571517,
+              "observedWinRate": 0.62
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 33,
+              "wins": 21,
+              "meanProbability": 0.6371588167488421,
+              "observedWinRate": 0.6363636363636364
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 18,
+              "wins": 16,
+              "meanProbability": 0.7369481116961561,
+              "observedWinRate": 0.8888888888888888
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 1,
+              "wins": 1,
+              "meanProbability": 0.8411227968467777,
+              "observedWinRate": 1
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 71,
+          "wins": 36,
+          "meanProbability": 0.620054642376176,
+          "observedWinRate": 0.5070422535211268,
+          "signedBias": 0.11301238885504926,
+          "ece": 0.1285040623134309,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 38,
+              "wins": 18,
+              "meanProbability": 0.5466312738226372,
+              "observedWinRate": 0.47368421052631576
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 19,
+              "wins": 9,
+              "meanProbability": 0.6529054689050812,
+              "observedWinRate": 0.47368421052631576
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 11,
+              "wins": 6,
+              "meanProbability": 0.76333106382039,
+              "observedWinRate": 0.5454545454545454
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 3,
+              "wins": 3,
+              "meanProbability": 0.8166818640758177,
+              "observedWinRate": 1
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      },
+      "after": {
+        "ties": 0,
+        "teamA": {
+          "n": 173,
+          "wins": 104,
+          "meanProbability": 0.512203548845266,
+          "observedWinRate": 0.6011560693641619,
+          "signedBias": -0.08895252051889585,
+          "ece": 0.08895252051889585,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 28,
+              "wins": 13,
+              "meanProbability": 0.2991334464078876,
+              "observedWinRate": 0.4642857142857143
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 97,
+              "wins": 58,
+              "meanProbability": 0.4974278061728487,
+              "observedWinRate": 0.5979381443298969
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 48,
+              "wins": 33,
+              "meanProbability": 0.6663537552509133,
+              "observedWinRate": 0.6875
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "teamATenthsEce": 0.10981057620267415,
+        "favorite": {
+          "n": 173,
+          "wins": 111,
+          "meanProbability": 0.6095406487686872,
+          "observedWinRate": 0.6416184971098265,
+          "signedBias": -0.03207784834113942,
+          "ece": 0.07932329729199351,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 97,
+              "wins": 63,
+              "meanProbability": 0.5550648297356688,
+              "observedWinRate": 0.6494845360824743
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 48,
+              "wins": 27,
+              "meanProbability": 0.647640236130185,
+              "observedWinRate": 0.5625
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 28,
+              "wins": 21,
+              "meanProbability": 0.73294687208479,
+              "observedWinRate": 0.75
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 92,
+          "wins": 67,
+          "meanProbability": 0.6144660118870321,
+          "observedWinRate": 0.7282608695652174,
+          "signedBias": -0.11379485767818533,
+          "ece": 0.15301707108355103,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 44,
+              "wins": 34,
+              "meanProbability": 0.5578612009446161,
+              "observedWinRate": 0.7727272727272727
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 34,
+              "wins": 20,
+              "meanProbability": 0.641300641666083,
+              "observedWinRate": 0.5882352941176471
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 14,
+              "wins": 13,
+              "meanProbability": 0.7271970310997871,
+              "observedWinRate": 0.9285714285714286
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 81,
+          "wins": 44,
+          "meanProbability": 0.6039464091774807,
+          "observedWinRate": 0.5432098765432098,
+          "signedBias": 0.06073653263427075,
+          "ece": 0.06073653263427073,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 53,
+              "wins": 29,
+              "meanProbability": 0.5527433140150336,
+              "observedWinRate": 0.5471698113207547
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 14,
+              "wins": 7,
+              "meanProbability": 0.663036394114432,
+              "observedWinRate": 0.5
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 14,
+              "wins": 8,
+              "meanProbability": 0.7386967130697926,
+              "observedWinRate": 0.5714285714285714
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

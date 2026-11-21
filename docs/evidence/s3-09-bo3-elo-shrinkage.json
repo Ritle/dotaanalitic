@@ -1,0 +1,1834 @@
+{
+  "format": "exposed-bo3-elo-shrinkage-v1",
+  "independent": false,
+  "deployable": false,
+  "sources": {
+    "s3-09-bo3-calibration-diagnostic": "4289b7541d03fb6066712a052b77f15af6c060f1f9e579adef8233777d4176be",
+    "s3-01-e1-warmup-apply": "8dff4eac324903554cb097e2077ce20d5231327874a93e20d31d1df04d879093",
+    "s3-09-bo3-midpoint-development": "307bc4ad12514ef4942345a2837c90fa5adc9af938d08bcec1816655af541ebe",
+    "s3-09-wallachia-bo3-registration": "eb5b489664890ac9d5d80efc81963394b05183c4ee5997d95d39e9a4b4ca6a3c",
+    "s3-09-wallachia-bo3-terminal-assessment": "9e0d17af2517aa1f41199423cd78347172af77121fec0b8af672899f4c7d21de",
+    "s3-09-four-edition-bo3-registration": "040a8de57c9fb4b5a7c0de5c208af4c18b358bf822cf33f4221ded6f171e4bbe",
+    "s3-09-four-edition-bo3-terminal-assessment": "161a902439c91955e308b1f0bba7786935b2e4fd1158474023e5699513af8211"
+  },
+  "policy": "Minimize unweighted whole-series log loss, 0 <= slope <= 1, zero intercept. Refit only on completed earlier editions. Reconstructed first-map lineups, historical outcome availability assumed.",
+  "denominator": 298,
+  "eligible": 243,
+  "folds": [
+    {
+      "id": "17765",
+      "startDay": "2025-02-16",
+      "endExclusive": "2025-03-05",
+      "denominator": 30,
+      "trainingEditions": [],
+      "trainingSeries": 0,
+      "slope": null,
+      "eligible": 28,
+      "missingInputsOrLabels": 2,
+      "reason": "NO_EARLIER_INFORMATIVE_SERIES",
+      "predictions": [],
+      "map": null,
+      "calibrated": null
+    },
+    {
+      "id": "17891",
+      "startDay": "2025-03-08",
+      "endExclusive": "2025-03-17",
+      "denominator": 46,
+      "trainingEditions": [
+        "17765"
+      ],
+      "trainingSeries": 28,
+      "slope": 1.0,
+      "eligible": 35,
+      "missingInputsOrLabels": 11,
+      "reason": null,
+      "predictions": [
+        {
+          "seriesId": "955788",
+          "eloDifference": -7.126489435200028,
+          "teamAWon": false,
+          "map": 0.4897455953571572,
+          "calibrated": 0.4897455953571572
+        },
+        {
+          "seriesId": "955790",
+          "eloDifference": -86.97308644544819,
+          "teamAWon": true,
+          "map": 0.3773862060469212,
+          "calibrated": 0.3773862060469212
+        },
+        {
+          "seriesId": "955804",
+          "eloDifference": 50.3442042070003,
+          "teamAWon": true,
+          "map": 0.571948279266883,
+          "calibrated": 0.571948279266883
+        },
+        {
+          "seriesId": "955841",
+          "eloDifference": -34.85366729090606,
+          "teamAWon": false,
+          "map": 0.45000912252318587,
+          "calibrated": 0.45000912252318587
+        },
+        {
+          "seriesId": "955820",
+          "eloDifference": 27.930889123604402,
+          "teamAWon": false,
+          "map": 0.5401094113774297,
+          "calibrated": 0.5401094113774297
+        },
+        {
+          "seriesId": "956061",
+          "eloDifference": -122.83915221145503,
+          "teamAWon": false,
+          "map": 0.3302357477122845,
+          "calibrated": 0.3302357477122845
+        },
+        {
+          "seriesId": "956060",
+          "eloDifference": 49.6784893684935,
+          "teamAWon": true,
+          "map": 0.5710098184010332,
+          "calibrated": 0.5710098184010332
+        },
+        {
+          "seriesId": "956134",
+          "eloDifference": -18.48107065647855,
+          "teamAWon": true,
+          "map": 0.47342865762266095,
+          "calibrated": 0.47342865762266095
+        },
+        {
+          "seriesId": "956092",
+          "eloDifference": -38.07288700574759,
+          "teamAWon": false,
+          "map": 0.4454269803469896,
+          "calibrated": 0.4454269803469896
+        },
+        {
+          "seriesId": "956212",
+          "eloDifference": 191.15059794960075,
+          "teamAWon": true,
+          "map": 0.7503259216082501,
+          "calibrated": 0.7503259216082501
+        },
+        {
+          "seriesId": "956169",
+          "eloDifference": -135.328366001964,
+          "teamAWon": true,
+          "map": 0.31453271177635733,
+          "calibrated": 0.31453271177635733
+        },
+        {
+          "seriesId": "956250",
+          "eloDifference": -9.593748207312728,
+          "teamAWon": false,
+          "map": 0.4861969944851055,
+          "calibrated": 0.4861969944851055
+        },
+        {
+          "seriesId": "956463",
+          "eloDifference": 87.98548492054897,
+          "teamAWon": false,
+          "map": 0.6239821543221021,
+          "calibrated": 0.6239821543221021
+        },
+        {
+          "seriesId": "956462",
+          "eloDifference": -11.261015701526276,
+          "teamAWon": false,
+          "map": 0.48379976821678117,
+          "calibrated": 0.48379976821678117
+        },
+        {
+          "seriesId": "956472",
+          "eloDifference": 92.59574218946682,
+          "teamAWon": true,
+          "map": 0.6301881211707506,
+          "calibrated": 0.6301881211707506
+        },
+        {
+          "seriesId": "956475",
+          "eloDifference": 11.152299381869625,
+          "teamAWon": true,
+          "map": 0.516043939088404,
+          "calibrated": 0.516043939088404
+        },
+        {
+          "seriesId": "956489",
+          "eloDifference": 1.001552655706746,
+          "teamAWon": false,
+          "map": 0.5014413461417916,
+          "calibrated": 0.5014413461417916
+        },
+        {
+          "seriesId": "956504",
+          "eloDifference": -170.43976378094862,
+          "teamAWon": true,
+          "map": 0.2726675950910697,
+          "calibrated": 0.2726675950910697
+        },
+        {
+          "seriesId": "956520",
+          "eloDifference": -37.06048853064681,
+          "teamAWon": true,
+          "map": 0.44686703625342206,
+          "calibrated": 0.44686703625342206
+        },
+        {
+          "seriesId": "956686",
+          "eloDifference": 86.51089903010575,
+          "teamAWon": false,
+          "map": 0.6219884484703122,
+          "calibrated": 0.6219884484703122
+        },
+        {
+          "seriesId": "956687",
+          "eloDifference": 73.40483198408879,
+          "teamAWon": false,
+          "map": 0.6040938024681679,
+          "calibrated": 0.6040938024681679
+        },
+        {
+          "seriesId": "956694",
+          "eloDifference": -31.279695373528966,
+          "teamAWon": true,
+          "map": 0.4551061291456824,
+          "calibrated": 0.4551061291456824
+        },
+        {
+          "seriesId": "956701",
+          "eloDifference": 39.08318850547403,
+          "teamAWon": true,
+          "map": 0.5560091799347315,
+          "calibrated": 0.5560091799347315
+        },
+        {
+          "seriesId": "956715",
+          "eloDifference": -227.47885113095003,
+          "teamAWon": true,
+          "map": 0.21257495511243837,
+          "calibrated": 0.21257495511243837
+        },
+        {
+          "seriesId": "956737",
+          "eloDifference": 98.2678774713172,
+          "teamAWon": true,
+          "map": 0.6377646927437823,
+          "calibrated": 0.6377646927437823
+        },
+        {
+          "seriesId": "956976",
+          "eloDifference": 58.580009906501346,
+          "teamAWon": true,
+          "map": 0.5835135253490232,
+          "calibrated": 0.5835135253490232
+        },
+        {
+          "seriesId": "957002",
+          "eloDifference": -177.56625321614865,
+          "teamAWon": false,
+          "map": 0.26460813342086925,
+          "calibrated": 0.26460813342086925
+        },
+        {
+          "seriesId": "957248",
+          "eloDifference": -36.32825318134928,
+          "teamAWon": true,
+          "map": 0.44790913981714864,
+          "calibrated": 0.44790913981714864
+        },
+        {
+          "seriesId": "957260",
+          "eloDifference": -18.48107065647855,
+          "teamAWon": true,
+          "map": 0.47342865762266095,
+          "calibrated": 0.47342865762266095
+        },
+        {
+          "seriesId": "957323",
+          "eloDifference": 183.23838849799904,
+          "teamAWon": true,
+          "map": 0.7416965143404541,
+          "calibrated": 0.7416965143404541
+        },
+        {
+          "seriesId": "957659",
+          "eloDifference": 57.03908735000141,
+          "teamAWon": true,
+          "map": 0.5813562413187406,
+          "calibrated": 0.5813562413187406
+        },
+        {
+          "seriesId": "958030",
+          "eloDifference": -65.80006486145362,
+          "teamAWon": true,
+          "map": 0.4064222362601411,
+          "calibrated": 0.4064222362601411
+        },
+        {
+          "seriesId": "957590",
+          "eloDifference": 39.19190482513068,
+          "teamAWon": true,
+          "map": 0.5561636666557529,
+          "calibrated": 0.5561636666557529
+        },
+        {
+          "seriesId": "957980",
+          "eloDifference": 151.95869312447007,
+          "teamAWon": true,
+          "map": 0.7057319810110403,
+          "calibrated": 0.7057319810110403
+        },
+        {
+          "seriesId": "958284",
+          "eloDifference": 104.639698919495,
+          "teamAWon": true,
+          "map": 0.6461948000095337,
+          "calibrated": 0.6461948000095337
+        }
+      ],
+      "map": {
+        "n": 35,
+        "correct": 20,
+        "ties": 0,
+        "accuracy": 0.5714285714285714,
+        "brier": 0.2499670170812864,
+        "logLoss": 0.6952837825215755,
+        "signedBias": -0.14943121398602688,
+        "ece": 0.14943121398602688
+      },
+      "calibrated": {
+        "n": 35,
+        "correct": 20,
+        "ties": 0,
+        "accuracy": 0.5714285714285714,
+        "brier": 0.2499670170812864,
+        "logLoss": 0.6952837825215755,
+        "signedBias": -0.14943121398602688,
+        "ece": 0.14943121398602688
+      }
+    },
+    {
+      "id": "18058",
+      "startDay": "2025-04-19",
+      "endExclusive": "2025-04-28",
+      "denominator": 46,
+      "trainingEditions": [
+        "17765",
+        "17891"
+      ],
+      "trainingSeries": 63,
+      "slope": 0.8628123870979947,
+      "eligible": 38,
+      "missingInputsOrLabels": 8,
+      "reason": null,
+      "predictions": [
+        {
+          "seriesId": "968837",
+          "eloDifference": -79.30888687055358,
+          "teamAWon": false,
+          "map": 0.38780727242205637,
+          "calibrated": 0.4027770758343241
+        },
+        {
+          "seriesId": "968836",
+          "eloDifference": 48.9175004472213,
+          "teamAWon": false,
+          "map": 0.5699364238643203,
+          "calibrated": 0.5604431785788954
+        },
+        {
+          "seriesId": "968909",
+          "eloDifference": 154.9960266171811,
+          "teamAWon": false,
+          "map": 0.7093499149114234,
+          "calibrated": 0.6834832754876151
+        },
+        {
+          "seriesId": "968919",
+          "eloDifference": -287.96372246443525,
+          "teamAWon": false,
+          "map": 0.16007738114921538,
+          "calibrated": 0.1930608161391031
+        },
+        {
+          "seriesId": "969006",
+          "eloDifference": -14.614732690482697,
+          "teamAWon": true,
+          "map": 0.478980105255834,
+          "calibrated": 0.4818610425515749
+        },
+        {
+          "seriesId": "969082",
+          "eloDifference": -47.46528317564935,
+          "teamAWon": false,
+          "map": 0.4321137836491527,
+          "calibrated": 0.4413344366930839
+        },
+        {
+          "seriesId": "969060",
+          "eloDifference": 123.48492574707643,
+          "teamAWon": true,
+          "map": 0.6705859413415579,
+          "calibrated": 0.6486974082108876
+        },
+        {
+          "seriesId": "969247",
+          "eloDifference": 154.76949282256987,
+          "teamAWon": true,
+          "map": 0.7090809855694022,
+          "calibrated": 0.6832398201816043
+        },
+        {
+          "seriesId": "969267",
+          "eloDifference": 82.1685808910604,
+          "teamAWon": true,
+          "map": 0.6160936583060301,
+          "calibrated": 0.600634745326922
+        },
+        {
+          "seriesId": "969323",
+          "eloDifference": 34.29714998215877,
+          "teamAWon": true,
+          "map": 0.5491978643732346,
+          "calibrated": 0.5424836385598664
+        },
+        {
+          "seriesId": "969315",
+          "eloDifference": 71.88039420551604,
+          "teamAWon": false,
+          "map": 0.601993140446163,
+          "calibrated": 0.5883168728419989
+        },
+        {
+          "seriesId": "969383",
+          "eloDifference": -15.923481108841997,
+          "teamAWon": false,
+          "map": 0.4771003001434779,
+          "calibrated": 0.480238322625442
+        },
+        {
+          "seriesId": "969365",
+          "eloDifference": -70.7815080783621,
+          "teamAWon": true,
+          "map": 0.39952345352845003,
+          "calibrated": 0.4130056629782774
+        },
+        {
+          "seriesId": "969592",
+          "eloDifference": 164.11568010033398,
+          "teamAWon": true,
+          "map": 0.7200532570989124,
+          "calibrated": 0.6931997088755778
+        },
+        {
+          "seriesId": "969593",
+          "eloDifference": 51.65723173919969,
+          "teamAWon": false,
+          "map": 0.573797736774428,
+          "calibrated": 0.563792546847232
+        },
+        {
+          "seriesId": "969608",
+          "eloDifference": -2.7553479153514218,
+          "teamAWon": true,
+          "map": 0.4960348187299749,
+          "calibrated": 0.4965787741542285
+        },
+        {
+          "seriesId": "969616",
+          "eloDifference": -204.48639315501555,
+          "teamAWon": false,
+          "map": 0.23557072883670402,
+          "calibrated": 0.2658790576743348
+        },
+        {
+          "seriesId": "969621",
+          "eloDifference": 5.274163187298427,
+          "teamAWon": false,
+          "map": 0.5075895479877685,
+          "calibrated": 0.5065484845500487
+        },
+        {
+          "seriesId": "969646",
+          "eloDifference": 58.442238275465115,
+          "teamAWon": true,
+          "map": 0.5833207746022333,
+          "calibrated": 0.5720617014159184
+        },
+        {
+          "seriesId": "969793",
+          "eloDifference": 37.04249904871699,
+          "teamAWon": true,
+          "map": 0.5531073670097402,
+          "calibrated": 0.5458658805981893
+        },
+        {
+          "seriesId": "969815",
+          "eloDifference": 98.44983471312185,
+          "teamAWon": true,
+          "map": 0.6380066360385287,
+          "calibrated": 0.6198650462323841
+        },
+        {
+          "seriesId": "969792",
+          "eloDifference": 51.43069794458847,
+          "teamAWon": false,
+          "map": 0.5734787996939953,
+          "calibrated": 0.5635158217124147
+        },
+        {
+          "seriesId": "969816",
+          "eloDifference": -82.6484659188261,
+          "teamAWon": false,
+          "map": 0.3832531729570963,
+          "calibrated": 0.398793663338921
+        },
+        {
+          "seriesId": "969851",
+          "eloDifference": 75.4606059520163,
+          "teamAWon": true,
+          "map": 0.6069205565245693,
+          "calibrated": 0.5926168111530338
+        },
+        {
+          "seriesId": "969829",
+          "eloDifference": 37.05054260675729,
+          "teamAWon": true,
+          "map": 0.5531188120010615,
+          "calibrated": 0.5458757841175389
+        },
+        {
+          "seriesId": "970113",
+          "eloDifference": 39.79784696406841,
+          "teamAWon": false,
+          "map": 0.5570245153131651,
+          "calibrated": 0.5492561898041857
+        },
+        {
+          "seriesId": "970122",
+          "eloDifference": -52.739446362947774,
+          "teamAWon": true,
+          "map": 0.42467946396400497,
+          "calibrated": 0.4348860116459861
+        },
+        {
+          "seriesId": "970138",
+          "eloDifference": -51.60453154156039,
+          "teamAWon": false,
+          "map": 0.42627645439958484,
+          "calibrated": 0.43627182618611454
+        },
+        {
+          "seriesId": "970355",
+          "eloDifference": -81.9287484477943,
+          "teamAWon": true,
+          "map": 0.38423293343504267,
+          "calibrated": 0.39965102211215237
+        },
+        {
+          "seriesId": "970410",
+          "eloDifference": 257.45237331257454,
+          "teamAWon": true,
+          "map": 0.8148767404998549,
+          "calibrated": 0.7822285585766833
+        },
+        {
+          "seriesId": "970445",
+          "eloDifference": 75.4606059520163,
+          "teamAWon": false,
+          "map": 0.6069205565245693,
+          "calibrated": 0.5926168111530338
+        },
+        {
+          "seriesId": "970766",
+          "eloDifference": -177.91695264740974,
+          "teamAWon": false,
+          "map": 0.2642154827963393,
+          "calibrated": 0.29241814173986697
+        },
+        {
+          "seriesId": "971121",
+          "eloDifference": -220.40987426385755,
+          "teamAWon": false,
+          "map": 0.2194659573001157,
+          "calibrated": 0.2507304841312889
+        },
+        {
+          "seriesId": "970675",
+          "eloDifference": 118.74471370190008,
+          "teamAWon": true,
+          "map": 0.664530452297648,
+          "calibrated": 0.6433135168095764
+        },
+        {
+          "seriesId": "970689",
+          "eloDifference": 154.9960266171811,
+          "teamAWon": false,
+          "map": 0.7093499149114234,
+          "calibrated": 0.6834832754876151
+        },
+        {
+          "seriesId": "971009",
+          "eloDifference": 39.4358268313465,
+          "teamAWon": true,
+          "map": 0.556510242130709,
+          "calibrated": 0.5488109972708921
+        },
+        {
+          "seriesId": "971213",
+          "eloDifference": 118.9712474965113,
+          "teamAWon": true,
+          "map": 0.6648210976997166,
+          "calibrated": 0.643571650284701
+        },
+        {
+          "seriesId": "971400",
+          "eloDifference": -114.37331582196384,
+          "teamAWon": true,
+          "map": 0.3411023280568612,
+          "calibrated": 0.3616838136127282
+        }
+      ],
+      "map": {
+        "n": 38,
+        "correct": 23,
+        "ties": 0,
+        "accuracy": 0.6052631578947368,
+        "brier": 0.2196652569570695,
+        "logLoss": 0.6267827855880858,
+        "signedBias": -0.004734248090937749,
+        "ece": 0.029594479198406194
+      },
+      "calibrated": {
+        "n": 38,
+        "correct": 23,
+        "ties": 0,
+        "accuracy": 0.6052631578947368,
+        "brier": 0.22064296755269464,
+        "logLoss": 0.6300835361496313,
+        "signedBias": -0.007813371697519961,
+        "ece": 0.06319330261390851
+      }
+    },
+    {
+      "id": "18358",
+      "startDay": "2025-06-21",
+      "endExclusive": "2025-06-30",
+      "denominator": 46,
+      "trainingEditions": [
+        "17765",
+        "17891",
+        "18058"
+      ],
+      "trainingSeries": 101,
+      "slope": 1.0,
+      "eligible": 38,
+      "missingInputsOrLabels": 8,
+      "reason": null,
+      "predictions": [
+        {
+          "seriesId": "987267",
+          "eloDifference": 9.477246890021206,
+          "teamAWon": true,
+          "map": 0.513635472869001,
+          "calibrated": 0.513635472869001
+        },
+        {
+          "seriesId": "987268",
+          "eloDifference": 62.06528938317547,
+          "teamAWon": true,
+          "map": 0.5883809981312548,
+          "calibrated": 0.5883809981312548
+        },
+        {
+          "seriesId": "987279",
+          "eloDifference": -137.68895167824599,
+          "teamAWon": true,
+          "map": 0.3116103888785476,
+          "calibrated": 0.3116103888785476
+        },
+        {
+          "seriesId": "987281",
+          "eloDifference": -122.04713529238256,
+          "teamAWon": false,
+          "map": 0.3312449348845095,
+          "calibrated": 0.3312449348845095
+        },
+        {
+          "seriesId": "987320",
+          "eloDifference": -0.8510792786212278,
+          "teamAWon": true,
+          "map": 0.49877520091238053,
+          "calibrated": 0.49877520091238053
+        },
+        {
+          "seriesId": "987323",
+          "eloDifference": 153.41890285675686,
+          "teamAWon": false,
+          "map": 0.7074745936774208,
+          "calibrated": 0.7074745936774208
+        },
+        {
+          "seriesId": "987391",
+          "eloDifference": -131.76187689252174,
+          "teamAWon": true,
+          "map": 0.3189758586005383,
+          "calibrated": 0.3189758586005383
+        },
+        {
+          "seriesId": "987579",
+          "eloDifference": 31.553940231314755,
+          "teamAWon": true,
+          "map": 0.545285331338429,
+          "calibrated": 0.545285331338429
+        },
+        {
+          "seriesId": "987578",
+          "eloDifference": 181.92716402254155,
+          "teamAWon": true,
+          "map": 0.740247808525733,
+          "calibrated": 0.740247808525733
+        },
+        {
+          "seriesId": "987609",
+          "eloDifference": -79.62061196009086,
+          "teamAWon": true,
+          "map": 0.38738133673404557,
+          "calibrated": 0.38738133673404557
+        },
+        {
+          "seriesId": "987620",
+          "eloDifference": 164.4732735072023,
+          "teamAWon": true,
+          "map": 0.7204680090194442,
+          "calibrated": 0.7204680090194442
+        },
+        {
+          "seriesId": "987678",
+          "eloDifference": -65.80855747272994,
+          "teamAWon": false,
+          "map": 0.4064104425611013,
+          "calibrated": 0.4064104425611013
+        },
+        {
+          "seriesId": "987648",
+          "eloDifference": 39.08318850547403,
+          "teamAWon": false,
+          "map": 0.5560091799347315,
+          "calibrated": 0.5560091799347315
+        },
+        {
+          "seriesId": "987931",
+          "eloDifference": 141.26916342474624,
+          "teamAWon": true,
+          "map": 0.6927932572496766,
+          "calibrated": 0.6927932572496766
+        },
+        {
+          "seriesId": "987932",
+          "eloDifference": 11.152299381869625,
+          "teamAWon": true,
+          "map": 0.516043939088404,
+          "calibrated": 0.516043939088404
+        },
+        {
+          "seriesId": "987941",
+          "eloDifference": 69.59152447220094,
+          "teamAWon": true,
+          "map": 0.5988320523654788,
+          "calibrated": 0.5988320523654788
+        },
+        {
+          "seriesId": "987942",
+          "eloDifference": 149.8386911102566,
+          "teamAWon": true,
+          "map": 0.7031912354057022,
+          "calibrated": 0.7031912354057022
+        },
+        {
+          "seriesId": "987957",
+          "eloDifference": -47.98148043385004,
+          "teamAWon": true,
+          "map": 0.431384757810969,
+          "calibrated": 0.431384757810969
+        },
+        {
+          "seriesId": "987956",
+          "eloDifference": 58.442238275465115,
+          "teamAWon": true,
+          "map": 0.5833207746022333,
+          "calibrated": 0.5833207746022333
+        },
+        {
+          "seriesId": "987996",
+          "eloDifference": 88.69832166743527,
+          "teamAWon": true,
+          "map": 0.6249444419509246,
+          "calibrated": 0.6249444419509246
+        },
+        {
+          "seriesId": "988164",
+          "eloDifference": 71.88039420551604,
+          "teamAWon": false,
+          "map": 0.601993140446163,
+          "calibrated": 0.601993140446163
+        },
+        {
+          "seriesId": "988165",
+          "eloDifference": -31.359415245348146,
+          "teamAWon": false,
+          "map": 0.4549923302778126,
+          "calibrated": 0.4549923302778126
+        },
+        {
+          "seriesId": "988173",
+          "eloDifference": 27.079809844983174,
+          "teamAWon": true,
+          "map": 0.5388922547688458,
+          "calibrated": 0.5388922547688458
+        },
+        {
+          "seriesId": "988169",
+          "eloDifference": 65.49421158497921,
+          "teamAWon": false,
+          "map": 0.5931529531197371,
+          "calibrated": 0.5931529531197371
+        },
+        {
+          "seriesId": "988228",
+          "eloDifference": -207.53682873228877,
+          "teamAWon": true,
+          "map": 0.23242331979882125,
+          "calibrated": 0.23242331979882125
+        },
+        {
+          "seriesId": "988193",
+          "eloDifference": 26.353765363180173,
+          "teamAWon": true,
+          "map": 0.5378535473047628,
+          "calibrated": 0.5378535473047628
+        },
+        {
+          "seriesId": "988399",
+          "eloDifference": 162.56811425255046,
+          "teamAWon": true,
+          "map": 0.7182539959700432,
+          "calibrated": 0.7182539959700432
+        },
+        {
+          "seriesId": "988413",
+          "eloDifference": -14.204025931169554,
+          "teamAWon": true,
+          "map": 0.4795701442452071,
+          "calibrated": 0.4795701442452071
+        },
+        {
+          "seriesId": "988439",
+          "eloDifference": 154.9960266171811,
+          "teamAWon": true,
+          "map": 0.7093499149114234,
+          "calibrated": 0.7093499149114234
+        },
+        {
+          "seriesId": "988592",
+          "eloDifference": 119.86187463936608,
+          "teamAWon": false,
+          "map": 0.6659625698250438,
+          "calibrated": 0.6659625698250438
+        },
+        {
+          "seriesId": "988606",
+          "eloDifference": -66.26766530754253,
+          "teamAWon": false,
+          "map": 0.40577303992762,
+          "calibrated": 0.40577303992762
+        },
+        {
+          "seriesId": "988675",
+          "eloDifference": -42.4929216164478,
+          "teamAWon": true,
+          "map": 0.43915086944154963,
+          "calibrated": 0.43915086944154963
+        },
+        {
+          "seriesId": "988911",
+          "eloDifference": -17.827077038879906,
+          "teamAWon": false,
+          "map": 0.47436726486993847,
+          "calibrated": 0.47436726486993847
+        },
+        {
+          "seriesId": "988960",
+          "eloDifference": -117.9535275684641,
+          "teamAWon": true,
+          "map": 0.336485625966922,
+          "calibrated": 0.336485625966922
+        },
+        {
+          "seriesId": "989168",
+          "eloDifference": 5.488558817402236,
+          "teamAWon": false,
+          "map": 0.5078980140838038,
+          "calibrated": 0.5078980140838038
+        },
+        {
+          "seriesId": "988891",
+          "eloDifference": -203.95661698578851,
+          "teamAWon": true,
+          "map": 0.23612034155681552,
+          "calibrated": 0.23612034155681552
+        },
+        {
+          "seriesId": "989150",
+          "eloDifference": -207.53682873228877,
+          "teamAWon": false,
+          "map": 0.23242331979882125,
+          "calibrated": 0.23242331979882125
+        },
+        {
+          "seriesId": "989471",
+          "eloDifference": -135.84628999117945,
+          "teamAWon": false,
+          "map": 0.31389026984649665,
+          "calibrated": 0.31389026984649665
+        }
+      ],
+      "map": {
+        "n": 38,
+        "correct": 22,
+        "ties": 0,
+        "accuracy": 0.5789473684210527,
+        "brier": 0.2519915177063434,
+        "logLoss": 0.6998167660775347,
+        "signedBias": -0.15118518603420122,
+        "ece": 0.15118518603420125
+      },
+      "calibrated": {
+        "n": 38,
+        "correct": 22,
+        "ties": 0,
+        "accuracy": 0.5789473684210527,
+        "brier": 0.2519915177063434,
+        "logLoss": 0.6998167660775347,
+        "signedBias": -0.15118518603420122,
+        "ece": 0.15118518603420125
+      }
+    },
+    {
+      "id": "18375",
+      "startDay": "2025-07-08",
+      "endExclusive": "2025-07-20",
+      "denominator": 17,
+      "trainingEditions": [
+        "17765",
+        "17891",
+        "18058",
+        "18358"
+      ],
+      "trainingSeries": 139,
+      "slope": 0.8268625350092629,
+      "eligible": 13,
+      "missingInputsOrLabels": 4,
+      "reason": null,
+      "predictions": [
+        {
+          "seriesId": "992562",
+          "eloDifference": 73.20995044446772,
+          "teamAWon": false,
+          "map": 0.603825469674503,
+          "calibrated": 0.5862452883922183
+        },
+        {
+          "seriesId": "992565",
+          "eloDifference": 227.27014770581923,
+          "teamAWon": true,
+          "map": 0.7872238779827023,
+          "calibrated": 0.7468271321004214
+        },
+        {
+          "seriesId": "992768",
+          "eloDifference": 37.06605905021047,
+          "teamAWon": true,
+          "map": 0.5531408898278576,
+          "calibrated": 0.5439927355236821
+        },
+        {
+          "seriesId": "992797",
+          "eloDifference": -25.180681919569906,
+          "teamAWon": true,
+          "map": 0.4638254022233768,
+          "calibrated": 0.4700720446393505
+        },
+        {
+          "seriesId": "992888",
+          "eloDifference": 63.67944280018605,
+          "teamAWon": true,
+          "map": 0.5906295087044938,
+          "calibrated": 0.575200559504048
+        },
+        {
+          "seriesId": "993134",
+          "eloDifference": 234.01993618512006,
+          "teamAWon": true,
+          "map": 0.7936595376991374,
+          "calibrated": 0.7528534078622552
+        },
+        {
+          "seriesId": "993229",
+          "eloDifference": -146.02774377620563,
+          "teamAWon": false,
+          "map": 0.30140774463894787,
+          "calibrated": 0.3329076547333612
+        },
+        {
+          "seriesId": "993315",
+          "eloDifference": 23.040920621392843,
+          "teamAWon": true,
+          "map": 0.5331100256133698,
+          "calibrated": 0.5273901153629793
+        },
+        {
+          "seriesId": "994000",
+          "eloDifference": 179.63303629365123,
+          "teamAWon": true,
+          "map": 0.7377004891509235,
+          "calibrated": 0.7016187075018858
+        },
+        {
+          "seriesId": "994193",
+          "eloDifference": -3.745051304919116,
+          "teamAWon": true,
+          "map": 0.4946106466601676,
+          "calibrated": 0.4955436910475866
+        },
+        {
+          "seriesId": "994239",
+          "eloDifference": -16.67333858825532,
+          "teamAWon": false,
+          "map": 0.47602354016169973,
+          "calibrated": 0.4801699535777571
+        },
+        {
+          "seriesId": "994512",
+          "eloDifference": 98.2111251233946,
+          "teamAWon": false,
+          "map": 0.6376892164918782,
+          "calibrated": 0.6147837331999398
+        },
+        {
+          "seriesId": "994742",
+          "eloDifference": 106.42308584918351,
+          "teamAWon": true,
+          "map": 0.64853834784552,
+          "calibrated": 0.6239980614038723
+        }
+      ],
+      "map": {
+        "n": 13,
+        "correct": 9,
+        "ties": 0,
+        "accuracy": 0.6923076923076923,
+        "brier": 0.1920791749403414,
+        "logLoss": 0.567208657247614,
+        "signedBias": -0.1060473310250325,
+        "ece": 0.18451574386866512
+      },
+      "calibrated": {
+        "n": 13,
+        "correct": 9,
+        "ties": 0,
+        "accuracy": 0.6923076923076923,
+        "brier": 0.19735978144054075,
+        "logLoss": 0.5812255120128454,
+        "signedBias": -0.11910745501158787,
+        "ece": 0.17032401727825885
+      }
+    },
+    {
+      "id": "18324",
+      "startDay": "2025-09-04",
+      "endExclusive": "2025-09-15",
+      "denominator": 57,
+      "trainingEditions": [
+        "17765",
+        "17891",
+        "18058",
+        "18358",
+        "18375"
+      ],
+      "trainingSeries": 152,
+      "slope": 0.9249481531077266,
+      "eligible": 49,
+      "missingInputsOrLabels": 8,
+      "reason": null,
+      "predictions": [
+        {
+          "seriesId": "1008276",
+          "eloDifference": 11.500757240751,
+          "teamAWon": true,
+          "map": 0.5165448776379867,
+          "calibrated": 0.5153039611564741
+        },
+        {
+          "seriesId": "1008274",
+          "eloDifference": -13.48903878387182,
+          "teamAWon": true,
+          "map": 0.48059746054672925,
+          "calibrated": 0.4820523550571646
+        },
+        {
+          "seriesId": "1008277",
+          "eloDifference": 156.06172623552334,
+          "teamAWon": true,
+          "map": 0.7106130875802346,
+          "calibrated": 0.6965535815121323
+        },
+        {
+          "seriesId": "1008284",
+          "eloDifference": 58.69023680594728,
+          "teamAWon": true,
+          "map": 0.5836677209878565,
+          "calibrated": 0.5774934211554871
+        },
+        {
+          "seriesId": "1008285",
+          "eloDifference": -236.29922848530828,
+          "teamAWon": false,
+          "map": 0.2042000470885731,
+          "calibrated": 0.22129104180483974
+        },
+        {
+          "seriesId": "1008288",
+          "eloDifference": 17.70171651260148,
+          "teamAWon": false,
+          "map": 0.525452797649868,
+          "calibrated": 0.5235454580839198
+        },
+        {
+          "seriesId": "1008291",
+          "eloDifference": 60.204905634119996,
+          "teamAWon": false,
+          "map": 0.5857849102795376,
+          "calibrated": 0.5794599377023941
+        },
+        {
+          "seriesId": "1008312",
+          "eloDifference": 61.53381399445357,
+          "teamAWon": false,
+          "map": 0.5876398414681352,
+          "calibrated": 0.5811832063775689
+        },
+        {
+          "seriesId": "1008330",
+          "eloDifference": -83.02715500031877,
+          "teamAWon": true,
+          "map": 0.38273803864409445,
+          "calibrated": 0.39124730700233523
+        },
+        {
+          "seriesId": "1008357",
+          "eloDifference": 76.26552678733219,
+          "teamAWon": true,
+          "map": 0.6080254112225123,
+          "calibrated": 0.6001452675479253
+        },
+        {
+          "seriesId": "1008365",
+          "eloDifference": 171.91202095787344,
+          "teamAWon": true,
+          "map": 0.7290099234287615,
+          "calibrated": 0.7140903102254619
+        },
+        {
+          "seriesId": "1008370",
+          "eloDifference": 0.40498388815171893,
+          "teamAWon": false,
+          "map": 0.5005828184008901,
+          "calibrated": 0.5005390768387731
+        },
+        {
+          "seriesId": "1008371",
+          "eloDifference": 37.467226159456686,
+          "teamAWon": false,
+          "map": 0.5537116240457813,
+          "calibrated": 0.549708158428113
+        },
+        {
+          "seriesId": "1008390",
+          "eloDifference": 163.92182420879863,
+          "teamAWon": true,
+          "map": 0.7198282577017808,
+          "calibrated": 0.7053259504733441
+        },
+        {
+          "seriesId": "1008480",
+          "eloDifference": 52.66000304357931,
+          "teamAWon": false,
+          "map": 0.5752087984799273,
+          "calibrated": 0.5696404812019318
+        },
+        {
+          "seriesId": "1008478",
+          "eloDifference": -1.3842722808699364,
+          "teamAWon": true,
+          "map": 0.49800788259203205,
+          "calibrated": 0.4981573932741411
+        },
+        {
+          "seriesId": "1008477",
+          "eloDifference": 106.63267874407165,
+          "teamAWon": true,
+          "map": 0.6488133068732683,
+          "calibrated": 0.6382457280096705
+        },
+        {
+          "seriesId": "1008485",
+          "eloDifference": 39.32971104724379,
+          "teamAWon": true,
+          "map": 0.556359474739794,
+          "calibrated": 0.5521615932224084
+        },
+        {
+          "seriesId": "1008487",
+          "eloDifference": 124.99709704970655,
+          "teamAWon": true,
+          "map": 0.6725059629471942,
+          "calibrated": 0.6605033777348485
+        },
+        {
+          "seriesId": "1008498",
+          "eloDifference": -45.02668176873135,
+          "teamAWon": true,
+          "map": 0.4355617489948609,
+          "calibrated": 0.44035008061293096
+        },
+        {
+          "seriesId": "1008512",
+          "eloDifference": 254.40592888606147,
+          "teamAWon": false,
+          "map": 0.8122166558466924,
+          "calibrated": 0.7948751844228741
+        },
+        {
+          "seriesId": "1008539",
+          "eloDifference": -50.464890539733915,
+          "teamAWon": true,
+          "map": 0.4278816439361854,
+          "calibrated": 0.4332270675722333
+        },
+        {
+          "seriesId": "1008543",
+          "eloDifference": 41.524823551089185,
+          "teamAWon": true,
+          "map": 0.5594760974238979,
+          "calibrated": 0.5550499296252572
+        },
+        {
+          "seriesId": "1008549",
+          "eloDifference": 84.57473461584641,
+          "teamAWon": true,
+          "map": 0.6193644009485328,
+          "calibrated": 0.6107134640361614
+        },
+        {
+          "seriesId": "1008557",
+          "eloDifference": -136.2791830352635,
+          "teamAWon": true,
+          "map": 0.3133538483855544,
+          "calibrated": 0.3261590600426597
+        },
+        {
+          "seriesId": "1008680",
+          "eloDifference": 39.358364853124385,
+          "teamAWon": true,
+          "map": 0.5564001865743268,
+          "calibrated": 0.5521993191107913
+        },
+        {
+          "seriesId": "1008681",
+          "eloDifference": -3.2754109745376354,
+          "teamAWon": false,
+          "map": 0.4952864443372242,
+          "calibrated": 0.495640186735971
+        },
+        {
+          "seriesId": "1008679",
+          "eloDifference": -89.85140992531183,
+          "teamAWon": false,
+          "map": 0.3735010476241863,
+          "calibrated": 0.3826282403784788
+        },
+        {
+          "seriesId": "1008708",
+          "eloDifference": 2.195112503845394,
+          "teamAWon": false,
+          "map": 0.5031589787976075,
+          "calibrated": 0.5029218972212526
+        },
+        {
+          "seriesId": "1008710",
+          "eloDifference": -64.79219141558656,
+          "teamAWon": false,
+          "map": 0.4078226340492177,
+          "calibrated": 0.4145999306328059
+        },
+        {
+          "seriesId": "1008718",
+          "eloDifference": 84.16975072769469,
+          "teamAWon": false,
+          "map": 0.6188146452269495,
+          "calibrated": 0.6102006956581648
+        },
+        {
+          "seriesId": "1008719",
+          "eloDifference": 91.25250126653214,
+          "teamAWon": true,
+          "map": 0.62838428986117,
+          "calibrated": 0.6191324427568909
+        },
+        {
+          "seriesId": "1008760",
+          "eloDifference": -111.70711532375344,
+          "teamAWon": true,
+          "map": 0.34456015329305156,
+          "calibrated": 0.35553961689630464
+        },
+        {
+          "seriesId": "1008759",
+          "eloDifference": 40.74263713399432,
+          "teamAWon": false,
+          "map": 0.5583660729165536,
+          "calibrated": 0.5540211422142198
+        },
+        {
+          "seriesId": "1008850",
+          "eloDifference": 71.89197550782865,
+          "teamAWon": true,
+          "map": 0.6020091136576674,
+          "calibrated": 0.594544336263953
+        },
+        {
+          "seriesId": "1008945",
+          "eloDifference": -29.64650429119183,
+          "teamAWon": false,
+          "map": 0.45743849912983536,
+          "calibrated": 0.4606190557777824
+        },
+        {
+          "seriesId": "1008979",
+          "eloDifference": 277.82405203639746,
+          "teamAWon": true,
+          "map": 0.8319182627447835,
+          "calibrated": 0.8144599658454138
+        },
+        {
+          "seriesId": "1009049",
+          "eloDifference": -64.8092249689912,
+          "teamAWon": false,
+          "map": 0.407798954133218,
+          "calibrated": 0.4145779187610423
+        },
+        {
+          "seriesId": "1009970",
+          "eloDifference": 62.9180862753235,
+          "teamAWon": false,
+          "map": 0.5895694075952655,
+          "calibrated": 0.5829761639101322
+        },
+        {
+          "seriesId": "1009984",
+          "eloDifference": -236.29922848530828,
+          "teamAWon": false,
+          "map": 0.2042000470885731,
+          "calibrated": 0.22129104180483974
+        },
+        {
+          "seriesId": "1010019",
+          "eloDifference": 40.74263713399432,
+          "teamAWon": true,
+          "map": 0.5583660729165536,
+          "calibrated": 0.5540211422142198
+        },
+        {
+          "seriesId": "1010058",
+          "eloDifference": 60.204905634119996,
+          "teamAWon": true,
+          "map": 0.5857849102795376,
+          "calibrated": 0.5794599377023941
+        },
+        {
+          "seriesId": "1010199",
+          "eloDifference": 84.16975072769469,
+          "teamAWon": false,
+          "map": 0.6188146452269495,
+          "calibrated": 0.6102006956581648
+        },
+        {
+          "seriesId": "1010213",
+          "eloDifference": -82.49390792818804,
+          "teamAWon": false,
+          "map": 0.3834634950657893,
+          "calibrated": 0.39192374446403405
+        },
+        {
+          "seriesId": "1010237",
+          "eloDifference": -215.0475640329371,
+          "teamAWon": false,
+          "map": 0.2247994169953202,
+          "calibrated": 0.2414025108657855
+        },
+        {
+          "seriesId": "1010268",
+          "eloDifference": 101.95617642831371,
+          "teamAWon": false,
+          "map": 0.642655137520805,
+          "calibrated": 0.6324771223461498
+        },
+        {
+          "seriesId": "1010392",
+          "eloDifference": -43.13554307506365,
+          "teamAWon": true,
+          "map": 0.43823996571820895,
+          "calibrated": 0.44283303218974374
+        },
+        {
+          "seriesId": "1010424",
+          "eloDifference": -124.59211316155483,
+          "teamAWon": false,
+          "map": 0.3280076872663616,
+          "calibrated": 0.33998031715356924
+        },
+        {
+          "seriesId": "1010499",
+          "eloDifference": -213.66329175206715,
+          "teamAWon": true,
+          "map": 0.22619109132089169,
+          "calibrated": 0.2427548149854016
+        }
+      ],
+      "map": {
+        "n": 49,
+        "correct": 27,
+        "ties": 0,
+        "accuracy": 0.5510204081632653,
+        "brier": 0.2394685550261879,
+        "logLoss": 0.6721820391272103,
+        "signedBias": -0.012393922506311656,
+        "ece": 0.07724472831131195
+      },
+      "calibrated": {
+        "n": 49,
+        "correct": 27,
+        "ties": 0,
+        "accuracy": 0.5510204081632653,
+        "brier": 0.23884216091677765,
+        "logLoss": 0.6705859338129917,
+        "signedBias": -0.013725966027172316,
+        "ece": 0.03439070819219705
+      }
+    },
+    {
+      "id": "17419",
+      "startDay": "2025-10-14",
+      "endExclusive": "2025-11-10",
+      "denominator": 10,
+      "trainingEditions": [
+        "17765",
+        "17891",
+        "18058",
+        "18358",
+        "18375",
+        "18324"
+      ],
+      "trainingSeries": 201,
+      "slope": 0.868367991112297,
+      "eligible": 8,
+      "missingInputsOrLabels": 2,
+      "reason": null,
+      "predictions": [
+        {
+          "seriesId": "1024932",
+          "eloDifference": 59.59924011132398,
+          "teamAWon": true,
+          "map": 0.5849386925548803,
+          "calibrated": 0.5739340601022952
+        },
+        {
+          "seriesId": "1024931",
+          "eloDifference": 44.08153849878545,
+          "teamAWon": true,
+          "map": 0.5631002059802844,
+          "calibrated": 0.5548660832670451
+        },
+        {
+          "seriesId": "1024997",
+          "eloDifference": -9.875488138774699,
+          "teamAWon": true,
+          "map": 0.4857918562844115,
+          "calibrated": 0.4876612858574329
+        },
+        {
+          "seriesId": "1025042",
+          "eloDifference": 27.692049989872658,
+          "teamAWon": true,
+          "map": 0.5397678872950028,
+          "calibrated": 0.5345511030031924
+        },
+        {
+          "seriesId": "1025128",
+          "eloDifference": -56.04240684350111,
+          "teamAWon": false,
+          "map": 0.420040770861904,
+          "calibrated": 0.4304192703731879
+        },
+        {
+          "seriesId": "1032436",
+          "eloDifference": 46.2785610569922,
+          "teamAWon": true,
+          "map": 0.5662090971001121,
+          "calibrated": 0.5575769421764764
+        },
+        {
+          "seriesId": "1032762",
+          "eloDifference": 126.59416088890293,
+          "teamAWon": true,
+          "map": 0.6745275211244873,
+          "calibrated": 0.6531262966396589
+        },
+        {
+          "seriesId": "1032843",
+          "eloDifference": 13.36215229682466,
+          "teamAWon": false,
+          "map": 0.5192202075157332,
+          "calibrated": 0.5166922356928482
+        }
+      ],
+      "map": {
+        "n": 8,
+        "correct": 6,
+        "ties": 0,
+        "accuracy": 0.75,
+        "brier": 0.19743896082548415,
+        "logLoss": 0.5861018816190809,
+        "signedBias": -0.20580047016039804,
+        "ece": 0.20580047016039804
+      },
+      "calibrated": {
+        "n": 8,
+        "correct": 6,
+        "ties": 0,
+        "accuracy": 0.75,
+        "brier": 0.20338764570030446,
+        "logLoss": 0.5986034142816634,
+        "signedBias": -0.21139659036098288,
+        "ece": 0.21139659036098285
+      }
+    },
+    {
+      "id": "18920",
+      "startDay": "2025-11-15",
+      "endExclusive": "2025-11-24",
+      "denominator": 46,
+      "trainingEditions": [
+        "17765",
+        "17891",
+        "18058",
+        "18358",
+        "18375",
+        "18324",
+        "17419"
+      ],
+      "trainingSeries": 209,
+      "slope": 0.9166011398314147,
+      "eligible": 34,
+      "missingInputsOrLabels": 12,
+      "reason": null,
+      "predictions": [
+        {
+          "seriesId": "1035697",
+          "eloDifference": -54.34986356695367,
+          "teamAWon": false,
+          "map": 0.4224160760640541,
+          "calibrated": 0.42879467319183456
+        },
+        {
+          "seriesId": "1035696",
+          "eloDifference": -288.2555704163351,
+          "teamAWon": true,
+          "map": 0.15985162813940088,
+          "calibrated": 0.1793222563238692
+        },
+        {
+          "seriesId": "1035763",
+          "eloDifference": -1.8377840955040483,
+          "teamAWon": true,
+          "map": 0.4973552407522949,
+          "calibrated": 0.49757580704510307
+        },
+        {
+          "seriesId": "1035800",
+          "eloDifference": 74.55937890734617,
+          "teamAWon": true,
+          "map": 0.605682210299458,
+          "calibrated": 0.5971017866853955
+        },
+        {
+          "seriesId": "1035901",
+          "eloDifference": 36.403072918217504,
+          "teamAWon": false,
+          "map": 0.5521973633703293,
+          "calibrated": 0.5478720246317846
+        },
+        {
+          "seriesId": "1035992",
+          "eloDifference": 55.32397398831927,
+          "teamAWon": true,
+          "map": 0.5789514303977634,
+          "calibrated": 0.5724637480510844
+        },
+        {
+          "seriesId": "1036199",
+          "eloDifference": 242.12452016397674,
+          "teamAWon": true,
+          "map": 0.8011951367628258,
+          "calibrated": 0.7820309178324997
+        },
+        {
+          "seriesId": "1036200",
+          "eloDifference": -12.381242039262816,
+          "teamAWon": true,
+          "map": 0.48218949913051046,
+          "calibrated": 0.48367377056185373
+        },
+        {
+          "seriesId": "1036255",
+          "eloDifference": -63.72012265414105,
+          "teamAWon": false,
+          "map": 0.40931387290247134,
+          "calibrated": 0.41673001721790004
+        },
+        {
+          "seriesId": "1036346",
+          "eloDifference": 112.23694074170999,
+          "teamAWon": true,
+          "map": 0.6561283090671217,
+          "calibrated": 0.6438708653019031
+        },
+        {
+          "seriesId": "1036417",
+          "eloDifference": 85.1544957287972,
+          "teamAWon": true,
+          "map": 0.6201508797967338,
+          "calibrated": 0.6104745741850662
+        },
+        {
+          "seriesId": "1036491",
+          "eloDifference": -154.2862108787756,
+          "teamAWon": true,
+          "map": 0.2914932321897384,
+          "calibrated": 0.30702330261022964
+        },
+        {
+          "seriesId": "1036704",
+          "eloDifference": 226.10909555200897,
+          "teamAWon": true,
+          "map": 0.7861022173954295,
+          "calibrated": 0.7672838923729087
+        },
+        {
+          "seriesId": "1036703",
+          "eloDifference": 14.225912370518017,
+          "teamAWon": false,
+          "map": 0.5204613002069862,
+          "calibrated": 0.5187565252743991
+        },
+        {
+          "seriesId": "1036716",
+          "eloDifference": 66.33177991768298,
+          "teamAWon": false,
+          "map": 0.5943159484185636,
+          "calibrated": 0.5866155654488057
+        },
+        {
+          "seriesId": "1036777",
+          "eloDifference": 22.70886199080246,
+          "teamAWon": true,
+          "map": 0.5326342203707547,
+          "calibrated": 0.5299193606270659
+        },
+        {
+          "seriesId": "1036811",
+          "eloDifference": 31.9120241175915,
+          "teamAWon": true,
+          "map": 0.5457963803624051,
+          "calibrated": 0.5419958192374401
+        },
+        {
+          "seriesId": "1036827",
+          "eloDifference": 52.83118663809796,
+          "teamAWon": true,
+          "map": 0.5754495597645539,
+          "calibrated": 0.5692415656760965
+        },
+        {
+          "seriesId": "1037040",
+          "eloDifference": 92.13973601444945,
+          "teamAWon": true,
+          "map": 0.6295761574405239,
+          "calibrated": 0.6192024212864401
+        },
+        {
+          "seriesId": "1037044",
+          "eloDifference": -87.95443096109261,
+          "teamAWon": true,
+          "map": 0.3760597890100249,
+          "calibrated": 0.38601813847400007
+        },
+        {
+          "seriesId": "1037104",
+          "eloDifference": -54.66897073360201,
+          "teamAWon": true,
+          "map": 0.4219679648849749,
+          "calibrated": 0.4283823268829407
+        },
+        {
+          "seriesId": "1037129",
+          "eloDifference": -151.5497166446628,
+          "teamAWon": false,
+          "map": 0.29475717466010837,
+          "calibrated": 0.31010382817001425
+        },
+        {
+          "seriesId": "1037406",
+          "eloDifference": 102.73485283590048,
+          "teamAWon": true,
+          "map": 0.6436838639486593,
+          "calibrated": 0.6322933917384013
+        },
+        {
+          "seriesId": "1037478",
+          "eloDifference": -43.6611648042383,
+          "teamAWon": false,
+          "map": 0.4374952159995248,
+          "calibrated": 0.4426601420268546
+        },
+        {
+          "seriesId": "1037733",
+          "eloDifference": 266.86476925633997,
+          "teamAWon": true,
+          "map": 0.8229112150972159,
+          "calibrated": 0.8034629344624843
+        },
+        {
+          "seriesId": "1037800",
+          "eloDifference": -136.7058537716723,
+          "teamAWon": true,
+          "map": 0.3128256253773687,
+          "calibrated": 0.3271041207513877
+        },
+        {
+          "seriesId": "1037873",
+          "eloDifference": -122.37418676118409,
+          "teamAWon": true,
+          "map": 0.33082801745979845,
+          "calibrated": 0.34396082197066985
+        },
+        {
+          "seriesId": "1038129",
+          "eloDifference": 66.56362980109748,
+          "teamAWon": false,
+          "map": 0.5946376944285695,
+          "calibrated": 0.5869121883001126
+        },
+        {
+          "seriesId": "1038145",
+          "eloDifference": 17.580357107103282,
+          "teamAWon": false,
+          "map": 0.5252785969207151,
+          "calibrated": 0.5231735483944542
+        },
+        {
+          "seriesId": "1038288",
+          "eloDifference": 31.9120241175915,
+          "teamAWon": true,
+          "map": 0.5457963803624051,
+          "calibrated": 0.5419958192374401
+        },
+        {
+          "seriesId": "1038555",
+          "eloDifference": -151.5497166446628,
+          "teamAWon": true,
+          "map": 0.29475717466010837,
+          "calibrated": 0.31010382817001425
+        },
+        {
+          "seriesId": "1038621",
+          "eloDifference": -21.390801159995135,
+          "teamAWon": false,
+          "map": 0.46925499987582986,
+          "calibrated": 0.4718134149630456
+        },
+        {
+          "seriesId": "1038820",
+          "eloDifference": 115.31505261167717,
+          "teamAWon": false,
+          "map": 0.6601150147382033,
+          "calibrated": 0.6475862486876531
+        },
+        {
+          "seriesId": "1039062",
+          "eloDifference": 10.521222957596365,
+          "teamAWon": false,
+          "map": 0.5151366303287542,
+          "calibrated": 0.5138749302597969
+        }
+      ],
+      "map": {
+        "n": 34,
+        "correct": 18,
+        "ties": 0,
+        "accuracy": 0.5294117647058824,
+        "brier": 0.2576731862825194,
+        "logLoss": 0.7132628634775126,
+        "signedBias": -0.13215394057105354,
+        "ece": 0.20395678613231594
+      },
+      "calibrated": {
+        "n": 34,
+        "correct": 18,
+        "ties": 0,
+        "accuracy": 0.5294117647058824,
+        "brier": 0.2556794540932812,
+        "logLoss": 0.7078719619549909,
+        "signedBias": -0.13325310070438384,
+        "ece": 0.1802856320992902
+      }
+    }
+  ],
+  "pooled": {
+    "map": {
+      "n": 215,
+      "correct": 125,
+      "ties": 0,
+      "accuracy": 0.5813953488372093,
+      "brier": 0.23834042570126465,
+      "logLoss": 0.6697493033683213,
+      "signedBias": -0.0896771452702322,
+      "ece": 0.09045033606977983
+    },
+    "calibrated": {
+      "n": 215,
+      "correct": 125,
+      "ties": 0,
+      "accuracy": 0.5813953488372093,
+      "brier": 0.2385958217958679,
+      "logLoss": 0.6704291177051817,
+      "signedBias": -0.09169667479365279,
+      "ece": 0.09169667479365279
+    }
+  }
+}

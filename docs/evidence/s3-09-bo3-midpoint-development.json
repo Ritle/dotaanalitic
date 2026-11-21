@@ -1,0 +1,467 @@
+{
+  "format": "bo3-midpoint-development-v1",
+  "purpose": "development_only",
+  "independent": false,
+  "deployable": false,
+  "leagueId": "17765",
+  "lineupBasis": "first_map_reconstructed",
+  "model": "(map + independent_bo3(map)) / 2",
+  "fitted": false,
+  "sources": {
+    "inventory": [
+      ".tools/s309-wallachia-local-inventory-r1.json",
+      "6959b6e2bac60e3ec471b87ed65c36b1bba1e1d61bb445d4aa88d5d3fe0a6de8"
+    ],
+    "membership": [
+      "docs/evidence/s3-01-e1-series-source.json",
+      "d4f9404cd0373869702e7649e16d5b329c7be481c4a435b9d7c7d3ae9f7fc659"
+    ],
+    "evaluation": [
+      "docs/evidence/s3-09-series-development-evaluation.json",
+      "59794592350a3ab77d40bbc67e6560ba537d61306226b9ec2df84b0a58816018"
+    ]
+  },
+  "denominator": 30,
+  "models": {
+    "midpoint": {
+      "n": 28,
+      "correct": 18,
+      "ties": 0,
+      "brier": 0.21831451574093036,
+      "logLoss": 0.6301380154367587,
+      "ece": 0.06621980098449158
+    },
+    "series": {
+      "n": 28,
+      "correct": 18,
+      "ties": 0,
+      "brier": 0.21693235136981243,
+      "logLoss": 0.62932557332886,
+      "ece": 0.11201361657963416
+    },
+    "map": {
+      "n": 28,
+      "correct": 18,
+      "ties": 0,
+      "brier": 0.22112765220793204,
+      "logLoss": 0.6351601900507468,
+      "ece": 0.10877119687202062
+    },
+    "constant": {
+      "n": 28,
+      "correct": 0,
+      "ties": 28,
+      "brier": 0.25,
+      "logLoss": 0.6931471805599451,
+      "ece": 0.03571428571428571
+    }
+  },
+  "rows": [
+    {
+      "seriesKey": "opendota:951498",
+      "cutoffAtUs": "1740131721000000",
+      "mapIds": [
+        "8183642521",
+        "8183722972",
+        "8183837907"
+      ],
+      "teamAId": "2",
+      "teamBId": "607",
+      "eloDifference": -55.354958057477916,
+      "reasons": [],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:951544",
+      "cutoffAtUs": "1740146405000000",
+      "mapIds": [
+        "8183945792",
+        "8184093905"
+      ],
+      "teamAId": "611",
+      "teamBId": "623",
+      "eloDifference": null,
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:951597",
+      "cutoffAtUs": "1740156900000000",
+      "mapIds": [
+        "8184273990",
+        "8184390264"
+      ],
+      "teamAId": "1",
+      "teamBId": "302",
+      "eloDifference": -46.888857810648915,
+      "reasons": [],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:951663",
+      "cutoffAtUs": "1740169500000000",
+      "mapIds": [
+        "8184590344",
+        "8184670170",
+        "8184734925"
+      ],
+      "teamAId": "318",
+      "teamBId": "629",
+      "eloDifference": -37.0173143890122,
+      "reasons": [],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:951800",
+      "cutoffAtUs": "1740218105000000",
+      "mapIds": [
+        "8185278759",
+        "8185374108"
+      ],
+      "teamAId": "1",
+      "teamBId": "607",
+      "eloDifference": -28.5439202779512,
+      "reasons": [],
+      "teamAWon": true
+    },
+    {
+      "seriesKey": "opendota:951866",
+      "cutoffAtUs": "1740230710000000",
+      "mapIds": [
+        "8185600616",
+        "8185744704"
+      ],
+      "teamAId": "2",
+      "teamBId": "629",
+      "eloDifference": -38.661409415989056,
+      "reasons": [],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:951935",
+      "cutoffAtUs": "1740243303000000",
+      "mapIds": [
+        "8185983891",
+        "8186101644",
+        "8186212116"
+      ],
+      "teamAId": "318",
+      "teamBId": "611",
+      "eloDifference": null,
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:952017",
+      "cutoffAtUs": "1740257471000000",
+      "mapIds": [
+        "8186332629",
+        "8186454260",
+        "8186524440"
+      ],
+      "teamAId": "302",
+      "teamBId": "623",
+      "eloDifference": 120.53735885490073,
+      "reasons": [],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:952161",
+      "cutoffAtUs": "1740317106000000",
+      "mapIds": [
+        "8187313774",
+        "8187522475",
+        "8187668360"
+      ],
+      "teamAId": "1",
+      "teamBId": "629",
+      "eloDifference": 14.819054901362279,
+      "reasons": [],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:952273",
+      "cutoffAtUs": "1740331803000000",
+      "mapIds": [
+        "8187804922",
+        "8187923027"
+      ],
+      "teamAId": "302",
+      "teamBId": "607",
+      "eloDifference": 72.41131993986869,
+      "reasons": [],
+      "teamAWon": true
+    },
+    {
+      "seriesKey": "opendota:952377",
+      "cutoffAtUs": "1740342495000000",
+      "mapIds": [
+        "8188051616",
+        "8188122665"
+      ],
+      "teamAId": "318",
+      "teamBId": "623",
+      "eloDifference": -92.10169386552775,
+      "reasons": [],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:952506",
+      "cutoffAtUs": "1740390900000000",
+      "mapIds": [
+        "8188590279",
+        "8188655840",
+        "8188734692"
+      ],
+      "teamAId": "607",
+      "teamBId": "629",
+      "eloDifference": -66.21419802808896,
+      "reasons": [],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:952554",
+      "cutoffAtUs": "1740406380000000",
+      "mapIds": [
+        "8188913379",
+        "8189005792"
+      ],
+      "teamAId": "1",
+      "teamBId": "611",
+      "eloDifference": 31.166733717493344,
+      "reasons": [],
+      "teamAWon": true
+    },
+    {
+      "seriesKey": "opendota:952582",
+      "cutoffAtUs": "1740416099000000",
+      "mapIds": [
+        "8189149640",
+        "8189233392"
+      ],
+      "teamAId": "2",
+      "teamBId": "623",
+      "eloDifference": -122.71445819227574,
+      "reasons": [],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:952663",
+      "cutoffAtUs": "1740428700000000",
+      "mapIds": [
+        "8189432866",
+        "8189491576",
+        "8189554620"
+      ],
+      "teamAId": "302",
+      "teamBId": "318",
+      "eloDifference": 195.86123605965076,
+      "reasons": [],
+      "teamAWon": true
+    },
+    {
+      "seriesKey": "opendota:952776",
+      "cutoffAtUs": "1740477334000000",
+      "mapIds": [
+        "8189952576",
+        "8190011384"
+      ],
+      "teamAId": "611",
+      "teamBId": "629",
+      "eloDifference": -91.61261002287756,
+      "reasons": [],
+      "teamAWon": true
+    },
+    {
+      "seriesKey": "opendota:952804",
+      "cutoffAtUs": "1740489901000000",
+      "mapIds": [
+        "8190194573",
+        "8190294076",
+        "8190432750"
+      ],
+      "teamAId": "607",
+      "teamBId": "623",
+      "eloDifference": -92.08444267084178,
+      "reasons": [],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:952856",
+      "cutoffAtUs": "1740503700000000",
+      "mapIds": [
+        "8190531017",
+        "8190630231"
+      ],
+      "teamAId": "2",
+      "teamBId": "302",
+      "eloDifference": -193.52177328080847,
+      "reasons": [],
+      "teamAWon": true
+    },
+    {
+      "seriesKey": "opendota:952910",
+      "cutoffAtUs": "1740515100000000",
+      "mapIds": [
+        "8190784614",
+        "8190845902"
+      ],
+      "teamAId": "1",
+      "teamBId": "318",
+      "eloDifference": 137.4420849298824,
+      "reasons": [],
+      "teamAWon": true
+    },
+    {
+      "seriesKey": "opendota:953019",
+      "cutoffAtUs": "1740563700000000",
+      "mapIds": [
+        "8191296542",
+        "8191350491"
+      ],
+      "teamAId": "302",
+      "teamBId": "629",
+      "eloDifference": 29.998847602975957,
+      "reasons": [],
+      "teamAWon": true
+    },
+    {
+      "seriesKey": "opendota:953044",
+      "cutoffAtUs": "1740576300000000",
+      "mapIds": [
+        "8191531686",
+        "8191660167"
+      ],
+      "teamAId": "607",
+      "teamBId": "611",
+      "eloDifference": -37.10933540527844,
+      "reasons": [],
+      "teamAWon": true
+    },
+    {
+      "seriesKey": "opendota:953101",
+      "cutoffAtUs": "1740588900000000",
+      "mapIds": [
+        "8191838350",
+        "8191952054"
+      ],
+      "teamAId": "1",
+      "teamBId": "623",
+      "eloDifference": 0.7307318076973388,
+      "reasons": [],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:953172",
+      "cutoffAtUs": "1740601501000000",
+      "mapIds": [
+        "8192113171",
+        "8192174540"
+      ],
+      "teamAId": "2",
+      "teamBId": "318",
+      "eloDifference": 52.286031041520346,
+      "reasons": [],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:953266",
+      "cutoffAtUs": "1740650110000000",
+      "mapIds": [
+        "8192617618",
+        "8192678156"
+      ],
+      "teamAId": "623",
+      "teamBId": "629",
+      "eloDifference": 110.63874011943358,
+      "reasons": [],
+      "teamAWon": true
+    },
+    {
+      "seriesKey": "opendota:953308",
+      "cutoffAtUs": "1740662708000000",
+      "mapIds": [
+        "8192853077",
+        "8192947707"
+      ],
+      "teamAId": "302",
+      "teamBId": "611",
+      "eloDifference": 106.36796707123176,
+      "reasons": [],
+      "teamAWon": true
+    },
+    {
+      "seriesKey": "opendota:953368",
+      "cutoffAtUs": "1740675300000000",
+      "mapIds": [
+        "8193165788",
+        "8193280233",
+        "8193365045"
+      ],
+      "teamAId": "1",
+      "teamBId": "2",
+      "eloDifference": 128.04683536476455,
+      "reasons": [],
+      "teamAWon": true
+    },
+    {
+      "seriesKey": "opendota:953436",
+      "cutoffAtUs": "1740688920000000",
+      "mapIds": [
+        "8193463396",
+        "8193515068",
+        "8193562371"
+      ],
+      "teamAId": "318",
+      "teamBId": "607",
+      "eloDifference": -69.86851234272785,
+      "reasons": [],
+      "teamAWon": false
+    },
+    {
+      "seriesKey": "opendota:953894",
+      "cutoffAtUs": "1740837370000000",
+      "mapIds": [
+        "8195843134",
+        "8196015197",
+        "8196103081"
+      ],
+      "teamAId": "1",
+      "teamBId": "629",
+      "eloDifference": 70.66893344096388,
+      "reasons": [],
+      "teamAWon": true
+    },
+    {
+      "seriesKey": "opendota:953997",
+      "cutoffAtUs": "1740854760000000",
+      "mapIds": [
+        "8196288391",
+        "8196380751",
+        "8196485303"
+      ],
+      "teamAId": "302",
+      "teamBId": "623",
+      "eloDifference": -24.46464622456847,
+      "reasons": [],
+      "teamAWon": true
+    },
+    {
+      "seriesKey": "opendota:954165",
+      "cutoffAtUs": "1740916506000000",
+      "mapIds": [
+        "8197311299",
+        "8197456312"
+      ],
+      "teamAId": "1",
+      "teamBId": "623",
+      "eloDifference": -56.19103385983294,
+      "reasons": [],
+      "teamAWon": true
+    }
+  ]
+}

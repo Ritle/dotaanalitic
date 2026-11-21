@@ -1,0 +1,14 @@
+{
+  "version": "bo3-history-volume-v1",
+  "accounts": "all distinct account IDs in both included first-map fives from the two frozen BO3 registrations",
+  "fromStartInclusive": "2024-01-01T00:00:00Z",
+  "untilCompletionExclusive": "latest registered first-map cutoff for that account; apply each earlier series cutoff again during replay",
+  "providerCandidates": "OpenDota professional/premium league, tournament lobby, positive duration, result present, outside all seven reserved editions and registered series/maps",
+  "reuse": "verified exhaustive account completion intervals only; limited recent lists supply candidate IDs but cannot close a full page",
+  "batchIntervals": 5,
+  "distinctMapsPerPage": 250,
+  "pagination": "numeric match_id ascending, strict successor, initial cursor 0, distinct map IDs before player-slot expansion; a verified short page including an empty page ends the batch",
+  "partial": "retain query, cursor, response hash, observation time and last complete page; on missing, invalid, conflicting, truncated, capped or failed response keep the batch open; retry from last verified cursor under provider budget and Retry-After",
+  "details": "deduplicate across accounts and batches; review local inventory records and verified cached bodies before one full match request per remaining eligible candidate",
+  "scope": "request planning for exposed historical series only; no forecast or release decision"
+}

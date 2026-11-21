@@ -1,0 +1,5232 @@
+{
+  "format": "s309-bo3-first-queue-coverage-v1",
+  "receiptSha256": "ef738b60a41455be6647122cf74c2c2b9b7f508777ec4a1490b337a31158cc1b",
+  "queueHash": "3bf4bffd89b4a1c876b51facf40df6b45b675b63cbe1209c29755692675b4ef3",
+  "codeSha256": "c34c89d2b8440e8cebd9b781694757d70ed3561a9d68f9bc2197c200d87fb486",
+  "minimum": 5,
+  "denominator": 268,
+  "scenarios": 215,
+  "missingScenario": 53,
+  "baselineReady": 21,
+  "summary": {
+    "cache": {
+      "eligibleImported": 126,
+      "conditionalHistoryReady": 195,
+      "featureReady": 195,
+      "identityBlocked": 11,
+      "historyShort": 9,
+      "differencesFromEstimate": []
+    },
+    "full": {
+      "eligibleImported": 131,
+      "conditionalHistoryReady": 199,
+      "featureReady": 199,
+      "identityBlocked": 11,
+      "historyShort": 5,
+      "differencesFromEstimate": []
+    }
+  },
+  "rows": [
+    {
+      "edition": "17891",
+      "seriesId": "955788",
+      "cutoffAtUs": "1741421040000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "b6985601322d49d2a8a9f8b62be227477e68ebad9970bf89c71da1799759369c"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "a2c8ae54284ba5a6ac3ca86c7014241ab26f32d2d35e30944d1e608fc716848b"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955790",
+      "cutoffAtUs": "1741420851000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "da2a13409d50f5bffb32e40251d3ba7f61af6fd919496016f4a0efde7524c459"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "7e9970ab5bc25b6a9938f08a538f2c2b195482d155dd5f5b2c40c944d0f3f370"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955804",
+      "cutoffAtUs": "1741429902000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "5e25ea40579f68ec71325c3bb8a7a0a799d658e8696b21df2fa1649409f43d26"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "8d59dcd236d8cbc51bd9846f36981c6d71e151f47324657346cabc96c21506ee"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955841",
+      "cutoffAtUs": "1741440730000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "66623580f3d1c7275bdd1b9900ce52ae1bd2ec98b4c248be7904020e212a9770"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "eb1866d9968a69726aa8d42b4e4aa91bcd5e5ad09159f6c4004fbba28ec4c325"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955820",
+      "cutoffAtUs": "1741435378000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "fbd1978be668cc1221d130d66ab91ea86d3c534a1a9d163ca8cc85a69f231c70"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "286e9e0bd41533ed27234d4c6b8fecd50f7631d51f7af65c90ac1e7bd7c397d4"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956061",
+      "cutoffAtUs": "1741507167000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 8,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "51cf1f04d7cdb8d3a897dea27687709a568c3f2b7d5ea84926c877d2cd198cc7"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 8,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "f330937d7f1162c976556641f0f8591920c121dd8176662f80aacff5a0091ac4"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956060",
+      "cutoffAtUs": "1741507338000000",
+      "baseline": "identity_unavailable",
+      "cache": {
+        "status": "identity_unavailable",
+        "missing": [
+          "439345730",
+          "392006194"
+        ]
+      },
+      "full": {
+        "status": "identity_unavailable",
+        "missing": [
+          "439345730",
+          "392006194"
+        ]
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956134",
+      "cutoffAtUs": "1741524052000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "193c26bd4e4640c1b7425d52050759faef30ef3f150340748c35c82f36bfe6f0"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "a4ad77654a9938ca5d22ba7b47e908e4632bc9f08f79c9d3e4b046407372e994"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956092",
+      "cutoffAtUs": "1741516141000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "4de2a2ec94f1d1b7ca77c8740624a1dca6518799f7d9c9ef65aa5872edcf5005"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "22ee6db3404341378196ec88dc686a234f69823f9c76ec07a1e2a57db96a05ef"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956212",
+      "cutoffAtUs": "1741537328000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "f0f57bf7b531a4df2958bb7285c4cd4349e1ae0789c8913ab927fa94017f3eef"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "20cb69a69f147d0ac872ed2b2ab810f641facf6afa3d257de9345f726dc2d957"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956169",
+      "cutoffAtUs": "1741529877000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "778ca387e33e0f9b8a1bf9824196f89ae5336333e1995acae67d52d49d1fac99"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "30593dc1c6283e28e15d2f9c3178d2c95549a53e23cabec65d93d6f645e29d11"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956250",
+      "cutoffAtUs": "1741543299000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "f5840e3a212b175beeeea30ce4e2f5db0bdb21ac34f616108ef3f96f9b4c2453"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "759161bc83547fcf079dfab776c8d4d9a49cfc021220ffc963adfb128a2dc4c5"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956463",
+      "cutoffAtUs": "1741593612000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "96f16af5a1367016c100aedce5848a1fc19ac92b6e329d0a923f21433f080ac4"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "f3a610d2bd83d1b5180ff134d6237fe0f4d0c72ef548eef559570e57842dbd4c"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956462",
+      "cutoffAtUs": "1741593770000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "9487e683892fd659cdcfbd5453cec5043d1b7272133ac7f4acad21de6db8d1eb"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "70e959808c970f7f7ede50e47e8161f6d6b7390c2852886582bec81aa1d51b9c"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956472",
+      "cutoffAtUs": "1741603566000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 14,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "41e1bada293d3e8729b7b5a21220f662f603a6ccf6304da134f4546c2fe9e36f"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 14,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "c0f81a2ec45a2cb564b26f4efc43e6496075d103dbc09223c97f6fdad5bd64a0"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956475",
+      "cutoffAtUs": "1741602723000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "926e5ac75ecfca77d55282b5e19a6ab49e4a7fc85b6eed1aabbea31e9c49303c"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "ff482c2d078a7b19f0293ebe7730d55944a37f627bed5896b46640f936ce4639"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956489",
+      "cutoffAtUs": "1741611002000000",
+      "baseline": "identity_unavailable",
+      "cache": {
+        "status": "identity_unavailable",
+        "missing": [
+          "392006194",
+          "439345730"
+        ]
+      },
+      "full": {
+        "status": "identity_unavailable",
+        "missing": [
+          "392006194",
+          "439345730"
+        ]
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956504",
+      "cutoffAtUs": "1741619709000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 34,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "c15ac3d0a7643836b92eb7f2e0c22fd8f4cf7bb31673855a4697f8ca45e0932f"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 34,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "0cdba6452972ad1e9c2ccc675827b6420ee97f7df57ce8a2174dc81609f1b06f"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956520",
+      "cutoffAtUs": "1741623661000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "56139179578850ab63f33168d2ee2d40e6a5bc95d9795c9a0b0a2566f86952b4"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "f0095348ae3bf10a94b4cc1cbefe12e9c19e137731cbe8ba5a79a1dc39c32f11"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956686",
+      "cutoffAtUs": "1741680066000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "ad9d8849dbf1e893390bf454fe6a0e2feef7cd8f823b1b8c37ca934369efef06"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "d4ac33e42101e3def7678592f426a5fe765d054b738077f45536fcbdd96252db"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956687",
+      "cutoffAtUs": "1741680134000000",
+      "baseline": "identity_unavailable",
+      "cache": {
+        "status": "identity_unavailable",
+        "missing": [
+          "439345730",
+          "392006194"
+        ]
+      },
+      "full": {
+        "status": "identity_unavailable",
+        "missing": [
+          "439345730",
+          "392006194"
+        ]
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956694",
+      "cutoffAtUs": "1741688111000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "b65dc4e062747fe1ae06546d215a4df1dd142f80d2b3ccbd70d3969af248c5ce"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "6f3bbef2c89de3bcb5c4238fd5b6aa99463502d7820544823f95568209713974"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956701",
+      "cutoffAtUs": "1741693749000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "e836a809113f5abed3cee9fdc5d1c4161e5f949918284978ea532e8ac9ac4c7b"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "89a6fa7f62a4addac00ee7773c04ee18857764d0d86a52fc33421203b79b17b7"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956715",
+      "cutoffAtUs": "1741696421000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 8,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "07ac29c1aec4116aed45f9ed7db164b9a8d37bfceedff39992bf9f623f369345"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 8,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "276f5dfdfdaff2879e6b985f2e0e881e5809711df02945bf7f470c1aec649620"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956737",
+      "cutoffAtUs": "1741703800000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "5aa67fa9be85b970512fa17fc3b9ddafa93b1e7ba4721034f3e66d5806d7ab4c"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "2c76f2ccbdbf859267180d75c2aa4829f54f935d404c650bfd21c3a824159d15"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956976",
+      "cutoffAtUs": "1741775555000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "d527c631c71d6b141c8847cdaea93a452035949cd4ffdc2534d40bdff1d0e401"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "413493071321ad85a5256a95c0b74ad80a48e7759bb27265245bbd068331ad46"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957002",
+      "cutoffAtUs": "1741783761000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "d147fe25550d05b9085169c0555c55dcc438b638859742f26fb4f526b61282f4"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "56734a13a59bc2bb2530f977bc0b1bc1d732f02088e94a256ad745256b6d9869"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957248",
+      "cutoffAtUs": "1741852835000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "3248c25c5d65149958e6adb217e1c01d9242b78ac1dea3884497370669af90a2"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "b416949e5442e21ebd201fba288c590645951d41d1ebc6cc8de66473c2fc0ad6"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957260",
+      "cutoffAtUs": "1741861485000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "a1d8dd54157412538430824d67e5d308cef3a78c531a448338cfc8f72b00956d"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "dfaa8ef99c51c51e8213dcda6a35406857c530cba5146a66b03ba78c03c71dcf"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957323",
+      "cutoffAtUs": "1741884294000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 17,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "a803a1b0bc5552b1962ec6b663326b6a93afdb379333f842dca8bc2827807128"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 17,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "fd938a1a51925a0093b9bcd1894889bad75d96ba84a91f50dfd6014756099626"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957659",
+      "cutoffAtUs": "1741964064000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 8,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "9432d8aec79316b72921e2bb0356e6ce11e2365ebdb3101c749929a0d4f52a20"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 8,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "7a3875320adfbb53c14cdf57f7c1c45c6e2d9d302f80c4ba511c09974d5402c0"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "958030",
+      "cutoffAtUs": "1742047250000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "b88057742a6347ec515f8f6189e939b8c57a2c6a4d1a2bfe69147a1151e5df8e"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "b1458c32eb1ae02905f27081f94573fb64ea26cfabf4181c7b0c2964e8f528aa"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957590",
+      "cutoffAtUs": "1741939264000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "36d1a714904e09c402875c2abe3cd41131364be51c66b599833c2fe32c357b3d"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "74f88accb911f6a56c3d680f890ae30b061cff48c9be1b0c7aacb9364d1af1e0"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957980",
+      "cutoffAtUs": "1742036277000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "d78b70600115fa36f8e50cd45f58ab1be132d770f7fcdf6017199fbea99134f4"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "a66f1be7cfe465f6d958ae60e490a34cba14175267ee702dc7927f2b51ad2f57"
+      }
+    },
+    {
+      "edition": "17891",
+      "seriesId": "958284",
+      "cutoffAtUs": "1742115729000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 269,
+        "fingerprint": "3d137317717df94b0cf60232fb92f860213e4cb2fefb00eac3ddc23c2fd485c2"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 274,
+        "fingerprint": "aeb8ae9ba59e27428078d03908c523cef8789cdb872199424750a9cfc8c990be"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968837",
+      "cutoffAtUs": "1745046084000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "bfaed134eeb852d9428f07f33dc92600875a16cd9809e593d6d0ff439f5a1072"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "2c73d588103c8e51abca009160c6d13ab6685e60d378d3cdb7422c6309cce464"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968836",
+      "cutoffAtUs": "1745046113000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "27b4c9628f77ab066413f1a423b621f6d574ab9d9a77b14ea8a5f028a3039e30"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "6ecb34d8d1133bd192b3943c5334ef750eafde8fd8a2297b24a5c381d2f6d797"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968909",
+      "cutoffAtUs": "1745058731000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "2307d53c797528d26e6ea65c040be21461a5c9cd9e4c33c4923f7b28539bb31a"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "0c216ca339a47fa0ae562e94934259f80183c164299892690e54fe3068983157"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968919",
+      "cutoffAtUs": "1745060015000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "3e45c310f6f2e418ebdf8df493dc7c30fa269a4fbf2ea95bf6a104dbda55c775"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "6c8e453e0abbca6d908da2bff4b6e1de1c7035460e5cec665f7b11f25ba35e16"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969006",
+      "cutoffAtUs": "1745071218000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "24056de556fa76acc0dcb0d0e3295c6d6bc29104ab3873ef8657f3bfa1b5f8b4"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "5cbfc6c9cc21673cd5776c551bd8e9b577e1c389704ad430015dac61afe2ce36"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969082",
+      "cutoffAtUs": "1745081023000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "746feb7ba2c761b21898983349019a9ba6db682dcbd6d38cfcdc974817fb913b"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "913ad1edd647ff30fd02be1962803c7f7c629d383adca76f9e06047feee3e0ba"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969060",
+      "cutoffAtUs": "1745076614000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "40c2c233a54c5e9bcd2b76afdbb63eafc0c128fed12e2d0312b4cef0ae8d2996"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "a9889ddddd4e0f77a96ad149497faab42141a26565dfabab254fab1cdbc2700d"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969247",
+      "cutoffAtUs": "1745132482000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 9,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "477bdd4ea3cabee995e35d1c12a7ce2705b158552d5975e31c0e22e4b1687b52"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 9,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "08b59c8e7686a6a6b4449c5763d8fc01dc7157824590d0309abed052570f284f"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969267",
+      "cutoffAtUs": "1745139602000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "f7a9ac63ed9ee21f81f2e8caca95362be10f5c09ea27de69bb30f4e9ec0be1dc"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "b1596f2fb4d21baee2bc8fc6843a22286e1c2d67abccf8581d98699dfcae62dc"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969323",
+      "cutoffAtUs": "1745150936000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "7d717fd2d50cef2ed28c76ba5a6a5e4bb409e27603d54d57898f99c6e428f5cb"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "498aa0206508fae7652613a7ee4b517a46c6bb1f23dc0d1b67d01e198e5c04a1"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969315",
+      "cutoffAtUs": "1745149546000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "03ff79e56890ab5047a9b4990e5496592613df3181661669beb93b9a15baef89"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "ec55ca359e23d73a20e3fa8285234377c248dc534959900a9b8a1200320f0464"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969383",
+      "cutoffAtUs": "1745161588000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "ea37b6c4536f49847c4e16756994cc3de5d68e1425b2a0f947da8cee04e8432b"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "80f458a823f5ec32ffb747429a0b2cf5a5b200037efefea7ecbc21a02edc6d61"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969365",
+      "cutoffAtUs": "1745158488000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 15,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "6b854e9a2e28acd351ed3d9b6642882939a7df78a15b7e5ae5841f0329cca2bd"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 15,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "820ed67fe3844672cbac8633f9e6804e93ef428b1979d4656c719cea1e385b55"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969592",
+      "cutoffAtUs": "1745218791000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "53b395904ed670ceafac0e06bda721e909ce4fd383f9d6c04d450a60d650d1df"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "0294da968c7218eb8104dbac2906bdff656b12b03281c23ac2047f60bebc196a"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969593",
+      "cutoffAtUs": "1745218791000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "0a6e602cc7a3bea51f9a09d7ac3c0f27f2d82aaf8193858ae50ecba9a6e3f80d"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "3ca2b60feb7d310165118f219046bc9665f9d96a03280b82bed4c32e0157115e"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969608",
+      "cutoffAtUs": "1745226563000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 15,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "9161214c9aefa452712461c02ce718f568f30b62df7c1d43ca17b6f6f80e8537"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 15,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "a88567338ed0ca22e6cdaf542cc8c384fc635b234ce5e38e8a096b2b2de55193"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969616",
+      "cutoffAtUs": "1745237792000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "8cac4705e075212f9efab3283a00a1739c4c14c0ab1acd0fbc3b07ab4458d449"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "b134ee4c219556cf2e71fa4cde553e4328c3b5e452d04f51dd22f05dd18fd726"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969621",
+      "cutoffAtUs": "1745239653000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "eebef3ff122e40076551a4991cd591f40a47f79e0c222e86ffaf7cd89a725d2e"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "fe732676571c71523de36939264c129a8523af9bd0d29eb1f8c8e1270a6b0a02"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969646",
+      "cutoffAtUs": "1745247848000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "fe7fab77efc1456f9e00af3488f067d002113a88a05aed0a87635af80fa3ba19"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "156925fc8c256f405b9963fa600df3ece8b6fdb9ef411a7d8789f9d3a6d7be39"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969793",
+      "cutoffAtUs": "1745305220000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "32c1f6f31993def645f59619b3316bafab11c213399bdf609da04c338ed266f9"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "e16b83fdb68030d1bf07bd7346f430ebff0de56f2a0d20651e69a3146a31a7e6"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969815",
+      "cutoffAtUs": "1745314221000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "53b53501086839dee3ecc20bc7cfdf211ba8633d1447d032a28dec3fc42a7dde"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "83c3d13c9591c08d6d374ecdbaf0f4e85e2a0939fe7b8e405a2dca4721a8ab7f"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969792",
+      "cutoffAtUs": "1745305212000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "9054ed9c7a549c08c52f2e1cd2e52cbcb416a699a74b9868806b8d0711f2d095"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "819f3100ef0b8eb7f6a9c6eacbed9a1f3baa89b2eb61dcd7333654799eb8c0f4"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969816",
+      "cutoffAtUs": "1745314935000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 15,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "281636717f32195fd57f816c3165042233680a353482f8f8aa9f1cf93c330114"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 15,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "3c62bb1fa5c2817757c16f07ad88cffe5cfb6a27794b4841bfc83bd6e7aa16ab"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969851",
+      "cutoffAtUs": "1745328315000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "0e831f2523f6ccc4fd5fd4d2fd2534d0be8f128d746b5fcd560fe5a3dbf67872"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "45be7bb61db8e2156e4e2ab9dfd6a83988619fe8e2d255c4c454ba868be070fc"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969829",
+      "cutoffAtUs": "1745322183000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "d64557ad3493e93c3b44a1b71a42a96b84832cc0574bdf30aa8b162c97d86781"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "9ea2a9ad3c706b01fc202c5279e95b6073f3aa445b84fd2a1f46ba821d91f39e"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970113",
+      "cutoffAtUs": "1745391627000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "96c3d9caca71d4dd0179eabe2eb1053b9f5752e383375f70381a3837c526eba1"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "95fc23538d3aa91fd45aeaabb51d92cf46074c1d5e0037141503fb3f15395eb0"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970122",
+      "cutoffAtUs": "1745400528000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 9,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "0560a676a012a8f619fea8e0b3d4537be95662470529938fa39a2c2493010645"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 9,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "d979d2132baacfd6e589376330e01ac9b61166e94418166f6afb458714b5728e"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970138",
+      "cutoffAtUs": "1745409477000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "ad1dbcc4246a799b0f17754857b15bee642e74f26ae6eac355b8f9ddfed82356"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "2caa78f386ebfc7364d282632cdc468a113041f61edb0de0bdb2048d418ecfba"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970355",
+      "cutoffAtUs": "1745478028000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "3bb262764c5614374a718a80e2ea96218ef1063728a022bbe86d56b034936002"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "5f34404edcf7d283d99c39a3b20e5d6c14ce545ee51473cf1fd82fccf3434fc3"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970410",
+      "cutoffAtUs": "1745499679000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "f9e164a381a89a5c2a95c595329b4f89256068f6b99293caaa19710f82bf2836"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "1d1f348c08ae211f6546b5702e8a83fe1dfb2bbdb3ad4fe8db7200994e41cda0"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970445",
+      "cutoffAtUs": "1745507381000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "2f573a82511ebd2aebbccf8e1fa3ec95215ce48ae765a81c277e6af47a8397a7"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "59a2eee56b805fef1760c41d35bf6a651bcac87fef1a239ba2085c4a96c76c2c"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970766",
+      "cutoffAtUs": "1745597062000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "f060773ee7f82bcddf8d1f798a88dfa1d34f770691390193b12069445c5354c1"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "47b0d517ccc815d1076851f32c695b6a8894cc9700483638c628efcdbfbf2cfa"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "971121",
+      "cutoffAtUs": "1745672950000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 34,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "5ae45cd2caa2ad59c6a30330280a4b1bc4bca29e6f2a3a110c236626c5533088"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 34,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "9abd308273912e4d1a398bdefc29925d09bbf30e6e7e5da1ebd232af9ae8611b"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970675",
+      "cutoffAtUs": "1745564450000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "13eb2bd3fc8bacd7cb79d9211a12e277eb687c2d7f9693b11b8f414b30bb477e"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "94ef4da5a6501d6c1d2a62266ee23bd2e28d26d9000c7498be0119c29e01f77d"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970689",
+      "cutoffAtUs": "1745575002000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "fa02284b687075f48daa9a20dc2e35c8e281042b6f6936695e0f7ae6880eaf49"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "10a8788460bb47ae25eb11b6713340072dfb9d22fdf91e2ef3b08333cd9a198e"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "971009",
+      "cutoffAtUs": "1745659309000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "6ceabc1b6dcff34fa5869370848f16788174722c9d55b3690587369493b07e09"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "11d6cd6ee439ac84a8eff8b6cb45a9ec712ef32bfcc8cd6bf3bdb4fee2b16b71"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "971213",
+      "cutoffAtUs": "1745685419000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "782b5713bf09d6341736f9a34ee6273978dd1bf4b29037b0307bc66dfa24763e"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "95aa441efcf84c2ef5186867543da5d8e0d5cf5434f0bfa59562795e2121bf4f"
+      }
+    },
+    {
+      "edition": "18058",
+      "seriesId": "971400",
+      "cutoffAtUs": "1745740916000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 299,
+        "fingerprint": "709ac6aa052bb347af352659ed91553e9580e706acba903cd343c293714393d0"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 304,
+        "fingerprint": "ab1ed9a22c32bed42feab9c4d02563911cb8e6a6e3d46c8cac78a0e6004ba30f"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987267",
+      "cutoffAtUs": "1750489259000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "7ceb31121f250b992f0672898dbd9804039cdcf6ae1b496fbb06fad16e7b7c8b"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "dcad961d656e3e4bd3143207553947d1d5a008087ace95f82a6eb9e0831093cd"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987268",
+      "cutoffAtUs": "1750489249000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "5de6c49d523d130f07e26e5afb2b3820ba417397c119fc03855422ba0a34d553"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "e0994fd0889596bb73b0d70cd28a6bd6c539cfcbb2f459a19da2095f1532767f"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987279",
+      "cutoffAtUs": "1750496539000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "8e21443d5b2a6b68d198d7b13665a7e7bef2fc6922ab0cda5f73ececbda33916"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "4d588ccd70c94891463f72cefa5804210f2d23226fd0de6933f69c5f9e2892d3"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987281",
+      "cutoffAtUs": "1750498072000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "dca0be694ff430fd4d48eb4c977d27a35b65b6d985556ca27c88a73e7eaa800d"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "3842bfddcabbe7d5a6b8596a857af62488019277091b0ca2d101a0e678cc3f14"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987320",
+      "cutoffAtUs": "1750508851000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 9,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "4a881859235936682592d99617f1b22f5a198185b43be8061d478dedbdf38cf7"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 9,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "8786b66ecbdf548b09d09c75cf3a0369b52fbd524b3c13a1625fe5ab308cc361"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987323",
+      "cutoffAtUs": "1750509213000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "26dddd8d339b9c688a012d0f4e59b3b9b73c3e20e73b3ac2a6dece2481f93de1"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "1b0015998c0db44ef067ed5d5ae8c07eaa358e93b1bf6dc69055a24eeef11832"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987391",
+      "cutoffAtUs": "1750520890000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "46f04aaeff348646c60e934bae858a36de2ad2b14cb58b6c4340f76c5dc2a39e"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "3b113679d21df42fefbcf78d7bc1c2ee0f4e7bc44221dc18c6a3791ab198365b"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987579",
+      "cutoffAtUs": "1750575616000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "c08701b5bf114a6b392b17caa26aaeb7118df6eb058c1b4a5e3892bb0dc9eb92"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "06d607b6eefd909c1487d691e7e8451e038079c6b6d9cc3df6dd8d39563acbc1"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987578",
+      "cutoffAtUs": "1750575731000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "273ed3dae9f20725d281c3b26e4f9b59aeb7cfa2a3fd85b56ffeed6085afe146"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "e1a3cf1884901a5b1b671fdd8e96c83886a81f9057b8e0a0157761faba9bc9f9"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987609",
+      "cutoffAtUs": "1750583506000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "b5ab4668217ac76b42167d93136d91f14e60eb73539b15eef19c881cadc4cf58"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "a555a0c45d0be29cdabd697ac8bd2e5e8871bcdf1af5228545060def901e76d2"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987620",
+      "cutoffAtUs": "1750584287000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "2bdd008ff15c33332cdba16162283f25bbf6c9cd4872321c03de634460a28a2a"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "82e11e67904f93d79512b17771b74579ae40423c3a334adc32713e8c8671b33f"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987678",
+      "cutoffAtUs": "1750596019000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "d701d9fadcd3fdf99b14b4eceeecc4b5f7e79fec0f129285a57f3f68c22918e4"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "4c08073e98dce2131893bc1af7f42ed3809c4e3f328c7bdd1b2d23ec509edef7"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987648",
+      "cutoffAtUs": "1750591437000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "f7773f13f0c70092187031abcbace6b836add2b3e16fff0421deea9f1e135f71"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "fed14769f4392cbdae381b535d62811382d7fa2d90b29c445ce0a6c268211663"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987931",
+      "cutoffAtUs": "1750662012000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 15,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "72cee10169a487d113ad74fe06a698cb402631970b5a536bdd406e9fc2e9f269"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 15,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "1b6cbd3e5bf814a9b52437a09683df9c64640b2ba90c4dddb246395d47d86e0a"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987932",
+      "cutoffAtUs": "1750662024000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "c30842ff9811ff2134aaefb96ebbee254f2048f0e4eadc42ba0f27392bc74400"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "d752334954581ccd859248d544712d0d3b193c645568b3d0b90ce3a3858e65ed"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987941",
+      "cutoffAtUs": "1750669486000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "e4118305124deb82f4bee411eb0c1ec5da8364c576405ee10fbccd3887b925a0"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "cfdd2c8535533180871a7a2a5b21c2e64fd45dda87a40ba9f0c23d4e326ef3f6"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987942",
+      "cutoffAtUs": "1750669754000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "a47985110a3073188c0bcaedd8d4d080fa462a9283b2add563d6b133bded0178"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "97a9562fdb592071d09739193633148fbe26e0ee8fded452822a3e82cf1c584f"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987957",
+      "cutoffAtUs": "1750678468000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "c8f89215b25a1572f6d6b8ffed5aba1a0168581c09cae603174a11d077ce9454"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "c5104670d6c5cf9485fc74fffa4670df23833fdee00b515bf0297c9b74d3f73e"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987956",
+      "cutoffAtUs": "1750677592000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "2e21c2f3e488afe0c4e2ad76bf7dfff13c824b62e3df5926b8c8ba8ba547b306"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "78e0eadc5eb1a5493eedbb8b0b1ad2b88dc6487d362a32da215fce8538315b45"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987996",
+      "cutoffAtUs": "1750686803000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "f0dc067cce32990d9cdc2909c9eaa5d60d2aad636535cf083137c721b60cab02"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "076a32a3a33181dd3c84236db91a95412ead1af5a08bd61bb87c0c6ddcb56f81"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988164",
+      "cutoffAtUs": "1750748416000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "3b5293b1b1d338d5ea1e8fe456d18cac2089cf152dced7929ec2fcd2b2b54f1f"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "06d0e40bee70b5737a885e9e36a5b2a9972592791e8dfc399551ac12efafe6f5"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988165",
+      "cutoffAtUs": "1750748405000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "e1e12657ba94d304a38871a2178049cd76e5960e26397f5a3afa16d2f9d15c2f"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "1cf7d62aac59f3de84f7d831ebec5316fe3216775fcbc8c99a8a0f864c9ae178"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988173",
+      "cutoffAtUs": "1750757434000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "262f8ca3b125c54a27a75d39f9aa6c6da2c6e38e240abe601fe3b4f86f55e6ff"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "30f77b20b281c984ba81cfcb2e827e31c70b129f3dd0aa999c38d8cb5c07c7af"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988169",
+      "cutoffAtUs": "1750755854000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 10,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "55f54d8d1b1e328a9c8c9ca87d69847332d9fb8afdc090dc32143a45413ce639"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 10,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "7b05ff11e1b2aa291c6d6203e32692fc70fab863e8a73d732558a2bae5a3c07a"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988228",
+      "cutoffAtUs": "1750772737000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "69733d29da7af8ab83adbfc4a2fe11eb9697a00af056cfb4df2e644786452f62"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "c88cee48276ae3cb9d20bbfd246204f86265430060d2a71e5314ad48363889fd"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988193",
+      "cutoffAtUs": "1750766532000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "ed8a003577b9bf6e160ee295bb125e7162baa8a2b45c148e909e017a467d5391"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "0cd007561f2e3bdb01b3e761500933ff212536ed6aac036c053fb745ad108542"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988399",
+      "cutoffAtUs": "1750834875000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "3ceb77ac13aabf4b75e83c7ec7788a9c73a8dda4c96643b867936fd44c821240"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "d60351aa4bec47952d98a165411259c83e7e994efdf19311a8fc5b6060482cb1"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988413",
+      "cutoffAtUs": "1750848701000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 15,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "fb14479dd6796df0a12e6756b3a28295ed227d60b10b9f7b8e6d3a28739f6aa9"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 15,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "ff942f0450a69f25aaee3544d299cb808091b676c4b931942181c686699c835f"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988439",
+      "cutoffAtUs": "1750858724000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "9f0b384264b4210df09a4a44b7998fb1f3c5fc08f97e0b426dacac7d679e2029"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "9673baedcc221aee8d10f453dc27b25205279fe53673f74c7235f55e678c8774"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988592",
+      "cutoffAtUs": "1750921298000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "f2a3a394da340bfd56150e6c43508a43b893bd105f8254edb3946ccf514a8d20"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "747f979ee030734dd25b2886c7506b863aa843e6ecd67b01fc2f01e4821f49d0"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988606",
+      "cutoffAtUs": "1750935922000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "d0d99d8112261424f20a87fd7470b426b3bf5d26cc0681fb442edbef71ce4fd8"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "8493c95e10cfcc9d8850c8290ca21e8523d662add62fa0580ba383afc158df8a"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988675",
+      "cutoffAtUs": "1750949184000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "9d4884d7a0f295089f89157661849d72b73652ec9a51d83c7e2ca6fd8bba00d3"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "1acc0e51270166ce6430520fe7cc7dbeac64a6590db26d67b854c9bd125a64cb"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988911",
+      "cutoffAtUs": "1751025676000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 15,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "9de05cf7557ef09d0354270dab3e2c221c4766a2cff5396ef6cbc7afca453c8d"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 15,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "980239b71e70f91be0716c5ddf06bcfeb989675f662060ca3d6fa25c35fc9934"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988960",
+      "cutoffAtUs": "1751034140000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 34,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "3861a7576ef5cb98c11aa706838d4f50559971c3140413124bf24585947dd9ff"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 34,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "35df7a09d0e02a097e278cec68a74221777bf50b5fd1683aa7f50bc1a7a15d3f"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989168",
+      "cutoffAtUs": "1751111389000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 19,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "65c32963ee9bc47d6fe157884d15b82dde2448bdf213082477b6789d74ba5221"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 19,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "c8fbce7a869f84b66e3b6158c1df51242051e621669c50dab7beefa54fd79cda"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988891",
+      "cutoffAtUs": "1751007704000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "3d529af3765cc08036c308475e01fb2662f8c5a643566248e6deb182f92c9815"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "6a118f8e0fd322972405b2e31d516084c2af691cfe9d6a9c351517d18e5157c0"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989150",
+      "cutoffAtUs": "1751103042000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "c7dc6c0eaeb527ce6f8c5c179ba17300b22629ca3bb1b0a115e6746819144dd3"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "a7e642b78e12b3fa0aa34ba2605c3b97f89fffeae07ef7f8ad1dd351506153df"
+      }
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989471",
+      "cutoffAtUs": "1751184379000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "3c910670a5320656ad76487ccb61276654ae321d2708616e1b6346d74240ab56"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "456c32bb9d9a15581c35e55c99c5339e40817a5ba378327e40e09a337d189f4c"
+      }
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992562",
+      "cutoffAtUs": "1752248401000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "075a35337c49f9379f84fcea9690600674624127aea27f04271da9592fb2faa2"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "4044db37a3b6013e9353fc860f745e3e7a1266eda2d32cb2b75e9ecafbb701bb"
+      }
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992565",
+      "cutoffAtUs": "1752248435000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 32,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "19145a4a3dbad0e439e899b03dcbed5dd381bda759b29b3b57e1ff61356b0e87"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 32,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "7b80fd61c8bfe988cb026d0f5b291c0a73b3feb99e786cffbe842ad65937eb68"
+      }
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992768",
+      "cutoffAtUs": "1752310800000000",
+      "baseline": "identity_unavailable",
+      "cache": {
+        "status": "identity_unavailable",
+        "missing": [
+          "861414087"
+        ]
+      },
+      "full": {
+        "status": "identity_unavailable",
+        "missing": [
+          "861414087"
+        ]
+      }
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992797",
+      "cutoffAtUs": "1752323402000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "4e379b636fd0fc14e1cc9d3862368210254baadf82096dab74d5669dd8e60fb1"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "231cca80b48ff5fab283d63a8865f720f9a1f7f71362c66b01cc16e7d04af049"
+      }
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992888",
+      "cutoffAtUs": "1752336001000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "69eeb550c7be94d5ed7f4a2fe1023021d5fe71d306ce8b7b9855cbb4da18cda9"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "2759208aa59dc6a9507239a23e627e7d4befee30f018aedacec7285446a9ac9e"
+      }
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993134",
+      "cutoffAtUs": "1752397204000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 15,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "6f22bad836ad977163252f9a693640a790a2607eaade5ce3718a5241463387d3"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 15,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "ea14152846018491cb6df42556a909048a438580045755586412e10416868cdd"
+      }
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993229",
+      "cutoffAtUs": "1752409803000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "b4ba9e8b58c47ecd9885d26d91d460680d191cea98a171a2621493926304895f"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "359b75bd51872b804a4224313e06c0d98ff4c7edc55095082d950399f05f9a07"
+      }
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993315",
+      "cutoffAtUs": "1752422401000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 11,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "d645875e0e776899cc33d299f35241a7f6391acdf7a459b70043dbe8218c5274"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 11,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "7d242655f24958f84ca4a5299408da0233488882c8ca61387d7736c8eaa2d884"
+      }
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994000",
+      "cutoffAtUs": "1752669984000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "7e21411bfb7afa69b276502d40a3fc6e2bf5e2a481552b269392d397cbbc1069"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "50558aeed4a25bd75119a862905a7e51ae7dfa8e285a5030f31b6bb4612c8ef4"
+      }
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994193",
+      "cutoffAtUs": "1752742907000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "1e1bd986b351caed0d795068a38af2c6fe312d720af91394e1be8133dac2886e"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "638c1c92242ef16f841b0e0529b15ae98894a3d0f9f32434bce8d13d13bb4eeb"
+      }
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994239",
+      "cutoffAtUs": "1752759399000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "67d7ed99ad43a22b2aa69f41551f19fc5a71132e19dcfee2d9f257401902fd73"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "f99e3422e112df38b08a036136449cf94deeae3a2bfc7fc24ac159f1365e025b"
+      }
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994512",
+      "cutoffAtUs": "1752845601000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "2d7e07eda1c2bd67886186565fce538c049239ce87fb3d101c28bc5d1ba7d5cc"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "c1ce1bd53a90babe9bb637e59824dfff88d5e7b9fb54b2e554ed81bc22216196"
+      }
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994742",
+      "cutoffAtUs": "1752919198000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 313,
+        "fingerprint": "cb815682467a2eb52b4954161457710450414527ec41617d6383cbdac9d9cf09"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 318,
+        "fingerprint": "55df157309f25f649679c509a470bc8519f0fc19cc88f6b319a9c6b846401b01"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008276",
+      "cutoffAtUs": "1756973140000000",
+      "baseline": "identity_unavailable",
+      "cache": {
+        "status": "identity_unavailable",
+        "missing": [
+          "100598959"
+        ]
+      },
+      "full": {
+        "status": "identity_unavailable",
+        "missing": [
+          "100598959"
+        ]
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008274",
+      "cutoffAtUs": "1756973144000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 8,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "906b4f656702ce0ca515dea825b658148305f72c0cac5e85c4d10f2594d7840b"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 8,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "1b3d72bf72fd1c19e55d0bd9cb924881928beb3f2c3eada2b3f0c0b2ae446f18"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008277",
+      "cutoffAtUs": "1756973357000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "f17dcac20f298d97946778a1165fc79388e4a70fdda8335bfec5fb04155a04d4"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "591ce30dbdc23a532b7c96070e76bf4581dccb88ee6a51c901c224cbb7deddc8"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008284",
+      "cutoffAtUs": "1756981242000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "insufficient_history",
+        "featureStatus": "unavailable",
+        "featureReasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "minimumMaps": 0,
+        "short": [
+          {
+            "accountId": "164532005",
+            "maps": 0
+          }
+        ],
+        "usedMaps": 322,
+        "fingerprint": "b1474ffac4b46f1e540d1d0d94d29742ddabeefc1c6d11c0cf2f9e175e39ac96"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "bd2a79bbeee8279ae3564fc1e2a6fd80f8a54ac34af79d870c2f7cf2ab11f02e"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008285",
+      "cutoffAtUs": "1756982604000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 32,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "91c44affab187246af7355c1c7b95ce5804f27e1ab4e2b04f41c325974298018"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 32,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "900249356c2babc8f2a505e648da17bb0042492b4185c89a36deb5e69ca0f9bf"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008288",
+      "cutoffAtUs": "1756984807000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "6159b8d407e10de2e670ec30d256784840abb8072d7c97ec9b11f2230b734a13"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "f32e91c32109ae9835e8aef172c8d8cbaa122c56243c273e36e7ff211b086130"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008291",
+      "cutoffAtUs": "1756987264000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 10,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "09e2ea3259b2bb66ff4d7b24249040ee1fd2af13d7b7007c70dcd0eabe6a0ca9"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 10,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "3d8eb992a26c2a10c481628788c60da820993e4bc48167c83f6bbf807d04b057"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008312",
+      "cutoffAtUs": "1756992618000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "007c2b31d78f5e475faa5f4a88319e2a107c9af38f57e7a9591ec255109d24aa"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "fad355b6944decb4f437de6c0bc1476b634e57f644fa65c4ace6ca33a78a1de0"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008330",
+      "cutoffAtUs": "1756997323000000",
+      "baseline": "identity_unavailable",
+      "cache": {
+        "status": "identity_unavailable",
+        "missing": [
+          "100598959"
+        ]
+      },
+      "full": {
+        "status": "identity_unavailable",
+        "missing": [
+          "100598959"
+        ]
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008357",
+      "cutoffAtUs": "1757004304000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "a91c647e784dc32f465168b2fa09ae0e6b87701e92208fade69c6270c4fe786d"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "3779d517f54e26813842e497bf82de7b7008b5b23969b11c0154f88009cb2158"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008365",
+      "cutoffAtUs": "1757007449000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 10,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "cabb3b3414e07dcd6c3c92dade965121917879559daa905b7cb5f4e3e3cc422b"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 10,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "d27ba18845d2db12a922ae35765902b0514fb8f13505d01cd75144c59e952109"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008370",
+      "cutoffAtUs": "1757008706000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 11,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "a58211925446bcfeaa2e7d68ef5679ecf2e553e5ac07e10387efbe04717fb1bb"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 11,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "5c93862d01fe499c5f17e4ac15c7a8a12f0f2d93a6aae8b3514f1bea3dd985bb"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008371",
+      "cutoffAtUs": "1757008860000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "cad440efda0f0be0e6842ea2856e6d2a8962b6491fb37f93425051c046158adb"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "da582209b73dba24e04f639246ac139c4bdeb9927050e869d6b35aad9921ecaa"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008390",
+      "cutoffAtUs": "1757012819000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "insufficient_history",
+        "featureStatus": "unavailable",
+        "featureReasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "minimumMaps": 0,
+        "short": [
+          {
+            "accountId": "164532005",
+            "maps": 0
+          }
+        ],
+        "usedMaps": 322,
+        "fingerprint": "83f9ef506cd7c393e1d04a2528c5badd1d773ce5020a3cfdfed6948599742d5b"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "291bb70c7632894acb595b6b3a6583a0736a72d951433c5c214a7a7909b311ed"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008480",
+      "cutoffAtUs": "1757059241000000",
+      "baseline": "identity_unavailable",
+      "cache": {
+        "status": "identity_unavailable",
+        "missing": [
+          "100598959"
+        ]
+      },
+      "full": {
+        "status": "identity_unavailable",
+        "missing": [
+          "100598959"
+        ]
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008478",
+      "cutoffAtUs": "1757059262000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 8,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "458022acd6ccfb33af0657233f6a00c1cfc8d596ddb5e5f3762e135012559f97"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 8,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "157cff6509d5250f46315f1cc6cb4a58be5e1d3ed7b27b9ec7865572c4b57f20"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008477",
+      "cutoffAtUs": "1757059344000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "4ed899341fc74b2e1114f252b77efb444699cbc6fd7aad12a126b070195b78a8"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "f5f71b07dafbb042a90481a45dc9efe92694d99db9a53eeb183c5c512f2653aa"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008485",
+      "cutoffAtUs": "1757066538000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "insufficient_history",
+        "featureStatus": "unavailable",
+        "featureReasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "minimumMaps": 0,
+        "short": [
+          {
+            "accountId": "164532005",
+            "maps": 0
+          }
+        ],
+        "usedMaps": 322,
+        "fingerprint": "27fa898b1ab55a199fb983b9d2792093a3089e78d8d5c1c55233317efba71fde"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "e9ca57043a995e43f716a21f60d40a3a406727e373f3ed78e427662f7a3884b5"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008487",
+      "cutoffAtUs": "1757067866000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 11,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "e9652838ddf5f92fd63a3b8a10c80aa5e3d032685e3d7e7e2c91e7e3b5554f95"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 11,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "6bb26a92fc027b27aa0d68f5d0794d00baa23c23ac56f922c0aaa0ba2946ae50"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008498",
+      "cutoffAtUs": "1757072781000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 10,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "b9a57f3ab61ba65a2353fc23fd4e550dd11750ad9cedc5c2d27da701db05c044"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 10,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "58438120a751c9f7dd843c2ded8cc3dc220e26c708b7ef98ca18ce9158404ce5"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008512",
+      "cutoffAtUs": "1757077153000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "5c12ef7b04c5d633ebfe48d6fb49c93ba33ba87845516a0dfeee8a654f562eef"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "b4d023c4ce06a811efbd819d8bfd06980204f4906eb366966b20e798a09e26fb"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008539",
+      "cutoffAtUs": "1757086780000000",
+      "baseline": "identity_unavailable",
+      "cache": {
+        "status": "identity_unavailable",
+        "missing": [
+          "100598959"
+        ]
+      },
+      "full": {
+        "status": "identity_unavailable",
+        "missing": [
+          "100598959"
+        ]
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008543",
+      "cutoffAtUs": "1757088571000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "b6bec03c4f0aad22bdde4bffc3d30a501916400f732d8b6c87924cf5ef4b61b5"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "ed3ecc53064f8255fd5b7077209f0d52c4b65cdcc87f19871103b37fb4b227d6"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008549",
+      "cutoffAtUs": "1757088595000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "b3ba7dd7124cb17a772068aab83a02b9ef5d0bbb27fd908d74b2c1c0423ba998"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "b9a88097a36ea0b36d28867173fbacda80b716e4af417c37e3c911f794a78865"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008557",
+      "cutoffAtUs": "1757089151000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "a2c17db000331f42dbab5e39e3b6af6858cc9c2af962fa478e78d3dcb9d5c2be"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "1c098a67d6cc71e8761b0ed93838753f6ff7242076da26dcb980f8b58dc95afc"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008680",
+      "cutoffAtUs": "1757145612000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "860ea08a1752e950d4eb2d110b3bbeecd8234d313e1819fe43d07cbe9319885c"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "a57b196c8c2cf65e74f401c9b9d22b6a8a855c33a979c658432516a3c512ac33"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008681",
+      "cutoffAtUs": "1757145668000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "032cbcb695d7914a0d98bff008170369154d2e4a5fa8eca71de58bc778035fbd"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "e477e84f83012ae42d2ee7cc71e4d4bdb1cbcd2ea3de1b89ea667cb27b5192f9"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008679",
+      "cutoffAtUs": "1757145737000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 9,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "2efb0c0c65519e5ee6be2c2b624c8f70b64a55223618683864d5e50a7179dd53"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 9,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "a6bcf8b7d304a37423ec0520c18690ac15f0d17899e0fa467b43cb85b9a532a7"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008708",
+      "cutoffAtUs": "1757154588000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "insufficient_history",
+        "featureStatus": "unavailable",
+        "featureReasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "minimumMaps": 0,
+        "short": [
+          {
+            "accountId": "164532005",
+            "maps": 0
+          }
+        ],
+        "usedMaps": 322,
+        "fingerprint": "013921bf1f0f7d334cc68d678b85ea036e2b393174ad5bfaad333873a66772b2"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "3839e7f63980adbaa00720c58c445393012f1a97ab6d6aae2c4804aebae7afa8"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008710",
+      "cutoffAtUs": "1757155566000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 10,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "52f853012144dbd673eec641ee22775c7da7135736e9eb8eeb2c48828c837567"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 10,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "20768e717a4147b54be2d56179248e7b2f6a02b8b18e58852a4e923c98a26e3c"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008718",
+      "cutoffAtUs": "1757157507000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "fdde55140e678aa645f973e97f5b5fd98b48dcf4b26036e778796e5ba55bd3b1"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "a326cf9292e3dd6df679898142d8f5a93eb3d0121f6321b3e09ffe436e43cf86"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008719",
+      "cutoffAtUs": "1757157592000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "45e451960c4586f946b3f161434e9b79aa5c259cf834d84613dbf29e6bea4243"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "932a598b866c4a54da13b3111d737e180d92aadc0a31aaa7403ff488275497e6"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008760",
+      "cutoffAtUs": "1757169359000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 39,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "9abd6f898d81fd69899f32216fa80509c3ff0d1795ca03aa4688cf108c667d31"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 39,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "337aab704ea6cfead70c0e95bfde25768930ccc6606c20c0a24293a7c0c95226"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008759",
+      "cutoffAtUs": "1757169417000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "0670ce0a6e1fc67bc8bae4ef0c24b1b3ff9ea71cc0214a16c63315e6910e6633"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "f543400c7c9dd75e21817609cb468380fca40c1cd96c820e0285c38d1ca536d1"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008850",
+      "cutoffAtUs": "1757187804000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "aa61578ee17dc96a50a5e744de93f6c91d5bacbfa642ece753a907a6f74e500b"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "8e3fc90759331d30f5917d3a83b2b2e27d0915628d44f64f36b53f13b0bd2b2c"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008945",
+      "cutoffAtUs": "1757232059000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 9,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "334788a7102e1ae2f582d2faf81d26a779db42ba5d59035390dfa726c7ed78ec"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 9,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "1fe77c3e35a92668e2a8cfdf2017b31710058831a0ad61368b73d35ed8b76101"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008979",
+      "cutoffAtUs": "1757246747000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "b380bbb06324adb187ef95f4b1eabb640170c54fceb7f9d7ffa630e3078b6fae"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "e4345ff61b3a72665adeff47cd0cc45af3254b3f3aab7faf05b826c56d7b77af"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1009049",
+      "cutoffAtUs": "1757256376000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "c375cb27c4196f7d7d1f567ddc4942cafcaab0424f27a7fe57e0424c9489d866"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "17be27360a0c4eeddc46d86b9163fc05b02e0db1766797f6633191c90c7df687"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1009970",
+      "cutoffAtUs": "1757579584000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "53c7cfe7e49e6ada9ca50f717ce3ba1c4989c15ec2db45b0d5e220666a8627eb"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "f79bce86eb14205452e27045aa63895ce65e43cde9722023f619ae8bf62d17b1"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1009984",
+      "cutoffAtUs": "1757590806000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 32,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "59a5b1a43e357c6a093aebd758ba1c33172f8dcbbbd0f7b8241e2848a2e374f8"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 32,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "4ee8d04b1d9c7ed0affe426d6090a41619328bb3898603acbd05d5b7cace9535"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010019",
+      "cutoffAtUs": "1757602045000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "3f0fd8abe85ab1de6decbe1c44b5f8cef9f0816abd0da928b15134dbe9538052"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "99d015b621a188192e4a2db09dcd17d9ecc472f4a6344785709852b90dd1a70a"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010058",
+      "cutoffAtUs": "1757612407000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 10,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "cbc8d3975ffb935986ca4eaf93785bf43aaa537392547f0cee2d80f4538a1852"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 10,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "0a7d0a3ce9b6659c16b2116124e243cc2f324461b6f24f5ce463e001a5180827"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010199",
+      "cutoffAtUs": "1757664696000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "2cd520a214c0d2dc7895ba377cc2559a60e5a4fcf01cab6ed4189ae9a71c64a8"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "ca4ed722cae6fb7f3d74ef10add810ddf4491cf399184938fc7538c44aa00766"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010213",
+      "cutoffAtUs": "1757674623000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "8d2edb3d79ed20fef8901f13aef7ecfcea3323603e7eb1d4970b32676284eb43"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "cec2129a8197e5de528c2e8aef474c1c5a741b974bb78d08afd3193a8190536d"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010237",
+      "cutoffAtUs": "1757683223000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 8,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "a73d66c8d5c3b73ce689c80460f230b0bce9481d0888d57fb6ac263b6d72af92"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 8,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "02078178855caa809dd758c9f12c6f026c0e3b732aa29d1864c30f2790f37101"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010268",
+      "cutoffAtUs": "1757693574000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "bb46b92b17961192b9427b8b74501c033f8e67bd4a71c45da95343bdad0c6210"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "bdd68cbb067b31cca50b66a9a3cf745df55938cd81df13a0e892bc0c036b1e5d"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010392",
+      "cutoffAtUs": "1757750941000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 8,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "4417d38f5b2f8fa7518d18243a2856dc6384f5e6bcab45e32a8d9e4d4c85e1c5"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 8,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "d5430d45f71916b8c34fa4e83ab871fbd37d8edab0be3000e862743801faae43"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010424",
+      "cutoffAtUs": "1757760703000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 32,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "d66de2fecbf55643793b7d0977dfecf5fd5237753118d4b86c96565a93a046ba"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 32,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "9c4ae276c63a0ad1659ff09c650f8ffad2623840a63b93b92a60360a5abfe800"
+      }
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010499",
+      "cutoffAtUs": "1757775551000000",
+      "baseline": "history_ready",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 322,
+        "fingerprint": "fdb8d74ed4b956f17308f70910353a0862c49ca9e764e6ab84a435fca59a4d33"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 18,
+        "short": [],
+        "usedMaps": 327,
+        "fingerprint": "47f6b743d0c012e0605ad30d2f25c65aeebc4a19973a35b65e98d3b497a1a5a6"
+      }
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1024932",
+      "cutoffAtUs": "1760871478000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 331,
+        "fingerprint": "a55a796912eea07456526023565adfd31ee397ee4ad3c329863ae2084888bbfb"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 336,
+        "fingerprint": "56982f7cdb77e43ccef62eb34a3cbfd40353264db5e59de887e373a8d6fdc6ba"
+      }
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1024931",
+      "cutoffAtUs": "1760871617000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 331,
+        "fingerprint": "0e950703bf7b5486e81fb98aa382e0ffc899c9818dfec2feb9099d9a47dbd3ff"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 336,
+        "fingerprint": "b74d6197194521895ef6564c74fb7e6f563c2114d42affe6dc0dba27cb01c13b"
+      }
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1024997",
+      "cutoffAtUs": "1760879479000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 331,
+        "fingerprint": "5fbcad350443a87564301402de174075829a8f361cc29d3d221da4605da31540"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 336,
+        "fingerprint": "738fc8bde73b496780a605de30ceff473479150a272dff1e1e8fa7098e345d17"
+      }
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1025042",
+      "cutoffAtUs": "1760884106000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 331,
+        "fingerprint": "3068f7577fed68bde2a62b132113d2f26d18a0ab75534b49b2b15f937ba9ce76"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 336,
+        "fingerprint": "4f6aeb10b2ca4c1700adc5c46d7b81469192b0b56a7457edeea6892193a15d1b"
+      }
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1025128",
+      "cutoffAtUs": "1760892737000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 331,
+        "fingerprint": "9fd4285457db02e0b7f046b54669d962b783cee8afa26d5b8d0bd2f64e416fca"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 336,
+        "fingerprint": "cc92adb7851fa98a2802433f40535fea3fb42768150a90fe7fc7b31c27d9478e"
+      }
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1032436",
+      "cutoffAtUs": "1762515793000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 341,
+        "fingerprint": "28d044e094035759b2227c2dbf6afe18d508229e0e31e4e4f73ffaad74ec50a0"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "824974836f48556f73ee99e30215aa25173651f212cd47218f2e18c3ef4056f3"
+      }
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1032762",
+      "cutoffAtUs": "1762585268000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 341,
+        "fingerprint": "9f3942c343c60b71045c284d2938caabcbf3f7979eccc9aa1042e7c81ec55b95"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "f4ac8034efa2b36e60c31f19038d9fb6bbb3c7ec9bf8177da1493b8573111e12"
+      }
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1032843",
+      "cutoffAtUs": "1762601214000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 341,
+        "fingerprint": "fb5f07f23c8a5b33a66f60bb61c79ca10a3ff07072f4a3cab6d3ca6a855ba68c"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "4e26d9fa453bf644dd2bc05f96381c6907523770526c9621f83a73e48415ae59"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035697",
+      "cutoffAtUs": "1763193634000000",
+      "baseline": "identity_unavailable",
+      "cache": {
+        "status": "identity_unavailable",
+        "missing": [
+          "250547284"
+        ]
+      },
+      "full": {
+        "status": "identity_unavailable",
+        "missing": [
+          "250547284"
+        ]
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035696",
+      "cutoffAtUs": "1763193701000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 6,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "c18ecab3cb6ed6dd229fe1f70ad29c4fccb112a18017dcb3b14ea9d7323a15ef"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 6,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "2f9601a0e0bb4ac39d961c51c4a9091d39c90c2b889e3cd8652b33c1f2acb8e2"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035763",
+      "cutoffAtUs": "1763204549000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "insufficient_history",
+        "featureStatus": "unavailable",
+        "featureReasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "minimumMaps": 0,
+        "short": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          }
+        ],
+        "usedMaps": 346,
+        "fingerprint": "d82a34b5a64df2464826803565770168a2ecce8184435a80728bee5c9760017a"
+      },
+      "full": {
+        "status": "insufficient_history",
+        "featureStatus": "unavailable",
+        "featureReasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "minimumMaps": 0,
+        "short": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          }
+        ],
+        "usedMaps": 351,
+        "fingerprint": "2fba6c061beb873bc57a3577da41d4d808688016f34e7f14575e09f533d8d68c"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035800",
+      "cutoffAtUs": "1763208190000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "f813d35564921680133a1b38970f238117d9f759a94b52aa7d127eca7e94f915"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "4cb42a805d4aea7875eb20c0593b743e2e8bb1aa28f4e8837d12fa709ccf2adf"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035901",
+      "cutoffAtUs": "1763216976000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "ed9593d2b616ae8fa8d8ae7b292a057ee8180a1b0d413cec99d33346c7c4b8bd"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 7,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "1a193e811fe0b57d49016d57c92d8d827159bcac31427f56156a67d376704c9d"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035992",
+      "cutoffAtUs": "1763229184000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "d40a5ab3dfe4894858086b42a97a38c757fe697b5ccdba9522353bbc15138deb"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "e0faa7e24b50a24f214ff860e0bacbd931fd3df9d16bf45ee2996833cb2d5740"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036199",
+      "cutoffAtUs": "1763280032000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 6,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "9c03c42638a53f3524bc1accec03c5d2bb7d7854180144368d715679565d0b3b"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 6,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "f151d92d1bab351d0c7e658e3a5700c0c79cdc14b78e703b0b408aec44ba71d7"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036200",
+      "cutoffAtUs": "1763280077000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "insufficient_history",
+        "featureStatus": "unavailable",
+        "featureReasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "minimumMaps": 0,
+        "short": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          }
+        ],
+        "usedMaps": 346,
+        "fingerprint": "f29a6fc2a897e9bbd60bf314164194bdd81308ef75da0c434810a0a724ee0a5f"
+      },
+      "full": {
+        "status": "insufficient_history",
+        "featureStatus": "unavailable",
+        "featureReasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "minimumMaps": 0,
+        "short": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          }
+        ],
+        "usedMaps": 351,
+        "fingerprint": "dd36f177686d4b38e8a0fc415e5ded2127f09d7b2c0e33364fe40f20a7dd6c55"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036255",
+      "cutoffAtUs": "1763288168000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "36feb0d78240c568ad929f8c012f628bfe3952b1ac360dc8a6efe3e834179c08"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "6bc7eb18ff3429439235db966d4f5fe3d28ba6d28430698a2511f6b5791588f5"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036346",
+      "cutoffAtUs": "1763297350000000",
+      "baseline": "identity_unavailable",
+      "cache": {
+        "status": "identity_unavailable",
+        "missing": [
+          "250547284"
+        ]
+      },
+      "full": {
+        "status": "identity_unavailable",
+        "missing": [
+          "250547284"
+        ]
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036417",
+      "cutoffAtUs": "1763304970000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "74c52974159253d7dd6fa6571c4c302bde37b22c3b140f3e4e663dbd572d88e3"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "58238839fbc7788c8106c4b42aecb30c24b07932e123941c68f4635f95afebec"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036491",
+      "cutoffAtUs": "1763314366000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "862751b5660be8d197132caebc52fffa7f44274634478a119f26f7333fcf7591"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "969fa0906dd8902e6ddb1373c2e1683721cfe41973d147d45045d5be7f320a25"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036704",
+      "cutoffAtUs": "1763366424000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "fc37d471cd6ea7b0015f04a4171b3f590db935ba015a8e7f6731e89d6f3fce02"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "b6772e92fd74d41b02689402092fc8652704818417fbe6b5907ed6b4ae81ea46"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036703",
+      "cutoffAtUs": "1763366503000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "insufficient_history",
+        "featureStatus": "unavailable",
+        "featureReasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "minimumMaps": 0,
+        "short": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          }
+        ],
+        "usedMaps": 346,
+        "fingerprint": "ab913d494d1de7bcdcd33a02a6e88f3e161811b8306a183e1537120f739fd558"
+      },
+      "full": {
+        "status": "insufficient_history",
+        "featureStatus": "unavailable",
+        "featureReasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "minimumMaps": 0,
+        "short": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          }
+        ],
+        "usedMaps": 351,
+        "fingerprint": "4ee05287142d605f0b33400c950debcdfa20be76c2f1987eb8fd62f7c85182d0"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036716",
+      "cutoffAtUs": "1763374920000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "086219b571fa8ac4cb0c10090439a266aca14d918803a2d6e4c476af45d95174"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "96fc55fb890a6a44bea7371310e68786980479745d6c978720c37e39e828d5aa"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036777",
+      "cutoffAtUs": "1763386143000000",
+      "baseline": "identity_unavailable",
+      "cache": {
+        "status": "identity_unavailable",
+        "missing": [
+          "250547284"
+        ]
+      },
+      "full": {
+        "status": "identity_unavailable",
+        "missing": [
+          "250547284"
+        ]
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036811",
+      "cutoffAtUs": "1763392638000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 6,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "347a352b2c2d22b269d2976e23bb62e81f0908f366214d44b84ca7388b5e1641"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 6,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "4fe57e8d318c3ef5cce681377aa6d1a8ad583d4a35494238811d3e60f0ddf17c"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036827",
+      "cutoffAtUs": "1763396260000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 6,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "2ee9072cb653adf8c5c9b476c28b2ac567502a36c24844df868a39c77a281c5d"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 6,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "b1f51daf8cbd00c795531bfc4c1d44238ef74d19bc8f68779ec2be6dc9e885ea"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037040",
+      "cutoffAtUs": "1763465486000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "ec7d40ade320dcfe8e2a9721eececf76fe4084860e7dca5f4a2d42106d32b1b2"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "aea0ee0ab2afb9bfda6238b24c4636d21c530d3925b7f057679ad15fdffba6a6"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037044",
+      "cutoffAtUs": "1763466025000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 6,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "b994dc84f3aff0d967208b82cfae2ba18bb182ee3dd40b564df61489b7fc73f1"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 6,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "b0984e0baf1f2996ca526fee41772c16af0549eada0ee2fded905f0f18c3c391"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037104",
+      "cutoffAtUs": "1763474831000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "insufficient_history",
+        "featureStatus": "unavailable",
+        "featureReasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "minimumMaps": 0,
+        "short": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          }
+        ],
+        "usedMaps": 346,
+        "fingerprint": "9dbbce3ab489376c58918679f7a6b398c9f2ba93702704d40c6ec0c2830ec451"
+      },
+      "full": {
+        "status": "insufficient_history",
+        "featureStatus": "unavailable",
+        "featureReasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "minimumMaps": 0,
+        "short": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          }
+        ],
+        "usedMaps": 351,
+        "fingerprint": "1d32b6b985481545980c46622e3c08f5eff787fb2dc787e7cdb6762de28ce2e6"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037129",
+      "cutoffAtUs": "1763478416000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "f841b4ed409b8a9477f851b042cda2c51342a4ff77ca6cc138b239c9abec9ef3"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "474dac9c9aadad9dbc78c89aa0ef8a8b4e5c664730c448b4313a462e84cd06ea"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037406",
+      "cutoffAtUs": "1763539225000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "8272af1684660e813db37dd8df669918f5049f6d609b77c984675427ab4c95f1"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "f4e7b49f6ad12a07c2fbe4f532f18a3f35ca7c7a94322dda2d884ce7e27df101"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037478",
+      "cutoffAtUs": "1763559662000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "insufficient_history",
+        "featureStatus": "unavailable",
+        "featureReasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "minimumMaps": 0,
+        "short": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          }
+        ],
+        "usedMaps": 346,
+        "fingerprint": "453bb490a1a15d51b6c948550290317a9e664f32666899b1352e7a43e62e8ffa"
+      },
+      "full": {
+        "status": "insufficient_history",
+        "featureStatus": "unavailable",
+        "featureReasons": [
+          "INSUFFICIENT_PLAYER_HISTORY"
+        ],
+        "minimumMaps": 0,
+        "short": [
+          {
+            "accountId": "101695162",
+            "maps": 0
+          }
+        ],
+        "usedMaps": 351,
+        "fingerprint": "6a06b069f871d7921db9a95326a8ae76ca2df4208b238b66b0491d4a0c1a8d4d"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037733",
+      "cutoffAtUs": "1763625772000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "aba5250716c5e49fcfe2a98a4f9488ae2e46a3df333af42b25ef0d9184140549"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "d31d4c8a371099365f77e5dd376725b44e54532e37da1f0dfa9fe55ee42124b8"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037800",
+      "cutoffAtUs": "1763645654000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "6a5b69d1487b945084a0960a89d30f7f2b20efc48c6fbb2d53feda346832a278"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "1b941928cc17442af42526640f041b87e73633cf3abc066d5998ee4f2462f9e4"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037873",
+      "cutoffAtUs": "1763658155000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "f4246978fff7eaaf0b8758cfb253fa278e5e5a10f65d0c7fc72953341658178d"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "a393a1ef8a0871096374ba463598b5337bf45544486353cde4be50c202e1c440"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038129",
+      "cutoffAtUs": "1763712004000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "954030a6bd17fa29ce19c1158ea6b8345deb276f6d8079084488f6d2b159e505"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "a197c105252ce6ef65e88303de413b345940ee27ec4bba924c89fc1da11c6d0e"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038145",
+      "cutoffAtUs": "1763719938000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "034a77b115cc3419435c9f787003a16ff7244424f8260728dd1391d1576ed520"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "bbf1b60bca8038b02b83e72ffd95c4ec0f596c69b97da6cc461a43c99c3ae7f2"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038288",
+      "cutoffAtUs": "1763746854000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 6,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "7097a9ba3f6a34dc53a9424db9fb0adfabc3ab199ee756aacac9e77ddb56094b"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 6,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "cd12b9b1f95489b6a72ae5ce3030609c90c0aa084b4875753899e7f13d700974"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038555",
+      "cutoffAtUs": "1763798414000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "4a5a4314da40339d611f5d09b7687d6a9db08d50ce6d72921117949abccef547"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "639158cf15fba669ae17324577a6cff0c05b29f0fa92783f3094f3e2eb0baae5"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038621",
+      "cutoffAtUs": "1763810353000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "9f2ec78420dbf10955cabb85b2e5ceeea95dd3a744ee6c2b92c019c1fd94f945"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "e4d3e908f9b27031539e6e8ff567492c6e2b9e7a12d507699c7abe8eb3a781a8"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038820",
+      "cutoffAtUs": "1763831115000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "72d1df6b1cf7e784217bc57d7921bf332abc204d43644a19aef90c872b9c2974"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "b5d82275d34f60c45ca434302dbdf584958df6b82318068029ff53d388cc8257"
+      }
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1039062",
+      "cutoffAtUs": "1763888685000000",
+      "baseline": "insufficient_history",
+      "cache": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 346,
+        "fingerprint": "3a6cbfee010cf484868ea66190316cf1c235e0532f0c9a0e49216650dc073bcf"
+      },
+      "full": {
+        "status": "history_ready",
+        "featureStatus": "ready",
+        "featureReasons": [],
+        "minimumMaps": 5,
+        "short": [],
+        "usedMaps": 351,
+        "fingerprint": "4ccad394fe3e53e172addb5d40ca09a4950e5ad9294546600372b0b2388ae776"
+      }
+    }
+  ],
+  "preStartReady": 0,
+  "targetOutcomesScored": false,
+  "activated": false
+}

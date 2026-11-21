@@ -1,0 +1,14 @@
+{
+  "version": "bo3-uniform-local-history-v1",
+  "source": "one complete frozen local inventory per audit, selected before inspecting coverage, without per-player additions",
+  "history": "all eligible verified professional maps in the frozen warmup, from any tier; retain opponents and teammates for Elo updates",
+  "exclude": "all maps of every reserved edition, every reserved series and its maps, and maps with unknown league",
+  "cutoff": "both start and completion strictly before the first-map start; for pre-start use also cap history at the frozen decision time",
+  "identities": "ten distinct verified numeric accounts linked to ten distinct local players in the same inventory; reject conflicts and cross-account history",
+  "minimumCompletedMapsPerPlayer": 5,
+  "historical": "actual first-map fives; current same-account links in the frozen inventory; earlier outcomes assumed available at completion",
+  "preStart": "decision strictly before start, lineup with source and revision already selected, verified account links and immutable local inventory available by decision time",
+  "unavailable": "retain every missing scenario, identity, ineligible history or unavailable pre-start input in the denominator",
+  "outcomesUsedForSelection": false,
+  "allowsActivation": false
+}

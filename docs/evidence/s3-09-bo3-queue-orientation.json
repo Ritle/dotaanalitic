@@ -1,0 +1,5296 @@
+{
+  "format": "bo3-queue-orientation-v1",
+  "developmentOnly": true,
+  "activated": false,
+  "qualityHash": "98d000236d80d2ad5cced1529da03a2431a8c66ec6b930f54f8280b376e33357",
+  "registrations": {
+    "wallachia": "eb5b489664890ac9d5d80efc81963394b05183c4ee5997d95d39e9a4b4ca6a3c",
+    "four-edition": "040a8de57c9fb4b5a7c0de5c208af4c18b358bf822cf33f4221ded6f171e4bbe"
+  },
+  "codeSha256": "c748743ac6733ece0673aa5e0e4274b424eb5b77475c2cff9c36b67fc0823636",
+  "denominator": 268,
+  "scopes": {
+    "wallachia": {
+      "rule": "lower_opendota_team_id",
+      "checkedLineups": 111,
+      "n": 108,
+      "swapped": 0,
+      "before": {
+        "registered": {
+          "ties": 0,
+          "teamA": {
+            "n": 108,
+            "wins": 67,
+            "meanProbability": 0.5103166498369154,
+            "observedWinRate": 0.6203703703703703,
+            "signedBias": -0.11005372053345495,
+            "ece": 0.11302000874401036,
+            "bins": [
+              {
+                "lower": 0,
+                "upper": 0.2,
+                "n": 1,
+                "wins": 0,
+                "meanProbability": 0.16017956336999012,
+                "observedWinRate": 0
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 23,
+                "wins": 12,
+                "meanProbability": 0.30728542502935907,
+                "observedWinRate": 0.5217391304347826
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 52,
+                "wins": 32,
+                "meanProbability": 0.507768139500343,
+                "observedWinRate": 0.6153846153846154
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 32,
+                "wins": 23,
+                "meanProbability": 0.6713284559163679,
+                "observedWinRate": 0.71875
+              },
+              {
+                "lower": 0.8,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "teamATenthsEce": 0.1269007147951676,
+          "favorite": {
+            "n": 108,
+            "wins": 65,
+            "meanProbability": 0.6175987662662387,
+            "observedWinRate": 0.6018518518518519,
+            "signedBias": 0.015746914414386817,
+            "ece": 0.05539118844953735,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 52,
+                "wins": 30,
+                "meanProbability": 0.5470365482014474,
+                "observedWinRate": 0.5769230769230769
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 34,
+                "wins": 18,
+                "meanProbability": 0.6423958104309384,
+                "observedWinRate": 0.5294117647058824
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 21,
+                "wins": 16,
+                "meanProbability": 0.741594678999838,
+                "observedWinRate": 0.7619047619047619
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 1,
+                "wins": 1,
+                "meanProbability": 0.8398204366300099,
+                "observedWinRate": 1
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenA": {
+            "n": 60,
+            "wins": 42,
+            "meanProbability": 0.6151238744928388,
+            "observedWinRate": 0.7,
+            "signedBias": -0.08487612550716127,
+            "ece": 0.10986139639924432,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 28,
+                "wins": 19,
+                "meanProbability": 0.5508900671516626,
+                "observedWinRate": 0.6785714285714286
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 20,
+                "wins": 12,
+                "meanProbability": 0.6374779063381245,
+                "observedWinRate": 0.6
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 12,
+                "wins": 11,
+                "meanProbability": 0.7277460385467734,
+                "observedWinRate": 0.9166666666666666
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenB": {
+            "n": 48,
+            "wins": 23,
+            "meanProbability": 0.6206923809829886,
+            "observedWinRate": 0.4791666666666667,
+            "signedBias": 0.141525714316322,
+            "ece": 0.14819986279007166,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 24,
+                "wins": 11,
+                "meanProbability": 0.5425407760928629,
+                "observedWinRate": 0.4583333333333333
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 14,
+                "wins": 6,
+                "meanProbability": 0.6494213877063871,
+                "observedWinRate": 0.42857142857142855
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 9,
+                "wins": 5,
+                "meanProbability": 0.7600595329372578,
+                "observedWinRate": 0.5555555555555556
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 1,
+                "wins": 1,
+                "meanProbability": 0.8398204366300099,
+                "observedWinRate": 1
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          }
+        },
+        "providerOrder": {
+          "ties": 0,
+          "teamA": {
+            "n": 108,
+            "wins": 67,
+            "meanProbability": 0.5103166498369154,
+            "observedWinRate": 0.6203703703703703,
+            "signedBias": -0.11005372053345495,
+            "ece": 0.11302000874401036,
+            "bins": [
+              {
+                "lower": 0,
+                "upper": 0.2,
+                "n": 1,
+                "wins": 0,
+                "meanProbability": 0.16017956336999012,
+                "observedWinRate": 0
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 23,
+                "wins": 12,
+                "meanProbability": 0.30728542502935907,
+                "observedWinRate": 0.5217391304347826
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 52,
+                "wins": 32,
+                "meanProbability": 0.507768139500343,
+                "observedWinRate": 0.6153846153846154
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 32,
+                "wins": 23,
+                "meanProbability": 0.6713284559163679,
+                "observedWinRate": 0.71875
+              },
+              {
+                "lower": 0.8,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "teamATenthsEce": 0.1269007147951676,
+          "favorite": {
+            "n": 108,
+            "wins": 65,
+            "meanProbability": 0.6175987662662387,
+            "observedWinRate": 0.6018518518518519,
+            "signedBias": 0.015746914414386817,
+            "ece": 0.05539118844953735,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 52,
+                "wins": 30,
+                "meanProbability": 0.5470365482014474,
+                "observedWinRate": 0.5769230769230769
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 34,
+                "wins": 18,
+                "meanProbability": 0.6423958104309384,
+                "observedWinRate": 0.5294117647058824
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 21,
+                "wins": 16,
+                "meanProbability": 0.741594678999838,
+                "observedWinRate": 0.7619047619047619
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 1,
+                "wins": 1,
+                "meanProbability": 0.8398204366300099,
+                "observedWinRate": 1
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenA": {
+            "n": 60,
+            "wins": 42,
+            "meanProbability": 0.6151238744928388,
+            "observedWinRate": 0.7,
+            "signedBias": -0.08487612550716127,
+            "ece": 0.10986139639924432,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 28,
+                "wins": 19,
+                "meanProbability": 0.5508900671516626,
+                "observedWinRate": 0.6785714285714286
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 20,
+                "wins": 12,
+                "meanProbability": 0.6374779063381245,
+                "observedWinRate": 0.6
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 12,
+                "wins": 11,
+                "meanProbability": 0.7277460385467734,
+                "observedWinRate": 0.9166666666666666
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenB": {
+            "n": 48,
+            "wins": 23,
+            "meanProbability": 0.6206923809829886,
+            "observedWinRate": 0.4791666666666667,
+            "signedBias": 0.141525714316322,
+            "ece": 0.14819986279007166,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 24,
+                "wins": 11,
+                "meanProbability": 0.5425407760928629,
+                "observedWinRate": 0.4583333333333333
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 14,
+                "wins": 6,
+                "meanProbability": 0.6494213877063871,
+                "observedWinRate": 0.42857142857142855
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 9,
+                "wins": 5,
+                "meanProbability": 0.7600595329372578,
+                "observedWinRate": 0.5555555555555556
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 1,
+                "wins": 1,
+                "meanProbability": 0.8398204366300099,
+                "observedWinRate": 1
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          }
+        },
+        "correct": 65,
+        "brier": 0.23912826016395453,
+        "logLoss": 0.6707359047877437
+      },
+      "after": {
+        "registered": {
+          "ties": 0,
+          "teamA": {
+            "n": 108,
+            "wins": 67,
+            "meanProbability": 0.506119949657772,
+            "observedWinRate": 0.6203703703703703,
+            "signedBias": -0.11425042071259837,
+            "ece": 0.11425042071259839,
+            "bins": [
+              {
+                "lower": 0,
+                "upper": 0.2,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 19,
+                "wins": 10,
+                "meanProbability": 0.29382053176085227,
+                "observedWinRate": 0.5263157894736842
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 60,
+                "wins": 37,
+                "meanProbability": 0.49504886666832165,
+                "observedWinRate": 0.6166666666666667
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 29,
+                "wins": 20,
+                "meanProbability": 0.668118360671858,
+                "observedWinRate": 0.6896551724137931
+              },
+              {
+                "lower": 0.8,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "teamATenthsEce": 0.1438424200846264,
+          "favorite": {
+            "n": 108,
+            "wins": 66,
+            "meanProbability": 0.6117361332993477,
+            "observedWinRate": 0.6111111111111112,
+            "signedBias": 0.0006250221882366544,
+            "ece": 0.06961279921968355,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 60,
+                "wins": 37,
+                "meanProbability": 0.5545776673383644,
+                "observedWinRate": 0.6166666666666667
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 30,
+                "wins": 17,
+                "meanProbability": 0.6536765324596541,
+                "observedWinRate": 0.5666666666666667
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 18,
+                "wins": 12,
+                "meanProbability": 0.7323636879021149,
+                "observedWinRate": 0.6666666666666666
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenA": {
+            "n": 55,
+            "wins": 40,
+            "meanProbability": 0.6157132450851722,
+            "observedWinRate": 0.7272727272727273,
+            "signedBias": -0.11155948218755508,
+            "ece": 0.16966740822717374,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 26,
+                "wins": 20,
+                "meanProbability": 0.5572613853923303,
+                "observedWinRate": 0.7692307692307693
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 21,
+                "wins": 12,
+                "meanProbability": 0.6475222840995005,
+                "observedWinRate": 0.5714285714285714
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 8,
+                "wins": 8,
+                "meanProbability": 0.7221830616742961,
+                "observedWinRate": 1
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenB": {
+            "n": 53,
+            "wins": 26,
+            "meanProbability": 0.6076089418234922,
+            "observedWinRate": 0.49056603773584906,
+            "signedBias": 0.11704290408764317,
+            "ece": 0.11704290408764317,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 34,
+                "wins": 17,
+                "meanProbability": 0.5525254123559201,
+                "observedWinRate": 0.5
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 9,
+                "wins": 5,
+                "meanProbability": 0.668036445300012,
+                "observedWinRate": 0.5555555555555556
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 10,
+                "wins": 4,
+                "meanProbability": 0.7405081888843698,
+                "observedWinRate": 0.4
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          }
+        },
+        "providerOrder": {
+          "ties": 0,
+          "teamA": {
+            "n": 108,
+            "wins": 67,
+            "meanProbability": 0.506119949657772,
+            "observedWinRate": 0.6203703703703703,
+            "signedBias": -0.11425042071259837,
+            "ece": 0.11425042071259839,
+            "bins": [
+              {
+                "lower": 0,
+                "upper": 0.2,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 19,
+                "wins": 10,
+                "meanProbability": 0.29382053176085227,
+                "observedWinRate": 0.5263157894736842
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 60,
+                "wins": 37,
+                "meanProbability": 0.49504886666832165,
+                "observedWinRate": 0.6166666666666667
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 29,
+                "wins": 20,
+                "meanProbability": 0.668118360671858,
+                "observedWinRate": 0.6896551724137931
+              },
+              {
+                "lower": 0.8,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "teamATenthsEce": 0.1438424200846264,
+          "favorite": {
+            "n": 108,
+            "wins": 66,
+            "meanProbability": 0.6117361332993477,
+            "observedWinRate": 0.6111111111111112,
+            "signedBias": 0.0006250221882366544,
+            "ece": 0.06961279921968355,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 60,
+                "wins": 37,
+                "meanProbability": 0.5545776673383644,
+                "observedWinRate": 0.6166666666666667
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 30,
+                "wins": 17,
+                "meanProbability": 0.6536765324596541,
+                "observedWinRate": 0.5666666666666667
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 18,
+                "wins": 12,
+                "meanProbability": 0.7323636879021149,
+                "observedWinRate": 0.6666666666666666
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenA": {
+            "n": 55,
+            "wins": 40,
+            "meanProbability": 0.6157132450851722,
+            "observedWinRate": 0.7272727272727273,
+            "signedBias": -0.11155948218755508,
+            "ece": 0.16966740822717374,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 26,
+                "wins": 20,
+                "meanProbability": 0.5572613853923303,
+                "observedWinRate": 0.7692307692307693
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 21,
+                "wins": 12,
+                "meanProbability": 0.6475222840995005,
+                "observedWinRate": 0.5714285714285714
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 8,
+                "wins": 8,
+                "meanProbability": 0.7221830616742961,
+                "observedWinRate": 1
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenB": {
+            "n": 53,
+            "wins": 26,
+            "meanProbability": 0.6076089418234922,
+            "observedWinRate": 0.49056603773584906,
+            "signedBias": 0.11704290408764317,
+            "ece": 0.11704290408764317,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 34,
+                "wins": 17,
+                "meanProbability": 0.5525254123559201,
+                "observedWinRate": 0.5
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 9,
+                "wins": 5,
+                "meanProbability": 0.668036445300012,
+                "observedWinRate": 0.5555555555555556
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 10,
+                "wins": 4,
+                "meanProbability": 0.7405081888843698,
+                "observedWinRate": 0.4
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          }
+        },
+        "correct": 66,
+        "brier": 0.23949213452659765,
+        "logLoss": 0.6728525017223296
+      }
+    },
+    "four-edition": {
+      "rule": "lower_local_canonical_team_id",
+      "checkedLineups": 104,
+      "n": 91,
+      "swapped": 30,
+      "before": {
+        "registered": {
+          "ties": 0,
+          "teamA": {
+            "n": 91,
+            "wins": 54,
+            "meanProbability": 0.5240273257979269,
+            "observedWinRate": 0.5934065934065934,
+            "signedBias": -0.06937926760866653,
+            "ece": 0.06937926760866657,
+            "bins": [
+              {
+                "lower": 0,
+                "upper": 0.2,
+                "n": 3,
+                "wins": 1,
+                "meanProbability": 0.18868104445268905,
+                "observedWinRate": 0.3333333333333333
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 13,
+                "wins": 7,
+                "meanProbability": 0.32056906513421396,
+                "observedWinRate": 0.5384615384615384
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 51,
+                "wins": 28,
+                "meanProbability": 0.5166712616840542,
+                "observedWinRate": 0.5490196078431373
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 22,
+                "wins": 16,
+                "meanProbability": 0.6799989687919564,
+                "observedWinRate": 0.7272727272727273
+              },
+              {
+                "lower": 0.8,
+                "upper": 1,
+                "n": 2,
+                "wins": 2,
+                "meanProbability": 0.8214170040993454,
+                "observedWinRate": 1
+              }
+            ]
+          },
+          "teamATenthsEce": 0.06937926760866657,
+          "favorite": {
+            "n": 91,
+            "wins": 54,
+            "meanProbability": 0.6150661146054557,
+            "observedWinRate": 0.5934065934065934,
+            "signedBias": 0.021659521198862258,
+            "ece": 0.02165952119886222,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 51,
+                "wins": 28,
+                "meanProbability": 0.5510126683838741,
+                "observedWinRate": 0.5490196078431373
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 23,
+                "wins": 13,
+                "meanProbability": 0.6393680117083718,
+                "observedWinRate": 0.5652173913043478
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 12,
+                "wins": 9,
+                "meanProbability": 0.7572595997821425,
+                "observedWinRate": 0.75
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 5,
+                "wins": 4,
+                "meanProbability": 0.8153581749681248,
+                "observedWinRate": 0.8
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenA": {
+            "n": 59,
+            "wins": 38,
+            "meanProbability": 0.6072669752263374,
+            "observedWinRate": 0.6440677966101694,
+            "signedBias": -0.0368008213838321,
+            "ece": 0.036800821383832096,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 35,
+                "wins": 20,
+                "meanProbability": 0.5493125776209192,
+                "observedWinRate": 0.5714285714285714
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 14,
+                "wins": 9,
+                "meanProbability": 0.6343468522555463,
+                "observedWinRate": 0.6428571428571429
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 8,
+                "wins": 7,
+                "meanProbability": 0.7598901727306742,
+                "observedWinRate": 0.875
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 2,
+                "wins": 2,
+                "meanProbability": 0.8214170040993454,
+                "observedWinRate": 1
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenB": {
+            "n": 32,
+            "wins": 16,
+            "meanProbability": 0.6294457778357051,
+            "observedWinRate": 0.5,
+            "signedBias": 0.1294457778357051,
+            "ece": 0.12944577783570516,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 16,
+                "wins": 8,
+                "meanProbability": 0.5547316169278382,
+                "observedWinRate": 0.5
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 9,
+                "wins": 4,
+                "meanProbability": 0.6471787041905448,
+                "observedWinRate": 0.4444444444444444
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 4,
+                "wins": 2,
+                "meanProbability": 0.7519984538850795,
+                "observedWinRate": 0.5
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 3,
+                "wins": 2,
+                "meanProbability": 0.8113189555473109,
+                "observedWinRate": 0.6666666666666666
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          }
+        },
+        "providerOrder": {
+          "ties": 0,
+          "teamA": {
+            "n": 91,
+            "wins": 46,
+            "meanProbability": 0.48634829942138885,
+            "observedWinRate": 0.5054945054945055,
+            "signedBias": -0.019146206073116664,
+            "ece": 0.03890002575525579,
+            "bins": [
+              {
+                "lower": 0,
+                "upper": 0.2,
+                "n": 4,
+                "wins": 1,
+                "meanProbability": 0.19108298050153855,
+                "observedWinRate": 0.25
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 17,
+                "wins": 6,
+                "meanProbability": 0.3003658428740628,
+                "observedWinRate": 0.35294117647058826
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 51,
+                "wins": 27,
+                "meanProbability": 0.5028867138058246,
+                "observedWinRate": 0.5294117647058824
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 18,
+                "wins": 11,
+                "meanProbability": 0.6610443775298518,
+                "observedWinRate": 0.6111111111111112
+              },
+              {
+                "lower": 0.8,
+                "upper": 1,
+                "n": 1,
+                "wins": 1,
+                "meanProbability": 0.8411227968467777,
+                "observedWinRate": 1
+              }
+            ]
+          },
+          "teamATenthsEce": 0.04446995046588231,
+          "favorite": {
+            "n": 91,
+            "wins": 54,
+            "meanProbability": 0.6150661146054557,
+            "observedWinRate": 0.5934065934065934,
+            "signedBias": 0.021659521198862258,
+            "ece": 0.02165952119886222,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 51,
+                "wins": 28,
+                "meanProbability": 0.5510126683838741,
+                "observedWinRate": 0.5490196078431373
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 23,
+                "wins": 13,
+                "meanProbability": 0.6393680117083718,
+                "observedWinRate": 0.5652173913043478
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 12,
+                "wins": 9,
+                "meanProbability": 0.7572595997821425,
+                "observedWinRate": 0.75
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 5,
+                "wins": 4,
+                "meanProbability": 0.8153581749681248,
+                "observedWinRate": 0.8
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenA": {
+            "n": 49,
+            "wins": 29,
+            "meanProbability": 0.5941705273106415,
+            "observedWinRate": 0.5918367346938775,
+            "signedBias": 0.00233379261676391,
+            "ece": 0.034351872507208815,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 30,
+                "wins": 17,
+                "meanProbability": 0.545814474861244,
+                "observedWinRate": 0.5666666666666667
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 15,
+                "wins": 9,
+                "meanProbability": 0.6372168015878742,
+                "observedWinRate": 0.6
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 3,
+                "wins": 2,
+                "meanProbability": 0.7801822572397392,
+                "observedWinRate": 0.6666666666666666
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 1,
+                "wins": 1,
+                "meanProbability": 0.8411227968467777,
+                "observedWinRate": 1
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenB": {
+            "n": 42,
+            "wins": 25,
+            "meanProbability": 0.6394442997827392,
+            "observedWinRate": 0.5952380952380952,
+            "signedBias": 0.044206204544644,
+            "ece": 0.056274374751001374,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 21,
+                "wins": 11,
+                "meanProbability": 0.558438659130489,
+                "observedWinRate": 0.5238095238095238
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 8,
+                "wins": 4,
+                "meanProbability": 0.6434015306843048,
+                "observedWinRate": 0.5
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 9,
+                "wins": 7,
+                "meanProbability": 0.7496187139629438,
+                "observedWinRate": 0.7777777777777778
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 4,
+                "wins": 3,
+                "meanProbability": 0.8089170194984614,
+                "observedWinRate": 0.75
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          }
+        },
+        "correct": 54,
+        "brier": 0.23389457052248075,
+        "logLoss": 0.6598895030073973
+      },
+      "after": {
+        "registered": {
+          "ties": 0,
+          "teamA": {
+            "n": 91,
+            "wins": 54,
+            "meanProbability": 0.5201510151577112,
+            "observedWinRate": 0.5934065934065934,
+            "signedBias": -0.07325557824888221,
+            "ece": 0.07325557824888218,
+            "bins": [
+              {
+                "lower": 0,
+                "upper": 0.2,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 15,
+                "wins": 8,
+                "meanProbability": 0.3171887717083194,
+                "observedWinRate": 0.5333333333333333
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 51,
+                "wins": 28,
+                "meanProbability": 0.5067664417714169,
+                "observedWinRate": 0.5490196078431373
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 25,
+                "wins": 18,
+                "meanProbability": 0.6692328909353865,
+                "observedWinRate": 0.72
+              },
+              {
+                "lower": 0.8,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "teamATenthsEce": 0.13346008987079794,
+          "favorite": {
+            "n": 91,
+            "wins": 60,
+            "meanProbability": 0.6063453125941606,
+            "observedWinRate": 0.6593406593406593,
+            "signedBias": -0.052995346746498806,
+            "ece": 0.13346008987079797,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 51,
+                "wins": 35,
+                "meanProbability": 0.5530280931040927,
+                "observedWinRate": 0.6862745098039216
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 26,
+                "wins": 13,
+                "meanProbability": 0.6408133004675235,
+                "observedWinRate": 0.5
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 14,
+                "wins": 12,
+                "meanProbability": 0.7365603489717333,
+                "observedWinRate": 0.8571428571428571
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenA": {
+            "n": 49,
+            "wins": 36,
+            "meanProbability": 0.6174608757695951,
+            "observedWinRate": 0.7346938775510204,
+            "signedBias": -0.1172330017814253,
+            "ece": 0.12191941579185127,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 24,
+                "wins": 18,
+                "meanProbability": 0.5635316933052291,
+                "observedWinRate": 0.75
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 16,
+                "wins": 10,
+                "meanProbability": 0.6321760714534649,
+                "observedWinRate": 0.625
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 9,
+                "wins": 8,
+                "meanProbability": 0.7351116811254695,
+                "observedWinRate": 0.8888888888888888
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenB": {
+            "n": 42,
+            "wins": 24,
+            "meanProbability": 0.5933771555561532,
+            "observedWinRate": 0.5714285714285714,
+            "signedBias": 0.021948584127581768,
+            "ece": 0.14692420962956917,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 27,
+                "wins": 17,
+                "meanProbability": 0.5436915595919714,
+                "observedWinRate": 0.6296296296296297
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 10,
+                "wins": 3,
+                "meanProbability": 0.6546328668900171,
+                "observedWinRate": 0.3
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 5,
+                "wins": 4,
+                "meanProbability": 0.7391679510950078,
+                "observedWinRate": 0.8
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          }
+        },
+        "providerOrder": {
+          "ties": 0,
+          "teamA": {
+            "n": 91,
+            "wins": 46,
+            "meanProbability": 0.4896085823111826,
+            "observedWinRate": 0.5054945054945055,
+            "signedBias": -0.015885923183322877,
+            "ece": 0.046723025050168995,
+            "bins": [
+              {
+                "lower": 0,
+                "upper": 0.2,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.2,
+                "upper": 0.4,
+                "n": 23,
+                "wins": 8,
+                "meanProbability": 0.32304771466007076,
+                "observedWinRate": 0.34782608695652173
+              },
+              {
+                "lower": 0.4,
+                "upper": 0.6,
+                "n": 51,
+                "wins": 28,
+                "meanProbability": 0.504337165062637,
+                "observedWinRate": 0.5490196078431373
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.8,
+                "n": 17,
+                "wins": 10,
+                "meanProbability": 0.6707698902906762,
+                "observedWinRate": 0.5882352941176471
+              },
+              {
+                "lower": 0.8,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "teamATenthsEce": 0.13346008987079797,
+          "favorite": {
+            "n": 91,
+            "wins": 60,
+            "meanProbability": 0.6063453125941606,
+            "observedWinRate": 0.6593406593406593,
+            "signedBias": -0.052995346746498806,
+            "ece": 0.13346008987079797,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 51,
+                "wins": 35,
+                "meanProbability": 0.5530280931040927,
+                "observedWinRate": 0.6862745098039216
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 26,
+                "wins": 13,
+                "meanProbability": 0.6408133004675235,
+                "observedWinRate": 0.5
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 14,
+                "wins": 12,
+                "meanProbability": 0.7365603489717333,
+                "observedWinRate": 0.8571428571428571
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenA": {
+            "n": 41,
+            "wins": 28,
+            "meanProbability": 0.6064854199559293,
+            "observedWinRate": 0.6829268292682927,
+            "signedBias": -0.07644140931236335,
+            "ece": 0.1737619411946929,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 24,
+                "wins": 18,
+                "meanProbability": 0.5609505868021504,
+                "observedWinRate": 0.75
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 11,
+                "wins": 5,
+                "meanProbability": 0.6359155366897961,
+                "observedWinRate": 0.45454545454545453
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 6,
+                "wins": 5,
+                "meanProbability": 0.7346695385589567,
+                "observedWinRate": 0.8333333333333334
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          },
+          "favoriteWhenB": {
+            "n": 50,
+            "wins": 32,
+            "meanProbability": 0.6062304245575099,
+            "observedWinRate": 0.64,
+            "signedBias": -0.033769575442490166,
+            "ece": 0.10041257178520414,
+            "bins": [
+              {
+                "lower": 0.5,
+                "upper": 0.6,
+                "n": 27,
+                "wins": 17,
+                "meanProbability": 0.545985876483597,
+                "observedWinRate": 0.6296296296296297
+              },
+              {
+                "lower": 0.6,
+                "upper": 0.7,
+                "n": 15,
+                "wins": 8,
+                "meanProbability": 0.6444049939045232,
+                "observedWinRate": 0.5333333333333333
+              },
+              {
+                "lower": 0.7,
+                "upper": 0.8,
+                "n": 8,
+                "wins": 7,
+                "meanProbability": 0.7379784567813155,
+                "observedWinRate": 0.875
+              },
+              {
+                "lower": 0.8,
+                "upper": 0.9,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              },
+              {
+                "lower": 0.9,
+                "upper": 1,
+                "n": 0,
+                "wins": 0,
+                "meanProbability": null,
+                "observedWinRate": null
+              }
+            ]
+          }
+        },
+        "correct": 60,
+        "brier": 0.23056247309223582,
+        "logLoss": 0.6528502442983712
+      }
+    }
+  },
+  "pooled": {
+    "n": 199,
+    "swapped": 30,
+    "before": {
+      "registered": {
+        "ties": 0,
+        "teamA": {
+          "n": 199,
+          "wins": 121,
+          "meanProbability": 0.5165863559296393,
+          "observedWinRate": 0.6080402010050251,
+          "signedBias": -0.09145384507538584,
+          "ece": 0.09145384507538587,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 4,
+              "wins": 1,
+              "meanProbability": 0.1815556741820143,
+              "observedWinRate": 0.25
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 36,
+              "wins": 19,
+              "meanProbability": 0.3120822950672233,
+              "observedWinRate": 0.5277777777777778
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 103,
+              "wins": 60,
+              "meanProbability": 0.512176481552472,
+              "observedWinRate": 0.5825242718446602
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 54,
+              "wins": 39,
+              "meanProbability": 0.674860887087904,
+              "observedWinRate": 0.7222222222222222
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 2,
+              "wins": 2,
+              "meanProbability": 0.8214170040993454,
+              "observedWinRate": 1
+            }
+          ]
+        },
+        "teamATenthsEce": 0.0977896647571963,
+        "favorite": {
+          "n": 199,
+          "wins": 119,
+          "meanProbability": 0.616440619024373,
+          "observedWinRate": 0.5979899497487438,
+          "signedBias": 0.018450669275629283,
+          "ece": 0.03729728875396322,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 103,
+              "wins": 58,
+              "meanProbability": 0.549005306738377,
+              "observedWinRate": 0.5631067961165048
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 57,
+              "wins": 31,
+              "meanProbability": 0.6411740670867447,
+              "observedWinRate": 0.543859649122807
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 33,
+              "wins": 25,
+              "meanProbability": 0.7472910138297668,
+              "observedWinRate": 0.7575757575757576
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 6,
+              "wins": 5,
+              "meanProbability": 0.8194352185784389,
+              "observedWinRate": 0.8333333333333334
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 119,
+          "wins": 80,
+          "meanProbability": 0.6112284370413802,
+          "observedWinRate": 0.6722689075630253,
+          "signedBias": -0.06104047052164507,
+          "ece": 0.07163566477946258,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 63,
+              "wins": 39,
+              "meanProbability": 0.5500136840790274,
+              "observedWinRate": 0.6190476190476191
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 34,
+              "wins": 21,
+              "meanProbability": 0.63618864877471,
+              "observedWinRate": 0.6176470588235294
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 20,
+              "wins": 18,
+              "meanProbability": 0.7406036922203338,
+              "observedWinRate": 0.9
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 2,
+              "wins": 2,
+              "meanProbability": 0.8214170040993454,
+              "observedWinRate": 1
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 80,
+          "wins": 39,
+          "meanProbability": 0.6241937397240752,
+          "observedWinRate": 0.4875,
+          "signedBias": 0.13669373972407522,
+          "ece": 0.13669373972407525,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 40,
+              "wins": 19,
+              "meanProbability": 0.547417112426853,
+              "observedWinRate": 0.475
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 23,
+              "wins": 10,
+              "meanProbability": 0.64854381589584,
+              "observedWinRate": 0.43478260869565216
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 13,
+              "wins": 7,
+              "meanProbability": 0.757579200921203,
+              "observedWinRate": 0.5384615384615384
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 4,
+              "wins": 3,
+              "meanProbability": 0.8184443258179858,
+              "observedWinRate": 0.75
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      },
+      "providerOrder": {
+        "ties": 0,
+        "teamA": {
+          "n": 199,
+          "wins": 113,
+          "meanProbability": 0.4993562483906193,
+          "observedWinRate": 0.5678391959798995,
+          "signedBias": -0.06848294758928015,
+          "ece": 0.06848294758928011,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 5,
+              "wins": 1,
+              "meanProbability": 0.18490229707522884,
+              "observedWinRate": 0.2
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 40,
+              "wins": 18,
+              "meanProbability": 0.30434460261335816,
+              "observedWinRate": 0.45
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 103,
+              "wins": 59,
+              "meanProbability": 0.5053511228943195,
+              "observedWinRate": 0.5728155339805825
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 50,
+              "wins": 34,
+              "meanProbability": 0.6676261876972219,
+              "observedWinRate": 0.68
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 1,
+              "wins": 1,
+              "meanProbability": 0.8411227968467777,
+              "observedWinRate": 1
+            }
+          ]
+        },
+        "teamATenthsEce": 0.08162676819813036,
+        "favorite": {
+          "n": 199,
+          "wins": 119,
+          "meanProbability": 0.616440619024373,
+          "observedWinRate": 0.5979899497487438,
+          "signedBias": 0.018450669275629283,
+          "ece": 0.03729728875396322,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 103,
+              "wins": 58,
+              "meanProbability": 0.549005306738377,
+              "observedWinRate": 0.5631067961165048
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 57,
+              "wins": 31,
+              "meanProbability": 0.6411740670867447,
+              "observedWinRate": 0.543859649122807
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 33,
+              "wins": 25,
+              "meanProbability": 0.7472910138297668,
+              "observedWinRate": 0.7575757575757576
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 6,
+              "wins": 5,
+              "meanProbability": 0.8194352185784389,
+              "observedWinRate": 0.8333333333333334
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 109,
+          "wins": 71,
+          "meanProbability": 0.6057044798879977,
+          "observedWinRate": 0.6513761467889908,
+          "signedBias": -0.0456716669009931,
+          "ece": 0.06966818342540779,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 58,
+              "wins": 36,
+              "meanProbability": 0.5482647607945496,
+              "observedWinRate": 0.6206896551724138
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 35,
+              "wins": 21,
+              "meanProbability": 0.6373660043023028,
+              "observedWinRate": 0.6
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 15,
+              "wins": 13,
+              "meanProbability": 0.7382332822853666,
+              "observedWinRate": 0.8666666666666667
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 1,
+              "wins": 1,
+              "meanProbability": 0.8411227968467777,
+              "observedWinRate": 1
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 90,
+          "wins": 48,
+          "meanProbability": 0.6294432764228722,
+          "observedWinRate": 0.5333333333333333,
+          "signedBias": 0.09610994308953894,
+          "ece": 0.0961099430895389,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 45,
+              "wins": 22,
+              "meanProbability": 0.5499597881770883,
+              "observedWinRate": 0.4888888888888889
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 22,
+              "wins": 10,
+              "meanProbability": 0.6472323487892662,
+              "observedWinRate": 0.45454545454545453
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 18,
+              "wins": 12,
+              "meanProbability": 0.7548391234501008,
+              "observedWinRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 5,
+              "wins": 4,
+              "meanProbability": 0.8150977029247712,
+              "observedWinRate": 0.8
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      },
+      "correct": 119,
+      "brier": 0.236734964900768,
+      "logLoss": 0.6657759924158267
+    },
+    "after": {
+      "registered": {
+        "ties": 0,
+        "teamA": {
+          "n": 199,
+          "wins": 121,
+          "meanProbability": 0.5125361655396538,
+          "observedWinRate": 0.6080402010050251,
+          "signedBias": -0.09550403546537135,
+          "ece": 0.09550403546537138,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 34,
+              "wins": 18,
+              "meanProbability": 0.30413004938473476,
+              "observedWinRate": 0.5294117647058824
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 111,
+              "wins": 65,
+              "meanProbability": 0.5004326173913656,
+              "observedWinRate": 0.5855855855855856
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 54,
+              "wins": 38,
+              "meanProbability": 0.6686343469049729,
+              "observedWinRate": 0.7037037037037037
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "teamATenthsEce": 0.11808945235241089,
+        "favorite": {
+          "n": 199,
+          "wins": 126,
+          "meanProbability": 0.609270984132654,
+          "observedWinRate": 0.6331658291457286,
+          "signedBias": -0.023894845013074643,
+          "ece": 0.08692441070096635,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 111,
+              "wins": 72,
+              "meanProbability": 0.5538657007982936,
+              "observedWinRate": 0.6486486486486487
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 56,
+              "wins": 30,
+              "meanProbability": 0.6477043176061648,
+              "observedWinRate": 0.5357142857142857
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 32,
+              "wins": 24,
+              "meanProbability": 0.7341997271200731,
+              "observedWinRate": 0.75
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 104,
+          "wins": 76,
+          "meanProbability": 0.6165366480037945,
+          "observedWinRate": 0.7307692307692307,
+          "signedBias": -0.11423258276543631,
+          "ece": 0.1471707579451467,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 50,
+              "wins": 38,
+              "meanProbability": 0.5602711331905218,
+              "observedWinRate": 0.76
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 37,
+              "wins": 22,
+              "meanProbability": 0.6408860840363498,
+              "observedWinRate": 0.5945945945945946
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 17,
+              "wins": 16,
+              "meanProbability": 0.7290276249131528,
+              "observedWinRate": 0.9411764705882353
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 95,
+          "wins": 50,
+          "meanProbability": 0.6013169942105634,
+          "observedWinRate": 0.5263157894736842,
+          "signedBias": 0.07500120473687918,
+          "ece": 0.08625307570352109,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 61,
+              "wins": 34,
+              "meanProbability": 0.5486153463784347,
+              "observedWinRate": 0.5573770491803278
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 19,
+              "wins": 8,
+              "meanProbability": 0.6609819303473832,
+              "observedWinRate": 0.42105263157894735
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 15,
+              "wins": 8,
+              "meanProbability": 0.7400614429545823,
+              "observedWinRate": 0.5333333333333333
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      },
+      "providerOrder": {
+        "ties": 0,
+        "teamA": {
+          "n": 199,
+          "wins": 113,
+          "meanProbability": 0.49856952539375365,
+          "observedWinRate": 0.5678391959798995,
+          "signedBias": -0.06926967058614583,
+          "ece": 0.07709399816831039,
+          "bins": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 42,
+              "wins": 18,
+              "meanProbability": 0.30982589382470993,
+              "observedWinRate": 0.42857142857142855
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 111,
+              "wins": 65,
+              "meanProbability": 0.499316463227872,
+              "observedWinRate": 0.5855855855855856
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 46,
+              "wins": 30,
+              "meanProbability": 0.669098273791856,
+              "observedWinRate": 0.6521739130434783
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "teamATenthsEce": 0.11012953173708914,
+        "favorite": {
+          "n": 199,
+          "wins": 126,
+          "meanProbability": 0.609270984132654,
+          "observedWinRate": 0.6331658291457286,
+          "signedBias": -0.023894845013074643,
+          "ece": 0.08692441070096635,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 111,
+              "wins": 72,
+              "meanProbability": 0.5538657007982936,
+              "observedWinRate": 0.6486486486486487
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 56,
+              "wins": 30,
+              "meanProbability": 0.6477043176061648,
+              "observedWinRate": 0.5357142857142857
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 32,
+              "wins": 24,
+              "meanProbability": 0.7341997271200731,
+              "observedWinRate": 0.75
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenA": {
+          "n": 96,
+          "wins": 68,
+          "meanProbability": 0.6117721947695581,
+          "observedWinRate": 0.7083333333333334,
+          "signedBias": -0.09656113856377524,
+          "ece": 0.17141611501538503,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 50,
+              "wins": 38,
+              "meanProbability": 0.5590322020690439,
+              "observedWinRate": 0.76
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 32,
+              "wins": 17,
+              "meanProbability": 0.6435324646774147,
+              "observedWinRate": 0.53125
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 14,
+              "wins": 13,
+              "meanProbability": 0.7275344089105792,
+              "observedWinRate": 0.9285714285714286
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        },
+        "favoriteWhenB": {
+          "n": 103,
+          "wins": 58,
+          "meanProbability": 0.6069397586846658,
+          "observedWinRate": 0.5631067961165048,
+          "signedBias": 0.04383296256816094,
+          "ece": 0.05300805606023082,
+          "bins": [
+            {
+              "lower": 0.5,
+              "upper": 0.6,
+              "n": 61,
+              "wins": 34,
+              "meanProbability": 0.5496308636911214,
+              "observedWinRate": 0.5573770491803278
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.7,
+              "n": 24,
+              "wins": 13,
+              "meanProbability": 0.6532667881778316,
+              "observedWinRate": 0.5416666666666666
+            },
+            {
+              "lower": 0.7,
+              "upper": 0.8,
+              "n": 18,
+              "wins": 11,
+              "meanProbability": 0.7393838635052344,
+              "observedWinRate": 0.6111111111111112
+            },
+            {
+              "lower": 0.8,
+              "upper": 0.9,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            },
+            {
+              "lower": 0.9,
+              "upper": 1,
+              "n": 0,
+              "wins": 0,
+              "meanProbability": null,
+              "observedWinRate": null
+            }
+          ]
+        }
+      },
+      "correct": 126,
+      "brier": 0.23540872150887454,
+      "logLoss": 0.6637057407897653
+    }
+  },
+  "rows": [
+    {
+      "seriesId": "955788",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "36",
+      "teamBId": "2163",
+      "before": 0.4897455953571572,
+      "after": 0.4964096779012408,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8205206446",
+      "registeredTeamA": "36",
+      "registeredTeamB": "2163"
+    },
+    {
+      "seriesId": "955790",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "9699533",
+      "before": 0.3773862060469212,
+      "after": 0.45231613804530085,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8205211360",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "9699533"
+    },
+    {
+      "seriesId": "955804",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "9467224",
+      "teamBId": "9651185",
+      "before": 0.571948279266883,
+      "after": 0.5783236957195829,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8205361261",
+      "registeredTeamA": "9467224",
+      "registeredTeamB": "9651185"
+    },
+    {
+      "seriesId": "955841",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "7554697",
+      "teamBId": "9247354",
+      "before": 0.45000912252318587,
+      "after": 0.4534223794935733,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8205590613",
+      "registeredTeamA": "7554697",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "955820",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9640842",
+      "before": 0.5401094113774297,
+      "after": 0.4893808551695921,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8205465591",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "956061",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "9247354",
+      "before": 0.3302357477122845,
+      "after": 0.33940988066340105,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8206726486",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "956134",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9467224",
+      "before": 0.47342865762266095,
+      "after": 0.46774213353787897,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8207070503",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "956092",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "36",
+      "teamBId": "7554697",
+      "before": 0.4454269803469896,
+      "after": 0.4455662111721397,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8206894484",
+      "registeredTeamA": "36",
+      "registeredTeamB": "7554697"
+    },
+    {
+      "seriesId": "956212",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9640842",
+      "before": 0.7503259216082501,
+      "after": 0.7087778641053287,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8207408904",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "956169",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "9498970",
+      "teamBId": "9699533",
+      "before": 0.31453271177635733,
+      "after": 0.35795011413289396,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8207227338",
+      "registeredTeamA": "9498970",
+      "registeredTeamB": "9699533"
+    },
+    {
+      "seriesId": "956250",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "2586976",
+      "teamBId": "9651185",
+      "before": 0.4861969944851055,
+      "after": 0.48350724916785287,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8207545681",
+      "registeredTeamA": "2586976",
+      "registeredTeamB": "9651185"
+    },
+    {
+      "seriesId": "956463",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "7554697",
+      "teamBId": "8261500",
+      "before": 0.6239821543221021,
+      "after": 0.6175289197467847,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8208151727",
+      "registeredTeamA": "7554697",
+      "registeredTeamB": "8261500"
+    },
+    {
+      "seriesId": "956462",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9467224",
+      "before": 0.48379976821678117,
+      "after": 0.481470393890399,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8208151112",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "956472",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "8599101",
+      "teamBId": "9498970",
+      "before": 0.6301881211707506,
+      "after": 0.6568686625028749,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8208259205",
+      "registeredTeamA": "8599101",
+      "registeredTeamB": "9498970"
+    },
+    {
+      "seriesId": "956475",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "9640842",
+      "teamBId": "9651185",
+      "before": 0.516043939088404,
+      "after": 0.5705820651752608,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8208265637",
+      "registeredTeamA": "9640842",
+      "registeredTeamB": "9651185"
+    },
+    {
+      "seriesId": "956504",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "before": 0.2726675950910697,
+      "after": 0.2715055632156988,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8208615303",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "8291895"
+    },
+    {
+      "seriesId": "956520",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "36",
+      "teamBId": "9699533",
+      "before": 0.44686703625342206,
+      "after": 0.5172817264673408,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8208709408",
+      "registeredTeamA": "36",
+      "registeredTeamB": "9699533"
+    },
+    {
+      "seriesId": "956686",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "9247354",
+      "teamBId": "9640842",
+      "before": 0.6219884484703122,
+      "after": 0.5728651831292964,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8209410527",
+      "registeredTeamA": "9247354",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "956694",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "8599101",
+      "teamBId": "9467224",
+      "before": 0.4551061291456824,
+      "after": 0.463159762717416,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8209503483",
+      "registeredTeamA": "8599101",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "956701",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9651185",
+      "before": 0.5560091799347315,
+      "after": 0.5601432348564893,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8209590208",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9651185"
+    },
+    {
+      "seriesId": "956715",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "8291895",
+      "before": 0.21257495511243837,
+      "after": 0.22065899135335734,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8209637479",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "8291895"
+    },
+    {
+      "seriesId": "956737",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "36",
+      "teamBId": "9498970",
+      "before": 0.6377646927437823,
+      "after": 0.6577822741704242,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8209813804",
+      "registeredTeamA": "36",
+      "registeredTeamB": "9498970"
+    },
+    {
+      "seriesId": "956976",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "9247354",
+      "teamBId": "9303484",
+      "before": 0.5835135253490232,
+      "after": 0.5832267359079478,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8210774204",
+      "registeredTeamA": "9247354",
+      "registeredTeamB": "9303484"
+    },
+    {
+      "seriesId": "957002",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "36",
+      "teamBId": "8291895",
+      "before": 0.26460813342086925,
+      "after": 0.2686743304036836,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8210928862",
+      "registeredTeamA": "36",
+      "registeredTeamB": "8291895"
+    },
+    {
+      "seriesId": "957248",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "9640842",
+      "before": 0.4479091398171485,
+      "after": 0.407967412857059,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8211943918",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "957260",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9467224",
+      "before": 0.47342865762266095,
+      "after": 0.46774213353787897,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8212044680",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "957323",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "8599101",
+      "before": 0.7416965143404541,
+      "after": 0.7321218814711579,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8212525165",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "8599101"
+    },
+    {
+      "seriesId": "957659",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "8261500",
+      "before": 0.5813562413187406,
+      "after": 0.5682789777536132,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8213673199",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "8261500"
+    },
+    {
+      "seriesId": "958030",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9247354",
+      "before": 0.40642223626014107,
+      "after": 0.4034543955532428,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8215072930",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "957590",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "9467224",
+      "teamBId": "9640842",
+      "before": 0.5561636666557529,
+      "after": 0.5079166923041177,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8213219488",
+      "registeredTeamA": "9467224",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "957980",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "before": 0.7057319810110403,
+      "after": 0.702197967355743,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8214815404",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "958284",
+      "edition": "17891",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9247354",
+      "before": 0.6461948000095337,
+      "after": 0.6447189058792028,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8216274527",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "968837",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "9017006",
+      "teamBId": "9467224",
+      "before": 0.38780727242205637,
+      "after": 0.41251774601356206,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8260393036",
+      "registeredTeamA": "9017006",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "968836",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "9741253",
+      "before": 0.5699364238643204,
+      "after": 0.6125043707536117,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8260392197",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "9741253"
+    },
+    {
+      "seriesId": "968909",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9640842",
+      "before": 0.6857454780357234,
+      "after": 0.6384062735315954,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8260595904",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "968919",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "9498970",
+      "teamBId": "9572001",
+      "before": 0.16017956336999012,
+      "after": 0.24086086527502537,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8260617860",
+      "registeredTeamA": "9498970",
+      "registeredTeamB": "9572001"
+    },
+    {
+      "seriesId": "969006",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "7554697",
+      "before": 0.478980105255834,
+      "after": 0.44911675583720045,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8260851339",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "7554697"
+    },
+    {
+      "seriesId": "969082",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8597976",
+      "teamBId": "9247354",
+      "before": 0.45114423701247514,
+      "after": 0.41080655714271713,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8261097962",
+      "registeredTeamA": "8597976",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "969060",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9303484",
+      "before": 0.6705575636423148,
+      "after": 0.6852009941705751,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8260992196",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9303484"
+    },
+    {
+      "seriesId": "969247",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9017006",
+      "before": 0.7075920704246105,
+      "after": 0.659295672729434,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8261832223",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9017006"
+    },
+    {
+      "seriesId": "969267",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "7554697",
+      "teamBId": "9498970",
+      "before": 0.6160936583060301,
+      "after": 0.5785991495201828,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8261950535",
+      "registeredTeamA": "7554697",
+      "registeredTeamB": "9498970"
+    },
+    {
+      "seriesId": "969323",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "8597976",
+      "before": 0.5491978643732346,
+      "after": 0.5500123431003124,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8262173274",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "8597976"
+    },
+    {
+      "seriesId": "969315",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "before": 0.6019623611361318,
+      "after": 0.6161956383959748,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8262139890",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "969383",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9247354",
+      "before": 0.49638022131233656,
+      "after": 0.4258417034072209,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8262435050",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "969365",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "39",
+      "teamBId": "9303484",
+      "before": 0.39952345352845003,
+      "after": 0.43761151618986655,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8262355859",
+      "registeredTeamA": "39",
+      "registeredTeamB": "9303484"
+    },
+    {
+      "seriesId": "969592",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9741253",
+      "before": 0.7185982120692846,
+      "after": 0.7280835038208987,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8263188088",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9741253"
+    },
+    {
+      "seriesId": "969593",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "7554697",
+      "teamBId": "9640842",
+      "before": 0.5480126765444359,
+      "after": 0.5266493420285357,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8263188126",
+      "registeredTeamA": "7554697",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "969608",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "8261500",
+      "before": 0.4960348187299749,
+      "after": 0.4653242787959935,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8263271927",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "8261500"
+    },
+    {
+      "seriesId": "969616",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "9247354",
+      "teamBId": "9572001",
+      "before": 0.22208759206516546,
+      "after": 0.32380439452279713,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8263438413",
+      "registeredTeamA": "9247354",
+      "registeredTeamB": "9572001"
+    },
+    {
+      "seriesId": "969621",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8597976",
+      "teamBId": "9017006",
+      "before": 0.5075895479877685,
+      "after": 0.483098265735888,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8263478361",
+      "registeredTeamA": "8597976",
+      "registeredTeamB": "9017006"
+    },
+    {
+      "seriesId": "969646",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9498970",
+      "before": 0.5833207746022333,
+      "after": 0.5418627567615117,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8263670960",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9498970"
+    },
+    {
+      "seriesId": "969793",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9640842",
+      "before": 0.5271021902425854,
+      "after": 0.4756339358486789,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8264388448",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "969815",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9247354",
+      "before": 0.6556069603870442,
+      "after": 0.6304153229019193,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8264482418",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "969792",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "7554697",
+      "teamBId": "9017006",
+      "before": 0.5734787996939953,
+      "after": 0.5494384250646599,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8264388384",
+      "registeredTeamA": "7554697",
+      "registeredTeamB": "9017006"
+    },
+    {
+      "seriesId": "969816",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "39",
+      "teamBId": "8261500",
+      "before": 0.3832531729570963,
+      "after": 0.4170905185717195,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8264492499",
+      "registeredTeamA": "39",
+      "registeredTeamB": "8261500"
+    },
+    {
+      "seriesId": "969851",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9467224",
+      "before": 0.6051999004862032,
+      "after": 0.5760527655371607,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8264710589",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "969829",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9741253",
+      "before": 0.5531188120010615,
+      "after": 0.5924213407750238,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8264593441",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9741253"
+    },
+    {
+      "seriesId": "970113",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "9640842",
+      "before": 0.5310540226183831,
+      "after": 0.51034461817311,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8265556672",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "970122",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "9017006",
+      "teamBId": "9247354",
+      "before": 0.4436382831805121,
+      "after": 0.4272697208796573,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8265651162",
+      "registeredTeamA": "9017006",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "970138",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9467224",
+      "before": 0.42627645439958484,
+      "after": 0.42449533965069824,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8265765707",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "970355",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "before": 0.3842572486038162,
+      "after": 0.346006835366332,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8266713450",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "8291895"
+    },
+    {
+      "seriesId": "970410",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "9572001",
+      "teamBId": "9640842",
+      "before": 0.7984341801468324,
+      "after": 0.7186224403219027,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8266997760",
+      "registeredTeamA": "9572001",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "970445",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9467224",
+      "before": 0.6051999004862032,
+      "after": 0.5760527655371607,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8267177847",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "970766",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "9467224",
+      "teamBId": "9572001",
+      "before": 0.2643632168544486,
+      "after": 0.33720484648611443,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8268439526",
+      "registeredTeamA": "9467224",
+      "registeredTeamB": "9572001"
+    },
+    {
+      "seriesId": "971121",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9572001",
+      "before": 0.21959613767012165,
+      "after": 0.26208104260354514,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8269575719",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9572001"
+    },
+    {
+      "seriesId": "970675",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9017006",
+      "before": 0.6645075417003696,
+      "after": 0.6526709129657547,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8267884608",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9017006"
+    },
+    {
+      "seriesId": "970689",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9640842",
+      "before": 0.6857454780357234,
+      "after": 0.6384062735315954,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8268001532",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "971009",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "before": 0.5564848779782068,
+      "after": 0.5688678539947647,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8269317305",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "971213",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9640842",
+      "before": 0.6410748015777652,
+      "after": 0.6316022968936642,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8269883556",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "971400",
+      "edition": "18058",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "before": 0.3411312004386438,
+      "after": 0.3030456601379039,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8270636459",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "8291895"
+    },
+    {
+      "seriesId": "987267",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "9640842",
+      "teamBId": "9729720",
+      "before": 0.5202326501519254,
+      "after": 0.5601070392110382,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8343373163",
+      "registeredTeamA": "9640842",
+      "registeredTeamB": "9729720"
+    },
+    {
+      "seriesId": "987268",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8599101",
+      "teamBId": "9498970",
+      "before": 0.5836999119975037,
+      "after": 0.5629318611108987,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8343373252",
+      "registeredTeamA": "8599101",
+      "registeredTeamB": "9498970"
+    },
+    {
+      "seriesId": "987279",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "8291895",
+      "before": 0.35177598892673184,
+      "after": 0.2945816185550683,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8343485696",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "8291895"
+    },
+    {
+      "seriesId": "987281",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "2586976",
+      "teamBId": "9467224",
+      "before": 0.3312096950979725,
+      "after": 0.31799677699430073,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8343509938",
+      "registeredTeamA": "2586976",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "987320",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9303484",
+      "before": 0.4610846477601186,
+      "after": 0.48292998580789914,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8343705315",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9303484"
+    },
+    {
+      "seriesId": "987323",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9741253",
+      "before": 0.7059808660816045,
+      "after": 0.6986222561305325,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8343717060",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9741253"
+    },
+    {
+      "seriesId": "987391",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "36",
+      "teamBId": "7554697",
+      "before": 0.3192479532258917,
+      "after": 0.295780192542807,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8344009421",
+      "registeredTeamA": "36",
+      "registeredTeamB": "7554697"
+    },
+    {
+      "seriesId": "987579",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8599101",
+      "teamBId": "9640842",
+      "before": 0.5376564197093479,
+      "after": 0.5106840138960012,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8344851804",
+      "registeredTeamA": "8599101",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "987578",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9498970",
+      "before": 0.7402231071669092,
+      "after": 0.7202338378593459,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8344851788",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9498970"
+    },
+    {
+      "seriesId": "987609",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "36",
+      "teamBId": "2163",
+      "before": 0.4008744881153744,
+      "after": 0.40569425520978125,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8344986665",
+      "registeredTeamA": "36",
+      "registeredTeamB": "2163"
+    },
+    {
+      "seriesId": "987620",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9729720",
+      "before": 0.7220323099606448,
+      "after": 0.6921201747881729,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8345002924",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9729720"
+    },
+    {
+      "seriesId": "987678",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "9467224",
+      "before": 0.4507617459212032,
+      "after": 0.40135957414071227,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8345242715",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "987648",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9651185",
+      "before": 0.5980237047396965,
+      "after": 0.5601432348564893,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8345140225",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9651185"
+    },
+    {
+      "seriesId": "987931",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "8261500",
+      "before": 0.6513032365783621,
+      "after": 0.6696038037754652,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8346288771",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "8261500"
+    },
+    {
+      "seriesId": "987932",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "9640842",
+      "teamBId": "9651185",
+      "before": 0.5382547424144661,
+      "after": 0.5705820651752608,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8346288794",
+      "registeredTeamA": "9640842",
+      "registeredTeamB": "9651185"
+    },
+    {
+      "seriesId": "987941",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "2586976",
+      "before": 0.5852224665629989,
+      "after": 0.5963646010889423,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8346376080",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "2586976"
+    },
+    {
+      "seriesId": "987942",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9741253",
+      "before": 0.7031644231966606,
+      "after": 0.732547664893485,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8346379709",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9741253"
+    },
+    {
+      "seriesId": "987957",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8599101",
+      "teamBId": "9467224",
+      "before": 0.4266580362853694,
+      "after": 0.4454379446025677,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8346502952",
+      "registeredTeamA": "8599101",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "987956",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9498970",
+      "before": 0.6061095390683237,
+      "after": 0.5418627567615117,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8346490774",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9498970"
+    },
+    {
+      "seriesId": "987996",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "7554697",
+      "teamBId": "9729720",
+      "before": 0.6281582925563328,
+      "after": 0.6494190957035804,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8346681807",
+      "registeredTeamA": "7554697",
+      "registeredTeamB": "9729720"
+    },
+    {
+      "seriesId": "988164",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "before": 0.6019623611361318,
+      "after": 0.6161956383959748,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8347555793",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "988165",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "2586976",
+      "teamBId": "9651185",
+      "before": 0.4742753983067745,
+      "after": 0.4459857395344559,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8347555803",
+      "registeredTeamA": "2586976",
+      "registeredTeamB": "9651185"
+    },
+    {
+      "seriesId": "988173",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9640842",
+      "before": 0.5219712932707493,
+      "after": 0.47233090317033827,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8347662424",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "988169",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "7554697",
+      "teamBId": "8261500",
+      "before": 0.5484801134743719,
+      "after": 0.6254697411229134,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8347641930",
+      "registeredTeamA": "7554697",
+      "registeredTeamB": "8261500"
+    },
+    {
+      "seriesId": "988228",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "36",
+      "teamBId": "8255888",
+      "before": 0.23371153041333192,
+      "after": 0.2571112821733894,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8347930251",
+      "registeredTeamA": "36",
+      "registeredTeamB": "8255888"
+    },
+    {
+      "seriesId": "988193",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9741253",
+      "before": 0.5612586462149108,
+      "after": 0.5572007762943737,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8347800900",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9741253"
+    },
+    {
+      "seriesId": "988399",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9651185",
+      "before": 0.7336806847687041,
+      "after": 0.7348793335665073,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8348814462",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9651185"
+    },
+    {
+      "seriesId": "988413",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "9303484",
+      "before": 0.5012247099054676,
+      "after": 0.4761538272582041,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8348987197",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "9303484"
+    },
+    {
+      "seriesId": "988439",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9640842",
+      "before": 0.7054921917862845,
+      "after": 0.6384062735315954,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8349178884",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "988592",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "8599101",
+      "before": 0.6702128369133479,
+      "after": 0.666534464467868,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8350065447",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "8599101"
+    },
+    {
+      "seriesId": "988606",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "36",
+      "teamBId": "8261500",
+      "before": 0.362923320884175,
+      "after": 0.4122568166964398,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8350256686",
+      "registeredTeamA": "36",
+      "registeredTeamB": "8261500"
+    },
+    {
+      "seriesId": "988675",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9467224",
+      "before": 0.4206864565744405,
+      "after": 0.41110364229639235,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8350525703",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "988911",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "8599101",
+      "before": 0.5244569889079216,
+      "after": 0.45495182810036255,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8351581412",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "8599101"
+    },
+    {
+      "seriesId": "988960",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "8255888",
+      "before": 0.3214458210071112,
+      "after": 0.33939418094243606,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8351766645",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "8255888"
+    },
+    {
+      "seriesId": "989168",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "8599101",
+      "before": 0.49388616326635704,
+      "after": 0.4649863819647844,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8352960592",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "8599101"
+    },
+    {
+      "seriesId": "988891",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "36",
+      "teamBId": "8291895",
+      "before": 0.2361435125239023,
+      "after": 0.22655294286033717,
+      "teamAWon": true,
+      "scope": "wallachia",
+      "firstMapId": "8351333765",
+      "registeredTeamA": "36",
+      "registeredTeamB": "8291895"
+    },
+    {
+      "seriesId": "989150",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "36",
+      "teamBId": "8255888",
+      "before": 0.23371153041333192,
+      "after": 0.2571112821733894,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8352813519",
+      "registeredTeamA": "36",
+      "registeredTeamB": "8255888"
+    },
+    {
+      "seriesId": "989471",
+      "edition": "18358",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "8255888",
+      "before": 0.30337077948307106,
+      "after": 0.3228593030537118,
+      "teamAWon": false,
+      "scope": "wallachia",
+      "firstMapId": "8354175878",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "8255888"
+    },
+    {
+      "seriesId": "992562",
+      "edition": "18375",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "before": 0.5627740108250342,
+      "after": 0.6161956383959748,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8370281197",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "992565",
+      "edition": "18375",
+      "swapped": true,
+      "teamAId": "9303484",
+      "teamBId": "9824702",
+      "before": 0.2155779536169884,
+      "after": 0.27286764165948707,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8370290489",
+      "registeredTeamA": "9824702",
+      "registeredTeamB": "9303484"
+    },
+    {
+      "seriesId": "992797",
+      "edition": "18375",
+      "swapped": false,
+      "teamAId": "8597976",
+      "teamBId": "9303484",
+      "before": 0.4836563084704879,
+      "after": 0.45554380055533367,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8371402059",
+      "registeredTeamA": "8597976",
+      "registeredTeamB": "9303484"
+    },
+    {
+      "seriesId": "992888",
+      "edition": "18375",
+      "swapped": false,
+      "teamAId": "9247354",
+      "teamBId": "9729720",
+      "before": 0.5666792043666946,
+      "after": 0.6089480174046646,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8371707904",
+      "registeredTeamA": "9247354",
+      "registeredTeamB": "9729720"
+    },
+    {
+      "seriesId": "993134",
+      "edition": "18375",
+      "swapped": true,
+      "teamAId": "8261500",
+      "teamBId": "9824702",
+      "before": 0.2019403545939199,
+      "after": 0.25434360244105503,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8372628095",
+      "registeredTeamA": "9824702",
+      "registeredTeamB": "8261500"
+    },
+    {
+      "seriesId": "993229",
+      "edition": "18375",
+      "swapped": true,
+      "teamAId": "8291895",
+      "teamBId": "8597976",
+      "before": 0.6681763335362251,
+      "after": 0.7223349630539042,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8372859638",
+      "registeredTeamA": "8597976",
+      "registeredTeamB": "8291895"
+    },
+    {
+      "seriesId": "993315",
+      "edition": "18375",
+      "swapped": false,
+      "teamAId": "9247354",
+      "teamBId": "9828954",
+      "before": 0.5086318588668473,
+      "after": 0.5334274833475483,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8373160243",
+      "registeredTeamA": "9247354",
+      "registeredTeamB": "9828954"
+    },
+    {
+      "seriesId": "994000",
+      "edition": "18375",
+      "swapped": true,
+      "teamAId": "9467224",
+      "teamBId": "9824702",
+      "before": 0.28710170819339076,
+      "after": 0.3372048464861145,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8376656642",
+      "registeredTeamA": "9824702",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "994193",
+      "edition": "18375",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9131584",
+      "before": 0.44357250621697575,
+      "after": 0.5416138387723771,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8377669081",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9131584"
+    },
+    {
+      "seriesId": "994239",
+      "edition": "18375",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9247354",
+      "before": 0.5299764078562204,
+      "after": 0.4258417034072209,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8377943264",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "994512",
+      "edition": "18375",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9247354",
+      "before": 0.6278016028483953,
+      "after": 0.6304153229019193,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8379168521",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "994742",
+      "edition": "18375",
+      "swapped": true,
+      "teamAId": "8291895",
+      "teamBId": "9824702",
+      "before": 0.3413971402358851,
+      "after": 0.44958593777617617,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8380303096",
+      "registeredTeamA": "9824702",
+      "registeredTeamB": "8291895"
+    },
+    {
+      "seriesId": "1008274",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "9467224",
+      "before": 0.44373389585728473,
+      "after": 0.4527275261895817,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8446311496",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "1008277",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9351740",
+      "before": 0.6925435356421511,
+      "after": 0.7217863407358626,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8446312823",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9351740"
+    },
+    {
+      "seriesId": "1008284",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "7732977",
+      "before": 0.6107692795213853,
+      "after": 0.5891932976604761,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8446403094",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "7732977"
+    },
+    {
+      "seriesId": "1008285",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9572001",
+      "before": 0.19488742220127855,
+      "after": 0.2594155678758549,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8446415005",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9572001"
+    },
+    {
+      "seriesId": "1008288",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "36",
+      "teamBId": "9640842",
+      "before": 0.5012632592825224,
+      "after": 0.482027379708116,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8446450509",
+      "registeredTeamA": "36",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "1008291",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "7554697",
+      "teamBId": "8255888",
+      "before": 0.4159349022291574,
+      "after": 0.4517596944953689,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8446490976",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "7554697"
+    },
+    {
+      "seriesId": "1008312",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9247354",
+      "before": 0.5588774353869217,
+      "after": 0.5836274584543537,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8446587536",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "1008357",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "9467224",
+      "teamBId": "9651185",
+      "before": 0.6351337276557865,
+      "after": 0.6153011748985383,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8446859471",
+      "registeredTeamA": "9467224",
+      "registeredTeamB": "9651185"
+    },
+    {
+      "seriesId": "1008365",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "7554697",
+      "teamBId": "9572001",
+      "before": 0.2754954779008626,
+      "after": 0.34713987264093327,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8446928498",
+      "registeredTeamA": "9572001",
+      "registeredTeamB": "7554697"
+    },
+    {
+      "seriesId": "1008370",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "36",
+      "teamBId": "9303484",
+      "before": 0.5192959914384366,
+      "after": 0.5274397069799556,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8446946642",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "36"
+    },
+    {
+      "seriesId": "1008371",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9640842",
+      "before": 0.5576256287532046,
+      "after": 0.46106307540419716,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8446950240",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "1008390",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "7732977",
+      "teamBId": "8255888",
+      "before": 0.28130989556866215,
+      "after": 0.2797219833621455,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8447028829",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "7732977"
+    },
+    {
+      "seriesId": "1008478",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "9247354",
+      "before": 0.4590452531912103,
+      "after": 0.44879823011432646,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8447554972",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "1008477",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "9351740",
+      "teamBId": "9467224",
+      "before": 0.34586503370820043,
+      "after": 0.35439262246178105,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8447554337",
+      "registeredTeamA": "9467224",
+      "registeredTeamB": "9351740"
+    },
+    {
+      "seriesId": "1008485",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "7732977",
+      "teamBId": "9303484",
+      "before": 0.4633542225464138,
+      "after": 0.4170477594130291,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8447645427",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "7732977"
+    },
+    {
+      "seriesId": "1008487",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "36",
+      "teamBId": "8255888",
+      "before": 0.3287366363290739,
+      "after": 0.37728987145289783,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8447659966",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "36"
+    },
+    {
+      "seriesId": "1008498",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "7554697",
+      "before": 0.46308164073548197,
+      "after": 0.40332106314726696,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8447726611",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "7554697"
+    },
+    {
+      "seriesId": "1008512",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "9572001",
+      "teamBId": "9640842",
+      "before": 0.7935389378433525,
+      "after": 0.704166425242983,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8447807379",
+      "registeredTeamA": "9572001",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "1008543",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9651185",
+      "before": 0.5616955014164589,
+      "after": 0.5601432348564893,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8448069484",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9651185"
+    },
+    {
+      "seriesId": "1008549",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "36",
+      "teamBId": "8291895",
+      "before": 0.4003975670604405,
+      "after": 0.38423947180734297,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8448084548",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "36"
+    },
+    {
+      "seriesId": "1008557",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "7554697",
+      "teamBId": "9351740",
+      "before": 0.6862509020700625,
+      "after": 0.6876706268030994,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8448101385",
+      "registeredTeamA": "9351740",
+      "registeredTeamB": "7554697"
+    },
+    {
+      "seriesId": "1008680",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "9640842",
+      "before": 0.5020168984268139,
+      "after": 0.4641766589663458,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8448961923",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "1008681",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9247354",
+      "before": 0.5148148708265822,
+      "after": 0.4457019963824353,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8448961997",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "1008679",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "8255888",
+      "teamBId": "9467224",
+      "before": 0.6188967912869043,
+      "after": 0.5946034144791252,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8448961898",
+      "registeredTeamA": "9467224",
+      "registeredTeamB": "8255888"
+    },
+    {
+      "seriesId": "1008708",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "7732977",
+      "teamBId": "9651185",
+      "before": 0.5252783289977813,
+      "after": 0.47672654775894974,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8449114098",
+      "registeredTeamA": "7732977",
+      "registeredTeamB": "9651185"
+    },
+    {
+      "seriesId": "1008710",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "36",
+      "teamBId": "7554697",
+      "before": 0.4074732003078744,
+      "after": 0.4237240934369151,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8449132115",
+      "registeredTeamA": "36",
+      "registeredTeamB": "7554697"
+    },
+    {
+      "seriesId": "1008718",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9303484",
+      "before": 0.6179913410741004,
+      "after": 0.6414035978384293,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8449168759",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9303484"
+    },
+    {
+      "seriesId": "1008719",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9351740",
+      "before": 0.6535559946164842,
+      "after": 0.5981122012766715,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8449171637",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9351740"
+    },
+    {
+      "seriesId": "1008760",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9572001",
+      "before": 0.34809280066018083,
+      "after": 0.39220051627597885,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8449477805",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9572001"
+    },
+    {
+      "seriesId": "1008759",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "9247354",
+      "teamBId": "9640842",
+      "before": 0.5429574518247086,
+      "after": 0.5154920923795826,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8449465357",
+      "registeredTeamA": "9247354",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "1008850",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9351740",
+      "before": 0.5820042378315081,
+      "after": 0.5919127934702663,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8449938910",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9351740"
+    },
+    {
+      "seriesId": "1008945",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "7554697",
+      "teamBId": "9467224",
+      "before": 0.5362822688390363,
+      "after": 0.5472251950141469,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8450578598",
+      "registeredTeamA": "9467224",
+      "registeredTeamB": "7554697"
+    },
+    {
+      "seriesId": "1008979",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "9572001",
+      "teamBId": "9651185",
+      "before": 0.8411227968467777,
+      "after": 0.7842744034864915,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8450892039",
+      "registeredTeamA": "9572001",
+      "registeredTeamB": "9651185"
+    },
+    {
+      "seriesId": "1009049",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "before": 0.4557831608361817,
+      "after": 0.36453501768489294,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8451163837",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "8291895"
+    },
+    {
+      "seriesId": "1009970",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "8261500",
+      "teamBId": "8291895",
+      "before": 0.4011215246117916,
+      "after": 0.3674411723881018,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8456356386",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "8261500"
+    },
+    {
+      "seriesId": "1009984",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9572001",
+      "before": 0.19488742220127855,
+      "after": 0.2594155678758549,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8456498646",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9572001"
+    },
+    {
+      "seriesId": "1010019",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "9247354",
+      "teamBId": "9640842",
+      "before": 0.5429574518247086,
+      "after": 0.5154920923795826,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8456770626",
+      "registeredTeamA": "9247354",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "1010058",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "7554697",
+      "teamBId": "8255888",
+      "before": 0.4159349022291574,
+      "after": 0.4517596944953689,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8457023058",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "7554697"
+    },
+    {
+      "seriesId": "1010199",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9303484",
+      "before": 0.6179913410741004,
+      "after": 0.6414035978384293,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8457701049",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9303484"
+    },
+    {
+      "seriesId": "1010213",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "7554697",
+      "teamBId": "9640842",
+      "before": 0.5937462287358974,
+      "after": 0.5586247558011086,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8457856206",
+      "registeredTeamA": "9640842",
+      "registeredTeamB": "7554697"
+    },
+    {
+      "seriesId": "1010237",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "8261500",
+      "teamBId": "9572001",
+      "before": 0.20778595304431347,
+      "after": 0.2668317331687952,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8458048475",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "9572001"
+    },
+    {
+      "seriesId": "1010268",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9247354",
+      "before": 0.633370370498972,
+      "after": 0.5907719923937687,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8458323214",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "1010392",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "7554697",
+      "teamBId": "8261500",
+      "before": 0.5917987583053075,
+      "after": 0.5936612915509732,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8459315753",
+      "registeredTeamA": "8261500",
+      "registeredTeamB": "7554697"
+    },
+    {
+      "seriesId": "1010424",
+      "edition": "18324",
+      "swapped": true,
+      "teamAId": "8255888",
+      "teamBId": "9303484",
+      "before": 0.6880732550741118,
+      "after": 0.6481544148449319,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8459506710",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "8255888"
+    },
+    {
+      "seriesId": "1010499",
+      "edition": "18324",
+      "swapped": false,
+      "teamAId": "9247354",
+      "teamBId": "9572001",
+      "before": 0.23610814136671793,
+      "after": 0.30890799778521943,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8459915275",
+      "registeredTeamA": "9247354",
+      "registeredTeamB": "9572001"
+    },
+    {
+      "seriesId": "1024932",
+      "edition": "17419",
+      "swapped": true,
+      "teamAId": "8254145",
+      "teamBId": "8255888",
+      "before": 0.4017230992944487,
+      "after": 0.4312527632256399,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8518560731",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "8254145"
+    },
+    {
+      "seriesId": "1024931",
+      "edition": "17419",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9351740",
+      "before": 0.5644699176797155,
+      "after": 0.5662943266637976,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8518553647",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9351740"
+    },
+    {
+      "seriesId": "1024997",
+      "edition": "17419",
+      "swapped": true,
+      "teamAId": "36",
+      "teamBId": "9467224",
+      "before": 0.5666294619011647,
+      "after": 0.5418411224055938,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8518787853",
+      "registeredTeamA": "9467224",
+      "registeredTeamB": "36"
+    },
+    {
+      "seriesId": "1025042",
+      "edition": "17419",
+      "swapped": false,
+      "teamAId": "9338413",
+      "teamBId": "9885654",
+      "before": 0.5151364164167179,
+      "after": 0.555192839783453,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8518927868",
+      "registeredTeamA": "9338413",
+      "registeredTeamB": "9885654"
+    },
+    {
+      "seriesId": "1025128",
+      "edition": "17419",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9303484",
+      "before": 0.4550365492592219,
+      "after": 0.4721313919350359,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8519216231",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9303484"
+    },
+    {
+      "seriesId": "1032436",
+      "edition": "17419",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9467224",
+      "before": 0.6003631565480736,
+      "after": 0.5172290193297417,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8546927307",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9467224"
+    },
+    {
+      "seriesId": "1032762",
+      "edition": "17419",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9338413",
+      "before": 0.6031612867430094,
+      "after": 0.6202943585165309,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8548193692",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9338413"
+    },
+    {
+      "seriesId": "1032843",
+      "edition": "17419",
+      "swapped": true,
+      "teamAId": "9247354",
+      "teamBId": "9303484",
+      "before": 0.5546395846863785,
+      "after": 0.5579196034703258,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8548474254",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9247354"
+    },
+    {
+      "seriesId": "1035696",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "2586976",
+      "teamBId": "9572001",
+      "before": 0.17626828895551,
+      "after": 0.24083233865836012,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8559446424",
+      "registeredTeamA": "2586976",
+      "registeredTeamB": "9572001"
+    },
+    {
+      "seriesId": "1035800",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9640842",
+      "before": 0.5420905890603753,
+      "after": 0.5906879802948406,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8559761804",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "1035901",
+      "edition": "18920",
+      "swapped": true,
+      "teamAId": "36",
+      "teamBId": "9303484",
+      "before": 0.4868412907944192,
+      "after": 0.5246832779502487,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8560020571",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "36"
+    },
+    {
+      "seriesId": "1035992",
+      "edition": "18920",
+      "swapped": true,
+      "teamAId": "7554697",
+      "teamBId": "8291895",
+      "before": 0.45990892115755255,
+      "after": 0.41579283628815056,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8560413451",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "7554697"
+    },
+    {
+      "seriesId": "1036199",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "9572001",
+      "teamBId": "9928403",
+      "before": 0.7887957937554834,
+      "after": 0.7430001835284356,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8561344901",
+      "registeredTeamA": "9572001",
+      "registeredTeamB": "9928403"
+    },
+    {
+      "seriesId": "1036255",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "9351740",
+      "teamBId": "9640842",
+      "before": 0.3886116278381323,
+      "after": 0.44278857739454774,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8561521952",
+      "registeredTeamA": "9351740",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "1036417",
+      "edition": "18920",
+      "swapped": true,
+      "teamAId": "36",
+      "teamBId": "8255888",
+      "before": 0.4347870564007862,
+      "after": 0.42584214876930737,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8562031459",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "36"
+    },
+    {
+      "seriesId": "1036491",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "2586976",
+      "teamBId": "8291895",
+      "before": 0.3484880443633921,
+      "after": 0.32905274188815187,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8562314380",
+      "registeredTeamA": "2586976",
+      "registeredTeamB": "8291895"
+    },
+    {
+      "seriesId": "1036704",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "9572001",
+      "teamBId": "9640842",
+      "before": 0.7582120401203819,
+      "after": 0.7324549153060635,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8563095458",
+      "registeredTeamA": "9572001",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "1036716",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9303484",
+      "before": 0.5665265754993535,
+      "after": 0.6461831146667598,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8563210674",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9303484"
+    },
+    {
+      "seriesId": "1036811",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "2586976",
+      "before": 0.5442978841135179,
+      "after": 0.4996447457970662,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8563648513",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "2586976"
+    },
+    {
+      "seriesId": "1036827",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "7554697",
+      "teamBId": "9928403",
+      "before": 0.5599173983110685,
+      "after": 0.5709928862014795,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8563753696",
+      "registeredTeamA": "7554697",
+      "registeredTeamB": "9928403"
+    },
+    {
+      "seriesId": "1037040",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "8291895",
+      "teamBId": "9640842",
+      "before": 0.5564473587975922,
+      "after": 0.6391010394784804,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8564790199",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "9640842"
+    },
+    {
+      "seriesId": "1037044",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "2586976",
+      "teamBId": "9303484",
+      "before": 0.41144420184608266,
+      "after": 0.47248555651756635,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8564803818",
+      "registeredTeamA": "2586976",
+      "registeredTeamB": "9303484"
+    },
+    {
+      "seriesId": "1037129",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9572001",
+      "before": 0.2740560450243257,
+      "after": 0.34517793137655317,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8565136926",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9572001"
+    },
+    {
+      "seriesId": "1037406",
+      "edition": "18920",
+      "swapped": true,
+      "teamAId": "36",
+      "teamBId": "8291895",
+      "before": 0.4205927688820531,
+      "after": 0.37672086144711936,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8566063733",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "36"
+    },
+    {
+      "seriesId": "1037733",
+      "edition": "18920",
+      "swapped": true,
+      "teamAId": "9338413",
+      "teamBId": "9572001",
+      "before": 0.19828878864808708,
+      "after": 0.2627439107079227,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8567510660",
+      "registeredTeamA": "9572001",
+      "registeredTeamB": "9338413"
+    },
+    {
+      "seriesId": "1037800",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "2586976",
+      "teamBId": "8255888",
+      "before": 0.36176828552858764,
+      "after": 0.37570514615872896,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8567870841",
+      "registeredTeamA": "2586976",
+      "registeredTeamB": "8255888"
+    },
+    {
+      "seriesId": "1037873",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "before": 0.3898281858621089,
+      "after": 0.3287390902017826,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8568207580",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "8291895"
+    },
+    {
+      "seriesId": "1038129",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "9303484",
+      "teamBId": "9338413",
+      "before": 0.5530952151128344,
+      "after": 0.4984507277315165,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8568979829",
+      "registeredTeamA": "9303484",
+      "registeredTeamB": "9338413"
+    },
+    {
+      "seriesId": "1038145",
+      "edition": "18920",
+      "swapped": true,
+      "teamAId": "8255888",
+      "teamBId": "8291895",
+      "before": 0.4855054799927023,
+      "after": 0.44901424181159033,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8569093169",
+      "registeredTeamA": "8291895",
+      "registeredTeamB": "8255888"
+    },
+    {
+      "seriesId": "1038288",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "2586976",
+      "before": 0.5442978841135179,
+      "after": 0.4996447457970662,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8569788728",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "2586976"
+    },
+    {
+      "seriesId": "1038555",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9572001",
+      "before": 0.2740560450243257,
+      "after": 0.34517793137655317,
+      "teamAWon": true,
+      "scope": "four-edition",
+      "firstMapId": "8570633976",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9572001"
+    },
+    {
+      "seriesId": "1038621",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "2586976",
+      "teamBId": "9338413",
+      "before": 0.463859706340009,
+      "after": 0.4709412390426372,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8570874935",
+      "registeredTeamA": "2586976",
+      "registeredTeamB": "9338413"
+    },
+    {
+      "seriesId": "1038820",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "8255888",
+      "teamBId": "9338413",
+      "before": 0.6041731056283504,
+      "after": 0.5966321783357036,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8571495717",
+      "registeredTeamA": "8255888",
+      "registeredTeamB": "9338413"
+    },
+    {
+      "seriesId": "1039062",
+      "edition": "18920",
+      "swapped": false,
+      "teamAId": "2163",
+      "teamBId": "9338413",
+      "before": 0.5082101663403958,
+      "after": 0.4705871993821219,
+      "teamAWon": false,
+      "scope": "four-edition",
+      "firstMapId": "8572546517",
+      "registeredTeamA": "2163",
+      "registeredTeamB": "9338413"
+    }
+  ]
+}

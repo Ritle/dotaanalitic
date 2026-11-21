@@ -1,0 +1,5450 @@
+{
+  "format": "bo3-gap-full-map-review-v1",
+  "auditSha256": "a25c633d8c72c1b14d9747bc5882686e0b9ade1b60a6d338e438e5d505e15d2e",
+  "metadataSha256": "03a8ad4fbd724e5a68a5564672c28aeb2cb34d7d9c82b5f2dbc28d545fc6b8ee",
+  "outcomeProjectionSha256": "179546d8df1fe54cd7661666fd20234c084bbd5629c00271a7b7d115d3537bec",
+  "inventories": {
+    "wallachia": "a48a89f8c05f8edaee7ff3183dc688d8a0c9054ef1437de4658c1d69079bfab1",
+    "four-edition": "66da6d7b3a739ef0e9ee23b5cbb5113667ad7883264881b5560b7792f033eebd"
+  },
+  "profiles": [
+    {
+      "id": "197849259",
+      "endpoint": "/players/197849259",
+      "fetchedAt": "2026-11-20T21:21:20.765Z",
+      "payloadSha256": "bc4153ed8f9c572da89526bac249a7a46d7836048051bb9b749523762065ee4a",
+      "captureSha256": "60fee0b50216b9edd211913d151367dfea79833726ddeaf204f2f94a26a41254",
+      "reason": null
+    },
+    {
+      "id": "94738847",
+      "endpoint": "/players/94738847",
+      "fetchedAt": "2026-11-20T21:21:22.005Z",
+      "payloadSha256": "1fe6bb305613a9b5407c8792601c01e902407ac593b7cef99a2cbc31cf07d5e4",
+      "captureSha256": "adf90a6d32a0fcf1a2c9dec65393009c9e722b0e5c554b7304e5aa64b5bd7ad3",
+      "reason": null
+    },
+    {
+      "id": "183378746",
+      "endpoint": "/players/183378746",
+      "fetchedAt": "2026-11-20T21:21:23.425Z",
+      "payloadSha256": "63e135e78a682225ec107d08194224124e9a67204752e9fd407f96f8cbb2a0ad",
+      "captureSha256": "202585dbf8ef99389953a936e477290f6364f833cb79c39cf8d462d199a9813f",
+      "reason": null
+    },
+    {
+      "id": "134276083",
+      "endpoint": "/players/134276083",
+      "fetchedAt": "2026-11-20T21:21:34.587Z",
+      "payloadSha256": "2c122b072cf7a326556584533d748d6ed1237a245f1be957ffe11607249868f9",
+      "captureSha256": "1fee55e9604bc07322183406e4c8215431b3b5113e3332e9a8451c2cac2ea57f",
+      "reason": null
+    },
+    {
+      "id": "106809101",
+      "endpoint": "/players/106809101",
+      "fetchedAt": "2026-11-20T21:21:48.603Z",
+      "payloadSha256": "65c2c5af6406f90114ad0dbced6abeb87719032d2b349450c6cd205cba5d7e28",
+      "captureSha256": "0988bfcf3bf6cfcc7915386fe793a02003d7e040265318eb2a3cb394546442a0",
+      "reason": null
+    },
+    {
+      "id": "1041276674",
+      "endpoint": "/players/1041276674",
+      "fetchedAt": "2026-11-20T21:21:50.136Z",
+      "payloadSha256": "17952c2341fd65f3b69ba370594b4610474dd0e8a7b7b071ba768a4928a69c73",
+      "captureSha256": "6f448f1e7729a13ff2dba1b8fa116cca40eba829aab4762aa5e74a262b8c3b64",
+      "reason": null
+    },
+    {
+      "id": "860414909",
+      "endpoint": "/players/860414909",
+      "fetchedAt": "2026-11-20T21:21:51.365Z",
+      "payloadSha256": "ff89c8f365093968fb75768c3520d4ed889952dbc22997cc10d56f51ac1cd395",
+      "captureSha256": "2dd415ee8559cfb1c9e1b3a7de0e204dd45690e1d7bb4c6a100f951905d82170",
+      "reason": null
+    },
+    {
+      "id": "384854668",
+      "endpoint": "/players/384854668",
+      "fetchedAt": "2026-11-20T21:22:04.270Z",
+      "payloadSha256": "8239639e11528b04f3c6312138e86a9643053f5817c11e022045421a65303ecc",
+      "captureSha256": "4c907cd78e148b6550cc54041a8dd50a19196e5fe9cd3411fec522e5db2302bc",
+      "reason": null
+    },
+    {
+      "id": "371495800",
+      "endpoint": "/players/371495800",
+      "fetchedAt": "2026-11-20T21:22:05.602Z",
+      "payloadSha256": "1ac1959a75e8c3b32b5fb3a9a8ce2a2c88cb01a9135add8951f94502a534055d",
+      "captureSha256": "db0a0b1e4e363a353c2fe4a36c00c3902ff7ed192a5f11e6f98944ebbbe41583",
+      "reason": null
+    },
+    {
+      "id": "34505203",
+      "endpoint": "/players/34505203",
+      "fetchedAt": "2026-11-20T21:22:08.156Z",
+      "payloadSha256": "77b69858cf89d611b58d384496d29372b56d2bf4043e8eb00942833f3aa24664",
+      "captureSha256": "fc22875c36c3a8b4ac543e5c6c4182fe5980b581eed411080b0c632d09bd410c",
+      "reason": null
+    },
+    {
+      "id": "194979527",
+      "endpoint": "/players/194979527",
+      "fetchedAt": "2026-11-20T21:22:15.023Z",
+      "payloadSha256": "5eaa5f19e8a155fa393e5dd3f0db75fbb2523225c5c623ea4f4ba75ddc893ba3",
+      "captureSha256": "7a11a2a8def4c5409b9f3e5a2f41eca6b6ebbce36f6a4982591452759beda4ae",
+      "reason": null
+    }
+  ],
+  "assessments": [
+    {
+      "matchId": "8038509716",
+      "leagueId": "17299",
+      "seriesId": "926242",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8038509716",
+        "fetchedAt": "2026-11-20T21:21:20.071Z",
+        "knownAt": null,
+        "payloadSha256": "5f4fcac44a9059aace50b714ca70eb3f4559d8963bf2da5257dd081eee38d849",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 58,
+          "day": 2703,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8038509716.json.gz",
+      "start": 1731748100,
+      "end": 1731749682,
+      "winnerTeamId": "9593627",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "101695162",
+              "series": "1035763",
+              "edition": "18920",
+              "before": 1763204549
+            },
+            {
+              "account": "101695162",
+              "series": "1036200",
+              "edition": "18920",
+              "before": 1763280077
+            },
+            {
+              "account": "101695162",
+              "series": "1036703",
+              "edition": "18920",
+              "before": 1763366503
+            },
+            {
+              "account": "101695162",
+              "series": "1037104",
+              "edition": "18920",
+              "before": 1763474831
+            },
+            {
+              "account": "101695162",
+              "series": "1037478",
+              "edition": "18920",
+              "before": 1763559662
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "170896543",
+              "playerId": "114",
+              "basis": "verified",
+              "proof": [
+                "proof:114"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "315272623",
+              "playerId": "443",
+              "basis": "verified",
+              "proof": [
+                "proof:443"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "139031324",
+              "playerId": "101",
+              "basis": "verified",
+              "proof": [
+                "proof:101"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "197849259",
+              "playerId": null,
+              "basis": "numeric_profile_to_provision",
+              "proof": []
+            },
+            {
+              "slot": 4,
+              "account": "249835593",
+              "playerId": "127",
+              "basis": "verified",
+              "proof": [
+                "proof:127"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "148215639",
+              "playerId": "372",
+              "basis": "verified",
+              "proof": [
+                "proof:372"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "106863163",
+              "playerId": "153",
+              "basis": "verified",
+              "proof": [
+                "proof:153"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "94738847",
+              "playerId": null,
+              "basis": "numeric_profile_to_provision",
+              "proof": []
+            },
+            {
+              "slot": 131,
+              "account": "101695162",
+              "playerId": "75",
+              "basis": "verified",
+              "proof": [
+                "proof:75"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "183378746",
+              "playerId": null,
+              "basis": "numeric_profile_to_provision",
+              "proof": []
+            }
+          ],
+          "status": "needs_profile_provision",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8248454318",
+      "leagueId": "17795",
+      "seriesId": "965887",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8248454318",
+        "fetchedAt": "2026-11-20T21:21:25.735Z",
+        "knownAt": null,
+        "payloadSha256": "eaa0ca3143ac45c2ca9cf325d8aa5f2864bb3eafc4af754237ca54744989d890",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 54,
+          "day": 2699,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8248454318.json.gz",
+      "start": 1744228560,
+      "end": 1744231151,
+      "winnerTeamId": "9640842",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "wallachia",
+          "uses": [
+            {
+              "account": "111114687",
+              "series": "969593",
+              "edition": "18058",
+              "before": 1745218791
+            },
+            {
+              "account": "118134220",
+              "series": "969593",
+              "edition": "18058",
+              "before": 1745218791
+            },
+            {
+              "account": "173978074",
+              "series": "969593",
+              "edition": "18058",
+              "before": 1745218791
+            },
+            {
+              "account": "150961567",
+              "series": "969593",
+              "edition": "18058",
+              "before": 1745218791
+            },
+            {
+              "account": "320252024",
+              "series": "969593",
+              "edition": "18058",
+              "before": 1745218791
+            },
+            {
+              "account": "111114687",
+              "series": "969793",
+              "edition": "18058",
+              "before": 1745305220
+            },
+            {
+              "account": "118134220",
+              "series": "969793",
+              "edition": "18058",
+              "before": 1745305220
+            },
+            {
+              "account": "173978074",
+              "series": "969793",
+              "edition": "18058",
+              "before": 1745305220
+            },
+            {
+              "account": "150961567",
+              "series": "969793",
+              "edition": "18058",
+              "before": 1745305220
+            },
+            {
+              "account": "320252024",
+              "series": "969793",
+              "edition": "18058",
+              "before": 1745305220
+            },
+            {
+              "account": "111114687",
+              "series": "970113",
+              "edition": "18058",
+              "before": 1745391627
+            },
+            {
+              "account": "118134220",
+              "series": "970113",
+              "edition": "18058",
+              "before": 1745391627
+            },
+            {
+              "account": "173978074",
+              "series": "970113",
+              "edition": "18058",
+              "before": 1745391627
+            },
+            {
+              "account": "150961567",
+              "series": "970113",
+              "edition": "18058",
+              "before": 1745391627
+            },
+            {
+              "account": "320252024",
+              "series": "970113",
+              "edition": "18058",
+              "before": 1745391627
+            },
+            {
+              "account": "111114687",
+              "series": "970410",
+              "edition": "18058",
+              "before": 1745499679
+            },
+            {
+              "account": "118134220",
+              "series": "970410",
+              "edition": "18058",
+              "before": 1745499679
+            },
+            {
+              "account": "173978074",
+              "series": "970410",
+              "edition": "18058",
+              "before": 1745499679
+            },
+            {
+              "account": "150961567",
+              "series": "970410",
+              "edition": "18058",
+              "before": 1745499679
+            },
+            {
+              "account": "320252024",
+              "series": "970410",
+              "edition": "18058",
+              "before": 1745499679
+            },
+            {
+              "account": "111114687",
+              "series": "970689",
+              "edition": "18058",
+              "before": 1745575002
+            },
+            {
+              "account": "118134220",
+              "series": "970689",
+              "edition": "18058",
+              "before": 1745575002
+            },
+            {
+              "account": "173978074",
+              "series": "970689",
+              "edition": "18058",
+              "before": 1745575002
+            },
+            {
+              "account": "150961567",
+              "series": "970689",
+              "edition": "18058",
+              "before": 1745575002
+            },
+            {
+              "account": "320252024",
+              "series": "970689",
+              "edition": "18058",
+              "before": 1745575002
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "320252024",
+              "playerId": "444",
+              "basis": "verified",
+              "proof": [
+                "proof:444"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "173978074",
+              "playerId": "115",
+              "basis": "verified",
+              "proof": [
+                "proof:115"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "118134220",
+              "playerId": "86",
+              "basis": "verified",
+              "proof": [
+                "proof:86"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "150961567",
+              "playerId": "374",
+              "basis": "verified",
+              "proof": [
+                "proof:374"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "111114687",
+              "playerId": "81",
+              "basis": "verified",
+              "proof": [
+                "proof:81"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "10366616",
+              "playerId": "1",
+              "basis": "verified",
+              "proof": [
+                "proof:1"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "100058342",
+              "playerId": "6",
+              "basis": "verified",
+              "proof": [
+                "proof:6"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "221666230",
+              "playerId": "126",
+              "basis": "verified",
+              "proof": [
+                "proof:126"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "183719386",
+              "playerId": "17",
+              "basis": "verified",
+              "proof": [
+                "proof:17"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "25907144",
+              "playerId": "166",
+              "basis": "verified",
+              "proof": [
+                "proof:166"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8265596440",
+      "leagueId": "18058",
+      "seriesId": "970113",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8265596440",
+        "fetchedAt": "2026-11-20T21:21:26.812Z",
+        "knownAt": null,
+        "payloadSha256": "1569c23b6c21a19a21b11bf0738729478b19b3801da58b651bef37a92b0a47d3",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 53,
+          "day": 2698,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8265596440.json.gz",
+      "start": 1745395652,
+      "end": 1745398819,
+      "winnerTeamId": "9640842",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "158847773",
+              "series": "1036255",
+              "edition": "18920",
+              "before": 1763288168
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "320252024",
+              "playerId": "444",
+              "basis": "verified",
+              "proof": [
+                "proof:444"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "173978074",
+              "playerId": "115",
+              "basis": "verified",
+              "proof": [
+                "proof:115"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "118134220",
+              "playerId": "86",
+              "basis": "verified",
+              "proof": [
+                "proof:86"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "150961567",
+              "playerId": "374",
+              "basis": "verified",
+              "proof": [
+                "proof:374"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "111114687",
+              "playerId": "81",
+              "basis": "verified",
+              "proof": [
+                "proof:81"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "898754153",
+              "playerId": "141",
+              "basis": "verified",
+              "proof": [
+                "proof:141"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "137129583",
+              "playerId": "97",
+              "basis": "verified",
+              "proof": [
+                "proof:97"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "129958758",
+              "playerId": "92",
+              "basis": "verified",
+              "proof": [
+                "proof:92"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "157475523",
+              "playerId": "108",
+              "basis": "verified",
+              "proof": [
+                "proof:108"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "158847773",
+              "playerId": "182",
+              "basis": "verified",
+              "proof": [
+                "proof:182"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8295141154",
+      "leagueId": "17875",
+      "seriesId": "976379",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8295141154",
+        "fetchedAt": "2026-11-20T21:21:28.447Z",
+        "knownAt": null,
+        "payloadSha256": "851f867ca56512bc1cbab0421f17a15ea1566a75fe9ccf85abecb885bcf9846c",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 52,
+          "day": 2697,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8295141154.json.gz",
+      "start": 1747394126,
+      "end": 1747396466,
+      "winnerTeamId": "8261500",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "wallachia",
+          "uses": [
+            {
+              "account": "111114687",
+              "series": "987267",
+              "edition": "18358",
+              "before": 1750489259
+            },
+            {
+              "account": "118134220",
+              "series": "987267",
+              "edition": "18358",
+              "before": 1750489259
+            },
+            {
+              "account": "173978074",
+              "series": "987267",
+              "edition": "18358",
+              "before": 1750489259
+            },
+            {
+              "account": "150961567",
+              "series": "987267",
+              "edition": "18358",
+              "before": 1750489259
+            },
+            {
+              "account": "320252024",
+              "series": "987267",
+              "edition": "18358",
+              "before": 1750489259
+            },
+            {
+              "account": "111114687",
+              "series": "987579",
+              "edition": "18358",
+              "before": 1750575616
+            },
+            {
+              "account": "118134220",
+              "series": "987579",
+              "edition": "18358",
+              "before": 1750575616
+            },
+            {
+              "account": "173978074",
+              "series": "987579",
+              "edition": "18358",
+              "before": 1750575616
+            },
+            {
+              "account": "150961567",
+              "series": "987579",
+              "edition": "18358",
+              "before": 1750575616
+            },
+            {
+              "account": "320252024",
+              "series": "987579",
+              "edition": "18358",
+              "before": 1750575616
+            },
+            {
+              "account": "111114687",
+              "series": "987932",
+              "edition": "18358",
+              "before": 1750662024
+            },
+            {
+              "account": "118134220",
+              "series": "987932",
+              "edition": "18358",
+              "before": 1750662024
+            },
+            {
+              "account": "173978074",
+              "series": "987932",
+              "edition": "18358",
+              "before": 1750662024
+            },
+            {
+              "account": "150961567",
+              "series": "987932",
+              "edition": "18358",
+              "before": 1750662024
+            },
+            {
+              "account": "320252024",
+              "series": "987932",
+              "edition": "18358",
+              "before": 1750662024
+            },
+            {
+              "account": "111114687",
+              "series": "988439",
+              "edition": "18358",
+              "before": 1750858724
+            },
+            {
+              "account": "118134220",
+              "series": "988439",
+              "edition": "18358",
+              "before": 1750858724
+            },
+            {
+              "account": "173978074",
+              "series": "988439",
+              "edition": "18358",
+              "before": 1750858724
+            },
+            {
+              "account": "150961567",
+              "series": "988439",
+              "edition": "18358",
+              "before": 1750858724
+            },
+            {
+              "account": "320252024",
+              "series": "988439",
+              "edition": "18358",
+              "before": 1750858724
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "129958758",
+              "playerId": "92",
+              "basis": "verified",
+              "proof": [
+                "proof:92"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "157475523",
+              "playerId": "108",
+              "basis": "verified",
+              "proof": [
+                "proof:108"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "137129583",
+              "playerId": "97",
+              "basis": "verified",
+              "proof": [
+                "proof:97"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "76904792",
+              "playerId": "167",
+              "basis": "verified",
+              "proof": [
+                "proof:167"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "898754153",
+              "playerId": "141",
+              "basis": "verified",
+              "proof": [
+                "proof:141"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "320252024",
+              "playerId": "444",
+              "basis": "verified",
+              "proof": [
+                "proof:444"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "111114687",
+              "playerId": "81",
+              "basis": "verified",
+              "proof": [
+                "proof:81"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "173978074",
+              "playerId": "115",
+              "basis": "verified",
+              "proof": [
+                "proof:115"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "150961567",
+              "playerId": "374",
+              "basis": "verified",
+              "proof": [
+                "proof:374"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "118134220",
+              "playerId": "86",
+              "basis": "verified",
+              "proof": [
+                "proof:86"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8303335846",
+      "leagueId": "18111",
+      "seriesId": "978296",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8303335846",
+        "fetchedAt": "2026-11-20T21:21:30.047Z",
+        "knownAt": null,
+        "payloadSha256": "ca978fa69d4b268da582214f212e2cb48b7242b0b3538ca14bfbc27f9e410d1a",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 51,
+          "day": 2696,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8303335846.json.gz",
+      "start": 1747934341,
+      "end": 1747935939,
+      "winnerTeamId": "8599101",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "898455820",
+              "series": "992888",
+              "edition": "18375",
+              "before": 1752336001
+            },
+            {
+              "account": "898455820",
+              "series": "993315",
+              "edition": "18375",
+              "before": 1752422401
+            },
+            {
+              "account": "898455820",
+              "series": "994239",
+              "edition": "18375",
+              "before": 1752759399
+            },
+            {
+              "account": "898455820",
+              "series": "994512",
+              "edition": "18375",
+              "before": 1752845601
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "10366616",
+              "playerId": "1",
+              "basis": "verified",
+              "proof": [
+                "proof:1"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "100058342",
+              "playerId": "6",
+              "basis": "verified",
+              "proof": [
+                "proof:6"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "898455820",
+              "playerId": "55",
+              "basis": "verified",
+              "proof": [
+                "proof:55"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "183719386",
+              "playerId": "17",
+              "basis": "verified",
+              "proof": [
+                "proof:17"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "25907144",
+              "playerId": "166",
+              "basis": "verified",
+              "proof": [
+                "proof:166"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "171262902",
+              "playerId": "16",
+              "basis": "verified",
+              "proof": [
+                "proof:16"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "93817671",
+              "playerId": "12",
+              "basis": "verified",
+              "proof": [
+                "proof:12"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "97590558",
+              "playerId": "72",
+              "basis": "verified",
+              "proof": [
+                "proof:72"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "16497807",
+              "playerId": "33",
+              "basis": "verified",
+              "proof": [
+                "proof:33"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "221666230",
+              "playerId": "126",
+              "basis": "verified",
+              "proof": [
+                "proof:126"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8312522753",
+      "leagueId": "18111",
+      "seriesId": "980308",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8312522753",
+        "fetchedAt": "2026-11-20T21:21:31.613Z",
+        "knownAt": null,
+        "payloadSha256": "f3a5a6d1288ab257c3a62c934112da8b58f77ca34292200b24e0e4f10de17b94",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 50,
+          "day": 2695,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8312522753.json.gz",
+      "start": 1748515080,
+      "end": 1748517435,
+      "winnerTeamId": "9766941",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "wallachia",
+          "uses": [
+            {
+              "account": "201358612",
+              "series": "988675",
+              "edition": "18358",
+              "before": 1750949184
+            },
+            {
+              "account": "201358612",
+              "series": "988960",
+              "edition": "18358",
+              "before": 1751034140
+            },
+            {
+              "account": "201358612",
+              "series": "989168",
+              "edition": "18358",
+              "before": 1751111389
+            },
+            {
+              "account": "201358612",
+              "series": "989471",
+              "edition": "18358",
+              "before": 1751184379
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "54580962",
+              "playerId": "60",
+              "basis": "verified",
+              "proof": [
+                "proof:60"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "126212866",
+              "playerId": "89",
+              "basis": "verified",
+              "proof": [
+                "proof:89"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "201358612",
+              "playerId": "123",
+              "basis": "verified",
+              "proof": [
+                "proof:123"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "77490514",
+              "playerId": "36",
+              "basis": "verified",
+              "proof": [
+                "proof:36"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "152455523",
+              "playerId": "177",
+              "basis": "verified",
+              "proof": [
+                "proof:177"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "184950344",
+              "playerId": "117",
+              "basis": "verified",
+              "proof": [
+                "proof:117"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "301750126",
+              "playerId": "129",
+              "basis": "verified",
+              "proof": [
+                "proof:129"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "152859296",
+              "playerId": "377",
+              "basis": "verified",
+              "proof": [
+                "proof:377"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "126842529",
+              "playerId": "222",
+              "basis": "verified",
+              "proof": [
+                "proof:222"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "375507918",
+              "playerId": "136",
+              "basis": "verified",
+              "proof": [
+                "proof:136"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8330049925",
+      "leagueId": "18306",
+      "seriesId": "984712",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8330049925",
+        "fetchedAt": "2026-11-20T21:21:32.198Z",
+        "knownAt": null,
+        "payloadSha256": "da697c69593bb0ed93641e50d2c09196db75e000a383eb5c3857fb846f4a1075",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 49,
+          "day": 2694,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8330049925.json.gz",
+      "start": 1749630570,
+      "end": 1749633109,
+      "winnerTeamId": "9677513",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "138857296",
+              "series": "1035697",
+              "edition": "18920",
+              "before": 1763193634
+            },
+            {
+              "account": "138857296",
+              "series": "1036346",
+              "edition": "18920",
+              "before": 1763297350
+            },
+            {
+              "account": "138857296",
+              "series": "1036777",
+              "edition": "18920",
+              "before": 1763386143
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "137895298",
+              "playerId": "360",
+              "basis": "verified",
+              "proof": [
+                "proof:360"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "108221389",
+              "playerId": "79",
+              "basis": "verified",
+              "proof": [
+                "proof:79"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "164530809",
+              "playerId": "384",
+              "basis": "verified",
+              "proof": [
+                "proof:384"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "1101855381",
+              "playerId": "496",
+              "basis": "verified",
+              "proof": [
+                "proof:496"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "165178538",
+              "playerId": "386",
+              "basis": "verified",
+              "proof": [
+                "proof:386"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "148215639",
+              "playerId": "372",
+              "basis": "verified",
+              "proof": [
+                "proof:372"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "106863163",
+              "playerId": "153",
+              "basis": "verified",
+              "proof": [
+                "proof:153"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "94296097",
+              "playerId": "330",
+              "basis": "verified",
+              "proof": [
+                "proof:330"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "138543123",
+              "playerId": "362",
+              "basis": "verified",
+              "proof": [
+                "proof:362"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "138857296",
+              "playerId": "174",
+              "basis": "verified",
+              "proof": [
+                "proof:174"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8331584762",
+      "leagueId": "18306",
+      "seriesId": "984965",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8331584762",
+        "fetchedAt": "2026-11-20T21:21:34.081Z",
+        "knownAt": null,
+        "payloadSha256": "e5e05a72a6e68068498e972294f5ee72ac5fbba991299914ac56bd6c3d425178",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 48,
+          "day": 2693,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8331584762.json.gz",
+      "start": 1749732459,
+      "end": 1749734192,
+      "winnerTeamId": "8261500",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "wallachia",
+          "uses": [
+            {
+              "account": "76904792",
+              "series": "987279",
+              "edition": "18358",
+              "before": 1750496539
+            },
+            {
+              "account": "76904792",
+              "series": "987678",
+              "edition": "18358",
+              "before": 1750596019
+            },
+            {
+              "account": "76904792",
+              "series": "987931",
+              "edition": "18358",
+              "before": 1750662012
+            },
+            {
+              "account": "76904792",
+              "series": "988169",
+              "edition": "18358",
+              "before": 1750755854
+            },
+            {
+              "account": "76904792",
+              "series": "988413",
+              "edition": "18358",
+              "before": 1750848701
+            },
+            {
+              "account": "76904792",
+              "series": "988606",
+              "edition": "18358",
+              "before": 1750935922
+            },
+            {
+              "account": "76904792",
+              "series": "988911",
+              "edition": "18358",
+              "before": 1751025676
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "168028715",
+              "playerId": "387",
+              "basis": "verified",
+              "proof": [
+                "proof:387"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "202217968",
+              "playerId": "186",
+              "basis": "verified",
+              "proof": [
+                "proof:186"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "207829314",
+              "playerId": "187",
+              "basis": "verified",
+              "proof": [
+                "proof:187"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "134276083",
+              "playerId": null,
+              "basis": "numeric_profile_to_provision",
+              "proof": []
+            },
+            {
+              "slot": 4,
+              "account": "101259972",
+              "playerId": "74",
+              "basis": "verified",
+              "proof": [
+                "proof:74"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "898754153",
+              "playerId": "141",
+              "basis": "verified",
+              "proof": [
+                "proof:141"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "137129583",
+              "playerId": "97",
+              "basis": "verified",
+              "proof": [
+                "proof:97"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "129958758",
+              "playerId": "92",
+              "basis": "verified",
+              "proof": [
+                "proof:92"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "157475523",
+              "playerId": "108",
+              "basis": "verified",
+              "proof": [
+                "proof:108"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "76904792",
+              "playerId": "167",
+              "basis": "verified",
+              "proof": [
+                "proof:167"
+              ]
+            }
+          ],
+          "status": "needs_profile_provision",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8333644523",
+      "leagueId": "18210",
+      "seriesId": "985382",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8333644523",
+        "fetchedAt": "2026-11-20T21:21:36.536Z",
+        "knownAt": null,
+        "payloadSha256": "8fdedaa79aa71289485d66ddae5fded740e0d506f2bf09a9a1af4b5fd8abd1fe",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 46,
+          "day": 2691,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8333644523.json.gz",
+      "start": 1749857188,
+      "end": 1749859231,
+      "winnerTeamId": "9303484",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "wallachia",
+          "uses": [
+            {
+              "account": "177203952",
+              "series": "987956",
+              "edition": "18358",
+              "before": 1750677592
+            },
+            {
+              "account": "292921272",
+              "series": "987956",
+              "edition": "18358",
+              "before": 1750677592
+            },
+            {
+              "account": "81306398",
+              "series": "987956",
+              "edition": "18358",
+              "before": 1750677592
+            },
+            {
+              "account": "131303632",
+              "series": "987956",
+              "edition": "18358",
+              "before": 1750677592
+            },
+            {
+              "account": "157989498",
+              "series": "987956",
+              "edition": "18358",
+              "before": 1750677592
+            },
+            {
+              "account": "177203952",
+              "series": "988193",
+              "edition": "18358",
+              "before": 1750766532
+            },
+            {
+              "account": "292921272",
+              "series": "988193",
+              "edition": "18358",
+              "before": 1750766532
+            },
+            {
+              "account": "81306398",
+              "series": "988193",
+              "edition": "18358",
+              "before": 1750766532
+            },
+            {
+              "account": "131303632",
+              "series": "988193",
+              "edition": "18358",
+              "before": 1750766532
+            },
+            {
+              "account": "157989498",
+              "series": "988193",
+              "edition": "18358",
+              "before": 1750766532
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "177203952",
+              "playerId": "26",
+              "basis": "verified",
+              "proof": [
+                "proof:26"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "131303632",
+              "playerId": "93",
+              "basis": "verified",
+              "proof": [
+                "proof:93"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "292921272",
+              "playerId": "47",
+              "basis": "verified",
+              "proof": [
+                "proof:47"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "157989498",
+              "playerId": "109",
+              "basis": "verified",
+              "proof": [
+                "proof:109"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "81306398",
+              "playerId": "62",
+              "basis": "verified",
+              "proof": [
+                "proof:62"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "349310876",
+              "playerId": "134",
+              "basis": "verified",
+              "proof": [
+                "proof:134"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "1026694469",
+              "playerId": "492",
+              "basis": "verified",
+              "proof": [
+                "proof:492"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "164685175",
+              "playerId": "112",
+              "basis": "verified",
+              "proof": [
+                "proof:112"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "1031547092",
+              "playerId": "142",
+              "basis": "verified",
+              "proof": [
+                "proof:142"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "308163407",
+              "playerId": "535",
+              "basis": "verified",
+              "proof": [
+                "proof:535"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8338919297",
+      "leagueId": "18242",
+      "seriesId": "986396",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8338919297",
+        "fetchedAt": "2026-11-20T21:21:38.227Z",
+        "knownAt": null,
+        "payloadSha256": "11b425ccaf24322a7803d8d644a77342303e60f7a9e017a63f4302f324b91ba2",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 45,
+          "day": 2690,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8338919297.json.gz",
+      "start": 1750184436,
+      "end": 1750186465,
+      "winnerTeamId": "9600141",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "wallachia",
+          "uses": [
+            {
+              "account": "90423751",
+              "series": "987648",
+              "edition": "18358",
+              "before": 1750591437
+            },
+            {
+              "account": "154974246",
+              "series": "987648",
+              "edition": "18358",
+              "before": 1750591437
+            },
+            {
+              "account": "160119017",
+              "series": "987648",
+              "edition": "18358",
+              "before": 1750591437
+            },
+            {
+              "account": "191362875",
+              "series": "987648",
+              "edition": "18358",
+              "before": 1750591437
+            },
+            {
+              "account": "81475303",
+              "series": "987648",
+              "edition": "18358",
+              "before": 1750591437
+            },
+            {
+              "account": "90423751",
+              "series": "988165",
+              "edition": "18358",
+              "before": 1750748405
+            },
+            {
+              "account": "154974246",
+              "series": "988165",
+              "edition": "18358",
+              "before": 1750748405
+            },
+            {
+              "account": "160119017",
+              "series": "988165",
+              "edition": "18358",
+              "before": 1750748405
+            },
+            {
+              "account": "191362875",
+              "series": "988165",
+              "edition": "18358",
+              "before": 1750748405
+            },
+            {
+              "account": "81475303",
+              "series": "988165",
+              "edition": "18358",
+              "before": 1750748405
+            },
+            {
+              "account": "90423751",
+              "series": "988399",
+              "edition": "18358",
+              "before": 1750834875
+            },
+            {
+              "account": "154974246",
+              "series": "988399",
+              "edition": "18358",
+              "before": 1750834875
+            },
+            {
+              "account": "160119017",
+              "series": "988399",
+              "edition": "18358",
+              "before": 1750834875
+            },
+            {
+              "account": "191362875",
+              "series": "988399",
+              "edition": "18358",
+              "before": 1750834875
+            },
+            {
+              "account": "81475303",
+              "series": "988399",
+              "edition": "18358",
+              "before": 1750834875
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "171097887",
+              "playerId": "389",
+              "basis": "verified",
+              "proof": [
+                "proof:389"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "35504297",
+              "playerId": "317",
+              "basis": "verified",
+              "proof": [
+                "proof:317"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "140251702",
+              "playerId": "199",
+              "basis": "verified",
+              "proof": [
+                "proof:199"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "117015167",
+              "playerId": "344",
+              "basis": "verified",
+              "proof": [
+                "proof:344"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "116249155",
+              "playerId": "39",
+              "basis": "verified",
+              "proof": [
+                "proof:39"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "81475303",
+              "playerId": "322",
+              "basis": "verified",
+              "proof": [
+                "proof:322"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "191362875",
+              "playerId": "27",
+              "basis": "verified",
+              "proof": [
+                "proof:27"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "90423751",
+              "playerId": "22",
+              "basis": "verified",
+              "proof": [
+                "proof:22"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "160119017",
+              "playerId": "25",
+              "basis": "verified",
+              "proof": [
+                "proof:25"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "154974246",
+              "playerId": "24",
+              "basis": "verified",
+              "proof": [
+                "proof:24"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8351376797",
+      "leagueId": "18358",
+      "seriesId": "988891",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8351376797",
+        "fetchedAt": "2026-11-20T21:21:39.812Z",
+        "knownAt": null,
+        "payloadSha256": "5d0732b49f18badebc1a46225f88f8a38eb6bbebadbfecdec18b3201b1c95f4e",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 44,
+          "day": 2689,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8351376797.json.gz",
+      "start": 1751011413,
+      "end": 1751013924,
+      "winnerTeamId": "36",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "86698277",
+              "series": "993229",
+              "edition": "18375",
+              "before": 1752409803
+            },
+            {
+              "account": "136829091",
+              "series": "993229",
+              "edition": "18375",
+              "before": 1752409803
+            },
+            {
+              "account": "103735745",
+              "series": "993229",
+              "edition": "18375",
+              "before": 1752409803
+            },
+            {
+              "account": "127617979",
+              "series": "993229",
+              "edition": "18375",
+              "before": 1752409803
+            },
+            {
+              "account": "93618577",
+              "series": "993229",
+              "edition": "18375",
+              "before": 1752409803
+            },
+            {
+              "account": "86698277",
+              "series": "994742",
+              "edition": "18375",
+              "before": 1752919198
+            },
+            {
+              "account": "136829091",
+              "series": "994742",
+              "edition": "18375",
+              "before": 1752919198
+            },
+            {
+              "account": "103735745",
+              "series": "994742",
+              "edition": "18375",
+              "before": 1752919198
+            },
+            {
+              "account": "127617979",
+              "series": "994742",
+              "edition": "18375",
+              "before": 1752919198
+            },
+            {
+              "account": "93618577",
+              "series": "994742",
+              "edition": "18375",
+              "before": 1752919198
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "86698277",
+              "playerId": "2",
+              "basis": "verified",
+              "proof": [
+                "proof:2"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "136829091",
+              "playerId": "7",
+              "basis": "verified",
+              "proof": [
+                "proof:7"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "127617979",
+              "playerId": "91",
+              "basis": "verified",
+              "proof": [
+                "proof:91"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "93618577",
+              "playerId": "168",
+              "basis": "verified",
+              "proof": [
+                "proof:168"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "103735745",
+              "playerId": "13",
+              "basis": "verified",
+              "proof": [
+                "proof:13"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "320219866",
+              "playerId": "249",
+              "basis": "verified",
+              "proof": [
+                "proof:249"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "190826739",
+              "playerId": "406",
+              "basis": "verified",
+              "proof": [
+                "proof:406"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "115651292",
+              "playerId": "218",
+              "basis": "verified",
+              "proof": [
+                "proof:218"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "346412363",
+              "playerId": "10",
+              "basis": "verified",
+              "proof": [
+                "proof:10"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "167976729",
+              "playerId": "229",
+              "basis": "verified",
+              "proof": [
+                "proof:229"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8352741566",
+      "leagueId": "18358",
+      "seriesId": "989140",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8352741566",
+        "fetchedAt": "2026-11-20T21:21:40.829Z",
+        "knownAt": null,
+        "payloadSha256": "d532e4bc237d89c7681742667d5d599a2ced9df008f7d626b0f0a31486c802ef",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 43,
+          "day": 2688,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8352741566.json.gz",
+      "start": 1751098499,
+      "end": 1751101165,
+      "winnerTeamId": "7119388",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "76904792",
+              "series": "992768",
+              "edition": "18375",
+              "before": 1752310800
+            },
+            {
+              "account": "76904792",
+              "series": "993134",
+              "edition": "18375",
+              "before": 1752397204
+            },
+            {
+              "account": "157475523",
+              "series": "1008274",
+              "edition": "18324",
+              "before": 1756973144
+            },
+            {
+              "account": "157475523",
+              "series": "1008680",
+              "edition": "18324",
+              "before": 1757145612
+            },
+            {
+              "account": "157475523",
+              "series": "1010237",
+              "edition": "18324",
+              "before": 1757683223
+            },
+            {
+              "account": "157475523",
+              "series": "1010392",
+              "edition": "18324",
+              "before": 1757750941
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "898754153",
+              "playerId": "141",
+              "basis": "verified",
+              "proof": [
+                "proof:141"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "137129583",
+              "playerId": "97",
+              "basis": "verified",
+              "proof": [
+                "proof:97"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "129958758",
+              "playerId": "92",
+              "basis": "verified",
+              "proof": [
+                "proof:92"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "157475523",
+              "playerId": "108",
+              "basis": "verified",
+              "proof": [
+                "proof:108"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "76904792",
+              "playerId": "167",
+              "basis": "verified",
+              "proof": [
+                "proof:167"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "321580662",
+              "playerId": "20",
+              "basis": "verified",
+              "proof": [
+                "proof:20"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "113331514",
+              "playerId": "83",
+              "basis": "verified",
+              "proof": [
+                "proof:83"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "106305042",
+              "playerId": "14",
+              "basis": "verified",
+              "proof": [
+                "proof:14"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "847565596",
+              "playerId": "21",
+              "basis": "verified",
+              "proof": [
+                "proof:21"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "302214028",
+              "playerId": "130",
+              "basis": "verified",
+              "proof": [
+                "proof:130"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8354699290",
+      "leagueId": "18358",
+      "seriesId": "989501",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8354699290",
+        "fetchedAt": "2026-11-20T21:21:42.469Z",
+        "knownAt": null,
+        "payloadSha256": "ed980e6fd1c3b1de55f92d7389b20390404810d09689c6532e43477ef87b3baf",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 42,
+          "day": 2687,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8354699290.json.gz",
+      "start": 1751208416,
+      "end": 1751212329,
+      "winnerTeamId": "8255888",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "165564598",
+              "series": "994193",
+              "edition": "18375",
+              "before": 1752742907
+            },
+            {
+              "account": "196878136",
+              "series": "994193",
+              "edition": "18375",
+              "before": 1752742907
+            },
+            {
+              "account": "331855530",
+              "series": "994193",
+              "edition": "18375",
+              "before": 1752742907
+            },
+            {
+              "account": "317880638",
+              "series": "994193",
+              "edition": "18375",
+              "before": 1752742907
+            },
+            {
+              "account": "480412663",
+              "series": "994193",
+              "edition": "18375",
+              "before": 1752742907
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "171262902",
+              "playerId": "16",
+              "basis": "verified",
+              "proof": [
+                "proof:16"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "93817671",
+              "playerId": "12",
+              "basis": "verified",
+              "proof": [
+                "proof:12"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "97590558",
+              "playerId": "72",
+              "basis": "verified",
+              "proof": [
+                "proof:72"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "16497807",
+              "playerId": "33",
+              "basis": "verified",
+              "proof": [
+                "proof:33"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "221666230",
+              "playerId": "126",
+              "basis": "verified",
+              "proof": [
+                "proof:126"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "331855530",
+              "playerId": "132",
+              "basis": "verified",
+              "proof": [
+                "proof:132"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "480412663",
+              "playerId": "196",
+              "basis": "verified",
+              "proof": [
+                "proof:196"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "165564598",
+              "playerId": "113",
+              "basis": "verified",
+              "proof": [
+                "proof:113"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "317880638",
+              "playerId": "190",
+              "basis": "verified",
+              "proof": [
+                "proof:190"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "196878136",
+              "playerId": "122",
+              "basis": "verified",
+              "proof": [
+                "proof:122"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8360095741",
+      "leagueId": "18107",
+      "seriesId": "990515",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8360095741",
+        "fetchedAt": "2026-11-20T21:21:44.019Z",
+        "knownAt": null,
+        "payloadSha256": "a86ef77ee50acae2607e6b1ad901b3e04961222827916c1848427a3b07e0e15b",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 41,
+          "day": 2686,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8360095741.json.gz",
+      "start": 1751569959,
+      "end": 1751573787,
+      "winnerTeamId": "9467224",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "177203952",
+              "series": "992565",
+              "edition": "18375",
+              "before": 1752248435
+            },
+            {
+              "account": "292921272",
+              "series": "992565",
+              "edition": "18375",
+              "before": 1752248435
+            },
+            {
+              "account": "81306398",
+              "series": "992565",
+              "edition": "18375",
+              "before": 1752248435
+            },
+            {
+              "account": "131303632",
+              "series": "992565",
+              "edition": "18375",
+              "before": 1752248435
+            },
+            {
+              "account": "157989498",
+              "series": "992565",
+              "edition": "18375",
+              "before": 1752248435
+            },
+            {
+              "account": "177203952",
+              "series": "992797",
+              "edition": "18375",
+              "before": 1752323402
+            },
+            {
+              "account": "292921272",
+              "series": "992797",
+              "edition": "18375",
+              "before": 1752323402
+            },
+            {
+              "account": "81306398",
+              "series": "992797",
+              "edition": "18375",
+              "before": 1752323402
+            },
+            {
+              "account": "131303632",
+              "series": "992797",
+              "edition": "18375",
+              "before": 1752323402
+            },
+            {
+              "account": "157989498",
+              "series": "992797",
+              "edition": "18375",
+              "before": 1752323402
+            },
+            {
+              "account": "177203952",
+              "series": "1008285",
+              "edition": "18324",
+              "before": 1756982604
+            },
+            {
+              "account": "292921272",
+              "series": "1008285",
+              "edition": "18324",
+              "before": 1756982604
+            },
+            {
+              "account": "81306398",
+              "series": "1008285",
+              "edition": "18324",
+              "before": 1756982604
+            },
+            {
+              "account": "131303632",
+              "series": "1008285",
+              "edition": "18324",
+              "before": 1756982604
+            },
+            {
+              "account": "157989498",
+              "series": "1008285",
+              "edition": "18324",
+              "before": 1756982604
+            },
+            {
+              "account": "177203952",
+              "series": "1008370",
+              "edition": "18324",
+              "before": 1757008706
+            },
+            {
+              "account": "292921272",
+              "series": "1008370",
+              "edition": "18324",
+              "before": 1757008706
+            },
+            {
+              "account": "81306398",
+              "series": "1008370",
+              "edition": "18324",
+              "before": 1757008706
+            },
+            {
+              "account": "131303632",
+              "series": "1008370",
+              "edition": "18324",
+              "before": 1757008706
+            },
+            {
+              "account": "157989498",
+              "series": "1008370",
+              "edition": "18324",
+              "before": 1757008706
+            },
+            {
+              "account": "177203952",
+              "series": "1008485",
+              "edition": "18324",
+              "before": 1757066538
+            },
+            {
+              "account": "292921272",
+              "series": "1008485",
+              "edition": "18324",
+              "before": 1757066538
+            },
+            {
+              "account": "81306398",
+              "series": "1008485",
+              "edition": "18324",
+              "before": 1757066538
+            },
+            {
+              "account": "131303632",
+              "series": "1008485",
+              "edition": "18324",
+              "before": 1757066538
+            },
+            {
+              "account": "157989498",
+              "series": "1008485",
+              "edition": "18324",
+              "before": 1757066538
+            },
+            {
+              "account": "177203952",
+              "series": "1008850",
+              "edition": "18324",
+              "before": 1757187804
+            },
+            {
+              "account": "292921272",
+              "series": "1008850",
+              "edition": "18324",
+              "before": 1757187804
+            },
+            {
+              "account": "81306398",
+              "series": "1008850",
+              "edition": "18324",
+              "before": 1757187804
+            },
+            {
+              "account": "131303632",
+              "series": "1008850",
+              "edition": "18324",
+              "before": 1757187804
+            },
+            {
+              "account": "157989498",
+              "series": "1008850",
+              "edition": "18324",
+              "before": 1757187804
+            },
+            {
+              "account": "177203952",
+              "series": "1009984",
+              "edition": "18324",
+              "before": 1757590806
+            },
+            {
+              "account": "292921272",
+              "series": "1009984",
+              "edition": "18324",
+              "before": 1757590806
+            },
+            {
+              "account": "81306398",
+              "series": "1009984",
+              "edition": "18324",
+              "before": 1757590806
+            },
+            {
+              "account": "131303632",
+              "series": "1009984",
+              "edition": "18324",
+              "before": 1757590806
+            },
+            {
+              "account": "157989498",
+              "series": "1009984",
+              "edition": "18324",
+              "before": 1757590806
+            },
+            {
+              "account": "177203952",
+              "series": "1010424",
+              "edition": "18324",
+              "before": 1757760703
+            },
+            {
+              "account": "292921272",
+              "series": "1010424",
+              "edition": "18324",
+              "before": 1757760703
+            },
+            {
+              "account": "81306398",
+              "series": "1010424",
+              "edition": "18324",
+              "before": 1757760703
+            },
+            {
+              "account": "131303632",
+              "series": "1010424",
+              "edition": "18324",
+              "before": 1757760703
+            },
+            {
+              "account": "157989498",
+              "series": "1010424",
+              "edition": "18324",
+              "before": 1757760703
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "177203952",
+              "playerId": "26",
+              "basis": "verified",
+              "proof": [
+                "proof:26"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "131303632",
+              "playerId": "93",
+              "basis": "verified",
+              "proof": [
+                "proof:93"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "292921272",
+              "playerId": "47",
+              "basis": "verified",
+              "proof": [
+                "proof:47"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "157989498",
+              "playerId": "109",
+              "basis": "verified",
+              "proof": [
+                "proof:109"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "81306398",
+              "playerId": "62",
+              "basis": "verified",
+              "proof": [
+                "proof:62"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "124801257",
+              "playerId": "221",
+              "basis": "verified",
+              "proof": [
+                "proof:221"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "858106446",
+              "playerId": "140",
+              "basis": "verified",
+              "proof": [
+                "proof:140"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "431770905",
+              "playerId": "139",
+              "basis": "verified",
+              "proof": [
+                "proof:139"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "256156323",
+              "playerId": "128",
+              "basis": "verified",
+              "proof": [
+                "proof:128"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "108958769",
+              "playerId": "172",
+              "basis": "verified",
+              "proof": [
+                "proof:172"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8360916524",
+      "leagueId": "18107",
+      "seriesId": "990703",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8360916524",
+        "fetchedAt": "2026-11-20T21:21:45.035Z",
+        "knownAt": null,
+        "payloadSha256": "38d4e215b943e939f2078d619abfb8108d7d824a3b9272ce97f7aaea17f16a11",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 40,
+          "day": 2685,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8360916524.json.gz",
+      "start": 1751635511,
+      "end": 1751638770,
+      "winnerTeamId": "9572001",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "256156323",
+              "series": "992562",
+              "edition": "18375",
+              "before": 1752248401
+            },
+            {
+              "account": "431770905",
+              "series": "992562",
+              "edition": "18375",
+              "before": 1752248401
+            },
+            {
+              "account": "858106446",
+              "series": "992562",
+              "edition": "18375",
+              "before": 1752248401
+            },
+            {
+              "account": "108958769",
+              "series": "992562",
+              "edition": "18375",
+              "before": 1752248401
+            },
+            {
+              "account": "124801257",
+              "series": "992562",
+              "edition": "18375",
+              "before": 1752248401
+            },
+            {
+              "account": "256156323",
+              "series": "994000",
+              "edition": "18375",
+              "before": 1752669984
+            },
+            {
+              "account": "431770905",
+              "series": "994000",
+              "edition": "18375",
+              "before": 1752669984
+            },
+            {
+              "account": "858106446",
+              "series": "994000",
+              "edition": "18375",
+              "before": 1752669984
+            },
+            {
+              "account": "108958769",
+              "series": "994000",
+              "edition": "18375",
+              "before": 1752669984
+            },
+            {
+              "account": "124801257",
+              "series": "994000",
+              "edition": "18375",
+              "before": 1752669984
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "124801257",
+              "playerId": "221",
+              "basis": "verified",
+              "proof": [
+                "proof:221"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "858106446",
+              "playerId": "140",
+              "basis": "verified",
+              "proof": [
+                "proof:140"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "431770905",
+              "playerId": "139",
+              "basis": "verified",
+              "proof": [
+                "proof:139"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "256156323",
+              "playerId": "128",
+              "basis": "verified",
+              "proof": [
+                "proof:128"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "108958769",
+              "playerId": "172",
+              "basis": "verified",
+              "proof": [
+                "proof:172"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "1044002267",
+              "playerId": "56",
+              "basis": "verified",
+              "proof": [
+                "proof:56"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "56351509",
+              "playerId": "11",
+              "basis": "verified",
+              "proof": [
+                "proof:11"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "106573901",
+              "playerId": "38",
+              "basis": "verified",
+              "proof": [
+                "proof:38"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "164199202",
+              "playerId": "40",
+              "basis": "verified",
+              "proof": [
+                "proof:40"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "73401082",
+              "playerId": "35",
+              "basis": "verified",
+              "proof": [
+                "proof:35"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8361323379",
+      "leagueId": "18107",
+      "seriesId": "990759",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8361323379",
+        "fetchedAt": "2026-11-20T21:21:46.565Z",
+        "knownAt": null,
+        "payloadSha256": "a5c5dcfd7a885e4b9eeb543c47c6440f2750672c018d700ed746f9bef46a865d",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 39,
+          "day": 2684,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8361323379.json.gz",
+      "start": 1751653322,
+      "end": 1751655504,
+      "winnerTeamId": "2163",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "140288368",
+              "series": "1008277",
+              "edition": "18324",
+              "before": 1756973357
+            },
+            {
+              "account": "140288368",
+              "series": "1008312",
+              "edition": "18324",
+              "before": 1756992618
+            },
+            {
+              "account": "140288368",
+              "series": "1008549",
+              "edition": "18324",
+              "before": 1757088595
+            },
+            {
+              "account": "140288368",
+              "series": "1008718",
+              "edition": "18324",
+              "before": 1757157507
+            },
+            {
+              "account": "140288368",
+              "series": "1009049",
+              "edition": "18324",
+              "before": 1757256376
+            },
+            {
+              "account": "140288368",
+              "series": "1009970",
+              "edition": "18324",
+              "before": 1757579584
+            },
+            {
+              "account": "140288368",
+              "series": "1010199",
+              "edition": "18324",
+              "before": 1757664696
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "140288368",
+              "playerId": "365",
+              "basis": "verified",
+              "proof": [
+                "proof:365"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "126212866",
+              "playerId": "89",
+              "basis": "verified",
+              "proof": [
+                "proof:89"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "201358612",
+              "playerId": "123",
+              "basis": "verified",
+              "proof": [
+                "proof:123"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "77490514",
+              "playerId": "36",
+              "basis": "verified",
+              "proof": [
+                "proof:36"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "152962063",
+              "playerId": "105",
+              "basis": "verified",
+              "proof": [
+                "proof:105"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "1044002267",
+              "playerId": "56",
+              "basis": "verified",
+              "proof": [
+                "proof:56"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "56351509",
+              "playerId": "11",
+              "basis": "verified",
+              "proof": [
+                "proof:11"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "106573901",
+              "playerId": "38",
+              "basis": "verified",
+              "proof": [
+                "proof:38"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "164199202",
+              "playerId": "40",
+              "basis": "verified",
+              "proof": [
+                "proof:40"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "73401082",
+              "playerId": "35",
+              "basis": "verified",
+              "proof": [
+                "proof:35"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8415858734",
+      "leagueId": "17381",
+      "seriesId": "1002449",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8415858734",
+        "fetchedAt": "2026-11-20T21:21:48.304Z",
+        "knownAt": null,
+        "payloadSha256": "7bdd097b47e75954f37258c89976819d35b7f9b0251f37ee50cc2f735650a85a",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 38,
+          "day": 2683,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8415858734.json.gz",
+      "start": 1755114872,
+      "end": 1755117306,
+      "winnerTeamId": "9844911",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "90423751",
+              "series": "1008357",
+              "edition": "18324",
+              "before": 1757004304
+            },
+            {
+              "account": "154974246",
+              "series": "1008357",
+              "edition": "18324",
+              "before": 1757004304
+            },
+            {
+              "account": "160119017",
+              "series": "1008357",
+              "edition": "18324",
+              "before": 1757004304
+            },
+            {
+              "account": "191362875",
+              "series": "1008357",
+              "edition": "18324",
+              "before": 1757004304
+            },
+            {
+              "account": "81475303",
+              "series": "1008357",
+              "edition": "18324",
+              "before": 1757004304
+            },
+            {
+              "account": "90423751",
+              "series": "1008480",
+              "edition": "18324",
+              "before": 1757059241
+            },
+            {
+              "account": "154974246",
+              "series": "1008480",
+              "edition": "18324",
+              "before": 1757059241
+            },
+            {
+              "account": "160119017",
+              "series": "1008480",
+              "edition": "18324",
+              "before": 1757059241
+            },
+            {
+              "account": "191362875",
+              "series": "1008480",
+              "edition": "18324",
+              "before": 1757059241
+            },
+            {
+              "account": "81475303",
+              "series": "1008480",
+              "edition": "18324",
+              "before": 1757059241
+            },
+            {
+              "account": "90423751",
+              "series": "1008543",
+              "edition": "18324",
+              "before": 1757088571
+            },
+            {
+              "account": "154974246",
+              "series": "1008543",
+              "edition": "18324",
+              "before": 1757088571
+            },
+            {
+              "account": "160119017",
+              "series": "1008543",
+              "edition": "18324",
+              "before": 1757088571
+            },
+            {
+              "account": "191362875",
+              "series": "1008543",
+              "edition": "18324",
+              "before": 1757088571
+            },
+            {
+              "account": "81475303",
+              "series": "1008543",
+              "edition": "18324",
+              "before": 1757088571
+            },
+            {
+              "account": "90423751",
+              "series": "1008708",
+              "edition": "18324",
+              "before": 1757154588
+            },
+            {
+              "account": "154974246",
+              "series": "1008708",
+              "edition": "18324",
+              "before": 1757154588
+            },
+            {
+              "account": "160119017",
+              "series": "1008708",
+              "edition": "18324",
+              "before": 1757154588
+            },
+            {
+              "account": "191362875",
+              "series": "1008708",
+              "edition": "18324",
+              "before": 1757154588
+            },
+            {
+              "account": "81475303",
+              "series": "1008708",
+              "edition": "18324",
+              "before": 1757154588
+            },
+            {
+              "account": "90423751",
+              "series": "1008979",
+              "edition": "18324",
+              "before": 1757246747
+            },
+            {
+              "account": "154974246",
+              "series": "1008979",
+              "edition": "18324",
+              "before": 1757246747
+            },
+            {
+              "account": "160119017",
+              "series": "1008979",
+              "edition": "18324",
+              "before": 1757246747
+            },
+            {
+              "account": "191362875",
+              "series": "1008979",
+              "edition": "18324",
+              "before": 1757246747
+            },
+            {
+              "account": "81475303",
+              "series": "1008979",
+              "edition": "18324",
+              "before": 1757246747
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "106809101",
+              "playerId": null,
+              "basis": "numeric_profile_to_provision",
+              "proof": []
+            },
+            {
+              "slot": 1,
+              "account": "1041276674",
+              "playerId": null,
+              "basis": "numeric_profile_to_provision",
+              "proof": []
+            },
+            {
+              "slot": 2,
+              "account": "860145568",
+              "playerId": "54",
+              "basis": "verified",
+              "proof": [
+                "proof:54"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "860414909",
+              "playerId": null,
+              "basis": "numeric_profile_to_provision",
+              "proof": []
+            },
+            {
+              "slot": 4,
+              "account": "223342537",
+              "playerId": "197",
+              "basis": "verified",
+              "proof": [
+                "proof:197"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "81475303",
+              "playerId": "322",
+              "basis": "verified",
+              "proof": [
+                "proof:322"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "191362875",
+              "playerId": "27",
+              "basis": "verified",
+              "proof": [
+                "proof:27"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "90423751",
+              "playerId": "22",
+              "basis": "verified",
+              "proof": [
+                "proof:22"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "154974246",
+              "playerId": "24",
+              "basis": "verified",
+              "proof": [
+                "proof:24"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "160119017",
+              "playerId": "25",
+              "basis": "verified",
+              "proof": [
+                "proof:25"
+              ]
+            }
+          ],
+          "status": "needs_profile_provision",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8429456455",
+      "leagueId": "18433",
+      "seriesId": "1005104",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8429456455",
+        "fetchedAt": "2026-11-20T21:21:53.425Z",
+        "knownAt": null,
+        "payloadSha256": "13fa0df8835f6b7b930ccffa06a46703348a28da0063c98f051ae1200e033c67",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 34,
+          "day": 2679,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8429456455.json.gz",
+      "start": 1755952862,
+      "end": 1755955201,
+      "winnerTeamId": "9572001",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "165564598",
+              "series": "1008291",
+              "edition": "18324",
+              "before": 1756987264
+            },
+            {
+              "account": "196878136",
+              "series": "1008291",
+              "edition": "18324",
+              "before": 1756987264
+            },
+            {
+              "account": "331855530",
+              "series": "1008291",
+              "edition": "18324",
+              "before": 1756987264
+            },
+            {
+              "account": "317880638",
+              "series": "1008291",
+              "edition": "18324",
+              "before": 1756987264
+            },
+            {
+              "account": "480412663",
+              "series": "1008291",
+              "edition": "18324",
+              "before": 1756987264
+            },
+            {
+              "account": "165564598",
+              "series": "1008390",
+              "edition": "18324",
+              "before": 1757012819
+            },
+            {
+              "account": "196878136",
+              "series": "1008390",
+              "edition": "18324",
+              "before": 1757012819
+            },
+            {
+              "account": "331855530",
+              "series": "1008390",
+              "edition": "18324",
+              "before": 1757012819
+            },
+            {
+              "account": "317880638",
+              "series": "1008390",
+              "edition": "18324",
+              "before": 1757012819
+            },
+            {
+              "account": "480412663",
+              "series": "1008390",
+              "edition": "18324",
+              "before": 1757012819
+            },
+            {
+              "account": "165564598",
+              "series": "1008487",
+              "edition": "18324",
+              "before": 1757067866
+            },
+            {
+              "account": "196878136",
+              "series": "1008487",
+              "edition": "18324",
+              "before": 1757067866
+            },
+            {
+              "account": "331855530",
+              "series": "1008487",
+              "edition": "18324",
+              "before": 1757067866
+            },
+            {
+              "account": "317880638",
+              "series": "1008487",
+              "edition": "18324",
+              "before": 1757067866
+            },
+            {
+              "account": "480412663",
+              "series": "1008487",
+              "edition": "18324",
+              "before": 1757067866
+            },
+            {
+              "account": "165564598",
+              "series": "1008679",
+              "edition": "18324",
+              "before": 1757145737
+            },
+            {
+              "account": "196878136",
+              "series": "1008679",
+              "edition": "18324",
+              "before": 1757145737
+            },
+            {
+              "account": "331855530",
+              "series": "1008679",
+              "edition": "18324",
+              "before": 1757145737
+            },
+            {
+              "account": "317880638",
+              "series": "1008679",
+              "edition": "18324",
+              "before": 1757145737
+            },
+            {
+              "account": "480412663",
+              "series": "1008679",
+              "edition": "18324",
+              "before": 1757145737
+            },
+            {
+              "account": "165564598",
+              "series": "1008760",
+              "edition": "18324",
+              "before": 1757169359
+            },
+            {
+              "account": "196878136",
+              "series": "1008760",
+              "edition": "18324",
+              "before": 1757169359
+            },
+            {
+              "account": "331855530",
+              "series": "1008760",
+              "edition": "18324",
+              "before": 1757169359
+            },
+            {
+              "account": "317880638",
+              "series": "1008760",
+              "edition": "18324",
+              "before": 1757169359
+            },
+            {
+              "account": "480412663",
+              "series": "1008760",
+              "edition": "18324",
+              "before": 1757169359
+            },
+            {
+              "account": "165564598",
+              "series": "1010058",
+              "edition": "18324",
+              "before": 1757612407
+            },
+            {
+              "account": "196878136",
+              "series": "1010058",
+              "edition": "18324",
+              "before": 1757612407
+            },
+            {
+              "account": "331855530",
+              "series": "1010058",
+              "edition": "18324",
+              "before": 1757612407
+            },
+            {
+              "account": "317880638",
+              "series": "1010058",
+              "edition": "18324",
+              "before": 1757612407
+            },
+            {
+              "account": "480412663",
+              "series": "1010058",
+              "edition": "18324",
+              "before": 1757612407
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "1044002267",
+              "playerId": "56",
+              "basis": "verified",
+              "proof": [
+                "proof:56"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "56351509",
+              "playerId": "11",
+              "basis": "verified",
+              "proof": [
+                "proof:11"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "106573901",
+              "playerId": "38",
+              "basis": "verified",
+              "proof": [
+                "proof:38"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "164199202",
+              "playerId": "40",
+              "basis": "verified",
+              "proof": [
+                "proof:40"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "73401082",
+              "playerId": "35",
+              "basis": "verified",
+              "proof": [
+                "proof:35"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "331855530",
+              "playerId": "132",
+              "basis": "verified",
+              "proof": [
+                "proof:132"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "480412663",
+              "playerId": "196",
+              "basis": "verified",
+              "proof": [
+                "proof:196"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "165564598",
+              "playerId": "113",
+              "basis": "verified",
+              "proof": [
+                "proof:113"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "317880638",
+              "playerId": "190",
+              "basis": "verified",
+              "proof": [
+                "proof:190"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "196878136",
+              "playerId": "122",
+              "basis": "verified",
+              "proof": [
+                "proof:122"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8431600692",
+      "leagueId": "18433",
+      "seriesId": "1005533",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8431600692",
+        "fetchedAt": "2026-11-20T21:21:54.757Z",
+        "knownAt": null,
+        "payloadSha256": "8511f184e79f8ef9e0746c0d079a39f0900f12f3be63219761a08a9f58951229",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 33,
+          "day": 2678,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8431600692.json.gz",
+      "start": 1756057093,
+      "end": 1756059278,
+      "winnerTeamId": "9247354",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "898455820",
+              "series": "1008276",
+              "edition": "18324",
+              "before": 1756973140
+            },
+            {
+              "account": "898455820",
+              "series": "1008478",
+              "edition": "18324",
+              "before": 1757059262
+            },
+            {
+              "account": "898455820",
+              "series": "1008681",
+              "edition": "18324",
+              "before": 1757145668
+            },
+            {
+              "account": "898455820",
+              "series": "1008759",
+              "edition": "18324",
+              "before": 1757169417
+            },
+            {
+              "account": "898455820",
+              "series": "1010019",
+              "edition": "18324",
+              "before": 1757602045
+            },
+            {
+              "account": "898455820",
+              "series": "1010268",
+              "edition": "18324",
+              "before": 1757693574
+            },
+            {
+              "account": "898455820",
+              "series": "1010499",
+              "edition": "18324",
+              "before": 1757775551
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "10366616",
+              "playerId": "1",
+              "basis": "verified",
+              "proof": [
+                "proof:1"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "100058342",
+              "playerId": "6",
+              "basis": "verified",
+              "proof": [
+                "proof:6"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "898455820",
+              "playerId": "55",
+              "basis": "verified",
+              "proof": [
+                "proof:55"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "183719386",
+              "playerId": "17",
+              "basis": "verified",
+              "proof": [
+                "proof:17"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "25907144",
+              "playerId": "166",
+              "basis": "verified",
+              "proof": [
+                "proof:166"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "321580662",
+              "playerId": "20",
+              "basis": "verified",
+              "proof": [
+                "proof:20"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "113331514",
+              "playerId": "83",
+              "basis": "verified",
+              "proof": [
+                "proof:83"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "116865891",
+              "playerId": "204",
+              "basis": "verified",
+              "proof": [
+                "proof:204"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "847565596",
+              "playerId": "21",
+              "basis": "verified",
+              "proof": [
+                "proof:21"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "302214028",
+              "playerId": "130",
+              "basis": "verified",
+              "proof": [
+                "proof:130"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8439986678",
+      "leagueId": "18485",
+      "seriesId": "1007040",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8439986678",
+        "fetchedAt": "2026-11-20T21:21:55.900Z",
+        "knownAt": null,
+        "payloadSha256": "986601ef9a975a1e2c76c6ec56f7a8454528b642e773c4effdb908aca9311889",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 32,
+          "day": 2677,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8439986678.json.gz",
+      "start": 1756565928,
+      "end": 1756570535,
+      "winnerTeamId": "9814008",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "172099728",
+              "series": "1024932",
+              "edition": "17419",
+              "before": 1760871478
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "172099728",
+              "playerId": "390",
+              "basis": "verified",
+              "proof": [
+                "proof:390"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "72393079",
+              "playerId": "321",
+              "basis": "verified",
+              "proof": [
+                "proof:321"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "285282252",
+              "playerId": "435",
+              "basis": "verified",
+              "proof": [
+                "proof:435"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "295697470",
+              "playerId": "246",
+              "basis": "verified",
+              "proof": [
+                "proof:246"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "92487440",
+              "playerId": "277",
+              "basis": "verified",
+              "proof": [
+                "proof:277"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "1682179459",
+              "playerId": "31",
+              "basis": "verified",
+              "proof": [
+                "proof:31"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "320017600",
+              "playerId": "206",
+              "basis": "verified",
+              "proof": [
+                "proof:206"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "376571133",
+              "playerId": "256",
+              "basis": "verified",
+              "proof": [
+                "proof:256"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "389276156",
+              "playerId": "258",
+              "basis": "verified",
+              "proof": [
+                "proof:258"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "1675898897",
+              "playerId": "271",
+              "basis": "verified",
+              "proof": [
+                "proof:271"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8489728652",
+      "leagueId": "18667",
+      "seriesId": "1017241",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8489728652",
+        "fetchedAt": "2026-11-20T21:21:57.321Z",
+        "knownAt": null,
+        "payloadSha256": "831a3fb7047ef06f2b1d9fd388c3e123e7c21dca72b3dd0a8df611f1dc4abc84",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 31,
+          "day": 2676,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8489728652.json.gz",
+      "start": 1759319729,
+      "end": 1759321569,
+      "winnerTeamId": "9351740",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "76904792",
+              "series": "1024931",
+              "edition": "17419",
+              "before": 1760871617
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "375507918",
+              "playerId": "136",
+              "basis": "verified",
+              "proof": [
+                "proof:136"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "301750126",
+              "playerId": "129",
+              "basis": "verified",
+              "proof": [
+                "proof:129"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "101259972",
+              "playerId": "74",
+              "basis": "verified",
+              "proof": [
+                "proof:74"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "126842529",
+              "playerId": "222",
+              "basis": "verified",
+              "proof": [
+                "proof:222"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "193815691",
+              "playerId": "120",
+              "basis": "verified",
+              "proof": [
+                "proof:120"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "168028715",
+              "playerId": "387",
+              "basis": "verified",
+              "proof": [
+                "proof:387"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "202217968",
+              "playerId": "186",
+              "basis": "verified",
+              "proof": [
+                "proof:186"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "147767183",
+              "playerId": "176",
+              "basis": "verified",
+              "proof": [
+                "proof:176"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "207829314",
+              "playerId": "187",
+              "basis": "verified",
+              "proof": [
+                "proof:187"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "76904792",
+              "playerId": "167",
+              "basis": "verified",
+              "proof": [
+                "proof:167"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8496594872",
+      "leagueId": "18750",
+      "seriesId": "1018972",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8496594872",
+        "fetchedAt": "2026-11-20T21:21:58.651Z",
+        "knownAt": null,
+        "payloadSha256": "7dc372c6e95a78ef0e8eb9947ad71a6909c31384e42f14fa65bd670f46aa5cf7",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 30,
+          "day": 2675,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8496594872.json.gz",
+      "start": 1759669955,
+      "end": 1759672598,
+      "winnerTeamId": "9885654",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "146711951",
+              "series": "1025042",
+              "edition": "17419",
+              "before": 1760884106
+            },
+            {
+              "account": "146711951",
+              "series": "1035696",
+              "edition": "18920",
+              "before": 1763193701
+            },
+            {
+              "account": "146711951",
+              "series": "1036491",
+              "edition": "18920",
+              "before": 1763314366
+            },
+            {
+              "account": "146711951",
+              "series": "1036811",
+              "edition": "18920",
+              "before": 1763392638
+            },
+            {
+              "account": "146711951",
+              "series": "1037044",
+              "edition": "18920",
+              "before": 1763466025
+            },
+            {
+              "account": "146711951",
+              "series": "1037800",
+              "edition": "18920",
+              "before": 1763645654
+            },
+            {
+              "account": "146711951",
+              "series": "1038288",
+              "edition": "18920",
+              "before": 1763746854
+            },
+            {
+              "account": "146711951",
+              "series": "1038621",
+              "edition": "18920",
+              "before": 1763810353
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "100616105",
+              "playerId": "506",
+              "basis": "verified",
+              "proof": [
+                "proof:506"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "173378701",
+              "playerId": "523",
+              "basis": "verified",
+              "proof": [
+                "proof:523"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "337575662",
+              "playerId": "538",
+              "basis": "verified",
+              "proof": [
+                "proof:538"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "399862798",
+              "playerId": "544",
+              "basis": "verified",
+              "proof": [
+                "proof:544"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "389022189",
+              "playerId": "542",
+              "basis": "verified",
+              "proof": [
+                "proof:542"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "100594231",
+              "playerId": "37",
+              "basis": "verified",
+              "proof": [
+                "proof:37"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "146711951",
+              "playerId": "371",
+              "basis": "verified",
+              "proof": [
+                "proof:371"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "155494381",
+              "playerId": "180",
+              "basis": "verified",
+              "proof": [
+                "proof:180"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "324277900",
+              "playerId": "191",
+              "basis": "verified",
+              "proof": [
+                "proof:191"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "355168766",
+              "playerId": "48",
+              "basis": "verified",
+              "proof": [
+                "proof:48",
+                "proof:577"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8506811438",
+      "leagueId": "18761",
+      "seriesId": "1021647",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8506811438",
+        "fetchedAt": "2026-11-20T21:22:01.103Z",
+        "knownAt": null,
+        "payloadSha256": "613fa60dd840afc7541927e03ad6925a7629a95aaaf8c8612eeb7d102da5e06d",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 29,
+          "day": 2674,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8506811438.json.gz",
+      "start": 1760215570,
+      "end": 1760218206,
+      "winnerTeamId": "9823272",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "301750126",
+              "series": "1024997",
+              "edition": "17419",
+              "before": 1760879479
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "171262902",
+              "playerId": "16",
+              "basis": "verified",
+              "proof": [
+                "proof:16"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "312436974",
+              "playerId": "19",
+              "basis": "verified",
+              "proof": [
+                "proof:19",
+                "proof:576"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "195108598",
+              "playerId": "45",
+              "basis": "verified",
+              "proof": [
+                "proof:45"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "417235485",
+              "playerId": "51",
+              "basis": "verified",
+              "proof": [
+                "proof:51"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "93817671",
+              "playerId": "12",
+              "basis": "verified",
+              "proof": [
+                "proof:12"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "124801257",
+              "playerId": "221",
+              "basis": "verified",
+              "proof": [
+                "proof:221"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "301750126",
+              "playerId": "129",
+              "basis": "verified",
+              "proof": [
+                "proof:129"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "431770905",
+              "playerId": "139",
+              "basis": "verified",
+              "proof": [
+                "proof:139"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "256156323",
+              "playerId": "128",
+              "basis": "verified",
+              "proof": [
+                "proof:128"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "101259972",
+              "playerId": "74",
+              "basis": "verified",
+              "proof": [
+                "proof:74"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8507593632",
+      "leagueId": "18761",
+      "seriesId": "1021896",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8507593632",
+        "fetchedAt": "2026-11-20T21:22:02.265Z",
+        "knownAt": null,
+        "payloadSha256": "dc8be2c28cd43147eb6f96c8262b1c75a5e989e219d5522b8b2c8c7a608f3593",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 28,
+          "day": 2673,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8507593632.json.gz",
+      "start": 1760263687,
+      "end": 1760265637,
+      "winnerTeamId": "36",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "111030315",
+              "series": "1035901",
+              "edition": "18920",
+              "before": 1763216976
+            },
+            {
+              "account": "130991304",
+              "series": "1035901",
+              "edition": "18920",
+              "before": 1763216976
+            },
+            {
+              "account": "185590374",
+              "series": "1035901",
+              "edition": "18920",
+              "before": 1763216976
+            },
+            {
+              "account": "835864135",
+              "series": "1035901",
+              "edition": "18920",
+              "before": 1763216976
+            },
+            {
+              "account": "957204049",
+              "series": "1035901",
+              "edition": "18920",
+              "before": 1763216976
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "171262902",
+              "playerId": "16",
+              "basis": "verified",
+              "proof": [
+                "proof:16"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "312436974",
+              "playerId": "19",
+              "basis": "verified",
+              "proof": [
+                "proof:19",
+                "proof:576"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "195108598",
+              "playerId": "45",
+              "basis": "verified",
+              "proof": [
+                "proof:45"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "417235485",
+              "playerId": "51",
+              "basis": "verified",
+              "proof": [
+                "proof:51"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "93817671",
+              "playerId": "12",
+              "basis": "verified",
+              "proof": [
+                "proof:12"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "957204049",
+              "playerId": "304",
+              "basis": "verified",
+              "proof": [
+                "proof:304"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "185590374",
+              "playerId": "301",
+              "basis": "verified",
+              "proof": [
+                "proof:301"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "835864135",
+              "playerId": "302",
+              "basis": "verified",
+              "proof": [
+                "proof:302"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "111030315",
+              "playerId": "80",
+              "basis": "verified",
+              "proof": [
+                "proof:80"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "130991304",
+              "playerId": "300",
+              "basis": "verified",
+              "proof": [
+                "proof:300"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8522310779",
+      "leagueId": "17381",
+      "seriesId": "1025908",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8522310779",
+        "fetchedAt": "2026-11-20T21:22:03.674Z",
+        "knownAt": null,
+        "payloadSha256": "3a6d3e7dc5b2387c65283670c71a808d6f1a1d33638a6a9f25ec1eb26abf0e82",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 27,
+          "day": 2672,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8522310779.json.gz",
+      "start": 1761073784,
+      "end": 1761075279,
+      "winnerTeamId": "9885130",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "425588742",
+              "series": "1036199",
+              "edition": "18920",
+              "before": 1763280032
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "155332459",
+              "playerId": "107",
+              "basis": "verified",
+              "proof": [
+                "proof:107"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "308163407",
+              "playerId": "535",
+              "basis": "verified",
+              "proof": [
+                "proof:535"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "352545711",
+              "playerId": "135",
+              "basis": "verified",
+              "proof": [
+                "proof:135"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "248180032",
+              "playerId": "427",
+              "basis": "verified",
+              "proof": [
+                "proof:427"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "425588742",
+              "playerId": "138",
+              "basis": "verified",
+              "proof": [
+                "proof:138"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "384854668",
+              "playerId": null,
+              "basis": "numeric_profile_to_provision",
+              "proof": []
+            },
+            {
+              "slot": 129,
+              "account": "371495800",
+              "playerId": null,
+              "basis": "numeric_profile_to_provision",
+              "proof": []
+            },
+            {
+              "slot": 130,
+              "account": "1001714951",
+              "playerId": "488",
+              "basis": "verified",
+              "proof": [
+                "proof:488"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "1675320614",
+              "playerId": "502",
+              "basis": "verified",
+              "proof": [
+                "proof:502"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "343909498",
+              "playerId": "253",
+              "basis": "verified",
+              "proof": [
+                "proof:253"
+              ]
+            }
+          ],
+          "status": "needs_profile_provision",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8529370680",
+      "leagueId": "18863",
+      "seriesId": "1027828",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8529370680",
+        "fetchedAt": "2026-11-20T21:22:07.435Z",
+        "knownAt": null,
+        "payloadSha256": "34ecb248aff9ff10558dbf0304ea42f5c613052eed00e0c17b8304adc4c94082",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 24,
+          "day": 2669,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8529370680.json.gz",
+      "start": 1761483480,
+      "end": 1761486401,
+      "winnerTeamId": "9338413",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "140288368",
+              "series": "1035992",
+              "edition": "18920",
+              "before": 1763229184
+            },
+            {
+              "account": "140288368",
+              "series": "1036827",
+              "edition": "18920",
+              "before": 1763396260
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "206642367",
+              "playerId": "415",
+              "basis": "verified",
+              "proof": [
+                "proof:415"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "111620041",
+              "playerId": "82",
+              "basis": "verified",
+              "proof": [
+                "proof:82"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "34505203",
+              "playerId": null,
+              "basis": "numeric_profile_to_provision",
+              "proof": []
+            },
+            {
+              "slot": 3,
+              "account": "241884166",
+              "playerId": "189",
+              "basis": "verified",
+              "proof": [
+                "proof:189"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "140288368",
+              "playerId": "365",
+              "basis": "verified",
+              "proof": [
+                "proof:365"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "91730177",
+              "playerId": "69",
+              "basis": "verified",
+              "proof": [
+                "proof:69"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "190826739",
+              "playerId": "406",
+              "basis": "verified",
+              "proof": [
+                "proof:406"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "127617979",
+              "playerId": "91",
+              "basis": "verified",
+              "proof": [
+                "proof:91"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "9403474",
+              "playerId": "32",
+              "basis": "verified",
+              "proof": [
+                "proof:32"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "210053851",
+              "playerId": "124",
+              "basis": "verified",
+              "proof": [
+                "proof:124"
+              ]
+            }
+          ],
+          "status": "needs_profile_provision",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8531221816",
+      "leagueId": "18863",
+      "seriesId": "1028291",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8531221816",
+        "fetchedAt": "2026-11-20T21:22:10.080Z",
+        "knownAt": null,
+        "payloadSha256": "c9c6a52086712ef0f692ef241cb6b3121ec8759a4c061b77a6d30f25153236f2",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 22,
+          "day": 2667,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8531221816.json.gz",
+      "start": 1761580800,
+      "end": 1761583110,
+      "winnerTeamId": "9338413",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "301750126",
+              "series": "1032436",
+              "edition": "17419",
+              "before": 1762515793
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "91730177",
+              "playerId": "69",
+              "basis": "verified",
+              "proof": [
+                "proof:69"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "190826739",
+              "playerId": "406",
+              "basis": "verified",
+              "proof": [
+                "proof:406"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "127617979",
+              "playerId": "91",
+              "basis": "verified",
+              "proof": [
+                "proof:91"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "9403474",
+              "playerId": "32",
+              "basis": "verified",
+              "proof": [
+                "proof:32"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "210053851",
+              "playerId": "124",
+              "basis": "verified",
+              "proof": [
+                "proof:124"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "124801257",
+              "playerId": "221",
+              "basis": "verified",
+              "proof": [
+                "proof:221"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "301750126",
+              "playerId": "129",
+              "basis": "verified",
+              "proof": [
+                "proof:129"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "431770905",
+              "playerId": "139",
+              "basis": "verified",
+              "proof": [
+                "proof:139"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "256156323",
+              "playerId": "128",
+              "basis": "verified",
+              "proof": [
+                "proof:128"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "101259972",
+              "playerId": "74",
+              "basis": "verified",
+              "proof": [
+                "proof:74"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8536705879",
+      "leagueId": "18863",
+      "seriesId": "1029680",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8536705879",
+        "fetchedAt": "2026-11-20T21:22:11.512Z",
+        "knownAt": null,
+        "payloadSha256": "0a0e34621ab81326cfd0527ed83c5e759d7aa2c32c992adf8ec44c913b1508e4",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 21,
+          "day": 2666,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8536705879.json.gz",
+      "start": 1761917211,
+      "end": 1761920838,
+      "winnerTeamId": "9247354",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "331855530",
+              "series": "1032762",
+              "edition": "17419",
+              "before": 1762585268
+            },
+            {
+              "account": "331855530",
+              "series": "1036716",
+              "edition": "18920",
+              "before": 1763374920
+            },
+            {
+              "account": "331855530",
+              "series": "1037040",
+              "edition": "18920",
+              "before": 1763465486
+            },
+            {
+              "account": "331855530",
+              "series": "1037406",
+              "edition": "18920",
+              "before": 1763539225
+            },
+            {
+              "account": "331855530",
+              "series": "1037873",
+              "edition": "18920",
+              "before": 1763658155
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "10366616",
+              "playerId": "1",
+              "basis": "verified",
+              "proof": [
+                "proof:1"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "100058342",
+              "playerId": "6",
+              "basis": "verified",
+              "proof": [
+                "proof:6"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "898455820",
+              "playerId": "55",
+              "basis": "verified",
+              "proof": [
+                "proof:55"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "183719386",
+              "playerId": "17",
+              "basis": "verified",
+              "proof": [
+                "proof:17"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "25907144",
+              "playerId": "166",
+              "basis": "verified",
+              "proof": [
+                "proof:166"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "86698277",
+              "playerId": "2",
+              "basis": "verified",
+              "proof": [
+                "proof:2"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "346412363",
+              "playerId": "10",
+              "basis": "verified",
+              "proof": [
+                "proof:10"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "136829091",
+              "playerId": "7",
+              "basis": "verified",
+              "proof": [
+                "proof:7"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "93618577",
+              "playerId": "168",
+              "basis": "verified",
+              "proof": [
+                "proof:168"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "331855530",
+              "playerId": "132",
+              "basis": "verified",
+              "proof": [
+                "proof:132"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8540545264",
+      "leagueId": "18863",
+      "seriesId": "1030738",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8540545264",
+        "fetchedAt": "2026-11-20T21:22:13.117Z",
+        "knownAt": null,
+        "payloadSha256": "abfba3ec526c75d0f2d9602f2790a677deab299366e692ef3b2d5f0ba0e1f3af",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 20,
+          "day": 2665,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8540545264.json.gz",
+      "start": 1762110707,
+      "end": 1762114112,
+      "winnerTeamId": "9247354",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "898455820",
+              "series": "1032843",
+              "edition": "17419",
+              "before": 1762601214
+            },
+            {
+              "account": "172099728",
+              "series": "1035800",
+              "edition": "18920",
+              "before": 1763208190
+            },
+            {
+              "account": "172099728",
+              "series": "1036417",
+              "edition": "18920",
+              "before": 1763304970
+            },
+            {
+              "account": "172099728",
+              "series": "1037129",
+              "edition": "18920",
+              "before": 1763478416
+            },
+            {
+              "account": "172099728",
+              "series": "1038145",
+              "edition": "18920",
+              "before": 1763719938
+            },
+            {
+              "account": "172099728",
+              "series": "1038555",
+              "edition": "18920",
+              "before": 1763798414
+            },
+            {
+              "account": "172099728",
+              "series": "1038820",
+              "edition": "18920",
+              "before": 1763831115
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "172099728",
+              "playerId": "390",
+              "basis": "verified",
+              "proof": [
+                "proof:390"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "480412663",
+              "playerId": "196",
+              "basis": "verified",
+              "proof": [
+                "proof:196"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "165564598",
+              "playerId": "113",
+              "basis": "verified",
+              "proof": [
+                "proof:113"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "317880638",
+              "playerId": "190",
+              "basis": "verified",
+              "proof": [
+                "proof:190"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "196878136",
+              "playerId": "122",
+              "basis": "verified",
+              "proof": [
+                "proof:122"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "10366616",
+              "playerId": "1",
+              "basis": "verified",
+              "proof": [
+                "proof:1"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "100058342",
+              "playerId": "6",
+              "basis": "verified",
+              "proof": [
+                "proof:6"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "898455820",
+              "playerId": "55",
+              "basis": "verified",
+              "proof": [
+                "proof:55"
+              ]
+            },
+            {
+              "slot": 131,
+              "account": "183719386",
+              "playerId": "17",
+              "basis": "verified",
+              "proof": [
+                "proof:17"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "25907144",
+              "playerId": "166",
+              "basis": "verified",
+              "proof": [
+                "proof:166"
+              ]
+            }
+          ],
+          "status": "ready_for_copy_import",
+          "reasons": []
+        }
+      ]
+    },
+    {
+      "matchId": "8548686626",
+      "leagueId": "18897",
+      "seriesId": "1032917",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/8548686626",
+        "fetchedAt": "2026-11-20T21:22:14.514Z",
+        "knownAt": null,
+        "payloadSha256": "943db9b35f059b764be8e817527d6112fae51968bc14bb974a1e4ac467b60dfd",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 19,
+          "day": 2664,
+          "month": null
+        }
+      },
+      "detailPath": ".tools/s309-wallachia-prior-replay/8548686626.json.gz",
+      "start": 1762608395,
+      "end": 1762610425,
+      "winnerTeamId": "9640842",
+      "detailReasons": [],
+      "contexts": [
+        {
+          "scope": "four-edition",
+          "uses": [
+            {
+              "account": "320219866",
+              "series": "1037733",
+              "edition": "18920",
+              "before": 1763625772
+            },
+            {
+              "account": "320219866",
+              "series": "1038129",
+              "edition": "18920",
+              "before": 1763712004
+            },
+            {
+              "account": "320219866",
+              "series": "1039062",
+              "edition": "18920",
+              "before": 1763888685
+            }
+          ],
+          "players": [
+            {
+              "slot": 0,
+              "account": "320252024",
+              "playerId": "444",
+              "basis": "verified",
+              "proof": [
+                "proof:444"
+              ]
+            },
+            {
+              "slot": 1,
+              "account": "315272623",
+              "playerId": "443",
+              "basis": "verified",
+              "proof": [
+                "proof:443"
+              ]
+            },
+            {
+              "slot": 2,
+              "account": "145957968",
+              "playerId": "175",
+              "basis": "verified",
+              "proof": [
+                "proof:175"
+              ]
+            },
+            {
+              "slot": 3,
+              "account": "150961567",
+              "playerId": "374",
+              "basis": "verified",
+              "proof": [
+                "proof:374"
+              ]
+            },
+            {
+              "slot": 4,
+              "account": "111114687",
+              "playerId": "81",
+              "basis": "verified",
+              "proof": [
+                "proof:81"
+              ]
+            },
+            {
+              "slot": 128,
+              "account": "181267255",
+              "playerId": "43",
+              "basis": "verified",
+              "proof": [
+                "proof:43"
+              ]
+            },
+            {
+              "slot": 129,
+              "account": "323562138",
+              "playerId": "445",
+              "basis": "verified",
+              "proof": [
+                "proof:445"
+              ]
+            },
+            {
+              "slot": 130,
+              "account": "194979527",
+              "playerId": null,
+              "basis": "numeric_profile_to_provision",
+              "proof": []
+            },
+            {
+              "slot": 131,
+              "account": "320219866",
+              "playerId": "249",
+              "basis": "verified",
+              "proof": [
+                "proof:249"
+              ]
+            },
+            {
+              "slot": 132,
+              "account": "168126336",
+              "playerId": "522",
+              "basis": "verified",
+              "proof": [
+                "proof:522"
+              ]
+            }
+          ],
+          "status": "needs_profile_provision",
+          "reasons": []
+        }
+      ]
+    }
+  ],
+  "basis": "Retrospective, verified-source readiness prior to isolated import; numeric profiles still require provisioning. Both match and Explorer observations are from OpenDota.",
+  "imported": false,
+  "deployable": false
+}

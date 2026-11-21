@@ -1,0 +1,10 @@
+{
+  "version": "bo3-history-coverage-queue-v1",
+  "basis": "previously exposed first-map fives; use only the frozen common inventory and enumerated provider metadata",
+  "localCredit": "use the previously replayed local completed-map counts per player, capped at the existing minimum of five",
+  "candidate": "outside registered editions and series; positive native series ID; legal slots with ten distinct verified accounts bound to ten distinct players at the inventory snapshot; include same-revision registry evidence omitted from the map inventory and compare against the inventory alone; no cross-account merges",
+  "cutoff": "both start and completion strictly before the first-map start for the individual scenario",
+  "ordering": "use local credit, then cached candidates, then missing full responses; within each source sort by earliest completion then ascending numeric match ID",
+  "firstQueue": "for each lineup that can reach five maps for every player, select the first candidates needed for each player's deficit; deduplicate selected IDs across players and scenarios",
+  "scope": "development-only upper bound conditional on full source and importer eligibility; no tuning, scoring, network calls or database changes"
+}

@@ -1,0 +1,4328 @@
+{
+  "format": "bo3-uniform-queue-paired-quality-v1",
+  "developmentOnly": true,
+  "lineupBasis": "actual_lineup_reconstructed",
+  "prospective": false,
+  "activated": false,
+  "link": "eloLink(eloDifference)",
+  "before": "bo3-gap-comparison.after",
+  "coverageSha256": "1d20a9385fca2ad7ba553795054274cbf143c210b54aaf377abcf4e802ad81f4",
+  "previousSha256": "cff243d1d79dcca7917716d9cd7e91217c2131484cf92f8809801e002d55ebda",
+  "receiptSha256": "ef738b60a41455be6647122cf74c2c2b9b7f508777ec4a1490b337a31158cc1b",
+  "inventory": {
+    "path": ".tools/s309-bo3-queue-full-c537750f119b2eea.json",
+    "sha256": "c537750f119b2eeaf95a565b3e78aabf7dd8aadd2294ed1f28b3ee9798643b43"
+  },
+  "codeSha256": "e7d9d73b8bc9995edef4a4d4d9d542f5cc8bfa29aae23cd5a5e3233cc14cb8f8",
+  "denominator": 268,
+  "paired": {
+    "before": {
+      "n": 199,
+      "accuracyN": 199,
+      "correct": 119,
+      "ties": 0,
+      "accuracy": 0.5979899497487438,
+      "brier": 0.236734964900768,
+      "logLoss": 0.6657759924158267,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "n": 4,
+          "meanProbability": 0.1815556741820143,
+          "observedWinRate": 0.25
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 36,
+          "meanProbability": 0.3120822950672233,
+          "observedWinRate": 0.5277777777777778
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 103,
+          "meanProbability": 0.512176481552472,
+          "observedWinRate": 0.5825242718446602
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 54,
+          "meanProbability": 0.674860887087904,
+          "observedWinRate": 0.7222222222222222
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "n": 2,
+          "meanProbability": 0.8214170040993454,
+          "observedWinRate": 1
+        }
+      ],
+      "ece": 0.09145384507538587,
+      "absoluteMeanBias": 0.0914538450753859
+    },
+    "after": {
+      "n": 199,
+      "accuracyN": 199,
+      "correct": 126,
+      "ties": 0,
+      "accuracy": 0.6331658291457286,
+      "brier": 0.23540872150887454,
+      "logLoss": 0.6637057407897653,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 34,
+          "meanProbability": 0.30413004938473476,
+          "observedWinRate": 0.5294117647058824
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 111,
+          "meanProbability": 0.5004326173913656,
+          "observedWinRate": 0.5855855855855856
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 54,
+          "meanProbability": 0.6686343469049729,
+          "observedWinRate": 0.7037037037037037
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        }
+      ],
+      "ece": 0.09550403546537138,
+      "absoluteMeanBias": 0.09550403546537131
+    },
+    "delta": {
+      "correct": 7,
+      "accuracy": 0.035175879396984855,
+      "brier": -0.0013262433918934668,
+      "logLoss": -0.002070251626061448,
+      "ece": 0.004050190389985511,
+      "absoluteMeanBias": 0.004050190389985414
+    },
+    "changed": 199,
+    "flipped": 19
+  },
+  "neutral": {
+    "n": 199,
+    "accuracyN": 0,
+    "correct": 0,
+    "ties": 199,
+    "accuracy": null,
+    "brier": 0.25,
+    "logLoss": 0.6931471805599465,
+    "reliability": [
+      {
+        "lower": 0,
+        "upper": 0.2,
+        "n": 0,
+        "meanProbability": null,
+        "observedWinRate": null
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.4,
+        "n": 0,
+        "meanProbability": null,
+        "observedWinRate": null
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.6,
+        "n": 199,
+        "meanProbability": 0.5,
+        "observedWinRate": 0.6080402010050251
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.8,
+        "n": 0,
+        "meanProbability": null,
+        "observedWinRate": null
+      },
+      {
+        "lower": 0.8,
+        "upper": 1,
+        "n": 0,
+        "meanProbability": null,
+        "observedWinRate": null
+      }
+    ],
+    "ece": 0.10804020100502512,
+    "absoluteMeanBias": 0.10804020100502512
+  },
+  "editions": {
+    "17419": {
+      "before": {
+        "n": 8,
+        "accuracyN": 8,
+        "correct": 7,
+        "ties": 0,
+        "accuracy": 0.875,
+        "brier": 0.20372803432075276,
+        "logLoss": 0.5996649981400913,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 6,
+            "meanProbability": 0.501941789578944,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 2,
+            "meanProbability": 0.6017622216455415,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.22310310240440664,
+        "absoluteMeanBias": 0.2231031024044067
+      },
+      "after": {
+        "n": 8,
+        "accuracyN": 8,
+        "correct": 7,
+        "ties": 0,
+        "accuracy": 0.875,
+        "brier": 0.20763901134768312,
+        "logLoss": 0.607652308358946,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 7,
+            "meanProbability": 0.5114048698014956,
+            "observedWinRate": 0.7142857142857143
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 1,
+            "meanProbability": 0.6202943585165309,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.22498394410912503,
+        "absoluteMeanBias": 0.22498394410912503
+      },
+      "delta": {
+        "correct": 0,
+        "accuracy": 0,
+        "brier": 0.003910977026930357,
+        "logLoss": 0.007987310218854682,
+        "ece": 0.001880841704718389,
+        "absoluteMeanBias": 0.0018808417047183335
+      },
+      "changed": 8,
+      "flipped": 0
+    },
+    "17891": {
+      "before": {
+        "n": 32,
+        "accuracyN": 32,
+        "correct": 19,
+        "ties": 0,
+        "accuracy": 0.59375,
+        "brier": 0.24838875862924273,
+        "logLoss": 0.6922491096052984,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 6,
+            "meanProbability": 0.29533422485999006,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 18,
+            "meanProbability": 0.49797136448010565,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 8,
+            "meanProbability": 0.6697340792095282,
+            "observedWinRate": 0.75
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.18458242051631038,
+        "absoluteMeanBias": 0.18458242051631044
+      },
+      "after": {
+        "n": 32,
+        "accuracyN": 32,
+        "correct": 21,
+        "ties": 0,
+        "accuracy": 0.65625,
+        "brier": 0.23941312121550154,
+        "logLoss": 0.6735896087879741,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 5,
+            "meanProbability": 0.2916397759538069,
+            "observedWinRate": 0.6
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 20,
+            "meanProbability": 0.4985378527178611,
+            "observedWinRate": 0.65
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 7,
+            "meanProbability": 0.6742852107473595,
+            "observedWinRate": 0.8571428571428571
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.1828452372075696,
+        "absoluteMeanBias": 0.18284523720756957
+      },
+      "delta": {
+        "correct": 2,
+        "accuracy": 0.0625,
+        "brier": -0.008975637413741189,
+        "logLoss": -0.01865950081732426,
+        "ece": -0.0017371833087407862,
+        "absoluteMeanBias": -0.0017371833087408695
+      },
+      "changed": 32,
+      "flipped": 2
+    },
+    "18058": {
+      "before": {
+        "n": 38,
+        "accuracyN": 38,
+        "correct": 23,
+        "ties": 0,
+        "accuracy": 0.6052631578947368,
+        "brier": 0.21756811759365546,
+        "logLoss": 0.6220274737583169,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 1,
+            "meanProbability": 0.16017956336999012,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 8,
+            "meanProbability": 0.32525241181747483,
+            "observedWinRate": 0.375
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 16,
+            "meanProbability": 0.5182343818623089,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 13,
+            "meanProbability": 0.6658706235718643,
+            "observedWinRate": 0.6923076923076923
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.031410322952444655,
+        "absoluteMeanBias": 0.007624550680500877
+      },
+      "after": {
+        "n": 38,
+        "accuracyN": 38,
+        "correct": 23,
+        "ties": 0,
+        "accuracy": 0.6052631578947368,
+        "brier": 0.22367300558685335,
+        "logLoss": 0.6377589833515015,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 6,
+            "meanProbability": 0.3021672740652863,
+            "observedWinRate": 0.3333333333333333
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 21,
+            "meanProbability": 0.49519560469360113,
+            "observedWinRate": 0.5238095238095238
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 11,
+            "meanProbability": 0.6555821545469933,
+            "observedWinRate": 0.6363636363636364
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.02629716729104171,
+        "absoluteMeanBias": 0.015170656763835012
+      },
+      "delta": {
+        "correct": 0,
+        "accuracy": 0,
+        "brier": 0.006104887993197888,
+        "logLoss": 0.01573150959318459,
+        "ece": -0.005113155661402944,
+        "absoluteMeanBias": 0.007546106083334135
+      },
+      "changed": 38,
+      "flipped": 2
+    },
+    "18324": {
+      "before": {
+        "n": 45,
+        "accuracyN": 45,
+        "correct": 26,
+        "ties": 0,
+        "accuracy": 0.5777777777777777,
+        "brier": 0.2344506941103526,
+        "logLoss": 0.6604821078677665,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 2,
+            "meanProbability": 0.19488742220127855,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 6,
+            "meanProbability": 0.2997943244400223,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 24,
+            "meanProbability": 0.5116975770626501,
+            "observedWinRate": 0.4583333333333333
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 12,
+            "meanProbability": 0.6686239570349611,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 1,
+            "meanProbability": 0.8411227968467777,
+            "observedWinRate": 1
+          }
+        ],
+        "ece": 0.06786923188530625,
+        "absoluteMeanBias": 0.007419842706946812
+      },
+      "after": {
+        "n": 45,
+        "accuracyN": 45,
+        "correct": 29,
+        "ties": 0,
+        "accuracy": 0.6444444444444445,
+        "brier": 0.23073734851861963,
+        "logLoss": 0.6525887220096346,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 8,
+            "meanProbability": 0.31443516987732056,
+            "observedWinRate": 0.375
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 25,
+            "meanProbability": 0.49843560887001,
+            "observedWinRate": 0.48
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 12,
+            "meanProbability": 0.6665092121606276,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.021051073706758967,
+        "absoluteMeanBias": 0.0005670638511923472
+      },
+      "delta": {
+        "correct": 3,
+        "accuracy": 0.06666666666666676,
+        "brier": -0.003713345591732975,
+        "logLoss": -0.00789338585813193,
+        "ece": -0.04681815817854728,
+        "absoluteMeanBias": -0.006852778855754465
+      },
+      "changed": 45,
+      "flipped": 5
+    },
+    "18358": {
+      "before": {
+        "n": 38,
+        "accuracyN": 38,
+        "correct": 23,
+        "ties": 0,
+        "accuracy": 0.6052631578947368,
+        "brier": 0.25289008823716863,
+        "logLoss": 0.7013279528129133,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 9,
+            "meanProbability": 0.29928223688616884,
+            "observedWinRate": 0.5555555555555556
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 18,
+            "meanProbability": 0.508261587976611,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 11,
+            "meanProbability": 0.6789381681103005,
+            "observedWinRate": 0.7272727272727273
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.149721879874531,
+        "absoluteMeanBias": 0.14972187987453106
+      },
+      "after": {
+        "n": 38,
+        "accuracyN": 38,
+        "correct": 22,
+        "ties": 0,
+        "accuracy": 0.5789473684210527,
+        "brier": 0.25537780099147583,
+        "logLoss": 0.707325298353667,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 8,
+            "meanProbability": 0.28892344741193,
+            "observedWinRate": 0.625
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 19,
+            "meanProbability": 0.49121406564086606,
+            "observedWinRate": 0.6842105263157895
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 11,
+            "meanProbability": 0.6767302076577674,
+            "observedWinRate": 0.6363636363636364
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.17893624888851437,
+        "absoluteMeanBias": 0.15556612866559646
+      },
+      "delta": {
+        "correct": -1,
+        "accuracy": -0.02631578947368418,
+        "brier": 0.002487712754307203,
+        "logLoss": 0.005997345540753707,
+        "ece": 0.02921436901398336,
+        "absoluteMeanBias": 0.005844248791065404
+      },
+      "changed": 38,
+      "flipped": 3
+    },
+    "18375": {
+      "before": {
+        "n": 12,
+        "accuracyN": 12,
+        "correct": 7,
+        "ties": 0,
+        "accuracy": 0.5833333333333334,
+        "brier": 0.1994580385904731,
+        "logLoss": 0.5817922847776992,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 1,
+            "meanProbability": 0.3318236664637749,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 6,
+            "meanProbability": 0.5158817161003767,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 5,
+            "meanProbability": 0.7163568892416422,
+            "observedWinRate": 0.8
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.13789574363777532,
+        "absoluteMeanBias": 0.08259179922714616
+      },
+      "after": {
+        "n": 12,
+        "accuracyN": 12,
+        "correct": 9,
+        "ties": 0,
+        "accuracy": 0.75,
+        "brier": 0.1973086339536648,
+        "logLoss": 0.5814620829775805,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 1,
+            "meanProbability": 0.27766503694609584,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 5,
+            "meanProbability": 0.5013681776612608,
+            "observedWinRate": 0.8
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 6,
+            "meanProbability": 0.6651904813526502,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.14830677171032416,
+        "absoluteMeanBias": 0.10202926555264151
+      },
+      "delta": {
+        "correct": 2,
+        "accuracy": 0.16666666666666663,
+        "brier": -0.002149404636808294,
+        "logLoss": -0.00033020180011866795,
+        "ece": 0.010411028072548845,
+        "absoluteMeanBias": 0.019437466325495353
+      },
+      "changed": 12,
+      "flipped": 2
+    },
+    "18920": {
+      "before": {
+        "n": 26,
+        "accuracyN": 26,
+        "correct": 14,
+        "ties": 0,
+        "accuracy": 0.5384615384615384,
+        "brier": 0.2581078440356992,
+        "logLoss": 0.7134393275834822,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 1,
+            "meanProbability": 0.17626828895551,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 6,
+            "meanProbability": 0.3394680389401454,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 15,
+            "meanProbability": 0.5308367641538154,
+            "observedWinRate": 0.6
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 3,
+            "meanProbability": 0.717060313168072,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 1,
+            "meanProbability": 0.8017112113519129,
+            "observedWinRate": 1
+          }
+        ],
+        "ece": 0.1605323747403342,
+        "absoluteMeanBias": 0.14890307170154835
+      },
+      "after": {
+        "n": 26,
+        "accuracyN": 26,
+        "correct": 15,
+        "ties": 0,
+        "accuracy": 0.5769230769230769,
+        "brier": 0.2526611026857744,
+        "logLoss": 0.7001583183890646,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 6,
+            "meanProbability": 0.327447529943355,
+            "observedWinRate": 0.8333333333333334
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 14,
+            "meanProbability": 0.5212516665482321,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 6,
+            "meanProbability": 0.6868790801374495,
+            "observedWinRate": 0.8333333333333334
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.16198321812270855,
+        "absoluteMeanBias": 0.13909680799384322
+      },
+      "delta": {
+        "correct": 1,
+        "accuracy": 0.038461538461538436,
+        "brier": -0.0054467413499247885,
+        "logLoss": -0.013281009194417548,
+        "ece": 0.0014508433823743616,
+        "absoluteMeanBias": -0.009806263707705126
+      },
+      "changed": 26,
+      "flipped": 5
+    }
+  },
+  "rows": [
+    {
+      "edition": "17891",
+      "seriesId": "955788",
+      "cutoffAtUs": "1741421040000000",
+      "teamAId": "36",
+      "teamBId": "2163",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "b992db2536e22648bad4178e19ff90f5de7607a2a22dbc0bc2b9769370e4f45b",
+      "afterFeatureSha256": "a2c8ae54284ba5a6ac3ca86c7014241ab26f32d2d35e30944d1e608fc716848b",
+      "eloDifference": -2.4948542013844417,
+      "before": 0.4897455953571572,
+      "after": 0.4964096779012408,
+      "teamAWon": false
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955790",
+      "cutoffAtUs": "1741420851000000",
+      "teamAId": "8261500",
+      "teamBId": "9699533",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "a4246116ec7da0d353c2383108cab94a56f360fbe946c56818951171bdfc7a6f",
+      "afterFeatureSha256": "7e9970ab5bc25b6a9938f08a538f2c2b195482d155dd5f5b2c40c944d0f3f370",
+      "eloDifference": -33.23514444932789,
+      "before": 0.3773862060469212,
+      "after": 0.45231613804530085,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955804",
+      "cutoffAtUs": "1741429902000000",
+      "teamAId": "9467224",
+      "teamBId": "9651185",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "2c2d382e736532e8a88b24015c50e3a58659686e7f3d1ad9444f868b8356949a",
+      "afterFeatureSha256": "8d59dcd236d8cbc51bd9846f36981c6d71e151f47324657346cabc96c21506ee",
+      "eloDifference": 54.87671605970763,
+      "before": 0.571948279266883,
+      "after": 0.5783236957195829,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955841",
+      "cutoffAtUs": "1741440730000000",
+      "teamAId": "7554697",
+      "teamBId": "9247354",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "2fd2c5e1eb937da882765558d65a914bc31e8117487b3a204ca526a17ef12653",
+      "afterFeatureSha256": "eb1866d9968a69726aa8d42b4e4aa91bcd5e5ad09159f6c4004fbba28ec4c325",
+      "eloDifference": -32.459557565402065,
+      "before": 0.45000912252318587,
+      "after": 0.4534223794935733,
+      "teamAWon": false
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955820",
+      "cutoffAtUs": "1741435378000000",
+      "teamAId": "9303484",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "7a0a2feeffa25919df6953be4cbb275870da93f3e78267ad5f297fd4d1962939",
+      "afterFeatureSha256": "286e9e0bd41533ed27234d4c6b8fecd50f7631d51f7af65c90ac1e7bd7c397d4",
+      "eloDifference": -7.380047364198845,
+      "before": 0.5401094113774297,
+      "after": 0.4893808551695921,
+      "teamAWon": false
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956061",
+      "cutoffAtUs": "1741507167000000",
+      "teamAId": "8261500",
+      "teamBId": "9247354",
+      "minimumMaps": 8,
+      "beforeFeatureSha256": "9787d26948657b4d02ad55a5814b106b11e312c94c544707f31cc02a52eb69d6",
+      "afterFeatureSha256": "f330937d7f1162c976556641f0f8591920c121dd8176662f80aacff5a0091ac4",
+      "eloDifference": -115.68303699016997,
+      "before": 0.3302357477122845,
+      "after": 0.33940988066340105,
+      "teamAWon": false
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956134",
+      "cutoffAtUs": "1741524052000000",
+      "teamAId": "2163",
+      "teamBId": "9467224",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "256d96907f3377eb6f0047f6513f32188c028c3e941129527ae214cc2bb09372",
+      "afterFeatureSha256": "a4ad77654a9938ca5d22ba7b47e908e4632bc9f08f79c9d3e4b046407372e994",
+      "eloDifference": -22.446238594332954,
+      "before": 0.47342865762266095,
+      "after": 0.46774213353787897,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956092",
+      "cutoffAtUs": "1741516141000000",
+      "teamAId": "36",
+      "teamBId": "7554697",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "d1f0349d0bccd68c4d4a82f5da0673a6f9ae43e522313544fc8bcfbdc1f104f8",
+      "afterFeatureSha256": "22ee6db3404341378196ec88dc686a234f69823f9c76ec07a1e2a57db96a05ef",
+      "eloDifference": -37.97497609369202,
+      "before": 0.4454269803469896,
+      "after": 0.4455662111721397,
+      "teamAWon": false
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956212",
+      "cutoffAtUs": "1741537328000000",
+      "teamAId": "8291895",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "7da626eba317ec456232c00f7f1ed2d85c24e1ee5fb14a0ab5777f301a795cde",
+      "afterFeatureSha256": "20cb69a69f147d0ac872ed2b2ab810f641facf6afa3d257de9345f726dc2d957",
+      "eloDifference": 154.51430513548166,
+      "before": 0.7503259216082501,
+      "after": 0.7087778641053287,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956169",
+      "cutoffAtUs": "1741529877000000",
+      "teamAId": "9498970",
+      "teamBId": "9699533",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "ea36797b191d321ac677e79b94f3223e4779f1e7fd43186b2c4e3c479c431988",
+      "afterFeatureSha256": "30593dc1c6283e28e15d2f9c3178d2c95549a53e23cabec65d93d6f645e29d11",
+      "eloDifference": -101.49850715148136,
+      "before": 0.31453271177635733,
+      "after": 0.35795011413289396,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956250",
+      "cutoffAtUs": "1741543299000000",
+      "teamAId": "2586976",
+      "teamBId": "9651185",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "6ee1b6b11844cf23a45de824bf4e9bcb8f9c0b9211dd94d44ce3463dbcae298d",
+      "afterFeatureSha256": "759161bc83547fcf079dfab776c8d4d9a49cfc021220ffc963adfb128a2dc4c5",
+      "eloDifference": -11.464496247775287,
+      "before": 0.4861969944851055,
+      "after": 0.48350724916785287,
+      "teamAWon": false
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956463",
+      "cutoffAtUs": "1741593612000000",
+      "teamAId": "7554697",
+      "teamBId": "8261500",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "3c7215ff3dd66c70170fc54577342161f48a7fbdd87b882defc498fda47355fd",
+      "afterFeatureSha256": "f3a610d2bd83d1b5180ff134d6237fe0f4d0c72ef548eef559570e57842dbd4c",
+      "eloDifference": 83.2234794247679,
+      "before": 0.6239821543221021,
+      "after": 0.6175289197467847,
+      "teamAWon": false
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956462",
+      "cutoffAtUs": "1741593770000000",
+      "teamAId": "9303484",
+      "teamBId": "9467224",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "804ceaf718f5f0f4d9008cacd5983d522f654bf122df9b580d6d3c0d91d95d70",
+      "afterFeatureSha256": "70e959808c970f7f7ede50e47e8161f6d6b7390c2852886582bec81aa1d51b9c",
+      "eloDifference": -12.881588385338546,
+      "before": 0.48379976821678117,
+      "after": 0.481470393890399,
+      "teamAWon": false
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956472",
+      "cutoffAtUs": "1741603566000000",
+      "teamAId": "8599101",
+      "teamBId": "9498970",
+      "minimumMaps": 14,
+      "beforeFeatureSha256": "5e592ba56f7b1bdac918305c11d38d38a562ee3f519eabbcc808a133e0027930",
+      "afterFeatureSha256": "c0f81a2ec45a2cb564b26f4efc43e6496075d103dbc09223c97f6fdad5bd64a0",
+      "eloDifference": 112.80726407555107,
+      "before": 0.6301881211707506,
+      "after": 0.6568686625028749,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956475",
+      "cutoffAtUs": "1741602723000000",
+      "teamAId": "9640842",
+      "teamBId": "9651185",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "5dd0ab310898dc49ad57e0b8e46d57b050e0ebaf1ce150a7248e371ab785a4c2",
+      "afterFeatureSha256": "ff482c2d078a7b19f0293ebe7730d55944a37f627bed5896b46640f936ce4639",
+      "eloDifference": 49.37517503856793,
+      "before": 0.516043939088404,
+      "after": 0.5705820651752608,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956504",
+      "cutoffAtUs": "1741619709000000",
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "minimumMaps": 34,
+      "beforeFeatureSha256": "19e57ba1fa0b6643d3c6a45295e5f152fea3fa66ad3c1f84c5dbe17d46662086",
+      "afterFeatureSha256": "0cdba6452972ad1e9c2ccc675827b6420ee97f7df57ce8a2174dc81609f1b06f",
+      "eloDifference": -171.45900270867492,
+      "before": 0.2726675950910697,
+      "after": 0.2715055632156988,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956520",
+      "cutoffAtUs": "1741623661000000",
+      "teamAId": "36",
+      "teamBId": "9699533",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "412e537b599f6ae272eace1b2d968823ba6d3a4ae3b4dcf79cb71df1b1ed25c3",
+      "afterFeatureSha256": "f0095348ae3bf10a94b4cc1cbefe12e9c19e137731cbe8ba5a79a1dc39c32f11",
+      "eloDifference": 12.01335888174799,
+      "before": 0.44686703625342206,
+      "after": 0.5172817264673408,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956686",
+      "cutoffAtUs": "1741680066000000",
+      "teamAId": "9247354",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "ebcf8f144bde6e707ada670b8adbc4ac887e31da6110f55b04374f12e03f1521",
+      "afterFeatureSha256": "d4ac33e42101e3def7678592f426a5fe765d054b738077f45536fcbdd96252db",
+      "eloDifference": 50.99498188451639,
+      "before": 0.6219884484703122,
+      "after": 0.5728651831292964,
+      "teamAWon": false
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956694",
+      "cutoffAtUs": "1741688111000000",
+      "teamAId": "8599101",
+      "teamBId": "9467224",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "e029f35a695c1c99af6570e2315e0849eb04b393e2706255f2420aad9794407d",
+      "afterFeatureSha256": "6f3bbef2c89de3bcb5c4238fd5b6aa99463502d7820544823f95568209713974",
+      "eloDifference": -25.645694753395674,
+      "before": 0.4551061291456824,
+      "after": 0.463159762717416,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956701",
+      "cutoffAtUs": "1741693749000000",
+      "teamAId": "9303484",
+      "teamBId": "9651185",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "b4ec3c0a92b86a9f0b0018e7a5441debafad8fee6f757e8a1b3156703b9d18ab",
+      "afterFeatureSha256": "89a6fa7f62a4addac00ee7773c04ee18857764d0d86a52fc33421203b79b17b7",
+      "eloDifference": 41.99512767436909,
+      "before": 0.5560091799347315,
+      "after": 0.5601432348564893,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956715",
+      "cutoffAtUs": "1741696421000000",
+      "teamAId": "8261500",
+      "teamBId": "8291895",
+      "minimumMaps": 8,
+      "beforeFeatureSha256": "c282220947278e21ed3b9776acf58bdea28a38554a53af8ac38f67fa44c500e5",
+      "afterFeatureSha256": "276f5dfdfdaff2879e6b985f2e0e881e5809711df02945bf7f470c1aec649620",
+      "eloDifference": -219.20236024113524,
+      "before": 0.21257495511243837,
+      "after": 0.22065899135335734,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956737",
+      "cutoffAtUs": "1741703800000000",
+      "teamAId": "36",
+      "teamBId": "9498970",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "a949f31e7fbf63f94aedef18008fdf6dc98d5995809ec466b056c15b9f7a2cfb",
+      "afterFeatureSha256": "2c76f2ccbdbf859267180d75c2aa4829f54f935d404c650bfd21c3a824159d15",
+      "eloDifference": 113.51186603322935,
+      "before": 0.6377646927437823,
+      "after": 0.6577822741704242,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956976",
+      "cutoffAtUs": "1741775555000000",
+      "teamAId": "9247354",
+      "teamBId": "9303484",
+      "minimumMaps": 18,
+      "beforeFeatureSha256": "d633e00e37c34df89f61fa10ef2ea2936e522554be9f843dcb3a0bbdd7434102",
+      "afterFeatureSha256": "413493071321ad85a5256a95c0b74ad80a48e7759bb27265245bbd068331ad46",
+      "eloDifference": 58.37502924871524,
+      "before": 0.5835135253490232,
+      "after": 0.5832267359079478,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957002",
+      "cutoffAtUs": "1741783761000000",
+      "teamAId": "36",
+      "teamBId": "8291895",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "3d41c09bfbd1fde36b96fb6ea7a1c66e06ff76e6629d0383b27ecc8b0637ecdf",
+      "afterFeatureSha256": "56734a13a59bc2bb2530f977bc0b1bc1d732f02088e94a256ad745256b6d9869",
+      "eloDifference": -173.95385691005936,
+      "before": 0.26460813342086925,
+      "after": 0.2686743304036836,
+      "teamAWon": false
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957248",
+      "cutoffAtUs": "1741852835000000",
+      "teamAId": "8261500",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "178eaf85b8401cb27ddc6c4edb078e0fd091bd92c752e3e8367dd73bad719cbb",
+      "afterFeatureSha256": "b416949e5442e21ebd201fba288c590645951d41d1ebc6cc8de66473c2fc0ad6",
+      "eloDifference": -64.68805510565358,
+      "before": 0.4479091398171485,
+      "after": 0.407967412857059,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957260",
+      "cutoffAtUs": "1741861485000000",
+      "teamAId": "2163",
+      "teamBId": "9467224",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "8867a494405a28468a88f3616173a06236bfc0b540b99d432879276a013ff00a",
+      "afterFeatureSha256": "dfaa8ef99c51c51e8213dcda6a35406857c530cba5146a66b03ba78c03c71dcf",
+      "eloDifference": -22.446238594332954,
+      "before": 0.47342865762266095,
+      "after": 0.46774213353787897,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957323",
+      "cutoffAtUs": "1741884294000000",
+      "teamAId": "8291895",
+      "teamBId": "8599101",
+      "minimumMaps": 17,
+      "beforeFeatureSha256": "df7424cba93c60bd9a2dcc1f063c52a9e125602e327f3942d6a22490540cd05e",
+      "afterFeatureSha256": "fd938a1a51925a0093b9bcd1894889bad75d96ba84a91f50dfd6014756099626",
+      "eloDifference": 174.65845886773764,
+      "before": 0.7416965143404541,
+      "after": 0.7321218814711579,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957659",
+      "cutoffAtUs": "1741964064000000",
+      "teamAId": "2163",
+      "teamBId": "8261500",
+      "minimumMaps": 8,
+      "beforeFeatureSha256": "7bfd8c24b880f96b078b47add9f990f1a9413c55a09117b696c7125ebee9d9a7",
+      "afterFeatureSha256": "7a3875320adfbb53c14cdf57f7c1c45c6e2d9d302f80c4ba511c09974d5402c0",
+      "eloDifference": 47.74335753246032,
+      "before": 0.5813562413187406,
+      "after": 0.5682789777536132,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "958030",
+      "cutoffAtUs": "1742047250000000",
+      "teamAId": "2163",
+      "teamBId": "9247354",
+      "minimumMaps": 18,
+      "beforeFeatureSha256": "9e4b0109e67626c3f7751b2b2af689c68615d574bf00105764c5604a4a0d4638",
+      "afterFeatureSha256": "b1458c32eb1ae02905f27081f94573fb64ea26cfabf4181c7b0c2964e8f528aa",
+      "eloDifference": -67.93967945770964,
+      "before": 0.40642223626014107,
+      "after": 0.4034543955532428,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957590",
+      "cutoffAtUs": "1741939264000000",
+      "teamAId": "9467224",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "c20894a60392dc1e58af53a256497eed144147e0546c14d3eaa998604be51257",
+      "afterFeatureSha256": "74f88accb911f6a56c3d680f890ae30b061cff48c9be1b0c7aacb9364d1af1e0",
+      "eloDifference": 5.501541021139701,
+      "before": 0.5561636666557529,
+      "after": 0.5079166923041177,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957980",
+      "cutoffAtUs": "1742036277000000",
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "586d2bd351a8f172a5db02c1e96368ce643ba550adc39557fb32498c85116897",
+      "afterFeatureSha256": "a66f1be7cfe465f6d958ae60e490a34cba14175267ee702dc7927f2b51ad2f57",
+      "eloDifference": 149.01276411434196,
+      "before": 0.7057319810110403,
+      "after": 0.702197967355743,
+      "teamAWon": true
+    },
+    {
+      "edition": "17891",
+      "seriesId": "958284",
+      "cutoffAtUs": "1742115729000000",
+      "teamAId": "8291895",
+      "teamBId": "9247354",
+      "minimumMaps": 18,
+      "beforeFeatureSha256": "cb96188c4477dfb999e86b5260260c01c5b6e715bd69cab577f14acaf2673929",
+      "afterFeatureSha256": "aeb8ae9ba59e27428078d03908c523cef8789cdb872199424750a9cfc8c990be",
+      "eloDifference": 103.51932325096527,
+      "before": 0.6461948000095337,
+      "after": 0.6447189058792028,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968837",
+      "cutoffAtUs": "1745046084000000",
+      "teamAId": "9017006",
+      "teamBId": "9467224",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "12825fac3c988e41c69d98fe5ad0a2a9f6699fc891603be0c4a9097e4820f588",
+      "afterFeatureSha256": "2c73d588103c8e51abca009160c6d13ab6685e60d378d3cdb7422c6309cce464",
+      "eloDifference": -61.42084653792631,
+      "before": 0.38780727242205637,
+      "after": 0.41251774601356206,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968836",
+      "cutoffAtUs": "1745046113000000",
+      "teamAId": "8261500",
+      "teamBId": "9741253",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "8d759243f094dd27a5a4bf67a63dc8d5589ca7ed49441f063115343a1c06e9d7",
+      "afterFeatureSha256": "6ecb34d8d1133bd192b3943c5334ef750eafde8fd8a2297b24a5c381d2f6d797",
+      "eloDifference": 79.53695354758202,
+      "before": 0.5699364238643204,
+      "after": 0.6125043707536117,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968909",
+      "cutoffAtUs": "1745058731000000",
+      "teamAId": "8255888",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "f9d25b1dd1f07782be6f7fe11db978a6e791bd2f2c664f6dcb732889c62b617a",
+      "afterFeatureSha256": "0c216ca339a47fa0ae562e94934259f80183c164299892690e54fe3068983157",
+      "eloDifference": 98.75050364536241,
+      "before": 0.6857454780357234,
+      "after": 0.6384062735315954,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968919",
+      "cutoffAtUs": "1745060015000000",
+      "teamAId": "9498970",
+      "teamBId": "9572001",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "21b1c5abe71880cdcea59584c92be11172a6325eb5099b895a552dcf01689dc3",
+      "afterFeatureSha256": "6c8e453e0abbca6d908da2bff4b6e1de1c7035460e5cec665f7b11f25ba35e16",
+      "eloDifference": -199.42205532924345,
+      "before": 0.16017956336999012,
+      "after": 0.24086086527502537,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969006",
+      "cutoffAtUs": "1745071218000000",
+      "teamAId": "2163",
+      "teamBId": "7554697",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "b715dd580c189f9d731f714749fed021a96fc6f4cd7d5555007461d8b2732476",
+      "afterFeatureSha256": "5cbfc6c9cc21673cd5776c551bd8e9b577e1c389704ad430015dac61afe2ce36",
+      "eloDifference": -35.48012189230758,
+      "before": 0.478980105255834,
+      "after": 0.44911675583720045,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969082",
+      "cutoffAtUs": "1745081023000000",
+      "teamAId": "8597976",
+      "teamBId": "9247354",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "734097db60041ad927002840d3f6ce546561c84ca57e52326f6bbd6cb5f25e2d",
+      "afterFeatureSha256": "913ad1edd647ff30fd02be1962803c7f7c629d383adca76f9e06047feee3e0ba",
+      "eloDifference": -62.648215159509164,
+      "before": 0.45114423701247514,
+      "after": 0.41080655714271713,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969060",
+      "cutoffAtUs": "1745076614000000",
+      "teamAId": "8291895",
+      "teamBId": "9303484",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "526ba8ed957400499af281de48e8ec951e8f9154d502e0480ee79896cf565c0a",
+      "afterFeatureSha256": "a9889ddddd4e0f77a96ad149497faab42141a26565dfabab254fab1cdbc2700d",
+      "eloDifference": 135.11385291247507,
+      "before": 0.6705575636423148,
+      "after": 0.6852009941705751,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969247",
+      "cutoffAtUs": "1745132482000000",
+      "teamAId": "8255888",
+      "teamBId": "9017006",
+      "minimumMaps": 9,
+      "beforeFeatureSha256": "abe3fed14b94eeb3e6dd6638e40fd2ce6226da0bbb7f1a3abc4f506360e3c04b",
+      "afterFeatureSha256": "08b59c8e7686a6a6b4449c5763d8fc01dc7157824590d0309abed052570f284f",
+      "eloDifference": 114.68103028570727,
+      "before": 0.7075920704246105,
+      "after": 0.659295672729434,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969267",
+      "cutoffAtUs": "1745139602000000",
+      "teamAId": "7554697",
+      "teamBId": "9498970",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "36a3a749fe3f6cd6099fff3cd4b9446d8ff55325c7b677d0835451d715da873d",
+      "afterFeatureSha256": "b1596f2fb4d21baee2bc8fc6843a22286e1c2d67abccf8581d98699dfcae62dc",
+      "eloDifference": 55.072953268122774,
+      "before": 0.6160936583060301,
+      "after": 0.5785991495201828,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969323",
+      "cutoffAtUs": "1745150936000000",
+      "teamAId": "8261500",
+      "teamBId": "8597976",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "e4afbaa5a5b3927c945026f84730d0bf3aaa2d806c5c5684e10bc19a0792263d",
+      "afterFeatureSha256": "498aa0206508fae7652613a7ee4b517a46c6bb1f23dc0d1b67d01e198e5c04a1",
+      "eloDifference": 34.86873380872885,
+      "before": 0.5491978643732346,
+      "after": 0.5500123431003124,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969315",
+      "cutoffAtUs": "1745149546000000",
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "d0f4275743a9fe38922ddc563c0f824b14ef3c3bb603c364657116f5b20d1655",
+      "afterFeatureSha256": "ec55ca359e23d73a20e3fa8285234377c248dc534959900a9b8a1200320f0464",
+      "eloDifference": 82.24348565069477,
+      "before": 0.6019623611361318,
+      "after": 0.6161956383959748,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969383",
+      "cutoffAtUs": "1745161588000000",
+      "teamAId": "2163",
+      "teamBId": "9247354",
+      "minimumMaps": 18,
+      "beforeFeatureSha256": "06f0e6f24ce0db2a6c33677dcf0720c4fe5476bd8e318e3f51c4d65f6621c6ce",
+      "afterFeatureSha256": "80f458a823f5ec32ffb747429a0b2cf5a5b200037efefea7ecbc21a02edc6d61",
+      "eloDifference": -51.91338175129522,
+      "before": 0.49638022131233656,
+      "after": 0.4258417034072209,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969365",
+      "cutoffAtUs": "1745158488000000",
+      "teamAId": "39",
+      "teamBId": "9303484",
+      "minimumMaps": 15,
+      "beforeFeatureSha256": "4bee488a6399d232c3f7fccd7603baf4a6b05ac83255c8c62f1c5598f7966d6d",
+      "afterFeatureSha256": "820ed67fe3844672cbac8633f9e6804e93ef428b1979d4656c719cea1e385b55",
+      "eloDifference": -43.579070622385416,
+      "before": 0.39952345352845003,
+      "after": 0.43761151618986655,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969592",
+      "cutoffAtUs": "1745218791000000",
+      "teamAId": "8255888",
+      "teamBId": "9741253",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "cf1541e55d0fc3d3d58f02484c995eda7b2d745b804bfd507b1f52d31cec12b1",
+      "afterFeatureSha256": "0294da968c7218eb8104dbac2906bdff656b12b03281c23ac2047f60bebc196a",
+      "eloDifference": 171.09825436562278,
+      "before": 0.7185982120692846,
+      "after": 0.7280835038208987,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969593",
+      "cutoffAtUs": "1745218791000000",
+      "teamAId": "7554697",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "8289fc3621526b9b47675bbccfa130c22e0350aab62ebe1f0b774995cbd6c7c9",
+      "afterFeatureSha256": "3ca2b60feb7d310165118f219046bc9665f9d96a03280b82bed4c32e0157115e",
+      "eloDifference": 18.535424319114327,
+      "before": 0.5480126765444359,
+      "after": 0.5266493420285357,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969608",
+      "cutoffAtUs": "1745226563000000",
+      "teamAId": "2163",
+      "teamBId": "8261500",
+      "minimumMaps": 15,
+      "beforeFeatureSha256": "ada54915d866ff79628104401e39993019a6b4a5a1b2ab34a7869cc1f4d21caa",
+      "afterFeatureSha256": "a88567338ed0ca22e6cdaf542cc8c384fc635b234ce5e38e8a096b2b2de55193",
+      "eloDifference": -24.133900400514904,
+      "before": 0.4960348187299749,
+      "after": 0.4653242787959935,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969616",
+      "cutoffAtUs": "1745237792000000",
+      "teamAId": "9247354",
+      "teamBId": "9572001",
+      "minimumMaps": 18,
+      "beforeFeatureSha256": "6ab26b4f6c19454bb63d22323fd62f70b90b0cfdfb0de5843a085b0431eecf95",
+      "afterFeatureSha256": "b134ee4c219556cf2e71fa4cde553e4328c3b5e452d04f51dd22f05dd18fd726",
+      "eloDifference": -127.91584220213304,
+      "before": 0.22208759206516546,
+      "after": 0.32380439452279713,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969621",
+      "cutoffAtUs": "1745239653000000",
+      "teamAId": "8597976",
+      "teamBId": "9017006",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "565dc5b43fbef40c69c63d85193dae6416190ce0ba8ad4f5323731a177b8608b",
+      "afterFeatureSha256": "fe732676571c71523de36939264c129a8523af9bd0d29eb1f8c8e1270a6b0a02",
+      "eloDifference": -11.749004341062346,
+      "before": 0.5075895479877685,
+      "after": 0.483098265735888,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969646",
+      "cutoffAtUs": "1745247848000000",
+      "teamAId": "9303484",
+      "teamBId": "9498970",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "6c9ef273250988f7519f22e131ebad32d4d8a394dd4d40cc723fc8288dc17576",
+      "afterFeatureSha256": "156925fc8c256f405b9963fa600df3ece8b6fdb9ef411a7d8789f9d3a6d7be39",
+      "eloDifference": 29.157481584809602,
+      "before": 0.5833207746022333,
+      "after": 0.5418627567615117,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969793",
+      "cutoffAtUs": "1745305220000000",
+      "teamAId": "2163",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "c0680a5cc0489bcf9504d0ead8ea4bfdaf384fd18203e0948034099ad041e074",
+      "afterFeatureSha256": "e16b83fdb68030d1bf07bd7346f430ebff0de56f2a0d20651e69a3146a31a7e6",
+      "eloDifference": -16.944697573193253,
+      "before": 0.5271021902425854,
+      "after": 0.4756339358486789,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969815",
+      "cutoffAtUs": "1745314221000000",
+      "teamAId": "8291895",
+      "teamBId": "9247354",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "c29d5624658dd781840e09e3b52fb2ec347357ad3f3f245deef6d0452701460c",
+      "afterFeatureSha256": "83c3d13c9591c08d6d374ecdbaf0f4e85e2a0939fe7b8e405a2dca4721a8ab7f",
+      "eloDifference": 92.76512137017426,
+      "before": 0.6556069603870442,
+      "after": 0.6304153229019193,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969792",
+      "cutoffAtUs": "1745305212000000",
+      "teamAId": "7554697",
+      "teamBId": "9017006",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "e2b2db8290f431054c55352a775ba3ca394b3ec6e48bde5d6a420c8b065b5e0f",
+      "afterFeatureSha256": "819f3100ef0b8eb7f6a9c6eacbed9a1f3baa89b2eb61dcd7333654799eb8c0f4",
+      "eloDifference": 34.46595095945918,
+      "before": 0.5734787996939953,
+      "after": 0.5494384250646599,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969816",
+      "cutoffAtUs": "1745314935000000",
+      "teamAId": "39",
+      "teamBId": "8261500",
+      "minimumMaps": 15,
+      "beforeFeatureSha256": "211d063024589c5cb6b446e39cca553791a834d90dd1ec8554ae106a76c0283a",
+      "afterFeatureSha256": "3c62bb1fa5c2817757c16f07ad88cffe5cfb6a27794b4841bfc83bd6e7aa16ab",
+      "eloDifference": -58.14832081390591,
+      "before": 0.3832531729570963,
+      "after": 0.4170905185717195,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969851",
+      "cutoffAtUs": "1745328315000000",
+      "teamAId": "8255888",
+      "teamBId": "9467224",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "ee5774ea436385230d3b06b83b2479d8db54cd391b266708918ccadc3970f1aa",
+      "afterFeatureSha256": "45be7bb61db8e2156e4e2ab9dfd6a83988619fe8e2d255c4c454ba868be070fc",
+      "eloDifference": 53.26018374778096,
+      "before": 0.6051999004862032,
+      "after": 0.5760527655371607,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969829",
+      "cutoffAtUs": "1745322183000000",
+      "teamAId": "9303484",
+      "teamBId": "9741253",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "4e7d5b8b43ff7abe23f149822251e6f93f8b4382978b01050a0abcef9181e7f4",
+      "afterFeatureSha256": "9ea2a9ad3c706b01fc202c5279e95b6073f3aa445b84fd2a1f46ba821d91f39e",
+      "eloDifference": 64.96770335606152,
+      "before": 0.5531188120010615,
+      "after": 0.5924213407750238,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970113",
+      "cutoffAtUs": "1745391627000000",
+      "teamAId": "8261500",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "03d9a6dbaaa81d01211e4651b43b1125c162c1eb3e9c5ea5d2859df12a2ca249",
+      "afterFeatureSha256": "95fc23538d3aa91fd45aeaabb51d92cf46074c1d5e0037141503fb3f15395eb0",
+      "eloDifference": 7.189202827321651,
+      "before": 0.5310540226183831,
+      "after": 0.51034461817311,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970122",
+      "cutoffAtUs": "1745400528000000",
+      "teamAId": "9017006",
+      "teamBId": "9247354",
+      "minimumMaps": 9,
+      "beforeFeatureSha256": "b8bd891028b6bf31cec2d74800ac6cceb7faf06e58331fb20422259252f902a5",
+      "afterFeatureSha256": "d979d2132baacfd6e589376330e01ac9b61166e94418166f6afb458714b5728e",
+      "eloDifference": -50.89921081844682,
+      "before": 0.4436382831805121,
+      "after": 0.4272697208796573,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970138",
+      "cutoffAtUs": "1745409477000000",
+      "teamAId": "9303484",
+      "teamBId": "9467224",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "df05804da6cc6fa8d94d22638d583951b9f7c597b2a03dd93afd6e33de16f58e",
+      "afterFeatureSha256": "2caa78f386ebfc7364d282632cdc468a113041f61edb0de0bdb2048d418ecfba",
+      "eloDifference": -52.8703672617803,
+      "before": 0.42627645439958484,
+      "after": 0.42449533965069824,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970355",
+      "cutoffAtUs": "1745478028000000",
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "0998ad526cd307273a9fcb74b16ade760b4a2bc4eee0b6dfbdb80bbdfd69ac24",
+      "afterFeatureSha256": "5f34404edcf7d283d99c39a3b20e5d6c14ce545ee51473cf1fd82fccf3434fc3",
+      "eloDifference": -110.59541233938444,
+      "before": 0.3842572486038162,
+      "after": 0.346006835366332,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970410",
+      "cutoffAtUs": "1745499679000000",
+      "teamAId": "9572001",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "72f3e3d1473e70d229a607f0680ff8164eeca676eff8f0c66f4bff21d7ca0cd5",
+      "afterFeatureSha256": "1d1f348c08ae211f6546b5702e8a83fe1dfb2bbdb3ad4fe8db7200994e41cda0",
+      "eloDifference": 162.884526380235,
+      "before": 0.7984341801468324,
+      "after": 0.7186224403219027,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970445",
+      "cutoffAtUs": "1745507381000000",
+      "teamAId": "8255888",
+      "teamBId": "9467224",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "dfb712452919cb4e58fd11d7876c1d05795b0931ecf26360e4b2cd503314ee19",
+      "afterFeatureSha256": "59a2eee56b805fef1760c41d35bf6a651bcac87fef1a239ba2085c4a96c76c2c",
+      "eloDifference": 53.26018374778096,
+      "before": 0.6051999004862032,
+      "after": 0.5760527655371607,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970766",
+      "cutoffAtUs": "1745597062000000",
+      "teamAId": "9467224",
+      "teamBId": "9572001",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "7a0e6afe728f50396bf7779b66da818959a411c10313b66ce34be3ec7b36b38b",
+      "afterFeatureSha256": "47b0d517ccc815d1076851f32c695b6a8894cc9700483638c628efcdbfbf2cfa",
+      "eloDifference": -117.39420648265354,
+      "before": 0.2643632168544486,
+      "after": 0.33720484648611443,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "971121",
+      "cutoffAtUs": "1745672950000000",
+      "teamAId": "2163",
+      "teamBId": "9572001",
+      "minimumMaps": 34,
+      "beforeFeatureSha256": "cd82ca0698e7d83fe8eb82d8cd336a4626b9b824a5ca1d20a40c0a40fce2bd50",
+      "afterFeatureSha256": "9abd308273912e4d1a398bdefc29925d09bbf30e6e7e5da1ebd232af9ae8611b",
+      "eloDifference": -179.82922395342825,
+      "before": 0.21959613767012165,
+      "after": 0.26208104260354514,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970675",
+      "cutoffAtUs": "1745564450000000",
+      "teamAId": "8291895",
+      "teamBId": "9017006",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "d90fcc9f4f529ca4e0bc30a2d1092ca9f7a2fd47df0a918262f429eead1ade2b",
+      "afterFeatureSha256": "94ef4da5a6501d6c1d2a62266ee23bd2e28d26d9000c7498be0119c29e01f77d",
+      "eloDifference": 109.58124140653604,
+      "before": 0.6645075417003696,
+      "after": 0.6526709129657547,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970689",
+      "cutoffAtUs": "1745575002000000",
+      "teamAId": "8255888",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "ee55d806d463c732ebdf552f2f0a8aacaeacde584246ab2658fa0ff7f0de7dc9",
+      "afterFeatureSha256": "10a8788460bb47ae25eb11b6713340072dfb9d22fdf91e2ef3b08333cd9a198e",
+      "eloDifference": 98.75050364536241,
+      "before": 0.6857454780357234,
+      "after": 0.6384062735315954,
+      "teamAWon": false
+    },
+    {
+      "edition": "18058",
+      "seriesId": "971009",
+      "cutoffAtUs": "1745659309000000",
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "d7ec1e1c22034f3239d9c2f56b61b0f469f22d7b36474f7a7f6b8f5bb8947c4d",
+      "afterFeatureSha256": "11d6cd6ee439ac84a8eff8b6cb45a9ec712ef32bfcc8cd6bf3bdb4fee2b16b71",
+      "eloDifference": 48.16039486860973,
+      "before": 0.5564848779782068,
+      "after": 0.5688678539947647,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "971213",
+      "cutoffAtUs": "1745685419000000",
+      "teamAId": "8291895",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "e3aed26279ab86fd93aeac5eb0ce8f75b325534c30c45af7b3a01ea050a6806f",
+      "afterFeatureSha256": "95aa441efcf84c2ef5186867543da5d8e0d5cf5434f0bfa59562795e2121bf4f",
+      "eloDifference": 93.65071476619119,
+      "before": 0.6410748015777652,
+      "after": 0.6316022968936642,
+      "teamAWon": true
+    },
+    {
+      "edition": "18058",
+      "seriesId": "971400",
+      "cutoffAtUs": "1745740916000000",
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "a63217ec154970d9e171604080abe62bb6cae0890ea3802f517518ec7880c731",
+      "afterFeatureSha256": "ab1ed9a22c32bed42feab9c4d02563911cb8e6a6e3d46c8cac78a0e6004ba30f",
+      "eloDifference": -144.67850312146948,
+      "before": 0.3411312004386438,
+      "after": 0.3030456601379039,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987267",
+      "cutoffAtUs": "1750489259000000",
+      "teamAId": "9640842",
+      "teamBId": "9729720",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "7f6a53aed2e9bc5030e1d2a3bedea5c88f8fd0942229bd732d26786138525503",
+      "afterFeatureSha256": "dcad961d656e3e4bd3143207553947d1d5a008087ace95f82a6eb9e0831093cd",
+      "eloDifference": 41.969607336452555,
+      "before": 0.5202326501519254,
+      "after": 0.5601070392110382,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987268",
+      "cutoffAtUs": "1750489249000000",
+      "teamAId": "8599101",
+      "teamBId": "9498970",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "3eef274469aac5b45525c61b2b50ce1f7332975c56497b310a47bf8dc3eaa793",
+      "afterFeatureSha256": "e0994fd0889596bb73b0d70cd28a6bd6c539cfcbb2f459a19da2095f1532767f",
+      "eloDifference": 43.962672422566584,
+      "before": 0.5836999119975037,
+      "after": 0.5629318611108987,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987279",
+      "cutoffAtUs": "1750496539000000",
+      "teamAId": "8261500",
+      "teamBId": "8291895",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "3c73838a9e679400f226ae07ceda10214ae6276eac075855d44c9bc43625365a",
+      "afterFeatureSha256": "4d588ccd70c94891463f72cefa5804210f2d23226fd0de6933f69c5f9e2892d3",
+      "eloDifference": -151.69645122951192,
+      "before": 0.35177598892673184,
+      "after": 0.2945816185550683,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987281",
+      "cutoffAtUs": "1750498072000000",
+      "teamAId": "2586976",
+      "teamBId": "9467224",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "b04b37b7be4a85e6331f2a1a84559bb7d443a9cf1798cdec658154d6d6ea9e60",
+      "afterFeatureSha256": "3842bfddcabbe7d5a6b8596a857af62488019277091b0ca2d101a0e678cc3f14",
+      "eloDifference": -132.5454835051014,
+      "before": 0.3312096950979725,
+      "after": 0.31799677699430073,
+      "teamAWon": false
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987320",
+      "cutoffAtUs": "1750508851000000",
+      "teamAId": "2163",
+      "teamBId": "9303484",
+      "minimumMaps": 9,
+      "beforeFeatureSha256": "032d9b38c3b296b4665a21aaa15d2359a6a119f3737ee4ecffeb9d9796fbd5ba",
+      "afterFeatureSha256": "8786b66ecbdf548b09d09c75cf3a0369b52fbd524b3c13a1625fe5ab308cc361",
+      "eloDifference": -11.86607231857306,
+      "before": 0.4610846477601186,
+      "after": 0.48292998580789914,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987323",
+      "cutoffAtUs": "1750509213000000",
+      "teamAId": "8255888",
+      "teamBId": "9741253",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "833560aecf887646c7312bb7954658bb331fb879f1c49f4f805f1d3da09d92dd",
+      "afterFeatureSha256": "1b0015998c0db44ef067ed5d5ae8c07eaa358e93b1bf6dc69055a24eeef11832",
+      "eloDifference": 146.05249580559735,
+      "before": 0.7059808660816045,
+      "after": 0.6986222561305325,
+      "teamAWon": false
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987391",
+      "cutoffAtUs": "1750520890000000",
+      "teamAId": "36",
+      "teamBId": "7554697",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "f2e5190cc71a6402a0f692dcfa7dce77569ab949e20c888e3b128bd63a62ef73",
+      "afterFeatureSha256": "3b113679d21df42fefbcf78d7bc1c2ee0f4e7bc44221dc18c6a3791ab198365b",
+      "eloDifference": -150.69565956314227,
+      "before": 0.3192479532258917,
+      "after": 0.295780192542807,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987579",
+      "cutoffAtUs": "1750575616000000",
+      "teamAId": "8599101",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "673906093e9acf7a2984fe09102596cd0ee3ef7c5a7273e4747ed38f7239491e",
+      "afterFeatureSha256": "06d607b6eefd909c1487d691e7e8451e038079c6b6d9cc3df6dd8d39563acbc1",
+      "eloDifference": 7.425143473558137,
+      "before": 0.5376564197093479,
+      "after": 0.5106840138960012,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987578",
+      "cutoffAtUs": "1750575731000000",
+      "teamAId": "8291895",
+      "teamBId": "9498970",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "3247205a3269a77f572287e72ecbf368f4a0137132b2dbda0fbdd314266519c6",
+      "afterFeatureSha256": "e1a3cf1884901a5b1b671fdd8e96c83886a81f9057b8e0a0157761faba9bc9f9",
+      "eloDifference": 164.27133449728467,
+      "before": 0.7402231071669092,
+      "after": 0.7202338378593459,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987609",
+      "cutoffAtUs": "1750583506000000",
+      "teamAId": "36",
+      "teamBId": "2163",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "1177a5b4c778c449cbbfdca4a4592b8018d1d6d9d1adff3c2ec5b1f031493463",
+      "afterFeatureSha256": "a555a0c45d0be29cdabd697ac8bd2e5e8871bcdf1af5228545060def901e76d2",
+      "eloDifference": -66.32442814819865,
+      "before": 0.4008744881153744,
+      "after": 0.40569425520978125,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987620",
+      "cutoffAtUs": "1750584287000000",
+      "teamAId": "8255888",
+      "teamBId": "9729720",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "63308473968deda870e04ab5873614298087e955976a26c10900c709a6c26758",
+      "afterFeatureSha256": "82e11e67904f93d79512b17771b74579ae40423c3a334adc32713e8c8671b33f",
+      "eloDifference": 140.72011098181497,
+      "before": 0.7220323099606448,
+      "after": 0.6921201747881729,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987678",
+      "cutoffAtUs": "1750596019000000",
+      "teamAId": "8261500",
+      "teamBId": "9467224",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "be062541b9ca41128717b8123edaaa9492124d4e811b424d005991228c46238f",
+      "afterFeatureSha256": "4c08073e98dce2131893bc1af7f42ed3809c4e3f328c7bdd1b2d23ec509edef7",
+      "eloDifference": -69.45296557881716,
+      "before": 0.4507617459212032,
+      "after": 0.40135957414071227,
+      "teamAWon": false
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987648",
+      "cutoffAtUs": "1750591437000000",
+      "teamAId": "9303484",
+      "teamBId": "9651185",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "116b38541997e2e744fbb2de66e2c7e06e151e341f6bea52b34a9ed663895a9f",
+      "afterFeatureSha256": "fed14769f4392cbdae381b535d62811382d7fa2d90b29c445ce0a6c268211663",
+      "eloDifference": 41.99512767436909,
+      "before": 0.5980237047396965,
+      "after": 0.5601432348564893,
+      "teamAWon": false
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987931",
+      "cutoffAtUs": "1750662012000000",
+      "teamAId": "8255888",
+      "teamBId": "8261500",
+      "minimumMaps": 15,
+      "beforeFeatureSha256": "20c36e8090f0bc256e324fc8a42f6b9d0b623c48e371a92568810f92ab206edb",
+      "afterFeatureSha256": "1b6cbd3e5bf814a9b52437a09683df9c64640b2ba90c4dddb246395d47d86e0a",
+      "eloDifference": 122.71314932659811,
+      "before": 0.6513032365783621,
+      "after": 0.6696038037754652,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987932",
+      "cutoffAtUs": "1750662024000000",
+      "teamAId": "9640842",
+      "teamBId": "9651185",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "5e01f09b4b7fb746c3cf36c6d678187468a058d529c3c60326de7e4a0e92a5a5",
+      "afterFeatureSha256": "d752334954581ccd859248d544712d0d3b193c645568b3d0b90ce3a3858e65ed",
+      "eloDifference": 49.37517503856793,
+      "before": 0.5382547424144661,
+      "after": 0.5705820651752608,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987941",
+      "cutoffAtUs": "1750669486000000",
+      "teamAId": "2163",
+      "teamBId": "2586976",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "8048e91c96c8207814372325bd81cf238df17b18197784e8f7282fe94c822312",
+      "afterFeatureSha256": "cfdd2c8535533180871a7a2a5b21c2e64fd45dda87a40ba9f0c23d4e326ef3f6",
+      "eloDifference": 67.80904392474804,
+      "before": 0.5852224665629989,
+      "after": 0.5963646010889423,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987942",
+      "cutoffAtUs": "1750669754000000",
+      "teamAId": "8291895",
+      "teamBId": "9741253",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "15df6f452a3338cc1103bc2d5ea703d3e7ac2159f7af1ead90205157bd8b9a67",
+      "afterFeatureSha256": "97a9562fdb592071d09739193633148fbe26e0ee8fded452822a3e82cf1c584f",
+      "eloDifference": 175.03579770851115,
+      "before": 0.7031644231966606,
+      "after": 0.732547664893485,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987957",
+      "cutoffAtUs": "1750678468000000",
+      "teamAId": "8599101",
+      "teamBId": "9467224",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "34c85c3870b06aadd0aef0d183d3247243b9a4a3cc508cd8c1e69754ac0f3c7c",
+      "afterFeatureSha256": "c5104670d6c5cf9485fc74fffa4670df23833fdee00b515bf0297c9b74d3f73e",
+      "eloDifference": -38.06517642402332,
+      "before": 0.4266580362853694,
+      "after": 0.4454379446025677,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987956",
+      "cutoffAtUs": "1750677592000000",
+      "teamAId": "9303484",
+      "teamBId": "9498970",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "dbd6c5a66256c3481617f9d0e511d45294169fc616c0a41310db7e56d6873414",
+      "afterFeatureSha256": "78e0eadc5eb1a5493eedbb8b0b1ad2b88dc6487d362a32da215fce8538315b45",
+      "eloDifference": 29.157481584809602,
+      "before": 0.6061095390683237,
+      "after": 0.5418627567615117,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987996",
+      "cutoffAtUs": "1750686803000000",
+      "teamAId": "7554697",
+      "teamBId": "9729720",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "0d240ba7bb784cafbf0ee45bd4c1ab8d10b2e777e75b45703e634284a254f58f",
+      "afterFeatureSha256": "076a32a3a33181dd3c84236db91a95412ead1af5a08bd61bb87c0c6ddcb56f81",
+      "eloDifference": 107.09471906862427,
+      "before": 0.6281582925563328,
+      "after": 0.6494190957035804,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988164",
+      "cutoffAtUs": "1750748416000000",
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "8a547b029ee7a359f96b763e54f30360429630f03a16686582ddcc7448c98a88",
+      "afterFeatureSha256": "06d0e40bee70b5737a885e9e36a5b2a9972592791e8dfc399551ac12efafe6f5",
+      "eloDifference": 82.24348565069477,
+      "before": 0.6019623611361318,
+      "after": 0.6161956383959748,
+      "teamAWon": false
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988165",
+      "cutoffAtUs": "1750748405000000",
+      "teamAId": "2586976",
+      "teamBId": "9651185",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "129ab58321db05cd96cc7811863628d5b2d76ffb49cc686fce377ade30a2f927",
+      "afterFeatureSha256": "1cf7d62aac59f3de84f7d831ebec5316fe3216775fcbc8c99a8a0f864c9ae178",
+      "eloDifference": -37.67998856895201,
+      "before": 0.4742753983067745,
+      "after": 0.4459857395344559,
+      "teamAWon": false
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988173",
+      "cutoffAtUs": "1750757434000000",
+      "teamAId": "2163",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "9f4fa64921f06a342988144f770f82e626164247edc329b72e4545813bf673f7",
+      "afterFeatureSha256": "30f77b20b281c984ba81cfcb2e827e31c70b129f3dd0aa999c38d8cb5c07c7af",
+      "eloDifference": -19.246119682771905,
+      "before": 0.5219712932707493,
+      "after": 0.47233090317033827,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988169",
+      "cutoffAtUs": "1750755854000000",
+      "teamAId": "7554697",
+      "teamBId": "8261500",
+      "minimumMaps": 10,
+      "beforeFeatureSha256": "e13086580f186745df8b7216ad489ffd61d3c0cb0b6f19a6a9a5a6d9511a965c",
+      "afterFeatureSha256": "7b05ff11e1b2aa291c6d6203e32692fc70fab863e8a73d732558a2bae5a3c07a",
+      "eloDifference": 89.08775741340742,
+      "before": 0.5484801134743719,
+      "after": 0.6254697411229134,
+      "teamAWon": false
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988228",
+      "cutoffAtUs": "1750772737000000",
+      "teamAId": "36",
+      "teamBId": "8255888",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "fd4123025b38f6aa28ef9595f9494956094eaaf61467feeeae1fe865dc657c0a",
+      "afterFeatureSha256": "c88cee48276ae3cb9d20bbfd246204f86265430060d2a71e5314ad48363889fd",
+      "eloDifference": -184.32105147633297,
+      "before": 0.23371153041333192,
+      "after": 0.2571112821733894,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988193",
+      "cutoffAtUs": "1750766532000000",
+      "teamAId": "9303484",
+      "teamBId": "9741253",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "85035deceade92e226b51ae05fb9d3edfc23e828c7095580befdb0a9998f8c77",
+      "afterFeatureSha256": "0cd007561f2e3bdb01b3e761500933ff212536ed6aac036c053fb745ad108542",
+      "eloDifference": 39.92194479603609,
+      "before": 0.5612586462149108,
+      "after": 0.5572007762943737,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988399",
+      "cutoffAtUs": "1750834875000000",
+      "teamAId": "8291895",
+      "teamBId": "9651185",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "2eeae3c4515dbf4e36eddc800bd99f934ac7d6d0547599aa1e71422f6d21989b",
+      "afterFeatureSha256": "d60351aa4bec47952d98a165411259c83e7e994efdf19311a8fc5b6060482cb1",
+      "eloDifference": 177.10898058684415,
+      "before": 0.7336806847687041,
+      "after": 0.7348793335665073,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988413",
+      "cutoffAtUs": "1750848701000000",
+      "teamAId": "8261500",
+      "teamBId": "9303484",
+      "minimumMaps": 15,
+      "beforeFeatureSha256": "4da1840e8702b4a13d13d1a6ea33de2daa1691382d5059d132960a42d9b67750",
+      "afterFeatureSha256": "ff942f0450a69f25aaee3544d299cb808091b676c4b931942181c686699c835f",
+      "eloDifference": -16.582598317036854,
+      "before": 0.5012247099054676,
+      "after": 0.4761538272582041,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988439",
+      "cutoffAtUs": "1750858724000000",
+      "teamAId": "8255888",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "9f36896cfb6730f76b19a03db48f4bb15112d6d2f97e173bdd33b0aebc5694e3",
+      "afterFeatureSha256": "9673baedcc221aee8d10f453dc27b25205279fe53673f74c7235f55e678c8774",
+      "eloDifference": 98.75050364536241,
+      "before": 0.7054921917862845,
+      "after": 0.6384062735315954,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988592",
+      "cutoffAtUs": "1750921298000000",
+      "teamAId": "8291895",
+      "teamBId": "8599101",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "5292f83ad9c07e782b44e14676335add0e80049f6718b43e60dc63b59bee577c",
+      "afterFeatureSha256": "747f979ee030734dd25b2886c7506b863aa843e6ecd67b01fc2f01e4821f49d0",
+      "eloDifference": 120.30866207471809,
+      "before": 0.6702128369133479,
+      "after": 0.666534464467868,
+      "teamAWon": false
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988606",
+      "cutoffAtUs": "1750935922000000",
+      "teamAId": "36",
+      "teamBId": "8261500",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "06bd9ec9b04c6adbc5cd447b2e21a25704c81bf16f22460447c34b50370145cd",
+      "afterFeatureSha256": "8493c95e10cfcc9d8850c8290ca21e8523d662add62fa0580ba383afc158df8a",
+      "eloDifference": -61.607902149734855,
+      "before": 0.362923320884175,
+      "after": 0.4122568166964398,
+      "teamAWon": false
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988675",
+      "cutoffAtUs": "1750949184000000",
+      "teamAId": "2163",
+      "teamBId": "9467224",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "043978a2d74c689d18e7503a46df21144dbc531679c95b758ce52da027968cc1",
+      "afterFeatureSha256": "1acc0e51270166ce6430520fe7cc7dbeac64a6590db26d67b854c9bd125a64cb",
+      "eloDifference": -62.43501747077471,
+      "before": 0.4206864565744405,
+      "after": 0.41110364229639235,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988911",
+      "cutoffAtUs": "1751025676000000",
+      "teamAId": "8261500",
+      "teamBId": "8599101",
+      "minimumMaps": 15,
+      "beforeFeatureSha256": "3d92f24c7959dec8a56eba159e7ce031217aefcd8745100a4eded034b84759d0",
+      "afterFeatureSha256": "980239b71e70f91be0716c5ddf06bcfeb989675f662060ca3d6fa25c35fc9934",
+      "eloDifference": -31.387789154793836,
+      "before": 0.5244569889079216,
+      "after": 0.45495182810036255,
+      "teamAWon": false
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988960",
+      "cutoffAtUs": "1751034140000000",
+      "teamAId": "2163",
+      "teamBId": "8255888",
+      "minimumMaps": 34,
+      "beforeFeatureSha256": "8da336d154a2bb5e0f62623758d9144031c65c8f02a66d008e7019bf286e3204",
+      "afterFeatureSha256": "35df7a09d0e02a097e278cec68a74221777bf50b5fd1683aa7f50bc1a7a15d3f",
+      "eloDifference": -115.69520121855567,
+      "before": 0.3214458210071112,
+      "after": 0.33939418094243606,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989168",
+      "cutoffAtUs": "1751111389000000",
+      "teamAId": "2163",
+      "teamBId": "8599101",
+      "minimumMaps": 19,
+      "beforeFeatureSha256": "d4e7cdf30a1b41b14de8d8a46bdab1f444b85defcbc3c1d82d878b73eec6c1a2",
+      "afterFeatureSha256": "c8fbce7a869f84b66e3b6158c1df51242051e621669c50dab7beefa54fd79cda",
+      "eloDifference": -24.36984104675139,
+      "before": 0.49388616326635704,
+      "after": 0.4649863819647844,
+      "teamAWon": false
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988891",
+      "cutoffAtUs": "1751007704000000",
+      "teamAId": "36",
+      "teamBId": "8291895",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "0feacb77a874d6bd218d20deac343f20ed8bab1b0542e008c45a8cf0fc42c982",
+      "afterFeatureSha256": "6a118f8e0fd322972405b2e31d516084c2af691cfe9d6a9c351517d18e5157c0",
+      "eloDifference": -213.30435337924678,
+      "before": 0.2361435125239023,
+      "after": 0.22655294286033717,
+      "teamAWon": true
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989150",
+      "cutoffAtUs": "1751103042000000",
+      "teamAId": "36",
+      "teamBId": "8255888",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "7ef763c94f07757a00cc1d3a956784216779fb13ccdf7a05f5f513d3b8f88067",
+      "afterFeatureSha256": "a7e642b78e12b3fa0aa34ba2605c3b97f89fffeae07ef7f8ad1dd351506153df",
+      "eloDifference": -184.32105147633297,
+      "before": 0.23371153041333192,
+      "after": 0.2571112821733894,
+      "teamAWon": false
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989471",
+      "cutoffAtUs": "1751184379000000",
+      "teamAId": "2163",
+      "teamBId": "8255888",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "d434fb1a24eb24292012faef18fc335cbf1a3e02fbb57dfb20cdca4a64f48142",
+      "afterFeatureSha256": "456c32bb9d9a15581c35e55c99c5339e40817a5ba378327e40e09a337d189f4c",
+      "eloDifference": -128.66624450155996,
+      "before": 0.30337077948307106,
+      "after": 0.3228593030537118,
+      "teamAWon": false
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992562",
+      "cutoffAtUs": "1752248401000000",
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "c18ed89ba742d289306cfcf7e4be8874da0a4e8e3fe3d2cf83fc87f6a3b3f43c",
+      "afterFeatureSha256": "4044db37a3b6013e9353fc860f745e3e7a1266eda2d32cb2b75e9ecafbb701bb",
+      "eloDifference": 82.24348565069477,
+      "before": 0.5627740108250342,
+      "after": 0.6161956383959748,
+      "teamAWon": false
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992565",
+      "cutoffAtUs": "1752248435000000",
+      "teamAId": "9824702",
+      "teamBId": "9303484",
+      "minimumMaps": 32,
+      "beforeFeatureSha256": "aedd9ed2c767ed16840467490a1f0f85b1aa7737541b390929f67d975029fe45",
+      "afterFeatureSha256": "7b80fd61c8bfe988cb026d0f5b291c0a73b3feb99e786cffbe842ad65937eb68",
+      "eloDifference": 170.26457374443385,
+      "before": 0.7844220463830116,
+      "after": 0.7271323583405129,
+      "teamAWon": true
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992797",
+      "cutoffAtUs": "1752323402000000",
+      "teamAId": "8597976",
+      "teamBId": "9303484",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "72d1f196e20bea260fa458f3e761c5539aaa7c8e663200f99f51756c2848c668",
+      "afterFeatureSha256": "231cca80b48ff5fab283d63a8865f720f9a1f7f71362c66b01cc16e7d04af049",
+      "eloDifference": -30.97312260457329,
+      "before": 0.4836563084704879,
+      "after": 0.45554380055533367,
+      "teamAWon": true
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992888",
+      "cutoffAtUs": "1752336001000000",
+      "teamAId": "9247354",
+      "teamBId": "9729720",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "b5c70e135e0bcf5cff430cb9adf5bced85b1a27cfa4ad031e8c79f0b0aed1d7e",
+      "afterFeatureSha256": "2759208aa59dc6a9507239a23e627e7d4befee30f018aedacec7285446a9ac9e",
+      "eloDifference": 76.93829151455452,
+      "before": 0.5666792043666946,
+      "after": 0.6089480174046646,
+      "teamAWon": true
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993134",
+      "cutoffAtUs": "1752397204000000",
+      "teamAId": "9824702",
+      "teamBId": "8261500",
+      "minimumMaps": 15,
+      "beforeFeatureSha256": "6eb63227057b70bec11c3c775d24285e8e19890dc580d2fe03b30797ea52d579",
+      "afterFeatureSha256": "ea14152846018491cb6df42556a909048a438580045755586412e10416868cdd",
+      "eloDifference": 186.8471720614707,
+      "before": 0.7980596454060801,
+      "after": 0.745656397558945,
+      "teamAWon": true
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993229",
+      "cutoffAtUs": "1752409803000000",
+      "teamAId": "8597976",
+      "teamBId": "8291895",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "790e803debd82284d08c439582b01cfa04bfc41402ecc8fb1927bc332d54a120",
+      "afterFeatureSha256": "359b75bd51872b804a4224313e06c0d98ff4c7edc55095082d950399f05f9a07",
+      "eloDifference": -166.08697551704836,
+      "before": 0.3318236664637749,
+      "after": 0.27766503694609584,
+      "teamAWon": false
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993315",
+      "cutoffAtUs": "1752422401000000",
+      "teamAId": "9247354",
+      "teamBId": "9828954",
+      "minimumMaps": 11,
+      "beforeFeatureSha256": "8d8e99606f951ed053fbbbace4d85e0855aecc0139dc090b94b0b66ae5e003e2",
+      "afterFeatureSha256": "7d242655f24958f84ca4a5299408da0233488882c8ca61387d7736c8eaa2d884",
+      "eloDifference": 23.26249381419848,
+      "before": 0.5086318588668473,
+      "after": 0.5334274833475483,
+      "teamAWon": true
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994000",
+      "cutoffAtUs": "1752669984000000",
+      "teamAId": "9824702",
+      "teamBId": "9467224",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "e7312f5711b38dfeae569888b7d834885583c696bfe40c008abd280eed6bf26a",
+      "afterFeatureSha256": "50558aeed4a25bd75119a862905a7e51ae7dfa8e285a5030f31b6bb4612c8ef4",
+      "eloDifference": 117.39420648265354,
+      "before": 0.7128982918066092,
+      "after": 0.6627951535138855,
+      "teamAWon": true
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994193",
+      "cutoffAtUs": "1752742907000000",
+      "teamAId": "8291895",
+      "teamBId": "9131584",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "b68e2ac0e5862d3e2f87567d279293d1e3845799600c1db4e83552d64a379a31",
+      "afterFeatureSha256": "638c1c92242ef16f841b0e0529b15ae98894a3d0f9f32434bce8d13d13bb4eeb",
+      "eloDifference": 28.98330190291381,
+      "before": 0.44357250621697575,
+      "after": 0.5416138387723771,
+      "teamAWon": true
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994239",
+      "cutoffAtUs": "1752759399000000",
+      "teamAId": "2163",
+      "teamBId": "9247354",
+      "minimumMaps": 18,
+      "beforeFeatureSha256": "265192fb3f18fe836369deb4c06cc523d018c97be709eb420f13ac6209c4061d",
+      "afterFeatureSha256": "f99e3422e112df38b08a036136449cf94deeae3a2bfc7fc24ac159f1365e025b",
+      "eloDifference": -51.91338175129522,
+      "before": 0.5299764078562204,
+      "after": 0.4258417034072209,
+      "teamAWon": false
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994512",
+      "cutoffAtUs": "1752845601000000",
+      "teamAId": "8291895",
+      "teamBId": "9247354",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "022405d455fb10fee936f8310da54be90ee2748a71bb0ca25bd068f97be565eb",
+      "afterFeatureSha256": "c1ce1bd53a90babe9bb637e59824dfff88d5e7b9fb54b2e554ed81bc22216196",
+      "eloDifference": 92.76512137017426,
+      "before": 0.6278016028483953,
+      "after": 0.6304153229019193,
+      "teamAWon": false
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994742",
+      "cutoffAtUs": "1752919198000000",
+      "teamAId": "9824702",
+      "teamBId": "8291895",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "49a0d1cc894c28bdd9cbf0409fc4041a10a5a64214699ff02f16a7f9a5238102",
+      "afterFeatureSha256": "55df157309f25f649679c509a470bc8519f0fc19cc88f6b319a9c6b846401b01",
+      "eloDifference": 35.15072083195878,
+      "before": 0.6586028597641149,
+      "after": 0.5504140622238238,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008274",
+      "cutoffAtUs": "1756973144000000",
+      "teamAId": "8261500",
+      "teamBId": "9467224",
+      "minimumMaps": 8,
+      "beforeFeatureSha256": "21f547646e2564e5382d2ff788fcf049d2029f78008c0b43b515eb5a991a5ebe",
+      "afterFeatureSha256": "1b3d72bf72fd1c19e55d0bd9cb924881928beb3f2c3eada2b3f0c0b2ae446f18",
+      "eloDifference": -32.94668168705857,
+      "before": 0.44373389585728473,
+      "after": 0.4527275261895817,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008277",
+      "cutoffAtUs": "1756973357000000",
+      "teamAId": "8291895",
+      "teamBId": "9351740",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "dee70bec9e1c8054aed2de7e6e5911f7a5c2c44e5cba6a47b064f6c87933a284",
+      "afterFeatureSha256": "591ce30dbdc23a532b7c96070e76bf4581dccb88ee6a51c901c224cbb7deddc8",
+      "eloDifference": 165.61208426736744,
+      "before": 0.6925435356421511,
+      "after": 0.7217863407358626,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008284",
+      "cutoffAtUs": "1756981242000000",
+      "teamAId": "2163",
+      "teamBId": "7732977",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "b06169d1da7335409f4988ba72425d77bb1ffae77e5786674d7ccd3293288644",
+      "afterFeatureSha256": "bd2a79bbeee8279ae3564fc1e2a6fd80f8a54ac34af79d870c2f7cf2ab11f02e",
+      "eloDifference": 62.648110950306545,
+      "before": 0.6107692795213853,
+      "after": 0.5891932976604761,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008285",
+      "cutoffAtUs": "1756982604000000",
+      "teamAId": "9303484",
+      "teamBId": "9572001",
+      "minimumMaps": 32,
+      "beforeFeatureSha256": "0fddda215d955217f87df9770c25da03ee175346dc9202506ad6d854cd291bf8",
+      "afterFeatureSha256": "900249356c2babc8f2a505e648da17bb0042492b4185c89a36deb5e69ca0f9bf",
+      "eloDifference": -182.23141734060232,
+      "before": 0.19488742220127855,
+      "after": 0.2594155678758549,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008288",
+      "cutoffAtUs": "1756984807000000",
+      "teamAId": "36",
+      "teamBId": "9640842",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "94d4d042f26b13899310d7493a80eedb360326224a84bb3464f6a8d9ec342cc2",
+      "afterFeatureSha256": "f32e91c32109ae9835e8aef172c8d8cbaa122c56243c273e36e7ff211b086130",
+      "eloDifference": -12.494038581419545,
+      "before": 0.5012632592825224,
+      "after": 0.482027379708116,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008291",
+      "cutoffAtUs": "1756987264000000",
+      "teamAId": "8255888",
+      "teamBId": "7554697",
+      "minimumMaps": 10,
+      "beforeFeatureSha256": "a116a7190ccf0d9e6e23b27bdea77d8c270c4a2d920e9ea8a623684ef6a88ada",
+      "afterFeatureSha256": "3d8eb992a26c2a10c481628788c60da820993e4bc48167c83f6bbf807d04b057",
+      "eloDifference": 33.6253919131907,
+      "before": 0.5840650977708426,
+      "after": 0.5482403055046311,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008312",
+      "cutoffAtUs": "1756992618000000",
+      "teamAId": "8291895",
+      "teamBId": "9247354",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "0d0a67637df73030ddb65c6df7cd3db90e05d6a86ca4e72826355b979c49df7b",
+      "afterFeatureSha256": "fad355b6944decb4f437de6c0bc1476b634e57f644fa65c4ace6ca33a78a1de0",
+      "eloDifference": 58.6614539673335,
+      "before": 0.5588774353869217,
+      "after": 0.5836274584543537,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008357",
+      "cutoffAtUs": "1757004304000000",
+      "teamAId": "9467224",
+      "teamBId": "9651185",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "20fa9d5a7064db29e4610b1f84840dce64f886398682acfc4cf7129189b735ab",
+      "afterFeatureSha256": "3779d517f54e26813842e497bf82de7b7008b5b23969b11c0154f88009cb2158",
+      "eloDifference": 81.58675376766769,
+      "before": 0.6351337276557865,
+      "after": 0.6153011748985383,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008365",
+      "cutoffAtUs": "1757007449000000",
+      "teamAId": "9572001",
+      "teamBId": "7554697",
+      "minimumMaps": 10,
+      "beforeFeatureSha256": "6f0319ad6b98952f6402b9374a8681f3ab857e05cd467a4605fab01fd207ac5e",
+      "afterFeatureSha256": "d27ba18845d2db12a922ae35765902b0514fb8f13505d01cd75144c59e952109",
+      "eloDifference": 109.72625824423176,
+      "before": 0.7245045220991374,
+      "after": 0.6528601273590667,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008370",
+      "cutoffAtUs": "1757008706000000",
+      "teamAId": "9303484",
+      "teamBId": "36",
+      "minimumMaps": 11,
+      "beforeFeatureSha256": "92a396d7e0c46bfa0e94fa3ce0b1b364feea8f8b42a6fcab2d818e9fa621d433",
+      "afterFeatureSha256": "5c93862d01fe499c5f17e4ac15c7a8a12f0f2d93a6aae8b3514f1bea3dd985bb",
+      "eloDifference": -19.086237728102333,
+      "before": 0.48070400856156337,
+      "after": 0.47256029302004443,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008371",
+      "cutoffAtUs": "1757008860000000",
+      "teamAId": "2163",
+      "teamBId": "9640842",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "61f73a7e6dc22f75d4e5429ce19f8d34f299eae0f1171bc16448c91fc0a9963f",
+      "afterFeatureSha256": "da582209b73dba24e04f639246ac139c4bdeb9927050e869d6b35aad9921ecaa",
+      "eloDifference": -27.11103878556878,
+      "before": 0.5576256287532046,
+      "after": 0.46106307540419716,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008390",
+      "cutoffAtUs": "1757012819000000",
+      "teamAId": "8255888",
+      "teamBId": "7732977",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "7df574098484ffff5a8300899031d5a9b21f59f853483ffb5df58431c694c46b",
+      "afterFeatureSha256": "291bb70c7632894acb595b6b3a6583a0736a72d951433c5c214a7a7909b311ed",
+      "eloDifference": 164.3094244359147,
+      "before": 0.7186901044313379,
+      "after": 0.7202780166378545,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008478",
+      "cutoffAtUs": "1757059262000000",
+      "teamAId": "8261500",
+      "teamBId": "9247354",
+      "minimumMaps": 8,
+      "beforeFeatureSha256": "b3c0a1eb074d2ae12c206a8322108651b5e23828edff9d6f7614c53e3e1a366c",
+      "afterFeatureSha256": "157cff6509d5250f46315f1cc6cb4a58be5e1d3ed7b27b9ec7865572c4b57f20",
+      "eloDifference": -35.70378713606078,
+      "before": 0.4590452531912103,
+      "after": 0.44879823011432646,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008477",
+      "cutoffAtUs": "1757059344000000",
+      "teamAId": "9467224",
+      "teamBId": "9351740",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "c18103a29a7166556327815cae59caa3aadc54fa12bf969b0102dd1c9c8b63f9",
+      "afterFeatureSha256": "f5f71b07dafbb042a90481a45dc9efe92694d99db9a53eeb183c5c512f2653aa",
+      "eloDifference": 104.19352485103173,
+      "before": 0.6541349662917996,
+      "after": 0.645607377538219,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008485",
+      "cutoffAtUs": "1757066538000000",
+      "teamAId": "9303484",
+      "teamBId": "7732977",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "5af4ea41498d2f32760c6381f600eb76b972aa906714d2bca1b8fcfaa8865342",
+      "afterFeatureSha256": "e9ca57043a995e43f716a21f60d40a3a406727e373f3ed78e427662f7a3884b5",
+      "eloDifference": 58.17887342635345,
+      "before": 0.5366457774535862,
+      "after": 0.5829522405869709,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008487",
+      "cutoffAtUs": "1757067866000000",
+      "teamAId": "8255888",
+      "teamBId": "36",
+      "minimumMaps": 11,
+      "beforeFeatureSha256": "d204b74cbbd9e9dd1c208acc48a6c8ed46b899a689e8de61489e797bcc508468",
+      "afterFeatureSha256": "6bb26a92fc027b27aa0d68f5d0794d00baa23c23ac56f922c0aaa0ba2946ae50",
+      "eloDifference": 87.04431328145893,
+      "before": 0.6712633636709261,
+      "after": 0.6227101285471022,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008498",
+      "cutoffAtUs": "1757072781000000",
+      "teamAId": "2163",
+      "teamBId": "7554697",
+      "minimumMaps": 10,
+      "beforeFeatureSha256": "0d86bf4b34e278f0718487681216eb741964bc16d618d2e081957019b35a349d",
+      "afterFeatureSha256": "58438120a751c9f7dd843c2ded8cc3dc220e26c708b7ef98ca18ce9158404ce5",
+      "eloDifference": -68.03592157241746,
+      "before": 0.46308164073548197,
+      "after": 0.40332106314726696,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008512",
+      "cutoffAtUs": "1757077153000000",
+      "teamAId": "9572001",
+      "teamBId": "9640842",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "b5cb729eb3d5383ac697371faa4faefc7e8330e9fad6e52502fccd9d80210228",
+      "afterFeatureSha256": "b4d023c4ce06a811efbd819d8bfd06980204f4906eb366966b20e798a09e26fb",
+      "eloDifference": 150.65114103108044,
+      "before": 0.7935389378433525,
+      "after": 0.704166425242983,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008543",
+      "cutoffAtUs": "1757088571000000",
+      "teamAId": "9303484",
+      "teamBId": "9651185",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "6e56c5b37dd737e0bbf23c7213ed9adef8d9bde1a6a020d112c5de833e1ece0a",
+      "afterFeatureSha256": "ed3ecc53064f8255fd5b7077209f0d52c4b65cdcc87f19871103b37fb4b227d6",
+      "eloDifference": 41.99512767436909,
+      "before": 0.5616955014164589,
+      "after": 0.5601432348564893,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008549",
+      "cutoffAtUs": "1757088595000000",
+      "teamAId": "8291895",
+      "teamBId": "36",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "8ae3b87bbe0762b4972ea65b98f49db3316b2382a772e901d52af0c48f8a57b1",
+      "afterFeatureSha256": "b9a88097a36ea0b36d28867173fbacda80b716e4af417c37e3c911f794a78865",
+      "eloDifference": 81.92394778153198,
+      "before": 0.5996024329395595,
+      "after": 0.615760528192657,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008557",
+      "cutoffAtUs": "1757089151000000",
+      "teamAId": "9351740",
+      "teamBId": "7554697",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "888752a8e09d6e936e61c8c2a860d83dc9aeb6d0cd8a354ff4083ed7df6cb82c",
+      "afterFeatureSha256": "1c098a67d6cc71e8761b0ed93838753f6ff7242076da26dcb980f8b58dc95afc",
+      "eloDifference": -137.1070578541037,
+      "before": 0.3137490979299376,
+      "after": 0.3123293731969005,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008680",
+      "cutoffAtUs": "1757145612000000",
+      "teamAId": "8261500",
+      "teamBId": "9640842",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "c9bd7d4467cc548555a418c4738c80b4dd7cfccc736d1e9d479eec6ace74be0c",
+      "afterFeatureSha256": "a57b196c8c2cf65e74f401c9b9d22b6a8a855c33a979c658432516a3c512ac33",
+      "eloDifference": -24.93533190328185,
+      "before": 0.5020168984268139,
+      "after": 0.4641766589663458,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008681",
+      "cutoffAtUs": "1757145668000000",
+      "teamAId": "2163",
+      "teamBId": "9247354",
+      "minimumMaps": 18,
+      "beforeFeatureSha256": "f9c26517e8a0a80e686c71928a1e90d93a3a2e3f9fd105c5b1f77e627ce2b4da",
+      "afterFeatureSha256": "e477e84f83012ae42d2ee7cc71e4d4bdb1cbcd2ea3de1b89ea667cb27b5192f9",
+      "eloDifference": -37.879494018347714,
+      "before": 0.5148148708265822,
+      "after": 0.4457019963824353,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008679",
+      "cutoffAtUs": "1757145737000000",
+      "teamAId": "9467224",
+      "teamBId": "8255888",
+      "minimumMaps": 9,
+      "beforeFeatureSha256": "531eaedd34b40130e135a17ec18f3b220ea01de4504c5930f91baa5a46fc7d57",
+      "afterFeatureSha256": "a6bcf8b7d304a37423ec0520c18690ac15f0d17899e0fa467b43cb85b9a532a7",
+      "eloDifference": -66.53892491626266,
+      "before": 0.38110320871309566,
+      "after": 0.4053965855208747,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008708",
+      "cutoffAtUs": "1757154588000000",
+      "teamAId": "7732977",
+      "teamBId": "9651185",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "e1c6bd476d118a4bb0ce1044f21ee01f222671b5d51cf0061b993b86a39e0d14",
+      "afterFeatureSha256": "3839e7f63980adbaa00720c58c445393012f1a97ab6d6aae2c4804aebae7afa8",
+      "eloDifference": -16.18374575198436,
+      "before": 0.5252783289977813,
+      "after": 0.47672654775894974,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008710",
+      "cutoffAtUs": "1757155566000000",
+      "teamAId": "36",
+      "teamBId": "7554697",
+      "minimumMaps": 10,
+      "beforeFeatureSha256": "ec30f32722596c88c10e2a9c8fedf502bde52e2c363aafdd51c14694a3007ed1",
+      "afterFeatureSha256": "20768e717a4147b54be2d56179248e7b2f6a02b8b18e58852a4e923c98a26e3c",
+      "eloDifference": -53.41892136826823,
+      "before": 0.4074732003078744,
+      "after": 0.4237240934369151,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008718",
+      "cutoffAtUs": "1757157507000000",
+      "teamAId": "8291895",
+      "teamBId": "9303484",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "66c94efce1376e6c4d1462273faf3752be71ebb49680e75c153acaf31f12937e",
+      "afterFeatureSha256": "a326cf9292e3dd6df679898142d8f5a93eb3d0121f6321b3e09ffe436e43cf86",
+      "eloDifference": 101.01018550963431,
+      "before": 0.6179913410741004,
+      "after": 0.6414035978384293,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008719",
+      "cutoffAtUs": "1757157592000000",
+      "teamAId": "2163",
+      "teamBId": "9351740",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "3e174a1b93687bf325fa4825258f3265ab000a2abf97f444532a127f685d32d8",
+      "afterFeatureSha256": "932a598b866c4a54da13b3111d737e180d92aadc0a31aaa7403ff488275497e6",
+      "eloDifference": 69.07113628168622,
+      "before": 0.6535559946164842,
+      "after": 0.5981122012766715,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008760",
+      "cutoffAtUs": "1757169359000000",
+      "teamAId": "8255888",
+      "teamBId": "9572001",
+      "minimumMaps": 39,
+      "beforeFeatureSha256": "0b3868f39a16b0eeb3ce985048410f8f6b04d21dd461eeb6378c7ef7b9c37cc9",
+      "afterFeatureSha256": "337aab704ea6cfead70c0e95bfde25768930ccc6606c20c0a24293a7c0c95226",
+      "eloDifference": -76.10086633104106,
+      "before": 0.34809280066018083,
+      "after": 0.39220051627597885,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008759",
+      "cutoffAtUs": "1757169417000000",
+      "teamAId": "9247354",
+      "teamBId": "9640842",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "399f75f41cd0662e7e31e46927a35bc70528ac31ec72978f1fbd8924cabeeb82",
+      "afterFeatureSha256": "f543400c7c9dd75e21817609cb468380fca40c1cd96c820e0285c38d1ca536d1",
+      "eloDifference": 10.768455232778933,
+      "before": 0.5429574518247086,
+      "after": 0.5154920923795826,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008850",
+      "cutoffAtUs": "1757187804000000",
+      "teamAId": "9303484",
+      "teamBId": "9351740",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "0fa15ac4315676c4c0dc7c61812262ba8e351a79ea94d84b3ebc762ab9ddd914",
+      "afterFeatureSha256": "8e3fc90759331d30f5917d3a83b2b2e27d0915628d44f64f36b53f13b0bd2b2c",
+      "eloDifference": 64.60189875773312,
+      "before": 0.5820042378315081,
+      "after": 0.5919127934702663,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008945",
+      "cutoffAtUs": "1757232059000000",
+      "teamAId": "9467224",
+      "teamBId": "7554697",
+      "minimumMaps": 9,
+      "beforeFeatureSha256": "a9d093192e2511c149fda7f4bbcd09db0365b097bd45a611eb4e917f3cc3915d",
+      "afterFeatureSha256": "1fe77c3e35a92668e2a8cfdf2017b31710058831a0ad61368b73d35ed8b76101",
+      "eloDifference": -32.91353300307196,
+      "before": 0.4637177311609637,
+      "after": 0.45277480498585315,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008979",
+      "cutoffAtUs": "1757246747000000",
+      "teamAId": "9572001",
+      "teamBId": "9651185",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "008dc63067e5e2df2583c6a0f003b3b0034e52cc9fae967ef76213d1611f1903",
+      "afterFeatureSha256": "e4345ff61b3a72665adeff47cd0cc45af3254b3f3aab7faf05b826c56d7b77af",
+      "eloDifference": 224.2265450149714,
+      "before": 0.8411227968467777,
+      "after": 0.7842744034864915,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1009049",
+      "cutoffAtUs": "1757256376000000",
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "15c3fb8fd2332d7b987a939dd3c22ee24883fc4d1cf633d94ed973029a6af1bd",
+      "afterFeatureSha256": "17be27360a0c4eeddc46d86b9163fc05b02e0db1766797f6633191c90c7df687",
+      "eloDifference": -96.54094798568121,
+      "before": 0.4557831608361817,
+      "after": 0.36453501768489294,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1009970",
+      "cutoffAtUs": "1757579584000000",
+      "teamAId": "8291895",
+      "teamBId": "8261500",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "b0ca720565d9a94427fa869494e3a6ba3a96770c2f060048ae229c8e503e205b",
+      "afterFeatureSha256": "f79bce86eb14205452e27045aa63895ce65e43cde9722023f619ae8bf62d17b1",
+      "eloDifference": 94.36524110339428,
+      "before": 0.5988784753882084,
+      "after": 0.6325588276118982,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1009984",
+      "cutoffAtUs": "1757590806000000",
+      "teamAId": "9303484",
+      "teamBId": "9572001",
+      "minimumMaps": 32,
+      "beforeFeatureSha256": "91221a842b8d320f58052b6d8ef258f097f091e4629f0ea313222b552bca251a",
+      "afterFeatureSha256": "4ee8d04b1d9c7ed0affe426d6090a41619328bb3898603acbd05d5b7cace9535",
+      "eloDifference": -182.23141734060232,
+      "before": 0.19488742220127855,
+      "after": 0.2594155678758549,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010019",
+      "cutoffAtUs": "1757602045000000",
+      "teamAId": "9247354",
+      "teamBId": "9640842",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "5793b822e7e47c36f527c143017b8f50d8095a5f482527f8201de5223cad2f06",
+      "afterFeatureSha256": "99d015b621a188192e4a2db09dcd17d9ecc472f4a6344785709852b90dd1a70a",
+      "eloDifference": 10.768455232778933,
+      "before": 0.5429574518247086,
+      "after": 0.5154920923795826,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010058",
+      "cutoffAtUs": "1757612407000000",
+      "teamAId": "8255888",
+      "teamBId": "7554697",
+      "minimumMaps": 10,
+      "beforeFeatureSha256": "22922badeaf75e00ff56715ad575877aac0a1f9b34f6146f9f53d9ef1a8056a2",
+      "afterFeatureSha256": "0a7d0a3ce9b6659c16b2116124e243cc2f324461b6f24f5ce463e001a5180827",
+      "eloDifference": 33.6253919131907,
+      "before": 0.5840650977708426,
+      "after": 0.5482403055046311,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010199",
+      "cutoffAtUs": "1757664696000000",
+      "teamAId": "8291895",
+      "teamBId": "9303484",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "14d338d95f150877ee7b74219eb2d473605db1c21002cab8bbeb834327371b9d",
+      "afterFeatureSha256": "ca4ed722cae6fb7f3d74ef10add810ddf4491cf399184938fc7538c44aa00766",
+      "eloDifference": 101.01018550963431,
+      "before": 0.6179913410741004,
+      "after": 0.6414035978384293,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010213",
+      "cutoffAtUs": "1757674623000000",
+      "teamAId": "9640842",
+      "teamBId": "7554697",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "612b5246a67fa5204024cc5eb67510229000415dfc411f5daac32decc095ec06",
+      "afterFeatureSha256": "cec2129a8197e5de528c2e8aef474c1c5a741b974bb78d08afd3193a8190536d",
+      "eloDifference": -40.924882786848684,
+      "before": 0.4062537712641025,
+      "after": 0.44137524419889135,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010237",
+      "cutoffAtUs": "1757683223000000",
+      "teamAId": "8261500",
+      "teamBId": "9572001",
+      "minimumMaps": 8,
+      "beforeFeatureSha256": "ecc7e64ecdef1b808c8004749513c05c810073b59c77104d5d2229961fd9605b",
+      "afterFeatureSha256": "02078178855caa809dd758c9f12c6f026c0e3b732aa29d1864c30f2790f37101",
+      "eloDifference": -175.5864729343623,
+      "before": 0.20778595304431347,
+      "after": 0.2668317331687952,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010268",
+      "cutoffAtUs": "1757693574000000",
+      "teamAId": "8255888",
+      "teamBId": "9247354",
+      "minimumMaps": 18,
+      "beforeFeatureSha256": "32d25026e96efab177b85a13df65d2e53dd085fd5a4d8557bc298139fd39df93",
+      "afterFeatureSha256": "bdd68cbb067b31cca50b66a9a3cf745df55938cd81df13a0e892bc0c036b1e5d",
+      "eloDifference": 63.78181946726045,
+      "before": 0.633370370498972,
+      "after": 0.5907719923937687,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010392",
+      "cutoffAtUs": "1757750941000000",
+      "teamAId": "8261500",
+      "teamBId": "7554697",
+      "minimumMaps": 8,
+      "beforeFeatureSha256": "78f4af1e2ada9490086fe63a5c0070023fbe8ffb71a23f83b6c5b5c3fb60ace5",
+      "afterFeatureSha256": "d5430d45f71916b8c34fa4e83ab871fbd37d8edab0be3000e862743801faae43",
+      "eloDifference": -65.86021469013053,
+      "before": 0.4082012416946925,
+      "after": 0.40633870844902675,
+      "teamAWon": true
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010424",
+      "cutoffAtUs": "1757760703000000",
+      "teamAId": "9303484",
+      "teamBId": "8255888",
+      "minimumMaps": 32,
+      "beforeFeatureSha256": "077486cdb99bc3273dd8c758f159a5ed2799f69cf2b47dcbb404acebffa813e1",
+      "afterFeatureSha256": "9c4ae276c63a0ad1659ff09c650f8ffad2623840a63b93b92a60360a5abfe800",
+      "eloDifference": -106.13055100956126,
+      "before": 0.3119267449258882,
+      "after": 0.3518455851550681,
+      "teamAWon": false
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010499",
+      "cutoffAtUs": "1757775551000000",
+      "teamAId": "9247354",
+      "teamBId": "9572001",
+      "minimumMaps": 18,
+      "beforeFeatureSha256": "2d77ed2b7992f6c54a27465e888747c3483221479fb7d6f0e2fbb4b1d7485c1b",
+      "afterFeatureSha256": "47f6b743d0c012e0605ad30d2f25c65aeebc4a19973a35b65e98d3b497a1a5a6",
+      "eloDifference": -139.8826857983015,
+      "before": 0.23610814136671793,
+      "after": 0.30890799778521943,
+      "teamAWon": true
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1024932",
+      "cutoffAtUs": "1760871478000000",
+      "teamAId": "8255888",
+      "teamBId": "8254145",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "42437a7472fa084f70e8c7ef80894e03bf7a72e6bd73965e1d975a6346db464c",
+      "afterFeatureSha256": "56982f7cdb77e43ccef62eb34a3cbfd40353264db5e59de887e373a8d6fdc6ba",
+      "eloDifference": 48.07496354803857,
+      "before": 0.5982769007055513,
+      "after": 0.5687472367743601,
+      "teamAWon": true
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1024931",
+      "cutoffAtUs": "1760871617000000",
+      "teamAId": "2163",
+      "teamBId": "9351740",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "fa76e32d4a41f7b895ed13a2c48a3de38fe2ad8282aa642ae148ec2734a694fc",
+      "afterFeatureSha256": "b74d6197194521895ef6564c74fb7e6f563c2114d42affe6dc0dba27cb01c13b",
+      "eloDifference": 46.338843003492,
+      "before": 0.5644699176797155,
+      "after": 0.5662943266637976,
+      "teamAWon": true
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1024997",
+      "cutoffAtUs": "1760879479000000",
+      "teamAId": "9467224",
+      "teamBId": "36",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "3cf2f952f73485b206b905fdb0d3de11eabd3fc887b4ca91b56a23c0a0ff21e6",
+      "afterFeatureSha256": "738fc8bde73b496780a605de30ceff473479150a272dff1e1e8fa7098e345d17",
+      "eloDifference": -29.142342424480375,
+      "before": 0.4333705380988353,
+      "after": 0.4581588775944062,
+      "teamAWon": true
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1025042",
+      "cutoffAtUs": "1760884106000000",
+      "teamAId": "9338413",
+      "teamBId": "9885654",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "e1422a2bf24cb52a91ab81dcb6f8902a5c112330f44d685e196483864d5422f5",
+      "afterFeatureSha256": "4f6aeb10b2ca4c1700adc5c46d7b81469192b0b56a7457edeea6892193a15d1b",
+      "eloDifference": 38.508834739584245,
+      "before": 0.5151364164167179,
+      "after": 0.555192839783453,
+      "teamAWon": true
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1025128",
+      "cutoffAtUs": "1760892737000000",
+      "teamAId": "2163",
+      "teamBId": "9303484",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "81ae5d2d5c603121d4de258ba78a4d0d7573a16a83658a16ac835aac05484e64",
+      "afterFeatureSha256": "cc92adb7851fa98a2802433f40535fea3fb42768150a90fe7fc7b31c27d9478e",
+      "eloDifference": -19.385183223033437,
+      "before": 0.4550365492592219,
+      "after": 0.4721313919350359,
+      "teamAWon": false
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1032436",
+      "cutoffAtUs": "1762515793000000",
+      "teamAId": "9303484",
+      "teamBId": "9467224",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "c097c07307954149d534444be1317f9e1fced246bee2d77a08972d24affa0955",
+      "afterFeatureSha256": "824974836f48556f73ee99e30215aa25173651f212cd47218f2e18c3ef4056f3",
+      "eloDifference": 11.97669053960135,
+      "before": 0.6003631565480736,
+      "after": 0.5172290193297417,
+      "teamAWon": true
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1032762",
+      "cutoffAtUs": "1762585268000000",
+      "teamAId": "8291895",
+      "teamBId": "9338413",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "97bcc082efb0ca03dbae650dff8d1e36c44251eaefb3d648932db1daf0689033",
+      "afterFeatureSha256": "f4ac8034efa2b36e60c31f19038d9fb6bbb3c7ec9bf8177da1493b8573111e12",
+      "eloDifference": 85.26031264573749,
+      "before": 0.6031612867430094,
+      "after": 0.6202943585165309,
+      "teamAWon": true
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1032843",
+      "cutoffAtUs": "1762601214000000",
+      "teamAId": "9303484",
+      "teamBId": "9247354",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "67baa5bee7ea49749c637f9939730725f8a65b482019446e32f467e259754947",
+      "afterFeatureSha256": "4e26d9fa453bf644dd2bc05f96381c6907523770526c9621f83a73e48415ae59",
+      "eloDifference": -40.428145699077504,
+      "before": 0.44536041531362147,
+      "after": 0.44208039652967424,
+      "teamAWon": false
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035696",
+      "cutoffAtUs": "1763193701000000",
+      "teamAId": "2586976",
+      "teamBId": "9572001",
+      "minimumMaps": 6,
+      "beforeFeatureSha256": "33cce722375b624b8f39b6b2675318824f7b14347bb60d82e9e915f114c3c2ef",
+      "afterFeatureSha256": "2f9601a0e0bb4ac39d961c51c4a9091d39c90c2b889e3cd8652b33c1f2acb8e2",
+      "eloDifference": -199.44915877486164,
+      "before": 0.17626828895551,
+      "after": 0.24083233865836012,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035800",
+      "cutoffAtUs": "1763208190000000",
+      "teamAId": "8255888",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "8dff2ef1730d482df34b7dd6267a500a22c5eb9545e6a8a90c0515f791d2f39e",
+      "afterFeatureSha256": "4cb42a805d4aea7875eb20c0593b743e2e8bb1aa28f4e8837d12fa709ccf2adf",
+      "eloDifference": 63.7214541905023,
+      "before": 0.5420905890603753,
+      "after": 0.5906879802948406,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035901",
+      "cutoffAtUs": "1763216976000000",
+      "teamAId": "9303484",
+      "teamBId": "36",
+      "minimumMaps": 7,
+      "beforeFeatureSha256": "fa8cd430fdabd5fba69d57a732bdc33d38cab4ad9c3cb0427c57c94e4451181a",
+      "afterFeatureSha256": "1a193e811fe0b57d49016d57c92d8d827159bcac31427f56156a67d376704c9d",
+      "eloDifference": -17.165651884879026,
+      "before": 0.5131587092055808,
+      "after": 0.4753167220497513,
+      "teamAWon": false
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035992",
+      "cutoffAtUs": "1763229184000000",
+      "teamAId": "8291895",
+      "teamBId": "7554697",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "fcc16c5b5c9210e1b39eae3dd7cc16e4fba495fe527e78ca4ec042ece9f8cb53",
+      "afterFeatureSha256": "e0faa7e24b50a24f214ff860e0bacbd931fd3df9d16bf45ee2996833cb2d5740",
+      "eloDifference": 59.075950211319196,
+      "before": 0.5400910788424474,
+      "after": 0.5842071637118494,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036199",
+      "cutoffAtUs": "1763280032000000",
+      "teamAId": "9572001",
+      "teamBId": "9928403",
+      "minimumMaps": 6,
+      "beforeFeatureSha256": "a9a598021d8d144155c6ed6803347c3ff9146acc13b495c175e9585907b6271b",
+      "afterFeatureSha256": "f151d92d1bab351d0c7e658e3a5700c0c79cdc14b78e703b0b408aec44ba71d7",
+      "eloDifference": 184.42244313686138,
+      "before": 0.7887957937554834,
+      "after": 0.7430001835284356,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036255",
+      "cutoffAtUs": "1763288168000000",
+      "teamAId": "9351740",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "29832c3a8eccf484f186a756483c32ae65039cb36572ab62832217971e54e7ae",
+      "afterFeatureSha256": "6bc7eb18ff3429439235db966d4f5fe3d28ba6d28430698a2511f6b5791588f5",
+      "eloDifference": -39.92944073363992,
+      "before": 0.3886116278381323,
+      "after": 0.44278857739454774,
+      "teamAWon": false
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036417",
+      "cutoffAtUs": "1763304970000000",
+      "teamAId": "8255888",
+      "teamBId": "36",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "392e5607b3914851d6c80f9644ab1152013ef2bf166beb6078b2943052b3c974",
+      "afterFeatureSha256": "58238839fbc7788c8106c4b42aecb30c24b07932e123941c68f4635f95afebec",
+      "eloDifference": 51.91306532129488,
+      "before": 0.5652129435992138,
+      "after": 0.5741578512306926,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036491",
+      "cutoffAtUs": "1763314366000000",
+      "teamAId": "2586976",
+      "teamBId": "8291895",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "660a10a583709d131c6eeb35ff03c3c245697fe9521b0356dcc512b82c04a8e5",
+      "afterFeatureSha256": "969fa0906dd8902e6ddb1373c2e1683721cfe41973d147d45045d5be7f320a25",
+      "eloDifference": -123.76914738532173,
+      "before": 0.3484880443633921,
+      "after": 0.32905274188815187,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036704",
+      "cutoffAtUs": "1763366424000000",
+      "teamAId": "9572001",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "d400829bcacceee5ab5960be19c06ae08d24d317383d8acb2003e24017ed3d6f",
+      "afterFeatureSha256": "b6772e92fd74d41b02689402092fc8652704818417fbe6b5907ed6b4ae81ea46",
+      "eloDifference": 174.9535684817074,
+      "before": 0.7582120401203819,
+      "after": 0.7324549153060635,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036716",
+      "cutoffAtUs": "1763374920000000",
+      "teamAId": "8291895",
+      "teamBId": "9303484",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "a8589095467015289e93e908595f2c7b3e7103fdb20c16dee70e7e51edff988a",
+      "afterFeatureSha256": "96fc55fb890a6a44bea7371310e68786980479745d6c978720c37e39e828d5aa",
+      "eloDifference": 104.6308201078391,
+      "before": 0.5665265754993535,
+      "after": 0.6461831146667598,
+      "teamAWon": false
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036811",
+      "cutoffAtUs": "1763392638000000",
+      "teamAId": "2163",
+      "teamBId": "2586976",
+      "minimumMaps": 6,
+      "beforeFeatureSha256": "109344131de30b5b575f0bf5fd518e68ee516fe59de64b01e948fcfe3e9d915a",
+      "afterFeatureSha256": "4fe57e8d318c3ef5cce681377aa6d1a8ad583d4a35494238811d3e60f0ddf17c",
+      "eloDifference": -0.2468559455508057,
+      "before": 0.5442978841135179,
+      "after": 0.4996447457970662,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036827",
+      "cutoffAtUs": "1763396260000000",
+      "teamAId": "7554697",
+      "teamBId": "9928403",
+      "minimumMaps": 6,
+      "beforeFeatureSha256": "5004c5b892c0252f310ebdba3b16ab8df45894215a98e10a351ad22a21206cdf",
+      "afterFeatureSha256": "b1f51daf8cbd00c795531bfc4c1d44238ef74d19bc8f68779ec2be6dc9e885ea",
+      "eloDifference": 49.666481536002266,
+      "before": 0.5599173983110685,
+      "after": 0.5709928862014795,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037040",
+      "cutoffAtUs": "1763465486000000",
+      "teamAId": "8291895",
+      "teamBId": "9640842",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "62eb7f5ec51146355943d01c6c7a45c7d6b685b299e2bed6486f06353d2f3876",
+      "afterFeatureSha256": "aea0ee0ab2afb9bfda6238b24c4636d21c530d3925b7f057679ad15fdffba6a6",
+      "eloDifference": 99.2735570921675,
+      "before": 0.5564473587975922,
+      "after": 0.6391010394784804,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037044",
+      "cutoffAtUs": "1763466025000000",
+      "teamAId": "2586976",
+      "teamBId": "9303484",
+      "minimumMaps": 6,
+      "beforeFeatureSha256": "06718df005ebd8f61b8df78b2de6968f6339fe42c543ed867e24b2edbbd75bd0",
+      "afterFeatureSha256": "b0984e0baf1f2996ca526fee41772c16af0549eada0ee2fded905f0f18c3c391",
+      "eloDifference": -19.13832727748263,
+      "before": 0.41144420184608266,
+      "after": 0.47248555651756635,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037129",
+      "cutoffAtUs": "1763478416000000",
+      "teamAId": "8255888",
+      "teamBId": "9572001",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "4f99dc3bc3f1be2d682368508451ebe58952c3a0ab8c33952b4e9954d2e76156",
+      "afterFeatureSha256": "474dac9c9aadad9dbc78c89aa0ef8a8b4e5c664730c448b4313a462e84cd06ea",
+      "eloDifference": -111.23211429120511,
+      "before": 0.2740560450243257,
+      "after": 0.34517793137655317,
+      "teamAWon": false
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037406",
+      "cutoffAtUs": "1763539225000000",
+      "teamAId": "8291895",
+      "teamBId": "36",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "2cd25d71879ad9aab3f83bc310191623c297f48fd74a7a24f78fee1f76bfae85",
+      "afterFeatureSha256": "f4e7b49f6ad12a07c2fbe4f532f18a3f35ca7c7a94322dda2d884ce7e27df101",
+      "eloDifference": 87.46516822296007,
+      "before": 0.5794072311179469,
+      "after": 0.6232791385528806,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037733",
+      "cutoffAtUs": "1763625772000000",
+      "teamAId": "9572001",
+      "teamBId": "9338413",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "fac1cf15ea03c2274b6b469b5db80762f7d971b9fd1c8baede092e556aaaf480",
+      "afterFeatureSha256": "d31d4c8a371099365f77e5dd376725b44e54532e37da1f0dfa9fe55ee42124b8",
+      "eloDifference": 179.23428341659633,
+      "before": 0.8017112113519129,
+      "after": 0.7372560892920773,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037800",
+      "cutoffAtUs": "1763645654000000",
+      "teamAId": "2586976",
+      "teamBId": "8255888",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "07ddbdd7beb2a65f1ec73199b8b536e86182a363a85da0616581feb39bb30f7c",
+      "afterFeatureSha256": "1b941928cc17442af42526640f041b87e73633cf3abc066d5998ee4f2462f9e4",
+      "eloDifference": -88.21704448365654,
+      "before": 0.36176828552858764,
+      "after": 0.37570514615872896,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037873",
+      "cutoffAtUs": "1763658155000000",
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "2939c7ad897ae333b6236c5e071400d30462aac7dfea83d2a313440054d4a8fd",
+      "afterFeatureSha256": "a393a1ef8a0871096374ba463598b5337bf45544486353cde4be50c202e1c440",
+      "eloDifference": -124.01600333087254,
+      "before": 0.3898281858621089,
+      "after": 0.3287390902017826,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038129",
+      "cutoffAtUs": "1763712004000000",
+      "teamAId": "9303484",
+      "teamBId": "9338413",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "8d11fb1364eaa4a2ff1a1473be2bb1c57f518486fdb56901511b240faa3baa32",
+      "afterFeatureSha256": "a197c105252ce6ef65e88303de413b345940ee27ec4bba924c89fc1da11c6d0e",
+      "eloDifference": -1.0765480807826862,
+      "before": 0.5530952151128344,
+      "after": 0.4984507277315165,
+      "teamAWon": false
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038145",
+      "cutoffAtUs": "1763719938000000",
+      "teamAId": "8291895",
+      "teamBId": "8255888",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "328918ef7807301fd8e23d8b09960fe919cf50593764a58d60e84dedb2721d8a",
+      "afterFeatureSha256": "bbf1b60bca8038b02b83e72ffd95c4ec0f596c69b97da6cc461a43c99c3ae7f2",
+      "eloDifference": 35.552102901665194,
+      "before": 0.5144945200072977,
+      "after": 0.5509857581884097,
+      "teamAWon": false
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038288",
+      "cutoffAtUs": "1763746854000000",
+      "teamAId": "2163",
+      "teamBId": "2586976",
+      "minimumMaps": 6,
+      "beforeFeatureSha256": "95861ecb338b20ec33b5fe6d5374c31d395902f821e3423e557941e5243479cc",
+      "afterFeatureSha256": "cd12b9b1f95489b6a72ae5ce3030609c90c0aa084b4875753899e7f13d700974",
+      "eloDifference": -0.2468559455508057,
+      "before": 0.5442978841135179,
+      "after": 0.4996447457970662,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038555",
+      "cutoffAtUs": "1763798414000000",
+      "teamAId": "8255888",
+      "teamBId": "9572001",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "9d9f942e3f2617ae8ad22da5a9bc4284ab9d474e57b6c6072976fb1ed2f6f707",
+      "afterFeatureSha256": "639158cf15fba669ae17324577a6cff0c05b29f0fa92783f3094f3e2eb0baae5",
+      "eloDifference": -111.23211429120511,
+      "before": 0.2740560450243257,
+      "after": 0.34517793137655317,
+      "teamAWon": true
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038621",
+      "cutoffAtUs": "1763810353000000",
+      "teamAId": "2586976",
+      "teamBId": "9338413",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "f6394e300fe3d57537c5b992a80d2e9598614e20418f119c641e0e3e83c07407",
+      "afterFeatureSha256": "e4d3e908f9b27031539e6e8ff567492c6e2b9e7a12d507699c7abe8eb3a781a8",
+      "eloDifference": -20.214875358265317,
+      "before": 0.463859706340009,
+      "after": 0.4709412390426372,
+      "teamAWon": false
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038820",
+      "cutoffAtUs": "1763831115000000",
+      "teamAId": "8255888",
+      "teamBId": "9338413",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "2fb0f7b23e4a2c295124380276af99805f0ec86337e6498ea126f3736e7f5c24",
+      "afterFeatureSha256": "b5d82275d34f60c45ca434302dbdf584958df6b82318068029ff53d388cc8257",
+      "eloDifference": 68.00216912539122,
+      "before": 0.6041731056283504,
+      "after": 0.5966321783357036,
+      "teamAWon": false
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1039062",
+      "cutoffAtUs": "1763888685000000",
+      "teamAId": "2163",
+      "teamBId": "9338413",
+      "minimumMaps": 5,
+      "beforeFeatureSha256": "f036637c2e5f6aa159979cab514cc8599d22a52ff9514700e394394fe42c3f6b",
+      "afterFeatureSha256": "4ccad394fe3e53e172addb5d40ca09a4950e5ad9294546600372b0b2388ae776",
+      "eloDifference": -20.461731303816123,
+      "before": 0.5082101663403958,
+      "after": 0.4705871993821219,
+      "teamAWon": false
+    }
+  ],
+  "excluded": [
+    {
+      "edition": "17891",
+      "seriesId": "955802",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "TEN_VERIFIED_IDENTITIES_REQUIRED"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955888",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955857",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_USE_UNRESOLVED"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956060",
+      "status": "identity_unavailable",
+      "missing": [
+        "439345730",
+        "392006194"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956306",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956487",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956489",
+      "status": "identity_unavailable",
+      "missing": [
+        "392006194",
+        "439345730"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956687",
+      "status": "identity_unavailable",
+      "missing": [
+        "439345730",
+        "392006194"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956962",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "MAP_LIST_DIFFERS"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957304",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957814",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "MAP_COUNT_REQUIRES_REVIEW"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957606",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957937",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "958089",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968989",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969246",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_USE_UNRESOLVED"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969288",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969607",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "MAP_LIST_DIFFERS",
+        "MAP_COUNT_REQUIRES_REVIEW"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969641",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970376",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970725",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970954",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987399",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987708",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987722",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "MEMBERSHIP_UNRESOLVED"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987993",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988712",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988902",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989140",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989245",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992768",
+      "status": "identity_unavailable",
+      "missing": [
+        "861414087"
+      ]
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992798",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993234",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993978",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994486",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008275",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008276",
+      "status": "identity_unavailable",
+      "missing": [
+        "100598959"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008326",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008330",
+      "status": "identity_unavailable",
+      "missing": [
+        "100598959"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008480",
+      "status": "identity_unavailable",
+      "missing": [
+        "100598959"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008479",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008539",
+      "status": "identity_unavailable",
+      "missing": [
+        "100598959"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008678",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008747",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1009134",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010577",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010684",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1025165",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1032405",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035697",
+      "status": "identity_unavailable",
+      "missing": [
+        "250547284"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035741",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035763",
+      "status": "insufficient_history",
+      "featureStatus": "unavailable",
+      "featureReasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "minimumMaps": 0,
+      "short": [
+        {
+          "accountId": "101695162",
+          "maps": 0
+        }
+      ],
+      "usedMaps": 351,
+      "fingerprint": "2fba6c061beb873bc57a3577da41d4d808688016f34e7f14575e09f533d8d68c"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035897",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036200",
+      "status": "insufficient_history",
+      "featureStatus": "unavailable",
+      "featureReasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "minimumMaps": 0,
+      "short": [
+        {
+          "accountId": "101695162",
+          "maps": 0
+        }
+      ],
+      "usedMaps": 351,
+      "fingerprint": "dd36f177686d4b38e8a0fc415e5ded2127f09d7b2c0e33364fe40f20a7dd6c55"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036285",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036346",
+      "status": "identity_unavailable",
+      "missing": [
+        "250547284"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036420",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036703",
+      "status": "insufficient_history",
+      "featureStatus": "unavailable",
+      "featureReasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "minimumMaps": 0,
+      "short": [
+        {
+          "accountId": "101695162",
+          "maps": 0
+        }
+      ],
+      "usedMaps": 351,
+      "fingerprint": "4ee05287142d605f0b33400c950debcdfa20be76c2f1987eb8fd62f7c85182d0"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036725",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036756",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036777",
+      "status": "identity_unavailable",
+      "missing": [
+        "250547284"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037020",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037021",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037104",
+      "status": "insufficient_history",
+      "featureStatus": "unavailable",
+      "featureReasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "minimumMaps": 0,
+      "short": [
+        {
+          "accountId": "101695162",
+          "maps": 0
+        }
+      ],
+      "usedMaps": 351,
+      "fingerprint": "1d32b6b985481545980c46622e3c08f5eff787fb2dc787e7cdb6762de28ce2e6"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037415",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037478",
+      "status": "insufficient_history",
+      "featureStatus": "unavailable",
+      "featureReasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ],
+      "minimumMaps": 0,
+      "short": [
+        {
+          "accountId": "101695162",
+          "maps": 0
+        }
+      ],
+      "usedMaps": 351,
+      "fingerprint": "6a06b069f871d7921db9a95326a8ae76ca2df4208b238b66b0491d4a0c1a8d4d"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037746",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038192",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038719",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    }
+  ]
+}

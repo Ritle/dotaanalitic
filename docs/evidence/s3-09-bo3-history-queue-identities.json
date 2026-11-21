@@ -1,0 +1,55 @@
+{
+  "revision": "1264",
+  "snapshotAt": "2026-11-20T01:38:15.637Z",
+  "inventorySha256": "6959b6e2bac60e3ec471b87ed65c36b1bba1e1d61bb445d4aa88d5d3fe0a6de8",
+  "extra": [
+    {
+      "observationId": "proof:299",
+      "playerId": "299",
+      "provider": "opendota",
+      "externalAccountId": "787686331",
+      "status": "verified",
+      "eventAt": null,
+      "knownAt": "2026-11-04T22:51:21.150Z",
+      "fetchedAt": "2026-11-04T22:51:21.150Z",
+      "evidenceRef": "review-sha256:9060bba6d8f98aed752bb780db76c8b72789f695856483c711198d8e1cc98c83;payload-sha256:f2ad29b1aae23947180087f58a9b52a2c210c8f7cf97109cd8120dbf898f9499;account:787686331",
+      "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/787686331"
+    },
+    {
+      "observationId": "proof:550",
+      "playerId": "550",
+      "provider": "opendota",
+      "externalAccountId": "371495800",
+      "status": "verified",
+      "eventAt": null,
+      "knownAt": "2026-11-11T00:35:26.404Z",
+      "fetchedAt": "2026-11-11T00:35:26.404Z",
+      "evidenceRef": "review-sha256:09f118e5a7b6c1e4a21a9195a53e58ef9fe7f32b4dd7e4408d28f54de4a12dda;payload-sha256:c1336612353614804417bf68f646c4264d1cbd355c2673b3e3f8118fda823409;account:371495800",
+      "source": "reviewed-current-accounts-v1:https://api.opendota.com/api/proPlayers"
+    },
+    {
+      "observationId": "proof:551",
+      "playerId": "551",
+      "provider": "opendota",
+      "externalAccountId": "384854668",
+      "status": "verified",
+      "eventAt": null,
+      "knownAt": "2026-11-11T00:35:26.404Z",
+      "fetchedAt": "2026-11-11T00:35:26.404Z",
+      "evidenceRef": "review-sha256:09f118e5a7b6c1e4a21a9195a53e58ef9fe7f32b4dd7e4408d28f54de4a12dda;payload-sha256:c1336612353614804417bf68f646c4264d1cbd355c2673b3e3f8118fda823409;account:384854668",
+      "source": "reviewed-current-accounts-v1:https://api.opendota.com/api/proPlayers"
+    },
+    {
+      "observationId": "proof:552",
+      "playerId": "552",
+      "provider": "opendota",
+      "externalAccountId": "1218097624",
+      "status": "verified",
+      "eventAt": null,
+      "knownAt": "2026-11-11T00:35:26.404Z",
+      "fetchedAt": "2026-11-11T00:35:26.404Z",
+      "evidenceRef": "review-sha256:09f118e5a7b6c1e4a21a9195a53e58ef9fe7f32b4dd7e4408d28f54de4a12dda;payload-sha256:c1336612353614804417bf68f646c4264d1cbd355c2673b3e3f8118fda823409;account:1218097624",
+      "source": "reviewed-current-accounts-v1:https://api.opendota.com/api/proPlayers"
+    }
+  ]
+}

@@ -1,0 +1,2480 @@
+{
+  "format": "bo3-exposed-calibration-diagnostic-v1",
+  "independent": false,
+  "deployable": false,
+  "lineupBasis": "historical_first_map_reconstructed",
+  "sources": {
+    "bo3-midpoint-development": "307bc4ad12514ef4942345a2837c90fa5adc9af938d08bcec1816655af541ebe",
+    "wallachia-bo3-registration": "eb5b489664890ac9d5d80efc81963394b05183c4ee5997d95d39e9a4b4ca6a3c",
+    "wallachia-bo3-terminal-assessment": "9e0d17af2517aa1f41199423cd78347172af77121fec0b8af672899f4c7d21de",
+    "four-edition-bo3-registration": "040a8de57c9fb4b5a7c0de5c208af4c18b358bf822cf33f4221ded6f171e4bbe",
+    "four-edition-bo3-terminal-assessment": "161a902439c91955e308b1f0bba7786935b2e4fd1158474023e5699513af8211"
+  },
+  "cohorts": {
+    "dreamleague": {
+      "denominator": 30,
+      "n": 28,
+      "models": {
+        "map": {
+          "correct": 18,
+          "ties": 0,
+          "accuracy": 0.6428571428571429,
+          "brier": 0.22112765220793204,
+          "logLoss": 0.6351601900507468,
+          "ece": 0.10877119687202057,
+          "signedBias": -0.03538375889196318,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 5,
+              "meanProbability": 0.3379250082615138,
+              "observedRate": 0.4
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 15,
+              "meanProbability": 0.4684949421147202,
+              "observedRate": 0.4
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 8,
+              "meanProbability": 0.6615256972495822,
+              "observedRate": 0.875
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            }
+          ]
+        },
+        "midpoint": {
+          "correct": 18,
+          "ties": 0,
+          "accuracy": 0.6428571428571429,
+          "brier": 0.21831451574093036,
+          "logLoss": 0.6301380154367587,
+          "ece": 0.06621980098449151,
+          "signedBias": -0.03572312310411397,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 7,
+              "meanProbability": 0.3249524053177157,
+              "observedRate": 0.2857142857142857
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 13,
+              "meanProbability": 0.47325281946932896,
+              "observedRate": 0.46153846153846156
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 7,
+              "meanProbability": 0.6814626916770539,
+              "observedRate": 0.8571428571428571
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 1,
+              "meanProbability": 0.8025602210201463,
+              "observedRate": 1
+            }
+          ]
+        },
+        "series": {
+          "correct": 18,
+          "ties": 0,
+          "accuracy": 0.6428571428571429,
+          "brier": 0.21693235136981243,
+          "logLoss": 0.62932557332886,
+          "ece": 0.11201361657963418,
+          "signedBias": -0.03606248731626471,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 1,
+              "meanProbability": 0.15302891298247037,
+              "observedRate": 1
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 9,
+              "meanProbability": 0.3403684232985747,
+              "observedRate": 0.2222222222222222
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 9,
+              "meanProbability": 0.47881356882347414,
+              "observedRate": 0.5555555555555556
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 8,
+              "meanProbability": 0.7018542973126827,
+              "observedRate": 0.75
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 1,
+              "meanProbability": 0.8497491345622167,
+              "observedRate": 1
+            }
+          ]
+        }
+      },
+      "favoriteBands": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 15,
+          "wins": 8,
+          "observedRate": 0.5333333333333333,
+          "meanConfidence": {
+            "map": 0.5561510813729652,
+            "midpoint": 0.5699022353359046,
+            "series": 0.5836533892988439
+          }
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 11,
+          "wins": 9,
+          "observedRate": 0.8181818181818182,
+          "meanConfidence": {
+            "map": 0.644939543953308,
+            "midpoint": 0.6777955352684691,
+            "series": 0.7106515265836303
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 2,
+          "wins": 1,
+          "observedRate": 0.5,
+          "meanConfidence": {
+            "map": 0.754122776601351,
+            "midpoint": 0.8012414436956121,
+            "series": 0.8483601107898732
+          }
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        }
+      ]
+    },
+    "wallachia": {
+      "denominator": 138,
+      "n": 111,
+      "models": {
+        "map": {
+          "correct": 65,
+          "ties": 0,
+          "accuracy": 0.5855855855855856,
+          "brier": 0.24028651382932187,
+          "logLoss": 0.6733848229869257,
+          "ece": 0.10338005178887069,
+          "signedBias": -0.10049577465104703,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 1,
+              "meanProbability": 0.16007738114921535,
+              "observedRate": 0
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 23,
+              "meanProbability": 0.3081622641112228,
+              "observedRate": 0.5652173913043478
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 55,
+              "meanProbability": 0.5094169327769213,
+              "observedRate": 0.6
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 31,
+              "meanProbability": 0.6698177907998681,
+              "observedRate": 0.6774193548387096
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 1,
+              "meanProbability": 0.8148767404998549,
+              "observedRate": 1
+            }
+          ]
+        },
+        "midpoint": {
+          "correct": 65,
+          "ties": 0,
+          "accuracy": 0.5855855855855856,
+          "brier": 0.2434555710857053,
+          "logLoss": 0.6812922651003579,
+          "ece": 0.09720651757318978,
+          "signedBias": -0.09720651757318977,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 7,
+              "meanProbability": 0.17087141076638468,
+              "observedRate": 0.42857142857142855
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 20,
+              "meanProbability": 0.3132470972449428,
+              "observedRate": 0.55
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 45,
+              "meanProbability": 0.5051863469645815,
+              "observedRate": 0.5777777777777777
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 38,
+              "meanProbability": 0.6882440102148714,
+              "observedRate": 0.7105263157894737
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 1,
+              "meanProbability": 0.8623767275411024,
+              "observedRate": 1
+            }
+          ]
+        },
+        "series": {
+          "correct": 65,
+          "ties": 0,
+          "accuracy": 0.5855855855855856,
+          "brier": 0.2483206313812744,
+          "logLoss": 0.695110489274839,
+          "ece": 0.1395234422648499,
+          "signedBias": -0.09391726049533257,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 10,
+              "meanProbability": 0.13915800318391952,
+              "observedRate": 0.4
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 21,
+              "meanProbability": 0.31612847322441084,
+              "observedRate": 0.5714285714285714
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 36,
+              "meanProbability": 0.5046722021165921,
+              "observedRate": 0.6111111111111112
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 37,
+              "meanProbability": 0.6900308942758976,
+              "observedRate": 0.6216216216216216
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 7,
+              "meanProbability": 0.8350805358658192,
+              "observedRate": 1
+            }
+          ]
+        }
+      },
+      "favoriteBands": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 55,
+          "wins": 32,
+          "observedRate": 0.5818181818181818,
+          "meanConfidence": {
+            "map": 0.5500005948191198,
+            "midpoint": 0.562260267532269,
+            "series": 0.5745199402454186
+          }
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 32,
+          "wins": 16,
+          "observedRate": 0.5,
+          "meanConfidence": {
+            "map": 0.6406911008434096,
+            "midpoint": 0.6726918404379532,
+            "series": 0.7046925800324959
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 22,
+          "wins": 15,
+          "observedRate": 0.6818181818181818,
+          "meanConfidence": {
+            "map": 0.7352047369658489,
+            "midpoint": 0.7805042624754951,
+            "series": 0.8258037879851414
+          }
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 2,
+          "wins": 2,
+          "observedRate": 1,
+          "meanConfidence": {
+            "map": 0.8273996796753198,
+            "midpoint": 0.8740014153899976,
+            "series": 0.9206031511046755
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        }
+      ]
+    },
+    "four-edition": {
+      "denominator": 130,
+      "n": 104,
+      "models": {
+        "map": {
+          "correct": 60,
+          "ties": 0,
+          "accuracy": 0.5769230769230769,
+          "brier": 0.23626335087228065,
+          "logLoss": 0.6658690853138493,
+          "ece": 0.08328882488208397,
+          "signedBias": -0.07813033891186245,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 1,
+              "meanProbability": 0.15985162813940088,
+              "observedRate": 1
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 17,
+              "meanProbability": 0.3051260959275583,
+              "observedRate": 0.5294117647058824
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 56,
+              "meanProbability": 0.5170672665884962,
+              "observedRate": 0.5357142857142857
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 26,
+              "meanProbability": 0.6655169728788887,
+              "observedRate": 0.7692307692307693
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 4,
+              "meanProbability": 0.8170603176128794,
+              "observedRate": 0.75
+            }
+          ]
+        },
+        "midpoint": {
+          "correct": 60,
+          "ties": 0,
+          "accuracy": 0.5769230769230769,
+          "brier": 0.2383741607493976,
+          "logLoss": 0.6722555920294444,
+          "ece": 0.07584807656419854,
+          "signedBias": -0.07217549632996284,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 5,
+              "meanProbability": 0.15630841511522536,
+              "observedRate": 0.4
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 16,
+              "meanProbability": 0.31320186749088486,
+              "observedRate": 0.5
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 44,
+              "meanProbability": 0.5123046157094712,
+              "observedRate": 0.5909090909090909
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 32,
+              "meanProbability": 0.662217942880633,
+              "observedRate": 0.65625
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 7,
+              "meanProbability": 0.8526570232652275,
+              "observedRate": 0.8571428571428571
+            }
+          ]
+        },
+        "series": {
+          "correct": 60,
+          "ties": 0,
+          "accuracy": 0.5769230769230769,
+          "brier": 0.24208519916274973,
+          "logLoss": 0.6853932541250546,
+          "ece": 0.09569305334863129,
+          "signedBias": -0.06622065374806316,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 5,
+              "meanProbability": 0.10876838410389897,
+              "observedRate": 0.4
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 20,
+              "meanProbability": 0.30059439214463846,
+              "observedRate": 0.5
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 37,
+              "meanProbability": 0.5206785455272488,
+              "observedRate": 0.5945945945945946
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 32,
+              "meanProbability": 0.6728926493509231,
+              "observedRate": 0.625
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 10,
+              "meanProbability": 0.8759651283051417,
+              "observedRate": 0.9
+            }
+          ]
+        }
+      },
+      "favoriteBands": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 56,
+          "wins": 29,
+          "observedRate": 0.5178571428571429,
+          "meanConfidence": {
+            "map": 0.5517486837585414,
+            "midpoint": 0.5644172760524376,
+            "series": 0.5770858683463338
+          }
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 29,
+          "wins": 17,
+          "observedRate": 0.5862068965517241,
+          "meanConfidence": {
+            "map": 0.6411227054188607,
+            "midpoint": 0.6732717942974131,
+            "series": 0.7054208831759656
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 14,
+          "wins": 11,
+          "observedRate": 0.7857142857142857,
+          "meanConfidence": {
+            "map": 0.7516956576382611,
+            "midpoint": 0.7976670973702608,
+            "series": 0.8436385371022606
+          }
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 5,
+          "wins": 3,
+          "observedRate": 0.6,
+          "meanConfidence": {
+            "map": 0.8216779284624234,
+            "midpoint": 0.8686270251972035,
+            "series": 0.9155761219319839
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        }
+      ]
+    }
+  },
+  "pooled": {
+    "n": 243,
+    "models": {
+      "map": {
+        "correct": 143,
+        "ties": 0,
+        "accuracy": 0.588477366255144,
+        "brier": 0.23635706085429622,
+        "logLoss": 0.6657637265251439,
+        "ece": 0.08410521606575165,
+        "signedBias": -0.08342111721018472,
+        "calibration": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 2,
+            "meanProbability": 0.15996450464430811,
+            "observedRate": 0.5
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 45,
+            "meanProbability": 0.3103222388140931,
+            "observedRate": 0.5333333333333333
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 126,
+            "meanProbability": 0.5079454155825973,
+            "observedRate": 0.5476190476190477
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 65,
+            "meanProbability": 0.667076898271441,
+            "observedRate": 0.7384615384615385
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 5,
+            "meanProbability": 0.8166236021902746,
+            "observedRate": 0.8
+          }
+        ]
+      },
+      "midpoint": {
+        "correct": 143,
+        "ties": 0,
+        "accuracy": 0.588477366255144,
+        "brier": 0.23838389937941015,
+        "logLoss": 0.671530400944161,
+        "ece": 0.07940914615578354,
+        "signedBias": -0.0794091461557835,
+        "calibration": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 12,
+            "meanProbability": 0.164803495911735,
+            "observedRate": 0.4166666666666667
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 43,
+            "meanProbability": 0.31513578283667504,
+            "observedRate": 0.4883720930232558
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 102,
+            "meanProbability": 0.5041870133110212,
+            "observedRate": 0.5686274509803921
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 77,
+            "meanProbability": 0.6768114987283733,
+            "observedRate": 0.7012987012987013
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 9,
+            "meanProbability": 0.8481706790464267,
+            "observedRate": 0.8888888888888888
+          }
+        ]
+      },
+      "series": {
+        "correct": 143,
+        "ties": 0,
+        "accuracy": 0.588477366255144,
+        "brier": 0.24203521248807464,
+        "logLoss": 0.6833715176614021,
+        "ece": 0.10567324296919464,
+        "signedBias": -0.07539717510138229,
+        "calibration": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 16,
+            "meanProbability": 0.13052817908382255,
+            "observedRate": 0.4375
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 50,
+            "meanProbability": 0.3142780318058514,
+            "observedRate": 0.48
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 82,
+            "meanProbability": 0.5090564339038635,
+            "observedRate": 0.5975609756097561
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 77,
+            "meanProbability": 0.6841369122849248,
+            "observedRate": 0.6363636363636364
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 18,
+            "meanProbability": 0.8586091204819095,
+            "observedRate": 0.9444444444444444
+          }
+        ]
+      }
+    },
+    "favoriteBands": [
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "n": 126,
+        "wins": 69,
+        "observedRate": 0.5476190476190477,
+        "meanConfidence": {
+          "map": 0.5515097240168602,
+          "midpoint": 0.5641286960575383,
+          "series": 0.5767476680982174
+        }
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "n": 72,
+        "wins": 42,
+        "observedRate": 0.5833333333333334,
+        "meanConfidence": {
+          "map": 0.6415140092725338,
+          "midpoint": 0.6737051641193421,
+          "series": 0.7058963189661501
+        }
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "n": 38,
+        "wins": 27,
+        "observedRate": 0.7105263157894737,
+        "meanConfidence": {
+          "map": 0.7422760256154483,
+          "midpoint": 0.7879188427640993,
+          "series": 0.83356165991275
+        }
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "n": 7,
+        "wins": 5,
+        "observedRate": 0.7142857142857143,
+        "meanConfidence": {
+          "map": 0.8233127145232509,
+          "midpoint": 0.8701625652522875,
+          "series": 0.9170124159813243
+        }
+      },
+      {
+        "lower": 0.9,
+        "upper": 1,
+        "n": 0,
+        "wins": 0,
+        "observedRate": null,
+        "meanConfidence": {
+          "map": null,
+          "midpoint": null,
+          "series": null
+        }
+      }
+    ]
+  },
+  "byEdition": {
+    "17419": {
+      "n": 8,
+      "models": {
+        "map": {
+          "correct": 6,
+          "ties": 0,
+          "accuracy": 0.75,
+          "brier": 0.19743896082548418,
+          "logLoss": 0.5861018816190808,
+          "ece": 0.2058004701603981,
+          "signedBias": -0.20580047016039799,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 7,
+              "meanProbability": 0.5255812453703326,
+              "observedRate": 0.7142857142857143
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 1,
+              "meanProbability": 0.6745275211244873,
+              "observedRate": 1
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            }
+          ]
+        },
+        "midpoint": {
+          "correct": 6,
+          "ties": 0,
+          "accuracy": 0.75,
+          "brier": 0.18698313489597418,
+          "logLoss": 0.5636997292765431,
+          "ece": 0.1955038709717728,
+          "signedBias": -0.1955038709717729,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 6,
+              "meanProbability": 0.5195941908904729,
+              "observedRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 2,
+              "meanProbability": 0.6592019434414901,
+              "observedRate": 1
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            }
+          ]
+        },
+        "series": {
+          "correct": 6,
+          "ties": 0,
+          "accuracy": 0.75,
+          "brier": 0.17725516726520912,
+          "logLoss": 0.5421836826166065,
+          "ece": 0.280478169655525,
+          "signedBias": -0.1852072717831476,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 1,
+              "meanProbability": 0.38108359148950965,
+              "observedRate": 0
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 5,
+              "meanProbability": 0.5519833348317433,
+              "observedRate": 0.8
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 2,
+              "meanProbability": 0.6886707800432965,
+              "observedRate": 1
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            }
+          ]
+        }
+      },
+      "favoriteBands": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 7,
+          "wins": 5,
+          "observedRate": 0.7142857142857143,
+          "meanConfidence": {
+            "map": 0.5524862090428139,
+            "midpoint": 0.5653594249172015,
+            "series": 0.5782326407915889
+          }
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 1,
+          "wins": 1,
+          "observedRate": 1,
+          "meanConfidence": {
+            "map": 0.6745275211244873,
+            "midpoint": 0.7128433183087202,
+            "series": 0.7511591154929531
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        }
+      ]
+    },
+    "17765": {
+      "n": 28,
+      "models": {
+        "map": {
+          "correct": 18,
+          "ties": 0,
+          "accuracy": 0.6428571428571429,
+          "brier": 0.22112765220793204,
+          "logLoss": 0.6351601900507468,
+          "ece": 0.10877119687202057,
+          "signedBias": -0.03538375889196318,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 5,
+              "meanProbability": 0.3379250082615138,
+              "observedRate": 0.4
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 15,
+              "meanProbability": 0.4684949421147202,
+              "observedRate": 0.4
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 8,
+              "meanProbability": 0.6615256972495822,
+              "observedRate": 0.875
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            }
+          ]
+        },
+        "midpoint": {
+          "correct": 18,
+          "ties": 0,
+          "accuracy": 0.6428571428571429,
+          "brier": 0.21831451574093036,
+          "logLoss": 0.6301380154367587,
+          "ece": 0.06621980098449151,
+          "signedBias": -0.03572312310411397,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 7,
+              "meanProbability": 0.3249524053177157,
+              "observedRate": 0.2857142857142857
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 13,
+              "meanProbability": 0.47325281946932896,
+              "observedRate": 0.46153846153846156
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 7,
+              "meanProbability": 0.6814626916770539,
+              "observedRate": 0.8571428571428571
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 1,
+              "meanProbability": 0.8025602210201463,
+              "observedRate": 1
+            }
+          ]
+        },
+        "series": {
+          "correct": 18,
+          "ties": 0,
+          "accuracy": 0.6428571428571429,
+          "brier": 0.21693235136981243,
+          "logLoss": 0.62932557332886,
+          "ece": 0.11201361657963418,
+          "signedBias": -0.03606248731626471,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 1,
+              "meanProbability": 0.15302891298247037,
+              "observedRate": 1
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 9,
+              "meanProbability": 0.3403684232985747,
+              "observedRate": 0.2222222222222222
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 9,
+              "meanProbability": 0.47881356882347414,
+              "observedRate": 0.5555555555555556
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 8,
+              "meanProbability": 0.7018542973126827,
+              "observedRate": 0.75
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 1,
+              "meanProbability": 0.8497491345622167,
+              "observedRate": 1
+            }
+          ]
+        }
+      },
+      "favoriteBands": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 15,
+          "wins": 8,
+          "observedRate": 0.5333333333333333,
+          "meanConfidence": {
+            "map": 0.5561510813729652,
+            "midpoint": 0.5699022353359046,
+            "series": 0.5836533892988439
+          }
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 11,
+          "wins": 9,
+          "observedRate": 0.8181818181818182,
+          "meanConfidence": {
+            "map": 0.644939543953308,
+            "midpoint": 0.6777955352684691,
+            "series": 0.7106515265836303
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 2,
+          "wins": 1,
+          "observedRate": 0.5,
+          "meanConfidence": {
+            "map": 0.754122776601351,
+            "midpoint": 0.8012414436956121,
+            "series": 0.8483601107898732
+          }
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        }
+      ]
+    },
+    "17891": {
+      "n": 35,
+      "models": {
+        "map": {
+          "correct": 20,
+          "ties": 0,
+          "accuracy": 0.5714285714285714,
+          "brier": 0.2499670170812863,
+          "logLoss": 0.6952837825215759,
+          "ece": 0.14943121398602685,
+          "signedBias": -0.14943121398602688,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 6,
+              "meanProbability": 0.29533422485999006,
+              "observedRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 20,
+              "meanProbability": 0.5017967862592363,
+              "observedRate": 0.65
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 9,
+              "meanProbability": 0.6624407151271549,
+              "observedRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            }
+          ]
+        },
+        "midpoint": {
+          "correct": 20,
+          "ties": 0,
+          "accuracy": 0.5714285714285714,
+          "brier": 0.25386578413871924,
+          "logLoss": 0.7060561283273367,
+          "ece": 0.14722886138520036,
+          "signedBias": -0.1472288613852003,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 1,
+              "meanProbability": 0.16446378408534632,
+              "observedRate": 1
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 6,
+              "meanProbability": 0.2910070643970255,
+              "observedRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 17,
+              "meanProbability": 0.4973745528010016,
+              "observedRate": 0.5882352941176471
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 11,
+              "meanProbability": 0.6801014803121328,
+              "observedRate": 0.7272727272727273
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            }
+          ]
+        },
+        "series": {
+          "correct": 20,
+          "ties": 0,
+          "accuracy": 0.5714285714285714,
+          "brier": 0.2592009716441321,
+          "logLoss": 0.7229015611460365,
+          "ece": 0.14502650878437373,
+          "signedBias": -0.14502650878437373,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 3,
+              "meanProbability": 0.157283034992184,
+              "observedRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 4,
+              "meanProbability": 0.2926839126345913,
+              "observedRate": 0.75
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 15,
+              "meanProbability": 0.48220766226116313,
+              "observedRate": 0.5333333333333333
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 11,
+              "meanProbability": 0.6699954271704206,
+              "observedRate": 0.7272727272727273
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 2,
+              "meanProbability": 0.8392114021199641,
+              "observedRate": 1
+            }
+          ]
+        }
+      },
+      "favoriteBands": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 20,
+          "wins": 12,
+          "observedRate": 0.6,
+          "meanConfidence": {
+            "map": 0.5459627544941428,
+            "midpoint": 0.5572630837368159,
+            "series": 0.5685634129794891
+          }
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 9,
+          "wins": 4,
+          "observedRate": 0.4444444444444444,
+          "meanConfidence": {
+            "map": 0.6380063726276762,
+            "midpoint": 0.6696290142758167,
+            "series": 0.7012516559239571
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 6,
+          "wins": 4,
+          "observedRate": 0.6666666666666666,
+          "meanConfidence": {
+            "map": 0.7413172888892278,
+            "midpoint": 0.7871383271074716,
+            "series": 0.8329593653257152
+          }
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        }
+      ]
+    },
+    "18058": {
+      "n": 38,
+      "models": {
+        "map": {
+          "correct": 23,
+          "ties": 0,
+          "accuracy": 0.6052631578947368,
+          "brier": 0.21966525695706948,
+          "logLoss": 0.6267827855880858,
+          "ece": 0.029594479198406163,
+          "signedBias": -0.004734248090937754,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 1,
+              "meanProbability": 0.16007738114921535,
+              "observedRate": 0
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 8,
+              "meanProbability": 0.32689641616658316,
+              "observedRate": 0.375
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 16,
+              "meanProbability": 0.5195166881182928,
+              "observedRate": 0.5
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 12,
+              "meanProbability": 0.6598088426391621,
+              "observedRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 1,
+              "meanProbability": 0.8148767404998549,
+              "observedRate": 1
+            }
+          ]
+        },
+        "midpoint": {
+          "correct": 23,
+          "ties": 0,
+          "accuracy": 0.6052631578947368,
+          "brier": 0.21975703165446334,
+          "logLoss": 0.6249305135836106,
+          "ece": 0.06534097693598934,
+          "signedBias": 0.0009304172529691332,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 3,
+              "meanProbability": 0.15791241548989762,
+              "observedRate": 0
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 6,
+              "meanProbability": 0.32880963657994894,
+              "observedRate": 0.5
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 15,
+              "meanProbability": 0.5190279495413679,
+              "observedRate": 0.4666666666666667
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 13,
+              "meanProbability": 0.6877665245386015,
+              "observedRate": 0.6923076923076923
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 1,
+              "meanProbability": 0.8623767275411024,
+              "observedRate": 1
+            }
+          ]
+        },
+        "series": {
+          "correct": 23,
+          "ties": 0,
+          "accuracy": 0.6052631578947368,
+          "brier": 0.2216215039846212,
+          "logLoss": 0.626998331530342,
+          "ece": 0.14606663306985349,
+          "signedBias": 0.006595082596876049,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 4,
+              "meanProbability": 0.12622505459944855,
+              "observedRate": 0
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 8,
+              "meanProbability": 0.34874093520014326,
+              "observedRate": 0.5
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 9,
+              "meanProbability": 0.53794088097637,
+              "observedRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 15,
+              "meanProbability": 0.6930448252846712,
+              "observedRate": 0.5333333333333333
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 2,
+              "meanProbability": 0.8593225653124759,
+              "observedRate": 1
+            }
+          ]
+        }
+      },
+      "favoriteBands": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 16,
+          "wins": 8,
+          "observedRate": 0.5,
+          "meanConfidence": {
+            "map": 0.5526185723505392,
+            "midpoint": 0.5655440632463115,
+            "series": 0.5784695541420839
+          }
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 13,
+          "wins": 8,
+          "observedRate": 0.6153846153846154,
+          "meanConfidence": {
+            "map": 0.6287656060599444,
+            "midpoint": 0.6585589015739864,
+            "series": 0.6883521970880287
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 7,
+          "wins": 5,
+          "observedRate": 0.7142857142857143,
+          "meanConfidence": {
+            "map": 0.7326545576511433,
+            "midpoint": 0.7777007718859752,
+            "series": 0.8227469861208071
+          }
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 2,
+          "wins": 2,
+          "observedRate": 1,
+          "meanConfidence": {
+            "map": 0.8273996796753198,
+            "midpoint": 0.8740014153899976,
+            "series": 0.9206031511046755
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        }
+      ]
+    },
+    "18324": {
+      "n": 49,
+      "models": {
+        "map": {
+          "correct": 27,
+          "ties": 0,
+          "accuracy": 0.5510204081632653,
+          "brier": 0.23946855502618797,
+          "logLoss": 0.6721820391272102,
+          "ece": 0.07724472831131197,
+          "signedBias": -0.012393922506311647,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 10,
+              "meanProbability": 0.2985014872772395,
+              "observedRate": 0.4
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 25,
+              "meanProbability": 0.5177883929452413,
+              "observedRate": 0.48
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 12,
+              "meanProbability": 0.6515698485163188,
+              "observedRate": 0.75
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 2,
+              "meanProbability": 0.822067459295738,
+              "observedRate": 0.5
+            }
+          ]
+        },
+        "midpoint": {
+          "correct": 27,
+          "ties": 0,
+          "accuracy": 0.5510204081632653,
+          "brier": 0.242467715090272,
+          "logLoss": 0.680333428337527,
+          "ece": 0.0486729259453518,
+          "signedBias": -0.008010424319288386,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 4,
+              "meanProbability": 0.16684301564571513,
+              "observedRate": 0.25
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 8,
+              "meanProbability": 0.33733614946404344,
+              "observedRate": 0.375
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 18,
+              "meanProbability": 0.5136220366789503,
+              "observedRate": 0.5555555555555556
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 17,
+              "meanProbability": 0.6622390959068978,
+              "observedRate": 0.6470588235294118
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 2,
+              "meanProbability": 0.8690833297106453,
+              "observedRate": 0.5
+            }
+          ]
+        },
+        "series": {
+          "correct": 27,
+          "ties": 0,
+          "accuracy": 0.5510204081632653,
+          "brier": 0.2471040927932157,
+          "logLoss": 0.6952019372296674,
+          "ece": 0.09379039835324054,
+          "signedBias": -0.0036269261322650886,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 4,
+              "meanProbability": 0.11883838066809077,
+              "observedRate": 0.25
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 9,
+              "meanProbability": 0.31652279802992783,
+              "observedRate": 0.4444444444444444
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 16,
+              "meanProbability": 0.5180760528227124,
+              "observedRate": 0.5625
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 16,
+              "meanProbability": 0.6718010414331168,
+              "observedRate": 0.5625
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 4,
+              "meanProbability": 0.8650471016210075,
+              "observedRate": 0.75
+            }
+          ]
+        }
+      },
+      "favoriteBands": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 25,
+          "wins": 11,
+          "observedRate": 0.44,
+          "meanConfidence": {
+            "map": 0.5538975742702403,
+            "midpoint": 0.5670784615928508,
+            "series": 0.5802593489154614
+          }
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 15,
+          "wins": 9,
+          "observedRate": 0.6,
+          "meanConfidence": {
+            "map": 0.6355841762137341,
+            "midpoint": 0.6667208564155059,
+            "series": 0.6978575366172779
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 7,
+          "wins": 6,
+          "observedRate": 0.8571428571428571,
+          "meanConfidence": {
+            "map": 0.7571515237453456,
+            "midpoint": 0.8035665774363908,
+            "series": 0.8499816311274362
+          }
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 2,
+          "wins": 1,
+          "observedRate": 0.5,
+          "meanConfidence": {
+            "map": 0.822067459295738,
+            "midpoint": 0.8690833297106453,
+            "series": 0.9160992001255525
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        }
+      ]
+    },
+    "18358": {
+      "n": 38,
+      "models": {
+        "map": {
+          "correct": 22,
+          "ties": 0,
+          "accuracy": 0.5789473684210527,
+          "brier": 0.2519915177063434,
+          "logLoss": 0.6998167660775348,
+          "ece": 0.15118518603420125,
+          "signedBias": -0.15118518603420122,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 9,
+              "meanProbability": 0.3000617106739464,
+              "observedRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 19,
+              "meanProbability": 0.5089330825080662,
+              "observedRate": 0.631578947368421
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 10,
+              "meanProbability": 0.6884678966981576,
+              "observedRate": 0.7
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            }
+          ]
+        },
+        "midpoint": {
+          "correct": 22,
+          "ties": 0,
+          "accuracy": 0.5789473684210527,
+          "brier": 0.25756575638917173,
+          "logLoss": 0.7148451952238352,
+          "ece": 0.1492702409935496,
+          "signedBias": -0.14927024099354957,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 3,
+              "meanProbability": 0.18596628160321785,
+              "observedRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 8,
+              "meanProbability": 0.31825521737962625,
+              "observedRate": 0.5
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 13,
+              "meanProbability": 0.499430690205279,
+              "observedRate": 0.6923076923076923
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 14,
+              "meanProbability": 0.6950850918378446,
+              "observedRate": 0.7142857142857143
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            }
+          ]
+        },
+        "series": {
+          "correct": 22,
+          "ties": 0,
+          "accuracy": 0.5789473684210527,
+          "brier": 0.264998392746348,
+          "logLoss": 0.7376256071379699,
+          "ece": 0.1876458754299253,
+          "signedBias": -0.1473552959528978,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 3,
+              "meanProbability": 0.1382769028216164,
+              "observedRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 9,
+              "meanProbability": 0.29755942284145726,
+              "observedRate": 0.5555555555555556
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 12,
+              "meanProbability": 0.5078013677910451,
+              "observedRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 11,
+              "meanProbability": 0.7059564554603202,
+              "observedRate": 0.6363636363636364
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 3,
+              "meanProbability": 0.8161652720652848,
+              "observedRate": 1
+            }
+          ]
+        }
+      },
+      "favoriteBands": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 19,
+          "wins": 12,
+          "observedRate": 0.631578947368421,
+          "meanConfidence": {
+            "map": 0.5520463403979001,
+            "midpoint": 0.5647551593472367,
+            "series": 0.5774639782965737
+          }
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 10,
+          "wins": 4,
+          "observedRate": 0.4,
+          "meanConfidence": {
+            "map": 0.6586104994560749,
+            "midpoint": 0.6938212045070314,
+            "series": 0.729031909557988
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 9,
+          "wins": 6,
+          "observedRate": 0.6666666666666666,
+          "meanConfidence": {
+            "map": 0.7331131751505899,
+            "midpoint": 0.7782620454015822,
+            "series": 0.8234109156525743
+          }
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        }
+      ]
+    },
+    "18375": {
+      "n": 13,
+      "models": {
+        "map": {
+          "correct": 9,
+          "ties": 0,
+          "accuracy": 0.6923076923076923,
+          "brier": 0.1920791749403414,
+          "logLoss": 0.5672086572476142,
+          "ece": 0.1845157438686652,
+          "signedBias": -0.10604733102503253,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 1,
+              "meanProbability": 0.30140774463894787,
+              "observedRate": 0
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 6,
+              "meanProbability": 0.5185566688651609,
+              "observedRate": 0.8333333333333334
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 6,
+              "meanProbability": 0.7014394898074441,
+              "observedRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            }
+          ]
+        },
+        "midpoint": {
+          "correct": 9,
+          "ties": 0,
+          "accuracy": 0.6923076923076923,
+          "brier": 0.18724513562377576,
+          "logLoss": 0.552186804821499,
+          "ece": 0.18719545975004354,
+          "signedBias": -0.08928945662397371,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 1,
+              "meanProbability": 0.2595919376992013,
+              "observedRate": 0
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 5,
+              "meanProbability": 0.5051526087095691,
+              "observedRate": 0.8
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 5,
+              "meanProbability": 0.6753594165240504,
+              "observedRate": 0.6
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 2,
+              "meanProbability": 0.8385425000105211,
+              "observedRate": 1
+            }
+          ]
+        },
+        "series": {
+          "correct": 9,
+          "ties": 0,
+          "accuracy": 0.6923076923076923,
+          "brier": 0.18427352503658737,
+          "logLoss": 0.5396319034731953,
+          "ece": 0.21457733753038358,
+          "signedBias": -0.07253158222291492,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 0,
+              "meanProbability": null,
+              "observedRate": null
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 1,
+              "meanProbability": 0.2177761307594548,
+              "observedRate": 0
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 5,
+              "meanProbability": 0.506163116521844,
+              "observedRate": 0.8
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 4,
+              "meanProbability": 0.6763803196847727,
+              "observedRate": 0.5
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 3,
+              "meanProbability": 0.8676588129981132,
+              "observedRate": 1
+            }
+          ]
+        }
+      },
+      "favoriteBands": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 6,
+          "wins": 4,
+          "observedRate": 0.6666666666666666,
+          "meanConfidence": {
+            "map": 0.5404034725167461,
+            "midpoint": 0.5503389994078267,
+            "series": 0.5602745262989072
+          }
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 4,
+          "wins": 2,
+          "observedRate": 0.5,
+          "meanConfidence": {
+            "map": 0.6471613223432384,
+            "midpoint": 0.6802418728637082,
+            "series": 0.713322423384178
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 3,
+          "wins": 3,
+          "observedRate": 1,
+          "meanConfidence": {
+            "map": 0.772861301610921,
+            "midpoint": 0.8202600573045172,
+            "series": 0.8676588129981132
+          }
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        }
+      ]
+    },
+    "18920": {
+      "n": 34,
+      "models": {
+        "map": {
+          "correct": 18,
+          "ties": 0,
+          "accuracy": 0.5294117647058824,
+          "brier": 0.2576731862825194,
+          "logLoss": 0.7132628634775127,
+          "ece": 0.20395678613231588,
+          "signedBias": -0.13215394057105356,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 1,
+              "meanProbability": 0.15985162813940088,
+              "observedRate": 1
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 6,
+              "meanProbability": 0.3167868355595245,
+              "observedRate": 0.8333333333333334
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 18,
+              "meanProbability": 0.512258243030081,
+              "observedRate": 0.4444444444444444
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 7,
+              "meanProbability": 0.6573483789551613,
+              "observedRate": 0.8571428571428571
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 2,
+              "meanProbability": 0.8120531759300209,
+              "observedRate": 1
+            }
+          ]
+        },
+        "midpoint": {
+          "correct": 18,
+          "ties": 0,
+          "accuracy": 0.5294117647058824,
+          "brier": 0.26411596577168067,
+          "logLoss": 0.73206521428328,
+          "ece": 0.1430695313913142,
+          "signedBias": -0.12908667419956354,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 1,
+              "meanProbability": 0.11417001299326636,
+              "observedRate": 1
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 7,
+              "meanProbability": 0.29327839234894393,
+              "observedRate": 0.7142857142857143
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 15,
+              "meanProbability": 0.5101918828069962,
+              "observedRate": 0.5333333333333333
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 8,
+              "meanProbability": 0.6547135715324699,
+              "observedRate": 0.625
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 3,
+              "meanProbability": 0.8511158344714197,
+              "observedRate": 1
+            }
+          ]
+        },
+        "series": {
+          "correct": 18,
+          "ties": 0,
+          "accuracy": 0.5294117647058824,
+          "brier": 0.2722106765429731,
+          "logLoss": 0.7606858617255172,
+          "ece": 0.16632276562671344,
+          "signedBias": -0.12601940782807372,
+          "calibration": [
+            {
+              "lower": 0,
+              "upper": 0.2,
+              "n": 1,
+              "meanProbability": 0.06848839784713184,
+              "observedRate": 1
+            },
+            {
+              "lower": 0.2,
+              "upper": 0.4,
+              "n": 9,
+              "meanProbability": 0.28492477093049484,
+              "observedRate": 0.6666666666666666
+            },
+            {
+              "lower": 0.4,
+              "upper": 0.6,
+              "n": 11,
+              "meanProbability": 0.5168324620524433,
+              "observedRate": 0.45454545454545453
+            },
+            {
+              "lower": 0.6,
+              "upper": 0.8,
+              "n": 10,
+              "meanProbability": 0.6700885277473986,
+              "observedRate": 0.7
+            },
+            {
+              "lower": 0.8,
+              "upper": 1,
+              "n": 3,
+              "meanProbability": 0.8988288125243491,
+              "observedRate": 1
+            }
+          ]
+        }
+      },
+      "favoriteBands": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 18,
+          "wins": 9,
+          "observedRate": 0.5,
+          "meanConfidence": {
+            "map": 0.5522590352956745,
+            "midpoint": 0.5650475526804368,
+            "series": 0.5778360700651994
+          }
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 9,
+          "wins": 5,
+          "observedRate": 0.5555555555555556,
+          "meanConfidence": {
+            "map": 0.6439581114937231,
+            "midpoint": 0.6766953754032047,
+            "series": 0.7094326393126864
+          }
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 4,
+          "wins": 2,
+          "observedRate": 0.5,
+          "meanConfidence": {
+            "map": 0.7262736589713686,
+            "midpoint": 0.770398287303841,
+            "series": 0.8145229156363133
+          }
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 3,
+          "wins": 2,
+          "observedRate": 0.6666666666666666,
+          "meanConfidence": {
+            "map": 0.8214182412402136,
+            "midpoint": 0.8683228221882425,
+            "series": 0.9152274031362713
+          }
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observedRate": null,
+          "meanConfidence": {
+            "map": null,
+            "midpoint": null,
+            "series": null
+          }
+        }
+      ]
+    }
+  }
+}
