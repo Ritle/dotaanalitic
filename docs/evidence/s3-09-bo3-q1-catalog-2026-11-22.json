@@ -1,0 +1,153 @@
+{
+  "format": "bo3-q1-calendar-metadata-v1",
+  "provider": "pandascore",
+  "receipts": [
+    {
+      "url": "https://api.pandascore.co/dota2/series?filter%5Byear%5D=2027&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:52:54.062Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/series?range%5Bbegin_at%5D=2027-01-01T00%3A00%3A00Z%2C2027-04-01T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:52:56.642Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/tournaments?range%5Bbegin_at%5D=2027-01-01T00%3A00%3A00Z%2C2027-04-01T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:52:59.347Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/matches/upcoming?range%5Bscheduled_at%5D=2027-01-01T00%3A00%3A00Z%2C2027-04-01T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:53:02.006Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/leagues?search%5Bname%5D=PGL&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:55:09.753Z",
+      "sha256": "b0ac7cccc53ea3e4c94b89745f93c9a044328e075b9813a34744980142c1c75e",
+      "page": 1,
+      "total": 1,
+      "rowCount": 1,
+      "hasNextPage": false,
+      "rows": [
+        {
+          "id": "4108",
+          "name": "PGL",
+          "slug": "pgl"
+        }
+      ]
+    },
+    {
+      "url": "https://api.pandascore.co/leagues/4108/series?sort=id&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:55:12.803Z",
+      "sha256": "9bdccf8839f840449f1d1840254e11a3a423722dd798df031945ae6d19100108",
+      "page": 1,
+      "total": 118,
+      "rowCount": 100,
+      "hasNextPage": true,
+      "rows": [],
+      "projection": "Wallachia seasons 9 and 10 or editions beginning in 2027, by slug or date"
+    },
+    {
+      "url": "https://api.pandascore.co/leagues/4108/series?sort=id&page=2&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:55:15.522Z",
+      "sha256": "baaf98055e9a089263fe2d6448f77c2d1d9feadd888d0b7bbd7e1ecc340de371",
+      "page": 2,
+      "total": 118,
+      "rowCount": 18,
+      "hasNextPage": false,
+      "rows": [
+        {
+          "id": "10989",
+          "leagueId": "4108",
+          "name": "Wallachia season 9 2026",
+          "slug": "pgl-wallachia-9-2026",
+          "beginAt": "2026-09-19T07:00:00Z",
+          "endAt": "2026-09-27T15:49:00Z",
+          "stages": [
+            {
+              "id": "21967",
+              "name": "Group Stage"
+            },
+            {
+              "id": "22010",
+              "name": "Playoffs"
+            }
+          ]
+        }
+      ],
+      "projection": "Wallachia seasons 9 and 10 or editions beginning in 2027, by slug or date"
+    }
+  ],
+  "openDota": {
+    "url": "https://api.opendota.com/api/leagues",
+    "sha256": "63aa536acc95d0c41dff818f27d26a80388331882b737c475fee7611fabd1f73",
+    "fetchedAt": "2026-11-21T21:55:16.513Z",
+    "rowsScanned": 10415,
+    "filter": "wallachia\\D*(?:9|10|ix|x)\\b|(?:fissure|pari universe).*2027|2027.*(?:fissure|pari universe)|clavision|dota.?pit.*2027",
+    "rows": [
+      {
+        "id": "18359",
+        "name": "Clavision DOTA2 Masters 2025: Snow-Ruyi"
+      },
+      {
+        "id": "16901",
+        "name": "Clavision DOTA League S1 : Snow-Ruyi"
+      }
+    ]
+  },
+  "planning": {
+    "baseEdition": "DreamLeague Season 30",
+    "basePlanned": 81,
+    "additionalEditionAssumed": true,
+    "illustrativeOnly": true,
+    "scenarios": [
+      {
+        "additionalPlanned": 19,
+        "total": 100,
+        "minimumEligible": 100,
+        "maximumUnavailable": 0
+      },
+      {
+        "additionalPlanned": 33,
+        "total": 114,
+        "minimumEligible": 100,
+        "maximumUnavailable": 14
+      },
+      {
+        "additionalPlanned": 44,
+        "total": 125,
+        "minimumEligible": 100,
+        "maximumUnavailable": 25
+      },
+      {
+        "additionalPlanned": 46,
+        "total": 127,
+        "minimumEligible": 102,
+        "maximumUnavailable": 25
+      }
+    ],
+    "additionalConfirmedBo3": 0,
+    "registrationPerformed": false
+  }
+}
