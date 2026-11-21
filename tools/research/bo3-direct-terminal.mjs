@@ -19,7 +19,8 @@ const journalSchema = z.object({
   inventory: z.array(z.object({ ...binding, bestOf: z.number().int().positive().nullable(),
     status: z.enum(['played','cancelled','unknown']) }).strict().refine(r => BigInt(r.teamA) < BigInt(r.teamB))),
   journal: z.array(z.object({ ...binding, id, cutoffUs: us, committedUs: us.nullable(), scheduledUs: us,
-    eloDifference: z.number().nullable(), direct: z.number().min(0).max(1).nullable(), fives: fives.nullable() }).strict()
+    eloDifference: z.number().nullable(), direct: z.number().min(0).max(1).nullable(), fives: fives.nullable(),
+    bindingVerified: z.boolean().optional() }).strict()
     .refine(r => r.direct === (r.eloDifference === null ? null : eloLink(r.eloDifference)), 'issued score mismatch')
     .refine(r => r.direct === null || r.fives !== null, 'issued score without both fives')),
   results: z.array(z.object({ seriesId: id, actualStartUs: us.nullable(), verifiedWinnerId: id.nullable(),
@@ -37,7 +38,7 @@ assert.equal(digest(rulesBytes), JSON.parse(protocol).sourcePolicies.quality.sha
 const rules = JSON.parse(rulesBytes).evaluation;
 
 function attemptReason(row, match, result) {
-  if (row.editionId !== match.editionId || row.teamA !== match.teamA || row.teamB !== match.teamB) return 'BINDING_MISMATCH';
+  if (row.bindingVerified === false || row.editionId !== match.editionId || row.teamA !== match.teamA || row.teamB !== match.teamB) return 'BINDING_MISMATCH';
   if (row.direct === null) return 'FORECAST_UNAVAILABLE';
   if (row.committedUs === null) return 'NO_COMMIT_WITNESS';
   if (BigInt(row.cutoffUs) > BigInt(row.committedUs)) return 'CUTOFF_AFTER_ISSUE';

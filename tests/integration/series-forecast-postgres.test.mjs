@@ -10,8 +10,11 @@ import {rehearsalInput} from '../fixtures/series-forecast-rehearsal.mjs';
 import {editionHttpComparison} from '../fixtures/bo3-edition-http-comparison.mjs';
 import {captureScheduledRehearsal,reviewRehearsalTiming,reviewRehearsalSample} from '../../tools/research/series-forecast-postgres.mjs';
 import {reviewEditionCoverage} from '../../tools/research/series-edition-coverage.mjs';
+import {assessPostgresRehearsal} from '../../tools/research/bo3-direct-postgres.mjs';
+import {prepareSeriesRehearsal} from '../../tools/research/series-forecast-rehearsal.mjs';
+import {FreshPageScheduleTargetRepository} from '../../packages/db/dist/schedule-page-freshness.js';
 import {sql} from '../../packages/db/dist/index.js';
-import {registrySha} from '../../packages/db/dist/v1-registry.js';
+import {registryHash,registrySha} from '../../packages/db/dist/v1-registry.js';
 
 let database,db;
 beforeAll(async()=>{
@@ -33,14 +36,14 @@ async function setup(id,age=1000,editionId='8') {
   input.scenario.cutoffAtUs=cutoff;
   return {input,match,binding:{snapshotSha256:observation.sha,providerTeamAId:'74',providerTeamBId:'75'}};
 }
-async function result(match,start,edition=match.eventSeries.providerEventSeriesId) {
+async function result(match,start,edition=match.eventSeries.providerEventSeriesId, {participants=[],winner='74'}={}) {
   const t=Date.parse(start),at=ms=>new Date(t+ms).toISOString(),id=match.providerMatchId;
   const game=(n,begin,end)=>({id:String(100+n),match_id:id,position:n,status:'finished',finished:true,
-    forfeit:false,begin_at:begin,end_at:end,winner:{type:'Team',id:'74'}});
+    forfeit:false,begin_at:begin,end_at:end,winner:{type:'Team',id:winner},syntheticParticipants:participants[n-1]});
   const data={id,name:'Synthetic BO3',status:'finished',videogame:{slug:'dota-2'},number_of_games:3,
     match_type:'best_of',forfeit:false,draw:false,game_advantage:null,begin_at:at(-5000),end_at:at(20),
     league_id:'72',serie_id:edition,tournament_id:'71',opponents:['75','74'].map(id=>({type:'Team',opponent:{id,name:null}})),
-    winner_type:'Team',winner_id:'74',results:[{team_id:'74',score:2},{team_id:'75',score:0}],
+    winner_type:'Team',winner_id:winner,results:['74','75'].map(team_id=>({team_id,score:team_id===winner?2:0})),
     games:[game(2,at(12),at(20)),game(1,start,at(10))]};
   await sql`SELECT pg_sleep_until(${at(21)}::timestamptz)`.execute(db);
   const source={provider:'pandascore',endpoint:'/matches/'+id,adapterVersion:'synthetic-bo3-result-test',
@@ -189,4 +192,82 @@ test('unknown scope never yields a percentage; complete empty editions have zero
   }
   await expect(review({matches:[row,{...row,stageId:'71'}]})).rejects.toThrow('duplicate');
   await expect(reviewEditionCoverage(db,JSON.stringify(manifest),'0'.repeat(64))).rejects.toThrow('digest');
+});
+
+test('direct BO3 assessment reconciles committed forecasts with independent game observations at microsecond precision',async()=>{
+  const scope = {format:'synthetic-direct-edition-v1', leagueId:'72', editionId:'901', complete:true,
+    matches:Array.from({length:10}, (_,i)=>({seriesId:String(9101+i), stageId:'71', teamA:'3', teamB:'8',
+      providerA:'74', providerB:'75', status:i===8?'cancelled':'played', bestOf:i===9?5:3}))};
+  const review = (inventory=scope) => {
+    const text = JSON.stringify(inventory);
+    return assessPostgresRehearsal(db,text,registrySha(text));
+  };
+  // Independent post-game observations: accounts 101..105 are team 74.
+  // Reverse slot order and switch sides across maps to exercise the binding.
+  function observed(radiantA, replacement=false) {
+    const players = Array.from({length:10}, (_,i)=>({slot:(i<5)===radiantA ? i%5 : 128+i%5,
+      accountId:String(i===1 && replacement ? 201 : 101+i)})).reverse();
+    return {radiantTeamId:radiantA?'74':'75', direTeamId:radiantA?'75':'74',players};
+  }
+  const incomplete = observed(false);
+  incomplete.players[0].slot = incomplete.players[1].slot;
+  for (const [index, delta] of [1,1,1,0,-1,null,null,null].entries()) {
+    if (index===6) {
+      const match=syntheticTargetMatch({providerMatchId:scope.matches[index].seriesId});
+      await result(match,new Date(Date.now()-1000).toISOString(),scope.editionId);
+      continue;
+    }
+    const {input,match,binding} = await setup(scope.matches[index].seriesId,1000,scope.editionId);
+    if (index===5) input.history.maps=[];
+    const receipt = await captureScheduledRehearsal(db,input,binding);
+    if (delta===null) continue;
+    const {start} = (await sql`SELECT to_char((${receipt.committedBy}::timestamptz
+      + ${delta}::integer * interval '1 microsecond') AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS start`.execute(db)).rows[0];
+    await result(match,start,scope.editionId,{winner:index===1?'75':'74',
+      participants:[index===2?incomplete:observed(false,index===1),observed(true,index===0)]});
+  }
+  const checked = await review();
+  expect(await review()).toEqual(checked);
+  expect(checked.report).toMatchObject({denominator:8,primaryCount:1,coverage:0.125,allIssuedWithWinner:3,
+    registered:false,deployable:false,outside:['9109','9110'],assessment:{passed:false,direct:{n:1,correct:1}},
+    allIssuedMetrics:{n:3,correct:2}});
+  expect(checked.report.played.map(r=>r.reason)).toEqual([null,'FIRST_FIVES_CHANGED','FIRST_FIVES_UNKNOWN',
+    'NO_ELIGIBLE_ISSUE','NO_ELIGIBLE_ISSUE','NO_ELIGIBLE_ISSUE','NO_ATTEMPT','NO_ELIGIBLE_ISSUE']);
+  expect(checked.report.played[0]).toMatchObject({journalId:'9101',laterChange:'changed'});
+  expect(checked.results[1].verifiedWinnerId).toBe('8');
+  expect(checked.results[2].firstFives).toBeNull();
+  expect(checked.evidence.slice(0,5).map(e=>BigInt(e.actualStartUs)-BigInt(e.committedUs))).toEqual([1n,1n,1n,0n,-1n]);
+  expect(checked.report.played.slice(3,6).map(r=>r.attempts[0].reason)).toEqual(
+    ['NOT_BEFORE_FIRST_MAP','NOT_BEFORE_FIRST_MAP','FORECAST_UNAVAILABLE']);
+  expect(checked.evidence.every(e=>e.candidateRecorded)).toBe(true);
+  const wrongStage = structuredClone(scope);
+  wrongStage.matches[0].stageId='73';
+  expect((await review(wrongStage)).report.played[0].attempts[0].reason).toBe('BINDING_MISMATCH');
+  const omitted = {...scope,matches:scope.matches.slice(1)};
+  expect((await review(omitted)).report).toMatchObject({denominator:null,coverage:null,assessment:null,unlisted:['9101']});
+  const omittedWithoutForecast = {...scope,matches:scope.matches.filter(m=>m.seriesId!=='9107')};
+  expect(await review(omittedWithoutForecast)).toMatchObject({unlistedResultIds:['9107'],
+    report:{denominator:null,coverage:null,assessment:null}});
+});
+
+test('a committed legacy receipt stays in the denominator without acquiring a direct forecast on retry',async()=>{
+  const id='9201', editionId='902';
+  const {input,binding,match} = await setup(id,1000,editionId);
+  const preview = await new FreshPageScheduleTargetRepository(db).preview(id);
+  expect(preview.eligible).toBe(true);
+  const {recordedAt:preparedAt,issuedAt,...calculation} = await prepareSeriesRehearsal(input,preview.checkedAt);
+  expect(issuedAt).toBeTruthy();
+  const legacy = JSON.stringify({format:'bo3-pg-rehearsal-v1',preparedAt,binding,observation:preview.observation,calculation});
+  const sha = registrySha(legacy);
+  await sql`INSERT INTO bo3_rehearsal.forecasts(match_id,request_sha,receipt_text,receipt_sha)
+    VALUES(${id},${registryHash({input,binding})},${legacy},${sha})`.execute(db);
+  const retry = await captureScheduledRehearsal(db,input,binding);
+  expect(retry.sha256).toBe(sha);
+  await result(match,new Date(Date.parse(retry.committedBy)+3).toISOString());
+  const inventory = JSON.stringify({format:'synthetic-direct-edition-v1',leagueId:'72',editionId,complete:true,
+    matches:[{seriesId:id,stageId:'71',teamA:'3',teamB:'8',providerA:'74',providerB:'75',bestOf:3,status:'played'}]});
+  const {report,evidence} = await assessPostgresRehearsal(db,inventory,registrySha(inventory));
+  expect(evidence[0]).toMatchObject({candidateRecorded:false,timing:'BEFORE_FIRST_MAP'});
+  expect(report).toMatchObject({denominator:1, coverage:0, allIssuedWithWinner:0,
+    played:[{journalId:null,attempts:[{id,reason:'FORECAST_UNAVAILABLE'}]}]});
 });
