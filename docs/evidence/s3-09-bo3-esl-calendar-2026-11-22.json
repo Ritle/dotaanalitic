@@ -1,0 +1,362 @@
+{
+  "format": "bo3-esl-calendar-review-v1",
+  "provider": "pandascore",
+  "receipts": [
+    {
+      "url": "https://api.pandascore.co/leagues/4125/series?filter%5Bseason%5D=30%2C31&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:37:42.397Z",
+      "sha256": "301b4719340f38c8d5ba7318bb2dad7c21fde4b1ff90f414f0bb5270a96ea6a7",
+      "total": 12,
+      "hasNextPage": false,
+      "rows": [
+        {
+          "id": "11107",
+          "leagueId": "4125",
+          "name": "China Closed Qualifier season 30 2026",
+          "slug": "dreamleague-china-closed-qualifier-30-2026",
+          "beginAt": "2026-10-13T04:00:00Z",
+          "endAt": "2026-10-15T10:55:00Z",
+          "stages": [
+            {
+              "id": "22193",
+              "name": "Playoffs"
+            }
+          ]
+        },
+        {
+          "id": "11105",
+          "leagueId": "4125",
+          "name": "South America Open Qualifier 2 season 30 2026",
+          "slug": "dreamleague-south-america-open-qualifier-2-30-2026",
+          "beginAt": "2026-10-11T22:50:00Z",
+          "endAt": "2026-10-13T02:31:00Z",
+          "stages": [
+            {
+              "id": "22189",
+              "name": "Playoffs"
+            }
+          ]
+        },
+        {
+          "id": "11099",
+          "leagueId": "4125",
+          "name": "Southeast Asia Closed Qualifier season 30 2026",
+          "slug": "dreamleague-southeast-asia-closed-qualifier-30-2026",
+          "beginAt": "2026-10-15T04:00:00Z",
+          "endAt": "2026-10-17T13:00:00Z",
+          "stages": [
+            {
+              "id": "22180",
+              "name": "Playoffs"
+            }
+          ]
+        },
+        {
+          "id": "11098",
+          "leagueId": "4125",
+          "name": "Western Europe Closed Qualifier season 30 2026",
+          "slug": "dreamleague-western-europe-closed-qualifier-30-2026",
+          "beginAt": "2026-10-15T10:00:00Z",
+          "endAt": "2026-10-17T16:26:00Z",
+          "stages": [
+            {
+              "id": "22179",
+              "name": "Playoffs"
+            }
+          ]
+        },
+        {
+          "id": "11097",
+          "leagueId": "4125",
+          "name": "South America Closed Qualifier season 30 2026",
+          "slug": "dreamleague-south-america-closed-qualifier-30-2026",
+          "beginAt": "2026-10-13T17:00:00Z",
+          "endAt": "2026-10-16T01:33:00Z",
+          "stages": [
+            {
+              "id": "22178",
+              "name": "Playoffs"
+            }
+          ]
+        },
+        {
+          "id": "11096",
+          "leagueId": "4125",
+          "name": "Eastern Europe Closed Qualifier season 30 2026",
+          "slug": "dreamleague-eastern-europe-closed-qualifier-30-2026",
+          "beginAt": "2026-10-13T09:00:00Z",
+          "endAt": "2026-10-15T16:22:00Z",
+          "stages": [
+            {
+              "id": "22177",
+              "name": "Playoffs"
+            }
+          ]
+        },
+        {
+          "id": "11094",
+          "leagueId": "4125",
+          "name": "Southeast Asia Open Qualifier 2 season 30 2026",
+          "slug": "dreamleague-southeast-asia-open-qualifier-2-30-2026",
+          "beginAt": "2026-10-11T08:00:00Z",
+          "endAt": "2026-10-12T13:00:00Z",
+          "stages": [
+            {
+              "id": "22175",
+              "name": "Playoffs"
+            }
+          ]
+        },
+        {
+          "id": "11091",
+          "leagueId": "4125",
+          "name": "China Open Qualifier 2 season 30 2026",
+          "slug": "dreamleague-china-open-qualifier-2-30-2026",
+          "beginAt": "2026-10-12T06:00:00Z",
+          "endAt": "2026-10-12T09:15:00Z",
+          "stages": [
+            {
+              "id": "22169",
+              "name": "Playoffs"
+            }
+          ]
+        },
+        {
+          "id": "11089",
+          "leagueId": "4125",
+          "name": "South America Open Qualifier 1 season 30 2026",
+          "slug": "dreamleague-south-america-open-qualifier-1-30-2026",
+          "beginAt": "2026-10-09T23:15:00Z",
+          "endAt": "2026-10-11T00:28:00Z",
+          "stages": [
+            {
+              "id": "22167",
+              "name": "Playoffs"
+            }
+          ]
+        },
+        {
+          "id": "11088",
+          "leagueId": "4125",
+          "name": "Western Europe Open Qualifier 1 season 30 2026",
+          "slug": "dreamleague-western-europe-open-qualifier-1-30-2026",
+          "beginAt": "2026-10-09T14:00:00Z",
+          "endAt": "2026-10-10T17:45:00Z",
+          "stages": [
+            {
+              "id": "22166",
+              "name": "Playoffs"
+            }
+          ]
+        },
+        {
+          "id": "11087",
+          "leagueId": "4125",
+          "name": "Eastern Europe Open Qualifier 1 season 30 2026",
+          "slug": "dreamleague-eastern-europe-open-qualifier-1-30-2026",
+          "beginAt": "2026-10-09T13:00:00Z",
+          "endAt": "2026-10-10T13:45:00Z",
+          "stages": [
+            {
+              "id": "22165",
+              "name": "Playoffs"
+            }
+          ]
+        },
+        {
+          "id": "11084",
+          "leagueId": "4125",
+          "name": "China Open Qualifier 1 season 30 2026",
+          "slug": "dreamleague-china-open-qualifier-1-30-2026",
+          "beginAt": "2026-10-09T06:00:00Z",
+          "endAt": "2026-10-10T11:01:00Z",
+          "stages": [
+            {
+              "id": "22158",
+              "name": "Playoffs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.pandascore.co/leagues/4125/series?range%5Bbegin_at%5D=2026-12-01T00%3A00%3A00Z%2C2027-02-02T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:37:44.987Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/leagues/4125/tournaments?range%5Bbegin_at%5D=2026-12-01T00%3A00%3A00Z%2C2027-02-02T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:37:47.643Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/leagues/4125/matches/upcoming?range%5Bscheduled_at%5D=2026-12-01T00%3A00%3A00Z%2C2027-02-02T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:37:50.309Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/series?range%5Bbegin_at%5D=2027-04-03T00%3A00%3A00Z%2C2027-04-13T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:37:53.070Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/tournaments?range%5Bbegin_at%5D=2027-04-03T00%3A00%3A00Z%2C2027-04-13T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:37:55.739Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/matches/upcoming?range%5Bscheduled_at%5D=2027-04-03T00%3A00%3A00Z%2C2027-04-13T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:37:58.337Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/leagues?search%5Bname%5D=ESL+One&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:38:01.408Z",
+      "sha256": "30bca679f8b950c82b9615d765abb4c5146b9552793083c841bba242698fc803",
+      "total": 1,
+      "hasNextPage": false,
+      "rows": [
+        {
+          "id": "4114",
+          "name": "ESL One",
+          "slug": "esl-one"
+        }
+      ]
+    },
+    {
+      "url": "https://api.pandascore.co/leagues/4114/series?filter%5Byear%5D=2027&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T21:38:04.154Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    }
+  ],
+  "openDota": {
+    "url": "https://api.opendota.com/api/leagues",
+    "fetchedAt": "2026-11-21T21:38:40.676Z",
+    "sha256": "ddc6965d4c8db1ed2163eb657b6879d4aeed2c7681765bec070fc42a9ff1b0ec",
+    "rowsScanned": 10415,
+    "matches": [
+      {
+        "id": "20359",
+        "name": "DreamLeague Season 30 Qualifiers"
+      }
+    ]
+  },
+  "review": {
+    "asOf": "2026-11-21T21:38:40.676Z",
+    "plan": {
+      "path": "tools/research/series-bo3-esl-capacity-2026-11-21.json",
+      "sha256": "bf870a4fee7f18780d8f27ed95615a9633e2807900ffe320849c79059e5942c3"
+    },
+    "protocol": {
+      "path": "tools/research/bo3-direct-prospective-policy.json",
+      "sha256": "86ead7f8fabac1fd123507bde200d58f9ebf1c3ae6b09f8c548bf55774cf2fa6"
+    },
+    "reviewBefore": "2026-12-01T00:00:00.000Z",
+    "plannedBo3": {
+      "total": 90,
+      "fromVerifiedEditions": 0,
+      "minimumEligible": 100,
+      "minimumCoverage": 0.8,
+      "minimumEditions": 2
+    },
+    "capacity": {
+      "minimumEligibleAtPlannedVolume": 100,
+      "minimumCoverageAtPlannedVolume": null,
+      "maximumUnavailableAtPlannedVolume": null,
+      "planningTargetAtMinimumCoverage": 125,
+      "extraPlannedToTarget": 35
+    },
+    "issues": [
+      "EDITION_SCOPE_UNCONFIRMED",
+      "PLANNED_BO3_UNKNOWN",
+      "PLANNED_BO3_BELOW_MINIMUM",
+      "EXPOSURE_INVENTORY_INCOMPLETE"
+    ],
+    "scopeReady": false,
+    "collectionAllowed": false
+  },
+  "exposureCrosscheck": {
+    "restoredReport": "docs/evidence/s3-04-dl30-exposure-refresh-r2.json",
+    "sha256": "0589842c1c04e69afa54f287611aa6bcd1d5229bec0891cfb22b8919dc0e10ed",
+    "previousIdsRetained": true,
+    "counts": {
+      "maps": 5692,
+      "openDotaSeries": 1795,
+      "pandaScoreSeries": 18
+    },
+    "developmentExclusions": [
+      {
+        "evidence": "docs/evidence/s3-09-dl25-spirit-chimera-map-link.json",
+        "sha256": "2fc5a40e8220210f7e191e8be5d42f8dc484cb556c1fc14fa0e8b6a0c5e21ba6",
+        "mapIds": [
+          "8195843134",
+          "8196015197",
+          "8196103081"
+        ],
+        "series": [
+          {
+            "provider": "opendota",
+            "id": "953894",
+            "alreadyInRestoredInventory": true
+          },
+          {
+            "provider": "pandascore",
+            "id": "1126260",
+            "alreadyInRestoredInventory": false
+          }
+        ]
+      },
+      {
+        "evidence": "docs/evidence/s3-09-essence-prematch.json",
+        "sha256": "c44156ce297aaf6a76fbb9f4f64f07464eba7a286cac8e055571fbfe0955b7a7",
+        "mapIds": [
+          "9086875606",
+          "9086957012",
+          "9087068600"
+        ],
+        "series": [
+          {
+            "provider": "opendota",
+            "id": "1167468",
+            "alreadyInRestoredInventory": false
+          },
+          {
+            "provider": "pandascore",
+            "id": "1793320",
+            "alreadyInRestoredInventory": true
+          }
+        ]
+      }
+    ]
+  }
+}
