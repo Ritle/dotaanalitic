@@ -1,0 +1,2910 @@
+{
+  "format": "bo3-refreshed-lineup-coverage-v1",
+  "sources": {
+    "bo3-freshness-import": "e5d46e7da3f3a308b64c6fd9ea3f6fa98e53ab86b5588772665e6fdc0dfba4d1",
+    "bo3-queue-coverage": "1d20a9385fca2ad7ba553795054274cbf143c210b54aaf377abcf4e802ad81f4",
+    "bo3-freshness-actual": "e2526c8cfc3ebbbbbdb6d528b1c112179c68175bcefeb0ac8bd0a2face1c963a",
+    "wallachia-bo3-registration": "eb5b489664890ac9d5d80efc81963394b05183c4ee5997d95d39e9a4b4ca6a3c",
+    "four-edition-bo3-registration": "040a8de57c9fb4b5a7c0de5c208af4c18b358bf822cf33f4221ded6f171e4bbe"
+  },
+  "inventory": {
+    "path": ".tools/s309-bo3-refresh-7abc532612ffd4c9.json",
+    "sha256": "7abc532612ffd4c9e5356dd39c0ed586eab04dd127f9ec412fd2919459c913a7"
+  },
+  "archives": [
+    {
+      "path": ".tools/s309-wallachia-replayed-inventory-profiles.json",
+      "sha256": "a48a89f8c05f8edaee7ff3183dc688d8a0c9054ef1437de4658c1d69079bfab1",
+      "editions": [
+        "17891",
+        "18058",
+        "18358"
+      ]
+    },
+    {
+      "path": ".tools/s309-wallachia-replayed-inventory-profiles-four-edition.json",
+      "sha256": "66da6d7b3a739ef0e9ee23b5cbb5113667ad7883264881b5560b7792f033eebd",
+      "editions": [
+        "17419",
+        "18324",
+        "18375",
+        "18920"
+      ]
+    }
+  ],
+  "minimumMapsPerPlayer": 5,
+  "denominator": 268,
+  "registered": 215,
+  "ready": 199,
+  "identityBlocked": 11,
+  "historyShort": 5,
+  "missingScenario": 53,
+  "preStartReady": 0,
+  "targetSeriesScored": 0,
+  "activated": false,
+  "rows": [
+    {
+      "edition": "17891",
+      "seriesId": "955788",
+      "cutoffAtUs": "1741421040000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "d821aabee8dea80d45fad7c7789e23e1e6784bfef5f4658b1a88b4133fbd4dbe"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955790",
+      "cutoffAtUs": "1741420851000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "e2cbe936f9ed93466d881248f05df12ab5f04e945787a01fae925a8e0c4f5e8b"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955804",
+      "cutoffAtUs": "1741429902000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "eb5f98cc2b3e1e24c8c725a54fd7e8305c7fe4ee2c98df8330ea03300016cb21"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955802",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "TEN_VERIFIED_IDENTITIES_REQUIRED"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955841",
+      "cutoffAtUs": "1741440730000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "fe33a48dff53326a6eaa9ab18ddf16cc5f0ed15f82c4d645571fbc1e19a7280b"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955820",
+      "cutoffAtUs": "1741435378000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "a1a9f1caaeb4fae722def5c7f40b132921683c8682ec0c1c02682048b8eadebd"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955888",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955857",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_USE_UNRESOLVED"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956061",
+      "cutoffAtUs": "1741507167000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "33af60e6e120c86d6118bc66ad7be80e2ab976c856a7aa9c1e4c8c761720023f"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956060",
+      "cutoffAtUs": "1741507338000000",
+      "before": "identity_unavailable",
+      "status": "identity_unavailable",
+      "fingerprint": null,
+      "blockers": [
+        {
+          "accountId": "439345730",
+          "current": {
+            "playerId": null,
+            "claims": [],
+            "eligibleMapIds": null
+          },
+          "archive": {
+            "playerId": "578",
+            "claims": [
+              {
+                "playerId": "578",
+                "provider": "opendota",
+                "externalAccountId": "439345730",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-20T02:29:17.491Z",
+                "fetchedAt": "2026-11-20T02:29:17.491Z",
+                "evidenceRef": "review-sha256:db55ae9da19f5f0bc97d9bf7ed068dcc597df82380cdcbb7570fce6eb64e8665;payload-sha256:6ffe1779208609964209c969e96525282704deb0cff30764a3ca32c9e64ca592;account:439345730",
+                "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/439345730",
+                "observationId": "proof:582"
+              }
+            ],
+            "eligibleMapIds": [
+              "8182281496",
+              "8182414353",
+              "8182526425",
+              "8194462322",
+              "8194587590"
+            ]
+          }
+        },
+        {
+          "accountId": "392006194",
+          "current": {
+            "playerId": null,
+            "claims": [],
+            "eligibleMapIds": null
+          },
+          "archive": {
+            "playerId": "576",
+            "claims": [
+              {
+                "playerId": "576",
+                "provider": "opendota",
+                "externalAccountId": "392006194",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-20T02:29:14.727Z",
+                "fetchedAt": "2026-11-20T02:29:14.727Z",
+                "evidenceRef": "review-sha256:f1657da975ff39e07792933157b3089c19aad6c6d118f756c4857b950bda7547;payload-sha256:79f2b04cee7b890b937dff1daa0e1c308bb7a71c72ab8c06c8fc1f23a1721d37;account:392006194",
+                "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/392006194",
+                "observationId": "proof:580"
+              }
+            ],
+            "eligibleMapIds": [
+              "8182281496",
+              "8182414353",
+              "8182526425",
+              "8194462322",
+              "8194587590"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956134",
+      "cutoffAtUs": "1741524052000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "88fee94bf779c46b6bd7b7eb39df91550bd85e45165412deeee815dac7617813"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956092",
+      "cutoffAtUs": "1741516141000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "b0036176f477d363dd88464f37dead8e99d3f65fc5d2c9b89da2af2c0ada8790"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956212",
+      "cutoffAtUs": "1741537328000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "03a4ae6a6517bc40bb4545f6de3b7fe4f2e43753c5b692b132235d072c585a60"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956169",
+      "cutoffAtUs": "1741529877000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "0aeb435e8fa1202ea965e36664f9b1e41663e7a43ac3698ee2451756addf7238"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956306",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956250",
+      "cutoffAtUs": "1741543299000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "54f8a3da57bbde86f19a3bd1df0b5516f465fc9a20c9336b486d44bc48f096d1"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956463",
+      "cutoffAtUs": "1741593612000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "4c557f6d0da261f7c595f268591e8a2e28da97f94b0b92f9838a52e79117e32c"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956462",
+      "cutoffAtUs": "1741593770000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "f48c7ee56d440a483ec1b416a1adab932961cab2376c02538b12fdcc21776386"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956472",
+      "cutoffAtUs": "1741603566000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "01aaa7b649d1d74e783b759b0ce341d01dbc46b871b68d9e19809fd3a069148d"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956475",
+      "cutoffAtUs": "1741602723000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "52285258e1c1bbe805a130771499453c25e55b2c2a3fb7373bd1a21dbf91ed81"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956487",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956489",
+      "cutoffAtUs": "1741611002000000",
+      "before": "identity_unavailable",
+      "status": "identity_unavailable",
+      "fingerprint": null,
+      "blockers": [
+        {
+          "accountId": "392006194",
+          "current": {
+            "playerId": null,
+            "claims": [],
+            "eligibleMapIds": null
+          },
+          "archive": {
+            "playerId": "576",
+            "claims": [
+              {
+                "playerId": "576",
+                "provider": "opendota",
+                "externalAccountId": "392006194",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-20T02:29:14.727Z",
+                "fetchedAt": "2026-11-20T02:29:14.727Z",
+                "evidenceRef": "review-sha256:f1657da975ff39e07792933157b3089c19aad6c6d118f756c4857b950bda7547;payload-sha256:79f2b04cee7b890b937dff1daa0e1c308bb7a71c72ab8c06c8fc1f23a1721d37;account:392006194",
+                "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/392006194",
+                "observationId": "proof:580"
+              }
+            ],
+            "eligibleMapIds": [
+              "8182281496",
+              "8182414353",
+              "8182526425",
+              "8194462322",
+              "8194587590"
+            ]
+          }
+        },
+        {
+          "accountId": "439345730",
+          "current": {
+            "playerId": null,
+            "claims": [],
+            "eligibleMapIds": null
+          },
+          "archive": {
+            "playerId": "578",
+            "claims": [
+              {
+                "playerId": "578",
+                "provider": "opendota",
+                "externalAccountId": "439345730",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-20T02:29:17.491Z",
+                "fetchedAt": "2026-11-20T02:29:17.491Z",
+                "evidenceRef": "review-sha256:db55ae9da19f5f0bc97d9bf7ed068dcc597df82380cdcbb7570fce6eb64e8665;payload-sha256:6ffe1779208609964209c969e96525282704deb0cff30764a3ca32c9e64ca592;account:439345730",
+                "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/439345730",
+                "observationId": "proof:582"
+              }
+            ],
+            "eligibleMapIds": [
+              "8182281496",
+              "8182414353",
+              "8182526425",
+              "8194462322",
+              "8194587590"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956504",
+      "cutoffAtUs": "1741619709000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "5403dd83a7e7716e6835f6118323fb32e577ca372e2c8c8e0fb5d373e748d149"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956520",
+      "cutoffAtUs": "1741623661000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "7d357cb3c4c1e4fe389b69972cd764b602b555703a27add82b8c3cb298dbe4b6"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956686",
+      "cutoffAtUs": "1741680066000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "4710734cc1ff24f22964c0387feb51038e8a949733236a0e26ea0b61f7b33798"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956687",
+      "cutoffAtUs": "1741680134000000",
+      "before": "identity_unavailable",
+      "status": "identity_unavailable",
+      "fingerprint": null,
+      "blockers": [
+        {
+          "accountId": "439345730",
+          "current": {
+            "playerId": null,
+            "claims": [],
+            "eligibleMapIds": null
+          },
+          "archive": {
+            "playerId": "578",
+            "claims": [
+              {
+                "playerId": "578",
+                "provider": "opendota",
+                "externalAccountId": "439345730",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-20T02:29:17.491Z",
+                "fetchedAt": "2026-11-20T02:29:17.491Z",
+                "evidenceRef": "review-sha256:db55ae9da19f5f0bc97d9bf7ed068dcc597df82380cdcbb7570fce6eb64e8665;payload-sha256:6ffe1779208609964209c969e96525282704deb0cff30764a3ca32c9e64ca592;account:439345730",
+                "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/439345730",
+                "observationId": "proof:582"
+              }
+            ],
+            "eligibleMapIds": [
+              "8182281496",
+              "8182414353",
+              "8182526425",
+              "8194462322",
+              "8194587590"
+            ]
+          }
+        },
+        {
+          "accountId": "392006194",
+          "current": {
+            "playerId": null,
+            "claims": [],
+            "eligibleMapIds": null
+          },
+          "archive": {
+            "playerId": "576",
+            "claims": [
+              {
+                "playerId": "576",
+                "provider": "opendota",
+                "externalAccountId": "392006194",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-20T02:29:14.727Z",
+                "fetchedAt": "2026-11-20T02:29:14.727Z",
+                "evidenceRef": "review-sha256:f1657da975ff39e07792933157b3089c19aad6c6d118f756c4857b950bda7547;payload-sha256:79f2b04cee7b890b937dff1daa0e1c308bb7a71c72ab8c06c8fc1f23a1721d37;account:392006194",
+                "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/392006194",
+                "observationId": "proof:580"
+              }
+            ],
+            "eligibleMapIds": [
+              "8182281496",
+              "8182414353",
+              "8182526425",
+              "8194462322",
+              "8194587590"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956694",
+      "cutoffAtUs": "1741688111000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "dd6c21b783688414318deb04c5d2a74150dc4ca9135bf2b60498a3c6267a5510"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956701",
+      "cutoffAtUs": "1741693749000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "e9335e143c3a1f2262706a73c8fe63c3563ac97b1bb799078ff13ae7665989ec"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956715",
+      "cutoffAtUs": "1741696421000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "21a61e4bb167e6994a4634957e3aad8d4481c3fcd392548d58a26430a138e6fd"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956737",
+      "cutoffAtUs": "1741703800000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "7f46dfc73ffd8c95f644c19a97b8e053c15198070e91beef10da1dd4ee051749"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956962",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "MAP_LIST_DIFFERS"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956976",
+      "cutoffAtUs": "1741775555000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "703cca7a3d8096652d0476c54ccb126f166fc17ad2774b6d3354d2547122dbb8"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957002",
+      "cutoffAtUs": "1741783761000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "b61fe90bc41278eb6786c7ba3542f0d6b06745e48fd472e7b8902495c9278ee0"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957248",
+      "cutoffAtUs": "1741852835000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "2e1bb3226af46222d3affacbedf6c1599233b2408c51bedf0b210748a7cf3b58"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957260",
+      "cutoffAtUs": "1741861485000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "11ba86aea96d8587003ba489a80b7e23718b9cb5acf2cf271aaa427bf21bedd7"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957304",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957323",
+      "cutoffAtUs": "1741884294000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "413c1a57d4997d7076cb4a12180ad447acf2cf19ccaa188c515683fb3904e246"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957659",
+      "cutoffAtUs": "1741964064000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "0f8631b26afcd1286621e88164c7940817623f6f371b9a6108620374b25b45cf"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957814",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "MAP_COUNT_REQUIRES_REVIEW"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "958030",
+      "cutoffAtUs": "1742047250000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "3c3bf4a87f6f65252aa15c039dd28295a962461da75c5da991cd4e2e14ea669b"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957590",
+      "cutoffAtUs": "1741939264000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "43ff0967971b188e2429d81b401c299f58c9f8cabba54f55cb67ef7975c6b7ee"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957606",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957980",
+      "cutoffAtUs": "1742036277000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "2edeef16b831417045f3e1b1df2177f1ee7bed6b5f3f151e26e012944a1bc112"
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957937",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "958089",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "958284",
+      "cutoffAtUs": "1742115729000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "27c7e83ac29eb5768643fbf5c710e9df016b88a3476ee455c4ed1a02c1053a23"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968837",
+      "cutoffAtUs": "1745046084000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "dabee300327055ac6a434fbe0891c186f7faf2999ae04f6ac291b018ad2fb3e7"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968836",
+      "cutoffAtUs": "1745046113000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "4612ca652a03a4c2a2d962c40e742e30448eaa303026b1966e85010c26c276b8"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968909",
+      "cutoffAtUs": "1745058731000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "62937f823bc90bf693461430bd86b684f9addbb3a1a19164f97cf6ff61b99707"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968919",
+      "cutoffAtUs": "1745060015000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "5978b9bff2157d0f10a1071ebb4962353898fabcee77dccd3e066785818423e1"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968989",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969006",
+      "cutoffAtUs": "1745071218000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "0a5d5d65ec316d0761768f07c2664982a507bb6a96ef4a0f213ccd2d7f479d87"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969082",
+      "cutoffAtUs": "1745081023000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "4c6cb462ba0c86bcbaabb720657f385a6abcb30bee55896ee02ce44b34a719aa"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969060",
+      "cutoffAtUs": "1745076614000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "d35bf195e66a37de95795590b9751ba715fe5f2af898b8968f227cef19855260"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969246",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_USE_UNRESOLVED"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969247",
+      "cutoffAtUs": "1745132482000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "4e8e61c222d2467a098bfd265491178f1c8b650dc20f7836b166ffc8842b5fc9"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969288",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969267",
+      "cutoffAtUs": "1745139602000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "af62480c7f991aca4eca230de6e6fee7891680edb178cb81fdd08e8b8984ef13"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969323",
+      "cutoffAtUs": "1745150936000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "5531ad45a14eee495d7c24f6a0ccbcf775fc492048cb56905f2aad43b482137e"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969315",
+      "cutoffAtUs": "1745149546000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "5d5b529db98ecb1e01993dcbcf66837c9a5333255216e9345f79063cdf2c85fa"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969383",
+      "cutoffAtUs": "1745161588000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "a38f5271ebd893b559994eda666a1b331641679e0feb2308dabd41417637f4d3"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969365",
+      "cutoffAtUs": "1745158488000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "8a62cba10009be0175b0b75878eba29bd6eed4594a8b5c4dc6706c2fe84b0552"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969592",
+      "cutoffAtUs": "1745218791000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "7c4538837053d0951e13676617061539b3bd21b4735a854563749b5949915220"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969593",
+      "cutoffAtUs": "1745218791000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "84bc61fa878f1836a6f99558dc38db3416e758a0da2c2a8a58c75020fc9928c5"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969608",
+      "cutoffAtUs": "1745226563000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "e9b04a92c4ef789bc69847546a04d86474447ed14d676aac98649b56edcc14d4"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969607",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "MAP_LIST_DIFFERS",
+        "MAP_COUNT_REQUIRES_REVIEW"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969616",
+      "cutoffAtUs": "1745237792000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "38b1771538ebbdab80f0845325b79546fea2e71b997644743befee3d2d0f114f"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969621",
+      "cutoffAtUs": "1745239653000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "2e8a0b4f6d36479fb1d049246bbd1263371edba154e6bb1dd9a909a047037376"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969641",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969646",
+      "cutoffAtUs": "1745247848000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "9dfd0b5a76980205c927ae6fcf2a188c6a207f8619b5f9c52740380b6703b90b"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969793",
+      "cutoffAtUs": "1745305220000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "7390bc2aedcea89f0b968f84dd5728b29fb360216ca5da2943fb7e38cbd2a31a"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969815",
+      "cutoffAtUs": "1745314221000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "c3ba188e459904aee609343c41d1c70ce28c3523ca2f62f8c02a77c75fb0f898"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969792",
+      "cutoffAtUs": "1745305212000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "ba0bc6d231c365c47ce8ea0aa3d4aee8a2703be0e7932d9df5b13503bbfadca5"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969816",
+      "cutoffAtUs": "1745314935000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "27dfb927e93236670bb89ee06f609c28129dd69d87e9405bd4024fca321ebbed"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969851",
+      "cutoffAtUs": "1745328315000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "76e5597e40709f2ee276a551ff8e57f56b69d926f22bf760a2286dbd39f6a096"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969829",
+      "cutoffAtUs": "1745322183000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "777b6edfe1b163c65d2a36ef2f13de4faa9f79451b1da960f98b3742d53e9dad"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970113",
+      "cutoffAtUs": "1745391627000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "b76e726baebb55db6a363a78cfd529d893cd82ecb4fde3cf9a88b2d516304c4c"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970122",
+      "cutoffAtUs": "1745400528000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "987a158728a157c7e2cfdd553bc9b3350920e5e58aab4e845d03085aa10aedeb"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970138",
+      "cutoffAtUs": "1745409477000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "09731ee7a1dc2464b680d800f024a6c303cfd47fdafeedc740296a0c7ca49c77"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970355",
+      "cutoffAtUs": "1745478028000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "b57f921af83ecf14e105ea233f3a936de909ec3fdcc55a10b23189fc0442e986"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970376",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970410",
+      "cutoffAtUs": "1745499679000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "2c643829e724718632f9b8fbe07c5318dfe934441c9b75db3eb23498e1f06e28"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970445",
+      "cutoffAtUs": "1745507381000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "2ca8555941021d94ed5fa40fc43a58a2b7a2d9e454912cb315e3c6bcbd57506c"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970725",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970766",
+      "cutoffAtUs": "1745597062000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "17eaaf70957ef9aa146e16696b50d4aa35437a6d8062361cabb44ba85a8da0b7"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "971121",
+      "cutoffAtUs": "1745672950000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "cff1fe9bb16d5c0a5128bdd1ebfaaa9ee8747ae76a43c3504b15c54d97088525"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970675",
+      "cutoffAtUs": "1745564450000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "58dbfd164d1d108868014b5206a42cccc9520b4598a22f833c22922b73088bee"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970689",
+      "cutoffAtUs": "1745575002000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "faa6bc9f255fc398dbb811dd8b689f0e5a21ebf8dd2cec29078c33e10ba9d5d8"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "971009",
+      "cutoffAtUs": "1745659309000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "a848cc6e09a4ae7372c1b5eea33d501a3e9f0b1e6b3e341d716a24e42bd63e59"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970954",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "971213",
+      "cutoffAtUs": "1745685419000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "d46844316c278d20b24a6f883f62c3bdd414d218a90a3e0754f82aa22612244f"
+    },
+    {
+      "edition": "18058",
+      "seriesId": "971400",
+      "cutoffAtUs": "1745740916000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "c630a36957ed93e43d93abf666216e0fe73976dfa3cc919e05cf09316000c43b"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987267",
+      "cutoffAtUs": "1750489259000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "074e85c7e05c32b534c2baf31c7d295f8f621522a872b678e13e60a9c3423120"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987268",
+      "cutoffAtUs": "1750489249000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "224bca9c444384d965c24dbed340d6789b2dd473cc997a20bbfbf84ceb914f45"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987279",
+      "cutoffAtUs": "1750496539000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "0858684a0f902a4bf5356421f0c8814a1a6aee9a09a6fd186721fd2dfb8c6b9a"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987281",
+      "cutoffAtUs": "1750498072000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "7d3ec46d3020fc304e21cb77abcaa20731e38dbb266920ca565fe1e9cc98d4e6"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987320",
+      "cutoffAtUs": "1750508851000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "501e73b0d796a4331cbac386fb52ee2349be42a441f0155ef9c2f103d680a995"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987323",
+      "cutoffAtUs": "1750509213000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "edc89af330e94dce28ff054b79f7958e6363ae19e620aed6c266bdfed39aa951"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987399",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987391",
+      "cutoffAtUs": "1750520890000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "fdf4aa957fc6bbfd0f4e8099a4e71b0d14023e8042b9e98e044e061c0bb08afc"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987579",
+      "cutoffAtUs": "1750575616000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "b971646ac912f85c2e50e13365983e3279d052ef7806b4e8c89b7c36d4a0198a"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987578",
+      "cutoffAtUs": "1750575731000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "e8cd77c49c69dbdab53ed76303b3e4a4156877291dd98be390ba26081797df8f"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987609",
+      "cutoffAtUs": "1750583506000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "ff7efb023431b07d1723671e33ff82edc70ff19c38b10757b9f20856d29ea583"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987620",
+      "cutoffAtUs": "1750584287000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "d63babff1bfd8f1287f12de9917b779f15900ab28673056898f7c764c1508c5c"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987678",
+      "cutoffAtUs": "1750596019000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "fde0f0e9a40347c44ffe7cde1b4e487acb7b40b5a6c7c2d531990903b8121ae4"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987648",
+      "cutoffAtUs": "1750591437000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "edb782928994e399883a79daa42fdffe08364244911e4b3ea94c4eecf53feb0c"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987708",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987722",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "MEMBERSHIP_UNRESOLVED"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987931",
+      "cutoffAtUs": "1750662012000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "1b6f1959068671abf331e8e28fafc02fd9b04f70728b61cd66e8c8e25e6965ce"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987932",
+      "cutoffAtUs": "1750662024000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "0e748f5e33a0bb6a3bbdac31b2b6dfbe097125277b69a33a47af91826e554e16"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987941",
+      "cutoffAtUs": "1750669486000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "9b315c92834a26f26ecaae3e6ff86bddbd4104b586d0d0b328e8686e0d0f1959"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987942",
+      "cutoffAtUs": "1750669754000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "711e25b9b95aff35ee2e0f29bab8e54a7d671bf999a0cc72f51a10b428e222d6"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987957",
+      "cutoffAtUs": "1750678468000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "c4360798d595144ae28d79549ffcdaef796b4dcf705d02221cc58738b9c21ccf"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987956",
+      "cutoffAtUs": "1750677592000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "a58525a29a18a351527316885afc58522a0537b2d6c2e0a6ea696c144fca8a36"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987993",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987996",
+      "cutoffAtUs": "1750686803000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "e61b7b30afba53788805e8ab783474a54ff37620e4066fc4667b8075cb05b1bb"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988164",
+      "cutoffAtUs": "1750748416000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "198f6dbd3e5ee48edd53b2e6ba635c1f536c8ba945c1b7078f1c9dc0f2bedae9"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988165",
+      "cutoffAtUs": "1750748405000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "0be99516683d2a252eaa581f0bfff0421018982246573243d03c5aa076dded86"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988173",
+      "cutoffAtUs": "1750757434000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "f399cfef4e1a4fb41e3e2c327e06d1c89dc40e26c003389a9f27dc4478c53614"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988169",
+      "cutoffAtUs": "1750755854000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "75a3741f9414f36a10bf63f742021f6522de980b80f4088d438b3dff9f37e9be"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988228",
+      "cutoffAtUs": "1750772737000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "c8b1e88723e6af2269b7aba218f042acabc67c53ff164bf72519dd610ed6ea22"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988193",
+      "cutoffAtUs": "1750766532000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "4590ea526cde79b53063cf39bc9f2fb82f281b38aca4cfdf13921808fbaa1199"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988399",
+      "cutoffAtUs": "1750834875000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "1c849fc08d8fc307f48aab7fc2b7baa0631ce821ed29f9152972d04bcbb18db0"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988413",
+      "cutoffAtUs": "1750848701000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "0e4f01729bcf46d6a652cfd2c94c116cfb6661070d856109c193fe9851926bca"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988439",
+      "cutoffAtUs": "1750858724000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "3a42b770e73b2b5d9a44d7158f08446c05f49a8f0c9abd22f9e1859237fc6212"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988592",
+      "cutoffAtUs": "1750921298000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "3be18014bb611f28b0c5f5a4ebdd6bd1dd87255af3d95d7b1ccb42e5e5d9251f"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988606",
+      "cutoffAtUs": "1750935922000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "19c9fc29a2a1b5ebf20bc8a389896ba8935bc91a878e5cd245a2b1cfd2bc0578"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988675",
+      "cutoffAtUs": "1750949184000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "f5db7e007d2c58526337c873fad712a3947a577c50ca0db088bd9d7b1ca96590"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988712",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988911",
+      "cutoffAtUs": "1751025676000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "348c2fd7d7ecbb8bc080f0403655107d94f5d26364d92951465bcdf1cec9cb40"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988960",
+      "cutoffAtUs": "1751034140000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "751da9a86071a071c750f81b4a36fecf1bbbe4ebd20da1e3ace6441ecaeef5aa"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989168",
+      "cutoffAtUs": "1751111389000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "24a728fbe7c6335f14d376af70a16f370afd65365d96af9df0c48525744b3a9a"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988891",
+      "cutoffAtUs": "1751007704000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "07698e2777135ee87a4c0c9d38c7152d204441ea58c8d2eaaa19905680f29c7d"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988902",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989150",
+      "cutoffAtUs": "1751103042000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "92f94b82b84444fe8767b666774d6e0aba374e95648d21d8100344d6d873b84c"
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989140",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989245",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989471",
+      "cutoffAtUs": "1751184379000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "fb9421a82de3c07fa5f877dbf5106899605a7123175cc26069e0cd8a79c750a8"
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992562",
+      "cutoffAtUs": "1752248401000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "950b97495097e634a09d92179fd7cd5ca1d86abaa90d8e6f7fa63164dcd4bb3e"
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992565",
+      "cutoffAtUs": "1752248435000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "44c4e15c8c6548f6429d74c6f0a164b86c70926bd2f4bc19b99a49fe7cc04efa"
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992768",
+      "cutoffAtUs": "1752310800000000",
+      "before": "identity_unavailable",
+      "status": "identity_unavailable",
+      "fingerprint": null,
+      "blockers": [
+        {
+          "accountId": "861414087",
+          "current": {
+            "playerId": null,
+            "claims": [],
+            "eligibleMapIds": null
+          },
+          "archive": {
+            "playerId": "581",
+            "claims": [
+              {
+                "playerId": "581",
+                "provider": "opendota",
+                "externalAccountId": "861414087",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-20T17:16:10.617Z",
+                "fetchedAt": "2026-11-20T17:16:10.617Z",
+                "evidenceRef": "review-sha256:065c07048ab021f29e099c72bb0343c26f33e512c0932b67ef1702d241714b5f;payload-sha256:d7bcb078e38007cfc7ba4a2178edabbcc97b98cbfb0c05bd3239669480e37c6f;account:861414087",
+                "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/861414087",
+                "observationId": "proof:585"
+              }
+            ],
+            "eligibleMapIds": [
+              "8328933281",
+              "8335607591",
+              "8335669098",
+              "8338083408",
+              "8338121443",
+              "8338165336"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992798",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992797",
+      "cutoffAtUs": "1752323402000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "513f7c3a05a7e7e23b3d0dde37caaf4f6934f4944e4b4ddbe5adc3e038bd1bb4"
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992888",
+      "cutoffAtUs": "1752336001000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "6e4663785ec8cd5d6d04bcaea8dcb77245e35a22f4b45886d3c2517506228853"
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993134",
+      "cutoffAtUs": "1752397204000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "73ba3ed55918c5fe62cabd0cd4bcd9ce7d66988758a49c2ec53fbdcb83240866"
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993234",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993229",
+      "cutoffAtUs": "1752409803000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "e689fa4d63891884d32dbf0f3224fb33d910ae7bd8e8f668221b71a8c8b090e7"
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993315",
+      "cutoffAtUs": "1752422401000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "b2dd3d52922701c3e26a9f51c8d14fda50cef02c671c50f756f0449d12e36f36"
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993978",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994000",
+      "cutoffAtUs": "1752669984000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "dcd82121097f61e9714d1a042680e269c1bc149974ac2fcb0ee0b11608806187"
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994193",
+      "cutoffAtUs": "1752742907000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "c8817d11db518977c90f0ee09344c3e044739f016e7ee1e67b78296106d99255"
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994239",
+      "cutoffAtUs": "1752759399000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "952c3f2dee3d246a97ca08d6691fdace688b531a0ecbee179b04e0fc0927ce6d"
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994486",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994512",
+      "cutoffAtUs": "1752845601000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "a2839f05de8d42307770614fe589ae274457b4decaeb4a82de56ada4476f89f4"
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994742",
+      "cutoffAtUs": "1752919198000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "f58bc3bea331ce65ecbdabff36ad3b170e21481992c5258b99e78bbc9e1118be"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008275",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008276",
+      "cutoffAtUs": "1756973140000000",
+      "before": "identity_unavailable",
+      "status": "identity_unavailable",
+      "fingerprint": null,
+      "blockers": [
+        {
+          "accountId": "100598959",
+          "current": {
+            "playerId": null,
+            "claims": [],
+            "eligibleMapIds": null
+          },
+          "archive": {
+            "playerId": "579",
+            "claims": [
+              {
+                "playerId": "579",
+                "provider": "opendota",
+                "externalAccountId": "100598959",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-20T17:16:08.098Z",
+                "fetchedAt": "2026-11-20T17:16:08.098Z",
+                "evidenceRef": "review-sha256:7775553a55019dd2f6e93d18a0f292a4d09dd6d1523384038ccd661f3a430bd7;payload-sha256:25ccbe998ff8913c6b54d7c7246cba8d1d175d0231bad8169acaddf3286ef145;account:100598959",
+                "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/100598959",
+                "observationId": "proof:583"
+              }
+            ],
+            "eligibleMapIds": [
+              "8334298178",
+              "8334406829",
+              "8335607591",
+              "8335669098",
+              "8336982478",
+              "8337029587"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008274",
+      "cutoffAtUs": "1756973144000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "309cf76981d32bf1e3561a54abbcb626e80396656c394671a3f00044e991a29b"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008277",
+      "cutoffAtUs": "1756973357000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "432c4a01f2fe607c58f29e859a0451c5c39ae636cf530532ce9745a904fb362b"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008284",
+      "cutoffAtUs": "1756981242000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "7645eb5c375683d6d70a09c1725c425419ef120b21c98a96353bc79fb8738716"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008285",
+      "cutoffAtUs": "1756982604000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "e83289ca916144aa0f2ad561b1bea823ae0ac4b28a0264184eaf9fc12ab44f85"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008288",
+      "cutoffAtUs": "1756984807000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "8d3eb3cc01988450a5f61e0c1a58114c8cd45ed45f41746930f063cc49d19122"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008291",
+      "cutoffAtUs": "1756987264000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "938154c6af59ed2e5b3857f074164ac14ea5bd6a632b31fed62b527dc1a98adc"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008312",
+      "cutoffAtUs": "1756992618000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "b38c764358e184eeb58941d3bcefaa36d265fc64a1520a4bd5f5c4d470415698"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008326",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008330",
+      "cutoffAtUs": "1756997323000000",
+      "before": "identity_unavailable",
+      "status": "identity_unavailable",
+      "fingerprint": null,
+      "blockers": [
+        {
+          "accountId": "100598959",
+          "current": {
+            "playerId": null,
+            "claims": [],
+            "eligibleMapIds": null
+          },
+          "archive": {
+            "playerId": "579",
+            "claims": [
+              {
+                "playerId": "579",
+                "provider": "opendota",
+                "externalAccountId": "100598959",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-20T17:16:08.098Z",
+                "fetchedAt": "2026-11-20T17:16:08.098Z",
+                "evidenceRef": "review-sha256:7775553a55019dd2f6e93d18a0f292a4d09dd6d1523384038ccd661f3a430bd7;payload-sha256:25ccbe998ff8913c6b54d7c7246cba8d1d175d0231bad8169acaddf3286ef145;account:100598959",
+                "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/100598959",
+                "observationId": "proof:583"
+              }
+            ],
+            "eligibleMapIds": [
+              "8334298178",
+              "8334406829",
+              "8335607591",
+              "8335669098",
+              "8336982478",
+              "8337029587"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008357",
+      "cutoffAtUs": "1757004304000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "5b88c2306ca265ae62ad0c3dee51334e92a7fc2f438a8c96e662117e9150e956"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008365",
+      "cutoffAtUs": "1757007449000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "2797c9d8c121eb964dc407d37534078f92f54830845e0fc7759bf7fdd6d89dff"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008370",
+      "cutoffAtUs": "1757008706000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "e25b88d21a341d295f645ca8e0c0b3a43e1203e186ef94bff4c3d15358de3f8e"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008371",
+      "cutoffAtUs": "1757008860000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "0e23400f492e916ab061daadd899528f6beeefda2ecd7e4c0128ef358b39bf2a"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008390",
+      "cutoffAtUs": "1757012819000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "5843397aca376606445013b6c71780886a53b25e45b41ed1d7bbde7faa26447c"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008480",
+      "cutoffAtUs": "1757059241000000",
+      "before": "identity_unavailable",
+      "status": "identity_unavailable",
+      "fingerprint": null,
+      "blockers": [
+        {
+          "accountId": "100598959",
+          "current": {
+            "playerId": null,
+            "claims": [],
+            "eligibleMapIds": null
+          },
+          "archive": {
+            "playerId": "579",
+            "claims": [
+              {
+                "playerId": "579",
+                "provider": "opendota",
+                "externalAccountId": "100598959",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-20T17:16:08.098Z",
+                "fetchedAt": "2026-11-20T17:16:08.098Z",
+                "evidenceRef": "review-sha256:7775553a55019dd2f6e93d18a0f292a4d09dd6d1523384038ccd661f3a430bd7;payload-sha256:25ccbe998ff8913c6b54d7c7246cba8d1d175d0231bad8169acaddf3286ef145;account:100598959",
+                "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/100598959",
+                "observationId": "proof:583"
+              }
+            ],
+            "eligibleMapIds": [
+              "8334298178",
+              "8334406829",
+              "8335607591",
+              "8335669098",
+              "8336982478",
+              "8337029587"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008478",
+      "cutoffAtUs": "1757059262000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "56cbf0de6b1e0cff349a79010a62ec2fe6546eea2160c73581bbed9e820c4d5e"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008477",
+      "cutoffAtUs": "1757059344000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "2e5dc9989795bb56a407555719f6603dc0a1a968e31359fe64efd24d8782eb21"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008479",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008485",
+      "cutoffAtUs": "1757066538000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "2c3aee58eeb4c866c333170437f23ec508aa84b4cb12f56b40b66cffb73aca07"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008487",
+      "cutoffAtUs": "1757067866000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "6206967c215902ad1e7b74c65dc0023bcb75533850638988711428f4a97ceb75"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008498",
+      "cutoffAtUs": "1757072781000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "04ac412b701e38d6c2a16fec8e7d6d473aa8bd7f59584ce4660923204b8278a2"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008512",
+      "cutoffAtUs": "1757077153000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "b4d3dbcbcee491ed4e17046c76fd55c95bc9c4e1cd844d11d7abe86d7a1b7ad2"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008539",
+      "cutoffAtUs": "1757086780000000",
+      "before": "identity_unavailable",
+      "status": "identity_unavailable",
+      "fingerprint": null,
+      "blockers": [
+        {
+          "accountId": "100598959",
+          "current": {
+            "playerId": null,
+            "claims": [],
+            "eligibleMapIds": null
+          },
+          "archive": {
+            "playerId": "579",
+            "claims": [
+              {
+                "playerId": "579",
+                "provider": "opendota",
+                "externalAccountId": "100598959",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-20T17:16:08.098Z",
+                "fetchedAt": "2026-11-20T17:16:08.098Z",
+                "evidenceRef": "review-sha256:7775553a55019dd2f6e93d18a0f292a4d09dd6d1523384038ccd661f3a430bd7;payload-sha256:25ccbe998ff8913c6b54d7c7246cba8d1d175d0231bad8169acaddf3286ef145;account:100598959",
+                "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/100598959",
+                "observationId": "proof:583"
+              }
+            ],
+            "eligibleMapIds": [
+              "8334298178",
+              "8334406829",
+              "8335607591",
+              "8335669098",
+              "8336982478",
+              "8337029587"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008543",
+      "cutoffAtUs": "1757088571000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "ad5566da1bc8100b1c0018b5690b3f054316b204a2b53a485460e9cefcaabf65"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008549",
+      "cutoffAtUs": "1757088595000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "b027ba325233e49b7ca5dac87860cc089b46d640a45d5dd27a1200cd933216a4"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008557",
+      "cutoffAtUs": "1757089151000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "1d931e4cda8c8f15f680956645e18bd33cf40935ad99622de9caee2197f89c03"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008680",
+      "cutoffAtUs": "1757145612000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "5600a5a9fa80c3b25c9ebbba9e3590c1e67ca82411244217c3c89bd9637c72d8"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008681",
+      "cutoffAtUs": "1757145668000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "fb4ea41d2ec10a77e9f6bed89753a71bd1b0a0570b2f07cc5645146c65a05524"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008678",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008679",
+      "cutoffAtUs": "1757145737000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "385b9ca73c8f56b58cb3eaaef268315cc74e145c193e369a5ca251d16826f8d4"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008708",
+      "cutoffAtUs": "1757154588000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "f9160bb70c53f526ff5d3fd3d5c881b824fb4feeec4f1bf2b8e9ce7722946d87"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008710",
+      "cutoffAtUs": "1757155566000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "32503264f59207d227d980b8536fc3f7dcf702bc55c4372e7f9fc7c80d7a18e1"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008718",
+      "cutoffAtUs": "1757157507000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "141053c1de7fbc6415223e060ff4722efb0f1fd105e63ba0c392d697455535de"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008719",
+      "cutoffAtUs": "1757157592000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "b450f12911502bc7b123bb2c2d56b6c3cecf5ed87cea2c24c9d7b597fc14d52f"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008747",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008760",
+      "cutoffAtUs": "1757169359000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "de9dbed31c5dd99d0ba25540edc6c78eaac9fee598a1752330db5fd9fbfb1b27"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008759",
+      "cutoffAtUs": "1757169417000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "1268c4496940f9863dfb1f23b02d1082d2560849636827d48d6faa782f628819"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008850",
+      "cutoffAtUs": "1757187804000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "94fc9b9260d6dc0601e9590429efe15327e2250d1566e5bfdffd17296a37a828"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008945",
+      "cutoffAtUs": "1757232059000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "31600c3f3a46015f9bd6172384b79b1a190bc7e4dfc39bdab9a344b867ddc2a4"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008979",
+      "cutoffAtUs": "1757246747000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "bb4753fb58eba773ce64c53578ae3272b7d02e354c1cdb2f4d847b76d14cff60"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1009049",
+      "cutoffAtUs": "1757256376000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "4119179db6395861f9d46b3883796e86a28c0b916e518c549b10a52b1e5a2185"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1009134",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1009970",
+      "cutoffAtUs": "1757579584000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "fc56c70f56cbbd9fa764ac0fbfebff564f816f50e857969f2bb8ef74f05eceed"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1009984",
+      "cutoffAtUs": "1757590806000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "1ab52c4c5cfbd8f12f86c87e125d3f6367d7c6f8279d69ce170d43740d83de38"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010019",
+      "cutoffAtUs": "1757602045000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "c203e4cc4c1c1b0ea7a76894ce1c616eee62bb2e2ff9f7bfbe96b720762ddaf5"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010058",
+      "cutoffAtUs": "1757612407000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "96672e18920c02a1135ec448153edaeba040bf258a913874a443792db6f4b42e"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010199",
+      "cutoffAtUs": "1757664696000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "7443ceda5583ca09c48f6d2d833d5ce33a85fff95860f7236def03650958471d"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010213",
+      "cutoffAtUs": "1757674623000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "17a1174a6d54209a7e6436c32f2ab6313815c362a77b21dd8b7a2062b5355d17"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010237",
+      "cutoffAtUs": "1757683223000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "8c2dfb19f6f025a3e428654e65a65c0ba6f5df5ecd7c9ca13a380ccd0db07b31"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010268",
+      "cutoffAtUs": "1757693574000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "7c15f12ef53d1610562a96eed96f7be123acaad291ba2810f887c66c007a2054"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010392",
+      "cutoffAtUs": "1757750941000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "4339e832f6bd2661d7681a9b0370b3b33428752e4f4ff7e359abc223583ee582"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010424",
+      "cutoffAtUs": "1757760703000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "07d6a8d9620aadce679ab9afd381ea262fcdc563afac6d39ecc778fed56460a1"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010499",
+      "cutoffAtUs": "1757775551000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "d4c6385a1c6c891020a3cc081f4c2b7c2cb28413186b4f63ed9deba73ca8a9e7"
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010577",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010684",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1024932",
+      "cutoffAtUs": "1760871478000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "0cd4fe9675cd853b1c899acf08ad7fc05a9ba0c249f2b1b769451c4135685c28"
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1024931",
+      "cutoffAtUs": "1760871617000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "00edccc5f797bdaba1cbae50abae52c55747ea009d854508b6659c4e91c3cdf2"
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1024997",
+      "cutoffAtUs": "1760879479000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "12b4d0d1928c0d6c61ffe6f96a0a2351c7f4c14ad5e1301fbec744d68a56ed2b"
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1025042",
+      "cutoffAtUs": "1760884106000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "2e3d11faa6db869d704cef0c14da97df6d829dc2d12a99b81a6cdbef787b35e0"
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1025128",
+      "cutoffAtUs": "1760892737000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "c6e5078fda9e96dffda4b59e4b07b77d0519974d3e0e44d432f6d41244738192"
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1025165",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1032405",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1032436",
+      "cutoffAtUs": "1762515793000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "926978b5599e79ea87d282ee5d01ed5a640e4f26857b9e41a8c0ded152f7445e"
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1032762",
+      "cutoffAtUs": "1762585268000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "c571adc11db711c0a7c7b1d5d353a758ebbb8f42b8ebabb1e181f5d67ef412f9"
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1032843",
+      "cutoffAtUs": "1762601214000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "f01d63bdb9cabb846b826c50d9e30bdc5ae1dfe5df02e6768b29812c15eff7b8"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035697",
+      "cutoffAtUs": "1763193634000000",
+      "before": "identity_unavailable",
+      "status": "identity_unavailable",
+      "fingerprint": null,
+      "blockers": [
+        {
+          "accountId": "250547284",
+          "current": {
+            "playerId": null,
+            "claims": [],
+            "eligibleMapIds": null
+          },
+          "archive": {
+            "playerId": "580",
+            "claims": [
+              {
+                "playerId": "580",
+                "provider": "opendota",
+                "externalAccountId": "250547284",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-20T17:16:09.283Z",
+                "fetchedAt": "2026-11-20T17:16:09.283Z",
+                "evidenceRef": "review-sha256:e28bcf86bd2573b09ae227c0611b38d40c02c1b71385d7aea8061b46cd2e2cc0;payload-sha256:8a96d57c4f26c3f72d3c4126e3eafd19437ad97546cb1d8990cd7becc0cab2b4;account:250547284",
+                "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/250547284",
+                "observationId": "proof:584"
+              }
+            ],
+            "eligibleMapIds": [
+              "8513921364",
+              "8514967943",
+              "8515041888",
+              "8515092699",
+              "8522023649",
+              "8522092328"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035696",
+      "cutoffAtUs": "1763193701000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "7e41af2c6fd7ece60aaae33152f0ef0644dc45c7eae9095213e045ac53bac6cd"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035741",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035763",
+      "cutoffAtUs": "1763204549000000",
+      "before": "insufficient_history",
+      "status": "insufficient_history",
+      "fingerprint": "ca047ca78ea0e8ba6a3e1282052af0463f9817c4799af87d39b320cb0489c2ef",
+      "blockers": [
+        {
+          "accountId": "101695162",
+          "current": {
+            "playerId": "75",
+            "claims": [
+              {
+                "playerId": "75",
+                "provider": "opendota",
+                "externalAccountId": "101695162",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-01T15:50:43.622Z",
+                "fetchedAt": "2026-11-01T15:50:43.622Z",
+                "evidenceRef": "review-sha256:837b481678358221e6a12bcb83e2b7b58d592a51b3f52ed68d964ec7a20affd7;payload-sha256:6b96636417178be9ee9c5a16e7c81d789e0782f4df5107c85ab39ec1bde4f14e;account:101695162",
+                "source": "reviewed-current-accounts-v1:https://api.opendota.com/api/proPlayers",
+                "observationId": "proof:75"
+              }
+            ],
+            "eligibleMapIds": []
+          },
+          "archive": {
+            "playerId": "75",
+            "claims": [
+              {
+                "playerId": "75",
+                "provider": "opendota",
+                "externalAccountId": "101695162",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-01T15:50:43.622Z",
+                "fetchedAt": "2026-11-01T15:50:43.622Z",
+                "evidenceRef": "review-sha256:837b481678358221e6a12bcb83e2b7b58d592a51b3f52ed68d964ec7a20affd7;payload-sha256:6b96636417178be9ee9c5a16e7c81d789e0782f4df5107c85ab39ec1bde4f14e;account:101695162",
+                "source": "reviewed-current-accounts-v1:https://api.opendota.com/api/proPlayers",
+                "observationId": "proof:75"
+              }
+            ],
+            "eligibleMapIds": [
+              "7829064138",
+              "7829177044",
+              "7829922233",
+              "7830004221",
+              "7830429037",
+              "7830528375"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035800",
+      "cutoffAtUs": "1763208190000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "b2c9340756b2242bd4bcdf68f57fd1c4b9c63e5f921b2fc40b9c22d12503e34a"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035901",
+      "cutoffAtUs": "1763216976000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "4b8730fc7304c1587f5259ed771361aadc1922857c8dab8356ddc1e86e58a3de"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035897",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035992",
+      "cutoffAtUs": "1763229184000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "d250281d973ccb504acf21d88bff14e2133ba518687bbec979c617958ce55f16"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036199",
+      "cutoffAtUs": "1763280032000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "2774dae03b5c25b7bfc207a371638975efb1e468ce941def567b995374fe3070"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036200",
+      "cutoffAtUs": "1763280077000000",
+      "before": "insufficient_history",
+      "status": "insufficient_history",
+      "fingerprint": "4dc0c843a0fb05d6df5fc43d64958c68714adc21cd9999ca7338c4bf68363796",
+      "blockers": [
+        {
+          "accountId": "101695162",
+          "current": {
+            "playerId": "75",
+            "claims": [
+              {
+                "playerId": "75",
+                "provider": "opendota",
+                "externalAccountId": "101695162",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-01T15:50:43.622Z",
+                "fetchedAt": "2026-11-01T15:50:43.622Z",
+                "evidenceRef": "review-sha256:837b481678358221e6a12bcb83e2b7b58d592a51b3f52ed68d964ec7a20affd7;payload-sha256:6b96636417178be9ee9c5a16e7c81d789e0782f4df5107c85ab39ec1bde4f14e;account:101695162",
+                "source": "reviewed-current-accounts-v1:https://api.opendota.com/api/proPlayers",
+                "observationId": "proof:75"
+              }
+            ],
+            "eligibleMapIds": []
+          },
+          "archive": {
+            "playerId": "75",
+            "claims": [
+              {
+                "playerId": "75",
+                "provider": "opendota",
+                "externalAccountId": "101695162",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-01T15:50:43.622Z",
+                "fetchedAt": "2026-11-01T15:50:43.622Z",
+                "evidenceRef": "review-sha256:837b481678358221e6a12bcb83e2b7b58d592a51b3f52ed68d964ec7a20affd7;payload-sha256:6b96636417178be9ee9c5a16e7c81d789e0782f4df5107c85ab39ec1bde4f14e;account:101695162",
+                "source": "reviewed-current-accounts-v1:https://api.opendota.com/api/proPlayers",
+                "observationId": "proof:75"
+              }
+            ],
+            "eligibleMapIds": [
+              "7829064138",
+              "7829177044",
+              "7829922233",
+              "7830004221",
+              "7830429037",
+              "7830528375"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036255",
+      "cutoffAtUs": "1763288168000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "076347cfc0084b248ecd48cec22eb97e6cac3c938776bac093d3a070d42ce81b"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036285",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036346",
+      "cutoffAtUs": "1763297350000000",
+      "before": "identity_unavailable",
+      "status": "identity_unavailable",
+      "fingerprint": null,
+      "blockers": [
+        {
+          "accountId": "250547284",
+          "current": {
+            "playerId": null,
+            "claims": [],
+            "eligibleMapIds": null
+          },
+          "archive": {
+            "playerId": "580",
+            "claims": [
+              {
+                "playerId": "580",
+                "provider": "opendota",
+                "externalAccountId": "250547284",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-20T17:16:09.283Z",
+                "fetchedAt": "2026-11-20T17:16:09.283Z",
+                "evidenceRef": "review-sha256:e28bcf86bd2573b09ae227c0611b38d40c02c1b71385d7aea8061b46cd2e2cc0;payload-sha256:8a96d57c4f26c3f72d3c4126e3eafd19437ad97546cb1d8990cd7becc0cab2b4;account:250547284",
+                "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/250547284",
+                "observationId": "proof:584"
+              }
+            ],
+            "eligibleMapIds": [
+              "8513921364",
+              "8514967943",
+              "8515041888",
+              "8515092699",
+              "8522023649",
+              "8522092328"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036417",
+      "cutoffAtUs": "1763304970000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "20e9d79c7a47d9da604c8f51f3a30ba7b16f108280ee4573505ca097afb717de"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036420",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036491",
+      "cutoffAtUs": "1763314366000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "4ea8123b1485db9eab113c1f5507938d36c0fd5eefdc076bbbc61136acd23094"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036704",
+      "cutoffAtUs": "1763366424000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "c35818932c518fa15107468e0fb3e8bee0070828c668baf8ee4087a60b2504db"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036703",
+      "cutoffAtUs": "1763366503000000",
+      "before": "insufficient_history",
+      "status": "insufficient_history",
+      "fingerprint": "983ca38ded6386a4c9fe7311f54f35d0d92965a7604d24766096e3f307689561",
+      "blockers": [
+        {
+          "accountId": "101695162",
+          "current": {
+            "playerId": "75",
+            "claims": [
+              {
+                "playerId": "75",
+                "provider": "opendota",
+                "externalAccountId": "101695162",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-01T15:50:43.622Z",
+                "fetchedAt": "2026-11-01T15:50:43.622Z",
+                "evidenceRef": "review-sha256:837b481678358221e6a12bcb83e2b7b58d592a51b3f52ed68d964ec7a20affd7;payload-sha256:6b96636417178be9ee9c5a16e7c81d789e0782f4df5107c85ab39ec1bde4f14e;account:101695162",
+                "source": "reviewed-current-accounts-v1:https://api.opendota.com/api/proPlayers",
+                "observationId": "proof:75"
+              }
+            ],
+            "eligibleMapIds": []
+          },
+          "archive": {
+            "playerId": "75",
+            "claims": [
+              {
+                "playerId": "75",
+                "provider": "opendota",
+                "externalAccountId": "101695162",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-01T15:50:43.622Z",
+                "fetchedAt": "2026-11-01T15:50:43.622Z",
+                "evidenceRef": "review-sha256:837b481678358221e6a12bcb83e2b7b58d592a51b3f52ed68d964ec7a20affd7;payload-sha256:6b96636417178be9ee9c5a16e7c81d789e0782f4df5107c85ab39ec1bde4f14e;account:101695162",
+                "source": "reviewed-current-accounts-v1:https://api.opendota.com/api/proPlayers",
+                "observationId": "proof:75"
+              }
+            ],
+            "eligibleMapIds": [
+              "7829064138",
+              "7829177044",
+              "7829922233",
+              "7830004221",
+              "7830429037",
+              "7830528375"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036716",
+      "cutoffAtUs": "1763374920000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "7bda328b4c878893aa50268afe2fec672d76ebf771491bc04f04ddf8e09e2da3"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036725",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036756",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036777",
+      "cutoffAtUs": "1763386143000000",
+      "before": "identity_unavailable",
+      "status": "identity_unavailable",
+      "fingerprint": null,
+      "blockers": [
+        {
+          "accountId": "250547284",
+          "current": {
+            "playerId": null,
+            "claims": [],
+            "eligibleMapIds": null
+          },
+          "archive": {
+            "playerId": "580",
+            "claims": [
+              {
+                "playerId": "580",
+                "provider": "opendota",
+                "externalAccountId": "250547284",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-20T17:16:09.283Z",
+                "fetchedAt": "2026-11-20T17:16:09.283Z",
+                "evidenceRef": "review-sha256:e28bcf86bd2573b09ae227c0611b38d40c02c1b71385d7aea8061b46cd2e2cc0;payload-sha256:8a96d57c4f26c3f72d3c4126e3eafd19437ad97546cb1d8990cd7becc0cab2b4;account:250547284",
+                "source": "reviewed-current-profile-v1:https://api.opendota.com/api/players/250547284",
+                "observationId": "proof:584"
+              }
+            ],
+            "eligibleMapIds": [
+              "8513921364",
+              "8514967943",
+              "8515041888",
+              "8515092699",
+              "8522023649",
+              "8522092328"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036811",
+      "cutoffAtUs": "1763392638000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "a10ce7daa7d60190a73f17588a4bd45010be83a36810da5c0e081d4172f337fb"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036827",
+      "cutoffAtUs": "1763396260000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "310324f8792801109172b73b66c0ec0ef535c473c7f31ab07032a54f3f6a95be"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037020",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037021",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037040",
+      "cutoffAtUs": "1763465486000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "27fc08031e052f1d369ad053dabbe395f2fc2a74d665a1442a26866dc6f40476"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037044",
+      "cutoffAtUs": "1763466025000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "74a7ef090df11445fd5015dc1f730f4453a22302d11d90c1405e280c7cd7a9d7"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037104",
+      "cutoffAtUs": "1763474831000000",
+      "before": "insufficient_history",
+      "status": "insufficient_history",
+      "fingerprint": "476852d0912747a6aad59625fdc0514477f58f0c15eb0b2ddcfed35728428380",
+      "blockers": [
+        {
+          "accountId": "101695162",
+          "current": {
+            "playerId": "75",
+            "claims": [
+              {
+                "playerId": "75",
+                "provider": "opendota",
+                "externalAccountId": "101695162",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-01T15:50:43.622Z",
+                "fetchedAt": "2026-11-01T15:50:43.622Z",
+                "evidenceRef": "review-sha256:837b481678358221e6a12bcb83e2b7b58d592a51b3f52ed68d964ec7a20affd7;payload-sha256:6b96636417178be9ee9c5a16e7c81d789e0782f4df5107c85ab39ec1bde4f14e;account:101695162",
+                "source": "reviewed-current-accounts-v1:https://api.opendota.com/api/proPlayers",
+                "observationId": "proof:75"
+              }
+            ],
+            "eligibleMapIds": []
+          },
+          "archive": {
+            "playerId": "75",
+            "claims": [
+              {
+                "playerId": "75",
+                "provider": "opendota",
+                "externalAccountId": "101695162",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-01T15:50:43.622Z",
+                "fetchedAt": "2026-11-01T15:50:43.622Z",
+                "evidenceRef": "review-sha256:837b481678358221e6a12bcb83e2b7b58d592a51b3f52ed68d964ec7a20affd7;payload-sha256:6b96636417178be9ee9c5a16e7c81d789e0782f4df5107c85ab39ec1bde4f14e;account:101695162",
+                "source": "reviewed-current-accounts-v1:https://api.opendota.com/api/proPlayers",
+                "observationId": "proof:75"
+              }
+            ],
+            "eligibleMapIds": [
+              "7829064138",
+              "7829177044",
+              "7829922233",
+              "7830004221",
+              "7830429037",
+              "7830528375"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037129",
+      "cutoffAtUs": "1763478416000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "86e78f81cf10f2e78cf3eacddfeb63399797709313888d95e0804528ec5794a4"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037406",
+      "cutoffAtUs": "1763539225000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "9179e5a90bb364bca37dc7579c548b3f0d22fc113d6ff79a373469624a76ac0a"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037415",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037478",
+      "cutoffAtUs": "1763559662000000",
+      "before": "insufficient_history",
+      "status": "insufficient_history",
+      "fingerprint": "25bf48bdfca8fc67b3ac34040af526dc63e2568af2afa028c87e1b8cd0615630",
+      "blockers": [
+        {
+          "accountId": "101695162",
+          "current": {
+            "playerId": "75",
+            "claims": [
+              {
+                "playerId": "75",
+                "provider": "opendota",
+                "externalAccountId": "101695162",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-01T15:50:43.622Z",
+                "fetchedAt": "2026-11-01T15:50:43.622Z",
+                "evidenceRef": "review-sha256:837b481678358221e6a12bcb83e2b7b58d592a51b3f52ed68d964ec7a20affd7;payload-sha256:6b96636417178be9ee9c5a16e7c81d789e0782f4df5107c85ab39ec1bde4f14e;account:101695162",
+                "source": "reviewed-current-accounts-v1:https://api.opendota.com/api/proPlayers",
+                "observationId": "proof:75"
+              }
+            ],
+            "eligibleMapIds": []
+          },
+          "archive": {
+            "playerId": "75",
+            "claims": [
+              {
+                "playerId": "75",
+                "provider": "opendota",
+                "externalAccountId": "101695162",
+                "status": "verified",
+                "eventAt": null,
+                "knownAt": "2026-11-01T15:50:43.622Z",
+                "fetchedAt": "2026-11-01T15:50:43.622Z",
+                "evidenceRef": "review-sha256:837b481678358221e6a12bcb83e2b7b58d592a51b3f52ed68d964ec7a20affd7;payload-sha256:6b96636417178be9ee9c5a16e7c81d789e0782f4df5107c85ab39ec1bde4f14e;account:101695162",
+                "source": "reviewed-current-accounts-v1:https://api.opendota.com/api/proPlayers",
+                "observationId": "proof:75"
+              }
+            ],
+            "eligibleMapIds": [
+              "7829064138",
+              "7829177044",
+              "7829922233",
+              "7830004221",
+              "7830429037",
+              "7830528375"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037733",
+      "cutoffAtUs": "1763625772000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "3aaad312203a37a46a2c389477bc8f68f5eaff3ab0631b2dec91aac7dac10c98"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037746",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037800",
+      "cutoffAtUs": "1763645654000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "1408df2b9756cadac4969a701c04d09030b119989942cf790289eff861878d3b"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037873",
+      "cutoffAtUs": "1763658155000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "5b39058cc3781f6c6b89103da602b609976406bd47485a3ad946c28b7d129fd7"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038129",
+      "cutoffAtUs": "1763712004000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "64c5845db2a40680ae768afbebb865414fd5da521127c74fb9e50be4d80828b1"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038145",
+      "cutoffAtUs": "1763719938000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "1b64c6eedcf49fee9bfc002e9e8af918586d45fefd374748316ff5567a5b5336"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038192",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038288",
+      "cutoffAtUs": "1763746854000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "a2a99e6f36fd31989abffb0230b28fecfbbc4afa2f10b079ac57c029d3df3a4f"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038555",
+      "cutoffAtUs": "1763798414000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "c4af194fd4f56d2bd99e07ba93d385d0ef7bcf2d1739cb8c1d97a5bd842f92b2"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038621",
+      "cutoffAtUs": "1763810353000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "9b69b800668c65750064d43010f0b8502d183708ce76a456fd89e0fb17c31a66"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038719",
+      "status": "no_registered_scenario",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038820",
+      "cutoffAtUs": "1763831115000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "c345f78953c59b359609e2655de23e617fee4ec43a734cd4c743affa6dd53ece"
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1039062",
+      "cutoffAtUs": "1763888685000000",
+      "before": "history_ready",
+      "status": "history_ready",
+      "fingerprint": "96c8bf32c7a685cf87f1ec2919c4b08656b40c5d16f6e478df0fb560ed7ea6e3"
+    }
+  ]
+}
