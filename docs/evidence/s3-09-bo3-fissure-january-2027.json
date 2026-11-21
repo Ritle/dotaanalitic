@@ -1,0 +1,175 @@
+{
+  "format": "bo3-fissure-january-2027-review-v1",
+  "asOf": "2026-11-21T23:07:06.109Z",
+  "plan": {
+    "path": "tools/research/bo3-direct-esl-registration-plan-r4.json",
+    "sha256": "494d1a9bd61e3f7b03bb273977c9d508b2f75f0485e6ce19851fe9828d1fb390"
+  },
+  "organizer": {
+    "calendar": "https://fissure.pro/news/announcing-our-dota-2-tournament-dates-for-2027",
+    "publishedOn": "2026-10-09",
+    "dates": [
+      "2027-01-09",
+      "2027-01-17"
+    ],
+    "events": "https://fissure.pro/events",
+    "upcomingListed": false,
+    "rulebook": {
+      "url": "https://fissure.pro/rulebook.pdf",
+      "updatedOn": "2025-03-14",
+      "pdfPage": 3,
+      "lobbySeriesOptions": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "savedAt": "2026-11-21T23:06:18.508Z",
+      "bytes": 702758,
+      "sha256": "54b7172268eec6d99d617576a93b35f89d4a7fd4024939ccc5df80663c267221"
+    }
+  },
+  "assessment": {
+    "mainEditionId": null,
+    "mainStageIds": [],
+    "tier1Verified": false,
+    "confirmedSeriesFormat": null,
+    "plannedBo3": null,
+    "includedInPlan": false
+  },
+  "queries": [
+    {
+      "url": "https://api.pandascore.co/dota2/leagues?search%5Bname%5D=FISSURE&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T23:05:35.214Z",
+      "sha256": "bb5f78a5e572e3ee842d186bfda1d8a0610df57178a7909bb3080276d20e8044",
+      "total": 3,
+      "hasNextPage": false,
+      "rows": [
+        {
+          "id": "5383",
+          "name": "FISSURE Special",
+          "slug": "dota-2-fissure-special"
+        },
+        {
+          "id": "5336",
+          "name": "FISSURE PLAYGROUND",
+          "slug": "dota-2-fissure-playground"
+        },
+        {
+          "id": "5251",
+          "name": "FISSURE Universe",
+          "slug": "dota-2-fissure-universe"
+        }
+      ]
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/leagues?search%5Bname%5D=PARI&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T23:05:37.800Z",
+      "sha256": "a4a972c05aaa2439dbcd311a367707317879455e169b6c52b94c616d13f3dbe2",
+      "total": 2,
+      "hasNextPage": false,
+      "rows": [
+        {
+          "id": "5567",
+          "name": "PARI Universe",
+          "slug": "dota-2-pari-universe"
+        },
+        {
+          "id": "4249",
+          "name": "Parimatch League",
+          "slug": "dota-2-parimatch-league"
+        }
+      ]
+    },
+    {
+      "url": "https://api.pandascore.co/leagues/5383/series?filter%5Byear%5D=2027&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T23:05:40.417Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/leagues/5336/series?filter%5Byear%5D=2027&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T23:05:43.082Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/leagues/5251/series?filter%5Byear%5D=2027&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T23:05:45.742Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/leagues/5567/series?filter%5Byear%5D=2027&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T23:05:48.404Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/series?range%5Bbegin_at%5D=2027-01-08T00%3A00%3A00Z%2C2027-01-19T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T23:05:51.167Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/tournaments?range%5Bbegin_at%5D=2027-01-08T00%3A00%3A00Z%2C2027-01-19T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T23:05:53.736Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/matches/upcoming?range%5Bscheduled_at%5D=2027-01-08T00%3A00%3A00Z%2C2027-01-19T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T23:05:56.395Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    }
+  ],
+  "gate": {
+    "scopeReady": false,
+    "registrationIssues": [
+      "EDITION_SCOPE_UNCONFIRMED",
+      "PLANNED_BO3_UNKNOWN",
+      "PLANNED_BO3_BELOW_MINIMUM",
+      "EXPOSURE_INVENTORY_INCOMPLETE"
+    ],
+    "collectionAllowed": false,
+    "plannedBo3": {
+      "total": 90,
+      "fromVerifiedEditions": 0,
+      "minimumEligible": 100,
+      "minimumCoverage": 0.8,
+      "minimumEditions": 2
+    },
+    "capacity": {
+      "minimumEligibleAtPlannedVolume": 100,
+      "minimumCoverageAtPlannedVolume": null,
+      "maximumUnavailableAtPlannedVolume": null,
+      "planningTargetAtMinimumCoverage": 125,
+      "extraPlannedToTarget": 35
+    },
+    "reviewBefore": "2026-12-01T00:00:00.000Z"
+  }
+}
