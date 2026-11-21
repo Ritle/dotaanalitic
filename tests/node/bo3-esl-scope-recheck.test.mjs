@@ -64,3 +64,41 @@ test('the pinned direct Elo plan reproduces the four registration blockers and t
   assert.equal(capacity.extraPlannedToTarget, 35);
   assert.equal(plannedBo3.fromVerifiedEditions, 0);
 });
+
+test('DreamLeague 31 rulebook and January catalogue review reproduce the current plan', async () => {
+  const review = JSON.parse(await file('docs/evidence/s3-09-bo3-dl31-format-review.json'));
+  const plan = await pinned(review.plan);
+  const edition = plan.editions.find(e => e.name === 'DreamLeague Season 31');
+  const {organizer, queries, gate} = review;
+  assert.equal(organizer.rulebook.sha256,'e7b6263127e6aaf0ba516e8954ca2879e908d72b3601177246b4094a5a2a9ea5');
+  assert.equal(organizer.groupStage, 'round_robin');
+  assert.equal(organizer.groupSeriesBestOf, null);
+  assert.equal(organizer.plannedBo3, null);
+  assert.equal(edition.plannedBo3, null);
+  assert.equal(edition.binding, null);
+  const window = '2027-01-19T00:00:00Z,2027-02-02T00:00:00Z';
+  const filters = [
+    ['series','filter[season]','31'], ['series','range[begin_at]',window],
+    ['tournaments','range[begin_at]',window], ['matches/upcoming','range[scheduled_at]',window],
+  ];
+  assert.equal(queries.length,filters.length);
+  for (const [i,q] of queries.entries()) {
+    const [path,field,value] = filters[i], url = new URL(q.url);
+    assert.equal(url.origin+url.pathname,'https://api.pandascore.co/leagues/4125/'+path);
+    assert.equal(url.searchParams.get(field),value);
+    assert(q.httpStatus===200 && q.total===0 && q.hasNextPage===false);
+    assert.deepEqual(q.rows,[]);
+    assert.equal(q.sha256,sha('[]'));
+    assert(q.fetchedAt <= review.asOf);
+  }
+  const policy = JSON.parse(await file('tools/research/series-validation-policy.json'));
+  const run = () => reviewSeriesRegistration(plan,policy,review.asOf);
+  if (process.version !== 'v22.15.0' || process.platform !== 'win32' || process.arch !== 'x64') {
+    await assert.rejects(run(), /direct Elo replay requires/);
+    return;
+  }
+  const result = await run();
+  for (const [field,value] of Object.entries(gate)) assert.deepEqual(result[field],value);
+  assert.equal(gate.plannedBo3.minimumEligible-gate.plannedBo3.total,10);
+  assert.equal(gate.collectionAllowed,false);
+});

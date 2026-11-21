@@ -1,0 +1,101 @@
+{
+  "format": "bo3-dreamleague-31-organizer-review-v1",
+  "asOf": "2026-11-21T23:01:15.500Z",
+  "plan": {
+    "path": "tools/research/bo3-direct-esl-registration-plan-r4.json",
+    "sha256": "494d1a9bd61e3f7b03bb273977c9d508b2f75f0485e6ce19851fe9828d1fb390"
+  },
+  "organizer": {
+    "calendar": "https://pro.eslgaming.com/tour/dota2/season26-27/",
+    "announcement": "https://pro.eslgaming.com/tour/2026/09/introducing-dotas-ept-season-26-27/",
+    "rulebook": {
+      "url": "https://drive.google.com/file/d/1xTw9urVnsnVqePg_F46M6drprR8vK_Sz/view?usp=sharing",
+      "version": "5.0",
+      "editionDate": "2026-09-18",
+      "savedAt": "2026-11-21T22:59:31.739Z",
+      "sha256": "e7b6263127e6aaf0ba516e8954ca2879e908d72b3601177246b4094a5a2a9ea5",
+      "bytes": 1102210,
+      "editionSection": "8.3",
+      "pdfPage": 56,
+      "otherSections": [
+        "7.2.1",
+        "7.2.2",
+        "7.2.4"
+      ]
+    },
+    "dates": [
+      "2027-01-20",
+      "2027-01-31"
+    ],
+    "teams": 16,
+    "groupStage": "round_robin",
+    "playoffs": "double_elimination",
+    "groupCount": null,
+    "groupSeriesBestOf": null,
+    "playoffSeriesBestOf": null,
+    "plannedBo3": null
+  },
+  "queries": [
+    {
+      "url": "https://api.pandascore.co/leagues/4125/series?filter%5Bseason%5D=31&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T23:01:07.629Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/leagues/4125/series?range%5Bbegin_at%5D=2027-01-19T00%3A00%3A00Z%2C2027-02-02T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T23:01:10.220Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/leagues/4125/tournaments?range%5Bbegin_at%5D=2027-01-19T00%3A00%3A00Z%2C2027-02-02T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T23:01:12.856Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    },
+    {
+      "url": "https://api.pandascore.co/leagues/4125/matches/upcoming?range%5Bscheduled_at%5D=2027-01-19T00%3A00%3A00Z%2C2027-02-02T00%3A00%3A00Z&page=1&per_page=100",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-21T23:01:15.500Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "total": 0,
+      "hasNextPage": false,
+      "rows": []
+    }
+  ],
+  "gate": {
+    "scopeReady": false,
+    "collectionAllowed": false,
+    "registrationIssues": [
+      "EDITION_SCOPE_UNCONFIRMED",
+      "PLANNED_BO3_UNKNOWN",
+      "PLANNED_BO3_BELOW_MINIMUM",
+      "EXPOSURE_INVENTORY_INCOMPLETE"
+    ],
+    "plannedBo3": {
+      "total": 90,
+      "fromVerifiedEditions": 0,
+      "minimumEligible": 100,
+      "minimumCoverage": 0.8,
+      "minimumEditions": 2
+    },
+    "capacity": {
+      "minimumEligibleAtPlannedVolume": 100,
+      "minimumCoverageAtPlannedVolume": null,
+      "maximumUnavailableAtPlannedVolume": null,
+      "planningTargetAtMinimumCoverage": 125,
+      "extraPlannedToTarget": 35
+    },
+    "reviewBefore": "2026-12-01T00:00:00.000Z"
+  }
+}
