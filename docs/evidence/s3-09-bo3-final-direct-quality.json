@@ -1,0 +1,4993 @@
+{
+  "format": "bo3-final-direct-development-quality-v1",
+  "developmentOnly": true,
+  "independent": false,
+  "prospective": false,
+  "activated": false,
+  "lineupBasis": "actual_lineup_reconstructed",
+  "model": "eloLink(eloDifference)",
+  "coverageHash": "f1749b0b34bf6a23a8b290cc1c7b1a8cce6222536768db15048b28bd140c4c1d",
+  "receiptSha256": "7aa5e3bff2084e5770f426ee0cc3241d6799509b54df9b5629be3fa52dfb1c23",
+  "earlierHash": "52d6f67649f5b497aceb9ceefca600eafa26c10965ff71d841f068e6a51c8809",
+  "terminalHashes": {
+    "wallachia": "9e0d17af2517aa1f41199423cd78347172af77121fec0b8af672899f4c7d21de",
+    "four-edition": "161a902439c91955e308b1f0bba7786935b2e4fd1158474023e5699513af8211"
+  },
+  "policyHash": "2c3e6dbabac4301329c022af637050d3dff1ada81a662ce41dc4272d1a57edaa",
+  "codeSha256": "7e48b53ee8213e07ae7600c8e85c0cfcab16b315e5ab11ad2c415866de537438",
+  "inventory": {
+    "path": ".tools/s309-bo3-final-6b7daf74a28110cd.json",
+    "sha256": "6b7daf74a28110cd65b3ef2f54028adde1aad455b2c7aafd38bfc073ebfeae40"
+  },
+  "denominator": 268,
+  "evaluated": 215,
+  "excluded": [
+    {
+      "edition": "17891",
+      "seriesId": "955802",
+      "reasons": [
+        "TEN_VERIFIED_IDENTITIES_REQUIRED"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955888",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "955857",
+      "reasons": [
+        "PRIOR_USE_UNRESOLVED"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956306",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956487",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "956962",
+      "reasons": [
+        "MAP_LIST_DIFFERS"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957304",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957814",
+      "reasons": [
+        "MAP_COUNT_REQUIRES_REVIEW"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957606",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "957937",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17891",
+      "seriesId": "958089",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "968989",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969246",
+      "reasons": [
+        "PRIOR_USE_UNRESOLVED"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969288",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969607",
+      "reasons": [
+        "MAP_LIST_DIFFERS",
+        "MAP_COUNT_REQUIRES_REVIEW"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "969641",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970376",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970725",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18058",
+      "seriesId": "970954",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987399",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987708",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987722",
+      "reasons": [
+        "MEMBERSHIP_UNRESOLVED"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "987993",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988712",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "988902",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989140",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18358",
+      "seriesId": "989245",
+      "reasons": [
+        "PRIOR_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18375",
+      "seriesId": "992798",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993234",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18375",
+      "seriesId": "993978",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18375",
+      "seriesId": "994486",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008275",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008326",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008479",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008678",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1008747",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1009134",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010577",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18324",
+      "seriesId": "1010684",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1025165",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "17419",
+      "seriesId": "1032405",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035741",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1035897",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036285",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036420",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036725",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1036756",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037020",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037021",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037415",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1037746",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038192",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    },
+    {
+      "edition": "18920",
+      "seriesId": "1038719",
+      "reasons": [
+        "PRIOR_ARCHIVE_OR_DATABASE_EXPOSURE"
+      ]
+    }
+  ],
+  "all": {
+    "direct": {
+      "n": 215,
+      "accuracyN": 215,
+      "correct": 128,
+      "ties": 0,
+      "accuracy": 0.5953488372093023,
+      "brier": 0.23770355465881982,
+      "logLoss": 0.6676982724386256,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "n": 1,
+          "meanProbability": 0.19136818474306586,
+          "observedWinRate": 0
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 37,
+          "meanProbability": 0.31750213323932147,
+          "observedWinRate": 0.4594594594594595
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 120,
+          "meanProbability": 0.5080425463401993,
+          "observedWinRate": 0.6083333333333333
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 55,
+          "meanProbability": 0.6886524002458794,
+          "observedWinRate": 0.6727272727272727
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "n": 2,
+          "meanProbability": 0.8325291897947966,
+          "observedWinRate": 1
+        }
+      ],
+      "ece": 0.08692794106045597,
+      "absoluteMeanBias": 0.07700003223937296
+    },
+    "constant": {
+      "n": 215,
+      "accuracyN": 0,
+      "correct": 0,
+      "ties": 215,
+      "accuracy": null,
+      "brier": 0.25,
+      "logLoss": 0.6931471805599465,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 215,
+          "meanProbability": 0.5,
+          "observedWinRate": 0.6
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        }
+      ],
+      "ece": 0.1,
+      "absoluteMeanBias": 0.1
+    },
+    "delta": {
+      "brier": -0.012296445341180184,
+      "logLoss": -0.025448908121320946
+    },
+    "favorite": {
+      "n": 215,
+      "wins": 128,
+      "meanProbability": 0.6118270302740804,
+      "observedWinRate": 0.5953488372093023,
+      "signedBias": 0.016478193064778077,
+      "ece": 0.04052927748097516,
+      "bins": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 120,
+          "wins": 68,
+          "meanProbability": 0.549506818586769,
+          "observedWinRate": 0.5666666666666667
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 54,
+          "wins": 31,
+          "meanProbability": 0.645158340034699,
+          "observedWinRate": 0.5740740740740741
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 38,
+          "wins": 26,
+          "meanProbability": 0.7444671768893347,
+          "observedWinRate": 0.6842105263157895
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 3,
+          "wins": 3,
+          "meanProbability": 0.8245633982821757,
+          "observedWinRate": 1
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        }
+      ]
+    }
+  },
+  "original": {
+    "direct": {
+      "n": 199,
+      "accuracyN": 199,
+      "correct": 120,
+      "ties": 0,
+      "accuracy": 0.6030150753768844,
+      "brier": 0.23622664270995478,
+      "logLoss": 0.6646160725367831,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "n": 1,
+          "meanProbability": 0.19136818474306586,
+          "observedWinRate": 0
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 35,
+          "meanProbability": 0.31357529384282773,
+          "observedWinRate": 0.45714285714285713
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 109,
+          "meanProbability": 0.5064181254662858,
+          "observedWinRate": 0.5963302752293578
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 52,
+          "meanProbability": 0.6924788376053783,
+          "observedWinRate": 0.6923076923076923
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "n": 2,
+          "meanProbability": 0.8325291897947966,
+          "observedWinRate": 1
+        }
+      ],
+      "ece": 0.07718843417240712,
+      "absoluteMeanBias": 0.07517569306464099
+    },
+    "constant": {
+      "n": 199,
+      "accuracyN": 0,
+      "correct": 0,
+      "ties": 199,
+      "accuracy": null,
+      "brier": 0.25,
+      "logLoss": 0.6931471805599465,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 199,
+          "meanProbability": 0.5,
+          "observedWinRate": 0.5979899497487438
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        }
+      ],
+      "ece": 0.09798994974874371,
+      "absoluteMeanBias": 0.09798994974874371
+    },
+    "delta": {
+      "brier": -0.013773357290045224,
+      "logLoss": -0.028531108023163387
+    },
+    "favorite": {
+      "n": 199,
+      "wins": 120,
+      "meanProbability": 0.6156981535686228,
+      "observedWinRate": 0.6030150753768844,
+      "signedBias": 0.012683078191738329,
+      "ece": 0.037907517496510036,
+      "bins": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 109,
+          "wins": 62,
+          "meanProbability": 0.5506098907736576,
+          "observedWinRate": 0.5688073394495413
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 49,
+          "wins": 29,
+          "meanProbability": 0.6478369703915507,
+          "observedWinRate": 0.5918367346938775
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 38,
+          "wins": 26,
+          "meanProbability": 0.7444671768893347,
+          "observedWinRate": 0.6842105263157895
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 3,
+          "wins": 3,
+          "meanProbability": 0.8245633982821757,
+          "observedWinRate": 1
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        }
+      ]
+    }
+  },
+  "restored": {
+    "direct": {
+      "n": 16,
+      "accuracyN": 16,
+      "correct": 8,
+      "ties": 0,
+      "accuracy": 0.5,
+      "brier": 0.2560726470228284,
+      "logLoss": 0.706033133717792,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 2,
+          "meanProbability": 0.3862218226779616,
+          "observedWinRate": 0.5
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 11,
+          "meanProbability": 0.524139080454433,
+          "observedWinRate": 0.7272727272727273
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 3,
+          "meanProbability": 0.6223274860145623,
+          "observedWinRate": 0.3333333333333333
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        }
+      ],
+      "ece": 0.20806305798056254,
+      "absoluteMeanBias": 0.09969025072510168
+    },
+    "constant": {
+      "n": 16,
+      "accuracyN": 0,
+      "correct": 0,
+      "ties": 16,
+      "accuracy": null,
+      "brier": 0.25,
+      "logLoss": 0.6931471805599453,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 16,
+          "meanProbability": 0.5,
+          "observedWinRate": 0.625
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        }
+      ],
+      "ece": 0.125,
+      "absoluteMeanBias": 0.125
+    },
+    "delta": {
+      "brier": 0.006072647022828392,
+      "logLoss": 0.012885953157846686
+    },
+    "favorite": {
+      "n": 16,
+      "wins": 8,
+      "meanProbability": 0.5636799342982103,
+      "observedWinRate": 0.5,
+      "signedBias": 0.06367993429821028,
+      "ece": 0.07313741728776021,
+      "bins": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 11,
+          "wins": 6,
+          "meanProbability": 0.5385763760076,
+          "observedWinRate": 0.5454545454545454
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 5,
+          "wins": 2,
+          "meanProbability": 0.6189077625375528,
+          "observedWinRate": 0.4
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 0,
+          "wins": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "wins": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        }
+      ]
+    }
+  },
+  "previousOnOriginal": {
+    "n": 199,
+    "accuracyN": 199,
+    "correct": 122,
+    "ties": 0,
+    "accuracy": 0.6130653266331658,
+    "brier": 0.2355752219340548,
+    "logLoss": 0.663128241178351,
+    "reliability": [
+      {
+        "lower": 0,
+        "upper": 0.2,
+        "n": 1,
+        "meanProbability": 0.192667060173605,
+        "observedWinRate": 0
+      },
+      {
+        "lower": 0.2,
+        "upper": 0.4,
+        "n": 36,
+        "meanProbability": 0.31567704793158397,
+        "observedWinRate": 0.4444444444444444
+      },
+      {
+        "lower": 0.4,
+        "upper": 0.6,
+        "n": 108,
+        "meanProbability": 0.5053591452162455,
+        "observedWinRate": 0.5925925925925926
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.8,
+        "n": 52,
+        "meanProbability": 0.6891550407796511,
+        "observedWinRate": 0.7115384615384616
+      },
+      {
+        "lower": 0.8,
+        "upper": 1,
+        "n": 2,
+        "meanProbability": 0.8327797845070074,
+        "observedWinRate": 1
+      }
+    ],
+    "ece": 0.07913509528505629,
+    "absoluteMeanBias": 0.07719874292150254
+  },
+  "editions": {
+    "17419": {
+      "direct": {
+        "n": 8,
+        "accuracyN": 8,
+        "correct": 7,
+        "ties": 0,
+        "accuracy": 0.875,
+        "brier": 0.20538756572057318,
+        "logLoss": 0.6029165953782886,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 1,
+            "meanProbability": 0.3579998816417397,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 7,
+            "meanProbability": 0.5184656059388176,
+            "observedWinRate": 0.8571428571428571
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.34109258000875203,
+        "absoluteMeanBias": 0.2515926095983172
+      },
+      "constant": {
+        "n": 8,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 8,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599453,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 8,
+            "meanProbability": 0.5,
+            "observedWinRate": 0.75
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.25,
+        "absoluteMeanBias": 0.25
+      },
+      "delta": {
+        "brier": -0.04461243427942682,
+        "logLoss": -0.09023058518165672
+      },
+      "favorite": {
+        "n": 8,
+        "wins": 7,
+        "meanProbability": 0.5739607272362466,
+        "observedWinRate": 0.875,
+        "signedBias": -0.3010392727637534,
+        "ece": 0.30103927276375336,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 7,
+            "wins": 6,
+            "meanProbability": 0.5642408142188161,
+            "observedWinRate": 0.8571428571428571
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 1,
+            "wins": 1,
+            "meanProbability": 0.6420001183582603,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      }
+    },
+    "17891": {
+      "direct": {
+        "n": 35,
+        "accuracyN": 35,
+        "correct": 20,
+        "ties": 0,
+        "accuracy": 0.5714285714285714,
+        "brier": 0.24379772854606305,
+        "logLoss": 0.6820327319119112,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 5,
+            "meanProbability": 0.34251590372570984,
+            "observedWinRate": 0.6
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 21,
+            "meanProbability": 0.5019404815352674,
+            "observedWinRate": 0.7142857142857143
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 9,
+            "meanProbability": 0.6925592942031398,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.17084868619883126,
+        "absoluteMeanBias": 0.1575324777515022
+      },
+      "constant": {
+        "n": 35,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 35,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599447,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 35,
+            "meanProbability": 0.5,
+            "observedWinRate": 0.6857142857142857
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.18571428571428572,
+        "absoluteMeanBias": 0.18571428571428572
+      },
+      "delta": {
+        "brier": -0.006202271453936953,
+        "logLoss": -0.01111444864803357
+      },
+      "favorite": {
+        "n": 35,
+        "wins": 20,
+        "meanProbability": 0.5989582168648946,
+        "observedWinRate": 0.5714285714285714,
+        "signedBias": 0.027529645436323184,
+        "ece": 0.05935344766080305,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 21,
+            "wins": 12,
+            "meanProbability": 0.5449087362415048,
+            "observedWinRate": 0.5714285714285714
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 8,
+            "wins": 4,
+            "meanProbability": 0.6350935374563993,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 6,
+            "wins": 4,
+            "meanProbability": 0.7399509715914191,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      }
+    },
+    "18058": {
+      "direct": {
+        "n": 38,
+        "accuracyN": 38,
+        "correct": 23,
+        "ties": 0,
+        "accuracy": 0.6052631578947368,
+        "brier": 0.2220920514284563,
+        "logLoss": 0.6321480351326978,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 1,
+            "meanProbability": 0.19136818474306586,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 4,
+            "meanProbability": 0.27021653084021235,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 22,
+            "meanProbability": 0.4950746732780455,
+            "observedWinRate": 0.45454545454545453
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 10,
+            "meanProbability": 0.6798723927643847,
+            "observedWinRate": 0.7
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 1,
+            "meanProbability": 0.8096635769211654,
+            "observedWinRate": 1
+          }
+        ],
+        "ece": 0.06299361497195274,
+        "absoluteMeanBias": 0.0059930361898440304
+      },
+      "constant": {
+        "n": 38,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 38,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599446,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 38,
+            "meanProbability": 0.5,
+            "observedWinRate": 0.5263157894736842
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.02631578947368421,
+        "absoluteMeanBias": 0.02631578947368421
+      },
+      "delta": {
+        "brier": -0.02790794857154369,
+        "logLoss": -0.060999145427246826
+      },
+      "favorite": {
+        "n": 38,
+        "wins": 23,
+        "meanProbability": 0.6205636690343066,
+        "observedWinRate": 0.6052631578947368,
+        "signedBias": 0.015300511139569744,
+        "ece": 0.048893305633055405,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 22,
+            "wins": 12,
+            "meanProbability": 0.5566030103110253,
+            "observedWinRate": 0.5454545454545454
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 9,
+            "wins": 5,
+            "meanProbability": 0.6638240324263692,
+            "observedWinRate": 0.5555555555555556
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 5,
+            "wins": 4,
+            "meanProbability": 0.7486883024891349,
+            "observedWinRate": 0.8
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 2,
+            "wins": 2,
+            "meanProbability": 0.8091476960890498,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      }
+    },
+    "18324": {
+      "direct": {
+        "n": 49,
+        "accuracyN": 49,
+        "correct": 28,
+        "ties": 0,
+        "accuracy": 0.5714285714285714,
+        "brier": 0.23629331293340303,
+        "logLoss": 0.6632140733857863,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 12,
+            "meanProbability": 0.3189871192811093,
+            "observedWinRate": 0.4166666666666667
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 23,
+            "meanProbability": 0.5116960458013875,
+            "observedWinRate": 0.4782608695652174
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 13,
+            "meanProbability": 0.6605522903144011,
+            "observedWinRate": 0.6923076923076923
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 1,
+            "meanProbability": 0.8553948026684277,
+            "observedWinRate": 1
+          }
+        ],
+        "ece": 0.05099161316944813,
+        "absoluteMeanBias": 0.019603488539574224
+      },
+      "constant": {
+        "n": 49,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 49,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599445,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 49,
+            "meanProbability": 0.5,
+            "observedWinRate": 0.5306122448979592
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.030612244897959183,
+        "absoluteMeanBias": 0.030612244897959183
+      },
+      "delta": {
+        "brier": -0.013706687066596973,
+        "logLoss": -0.029933107174158202
+      },
+      "favorite": {
+        "n": 49,
+        "wins": 28,
+        "meanProbability": 0.6128410359211661,
+        "observedWinRate": 0.5714285714285714,
+        "signedBias": 0.04141246449259469,
+        "ece": 0.04731471744490372,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 23,
+            "wins": 11,
+            "meanProbability": 0.5397600702067307,
+            "observedWinRate": 0.4782608695652174
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 18,
+            "wins": 11,
+            "meanProbability": 0.6403706094953251,
+            "observedWinRate": 0.6111111111111112
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 7,
+            "wins": 5,
+            "meanProbability": 0.7475233388282932,
+            "observedWinRate": 0.7142857142857143
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 1,
+            "wins": 1,
+            "meanProbability": 0.8553948026684277,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      }
+    },
+    "18358": {
+      "direct": {
+        "n": 38,
+        "accuracyN": 38,
+        "correct": 22,
+        "ties": 0,
+        "accuracy": 0.5789473684210527,
+        "brier": 0.257991160814281,
+        "logLoss": 0.7126230642292437,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 8,
+            "meanProbability": 0.3220490892409132,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 17,
+            "meanProbability": 0.507411773938802,
+            "observedWinRate": 0.6470588235294118
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 13,
+            "meanProbability": 0.7100612139870404,
+            "observedWinRate": 0.5384615384615384
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.15864218186696277,
+        "absoluteMeanBias": 0.04123187756004048
+      },
+      "constant": {
+        "n": 38,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 38,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599446,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 38,
+            "meanProbability": 0.5,
+            "observedWinRate": 0.5789473684210527
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.07894736842105263,
+        "absoluteMeanBias": 0.07894736842105263
+      },
+      "delta": {
+        "brier": 0.007991160814280973,
+        "logLoss": 0.019475883669299088
+      },
+      "favorite": {
+        "n": 38,
+        "wins": 22,
+        "meanProbability": 0.6376215682544889,
+        "observedWinRate": 0.5789473684210527,
+        "signedBias": 0.05867419983343624,
+        "ece": 0.1336628037404701,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 17,
+            "wins": 11,
+            "meanProbability": 0.5632480309274327,
+            "observedWinRate": 0.6470588235294118
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 11,
+            "wins": 5,
+            "meanProbability": 0.6572483323916366,
+            "observedWinRate": 0.45454545454545453
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 10,
+            "wins": 6,
+            "meanProbability": 0.7424671411596216,
+            "observedWinRate": 0.6
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      }
+    },
+    "18375": {
+      "direct": {
+        "n": 13,
+        "accuracyN": 13,
+        "correct": 9,
+        "ties": 0,
+        "accuracy": 0.6923076923076923,
+        "brier": 0.21088189591062242,
+        "logLoss": 0.6095231300647707,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 1,
+            "meanProbability": 0.25616732342955717,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 7,
+            "meanProbability": 0.5245817090465651,
+            "observedWinRate": 0.7142857142857143
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 5,
+            "meanProbability": 0.7137981183788724,
+            "observedWinRate": 0.8
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.1550080590930184,
+        "absoluteMeanBias": 0.1155977016423173
+      },
+      "constant": {
+        "n": 13,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 13,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599453,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 13,
+            "meanProbability": 0.5,
+            "observedWinRate": 0.6923076923076923
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.19230769230769232,
+        "absoluteMeanBias": 0.19230769230769232
+      },
+      "delta": {
+        "brier": -0.039118104089377576,
+        "logLoss": -0.08362405049517463
+      },
+      "favorite": {
+        "n": 13,
+        "wins": 9,
+        "meanProbability": 0.6311102940700837,
+        "observedWinRate": 0.6923076923076923,
+        "signedBias": -0.06119739823760858,
+        "ece": 0.06437545769260139,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 7,
+            "wins": 4,
+            "meanProbability": 0.5559443649208977,
+            "observedWinRate": 0.5714285714285714
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 2,
+            "wins": 2,
+            "meanProbability": 0.6460829410036757,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 4,
+            "wins": 3,
+            "meanProbability": 0.7551643466143634,
+            "observedWinRate": 0.75
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      }
+    },
+    "18920": {
+      "direct": {
+        "n": 34,
+        "accuracyN": 34,
+        "correct": 19,
+        "ties": 0,
+        "accuracy": 0.5588235294117647,
+        "brier": 0.24609541708737054,
+        "logLoss": 0.6864134744665292,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 6,
+            "meanProbability": 0.3226213229155968,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 23,
+            "meanProbability": 0.5146248791816121,
+            "observedWinRate": 0.6521739130434783
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 5,
+            "meanProbability": 0.6914316580476311,
+            "observedWinRate": 0.8
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.14031592797327014,
+        "absoluteMeanBias": 0.1403159279732702
+      },
+      "constant": {
+        "n": 34,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 34,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599447,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 34,
+            "meanProbability": 0.5,
+            "observedWinRate": 0.6470588235294118
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ],
+        "ece": 0.14705882352941177,
+        "absoluteMeanBias": 0.14705882352941177
+      },
+      "delta": {
+        "brier": -0.0039045829126294618,
+        "logLoss": -0.0067337060934155035
+      },
+      "favorite": {
+        "n": 34,
+        "wins": 19,
+        "meanProbability": 0.5865560147277503,
+        "observedWinRate": 0.5588235294117647,
+        "signedBias": 0.02773248531598557,
+        "ece": 0.027732485315985593,
+        "bins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 23,
+            "wins": 12,
+            "meanProbability": 0.540064093391258,
+            "observedWinRate": 0.5217391304347826
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 5,
+            "wins": 3,
+            "meanProbability": 0.6185634285591524,
+            "observedWinRate": 0.6
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 6,
+            "wins": 4,
+            "meanProbability": 0.7381022016581354,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      }
+    }
+  },
+  "bootstrap": {
+    "unit": "series",
+    "pairedDraws": 10000,
+    "seed": 20261116,
+    "rng": "Mulberry32",
+    "upperQuantile": 0.95,
+    "quantileInterpolation": "linear_index_n_minus_one_times_q"
+  },
+  "upper95": {
+    "deltaBrier": 0.002345953217832493,
+    "deltaLogLoss": 0.005834555519272335,
+    "directEce": 0.1455542863272163
+  },
+  "rows": [
+    {
+      "seriesId": "955790",
+      "edition": "17891",
+      "cutoffAtUs": "1741420851000000",
+      "teamAId": "8261500",
+      "teamBId": "9699533",
+      "canonicalA": "317",
+      "canonicalB": "14790",
+      "teamAWon": true,
+      "eloDifference": -44.164100027149516,
+      "probability": 0.4367828742596739,
+      "previousProbability": 0.42783211124356085,
+      "featureSha256": "00230c29c47d8aebecc247c29c6949be125a5cde4c4449a172ab666f191a3d7b"
+    },
+    {
+      "seriesId": "955788",
+      "edition": "17891",
+      "cutoffAtUs": "1741421040000000",
+      "teamAId": "2163",
+      "teamBId": "36",
+      "canonicalA": "2",
+      "canonicalB": "2716",
+      "teamAWon": true,
+      "eloDifference": 4.266956458955065,
+      "probability": 0.5061403352467262,
+      "previousProbability": 0.503938287117374,
+      "featureSha256": "158ce015c10b9d9037bb29c5aa3642088fed426b4aa427b20238a705254cd22d"
+    },
+    {
+      "seriesId": "955804",
+      "edition": "17891",
+      "cutoffAtUs": "1741429902000000",
+      "teamAId": "9467224",
+      "teamBId": "9651185",
+      "canonicalA": "321",
+      "canonicalB": "14703",
+      "teamAWon": true,
+      "eloDifference": 65.32201665647403,
+      "probability": 0.5929137240308672,
+      "previousProbability": 0.5977950565707256,
+      "featureSha256": "0b4d4028afe7700461e25408b8e8e4afdb65ca2bef6fafacc9e793dadb3d5268"
+    },
+    {
+      "seriesId": "955820",
+      "edition": "17891",
+      "cutoffAtUs": "1741435378000000",
+      "teamAId": "9303484",
+      "teamBId": "9640842",
+      "canonicalA": "318",
+      "canonicalB": "6558",
+      "teamAWon": false,
+      "eloDifference": 30.06031134462137,
+      "probability": 0.5431526418125113,
+      "previousProbability": 0.5141782799616947,
+      "featureSha256": "52b6a30808818b01a5d252641d23d4dc173de52b008ff91af5d7849e015268ef"
+    },
+    {
+      "seriesId": "955841",
+      "edition": "17891",
+      "cutoffAtUs": "1741440730000000",
+      "teamAId": "9247354",
+      "teamBId": "7554697",
+      "canonicalA": "611",
+      "canonicalB": "6616",
+      "teamAWon": true,
+      "eloDifference": 24.82894558879684,
+      "probability": 0.5356710213945874,
+      "previousProbability": 0.5478474999233467,
+      "featureSha256": "b7a6a8a780e1ab7e2352d361ec71abbd3bdfd290032fb4b339b6dc7d5ffe6cf1"
+    },
+    {
+      "seriesId": "956061",
+      "edition": "17891",
+      "cutoffAtUs": "1741507167000000",
+      "teamAId": "8261500",
+      "teamBId": "9247354",
+      "canonicalA": "317",
+      "canonicalB": "611",
+      "teamAWon": false,
+      "eloDifference": -109.07338162099745,
+      "probability": 0.34799210990229296,
+      "previousProbability": 0.3395123406568446,
+      "featureSha256": "c040b0048f4c37754c4951c60a5cd02c6e192fbb1751758d98ef9419cdf2b995"
+    },
+    {
+      "seriesId": "956060",
+      "edition": "17891",
+      "cutoffAtUs": "1741507338000000",
+      "teamAId": "9303484",
+      "teamBId": "9651814",
+      "canonicalA": "318",
+      "canonicalB": "15443",
+      "teamAWon": true,
+      "eloDifference": 51.7930394091959,
+      "probability": 0.5739889110710491,
+      "previousProbability": null,
+      "featureSha256": "77ff380c95f3f82360b962787636f63b03fcd4f955aa4ab34f0d15071b7d05fd"
+    },
+    {
+      "seriesId": "956092",
+      "edition": "17891",
+      "cutoffAtUs": "1741516141000000",
+      "teamAId": "36",
+      "teamBId": "7554697",
+      "canonicalA": "2716",
+      "canonicalB": "6616",
+      "teamAWon": false,
+      "eloDifference": -46.97079020207366,
+      "probability": 0.43281243243343565,
+      "previousProbability": 0.44561491613344667,
+      "featureSha256": "11c3658ed12bb949486d10fa11a429fd40a874ea6cb79b602193873a42a1c61b"
+    },
+    {
+      "seriesId": "956134",
+      "edition": "17891",
+      "cutoffAtUs": "1741524052000000",
+      "teamAId": "2163",
+      "teamBId": "9467224",
+      "canonicalA": "2",
+      "canonicalB": "321",
+      "teamAWon": true,
+      "eloDifference": -18.43534364511447,
+      "probability": 0.47349427869347044,
+      "previousProbability": 0.4675722651441585,
+      "featureSha256": "2b1a46677bfb2b3703d662eec71c81bf6ecf0e10f0dae2bfca14242f6444e943"
+    },
+    {
+      "seriesId": "956169",
+      "edition": "17891",
+      "cutoffAtUs": "1741529877000000",
+      "teamAId": "9498970",
+      "teamBId": "9699533",
+      "canonicalA": "628",
+      "canonicalB": "14790",
+      "teamAWon": true,
+      "eloDifference": -105.43310718879638,
+      "probability": 0.3527617072011462,
+      "previousProbability": 0.3342461926332996,
+      "featureSha256": "a7d273ad270422a50ceb6bbc1458cac374f8c1dba21a1eff8867ccf6037f44b2"
+    },
+    {
+      "seriesId": "956212",
+      "edition": "17891",
+      "cutoffAtUs": "1741537328000000",
+      "teamAId": "8291895",
+      "teamBId": "9640842",
+      "canonicalA": "302",
+      "canonicalB": "6558",
+      "teamAWon": true,
+      "eloDifference": 192.14659008425042,
+      "probability": 0.7513984553508741,
+      "previousProbability": 0.7286442620753943,
+      "featureSha256": "658ecae7fd6a60545fce29792488b90aba59bfcfc103963df8ee2fa5134a272d"
+    },
+    {
+      "seriesId": "956250",
+      "edition": "17891",
+      "cutoffAtUs": "1741543299000000",
+      "teamAId": "2586976",
+      "teamBId": "9651185",
+      "canonicalA": "63",
+      "canonicalB": "14703",
+      "teamAWon": false,
+      "eloDifference": 2.30821847301695,
+      "probability": 0.5033217445338479,
+      "previousProbability": 0.5030802681087208,
+      "featureSha256": "0a2168205d8ad3920aadb5f29d45f6a081db23e6cb3fb7132c6807b6723b99c7"
+    },
+    {
+      "seriesId": "956463",
+      "edition": "17891",
+      "cutoffAtUs": "1741593612000000",
+      "teamAId": "8261500",
+      "teamBId": "7554697",
+      "canonicalA": "317",
+      "canonicalB": "6616",
+      "teamAWon": true,
+      "eloDifference": -84.24443603220061,
+      "probability": 0.38108394835254955,
+      "previousProbability": 0.38379037681395534,
+      "featureSha256": "6ee1aa5ed485fc276d4757b3ed555e79eab05be6282c1305145227d52f86949f"
+    },
+    {
+      "seriesId": "956462",
+      "edition": "17891",
+      "cutoffAtUs": "1741593770000000",
+      "teamAId": "9303484",
+      "teamBId": "9467224",
+      "canonicalA": "318",
+      "canonicalB": "321",
+      "teamAWon": false,
+      "eloDifference": -6.742292546616682,
+      "probability": 0.49029827887629546,
+      "previousProbability": 0.48184301238783317,
+      "featureSha256": "fda654e77c26b8ff551870646d828433d5d4157d5ff83f896cd68528a7dc1fff"
+    },
+    {
+      "seriesId": "956475",
+      "edition": "17891",
+      "cutoffAtUs": "1741602723000000",
+      "teamAId": "9640842",
+      "teamBId": "9651185",
+      "canonicalA": "6558",
+      "canonicalB": "14703",
+      "teamAWon": true,
+      "eloDifference": 28.519412765235984,
+      "probability": 0.5409507996478392,
+      "previousProbability": 0.5663312065080369,
+      "featureSha256": "a1d5baf7c7ba35ade464095687423d5fb91be81f2bd47eae7f8c98ed54fcfc60"
+    },
+    {
+      "seriesId": "956472",
+      "edition": "17891",
+      "cutoffAtUs": "1741603566000000",
+      "teamAId": "8599101",
+      "teamBId": "9498970",
+      "canonicalA": "314",
+      "canonicalB": "628",
+      "teamAWon": true,
+      "eloDifference": 98.4672900562216,
+      "probability": 0.6380298422299027,
+      "previousProbability": 0.6568686625028749,
+      "featureSha256": "3d04dabeb03a2d88f4b5fbe7abe7eefd6884ab69663fadbc483fb32b8f0df868"
+    },
+    {
+      "seriesId": "956489",
+      "edition": "17891",
+      "cutoffAtUs": "1741611002000000",
+      "teamAId": "2586976",
+      "teamBId": "9651814",
+      "canonicalA": "63",
+      "canonicalB": "15443",
+      "teamAWon": false,
+      "eloDifference": -4.478466227644503,
+      "probability": 0.4935553259469887,
+      "previousProbability": null,
+      "featureSha256": "79919e00c417327f7412d48b5474d4d6523480aaeabc198cff862e3d7366aab1"
+    },
+    {
+      "seriesId": "956504",
+      "edition": "17891",
+      "cutoffAtUs": "1741619709000000",
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "canonicalA": "2",
+      "canonicalB": "302",
+      "teamAWon": true,
+      "eloDifference": -173.77932983812684,
+      "probability": 0.2688717800677696,
+      "previousProbability": 0.27125589286992047,
+      "featureSha256": "4a7cef26e6d6259b68143d95bbce5ca660aa42604ed4116a2a11a2badfd7cc59"
+    },
+    {
+      "seriesId": "956520",
+      "edition": "17891",
+      "cutoffAtUs": "1741623661000000",
+      "teamAId": "36",
+      "teamBId": "9699533",
+      "canonicalA": "2716",
+      "canonicalB": "14790",
+      "teamAWon": true,
+      "eloDifference": -6.890454197022564,
+      "probability": 0.49008513917471763,
+      "previousProbability": 0.49109711806749146,
+      "featureSha256": "a774f13707994a2e54eb7a967fba03528c9d19b9b390ff27c0ff16593db0892b"
+    },
+    {
+      "seriesId": "956686",
+      "edition": "17891",
+      "cutoffAtUs": "1741680066000000",
+      "teamAId": "9247354",
+      "teamBId": "9640842",
+      "canonicalA": "611",
+      "canonicalB": "6558",
+      "teamAWon": false,
+      "eloDifference": 85.90003957803901,
+      "probability": 0.6211613251361339,
+      "previousProbability": 0.5972749095835126,
+      "featureSha256": "464850e88ea6ef0fe41f922bd1ab91fba26bffa5188c5d8a4e61a794d892e1a6"
+    },
+    {
+      "seriesId": "956687",
+      "edition": "17891",
+      "cutoffAtUs": "1741680134000000",
+      "teamAId": "7554697",
+      "teamBId": "9651814",
+      "canonicalA": "6616",
+      "canonicalB": "15443",
+      "teamAWon": false,
+      "eloDifference": 82.8038220538167,
+      "probability": 0.6169581912372402,
+      "previousProbability": null,
+      "featureSha256": "8c74fc54494a9c36be722d5118c327df7ed70a1a7dd7aea0c27894eb49677c9b"
+    },
+    {
+      "seriesId": "956694",
+      "edition": "17891",
+      "cutoffAtUs": "1741688111000000",
+      "teamAId": "8599101",
+      "teamBId": "9467224",
+      "canonicalA": "314",
+      "canonicalB": "321",
+      "teamAWon": true,
+      "eloDifference": -22.777663039621757,
+      "probability": 0.46726719002734746,
+      "previousProbability": 0.46264405060740754,
+      "featureSha256": "978f7bd0d067b271c8ca1f37ffc02190bb63afe35be51a234d57eaff4847cf17"
+    },
+    {
+      "seriesId": "956701",
+      "edition": "17891",
+      "cutoffAtUs": "1741693749000000",
+      "teamAId": "9303484",
+      "teamBId": "9651185",
+      "canonicalA": "318",
+      "canonicalB": "14703",
+      "teamAWon": true,
+      "eloDifference": 58.57972410985735,
+      "probability": 0.5835131255288424,
+      "previousProbability": 0.5802077569461918,
+      "featureSha256": "66c01d396c08d1b9b28dd5f3ac028fd0dfb795b86ea30503e90c1de3d2413af9"
+    },
+    {
+      "seriesId": "956715",
+      "edition": "17891",
+      "cutoffAtUs": "1741696421000000",
+      "teamAId": "8291895",
+      "teamBId": "8261500",
+      "canonicalA": "302",
+      "canonicalB": "317",
+      "teamAWon": false,
+      "eloDifference": 215.31993212720886,
+      "probability": 0.7754736905900792,
+      "previousProbability": 0.7788711060155707,
+      "featureSha256": "c9fd0e1e7d8445f6586d1d401f2c775117b477aee8d75fadc9fa9744a83a8c67"
+    },
+    {
+      "seriesId": "956737",
+      "edition": "17891",
+      "cutoffAtUs": "1741703800000000",
+      "teamAId": "9498970",
+      "teamBId": "36",
+      "canonicalA": "628",
+      "canonicalB": "2716",
+      "teamAWon": false,
+      "eloDifference": -98.54265299177382,
+      "probability": 0.3618699731047912,
+      "previousProbability": 0.3422177258295757,
+      "featureSha256": "ca8f77b5ae86fb072d4ed5fd4739522053ea6d1943d13c50525d5e681f0e29d0"
+    },
+    {
+      "seriesId": "956976",
+      "edition": "17891",
+      "cutoffAtUs": "1741775555000000",
+      "teamAId": "9303484",
+      "teamBId": "9247354",
+      "canonicalA": "318",
+      "canonicalB": "611",
+      "teamAWon": false,
+      "eloDifference": -55.839728233417645,
+      "probability": 0.42032501596609134,
+      "previousProbability": 0.41644240286737505,
+      "featureSha256": "716d8d6f3628f62ff32b6af82841580c8455635f21f3ef255f4da00d18eb1a41"
+    },
+    {
+      "seriesId": "957002",
+      "edition": "17891",
+      "cutoffAtUs": "1741783761000000",
+      "teamAId": "8291895",
+      "teamBId": "36",
+      "canonicalA": "302",
+      "canonicalB": "2716",
+      "teamAWon": true,
+      "eloDifference": 178.0462862970819,
+      "probability": 0.735929227651707,
+      "previousProbability": 0.7318469477097551,
+      "featureSha256": "fd0d47f2dd8c9ea6b32e6502d84404197114df6977b6d293a3c936533eade6ee"
+    },
+    {
+      "seriesId": "957248",
+      "edition": "17891",
+      "cutoffAtUs": "1741852835000000",
+      "teamAId": "8261500",
+      "teamBId": "9640842",
+      "canonicalA": "317",
+      "canonicalB": "6558",
+      "teamAWon": true,
+      "eloDifference": -23.17334204295844,
+      "probability": 0.46670024510632196,
+      "previousProbability": 0.4325769727690409,
+      "featureSha256": "ab02f469590365446fe61d2e971a8619fac19f61ea3448592b89f5331326ae30"
+    },
+    {
+      "seriesId": "957260",
+      "edition": "17891",
+      "cutoffAtUs": "1741861485000000",
+      "teamAId": "2163",
+      "teamBId": "9467224",
+      "canonicalA": "2",
+      "canonicalB": "321",
+      "teamAWon": true,
+      "eloDifference": -18.43534364511447,
+      "probability": 0.47349427869347044,
+      "previousProbability": 0.4675722651441585,
+      "featureSha256": "d8ff7bcc88281fb0501c4653c26a750a620177cb561a2ea40679aced6cfefa81"
+    },
+    {
+      "seriesId": "957323",
+      "edition": "17891",
+      "cutoffAtUs": "1741884294000000",
+      "teamAId": "8291895",
+      "teamBId": "8599101",
+      "canonicalA": "302",
+      "canonicalB": "314",
+      "teamAWon": true,
+      "eloDifference": 178.12164923263413,
+      "probability": 0.7360135272365734,
+      "previousProbability": 0.7326421795327854,
+      "featureSha256": "10a9081ee55a3c49f6e4b8ab5eb6a6d44e8197655ae7d3e7357316a821861c48"
+    },
+    {
+      "seriesId": "957590",
+      "edition": "17891",
+      "cutoffAtUs": "1741939264000000",
+      "teamAId": "9467224",
+      "teamBId": "9640842",
+      "canonicalA": "321",
+      "canonicalB": "6558",
+      "teamAWon": true,
+      "eloDifference": 36.80260389123805,
+      "probability": 0.5527659999591849,
+      "previousProbability": 0.5323020049262215,
+      "featureSha256": "72cf701a1397a96b1161721d4af7d7ec1aae85fa337a40f50771f618b2c08f34"
+    },
+    {
+      "seriesId": "957659",
+      "edition": "17891",
+      "cutoffAtUs": "1741964064000000",
+      "teamAId": "2163",
+      "teamBId": "8261500",
+      "canonicalA": "2",
+      "canonicalB": "317",
+      "teamAWon": true,
+      "eloDifference": 41.54060228908202,
+      "probability": 0.5594984834306527,
+      "previousProbability": 0.567299059889087,
+      "featureSha256": "acd904dd975999a2971803385ada68476c962eb116b9d4d07c9daef383abcab2"
+    },
+    {
+      "seriesId": "957980",
+      "edition": "17891",
+      "cutoffAtUs": "1742036277000000",
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "canonicalA": "302",
+      "canonicalB": "321",
+      "teamAWon": true,
+      "eloDifference": 155.34398619301237,
+      "probability": 0.7097627087870505,
+      "previousProbability": 0.702319310235394,
+      "featureSha256": "2c513161c004a74683b36ebaa96f0edc477b61bdcb53a08ff156cfe9a571869d"
+    },
+    {
+      "seriesId": "958030",
+      "edition": "17891",
+      "cutoffAtUs": "1742047250000000",
+      "teamAId": "2163",
+      "teamBId": "9247354",
+      "canonicalA": "2",
+      "canonicalB": "611",
+      "teamAWon": true,
+      "eloDifference": -67.53277933191544,
+      "probability": 0.4040182664066939,
+      "previousProbability": 0.40260361629387553,
+      "featureSha256": "1ffaa1f1345521a66e7f68aa35931af87cfdca4f424bc6fa043ec7a9519aaffe"
+    },
+    {
+      "seriesId": "958284",
+      "edition": "17891",
+      "cutoffAtUs": "1742115729000000",
+      "teamAId": "8291895",
+      "teamBId": "9247354",
+      "canonicalA": "302",
+      "canonicalB": "611",
+      "teamAWon": true,
+      "eloDifference": 106.2465505062114,
+      "probability": 0.6483066796086968,
+      "previousProbability": 0.6441979837492869,
+      "featureSha256": "70a6bea2fed5c9fa846bfa1002fb994ed6f5247f3c50f195273113d32b6a85f5"
+    },
+    {
+      "seriesId": "968837",
+      "edition": "18058",
+      "cutoffAtUs": "1745046084000000",
+      "teamAId": "9467224",
+      "teamBId": "9017006",
+      "canonicalA": "321",
+      "canonicalB": "14658",
+      "teamAWon": true,
+      "eloDifference": 58.538670940991324,
+      "probability": 0.5834556923438522,
+      "previousProbability": 0.587822194203964,
+      "featureSha256": "b004a8ea24d8ac1965f4d1ea6fb74dbe9ff8cc748838c4386f5d12eab1c8bdb8"
+    },
+    {
+      "seriesId": "968836",
+      "edition": "18058",
+      "cutoffAtUs": "1745046113000000",
+      "teamAId": "8261500",
+      "teamBId": "9741253",
+      "canonicalA": "317",
+      "canonicalB": "15246",
+      "teamAWon": false,
+      "eloDifference": 65.62734398639759,
+      "probability": 0.5933378826658692,
+      "previousProbability": 0.5996140246927751,
+      "featureSha256": "abe3813fcbbb03cd75c5ec2b1d16d92d574babb5e495118ef1ca38348fb37256"
+    },
+    {
+      "seriesId": "968909",
+      "edition": "18058",
+      "cutoffAtUs": "1745058731000000",
+      "teamAId": "8255888",
+      "teamBId": "9640842",
+      "canonicalA": "607",
+      "canonicalB": "6558",
+      "teamAWon": false,
+      "eloDifference": 109.39917369706541,
+      "probability": 0.6524332872183375,
+      "previousProbability": 0.6274925038588024,
+      "featureSha256": "641be4de319751889ea1b3d23b6dbd9b2fd4af86831452afd7a2ff34baf8a0e5"
+    },
+    {
+      "seriesId": "968919",
+      "edition": "18058",
+      "cutoffAtUs": "1745060015000000",
+      "teamAId": "9572001",
+      "teamBId": "9498970",
+      "canonicalA": "623",
+      "canonicalB": "628",
+      "teamAWon": true,
+      "eloDifference": 251.51307970610242,
+      "probability": 0.8096635769211654,
+      "previousProbability": 0.8110629375711045,
+      "featureSha256": "ab57a07bc41c996829bcc0dd0e5c220ee7d9e7c66790d329d2593a6ce22b82d1"
+    },
+    {
+      "seriesId": "969006",
+      "edition": "18058",
+      "cutoffAtUs": "1745071218000000",
+      "teamAId": "2163",
+      "teamBId": "7554697",
+      "canonicalA": "2",
+      "canonicalB": "6616",
+      "teamAWon": true,
+      "eloDifference": -47.455372516558555,
+      "probability": 0.4321277833696169,
+      "previousProbability": 0.4431849762312154,
+      "featureSha256": "6d2856937492557a1fb16435c8715491ea81f4bf58f3b775e265c51f0f0fdb60"
+    },
+    {
+      "seriesId": "969060",
+      "edition": "18058",
+      "cutoffAtUs": "1745076614000000",
+      "teamAId": "8291895",
+      "teamBId": "9303484",
+      "canonicalA": "302",
+      "canonicalB": "318",
+      "teamAWon": true,
+      "eloDifference": 146.72099307387202,
+      "probability": 0.699431867454135,
+      "previousProbability": 0.7006654113619037,
+      "featureSha256": "67be76592f445c1b6d2cf3fe6ba34bda4d41a079b4e9dba3667050cab1a02b7e"
+    },
+    {
+      "seriesId": "969082",
+      "edition": "18058",
+      "cutoffAtUs": "1745081023000000",
+      "teamAId": "8597976",
+      "teamBId": "9247354",
+      "canonicalA": "299",
+      "canonicalB": "611",
+      "teamAWon": false,
+      "eloDifference": -24.961678421203487,
+      "probability": 0.46413893811481055,
+      "previousProbability": 0.4650927123708541,
+      "featureSha256": "88cb66476433d4c5d4848ba44018838b0074767a65db1b3d25aa30926afaaa48"
+    },
+    {
+      "seriesId": "969247",
+      "edition": "18058",
+      "cutoffAtUs": "1745132482000000",
+      "teamAId": "8255888",
+      "teamBId": "9017006",
+      "canonicalA": "607",
+      "canonicalB": "14658",
+      "teamAWon": true,
+      "eloDifference": 126.92543833033574,
+      "probability": 0.6749460417406586,
+      "previousProbability": 0.6725234682530562,
+      "featureSha256": "c04da40ec2ca9ed694e984812d4ff24f6777eb6284fde9e5ccf9bd08f9a1b8e9"
+    },
+    {
+      "seriesId": "969267",
+      "edition": "18058",
+      "cutoffAtUs": "1745139602000000",
+      "teamAId": "9498970",
+      "teamBId": "7554697",
+      "canonicalA": "628",
+      "canonicalB": "6616",
+      "teamAWon": false,
+      "eloDifference": -48.616017365176276,
+      "probability": 0.430489008303291,
+      "previousProbability": 0.43723162845781366,
+      "featureSha256": "5503d579df656c3cd4d0dca0f8664f55f53b94781183e05e9daee483c2c6a341"
+    },
+    {
+      "seriesId": "969315",
+      "edition": "18058",
+      "cutoffAtUs": "1745149546000000",
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "canonicalA": "302",
+      "canonicalB": "321",
+      "teamAWon": false,
+      "eloDifference": 91.40614013654226,
+      "probability": 0.6285907930909425,
+      "previousProbability": 0.6233072805754835,
+      "featureSha256": "6159b1ce11552798527718b046aaa6d8693095609ee4e1b8b3ea0c7f087726ed"
+    },
+    {
+      "seriesId": "969323",
+      "edition": "18058",
+      "cutoffAtUs": "1745150936000000",
+      "teamAId": "8597976",
+      "teamBId": "8261500",
+      "canonicalA": "299",
+      "canonicalB": "317",
+      "teamAWon": false,
+      "eloDifference": -33.13842448263972,
+      "probability": 0.4524540669799646,
+      "previousProbability": 0.44664624082952886,
+      "featureSha256": "379df7839078308c3ce27ef0016fa94bc7fb4bb5d3fef954c2a09417d72e75da"
+    },
+    {
+      "seriesId": "969365",
+      "edition": "18058",
+      "cutoffAtUs": "1745158488000000",
+      "teamAId": "9303484",
+      "teamBId": "39",
+      "canonicalA": "318",
+      "canonicalB": "613",
+      "teamAWon": false,
+      "eloDifference": 44.4116613029023,
+      "probability": 0.5635676682294873,
+      "previousProbability": 0.5265333055288057,
+      "featureSha256": "db19880c4408b907367c84893b4f0c7c0699e71d30a4d178a098159ba92ef26f"
+    },
+    {
+      "seriesId": "969383",
+      "edition": "18058",
+      "cutoffAtUs": "1745161588000000",
+      "teamAId": "2163",
+      "teamBId": "9247354",
+      "canonicalA": "2",
+      "canonicalB": "611",
+      "teamAWon": false,
+      "eloDifference": -28.67884934667495,
+      "probability": 0.4588213003544929,
+      "previousProbability": 0.45672573227358704,
+      "featureSha256": "e8d1e4bfa921d725d3a5f6dbe2eee66af816dc48802d81cc81e16b3e19c71343"
+    },
+    {
+      "seriesId": "969592",
+      "edition": "18058",
+      "cutoffAtUs": "1745218791000000",
+      "teamAId": "8255888",
+      "teamBId": "9741253",
+      "canonicalA": "607",
+      "canonicalB": "15246",
+      "teamAWon": true,
+      "eloDifference": 173.7536448267433,
+      "probability": 0.731099153677843,
+      "previousProbability": 0.7264071823044239,
+      "featureSha256": "59c9854812e4b02d324b6458fd94dd534d828e21b1f9c40515fd571a0ecced1a"
+    },
+    {
+      "seriesId": "969593",
+      "edition": "18058",
+      "cutoffAtUs": "1745218791000000",
+      "teamAId": "9640842",
+      "teamBId": "7554697",
+      "canonicalA": "6558",
+      "canonicalB": "6616",
+      "teamAWon": true,
+      "eloDifference": -11.872649965167057,
+      "probability": 0.4829205308526495,
+      "previousProbability": 0.5176919647327644,
+      "featureSha256": "5b55e9b09da8675c9aa8a52c6594f0af7123ea325d1de19c8e7625ec02af5000"
+    },
+    {
+      "seriesId": "969608",
+      "edition": "18058",
+      "cutoffAtUs": "1745226563000000",
+      "teamAId": "2163",
+      "teamBId": "8261500",
+      "canonicalA": "2",
+      "canonicalB": "317",
+      "teamAWon": true,
+      "eloDifference": -36.855595408111185,
+      "probability": 0.4471585896503249,
+      "previousProbability": 0.43833917051662014,
+      "featureSha256": "1b6c71aa69edba628d943b805d9174f062d20ac9c9931c1cc7a62ef80c9d59de"
+    },
+    {
+      "seriesId": "969616",
+      "edition": "18058",
+      "cutoffAtUs": "1745237792000000",
+      "teamAId": "9247354",
+      "teamBId": "9572001",
+      "canonicalA": "611",
+      "canonicalB": "623",
+      "teamAWon": false,
+      "eloDifference": -221.67358551080974,
+      "probability": 0.21822237289282842,
+      "previousProbability": 0.22110452608604558,
+      "featureSha256": "4b8010567265f7bb7bb10684df12d54bf3e47b50bf8dd4a5beecdad3e1a4c199"
+    },
+    {
+      "seriesId": "969621",
+      "edition": "18058",
+      "cutoffAtUs": "1745239653000000",
+      "teamAId": "8597976",
+      "teamBId": "9017006",
+      "canonicalA": "299",
+      "canonicalB": "14658",
+      "teamAWon": false,
+      "eloDifference": -14.339286992649704,
+      "probability": 0.47937581601318846,
+      "previousProbability": 0.48320066001389606,
+      "featureSha256": "5f5055174784c6c52daf6b2f35fb5204373d3681e00f23acc807ce4bff36fb07"
+    },
+    {
+      "seriesId": "969646",
+      "edition": "18058",
+      "cutoffAtUs": "1745247848000000",
+      "teamAId": "9303484",
+      "teamBId": "9498970",
+      "canonicalA": "318",
+      "canonicalB": "628",
+      "teamAWon": true,
+      "eloDifference": 22.440920770400453,
+      "probability": 0.5322502453445512,
+      "previousProbability": 0.5332427434857963,
+      "featureSha256": "7082dbdb4445e7c92c88d725da6ed929ff6b9fb659a2852cf55ee37b4992cc12"
+    },
+    {
+      "seriesId": "969792",
+      "edition": "18058",
+      "cutoffAtUs": "1745305212000000",
+      "teamAId": "7554697",
+      "teamBId": "9017006",
+      "canonicalA": "6616",
+      "canonicalB": "14658",
+      "teamAWon": false,
+      "eloDifference": 29.398914598437386,
+      "probability": 0.5422077510588312,
+      "previousProbability": 0.5317942014372123,
+      "featureSha256": "e2616ca394c1e0ef8910ea9814e87d9a72bceb92ab52928307c073cdfc33a9f3"
+    },
+    {
+      "seriesId": "969793",
+      "edition": "18058",
+      "cutoffAtUs": "1745305220000000",
+      "teamAId": "2163",
+      "teamBId": "9640842",
+      "canonicalA": "2",
+      "canonicalB": "6558",
+      "teamAWon": true,
+      "eloDifference": -35.5827225513915,
+      "probability": 0.44897063518397146,
+      "previousProbability": 0.42579138043192805,
+      "featureSha256": "7b5015ec6ce19dfda1a186a945a6c84184253b66efe391828c4b4a5a9d335f94"
+    },
+    {
+      "seriesId": "969815",
+      "edition": "18058",
+      "cutoffAtUs": "1745314221000000",
+      "teamAId": "8291895",
+      "teamBId": "9247354",
+      "canonicalA": "302",
+      "canonicalB": "611",
+      "teamAWon": true,
+      "eloDifference": 139.3224196489798,
+      "probability": 0.690403060530561,
+      "previousProbability": 0.6869600921678548,
+      "featureSha256": "fb32c2c29f4be44c25be72eb028a4ceb4e9082d179d775498e31b602cb9c44f1"
+    },
+    {
+      "seriesId": "969816",
+      "edition": "18058",
+      "cutoffAtUs": "1745314935000000",
+      "teamAId": "8261500",
+      "teamBId": "39",
+      "canonicalA": "317",
+      "canonicalB": "613",
+      "teamAWon": true,
+      "eloDifference": 59.986980789230756,
+      "probability": 0.5854804902517133,
+      "previousProbability": 0.5609774572285148,
+      "featureSha256": "14ef6917324b82362f45b433986f2032484add16e80c722b9771bbaf254b21a6"
+    },
+    {
+      "seriesId": "969829",
+      "edition": "18058",
+      "cutoffAtUs": "1745322183000000",
+      "teamAId": "9303484",
+      "teamBId": "9741253",
+      "canonicalA": "318",
+      "canonicalB": "15246",
+      "teamAWon": true,
+      "eloDifference": 50.05202450006914,
+      "probability": 0.5715364556895499,
+      "previousProbability": 0.5658552238686885,
+      "featureSha256": "51bf95e87362a216cabc02cde0ecb8b0410f38663f6f7039242cd61eb84cbc74"
+    },
+    {
+      "seriesId": "969851",
+      "edition": "18058",
+      "cutoffAtUs": "1745328315000000",
+      "teamAId": "9467224",
+      "teamBId": "8255888",
+      "canonicalA": "321",
+      "canonicalB": "607",
+      "teamAWon": false,
+      "eloDifference": -68.38676738934441,
+      "probability": 0.40283512759646967,
+      "previousProbability": 0.4098341758538607,
+      "featureSha256": "f3f90f59a4ec209afd578506371d9f5a494d2c3f5f2ed0e576f6bfc0f78e1370"
+    },
+    {
+      "seriesId": "970113",
+      "edition": "18058",
+      "cutoffAtUs": "1745391627000000",
+      "teamAId": "8261500",
+      "teamBId": "9640842",
+      "canonicalA": "317",
+      "canonicalB": "6558",
+      "teamAWon": false,
+      "eloDifference": 1.2728728567196868,
+      "probability": 0.5018318030951654,
+      "previousProbability": 0.48721826505173443,
+      "featureSha256": "6c4bb99ab379d52a5a521c2a9bc084e84efdc841f5a5fcda02d84f892edc570f"
+    },
+    {
+      "seriesId": "970122",
+      "edition": "18058",
+      "cutoffAtUs": "1745400528000000",
+      "teamAId": "9247354",
+      "teamBId": "9017006",
+      "canonicalA": "611",
+      "canonicalB": "14658",
+      "teamAWon": false,
+      "eloDifference": 10.622391428553783,
+      "probability": 0.5152820887438124,
+      "previousProbability": 0.5181505229175607,
+      "featureSha256": "53dac0dbcc9fb7dfa9c5578ed9869f30406fe3fa0c3555776dcd3686a58f48ff"
+    },
+    {
+      "seriesId": "970138",
+      "edition": "18058",
+      "cutoffAtUs": "1745409477000000",
+      "teamAId": "9303484",
+      "teamBId": "9467224",
+      "canonicalA": "318",
+      "canonicalB": "321",
+      "teamAWon": false,
+      "eloDifference": -55.31485293732976,
+      "probability": 0.4210613686219715,
+      "previousProbability": 0.41414439438043316,
+      "featureSha256": "294ba540291b1a37ef589d212a2bfc036f0230dde05734069bc003889be318bd"
+    },
+    {
+      "seriesId": "970355",
+      "edition": "18058",
+      "cutoffAtUs": "1745478028000000",
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "canonicalA": "2",
+      "canonicalB": "302",
+      "teamAWon": true,
+      "eloDifference": -132.31327164501067,
+      "probability": 0.3182867481813717,
+      "previousProbability": 0.3193291889079597,
+      "featureSha256": "14f524e041674d3bd8c7c192943cd6037b42f33beb2aa0671eebb12880cd5f4a"
+    },
+    {
+      "seriesId": "970410",
+      "edition": "18058",
+      "cutoffAtUs": "1745499679000000",
+      "teamAId": "9572001",
+      "teamBId": "9640842",
+      "canonicalA": "623",
+      "canonicalB": "6558",
+      "teamAWon": true,
+      "eloDifference": 214.7697123060932,
+      "probability": 0.7749217339473093,
+      "previousProbability": 0.756526463214133,
+      "featureSha256": "c7371a7c1961f927b8fc2a98987ac647c5317196d333f377909d2f8f1531184c"
+    },
+    {
+      "seriesId": "970445",
+      "edition": "18058",
+      "cutoffAtUs": "1745507381000000",
+      "teamAId": "9467224",
+      "teamBId": "8255888",
+      "canonicalA": "321",
+      "canonicalB": "607",
+      "teamAWon": true,
+      "eloDifference": -68.38676738934441,
+      "probability": 0.40283512759646967,
+      "previousProbability": 0.4098341758538607,
+      "featureSha256": "23337881f4555952d670d24ef07ddbeb6fcc75154f38506ad5240132dbf5cf97"
+    },
+    {
+      "seriesId": "970675",
+      "edition": "18058",
+      "cutoffAtUs": "1745564450000000",
+      "teamAId": "8291895",
+      "teamBId": "9017006",
+      "canonicalA": "302",
+      "canonicalB": "14658",
+      "teamAWon": true,
+      "eloDifference": 114.2568137268895,
+      "probability": 0.658746928526187,
+      "previousProbability": 0.6583520659730664,
+      "featureSha256": "b3db6464300bdca3df38d1e9e9a9f9c173c432f9ad746b749b941b66e76cb17d"
+    },
+    {
+      "seriesId": "970689",
+      "edition": "18058",
+      "cutoffAtUs": "1745575002000000",
+      "teamAId": "8255888",
+      "teamBId": "9640842",
+      "canonicalA": "607",
+      "canonicalB": "6558",
+      "teamAWon": false,
+      "eloDifference": 109.39917369706541,
+      "probability": 0.6524332872183375,
+      "previousProbability": 0.6274925038588024,
+      "featureSha256": "ae91570227f4e825f85203890f3426b7bdd7856ad3d0230a82a96cf4545e1dea"
+    },
+    {
+      "seriesId": "970766",
+      "edition": "18058",
+      "cutoffAtUs": "1745597062000000",
+      "teamAId": "9467224",
+      "teamBId": "9572001",
+      "canonicalA": "321",
+      "canonicalB": "623",
+      "teamAWon": false,
+      "eloDifference": -173.7573059983722,
+      "probability": 0.2688967030627922,
+      "previousProbability": 0.2735062078397928,
+      "featureSha256": "c075caae061d33f98f5faac307e96bb59f635a9ad8c9e090e243d08a5449b860"
+    },
+    {
+      "seriesId": "971009",
+      "edition": "18058",
+      "cutoffAtUs": "1745659309000000",
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "canonicalA": "302",
+      "canonicalB": "321",
+      "teamAWon": true,
+      "eloDifference": 55.71814278589818,
+      "probability": 0.5795044420569468,
+      "previousProbability": 0.5746843614127387,
+      "featureSha256": "ea5eec933f9fb9d47ad06af7fca6f94034999941273668c9d8935b80834421b5"
+    },
+    {
+      "seriesId": "971121",
+      "edition": "18058",
+      "cutoffAtUs": "1745672950000000",
+      "teamAId": "2163",
+      "teamBId": "9572001",
+      "canonicalA": "2",
+      "canonicalB": "623",
+      "teamAWon": false,
+      "eloDifference": -250.3524348574847,
+      "probability": 0.19136818474306586,
+      "previousProbability": 0.192667060173605,
+      "featureSha256": "4203ee6802cb5097e96021ff4f8ab9dcf96c2e4227d69cc858b188e44d97bb16"
+    },
+    {
+      "seriesId": "971213",
+      "edition": "18058",
+      "cutoffAtUs": "1745685419000000",
+      "teamAId": "8291895",
+      "teamBId": "9640842",
+      "canonicalA": "302",
+      "canonicalB": "6558",
+      "teamAWon": true,
+      "eloDifference": 96.73054909361917,
+      "probability": 0.635717774239535,
+      "previousProbability": 0.6124952351580281,
+      "featureSha256": "1f434a06721ee5c0037ef760e14ffc7283c69decb9354835f1a0f7aa3645d664"
+    },
+    {
+      "seriesId": "971400",
+      "edition": "18058",
+      "cutoffAtUs": "1745740916000000",
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "canonicalA": "2",
+      "canonicalB": "302",
+      "teamAWon": true,
+      "eloDifference": -168.00126899565475,
+      "probability": 0.275460299223857,
+      "previousProbability": 0.2769829716665237,
+      "featureSha256": "4faf894ae2160ac7fd313f7a24513c64b658d1e613f34aad71c708301fb61843"
+    },
+    {
+      "seriesId": "987268",
+      "edition": "18358",
+      "cutoffAtUs": "1750489249000000",
+      "teamAId": "8599101",
+      "teamBId": "9498970",
+      "canonicalA": "314",
+      "canonicalB": "628",
+      "teamAWon": true,
+      "eloDifference": 57.434109276272466,
+      "probability": 0.5819095701970174,
+      "previousProbability": 0.5867110972179169,
+      "featureSha256": "c3c998c47216aa3a92eabfcd30b1f6b0432ec421aafdc7d55b1d07c6ee39f456"
+    },
+    {
+      "seriesId": "987267",
+      "edition": "18358",
+      "cutoffAtUs": "1750489259000000",
+      "teamAId": "9729720",
+      "teamBId": "9640842",
+      "canonicalA": "6557",
+      "canonicalB": "6558",
+      "teamAWon": false,
+      "eloDifference": -32.92804472648504,
+      "probability": 0.4527541073227778,
+      "previousProbability": 0.4347484624964258,
+      "featureSha256": "2db94e0cc3d485cc37c0c09a4086a3e89a598123dc9c5f6119c0f0988c5a6162"
+    },
+    {
+      "seriesId": "987279",
+      "edition": "18358",
+      "cutoffAtUs": "1750496539000000",
+      "teamAId": "8291895",
+      "teamBId": "8261500",
+      "canonicalA": "302",
+      "canonicalB": "317",
+      "teamAWon": false,
+      "eloDifference": 125.78393408773786,
+      "probability": 0.6735027447110419,
+      "previousProbability": 0.6810736890081255,
+      "featureSha256": "45636ecccd62cc6950a418f2d0430df8910789e736dc7c1e4f2df45fec7a2bfc"
+    },
+    {
+      "seriesId": "987281",
+      "edition": "18358",
+      "cutoffAtUs": "1750498072000000",
+      "teamAId": "2586976",
+      "teamBId": "9467224",
+      "canonicalA": "63",
+      "canonicalB": "321",
+      "teamAWon": false,
+      "eloDifference": -183.43771483103978,
+      "probability": 0.258083721732406,
+      "previousProbability": 0.2525362707321855,
+      "featureSha256": "e040b049e26114efa547652fd838ec563de31e040bbf15a759e6f8f94ea1f6ad"
+    },
+    {
+      "seriesId": "987320",
+      "edition": "18358",
+      "cutoffAtUs": "1750508851000000",
+      "teamAId": "2163",
+      "teamBId": "9303484",
+      "canonicalA": "2",
+      "canonicalB": "318",
+      "teamAWon": true,
+      "eloDifference": -52.95026616370933,
+      "probability": 0.424382981860173,
+      "previousProbability": 0.4292588867146072,
+      "featureSha256": "1ba08d164a1b56f165449332fc0d4920980b11d5776845654fdde5452c3c852c"
+    },
+    {
+      "seriesId": "987323",
+      "edition": "18358",
+      "cutoffAtUs": "1750509213000000",
+      "teamAId": "8255888",
+      "teamBId": "9741253",
+      "canonicalA": "607",
+      "canonicalB": "15246",
+      "teamAWon": false,
+      "eloDifference": 149.2221763137884,
+      "probability": 0.7024499896755124,
+      "previousProbability": 0.6972229908843373,
+      "featureSha256": "cd04b9d4bfb7b4041e21bda40cc48e20f20f9efe50553879790dfc2eb41b7a1b"
+    },
+    {
+      "seriesId": "987391",
+      "edition": "18358",
+      "cutoffAtUs": "1750520890000000",
+      "teamAId": "36",
+      "teamBId": "7554697",
+      "canonicalA": "2716",
+      "canonicalB": "6616",
+      "teamAWon": true,
+      "eloDifference": -158.87379278344906,
+      "probability": 0.2860694516064782,
+      "previousProbability": 0.29487925126547065,
+      "featureSha256": "d894260e3f0d64c81949d4956e71194fa86a20433058ef5ba467d9ea197075dd"
+    },
+    {
+      "seriesId": "987579",
+      "edition": "18358",
+      "cutoffAtUs": "1750575616000000",
+      "teamAId": "8599101",
+      "teamBId": "9640842",
+      "canonicalA": "314",
+      "canonicalB": "6558",
+      "teamAWon": true,
+      "eloDifference": 17.60401938739801,
+      "probability": 0.5253125625225143,
+      "previousProbability": 0.5043727997776308,
+      "featureSha256": "27de823175a031e3e1b3ba2d36f25054d90683a6868b5fccb7e07a3402342d33"
+    },
+    {
+      "seriesId": "987578",
+      "edition": "18358",
+      "cutoffAtUs": "1750575731000000",
+      "teamAId": "8291895",
+      "teamBId": "9498970",
+      "canonicalA": "302",
+      "canonicalB": "628",
+      "teamAWon": true,
+      "eloDifference": 198.75540797085523,
+      "probability": 0.7584367564824056,
+      "previousProbability": 0.7600883313498755,
+      "featureSha256": "052b1f893f263b0439ebeaee38cbf09df96f3907e89ba038548f06b877298d5e"
+    },
+    {
+      "seriesId": "987609",
+      "edition": "18358",
+      "cutoffAtUs": "1750583506000000",
+      "teamAId": "2163",
+      "teamBId": "36",
+      "canonicalA": "2",
+      "canonicalB": "2716",
+      "teamAWon": false,
+      "eloDifference": 39.83143609818626,
+      "probability": 0.5570722246870821,
+      "previousProbability": 0.557360125216646,
+      "featureSha256": "e1ecfbbf0237bb2d51da833a3ad39b764874361adbceca989bd29d3026f24794"
+    },
+    {
+      "seriesId": "987620",
+      "edition": "18358",
+      "cutoffAtUs": "1750584287000000",
+      "teamAId": "8255888",
+      "teamBId": "9729720",
+      "canonicalA": "607",
+      "canonicalB": "6557",
+      "teamAWon": true,
+      "eloDifference": 137.29586596691843,
+      "probability": 0.6879040161531569,
+      "previousProbability": 0.6818908531889785,
+      "featureSha256": "dc28dfbbcaf8efeeb56aa044e3f244fc30af217cea1306b6a08f3e481a10b8b6"
+    },
+    {
+      "seriesId": "987648",
+      "edition": "18358",
+      "cutoffAtUs": "1750591437000000",
+      "teamAId": "9303484",
+      "teamBId": "9651185",
+      "canonicalA": "318",
+      "canonicalB": "14703",
+      "teamAWon": false,
+      "eloDifference": 80.71586039507201,
+      "probability": 0.6141138229006441,
+      "previousProbability": 0.6107567952727085,
+      "featureSha256": "7e05655da70ae6a6c140752efa328e5c563986c98a1ea18af22c6adc681e5386"
+    },
+    {
+      "seriesId": "987678",
+      "edition": "18358",
+      "cutoffAtUs": "1750596019000000",
+      "teamAId": "8261500",
+      "teamBId": "9467224",
+      "canonicalA": "317",
+      "canonicalB": "321",
+      "teamAWon": false,
+      "eloDifference": -67.57342623885484,
+      "probability": 0.40396192763227334,
+      "previousProbability": 0.3910878109306961,
+      "featureSha256": "b6a153c1de011536f67d554f9bef1d9950826177a199ba0c020c1b18f19abe69"
+    },
+    {
+      "seriesId": "987931",
+      "edition": "18358",
+      "cutoffAtUs": "1750662012000000",
+      "teamAId": "8261500",
+      "teamBId": "8255888",
+      "canonicalA": "317",
+      "canonicalB": "607",
+      "teamAWon": false,
+      "eloDifference": -71.22643724619047,
+      "probability": 0.39890916427487,
+      "previousProbability": 0.392119317871002,
+      "featureSha256": "27dc910f6c9554aa27f2476057920432aa382dd64b70242e443ade6a53e83255"
+    },
+    {
+      "seriesId": "987932",
+      "edition": "18358",
+      "cutoffAtUs": "1750662024000000",
+      "teamAId": "9640842",
+      "teamBId": "9651185",
+      "canonicalA": "6558",
+      "canonicalB": "14703",
+      "teamAWon": true,
+      "eloDifference": 61.266104104596025,
+      "probability": 0.5872663620988616,
+      "previousProbability": 0.608175968270728,
+      "featureSha256": "fac4f137411086ed83509ff0c49f66707b4035a24bf5f6f0fcf842a06a18d7f9"
+    },
+    {
+      "seriesId": "987941",
+      "edition": "18358",
+      "cutoffAtUs": "1750669486000000",
+      "teamAId": "2163",
+      "teamBId": "2586976",
+      "canonicalA": "2",
+      "canonicalB": "63",
+      "teamAWon": true,
+      "eloDifference": 49.22239472470869,
+      "probability": 0.5703665646552305,
+      "previousProbability": 0.5761032762687119,
+      "featureSha256": "90ae7434cacf071d9fd57dcde8d7f06ed9eb5acf899bdc509f76bd9c0f095d07"
+    },
+    {
+      "seriesId": "987942",
+      "edition": "18358",
+      "cutoffAtUs": "1750669754000000",
+      "teamAId": "8291895",
+      "teamBId": "9741253",
+      "canonicalA": "302",
+      "canonicalB": "15246",
+      "teamAWon": true,
+      "eloDifference": 203.7796731553358,
+      "probability": 0.7636958920134647,
+      "previousProbability": 0.7603148959625898,
+      "featureSha256": "870b7cbfbed1300517edda3d9d23d7c0b10541225cdd28140df9b7527d3eb81d"
+    },
+    {
+      "seriesId": "987956",
+      "edition": "18358",
+      "cutoffAtUs": "1750677592000000",
+      "teamAId": "9303484",
+      "teamBId": "9498970",
+      "canonicalA": "318",
+      "canonicalB": "628",
+      "teamAWon": true,
+      "eloDifference": 59.27984617935044,
+      "probability": 0.5844922427234798,
+      "previousProbability": 0.5850980168403307,
+      "featureSha256": "1595ffcd8a7813505ce55e0cea30ddc61d73ed90176ce7627c1dc47616bcab6b"
+    },
+    {
+      "seriesId": "987957",
+      "edition": "18358",
+      "cutoffAtUs": "1750678468000000",
+      "teamAId": "8599101",
+      "teamBId": "9467224",
+      "canonicalA": "314",
+      "canonicalB": "321",
+      "teamAWon": true,
+      "eloDifference": -83.11079084569974,
+      "probability": 0.38262430347858634,
+      "previousProbability": 0.3806454067650848,
+      "featureSha256": "f5d6e9e159a31fa1485641d2d48fb429bdcff51ac7b45bffa72a19d4d8a3f78d"
+    },
+    {
+      "seriesId": "987996",
+      "edition": "18358",
+      "cutoffAtUs": "1750686803000000",
+      "teamAId": "9729720",
+      "teamBId": "7554697",
+      "canonicalA": "6557",
+      "canonicalB": "6616",
+      "teamAWon": false,
+      "eloDifference": -118.4698915385145,
+      "probability": 0.33582231507261406,
+      "previousProbability": 0.3475516227484372,
+      "featureSha256": "bb6f3d52b66859b8482f7ef65da607d3eb6bb36a534340aa82cc34e2fd623c1d"
+    },
+    {
+      "seriesId": "988165",
+      "edition": "18358",
+      "cutoffAtUs": "1750748405000000",
+      "teamAId": "2586976",
+      "teamBId": "9651185",
+      "canonicalA": "63",
+      "canonicalB": "14703",
+      "teamAWon": false,
+      "eloDifference": -21.45680049334601,
+      "probability": 0.4691603794303492,
+      "previousProbability": 0.46476397447435464,
+      "featureSha256": "9e7012fcba500c3b93bbe8fcac5694b6dae79b228f81a9091506d2c6f83c8ad7"
+    },
+    {
+      "seriesId": "988164",
+      "edition": "18358",
+      "cutoffAtUs": "1750748416000000",
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "canonicalA": "302",
+      "canonicalB": "321",
+      "teamAWon": false,
+      "eloDifference": 58.210507848883026,
+      "probability": 0.5829965124517222,
+      "previousProbability": 0.5783414263316944,
+      "featureSha256": "b96198308bdc855763d1f0d0e6543cc9fac8595bf2248dbacd280d32e49842f0"
+    },
+    {
+      "seriesId": "988169",
+      "edition": "18358",
+      "cutoffAtUs": "1750755854000000",
+      "teamAId": "8261500",
+      "teamBId": "7554697",
+      "canonicalA": "317",
+      "canonicalB": "6616",
+      "teamAWon": true,
+      "eloDifference": -52.40046281778655,
+      "probability": 0.4251563000884701,
+      "previousProbability": 0.4241509389383347,
+      "featureSha256": "8191463af38c451f4ae34f26b79d74a4d3ac5541af26017666d052ecf6df98e3"
+    },
+    {
+      "seriesId": "988173",
+      "edition": "18358",
+      "cutoffAtUs": "1750757434000000",
+      "teamAId": "2163",
+      "teamBId": "9640842",
+      "canonicalA": "2",
+      "canonicalB": "6558",
+      "teamAWon": true,
+      "eloDifference": -33.50050987323334,
+      "probability": 0.45193774744228987,
+      "previousProbability": 0.4319174033289091,
+      "featureSha256": "123be78b525c96d70512c35d2d0473e8d68d75d43a46afaa28af69afe68d9557"
+    },
+    {
+      "seriesId": "988193",
+      "edition": "18358",
+      "cutoffAtUs": "1750766532000000",
+      "teamAId": "9303484",
+      "teamBId": "9741253",
+      "canonicalA": "318",
+      "canonicalB": "15246",
+      "teamAWon": true,
+      "eloDifference": 64.304111363831,
+      "probability": 0.5914986593260769,
+      "previousProbability": 0.5853996959312463,
+      "featureSha256": "ab2c069cd5d88e9e253ca1b8b7bc5871ca4073116d2b82185aa97d1818c5b85f"
+    },
+    {
+      "seriesId": "988228",
+      "edition": "18358",
+      "cutoffAtUs": "1750772737000000",
+      "teamAId": "8255888",
+      "teamBId": "36",
+      "canonicalA": "607",
+      "canonicalB": "2716",
+      "teamAWon": false,
+      "eloDifference": 177.699767211853,
+      "probability": 0.7355413957474116,
+      "previousProbability": 0.7319344359313473,
+      "featureSha256": "64707003bbe7d6c4b8b15df0f4f9eef0d9caf7d67385a2c0e3a758a4214c014d"
+    },
+    {
+      "seriesId": "988399",
+      "edition": "18358",
+      "cutoffAtUs": "1750834875000000",
+      "teamAId": "8291895",
+      "teamBId": "9651185",
+      "canonicalA": "302",
+      "canonicalB": "14703",
+      "teamAWon": true,
+      "eloDifference": 220.1914221865768,
+      "probability": 0.7803185542151924,
+      "previousProbability": 0.7790125511909625,
+      "featureSha256": "2fb7c2f1cc8b6491bd0ee40646139f7faba176ec79508a57e560e7459ac5669d"
+    },
+    {
+      "seriesId": "988413",
+      "edition": "18358",
+      "cutoffAtUs": "1750848701000000",
+      "teamAId": "8261500",
+      "teamBId": "9303484",
+      "canonicalA": "317",
+      "canonicalB": "318",
+      "teamAWon": true,
+      "eloDifference": 13.691627703766926,
+      "probability": 0.5196936427010105,
+      "previousProbability": 0.512676367050173,
+      "featureSha256": "3bddc6e98141093ec2d4005f53b5dd9bdc9118388125dcc8c0331dea05627408"
+    },
+    {
+      "seriesId": "988439",
+      "edition": "18358",
+      "cutoffAtUs": "1750858724000000",
+      "teamAId": "8255888",
+      "teamBId": "9640842",
+      "canonicalA": "607",
+      "canonicalB": "6558",
+      "teamAWon": true,
+      "eloDifference": 104.36782124043339,
+      "probability": 0.6458369045307047,
+      "previousProbability": 0.6224527130928459,
+      "featureSha256": "d8174b68da5a5c3ced87cc527e62b2d8f7e7f51b5e84266cc070e649cbf1ba2a"
+    },
+    {
+      "seriesId": "988592",
+      "edition": "18358",
+      "cutoffAtUs": "1750921298000000",
+      "teamAId": "8291895",
+      "teamBId": "8599101",
+      "canonicalA": "302",
+      "canonicalB": "314",
+      "teamAWon": false,
+      "eloDifference": 141.32129869458277,
+      "probability": 0.6928571272014096,
+      "previousProbability": 0.6905684477933131,
+      "featureSha256": "57686e532b3a7d9fce2d2bfe4d05d0f3a561f6e90b5e799da7052466855b4665"
+    },
+    {
+      "seriesId": "988606",
+      "edition": "18358",
+      "cutoffAtUs": "1750935922000000",
+      "teamAId": "8261500",
+      "teamBId": "36",
+      "canonicalA": "317",
+      "canonicalB": "2716",
+      "teamAWon": true,
+      "eloDifference": 106.47332996566251,
+      "probability": 0.6486042706777567,
+      "previousProbability": 0.6378505204737922,
+      "featureSha256": "5c203e1e3645f28726241835839f4ba584895d938f223eefb87c7352eb5df2f7"
+    },
+    {
+      "seriesId": "988675",
+      "edition": "18358",
+      "cutoffAtUs": "1750949184000000",
+      "teamAId": "2163",
+      "teamBId": "9467224",
+      "canonicalA": "2",
+      "canonicalB": "321",
+      "teamAWon": true,
+      "eloDifference": -138.9087915998948,
+      "probability": 0.3101061082593199,
+      "previousProbability": 0.3075208650129505,
+      "featureSha256": "83da7205150cf20d774a23c7e8ea7809b4afcc57e4e8b0bd6792331eb1cdb64c"
+    },
+    {
+      "seriesId": "988891",
+      "edition": "18358",
+      "cutoffAtUs": "1751007704000000",
+      "teamAId": "8291895",
+      "teamBId": "36",
+      "canonicalA": "302",
+      "canonicalB": "2716",
+      "teamAWon": false,
+      "eloDifference": 232.25726405340038,
+      "probability": 0.7919929117754121,
+      "previousProbability": 0.7899721150050597,
+      "featureSha256": "f6f5acfb5326d201df876cfdb02ee54c5a45856c28d32d29c8342ff7c8016974"
+    },
+    {
+      "seriesId": "988911",
+      "edition": "18358",
+      "cutoffAtUs": "1751025676000000",
+      "teamAId": "8599101",
+      "teamBId": "8261500",
+      "canonicalA": "314",
+      "canonicalB": "317",
+      "teamAWon": true,
+      "eloDifference": -15.537364606844903,
+      "probability": 0.4776548288959977,
+      "previousProbability": 0.4889848443076135,
+      "featureSha256": "c08afb4c217fd35fc5a210698064924f9e4cf13aae1052921b6211497f666754"
+    },
+    {
+      "seriesId": "988960",
+      "edition": "18358",
+      "cutoffAtUs": "1751034140000000",
+      "teamAId": "2163",
+      "teamBId": "8255888",
+      "canonicalA": "2",
+      "canonicalB": "607",
+      "teamAWon": true,
+      "eloDifference": -142.56180260723045,
+      "probability": 0.3056253387813211,
+      "previousProbability": 0.30844361004975906,
+      "featureSha256": "a29947556261ce288457cbe4b77c1ecd9205d2fe00a1a24d81d12efae959df58"
+    },
+    {
+      "seriesId": "989150",
+      "edition": "18358",
+      "cutoffAtUs": "1751103042000000",
+      "teamAId": "8255888",
+      "teamBId": "36",
+      "canonicalA": "607",
+      "canonicalB": "2716",
+      "teamAWon": true,
+      "eloDifference": 177.699767211853,
+      "probability": 0.7355413957474116,
+      "previousProbability": 0.7319344359313473,
+      "featureSha256": "a22fdb868c2991e40028f2167173aa95ad41be9bc98b8ba06c60fc6d8088d6ed"
+    },
+    {
+      "seriesId": "989168",
+      "edition": "18358",
+      "cutoffAtUs": "1751111389000000",
+      "teamAId": "2163",
+      "teamBId": "8599101",
+      "canonicalA": "2",
+      "canonicalB": "314",
+      "teamAWon": false,
+      "eloDifference": -55.79800075419507,
+      "probability": 0.4203835429243067,
+      "previousProbability": 0.4194758460977506,
+      "featureSha256": "9e8064f2419e7f9fbfe9c8dbd9ed59099fe453f7f11930784eea8e799db469e8"
+    },
+    {
+      "seriesId": "989471",
+      "edition": "18358",
+      "cutoffAtUs": "1751184379000000",
+      "teamAId": "2163",
+      "teamBId": "8255888",
+      "canonicalA": "2",
+      "canonicalB": "607",
+      "teamAWon": false,
+      "eloDifference": -147.89251360465641,
+      "probability": 0.2991523107217096,
+      "previousProbability": 0.302178597371214,
+      "featureSha256": "bf9deb106f6db262605d14ef94cbb44ac30ebb169188dcdafc72eb84655d67e2"
+    },
+    {
+      "seriesId": "992562",
+      "edition": "18375",
+      "cutoffAtUs": "1752248401000000",
+      "teamAId": "8291895",
+      "teamBId": "9467224",
+      "canonicalA": "302",
+      "canonicalB": "321",
+      "teamAWon": false,
+      "eloDifference": 63.081276522459575,
+      "probability": 0.5897967016046879,
+      "previousProbability": 0.585787421446918,
+      "featureSha256": "15fbe057a2d52794efd67cfa7308bb4d4f9d89c67ae385bc4007ea13af5e3796"
+    },
+    {
+      "seriesId": "992565",
+      "edition": "18375",
+      "cutoffAtUs": "1752248435000000",
+      "teamAId": "9824702",
+      "teamBId": "9303484",
+      "canonicalA": "16",
+      "canonicalB": "318",
+      "teamAWon": true,
+      "eloDifference": 225.65229171552483,
+      "probability": 0.7856597336232812,
+      "previousProbability": 0.786655306718245,
+      "featureSha256": "7840de2cca5b367f67774d4a6fc7636582eae7c39dfccb23ad7abe4d919c0987"
+    },
+    {
+      "seriesId": "992768",
+      "edition": "18375",
+      "cutoffAtUs": "1752310800000000",
+      "teamAId": "8261500",
+      "teamBId": "8254145",
+      "canonicalA": "317",
+      "canonicalB": "6711",
+      "teamAWon": true,
+      "eloDifference": 60.60758971527957,
+      "probability": 0.5863472486378243,
+      "previousProbability": null,
+      "featureSha256": "c888e36a7bd28aad7441005e258c78e227c59aeb3088b6887f38b502fa88f4be"
+    },
+    {
+      "seriesId": "992797",
+      "edition": "18375",
+      "cutoffAtUs": "1752323402000000",
+      "teamAId": "8597976",
+      "teamBId": "9303484",
+      "canonicalA": "299",
+      "canonicalB": "318",
+      "teamAWon": true,
+      "eloDifference": -33.380654777853806,
+      "probability": 0.4521086446990547,
+      "previousProbability": 0.45470525967230585,
+      "featureSha256": "ae3963985d10a3d829f467304a2e9e6c48a71e2e0118f7289235dd3a6335cdf3"
+    },
+    {
+      "seriesId": "992888",
+      "edition": "18375",
+      "cutoffAtUs": "1752336001000000",
+      "teamAId": "9247354",
+      "teamBId": "9729720",
+      "canonicalA": "611",
+      "canonicalB": "6557",
+      "teamAWon": true,
+      "eloDifference": 19.35255499873483,
+      "probability": 0.5278217979053842,
+      "previousProbability": 0.526111332986137,
+      "featureSha256": "7866b8cbc9537af88ab356d8aa382b0cc59418c9834431e2e810ef6cb9378341"
+    },
+    {
+      "seriesId": "993134",
+      "edition": "18375",
+      "cutoffAtUs": "1752397204000000",
+      "teamAId": "9824702",
+      "teamBId": "8261500",
+      "canonicalA": "16",
+      "canonicalB": "317",
+      "teamAWon": true,
+      "eloDifference": 199.63627160688452,
+      "probability": 0.7593645363154279,
+      "previousProbability": 0.765726482599966,
+      "featureSha256": "ec9fea7ce5fd0df6ccd34f6cacb265b3fdf043d597f04066d8b0ad0638b5ef1d"
+    },
+    {
+      "seriesId": "993229",
+      "edition": "18375",
+      "cutoffAtUs": "1752409803000000",
+      "teamAId": "8597976",
+      "teamBId": "8291895",
+      "canonicalA": "299",
+      "canonicalB": "302",
+      "teamAWon": false,
+      "eloDifference": -185.18060897423197,
+      "probability": 0.25616732342955717,
+      "previousProbability": 0.2571312416703294,
+      "featureSha256": "5fd1417bfdb1a1843e49b23bc7acec010662d21018e288f0d6538660c8c3e491"
+    },
+    {
+      "seriesId": "993315",
+      "edition": "18375",
+      "cutoffAtUs": "1752422401000000",
+      "teamAId": "9247354",
+      "teamBId": "9828954",
+      "canonicalA": "611",
+      "canonicalB": "15037",
+      "teamAWon": true,
+      "eloDifference": -42.062427059674974,
+      "probability": 0.43976131709758637,
+      "previousProbability": 0.4426652326830128,
+      "featureSha256": "77fabc997b7a1eefe7604151de84d5fc3bd92cdb3cae5b17363eddd87fb0ab00"
+    },
+    {
+      "seriesId": "994000",
+      "edition": "18375",
+      "cutoffAtUs": "1752669984000000",
+      "teamAId": "9824702",
+      "teamBId": "9467224",
+      "canonicalA": "16",
+      "canonicalB": "321",
+      "teamAWon": true,
+      "eloDifference": 136.93361404160623,
+      "probability": 0.6874561456381522,
+      "previousProbability": 0.6839972404232874,
+      "featureSha256": "3f9553900451ee4a2370c07df91cc8f58ca13842e6a67317878b8d2711b8ccc4"
+    },
+    {
+      "seriesId": "994193",
+      "edition": "18375",
+      "cutoffAtUs": "1752742907000000",
+      "teamAId": "8291895",
+      "teamBId": "9131584",
+      "canonicalA": "302",
+      "canonicalB": "15036",
+      "teamAWon": true,
+      "eloDifference": 54.55749684154739,
+      "probability": 0.5778755107382233,
+      "previousProbability": 0.5793968730905694,
+      "featureSha256": "c201968cd5e305e9c662e304cc9de75ef7091e3359ed08d4bb5a1ca6fa842bce"
+    },
+    {
+      "seriesId": "994239",
+      "edition": "18375",
+      "cutoffAtUs": "1752759399000000",
+      "teamAId": "2163",
+      "teamBId": "9247354",
+      "canonicalA": "2",
+      "canonicalB": "611",
+      "teamAWon": false,
+      "eloDifference": -1.1390767603618315,
+      "probability": 0.4983607426431948,
+      "previousProbability": 0.49640508249567916,
+      "featureSha256": "3e0e46dfa5acab921e9bc79fcf6db3513646f6081df4effa2f4341cb199e4c48"
+    },
+    {
+      "seriesId": "994512",
+      "edition": "18375",
+      "cutoffAtUs": "1752845601000000",
+      "teamAId": "8291895",
+      "teamBId": "9247354",
+      "canonicalA": "302",
+      "canonicalB": "611",
+      "teamAWon": false,
+      "eloDifference": 174.3738420531497,
+      "probability": 0.7318004399483016,
+      "previousProbability": 0.7289308612188383,
+      "featureSha256": "9b0b911bbb0707dde1a8a35d3c314731177849ed8f52f97b86eee3c070118bbf"
+    },
+    {
+      "seriesId": "994742",
+      "edition": "18375",
+      "cutoffAtUs": "1752919198000000",
+      "teamAId": "9824702",
+      "teamBId": "8291895",
+      "canonicalA": "16",
+      "canonicalB": "302",
+      "teamAWon": true,
+      "eloDifference": 73.85233751914666,
+      "probability": 0.6047097363691993,
+      "previousProbability": 0.6048285461190698,
+      "featureSha256": "d316bb9c5b3d05aa83601cd2dbf3756ba91f0bc6e36c19c1d09ae940c3726c6a"
+    },
+    {
+      "seriesId": "1008276",
+      "edition": "18324",
+      "cutoffAtUs": "1756973140000000",
+      "teamAId": "9247354",
+      "teamBId": "9691969",
+      "canonicalA": "611",
+      "canonicalB": "3070",
+      "teamAWon": true,
+      "eloDifference": 44.75050757350027,
+      "probability": 0.5640473656799049,
+      "previousProbability": null,
+      "featureSha256": "d0c5103aa198aa03f96bbbf5242e4c4e72534c65febbf6205fe2789063047be0"
+    },
+    {
+      "seriesId": "1008274",
+      "edition": "18324",
+      "cutoffAtUs": "1756973144000000",
+      "teamAId": "8261500",
+      "teamBId": "9467224",
+      "canonicalA": "317",
+      "canonicalB": "321",
+      "teamAWon": true,
+      "eloDifference": -6.048592546409736,
+      "probability": 0.4912962549038777,
+      "previousProbability": 0.48179924747240743,
+      "featureSha256": "4c3bc57f707f1910c75f73002da0e4925a0b0d3aecad3497530a65f866dd3f2d"
+    },
+    {
+      "seriesId": "1008277",
+      "edition": "18324",
+      "cutoffAtUs": "1756973357000000",
+      "teamAId": "8291895",
+      "teamBId": "9351740",
+      "canonicalA": "302",
+      "canonicalB": "627",
+      "teamAWon": true,
+      "eloDifference": 175.6789729484758,
+      "probability": 0.7332724229302396,
+      "previousProbability": 0.7375126296294281,
+      "featureSha256": "7133c3f875a779c05701a22eba6aff593c636a919fc1d84ac7706a25cf341b00"
+    },
+    {
+      "seriesId": "1008284",
+      "edition": "18324",
+      "cutoffAtUs": "1756981242000000",
+      "teamAId": "2163",
+      "teamBId": "7732977",
+      "canonicalA": "2",
+      "canonicalB": "626",
+      "teamAWon": true,
+      "eloDifference": -1.6797247508000055,
+      "probability": 0.4975827006015189,
+      "previousProbability": 0.5119192804586085,
+      "featureSha256": "5b732d983e4b2a7c2b74d4813e19863504032276099bef9742c743e5c2e83867"
+    },
+    {
+      "seriesId": "1008285",
+      "edition": "18324",
+      "cutoffAtUs": "1756982604000000",
+      "teamAId": "9303484",
+      "teamBId": "9572001",
+      "canonicalA": "318",
+      "canonicalB": "623",
+      "teamAWon": false,
+      "eloDifference": -227.27116741745408,
+      "probability": 0.21277513879099588,
+      "previousProbability": 0.2113624215351852,
+      "featureSha256": "ad55bc603cce6dcee9ad829a5059425e5e75857e1841d5846f6160ab2a1f7ca4"
+    },
+    {
+      "seriesId": "1008288",
+      "edition": "18324",
+      "cutoffAtUs": "1756984807000000",
+      "teamAId": "36",
+      "teamBId": "9640842",
+      "canonicalA": "2716",
+      "canonicalB": "6558",
+      "teamAWon": false,
+      "eloDifference": -27.353989749612765,
+      "probability": 0.4607155801425066,
+      "previousProbability": 0.44293915658994065,
+      "featureSha256": "bb1a276f4ad4b0a345bc19934520b10f0d92fd59caaeefd2d9c5e446212dc711"
+    },
+    {
+      "seriesId": "1008291",
+      "edition": "18324",
+      "cutoffAtUs": "1756987264000000",
+      "teamAId": "8255888",
+      "teamBId": "7554697",
+      "canonicalA": "607",
+      "canonicalB": "6616",
+      "teamAWon": false,
+      "eloDifference": 38.33268128124837,
+      "probability": 0.5549424095451075,
+      "previousProbability": 0.5605755292711256,
+      "featureSha256": "b401914c689af41b46fb6d2acf8759e28edae54b9f87500e82f36330ecb7591c"
+    },
+    {
+      "seriesId": "1008312",
+      "edition": "18324",
+      "cutoffAtUs": "1756992618000000",
+      "teamAId": "8291895",
+      "teamBId": "9247354",
+      "canonicalA": "302",
+      "canonicalB": "611",
+      "teamAWon": false,
+      "eloDifference": 40.659535955954425,
+      "probability": 0.5582481070270706,
+      "previousProbability": 0.5581106069494415,
+      "featureSha256": "67bf1ed3f58d7a30435d2fbe9183641148073e367fd390ccbe185f83957edf43"
+    },
+    {
+      "seriesId": "1008330",
+      "edition": "18324",
+      "cutoffAtUs": "1756997323000000",
+      "teamAId": "9351740",
+      "teamBId": "9691969",
+      "canonicalA": "627",
+      "canonicalB": "3070",
+      "teamAWon": true,
+      "eloDifference": -90.2689294190211,
+      "probability": 0.3729388197159269,
+      "previousProbability": null,
+      "featureSha256": "15e0de56bcddda8fb327aacd879d76c019f9f6b8bf99249009d4cebcd688cb7b"
+    },
+    {
+      "seriesId": "1008357",
+      "edition": "18324",
+      "cutoffAtUs": "1757004304000000",
+      "teamAId": "9467224",
+      "teamBId": "9651185",
+      "canonicalA": "321",
+      "canonicalB": "14711",
+      "teamAWon": true,
+      "eloDifference": 134.22862009484265,
+      "probability": 0.6841007890608366,
+      "previousProbability": 0.6851705151904667,
+      "featureSha256": "f7bc074d646fcb0e25c84873549241955082332904cd43714c80e8ae6e815d41"
+    },
+    {
+      "seriesId": "1008365",
+      "edition": "18324",
+      "cutoffAtUs": "1757007449000000",
+      "teamAId": "9572001",
+      "teamBId": "7554697",
+      "canonicalA": "623",
+      "canonicalB": "6616",
+      "teamAWon": true,
+      "eloDifference": 167.2674011575191,
+      "probability": 0.7236957710977245,
+      "previousProbability": 0.7303659839903225,
+      "featureSha256": "24530df4d60ba976b9ab4edb95c6ccfd2ad3c3d9fff2940c24614ae0cff64a57"
+    },
+    {
+      "seriesId": "1008370",
+      "edition": "18324",
+      "cutoffAtUs": "1757008706000000",
+      "teamAId": "9303484",
+      "teamBId": "36",
+      "canonicalA": "318",
+      "canonicalB": "2716",
+      "teamAWon": false,
+      "eloDifference": -19.48853920290344,
+      "probability": 0.4719831152713767,
+      "previousProbability": 0.46993555061943587,
+      "featureSha256": "a38a66406624c20d99534d4acccdb27e2bc6c3ce0cfd6cac6644d7fa6321777d"
+    },
+    {
+      "seriesId": "1008371",
+      "edition": "18324",
+      "cutoffAtUs": "1757008860000000",
+      "teamAId": "2163",
+      "teamBId": "9640842",
+      "canonicalA": "2",
+      "canonicalB": "6558",
+      "teamAWon": false,
+      "eloDifference": -70.4611163542304,
+      "probability": 0.3999659967360004,
+      "previousProbability": 0.3836393073811528,
+      "featureSha256": "6403f8fcc9f4cdbe94208fd8a68f5e35bf7b7b568f1f9675c948f8b8898b9aef"
+    },
+    {
+      "seriesId": "1008390",
+      "edition": "18324",
+      "cutoffAtUs": "1757012819000000",
+      "teamAId": "8255888",
+      "teamBId": "7732977",
+      "canonicalA": "607",
+      "canonicalB": "626",
+      "teamAWon": true,
+      "eloDifference": 120.27531019209755,
+      "probability": 0.6664917904533063,
+      "previousProbability": 0.6761032667300103,
+      "featureSha256": "c837ab9d3b49fa5c3c38a23ea16b2c897f372f2a17a1cd9e1da9f9cde679289d"
+    },
+    {
+      "seriesId": "1008480",
+      "edition": "18324",
+      "cutoffAtUs": "1757059241000000",
+      "teamAId": "9691969",
+      "teamBId": "9651185",
+      "canonicalA": "3070",
+      "canonicalB": "14711",
+      "teamAWon": false,
+      "eloDifference": 96.6245600982054,
+      "probability": 0.6355764701411442,
+      "previousProbability": null,
+      "featureSha256": "674e3e19798b77f51201d8b60582520fc42c6752c69fb4131aedac7af47fe392"
+    },
+    {
+      "seriesId": "1008478",
+      "edition": "18324",
+      "cutoffAtUs": "1757059262000000",
+      "teamAId": "8261500",
+      "teamBId": "9247354",
+      "canonicalA": "317",
+      "canonicalB": "611",
+      "teamAWon": true,
+      "eloDifference": -13.195040123272747,
+      "probability": 0.4810199352863146,
+      "previousProbability": 0.47198879739639604,
+      "featureSha256": "1e5ffc6be8eb9475dfa1a295a58ceb758c2758a430d1826f634c2df6e797aee6"
+    },
+    {
+      "seriesId": "1008477",
+      "edition": "18324",
+      "cutoffAtUs": "1757059344000000",
+      "teamAId": "9467224",
+      "teamBId": "9351740",
+      "canonicalA": "321",
+      "canonicalB": "627",
+      "teamAWon": true,
+      "eloDifference": 127.87298941565837,
+      "probability": 0.6761415911810645,
+      "previousProbability": 0.6814092319498124,
+      "featureSha256": "a75019131586149bb9887978bb4c3f81e11a02a2c41420b2b05b5c141bdc7b28"
+    },
+    {
+      "seriesId": "1008485",
+      "edition": "18324",
+      "cutoffAtUs": "1757066538000000",
+      "teamAId": "9303484",
+      "teamBId": "7732977",
+      "canonicalA": "318",
+      "canonicalB": "626",
+      "teamAWon": true,
+      "eloDifference": 21.93886265091419,
+      "probability": 0.5315306649711649,
+      "previousProbability": 0.5429366358066997,
+      "featureSha256": "86906c0789fc086bb111c1a54abc295f77619dbbbfd955ac9bb683ba4507c1cc"
+    },
+    {
+      "seriesId": "1008487",
+      "edition": "18324",
+      "cutoffAtUs": "1757067866000000",
+      "teamAId": "8255888",
+      "teamBId": "36",
+      "canonicalA": "607",
+      "canonicalB": "2716",
+      "teamAWon": true,
+      "eloDifference": 78.84790833827992,
+      "probability": 0.6115625403837537,
+      "previousProbability": 0.6090563727991402,
+      "featureSha256": "e655348db27a74a7ccc7dd43d68b157a9051509e96f50917be3c495d2b173766"
+    },
+    {
+      "seriesId": "1008498",
+      "edition": "18324",
+      "cutoffAtUs": "1757072781000000",
+      "teamAId": "2163",
+      "teamBId": "7554697",
+      "canonicalA": "2",
+      "canonicalB": "6616",
+      "teamAWon": true,
+      "eloDifference": -83.62235366164919,
+      "probability": 0.38192891683084146,
+      "previousProbability": 0.39061286715687604,
+      "featureSha256": "09f7c4a73a391bd0805924b34fe58249c41feb1bfecb6878ac2beafa84a60925"
+    },
+    {
+      "seriesId": "1008512",
+      "edition": "18324",
+      "cutoffAtUs": "1757077153000000",
+      "teamAId": "9572001",
+      "teamBId": "9640842",
+      "canonicalA": "623",
+      "canonicalB": "6558",
+      "teamAWon": false,
+      "eloDifference": 180.42863846493788,
+      "probability": 0.7385857187370829,
+      "previousProbability": 0.7245385904006795,
+      "featureSha256": "d1afc911de29e5557444ceeb48103e187fb0efb48000ae6d8ca7d32fc7671ba1"
+    },
+    {
+      "seriesId": "1008539",
+      "edition": "18324",
+      "cutoffAtUs": "1757086780000000",
+      "teamAId": "7732977",
+      "teamBId": "9691969",
+      "canonicalA": "626",
+      "canonicalB": "3070",
+      "teamAWon": true,
+      "eloDifference": -37.04150827307535,
+      "probability": 0.44689404274572914,
+      "previousProbability": null,
+      "featureSha256": "3513d5a0b71eddba280c5e75da0006cabd7050425770d881cd16e0c7089a7078"
+    },
+    {
+      "seriesId": "1008543",
+      "edition": "18324",
+      "cutoffAtUs": "1757088571000000",
+      "teamAId": "9303484",
+      "teamBId": "9651185",
+      "canonicalA": "318",
+      "canonicalB": "14711",
+      "teamAWon": true,
+      "eloDifference": 81.52191447604423,
+      "probability": 0.615212821909076,
+      "previousProbability": 0.6114902507333584,
+      "featureSha256": "9c37fce7f1210b6d9495e22919274e4d51e57ced3caf8beea21122e59307af49"
+    },
+    {
+      "seriesId": "1008549",
+      "edition": "18324",
+      "cutoffAtUs": "1757088595000000",
+      "teamAId": "8291895",
+      "teamBId": "36",
+      "canonicalA": "302",
+      "canonicalB": "2716",
+      "teamAWon": true,
+      "eloDifference": 81.02414994871242,
+      "probability": 0.6145342924465175,
+      "previousProbability": 0.6169157154503404,
+      "featureSha256": "ef68c1f8d82a02b6594f332aba82b73b208a6695677bc1a362950af3ae9d24b3"
+    },
+    {
+      "seriesId": "1008557",
+      "edition": "18324",
+      "cutoffAtUs": "1757089151000000",
+      "teamAId": "9351740",
+      "teamBId": "7554697",
+      "canonicalA": "627",
+      "canonicalB": "6616",
+      "teamAWon": true,
+      "eloDifference": -135.17005005679493,
+      "probability": 0.31472923156628074,
+      "previousProbability": 0.31941703099096075,
+      "featureSha256": "58cd6571b70d5c1c7a291d66cf4f0afd417fb3c6534ae999dd200a92649d59e5"
+    },
+    {
+      "seriesId": "1008680",
+      "edition": "18324",
+      "cutoffAtUs": "1757145612000000",
+      "teamAId": "8261500",
+      "teamBId": "9640842",
+      "canonicalA": "317",
+      "canonicalB": "6558",
+      "teamAWon": true,
+      "eloDifference": -0.18441588012751708,
+      "probability": 0.49973460423961596,
+      "previousProbability": 0.4754137264220154,
+      "featureSha256": "cf3bd947fb6c5469d49f37ec08abf35fe245621de8438f62612c59d2701abd25"
+    },
+    {
+      "seriesId": "1008681",
+      "edition": "18324",
+      "cutoffAtUs": "1757145668000000",
+      "teamAId": "2163",
+      "teamBId": "9247354",
+      "canonicalA": "2",
+      "canonicalB": "611",
+      "teamAWon": false,
+      "eloDifference": -83.47174059737563,
+      "probability": 0.38213360075805014,
+      "previousProbability": 0.3803961056781773,
+      "featureSha256": "7866c56b567385e47bee72aae4159f47b53ece320e9fc56ffcafb9617577c472"
+    },
+    {
+      "seriesId": "1008679",
+      "edition": "18324",
+      "cutoffAtUs": "1757145737000000",
+      "teamAId": "9467224",
+      "teamBId": "8255888",
+      "canonicalA": "321",
+      "canonicalB": "607",
+      "teamAWon": false,
+      "eloDifference": -45.62974192238494,
+      "probability": 0.43470848204064544,
+      "previousProbability": 0.44036159192557917,
+      "featureSha256": "88a662bdbb7414d1e504ba077229f0d05f9c16858766ef63447fa78fcb96389c"
+    },
+    {
+      "seriesId": "1008708",
+      "edition": "18324",
+      "cutoffAtUs": "1757154588000000",
+      "teamAId": "7732977",
+      "teamBId": "9651185",
+      "canonicalA": "626",
+      "canonicalB": "14711",
+      "teamAWon": false,
+      "eloDifference": 59.58305182513004,
+      "probability": 0.584916067866399,
+      "previousProbability": 0.5698919097695685,
+      "featureSha256": "dcec8aa5407fa134da7c24075db6b556c1769858459170a2c4958cded217ef45"
+    },
+    {
+      "seriesId": "1008710",
+      "edition": "18324",
+      "cutoffAtUs": "1757155566000000",
+      "teamAId": "36",
+      "teamBId": "7554697",
+      "canonicalA": "2716",
+      "canonicalB": "6616",
+      "teamAWon": false,
+      "eloDifference": -40.51522705703155,
+      "probability": 0.4419567616101462,
+      "previousProbability": 0.4502032990659123,
+      "featureSha256": "0a6e958a63a09041b2bcf35a64ef10c6b37de5917cee6b91f5ac893f904519b6"
+    },
+    {
+      "seriesId": "1008718",
+      "edition": "18324",
+      "cutoffAtUs": "1757157507000000",
+      "teamAId": "8291895",
+      "teamBId": "9303484",
+      "canonicalA": "302",
+      "canonicalB": "318",
+      "teamAWon": false,
+      "eloDifference": 100.51268915161586,
+      "probability": 0.6407446386305887,
+      "previousProbability": 0.6449422726458396,
+      "featureSha256": "f18ec76c4264369ddaabbbea103c221acfd19ef6eb0944c493ea30b7a81ea983"
+    },
+    {
+      "seriesId": "1008719",
+      "edition": "18324",
+      "cutoffAtUs": "1757157592000000",
+      "teamAId": "2163",
+      "teamBId": "9351740",
+      "canonicalA": "2",
+      "canonicalB": "627",
+      "teamAWon": true,
+      "eloDifference": 51.54769639514575,
+      "probability": 0.5736435295390095,
+      "previousProbability": 0.5773039130897409,
+      "featureSha256": "84320356432c6f4ddf6cb3f133f4f5fe9037da3e04ee18ef01c1ba0f5d10763b"
+    },
+    {
+      "seriesId": "1008760",
+      "edition": "18324",
+      "cutoffAtUs": "1757169359000000",
+      "teamAId": "8255888",
+      "teamBId": "9572001",
+      "canonicalA": "607",
+      "canonicalB": "623",
+      "teamAWon": true,
+      "eloDifference": -128.93471987627072,
+      "probability": 0.32252152345862306,
+      "previousProbability": 0.3201718688735319,
+      "featureSha256": "a6c356c335a907da04fd55203a48b37d4e3cc0c9370b597833f402b5fd84ce6f"
+    },
+    {
+      "seriesId": "1008759",
+      "edition": "18324",
+      "cutoffAtUs": "1757169417000000",
+      "teamAId": "9247354",
+      "teamBId": "9640842",
+      "canonicalA": "611",
+      "canonicalB": "6558",
+      "teamAWon": false,
+      "eloDifference": 13.01062424314523,
+      "probability": 0.5187150460411701,
+      "previousProbability": 0.5034343899606877,
+      "featureSha256": "bbcf2924557ffb692bd3f6989ea7d8daade955f6264bbd6865549f0b9504c616"
+    },
+    {
+      "seriesId": "1008850",
+      "edition": "18324",
+      "cutoffAtUs": "1757187804000000",
+      "teamAId": "9303484",
+      "teamBId": "9351740",
+      "canonicalA": "318",
+      "canonicalB": "627",
+      "teamAWon": true,
+      "eloDifference": 75.16628379685994,
+      "probability": 0.6065162884852914,
+      "previousProbability": 0.6073531524493416,
+      "featureSha256": "4a97abb4531052a615db4e8d04c05f953a15b2fda882ae3eb2388236ff9f6373"
+    },
+    {
+      "seriesId": "1008945",
+      "edition": "18324",
+      "cutoffAtUs": "1757232059000000",
+      "teamAId": "9467224",
+      "teamBId": "7554697",
+      "canonicalA": "321",
+      "canonicalB": "6616",
+      "teamAWon": false,
+      "eloDifference": -7.297060641136568,
+      "probability": 0.48950022939798526,
+      "previousProbability": 0.5009508616346766,
+      "featureSha256": "a294ebeb0b54fad3e427fbc52d27a75acb624e2784d85f037a5da3f5b79cfdec"
+    },
+    {
+      "seriesId": "1008979",
+      "edition": "18324",
+      "cutoffAtUs": "1757246747000000",
+      "teamAId": "9572001",
+      "teamBId": "9651185",
+      "canonicalA": "623",
+      "canonicalB": "14711",
+      "teamAWon": true,
+      "eloDifference": 308.7930818934983,
+      "probability": 0.8553948026684277,
+      "previousProbability": 0.8544966314429103,
+      "featureSha256": "479c6eada1a5747dbe1f550e3757e626127368a6c2b96fa59237daf4fbfafff0"
+    },
+    {
+      "seriesId": "1009049",
+      "edition": "18324",
+      "cutoffAtUs": "1757256376000000",
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "canonicalA": "2",
+      "canonicalB": "302",
+      "teamAWon": false,
+      "eloDifference": -124.13127655333005,
+      "probability": 0.3285926779331932,
+      "previousProbability": 0.327092503424861,
+      "featureSha256": "3a9eb301fcbfca3231655e507f795e646818be2d6c3ef5d1d2bc3c401526cf75"
+    },
+    {
+      "seriesId": "1009970",
+      "edition": "18324",
+      "cutoffAtUs": "1757579584000000",
+      "teamAId": "8291895",
+      "teamBId": "8261500",
+      "canonicalA": "302",
+      "canonicalB": "317",
+      "teamAWon": false,
+      "eloDifference": 53.85457607922717,
+      "probability": 0.5768881560633101,
+      "previousProbability": 0.5855646984909323,
+      "featureSha256": "7498447d8e75d650473ad691aaa0e346fa50d2f735067f4dd355db13a0094ea0"
+    },
+    {
+      "seriesId": "1009984",
+      "edition": "18324",
+      "cutoffAtUs": "1757590806000000",
+      "teamAId": "9303484",
+      "teamBId": "9572001",
+      "canonicalA": "318",
+      "canonicalB": "623",
+      "teamAWon": false,
+      "eloDifference": -227.27116741745408,
+      "probability": 0.21277513879099588,
+      "previousProbability": 0.2113624215351852,
+      "featureSha256": "98042b63cc149c685a1d870859c4b3bc63e135230c8a6a598c0b513d661067c2"
+    },
+    {
+      "seriesId": "1010019",
+      "edition": "18324",
+      "cutoffAtUs": "1757602045000000",
+      "teamAId": "9247354",
+      "teamBId": "9640842",
+      "canonicalA": "611",
+      "canonicalB": "6558",
+      "teamAWon": true,
+      "eloDifference": 13.01062424314523,
+      "probability": 0.5187150460411701,
+      "previousProbability": 0.5034343899606877,
+      "featureSha256": "2ca859cd35570a68088a9f00b3296b55f8ba211b6d63c6090cc3ff7e5b97185b"
+    },
+    {
+      "seriesId": "1010058",
+      "edition": "18324",
+      "cutoffAtUs": "1757612407000000",
+      "teamAId": "8255888",
+      "teamBId": "7554697",
+      "canonicalA": "607",
+      "canonicalB": "6616",
+      "teamAWon": true,
+      "eloDifference": 38.33268128124837,
+      "probability": 0.5549424095451075,
+      "previousProbability": 0.5605755292711256,
+      "featureSha256": "2e6dbf18400f178dddc4db9860f3ca4056ffe06a0a81ff0e1b43db29439ad088"
+    },
+    {
+      "seriesId": "1010199",
+      "edition": "18324",
+      "cutoffAtUs": "1757664696000000",
+      "teamAId": "8291895",
+      "teamBId": "9303484",
+      "canonicalA": "302",
+      "canonicalB": "318",
+      "teamAWon": false,
+      "eloDifference": 100.51268915161586,
+      "probability": 0.6407446386305887,
+      "previousProbability": 0.6449422726458396,
+      "featureSha256": "2e96d4d9771d7af4c917c923526edc8c29330dd7303fdda53aa3600b3b8be41b"
+    },
+    {
+      "seriesId": "1010213",
+      "edition": "18324",
+      "cutoffAtUs": "1757674623000000",
+      "teamAId": "9640842",
+      "teamBId": "7554697",
+      "canonicalA": "6558",
+      "canonicalB": "6616",
+      "teamAWon": false,
+      "eloDifference": -13.161237307418787,
+      "probability": 0.4810685115302635,
+      "previousProbability": 0.5073476542017529,
+      "featureSha256": "09bd8d51e289c93c4a22ef374dab25c61adc5d759e56b6613c8f2ec737ce9ad2"
+    },
+    {
+      "seriesId": "1010237",
+      "edition": "18324",
+      "cutoffAtUs": "1757683223000000",
+      "teamAId": "8261500",
+      "teamBId": "9572001",
+      "canonicalA": "317",
+      "canonicalB": "623",
+      "teamAWon": false,
+      "eloDifference": -180.6130543450654,
+      "probability": 0.2612093660487617,
+      "previousProbability": 0.2562575229300676,
+      "featureSha256": "7da0e1e969ca8d3a3d54ff35cb6c624d5efdc47b48f40c6906258dfa0065db4f"
+    },
+    {
+      "seriesId": "1010268",
+      "edition": "18324",
+      "cutoffAtUs": "1757693574000000",
+      "teamAId": "8255888",
+      "teamBId": "9247354",
+      "canonicalA": "607",
+      "canonicalB": "611",
+      "teamAWon": false,
+      "eloDifference": 38.48329434552193,
+      "probability": 0.5551565317739442,
+      "previousProbability": 0.5499249898030806,
+      "featureSha256": "77f0d89e67b5ad1b92b31156903a3800bf47ab8fd15b6f2721c8f6d336182a42"
+    },
+    {
+      "seriesId": "1010392",
+      "edition": "18324",
+      "cutoffAtUs": "1757750941000000",
+      "teamAId": "8261500",
+      "teamBId": "7554697",
+      "canonicalA": "317",
+      "canonicalB": "6616",
+      "teamAWon": true,
+      "eloDifference": -13.345653187546304,
+      "probability": 0.4808035015685719,
+      "previousProbability": 0.482748914890553,
+      "featureSha256": "27300ae279f7b4fec818c69f95543b9c11630fcd933ed138326236b8d032c3d4"
+    },
+    {
+      "seriesId": "1010424",
+      "edition": "18324",
+      "cutoffAtUs": "1757760703000000",
+      "teamAId": "9303484",
+      "teamBId": "8255888",
+      "canonicalA": "318",
+      "canonicalB": "607",
+      "teamAWon": false,
+      "eloDifference": -98.33644754118336,
+      "probability": 0.36214412340740093,
+      "previousProbability": 0.36268011156863705,
+      "featureSha256": "f87b2a4811ee3aa67d55b124a535763af315e4cb4da87598c69b132f59993b44"
+    },
+    {
+      "seriesId": "1010499",
+      "edition": "18324",
+      "cutoffAtUs": "1757775551000000",
+      "teamAId": "9247354",
+      "teamBId": "9572001",
+      "canonicalA": "611",
+      "canonicalB": "623",
+      "teamAWon": true,
+      "eloDifference": -167.41801422179265,
+      "probability": 0.2761308973362411,
+      "previousProbability": 0.2782116685397691,
+      "featureSha256": "872ff351c479ca4b1d2e1c99165bbd1718bc04bdac078277bb08b0efd7c01a9a"
+    },
+    {
+      "seriesId": "1024932",
+      "edition": "17419",
+      "cutoffAtUs": "1760871478000000",
+      "teamAId": "8255888",
+      "teamBId": "8254145",
+      "canonicalA": "607",
+      "canonicalB": "6711",
+      "teamAWon": true,
+      "eloDifference": 49.76204965477882,
+      "probability": 0.5711276418422709,
+      "previousProbability": 0.530446814873946,
+      "featureSha256": "e5ce9bb5a1e7d0005c070e22c7d40c17fae80726808c728c2c1f4dc7a7b49797"
+    },
+    {
+      "seriesId": "1024931",
+      "edition": "17419",
+      "cutoffAtUs": "1760871617000000",
+      "teamAId": "2163",
+      "teamBId": "9351740",
+      "canonicalA": "2",
+      "canonicalB": "627",
+      "teamAWon": true,
+      "eloDifference": 14.960004788871402,
+      "probability": 0.5215158821819479,
+      "previousProbability": 0.5303450103837541,
+      "featureSha256": "2eb05d81a04d73e02920d7ecf016e14d2992e466607684e24584e3a2fcb58f32"
+    },
+    {
+      "seriesId": "1024997",
+      "edition": "17419",
+      "cutoffAtUs": "1760879479000000",
+      "teamAId": "9467224",
+      "teamBId": "36",
+      "canonicalA": "321",
+      "canonicalB": "2716",
+      "teamAWon": true,
+      "eloDifference": -64.06617342132768,
+      "probability": 0.40883233535354485,
+      "previousProbability": 0.4116335859320114,
+      "featureSha256": "f2d6aeaf385959e4116852af7ebc49800cd4d7e4cdcb89d475bac1a8547581d1"
+    },
+    {
+      "seriesId": "1025042",
+      "edition": "17419",
+      "cutoffAtUs": "1760884106000000",
+      "teamAId": "9338413",
+      "teamBId": "9885654",
+      "canonicalA": "3238",
+      "canonicalB": "15038",
+      "teamAWon": true,
+      "eloDifference": 31.70512497129016,
+      "probability": 0.545501110395412,
+      "previousProbability": 0.5340970595800296,
+      "featureSha256": "d98d0ed80dd10ebf0aa9a465f5e22466a6ac8b5f83a77113d1d4dff7068755fe"
+    },
+    {
+      "seriesId": "1025128",
+      "edition": "17419",
+      "cutoffAtUs": "1760892737000000",
+      "teamAId": "2163",
+      "teamBId": "9303484",
+      "canonicalA": "2",
+      "canonicalB": "318",
+      "teamAWon": false,
+      "eloDifference": -48.286274913673424,
+      "probability": 0.43095443566646,
+      "previousProbability": 0.43639112259592777,
+      "featureSha256": "81b83a596fec547cbe1cd8836b3b091f4662e0bc472d8a3e78eb6c2c3731e845"
+    },
+    {
+      "seriesId": "1032436",
+      "edition": "17419",
+      "cutoffAtUs": "1762515793000000",
+      "teamAId": "9303484",
+      "teamBId": "9467224",
+      "canonicalA": "318",
+      "canonicalB": "321",
+      "teamAWon": true,
+      "eloDifference": 46.52866480548096,
+      "probability": 0.5665626803719738,
+      "previousProbability": 0.559637800431673,
+      "featureSha256": "632ba091686c2513d2bab4a9c41eb172f21f0c20cc0f284765af78e287abaa5b"
+    },
+    {
+      "seriesId": "1032762",
+      "edition": "17419",
+      "cutoffAtUs": "1762585268000000",
+      "teamAId": "8291895",
+      "teamBId": "9338413",
+      "canonicalA": "302",
+      "canonicalB": "3238",
+      "teamAWon": true,
+      "eloDifference": 59.475078618103,
+      "probability": 0.5847651557601135,
+      "previousProbability": 0.5820422837670424,
+      "featureSha256": "fa738d5dbf1dd461c755d086809246eec6336c3feaf86e41359e92e0251b3687"
+    },
+    {
+      "seriesId": "1032843",
+      "edition": "17419",
+      "cutoffAtUs": "1762601214000000",
+      "teamAId": "9303484",
+      "teamBId": "9247354",
+      "canonicalA": "318",
+      "canonicalB": "611",
+      "teamAWon": false,
+      "eloDifference": -101.46089002915915,
+      "probability": 0.3579998816417397,
+      "previousProbability": 0.3523266456225969,
+      "featureSha256": "4b2f54d065af1e029adb8909b010b464ef44713a577615d18a08f51acbc39c02"
+    },
+    {
+      "seriesId": "1035697",
+      "edition": "18920",
+      "cutoffAtUs": "1763193634000000",
+      "teamAId": "9885310",
+      "teamBId": "9338413",
+      "canonicalA": "3034",
+      "canonicalB": "3238",
+      "teamAWon": false,
+      "eloDifference": -70.79499686829718,
+      "probability": 0.39950482563999634,
+      "previousProbability": null,
+      "featureSha256": "a6cba13e43efcf871afcc2e98cb3fc8561c0e5e1541d0ba779b1dd1da6881083"
+    },
+    {
+      "seriesId": "1035696",
+      "edition": "18920",
+      "cutoffAtUs": "1763193701000000",
+      "teamAId": "2586976",
+      "teamBId": "9572001",
+      "canonicalA": "63",
+      "canonicalB": "623",
+      "teamAWon": true,
+      "eloDifference": -215.82802396742818,
+      "probability": 0.22401746835961445,
+      "previousProbability": 0.23395406430458812,
+      "featureSha256": "0279dc7f56df92c44b25e0a5b4ba6f0608eff3cfd6cdd822e12dd568a5986257"
+    },
+    {
+      "seriesId": "1035763",
+      "edition": "18920",
+      "cutoffAtUs": "1763204549000000",
+      "teamAId": "8261500",
+      "teamBId": "9928403",
+      "canonicalA": "317",
+      "canonicalB": "15039",
+      "teamAWon": true,
+      "eloDifference": 14.766599176104819,
+      "probability": 0.5212380579034395,
+      "previousProbability": null,
+      "featureSha256": "fca97128949ddcd81a2eac8674c3454c8493e1efd3b689de11ee24b3a6a2c7e2"
+    },
+    {
+      "seriesId": "1035800",
+      "edition": "18920",
+      "cutoffAtUs": "1763208190000000",
+      "teamAId": "8255888",
+      "teamBId": "9640842",
+      "canonicalA": "607",
+      "canonicalB": "6558",
+      "teamAWon": true,
+      "eloDifference": 2.4469962849204876,
+      "probability": 0.5035214525041402,
+      "previousProbability": 0.5066969677930833,
+      "featureSha256": "ab57ced75f8754a4f229db7a78ce7182e362b9278684e396762810555f80bc01"
+    },
+    {
+      "seriesId": "1035901",
+      "edition": "18920",
+      "cutoffAtUs": "1763216976000000",
+      "teamAId": "9303484",
+      "teamBId": "36",
+      "canonicalA": "318",
+      "canonicalB": "2716",
+      "teamAWon": false,
+      "eloDifference": -31.132999459213124,
+      "probability": 0.4553155475093434,
+      "previousProbability": 0.4512523734815592,
+      "featureSha256": "f6b77fcefbda58ebaea06d3eea07d4ad1e96e4676d6c32e74b6074679f85aa5e"
+    },
+    {
+      "seriesId": "1035992",
+      "edition": "18920",
+      "cutoffAtUs": "1763229184000000",
+      "teamAId": "8291895",
+      "teamBId": "7554697",
+      "canonicalA": "302",
+      "canonicalB": "6616",
+      "teamAWon": true,
+      "eloDifference": 51.440893948891016,
+      "probability": 0.5734931559708403,
+      "previousProbability": 0.5891338452838226,
+      "featureSha256": "dd50b4a4e40d6ff297e38fe4767c8e193652ff4bfe013af783ede0cc6a06ea72"
+    },
+    {
+      "seriesId": "1036199",
+      "edition": "18920",
+      "cutoffAtUs": "1763280032000000",
+      "teamAId": "9572001",
+      "teamBId": "9928403",
+      "canonicalA": "623",
+      "canonicalB": "15039",
+      "teamAWon": true,
+      "eloDifference": 196.2696977743076,
+      "probability": 0.7558055316910416,
+      "previousProbability": 0.7528058510493651,
+      "featureSha256": "6f4cf5ee0ebd4d351a75d30658da0a7648fdce6e074b7bb2410616d125d4b160"
+    },
+    {
+      "seriesId": "1036200",
+      "edition": "18920",
+      "cutoffAtUs": "1763280077000000",
+      "teamAId": "2163",
+      "teamBId": "8261500",
+      "canonicalA": "2",
+      "canonicalB": "317",
+      "teamAWon": true,
+      "eloDifference": -0.21685135789221022,
+      "probability": 0.49968792585047517,
+      "previousProbability": null,
+      "featureSha256": "c1434c5c4e998a76e92620476eb99c96cbfbc1543b358c49675ea01b3a94419e"
+    },
+    {
+      "seriesId": "1036255",
+      "edition": "18920",
+      "cutoffAtUs": "1763288168000000",
+      "teamAId": "9351740",
+      "teamBId": "9640842",
+      "canonicalA": "627",
+      "canonicalB": "6558",
+      "teamAWon": false,
+      "eloDifference": -89.13406587507211,
+      "probability": 0.3744678142985657,
+      "previousProbability": 0.3921853987450085,
+      "featureSha256": "d7856c76e8c9f1e49a962c7a5a27eb3e807bf3b213545050c0783c7b07c56541"
+    },
+    {
+      "seriesId": "1036346",
+      "edition": "18920",
+      "cutoffAtUs": "1763297350000000",
+      "teamAId": "9303484",
+      "teamBId": "9885310",
+      "canonicalA": "318",
+      "canonicalB": "3034",
+      "teamAWon": true,
+      "eloDifference": 80.96072075361735,
+      "probability": 0.6144477966653029,
+      "previousProbability": null,
+      "featureSha256": "6addf2c3078ca8e3bbe2c7141a79baa53746e8acb3db44623d3e3a764f9a2563"
+    },
+    {
+      "seriesId": "1036417",
+      "edition": "18920",
+      "cutoffAtUs": "1763304970000000",
+      "teamAId": "8255888",
+      "teamBId": "36",
+      "canonicalA": "607",
+      "canonicalB": "2716",
+      "teamAWon": true,
+      "eloDifference": 8.5069729790157,
+      "probability": 0.5122400722839001,
+      "previousProbability": 0.5104291175025147,
+      "featureSha256": "6893570be91e913cc8e012cc8820131da68a9832048e0136ef5529a0d80e6fb3"
+    },
+    {
+      "seriesId": "1036491",
+      "edition": "18920",
+      "cutoffAtUs": "1763314366000000",
+      "teamAId": "2586976",
+      "teamBId": "8291895",
+      "canonicalA": "63",
+      "canonicalB": "302",
+      "teamAWon": true,
+      "eloDifference": -99.35220476807808,
+      "probability": 0.3607945439595583,
+      "previousProbability": 0.37460683153540003,
+      "featureSha256": "62b92ebfcb87953ca5b1f73fc510517769f8b2098176c22e182a30f76db4c567"
+    },
+    {
+      "seriesId": "1036704",
+      "edition": "18920",
+      "cutoffAtUs": "1763366424000000",
+      "teamAId": "9572001",
+      "teamBId": "9640842",
+      "canonicalA": "623",
+      "canonicalB": "6558",
+      "teamAWon": true,
+      "eloDifference": 159.2826305680519,
+      "probability": 0.7144109620782613,
+      "previousProbability": 0.7184220907429352,
+      "featureSha256": "8c8ab29f925e6ab595c68bdbea88a3925ea3f6a92e9ea8ca67b5747d4eee7391"
+    },
+    {
+      "seriesId": "1036703",
+      "edition": "18920",
+      "cutoffAtUs": "1763366503000000",
+      "teamAId": "8261500",
+      "teamBId": "9338413",
+      "canonicalA": "317",
+      "canonicalB": "3238",
+      "teamAWon": false,
+      "eloDifference": 25.138232008477644,
+      "probability": 0.5361138266785395,
+      "previousProbability": null,
+      "featureSha256": "00e0f34e49a284947a2d01edfe67ee92b14bfbeaa011adafa34cfbe778810005"
+    },
+    {
+      "seriesId": "1036716",
+      "edition": "18920",
+      "cutoffAtUs": "1763374920000000",
+      "teamAId": "8291895",
+      "teamBId": "9303484",
+      "canonicalA": "302",
+      "canonicalB": "318",
+      "teamAWon": false,
+      "eloDifference": 79.99978752201014,
+      "probability": 0.6131365300285789,
+      "previousProbability": 0.616230544620115,
+      "featureSha256": "7a8aa6848f74b5a4380514a47d2a78950981dce608e449d0445b811de103cbcc"
+    },
+    {
+      "seriesId": "1036777",
+      "edition": "18920",
+      "cutoffAtUs": "1763386143000000",
+      "teamAId": "9351740",
+      "teamBId": "9885310",
+      "canonicalA": "627",
+      "canonicalB": "3034",
+      "teamAWon": true,
+      "eloDifference": 29.019631031853578,
+      "probability": 0.5416657579914412,
+      "previousProbability": null,
+      "featureSha256": "e6b6381bea2734288e5dbc8db49e89f9ccc07939f368d51e3129c077be73932c"
+    },
+    {
+      "seriesId": "1036811",
+      "edition": "18920",
+      "cutoffAtUs": "1763392638000000",
+      "teamAId": "2163",
+      "teamBId": "2586976",
+      "canonicalA": "2",
+      "canonicalB": "63",
+      "teamAWon": true,
+      "eloDifference": 34.1080740113332,
+      "probability": 0.5489283821919634,
+      "previousProbability": 0.5360908578015613,
+      "featureSha256": "a55954d81f6214554857cced2b0011b0d4358758d0f1b6daa3cf932ade57d3bc"
+    },
+    {
+      "seriesId": "1036827",
+      "edition": "18920",
+      "cutoffAtUs": "1763396260000000",
+      "teamAId": "7554697",
+      "teamBId": "9928403",
+      "canonicalA": "6616",
+      "canonicalB": "15039",
+      "teamAWon": true,
+      "eloDifference": 28.352984626066473,
+      "probability": 0.5407128875850067,
+      "previousProbability": 0.5198978752324062,
+      "featureSha256": "b4fac1fca9e7969941b1518d86173e763fc3415862d9c52f1b3b769cc908299f"
+    },
+    {
+      "seriesId": "1037040",
+      "edition": "18920",
+      "cutoffAtUs": "1763465486000000",
+      "teamAId": "8291895",
+      "teamBId": "9640842",
+      "canonicalA": "302",
+      "canonicalB": "6558",
+      "teamAWon": true,
+      "eloDifference": 42.8068113687018,
+      "probability": 0.561294114939165,
+      "previousProbability": 0.5653820285539259,
+      "featureSha256": "651e6a2b3bb403f83a2b95ffa28668898f94f056a97bfe4a918f2c8362b844a9"
+    },
+    {
+      "seriesId": "1037044",
+      "edition": "18920",
+      "cutoffAtUs": "1763466025000000",
+      "teamAId": "2586976",
+      "teamBId": "9303484",
+      "canonicalA": "63",
+      "canonicalB": "318",
+      "teamAWon": true,
+      "eloDifference": -19.352417246067944,
+      "probability": 0.4721783997228446,
+      "previousProbability": 0.49027014440087874,
+      "featureSha256": "1ffc7afbdb68a3677cd6c6083ab33a7ee1e523b9e3532ba05297c48d0b69809f"
+    },
+    {
+      "seriesId": "1037104",
+      "edition": "18920",
+      "cutoffAtUs": "1763474831000000",
+      "teamAId": "8261500",
+      "teamBId": "7554697",
+      "canonicalA": "317",
+      "canonicalB": "6616",
+      "teamAWon": true,
+      "eloDifference": -13.586385449961654,
+      "probability": 0.48045757991438803,
+      "previousProbability": null,
+      "featureSha256": "2d35c8976068457ee5dbcba849639b1131f5cbeee5b634428015fe4cb2730688"
+    },
+    {
+      "seriesId": "1037129",
+      "edition": "18920",
+      "cutoffAtUs": "1763478416000000",
+      "teamAId": "8255888",
+      "teamBId": "9572001",
+      "canonicalA": "607",
+      "canonicalB": "623",
+      "teamAWon": false,
+      "eloDifference": -156.8356342831314,
+      "probability": 0.28847164261792313,
+      "previousProbability": 0.28702876899699,
+      "featureSha256": "53316e3337e1f5da7f4e48f1221250213ef4c214751b189e5a67a4dd13b72040"
+    },
+    {
+      "seriesId": "1037406",
+      "edition": "18920",
+      "cutoffAtUs": "1763539225000000",
+      "teamAId": "8291895",
+      "teamBId": "36",
+      "canonicalA": "302",
+      "canonicalB": "2716",
+      "teamAWon": true,
+      "eloDifference": 48.86678806279701,
+      "probability": 0.569864869246432,
+      "previousProbability": 0.5690478074399035,
+      "featureSha256": "6159f9783198a134063f20f0c0980735377f9a74422da604a35cc14bc97d006f"
+    },
+    {
+      "seriesId": "1037478",
+      "edition": "18920",
+      "cutoffAtUs": "1763559662000000",
+      "teamAId": "8261500",
+      "teamBId": "9303484",
+      "canonicalA": "317",
+      "canonicalB": "318",
+      "teamAWon": false,
+      "eloDifference": 14.972508123157468,
+      "probability": 0.5215338425789832,
+      "previousProbability": null,
+      "featureSha256": "9c0f67f3786633654c9b793c7993634c7c0019ce498584448c1ccc22ab2523c3"
+    },
+    {
+      "seriesId": "1037733",
+      "edition": "18920",
+      "cutoffAtUs": "1763625772000000",
+      "teamAId": "9572001",
+      "teamBId": "9338413",
+      "canonicalA": "623",
+      "canonicalB": "3238",
+      "teamAWon": true,
+      "eloDifference": 199.62955365554922,
+      "probability": 0.7593574697749707,
+      "previousProbability": 0.7578035405328273,
+      "featureSha256": "75ae59c17ac0c2d9557c2b90f63b0d837b7a68c2dc8da4570d96050726031807"
+    },
+    {
+      "seriesId": "1037800",
+      "edition": "18920",
+      "cutoffAtUs": "1763645654000000",
+      "teamAId": "2586976",
+      "teamBId": "8255888",
+      "canonicalA": "63",
+      "canonicalB": "607",
+      "teamAWon": true,
+      "eloDifference": -58.99238968429677,
+      "probability": 0.4159096834939592,
+      "previousProbability": 0.4313712365561175,
+      "featureSha256": "4dc7ccb6377640e0a93cd0e2f35c56933a28402904d47d8f63ad3fa2cc4dc182"
+    },
+    {
+      "seriesId": "1037873",
+      "edition": "18920",
+      "cutoffAtUs": "1763658155000000",
+      "teamAId": "2163",
+      "teamBId": "8291895",
+      "canonicalA": "2",
+      "canonicalB": "302",
+      "teamAWon": true,
+      "eloDifference": -65.24413075674488,
+      "probability": 0.4071944967311551,
+      "previousProbability": 0.40905131921454063,
+      "featureSha256": "170f85cecd1b2f28dede8139624974c0bd2f3abddabe7a65e5bb99571fabdcbd"
+    },
+    {
+      "seriesId": "1038129",
+      "edition": "18920",
+      "cutoffAtUs": "1763712004000000",
+      "teamAId": "9303484",
+      "teamBId": "9338413",
+      "canonicalA": "318",
+      "canonicalB": "3238",
+      "teamAWon": false,
+      "eloDifference": 3.15394693418898,
+      "probability": 0.5045387698230704,
+      "previousProbability": 0.49837049266195604,
+      "featureSha256": "11a341b38a426b3181fcbd02b2dee79a900c96aac92ac64a74e8ec63d25142e5"
+    },
+    {
+      "seriesId": "1038145",
+      "edition": "18920",
+      "cutoffAtUs": "1763719938000000",
+      "teamAId": "8291895",
+      "teamBId": "8255888",
+      "canonicalA": "302",
+      "canonicalB": "607",
+      "teamAWon": false,
+      "eloDifference": 40.359815083781314,
+      "probability": 0.5578225851400431,
+      "previousProbability": 0.5587880247739325,
+      "featureSha256": "d7cd85fd8ba334dadc382003f44507e5800adb84813851cd97e97dfdb7c4b316"
+    },
+    {
+      "seriesId": "1038288",
+      "edition": "18920",
+      "cutoffAtUs": "1763746854000000",
+      "teamAId": "2163",
+      "teamBId": "2586976",
+      "canonicalA": "2",
+      "canonicalB": "63",
+      "teamAWon": true,
+      "eloDifference": 34.1080740113332,
+      "probability": 0.5489283821919634,
+      "previousProbability": 0.5360908578015613,
+      "featureSha256": "741c78178ceb1ab424e51b71af8c6171169e630110e46b4b10f02e38d78e15f1"
+    },
+    {
+      "seriesId": "1038555",
+      "edition": "18920",
+      "cutoffAtUs": "1763798414000000",
+      "teamAId": "8255888",
+      "teamBId": "9572001",
+      "canonicalA": "607",
+      "canonicalB": "623",
+      "teamAWon": true,
+      "eloDifference": -156.8356342831314,
+      "probability": 0.28847164261792313,
+      "previousProbability": 0.28702876899699,
+      "featureSha256": "dff71c51794f13b59c7358c4cecae8628c1894ca753489c563a20fe34c9e603b"
+    },
+    {
+      "seriesId": "1038621",
+      "edition": "18920",
+      "cutoffAtUs": "1763810353000000",
+      "teamAId": "2586976",
+      "teamBId": "9338413",
+      "canonicalA": "63",
+      "canonicalB": "3238",
+      "teamAWon": false,
+      "eloDifference": -16.198470311878964,
+      "probability": 0.4767054033669075,
+      "previousProbability": 0.48864135742209047,
+      "featureSha256": "2837ae26e903f52dc7fad39d4ce5a947ad935ba0916bd68498c25f35ff3d9d10"
+    },
+    {
+      "seriesId": "1038820",
+      "edition": "18920",
+      "cutoffAtUs": "1763831115000000",
+      "teamAId": "8255888",
+      "teamBId": "9338413",
+      "canonicalA": "607",
+      "canonicalB": "3238",
+      "teamAWon": false,
+      "eloDifference": 42.793919372417804,
+      "probability": 0.5612758405952694,
+      "previousProbability": 0.5574492544420564,
+      "featureSha256": "137bb64f83dcf5380b24f606460123fec9eba2583cda4bdfdc6b8704a4977bdd"
+    },
+    {
+      "seriesId": "1039062",
+      "edition": "18920",
+      "cutoffAtUs": "1763888685000000",
+      "teamAId": "2163",
+      "teamBId": "9338413",
+      "canonicalA": "2",
+      "canonicalB": "3238",
+      "teamAWon": false,
+      "eloDifference": 17.909603699454237,
+      "probability": 0.5257511869638076,
+      "previousProbability": 0.524772837043466,
+      "featureSha256": "6528f18978c0a15bf4eddc907461df8c5f8726fe07dc40dc8ab34d4311796e08"
+    }
+  ]
+}
