@@ -1,0 +1,16 @@
+{
+  "format": "dreamleague-upcoming-metadata-v1",
+  "leagueId": "4125",
+  "url": "https://api.pandascore.co/leagues/4125/matches/upcoming?sort=scheduled_at%2Cid&page=1&per_page=100&range%5Bscheduled_at%5D=2026-12-01T00%3A00%3A00Z%2C2027-02-02T00%3A00%3A00Z",
+  "requestedAt": "2026-11-21T20:45:32.541Z",
+  "fetchedAt": "2026-11-21T20:45:33.379Z",
+  "httpStatus": 200,
+  "pagination": {
+    "page": 1,
+    "perPage": 100,
+    "total": 0,
+    "hasNextPage": false
+  },
+  "payloadSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "fixtures": []
+}
