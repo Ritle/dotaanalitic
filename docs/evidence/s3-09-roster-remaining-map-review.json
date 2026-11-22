@@ -1,0 +1,459 @@
+{
+  "format": "s3-09-roster-remaining-map-review-v1",
+  "capturedAt": "2026-11-22T00:31:03.135Z",
+  "sources": {
+    "docs/evidence/s3-09-dl30-lineup-candidates.json": "486e9bb8bdfb6deb5de0c4b66168340e0f4187922d53928a9182bb682f453a87",
+    "docs/evidence/s3-09-series-exposure-review-r11.json": "5b77f4522f5d9f70b983ad84826c71d796972109535a2c4aaaca4150089bbd61",
+    "docs/evidence/s3-09-dl30-history-import.json": "45ed050ac775d4fc81fd96569dbd421e5844c1471d7ceaa1bf9d303ae89f0692"
+  },
+  "nativeMetadata": {
+    "url": "https://api.opendota.com/api/explorer?sql=WITH+picked+AS+%28SELECT+series_id+FROM+matches+WHERE+match_id+IN+%289100047324%2C9099951595%2C9099614690%2C9099515151%2C9049021991%2C9048930795%2C9048823435%2C9098485245%2C9098388229%2C9098302205%2C9096888698%2C9096778696%2C9096648942%29+AND+series_id%3E0%29+SELECT+m.match_id%3A%3Atext+AS+id%2Cm.leagueid%3A%3Atext+AS+league%2Cm.start_time%2Cm.duration%2Cm.series_id%3A%3Atext+AS+series%2Cm.series_type%2Cm.radiant_team_id%3A%3Atext+AS+radiant%2Cm.dire_team_id%3A%3Atext+AS+dire%2Crt.name+AS+radiant_name%2Cdt.name+AS+dire_name+FROM+matches+m+LEFT+JOIN+teams+rt+ON+rt.team_id%3Dm.radiant_team_id+LEFT+JOIN+teams+dt+ON+dt.team_id%3Dm.dire_team_id+WHERE+m.match_id+IN+%289100047324%2C9099951595%2C9099614690%2C9099515151%2C9049021991%2C9048930795%2C9048823435%2C9098485245%2C9098388229%2C9098302205%2C9096888698%2C9096778696%2C9096648942%29+OR+m.series_id+IN+%28SELECT+series_id+FROM+picked%29+ORDER+BY+m.match_id+LIMIT+100",
+    "sha256": "f9e4a26ea791f753691df0db6f4b88e18a62a2fd4b8b961db9f7b4152fc6b425",
+    "fetchedAt": "2026-11-22T00:20:11.683Z"
+  },
+  "groups": [
+    {
+      "seriesId": "1155652",
+      "leagueId": "20359",
+      "bestOf": 5,
+      "teams": [
+        "Royal Bear",
+        "Xipto"
+      ],
+      "maps": [
+        {
+          "id": "9048737633",
+          "sample": false,
+          "start": "2026-10-17T08:03:00.000Z",
+          "duration": 2517,
+          "teamIds": [
+            "10242397",
+            "10292188"
+          ]
+        },
+        {
+          "id": "9048823435",
+          "sample": true,
+          "start": "2026-10-17T09:15:39.000Z",
+          "duration": 3099,
+          "teamIds": [
+            "10242397",
+            "10292188"
+          ]
+        },
+        {
+          "id": "9048930795",
+          "sample": true,
+          "start": "2026-10-17T10:46:00.000Z",
+          "duration": 2196,
+          "teamIds": [
+            "10242397",
+            "10292188"
+          ]
+        },
+        {
+          "id": "9049021991",
+          "sample": true,
+          "start": "2026-10-17T11:52:33.000Z",
+          "duration": 2756,
+          "teamIds": [
+            "10242397",
+            "10292188"
+          ]
+        }
+      ],
+      "priorSeriesOutcome": "observed"
+    },
+    {
+      "seriesId": "1170255",
+      "leagueId": "20511",
+      "bestOf": 3,
+      "teams": [
+        "Froglings",
+        "HULIGANI"
+      ],
+      "maps": [
+        {
+          "id": "9096648942",
+          "sample": true,
+          "start": "2026-11-19T13:26:32.000Z",
+          "duration": 3026,
+          "teamIds": [
+            "10149530",
+            "10331884"
+          ]
+        },
+        {
+          "id": "9096778696",
+          "sample": true,
+          "start": "2026-11-19T14:48:10.000Z",
+          "duration": 2688,
+          "teamIds": [
+            "10149530",
+            "10331884"
+          ]
+        },
+        {
+          "id": "9096888698",
+          "sample": true,
+          "start": "2026-11-19T16:05:50.000Z",
+          "duration": 2555,
+          "teamIds": [
+            "10149530",
+            "10331884"
+          ]
+        }
+      ],
+      "priorSeriesOutcome": "unresolved"
+    },
+    {
+      "seriesId": "1170589",
+      "leagueId": "20511",
+      "bestOf": 5,
+      "teams": [
+        "CyberHero",
+        "Inner Circle x Insanity"
+      ],
+      "maps": [
+        {
+          "id": "9098096758",
+          "sample": false,
+          "start": "2026-11-20T15:00:35.000Z",
+          "duration": 1857,
+          "teamIds": [
+            "10251974",
+            "10282069"
+          ]
+        },
+        {
+          "id": "9098204510",
+          "sample": false,
+          "start": "2026-11-20T15:57:02.000Z",
+          "duration": 2430,
+          "teamIds": [
+            "10251974",
+            "10282069"
+          ]
+        },
+        {
+          "id": "9098302205",
+          "sample": true,
+          "start": "2026-11-20T17:01:14.000Z",
+          "duration": 1837,
+          "teamIds": [
+            "10251974",
+            "10282069"
+          ]
+        },
+        {
+          "id": "9098388229",
+          "sample": true,
+          "start": "2026-11-20T17:59:45.000Z",
+          "duration": 3034,
+          "teamIds": [
+            "10251974",
+            "10282069"
+          ]
+        },
+        {
+          "id": "9098485245",
+          "sample": true,
+          "start": "2026-11-20T19:15:14.000Z",
+          "duration": 3438,
+          "teamIds": [
+            "10251974",
+            "10282069"
+          ]
+        }
+      ],
+      "priorSeriesOutcome": "unresolved"
+    },
+    {
+      "seriesId": "1171052",
+      "leagueId": "20208",
+      "bestOf": 3,
+      "teams": [
+        "GamerLegion",
+        "Team Nemesis"
+      ],
+      "maps": [
+        {
+          "id": "9099515151",
+          "sample": true,
+          "start": "2026-11-21T13:42:04.000Z",
+          "duration": 2124,
+          "teamIds": [
+            "9691969",
+            "9964962"
+          ]
+        },
+        {
+          "id": "9099614690",
+          "sample": true,
+          "start": "2026-11-21T14:50:01.000Z",
+          "duration": 2664,
+          "teamIds": [
+            "9691969",
+            "9964962"
+          ]
+        }
+      ],
+      "priorSeriesOutcome": "unresolved"
+    },
+    {
+      "seriesId": null,
+      "leagueId": "20208",
+      "bestOf": null,
+      "teams": [
+        "Team Spirit",
+        "Xtreme Gaming"
+      ],
+      "maps": [
+        {
+          "id": "9099951595",
+          "sample": true,
+          "start": "2026-11-21T18:07:46.000Z",
+          "duration": 2134,
+          "teamIds": [
+            "7119388",
+            "8261500"
+          ]
+        }
+      ],
+      "priorSeriesOutcome": "unresolved"
+    },
+    {
+      "seriesId": "1171212",
+      "leagueId": "20208",
+      "bestOf": 3,
+      "teams": [
+        "Team Spirit",
+        "Xtreme Gaming"
+      ],
+      "maps": [
+        {
+          "id": "9100047324",
+          "sample": true,
+          "start": "2026-11-21T19:14:55.000Z",
+          "duration": 2787,
+          "teamIds": [
+            "7119388",
+            "8261500"
+          ]
+        }
+      ],
+      "priorSeriesOutcome": "unresolved"
+    }
+  ],
+  "priorSeriesObservation": {
+    "observedAt": "2026-11-21T23:42:10.737Z",
+    "source": "https://mybiggaming.ge/en/calendar/esports?filter=all&view=archived",
+    "kind": "completed-series score in previously returned calendar search excerpt",
+    "day": "2026-10-17",
+    "teams": [
+      "Royal Bear",
+      "Xipto Esports"
+    ],
+    "normalizedLocalJournalRecordSha256": "9ad35718c6b291af3bb5b643e0423f07c3feb5b97159204489a24a33fe813c1b"
+  },
+  "valveReplay": {
+    "prior": {
+      "leagueId": "20359",
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20359&delay_seconds=0",
+      "fetchedAt": "2026-11-21T23:55:32.160Z",
+      "sha256": "d4b67c7ea41d9edc6d3165035479a583e6faf951c13c9511e2d42b7dcff2f4e2"
+    },
+    "retrievedAt": "2026-11-22T00:23:11.208Z",
+    "digest": "d4b67c7ea41d9edc6d3165035479a583e6faf951c13c9511e2d42b7dcff2f4e2",
+    "identical": true,
+    "matchedSeries": [
+      {
+        "keys": [
+          "series_id",
+          "series_type",
+          "start_time",
+          "match_ids",
+          "team_id_1",
+          "team_id_2"
+        ],
+        "mapIds": [
+          "9048737633",
+          "9048823435",
+          "9048930795",
+          "9049021991"
+        ],
+        "seriesId": "1155652",
+        "type": 2,
+        "hasWinner": false,
+        "scoreFields": []
+      }
+    ],
+    "bracket": {
+      "topLevelGroups": 0,
+      "matches": []
+    }
+  },
+  "pandaScore": {
+    "url": "https://api.pandascore.co/series/11099/matches?filter%5Bnumber_of_games%5D=5&range%5Bbegin_at%5D=2026-10-17T00%3A00%3A00Z%2C2026-10-17T23%3A59%3A59Z&per_page=10",
+    "fetchedAt": "2026-11-22T00:27:44.371Z",
+    "sha256": "210cd9d668e6e6fde6232a14374de9df24f35977eacc6e9a28fafc69197bdd9f",
+    "id": "1743438",
+    "edition": "11099",
+    "teams": [
+      "Royal Bear",
+      "Xipto Esports"
+    ],
+    "bestOf": 5,
+    "start": "2026-10-17T08:05:19Z",
+    "games": [
+      {
+        "position": 1,
+        "duration": 2517,
+        "start": "2026-10-17T08:05:19Z",
+        "hasOutcome": true
+      },
+      {
+        "position": 2,
+        "duration": 3099,
+        "start": "2026-10-17T09:18:54Z",
+        "hasOutcome": true
+      },
+      {
+        "position": 3,
+        "duration": 2196,
+        "start": "2026-10-17T10:50:27Z",
+        "hasOutcome": true
+      },
+      {
+        "position": 4,
+        "duration": 2756,
+        "start": "2026-10-17T11:56:00Z",
+        "hasOutcome": true
+      }
+    ],
+    "hasSeriesOutcome": true
+  },
+  "archiveReview": {
+    "workspaceHead": "dc2f544",
+    "nativeIdScope": "16 map IDs including three siblings, plus five known OpenDota series IDs, exact decimal matches",
+    "textAndArchiveStreams": 12811,
+    "gzipMembers": 536,
+    "gitPathSelectedObjects": 3650,
+    "matchedText": {
+      ".tools/dl30-roster-maps.json": {
+        "keys": [
+          "9048823435",
+          "9048930795",
+          "9049021991",
+          "9096648942",
+          "9096778696",
+          "9096888698",
+          "9098302205",
+          "9098388229",
+          "9098485245",
+          "9099515151",
+          "9099614690",
+          "9099951595",
+          "9100047324"
+        ],
+        "sha256": "e1c0b8289bece19c857b202ee2a22d5123d3d21619a0a24be8a7bd07d7c980f0"
+      },
+      ".tools/dl30-roster-review.json": {
+        "keys": [
+          "9048823435",
+          "9048930795",
+          "9049021991",
+          "9096648942",
+          "9096778696",
+          "9096888698",
+          "9098302205",
+          "9098388229",
+          "9098485245",
+          "9099515151",
+          "9099614690",
+          "9099951595",
+          "9100047324"
+        ],
+        "sha256": "8b6b6c3a61bfa90abf6c6e25ff48152934913dba240d64619fcc57fbd5fa6020"
+      },
+      ".tools/s304-historical-window-metadata-r1.json": {
+        "keys": [
+          "1170255",
+          "9096648942",
+          "9096778696",
+          "9096888698"
+        ],
+        "sha256": "40ff6a809c93d3d31d94734ccbc301f59e0f45b56d8daaa6a1d592b02c692e9a"
+      },
+      "docs/evidence/s3-09-dl30-lineup-candidates.json": {
+        "keys": [
+          "9048823435",
+          "9048930795",
+          "9049021991",
+          "9096648942",
+          "9096778696",
+          "9096888698",
+          "9098302205",
+          "9098388229",
+          "9098485245",
+          "9099515151",
+          "9099614690",
+          "9099951595",
+          "9100047324"
+        ],
+        "sha256": "486e9bb8bdfb6deb5de0c4b66168340e0f4187922d53928a9182bb682f453a87"
+      }
+    },
+    "matchedGitBlobs": [
+      "430414c82be296afb756bc3b482609b19c457502"
+    ],
+    "dumpAndWorkingDbTableMatches": {
+      ".tools/dl30-prior-history.dump": {
+        "public.roster_catalogue_cache": [
+          "9049021991"
+        ]
+      },
+      ".tools/database-switch/previous-database.dump": {},
+      ".tools/restore-current-20261118T233000Z/current-20261118T233000Z/dota_analytics-20261118T233000Z.dump": {
+        "public.roster_catalogue_cache": [
+          "9049021991"
+        ]
+      },
+      ".tools/restore-import-b12/restore-b126108d7cb7de3094f5e001/database.dump": {},
+      ".tools/s304-kidaro-working-r1/before.dump": {
+        "public.roster_catalogue_cache": [
+          "9049021991"
+        ]
+      },
+      ".tools/s309-kidaro-working-r1/before.dump": {
+        "public.roster_catalogue_cache": [
+          "9049021991"
+        ]
+      },
+      "working-db": {
+        "public.roster_catalogue_cache": [
+          "9049021991"
+        ]
+      }
+    },
+    "archiveDumpSha256": {
+      "restore-b126108d7cb7de3094f5e001.7z": "d1455044ad1d49fdb89d6cb2d6430e3eb456623059e02ab0953c868f173cd033",
+      "current-20261118T233000Z.rar": "6403c3a93354e248d844f0a9fe15732f47be9d2d8c40ede5d2ebd9afccd98668"
+    },
+    "rosterCacheMatch": {
+      "map": "9049021991",
+      "field": "rawBody[].match_id",
+      "scope": "latest map on team directory row with aggregate team wins/losses; no map winner field"
+    },
+    "structuredAliasScan": {
+      "candidateDocuments": 75,
+      "matchedRows": []
+    },
+    "errors": [],
+    "limits": [
+      "Selected project text, JSON, ZIP and gzip members, reachable Git objects of selected types, six PostgreSQL custom dumps and current working database. Excludes dependency caches, unstructured aliases and records outside the reviewed sources.",
+      "Alias search covered JSON-like working-tree documents with ISO date, both team names or known IDs and structured team/time fields. A missing hit does not establish independence."
+    ]
+  },
+  "registrationAllowed": false
+}
