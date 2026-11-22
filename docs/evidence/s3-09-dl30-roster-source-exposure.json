@@ -1,0 +1,153 @@
+{
+  "format": "roster-map-exposure-crosswalk-v1",
+  "capturedAt": "2026-11-22T00:16:09.026Z",
+  "prior": {
+    "path": "docs/evidence/s3-09-dl30-lineup-candidates.json",
+    "sha256": "486e9bb8bdfb6deb5de0c4b66168340e0f4187922d53928a9182bb682f453a87",
+    "fetchedAt": "2026-11-21T23:42:19.139Z"
+  },
+  "openDota": [
+    {
+      "id": "9048812069",
+      "leagueId": "20389",
+      "seriesId": "1155683",
+      "hasOutcome": true,
+      "source": {
+        "url": "https://api.opendota.com/api/matches/9048812069",
+        "sha256": "2ab44637e8716989b2c40df49594c2bfe2838a0aedc1570e9332fd24999d514c",
+        "fetchedAt": "2026-11-22T00:15:36.973Z"
+      },
+      "startedAt": "2026-10-17T09:11:12.000Z",
+      "duration": 3623,
+      "teamIds": [
+        "5017210",
+        "9640842"
+      ]
+    },
+    {
+      "id": "9048758065",
+      "leagueId": "20389",
+      "seriesId": "1155632",
+      "hasOutcome": true,
+      "source": {
+        "url": "https://api.opendota.com/api/matches/9048758065",
+        "sha256": "962ba0f96da026d6378169b83b1af3a093c2aed93ce55a8caed8410a4eaab86c",
+        "fetchedAt": "2026-11-22T00:15:38.716Z"
+      },
+      "startedAt": "2026-10-17T08:16:00.000Z",
+      "duration": 1908,
+      "teamIds": [
+        "5017210",
+        "9640842"
+      ]
+    },
+    {
+      "id": "9048685760",
+      "leagueId": "20389",
+      "seriesId": "1155632",
+      "hasOutcome": true,
+      "source": {
+        "url": "https://api.opendota.com/api/matches/9048685760",
+        "sha256": "1c7b3794f37949d9f891432c8d0c14048a5434547495681eaf0d039a16b2d906",
+        "fetchedAt": "2026-11-22T00:15:40.208Z"
+      },
+      "startedAt": "2026-10-17T07:17:20.000Z",
+      "duration": 2086,
+      "teamIds": [
+        "5017210",
+        "9640842"
+      ]
+    }
+  ],
+  "valve": {
+    "source": {
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20389&delay_seconds=0",
+      "sha256": "db482013b81713c55cf056d52f4af8eb2f49b246c5f76e1fe6abc22120bc77cf",
+      "fetchedAt": "2026-11-22T00:15:41.741Z"
+    },
+    "nodes": [
+      {
+        "seriesId": "1155683",
+        "type": 1,
+        "mapIds": [
+          "9048812069"
+        ],
+        "teams": [
+          "5017210",
+          "9640842"
+        ]
+      },
+      {
+        "seriesId": "1155632",
+        "type": 1,
+        "mapIds": [
+          "9048685760",
+          "9048758065"
+        ],
+        "teams": [
+          "5017210",
+          "9640842"
+        ]
+      }
+    ]
+  },
+  "pandascore": {
+    "sources": [
+      {
+        "url": "https://api.pandascore.co/dota2/teams?search%5Bname%5D=Tidebound&per_page=100&page=1",
+        "sha256": "9752038aba41054657fba59cfaec2a4342b45861ae682d6c2426676b43d8756f",
+        "at": "2026-11-22T00:16:08.157Z"
+      },
+      {
+        "url": "https://api.pandascore.co/teams/136140/matches?range%5Bbegin_at%5D=2026-10-17T00%3A00%3A00Z%2C2026-10-17T23%3A59%3A59Z&per_page=100&page=1",
+        "sha256": "6fd551f28149cf3da9e20bc61351f89523a7e49c3514e3e2b6d2c3cdbc5824c2",
+        "at": "2026-11-22T00:16:09.026Z"
+      }
+    ],
+    "rows": [
+      {
+        "id": "1749265",
+        "name": "Semifinal 1: TT vs TR",
+        "league": "BLAST Slam",
+        "edition": "China Closed Qualifier season 9 2026",
+        "stage": "Playoffs",
+        "status": "finished",
+        "bestOf": 3,
+        "start": "2026-10-17T07:18:07Z",
+        "opponents": [
+          {
+            "name": "Team Tidebound",
+            "id": "136140"
+          },
+          {
+            "name": "Team Resilience",
+            "id": "138494"
+          }
+        ],
+        "games": [
+          {
+            "id": "740468",
+            "position": 1,
+            "duration": 2086,
+            "beginAt": "2026-10-17T07:18:07Z",
+            "status": "finished"
+          },
+          {
+            "id": "740469",
+            "position": 2,
+            "duration": 1908,
+            "beginAt": "2026-10-17T08:19:06Z",
+            "status": "finished"
+          },
+          {
+            "id": "740470",
+            "position": 3,
+            "duration": 3623,
+            "beginAt": "2026-10-17T09:15:33Z",
+            "status": "finished"
+          }
+        ]
+      }
+    ]
+  }
+}
