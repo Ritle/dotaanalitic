@@ -1,0 +1,218 @@
+{
+  "format": "blast-ix-private-development-pilot-v1",
+  "registeredAt": "2026-11-22T10:35:13.964Z",
+  "end": "2026-11-30T00:00:00.000Z",
+  "candidate": "bo3-direct-player-mean-elo-v1",
+  "validationRegistered": false,
+  "publicProbabilities": false,
+  "editionId": "11187",
+  "nativeLeagueId": "20208",
+  "stageIds": [
+    "22404",
+    "22405",
+    "22406",
+    "22407",
+    "22470",
+    "22471",
+    "22472"
+  ],
+  "historyFrom": "2024-01-01T00:00:00.000Z",
+  "rule": "Fixed remaining scheduled BO3 IDs at registration, including TBD. Earliest timely saved ready calculation per series. Use latest pre-cutoff owner templates through reviewed provider bindings. Keep unavailable attempts. No outcomes or interim metrics.",
+  "hashes": {
+    "tools/research/blast-ix-pilot.mjs": "bf182a14c507fcdc4b9dbc09af9af3fecc6b7a1be6df04f4478f52d65245c3e4",
+    "docs/evidence/s3-09-bo3-direct-protocol-replay.json": "e9b26b21bf5a37c9fe9ac7581a35f81c4d18db83ac26c6876b2d31ce3b82e222",
+    "docs/evidence/s3-09-series-exposure-review-r13.json": "7aa011f37fbb3f0c527b1f88f7f9a143aab2569c95b4bc0d292b37c86c6e03c0",
+    "docs/evidence/s3-09-wallachia-bo3-registration.json": "eb5b489664890ac9d5d80efc81963394b05183c4ee5997d95d39e9a4b4ca6a3c",
+    "docs/evidence/s3-09-four-edition-bo3-registration.json": "040a8de57c9fb4b5a7c0de5c208af4c18b358bf822cf33f4221ded6f171e4bbe",
+    "tools/research/bo3-uniform-history.mjs": "56f58b5fbd53f083fdfe50ae42f80cc9fc7faa6364385cfa4def90fdb9c61e47",
+    "tools/research/bo3-essence-history.mjs": "25efe0320b9ca30f44d7e40778ed19491775b1e4a20676e365617162f58d1e79",
+    "tools/research/bo3-uniform-history-policy.json": "6db92b8ef7cce2f414a80f7778291f1ef53628392b8095a717fff87ddfc5f0f5"
+  },
+  "schedule": {
+    "url": "https://api.pandascore.co/series/11187/matches/upcoming?per_page=100&page=1&sort=scheduled_at%2Cid",
+    "fetchedAt": "2026-11-22T10:35:13.946Z",
+    "sha256": "e6d91a2a1ecad90202e8eacde4b562d621570791434721ae30f576b21ecc8f72"
+  },
+  "matches": [
+    {
+      "matchId": "1816459",
+      "stageId": "22406",
+      "scheduledAt": "2026-11-22T14:00:00.000Z",
+      "teams": [
+        {
+          "id": "135712",
+          "name": "PARIVISION"
+        },
+        {
+          "id": "1647",
+          "name": "Team Liquid"
+        }
+      ]
+    },
+    {
+      "matchId": "1816460",
+      "stageId": "22406",
+      "scheduledAt": "2026-11-22T14:00:00.000Z",
+      "teams": [
+        {
+          "id": "139340",
+          "name": "LEGION"
+        },
+        {
+          "id": "139547",
+          "name": "DO KONCA"
+        }
+      ]
+    },
+    {
+      "matchId": "1816469",
+      "stageId": "22407",
+      "scheduledAt": "2026-11-22T17:00:00.000Z",
+      "teams": [
+        {
+          "id": "134536",
+          "name": "1w Team"
+        },
+        {
+          "id": "133882",
+          "name": "Aurora"
+        }
+      ]
+    },
+    {
+      "matchId": "1816470",
+      "stageId": "22407",
+      "scheduledAt": "2026-11-22T17:00:00.000Z",
+      "teams": [
+        {
+          "id": "1657",
+          "name": "LGD Gaming"
+        },
+        {
+          "id": "139432",
+          "name": "Astra Invicta"
+        }
+      ]
+    },
+    {
+      "matchId": "1816446",
+      "stageId": "22404",
+      "scheduledAt": "2026-11-23T14:00:00.000Z",
+      "teams": [
+        {
+          "id": "1699",
+          "name": "Natus Vincere"
+        },
+        {
+          "id": "1654",
+          "name": "OG"
+        }
+      ]
+    },
+    {
+      "matchId": "1816456",
+      "stageId": "22405",
+      "scheduledAt": "2026-11-23T14:00:00.000Z",
+      "teams": [
+        {
+          "id": "136650",
+          "name": "Team Nemesis"
+        },
+        {
+          "id": "128329",
+          "name": "Xtreme Gaming"
+        }
+      ]
+    },
+    {
+      "matchId": "1816461",
+      "stageId": "22406",
+      "scheduledAt": "2026-11-23T17:00:00.000Z",
+      "teams": []
+    },
+    {
+      "matchId": "1816471",
+      "stageId": "22407",
+      "scheduledAt": "2026-11-23T17:00:00.000Z",
+      "teams": []
+    },
+    {
+      "matchId": "1816477",
+      "stageId": "22470",
+      "scheduledAt": "2026-11-24T14:00:00.000Z",
+      "teams": []
+    },
+    {
+      "matchId": "1816478",
+      "stageId": "22470",
+      "scheduledAt": "2026-11-24T14:00:00.000Z",
+      "teams": []
+    },
+    {
+      "matchId": "1816479",
+      "stageId": "22471",
+      "scheduledAt": "2026-11-24T17:00:00.000Z",
+      "teams": []
+    },
+    {
+      "matchId": "1816480",
+      "stageId": "22471",
+      "scheduledAt": "2026-11-24T17:00:00.000Z",
+      "teams": []
+    },
+    {
+      "matchId": "1816493",
+      "stageId": "22472",
+      "scheduledAt": "2026-11-26T10:00:00.000Z",
+      "teams": []
+    },
+    {
+      "matchId": "1816494",
+      "stageId": "22472",
+      "scheduledAt": "2026-11-26T13:30:00.000Z",
+      "teams": []
+    },
+    {
+      "matchId": "1816495",
+      "stageId": "22472",
+      "scheduledAt": "2026-11-26T17:00:00.000Z",
+      "teams": []
+    },
+    {
+      "matchId": "1816496",
+      "stageId": "22472",
+      "scheduledAt": "2026-11-27T10:00:00.000Z",
+      "teams": []
+    },
+    {
+      "matchId": "1816498",
+      "stageId": "22472",
+      "scheduledAt": "2026-11-27T13:30:00.000Z",
+      "teams": []
+    },
+    {
+      "matchId": "1816499",
+      "stageId": "22472",
+      "scheduledAt": "2026-11-27T17:00:00.000Z",
+      "teams": []
+    },
+    {
+      "matchId": "1816497",
+      "stageId": "22472",
+      "scheduledAt": "2026-11-28T11:30:00.000Z",
+      "teams": []
+    },
+    {
+      "matchId": "1816500",
+      "stageId": "22472",
+      "scheduledAt": "2026-11-28T15:00:00.000Z",
+      "teams": []
+    },
+    {
+      "matchId": "1816501",
+      "stageId": "22472",
+      "scheduledAt": "2026-11-29T10:00:00.000Z",
+      "teams": []
+    }
+  ]
+}

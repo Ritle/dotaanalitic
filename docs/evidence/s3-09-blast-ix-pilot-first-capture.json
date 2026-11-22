@@ -1,0 +1,154 @@
+{
+  "scopeSha256": "141410e1160082e14be00e60ea7d263a7dbb45c259035f9dc00c4ff57ea3d17b",
+  "checkedAt": "2026-11-22T10:35:50.566Z",
+  "scheduleSha256": "e6d91a2a1ecad90202e8eacde4b562d621570791434721ae30f576b21ecc8f72",
+  "rows": [
+    {
+      "matchId": "1816459",
+      "status": "sealed",
+      "sha256": "97e54a4a757c8df4d8d772ce0a61343ec4b3de74435c9ea53f579349cbdb6117",
+      "observedAt": "2026-11-22T10:35:50.378Z",
+      "deadline": "2026-11-22T14:00:00.000Z"
+    },
+    {
+      "matchId": "1816460",
+      "status": "sealed",
+      "sha256": "0d3f5a5e319fc98d27a5f34bd9ba3dfa24936aab71fbefc49dcaee1fa07435c0",
+      "observedAt": "2026-11-22T10:35:50.435Z",
+      "deadline": "2026-11-22T14:00:00.000Z"
+    },
+    {
+      "matchId": "1816469",
+      "status": "sealed",
+      "sha256": "ba42836a21a64698ee51e310340e1a288664ca66ebf3e6d8bbae5399618ebb77",
+      "observedAt": "2026-11-22T10:35:50.504Z",
+      "deadline": "2026-11-22T17:00:00.000Z"
+    },
+    {
+      "matchId": "1816470",
+      "status": "unavailable",
+      "reasons": [
+        "TEAM_BINDING_MISSING"
+      ]
+    },
+    {
+      "matchId": "1816446",
+      "status": "sealed",
+      "sha256": "8eaab3d816de4326986d2a447e80bda06636abaa4449755153068dad4f3f6676",
+      "observedAt": "2026-11-22T10:35:50.550Z",
+      "deadline": "2026-11-23T14:00:00.000Z"
+    },
+    {
+      "matchId": "1816456",
+      "status": "unavailable",
+      "reasons": [
+        "TEAM_BINDING_MISSING"
+      ]
+    },
+    {
+      "matchId": "1816461",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    },
+    {
+      "matchId": "1816471",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    },
+    {
+      "matchId": "1816477",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    },
+    {
+      "matchId": "1816478",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    },
+    {
+      "matchId": "1816479",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    },
+    {
+      "matchId": "1816480",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    },
+    {
+      "matchId": "1816493",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    },
+    {
+      "matchId": "1816494",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    },
+    {
+      "matchId": "1816495",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    },
+    {
+      "matchId": "1816496",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    },
+    {
+      "matchId": "1816498",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    },
+    {
+      "matchId": "1816499",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    },
+    {
+      "matchId": "1816497",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    },
+    {
+      "matchId": "1816500",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    },
+    {
+      "matchId": "1816501",
+      "status": "unavailable",
+      "reasons": [
+        "OPPONENTS_PENDING"
+      ]
+    }
+  ]
+}
