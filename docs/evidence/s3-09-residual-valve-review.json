@@ -1,0 +1,755 @@
+{
+  "format": "bo3-residual-valve-review-v1",
+  "asOf": "2026-11-22T10:11:59.784Z",
+  "inventory": {
+    "path": "docs/evidence/s3-09-series-exposure-review-r13.json",
+    "sha256": "7aa011f37fbb3f0c527b1f88f7f9a143aab2569c95b4bc0d292b37c86c6e03c0"
+  },
+  "metadata": {
+    "path": "docs/evidence/s3-09-residual-valve-metadata.json.gz",
+    "sha256": "b1bd85b7d3e3ae9c449387edd20ae74e04ae93444933298e96ca8fec61b8b719"
+  },
+  "reviewedLeagues": 19,
+  "targetCount": 138,
+  "summary": {
+    "confirmed": 22,
+    "valve_only": 4,
+    "not_in_reviewed_valve_data": 112,
+    "conflict": 0
+  },
+  "addedSeries": 0,
+  "links": [
+    {
+      "map": "2272572379",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "2272856426",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "2272930153",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "2360043285",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "2371795691",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "2371937804",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "2372098666",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "2781867606",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "2781961417",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "3908954812",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "3908965592",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "3909047737",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "3909090113",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "3909169351",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "3909251237",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "3910845348",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "3910932361",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "3911032684",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "7928919925",
+      "league": "16935",
+      "valveSeries": "903580",
+      "node": null,
+      "status": "valve_only"
+    },
+    {
+      "map": "7930252755",
+      "league": "16935",
+      "valveSeries": "903790",
+      "node": "25",
+      "status": "confirmed",
+      "openDotaSeries": "903790",
+      "siblings": [
+        "7930304864"
+      ]
+    },
+    {
+      "map": "7931767717",
+      "league": "16935",
+      "valveSeries": "903988",
+      "node": "29",
+      "status": "confirmed",
+      "openDotaSeries": "903988",
+      "siblings": [
+        "7931849156",
+        "7931926847"
+      ]
+    },
+    {
+      "map": "8178449560",
+      "league": "17765",
+      "valveSeries": "950515",
+      "node": null,
+      "status": "valve_only"
+    },
+    {
+      "map": "8198212927",
+      "league": "17765",
+      "valveSeries": "954442",
+      "node": null,
+      "status": "valve_only"
+    },
+    {
+      "map": "8200358448",
+      "league": "17765",
+      "valveSeries": "954815",
+      "node": null,
+      "status": "valve_only"
+    },
+    {
+      "map": "8474825591",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8636104258",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8636137034",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8636666306",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8636681657",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8636823174",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8646170670",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8646576759",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8648685427",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8648983672",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8649048004",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8649133389",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8649226240",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8655406512",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8696203572",
+      "league": "19269",
+      "valveSeries": "1065897",
+      "node": "29",
+      "status": "confirmed",
+      "openDotaSeries": "1065897",
+      "siblings": [
+        "8696286823"
+      ]
+    },
+    {
+      "map": "8706393740",
+      "league": "19269",
+      "valveSeries": "1068510",
+      "node": "79",
+      "status": "confirmed",
+      "openDotaSeries": "1068510",
+      "siblings": [
+        "8706315543"
+      ]
+    },
+    {
+      "map": "8741939284",
+      "league": "19422",
+      "valveSeries": "1078482",
+      "node": "3",
+      "status": "confirmed",
+      "openDotaSeries": "1078482",
+      "siblings": [
+        "8741845487"
+      ]
+    },
+    {
+      "map": "8747660830",
+      "league": "19422",
+      "valveSeries": "1080088",
+      "node": "59",
+      "status": "confirmed",
+      "openDotaSeries": "1080088",
+      "siblings": [
+        "8747822091"
+      ]
+    },
+    {
+      "map": "8763645947",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8818365999",
+      "league": "19696",
+      "valveSeries": "1099664",
+      "node": "121",
+      "status": "confirmed",
+      "openDotaSeries": "1099664",
+      "siblings": [
+        "8818236072",
+        "8818298714"
+      ]
+    },
+    {
+      "map": "8821169334",
+      "league": "19696",
+      "valveSeries": "1100511",
+      "node": "126",
+      "status": "confirmed",
+      "openDotaSeries": "1100511",
+      "siblings": [
+        "8820939983",
+        "8821039753"
+      ]
+    },
+    {
+      "map": "8829891910",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8829975493",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "8911423993",
+      "league": "19944",
+      "valveSeries": "1123604",
+      "node": null,
+      "status": "confirmed",
+      "openDotaSeries": "1123604",
+      "siblings": [
+        "8911543304",
+        "8911654591"
+      ]
+    },
+    {
+      "map": "8941015932",
+      "league": "19944",
+      "valveSeries": "1129613",
+      "node": null,
+      "status": "confirmed",
+      "openDotaSeries": "1129613",
+      "siblings": [
+        "8940891805",
+        "8941092540"
+      ]
+    },
+    {
+      "map": "8955197224",
+      "league": "19719",
+      "valveSeries": "1132142",
+      "node": "14",
+      "status": "confirmed",
+      "openDotaSeries": "1132142",
+      "siblings": [
+        "8955247801"
+      ]
+    },
+    {
+      "map": "8965811702",
+      "league": "19944",
+      "valveSeries": "1133941",
+      "node": null,
+      "status": "confirmed",
+      "openDotaSeries": "1133941",
+      "siblings": [
+        "8965722554"
+      ]
+    },
+    {
+      "map": "8970207482",
+      "league": "19944",
+      "valveSeries": "1134840",
+      "node": null,
+      "status": "confirmed",
+      "openDotaSeries": "1134840",
+      "siblings": [
+        "8969963179",
+        "8970083447"
+      ]
+    },
+    {
+      "map": "8970880309",
+      "league": "19944",
+      "valveSeries": "1135003",
+      "node": null,
+      "status": "confirmed",
+      "openDotaSeries": "1135003",
+      "siblings": [
+        "8970730748"
+      ]
+    },
+    {
+      "map": "8972715075",
+      "league": "19944",
+      "valveSeries": "1135505",
+      "node": null,
+      "status": "confirmed",
+      "openDotaSeries": "1135505",
+      "siblings": [
+        "8972548143",
+        "8972886577"
+      ]
+    },
+    {
+      "map": "8973949050",
+      "league": "19944",
+      "valveSeries": "1135849",
+      "node": null,
+      "status": "confirmed",
+      "openDotaSeries": "1135849",
+      "siblings": [
+        "8973791975",
+        "8974087420"
+      ]
+    },
+    {
+      "map": "8974508003",
+      "league": "19944",
+      "valveSeries": "1135941",
+      "node": null,
+      "status": "confirmed",
+      "openDotaSeries": "1135941",
+      "siblings": [
+        "8974217041",
+        "8974370288"
+      ]
+    },
+    {
+      "map": "8984597469",
+      "league": "19944",
+      "valveSeries": "1138399",
+      "node": null,
+      "status": "confirmed",
+      "openDotaSeries": "1138399",
+      "siblings": [
+        "8984433236",
+        "8984639408",
+        "8984703068"
+      ]
+    },
+    {
+      "map": "9009924594",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9010695250",
+      "league": "20279",
+      "valveSeries": "1145355",
+      "node": "39",
+      "status": "confirmed",
+      "openDotaSeries": "1145355",
+      "siblings": [
+        "9010744805",
+        "9010797995"
+      ]
+    },
+    {
+      "map": "9011063317",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9011170515",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9011594588",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9021939258",
+      "league": "19102",
+      "valveSeries": "1148468",
+      "node": "23",
+      "status": "confirmed",
+      "openDotaSeries": "1148468",
+      "siblings": [
+        "9022024252"
+      ]
+    },
+    {
+      "map": "9026055399",
+      "league": "19102",
+      "valveSeries": "1149441",
+      "node": "26",
+      "status": "confirmed",
+      "openDotaSeries": "1149441",
+      "siblings": [
+        "9026176585"
+      ]
+    },
+    {
+      "map": "9036406856",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9036439810",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9036509542",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9036524603",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9037025321",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9037920596",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9038060560",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9038161879",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9039803592",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9039897180",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9040019211",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9040093870",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9040119007",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9040121838",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9040197051",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9040243966",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9040342351",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9040384414",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9040409200",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9040536708",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9043184879",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9045164434",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9052441744",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9055073641",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9055224065",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9057857953",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9057941029",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9058027772",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9058119230",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9059488065",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9059583563",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9059675967",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9059780697",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9059886075",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9061127863",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9061220091",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9061251073",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9061311690",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9061387993",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9061459911",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9061485248",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9062759703",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9062822180",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9062888136",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9062953803",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9063005774",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9064682750",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9064729742",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9064799451",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9065555160",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9065559054",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9065623984",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9065633656",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9065710147",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9065730644",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9065785447",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9066936100",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9067007060",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9067078024",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9067149165",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9067217876",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9069995494",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9070048037",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9070122200",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9071518753",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9071637025",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9074386829",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9074458554",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9074768570",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9074871187",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9074957549",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9086956929",
+      "status": "not_in_reviewed_valve_data"
+    },
+    {
+      "map": "9086957012",
+      "league": "20486",
+      "valveSeries": "1167468",
+      "node": "28",
+      "status": "confirmed",
+      "openDotaSeries": "1167468",
+      "siblings": [
+        "9086875606",
+        "9087068600"
+      ]
+    },
+    {
+      "map": "9087022411",
+      "status": "not_in_reviewed_valve_data"
+    }
+  ],
+  "registrationAllowed": false
+}
