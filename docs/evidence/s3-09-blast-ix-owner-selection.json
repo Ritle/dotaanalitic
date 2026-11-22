@@ -1,0 +1,130 @@
+{
+  "format": "blast-ix-pilot-owner-selection-v1",
+  "recordedAt": "2026-11-22T10:53:55.393Z",
+  "ownerChoice": "all_three_expected_fives_for_both_private_pilot_series",
+  "matchIds": [
+    "1816456",
+    "1816470"
+  ],
+  "proposal": {
+    "path": "docs/evidence/s3-09-blast-ix-pilot-roster-review.json",
+    "sha256": "7f0b3e5b112c71a4b55a96bf757000d68baafeebf523d70a963e2d5b7a343e03"
+  },
+  "selection": [
+    {
+      "providerTeamId": "136650",
+      "teamId": "3070",
+      "players": [
+        {
+          "providerPlayerId": "9647",
+          "playerId": "73",
+          "accountId": "100471531"
+        },
+        {
+          "providerPlayerId": "10042",
+          "playerId": "377",
+          "accountId": "152859296"
+        },
+        {
+          "providerPlayerId": "19395",
+          "playerId": "450",
+          "accountId": "343084576"
+        },
+        {
+          "providerPlayerId": "24985",
+          "playerId": "193",
+          "accountId": "392565237"
+        },
+        {
+          "providerPlayerId": "31381",
+          "playerId": "418",
+          "accountId": "218367241"
+        }
+      ]
+    },
+    {
+      "providerTeamId": "128329",
+      "teamId": "317",
+      "players": [
+        {
+          "providerPlayerId": "9416",
+          "playerId": "187",
+          "accountId": "207829314"
+        },
+        {
+          "providerPlayerId": "9530",
+          "playerId": "108",
+          "accountId": "157475523"
+        },
+        {
+          "providerPlayerId": "9916",
+          "playerId": "141",
+          "accountId": "898754153"
+        },
+        {
+          "providerPlayerId": "10081",
+          "playerId": "97",
+          "accountId": "137129583"
+        },
+        {
+          "providerPlayerId": "36301",
+          "playerId": "176",
+          "accountId": "147767183"
+        }
+      ]
+    },
+    {
+      "providerTeamId": "139432",
+      "teamId": "14496",
+      "players": [
+        {
+          "providerPlayerId": "9341",
+          "playerId": "334",
+          "accountId": "101356886"
+        },
+        {
+          "providerPlayerId": "14854",
+          "playerId": "89",
+          "accountId": "126212866"
+        },
+        {
+          "providerPlayerId": "26929",
+          "playerId": "124",
+          "accountId": "210053851"
+        },
+        {
+          "providerPlayerId": "33521",
+          "playerId": "376",
+          "accountId": "152168157"
+        },
+        {
+          "providerPlayerId": "53663",
+          "playerId": "52",
+          "accountId": "418942836"
+        }
+      ]
+    }
+  ],
+  "roleSelectionByOwner": false,
+  "latestAttempt": {
+    "checkedAt": "2026-11-22T10:53:31.221Z",
+    "sha256": "1fa59cdb3af42712c7f2aa811393987c05b78006ac2434ca3dfefe98ed76f409",
+    "rows": [
+      {
+        "matchId": "1816470",
+        "status": "unavailable",
+        "reasons": [
+          "TEAM_BINDING_MISSING"
+        ]
+      },
+      {
+        "matchId": "1816456",
+        "status": "unavailable",
+        "reasons": [
+          "TEAM_BINDING_MISSING"
+        ]
+      }
+    ]
+  },
+  "catalogueApplication": "awaiting_valid_owner_login"
+}
