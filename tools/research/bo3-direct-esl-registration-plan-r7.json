@@ -1,0 +1,40 @@
+{
+  "format": "bo3-direct-prospective-scope-plan-v1",
+  "preparedAt": "2026-11-22T00:02:48.029Z",
+  "candidateRecipe": {
+    "path": "docs/evidence/s3-09-bo3-direct-protocol-replay.json",
+    "sha256": "e9b26b21bf5a37c9fe9ac7581a35f81c4d18db83ac26c6876b2d31ce3b82e222"
+  },
+  "exposure": {
+    "inventory": {
+      "path": "docs/evidence/s3-09-series-exposure-review-r10.json",
+      "sha256": "39ebc5f89766b2b078f3dd6861a7810be708b542390852648fa799b6f980a421"
+    }
+  },
+  "editions": [
+    {
+      "name": "DreamLeague Season 30",
+      "organizerSource": "https://pro.eslgaming.com/dreamleague/",
+      "windowStart": "2026-12-01T00:00:00Z",
+      "windowEnd": "2026-12-15T00:00:00Z",
+      "plannedBo3": 81,
+      "binding": null
+    },
+    {
+      "name": "DreamLeague Season 31",
+      "organizerSource": "https://pro.eslgaming.com/tour/dota2/season26-27/",
+      "windowStart": "2027-01-19T00:00:00Z",
+      "windowEnd": "2027-02-02T00:00:00Z",
+      "plannedBo3": null,
+      "binding": null
+    },
+    {
+      "name": "ESL One Munich 2027",
+      "organizerSource": "https://www.esl-one.com/munich/",
+      "windowStart": "2027-04-03T00:00:00Z",
+      "windowEnd": "2027-04-13T00:00:00Z",
+      "plannedBo3": 9,
+      "binding": null
+    }
+  ]
+}

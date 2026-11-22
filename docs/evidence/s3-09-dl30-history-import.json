@@ -1,0 +1,1087 @@
+{
+  "format": "dl30-prior-player-history-import-v1",
+  "checkedAt": "2026-11-22T00:02:48.029Z",
+  "baseline": {
+    "path": "docs/evidence/s3-09-dl30-lineup-candidates.json",
+    "sha256": "486e9bb8bdfb6deb5de0c4b66168340e0f4187922d53928a9182bb682f453a87"
+  },
+  "method": "Current numeric identities from verified profiles; map and series membership for earlier professional history. No independent targets or lineup selections.",
+  "model": "bo3-direct-player-mean-elo-v1",
+  "minMaps": 5,
+  "sources": {
+    "explorer": {
+      "url": "https://api.opendota.com/api/explorer?sql=SELECT%20m.match_id%3A%3Atext%2Cm.leagueid%3A%3Atext%2Cl.tier%2Cl.name%2Cm.start_time%2Cm.duration%2Cm.radiant_team_id%3A%3Atext%2Cm.dire_team_id%3A%3Atext%20FROM%20matches%20m%20JOIN%20leagues%20l%20USING(leagueid)%20WHERE%20m.match_id%20IN%20(9025923903%2C9025821355%2C9023297641%2C9023195630%2C9023089203%2C9021556632%2C9021470896%2C9021397355%2C9059343082%2C9059251035%2C9058294483%2C9058197429%2C9056536159%2C9056426458%2C9053787295%2C9053699308%2C9052852685%2C9052757072%2C9052605658%2C9049414927%2C9047220381%2C9047166980%2C9046074705%2C9045972816%2C9045648434%2C9045617974%2C8996384883%2C8996322528%2C8996259155%2C8994571666%2C8994513206%2C8973653314)%20ORDER%20BY%20m.match_id",
+      "fetchedAt": "2026-11-21T23:55:29.791Z",
+      "sha256": "b8f200e94558d44e9cb4c989bfaf985568c45727ad55c019ddb42a3cc9b666c4"
+    },
+    "valve": [
+      {
+        "leagueId": "19102",
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=19102&delay_seconds=0",
+        "fetchedAt": "2026-11-21T23:55:30.742Z",
+        "sha256": "924f1cb67c4f5d138249e35bf20155f356aef497d5f428c9117e94827a5ccbf7"
+      },
+      {
+        "leagueId": "19944",
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=19944&delay_seconds=0",
+        "fetchedAt": "2026-11-21T23:55:31.274Z",
+        "sha256": "700d9bcfd4c90389522ad4d5b8974815af1456a7222392d1e1be7e73a93dc4b3"
+      },
+      {
+        "leagueId": "20334",
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20334&delay_seconds=0",
+        "fetchedAt": "2026-11-21T23:55:31.773Z",
+        "sha256": "1cc49b0d58ca6b238790888b87c22a4d5b5aa58a14e0b6c8b49492eba78b06d2"
+      },
+      {
+        "leagueId": "20359",
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20359&delay_seconds=0",
+        "fetchedAt": "2026-11-21T23:55:32.160Z",
+        "sha256": "d4b67c7ea41d9edc6d3165035479a583e6faf951c13c9511e2d42b7dcff2f4e2"
+      },
+      {
+        "leagueId": "20144",
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20144&delay_seconds=0",
+        "fetchedAt": "2026-11-21T23:55:32.827Z",
+        "sha256": "b7784b6dcf41b65ec8372276a468ef27812f6bd105aeca683e194a94e3aa4c04"
+      },
+      {
+        "leagueId": "20143",
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20143&delay_seconds=0",
+        "fetchedAt": "2026-11-21T23:55:33.482Z",
+        "sha256": "c27f6756d0cbab25973eb60c9075e52a7dbe094799303b5ecaa0cd5d89fbd6ce"
+      }
+    ],
+    "discovery": {
+      "fetchedAt": "2026-11-21T23:56:46.328Z",
+      "url": "https://api.opendota.com/api/explorer?sql=SELECT+p.account_id%3A%3Atext%2C+m.match_id%3A%3Atext%2C+m.leagueid%3A%3Atext%2C+m.start_time%2Cm.duration%2Cm.radiant_win%2Cp.player_slot%2Cl.tier+FROM+player_matches+p+JOIN+matches+m+USING%28match_id%29+JOIN+leagues+l+USING%28leagueid%29+WHERE+m.match_id+IN+%289025821355%2C9025923903%2C9023089203%2C9023195630%2C9023297641%2C9021397355%2C9021470896%2C9021556632%2C9059251035%2C9059343082%2C9058197429%2C9058294483%2C9056426458%2C9056536159%2C9049278561%2C9049414927%2C9047166980%2C9047220381%2C9045972816%2C9046074705%2C9045617974%2C9045648434%2C8996259155%2C8996322528%2C8996384883%2C8994513206%2C8994571666%2C8973556461%2C8973653314%29+AND+p.account_id+IN+%28218367241%2C40805086%2C148612029%2C276449590%2C1048617659%2C292829433%29+ORDER+BY+m.match_id%2Cp.player_slot",
+      "sha256": "2895b50c27ccbad2660ffc0ce0e7132bba413e76abd78ee7cbfe63cb505e0ec1"
+    }
+  },
+  "profiles": [
+    {
+      "accountId": "389033587",
+      "endpoint": "/players/389033587",
+      "sha256": "e7033d7ff9291b884ef2050cd91a3ebf95bd63f5a0d8f0f89718c2e78674866b",
+      "fetchedAt": "2026-11-21T23:58:26.838Z"
+    },
+    {
+      "accountId": "176616331",
+      "endpoint": "/players/176616331",
+      "sha256": "87a8bef2615e9aaabf6befba3a395faf8c344861dba87e1e16cbe7bd7a408ef2",
+      "fetchedAt": "2026-11-21T23:58:27.984Z"
+    },
+    {
+      "accountId": "285319482",
+      "endpoint": "/players/285319482",
+      "sha256": "7e180ee79e7f499ca73fcdfb3d71a1019a090e92117c1542ce212608980b4b73",
+      "fetchedAt": "2026-11-21T23:58:29.308Z"
+    },
+    {
+      "accountId": "248388120",
+      "endpoint": "/players/248388120",
+      "sha256": "e99c70e386bb98197c0e4f45ef0b3c5a9862c45739d0e004b546b396a0c22e92",
+      "fetchedAt": "2026-11-21T23:58:30.638Z"
+    }
+  ],
+  "additionalMapIds": [
+    "9049278561",
+    "8973556461"
+  ],
+  "groups": [
+    {
+      "leagueId": "19102",
+      "league": "BLAST SLAM VIII",
+      "tier": "professional",
+      "seriesId": "1149402",
+      "seriesType": 1,
+      "mapIds": [
+        "9025821355",
+        "9025923903"
+      ],
+      "imported": true,
+      "reason": null,
+      "eligibleMapIds": [
+        "9025821355",
+        "9025923903"
+      ],
+      "details": [
+        {
+          "matchId": "9025821355",
+          "sha256": "6957387b818e7bc4d1118f604ea3c5bf0975510836e237dea2d2453d0ca154c2",
+          "fetchedAt": "2026-11-21T23:56:50.080Z",
+          "targetAccounts": [
+            "218367241"
+          ]
+        },
+        {
+          "matchId": "9025923903",
+          "sha256": "ba4276ca926650ec89b4254dd7af2c3cef397cd200cd5030dcface6a8aa1686a",
+          "fetchedAt": "2026-11-21T23:56:51.726Z",
+          "targetAccounts": [
+            "218367241"
+          ]
+        }
+      ]
+    },
+    {
+      "leagueId": "19102",
+      "league": "BLAST SLAM VIII",
+      "tier": "professional",
+      "seriesId": "1148765",
+      "seriesType": 1,
+      "mapIds": [
+        "9023089203",
+        "9023195630",
+        "9023297641"
+      ],
+      "imported": true,
+      "reason": null,
+      "eligibleMapIds": [
+        "9023089203",
+        "9023195630",
+        "9023297641"
+      ],
+      "details": [
+        {
+          "matchId": "9023089203",
+          "sha256": "5ae0e1a9b3aa3c61238855ef180b6ca44acdfc09f939a3617b8e03b680d5d4fb",
+          "fetchedAt": "2026-11-21T23:56:53.274Z",
+          "targetAccounts": [
+            "218367241"
+          ]
+        },
+        {
+          "matchId": "9023195630",
+          "sha256": "efa6cf07d5dfa44facd314f58b86d4e592a7aa6aa166a5556c8d41fb8458bc34",
+          "fetchedAt": "2026-11-21T23:56:53.792Z",
+          "targetAccounts": [
+            "218367241"
+          ]
+        },
+        {
+          "matchId": "9023297641",
+          "sha256": "630a479d91c1fefd240de54157f86f189e0ede98f53a0aa4621808167c33aff0",
+          "fetchedAt": "2026-11-21T23:56:55.895Z",
+          "targetAccounts": [
+            "218367241"
+          ]
+        }
+      ]
+    },
+    {
+      "leagueId": "19102",
+      "league": "BLAST SLAM VIII",
+      "tier": "professional",
+      "seriesId": "1148358",
+      "seriesType": 1,
+      "mapIds": [
+        "9021397355",
+        "9021470896",
+        "9021556632"
+      ],
+      "imported": true,
+      "reason": null,
+      "eligibleMapIds": [
+        "9021397355",
+        "9021470896",
+        "9021556632"
+      ],
+      "details": [
+        {
+          "matchId": "9021397355",
+          "sha256": "f03fc50c761272e25b771f2eb5d1471285d68ff65106b8d8278bd2b98e1b2f05",
+          "fetchedAt": "2026-11-21T23:56:56.941Z",
+          "targetAccounts": [
+            "218367241"
+          ]
+        },
+        {
+          "matchId": "9021470896",
+          "sha256": "38ba7c5931b70031aedf34fe63c72e7cff84db7183f55dc5bd979cb348c94eac",
+          "fetchedAt": "2026-11-21T23:56:58.047Z",
+          "targetAccounts": [
+            "218367241"
+          ]
+        },
+        {
+          "matchId": "9021556632",
+          "sha256": "2077344fa72429615582635cb018ebc99f23c41ed28f5158b1e643e748c8899b",
+          "fetchedAt": "2026-11-21T23:56:59.794Z",
+          "targetAccounts": [
+            "218367241"
+          ]
+        }
+      ]
+    },
+    {
+      "leagueId": "19944",
+      "league": "EPL Masters 2026 ",
+      "tier": "professional",
+      "seriesId": "1158661",
+      "seriesType": 1,
+      "mapIds": [
+        "9059251035",
+        "9059343082"
+      ],
+      "imported": true,
+      "reason": null,
+      "eligibleMapIds": [
+        "9059251035",
+        "9059343082"
+      ],
+      "details": [
+        {
+          "matchId": "9059251035",
+          "sha256": "6c94de1fc49002ec322496f17a917f3fdf6bdb56acbacae49f13b392c31cee42",
+          "fetchedAt": "2026-11-21T23:57:00.908Z",
+          "targetAccounts": [
+            "40805086",
+            "148612029",
+            "276449590",
+            "1048617659"
+          ]
+        },
+        {
+          "matchId": "9059343082",
+          "sha256": "39e8a9ac858e7aea1fd9f7e3f5ae8543df4b9801b8bb50b89c43b84c51102c71",
+          "fetchedAt": "2026-11-21T23:57:02.050Z",
+          "targetAccounts": [
+            "40805086",
+            "148612029",
+            "276449590",
+            "1048617659"
+          ]
+        }
+      ]
+    },
+    {
+      "leagueId": "19944",
+      "league": "EPL Masters 2026 ",
+      "tier": "professional",
+      "seriesId": "1158287",
+      "seriesType": 1,
+      "mapIds": [
+        "9058197429",
+        "9058294483"
+      ],
+      "imported": true,
+      "reason": null,
+      "eligibleMapIds": [
+        "9058197429",
+        "9058294483"
+      ],
+      "details": [
+        {
+          "matchId": "9058197429",
+          "sha256": "a8e7cc1613c66dc327a707d40bfbc4182418e98ed7fe907223ed865430fe5c31",
+          "fetchedAt": "2026-11-21T23:57:03.895Z",
+          "targetAccounts": [
+            "40805086",
+            "148612029",
+            "276449590",
+            "1048617659"
+          ]
+        },
+        {
+          "matchId": "9058294483",
+          "sha256": "9b25e5c74ab5ce322c6aa5f5556b0a87ddf7c02a7ed3e74ce0e59c754d1333ea",
+          "fetchedAt": "2026-11-21T23:57:05.140Z",
+          "targetAccounts": [
+            "40805086",
+            "148612029",
+            "276449590",
+            "1048617659"
+          ]
+        }
+      ]
+    },
+    {
+      "leagueId": "19944",
+      "league": "EPL Masters 2026 ",
+      "tier": "professional",
+      "seriesId": "1157865",
+      "seriesType": 1,
+      "mapIds": [
+        "9056426458",
+        "9056536159"
+      ],
+      "imported": true,
+      "reason": null,
+      "eligibleMapIds": [
+        "9056426458",
+        "9056536159"
+      ],
+      "details": [
+        {
+          "matchId": "9056426458",
+          "sha256": "5eab964979fb47f2e3ffa7650f8a3bcd2e35d6ff5a297b0f7efebb0d4afffe80",
+          "fetchedAt": "2026-11-21T23:57:06.733Z",
+          "targetAccounts": [
+            "40805086",
+            "148612029",
+            "276449590",
+            "1048617659"
+          ]
+        },
+        {
+          "matchId": "9056536159",
+          "sha256": "6b490e5b2a477837d36fb0d56c072affab0dbd0d31a55e761555ed5b9548ab20",
+          "fetchedAt": "2026-11-21T23:57:07.737Z",
+          "targetAccounts": [
+            "40805086",
+            "148612029",
+            "276449590",
+            "1048617659"
+          ]
+        }
+      ]
+    },
+    {
+      "leagueId": "19944",
+      "league": "EPL Masters 2026 ",
+      "tier": "professional",
+      "seriesId": "1157209",
+      "seriesType": 1,
+      "mapIds": [
+        "9053787295"
+      ],
+      "imported": false,
+      "reason": "ONLY_ONE_OBSERVED_MAP_IN_BO3",
+      "eligibleMapIds": [],
+      "details": []
+    },
+    {
+      "leagueId": "19944",
+      "league": "EPL Masters 2026 ",
+      "tier": "professional",
+      "seriesId": "1157177",
+      "seriesType": 1,
+      "mapIds": [
+        "9053699308"
+      ],
+      "imported": false,
+      "reason": "ONLY_ONE_OBSERVED_MAP_IN_BO3",
+      "eligibleMapIds": [],
+      "details": []
+    },
+    {
+      "leagueId": "20334",
+      "league": "NEXUS SERIES II",
+      "tier": "excluded",
+      "seriesId": "1156921",
+      "seriesType": 1,
+      "mapIds": [
+        "9052605658",
+        "9052757072",
+        "9052852685"
+      ],
+      "imported": false,
+      "reason": "LEAGUE_EXCLUDED",
+      "eligibleMapIds": [],
+      "details": []
+    },
+    {
+      "leagueId": "20359",
+      "league": "DreamLeague Season 30 Qualifiers",
+      "tier": "professional",
+      "seriesId": "1155850",
+      "seriesType": 1,
+      "mapIds": [
+        "9049278561",
+        "9049414927"
+      ],
+      "imported": true,
+      "reason": null,
+      "eligibleMapIds": [
+        "9049278561",
+        "9049414927"
+      ],
+      "details": [
+        {
+          "matchId": "9049278561",
+          "sha256": "0631f7b43ea250b4189a980154b3dea27c53aae1bee965bdc856c4b958590d43",
+          "fetchedAt": "2026-11-21T23:57:08.749Z",
+          "targetAccounts": [
+            "40805086",
+            "148612029",
+            "276449590",
+            "1048617659"
+          ]
+        },
+        {
+          "matchId": "9049414927",
+          "sha256": "d788b944b9201e940495343fa5d5e07b8d3696078bbde711568753e0df05b345",
+          "fetchedAt": "2026-11-21T23:57:10.345Z",
+          "targetAccounts": [
+            "40805086",
+            "148612029",
+            "276449590",
+            "1048617659"
+          ]
+        }
+      ]
+    },
+    {
+      "leagueId": "20359",
+      "league": "DreamLeague Season 30 Qualifiers",
+      "tier": "professional",
+      "seriesId": "1155215",
+      "seriesType": 1,
+      "mapIds": [
+        "9047166980",
+        "9047220381"
+      ],
+      "imported": true,
+      "reason": null,
+      "eligibleMapIds": [
+        "9047166980",
+        "9047220381"
+      ],
+      "details": [
+        {
+          "matchId": "9047166980",
+          "sha256": "0bbb20b1bb4c8050af6444ed32a9b4c4a3c706cc40e5ea3c47c2e0d6692d6ff0",
+          "fetchedAt": "2026-11-21T23:57:11.571Z",
+          "targetAccounts": [
+            "292829433"
+          ]
+        },
+        {
+          "matchId": "9047220381",
+          "sha256": "ac25642248cc719cdf43625cb8119e2d38225138372fd7c95648a80477c685f6",
+          "fetchedAt": "2026-11-21T23:57:13.055Z",
+          "targetAccounts": [
+            "292829433"
+          ]
+        }
+      ]
+    },
+    {
+      "leagueId": "20359",
+      "league": "DreamLeague Season 30 Qualifiers",
+      "tier": "professional",
+      "seriesId": "1154912",
+      "seriesType": 1,
+      "mapIds": [
+        "9045972816",
+        "9046074705"
+      ],
+      "imported": true,
+      "reason": null,
+      "eligibleMapIds": [
+        "9045972816",
+        "9046074705"
+      ],
+      "details": [
+        {
+          "matchId": "9045972816",
+          "sha256": "d8ee0aa930d17e5e11b3bbf3264bddd7263d85141fa47ad1d3863e43f3d651bc",
+          "fetchedAt": "2026-11-21T23:57:14.303Z",
+          "targetAccounts": [
+            "292829433"
+          ]
+        },
+        {
+          "matchId": "9046074705",
+          "sha256": "12a585cdadd15e0a57a0270507dbe5bd7326f5fe04999683e856da57da2aefb1",
+          "fetchedAt": "2026-11-21T23:57:16.158Z",
+          "targetAccounts": [
+            "292829433"
+          ]
+        }
+      ]
+    },
+    {
+      "leagueId": "20359",
+      "league": "DreamLeague Season 30 Qualifiers",
+      "tier": "professional",
+      "seriesId": "1154849",
+      "seriesType": 1,
+      "mapIds": [
+        "9045617974",
+        "9045648434"
+      ],
+      "imported": true,
+      "reason": null,
+      "eligibleMapIds": [
+        "9045617974",
+        "9045648434"
+      ],
+      "details": [
+        {
+          "matchId": "9045617974",
+          "sha256": "30f05116496349b312846b7139852afb4015182746724b1576c0177671dfa147",
+          "fetchedAt": "2026-11-21T23:57:16.768Z",
+          "targetAccounts": [
+            "292829433"
+          ]
+        },
+        {
+          "matchId": "9045648434",
+          "sha256": "bc0f315376b18db207c28ea5690645074e3c19cdb3604637164d81564efa5ecd",
+          "fetchedAt": "2026-11-21T23:57:18.347Z",
+          "targetAccounts": [
+            "292829433"
+          ]
+        }
+      ]
+    },
+    {
+      "leagueId": "20144",
+      "league": "RES Unchained - A Blast Dota Slam IX Qualifier SEA",
+      "tier": "professional",
+      "seriesId": "1141406",
+      "seriesType": 1,
+      "mapIds": [
+        "8996259155",
+        "8996322528",
+        "8996384883"
+      ],
+      "imported": true,
+      "reason": null,
+      "eligibleMapIds": [
+        "8996259155",
+        "8996322528",
+        "8996384883"
+      ],
+      "details": [
+        {
+          "matchId": "8996259155",
+          "sha256": "33a699f7647303b040622c321b007d278f751958966c0d6c0404e7e3bb765e21",
+          "fetchedAt": "2026-11-21T23:57:19.924Z",
+          "targetAccounts": [
+            "218367241",
+            "292829433"
+          ]
+        },
+        {
+          "matchId": "8996322528",
+          "sha256": "3cf50d5a18ec7b3f2a08637d2aef4201f385a34f3137b38c681e8e6dc00dee05",
+          "fetchedAt": "2026-11-21T23:57:21.338Z",
+          "targetAccounts": [
+            "292829433",
+            "218367241"
+          ]
+        },
+        {
+          "matchId": "8996384883",
+          "sha256": "882f574b4763147a3575af3e803feeb867586bb9debe5c36c65b7fb566e9cf8f",
+          "fetchedAt": "2026-11-21T23:57:22.956Z",
+          "targetAccounts": [
+            "292829433",
+            "218367241"
+          ]
+        }
+      ]
+    },
+    {
+      "leagueId": "20144",
+      "league": "RES Unchained - A Blast Dota Slam IX Qualifier SEA",
+      "tier": "professional",
+      "seriesId": "1140959",
+      "seriesType": 1,
+      "mapIds": [
+        "8994513206",
+        "8994571666"
+      ],
+      "imported": true,
+      "reason": null,
+      "eligibleMapIds": [
+        "8994513206",
+        "8994571666"
+      ],
+      "details": [
+        {
+          "matchId": "8994513206",
+          "sha256": "a9eb05043683d6051ec21731ea8b0f31e012021f001b5fae1ee65d1558188d61",
+          "fetchedAt": "2026-11-21T23:57:24.045Z",
+          "targetAccounts": [
+            "292829433"
+          ]
+        },
+        {
+          "matchId": "8994571666",
+          "sha256": "1930de8c6c1febccbc5db0b3e2dd1e227f5b2698b65b1f9e549c243b38b5fc29",
+          "fetchedAt": "2026-11-21T23:57:25.188Z",
+          "targetAccounts": [
+            "292829433"
+          ]
+        }
+      ]
+    },
+    {
+      "leagueId": "20143",
+      "league": "RES Unchained - A Blast Dota Slam VIII Qualifier SEA",
+      "tier": "professional",
+      "seriesId": "1135817",
+      "seriesType": 1,
+      "mapIds": [
+        "8973556461",
+        "8973653314"
+      ],
+      "imported": true,
+      "reason": null,
+      "eligibleMapIds": [
+        "8973556461",
+        "8973653314"
+      ],
+      "details": [
+        {
+          "matchId": "8973556461",
+          "sha256": "60b270cf2fb95f8c8bbeb1a9c0c3a09c1aade7293140c8cd75dd3322bf060597",
+          "fetchedAt": "2026-11-21T23:57:26.899Z",
+          "targetAccounts": [
+            "292829433",
+            "218367241"
+          ]
+        },
+        {
+          "matchId": "8973653314",
+          "sha256": "42c6f2f51bfb1382344eb8e92e1c6a4568cd2384b94ea805b2d62cf89f9ddddc",
+          "fetchedAt": "2026-11-21T23:57:27.879Z",
+          "targetAccounts": [
+            "292829433",
+            "218367241"
+          ]
+        }
+      ]
+    }
+  ],
+  "isolatedPreview": {
+    "verifiedEligibleMaps": 29,
+    "selectedSeries": [
+      "1149402",
+      "1148765",
+      "1148358",
+      "1158661",
+      "1158287",
+      "1157865",
+      "1155850",
+      "1155215",
+      "1154912",
+      "1154849",
+      "1141406",
+      "1140959",
+      "1135817"
+    ],
+    "sourceFingerprint": "b7fce651287960eb27e78b633445cdbc7c5e3938b88b2454a7b88ba634907c61"
+  },
+  "before": {
+    "maps": 2292,
+    "series": 1115,
+    "receipts": 7122,
+    "players": 573,
+    "claims": 577,
+    "slots": 22920,
+    "artifacts": 1,
+    "predictions": 12
+  },
+  "after": {
+    "maps": 2321,
+    "series": 1128,
+    "receipts": 7209,
+    "players": 577,
+    "claims": 581,
+    "slots": 23210,
+    "artifacts": 1,
+    "predictions": 12
+  },
+  "backupSha256": "f8dc3e095ae46cbaf1dfe321ebb1f1fe6955482245771120c638e540ecd9d9bd",
+  "duplicateReplayMaps": 29,
+  "workingInventory": "d248881d7171d742e57b81c16842e9fd5be9e0854268be03ef495bc35063043d",
+  "featureInventory": "65ad2103449a30c4429c9d4270d167b307f48d7c9a41f6054328878f08df745f",
+  "featureHistory": "19dfd6429663bb640ca0075dad6422f645f50577db954ff1013c111543df0753",
+  "coverage": [
+    {
+      "name": "Ken",
+      "accountId": "218367241",
+      "playerId": "418",
+      "before": 3,
+      "after": 16,
+      "identityReason": null,
+      "ready": true
+    },
+    {
+      "name": "mellojul",
+      "accountId": "40805086",
+      "playerId": "503",
+      "before": 0,
+      "after": 8,
+      "identityReason": null,
+      "ready": true
+    },
+    {
+      "name": "htiviy_vladik",
+      "accountId": "148612029",
+      "playerId": "373",
+      "before": 2,
+      "after": 10,
+      "identityReason": null,
+      "ready": true
+    },
+    {
+      "name": "QBFY",
+      "accountId": "276449590",
+      "playerId": "432",
+      "before": 2,
+      "after": 10,
+      "identityReason": null,
+      "ready": true
+    },
+    {
+      "name": "kreker",
+      "accountId": "1048617659",
+      "playerId": "494",
+      "before": 2,
+      "after": 10,
+      "identityReason": null,
+      "ready": true
+    },
+    {
+      "name": "woMy",
+      "accountId": "292829433",
+      "playerId": "439",
+      "before": 4,
+      "after": 17,
+      "identityReason": null,
+      "ready": true
+    }
+  ],
+  "candidatePlayersMeetingMinimum": 41,
+  "candidateAccountsChecked": 41,
+  "ownerTemplates": {
+    "asOf": "2026-11-22T00:02:48.362Z",
+    "inventory": "dad589ed57af2bded2d98e3b34cf72452080d025fc5f09aaebd1842b2973f2b3",
+    "teams": [
+      {
+        "team": "Yellow Submarine",
+        "eligible": true,
+        "minimumMaps": 43
+      },
+      {
+        "team": "GamerLegion",
+        "eligible": true,
+        "minimumMaps": 143
+      },
+      {
+        "team": "PlayTime",
+        "eligible": true,
+        "minimumMaps": 11
+      },
+      {
+        "team": "CyberHero",
+        "eligible": true,
+        "minimumMaps": 22
+      },
+      {
+        "team": "Aurora",
+        "eligible": true,
+        "minimumMaps": 159
+      },
+      {
+        "team": "1w Team",
+        "eligible": true,
+        "minimumMaps": 6
+      },
+      {
+        "team": "Team Spirit",
+        "eligible": true,
+        "minimumMaps": 43
+      },
+      {
+        "team": "PARIVISION",
+        "eligible": true,
+        "minimumMaps": 153
+      },
+      {
+        "team": "Froglings",
+        "eligible": true,
+        "minimumMaps": 21
+      },
+      {
+        "team": "Team Liquid",
+        "eligible": true,
+        "minimumMaps": 173
+      },
+      {
+        "team": "LGD Gaming",
+        "eligible": true,
+        "minimumMaps": 91
+      },
+      {
+        "team": "DO KONCA",
+        "eligible": true,
+        "minimumMaps": 17
+      },
+      {
+        "team": "LEGION",
+        "eligible": true,
+        "minimumMaps": 7
+      },
+      {
+        "team": "Team Yandex",
+        "eligible": true,
+        "minimumMaps": 195
+      },
+      {
+        "team": "Natus Vincere",
+        "eligible": true,
+        "minimumMaps": 89
+      },
+      {
+        "team": "OG",
+        "eligible": true,
+        "minimumMaps": 36
+      }
+    ],
+    "distinctAccounts": 80
+  },
+  "candidateTeams": [
+    {
+      "team": "Team Tidebound",
+      "players": [
+        {
+          "accountId": "320252024",
+          "maps": 123,
+          "reason": null
+        },
+        {
+          "accountId": "173978074",
+          "maps": 171,
+          "reason": null
+        },
+        {
+          "accountId": "139937922",
+          "maps": 46,
+          "reason": null
+        },
+        {
+          "accountId": "150961567",
+          "maps": 70,
+          "reason": null
+        },
+        {
+          "accountId": "111114687",
+          "maps": 123,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "team": "Xtreme Gaming",
+      "players": [
+        {
+          "accountId": "898754153",
+          "maps": 202,
+          "reason": null
+        },
+        {
+          "accountId": "137129583",
+          "maps": 148,
+          "reason": null
+        },
+        {
+          "accountId": "147767183",
+          "maps": 61,
+          "reason": null
+        },
+        {
+          "accountId": "157475523",
+          "maps": 95,
+          "reason": null
+        },
+        {
+          "accountId": "207829314",
+          "maps": 80,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "team": "Team Nemesis",
+      "players": [
+        {
+          "accountId": "100471531",
+          "maps": 83,
+          "reason": null
+        },
+        {
+          "accountId": "218367241",
+          "maps": 16,
+          "reason": null
+        },
+        {
+          "accountId": "392565237",
+          "maps": 82,
+          "reason": null
+        },
+        {
+          "accountId": "152859296",
+          "maps": 64,
+          "reason": null
+        },
+        {
+          "accountId": "343084576",
+          "maps": 62,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "team": "Team Lynx",
+      "players": [
+        {
+          "accountId": "125445069",
+          "maps": 20,
+          "reason": null
+        },
+        {
+          "accountId": "40805086",
+          "maps": 8,
+          "reason": null
+        },
+        {
+          "accountId": "148612029",
+          "maps": 10,
+          "reason": null
+        },
+        {
+          "accountId": "276449590",
+          "maps": 10,
+          "reason": null
+        },
+        {
+          "accountId": "1048617659",
+          "maps": 10,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "team": "Team Resilience",
+      "players": [
+        {
+          "accountId": "170896543",
+          "maps": 35,
+          "reason": null
+        },
+        {
+          "accountId": "315272623",
+          "maps": 31,
+          "reason": null
+        },
+        {
+          "accountId": "145957968",
+          "maps": 45,
+          "reason": null
+        },
+        {
+          "accountId": "391423488",
+          "maps": 7,
+          "reason": null
+        },
+        {
+          "accountId": "249835593",
+          "maps": 29,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "team": "RISE",
+      "players": [
+        {
+          "accountId": "206642367",
+          "maps": 80,
+          "reason": null
+        },
+        {
+          "accountId": "155494381",
+          "maps": 117,
+          "reason": null
+        },
+        {
+          "accountId": "94296097",
+          "maps": 171,
+          "reason": null
+        },
+        {
+          "accountId": "132309493",
+          "maps": 35,
+          "reason": null
+        },
+        {
+          "accountId": "116585378",
+          "maps": 99,
+          "reason": null
+        },
+        {
+          "accountId": "292829433",
+          "maps": 17,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "team": "IC x Insanity",
+      "players": [
+        {
+          "accountId": "234119750",
+          "maps": 14,
+          "reason": null
+        },
+        {
+          "accountId": "1153798101",
+          "maps": 14,
+          "reason": null
+        },
+        {
+          "accountId": "187123736",
+          "maps": 8,
+          "reason": null
+        },
+        {
+          "accountId": "1172719712",
+          "maps": 19,
+          "reason": null
+        },
+        {
+          "accountId": "343909498",
+          "maps": 18,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "team": "HULIGANI",
+      "players": [
+        {
+          "accountId": "96183976",
+          "maps": 59,
+          "reason": null
+        },
+        {
+          "accountId": "140251702",
+          "maps": 46,
+          "reason": null
+        },
+        {
+          "accountId": "331711578",
+          "maps": 28,
+          "reason": null
+        },
+        {
+          "accountId": "206097366",
+          "maps": 37,
+          "reason": null
+        },
+        {
+          "accountId": "122817493",
+          "maps": 47,
+          "reason": null
+        }
+      ]
+    }
+  ]
+}
