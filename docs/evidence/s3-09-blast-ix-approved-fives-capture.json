@@ -1,0 +1,85 @@
+{
+  "format": "blast-ix-approved-fives-capture-v1",
+  "checkedAt": "2026-11-22T10:56:35.554Z",
+  "scopeSha256": "141410e1160082e14be00e60ea7d263a7dbb45c259035f9dc00c4ff57ea3d17b",
+  "selectionSha256": "2be4dd72fc245e0b5533202d496d805aeb297ff60a15569501a35f6ff1a350f8",
+  "scheduleSha256": "ca16f8c43a03f35152a330e17c28f8c1ee3abef6f4e242bd5eae22d504d70431",
+  "roleSource": "https://tips.gg/article/blast-slam-ix-teams-rosters/",
+  "applications": [
+    {
+      "matchId": "1816456",
+      "providerTeamId": "136650",
+      "teamId": "3070",
+      "teamName": "Team Nemesis",
+      "rosterSourceSha256": "42fba512676e44e4dc2a9ad142456651f935d63cb190a25f70a3e1335626044f",
+      "sourceFetchedAt": "2026-11-22T10:55:58.145Z",
+      "bindingRevision": 1,
+      "boundAt": "2026-11-22T10:56:02.742Z",
+      "templateRevision": 1,
+      "selectedAt": "2026-11-22T10:56:02.833Z",
+      "expectedRoles": [
+        "JaCkky",
+        "Ken",
+        "Jabz",
+        "Jhocam",
+        "NARMAN"
+      ]
+    },
+    {
+      "matchId": "1816456",
+      "providerTeamId": "128329",
+      "teamId": "317",
+      "teamName": "Xtreme Gaming",
+      "rosterSourceSha256": "42fba512676e44e4dc2a9ad142456651f935d63cb190a25f70a3e1335626044f",
+      "sourceFetchedAt": "2026-11-22T10:55:58.145Z",
+      "bindingRevision": 1,
+      "boundAt": "2026-11-22T10:56:03.921Z",
+      "templateRevision": 1,
+      "selectedAt": "2026-11-22T10:56:03.982Z",
+      "expectedRoles": [
+        "Ame",
+        "Xm",
+        "Zeal",
+        "XinQ",
+        "BoBoKa"
+      ]
+    },
+    {
+      "matchId": "1816470",
+      "providerTeamId": "139432",
+      "teamId": "14496",
+      "teamName": "Astra Invicta",
+      "rosterSourceSha256": "60b37d399f84e4b413466a9168b6b0fceff3d82b7017e989421b7db6ce7e9b27",
+      "sourceFetchedAt": "2026-11-22T10:56:02.096Z",
+      "bindingRevision": 1,
+      "boundAt": "2026-11-22T10:56:05.249Z",
+      "templateRevision": 1,
+      "selectedAt": "2026-11-22T10:56:05.285Z",
+      "expectedRoles": [
+        "Rincyq",
+        "lorenof",
+        "SaberLight",
+        "OmaR",
+        "GH"
+      ]
+    }
+  ],
+  "added": [
+    {
+      "matchId": "1816456",
+      "status": "sealed",
+      "sha256": "c1dbff66b6aa5f784b44e0fe94a49b9b1c08c02b05e586d18e533bfcef9995e9",
+      "observedAt": "2026-11-22T10:56:35.538Z",
+      "deadline": "2026-11-23T14:00:00.000Z"
+    },
+    {
+      "matchId": "1816470",
+      "status": "sealed",
+      "sha256": "2cdb6f6454201efead1bde03972cf9c550ce639fd1ffc0f9574ad72e0fe9e48c",
+      "observedAt": "2026-11-22T10:56:35.469Z",
+      "deadline": "2026-11-22T17:00:00.000Z"
+    }
+  ],
+  "sealedTotal": 6,
+  "opponentsPending": 15
+}
