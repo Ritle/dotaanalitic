@@ -1,0 +1,787 @@
+{
+  "format": "blast-ix-pilot-roster-review-v1",
+  "scopeSha256": "141410e1160082e14be00e60ea7d263a7dbb45c259035f9dc00c4ff57ea3d17b",
+  "checkedAt": "2026-11-22T10:43:31.017Z",
+  "basis": "PandaScore tournament roster; existing owner links and name-based candidates from local verified cards. Name matches are suggestions only. OpenDota registry exact names and the last three earlier local professional maps per local team are supporting evidence for manual review.",
+  "teams": [
+    {
+      "matchId": "1816456",
+      "stageId": "22405",
+      "providerTeamId": "136650",
+      "name": "Team Nemesis",
+      "scheduledAt": "2026-11-23T14:00:00.000Z",
+      "source": {
+        "endpoint": "/tournaments/22405/rosters",
+        "fetchedAt": "2026-11-22T10:43:27.149Z",
+        "payloadSha256": "57d9d9f70bbcd4d936c0e55d77607216fbd717dddfd9731291ec6b796a7d0c90"
+      },
+      "bindingCount": 0,
+      "localTeams": [
+        {
+          "id": "3070",
+          "name": "Team Nemesis",
+          "template": false,
+          "provider_key": false,
+          "nativeTeamId": "9691969",
+          "recentMaps": [
+            {
+              "mapId": "9025923903",
+              "startedAt": "2026-10-02T14:07:02.000Z",
+              "accounts": [
+                "100471531",
+                "218367241",
+                "392565237",
+                "152859296",
+                "343084576"
+              ],
+              "matchingPlayers": [
+                "9647",
+                "10042",
+                "19395",
+                "31381"
+              ],
+              "distinctMatchingAccounts": 4
+            },
+            {
+              "mapId": "9025821355",
+              "startedAt": "2026-10-02T12:56:06.000Z",
+              "accounts": [
+                "100471531",
+                "218367241",
+                "392565237",
+                "152859296",
+                "343084576"
+              ],
+              "matchingPlayers": [
+                "9647",
+                "10042",
+                "19395",
+                "31381"
+              ],
+              "distinctMatchingAccounts": 4
+            },
+            {
+              "mapId": "9023297641",
+              "startedAt": "2026-09-30T16:29:01.000Z",
+              "accounts": [
+                "100471531",
+                "218367241",
+                "392565237",
+                "152859296",
+                "343084576"
+              ],
+              "matchingPlayers": [
+                "9647",
+                "10042",
+                "19395",
+                "31381"
+              ],
+              "distinctMatchingAccounts": 4
+            }
+          ]
+        }
+      ],
+      "roster": [
+        {
+          "providerPlayerId": "9647",
+          "name": "Jabz",
+          "reviewedLinks": [],
+          "nameCandidates": [],
+          "registryCandidates": [
+            {
+              "accountId": "100471531",
+              "name": "J",
+              "teamId": "9691969"
+            }
+          ]
+        },
+        {
+          "providerPlayerId": "10042",
+          "name": "Jhocam",
+          "reviewedLinks": [],
+          "nameCandidates": [
+            {
+              "accountId": "152859296",
+              "playerId": "377",
+              "proMaps": 68
+            }
+          ],
+          "registryCandidates": [
+            {
+              "accountId": "152859296",
+              "name": "Jhocam",
+              "teamId": "9691969"
+            }
+          ]
+        },
+        {
+          "providerPlayerId": "19395",
+          "name": "NARMAN",
+          "reviewedLinks": [],
+          "nameCandidates": [
+            {
+              "accountId": "343084576",
+              "playerId": "450",
+              "proMaps": 65
+            }
+          ],
+          "registryCandidates": [
+            {
+              "accountId": "343084576",
+              "name": "NARMAN",
+              "teamId": "9691969"
+            }
+          ]
+        },
+        {
+          "providerPlayerId": "24985",
+          "name": "JaCkky",
+          "reviewedLinks": [],
+          "nameCandidates": [],
+          "registryCandidates": []
+        },
+        {
+          "providerPlayerId": "31381",
+          "name": "Ken",
+          "reviewedLinks": [],
+          "nameCandidates": [
+            {
+              "accountId": "218367241",
+              "playerId": "418",
+              "proMaps": 18
+            }
+          ],
+          "registryCandidates": [
+            {
+              "accountId": "218367241",
+              "name": "Ken",
+              "teamId": "9691969"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": "1816456",
+      "stageId": "22405",
+      "providerTeamId": "128329",
+      "name": "Xtreme Gaming",
+      "scheduledAt": "2026-11-23T14:00:00.000Z",
+      "source": {
+        "endpoint": "/tournaments/22405/rosters",
+        "fetchedAt": "2026-11-22T10:43:27.149Z",
+        "payloadSha256": "57d9d9f70bbcd4d936c0e55d77607216fbd717dddfd9731291ec6b796a7d0c90"
+      },
+      "bindingCount": 0,
+      "localTeams": [
+        {
+          "id": "317",
+          "name": "Xtreme Gaming",
+          "template": false,
+          "provider_key": false,
+          "nativeTeamId": "8261500",
+          "recentMaps": [
+            {
+              "mapId": "9017299527",
+              "startedAt": "2026-09-26T15:53:45.000Z",
+              "accounts": [
+                "898754153",
+                "137129583",
+                "147767183",
+                "157475523",
+                "207829314"
+              ],
+              "matchingPlayers": [
+                "9416",
+                "9530",
+                "9916",
+                "10081",
+                "36301"
+              ],
+              "distinctMatchingAccounts": 5
+            },
+            {
+              "mapId": "9017174132",
+              "startedAt": "2026-09-26T14:43:57.000Z",
+              "accounts": [
+                "898754153",
+                "137129583",
+                "147767183",
+                "157475523",
+                "207829314"
+              ],
+              "matchingPlayers": [
+                "9416",
+                "9530",
+                "9916",
+                "10081",
+                "36301"
+              ],
+              "distinctMatchingAccounts": 5
+            },
+            {
+              "mapId": "9016621041",
+              "startedAt": "2026-09-26T08:11:57.000Z",
+              "accounts": [
+                "898754153",
+                "137129583",
+                "147767183",
+                "157475523",
+                "207829314"
+              ],
+              "matchingPlayers": [
+                "9416",
+                "9530",
+                "9916",
+                "10081",
+                "36301"
+              ],
+              "distinctMatchingAccounts": 5
+            }
+          ]
+        },
+        {
+          "id": "3625",
+          "name": "Xtreme Gaming",
+          "template": false,
+          "provider_key": false,
+          "nativeTeamId": "10208071",
+          "recentMaps": [
+            {
+              "mapId": "8923040358",
+              "startedAt": "2026-07-31T20:14:11.000Z",
+              "accounts": [
+                "898754153",
+                "173978074",
+                "129958758",
+                "101695162",
+                "94296097"
+              ],
+              "matchingPlayers": [
+                "9916"
+              ],
+              "distinctMatchingAccounts": 1
+            },
+            {
+              "mapId": "8922940920",
+              "startedAt": "2026-07-31T18:55:17.000Z",
+              "accounts": [
+                "898754153",
+                "173978074",
+                "129958758",
+                "101695162",
+                "94296097"
+              ],
+              "matchingPlayers": [
+                "9916"
+              ],
+              "distinctMatchingAccounts": 1
+            },
+            {
+              "mapId": "8922818221",
+              "startedAt": "2026-07-31T17:31:28.000Z",
+              "accounts": [
+                "898754153",
+                "173978074",
+                "129958758",
+                "101695162",
+                "94296097"
+              ],
+              "matchingPlayers": [
+                "9916"
+              ],
+              "distinctMatchingAccounts": 1
+            }
+          ]
+        }
+      ],
+      "roster": [
+        {
+          "providerPlayerId": "9416",
+          "name": "BoBoKa",
+          "reviewedLinks": [],
+          "nameCandidates": [
+            {
+              "accountId": "207829314",
+              "playerId": "187",
+              "proMaps": 84
+            }
+          ],
+          "registryCandidates": [
+            {
+              "accountId": "207829314",
+              "name": "BoBoKa",
+              "teamId": "10007878"
+            }
+          ]
+        },
+        {
+          "providerPlayerId": "9530",
+          "name": "XinQ",
+          "reviewedLinks": [],
+          "nameCandidates": [
+            {
+              "accountId": "157475523",
+              "playerId": "108",
+              "proMaps": 107
+            }
+          ],
+          "registryCandidates": [
+            {
+              "accountId": "157475523",
+              "name": "XinQ",
+              "teamId": "8261500"
+            }
+          ]
+        },
+        {
+          "providerPlayerId": "9916",
+          "name": "Ame",
+          "reviewedLinks": [],
+          "nameCandidates": [
+            {
+              "accountId": "898754153",
+              "playerId": "141",
+              "proMaps": 215
+            }
+          ],
+          "registryCandidates": [
+            {
+              "accountId": "898754153",
+              "name": "Ame",
+              "teamId": "8261500"
+            }
+          ]
+        },
+        {
+          "providerPlayerId": "10081",
+          "name": "Xm",
+          "reviewedLinks": [],
+          "nameCandidates": [
+            {
+              "accountId": "137129583",
+              "playerId": "97",
+              "proMaps": 158
+            }
+          ],
+          "registryCandidates": [
+            {
+              "accountId": "137129583",
+              "name": "Xm",
+              "teamId": "8261500"
+            },
+            {
+              "accountId": "854671154",
+              "name": "XM",
+              "teamId": null
+            }
+          ]
+        },
+        {
+          "providerPlayerId": "36301",
+          "name": "Zeal",
+          "reviewedLinks": [],
+          "nameCandidates": [
+            {
+              "accountId": "147767183",
+              "playerId": "176",
+              "proMaps": 63
+            }
+          ],
+          "registryCandidates": [
+            {
+              "accountId": "147767183",
+              "name": "zeal",
+              "teamId": "8261500"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": "1816470",
+      "stageId": "22407",
+      "providerTeamId": "139432",
+      "name": "Astra Invicta",
+      "scheduledAt": "2026-11-22T17:00:00.000Z",
+      "source": {
+        "endpoint": "/tournaments/22407/rosters",
+        "fetchedAt": "2026-11-22T10:43:30.822Z",
+        "payloadSha256": "469c6c695b428058903a4821a0d319983cef01640236086624e5730a5613886d"
+      },
+      "bindingCount": 0,
+      "localTeams": [
+        {
+          "id": "14496",
+          "name": "Astra Invicta",
+          "template": false,
+          "provider_key": false,
+          "nativeTeamId": "10292107",
+          "recentMaps": [
+            {
+              "mapId": "9064337890",
+              "startedAt": "2026-10-27T14:30:09.000Z",
+              "accounts": [
+                "124801257",
+                "152168157",
+                "56351509",
+                "101356886",
+                "210053851"
+              ],
+              "matchingPlayers": [
+                "9341",
+                "26929",
+                "33521"
+              ],
+              "distinctMatchingAccounts": 3
+            },
+            {
+              "mapId": "9058178856",
+              "startedAt": "2026-10-23T15:37:56.000Z",
+              "accounts": [
+                "124801257",
+                "152168157",
+                "56351509",
+                "101356886",
+                "210053851"
+              ],
+              "matchingPlayers": [
+                "9341",
+                "26929",
+                "33521"
+              ],
+              "distinctMatchingAccounts": 3
+            },
+            {
+              "mapId": "9058056916",
+              "startedAt": "2026-10-23T14:25:48.000Z",
+              "accounts": [
+                "124801257",
+                "152168157",
+                "56351509",
+                "101356886",
+                "210053851"
+              ],
+              "matchingPlayers": [
+                "9341",
+                "26929",
+                "33521"
+              ],
+              "distinctMatchingAccounts": 3
+            }
+          ]
+        }
+      ],
+      "roster": [
+        {
+          "providerPlayerId": "9341",
+          "name": "GH",
+          "reviewedLinks": [],
+          "nameCandidates": [
+            {
+              "accountId": "101356886",
+              "playerId": "334",
+              "proMaps": 88
+            }
+          ],
+          "registryCandidates": [
+            {
+              "accountId": "101356886",
+              "name": "GH",
+              "teamId": "10136357"
+            }
+          ]
+        },
+        {
+          "providerPlayerId": "14854",
+          "name": "SaberLight",
+          "reviewedLinks": [
+            {
+              "playerId": "89",
+              "accountId": "126212866",
+              "decisionId": "global:62"
+            }
+          ],
+          "nameCandidates": [
+            {
+              "accountId": "126212866",
+              "playerId": "89",
+              "proMaps": 149
+            }
+          ],
+          "registryCandidates": [
+            {
+              "accountId": "126212866",
+              "name": "Saberlight",
+              "teamId": null
+            }
+          ]
+        },
+        {
+          "providerPlayerId": "26929",
+          "name": "lorenof",
+          "reviewedLinks": [],
+          "nameCandidates": [
+            {
+              "accountId": "210053851",
+              "playerId": "124",
+              "proMaps": 162
+            }
+          ],
+          "registryCandidates": [
+            {
+              "accountId": "210053851",
+              "name": "lorenof",
+              "teamId": "10136357"
+            }
+          ]
+        },
+        {
+          "providerPlayerId": "33521",
+          "name": "OmaR",
+          "reviewedLinks": [],
+          "nameCandidates": [
+            {
+              "accountId": "152168157",
+              "playerId": "376",
+              "proMaps": 103
+            }
+          ],
+          "registryCandidates": [
+            {
+              "accountId": "152168157",
+              "name": "OmaR",
+              "teamId": "10136357"
+            }
+          ]
+        },
+        {
+          "providerPlayerId": "53663",
+          "name": "Rincyq",
+          "reviewedLinks": [
+            {
+              "playerId": "52",
+              "accountId": "418942836",
+              "decisionId": "global:59"
+            }
+          ],
+          "nameCandidates": [
+            {
+              "accountId": "418942836",
+              "playerId": "52",
+              "proMaps": 115
+            }
+          ],
+          "registryCandidates": [
+            {
+              "accountId": "418942836",
+              "name": "rincyq",
+              "teamId": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "registry": {
+    "endpoint": "/proPlayers",
+    "fetchedAt": "2026-11-22T10:44:42.613Z",
+    "payloadSha256": "f7aad9be203c3ff043a8108f92d3817b10e157cd2720927f9c9ac27c6e00a75e"
+  },
+  "parentSha256": "c9b7f654b1e20d26572de8bb19678d3c7249482e9b5badc0de3af74f88f676f5",
+  "completedAt": "2026-11-22T10:44:42.731Z",
+  "proposedSelections": [
+    {
+      "providerTeamId": "136650",
+      "localTeamId": "3070",
+      "nativeTeamId": "9691969",
+      "players": [
+        {
+          "providerPlayerId": "9647",
+          "name": "Jabz",
+          "accountId": "100471531",
+          "localPlayerId": "73",
+          "localName": "J",
+          "descriptiveProMaps": 87
+        },
+        {
+          "providerPlayerId": "10042",
+          "name": "Jhocam",
+          "accountId": "152859296",
+          "localPlayerId": "377",
+          "localName": "Jhocam",
+          "descriptiveProMaps": 68
+        },
+        {
+          "providerPlayerId": "19395",
+          "name": "NARMAN",
+          "accountId": "343084576",
+          "localPlayerId": "450",
+          "localName": "NARMAN",
+          "descriptiveProMaps": 65
+        },
+        {
+          "providerPlayerId": "24985",
+          "name": "JaCkky",
+          "accountId": "392565237",
+          "localPlayerId": "193",
+          "localName": "JACKBOYS",
+          "descriptiveProMaps": 88
+        },
+        {
+          "providerPlayerId": "31381",
+          "name": "Ken",
+          "accountId": "218367241",
+          "localPlayerId": "418",
+          "localName": "Ken",
+          "descriptiveProMaps": 18
+        }
+      ],
+      "recentOverlap": [
+        {
+          "mapId": "9025923903",
+          "accountsInBoth": 5
+        },
+        {
+          "mapId": "9025821355",
+          "accountsInBoth": 5
+        },
+        {
+          "mapId": "9023297641",
+          "accountsInBoth": 5
+        }
+      ]
+    },
+    {
+      "providerTeamId": "128329",
+      "localTeamId": "317",
+      "nativeTeamId": "8261500",
+      "players": [
+        {
+          "providerPlayerId": "9416",
+          "name": "BoBoKa",
+          "accountId": "207829314",
+          "localPlayerId": "187",
+          "localName": "BoBoKa",
+          "descriptiveProMaps": 84
+        },
+        {
+          "providerPlayerId": "9530",
+          "name": "XinQ",
+          "accountId": "157475523",
+          "localPlayerId": "108",
+          "localName": "XinQ",
+          "descriptiveProMaps": 107
+        },
+        {
+          "providerPlayerId": "9916",
+          "name": "Ame",
+          "accountId": "898754153",
+          "localPlayerId": "141",
+          "localName": "Ame",
+          "descriptiveProMaps": 215
+        },
+        {
+          "providerPlayerId": "10081",
+          "name": "Xm",
+          "accountId": "137129583",
+          "localPlayerId": "97",
+          "localName": "Xm",
+          "descriptiveProMaps": 158
+        },
+        {
+          "providerPlayerId": "36301",
+          "name": "Zeal",
+          "accountId": "147767183",
+          "localPlayerId": "176",
+          "localName": "zeal",
+          "descriptiveProMaps": 63
+        }
+      ],
+      "recentOverlap": [
+        {
+          "mapId": "9017299527",
+          "accountsInBoth": 5
+        },
+        {
+          "mapId": "9017174132",
+          "accountsInBoth": 5
+        },
+        {
+          "mapId": "9016621041",
+          "accountsInBoth": 5
+        }
+      ]
+    },
+    {
+      "providerTeamId": "139432",
+      "localTeamId": "14496",
+      "nativeTeamId": "10292107",
+      "players": [
+        {
+          "providerPlayerId": "9341",
+          "name": "GH",
+          "accountId": "101356886",
+          "localPlayerId": "334",
+          "localName": "GH",
+          "descriptiveProMaps": 88
+        },
+        {
+          "providerPlayerId": "14854",
+          "name": "SaberLight",
+          "accountId": "126212866",
+          "localPlayerId": "89",
+          "localName": "Saberlight",
+          "descriptiveProMaps": 149
+        },
+        {
+          "providerPlayerId": "26929",
+          "name": "lorenof",
+          "accountId": "210053851",
+          "localPlayerId": "124",
+          "localName": "lorenof",
+          "descriptiveProMaps": 162
+        },
+        {
+          "providerPlayerId": "33521",
+          "name": "OmaR",
+          "accountId": "152168157",
+          "localPlayerId": "376",
+          "localName": "OmaR",
+          "descriptiveProMaps": 103
+        },
+        {
+          "providerPlayerId": "53663",
+          "name": "Rincyq",
+          "accountId": "418942836",
+          "localPlayerId": "52",
+          "localName": "rincyq",
+          "descriptiveProMaps": 115
+        }
+      ],
+      "recentOverlap": [
+        {
+          "mapId": "9064337890",
+          "accountsInBoth": 3
+        },
+        {
+          "mapId": "9058178856",
+          "accountsInBoth": 3
+        },
+        {
+          "mapId": "9058056916",
+          "accountsInBoth": 3
+        }
+      ]
+    }
+  ],
+  "proposalCheckedAt": "2026-11-22T10:46:16.773Z",
+  "additionalIdentitySources": [
+    {
+      "name": "JaCkky",
+      "accountId": "392565237",
+      "url": "https://stratz.com/players/392565237-jackky"
+    }
+  ],
+  "applied": false
+}
