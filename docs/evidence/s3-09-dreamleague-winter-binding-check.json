@@ -1,0 +1,403 @@
+{
+  "format": "s3-09-dreamleague-winter-binding-check-v1",
+  "asOf": "2026-11-22T09:55:58.946Z",
+  "sources": {
+    "tools/research/bo3-direct-esl-registration-plan-r9.json": "395a361b0942bfc61749ca2de69f62951e37783426928efee8be0fac7058430b",
+    "tools/research/series-validation-policy.json": "2c3e6dbabac4301329c022af637050d3dff1ada81a662ce41dc4272d1a57edaa",
+    "docs/evidence/s3-09-bo3-january-scope-followup.json": "98a5ab81ebccc4c35a179dd5822a41ea2e890474dcf24d64382011f8a5393f13",
+    "docs/evidence/s3-09-bo3-dl31-format-review.json": "59055cc59ea0122007633f3e4451a70d048fb802c6d06ad45f116d6ebe1afa2f"
+  },
+  "organizer": {
+    "calendar": "https://pro.eslgaming.com/tour/dota2/season26-27/",
+    "season31DetailsLink": "https://pro.eslgaming.com/dreamleague/season28/",
+    "season31DetailsLinkTargetSeason": 28,
+    "season31DetailsLinkExposure": "The destination displayed prior DreamLeague standings and champions, including Season 28. This observation must be considered if those past editions are screened again.",
+    "season31Announcement": "https://pro.eslgaming.com/tour/2026/09/introducing-dotas-ept-season-26-27/",
+    "officialRulebook": "https://drive.google.com/file/d/1xTw9urVnsnVqePg_F46M6drprR8vK_Sz/view?usp=sharing",
+    "pdfReceipt": {
+      "url": "https://drive.usercontent.google.com/download?id=1xTw9urVnsnVqePg_F46M6drprR8vK_Sz&export=download",
+      "retrievedAt": "2026-11-22T09:55:09.253Z",
+      "sha256": "e7b6263127e6aaf0ba516e8954ca2879e908d72b3601177246b4094a5a2a9ea5",
+      "bytes": 1102210
+    },
+    "groupSeriesBestOf": null
+  },
+  "pandaScore": [
+    {
+      "pages": [
+        {
+          "url": "https://api.pandascore.co/leagues/4125/series?filter%5Bseason%5D=30%2C31&sort=id&per_page=100&page=1",
+          "status": 200,
+          "fetchedAt": "2026-11-22T09:53:54.837Z",
+          "sha256": "f1edca0729a36ce3aeb614bfb94a1d2ac1037855c4f529b8a2f3b5750ec7874e",
+          "rows": 12
+        }
+      ],
+      "total": 12,
+      "rows": [
+        {
+          "id": "11084",
+          "name": "China Open Qualifier 1 season 30 2026",
+          "leagueId": 4125,
+          "from": "2026-10-09T06:00:00Z",
+          "until": "2026-10-10T11:01:00Z",
+          "stages": [
+            {
+              "id": "22158",
+              "name": "Playoffs",
+              "from": "2026-10-09T06:00:00Z",
+              "until": "2026-10-10T11:01:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11087",
+          "name": "Eastern Europe Open Qualifier 1 season 30 2026",
+          "leagueId": 4125,
+          "from": "2026-10-09T13:00:00Z",
+          "until": "2026-10-10T13:45:00Z",
+          "stages": [
+            {
+              "id": "22165",
+              "name": "Playoffs",
+              "from": "2026-10-09T13:00:00Z",
+              "until": "2026-10-10T13:45:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11088",
+          "name": "Western Europe Open Qualifier 1 season 30 2026",
+          "leagueId": 4125,
+          "from": "2026-10-09T14:00:00Z",
+          "until": "2026-10-10T17:45:00Z",
+          "stages": [
+            {
+              "id": "22166",
+              "name": "Playoffs",
+              "from": "2026-10-09T14:00:00Z",
+              "until": "2026-10-10T17:45:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11089",
+          "name": "South America Open Qualifier 1 season 30 2026",
+          "leagueId": 4125,
+          "from": "2026-10-09T23:15:00Z",
+          "until": "2026-10-11T00:28:00Z",
+          "stages": [
+            {
+              "id": "22167",
+              "name": "Playoffs",
+              "from": "2026-10-09T23:15:00Z",
+              "until": "2026-10-11T00:28:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11091",
+          "name": "China Open Qualifier 2 season 30 2026",
+          "leagueId": 4125,
+          "from": "2026-10-12T06:00:00Z",
+          "until": "2026-10-12T09:15:00Z",
+          "stages": [
+            {
+              "id": "22169",
+              "name": "Playoffs",
+              "from": "2026-10-12T06:00:00Z",
+              "until": "2026-10-12T09:15:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11094",
+          "name": "Southeast Asia Open Qualifier 2 season 30 2026",
+          "leagueId": 4125,
+          "from": "2026-10-11T08:00:00Z",
+          "until": "2026-10-12T13:00:00Z",
+          "stages": [
+            {
+              "id": "22175",
+              "name": "Playoffs",
+              "from": "2026-10-11T08:00:00Z",
+              "until": "2026-10-12T12:17:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11096",
+          "name": "Eastern Europe Closed Qualifier season 30 2026",
+          "leagueId": 4125,
+          "from": "2026-10-13T09:00:00Z",
+          "until": "2026-10-15T16:22:00Z",
+          "stages": [
+            {
+              "id": "22177",
+              "name": "Playoffs",
+              "from": "2026-10-13T09:00:00Z",
+              "until": "2026-10-15T16:22:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11097",
+          "name": "South America Closed Qualifier season 30 2026",
+          "leagueId": 4125,
+          "from": "2026-10-13T17:00:00Z",
+          "until": "2026-10-16T01:33:00Z",
+          "stages": [
+            {
+              "id": "22178",
+              "name": "Playoffs",
+              "from": "2026-10-13T17:00:00Z",
+              "until": "2026-10-16T01:33:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11098",
+          "name": "Western Europe Closed Qualifier season 30 2026",
+          "leagueId": 4125,
+          "from": "2026-10-15T10:00:00Z",
+          "until": "2026-10-17T16:26:00Z",
+          "stages": [
+            {
+              "id": "22179",
+              "name": "Playoffs",
+              "from": "2026-10-15T10:00:00Z",
+              "until": "2026-10-17T16:26:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11099",
+          "name": "Southeast Asia Closed Qualifier season 30 2026",
+          "leagueId": 4125,
+          "from": "2026-10-15T04:00:00Z",
+          "until": "2026-10-17T13:00:00Z",
+          "stages": [
+            {
+              "id": "22180",
+              "name": "Playoffs",
+              "from": "2026-10-15T04:00:00Z",
+              "until": "2026-10-17T13:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11105",
+          "name": "South America Open Qualifier 2 season 30 2026",
+          "leagueId": 4125,
+          "from": "2026-10-11T22:50:00Z",
+          "until": "2026-10-13T02:31:00Z",
+          "stages": [
+            {
+              "id": "22189",
+              "name": "Playoffs",
+              "from": "2026-10-11T22:50:00Z",
+              "until": "2026-10-13T02:31:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11107",
+          "name": "China Closed Qualifier season 30 2026",
+          "leagueId": 4125,
+          "from": "2026-10-13T04:00:00Z",
+          "until": "2026-10-15T10:55:00Z",
+          "stages": [
+            {
+              "id": "22193",
+              "name": "Playoffs",
+              "from": "2026-10-13T04:00:00Z",
+              "until": "2026-10-15T10:55:00Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pages": [
+        {
+          "url": "https://api.pandascore.co/leagues/4125/series?range%5Bbegin_at%5D=2026-12-01T00%3A00%3A00Z%2C2027-02-02T00%3A00%3A00Z&sort=id&per_page=100&page=1",
+          "status": 200,
+          "fetchedAt": "2026-11-22T09:53:56.085Z",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        }
+      ],
+      "total": 0,
+      "rows": []
+    },
+    {
+      "pages": [
+        {
+          "url": "https://api.pandascore.co/dota2/series?range%5Bbegin_at%5D=2026-12-01T00%3A00%3A00Z%2C2027-02-02T00%3A00%3A00Z&sort=id&per_page=100&page=1",
+          "status": 200,
+          "fetchedAt": "2026-11-22T09:53:57.324Z",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        }
+      ],
+      "total": 0,
+      "rows": []
+    },
+    {
+      "pages": [
+        {
+          "url": "https://api.pandascore.co/leagues/4125/tournaments?range%5Bbegin_at%5D=2026-12-01T00%3A00%3A00Z%2C2027-02-02T00%3A00%3A00Z&sort=id&per_page=100&page=1",
+          "status": 200,
+          "fetchedAt": "2026-11-22T09:53:58.544Z",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        }
+      ],
+      "total": 0,
+      "rows": []
+    },
+    {
+      "pages": [
+        {
+          "url": "https://api.pandascore.co/dota2/tournaments?range%5Bbegin_at%5D=2026-12-01T00%3A00%3A00Z%2C2027-02-02T00%3A00%3A00Z&sort=id&per_page=100&page=1",
+          "status": 200,
+          "fetchedAt": "2026-11-22T09:53:59.773Z",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        }
+      ],
+      "total": 0,
+      "rows": []
+    },
+    {
+      "pages": [
+        {
+          "url": "https://api.pandascore.co/leagues/4125/matches/upcoming?range%5Bscheduled_at%5D=2026-12-01T00%3A00%3A00Z%2C2027-02-02T00%3A00%3A00Z&sort=id&per_page=100&page=1",
+          "status": 200,
+          "fetchedAt": "2026-11-22T09:54:01.003Z",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        }
+      ],
+      "total": 0,
+      "rows": []
+    },
+    {
+      "pages": [
+        {
+          "url": "https://api.pandascore.co/dota2/matches/upcoming?range%5Bscheduled_at%5D=2026-12-01T00%3A00%3A00Z%2C2027-02-02T00%3A00%3A00Z&sort=id&per_page=100&page=1",
+          "status": 200,
+          "fetchedAt": "2026-11-22T09:54:02.336Z",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "rows": 0
+        }
+      ],
+      "total": 0,
+      "rows": []
+    }
+  ],
+  "openDota": {
+    "url": "https://api.opendota.com/api/leagues",
+    "at": "2026-11-22T09:54:04.502Z",
+    "total": 10415,
+    "sha256": "e3ced41809c8c16b85a1bca7eba591994f353e5650a10e2f331d81105e784756",
+    "matches": [
+      {
+        "leagueid": 20359,
+        "ticket": null,
+        "banner": null,
+        "tier": "professional",
+        "name": "DreamLeague Season 30 Qualifiers"
+      }
+    ]
+  },
+  "registration": {
+    "reviewBefore": "2026-12-01T00:00:00.000Z",
+    "plannedBo3": {
+      "total": 90,
+      "fromVerifiedEditions": 0,
+      "minimumEligible": 100,
+      "minimumCoverage": 0.8,
+      "minimumEditions": 2
+    },
+    "scopeReady": false,
+    "collectionAllowed": false,
+    "registrationIssues": [
+      "EDITION_SCOPE_UNCONFIRMED",
+      "PLANNED_BO3_UNKNOWN",
+      "PLANNED_BO3_BELOW_MINIMUM",
+      "EXPOSURE_INVENTORY_INCOMPLETE"
+    ]
+  },
+  "scenarioBasis": "Conditional on the provisional January playoff bracket and group structure in the pinned capacity review, scheduled matches played and no tiebreakers. Each window is a separate pre-registration scenario; no retrospective addition of an edition.",
+  "scenarios": [
+    {
+      "groupFormat": "BO3",
+      "editions": [
+        "DreamLeague Season 30",
+        "DreamLeague Season 31"
+      ],
+      "total": 154,
+      "minimumUsable": 124,
+      "additionalNeeded": 0,
+      "maximumUnavailable": 30
+    },
+    {
+      "groupFormat": "BO3",
+      "editions": [
+        "DreamLeague Season 30",
+        "DreamLeague Season 31",
+        "ESL One Munich 2027"
+      ],
+      "total": 163,
+      "minimumUsable": 131,
+      "additionalNeeded": 0,
+      "maximumUnavailable": 32
+    },
+    {
+      "groupFormat": "BO3",
+      "editions": [
+        "DreamLeague Season 31",
+        "ESL One Munich 2027"
+      ],
+      "total": 82,
+      "minimumUsable": 100,
+      "additionalNeeded": 18,
+      "maximumUnavailable": null
+    },
+    {
+      "groupFormat": "BO2",
+      "editions": [
+        "DreamLeague Season 30",
+        "DreamLeague Season 31"
+      ],
+      "total": 98,
+      "minimumUsable": 100,
+      "additionalNeeded": 2,
+      "maximumUnavailable": null
+    },
+    {
+      "groupFormat": "BO2",
+      "editions": [
+        "DreamLeague Season 30",
+        "DreamLeague Season 31",
+        "ESL One Munich 2027"
+      ],
+      "total": 107,
+      "minimumUsable": 100,
+      "additionalNeeded": 0,
+      "maximumUnavailable": 7
+    },
+    {
+      "groupFormat": "BO2",
+      "editions": [
+        "DreamLeague Season 31",
+        "ESL One Munich 2027"
+      ],
+      "total": 26,
+      "minimumUsable": 100,
+      "additionalNeeded": 74,
+      "maximumUnavailable": null
+    }
+  ]
+}
