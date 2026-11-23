@@ -19,6 +19,7 @@ INVENTORY = '.tools/s304-final.json'
 META = '.tools/s304-r2-metadata-r1.json'
 CATALOGUE = 'docs/evidence/s3-04-hero-profile-catalogue-20261123.json'
 WINDOWS = ('train', 'calibration')
+SUPPLEMENT = '.tools/h3-validation-client-sources.json'
 
 
 def client_profiles(text, identities):
@@ -81,11 +82,20 @@ def index(rows):
     return result
 
 
-def build_report():
+def build_report(*, validation=False):
     inputs = {PRIOR: '3e99815196c5af863180ec0a76cb29295793716ae63fcbdd8aedc5e4aae0a6a5',
               SOURCE: 'aff6b0f59bbdb174305c54b69bcddc4f774d27b17ed03c7a8dcd9222ca7ebafa'}
     prior = read_pinned(PRIOR, inputs[PRIOR])
     archive = read_pinned(SOURCE, inputs[SOURCE])
+    windows = ('validation',) if validation else WINDOWS
+    if validation:
+        inputs[SUPPLEMENT] = 'fa63e72950c5cd014daf45f32e614571ec77dfdaade356f9fea29dee4a9beadd'
+        extra = read_pinned(SUPPLEMENT, inputs[SUPPLEMENT])
+        require(all(extra[k] == archive[k] for k in ('repository', 'path')) and
+                archive['files'].keys().isdisjoint(extra['files']), 'Invalid supplemental archive')
+        require(as_instant(extra['assembledAt']) >= as_instant(archive['assembledAt']), 'Invalid capture order')
+        archive['assembledAt'] = extra['assembledAt']
+        archive['files'].update(extra['files'])
     def load(path):
         inputs[path] = prior['inputs'][path]
         return read_pinned(path, inputs[path])
@@ -100,7 +110,7 @@ def build_report():
         if m['seriesProvider'] and m['sourceSeriesId']:
             key = json.dumps([m['seriesProvider'], m['sourceSeriesId']], separators=(',', ':'))
             groups[key].add(m['matchId'])
-    targets = [row for row in index(dataset['rows']).values() if row['nominalWindow'] in WINDOWS]
+    targets = [row for row in index(dataset['rows']).values() if row['nominalWindow'] in windows]
     eligible = [r for r in targets if r['pairedEligible']]
     commits = json.loads(archive['historyJson'])
     dates = [as_instant(c['commit']['committer']['date']) for c in commits]
@@ -109,9 +119,15 @@ def build_report():
             max(starts) <= as_instant(archive['historyUntil']) < as_instant(archive['assembledAt']),
             'Ambiguous or incomplete revision history')
     revisions = {row['matchId']: select_commit(commits, row['startedAt']) for row in eligible}
-    require(set(revisions.values()) == archive['files'].keys(), 'Missing or unused revision')
+    needed = set(revisions.values())
+    if validation:
+        require(extra['files'].keys() <= needed <= archive['files'].keys(), 'Missing or unused supplement')
+    else:
+        require(needed == archive['files'].keys(), 'Missing or unused revision')
     profiles = {}
     for rev, entry in archive['files'].items():
+        if rev not in needed:
+            continue
         data = gzip.decompress(base64.b64decode(entry['gzipBase64'], validate=True))
         require(hashlib.sha256(data).hexdigest() == entry['sha256'], 'Raw source checksum mismatch')
         profiles[rev] = client_profiles(data.decode('utf-8-sig'), identities)
@@ -127,7 +143,7 @@ def build_report():
         maps.append({k: row[k] for k in ('matchId', 'seriesKey', 'nominalWindow', 'startedAt', 'teamASide')} |
                     {'revision': revisions[mid], **sides})
     partitions = {}
-    for window in WINDOWS:
+    for window in windows:
         members = [r for r in maps if r['nominalWindow'] == window]
         baseline = count_coverage({r['matchId'] for r in members}, groups)
         reference = next(p for p in prior['partitions'] if p['window'] == window)
@@ -138,9 +154,10 @@ def build_report():
                               'archivedProfiles': count_coverage(complete, groups),
                               'strictProfiles': count_coverage(set(), groups)}
     usage = Counter(revisions.values())
+    scope = 'retrospective_H2_development_' + ('validation' if validation else 'train_and_calibration')
     return {'format': 'h3-training-profile-coverage-v1', 'inputs': inputs, 'sourcePath': archive['path'],
             'assembledAt': archive['assembledAt'], 'seriesBasis': prior['seriesBasis'],
-            'scope': 'retrospective_H2_development_train_and_calibration', 'trainingPerformed': False,
+            'scope': scope, 'trainingPerformed': False,
             'strictBlockers': ['source_captured_after_all_cutoffs', 'no_target_canonical_patch'],
             'partitions': partitions, 'revisions': [
                 {'revision': c['sha'], 'committedAt': c['commit']['committer']['date'],
