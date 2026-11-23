@@ -165,13 +165,15 @@ node --env-file=.env tools/research/shared-research-bundle.mjs run-and-publish t
 
 Пример r10 требует скачанных входов с путями из спецификации. Для следующего запуска укажите новое имя пакета и свободный путь отчёта. Режим `restore` возвращает команду повтора, которую можно проверить перед запуском.
 
+Автоматический пилот опубликовал `bo3-r10-auto-scope-20261123.json` с SHA-256 `b928e7981845bfb4d42e31a1266b94b70d9b73d1e516c92d2b85ec36a02f21c9`. Из реестра восстановлены семь файлов. SHA-256 созданного во время запуска отчёта совпал с локальным. Проверочный сбой завершился до создания отчёта, а при недоступном реестре отчёт и манифест сохранились для повторной публикации.
+
 Пилотный манифест `bo3-r10-scope-20261123.json` опубликован в реестре, SHA-256 `4351b07acaa6f3d03a614d0aa28790d714618db1758613e668f07ba322f77247`. Повторная публикация вернула `already_published`. Восстановлены все шесть файлов, а запуск из восстановленной папки подтвердил 90 запланированных BO3, 0 с подтверждёнными ID и минимум 100 пригодных серий. Восстановление в существующий путь отклонено.
 
 На ПК, где команда пакетов ещё отсутствует, её можно один раз получить через действующую команду реестра. Скачанная версия проверена восстановлением пакета по SHA-256.
 
 ```powershell
-node --env-file=.env tools/research/shared-research-artifact.mjs get 5f0a3bcb287adb5a619362a410ff320544aadf47018e3f36365ee664ff916572 .tools/shared-research-bundle.mjs
-node --env-file=.env .tools/shared-research-bundle.mjs restore bo3-r10-scope-20261123.json .tools/bo3-r10-restore
+node --env-file=.env tools/research/shared-research-artifact.mjs get 3606c8a3f9070d5c2a86fb6e71ec6ea50080f029ad01aa5258e41fb450bc8240 .tools/shared-research-bundle-current.mjs
+node --env-file=.env .tools/shared-research-bundle-current.mjs restore bo3-r10-auto-scope-20261123.json .tools/bo3-r10-auto-restore
 ```
 
 ## Резервная копия и восстановление
