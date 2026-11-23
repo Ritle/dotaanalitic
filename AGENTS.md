@@ -91,6 +91,8 @@ Before a new `Sx-yy` task, read `docs/CODEX_MODEL_ROUTING.md` and, when material
 
 For concurrent work across sessions or PCs, follow [Parallel agent workflow](docs/PARALLEL_AGENT_WORKFLOW.md). Coordinate task ownership and affected areas in the [shared work log](docs/PARALLEL_WORK_LOG.md) before editing. Preserve existing task order, data gates and push authorization.
 
+When work on PC1 requires action on PC2, post the task to the shared work log and push its coordination commit automatically, as authorized by the owner. Include the inputs, acceptance checks and expected result. This standing authorization applies to PC2 task entries in the shared log.
+
 ## 6. Coding conventions
 
 - TypeScript `strict`, no unnecessary `any`, use Zod validation for external and internal payload boundaries.
