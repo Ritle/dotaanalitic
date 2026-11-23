@@ -1,0 +1,894 @@
+{
+  "format": "h3-expected-position-agreement-v1",
+  "inputs": {
+    ".tools/h3-role-lane-sources-r1.json": "8a9274598eefe128f909196510f9b88d84018f7e6ea89390c10eb0ce8700f89f",
+    ".tools/s304-r2-metadata-r1.json": "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7",
+    "docs/evidence/s3-04-h3-pair-coverage.json": "fb8251946eab6d38a7853f85829b82afd8207f87fba9b4488e8edc4d3be84a6d"
+  },
+  "predictionLedgerSha256": "dde01501d5b67f7fbcff5f79e71ce005a7f91fb1570761efe96999711bdceb16",
+  "scope": "exposed_development_only",
+  "reference": "complete_opendota_postgame_position_est",
+  "cutoff": "map_start_proxy",
+  "cohorts": {
+    "all": {
+      "retrospective": {
+        "targets": 1657,
+        "slots": 16570,
+        "referenceSlots": 15910,
+        "suggestedSlots": 15352,
+        "individual": {
+          "correct": 14420,
+          "compared": 14952,
+          "agreement": 0.9644194756554307
+        },
+        "byPriorSample": {
+          "oneOrTwo": {
+            "correct": 441,
+            "compared": 448,
+            "agreement": 0.984375
+          },
+          "threeOrMore": {
+            "correct": 13979,
+            "compared": 14504,
+            "agreement": 0.9638030888030888
+          }
+        },
+        "confusionRowsReference": [
+          [
+            2978,
+            8,
+            15,
+            0,
+            0
+          ],
+          [
+            13,
+            2962,
+            14,
+            2,
+            0
+          ],
+          [
+            15,
+            10,
+            2968,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            2749,
+            224
+          ],
+          [
+            0,
+            0,
+            0,
+            227,
+            2763
+          ]
+        ],
+        "mapCoverage": {
+          "oneOrMore": {
+            "maps": 1614,
+            "wholeObservedSeries": 780,
+            "mapsInWholeSeries": 1612
+          },
+          "tenSuggested": {
+            "maps": 1394,
+            "wholeObservedSeries": 680,
+            "mapsInWholeSeries": 1394
+          },
+          "twoValidFives": {
+            "maps": 1372,
+            "wholeObservedSeries": 669,
+            "mapsInWholeSeries": 1372
+          },
+          "validAndCompared": {
+            "maps": 1358,
+            "wholeObservedSeries": 661,
+            "mapsInWholeSeries": 1357
+          },
+          "allTenAgree": {
+            "maps": 1147,
+            "wholeObservedSeries": 489,
+            "mapsInWholeSeries": 963
+          }
+        }
+      },
+      "receiptBeforeStart": {
+        "targets": 1657,
+        "slots": 16570,
+        "referenceSlots": 15910,
+        "suggestedSlots": 35,
+        "individual": {
+          "correct": 0,
+          "compared": 0,
+          "agreement": null
+        },
+        "byPriorSample": {
+          "oneOrTwo": {
+            "correct": 0,
+            "compared": 0,
+            "agreement": null
+          },
+          "threeOrMore": {
+            "correct": 0,
+            "compared": 0,
+            "agreement": null
+          }
+        },
+        "confusionRowsReference": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "mapCoverage": {
+          "oneOrMore": {
+            "maps": 7,
+            "wholeObservedSeries": 3,
+            "mapsInWholeSeries": 7
+          },
+          "tenSuggested": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "twoValidFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "validAndCompared": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allTenAgree": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          }
+        }
+      }
+    },
+    "train": {
+      "retrospective": {
+        "targets": 881,
+        "slots": 8810,
+        "referenceSlots": 8810,
+        "suggestedSlots": 8143,
+        "individual": {
+          "correct": 7802,
+          "compared": 8143,
+          "agreement": 0.958123541692251
+        },
+        "byPriorSample": {
+          "oneOrTwo": {
+            "correct": 279,
+            "compared": 284,
+            "agreement": 0.9823943661971831
+          },
+          "threeOrMore": {
+            "correct": 7523,
+            "compared": 7859,
+            "agreement": 0.9572464690164143
+          }
+        },
+        "confusionRowsReference": [
+          [
+            1624,
+            1,
+            10,
+            0,
+            0
+          ],
+          [
+            2,
+            1620,
+            9,
+            2,
+            0
+          ],
+          [
+            10,
+            3,
+            1614,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            1467,
+            150
+          ],
+          [
+            0,
+            0,
+            0,
+            150,
+            1477
+          ]
+        ],
+        "mapCoverage": {
+          "oneOrMore": {
+            "maps": 846,
+            "wholeObservedSeries": 406,
+            "mapsInWholeSeries": 846
+          },
+          "tenSuggested": {
+            "maps": 755,
+            "wholeObservedSeries": 366,
+            "mapsInWholeSeries": 755
+          },
+          "twoValidFives": {
+            "maps": 749,
+            "wholeObservedSeries": 363,
+            "mapsInWholeSeries": 749
+          },
+          "validAndCompared": {
+            "maps": 749,
+            "wholeObservedSeries": 363,
+            "mapsInWholeSeries": 749
+          },
+          "allTenAgree": {
+            "maps": 612,
+            "wholeObservedSeries": 256,
+            "mapsInWholeSeries": 508
+          }
+        }
+      },
+      "receiptBeforeStart": {
+        "targets": 881,
+        "slots": 8810,
+        "referenceSlots": 8810,
+        "suggestedSlots": 0,
+        "individual": {
+          "correct": 0,
+          "compared": 0,
+          "agreement": null
+        },
+        "byPriorSample": {
+          "oneOrTwo": {
+            "correct": 0,
+            "compared": 0,
+            "agreement": null
+          },
+          "threeOrMore": {
+            "correct": 0,
+            "compared": 0,
+            "agreement": null
+          }
+        },
+        "confusionRowsReference": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "mapCoverage": {
+          "oneOrMore": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "tenSuggested": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "twoValidFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "validAndCompared": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allTenAgree": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          }
+        }
+      }
+    },
+    "validation": {
+      "retrospective": {
+        "targets": 306,
+        "slots": 3060,
+        "referenceSlots": 3060,
+        "suggestedSlots": 2944,
+        "individual": {
+          "correct": 2861,
+          "compared": 2944,
+          "agreement": 0.9718070652173914
+        },
+        "byPriorSample": {
+          "oneOrTwo": {
+            "correct": 33,
+            "compared": 35,
+            "agreement": 0.9428571428571428
+          },
+          "threeOrMore": {
+            "correct": 2828,
+            "compared": 2909,
+            "agreement": 0.9721553798556205
+          }
+        },
+        "confusionRowsReference": [
+          [
+            590,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            583,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            2,
+            588,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            553,
+            34
+          ],
+          [
+            0,
+            0,
+            0,
+            41,
+            547
+          ]
+        ],
+        "mapCoverage": {
+          "oneOrMore": {
+            "maps": 304,
+            "wholeObservedSeries": 169,
+            "mapsInWholeSeries": 304
+          },
+          "tenSuggested": {
+            "maps": 277,
+            "wholeObservedSeries": 155,
+            "mapsInWholeSeries": 277
+          },
+          "twoValidFives": {
+            "maps": 273,
+            "wholeObservedSeries": 153,
+            "mapsInWholeSeries": 273
+          },
+          "validAndCompared": {
+            "maps": 273,
+            "wholeObservedSeries": 153,
+            "mapsInWholeSeries": 273
+          },
+          "allTenAgree": {
+            "maps": 238,
+            "wholeObservedSeries": 121,
+            "mapsInWholeSeries": 205
+          }
+        }
+      },
+      "receiptBeforeStart": {
+        "targets": 306,
+        "slots": 3060,
+        "referenceSlots": 3060,
+        "suggestedSlots": 0,
+        "individual": {
+          "correct": 0,
+          "compared": 0,
+          "agreement": null
+        },
+        "byPriorSample": {
+          "oneOrTwo": {
+            "correct": 0,
+            "compared": 0,
+            "agreement": null
+          },
+          "threeOrMore": {
+            "correct": 0,
+            "compared": 0,
+            "agreement": null
+          }
+        },
+        "confusionRowsReference": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "mapCoverage": {
+          "oneOrMore": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "tenSuggested": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "twoValidFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "validAndCompared": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allTenAgree": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          }
+        }
+      }
+    },
+    "calibration": {
+      "retrospective": {
+        "targets": 284,
+        "slots": 2840,
+        "referenceSlots": 2830,
+        "suggestedSlots": 2735,
+        "individual": {
+          "correct": 2656,
+          "compared": 2725,
+          "agreement": 0.9746788990825688
+        },
+        "byPriorSample": {
+          "oneOrTwo": {
+            "correct": 65,
+            "compared": 65,
+            "agreement": 1.0
+          },
+          "threeOrMore": {
+            "correct": 2591,
+            "compared": 2660,
+            "agreement": 0.9740601503759398
+          }
+        },
+        "confusionRowsReference": [
+          [
+            536,
+            5,
+            4,
+            0,
+            0
+          ],
+          [
+            2,
+            543,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            2,
+            544,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            515,
+            25
+          ],
+          [
+            0,
+            0,
+            0,
+            27,
+            518
+          ]
+        ],
+        "mapCoverage": {
+          "oneOrMore": {
+            "maps": 282,
+            "wholeObservedSeries": 123,
+            "mapsInWholeSeries": 282
+          },
+          "tenSuggested": {
+            "maps": 257,
+            "wholeObservedSeries": 112,
+            "mapsInWholeSeries": 257
+          },
+          "twoValidFives": {
+            "maps": 254,
+            "wholeObservedSeries": 110,
+            "mapsInWholeSeries": 254
+          },
+          "validAndCompared": {
+            "maps": 253,
+            "wholeObservedSeries": 109,
+            "mapsInWholeSeries": 252
+          },
+          "allTenAgree": {
+            "maps": 226,
+            "wholeObservedSeries": 87,
+            "mapsInWholeSeries": 194
+          }
+        }
+      },
+      "receiptBeforeStart": {
+        "targets": 284,
+        "slots": 2840,
+        "referenceSlots": 2830,
+        "suggestedSlots": 0,
+        "individual": {
+          "correct": 0,
+          "compared": 0,
+          "agreement": null
+        },
+        "byPriorSample": {
+          "oneOrTwo": {
+            "correct": 0,
+            "compared": 0,
+            "agreement": null
+          },
+          "threeOrMore": {
+            "correct": 0,
+            "compared": 0,
+            "agreement": null
+          }
+        },
+        "confusionRowsReference": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "mapCoverage": {
+          "oneOrMore": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "tenSuggested": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "twoValidFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "validAndCompared": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allTenAgree": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          }
+        }
+      }
+    },
+    "development_test": {
+      "retrospective": {
+        "targets": 186,
+        "slots": 1860,
+        "referenceSlots": 1210,
+        "suggestedSlots": 1530,
+        "individual": {
+          "correct": 1101,
+          "compared": 1140,
+          "agreement": 0.9657894736842105
+        },
+        "byPriorSample": {
+          "oneOrTwo": {
+            "correct": 64,
+            "compared": 64,
+            "agreement": 1.0
+          },
+          "threeOrMore": {
+            "correct": 1037,
+            "compared": 1076,
+            "agreement": 0.9637546468401487
+          }
+        },
+        "confusionRowsReference": [
+          [
+            228,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            216,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            222,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            214,
+            15
+          ],
+          [
+            0,
+            0,
+            0,
+            9,
+            221
+          ]
+        ],
+        "mapCoverage": {
+          "oneOrMore": {
+            "maps": 182,
+            "wholeObservedSeries": 82,
+            "mapsInWholeSeries": 180
+          },
+          "tenSuggested": {
+            "maps": 105,
+            "wholeObservedSeries": 47,
+            "mapsInWholeSeries": 105
+          },
+          "twoValidFives": {
+            "maps": 96,
+            "wholeObservedSeries": 43,
+            "mapsInWholeSeries": 96
+          },
+          "validAndCompared": {
+            "maps": 83,
+            "wholeObservedSeries": 36,
+            "mapsInWholeSeries": 83
+          },
+          "allTenAgree": {
+            "maps": 71,
+            "wholeObservedSeries": 25,
+            "mapsInWholeSeries": 56
+          }
+        }
+      },
+      "receiptBeforeStart": {
+        "targets": 186,
+        "slots": 1860,
+        "referenceSlots": 1210,
+        "suggestedSlots": 35,
+        "individual": {
+          "correct": 0,
+          "compared": 0,
+          "agreement": null
+        },
+        "byPriorSample": {
+          "oneOrTwo": {
+            "correct": 0,
+            "compared": 0,
+            "agreement": null
+          },
+          "threeOrMore": {
+            "correct": 0,
+            "compared": 0,
+            "agreement": null
+          }
+        },
+        "confusionRowsReference": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "mapCoverage": {
+          "oneOrMore": {
+            "maps": 7,
+            "wholeObservedSeries": 3,
+            "mapsInWholeSeries": 7
+          },
+          "tenSuggested": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "twoValidFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "validAndCompared": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allTenAgree": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          }
+        }
+      }
+    }
+  }
+}
