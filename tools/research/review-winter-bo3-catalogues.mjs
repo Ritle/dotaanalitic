@@ -1,19 +1,20 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { endpoints } from './review-dl30-swiss-stage.mjs';
 import { reviewSeriesRegistration } from './review-series-registration.mjs';
 
 const editionsUrl = new URL(endpoints.editions);
 editionsUrl.searchParams.set('filter[season]', '30,31');
-const sourceUrls = {
+export const winterBo3SourceUrls = Object.freeze({
   valve: endpoints.valve,
   opendota: endpoints.opendota,
   pandascore: editionsUrl.href,
   dreamleague30: endpoints.calendar,
   'esl-season-calendar': 'https://pro.eslgaming.com/tour/2026/09/introducing-dotas-ept-season-26-27/',
-};
+});
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const validId = id => /^[1-9][0-9]{0,18}$/.test(String(id));
 const seasonName = /\bdream\s*league\s*(?:(?:season|s)\s*)?(30|31)\b/i;
@@ -23,7 +24,7 @@ async function readCapture(directory) {
   const manifest = JSON.parse(await readFile(join(directory, 'sources.json'), 'utf8'));
   assert.equal(manifest.format, 'winter-bo3-catalogue-capture-v1');
   assert.deepEqual(manifest.failures, [], 'missing source responses');
-  const entries = await Promise.all(Object.entries(sourceUrls).map(async ([key, url]) => {
+  const entries = await Promise.all(Object.entries(winterBo3SourceUrls).map(async ([key, url]) => {
     const source = manifest.sources[key];
     assert(source.url === url && source.httpStatus === 200 &&
       new Date(source.fetchedAt).toISOString() === source.fetchedAt, 'unexpected source: ' + key);
@@ -92,9 +93,7 @@ function projectCatalogues({ bodies, sources }) {
   };
 }
 
-try {
-  const [directory, ...extra] = process.argv.slice(2);
-  assert(directory && !extra.length, 'Usage: review-winter-bo3-catalogues CAPTURE_DIRECTORY');
+export async function reviewWinterBo3Catalogues(directory) {
   const capture = await readCapture(directory);
   const catalogues = projectCatalogues(capture);
   const formats = readOrganizerFormat(capture.bodies);
@@ -109,7 +108,7 @@ try {
     return { ...edition, plannedBo3: formats[index].plannedBo3 };
   }) };
   const reviewed = await reviewSeriesRegistration(scenario, policy, asOf);
-  const report = { format: 'winter-bo3-catalogue-review-v1', asOf, sources: capture.sources,
+  return { format: 'winter-bo3-catalogue-review-v1', asOf, sources: capture.sources,
     planSha256: sha(planBytes), policySha256: sha(policyBytes), formats, catalogues,
     mainCandidates: Object.fromEntries(Object.entries(catalogues).map(([name, { matching }]) =>
       [name, matching.filter(row => !row.qualifier)])),
@@ -117,8 +116,15 @@ try {
     additionalIfAllEligible: Math.max(0, reviewed.plannedBo3.minimumEligible - reviewed.plannedBo3.total),
     extraAtCoverageFloor: reviewed.capacity.extraPlannedToTarget,
     registrationPerformed: false };
-  console.log(JSON.stringify(report, null, 2));
-} catch (error) {
-  console.error('Winter BO3 catalogue review failed:', error.code === 'ERR_ASSERTION' ? error.message.split('\n')[0] : error.code ?? error.name);
-  process.exitCode = 1;
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  try {
+    const [directory, ...extra] = process.argv.slice(2);
+    assert(directory && !extra.length, 'Usage: review-winter-bo3-catalogues CAPTURE_DIRECTORY');
+    console.log(JSON.stringify(await reviewWinterBo3Catalogues(directory), null, 2));
+  } catch (error) {
+    console.error('Winter BO3 catalogue review failed:', error.code === 'ERR_ASSERTION' ? error.message.split('\n')[0] : error.code ?? error.name);
+    process.exitCode = 1;
+  }
 }
