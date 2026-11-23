@@ -38,6 +38,25 @@ export function reviewHistoricalBo3Provenance(snapshots, sources, windows) {
   })};
 }
 
+export function withEditionExposureHolds(report, holds) {
+  const byEdition = new Map(holds.map(hold => [hold.leagueId, hold]));
+  assert.equal(byEdition.size, holds.length, 'Duplicate historical edition hold');
+  const editionIds = new Set(report.editions.map(edition => edition.leagueId));
+  assert(holds.every(hold => editionIds.has(hold.leagueId)), 'Historical edition hold refers to an unknown edition');
+  const editions = report.editions.map(edition => {
+    const exposureHold = byEdition.get(edition.leagueId) ?? null;
+    const heldSeriesIds = exposureHold ? edition.candidateSeriesIds : [];
+    const candidateSeriesIds = exposureHold ? [] : edition.candidateSeriesIds;
+    return {...edition, exposureHold, heldSeriesIds, metadataCandidateCount: edition.candidateCount,
+      candidateSeriesIds, candidateCount: candidateSeriesIds.length,
+      observedCandidateFraction: edition.observedBo3 ? candidateSeriesIds.length / edition.observedBo3 : null};
+  });
+  return {...report, editions,
+    metadataScreenedCandidates: report.screenedCandidates,
+    heldByEditionExposure: editions.reduce((sum, edition) => sum + edition.heldSeriesIds.length, 0),
+    screenedCandidates: editions.reduce((sum, edition) => sum + edition.candidateCount, 0)};
+}
+
 function registrySources({format, revisions}) {
   assert.equal(format, 'series-exposure-revisions-v1');
   assert(Array.isArray(revisions) && revisions.length <= 128, 'Invalid registry revisions');
@@ -76,9 +95,24 @@ async function main(specPath) {
   const newlyScanned = new Set(snapshots.at(-1).leagues);
   const editions = result.editions.map(row => ({...row, name: names.get(row.leagueId) ?? null,
     screen: newlyScanned.has(row.leagueId) ? 'expanded_discovery' : 'previous_screen'}));
-  console.log(JSON.stringify({...result, editions, inputs: spec, observedAt: registry.observedAt,
+  let report = {...result, editions, inputs: spec, observedAt: registry.observedAt,
     exposureSources: sources.map(({source, producer, inputs}) => ({source, producer, inputs})),
-    pandaScoreAliasesChecked: false}, null, 2));
+    pandaScoreAliasesChecked: false};
+  if (spec.editionExposureHolds) {
+    const {format, holds} = await pin(spec.editionExposureHolds);
+    assert.equal(format, 'historical-bo3-edition-exposure-holds-v1');
+    for (const hold of holds) {
+      assert.equal(hold.reason, 'PRIOR_RESULTS_PAGE_SCOPE_UNVERIFIED');
+      assert(URL.canParse(hold.documentedUrl) && new URL(hold.documentedUrl).protocol === 'https:',
+        'Invalid documented results page');
+      assert(hold.sources.length > 0, 'Missing historical edition hold evidence');
+      const evidence = await Promise.all(hold.sources.map(pin));
+      assert(evidence.every(document => JSON.stringify(document).includes(hold.documentedUrl)),
+        'Recorded results page is absent from hold evidence');
+    }
+    report = withEditionExposureHolds(report, holds);
+  }
+  console.log(JSON.stringify(report, null, 2));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {reviewHistoricalBo3} from '../../tools/research/review-historical-bo3-exposure.mjs';
-import {reviewHistoricalBo3Provenance} from '../../tools/research/review-historical-bo3-provenance.mjs';
+import {reviewHistoricalBo3Provenance, withEditionExposureHolds} from '../../tools/research/review-historical-bo3-provenance.mjs';
 import {SERIES_RELEASE_SCOPE} from '../../tools/research/series-release-scope.mjs';
 
 const cutoff = Date.parse(SERIES_RELEASE_SCOPE.completedBefore) / 1000;
@@ -54,4 +54,26 @@ test('attributes the union of exclusions to every matching revision', () => {
   assert.deepEqual(report.editions[0].candidateSeriesIds, ['13']);
   assert.equal(report.registrationAllowed, false);
   assert.throws(() => reviewHistoricalBo3Provenance([snapshot(rows)], [source('bad', [2], [])], {}), /Invalid exposure inventory/);
+});
+
+test('holds metadata candidates for an edition with unknown exposure scope without changing prior exclusions', () => {
+  const rows = [map(1, 11, cutoff - 4000), map(2, 11, cutoff - 2500),
+    map(3, 12, cutoff - 4000), map(4, 12, cutoff - 2500)];
+  const other = {...snapshot([map(5, 13, cutoff - 4000, {leagueid: 22}),
+    map(6, 13, cutoff - 2500, {leagueid: 22})]), leagues: ['22']};
+  const provenance = reviewHistoricalBo3Provenance([snapshot(rows), other],
+    [{source: 'revision', inventory: {mapIds: ['1'], openDotaSeriesIds: []}}], {});
+  const hold = {leagueId: '21', reason: 'PRIOR_RESULTS_PAGE_SCOPE_UNVERIFIED'};
+  const report = withEditionExposureHolds(provenance, [hold]);
+  assert.equal(report.metadataScreenedCandidates, 2);
+  assert.equal(report.heldByEditionExposure, 1);
+  assert.equal(report.screenedCandidates, 1);
+  assert.deepEqual(report.editions[0].candidateSeriesIds, []);
+  assert.equal(report.editions[0].observedCandidateFraction, 0);
+  assert.deepEqual(report.editions[0].heldSeriesIds, ['12']);
+  assert.deepEqual(report.editions[0].excludedSeries, [{seriesId: '11', sources: ['revision']}]);
+  assert.deepEqual(report.editions[1].heldSeriesIds, []);
+  assert.equal(report.registrationAllowed, false);
+  assert.throws(() => withEditionExposureHolds(provenance, [hold, hold]), /Duplicate historical edition hold/);
+  assert.throws(() => withEditionExposureHolds(provenance, [{...hold, leagueId: '99'}]), /unknown edition/);
 });

@@ -1,0 +1,20 @@
+{
+  "format": "historical-bo3-edition-exposure-holds-v1",
+  "holds": [
+    {
+      "leagueId": "18988",
+      "reason": "PRIOR_RESULTS_PAGE_SCOPE_UNVERIFIED",
+      "documentedUrl": "https://pro.eslgaming.com/dreamleague/season27/",
+      "sources": [
+        {
+          "path": "docs/evidence/s3-01-v1-format-review.json",
+          "sha256": "6dcf7275a87c2eeecdb25c21b12d9b0997be464db3da456b8926a1b8708f1d47"
+        },
+        {
+          "path": "docs/evidence/s3-09-dreamleague-stage-catalogue-audit.json",
+          "sha256": "10a6896b23a9e3e3f4a738a8359422bb5d89bc7cd649e394c28f1b5fe7557196"
+        }
+      ]
+    }
+  ]
+}
