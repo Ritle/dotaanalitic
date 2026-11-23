@@ -30,6 +30,22 @@ it('shares immutable exact bytes and refuses altered inputs or existing destinat
     await expect(run('get', digest, output)).rejects.toMatchObject({stderr:expect.stringContaining('EEXIST')});
     expect(await readFile(output)).toEqual(bytes);
     await expect(run('get', sha('missing'), output)).rejects.toMatchObject({stderr:expect.stringContaining('No artifact found')});
+    const report = join(directory, 'pc2-report.json');
+    const downloaded = join(directory, 'pc2-copy.json');
+    const reportBytes = Buffer.from('{"format":"pc2-fixture-v1","sample":true}\n');
+    const reportDigest = sha(reportBytes);
+    await writeFile(report, reportBytes);
+    expect(JSON.parse((await run('list-reports')).stdout)).toEqual({reports:[]});
+    expect(JSON.parse((await run('publish-report', reportDigest, report)).stdout)).toMatchObject({
+      status:'published',name:'pc2-report.json',sha256:reportDigest
+    });
+    expect(JSON.parse((await run('publish-report', reportDigest, report)).stdout).status).toBe('already_published');
+    expect(JSON.parse((await run('list-reports')).stdout).reports).toMatchObject([
+      {name:'pc2-report.json',reportFormat:'pc2-fixture-v1',sha256:reportDigest}
+    ]);
+    expect(JSON.parse((await run('get-report', 'pc2-report.json', downloaded)).stdout).sha256).toBe(reportDigest);
+    expect(await readFile(downloaded)).toEqual(reportBytes);
+    await expect(run('get-report', 'missing.json', downloaded)).rejects.toMatchObject({stderr:expect.stringContaining('No published report')});
     await expect(sql`INSERT INTO research_artifacts(sha256, body) VALUES (${sha('wrong')}, ${bytes})`.execute(database.db))
       .rejects.toMatchObject({code:'23514'});
     await expect(sql`DELETE FROM research_artifacts`.execute(database.db)).rejects.toThrow('Immutable');

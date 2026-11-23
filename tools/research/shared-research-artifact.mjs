@@ -1,13 +1,19 @@
 import assert from 'node:assert/strict';
 import {link, mkdtemp, open, rmdir, unlink, writeFile} from 'node:fs/promises';
-import {dirname, join} from 'node:path';
+import {basename, dirname, join} from 'node:path';
 import pg from 'pg';
 import {sha} from './exposure-ledger-core.mjs';
 
 const maxBytes = 16 * 1024 * 1024;
+const indexPrefix = Buffer.from('{"format":"shared-research-report-v1",');
+const validSha = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
+const validName = value => typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,199}\.json$/.test(value);
+const validFormat = value => typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,99}$/.test(value);
 const [action, digest, path, ...extra] = process.argv.slice(2);
-assert(['put', 'get'].includes(action) && /^[a-f0-9]{64}$/.test(digest ?? '') && path && !extra.length,
-  'usage: shared-research-artifact put|get SHA256 LOCAL_FILE');
+assert((action === 'list-reports' && digest === undefined) ||
+  (action === 'get-report' && validName(digest) && path && !extra.length) ||
+  (['put', 'get', 'publish-report'].includes(action) && validSha(digest) && path && !extra.length),
+  'usage: shared-research-artifact list-reports | get-report NAME LOCAL_FILE | put|get|publish-report SHA256 LOCAL_FILE');
 const value = process.env.RESEARCH_DATABASE_URL;
 assert(value && URL.canParse(value), 'Valid RESEARCH_DATABASE_URL required');
 const url = new URL(value);
@@ -41,23 +47,58 @@ async function saveOutput(bytes) {
 }
 
 const db = new pg.Client({connectionString: url.toString(), connectionTimeoutMillis: 8000, statement_timeout: 30000});
+const store = (id, bytes) => db.query(
+  'INSERT INTO public.research_artifacts(sha256, body) VALUES($1, $2) ON CONFLICT (sha256) DO NOTHING',
+  [id, bytes]
+);
+
+async function listReports() {
+  const {rows} = await db.query(`
+    SELECT sha256, body, stored_at FROM public.research_artifacts
+    WHERE substring(body FROM 1 FOR $1) = $2 AND octet_length(body) <= 4096
+    ORDER BY stored_at DESC, sha256
+  `, [indexPrefix.length, indexPrefix]);
+  return rows.map(row => {
+    assert.equal(sha(row.body),row.sha256,'Report catalogue digest mismatch');
+    const item = JSON.parse(row.body.toString('utf8'));
+    assert(validName(item.name) && validFormat(item.reportFormat) && validSha(item.sha256),'Invalid report catalogue entry');
+    return {name:item.name,reportFormat:item.reportFormat,sha256:item.sha256,publishedAt:row.stored_at.toISOString()};
+  });
+}
+
+async function download(expected) {
+  const {rows} = await db.query('SELECT body FROM public.research_artifacts WHERE sha256=$1', [expected]);
+  assert(rows.length === 1, 'No artifact found for this SHA-256');
+  const body = rows[0].body;
+  assert(Buffer.isBuffer(body) && body.length > 0 && body.length <= maxBytes, 'Invalid stored artifact size');
+  assert.equal(sha(body), expected, 'Downloaded artifact does not match the expected SHA-256');
+  await saveOutput(body);
+  console.log(JSON.stringify({status:'downloaded',sha256:expected,bytes:body.length}));
+}
+
 try {
-  const bytes = action === 'put' ? await readInput() : null;
+  const bytes = ['put','publish-report'].includes(action) ? await readInput() : null;
   await db.connect();
-  if (action === 'put') {
-    const result = await db.query(
-      'INSERT INTO public.research_artifacts(sha256, body) VALUES($1, $2) ON CONFLICT (sha256) DO NOTHING',
-      [digest, bytes]
-    );
+  if (action === 'list-reports') {
+    console.log(JSON.stringify({reports:await listReports()},null,2));
+  } else if (action === 'get-report') {
+    const entry = (await listReports()).find(report => report.name === digest);
+    assert(entry,'No published report found with that name');
+    await download(entry.sha256);
+  } else if (action === 'publish-report') {
+    const name = basename(path), reportFormat = JSON.parse(bytes.toString('utf8')).format;
+    assert(validName(name) && validFormat(reportFormat) && reportFormat !== 'shared-research-report-v1','Invalid named JSON report');
+    const entry = Buffer.from(JSON.stringify({format:'shared-research-report-v1',name,reportFormat,sha256:digest}));
+    await db.query('BEGIN');
+    await store(digest,bytes);
+    const result = await store(sha(entry),entry);
+    await db.query('COMMIT');
+    console.log(JSON.stringify({status:result.rowCount === 1 ? 'published' : 'already_published',name,sha256:digest,bytes:bytes.length}));
+  } else if (action === 'put') {
+    const result = await store(digest,bytes);
     console.log(JSON.stringify({status: result.rowCount === 1 ? 'stored' : 'already_stored', sha256: digest, bytes: bytes.length}));
   } else {
-    const {rows} = await db.query('SELECT body FROM public.research_artifacts WHERE sha256=$1', [digest]);
-    assert(rows.length === 1, 'No artifact found for this SHA-256');
-    const body = rows[0].body;
-    assert(Buffer.isBuffer(body) && body.length > 0 && body.length <= maxBytes, 'Invalid stored artifact size');
-    assert.equal(sha(body), digest, 'Downloaded artifact does not match the expected SHA-256');
-    await saveOutput(body);
-    console.log(JSON.stringify({status: 'downloaded', sha256: digest, bytes: body.length}));
+    await download(digest);
   }
 } catch (error) {
   if (error.code === 'ERR_ASSERTION') console.error(error.message);

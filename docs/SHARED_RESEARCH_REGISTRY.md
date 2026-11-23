@@ -77,6 +77,25 @@ node --env-file=.env tools/research/shared-research-artifact.mjs get $digest $fi
 
 Команды проверяют SHA перед записью и после чтения. Исходные ответы поставщиков, которые нужны для полной пересборки, хранятся отдельно. [Состав пакета](S3_04_DL30_SWISS.md#пакет-для-проверки-владельцем)
 
+## Обмен отчётами по имени
+
+Когда команда на любом ПК сохранила отчёт, его можно опубликовать в той же приватной базе. Для публикации требуется право записи файлов из таблицы выше. Имя отчёта берётся из имени файла, а передача сверяется по SHA-256.
+
+```powershell
+$report = '.tools/pc2-exposure-source-recheck.json'
+$digest = (Get-FileHash -Algorithm SHA256 -LiteralPath $report).Hash.ToLowerInvariant()
+node --env-file=.env tools/research/shared-research-artifact.mjs publish-report $digest $report
+```
+
+Другой ПК видит имя, формат и SHA в каталоге. Для скачивания по имени используется свободный локальный путь. Если имя использовано повторно с другим содержимым, по имени скачивается последний опубликованный вариант. Прежний вариант доступен по его SHA через `get`.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs list-reports
+node --env-file=.env tools/research/shared-research-artifact.mjs get-report series-pc2-offline-reconciliation-20261123.json .tools/pc2-offline-shared-copy.json
+```
+
+Файл и запись каталога появляются одной транзакцией. Публикация повторного файла с тем же именем и SHA возвращает `already_published`. Каталог входит в обычный бэкап файлов. Допуск ID в список исключений проверяется отдельно по содержимому отчёта.
+
 ## Резервная копия и восстановление
 
 Первый ПК запускает задачу Windows `Dota Research Registry Backup` в **04:30 МСК**. Ей нужен сеанс пользователя. Планировщик подбирает пропущенный запуск при первой возможности. Скрипт открывает отдельный туннель на порту 55434 и копирует обе таблицы из одного снимка PostgreSQL. Архив и JSON с SHA-256 и перечнем ревизий и файлов сохраняются в `.tools/research-vps-backups`.
