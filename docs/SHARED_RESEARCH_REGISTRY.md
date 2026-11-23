@@ -197,6 +197,36 @@ node --env-file=.env tools/research/shared-research-artifact.mjs get 3606c8a3f90
 node --env-file=.env .tools/shared-research-bundle-current.mjs restore bo3-r10-auto-scope-20261123.json .tools/bo3-r10-auto-restore
 ```
 
+## История Elo из локальной базы
+
+Снимки от 23 ноября 2026 содержат составы по сторонам карты, числовые привязки аккаунтов и серий, проверенные исходы, хеши источников и временные поля. В выгрузку входят только исследовательские поля. Для Draft Lab нужна отдельная выгрузка героев и драфтов.
+
+| Пакет | Все карты | Пригодны для истории Elo | SHA-256 манифеста |
+| --- | ---: | ---: | --- |
+| `research-history-pc1-20261123.json` | 2 285 | 2 211 | `1472d3d55dc0584b156088a8b7a10e3c3e21d00398883665e025fb0a993dac90` |
+| `research-history-pc2-20261123.json` | 2 321 | 2 247 | `42780b326c6751bf51d564f2e790379578056aa74f5dfeea2bd93d52a87d18e9` |
+
+Оба пакета восстановлены и проверены на ПК1. У всех 2 285 общих карт совпали время старта, составы, результаты и допуск к истории Elo. У 2 268 карт, чей исход подтверждён в обоих снимках, совпали хеши доказательств. ПК2 добавил 36 пригодных для Elo карт. На момент проверки все 2 321 карты и подтверждённые ключи их серий уже числились в общем реестре просмотренных данных. Сводка `research-history-reconciliation-20261123.json` доступна по имени и SHA-256 `cc833e26e01fd621861d7b9a91fb054710b63c229634bf9131071b571411536d`.
+
+Для следующего предматчевого исследования используйте более полный снимок ПК2. Откройте туннель и запустите из корня проекта с собранными пакетами.
+
+```powershell
+node --env-file=.env tools/research/shared-research-bundle.mjs restore research-history-pc2-20261123.json .tools/history-pc2-copy
+node .tools/history-pc2-copy/files/.tools/shared-research-history.mjs verify .tools/history-pc2-copy/files/.tools/research-history-pc2-20261123-inventory.json
+```
+
+Вторая команда проверяет формат и воспроизводит отбор карт для истории Elo локально. Ей достаточно собранных пакетов. SHA-256 выгрузок указаны в сводке сверки.
+
+Чтобы опубликовать новый снимок, запустите локальный PostgreSQL, проверьте, что `DATABASE_URL` указывает на него, и используйте уникальное имя с номером ПК и датой или ревизией. Пример для ПК2.
+
+```powershell
+node --env-file=.env tools/research/series-development-export.mjs .tools/research-history-pc2-20261123-inventory.json
+node tools/research/shared-research-history.mjs prepare .tools/research-history-pc2-20261123-inventory.json
+node --env-file=.env tools/research/shared-research-bundle.mjs publish .tools/research-history-pc2-20261123-bundle.json
+```
+
+Экспорт использует согласованный снимок PostgreSQL и делает только чтение. При превышении лимита 5 000 карт или записей серий он останавливается без частичной выгрузки. Повторить публикацию после сетевой ошибки можно с тем же файлом манифеста. После первичного переноса оба ПК находят опубликованные снимки командой `list-reports`, скачивают по имени и проверяют SHA-256 без обмена файлами вручную.
+
 ## Резервная копия и восстановление
 
 Первый ПК запускает задачу Windows `Dota Research Registry Backup` в **04:30 МСК**. Ей нужен сеанс пользователя. Планировщик подбирает пропущенный запуск при первой возможности. Скрипт открывает отдельный туннель на порту 55434 и копирует обе таблицы из одного снимка PostgreSQL. Архив и JSON с SHA-256 и перечнем ревизий и файлов сохраняются в `.tools/research-vps-backups`.
