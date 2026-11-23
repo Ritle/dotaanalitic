@@ -30,38 +30,50 @@ def history_input():
     return index(data['maps'])
 
 
+def archived_attempts():
+    attempts = defaultdict(list)
+    for path in sorted((RETEST / 'store/outcomes').glob('*.json')):
+        attempts[path.name.removeprefix('map-').split('.')[0]].append(path)
+    return attempts
+
+
+def raw_receipt(mid, h, attempts):
+    filename = f'map-{mid}.json'
+    candidates = [Path('.tools/v1-historical-collection-20261106/store/records') / filename,
+                  RETEST / 'cache' / filename, RETEST / 'store/cached' / filename, *attempts[mid]]
+    for path in candidates:
+        if not path.exists():
+            continue
+        obj = json.loads(path.read_bytes())
+        obs = (obj.get('record') or {}).get('observation') or obj.get('observation') or obj
+        src = obs.get('source', {})
+        if src.get('payloadSha256') != h['receiptSha256']:
+            continue
+        body = obs['rawBody']
+        require(hashlib.sha256(body.encode()).hexdigest() == h['receiptSha256'] and
+                src['provider'] == 'opendota' and src['endpoint'] == '/matches/' + mid, 'Receipt mismatch')
+        raw = json.loads(body)
+        members = sorted(raw['players'], key=lambda p: p['player_slot'])
+        require(str(raw['match_id']) == mid and [(p['player_slot'], p['hero_id']) for p in members]
+                == [(p['slot'], p['heroId']) for p in h['players']], 'Draft differs from historical receipt')
+        return raw
+    return None
+
+
 def archive_more():
     """Store only ten lane codes for archive receipts that match the frozen draft byte for byte."""
     maps, _, _, _ = load_inputs()
     history = history_input()
-    attempts = defaultdict(list)
-    for path in sorted((RETEST / 'store/outcomes').glob('*.json')):
-        attempts[path.name.removeprefix('map-').split('.')[0]].append(path)
+    attempts = archived_attempts()
     rows = {}
     for mid in sorted(history.keys() - maps.keys(), key=int):
         h = history[mid]
         if not h['seriesId']:
             continue
-        filename = f'map-{mid}.json'
-        candidates = [Path('.tools/v1-historical-collection-20261106/store/records') / filename,
-                      RETEST / 'cache' / filename, RETEST / 'store/cached' / filename, *attempts[mid]]
-        for path in candidates:
-            if not path.exists():
-                continue
-            obj = json.loads(path.read_bytes())
-            obs = (obj.get('record') or {}).get('observation') or obj.get('observation') or obj
-            src = obs.get('source', {})
-            if src.get('payloadSha256') != h['receiptSha256']:
-                continue
-            body = obs['rawBody']
-            require(hashlib.sha256(body.encode()).hexdigest() == h['receiptSha256'] and
-                    src['provider'] == 'opendota' and src['endpoint'] == '/matches/' + mid, 'Receipt mismatch')
-            raw = json.loads(body)
+        raw = raw_receipt(mid, h, attempts)
+        if raw is not None:
             members = sorted(raw['players'], key=lambda p: p['player_slot'])
-            require(str(raw['match_id']) == mid and [(p['player_slot'], p['hero_id']) for p in members]
-                    == [(p['slot'], p['heroId']) for p in h['players']], 'Draft differs from historical receipt')
             rows[mid] = {'sha': h['receiptSha256'], 'lanes': [p.get('lane_role') for p in members]}
-            break
     write_new(ARCHIVE, {'format': 'h3-mid-history-lanes-v1', 'inputs': PINS_MID, 'maps': rows})
     print('Additional lane receipts:', len(rows))
 
