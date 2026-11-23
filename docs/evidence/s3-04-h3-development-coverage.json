@@ -1,0 +1,268 @@
+{
+  "format": "h3-frozen-development-coverage-v1",
+  "inputs": {
+    ".tools/s304-hero-dataset-r1/manifest.json": "ccedcf2d8a1cd15e636e69caca47e46fcf349692605179e8ba1d214414636529",
+    ".tools/s304-hero-dataset-r1/dataset.json": "51d07fc0531a07f004a41598f195efd31b1222a25b663f1a8f78af74f8a8856a",
+    ".tools/s304-final.json": "93292795acbf891cffbc79c1f429d5122786f5735c5c09ce5761f250b2bc3b4b",
+    ".tools/s304-dataset-capture-final.json": "40cf8e60752f0b7fd7dd304d1b4a1ebd04e85b2be2ff894d57daf89e2fc2d1d2",
+    ".tools/s304-history-coverage-source-r1.json": "4ebad584fa29c3bd2c0a3a0ba9be665f701fdcf5d559992616ca9d831454de7b",
+    ".tools/s304-r2-metadata-r1.json": "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7",
+    "docs/evidence/s3-04-hero-profile-catalogue-20261123.json": "4dbfd1fb45e925a9ce814ad9ab4d87e99cd1423d0fb0e70d9e3c50e8fb59db42"
+  },
+  "targetMaps": 2232,
+  "historyCandidates": 2260,
+  "historyOnly": 28,
+  "warmup": 6,
+  "outsideWindows": 15,
+  "targetMapsWithCanonicalPatch": 0,
+  "historyCandidatesWithKnownFactTime": 0,
+  "capturedTargetMapsWithTenKillFields": 0,
+  "catalogueObservedAt": "2026-11-23T16:52:08.003Z",
+  "cataloguePatchBinding": null,
+  "developmentSourcePilot": {
+    "localLeagueId": "1973",
+    "providerPatchId": 60,
+    "maps": 111,
+    "representedSeries": 48,
+    "firstStartedAt": "2026-09-19T07:00:37.000Z",
+    "lastStartedAt": "2026-09-27T14:59:44.000Z"
+  },
+  "seriesBasis": "all known members in frozen metadata, remote completeness unknown",
+  "partitions": [
+    {
+      "window": "train",
+      "targets": 1252,
+      "observedSeries": 599,
+      "unknownSeriesMaps": 17,
+      "counts": {
+        "h2": {
+          "maps": 881,
+          "wholeObservedSeries": 421,
+          "mapsInWholeSeries": 881
+        },
+        "ally": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "enemy": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "tempo": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "kills": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "profile": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "intersection": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "tenCatalogued": {
+          "maps": 1252,
+          "wholeObservedSeries": 599,
+          "mapsInWholeSeries": 1235
+        },
+        "providerPatch": {
+          "maps": 1252,
+          "wholeObservedSeries": 599,
+          "mapsInWholeSeries": 1235
+        },
+        "lateCatalogue": {
+          "maps": 1252,
+          "wholeObservedSeries": 599,
+          "mapsInWholeSeries": 1235
+        }
+      }
+    },
+    {
+      "window": "validation",
+      "targets": 398,
+      "observedSeries": 214,
+      "unknownSeriesMaps": 3,
+      "counts": {
+        "h2": {
+          "maps": 306,
+          "wholeObservedSeries": 170,
+          "mapsInWholeSeries": 306
+        },
+        "ally": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "enemy": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "tempo": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "kills": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "profile": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "intersection": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "tenCatalogued": {
+          "maps": 398,
+          "wholeObservedSeries": 214,
+          "mapsInWholeSeries": 395
+        },
+        "providerPatch": {
+          "maps": 398,
+          "wholeObservedSeries": 214,
+          "mapsInWholeSeries": 395
+        },
+        "lateCatalogue": {
+          "maps": 398,
+          "wholeObservedSeries": 214,
+          "mapsInWholeSeries": 395
+        }
+      }
+    },
+    {
+      "window": "calibration",
+      "targets": 338,
+      "observedSeries": 148,
+      "unknownSeriesMaps": 1,
+      "counts": {
+        "h2": {
+          "maps": 284,
+          "wholeObservedSeries": 124,
+          "mapsInWholeSeries": 284
+        },
+        "ally": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "enemy": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "tempo": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "kills": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "profile": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "intersection": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "tenCatalogued": {
+          "maps": 338,
+          "wholeObservedSeries": 148,
+          "mapsInWholeSeries": 337
+        },
+        "providerPatch": {
+          "maps": 338,
+          "wholeObservedSeries": 148,
+          "mapsInWholeSeries": 337
+        },
+        "lateCatalogue": {
+          "maps": 338,
+          "wholeObservedSeries": 148,
+          "mapsInWholeSeries": 337
+        }
+      }
+    },
+    {
+      "window": "development_test",
+      "targets": 223,
+      "observedSeries": 99,
+      "unknownSeriesMaps": 5,
+      "counts": {
+        "h2": {
+          "maps": 186,
+          "wholeObservedSeries": 85,
+          "mapsInWholeSeries": 184
+        },
+        "ally": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "enemy": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "tempo": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "kills": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "profile": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "intersection": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "tenCatalogued": {
+          "maps": 223,
+          "wholeObservedSeries": 98,
+          "mapsInWholeSeries": 216
+        },
+        "providerPatch": {
+          "maps": 223,
+          "wholeObservedSeries": 98,
+          "mapsInWholeSeries": 216
+        },
+        "lateCatalogue": {
+          "maps": 223,
+          "wholeObservedSeries": 98,
+          "mapsInWholeSeries": 216
+        }
+      }
+    }
+  ],
+  "scope": "previously_exposed_H2_development_only",
+  "trainingPerformed": false,
+  "independentTest": false
+}
