@@ -1,0 +1,120 @@
+{
+  "format": "draft-hero-context-source-coverage-v1",
+  "provider": "opendota",
+  "leagueId": "20208",
+  "source": {
+    "endpoint": "https://api.opendota.com/api/explorer?sql=WITH+sample+AS+%28SELECT+match_id%2C+duration%2C+first_blood_time%2C+radiant_win+FROM+matches+WHERE+leagueid+%3D+20208+AND+start_time+%2B+duration+%3C+extract%28epoch+FROM+now%28%29%29+ORDER+BY+start_time+DESC+LIMIT+12%29%0ASELECT+s.match_id%3A%3Atext%2C+s.duration%2C+%28s.radiant_win+IS+NOT+NULL%29+AS+has_outcome%2C+%28s.first_blood_time+IS+NOT+NULL+AND+s.first_blood_time%3E%3D0%29+AS+first_blood_present%2C%0A+count%28p.player_slot%29%3A%3Aint+AS+slots%2C+count%28DISTINCT+p.hero_id%29%3A%3Aint+AS+distinct_heroes%2C+count%28p.kills%29%3A%3Aint+AS+kills_present%0A+FROM+sample+s+LEFT+JOIN+player_matches+p+ON+p.match_id%3Ds.match_id+AND+%28p.player_slot+BETWEEN+0+AND+4+OR+p.player_slot+BETWEEN+128+AND+132%29%0A+GROUP+BY+s.match_id%2Cs.duration%2Cs.radiant_win%2Cs.first_blood_time+ORDER+BY+s.match_id",
+    "fetchedAt": "2026-11-23T16:35:53.300Z",
+    "sha256": "63704163f2ccaf46d55c4587af17f4db1c8d3a5b2143dd1cb56917fe17dab387"
+  },
+  "rows": [
+    {
+      "match_id": "9101299342",
+      "duration": 4411,
+      "has_outcome": true,
+      "first_blood_present": true,
+      "slots": 10,
+      "distinct_heroes": 10,
+      "kills_present": 10
+    },
+    {
+      "match_id": "9101312905",
+      "duration": 3992,
+      "has_outcome": true,
+      "first_blood_present": true,
+      "slots": 10,
+      "distinct_heroes": 10,
+      "kills_present": 10
+    },
+    {
+      "match_id": "9101476409",
+      "duration": 2148,
+      "has_outcome": true,
+      "first_blood_present": true,
+      "slots": 10,
+      "distinct_heroes": 10,
+      "kills_present": 10
+    },
+    {
+      "match_id": "9101479361",
+      "duration": 2296,
+      "has_outcome": true,
+      "first_blood_present": true,
+      "slots": 10,
+      "distinct_heroes": 10,
+      "kills_present": 10
+    },
+    {
+      "match_id": "9101574910",
+      "duration": 1875,
+      "has_outcome": true,
+      "first_blood_present": true,
+      "slots": 10,
+      "distinct_heroes": 10,
+      "kills_present": 10
+    },
+    {
+      "match_id": "9101577619",
+      "duration": 1651,
+      "has_outcome": true,
+      "first_blood_present": true,
+      "slots": 10,
+      "distinct_heroes": 10,
+      "kills_present": 10
+    },
+    {
+      "match_id": "9101661529",
+      "duration": 2393,
+      "has_outcome": true,
+      "first_blood_present": true,
+      "slots": 10,
+      "distinct_heroes": 10,
+      "kills_present": 10
+    },
+    {
+      "match_id": "9101675886",
+      "duration": 2781,
+      "has_outcome": true,
+      "first_blood_present": true,
+      "slots": 10,
+      "distinct_heroes": 10,
+      "kills_present": 10
+    },
+    {
+      "match_id": "9101771071",
+      "duration": 4133,
+      "has_outcome": true,
+      "first_blood_present": true,
+      "slots": 10,
+      "distinct_heroes": 10,
+      "kills_present": 10
+    },
+    {
+      "match_id": "9102537211",
+      "duration": 3571,
+      "has_outcome": true,
+      "first_blood_present": true,
+      "slots": 10,
+      "distinct_heroes": 10,
+      "kills_present": 10
+    },
+    {
+      "match_id": "9102538823",
+      "duration": 2397,
+      "has_outcome": true,
+      "first_blood_present": true,
+      "slots": 10,
+      "distinct_heroes": 10,
+      "kills_present": 10
+    },
+    {
+      "match_id": "9102638098",
+      "duration": 3210,
+      "has_outcome": true,
+      "first_blood_present": true,
+      "slots": 10,
+      "distinct_heroes": 10,
+      "kills_present": 10
+    }
+  ]
+}
