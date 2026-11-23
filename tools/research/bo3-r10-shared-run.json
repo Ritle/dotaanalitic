@@ -1,0 +1,20 @@
+{
+  "format": "shared-research-run-v1",
+  "name": "bo3-r10-auto-scope-20261123.json",
+  "command": [
+    "node",
+    "tools/research/replay-bo3-r10-scope.mjs",
+    ".tools/series-bo3-pc2-plan-r10-verified.json",
+    ".tools/series-bo3-pc2-r13-verified.json",
+    ".tools/bo3-pc2-registration-exposure-audit-20261123.json"
+  ],
+  "inputs": [
+    "tools/research/replay-bo3-r10-scope.mjs",
+    ".tools/series-bo3-pc2-plan-r10-verified.json",
+    ".tools/series-bo3-pc2-r13-verified.json",
+    ".tools/bo3-pc2-registration-exposure-audit-20261123.json",
+    ".tools/s3-09-bo3-direct-protocol-replay-verified.json",
+    "docs/evidence/s3-09-bo3-candidate-manifest.json"
+  ],
+  "report": ".tools/bo3-r10-auto-verification-20261123.json"
+}

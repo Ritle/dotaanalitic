@@ -13,9 +13,9 @@ const validName = value => typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9.
 const validDestination = value => typeof value === 'string' && /^\.tools\/[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(value);
 const [action, target, destination, ...extra] = process.argv.slice(2);
 assert(!extra.length && (
-  action === 'publish' && target && destination === undefined ||
+  (action === 'publish' || action === 'run-and-publish') && target && destination === undefined ||
   action === 'restore' && (validSha(target) || validName(target)) && validDestination(destination)
-), 'Usage: shared-research-bundle publish SPEC.json | restore NAME.json|SHA256 .tools/NEW_DIRECTORY');
+), 'Usage: shared-research-bundle publish SPEC.json | run-and-publish LOCAL_RUN.json | restore NAME.json|SHA256 .tools/NEW_DIRECTORY');
 
 const cli = process.env.RESEARCH_ARTIFACT_CLI ?? 'tools/research/shared-research-artifact.mjs';
 assert(/^tools\/research\/shared-research-artifact(?:-[a-z0-9-]+)?\.mjs$/.test(cli),'Invalid artifact CLI path');
@@ -82,17 +82,21 @@ async function cleanStage(stage) {
   await rm(stage,{recursive:true,force:true});
 }
 
-async function publish() {
-  const spec = JSON.parse(await readFile(target,'utf8'));
+async function localFile(path) {
+  validatePath(path);
+  const original = resolve(await realpath('.'),path);
+  const info = await lstat(original);
+  assert(info.isFile() && info.size > 0 && await realpath(original) === original,'Expected a regular local bundle input');
+  return {path,sha256:await fileSha(original),bytes:info.size};
+}
+
+async function publish(spec) {
   validate(spec,false);
   const files = [];
-  const root = await realpath('.');
   for (const entry of spec.files) {
-    const original = resolve(root,entry.path);
-    const info = await lstat(original);
-    assert(info.isFile() && info.size > 0 && await realpath(original) === original,'Expected a regular local bundle input');
-    assert.equal(await fileSha(original),entry.sha256,'Bundle input SHA-256 mismatch: '+entry.path);
-    files.push({path:entry.path,sha256:entry.sha256,bytes:info.size});
+    const file = await localFile(entry.path);
+    assert.equal(file.sha256,entry.sha256,'Bundle input SHA-256 mismatch: '+entry.path);
+    files.push(file);
   }
   const uploaded = new Map();
   for (const file of files) {
@@ -117,6 +121,41 @@ async function publish() {
   } finally {
     await cleanStage(stage);
   }
+}
+
+async function runAndPublish() {
+  const spec = JSON.parse(await readFile(target,'utf8'));
+  assert(spec?.format === 'shared-research-run-v1' && Array.isArray(spec.inputs) &&
+    Array.isArray(spec.command) && spec.command[0] === 'node' &&
+    typeof spec.command[1] === 'string' && /\.[cm]?js$/.test(spec.command[1]) &&
+    spec.inputs.includes(spec.command[1]) && typeof spec.report === 'string' &&
+    /^\.tools\/[a-zA-Z0-9][a-zA-Z0-9_-]*\.json$/.test(spec.report),
+  'Expected a local Node run specification with an included script and an output report in .tools');
+  const pinnedSpec = spec.report.replace(/\.json$/,'.bundle.json');
+  for (const path of [spec.report,pinnedSpec]) {
+    const existing = await lstat(path).catch(error => {
+      if (error.code !== 'ENOENT') throw error;
+    });
+    assert(!existing,'Run output path already exists: '+path);
+  }
+  const {stdout:gitHead} = await exec('git',['rev-parse','HEAD'],{timeout:10000,windowsHide:true});
+  const bundle = {format,name:spec.name,sourceCommit:gitHead.trim(),command:spec.command,
+    files:[...spec.inputs,spec.report].map(path=>({path,sha256:'0'.repeat(64)}))};
+  validate(bundle,false);
+  bundle.files = await Promise.all(spec.inputs.map(localFile));
+  let stdout;
+  try {
+    ({stdout} = await exec(process.execPath,spec.command.slice(1),{timeout:120000,maxBuffer:maxObjectBytes,windowsHide:true}));
+  } catch (error) {
+    throw Error('Research command failed: '+String(error.code ?? error.signal ?? 'unknown'));
+  }
+  const report = JSON.parse(stdout);
+  assert(report && typeof report === 'object' && !Array.isArray(report),'Research command must print one JSON report');
+  const body = Buffer.from(JSON.stringify(report,null,2)+'\n');
+  await writeFile(spec.report,body,{flag:'wx'});
+  bundle.files.push({path:spec.report,sha256:sha(body)});
+  await writeFile(pinnedSpec,JSON.stringify(bundle,null,2)+'\n',{flag:'wx'});
+  await publish(bundle);
 }
 
 async function restore() {
@@ -152,7 +191,8 @@ async function restore() {
 }
 
 try {
-  if (action === 'publish') await publish();
+  if (action === 'publish') await publish(JSON.parse(await readFile(target,'utf8')));
+  else if (action === 'run-and-publish') await runAndPublish();
   else await restore();
 } catch (error) {
   console.error(error.message);
