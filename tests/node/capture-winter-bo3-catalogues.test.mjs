@@ -72,6 +72,7 @@ test('refresh makes one request per source and saves an offline replay without c
     assert.deepEqual(budgetEvents, ['claimed', [200, null, 7]]);
     assert.equal(result.planned.total, 81);
     assert.equal(result.planned.fromVerifiedEditions, 0);
+    assert(result.issues.includes('PROSPECTIVE_SCOPE_EXCLUDED_FROM_RELEASE'));
     const report = await readFile(join(dir, 'review.json'), 'utf8');
     assert.deepEqual(JSON.parse(report), await reviewWinterBo3Catalogues(dir));
     assert(!report.includes(token));

@@ -39,6 +39,7 @@ const fixture=()=>{
 test('ordinary CLI reports the real candidate scope and the missing edition',()=>{
   const report=JSON.parse(execFileSync(process.execPath,[cli,planPath,checkedAt],{encoding:'utf8',timeout:15000}));
   assert.equal(report.scopeReady,false);
+  assert.equal(report.scheduleScopeReady,false);
   assert.equal(report.reviewBefore,'2026-11-19T23:00:00.000Z');
   assert.equal(report.remainingMs,21*60*60*1000);
   assert.deepEqual(report.editions.map(edition=>[edition.editionId,edition.stages.length,edition.issues]),[
@@ -51,7 +52,9 @@ test('ordinary CLI reports the real candidate scope and the missing edition',()=
   assert.equal(report.policyStatus,'prepared_not_registered');
   assert.equal(report.collectionAllowed,false);
   assert(report.pendingRegistration.includes('candidateManifestSha256'));
-  assert.deepEqual(report.registrationIssues,['EDITION_SCOPE_UNCONFIRMED','EXPOSURE_INVENTORY_INCOMPLETE']);
+  assert.deepEqual(report.registrationIssues,['EDITION_SCOPE_UNCONFIRMED','EXPOSURE_INVENTORY_INCOMPLETE',
+    'PROSPECTIVE_SCOPE_EXCLUDED_FROM_RELEASE']);
+  assert.equal(report.releaseRegistrationAllowed,false);
   assert.equal(report.exposure.status,'partial');
   assert.equal(report.exposure.knownMapCount,2285);
   assert.equal(report.exposure.knownSeriesCount,1145);
@@ -63,8 +66,11 @@ test('ordinary CLI reports the real candidate scope and the missing edition',()=
 test('a verified 100-BO3 synthetic plan passes scope review strictly before its window',async()=>{
   const {plan,review}=fixture();
   const report=await review();
-  assert.equal(report.scopeReady,true);
-  assert.deepEqual(report.registrationIssues,['EXPOSURE_INVENTORY_MISSING']);
+  assert.equal(report.scopeReady,false);
+  assert.equal(report.scheduleScopeReady,true);
+  assert.deepEqual(report.registrationIssues,['EXPOSURE_INVENTORY_MISSING','PROSPECTIVE_SCOPE_EXCLUDED_FROM_RELEASE']);
+  assert.equal(report.releaseRegistrationAllowed,false);
+  assert.equal(report.releaseScope.completedBefore,'2026-11-23T12:42:00.000Z');
   assert.deepEqual((await review(windowStart)).issues,['SCOPE_WINDOW_STARTED']);
   plan.editions[1].plannedBo3=49;
   assert.deepEqual((await review()).issues,['PLANNED_BO3_BELOW_MINIMUM']);
@@ -88,6 +94,28 @@ test('capacity applies both count and coverage floors and keeps impossible ratio
   assert.equal(unknown.capacity.extraPlannedToTarget,125);
 });
 
+test('a structurally verified future scope cannot become a release plan via policy flags or an evaluation clock',async()=>{
+  const {plan,rows,catalog}=fixture();
+  for(const [index,edition] of plan.editions.entries()) {
+    edition.windowStart='2026-12-01T00:00:00Z';
+    edition.windowEnd='2026-12-15T00:00:00Z';
+    rows[index].from=rows[index].stages[0].from='2026-12-02T00:00:00Z';
+    rows[index].until=rows[index].stages[0].until='2026-12-13T23:00:00Z';
+  }
+  const bytes=Buffer.from(JSON.stringify(catalog));
+  const digest=createHash('sha256').update(bytes).digest('hex');
+  for(const edition of plan.editions) edition.binding.catalogSha256=digest;
+  const overrides={...policy,collectionAllowed:true,activationAllowed:true};
+  const report=await reviewSeriesRegistration(plan,overrides,checkedAt,async()=>bytes);
+  assert.equal(report.scopeReady,false);
+  assert.equal(report.scheduleScopeReady,true);
+  assert.equal(report.releaseRegistrationAllowed,false);
+  assert.equal(report.collectionAllowed,false);
+  const later=await reviewSeriesRegistration(plan,overrides,'2026-12-16T00:00:00Z',async()=>bytes);
+  assert.equal(later.releaseRegistrationAllowed,false);
+  assert.deepEqual(later.releaseScope,report.releaseScope);
+});
+
 test('one exposed map excludes its entire historical series in the registration report',async()=>{
   const {plan,review,evidence}=fixture();
   const savedPlan=JSON.parse(await readFile(planPath,'utf8'));
@@ -100,8 +128,9 @@ test('one exposed map excludes its entire historical series in the registration 
     historicalWallachia:savedPlan.exposure.historicalWallachia
   };
   const report=await review();
-  assert.equal(report.scopeReady,true);
-  assert.deepEqual(report.registrationIssues,['EXPOSURE_INVENTORY_INCOMPLETE']);
+  assert.equal(report.scopeReady,false);
+  assert.equal(report.scheduleScopeReady,true);
+  assert.deepEqual(report.registrationIssues,['EXPOSURE_INVENTORY_INCOMPLETE','PROSPECTIVE_SCOPE_EXCLUDED_FROM_RELEASE']);
   assert.deepEqual(report.exposure.historicalWallachia[0],{
     editionId:'17891',unresolved:46,excluded:[
       {seriesKey:'["opendota","955788"]',matchedSeries:false,matchedMaps:['8205206446']}

@@ -7,6 +7,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {CatalogIdSchema} from '../../packages/contracts/dist/catalog.js';
 import {parseMetadata} from './series-independent-scope.mjs';
 import {screenPriorSeries} from './review-series-exposure.mjs';
+import {SERIES_RELEASE_SCOPE} from './series-release-scope.mjs';
 
 const {z}=createRequire(new URL('../../packages/contracts/package.json',import.meta.url))('zod');
 const root=new URL('../../',import.meta.url);
@@ -139,9 +140,12 @@ export async function reviewSeriesRegistration(rawPlan,policy,asOf,loadEvidence=
     asOf:new Date(checkedAt).toISOString(),
     reviewBefore:new Date(deadline).toISOString(),
     remainingMs:Math.max(0,deadline-checkedAt),
-    scopeReady:issues.length===0,
+    scopeReady:false,
+    scheduleScopeReady:issues.length===0,
     issues,
-    registrationIssues:[...issues,...exposure.issues],
+    registrationIssues:[...issues,...exposure.issues,'PROSPECTIVE_SCOPE_EXCLUDED_FROM_RELEASE'],
+    releaseScope:SERIES_RELEASE_SCOPE,
+    releaseRegistrationAllowed:false,
     exposure,
     editions,
     plannedBo3:{total,fromVerifiedEditions:verified,minimumEligible:evaluation.minimumSeriesPerFormat,
@@ -152,7 +156,7 @@ export async function reviewSeriesRegistration(rawPlan,policy,asOf,loadEvidence=
       planningTargetAtMinimumCoverage:planningTarget,
       extraPlannedToTarget:Math.max(0,planningTarget-total)},
     policyStatus:policy.status,
-    collectionAllowed:policy.collectionAllowed,
+    collectionAllowed:false,
     pendingRegistration
   };
 }
