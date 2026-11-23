@@ -1,0 +1,279 @@
+{
+  "format": "winter-bo3-catalogue-review-v1",
+  "asOf": "2026-11-23T12:21:33.840Z",
+  "sources": {
+    "valve": {
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueInfoList/v001",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-23T12:21:32.126Z",
+      "sha256": "d1ea4a0c8dea0a23d272efd44a402237dc316325e64137090127fbc126b7ce42"
+    },
+    "opendota": {
+      "url": "https://api.opendota.com/api/leagues",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-23T12:21:32.075Z",
+      "sha256": "1a59e2e636ded538aa51110a04c34dd5f0cab905944219edcae697ed3bb4fe6e"
+    },
+    "pandascore": {
+      "url": "https://api.pandascore.co/leagues/4125/series?filter%5Bseason%5D=30%2C31&per_page=100&page=1",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-23T12:21:31.727Z",
+      "page": {
+        "number": "1",
+        "size": "100",
+        "total": "12",
+        "hasNext": false
+      },
+      "sha256": "8f1087b51a0c0160ba4baaf7e2e8b511ef51e2ed7b7fc4117d5f6b7180f4d00f"
+    },
+    "dreamleague30": {
+      "url": "https://pro.eslgaming.com/dreamleague/",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-23T12:21:31.963Z",
+      "sha256": "1279c080a264a43c9dd37f64706fabc1db1abba1c9f5fe0216157a855500dd7b"
+    },
+    "esl-season-calendar": {
+      "url": "https://pro.eslgaming.com/tour/2026/09/introducing-dotas-ept-season-26-27/",
+      "httpStatus": 200,
+      "fetchedAt": "2026-11-23T12:21:33.840Z",
+      "sha256": "dfb0ea65fc50b0aab46e8f75021f78a27d153a3d4f9d07f9d5932f5fc2112035"
+    }
+  },
+  "planSha256": "5dfdd9af2321a1e70fbec2b4da7e5f0a5a25edc50d1165fc40e6c8f82a38d7e0",
+  "policySha256": "2c3e6dbabac4301329c022af637050d3dff1ada81a662ce41dc4272d1a57edaa",
+  "formats": [
+    {
+      "season": "30",
+      "swiss": 72,
+      "playoffs": 9,
+      "grandFinalBo5": 1,
+      "plannedBo3": 81
+    },
+    {
+      "season": "31",
+      "swiss": null,
+      "playoffs": null,
+      "grandFinalBo5": null,
+      "plannedBo3": null
+    }
+  ],
+  "catalogues": {
+    "valve": {
+      "total": 10169,
+      "matching": [
+        {
+          "id": "20359",
+          "name": "DreamLeague Season 30 Qualifiers",
+          "season": "30",
+          "qualifier": true
+        }
+      ]
+    },
+    "openDota": {
+      "total": 10415,
+      "matching": [
+        {
+          "id": "20359",
+          "name": "DreamLeague Season 30 Qualifiers",
+          "season": "30",
+          "qualifier": true
+        }
+      ]
+    },
+    "pandaScore": {
+      "total": 12,
+      "matching": [
+        {
+          "id": "11107",
+          "season": "30",
+          "year": 2026,
+          "name": "China Closed Qualifier season 30 2026",
+          "qualifier": true,
+          "stages": [
+            {
+              "id": "22193",
+              "name": "Playoffs",
+              "from": "2026-10-13T04:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11105",
+          "season": "30",
+          "year": 2026,
+          "name": "South America Open Qualifier 2 season 30 2026",
+          "qualifier": true,
+          "stages": [
+            {
+              "id": "22189",
+              "name": "Playoffs",
+              "from": "2026-10-11T22:50:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11099",
+          "season": "30",
+          "year": 2026,
+          "name": "Southeast Asia Closed Qualifier season 30 2026",
+          "qualifier": true,
+          "stages": [
+            {
+              "id": "22180",
+              "name": "Playoffs",
+              "from": "2026-10-15T04:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11098",
+          "season": "30",
+          "year": 2026,
+          "name": "Western Europe Closed Qualifier season 30 2026",
+          "qualifier": true,
+          "stages": [
+            {
+              "id": "22179",
+              "name": "Playoffs",
+              "from": "2026-10-15T10:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11097",
+          "season": "30",
+          "year": 2026,
+          "name": "South America Closed Qualifier season 30 2026",
+          "qualifier": true,
+          "stages": [
+            {
+              "id": "22178",
+              "name": "Playoffs",
+              "from": "2026-10-13T17:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11096",
+          "season": "30",
+          "year": 2026,
+          "name": "Eastern Europe Closed Qualifier season 30 2026",
+          "qualifier": true,
+          "stages": [
+            {
+              "id": "22177",
+              "name": "Playoffs",
+              "from": "2026-10-13T09:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11094",
+          "season": "30",
+          "year": 2026,
+          "name": "Southeast Asia Open Qualifier 2 season 30 2026",
+          "qualifier": true,
+          "stages": [
+            {
+              "id": "22175",
+              "name": "Playoffs",
+              "from": "2026-10-11T08:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11091",
+          "season": "30",
+          "year": 2026,
+          "name": "China Open Qualifier 2 season 30 2026",
+          "qualifier": true,
+          "stages": [
+            {
+              "id": "22169",
+              "name": "Playoffs",
+              "from": "2026-10-12T06:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11089",
+          "season": "30",
+          "year": 2026,
+          "name": "South America Open Qualifier 1 season 30 2026",
+          "qualifier": true,
+          "stages": [
+            {
+              "id": "22167",
+              "name": "Playoffs",
+              "from": "2026-10-09T23:15:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11088",
+          "season": "30",
+          "year": 2026,
+          "name": "Western Europe Open Qualifier 1 season 30 2026",
+          "qualifier": true,
+          "stages": [
+            {
+              "id": "22166",
+              "name": "Playoffs",
+              "from": "2026-10-09T14:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11087",
+          "season": "30",
+          "year": 2026,
+          "name": "Eastern Europe Open Qualifier 1 season 30 2026",
+          "qualifier": true,
+          "stages": [
+            {
+              "id": "22165",
+              "name": "Playoffs",
+              "from": "2026-10-09T13:00:00Z"
+            }
+          ]
+        },
+        {
+          "id": "11084",
+          "season": "30",
+          "year": 2026,
+          "name": "China Open Qualifier 1 season 30 2026",
+          "qualifier": true,
+          "stages": [
+            {
+              "id": "22158",
+              "name": "Playoffs",
+              "from": "2026-10-09T06:00:00Z"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mainCandidates": {
+    "valve": [],
+    "openDota": [],
+    "pandaScore": []
+  },
+  "planned": {
+    "total": 81,
+    "fromVerifiedEditions": 0,
+    "minimumEligible": 100,
+    "minimumCoverage": 0.8,
+    "minimumEditions": 2
+  },
+  "preparationDeadline": "2026-12-01T00:00:00.000Z",
+  "issues": [
+    "EDITION_SCOPE_UNCONFIRMED",
+    "PLANNED_BO3_UNKNOWN",
+    "PLANNED_BO3_BELOW_MINIMUM",
+    "EXPOSURE_INVENTORY_INCOMPLETE"
+  ],
+  "additionalIfAllEligible": 19,
+  "extraAtCoverageFloor": 44,
+  "registrationPerformed": false
+}
