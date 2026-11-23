@@ -1,0 +1,253 @@
+{
+  "format": "h3-role-lane-coverage-v1",
+  "scope": "exposed_development_only",
+  "targetsSha": "fb8251946eab6d38a7853f85829b82afd8207f87fba9b4488e8edc4d3be84a6d",
+  "metaSha": "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7",
+  "heroesSha": "40cf8e60752f0b7fd7dd304d1b4a1ebd04e85b2be2ff894d57daf89e2fc2d1d2",
+  "sourceSha": "8a9274598eefe128f909196510f9b88d84018f7e6ea89390c10eb0ce8700f89f",
+  "evidence": {
+    "roleObservations": 0,
+    "roleFacts": 0,
+    "boundOwnerDrafts": 0,
+    "storedInferredSlots": 0,
+    "mapsWithEarlierTeamTemplate": 0,
+    "mapsWithEarlierRosterRole": 0
+  },
+  "total": {
+    "identity": {
+      "maps": 1657,
+      "wholeKnownSeries": 800,
+      "mapsInWholeSeries": 1655
+    },
+    "raw": {
+      "maps": 1592,
+      "wholeKnownSeries": 768,
+      "mapsInWholeSeries": 1592
+    },
+    "lanes": {
+      "maps": 1657,
+      "wholeKnownSeries": 800,
+      "mapsInWholeSeries": 1655
+    },
+    "physicalLanes": {
+      "maps": 1557,
+      "wholeKnownSeries": 733,
+      "mapsInWholeSeries": 1513
+    },
+    "uniqueMidEachSide": {
+      "maps": 1307,
+      "wholeKnownSeries": 515,
+      "mapsInWholeSeries": 1005
+    },
+    "providerPositions": {
+      "maps": 1591,
+      "wholeKnownSeries": 767,
+      "mapsInWholeSeries": 1590
+    },
+    "laneGpmPositions": {
+      "maps": 1249,
+      "wholeKnownSeries": 475,
+      "mapsInWholeSeries": 916
+    },
+    "goldXpAt10": {
+      "maps": 1592,
+      "wholeKnownSeries": 768,
+      "mapsInWholeSeries": 1592
+    },
+    "assignedByDraft": {
+      "maps": 0,
+      "wholeKnownSeries": 0,
+      "mapsInWholeSeries": 0
+    }
+  },
+  "partitions": {
+    "train": {
+      "identity": {
+        "maps": 881,
+        "wholeKnownSeries": 421,
+        "mapsInWholeSeries": 881
+      },
+      "raw": {
+        "maps": 881,
+        "wholeKnownSeries": 421,
+        "mapsInWholeSeries": 881
+      },
+      "lanes": {
+        "maps": 881,
+        "wholeKnownSeries": 421,
+        "mapsInWholeSeries": 881
+      },
+      "physicalLanes": {
+        "maps": 854,
+        "wholeKnownSeries": 394,
+        "mapsInWholeSeries": 820
+      },
+      "uniqueMidEachSide": {
+        "maps": 688,
+        "wholeKnownSeries": 266,
+        "mapsInWholeSeries": 532
+      },
+      "providerPositions": {
+        "maps": 881,
+        "wholeKnownSeries": 421,
+        "mapsInWholeSeries": 881
+      },
+      "laneGpmPositions": {
+        "maps": 655,
+        "wholeKnownSeries": 245,
+        "mapsInWholeSeries": 486
+      },
+      "goldXpAt10": {
+        "maps": 881,
+        "wholeKnownSeries": 421,
+        "mapsInWholeSeries": 881
+      },
+      "assignedByDraft": {
+        "maps": 0,
+        "wholeKnownSeries": 0,
+        "mapsInWholeSeries": 0
+      }
+    },
+    "validation": {
+      "identity": {
+        "maps": 306,
+        "wholeKnownSeries": 170,
+        "mapsInWholeSeries": 306
+      },
+      "raw": {
+        "maps": 306,
+        "wholeKnownSeries": 170,
+        "mapsInWholeSeries": 306
+      },
+      "lanes": {
+        "maps": 306,
+        "wholeKnownSeries": 170,
+        "mapsInWholeSeries": 306
+      },
+      "physicalLanes": {
+        "maps": 303,
+        "wholeKnownSeries": 167,
+        "mapsInWholeSeries": 301
+      },
+      "uniqueMidEachSide": {
+        "maps": 231,
+        "wholeKnownSeries": 109,
+        "mapsInWholeSeries": 177
+      },
+      "providerPositions": {
+        "maps": 306,
+        "wholeKnownSeries": 170,
+        "mapsInWholeSeries": 306
+      },
+      "laneGpmPositions": {
+        "maps": 220,
+        "wholeKnownSeries": 102,
+        "mapsInWholeSeries": 161
+      },
+      "goldXpAt10": {
+        "maps": 306,
+        "wholeKnownSeries": 170,
+        "mapsInWholeSeries": 306
+      },
+      "assignedByDraft": {
+        "maps": 0,
+        "wholeKnownSeries": 0,
+        "mapsInWholeSeries": 0
+      }
+    },
+    "calibration": {
+      "identity": {
+        "maps": 284,
+        "wholeKnownSeries": 124,
+        "mapsInWholeSeries": 284
+      },
+      "raw": {
+        "maps": 284,
+        "wholeKnownSeries": 124,
+        "mapsInWholeSeries": 284
+      },
+      "lanes": {
+        "maps": 284,
+        "wholeKnownSeries": 124,
+        "mapsInWholeSeries": 284
+      },
+      "physicalLanes": {
+        "maps": 281,
+        "wholeKnownSeries": 121,
+        "mapsInWholeSeries": 277
+      },
+      "uniqueMidEachSide": {
+        "maps": 231,
+        "wholeKnownSeries": 81,
+        "mapsInWholeSeries": 178
+      },
+      "providerPositions": {
+        "maps": 283,
+        "wholeKnownSeries": 123,
+        "mapsInWholeSeries": 282
+      },
+      "laneGpmPositions": {
+        "maps": 225,
+        "wholeKnownSeries": 75,
+        "mapsInWholeSeries": 164
+      },
+      "goldXpAt10": {
+        "maps": 284,
+        "wholeKnownSeries": 124,
+        "mapsInWholeSeries": 284
+      },
+      "assignedByDraft": {
+        "maps": 0,
+        "wholeKnownSeries": 0,
+        "mapsInWholeSeries": 0
+      }
+    },
+    "development_test": {
+      "identity": {
+        "maps": 186,
+        "wholeKnownSeries": 85,
+        "mapsInWholeSeries": 184
+      },
+      "raw": {
+        "maps": 121,
+        "wholeKnownSeries": 53,
+        "mapsInWholeSeries": 121
+      },
+      "lanes": {
+        "maps": 186,
+        "wholeKnownSeries": 85,
+        "mapsInWholeSeries": 184
+      },
+      "physicalLanes": {
+        "maps": 119,
+        "wholeKnownSeries": 51,
+        "mapsInWholeSeries": 115
+      },
+      "uniqueMidEachSide": {
+        "maps": 157,
+        "wholeKnownSeries": 59,
+        "mapsInWholeSeries": 118
+      },
+      "providerPositions": {
+        "maps": 121,
+        "wholeKnownSeries": 53,
+        "mapsInWholeSeries": 121
+      },
+      "laneGpmPositions": {
+        "maps": 149,
+        "wholeKnownSeries": 53,
+        "mapsInWholeSeries": 105
+      },
+      "goldXpAt10": {
+        "maps": 121,
+        "wholeKnownSeries": 53,
+        "mapsInWholeSeries": 121
+      },
+      "assignedByDraft": {
+        "maps": 0,
+        "wholeKnownSeries": 0,
+        "mapsInWholeSeries": 0
+      }
+    }
+  }
+}
