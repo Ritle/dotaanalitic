@@ -1,0 +1,958 @@
+{
+  "format": "h3-official-release-window-coverage-v1",
+  "inputs": {
+    "sources": [
+      ".tools/h3-official-release-window-sources.json",
+      "d651be421631ef72740a2799df854e81270b317286f0c8efa58868e6e45ebbb0"
+    ],
+    "history": [
+      ".tools/s3-04-h3-pair-history.json",
+      "afb07045ac57e8f9178d08b9be0dcfa8add182592c03b975cdbfed50d659360d"
+    ],
+    "metadata": [
+      ".tools/s304-r2-metadata-r1.json",
+      "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7"
+    ],
+    "targets": [
+      "docs/evidence/s3-04-h3-pair-coverage.json",
+      "fb8251946eab6d38a7853f85829b82afd8207f87fba9b4488e8edc4d3be84a6d"
+    ]
+  },
+  "scope": "exposed_development_only",
+  "timeBasis": "first_tracker_commit_for_release_build_inclusive_to_next_steam_inf_commit_exclusive",
+  "seriesBasis": "all_known_members_in_frozen_metadata",
+  "patchConfirmationFromDates": false,
+  "historyMaps": 2243,
+  "targetMaps": 1657,
+  "identifiedWindows": 7,
+  "candidates": {
+    "maps": 9,
+    "wholeObservedSeries": 5,
+    "mapsInWholeSeries": 9
+  },
+  "bothBlocks": {
+    "maps": 0,
+    "wholeObservedSeries": 0,
+    "mapsInWholeSeries": 0
+  },
+  "partitions": {
+    "train": {
+      "candidates": {
+        "maps": 1,
+        "wholeObservedSeries": 1,
+        "mapsInWholeSeries": 1
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      }
+    },
+    "validation": {
+      "candidates": {
+        "maps": 8,
+        "wholeObservedSeries": 4,
+        "mapsInWholeSeries": 8
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      }
+    },
+    "calibration": {
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      }
+    },
+    "development_test": {
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      }
+    }
+  },
+  "wholeSeries": [],
+  "releases": [
+    {
+      "patch": "7.37e",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/7213172232675131677",
+      "steamBuildId": null,
+      "window": null,
+      "announcementSensitivity": {
+        "publishedAt": "2024-11-20T00:42:02Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "missing_official_build_id",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.38",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/737004388447420793",
+      "steamBuildId": null,
+      "window": null,
+      "announcementSensitivity": {
+        "publishedAt": "2025-02-19T00:51:57Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "missing_official_build_id",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.38b",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/536595207289834049",
+      "steamBuildId": null,
+      "window": null,
+      "announcementSensitivity": {
+        "publishedAt": "2025-03-04T19:38:44Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "missing_official_build_id",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.38c",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/536597739399545004",
+      "steamBuildId": null,
+      "window": null,
+      "announcementSensitivity": {
+        "publishedAt": "2025-03-27T21:24:30Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "missing_official_build_id",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.39",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/591771368562885829",
+      "steamBuildId": null,
+      "window": null,
+      "announcementSensitivity": {
+        "publishedAt": "2025-05-22T22:08:03Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "missing_official_build_id",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.39b",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/536603447519085192",
+      "steamBuildId": null,
+      "window": null,
+      "announcementSensitivity": {
+        "publishedAt": "2025-05-29T23:36:02Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "missing_official_build_id",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.39c",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/536605349656920750",
+      "steamBuildId": null,
+      "window": null,
+      "announcementSensitivity": {
+        "publishedAt": "2025-06-24T21:00:40Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "missing_official_build_id",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.39d",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/536608520511946803",
+      "steamBuildId": 19488522,
+      "window": {
+        "from": "2025-08-05T20:52:20Z",
+        "until": "2025-08-06T00:51:06Z",
+        "serverVersion": "6500",
+        "nextServerVersion": "6501",
+        "releaseRevision": "56032bb72f94ad945c2d2f54e569889849b5b89b",
+        "nextRevision": "d4e7fce303da44797805f08280fafcc1e92b4ebb"
+      },
+      "announcementSensitivity": {
+        "publishedAt": "2025-08-05T20:39:01Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "identified_window",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.39e",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/530984728991368731",
+      "steamBuildId": null,
+      "window": null,
+      "announcementSensitivity": {
+        "publishedAt": "2025-10-02T22:24:18Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "missing_official_build_id",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.40",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/533243594419470468",
+      "steamBuildId": null,
+      "window": null,
+      "announcementSensitivity": {
+        "publishedAt": "2025-12-16T00:07:34Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "missing_official_build_id",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.40b",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/517481543704249947",
+      "steamBuildId": 21299299,
+      "window": {
+        "from": "2025-12-23T23:05:43Z",
+        "until": "2025-12-23T23:52:08Z",
+        "serverVersion": "6662",
+        "nextServerVersion": "6663",
+        "releaseRevision": "a2244ab0d9da7be47ad7c919ad44b6cef4d2c694",
+        "nextRevision": "110b65d703e437a1b9d37aeded4d15d2903fb797"
+      },
+      "announcementSensitivity": {
+        "publishedAt": "2025-12-23T23:05:02Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "identified_window",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.40c",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/537750912402194536",
+      "steamBuildId": 21593728,
+      "window": {
+        "from": "2026-01-22T00:25:18Z",
+        "until": "2026-01-22T21:49:49Z",
+        "serverVersion": "6676",
+        "nextServerVersion": "6678",
+        "releaseRevision": "a8e5b8cbcd3f18323a48a299ed90aae9f22c2a33",
+        "nextRevision": "7135eac48ddec48507f656e64caab9dec230cac5"
+      },
+      "announcementSensitivity": {
+        "publishedAt": "2026-01-22T00:20:58Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "identified_window",
+      "historyMaps": [
+        "8659509268",
+        "8659598928",
+        "8659687753"
+      ],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.41",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/512986184073347349",
+      "steamBuildId": 22503275,
+      "window": {
+        "from": "2026-03-25T18:32:00Z",
+        "until": "2026-03-25T21:05:12Z",
+        "serverVersion": "6734",
+        "nextServerVersion": "6735",
+        "releaseRevision": "9ac6ae1fa41f25c51ede621806941ba46874c664",
+        "nextRevision": "163c405b22047145b63a52e3b190c533714b8916"
+      },
+      "announcementSensitivity": {
+        "publishedAt": "2026-03-24T23:43:44Z",
+        "candidates": {
+          "maps": 18,
+          "wholeObservedSeries": 10,
+          "mapsInWholeSeries": 18
+        },
+        "bothBlocks": {
+          "maps": 4,
+          "wholeObservedSeries": 2,
+          "mapsInWholeSeries": 3
+        },
+        "supportedIds": [
+          "8743439281",
+          "8743542356",
+          "8743555498",
+          "8743688613"
+        ]
+      },
+      "status": "identified_window",
+      "historyMaps": [
+        "8743783853"
+      ],
+      "candidates": {
+        "maps": 1,
+        "wholeObservedSeries": 1,
+        "mapsInWholeSeries": 1
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": [
+        {
+          "matchId": "8743783853",
+          "seriesKey": "[\"opendota\",\"1079023\"]",
+          "partition": "train",
+          "coverage": {
+            "priorMaps": 0,
+            "allyA": 0,
+            "allyB": 0,
+            "enemy": 0
+          },
+          "witnesses": [],
+          "bothBlocks": false
+        }
+      ]
+    },
+    {
+      "patch": "7.41a",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/540008597092827140",
+      "steamBuildId": null,
+      "window": null,
+      "announcementSensitivity": {
+        "publishedAt": "2026-03-27T22:15:21Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "missing_official_build_id",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.41b",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/540009050284231394",
+      "steamBuildId": null,
+      "window": null,
+      "announcementSensitivity": {
+        "publishedAt": "2026-04-07T20:24:46Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "missing_official_build_id",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.41c",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/681874975890606524",
+      "steamBuildId": 23117868,
+      "window": {
+        "from": "2026-05-06T22:18:50Z",
+        "until": "2026-05-07T05:38:04Z",
+        "serverVersion": "6784",
+        "nextServerVersion": "6785",
+        "releaseRevision": "86ed410419772724ef72bee558bf2ac8466f1988",
+        "nextRevision": "ae1d4d47bcced7cee0831b9715bbe5e39e25c6b9"
+      },
+      "announcementSensitivity": {
+        "publishedAt": "2026-05-06T22:17:55Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "identified_window",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.41d",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/672870947178414451",
+      "steamBuildId": 23576397,
+      "window": {
+        "from": "2026-06-05T00:54:39Z",
+        "until": "2026-06-05T18:54:20Z",
+        "serverVersion": "6799",
+        "nextServerVersion": "6800",
+        "releaseRevision": "fbb9fd9f0aebfe458dfd3e9f754af6bdc7f36a6b",
+        "nextRevision": "fd7433d0fe6f5974906158b3509976ca22f31966"
+      },
+      "announcementSensitivity": {
+        "publishedAt": "2026-06-05T00:45:14Z",
+        "candidates": {
+          "maps": 8,
+          "wholeObservedSeries": 4,
+          "mapsInWholeSeries": 8
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "identified_window",
+      "historyMaps": [
+        "8839123109",
+        "8839193447",
+        "8839284303",
+        "8839366504",
+        "8839371536",
+        "8839494962",
+        "8839625815",
+        "8839717574"
+      ],
+      "candidates": {
+        "maps": 8,
+        "wholeObservedSeries": 4,
+        "mapsInWholeSeries": 8
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": [
+        {
+          "matchId": "8839123109",
+          "seriesKey": "[\"opendota\",\"1106321\"]",
+          "partition": "validation",
+          "coverage": {
+            "priorMaps": 0,
+            "allyA": 0,
+            "allyB": 0,
+            "enemy": 0
+          },
+          "witnesses": [],
+          "bothBlocks": false
+        },
+        {
+          "matchId": "8839193447",
+          "seriesKey": "[\"opendota\",\"1106321\"]",
+          "partition": "validation",
+          "coverage": {
+            "priorMaps": 0,
+            "allyA": 0,
+            "allyB": 0,
+            "enemy": 0
+          },
+          "witnesses": [],
+          "bothBlocks": false
+        },
+        {
+          "matchId": "8839284303",
+          "seriesKey": "[\"opendota\",\"1106358\"]",
+          "partition": "validation",
+          "coverage": {
+            "priorMaps": 2,
+            "allyA": 0,
+            "allyB": 0,
+            "enemy": 1
+          },
+          "witnesses": [
+            {
+              "matchId": "8839123109",
+              "radiantAlly": 0,
+              "direAlly": 0,
+              "enemy": 1
+            },
+            {
+              "matchId": "8839193447",
+              "radiantAlly": 0,
+              "direAlly": 0,
+              "enemy": 1
+            }
+          ],
+          "bothBlocks": false
+        },
+        {
+          "matchId": "8839366504",
+          "seriesKey": "[\"opendota\",\"1106358\"]",
+          "partition": "validation",
+          "coverage": {
+            "priorMaps": 2,
+            "allyA": 3,
+            "allyB": 0,
+            "enemy": 3
+          },
+          "witnesses": [
+            {
+              "matchId": "8839123109",
+              "radiantAlly": 3,
+              "direAlly": 0,
+              "enemy": 3
+            },
+            {
+              "matchId": "8839193447",
+              "radiantAlly": 1,
+              "direAlly": 0,
+              "enemy": 2
+            }
+          ],
+          "bothBlocks": false
+        },
+        {
+          "matchId": "8839371536",
+          "seriesKey": "[\"opendota\",\"1106316\"]",
+          "partition": "validation",
+          "coverage": {
+            "priorMaps": 3,
+            "allyA": 0,
+            "allyB": 0,
+            "enemy": 0
+          },
+          "witnesses": [],
+          "bothBlocks": false
+        },
+        {
+          "matchId": "8839494962",
+          "seriesKey": "[\"opendota\",\"1106425\"]",
+          "partition": "validation",
+          "coverage": {
+            "priorMaps": 5,
+            "allyA": 1,
+            "allyB": 0,
+            "enemy": 3
+          },
+          "witnesses": [
+            {
+              "matchId": "8839366504",
+              "radiantAlly": 1,
+              "direAlly": 0,
+              "enemy": 2
+            },
+            {
+              "matchId": "8839371536",
+              "radiantAlly": 0,
+              "direAlly": 0,
+              "enemy": 1
+            }
+          ],
+          "bothBlocks": false
+        },
+        {
+          "matchId": "8839625815",
+          "seriesKey": "[\"opendota\",\"1106425\"]",
+          "partition": "validation",
+          "coverage": {
+            "priorMaps": 5,
+            "allyA": 0,
+            "allyB": 0,
+            "enemy": 0
+          },
+          "witnesses": [],
+          "bothBlocks": false
+        },
+        {
+          "matchId": "8839717574",
+          "seriesKey": "[\"opendota\",\"1106425\"]",
+          "partition": "validation",
+          "coverage": {
+            "priorMaps": 5,
+            "allyA": 1,
+            "allyB": 0,
+            "enemy": 1
+          },
+          "witnesses": [
+            {
+              "matchId": "8839284303",
+              "radiantAlly": 0,
+              "direAlly": 0,
+              "enemy": 1
+            },
+            {
+              "matchId": "8839371536",
+              "radiantAlly": 1,
+              "direAlly": 0,
+              "enemy": 0
+            }
+          ],
+          "bothBlocks": false
+        }
+      ]
+    },
+    {
+      "patch": "7.41e",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/678505520073540066",
+      "steamBuildId": null,
+      "window": null,
+      "announcementSensitivity": {
+        "publishedAt": "2026-07-30T23:58:15Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "missing_official_build_id",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    },
+    {
+      "patch": "7.41f",
+      "announcement": "https://steamcommunity.com/games/dota2/announcements/detail/677383425371407610",
+      "steamBuildId": 25329722,
+      "window": {
+        "from": "2026-09-15T18:50:38Z",
+        "until": "2026-09-18T23:35:53Z",
+        "serverVersion": "6933",
+        "nextServerVersion": "6934",
+        "releaseRevision": "f61235b7975ff3be0131e57076191b61410c15ec",
+        "nextRevision": "e91305877d58ce217c49f922e510aa8fbbd241d0"
+      },
+      "announcementSensitivity": {
+        "publishedAt": "2026-09-15T18:44:25Z",
+        "candidates": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "bothBlocks": {
+          "maps": 0,
+          "wholeObservedSeries": 0,
+          "mapsInWholeSeries": 0
+        },
+        "supportedIds": []
+      },
+      "status": "identified_window",
+      "historyMaps": [],
+      "candidates": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "bothBlocks": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "rows": []
+    }
+  ]
+}
