@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createReadStream} from 'node:fs';
 import {link, mkdtemp, open, rmdir, unlink, writeFile} from 'node:fs/promises';
 import {basename, dirname, join} from 'node:path';
 import pg from 'pg';
 import {sha} from './exposure-ledger-core.mjs';
 
 const maxBytes = 16 * 1024 * 1024;
+const partBytes = 8 * 1024 * 1024;
+const multipartFormat = 'shared-research-multipart-v1';
 const indexPrefix = Buffer.from('{"format":"shared-research-report-v1",');
 const validSha = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const validName = value => typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,199}\.json$/.test(value);
@@ -12,8 +16,8 @@ const validFormat = value => typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,
 const [action, digest, path, ...extra] = process.argv.slice(2);
 assert((action === 'list-reports' && digest === undefined) ||
   (action === 'get-report' && validName(digest) && path && !extra.length) ||
-  (['put', 'get', 'publish-report'].includes(action) && validSha(digest) && path && !extra.length),
-  'usage: shared-research-artifact list-reports | get-report NAME LOCAL_FILE | put|get|publish-report SHA256 LOCAL_FILE');
+  (['put', 'get', 'publish-report', 'put-large', 'get-large'].includes(action) && validSha(digest) && path && !extra.length),
+  'usage: shared-research-artifact list-reports | get-report NAME LOCAL_FILE | put|get|publish-report|put-large|get-large SHA256 LOCAL_FILE');
 const value = process.env.RESEARCH_DATABASE_URL;
 assert(value && URL.canParse(value), 'Valid RESEARCH_DATABASE_URL required');
 const url = new URL(value);
@@ -34,11 +38,11 @@ async function readInput() {
   }
 }
 
-async function saveOutput(bytes) {
+async function saveOutput(write) {
   const dir = await mkdtemp(join(dirname(path), '.research-download-'));
   const staged = join(dir, 'complete');
   try {
-    await writeFile(staged, bytes, {flag: 'wx', mode: 0o600, flush: true});
+    await write(staged);
     await link(staged, path);
   } finally {
     await unlink(staged).catch(error => { if (error.code !== 'ENOENT') throw error; });
@@ -66,14 +70,76 @@ async function listReports() {
   });
 }
 
-async function download(expected) {
+async function readStored(expected) {
   const {rows} = await db.query('SELECT body FROM public.research_artifacts WHERE sha256=$1', [expected]);
   assert(rows.length === 1, 'No artifact found for this SHA-256');
   const body = rows[0].body;
   assert(Buffer.isBuffer(body) && body.length > 0 && body.length <= maxBytes, 'Invalid stored artifact size');
   assert.equal(sha(body), expected, 'Downloaded artifact does not match the expected SHA-256');
-  await saveOutput(body);
+  return body;
+}
+
+async function download(expected) {
+  const body = await readStored(expected);
+  await saveOutput(staged => writeFile(staged, body, {flag:'wx', mode:0o600, flush:true}));
   console.log(JSON.stringify({status:'downloaded',sha256:expected,bytes:body.length}));
+}
+
+async function putLarge() {
+  const input = await open(path, 'r');
+  try {
+    const info = await input.stat();
+    assert(info.isFile() && Number.isSafeInteger(info.size) && info.size > maxBytes,
+      'Expected a regular file larger than 16 MiB');
+    const hash = createHash('sha256');
+    const parts = [];
+    let size = 0;
+    await db.query('BEGIN');
+    for await (const bytes of createReadStream(path, {fd:input.fd, autoClose:false, highWaterMark:partBytes})) {
+      hash.update(bytes);
+      size += bytes.length;
+      const id = sha(bytes);
+      await store(id, bytes);
+      parts.push({sha256:id, bytes:bytes.length});
+    }
+    assert.equal(size,info.size,'File size changed while uploading');
+    assert.equal(hash.digest('hex'),digest,'Large file does not match the expected SHA-256');
+    const manifest = Buffer.from(JSON.stringify({format:multipartFormat,sha256:digest,bytes:size,parts}));
+    assert(manifest.length <= maxBytes,'Large-file manifest exceeds the registry limit');
+    const manifestSha256 = sha(manifest);
+    const result = await store(manifestSha256, manifest);
+    await db.query('COMMIT');
+    console.log(JSON.stringify({status:result.rowCount === 1 ? 'stored' : 'already_stored',
+      sha256:digest,manifestSha256,bytes:size,parts:parts.length}));
+  } finally {
+    await input.close();
+  }
+}
+
+async function getLarge() {
+  const manifest = JSON.parse((await readStored(digest)).toString('utf8'));
+  assert(manifest?.format === multipartFormat && validSha(manifest.sha256) &&
+    Number.isSafeInteger(manifest.bytes) && manifest.bytes > maxBytes && Array.isArray(manifest.parts) &&
+    manifest.parts.every(part => validSha(part?.sha256) && Number.isInteger(part.bytes) && part.bytes > 0 && part.bytes <= partBytes) &&
+    manifest.parts.reduce((total,part) => total + part.bytes,0) === manifest.bytes,'Invalid large-file manifest');
+  const hash = createHash('sha256');
+  await saveOutput(async staged => {
+    const file = await open(staged, 'wx', 0o600);
+    try {
+      for (const part of manifest.parts) {
+        const bytes = await readStored(part.sha256);
+        assert.equal(bytes.length,part.bytes,'Part size does not match the manifest');
+        hash.update(bytes);
+        await file.writeFile(bytes);
+      }
+      assert.equal(hash.digest('hex'),manifest.sha256,'Reassembled file does not match the expected SHA-256');
+      await file.sync();
+    } finally {
+      await file.close();
+    }
+  });
+  console.log(JSON.stringify({status:'downloaded',sha256:manifest.sha256,manifestSha256:digest,
+    bytes:manifest.bytes,parts:manifest.parts.length}));
 }
 
 try {
@@ -97,6 +163,10 @@ try {
   } else if (action === 'put') {
     const result = await store(digest,bytes);
     console.log(JSON.stringify({status: result.rowCount === 1 ? 'stored' : 'already_stored', sha256: digest, bytes: bytes.length}));
+  } else if (action === 'put-large') {
+    await putLarge();
+  } else if (action === 'get-large') {
+    await getLarge();
   } else {
     await download(digest);
   }

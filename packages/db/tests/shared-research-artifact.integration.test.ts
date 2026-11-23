@@ -46,6 +46,25 @@ it('shares immutable exact bytes and refuses altered inputs or existing destinat
     expect(JSON.parse((await run('get-report', 'pc2-report.json', downloaded)).stdout).sha256).toBe(reportDigest);
     expect(await readFile(downloaded)).toEqual(reportBytes);
     await expect(run('get-report', 'missing.json', downloaded)).rejects.toMatchObject({stderr:expect.stringContaining('No published report')});
+    const largeInput = join(directory, 'large.bin'), largeOutput = join(directory, 'large-copy.bin');
+    const largeBytes = Buffer.alloc(16 * 1024 * 1024 + 5, 42);
+    const largeDigest = sha(largeBytes);
+    const partDigest = sha(largeBytes.subarray(0, 8 * 1024 * 1024));
+    await writeFile(largeInput, largeBytes);
+    await expect(run('put-large', sha('wrong source digest'), largeInput)).rejects.toMatchObject({
+      stderr:expect.stringContaining('Large file does not match the expected SHA-256')
+    });
+    expect((await sql`SELECT 1 FROM research_artifacts WHERE sha256 = ${partDigest}`.execute(database.db)).rows).toEqual([]);
+    const large = JSON.parse((await run('put-large', largeDigest, largeInput)).stdout);
+    expect(large).toMatchObject({status:'stored',sha256:largeDigest,bytes:largeBytes.length,parts:3});
+    expect(JSON.parse((await run('put-large', largeDigest, largeInput)).stdout)).toMatchObject({
+      status:'already_stored',manifestSha256:large.manifestSha256
+    });
+    expect(JSON.parse((await run('get-large', large.manifestSha256, largeOutput)).stdout)).toMatchObject({
+      status:'downloaded',sha256:largeDigest
+    });
+    expect(sha(await readFile(largeOutput))).toBe(largeDigest);
+    await expect(run('get-large', large.manifestSha256, largeOutput)).rejects.toMatchObject({stderr:expect.stringContaining('EEXIST')});
     await expect(sql`INSERT INTO research_artifacts(sha256, body) VALUES (${sha('wrong')}, ${bytes})`.execute(database.db))
       .rejects.toMatchObject({code:'23514'});
     await expect(sql`DELETE FROM research_artifacts`.execute(database.db)).rejects.toThrow('Immutable');
