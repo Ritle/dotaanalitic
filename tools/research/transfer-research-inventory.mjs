@@ -90,6 +90,8 @@ try {
 }
 
 const exec = promisify(execFile);
+const artifactCli = process.env.RESEARCH_ARTIFACT_CLI ?? 'tools/research/shared-research-artifact.mjs';
+assert(/^tools\/research\/shared-research-artifact(?:-[a-z0-9-]+)?\.mjs$/.test(artifactCli),'Invalid artifact CLI path');
 const pending = [...groups.values()].filter(group => !known.has(group.sha256) && group.bytes > 0);
 const results = [];
 for (const file of pending.slice(0,limit)) {
@@ -109,7 +111,7 @@ for (const file of pending.slice(0,limit)) {
     assert(source,'No current local copy with the inventoried size');
     const large = file.bytes > maxBytes;
     const {stdout} = await exec(process.execPath, [
-      'tools/research/shared-research-artifact.mjs',large?'put-large':'put',file.sha256,source
+      artifactCli,large?'put-large':'put',file.sha256,source
     ]);
     const result = JSON.parse(stdout);
     const locator = large ? result.manifestSha256 : result.sha256;
