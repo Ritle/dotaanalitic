@@ -68,7 +68,7 @@ def classify(slots, roles):
     return sets
 
 
-def build():
+def practice_inputs():
     maps, _, targets, groups = load_inputs()
     ledger = read_pinned(LEDGER.as_posix(), INPUTS[LEDGER.as_posix()])
     require(ledger['inputs'] == PINS and ledger['predictions'].keys() == maps.keys(), 'Different frozen targets')
@@ -85,6 +85,11 @@ def build():
                 'Role from different receipt')
         positions[mid] = {identity(p): role for p, role in zip(m['members'], reference(m['members']), strict=True)}
 
+    return maps, targets, groups, ledger, features, history, positions
+
+
+def build():
+    maps, targets, groups, ledger, features, history, positions = practice_inputs()
     observations = defaultdict(Counter)
     slot_coverage = defaultdict(Counter)
     map_sets = defaultdict(lambda: defaultdict(set))
