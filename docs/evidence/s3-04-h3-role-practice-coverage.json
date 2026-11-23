@@ -1,0 +1,525 @@
+{
+  "format": "h3-role-practice-coverage-v1",
+  "scope": "exposed_h2_development_only",
+  "inputs": {
+    ".tools/h3-role-lane-sources-r1.json": "8a9274598eefe128f909196510f9b88d84018f7e6ea89390c10eb0ce8700f89f",
+    ".tools/s304-r2-metadata-r1.json": "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7",
+    "docs/evidence/s3-04-h3-pair-coverage.json": "fb8251946eab6d38a7853f85829b82afd8207f87fba9b4488e8edc4d3be84a6d",
+    ".tools/s304-hero-dataset-r1/features.json": "cf90f79e27efda760848e2bfa47f5a081cc0c5c9c282b24e9bc58dd53832e934",
+    ".tools/s3-04-h3-pair-history.json": "afb07045ac57e8f9178d08b9be0dcfa8add182592c03b975cdbfed50d659360d",
+    ".tools/h3-expected-positions-r1.json": "dde01501d5b67f7fbcff5f79e71ce005a7f91fb1570761efe96999711bdceb16"
+  },
+  "lookbackDays": 90,
+  "partitions": {
+    "all": {
+      "retrospective": {
+        "practiceObservations": {
+          "allRoles": 59340,
+          "samePosition": 49355,
+          "otherPosition": 2079,
+          "unknownExpectedPosition": 182,
+          "unknownHistoricalPosition": 7724
+        },
+        "playerSlotsWithPractice": {
+          "allRoles": 12620,
+          "samePosition": 11141
+        },
+        "coverage": {
+          "targets": {
+            "maps": 1657,
+            "wholeObservedSeries": 800,
+            "mapsInWholeSeries": 1655
+          },
+          "allRolesBothSidesRepresented": {
+            "maps": 1617,
+            "wholeObservedSeries": 764,
+            "mapsInWholeSeries": 1575
+          },
+          "allRolesAllTen": {
+            "maps": 266,
+            "wholeObservedSeries": 49,
+            "mapsInWholeSeries": 74
+          },
+          "twoValidExpectedFives": {
+            "maps": 1372,
+            "wholeObservedSeries": 669,
+            "mapsInWholeSeries": 1372
+          },
+          "samePositionBothSidesRepresented": {
+            "maps": 1456,
+            "wholeObservedSeries": 682,
+            "mapsInWholeSeries": 1408
+          },
+          "samePositionAllTen": {
+            "maps": 200,
+            "wholeObservedSeries": 39,
+            "mapsInWholeSeries": 58
+          },
+          "allTenWithValidExpectedFives": {
+            "maps": 200,
+            "wholeObservedSeries": 39,
+            "mapsInWholeSeries": 58
+          }
+        }
+      },
+      "receiptBeforeStart": {
+        "practiceObservations": {
+          "allRoles": 7,
+          "samePosition": 7,
+          "otherPosition": 0,
+          "unknownExpectedPosition": 0,
+          "unknownHistoricalPosition": 0
+        },
+        "playerSlotsWithPractice": {
+          "allRoles": 6,
+          "samePosition": 6
+        },
+        "coverage": {
+          "targets": {
+            "maps": 1657,
+            "wholeObservedSeries": 800,
+            "mapsInWholeSeries": 1655
+          },
+          "allRolesBothSidesRepresented": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allRolesAllTen": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "twoValidExpectedFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "samePositionBothSidesRepresented": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "samePositionAllTen": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allTenWithValidExpectedFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          }
+        }
+      }
+    },
+    "train": {
+      "retrospective": {
+        "practiceObservations": {
+          "allRoles": 30006,
+          "samePosition": 23129,
+          "otherPosition": 1283,
+          "unknownExpectedPosition": 102,
+          "unknownHistoricalPosition": 5492
+        },
+        "playerSlotsWithPractice": {
+          "allRoles": 6649,
+          "samePosition": 5709
+        },
+        "coverage": {
+          "targets": {
+            "maps": 881,
+            "wholeObservedSeries": 421,
+            "mapsInWholeSeries": 881
+          },
+          "allRolesBothSidesRepresented": {
+            "maps": 860,
+            "wholeObservedSeries": 402,
+            "mapsInWholeSeries": 837
+          },
+          "allRolesAllTen": {
+            "maps": 131,
+            "wholeObservedSeries": 17,
+            "mapsInWholeSeries": 32
+          },
+          "twoValidExpectedFives": {
+            "maps": 749,
+            "wholeObservedSeries": 363,
+            "mapsInWholeSeries": 749
+          },
+          "samePositionBothSidesRepresented": {
+            "maps": 763,
+            "wholeObservedSeries": 357,
+            "mapsInWholeSeries": 746
+          },
+          "samePositionAllTen": {
+            "maps": 79,
+            "wholeObservedSeries": 9,
+            "mapsInWholeSeries": 18
+          },
+          "allTenWithValidExpectedFives": {
+            "maps": 79,
+            "wholeObservedSeries": 9,
+            "mapsInWholeSeries": 18
+          }
+        }
+      },
+      "receiptBeforeStart": {
+        "practiceObservations": {
+          "allRoles": 0,
+          "samePosition": 0,
+          "otherPosition": 0,
+          "unknownExpectedPosition": 0,
+          "unknownHistoricalPosition": 0
+        },
+        "playerSlotsWithPractice": {
+          "allRoles": 0,
+          "samePosition": 0
+        },
+        "coverage": {
+          "targets": {
+            "maps": 881,
+            "wholeObservedSeries": 421,
+            "mapsInWholeSeries": 881
+          },
+          "allRolesBothSidesRepresented": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allRolesAllTen": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "twoValidExpectedFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "samePositionBothSidesRepresented": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "samePositionAllTen": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allTenWithValidExpectedFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          }
+        }
+      }
+    },
+    "validation": {
+      "retrospective": {
+        "practiceObservations": {
+          "allRoles": 15503,
+          "samePosition": 14388,
+          "otherPosition": 558,
+          "unknownExpectedPosition": 16,
+          "unknownHistoricalPosition": 541
+        },
+        "playerSlotsWithPractice": {
+          "allRoles": 2511,
+          "samePosition": 2413
+        },
+        "coverage": {
+          "targets": {
+            "maps": 306,
+            "wholeObservedSeries": 170,
+            "mapsInWholeSeries": 306
+          },
+          "allRolesBothSidesRepresented": {
+            "maps": 299,
+            "wholeObservedSeries": 163,
+            "mapsInWholeSeries": 293
+          },
+          "allRolesAllTen": {
+            "maps": 86,
+            "wholeObservedSeries": 25,
+            "mapsInWholeSeries": 29
+          },
+          "twoValidExpectedFives": {
+            "maps": 273,
+            "wholeObservedSeries": 153,
+            "mapsInWholeSeries": 273
+          },
+          "samePositionBothSidesRepresented": {
+            "maps": 288,
+            "wholeObservedSeries": 157,
+            "mapsInWholeSeries": 279
+          },
+          "samePositionAllTen": {
+            "maps": 77,
+            "wholeObservedSeries": 23,
+            "mapsInWholeSeries": 27
+          },
+          "allTenWithValidExpectedFives": {
+            "maps": 77,
+            "wholeObservedSeries": 23,
+            "mapsInWholeSeries": 27
+          }
+        }
+      },
+      "receiptBeforeStart": {
+        "practiceObservations": {
+          "allRoles": 0,
+          "samePosition": 0,
+          "otherPosition": 0,
+          "unknownExpectedPosition": 0,
+          "unknownHistoricalPosition": 0
+        },
+        "playerSlotsWithPractice": {
+          "allRoles": 0,
+          "samePosition": 0
+        },
+        "coverage": {
+          "targets": {
+            "maps": 306,
+            "wholeObservedSeries": 170,
+            "mapsInWholeSeries": 306
+          },
+          "allRolesBothSidesRepresented": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allRolesAllTen": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "twoValidExpectedFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "samePositionBothSidesRepresented": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "samePositionAllTen": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allTenWithValidExpectedFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          }
+        }
+      }
+    },
+    "calibration": {
+      "retrospective": {
+        "practiceObservations": {
+          "allRoles": 9524,
+          "samePosition": 8712,
+          "otherPosition": 176,
+          "unknownExpectedPosition": 22,
+          "unknownHistoricalPosition": 614
+        },
+        "playerSlotsWithPractice": {
+          "allRoles": 2195,
+          "samePosition": 2057
+        },
+        "coverage": {
+          "targets": {
+            "maps": 284,
+            "wholeObservedSeries": 124,
+            "mapsInWholeSeries": 284
+          },
+          "allRolesBothSidesRepresented": {
+            "maps": 282,
+            "wholeObservedSeries": 122,
+            "mapsInWholeSeries": 280
+          },
+          "allRolesAllTen": {
+            "maps": 42,
+            "wholeObservedSeries": 7,
+            "mapsInWholeSeries": 13
+          },
+          "twoValidExpectedFives": {
+            "maps": 254,
+            "wholeObservedSeries": 110,
+            "mapsInWholeSeries": 254
+          },
+          "samePositionBothSidesRepresented": {
+            "maps": 264,
+            "wholeObservedSeries": 112,
+            "mapsInWholeSeries": 258
+          },
+          "samePositionAllTen": {
+            "maps": 38,
+            "wholeObservedSeries": 7,
+            "mapsInWholeSeries": 13
+          },
+          "allTenWithValidExpectedFives": {
+            "maps": 38,
+            "wholeObservedSeries": 7,
+            "mapsInWholeSeries": 13
+          }
+        }
+      },
+      "receiptBeforeStart": {
+        "practiceObservations": {
+          "allRoles": 0,
+          "samePosition": 0,
+          "otherPosition": 0,
+          "unknownExpectedPosition": 0,
+          "unknownHistoricalPosition": 0
+        },
+        "playerSlotsWithPractice": {
+          "allRoles": 0,
+          "samePosition": 0
+        },
+        "coverage": {
+          "targets": {
+            "maps": 284,
+            "wholeObservedSeries": 124,
+            "mapsInWholeSeries": 284
+          },
+          "allRolesBothSidesRepresented": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allRolesAllTen": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "twoValidExpectedFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "samePositionBothSidesRepresented": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "samePositionAllTen": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allTenWithValidExpectedFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          }
+        }
+      }
+    },
+    "development_test": {
+      "retrospective": {
+        "practiceObservations": {
+          "allRoles": 4307,
+          "samePosition": 3126,
+          "otherPosition": 62,
+          "unknownExpectedPosition": 42,
+          "unknownHistoricalPosition": 1077
+        },
+        "playerSlotsWithPractice": {
+          "allRoles": 1265,
+          "samePosition": 962
+        },
+        "coverage": {
+          "targets": {
+            "maps": 186,
+            "wholeObservedSeries": 85,
+            "mapsInWholeSeries": 184
+          },
+          "allRolesBothSidesRepresented": {
+            "maps": 176,
+            "wholeObservedSeries": 77,
+            "mapsInWholeSeries": 165
+          },
+          "allRolesAllTen": {
+            "maps": 7,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "twoValidExpectedFives": {
+            "maps": 96,
+            "wholeObservedSeries": 43,
+            "mapsInWholeSeries": 96
+          },
+          "samePositionBothSidesRepresented": {
+            "maps": 141,
+            "wholeObservedSeries": 56,
+            "mapsInWholeSeries": 125
+          },
+          "samePositionAllTen": {
+            "maps": 6,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allTenWithValidExpectedFives": {
+            "maps": 6,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          }
+        }
+      },
+      "receiptBeforeStart": {
+        "practiceObservations": {
+          "allRoles": 7,
+          "samePosition": 7,
+          "otherPosition": 0,
+          "unknownExpectedPosition": 0,
+          "unknownHistoricalPosition": 0
+        },
+        "playerSlotsWithPractice": {
+          "allRoles": 6,
+          "samePosition": 6
+        },
+        "coverage": {
+          "targets": {
+            "maps": 186,
+            "wholeObservedSeries": 85,
+            "mapsInWholeSeries": 184
+          },
+          "allRolesBothSidesRepresented": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allRolesAllTen": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "twoValidExpectedFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "samePositionBothSidesRepresented": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "samePositionAllTen": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "allTenWithValidExpectedFives": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          }
+        }
+      }
+    }
+  }
+}
