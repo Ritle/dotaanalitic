@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {reviewHistoricalBo3} from '../../tools/research/review-historical-bo3-exposure.mjs';
+import {reviewHistoricalBo3Provenance} from '../../tools/research/review-historical-bo3-provenance.mjs';
 import {SERIES_RELEASE_SCOPE} from '../../tools/research/series-release-scope.mjs';
 
 const cutoff = Date.parse(SERIES_RELEASE_SCOPE.completedBefore) / 1000;
@@ -37,4 +38,20 @@ test('rejects duplicated map rows and unexpected columns', () => {
   const row = map(1, 11, cutoff - 4000);
   assert.throws(() => reviewHistoricalBo3([snapshot([row, row])], exposure, {}), /repeated map ID/);
   assert.throws(() => reviewHistoricalBo3([snapshot([{...row, radiant_win: true}])], exposure, {}), /Unexpected map metadata columns/);
+});
+
+test('attributes the union of exclusions to every matching revision', () => {
+  const rows = [map(1, 11, cutoff - 4000), map(2, 11, cutoff - 2500),
+    map(3, 12, cutoff - 4000), map(4, 12, cutoff - 2500),
+    map(5, 13, cutoff - 4000), map(6, 13, cutoff - 2500)];
+  const source = (name, mapIds, openDotaSeriesIds) => ({source: name, inventory: {mapIds, openDotaSeriesIds}});
+  const inputs = [source('revision-a', ['2'], []), source('revision-b', ['3'], ['11'])];
+  const report = reviewHistoricalBo3Provenance([snapshot(rows)], inputs, {});
+  assert.deepEqual(report.editions[0].excludedSeries, [
+    {seriesId: '11', sources: ['revision-a', 'revision-b']},
+    {seriesId: '12', sources: ['revision-b']},
+  ]);
+  assert.deepEqual(report.editions[0].candidateSeriesIds, ['13']);
+  assert.equal(report.registrationAllowed, false);
+  assert.throws(() => reviewHistoricalBo3Provenance([snapshot(rows)], [source('bad', [2], [])], {}), /Invalid exposure inventory/);
 });

@@ -10,7 +10,7 @@ const cutoff = Date.parse(SERIES_RELEASE_SCOPE.completedBefore);
 const isId = value => typeof value === 'string' && /^[1-9]\d{0,18}$/.test(value);
 const isTimestamp = value => Number.isSafeInteger(Number(value)) && Number(value) > 0;
 
-export function reviewHistoricalBo3(snapshots, exposure, windows) {
+export function reviewHistoricalBo3(snapshots, exposure, windows, {includeExcludedSeriesIds = false} = {}) {
   const leagues = new Map();
   const maps = new Set();
   const groups = new Map();
@@ -21,6 +21,7 @@ export function reviewHistoricalBo3(snapshots, exposure, windows) {
       assert(isId(id) && !leagues.has(id), 'Invalid or repeated league ID');
       leagues.set(id, {leagueId: id, maps: 0, ungroupedMaps: 0, observedBo3: 0,
         excludedByExposure: 0, unresolved: 0, outsideMainWindow: 0, candidateSeriesIds: []});
+      if (includeExcludedSeriesIds) leagues.get(id).excludedSeriesIds = [];
     }
     const batchLeagues = new Set(ids);
     for (const row of rows) {
@@ -60,6 +61,7 @@ export function reviewHistoricalBo3(snapshots, exposure, windows) {
       entry.observedBo3++;
       if (exposure.openDotaSeriesIds.has(id) || group.some(row => exposure.mapIds.has(row.match_id))) {
         entry.excludedByExposure++;
+        if (includeExcludedSeriesIds) entry.excludedSeriesIds.push(id);
         continue;
       }
       const plausible = leagueIds.size === 1 && group.length >= 2 && group.length <= 3 && allStartsKnown &&
