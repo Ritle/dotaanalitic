@@ -1,0 +1,118 @@
+{
+  "format": "s3-09-shared-registry-overlap-summary-v1",
+  "checkedAt": "2026-11-23T00:34:00.000Z",
+  "detailedLocalReportSha256": "048d3f5e08726c98e59c518434dc90b49a43cf36c62a27ed7b58027d18388ed9",
+  "inputHashes": {
+    "draft-lab-h2-membership-review-20261123.json": "2b3a8aa327602e49ef0275cfaa5ec92faa6bef0e0697e9983fe075c9803b924f",
+    "draft-lab-h2-pc2-originals-20261123.json": "66869215a5a44da11ba2f8f11c3f4ae6f78f0e28883f382cb8dd3583a7136881",
+    "s3-09-series-exposure-review-r3.json": "86cee1b6ad83ab110f7f0bd4f3f4b898ff92057303601e4b5a424219d52a7b18",
+    "s3-09-wallachia-bo3-input-screen.json": "3376466f0304f5faa5456c1c975bf44d51885287d22eb369fc3dce4d99db0e8e",
+    "s3-09-wallachia-profile-elo.json": "e71559718585653f53b114662212398a46ee09cac96ddbdf3738486038aec610",
+    "s3-09-wallachia-series-registers.json.gz": "9a438091827ef04003face2cc5d4fa0119998b410bf10ea6dc6ec8ae8515c0d0",
+    "s3-09-blast-ix-collected-upcoming.json": "cec0799e72ef4af54440bb074b3d3320831e05a59cc8b67ec4119af280d8a1c4",
+    "series-validation-policy.json": "2c3e6dbabac4301329c022af637050d3dff1ada81a662ce41dc4272d1a57edaa",
+    "series-bo3-registration-plan.json": "f5bff3a8bc4e1336920d67d7014498753a54b1289fb04a4b1eb0bde8e2176109",
+    "series-bo3-esl-winter-plan-r2.json": "5dfdd9af2321a1e70fbec2b4da7e5f0a5a25edc50d1165fc40e6c8f82a38d7e0",
+    "series-bo3-later-plan-r2.json": "607c4fc7a3d6bb23a95d24b9a3be0d4cacc5683f48417aed3393b40f0e805476"
+  },
+  "shared": {
+    "revisions": [
+      "46f33cd082e1f89bb5dd15faeed829a953c8802046b7fcf7f02a1623da0d0481",
+      "657ef8fee7e5b1418daa87a689c9f26d3c8b3e53fc493172d001902e3972dbb3",
+      "a46d1d1f5c2e8ba81db33e599f3bebf9d6a63a60c7fad064d10e30c031ee9027",
+      "bd777386c576295bb8d3b0015a1ed47086cd244572f7f7b7e10a1a0ce8902113"
+    ],
+    "totals": {
+      "mapIds": 17220,
+      "openDotaSeriesIds": 7747,
+      "pandaScoreMeetingIds": 306
+    },
+    "unionSha256": "61a0180eb60dcc767133b13dfad07bf248ec688556d31c14b559c6c91f353ae8"
+  },
+  "wallachia": [
+    {
+      "openDotaLeagueId": "17891",
+      "pandaScoreEditionId": "9121",
+      "candidates": 37,
+      "checkedMaps": 88,
+      "candidatesWithSeriesIdOverlap": 37,
+      "candidatesWithMapIdOverlap": 37,
+      "previouslyReady": 36,
+      "previouslyReadyWithOverlap": 36,
+      "pandaScoreMeetings": 46,
+      "pandaScoreMeetingsWithOverlap": 46
+    },
+    {
+      "openDotaLeagueId": "18058",
+      "pandaScoreEditionId": "9264",
+      "candidates": 39,
+      "checkedMaps": 95,
+      "candidatesWithSeriesIdOverlap": 39,
+      "candidatesWithMapIdOverlap": 39,
+      "previouslyReady": 39,
+      "previouslyReadyWithOverlap": 39,
+      "pandaScoreMeetings": 46,
+      "pandaScoreMeetingsWithOverlap": 46
+    },
+    {
+      "openDotaLeagueId": "18358",
+      "pandaScoreEditionId": "9362",
+      "candidates": 39,
+      "checkedMaps": 95,
+      "candidatesWithSeriesIdOverlap": 39,
+      "candidatesWithMapIdOverlap": 39,
+      "previouslyReady": 38,
+      "previouslyReadyWithOverlap": 38,
+      "pandaScoreMeetings": 46,
+      "pandaScoreMeetingsWithOverlap": 46
+    }
+  ],
+  "blast": {
+    "pandaScoreEditionId": "11187",
+    "scheduledBo3": 33,
+    "registryMeetingIds": 14,
+    "metadataOnlyMeetingIds": 13,
+    "meetingIdsInBothLists": 0
+  },
+  "plans": [
+    {
+      "name": "series-bo3-registration-plan.json",
+      "before": "2026-11-19T23:00:00.000Z",
+      "issues": [
+        "SCOPE_WINDOW_STARTED",
+        "EDITION_SCOPE_UNCONFIRMED",
+        "EXPOSURE_INVENTORY_INCOMPLETE"
+      ],
+      "plannedBo3": 105,
+      "confirmedBo3": 33
+    },
+    {
+      "name": "series-bo3-esl-winter-plan-r2.json",
+      "before": "2026-12-01T00:00:00.000Z",
+      "issues": [
+        "EDITION_SCOPE_UNCONFIRMED",
+        "PLANNED_BO3_UNKNOWN",
+        "PLANNED_BO3_BELOW_MINIMUM",
+        "EXPOSURE_INVENTORY_INCOMPLETE"
+      ],
+      "plannedBo3": 72,
+      "confirmedBo3": 0
+    },
+    {
+      "name": "series-bo3-later-plan-r2.json",
+      "before": "2027-03-01T00:00:00.000Z",
+      "issues": [
+        "EDITION_SCOPE_UNCONFIRMED",
+        "PLANNED_BO3_UNKNOWN",
+        "PLANNED_BO3_BELOW_MINIMUM",
+        "EXPOSURE_INVENTORY_INCOMPLETE"
+      ],
+      "plannedBo3": 9,
+      "confirmedBo3": 0
+    }
+  ],
+  "globalInventoryComplete": false,
+  "targetOutcomesEvaluated": false,
+  "registrationAllowed": false,
+  "activationAllowed": false
+}
