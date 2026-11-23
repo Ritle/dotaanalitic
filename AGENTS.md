@@ -87,7 +87,9 @@ Before a new `Sx-yy` task, read `docs/CODEX_MODEL_ROUTING.md` and, when material
 4. Add/update tests (pure-function units, API integration, fixtures, DB where applicable); verify known edge cases.
 5. Run all checks that are currently available: `pnpm install --frozen-lockfile` (after lockfile generation), `pnpm typecheck`, `pnpm test`, `pnpm build`; do not claim checks passed if unavailable. First installation may need `pnpm install` because starter archive intentionally contains no generated lockfile.
 6. Update docs and `docs/PROGRESS.md`: what changed, tests run, unresolved issues and **exact next task**. Never silently mark an unimplemented item done.
-7. Deliver a short result: files changed, design decisions, test results, next action. Do not push or deploy unless asked.
+7. At the end of each completed task, make a local Conventional Commit with the changes for that task, when there are changes to commit. Check the staged files and preserve unrelated work. Deliver a short result with the commit, files changed, design decisions, test results and next action. Do not push or deploy unless asked.
+
+For concurrent work across sessions or PCs, follow [Parallel agent workflow](docs/PARALLEL_AGENT_WORKFLOW.md). Coordinate task ownership and affected areas in the [shared work log](docs/PARALLEL_WORK_LOG.md) before editing. Preserve existing task order, data gates and push authorization.
 
 ## 6. Coding conventions
 
