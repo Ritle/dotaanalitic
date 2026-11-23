@@ -1,0 +1,1299 @@
+{
+  "format": "wallachia-9-client-base-stats-v1",
+  "inputs": {
+    "docs/evidence/s3-04-h3-wallachia-archive-pilot.json": "7fb44ea7fd65ec9bd52696d2f94b01d37f781ec3d8de152a2e20249c54f59425",
+    ".tools/h3-wallachia-client-6934-sources.json": "d6afd831d85495a28563407c2c5e4fd3c6e76b4fd4d78568a962694db34d2af4",
+    ".tools/s304-dataset-capture-final.json": "40cf8e60752f0b7fd7dd304d1b4a1ebd04e85b2be2ff894d57daf89e2fc2d1d2",
+    ".tools/h3-sept-pilot-37eff36be952e536d0c370712fa6be8ccc287ccd.json": "7aad66fa9196ce684edd0c43cf0f62413eb00f84a4eb15febc5c97a110ed7a88"
+  },
+  "archiveRevision": "4f14a90a85b46cdfb37b9bbea6ff10b71725aa2e",
+  "archiveCommitAt": "2026-09-18T23:40:19Z",
+  "archiveClient": "Client 6934",
+  "sourceBundleAssembledAt": "2026-11-23T18:09:31Z",
+  "scope": "previously_exposed_development_descriptive",
+  "canonicalPatchId": null,
+  "deployable": false,
+  "trainingPerformed": false,
+  "counts": {
+    "move_speed": {
+      "differentHeroIds": [
+        46,
+        74,
+        85,
+        87,
+        90,
+        96,
+        106
+      ],
+      "affectedPicks": 16,
+      "missingHeroIds": [],
+      "mapsWithBothSides": 17,
+      "mapsWithChangedSideMean": 11
+    },
+    "attack_range": {
+      "differentHeroIds": [
+        69
+      ],
+      "affectedPicks": 2,
+      "missingHeroIds": [],
+      "mapsWithBothSides": 17,
+      "mapsWithChangedSideMean": 2
+    }
+  },
+  "mapsWithAnyChangedSideMean": 12,
+  "heroes": [
+    {
+      "heroId": 2,
+      "name": "npc_dota_hero_axe",
+      "picks": 2,
+      "blob": "ae581abb70f58d97ec21eb2b27cbb51ed49435cb",
+      "catalogue": {
+        "move_speed": 315,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 315,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 3,
+      "name": "npc_dota_hero_bane",
+      "picks": 4,
+      "blob": "057a46edd8369b57928a91884f71931d5dad892d",
+      "catalogue": {
+        "move_speed": 305,
+        "attack_range": 425
+      },
+      "client": {
+        "move_speed": 305,
+        "attack_range": 425
+      }
+    },
+    {
+      "heroId": 7,
+      "name": "npc_dota_hero_earthshaker",
+      "picks": 2,
+      "blob": "000e6d96e9f786b843a4d873beb8329a50a44a03",
+      "catalogue": {
+        "move_speed": 315,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 315,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 9,
+      "name": "npc_dota_hero_mirana",
+      "picks": 9,
+      "blob": "2206bf9d9040ae58472adc956f2866b283b0a1ea",
+      "catalogue": {
+        "move_speed": 285,
+        "attack_range": 630
+      },
+      "client": {
+        "move_speed": 285,
+        "attack_range": 630
+      }
+    },
+    {
+      "heroId": 11,
+      "name": "npc_dota_hero_nevermore",
+      "picks": 5,
+      "blob": "28fd3e0f351ad748b8e5ccd84beb086aca970eb5",
+      "catalogue": {
+        "move_speed": 305,
+        "attack_range": 525
+      },
+      "client": {
+        "move_speed": 305,
+        "attack_range": 525
+      }
+    },
+    {
+      "heroId": 17,
+      "name": "npc_dota_hero_storm_spirit",
+      "picks": 1,
+      "blob": "ee74aa69f9a7490ecbe129118173f86d963c30cb",
+      "catalogue": {
+        "move_speed": 285,
+        "attack_range": 480
+      },
+      "client": {
+        "move_speed": 285,
+        "attack_range": 480
+      }
+    },
+    {
+      "heroId": 18,
+      "name": "npc_dota_hero_sven",
+      "picks": 4,
+      "blob": "ccb29ab461cc41ac8e9983c9650897ce1cdf5983",
+      "catalogue": {
+        "move_speed": 325,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 325,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 19,
+      "name": "npc_dota_hero_tiny",
+      "picks": 7,
+      "blob": "a212c010a19920aa345ed65f955c5f586eb68f4e",
+      "catalogue": {
+        "move_speed": 275,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 275,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 21,
+      "name": "npc_dota_hero_windrunner",
+      "picks": 5,
+      "blob": "33f25c2337248afb0d3ae8a12c4a8388c6f47a54",
+      "catalogue": {
+        "move_speed": 285,
+        "attack_range": 600
+      },
+      "client": {
+        "move_speed": 285,
+        "attack_range": 600
+      }
+    },
+    {
+      "heroId": 25,
+      "name": "npc_dota_hero_lina",
+      "picks": 4,
+      "blob": "bfab38cbd704a6a2124e59c2f0c03c44e789b719",
+      "catalogue": {
+        "move_speed": 290,
+        "attack_range": 670
+      },
+      "client": {
+        "move_speed": 290,
+        "attack_range": 670
+      }
+    },
+    {
+      "heroId": 26,
+      "name": "npc_dota_hero_lion",
+      "picks": 1,
+      "blob": "4955e5c54a03661c3dc6bc6479330c28183df213",
+      "catalogue": {
+        "move_speed": 290,
+        "attack_range": 600
+      },
+      "client": {
+        "move_speed": 290,
+        "attack_range": 600
+      }
+    },
+    {
+      "heroId": 27,
+      "name": "npc_dota_hero_shadow_shaman",
+      "picks": 1,
+      "blob": "d4ddc49cfdc1315c8eb9de8cb0822236658e5387",
+      "catalogue": {
+        "move_speed": 285,
+        "attack_range": 400
+      },
+      "client": {
+        "move_speed": 285,
+        "attack_range": 400
+      }
+    },
+    {
+      "heroId": 29,
+      "name": "npc_dota_hero_tidehunter",
+      "picks": 1,
+      "blob": "18a5c51b04aa3b177a5fb94f51f4b41066abee2f",
+      "catalogue": {
+        "move_speed": 300,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 300,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 30,
+      "name": "npc_dota_hero_witch_doctor",
+      "picks": 1,
+      "blob": "bd3789c6e7df378c8ea8490c230dad3e01897389",
+      "catalogue": {
+        "move_speed": 300,
+        "attack_range": 550
+      },
+      "client": {
+        "move_speed": 300,
+        "attack_range": 550
+      }
+    },
+    {
+      "heroId": 31,
+      "name": "npc_dota_hero_lich",
+      "picks": 2,
+      "blob": "3325e27f38a7a5f27beee086ef58c296a7522b4d",
+      "catalogue": {
+        "move_speed": 290,
+        "attack_range": 550
+      },
+      "client": {
+        "move_speed": 290,
+        "attack_range": 550
+      }
+    },
+    {
+      "heroId": 33,
+      "name": "npc_dota_hero_enigma",
+      "picks": 2,
+      "blob": "81b27c997199e81631b43d69545b3159c57c8dd0",
+      "catalogue": {
+        "move_speed": 280,
+        "attack_range": 500
+      },
+      "client": {
+        "move_speed": 280,
+        "attack_range": 500
+      }
+    },
+    {
+      "heroId": 36,
+      "name": "npc_dota_hero_necrolyte",
+      "picks": 4,
+      "blob": "5c4018fa485726acffecf6a37cd40be0a9539855",
+      "catalogue": {
+        "move_speed": 280,
+        "attack_range": 500
+      },
+      "client": {
+        "move_speed": 280,
+        "attack_range": 500
+      }
+    },
+    {
+      "heroId": 38,
+      "name": "npc_dota_hero_beastmaster",
+      "picks": 1,
+      "blob": "1a3769c686008ab8494d333bd2509a655aeac63c",
+      "catalogue": {
+        "move_speed": 305,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 305,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 43,
+      "name": "npc_dota_hero_death_prophet",
+      "picks": 1,
+      "blob": "52b985ce70bfa5a73be2d114c92aaafa45b4b4fd",
+      "catalogue": {
+        "move_speed": 290,
+        "attack_range": 600
+      },
+      "client": {
+        "move_speed": 290,
+        "attack_range": 600
+      }
+    },
+    {
+      "heroId": 46,
+      "name": "npc_dota_hero_templar_assassin",
+      "picks": 1,
+      "blob": "d16bf0638d38cf995ad75fbc066f47f1195b24f5",
+      "catalogue": {
+        "move_speed": 310,
+        "attack_range": 250
+      },
+      "client": {
+        "move_speed": 315,
+        "attack_range": 250
+      }
+    },
+    {
+      "heroId": 48,
+      "name": "npc_dota_hero_luna",
+      "picks": 1,
+      "blob": "1e0ee3e27d1e0e5d56b8d7eb6032de94c1f2f88e",
+      "catalogue": {
+        "move_speed": 325,
+        "attack_range": 330
+      },
+      "client": {
+        "move_speed": 325,
+        "attack_range": 330
+      }
+    },
+    {
+      "heroId": 50,
+      "name": "npc_dota_hero_dazzle",
+      "picks": 1,
+      "blob": "adde470f460f601cc3976d7cafa7f01a9a400b64",
+      "catalogue": {
+        "move_speed": 305,
+        "attack_range": 575
+      },
+      "client": {
+        "move_speed": 305,
+        "attack_range": 575
+      }
+    },
+    {
+      "heroId": 51,
+      "name": "npc_dota_hero_rattletrap",
+      "picks": 3,
+      "blob": "ef3ef0821f735246d97cbcb1e130a63790aeb08a",
+      "catalogue": {
+        "move_speed": 310,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 310,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 53,
+      "name": "npc_dota_hero_furion",
+      "picks": 1,
+      "blob": "a33e0798a8d82ee32bf365bcb7f8ffd2d25ecda7",
+      "catalogue": {
+        "move_speed": 295,
+        "attack_range": 600
+      },
+      "client": {
+        "move_speed": 295,
+        "attack_range": 600
+      }
+    },
+    {
+      "heroId": 54,
+      "name": "npc_dota_hero_life_stealer",
+      "picks": 5,
+      "blob": "f76a738b9910050abf5b69fb35f3d1fe0caed476",
+      "catalogue": {
+        "move_speed": 320,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 320,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 55,
+      "name": "npc_dota_hero_dark_seer",
+      "picks": 5,
+      "blob": "00e11e1c9ab70058967626a84ee1bbcb94c20d8d",
+      "catalogue": {
+        "move_speed": 295,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 295,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 58,
+      "name": "npc_dota_hero_enchantress",
+      "picks": 2,
+      "blob": "666500d1eb405bdab61cb92dc1d4256a43e1d3ea",
+      "catalogue": {
+        "move_speed": 320,
+        "attack_range": 575
+      },
+      "client": {
+        "move_speed": 320,
+        "attack_range": 575
+      }
+    },
+    {
+      "heroId": 59,
+      "name": "npc_dota_hero_huskar",
+      "picks": 1,
+      "blob": "1956d8c5721c5813a37ab9038135fb00fbcfb114",
+      "catalogue": {
+        "move_speed": 290,
+        "attack_range": 400
+      },
+      "client": {
+        "move_speed": 290,
+        "attack_range": 400
+      }
+    },
+    {
+      "heroId": 69,
+      "name": "npc_dota_hero_doom_bringer",
+      "picks": 2,
+      "blob": "0d21a97111f00eccec18a14c126e06686874139d",
+      "catalogue": {
+        "move_speed": 290,
+        "attack_range": 200
+      },
+      "client": {
+        "move_speed": 290,
+        "attack_range": 175
+      }
+    },
+    {
+      "heroId": 71,
+      "name": "npc_dota_hero_spirit_breaker",
+      "picks": 2,
+      "blob": "0cbc6ea2cf1eb8b70005e318f02b45f5cd8de3b3",
+      "catalogue": {
+        "move_speed": 295,
+        "attack_range": 170
+      },
+      "client": {
+        "move_speed": 295,
+        "attack_range": 170
+      }
+    },
+    {
+      "heroId": 74,
+      "name": "npc_dota_hero_invoker",
+      "picks": 2,
+      "blob": "2386afba4e3743034ab36f16b21ce42baa41b53a",
+      "catalogue": {
+        "move_speed": 285,
+        "attack_range": 600
+      },
+      "client": {
+        "move_speed": 280,
+        "attack_range": 600
+      }
+    },
+    {
+      "heroId": 76,
+      "name": "npc_dota_hero_obsidian_destroyer",
+      "picks": 4,
+      "blob": "6eccbd2ce5aea21dcc9574fad451e10f012f06cd",
+      "catalogue": {
+        "move_speed": 315,
+        "attack_range": 450
+      },
+      "client": {
+        "move_speed": 315,
+        "attack_range": 450
+      }
+    },
+    {
+      "heroId": 80,
+      "name": "npc_dota_hero_lone_druid",
+      "picks": 4,
+      "blob": "df10398e7ac03f3e74369bee6c30e8f907da70d7",
+      "catalogue": {
+        "move_speed": 300,
+        "attack_range": 550
+      },
+      "client": {
+        "move_speed": 300,
+        "attack_range": 550
+      }
+    },
+    {
+      "heroId": 81,
+      "name": "npc_dota_hero_chaos_knight",
+      "picks": 1,
+      "blob": "242fd3ac4d47eaa7f2682cb177abdf727d2acfb1",
+      "catalogue": {
+        "move_speed": 325,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 325,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 83,
+      "name": "npc_dota_hero_treant",
+      "picks": 1,
+      "blob": "b73eee5faa89ce4011d7808ac898dfa3c0769af4",
+      "catalogue": {
+        "move_speed": 280,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 280,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 85,
+      "name": "npc_dota_hero_undying",
+      "picks": 1,
+      "blob": "ea805e1d6f273af6c863a37bbad15d8bcf5a3547",
+      "catalogue": {
+        "move_speed": 300,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 295,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 86,
+      "name": "npc_dota_hero_rubick",
+      "picks": 2,
+      "blob": "94ccdf175c3a2c87f242f987bd9fb8eaeb2fe8fc",
+      "catalogue": {
+        "move_speed": 290,
+        "attack_range": 550
+      },
+      "client": {
+        "move_speed": 290,
+        "attack_range": 550
+      }
+    },
+    {
+      "heroId": 87,
+      "name": "npc_dota_hero_disruptor",
+      "picks": 1,
+      "blob": "24d629b0a7de60b3b9fedfaaf9867721b79aa526",
+      "catalogue": {
+        "move_speed": 295,
+        "attack_range": 625
+      },
+      "client": {
+        "move_speed": 300,
+        "attack_range": 625
+      }
+    },
+    {
+      "heroId": 88,
+      "name": "npc_dota_hero_nyx_assassin",
+      "picks": 1,
+      "blob": "d85fb12a44f22e38eb45b6b644c664db5f90760a",
+      "catalogue": {
+        "move_speed": 310,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 310,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 90,
+      "name": "npc_dota_hero_keeper_of_the_light",
+      "picks": 4,
+      "blob": "2eaee50d998007679d7418cc0fcae4e82a468dba",
+      "catalogue": {
+        "move_speed": 315,
+        "attack_range": 600
+      },
+      "client": {
+        "move_speed": 310,
+        "attack_range": 600
+      }
+    },
+    {
+      "heroId": 96,
+      "name": "npc_dota_hero_centaur",
+      "picks": 1,
+      "blob": "7c44d0d0ae5c4d6d3ae6da8af4f038356774182b",
+      "catalogue": {
+        "move_speed": 300,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 295,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 98,
+      "name": "npc_dota_hero_shredder",
+      "picks": 4,
+      "blob": "b914ade56a988ae9ff2b9538c91f29a5270ecc6e",
+      "catalogue": {
+        "move_speed": 280,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 280,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 99,
+      "name": "npc_dota_hero_bristleback",
+      "picks": 1,
+      "blob": "3f4932a7d1ed94499635cf4c216588ac00aa4cba",
+      "catalogue": {
+        "move_speed": 295,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 295,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 100,
+      "name": "npc_dota_hero_tusk",
+      "picks": 3,
+      "blob": "6a901afed3b01c2d6ef085baedf1785e71d964b1",
+      "catalogue": {
+        "move_speed": 310,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 310,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 105,
+      "name": "npc_dota_hero_techies",
+      "picks": 5,
+      "blob": "7b759cd74647e62911f62d5f7da1db9b9188d542",
+      "catalogue": {
+        "move_speed": 310,
+        "attack_range": 600
+      },
+      "client": {
+        "move_speed": 310,
+        "attack_range": 600
+      }
+    },
+    {
+      "heroId": 106,
+      "name": "npc_dota_hero_ember_spirit",
+      "picks": 6,
+      "blob": "d26cf26be74e8695f9d2b96a71d4c391e42d3064",
+      "catalogue": {
+        "move_speed": 300,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 295,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 107,
+      "name": "npc_dota_hero_earth_spirit",
+      "picks": 4,
+      "blob": "f817ea2c32ec8dac79fc72f9582cc98f74df6b87",
+      "catalogue": {
+        "move_speed": 290,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 290,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 108,
+      "name": "npc_dota_hero_abyssal_underlord",
+      "picks": 2,
+      "blob": "99fe80e14244132469ad214cfd66979078421e25",
+      "catalogue": {
+        "move_speed": 290,
+        "attack_range": 200
+      },
+      "client": {
+        "move_speed": 290,
+        "attack_range": 200
+      }
+    },
+    {
+      "heroId": 109,
+      "name": "npc_dota_hero_terrorblade",
+      "picks": 1,
+      "blob": "1cf9c68ca5b8d4281d44c94c2249a3edc76f8f25",
+      "catalogue": {
+        "move_speed": 315,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 315,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 112,
+      "name": "npc_dota_hero_winter_wyvern",
+      "picks": 7,
+      "blob": "26bd55d87fdeb3c9141cc15f4d27ab1697a4debd",
+      "catalogue": {
+        "move_speed": 285,
+        "attack_range": 450
+      },
+      "client": {
+        "move_speed": 285,
+        "attack_range": 450
+      }
+    },
+    {
+      "heroId": 114,
+      "name": "npc_dota_hero_monkey_king",
+      "picks": 1,
+      "blob": "2376c4c4b1048e440f61b02313e9169093c6e138",
+      "catalogue": {
+        "move_speed": 300,
+        "attack_range": 300
+      },
+      "client": {
+        "move_speed": 300,
+        "attack_range": 300
+      }
+    },
+    {
+      "heroId": 119,
+      "name": "npc_dota_hero_dark_willow",
+      "picks": 8,
+      "blob": "4f11200948593ebdfc8083dadc65c2fa2e286a3c",
+      "catalogue": {
+        "move_speed": 290,
+        "attack_range": 475
+      },
+      "client": {
+        "move_speed": 290,
+        "attack_range": 475
+      }
+    },
+    {
+      "heroId": 120,
+      "name": "npc_dota_hero_pangolier",
+      "picks": 4,
+      "blob": "b6287228150fe27ecd1e94da2c073b15682e60b3",
+      "catalogue": {
+        "move_speed": 300,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 300,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 123,
+      "name": "npc_dota_hero_hoodwink",
+      "picks": 9,
+      "blob": "91406eb16aa1546c748d82f7116b8c5a048bfc02",
+      "catalogue": {
+        "move_speed": 315,
+        "attack_range": 575
+      },
+      "client": {
+        "move_speed": 315,
+        "attack_range": 575
+      }
+    },
+    {
+      "heroId": 126,
+      "name": "npc_dota_hero_void_spirit",
+      "picks": 1,
+      "blob": "83b9aae10f64bed2a9505eea9a1a22ec54bde71e",
+      "catalogue": {
+        "move_speed": 290,
+        "attack_range": 200
+      },
+      "client": {
+        "move_speed": 290,
+        "attack_range": 200
+      }
+    },
+    {
+      "heroId": 128,
+      "name": "npc_dota_hero_snapfire",
+      "picks": 1,
+      "blob": "e4dd8ec47947d0865c2fa33ae06cd0bca2e397da",
+      "catalogue": {
+        "move_speed": 300,
+        "attack_range": 400
+      },
+      "client": {
+        "move_speed": 300,
+        "attack_range": 400
+      }
+    },
+    {
+      "heroId": 135,
+      "name": "npc_dota_hero_dawnbreaker",
+      "picks": 3,
+      "blob": "25255579250810f194c99df93cace40fa06783e3",
+      "catalogue": {
+        "move_speed": 300,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 300,
+        "attack_range": 150
+      }
+    },
+    {
+      "heroId": 145,
+      "name": "npc_dota_hero_kez",
+      "picks": 2,
+      "blob": "abc3045d658ccc458ae36a45c86d970fbc0d3ac9",
+      "catalogue": {
+        "move_speed": 310,
+        "attack_range": 225
+      },
+      "client": {
+        "move_speed": 310,
+        "attack_range": 225
+      }
+    },
+    {
+      "heroId": 155,
+      "name": "npc_dota_hero_largo",
+      "picks": 5,
+      "blob": "442a3a0db8b3cb4aec28a414e2b34ab66049f1e2",
+      "catalogue": {
+        "move_speed": 290,
+        "attack_range": 150
+      },
+      "client": {
+        "move_speed": 290,
+        "attack_range": 150
+      }
+    }
+  ],
+  "maps": [
+    {
+      "matchId": "9005874165",
+      "seriesId": "1143900",
+      "startedAt": "2026-09-19T07:00:37.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 305,
+          "client": 305
+        },
+        "attack_range": {
+          "catalogue": 380,
+          "client": 380
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 303,
+          "client": 302
+        },
+        "attack_range": {
+          "catalogue": 300,
+          "client": 300
+        }
+      }
+    },
+    {
+      "matchId": "9005881535",
+      "seriesId": "1143901",
+      "startedAt": "2026-09-19T07:02:30.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 305,
+          "client": 304
+        },
+        "attack_range": {
+          "catalogue": 335,
+          "client": 330
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 298,
+          "client": 298
+        },
+        "attack_range": {
+          "catalogue": 244,
+          "client": 244
+        }
+      }
+    },
+    {
+      "matchId": "9005944925",
+      "seriesId": "1143901",
+      "startedAt": "2026-09-19T08:04:26.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 302,
+          "client": 304
+        },
+        "attack_range": {
+          "catalogue": 315,
+          "client": 315
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 307,
+          "client": 306
+        },
+        "attack_range": {
+          "catalogue": 325,
+          "client": 325
+        }
+      }
+    },
+    {
+      "matchId": "9005981988",
+      "seriesId": "1143900",
+      "startedAt": "2026-09-19T08:36:06.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 289,
+          "client": 289
+        },
+        "attack_range": {
+          "catalogue": 305,
+          "client": 305
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 304,
+          "client": 304
+        },
+        "attack_range": {
+          "catalogue": 331,
+          "client": 331
+        }
+      }
+    },
+    {
+      "matchId": "9006010487",
+      "seriesId": "1143923",
+      "startedAt": "2026-09-19T09:01:24.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 294,
+          "client": 293
+        },
+        "attack_range": {
+          "catalogue": 390,
+          "client": 390
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 299,
+          "client": 298
+        },
+        "attack_range": {
+          "catalogue": 275,
+          "client": 275
+        }
+      }
+    },
+    {
+      "matchId": "9006060043",
+      "seriesId": "1143900",
+      "startedAt": "2026-09-19T09:38:10.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 293,
+          "client": 293
+        },
+        "attack_range": {
+          "catalogue": 375,
+          "client": 375
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 304,
+          "client": 304
+        },
+        "attack_range": {
+          "catalogue": 340,
+          "client": 335
+        }
+      }
+    },
+    {
+      "matchId": "9006097685",
+      "seriesId": "1143923",
+      "startedAt": "2026-09-19T10:06:21.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 300,
+          "client": 300
+        },
+        "attack_range": {
+          "catalogue": 402,
+          "client": 402
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 293,
+          "client": 292
+        },
+        "attack_range": {
+          "catalogue": 380,
+          "client": 380
+        }
+      }
+    },
+    {
+      "matchId": "9006147431",
+      "seriesId": "1143982",
+      "startedAt": "2026-09-19T10:48:23.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 291,
+          "client": 291
+        },
+        "attack_range": {
+          "catalogue": 474,
+          "client": 474
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 292,
+          "client": 292
+        },
+        "attack_range": {
+          "catalogue": 434,
+          "client": 434
+        }
+      }
+    },
+    {
+      "matchId": "9006189153",
+      "seriesId": "1144012",
+      "startedAt": "2026-09-19T11:24:02.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 296,
+          "client": 296
+        },
+        "attack_range": {
+          "catalogue": 391,
+          "client": 391
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 300,
+          "client": 300
+        },
+        "attack_range": {
+          "catalogue": 440,
+          "client": 440
+        }
+      }
+    },
+    {
+      "matchId": "9006247693",
+      "seriesId": "1143982",
+      "startedAt": "2026-09-19T11:55:45.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 302,
+          "client": 302
+        },
+        "attack_range": {
+          "catalogue": 415,
+          "client": 415
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 292,
+          "client": 291
+        },
+        "attack_range": {
+          "catalogue": 406,
+          "client": 406
+        }
+      }
+    },
+    {
+      "matchId": "9006317450",
+      "seriesId": "1144012",
+      "startedAt": "2026-09-19T12:40:28.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 295,
+          "client": 294
+        },
+        "attack_range": {
+          "catalogue": 336,
+          "client": 336
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 297,
+          "client": 297
+        },
+        "attack_range": {
+          "catalogue": 370,
+          "client": 370
+        }
+      }
+    },
+    {
+      "matchId": "9006404234",
+      "seriesId": "1143982",
+      "startedAt": "2026-09-19T13:31:11.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 290,
+          "client": 290
+        },
+        "attack_range": {
+          "catalogue": 326,
+          "client": 326
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 301,
+          "client": 301
+        },
+        "attack_range": {
+          "catalogue": 325,
+          "client": 325
+        }
+      }
+    },
+    {
+      "matchId": "9006455479",
+      "seriesId": "1144161",
+      "startedAt": "2026-09-19T13:59:56.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 289,
+          "client": 289
+        },
+        "attack_range": {
+          "catalogue": 430,
+          "client": 430
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 295,
+          "client": 295
+        },
+        "attack_range": {
+          "catalogue": 446,
+          "client": 446
+        }
+      }
+    },
+    {
+      "matchId": "9006599615",
+      "seriesId": "1144161",
+      "startedAt": "2026-09-19T15:15:16.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 306,
+          "client": 305
+        },
+        "attack_range": {
+          "catalogue": 325,
+          "client": 325
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 303,
+          "client": 303
+        },
+        "attack_range": {
+          "catalogue": 380,
+          "client": 380
+        }
+      }
+    },
+    {
+      "matchId": "9006604405",
+      "seriesId": "1144223",
+      "startedAt": "2026-09-19T15:18:45.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 299,
+          "client": 298
+        },
+        "attack_range": {
+          "catalogue": 474,
+          "client": 474
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 293,
+          "client": 293
+        },
+        "attack_range": {
+          "catalogue": 326,
+          "client": 326
+        }
+      }
+    },
+    {
+      "matchId": "9006715157",
+      "seriesId": "1144161",
+      "startedAt": "2026-09-19T16:24:09.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 306,
+          "client": 304
+        },
+        "attack_range": {
+          "catalogue": 320,
+          "client": 320
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 291,
+          "client": 291
+        },
+        "attack_range": {
+          "catalogue": 416,
+          "client": 416
+        }
+      }
+    },
+    {
+      "matchId": "9006723487",
+      "seriesId": "1144223",
+      "startedAt": "2026-09-19T16:25:40.000Z",
+      "radiant": {
+        "move_speed": {
+          "catalogue": 297,
+          "client": 295
+        },
+        "attack_range": {
+          "catalogue": 370,
+          "client": 370
+        }
+      },
+      "dire": {
+        "move_speed": {
+          "catalogue": 304,
+          "client": 304
+        },
+        "attack_range": {
+          "catalogue": 409,
+          "client": 409
+        }
+      }
+    }
+  ]
+}
