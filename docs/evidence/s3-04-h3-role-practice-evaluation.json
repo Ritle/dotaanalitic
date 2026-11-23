@@ -1,0 +1,411 @@
+{
+  "format": "h3-role-practice-evaluation-v1",
+  "scope": "retrospective_exposed_development_only",
+  "deployable": false,
+  "independentTest": false,
+  "planSha256": "fbc1899ce930abf5a7f063d9ff6d60e527b24ffb3e476a44e1e48fd9d9cb837d",
+  "fitSha256": "858fe6f0a29285b895b3f992d88cb99586848b92be76930f28d2716c956d2dec",
+  "parity": {
+    "comparisons": 13272,
+    "maxAbsoluteError": 2.220446049250313e-16,
+    "passed": true
+  },
+  "predictionSha256": "a57e61ba86674cd430a96e97f34402f16093807bb31a31e67d77e991046f0d90",
+  "labelsSha256": "2a373fad2379142364dd66838852e8e0803989ea3b65454eebbb5517b2bc5b63",
+  "counts": {
+    "maps": 184,
+    "series": 85,
+    "winsA": 118,
+    "plannedTargets": 223,
+    "h2Eligible": 186,
+    "coverage": 0.8251121076233184
+  },
+  "metrics": {
+    "baselineRaw": {
+      "n": 184,
+      "series": 85,
+      "logLoss": 0.6352455609913735,
+      "brier": 0.22178371172553082,
+      "accuracy": 0.6684782608695652,
+      "correct": 123,
+      "observedRate": 0.6413043478260869,
+      "ece": 0.10018324796149593,
+      "reliability": [
+        {
+          "from": 0.0,
+          "until": 0.1,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        },
+        {
+          "from": 0.1,
+          "until": 0.2,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        },
+        {
+          "from": 0.2,
+          "until": 0.3,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        },
+        {
+          "from": 0.3,
+          "until": 0.4,
+          "upperInclusive": false,
+          "n": 25,
+          "meanProbability": 0.36289056777004247,
+          "observedRate": 0.48
+        },
+        {
+          "from": 0.4,
+          "until": 0.5,
+          "upperInclusive": false,
+          "n": 42,
+          "meanProbability": 0.46195145072615673,
+          "observedRate": 0.4523809523809524
+        },
+        {
+          "from": 0.5,
+          "until": 0.6,
+          "upperInclusive": false,
+          "n": 49,
+          "meanProbability": 0.5539891704379785,
+          "observedRate": 0.6938775510204082
+        },
+        {
+          "from": 0.6,
+          "until": 0.7,
+          "upperInclusive": false,
+          "n": 59,
+          "meanProbability": 0.6478704980484385,
+          "observedRate": 0.7796610169491526
+        },
+        {
+          "from": 0.7,
+          "until": 0.8,
+          "upperInclusive": false,
+          "n": 9,
+          "meanProbability": 0.7251278194459391,
+          "observedRate": 0.7777777777777778
+        },
+        {
+          "from": 0.8,
+          "until": 0.9,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        },
+        {
+          "from": 0.9,
+          "until": 1.0,
+          "upperInclusive": true,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        }
+      ]
+    },
+    "baselineCal": {
+      "n": 184,
+      "series": 85,
+      "logLoss": 0.6298325172508085,
+      "brier": 0.21934151074740044,
+      "accuracy": 0.6684782608695652,
+      "correct": 123,
+      "observedRate": 0.6413043478260869,
+      "ece": 0.08642876763932274,
+      "reliability": [
+        {
+          "from": 0.0,
+          "until": 0.1,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        },
+        {
+          "from": 0.1,
+          "until": 0.2,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        },
+        {
+          "from": 0.2,
+          "until": 0.3,
+          "upperInclusive": false,
+          "n": 4,
+          "meanProbability": 0.2855662321404044,
+          "observedRate": 0.75
+        },
+        {
+          "from": 0.3,
+          "until": 0.4,
+          "upperInclusive": false,
+          "n": 25,
+          "meanProbability": 0.3510884948815198,
+          "observedRate": 0.4
+        },
+        {
+          "from": 0.4,
+          "until": 0.5,
+          "upperInclusive": false,
+          "n": 38,
+          "meanProbability": 0.45920801404342404,
+          "observedRate": 0.47368421052631576
+        },
+        {
+          "from": 0.5,
+          "until": 0.6,
+          "upperInclusive": false,
+          "n": 39,
+          "meanProbability": 0.5547992251944979,
+          "observedRate": 0.6666666666666666
+        },
+        {
+          "from": 0.6,
+          "until": 0.7,
+          "upperInclusive": false,
+          "n": 48,
+          "meanProbability": 0.645409991250519,
+          "observedRate": 0.7708333333333334
+        },
+        {
+          "from": 0.7,
+          "until": 0.8,
+          "upperInclusive": false,
+          "n": 29,
+          "meanProbability": 0.7343992380457963,
+          "observedRate": 0.7931034482758621
+        },
+        {
+          "from": 0.8,
+          "until": 0.9,
+          "upperInclusive": false,
+          "n": 1,
+          "meanProbability": 0.8132976541764693,
+          "observedRate": 1.0
+        },
+        {
+          "from": 0.9,
+          "until": 1.0,
+          "upperInclusive": true,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        }
+      ]
+    },
+    "augmentedRaw": {
+      "n": 184,
+      "series": 85,
+      "logLoss": 0.6353902796851116,
+      "brier": 0.22174433555770112,
+      "accuracy": 0.6847826086956522,
+      "correct": 126,
+      "observedRate": 0.6413043478260869,
+      "ece": 0.10708649877902118,
+      "reliability": [
+        {
+          "from": 0.0,
+          "until": 0.1,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        },
+        {
+          "from": 0.1,
+          "until": 0.2,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        },
+        {
+          "from": 0.2,
+          "until": 0.3,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        },
+        {
+          "from": 0.3,
+          "until": 0.4,
+          "upperInclusive": false,
+          "n": 23,
+          "meanProbability": 0.36241883600960706,
+          "observedRate": 0.43478260869565216
+        },
+        {
+          "from": 0.4,
+          "until": 0.5,
+          "upperInclusive": false,
+          "n": 41,
+          "meanProbability": 0.45685663976707686,
+          "observedRate": 0.43902439024390244
+        },
+        {
+          "from": 0.5,
+          "until": 0.6,
+          "upperInclusive": false,
+          "n": 58,
+          "meanProbability": 0.5511880296115532,
+          "observedRate": 0.7241379310344828
+        },
+        {
+          "from": 0.6,
+          "until": 0.7,
+          "upperInclusive": false,
+          "n": 52,
+          "meanProbability": 0.6422928529162157,
+          "observedRate": 0.7692307692307693
+        },
+        {
+          "from": 0.7,
+          "until": 0.8,
+          "upperInclusive": false,
+          "n": 10,
+          "meanProbability": 0.732343915777599,
+          "observedRate": 0.8
+        },
+        {
+          "from": 0.8,
+          "until": 0.9,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        },
+        {
+          "from": 0.9,
+          "until": 1.0,
+          "upperInclusive": true,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        }
+      ]
+    },
+    "augmentedCal": {
+      "n": 184,
+      "series": 85,
+      "logLoss": 0.6288811074203923,
+      "brier": 0.2186927511382769,
+      "accuracy": 0.6847826086956522,
+      "correct": 126,
+      "observedRate": 0.6413043478260869,
+      "ece": 0.09555736626197309,
+      "reliability": [
+        {
+          "from": 0.0,
+          "until": 0.1,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        },
+        {
+          "from": 0.1,
+          "until": 0.2,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        },
+        {
+          "from": 0.2,
+          "until": 0.3,
+          "upperInclusive": false,
+          "n": 4,
+          "meanProbability": 0.28403020969409287,
+          "observedRate": 0.5
+        },
+        {
+          "from": 0.3,
+          "until": 0.4,
+          "upperInclusive": false,
+          "n": 26,
+          "meanProbability": 0.35109813870831247,
+          "observedRate": 0.4230769230769231
+        },
+        {
+          "from": 0.4,
+          "until": 0.5,
+          "upperInclusive": false,
+          "n": 34,
+          "meanProbability": 0.4580645110152152,
+          "observedRate": 0.4411764705882353
+        },
+        {
+          "from": 0.5,
+          "until": 0.6,
+          "upperInclusive": false,
+          "n": 48,
+          "meanProbability": 0.5545155969330472,
+          "observedRate": 0.7291666666666666
+        },
+        {
+          "from": 0.6,
+          "until": 0.7,
+          "upperInclusive": false,
+          "n": 48,
+          "meanProbability": 0.648994245520731,
+          "observedRate": 0.75
+        },
+        {
+          "from": 0.7,
+          "until": 0.8,
+          "upperInclusive": false,
+          "n": 22,
+          "meanProbability": 0.7412880200625577,
+          "observedRate": 0.7727272727272727
+        },
+        {
+          "from": 0.8,
+          "until": 0.9,
+          "upperInclusive": false,
+          "n": 2,
+          "meanProbability": 0.8250783289820729,
+          "observedRate": 1.0
+        },
+        {
+          "from": 0.9,
+          "until": 1.0,
+          "upperInclusive": true,
+          "n": 0,
+          "meanProbability": null,
+          "observedRate": null
+        }
+      ]
+    }
+  },
+  "pairedDifferences": {
+    "logLoss": {
+      "delta": -0.0009514098304161895,
+      "lower": -0.01318521769716429,
+      "upper": 0.012103190322891559
+    },
+    "brier": {
+      "delta": -0.0006487596091235396,
+      "lower": -0.0062148299199294415,
+      "upper": 0.005284181393004914
+    }
+  },
+  "gates": {
+    "logLossIntervalBelowZero": false,
+    "brierNotWorse": true,
+    "eceWithinLimit": true
+  },
+  "decision": "no_positive_development_signal"
+}
