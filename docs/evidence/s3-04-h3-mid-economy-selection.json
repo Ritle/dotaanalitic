@@ -1,0 +1,172 @@
+{
+  "format": "h3-mid-economy-selection-v1",
+  "planSha256": "b287e5380fca46c6fba3468e3ccad4d98b62c84c5948f94db7623467f7a68eba",
+  "earlyInputSha256": "47cf362d888a0adf58c9e88739eb1252f59f27db927e9e32451e97185ff4e800",
+  "referenceSha256": "66118158f3da78a57b39b5637b4c54f0a67b5d085f6861075db16db8c424e367",
+  "environment": {
+    "python": "3.11.9",
+    "implementation": "CPython",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "vcomp",
+        "version": null
+      }
+    ],
+    "executableSha256": "e28f5b95e929738774687cd6f9f5a8c1b54b16053e9b0d4381a476bc1ec523ff",
+    "packages": [
+      {
+        "name": "colorama",
+        "version": "0.4.6"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.0"
+      },
+      {
+        "name": "joblib",
+        "version": "1.5.3"
+      },
+      {
+        "name": "numpy",
+        "version": "2.3.5"
+      },
+      {
+        "name": "packaging",
+        "version": "25.0"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.6.0"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.20.0"
+      },
+      {
+        "name": "pytest",
+        "version": "9.0.2"
+      },
+      {
+        "name": "scikit-learn",
+        "version": "1.8.0"
+      },
+      {
+        "name": "scipy",
+        "version": "1.17.0"
+      },
+      {
+        "name": "threadpoolctl",
+        "version": "3.6.0"
+      }
+    ]
+  },
+  "codeSha256": {
+    "evaluate_h3_mid_economy.py": "cc264ff73dc34767d040f7dfc0d121bc13e5d8442d1eb58bcaa72d7fb57f587b",
+    "h3-mid-economy-parity.mts": "d04926e82b6a58872cbe94efe3f2e1355a8a82c8f284b6763066adfe9d070b13",
+    "player-hero-inference.mts": "8ef4bc51d05c1967540d37990da9f16cb05ea4c7cf26a07cc1c4b6bed2c954cb",
+    "player_hero_fit.py": "7b1d55b7e01bc81f0a5fb6a7c527beef5ef2ffdd6e7796fcd81e72e0106c5a24",
+    "post_draft_fit.py": "b46144d5df8a92f0b5343fdf0e5d17e62bee40468bf2b073041d4f449e0440eb",
+    "post_draft_evaluate.py": "ead7998ea98970598ccece4681b9eaef5c4018f9e1101183d0872299d0889520",
+    "evaluate_h3_profiles.py": "b79ae385bdd554033163a7b366880d026c18d073d5a05ebd86448dbe07f06ad7",
+    "evaluate_h3_role_practice.py": "42305cfa7f1b8d311f4e2dea2b14484be3e7e6c16e4e0af07510607533e1fea1",
+    "freeze_h3_mid_economy.py": "29a1b91065b05017730826f40a973aeb87149d7ad84b6a80134fadb2e40847db",
+    "audit_h3_training_profiles.py": "845b4a564fad47223371cfda211dd399420b11273f314ee32524a3a7f5b2c2ba",
+    "audit_wallachia_client_stats.py": "1ce37d108c689b1754a9ed97e16bf0772d50353f72f4d891a014b27e03fd9fac"
+  },
+  "deployable": false,
+  "models": {
+    "H2": {
+      "status": "fitted",
+      "featureOrder": [
+        "eloLogit",
+        "observedHeroPracticeLog90Delta"
+      ],
+      "selectedC": 1.0,
+      "coefficients": [
+        0.7708530813119323,
+        0.1357780175911949
+      ],
+      "intercept": 0,
+      "candidates": [
+        {
+          "C": 0.01,
+          "status": "valid",
+          "validationLogLoss": 0.6657427268541751,
+          "iterations": 4
+        },
+        {
+          "C": 0.1,
+          "status": "valid",
+          "validationLogLoss": 0.6562027801060331,
+          "iterations": 7
+        },
+        {
+          "C": 1.0,
+          "status": "valid",
+          "validationLogLoss": 0.6560737279441532,
+          "iterations": 7
+        }
+      ]
+    },
+    "H2_with_mid_economy": {
+      "status": "fitted",
+      "featureOrder": [
+        "eloLogit",
+        "observedHeroPracticeLog90Delta",
+        "midGoldDelta600ShrunkPer1000",
+        "midXpDelta600ShrunkPer1000"
+      ],
+      "selectedC": 1.0,
+      "coefficients": [
+        0.7711785122489879,
+        0.13711374875228907,
+        0.18993483954352283,
+        -0.10675151095287036
+      ],
+      "intercept": 0,
+      "candidates": [
+        {
+          "C": 0.01,
+          "status": "valid",
+          "validationLogLoss": 0.665608668729824,
+          "iterations": 6
+        },
+        {
+          "C": 0.1,
+          "status": "valid",
+          "validationLogLoss": 0.6557656275152388,
+          "iterations": 11
+        },
+        {
+          "C": 1.0,
+          "status": "valid",
+          "validationLogLoss": 0.6552425604161632,
+          "iterations": 13
+        }
+      ]
+    }
+  }
+}
