@@ -1,0 +1,182 @@
+{
+  "format": "h3-birmingham-series-coverage-v1",
+  "scope": "exposed_training_series_only",
+  "selectionSha256": "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7",
+  "firstPilotSha256": "237f163669c20594238f5d8c0455dff0d9178a34330e702db40e02604bf596b3",
+  "historySha256": "afb07045ac57e8f9178d08b9be0dcfa8add182592c03b975cdbfed50d659360d",
+  "bundleSha256": "96ebeb69ceee3b0a18693faf99b41ccf5309c351ba4f107c251d960dad951906",
+  "newReplayIds": [
+    "8739850995",
+    "8740039655",
+    "8740097396",
+    "8740634671",
+    "8740634750",
+    "8740715038",
+    "8740872359",
+    "8740873838",
+    "8740958775",
+    "8740966610"
+  ],
+  "observedAt": "2026-11-24T01:29:30.897580+00:00",
+  "newSeries": {
+    "series": 4,
+    "wholeSeriesCovered": 4,
+    "maps": 8,
+    "covered": 8,
+    "missing_replay": 0,
+    "different_build": 0
+  },
+  "allSeries": {
+    "series": 5,
+    "wholeSeriesCovered": 5,
+    "maps": 10,
+    "covered": 10,
+    "missing_replay": 0,
+    "different_build": 0
+  },
+  "series": [
+    {
+      "seriesKey": "[\"opendota\",\"1077669\"]",
+      "earlierMatchId": "8739472184",
+      "earlierBuild": "6725",
+      "targets": [
+        {
+          "matchId": "8739610662",
+          "serverBuild": "6725",
+          "status": "covered",
+          "pairs": {
+            "radiantAlly": 3,
+            "direAlly": 3,
+            "opposing": 9
+          }
+        },
+        {
+          "matchId": "8739710260",
+          "serverBuild": "6725",
+          "status": "covered",
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 4
+          }
+        }
+      ],
+      "wholeSeriesCovered": true
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1077862\"]",
+      "earlierMatchId": "8739850995",
+      "earlierBuild": "6725",
+      "targets": [
+        {
+          "matchId": "8740039655",
+          "serverBuild": "6725",
+          "status": "covered",
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 4
+          }
+        },
+        {
+          "matchId": "8740097396",
+          "serverBuild": "6725",
+          "status": "covered",
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 4
+          }
+        }
+      ],
+      "wholeSeriesCovered": true
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1078097\"]",
+      "earlierMatchId": "8739710260",
+      "earlierBuild": "6725",
+      "targets": [
+        {
+          "matchId": "8740634750",
+          "serverBuild": "6725",
+          "status": "covered",
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 3,
+            "opposing": 6
+          }
+        },
+        {
+          "matchId": "8740715038",
+          "serverBuild": "6725",
+          "status": "covered",
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 4
+          }
+        }
+      ],
+      "wholeSeriesCovered": true
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1078184\"]",
+      "earlierMatchId": "8740634671",
+      "earlierBuild": "6725",
+      "targets": [
+        {
+          "matchId": "8740872359",
+          "serverBuild": "6725",
+          "status": "covered",
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 2
+          }
+        },
+        {
+          "matchId": "8740966610",
+          "serverBuild": "6725",
+          "status": "covered",
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 4
+          }
+        }
+      ],
+      "wholeSeriesCovered": true
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1078185\"]",
+      "earlierMatchId": "8740039655",
+      "earlierBuild": "6725",
+      "targets": [
+        {
+          "matchId": "8740873838",
+          "serverBuild": "6725",
+          "status": "covered",
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 4
+          }
+        },
+        {
+          "matchId": "8740958775",
+          "serverBuild": "6725",
+          "status": "covered",
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 4
+          }
+        }
+      ],
+      "wholeSeriesCovered": true
+    }
+  ],
+  "canonicalPatch": null,
+  "observedBeforeTargets": false,
+  "trainingPerformed": false
+}

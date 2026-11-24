@@ -48,18 +48,24 @@ def receipt_range(text, start):
     return (fields['etag'], int(match[3]))
 
 
+def archived_replay_url(m):
+    mid = m['matchId']
+    obs = json.loads(Path(f'.tools/v1-retest-collection-20261106/store/outcomes/map-{mid}.1.json').read_bytes())['record']['observation']
+    source, payload = obs['source'], json.loads(obs['rawBody'])
+    require(source['endpoint'] == '/matches/'+mid and source['provider'] == 'opendota' and
+            sha(obs['rawBody'].encode()) == source['payloadSha256'] == m['receiptSha256'] and
+            str(payload['match_id']) == mid and str(payload['series_id']) == m['seriesId'] and
+            payload['leagueid'] == 19422, 'Source receipt differs from registered map')
+    url = f"http://replay{payload['cluster']}.valve.net/570/{mid}_{payload['replay_salt']}.dem.bz2"
+    require(url == payload['replay_url'], 'Replay identity differs')
+    return url
+
+
 def capture(maps):
     prefixes = {}
     for m in maps:
         mid = m['matchId']
-        obs = json.loads(Path(f'.tools/v1-retest-collection-20261106/store/outcomes/map-{mid}.1.json').read_bytes())['record']['observation']
-        source, payload = obs['source'], json.loads(obs['rawBody'])
-        require(source['endpoint'] == '/matches/'+mid and source['provider'] == 'opendota' and
-                sha(obs['rawBody'].encode()) == source['payloadSha256'] == m['receiptSha256'] and
-                str(payload['match_id']) == mid and str(payload['series_id']) == m['seriesId'] and
-                payload['leagueid'] == 19422, 'Source receipt differs from registered map')
-        url = f"http://replay{payload['cluster']}.valve.net/570/{mid}_{payload['replay_salt']}.dem.bz2"
-        require(url == payload['replay_url'], 'Replay identity differs')
+        url = archived_replay_url(m)
         root = '.tools/h3-birm-'+mid
         a, b = [Path(root+suffix).read_bytes() for suffix in ('.prefix','.second')]
         receipts = [receipt_range(Path(root+suffix).read_text(), offset)

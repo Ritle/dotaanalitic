@@ -47,7 +47,7 @@ async function capture(maps: Draft[], metadata: Meta[]) {
 }
 
 const both = (n: ReturnType<typeof beforePatch>) => n.allyA > 0 && n.allyB > 0 && n.enemy > 0;
-export function eventCoverage(maps: Draft[], targets: Target[], groups: Map<string,Set<string>>) {
+function analyzeEvent(maps: Draft[], targets: Target[], groups: Map<string,Set<string>>) {
   const byId = new Map(maps.map(m => [m.matchId,m]));
   const history = maps.map(indexDraft);
   const supported = new Set<string>();
@@ -76,9 +76,13 @@ export function eventCoverage(maps: Draft[], targets: Target[], groups: Map<stri
     if (common.length) pilots.push({seriesKey, targetMatchIds:ids, earlierMatchId:common.sort(chronological).at(-1)!});
   }
   pilots.sort((a,b) => chronological(a.targetMatchIds[0]!,b.targetMatchIds[0]!));
-  return {targets:countWhole(new Set(targets.map(t => t.matchId)),groups),
+  return {pilots,coverage:{targets:countWhole(new Set(targets.map(t => t.matchId)),groups),
     sameEventPairsBeforePatch:countWhole(supported,groups), trainingSeriesWithCommonWitness:pilots.length,
-    firstTrainingPilot:pilots[0] ?? null};
+    firstTrainingPilot:pilots[0] ?? null}};
+}
+
+export function eventCoverage(maps: Draft[], targets: Target[], groups: Map<string,Set<string>>) {
+  return analyzeEvent(maps,targets,groups).coverage;
 }
 
 async function main(mode: string) {
@@ -86,7 +90,7 @@ async function main(mode: string) {
   const meta = pinned<Meta[]>(inputs.meta);
   assert.equal(history.syntheticOnly,false);
   if (mode === 'capture') return capture(history.maps,meta);
-  assert(mode === 'write' || mode === 'verify');
+  assert(mode === 'write' || mode === 'verify' || mode === 'pilots');
   const source = pinned<{scope:string;rows:Target[]}>(inputs.targets);
   assert.equal(source.scope,'exposed_development_only');
   const bytes = readFileSync(capturePath), snapshot: Snapshot = JSON.parse(bytes.toString('utf8'));
@@ -101,12 +105,15 @@ async function main(mode: string) {
     groups.get(key)!.add(m.matchId);
   }
   assert.equal(new Set(snapshot.leagues.map(l => l.leagueId)).size,snapshot.leagues.length);
+  let requestedPilots: ReturnType<typeof analyzeEvent>['pilots'] | undefined;
   const events = snapshot.leagues.map(l => {
     const maps = history.maps.filter(m => leagues.get(m.matchId) === l.leagueId);
     assert.equal(maps.length,l.maps);
     assert(l.withPatch === 0 && maps.every(m => m.canonicalPatchId === null),
       'New patch assignments require map-level provenance review');
-    return {...l,...eventCoverage(maps,source.rows.filter(t => leagues.get(t.matchId) === l.leagueId),groups)};
+    const {pilots,coverage} = analyzeEvent(maps,source.rows.filter(t => leagues.get(t.matchId) === l.leagueId),groups);
+    if (mode === 'pilots' && l.providerLeagueId === process.argv[3]) requestedPilots = pilots;
+    return {...l,...coverage};
   });
   assert.equal(events.reduce((n,l) => n+l.maps,0),history.maps.length);
   assert.equal(events.reduce((n,l) => n+l.targets.maps,0),source.rows.length);
@@ -115,6 +122,11 @@ async function main(mode: string) {
     lookbackDays:90, verifiedTargetAndPairMaps:0, verifiedWholeObservedSeries:0,events};
   if (mode === 'write') save(reportPath,report);
   else assert.deepEqual(report,JSON.parse(readFileSync(reportPath,'utf8')));
+  if (mode === 'pilots') {
+    assert(requestedPilots,'Unknown provider league ID');
+    console.log(JSON.stringify(requestedPilots));
+    return;
+  }
   console.log(JSON.stringify({events:events.length,targets:source.rows.length,verified:report.verifiedTargetAndPairMaps}));
 }
 
