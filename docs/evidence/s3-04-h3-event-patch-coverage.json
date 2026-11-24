@@ -1,0 +1,1049 @@
+{
+  "format": "h3-event-patch-coverage-v1",
+  "scope": "exposed_development_only",
+  "inputs": {
+    "history": [
+      ".tools/s3-04-h3-pair-history.json",
+      "afb07045ac57e8f9178d08b9be0dcfa8add182592c03b975cdbfed50d659360d"
+    ],
+    "meta": [
+      ".tools/s304-r2-metadata-r1.json",
+      "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7"
+    ],
+    "targets": [
+      "docs/evidence/s3-04-h3-pair-coverage.json",
+      "fb8251946eab6d38a7853f85829b82afd8207f87fba9b4488e8edc4d3be84a6d"
+    ]
+  },
+  "captureSha256": "a9a19e1b5967dbf8cce37da2cf01eb03d69e5fac75bde6bc9a0b3db1c27b407f",
+  "capturedAt": "2026-11-24T00:53:09.927Z",
+  "seriesBasis": "all_observed_members_in_frozen_metadata",
+  "lookbackDays": 90,
+  "verifiedTargetAndPairMaps": 0,
+  "verifiedWholeObservedSeries": 0,
+  "events": [
+    {
+      "leagueId": "1",
+      "providerLeagueId": "20395",
+      "name": "PARI UNIVERSE by FISSURE",
+      "maps": 23,
+      "withPatch": 0,
+      "targets": {
+        "maps": 23,
+        "wholeObservedSeries": 10,
+        "mapsInWholeSeries": 23
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 12,
+        "wholeObservedSeries": 2,
+        "mapsInWholeSeries": 5
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "24",
+      "providerLeagueId": "19944",
+      "name": "EPL Masters 2026 ",
+      "maps": 117,
+      "withPatch": 0,
+      "targets": {
+        "maps": 48,
+        "wholeObservedSeries": 24,
+        "mapsInWholeSeries": 48
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 48,
+        "wholeObservedSeries": 24,
+        "mapsInWholeSeries": 48
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "143",
+      "providerLeagueId": "13256",
+      "name": "The International 2021",
+      "maps": 5,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "148",
+      "providerLeagueId": "14268",
+      "name": "The International 2022",
+      "maps": 5,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "153",
+      "providerLeagueId": "15728",
+      "name": "The International 2023",
+      "maps": 5,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "158",
+      "providerLeagueId": "16935",
+      "name": "The International 2024",
+      "maps": 5,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "303",
+      "providerLeagueId": "17765",
+      "name": "DreamLeague Season 25 powered by Intel",
+      "maps": 196,
+      "withPatch": 0,
+      "targets": {
+        "maps": 141,
+        "wholeObservedSeries": 67,
+        "mapsInWholeSeries": 141
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 139,
+        "wholeObservedSeries": 65,
+        "mapsInWholeSeries": 137
+      },
+      "trainingSeriesWithCommonWitness": 3,
+      "firstTrainingPilot": {
+        "seriesKey": "[\"opendota\",\"950460\"]",
+        "targetMatchIds": [
+          "8178198896",
+          "8178287873"
+        ],
+        "earlierMatchId": "8176853920"
+      }
+    },
+    {
+      "leagueId": "1093",
+      "providerLeagueId": "20359",
+      "name": "DreamLeague Season 30 Qualifiers",
+      "maps": 13,
+      "withPatch": 0,
+      "targets": {
+        "maps": 7,
+        "wholeObservedSeries": 5,
+        "mapsInWholeSeries": 7
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 4,
+        "wholeObservedSeries": 2,
+        "mapsInWholeSeries": 2
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1109",
+      "providerLeagueId": "20406",
+      "name": "1win Streamers League #3",
+      "maps": 8,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1114",
+      "providerLeagueId": "19699",
+      "name": "Road To EWC 2026 Regional Qualifiers",
+      "maps": 34,
+      "withPatch": 0,
+      "targets": {
+        "maps": 6,
+        "wholeObservedSeries": 3,
+        "mapsInWholeSeries": 6
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 5,
+        "wholeObservedSeries": 2,
+        "mapsInWholeSeries": 5
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1124",
+      "providerLeagueId": "18941",
+      "name": "EPL Championship 2025-2026",
+      "maps": 19,
+      "withPatch": 0,
+      "targets": {
+        "maps": 6,
+        "wholeObservedSeries": 2,
+        "mapsInWholeSeries": 6
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 3,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1134",
+      "providerLeagueId": "19090",
+      "name": "ESL One Birmingham 2026 Qualifiers",
+      "maps": 58,
+      "withPatch": 0,
+      "targets": {
+        "maps": 8,
+        "wholeObservedSeries": 3,
+        "mapsInWholeSeries": 8
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 8,
+        "wholeObservedSeries": 3,
+        "mapsInWholeSeries": 8
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1202",
+      "providerLeagueId": "19089",
+      "name": "DreamLeague Season 28 Qualifiers",
+      "maps": 34,
+      "withPatch": 0,
+      "targets": {
+        "maps": 3,
+        "wholeObservedSeries": 1,
+        "mapsInWholeSeries": 3
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 2,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1205",
+      "providerLeagueId": "20393",
+      "name": "PARI Universe by FISSURE Closed Qualifiers ",
+      "maps": 13,
+      "withPatch": 0,
+      "targets": {
+        "maps": 2,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1486",
+      "providerLeagueId": "18799",
+      "name": "CCT Dota 2 Season 2 South America Series 1",
+      "maps": 10,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1514",
+      "providerLeagueId": "19422",
+      "name": "ESL One Birmingham 2026",
+      "maps": 142,
+      "withPatch": 0,
+      "targets": {
+        "maps": 134,
+        "wholeObservedSeries": 65,
+        "mapsInWholeSeries": 134
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 122,
+        "wholeObservedSeries": 56,
+        "mapsInWholeSeries": 116
+      },
+      "trainingSeriesWithCommonWitness": 5,
+      "firstTrainingPilot": {
+        "seriesKey": "[\"opendota\",\"1077669\"]",
+        "targetMatchIds": [
+          "8739610662",
+          "8739710260"
+        ],
+        "earlierMatchId": "8739472184"
+      }
+    },
+    {
+      "leagueId": "1516",
+      "providerLeagueId": "19448",
+      "name": "DreamLeague Season 29 Qualifiers",
+      "maps": 7,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1524",
+      "providerLeagueId": "19575",
+      "name": "ESL challenger China powered By ACL",
+      "maps": 9,
+      "withPatch": 0,
+      "targets": {
+        "maps": 1,
+        "wholeObservedSeries": 1,
+        "mapsInWholeSeries": 1
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1533",
+      "providerLeagueId": "19696",
+      "name": "DreamLeague Season 29",
+      "maps": 185,
+      "withPatch": 0,
+      "targets": {
+        "maps": 175,
+        "wholeObservedSeries": 74,
+        "mapsInWholeSeries": 175
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 164,
+        "wholeObservedSeries": 67,
+        "mapsInWholeSeries": 158
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1569",
+      "providerLeagueId": "19893",
+      "name": "The International 2026 - Regional Qualifier China",
+      "maps": 23,
+      "withPatch": 0,
+      "targets": {
+        "maps": 12,
+        "wholeObservedSeries": 5,
+        "mapsInWholeSeries": 12
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 7,
+        "wholeObservedSeries": 1,
+        "mapsInWholeSeries": 3
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1576",
+      "providerLeagueId": "19891",
+      "name": "The International 2026 - Regional Qualifier South America",
+      "maps": 19,
+      "withPatch": 0,
+      "targets": {
+        "maps": 4,
+        "wholeObservedSeries": 2,
+        "mapsInWholeSeries": 4
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 4,
+        "wholeObservedSeries": 2,
+        "mapsInWholeSeries": 4
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1611",
+      "providerLeagueId": "19894",
+      "name": "The International 2026 - Regional Qualifier Southeast Asia",
+      "maps": 7,
+      "withPatch": 0,
+      "targets": {
+        "maps": 2,
+        "wholeObservedSeries": 1,
+        "mapsInWholeSeries": 2
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1614",
+      "providerLeagueId": "19892",
+      "name": "The International 2026 - Regional Qualifier Europe",
+      "maps": 19,
+      "withPatch": 0,
+      "targets": {
+        "maps": 4,
+        "wholeObservedSeries": 2,
+        "mapsInWholeSeries": 4
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1637",
+      "providerLeagueId": "19885",
+      "name": "Road to ENC 2026 Regional Qualifiers",
+      "maps": 4,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1641",
+      "providerLeagueId": "19785",
+      "name": "Esports World Cup 2026",
+      "maps": 114,
+      "withPatch": 0,
+      "targets": {
+        "maps": 102,
+        "wholeObservedSeries": 50,
+        "mapsInWholeSeries": 102
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 90,
+        "wholeObservedSeries": 42,
+        "mapsInWholeSeries": 86
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1786",
+      "providerLeagueId": "20009",
+      "name": "1win Essence II",
+      "maps": 18,
+      "withPatch": 0,
+      "targets": {
+        "maps": 16,
+        "wholeObservedSeries": 8,
+        "mapsInWholeSeries": 16
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 9,
+        "wholeObservedSeries": 2,
+        "mapsInWholeSeries": 4
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1801",
+      "providerLeagueId": "19917",
+      "name": "The Games of the Future 2026",
+      "maps": 17,
+      "withPatch": 0,
+      "targets": {
+        "maps": 15,
+        "wholeObservedSeries": 6,
+        "mapsInWholeSeries": 15
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 4,
+        "wholeObservedSeries": 1,
+        "mapsInWholeSeries": 2
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1826",
+      "providerLeagueId": "19719",
+      "name": "The International 2026",
+      "maps": 147,
+      "withPatch": 0,
+      "targets": {
+        "maps": 146,
+        "wholeObservedSeries": 58,
+        "mapsInWholeSeries": 146
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 131,
+        "wholeObservedSeries": 49,
+        "mapsInWholeSeries": 124
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "1973",
+      "providerLeagueId": "20279",
+      "name": "PGL Wallachia 2026 Season 9",
+      "maps": 112,
+      "withPatch": 0,
+      "targets": {
+        "maps": 111,
+        "wholeObservedSeries": 48,
+        "mapsInWholeSeries": 111
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 99,
+        "wholeObservedSeries": 40,
+        "mapsInWholeSeries": 90
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3283",
+      "providerLeagueId": "17381",
+      "name": "European Pro League  2024-2025 Season",
+      "maps": 4,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3284",
+      "providerLeagueId": "17775",
+      "name": "PGL Wallachia Season #4 WEU Closed Qualifiers",
+      "maps": 1,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3288",
+      "providerLeagueId": "18433",
+      "name": "FISSURE Universe Episode 6",
+      "maps": 7,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3295",
+      "providerLeagueId": "18324",
+      "name": "The International 2025",
+      "maps": 10,
+      "withPatch": 0,
+      "targets": {
+        "maps": 5,
+        "wholeObservedSeries": 1,
+        "mapsInWholeSeries": 5
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 1,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3306",
+      "providerLeagueId": "18748",
+      "name": "PGL Wallachia Season #6 WEU Closed Qualifiers",
+      "maps": 2,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3308",
+      "providerLeagueId": "18769",
+      "name": "DreamLeague Division 2 Season 1",
+      "maps": 2,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3310",
+      "providerLeagueId": "18920",
+      "name": "PGL Wallachia 2025 Season 6",
+      "maps": 1,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3311",
+      "providerLeagueId": "18988",
+      "name": "DreamLeague Season 27",
+      "maps": 35,
+      "withPatch": 0,
+      "targets": {
+        "maps": 7,
+        "wholeObservedSeries": 4,
+        "mapsInWholeSeries": 7
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 3,
+        "wholeObservedSeries": 1,
+        "mapsInWholeSeries": 1
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3346",
+      "providerLeagueId": "19155",
+      "name": "RES Unchained - A Blast Dota Slam VI Qualifier EU",
+      "maps": 7,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3348",
+      "providerLeagueId": "19148",
+      "name": "BLAST Slam VI China Qualifier",
+      "maps": 5,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3350",
+      "providerLeagueId": "19154",
+      "name": "RES Unchained - A Blast Dota Slam VI Qualifier SEA",
+      "maps": 1,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3367",
+      "providerLeagueId": "18999",
+      "name": "Asia Pacific Predator League 2026",
+      "maps": 9,
+      "withPatch": 0,
+      "targets": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3460",
+      "providerLeagueId": "19239",
+      "name": "FISSURE Universe Episode 8",
+      "maps": 47,
+      "withPatch": 0,
+      "targets": {
+        "maps": 25,
+        "wholeObservedSeries": 11,
+        "mapsInWholeSeries": 25
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 21,
+        "wholeObservedSeries": 8,
+        "mapsInWholeSeries": 16
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3467",
+      "providerLeagueId": "19245",
+      "name": "PGL Wallachia Season #7 Asia Closed Qualifiers",
+      "maps": 27,
+      "withPatch": 0,
+      "targets": {
+        "maps": 12,
+        "wholeObservedSeries": 4,
+        "mapsInWholeSeries": 12
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 10,
+        "wholeObservedSeries": 3,
+        "mapsInWholeSeries": 10
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3469",
+      "providerLeagueId": "19247",
+      "name": "PGL Wallachia Season #7 EEU Closed Qualifiers",
+      "maps": 18,
+      "withPatch": 0,
+      "targets": {
+        "maps": 7,
+        "wholeObservedSeries": 2,
+        "mapsInWholeSeries": 7
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 6,
+        "wholeObservedSeries": 1,
+        "mapsInWholeSeries": 4
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3476",
+      "providerLeagueId": "19246",
+      "name": "PGL Wallachia Season #7 WEU Closed Qualifiers",
+      "maps": 19,
+      "withPatch": 0,
+      "targets": {
+        "maps": 9,
+        "wholeObservedSeries": 3,
+        "mapsInWholeSeries": 9
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 1,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3478",
+      "providerLeagueId": "19248",
+      "name": "PGL Wallachia Season #7 AMER Closed Qualifiers",
+      "maps": 21,
+      "withPatch": 0,
+      "targets": {
+        "maps": 5,
+        "wholeObservedSeries": 2,
+        "mapsInWholeSeries": 5
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 4,
+        "wholeObservedSeries": 1,
+        "mapsInWholeSeries": 3
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3577",
+      "providerLeagueId": "19130",
+      "name": "ESL challenger China",
+      "maps": 19,
+      "withPatch": 0,
+      "targets": {
+        "maps": 5,
+        "wholeObservedSeries": 2,
+        "mapsInWholeSeries": 5
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 3,
+        "wholeObservedSeries": 1,
+        "mapsInWholeSeries": 2
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3617",
+      "providerLeagueId": "19099",
+      "name": "BLAST SLAM VI",
+      "maps": 100,
+      "withPatch": 0,
+      "targets": {
+        "maps": 91,
+        "wholeObservedSeries": 74,
+        "mapsInWholeSeries": 91
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 77,
+        "wholeObservedSeries": 60,
+        "mapsInWholeSeries": 77
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    },
+    {
+      "leagueId": "3717",
+      "providerLeagueId": "19269",
+      "name": "DreamLeague Season 28",
+      "maps": 195,
+      "withPatch": 0,
+      "targets": {
+        "maps": 188,
+        "wholeObservedSeries": 89,
+        "mapsInWholeSeries": 188
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 174,
+        "wholeObservedSeries": 79,
+        "mapsInWholeSeries": 168
+      },
+      "trainingSeriesWithCommonWitness": 2,
+      "firstTrainingPilot": {
+        "seriesKey": "[\"opendota\",\"1066167\"]",
+        "targetMatchIds": [
+          "8697249030",
+          "8697341660"
+        ],
+        "earlierMatchId": "8696488308"
+      }
+    },
+    {
+      "leagueId": "3912",
+      "providerLeagueId": "19435",
+      "name": "PGL Wallachia 2026 Season 7",
+      "maps": 124,
+      "withPatch": 0,
+      "targets": {
+        "maps": 122,
+        "wholeObservedSeries": 46,
+        "mapsInWholeSeries": 122
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 108,
+        "wholeObservedSeries": 36,
+        "mapsInWholeSeries": 96
+      },
+      "trainingSeriesWithCommonWitness": 1,
+      "firstTrainingPilot": {
+        "seriesKey": "[\"opendota\",\"1072619\"]",
+        "targetMatchIds": [
+          "8722308255",
+          "8722413679"
+        ],
+        "earlierMatchId": "8720605628"
+      }
+    },
+    {
+      "leagueId": "4178",
+      "providerLeagueId": "19543",
+      "name": "PGL Wallachia 2026 Season 8",
+      "maps": 119,
+      "withPatch": 0,
+      "targets": {
+        "maps": 113,
+        "wholeObservedSeries": 45,
+        "mapsInWholeSeries": 113
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 101,
+        "wholeObservedSeries": 38,
+        "mapsInWholeSeries": 95
+      },
+      "trainingSeriesWithCommonWitness": 2,
+      "firstTrainingPilot": {
+        "seriesKey": "[\"opendota\",\"1089794\"]",
+        "targetMatchIds": [
+          "8782870472",
+          "8783006717"
+        ],
+        "earlierMatchId": "8780224945"
+      }
+    },
+    {
+      "leagueId": "4482",
+      "providerLeagueId": "19101",
+      "name": "BLAST SLAM VII",
+      "maps": 102,
+      "withPatch": 0,
+      "targets": {
+        "maps": 102,
+        "wholeObservedSeries": 82,
+        "mapsInWholeSeries": 102
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 90,
+        "wholeObservedSeries": 70,
+        "mapsInWholeSeries": 88
+      },
+      "trainingSeriesWithCommonWitness": 0,
+      "firstTrainingPilot": null
+    }
+  ]
+}
