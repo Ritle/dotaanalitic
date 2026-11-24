@@ -1,0 +1,193 @@
+{
+  "format": "h3-first-tower-fit-v1",
+  "planSha256": "31af55eb7aaa3c9a8e7af0980ed9f8b86bb408ecbc61b9254d8e8ac68ab48fbe",
+  "earlyInputSha256": "47cf362d888a0adf58c9e88739eb1252f59f27db927e9e32451e97185ff4e800",
+  "referenceSha256": "66118158f3da78a57b39b5637b4c54f0a67b5d085f6861075db16db8c424e367",
+  "environment": {
+    "python": "3.11.9",
+    "implementation": "CPython",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "machine": "AMD64",
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "blas",
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "prefix": "libscipy_openblas",
+        "version": "0.3.30",
+        "threading_layer": "pthreads",
+        "architecture": "Haswell"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "vcomp",
+        "version": null
+      }
+    ],
+    "executableSha256": "e28f5b95e929738774687cd6f9f5a8c1b54b16053e9b0d4381a476bc1ec523ff",
+    "packages": [
+      {
+        "name": "colorama",
+        "version": "0.4.6"
+      },
+      {
+        "name": "iniconfig",
+        "version": "2.3.0"
+      },
+      {
+        "name": "joblib",
+        "version": "1.5.3"
+      },
+      {
+        "name": "numpy",
+        "version": "2.3.5"
+      },
+      {
+        "name": "packaging",
+        "version": "25.0"
+      },
+      {
+        "name": "pluggy",
+        "version": "1.6.0"
+      },
+      {
+        "name": "Pygments",
+        "version": "2.20.0"
+      },
+      {
+        "name": "pytest",
+        "version": "9.0.2"
+      },
+      {
+        "name": "scikit-learn",
+        "version": "1.8.0"
+      },
+      {
+        "name": "scipy",
+        "version": "1.17.0"
+      },
+      {
+        "name": "threadpoolctl",
+        "version": "3.6.0"
+      }
+    ]
+  },
+  "codeSha256": {
+    "evaluate_h3_first_tower.py": "ce4c83cf040c2fde4ed6a4c5ed0874d1abc23972aabf6d8ad08ae79309a96195",
+    "h3-first-tower-parity.mts": "766e5efc76e1b2fab2ba5c204b6d7c779386ca7bf7d67c46035e4d4d231c63c0",
+    "player-hero-inference.mts": "8ef4bc51d05c1967540d37990da9f16cb05ea4c7cf26a07cc1c4b6bed2c954cb",
+    "player_hero_fit.py": "7b1d55b7e01bc81f0a5fb6a7c527beef5ef2ffdd6e7796fcd81e72e0106c5a24",
+    "post_draft_fit.py": "b46144d5df8a92f0b5343fdf0e5d17e62bee40468bf2b073041d4f449e0440eb",
+    "post_draft_evaluate.py": "ead7998ea98970598ccece4681b9eaef5c4018f9e1101183d0872299d0889520",
+    "evaluate_h3_profiles.py": "b79ae385bdd554033163a7b366880d026c18d073d5a05ebd86448dbe07f06ad7",
+    "evaluate_h3_role_practice.py": "42305cfa7f1b8d311f4e2dea2b14484be3e7e6c16e4e0af07510607533e1fea1",
+    "evaluate_h3_mid_economy.py": "cc264ff73dc34767d040f7dfc0d121bc13e5d8442d1eb58bcaa72d7fb57f587b",
+    "freeze_h3_first_tower.py": "69491b46520f9024dbc2819a606f8c27d029c84d0ec9b6b327961b3dd5829cc5",
+    "audit_h3_training_profiles.py": "845b4a564fad47223371cfda211dd399420b11273f314ee32524a3a7f5b2c2ba",
+    "audit_wallachia_client_stats.py": "1ce37d108c689b1754a9ed97e16bf0772d50353f72f4d891a014b27e03fd9fac"
+  },
+  "deployable": false,
+  "selectionSha256": "df8a39483ca9fe1aa2203e5cbce5a9fc8243b63aa39895949ae62a0b84fea9dc",
+  "models": {
+    "H2": {
+      "status": "fitted",
+      "featureOrder": [
+        "eloLogit",
+        "observedHeroPracticeLog90Delta"
+      ],
+      "selectedC": 1.0,
+      "coefficients": [
+        0.7708530813119323,
+        0.1357780175911949
+      ],
+      "intercept": 0,
+      "candidates": [
+        {
+          "C": 0.01,
+          "status": "valid",
+          "validationLogLoss": 0.6657427268541751,
+          "iterations": 4
+        },
+        {
+          "C": 0.1,
+          "status": "valid",
+          "validationLogLoss": 0.6562027801060331,
+          "iterations": 7
+        },
+        {
+          "C": 1.0,
+          "status": "valid",
+          "validationLogLoss": 0.6560737279441532,
+          "iterations": 7
+        }
+      ],
+      "calibration": {
+        "status": "fitted",
+        "temperature": 0.811023232354886,
+        "reason": null,
+        "calibrationLogLoss": 0.6349410820405572,
+        "bounds": [
+          0.25,
+          4.0
+        ]
+      }
+    },
+    "H2_with_first_tower_tempo": {
+      "status": "fitted",
+      "featureOrder": [
+        "eloLogit",
+        "observedHeroPracticeLog90Delta",
+        "firstOuterTowerTempo90Delta"
+      ],
+      "selectedC": 0.1,
+      "coefficients": [
+        0.6673163307785305,
+        0.14801183872985915,
+        0.12083927583177938
+      ],
+      "intercept": 0,
+      "candidates": [
+        {
+          "C": 0.01,
+          "status": "valid",
+          "validationLogLoss": 0.6657655927010787,
+          "iterations": 5
+        },
+        {
+          "C": 0.1,
+          "status": "valid",
+          "validationLogLoss": 0.6563432311670501,
+          "iterations": 10
+        },
+        {
+          "C": 1.0,
+          "status": "valid",
+          "validationLogLoss": 0.6568870887482078,
+          "iterations": 12
+        }
+      ],
+      "calibration": {
+        "status": "fitted",
+        "temperature": 0.7171165023254239,
+        "reason": null,
+        "calibrationLogLoss": 0.6350761520548095,
+        "bounds": [
+          0.25,
+          4.0
+        ]
+      }
+    }
+  },
+  "lateDevelopmentLabelsUsed": false
+}
