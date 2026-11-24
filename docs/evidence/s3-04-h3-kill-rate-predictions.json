@@ -1,0 +1,2031 @@
+{
+  "format": "h3-kill-rate-development-probabilities-v1",
+  "deployable": false,
+  "fitSha256": "b9b4b012d7119bd22f93b900b5e83d564fb177f9c8203639824a6729db131ecc",
+  "rows": [
+    {
+      "matchId": "8980769413",
+      "seriesKey": "[\"opendota\",\"1137457\"]",
+      "startedAt": "2026-09-03T15:01:22.000Z",
+      "scores": {
+        "baselineRaw": 0.3551547421611233,
+        "baselineCal": 0.324002670838099,
+        "augmentedRaw": 0.3479879693347193,
+        "augmentedCal": 0.3140992158303572
+      }
+    },
+    {
+      "matchId": "8980878142",
+      "seriesKey": "[\"opendota\",\"1137457\"]",
+      "startedAt": "2026-09-03T15:56:52.000Z",
+      "scores": {
+        "baselineRaw": 0.31839535631312266,
+        "baselineCal": 0.2812007895153778,
+        "augmentedRaw": 0.32268915567506556,
+        "augmentedCal": 0.2844974344987031
+      }
+    },
+    {
+      "matchId": "8980994942",
+      "seriesKey": "[\"opendota\",\"1137457\"]",
+      "startedAt": "2026-09-03T17:10:59.000Z",
+      "scores": {
+        "baselineRaw": 0.3940361132938428,
+        "baselineCal": 0.37036289774523884,
+        "augmentedRaw": 0.40391269043185246,
+        "augmentedCal": 0.3812838763155188
+      }
+    },
+    {
+      "matchId": "8985721401",
+      "seriesKey": "[\"opendota\",\"1138731\"]",
+      "startedAt": "2026-09-06T12:39:21.000Z",
+      "scores": {
+        "baselineRaw": 0.6159530909998518,
+        "baselineCal": 0.641638221111313,
+        "augmentedRaw": 0.6274409560655204,
+        "augmentedCal": 0.6566443469801878
+      }
+    },
+    {
+      "matchId": "8985886048",
+      "seriesKey": "[\"opendota\",\"1138731\"]",
+      "startedAt": "2026-09-06T13:45:58.000Z",
+      "scores": {
+        "baselineRaw": 0.6112049692644331,
+        "baselineCal": 0.6359408715712414,
+        "augmentedRaw": 0.6067624186235484,
+        "augmentedCal": 0.6316957156742887
+      }
+    },
+    {
+      "matchId": "9005874165",
+      "seriesKey": "[\"opendota\",\"1143900\"]",
+      "startedAt": "2026-09-19T07:00:37.000Z",
+      "scores": {
+        "baselineRaw": 0.6579816633610239,
+        "baselineCal": 0.6914217046123545,
+        "augmentedRaw": 0.6619348500095084,
+        "augmentedCal": 0.6975791094492557
+      }
+    },
+    {
+      "matchId": "9005881535",
+      "seriesKey": "[\"opendota\",\"1143901\"]",
+      "startedAt": "2026-09-19T07:02:30.000Z",
+      "scores": {
+        "baselineRaw": 0.5263658799987178,
+        "baselineCal": 0.5324937237196986,
+        "augmentedRaw": 0.5241765627734873,
+        "augmentedCal": 0.5300598378077126
+      }
+    },
+    {
+      "matchId": "9005944925",
+      "seriesKey": "[\"opendota\",\"1143901\"]",
+      "startedAt": "2026-09-19T08:04:26.000Z",
+      "scores": {
+        "baselineRaw": 0.5512610445021017,
+        "baselineCal": 0.5630901837779131,
+        "augmentedRaw": 0.5521849499259682,
+        "augmentedCal": 0.5647826885230421
+      }
+    },
+    {
+      "matchId": "9005981988",
+      "seriesKey": "[\"opendota\",\"1143900\"]",
+      "startedAt": "2026-09-19T08:36:06.000Z",
+      "scores": {
+        "baselineRaw": 0.6803486306775328,
+        "baselineCal": 0.7173560761367906,
+        "augmentedRaw": 0.6741122895226329,
+        "augmentedCal": 0.7117921616095476
+      }
+    },
+    {
+      "matchId": "9006010487",
+      "seriesKey": "[\"opendota\",\"1143923\"]",
+      "startedAt": "2026-09-19T09:01:24.000Z",
+      "scores": {
+        "baselineRaw": 0.6059724432355394,
+        "baselineCal": 0.6296474060810449,
+        "augmentedRaw": 0.60050633484797,
+        "augmentedCal": 0.6240966985213666
+      }
+    },
+    {
+      "matchId": "9006060043",
+      "seriesKey": "[\"opendota\",\"1143900\"]",
+      "startedAt": "2026-09-19T09:38:10.000Z",
+      "scores": {
+        "baselineRaw": 0.6405490672815359,
+        "baselineCal": 0.6709244752285992,
+        "augmentedRaw": 0.6402101415154943,
+        "augmentedCal": 0.6719056461380819
+      }
+    },
+    {
+      "matchId": "9006097685",
+      "seriesKey": "[\"opendota\",\"1143923\"]",
+      "startedAt": "2026-09-19T10:06:21.000Z",
+      "scores": {
+        "baselineRaw": 0.6400534181330961,
+        "baselineCal": 0.6703383589016938,
+        "augmentedRaw": 0.6488186333109321,
+        "augmentedCal": 0.6821248952048287
+      }
+    },
+    {
+      "matchId": "9006147431",
+      "seriesKey": "[\"opendota\",\"1143982\"]",
+      "startedAt": "2026-09-19T10:48:23.000Z",
+      "scores": {
+        "baselineRaw": 0.4226544249217156,
+        "baselineCal": 0.4050278420684583,
+        "augmentedRaw": 0.4073768167873324,
+        "augmentedCal": 0.38550892656927294
+      }
+    },
+    {
+      "matchId": "9006189153",
+      "seriesKey": "[\"opendota\",\"1144012\"]",
+      "startedAt": "2026-09-19T11:24:02.000Z",
+      "scores": {
+        "baselineRaw": 0.5028817925071036,
+        "baselineCal": 0.5035532593752042,
+        "augmentedRaw": 0.49846386758327954,
+        "augmentedCal": 0.49808924400243115
+      }
+    },
+    {
+      "matchId": "9006247693",
+      "seriesKey": "[\"opendota\",\"1143982\"]",
+      "startedAt": "2026-09-19T11:55:45.000Z",
+      "scores": {
+        "baselineRaw": 0.37401448891279565,
+        "baselineCal": 0.3463684749537139,
+        "augmentedRaw": 0.36752780423175735,
+        "augmentedCal": 0.33732839231991985
+      }
+    },
+    {
+      "matchId": "9006317450",
+      "seriesKey": "[\"opendota\",\"1144012\"]",
+      "startedAt": "2026-09-19T12:40:28.000Z",
+      "scores": {
+        "baselineRaw": 0.5463026163825155,
+        "baselineCal": 0.5570066929884961,
+        "augmentedRaw": 0.5124319253781798,
+        "augmentedCal": 0.5154620382447473
+      }
+    },
+    {
+      "matchId": "9006404234",
+      "seriesKey": "[\"opendota\",\"1143982\"]",
+      "startedAt": "2026-09-19T13:31:11.000Z",
+      "scores": {
+        "baselineRaw": 0.45373538421549986,
+        "baselineCal": 0.44303995326369844,
+        "augmentedRaw": 0.4457534778272498,
+        "augmentedCal": 0.4326688622279779
+      }
+    },
+    {
+      "matchId": "9006455479",
+      "seriesKey": "[\"opendota\",\"1144161\"]",
+      "startedAt": "2026-09-19T13:59:56.000Z",
+      "scores": {
+        "baselineRaw": 0.7309925971871242,
+        "baselineCal": 0.7742727071607771,
+        "augmentedRaw": 0.727179930108867,
+        "augmentedCal": 0.771966524073994
+      }
+    },
+    {
+      "matchId": "9006599615",
+      "seriesKey": "[\"opendota\",\"1144161\"]",
+      "startedAt": "2026-09-19T15:15:16.000Z",
+      "scores": {
+        "baselineRaw": 0.6884948257869564,
+        "baselineCal": 0.7266894302710842,
+        "augmentedRaw": 0.6957101329612074,
+        "augmentedCal": 0.736649572300765
+      }
+    },
+    {
+      "matchId": "9006604405",
+      "seriesKey": "[\"opendota\",\"1144223\"]",
+      "startedAt": "2026-09-19T15:18:45.000Z",
+      "scores": {
+        "baselineRaw": 0.5563718716670699,
+        "baselineCal": 0.5693538781691687,
+        "augmentedRaw": 0.5681535465066755,
+        "augmentedCal": 0.5844873943788786
+      }
+    },
+    {
+      "matchId": "9006715157",
+      "seriesKey": "[\"opendota\",\"1144161\"]",
+      "startedAt": "2026-09-19T16:24:09.000Z",
+      "scores": {
+        "baselineRaw": 0.6966228108656511,
+        "baselineCal": 0.7359378246252792,
+        "augmentedRaw": 0.7011196108875075,
+        "augmentedCal": 0.7428000018155857
+      }
+    },
+    {
+      "matchId": "9006723487",
+      "seriesKey": "[\"opendota\",\"1144223\"]",
+      "startedAt": "2026-09-19T16:25:40.000Z",
+      "scores": {
+        "baselineRaw": 0.4939927878470884,
+        "baselineCal": 0.49259323096814944,
+        "augmentedRaw": 0.48815322949321066,
+        "augmentedCal": 0.48526558742785814
+      }
+    },
+    {
+      "matchId": "9006901973",
+      "seriesKey": "[\"opendota\",\"1144223\"]",
+      "startedAt": "2026-09-19T18:12:58.000Z",
+      "scores": {
+        "baselineRaw": 0.5540089115788475,
+        "baselineCal": 0.5664587944207465,
+        "augmentedRaw": 0.5518600126070836,
+        "augmentedCal": 0.5643809001387157
+      }
+    },
+    {
+      "matchId": "9007028187",
+      "seriesKey": "[\"opendota\",\"1144336\"]",
+      "startedAt": "2026-09-19T19:39:50.000Z",
+      "scores": {
+        "baselineRaw": 0.6975624071079324,
+        "baselineCal": 0.7370026840737033,
+        "augmentedRaw": 0.7172664707991105,
+        "augmentedCal": 0.7609650646710376
+      }
+    },
+    {
+      "matchId": "9007118998",
+      "seriesKey": "[\"opendota\",\"1144336\"]",
+      "startedAt": "2026-09-19T20:34:06.000Z",
+      "scores": {
+        "baselineRaw": 0.714238680580207,
+        "baselineCal": 0.7557487847683921,
+        "augmentedRaw": 0.719718184713062,
+        "augmentedCal": 0.7636968668319299
+      }
+    },
+    {
+      "matchId": "9007208887",
+      "seriesKey": "[\"opendota\",\"1144336\"]",
+      "startedAt": "2026-09-19T21:44:07.000Z",
+      "scores": {
+        "baselineRaw": 0.6911386795125629,
+        "baselineCal": 0.7297048903951618,
+        "augmentedRaw": 0.7008124118474884,
+        "augmentedCal": 0.7424515724902467
+      }
+    },
+    {
+      "matchId": "9007618767",
+      "seriesKey": "[\"opendota\",\"1144467\"]",
+      "startedAt": "2026-09-20T07:00:32.000Z",
+      "scores": {
+        "baselineRaw": 0.5940347114679299,
+        "baselineCal": 0.6152346680830063,
+        "augmentedRaw": 0.5969061404343519,
+        "augmentedCal": 0.6197139101818832
+      }
+    },
+    {
+      "matchId": "9007618656",
+      "seriesKey": "[\"opendota\",\"1144466\"]",
+      "startedAt": "2026-09-20T07:02:26.000Z",
+      "scores": {
+        "baselineRaw": 0.3808926957933421,
+        "baselineCal": 0.3545843641204806,
+        "augmentedRaw": 0.36772444505852836,
+        "augmentedCal": 0.33756362426251696
+      }
+    },
+    {
+      "matchId": "9007700576",
+      "seriesKey": "[\"opendota\",\"1144466\"]",
+      "startedAt": "2026-09-20T08:21:11.000Z",
+      "scores": {
+        "baselineRaw": 0.35755777622663865,
+        "baselineCal": 0.3268384601421604,
+        "augmentedRaw": 0.36230383048422615,
+        "augmentedCal": 0.3310895141971491
+      }
+    },
+    {
+      "matchId": "9007720090",
+      "seriesKey": "[\"opendota\",\"1144467\"]",
+      "startedAt": "2026-09-20T08:38:54.000Z",
+      "scores": {
+        "baselineRaw": 0.6378867310648239,
+        "baselineCal": 0.6677741385328054,
+        "augmentedRaw": 0.6285550787957059,
+        "augmentedCal": 0.6579805635336752
+      }
+    },
+    {
+      "matchId": "9007784381",
+      "seriesKey": "[\"opendota\",\"1144466\"]",
+      "startedAt": "2026-09-20T09:33:47.000Z",
+      "scores": {
+        "baselineRaw": 0.3993309332705536,
+        "baselineCal": 0.3767464567394425,
+        "augmentedRaw": 0.4061065075201869,
+        "augmentedCal": 0.3839588699929938
+      }
+    },
+    {
+      "matchId": "9007800408",
+      "seriesKey": "[\"opendota\",\"1144467\"]",
+      "startedAt": "2026-09-20T09:45:44.000Z",
+      "scores": {
+        "baselineRaw": 0.5483647633786612,
+        "baselineCal": 0.5595374845619993,
+        "augmentedRaw": 0.5458574550439443,
+        "augmentedCal": 0.5569535109452415
+      }
+    },
+    {
+      "matchId": "9007874144",
+      "seriesKey": "[\"opendota\",\"1144525\"]",
+      "startedAt": "2026-09-20T10:45:38.000Z",
+      "scores": {
+        "baselineRaw": 0.6451168694999195,
+        "baselineCal": 0.6763175859663809,
+        "augmentedRaw": 0.6475892045897633,
+        "augmentedCal": 0.6806690073999105
+      }
+    },
+    {
+      "matchId": "9007918871",
+      "seriesKey": "[\"opendota\",\"1144540\"]",
+      "startedAt": "2026-09-20T11:14:44.000Z",
+      "scores": {
+        "baselineRaw": 0.3616159013393321,
+        "baselineCal": 0.33163694373903524,
+        "augmentedRaw": 0.3594224867400587,
+        "augmentedCal": 0.32765706580573173
+      }
+    },
+    {
+      "matchId": "9007989894",
+      "seriesKey": "[\"opendota\",\"1144525\"]",
+      "startedAt": "2026-09-20T12:05:45.000Z",
+      "scores": {
+        "baselineRaw": 0.6704836094263288,
+        "baselineCal": 0.7059713459316741,
+        "augmentedRaw": 0.6821779835652251,
+        "augmentedCal": 0.7211296267237252
+      }
+    },
+    {
+      "matchId": "9008041645",
+      "seriesKey": "[\"opendota\",\"1144540\"]",
+      "startedAt": "2026-09-20T12:30:44.000Z",
+      "scores": {
+        "baselineRaw": 0.3567411342323785,
+        "baselineCal": 0.3258742746097658,
+        "augmentedRaw": 0.36346005518065194,
+        "augmentedCal": 0.33246863772212154
+      }
+    },
+    {
+      "matchId": "9008125103",
+      "seriesKey": "[\"opendota\",\"1144631\"]",
+      "startedAt": "2026-09-20T13:17:01.000Z",
+      "scores": {
+        "baselineRaw": 0.3360934221473256,
+        "baselineCal": 0.3016665222923689,
+        "augmentedRaw": 0.3313508803309508,
+        "augmentedCal": 0.29456750613768845
+      }
+    },
+    {
+      "matchId": "9008160103",
+      "seriesKey": "[\"opendota\",\"1144646\"]",
+      "startedAt": "2026-09-20T13:38:17.000Z",
+      "scores": {
+        "baselineRaw": 0.5678578954142953,
+        "baselineCal": 0.5834022371482692,
+        "augmentedRaw": 0.5607188245593536,
+        "augmentedCal": 0.5753236167831814
+      }
+    },
+    {
+      "matchId": "9008292090",
+      "seriesKey": "[\"opendota\",\"1144631\"]",
+      "startedAt": "2026-09-20T14:47:11.000Z",
+      "scores": {
+        "baselineRaw": 0.367451397829691,
+        "baselineCal": 0.3385574637156014,
+        "augmentedRaw": 0.36558809956010435,
+        "augmentedCal": 0.33500951357683084
+      }
+    },
+    {
+      "matchId": "9008297395",
+      "seriesKey": "[\"opendota\",\"1144646\"]",
+      "startedAt": "2026-09-20T14:49:48.000Z",
+      "scores": {
+        "baselineRaw": 0.5277156496108316,
+        "baselineCal": 0.5341554703912208,
+        "augmentedRaw": 0.5190900470057627,
+        "augmentedCal": 0.5237393503994107
+      }
+    },
+    {
+      "matchId": "9008413867",
+      "seriesKey": "[\"opendota\",\"1144740\"]",
+      "startedAt": "2026-09-20T15:52:22.000Z",
+      "scores": {
+        "baselineRaw": 0.7511091142841393,
+        "baselineCal": 0.7960690851469611,
+        "augmentedRaw": 0.7471923186646944,
+        "augmentedCal": 0.793799374142734
+      }
+    },
+    {
+      "matchId": "9008436237",
+      "seriesKey": "[\"opendota\",\"1144747\"]",
+      "startedAt": "2026-09-20T16:06:30.000Z",
+      "scores": {
+        "baselineRaw": 0.33232771504140235,
+        "baselineCal": 0.2972888804467468,
+        "augmentedRaw": 0.3268741538944395,
+        "augmentedCal": 0.28935409566668785
+      }
+    },
+    {
+      "matchId": "9008510292",
+      "seriesKey": "[\"opendota\",\"1144740\"]",
+      "startedAt": "2026-09-20T16:46:06.000Z",
+      "scores": {
+        "baselineRaw": 0.7673640994439802,
+        "baselineCal": 0.8132976541764693,
+        "augmentedRaw": 0.7574676362259483,
+        "augmentedCal": 0.8048022654115776
+      }
+    },
+    {
+      "matchId": "9008635677",
+      "seriesKey": "[\"opendota\",\"1144805\"]",
+      "startedAt": "2026-09-20T18:03:52.000Z",
+      "scores": {
+        "baselineRaw": 0.5949727851224555,
+        "baselineCal": 0.6163698310159259,
+        "augmentedRaw": 0.5732480398768741,
+        "augmentedCal": 0.5907549917380538
+      }
+    },
+    {
+      "matchId": "9008730653",
+      "seriesKey": "[\"opendota\",\"1144805\"]",
+      "startedAt": "2026-09-20T19:03:09.000Z",
+      "scores": {
+        "baselineRaw": 0.5941061405388252,
+        "baselineCal": 0.6153211193839488,
+        "augmentedRaw": 0.5871869966466252,
+        "augmentedCal": 0.6078486907632007
+      }
+    },
+    {
+      "matchId": "9009267070",
+      "seriesKey": "[\"opendota\",\"1144979\"]",
+      "startedAt": "2026-09-21T07:00:13.000Z",
+      "scores": {
+        "baselineRaw": 0.4182910932498502,
+        "baselineCal": 0.39971862427327404,
+        "augmentedRaw": 0.4169166684002861,
+        "augmentedCal": 0.397174831645778
+      }
+    },
+    {
+      "matchId": "9009267022",
+      "seriesKey": "[\"opendota\",\"1144978\"]",
+      "startedAt": "2026-09-21T07:00:28.000Z",
+      "scores": {
+        "baselineRaw": 0.6379432913663589,
+        "baselineCal": 0.6678411186817684,
+        "augmentedRaw": 0.6309193270834911,
+        "augmentedCal": 0.6608132318096128
+      }
+    },
+    {
+      "matchId": "9009315261",
+      "seriesKey": "[\"opendota\",\"1144978\"]",
+      "startedAt": "2026-09-21T08:06:26.000Z",
+      "scores": {
+        "baselineRaw": 0.6548216555475113,
+        "baselineCal": 0.687723656576707,
+        "augmentedRaw": 0.6422531264408009,
+        "augmentedCal": 0.6743361315849308
+      }
+    },
+    {
+      "matchId": "9009316435",
+      "seriesKey": "[\"opendota\",\"1144979\"]",
+      "startedAt": "2026-09-21T08:10:06.000Z",
+      "scores": {
+        "baselineRaw": 0.36989032677467515,
+        "baselineCal": 0.3414567940310503,
+        "augmentedRaw": 0.3961683941412916,
+        "augmentedCal": 0.37186148096245836
+      }
+    },
+    {
+      "matchId": "9009369303",
+      "seriesKey": "[\"opendota\",\"1144979\"]",
+      "startedAt": "2026-09-21T09:14:37.000Z",
+      "scores": {
+        "baselineRaw": 0.43336198261607034,
+        "baselineCal": 0.4180877308568257,
+        "augmentedRaw": 0.43919781347244863,
+        "augmentedCal": 0.4245735287828017
+      }
+    },
+    {
+      "matchId": "9009368871",
+      "seriesKey": "[\"opendota\",\"1144990\"]",
+      "startedAt": "2026-09-21T09:20:16.000Z",
+      "scores": {
+        "baselineRaw": 0.4872904169836341,
+        "baselineCal": 0.4843307093722737,
+        "augmentedRaw": 0.4884863376104418,
+        "augmentedCal": 0.48567980910456415
+      }
+    },
+    {
+      "matchId": "9009429875",
+      "seriesKey": "[\"opendota\",\"1144999\"]",
+      "startedAt": "2026-09-21T10:24:51.000Z",
+      "scores": {
+        "baselineRaw": 0.3968021096090338,
+        "baselineCal": 0.3736957951608764,
+        "augmentedRaw": 0.40450065165583116,
+        "augmentedCal": 0.38200055271010586
+      }
+    },
+    {
+      "matchId": "9009436210",
+      "seriesKey": "[\"opendota\",\"1144990\"]",
+      "startedAt": "2026-09-21T10:28:15.000Z",
+      "scores": {
+        "baselineRaw": 0.5223068624101814,
+        "baselineCal": 0.5274950964708525,
+        "augmentedRaw": 0.5077313749595305,
+        "augmentedCal": 0.5096164575762696
+      }
+    },
+    {
+      "matchId": "9009517003",
+      "seriesKey": "[\"opendota\",\"1144999\"]",
+      "startedAt": "2026-09-21T11:42:34.000Z",
+      "scores": {
+        "baselineRaw": 0.4477813745575495,
+        "baselineCal": 0.43573568672198726,
+        "augmentedRaw": 0.4451964755938621,
+        "augmentedCal": 0.4319805272842537
+      }
+    },
+    {
+      "matchId": "9009540955",
+      "seriesKey": "[\"opendota\",\"1144990\"]",
+      "startedAt": "2026-09-21T12:04:15.000Z",
+      "scores": {
+        "baselineRaw": 0.5096211305293203,
+        "baselineCal": 0.5118621912389001,
+        "augmentedRaw": 0.516574553266034,
+        "augmentedCal": 0.5206125678599682
+      }
+    },
+    {
+      "matchId": "9009607812",
+      "seriesKey": "[\"opendota\",\"1145039\"]",
+      "startedAt": "2026-09-21T12:56:06.000Z",
+      "scores": {
+        "baselineRaw": 0.4145624393015872,
+        "baselineCal": 0.39518797687204416,
+        "augmentedRaw": 0.4055169475709789,
+        "augmentedCal": 0.383239756353911
+      }
+    },
+    {
+      "matchId": "9009679500",
+      "seriesKey": "[\"opendota\",\"1145064\"]",
+      "startedAt": "2026-09-21T13:39:27.000Z",
+      "scores": {
+        "baselineRaw": 0.5803650851965111,
+        "baselineCal": 0.5986470701650406,
+        "augmentedRaw": 0.586600289781074,
+        "augmentedCal": 0.6071309508370799
+      }
+    },
+    {
+      "matchId": "9009747865",
+      "seriesKey": "[\"opendota\",\"1145039\"]",
+      "startedAt": "2026-09-21T14:16:50.000Z",
+      "scores": {
+        "baselineRaw": 0.449600889469967,
+        "baselineCal": 0.437966875408155,
+        "augmentedRaw": 0.43323202992325605,
+        "augmentedCal": 0.417218931812894
+      }
+    },
+    {
+      "matchId": "9009814362",
+      "seriesKey": "[\"opendota\",\"1145064\"]",
+      "startedAt": "2026-09-21T14:58:47.000Z",
+      "scores": {
+        "baselineRaw": 0.5595824130644237,
+        "baselineCal": 0.5732848124201746,
+        "augmentedRaw": 0.5804804918029467,
+        "augmentedCal": 0.5996349224447945
+      }
+    },
+    {
+      "matchId": "9009863450",
+      "seriesKey": "[\"opendota\",\"1145115\"]",
+      "startedAt": "2026-09-21T15:34:17.000Z",
+      "scores": {
+        "baselineRaw": 0.49699149585534314,
+        "baselineCal": 0.49629050669132796,
+        "augmentedRaw": 0.5054207076119596,
+        "augmentedCal": 0.5067425472150479
+      }
+    },
+    {
+      "matchId": "9009924057",
+      "seriesKey": "[\"opendota\",\"1145136\"]",
+      "startedAt": "2026-09-21T16:07:05.000Z",
+      "scores": {
+        "baselineRaw": 0.6142109775962005,
+        "baselineCal": 0.6395493586246663,
+        "augmentedRaw": 0.6158625844647677,
+        "augmentedCal": 0.642708441528952
+      }
+    },
+    {
+      "matchId": "9010014985",
+      "seriesKey": "[\"opendota\",\"1145136\"]",
+      "startedAt": "2026-09-21T17:03:35.000Z",
+      "scores": {
+        "baselineRaw": 0.6277733533782648,
+        "baselineCal": 0.6557621308295342,
+        "augmentedRaw": 0.6126361349366461,
+        "augmentedCal": 0.6388096487953059
+      }
+    },
+    {
+      "matchId": "9010021798",
+      "seriesKey": "[\"opendota\",\"1145115\"]",
+      "startedAt": "2026-09-21T17:06:13.000Z",
+      "scores": {
+        "baselineRaw": 0.45400805516168014,
+        "baselineCal": 0.443374670606117,
+        "augmentedRaw": 0.4536775163984807,
+        "augmentedCal": 0.44247073986682295
+      }
+    },
+    {
+      "matchId": "9010695310",
+      "seriesKey": "[\"opendota\",\"1145356\"]",
+      "startedAt": "2026-09-22T07:04:17.000Z",
+      "scores": {
+        "baselineRaw": 0.360958520971451,
+        "baselineCal": 0.3308588293285067,
+        "augmentedRaw": 0.34310900710979547,
+        "augmentedCal": 0.30834660920781437
+      }
+    },
+    {
+      "matchId": "9010740459",
+      "seriesKey": "[\"opendota\",\"1145356\"]",
+      "startedAt": "2026-09-22T08:05:14.000Z",
+      "scores": {
+        "baselineRaw": 0.3418318030139368,
+        "baselineCal": 0.30836025299858894,
+        "augmentedRaw": 0.33241492523296295,
+        "augmentedCal": 0.29580936422413145
+      }
+    },
+    {
+      "matchId": "9010744805",
+      "seriesKey": "[\"opendota\",\"1145355\"]",
+      "startedAt": "2026-09-22T08:08:59.000Z",
+      "scores": {
+        "baselineRaw": 0.5211708272985309,
+        "baselineCal": 0.5260957314624376,
+        "augmentedRaw": 0.5135241059553035,
+        "augmentedCal": 0.5168200750463152
+      }
+    },
+    {
+      "matchId": "9010793762",
+      "seriesKey": "[\"opendota\",\"1145366\"]",
+      "startedAt": "2026-09-22T09:14:44.000Z",
+      "scores": {
+        "baselineRaw": 0.5877165428939742,
+        "baselineCal": 0.6075782067919677,
+        "augmentedRaw": 0.5836507329088184,
+        "augmentedCal": 0.6035202172105658
+      }
+    },
+    {
+      "matchId": "9010797995",
+      "seriesKey": "[\"opendota\",\"1145355\"]",
+      "startedAt": "2026-09-22T09:19:13.000Z",
+      "scores": {
+        "baselineRaw": 0.562623370808554,
+        "baselineCal": 0.5770052082204512,
+        "augmentedRaw": 0.5679126345908451,
+        "augmentedCal": 0.5841907640093095
+      }
+    },
+    {
+      "matchId": "9010850705",
+      "seriesKey": "[\"opendota\",\"1145366\"]",
+      "startedAt": "2026-09-22T10:20:14.000Z",
+      "scores": {
+        "baselineRaw": 0.6306108261564337,
+        "baselineCal": 0.6591392889998312,
+        "augmentedRaw": 0.6354793875119873,
+        "augmentedCal": 0.6662654776672519
+      }
+    },
+    {
+      "matchId": "9010847796",
+      "seriesKey": "[\"opendota\",\"1145377\"]",
+      "startedAt": "2026-09-22T10:20:34.000Z",
+      "scores": {
+        "baselineRaw": 0.47209740287510876,
+        "baselineCal": 0.4656143923953517,
+        "augmentedRaw": 0.46936210450296856,
+        "augmentedCal": 0.46191633578988556
+      }
+    },
+    {
+      "matchId": "9010913001",
+      "seriesKey": "[\"opendota\",\"1145377\"]",
+      "startedAt": "2026-09-22T11:22:04.000Z",
+      "scores": {
+        "baselineRaw": 0.4585051632802872,
+        "baselineCal": 0.4488975513564337,
+        "augmentedRaw": 0.45489960651770367,
+        "augmentedCal": 0.443983917843131
+      }
+    },
+    {
+      "matchId": "9010940591",
+      "seriesKey": "[\"opendota\",\"1145366\"]",
+      "startedAt": "2026-09-22T11:45:57.000Z",
+      "scores": {
+        "baselineRaw": 0.6019498996066559,
+        "baselineCal": 0.6247991015458229,
+        "augmentedRaw": 0.5963652592888385,
+        "augmentedCal": 0.6190548587684463
+      }
+    },
+    {
+      "matchId": "9011102813",
+      "seriesKey": "[\"opendota\",\"1145441\"]",
+      "startedAt": "2026-09-22T13:42:25.000Z",
+      "scores": {
+        "baselineRaw": 0.4715247014085469,
+        "baselineCal": 0.46490941340560005,
+        "augmentedRaw": 0.4520513381654182,
+        "augmentedCal": 0.4404578101920698
+      }
+    },
+    {
+      "matchId": "9011114952",
+      "seriesKey": "[\"opendota\",\"1145411\"]",
+      "startedAt": "2026-09-22T13:47:30.000Z",
+      "scores": {
+        "baselineRaw": 0.5776965986341129,
+        "baselineCal": 0.5953995617031391,
+        "augmentedRaw": 0.5853215379107115,
+        "augmentedCal": 0.6055660469525287
+      }
+    },
+    {
+      "matchId": "9011229961",
+      "seriesKey": "[\"opendota\",\"1145441\"]",
+      "startedAt": "2026-09-22T14:55:07.000Z",
+      "scores": {
+        "baselineRaw": 0.4426269860730809,
+        "baselineCal": 0.42942001181486805,
+        "augmentedRaw": 0.4355406030235146,
+        "augmentedCal": 0.4200634625751375
+      }
+    },
+    {
+      "matchId": "9012123019",
+      "seriesKey": "[\"opendota\",\"1145708\"]",
+      "startedAt": "2026-09-23T07:00:18.000Z",
+      "scores": {
+        "baselineRaw": 0.47328328240019774,
+        "baselineCal": 0.4670743241140722,
+        "augmentedRaw": 0.4846498737734452,
+        "augmentedCal": 0.48090961854927594
+      }
+    },
+    {
+      "matchId": "9012167647",
+      "seriesKey": "[\"opendota\",\"1145708\"]",
+      "startedAt": "2026-09-23T08:06:18.000Z",
+      "scores": {
+        "baselineRaw": 0.41046844591208115,
+        "baselineCal": 0.39022043709402526,
+        "augmentedRaw": 0.41364875901051856,
+        "augmentedCal": 0.39317376870130777
+      }
+    },
+    {
+      "matchId": "9012243731",
+      "seriesKey": "[\"opendota\",\"1145719\"]",
+      "startedAt": "2026-09-23T09:45:19.000Z",
+      "scores": {
+        "baselineRaw": 0.3540879666437864,
+        "baselineCal": 0.32274515395524045,
+        "augmentedRaw": 0.35196024702933265,
+        "augmentedCal": 0.3187973127690475
+      }
+    },
+    {
+      "matchId": "9012316577",
+      "seriesKey": "[\"opendota\",\"1145719\"]",
+      "startedAt": "2026-09-23T11:04:26.000Z",
+      "scores": {
+        "baselineRaw": 0.3285371098921132,
+        "baselineCal": 0.29289462445713954,
+        "augmentedRaw": 0.3157624247740853,
+        "augmentedCal": 0.2764962258375567
+      }
+    },
+    {
+      "matchId": "9012384862",
+      "seriesKey": "[\"opendota\",\"1145719\"]",
+      "startedAt": "2026-09-23T12:08:06.000Z",
+      "scores": {
+        "baselineRaw": 0.39755317969318993,
+        "baselineCal": 0.3746015034410462,
+        "augmentedRaw": 0.3807154647912577,
+        "augmentedCal": 0.3531636870267972
+      }
+    },
+    {
+      "matchId": "9012488967",
+      "seriesKey": "[\"opendota\",\"1145780\"]",
+      "startedAt": "2026-09-23T13:20:50.000Z",
+      "scores": {
+        "baselineRaw": 0.5615476253380667,
+        "baselineCal": 0.5756894422277612,
+        "augmentedRaw": 0.5704805182104289,
+        "augmentedCal": 0.5873514325418887
+      }
+    },
+    {
+      "matchId": "9012612710",
+      "seriesKey": "[\"opendota\",\"1145780\"]",
+      "startedAt": "2026-09-23T14:37:54.000Z",
+      "scores": {
+        "baselineRaw": 0.5987298628386569,
+        "baselineCal": 0.6209119318294171,
+        "augmentedRaw": 0.5891619124107634,
+        "augmentedCal": 0.6102634720447574
+      }
+    },
+    {
+      "matchId": "9013522151",
+      "seriesKey": "[\"opendota\",\"1146080\"]",
+      "startedAt": "2026-09-24T07:01:55.000Z",
+      "scores": {
+        "baselineRaw": 0.5829081240683374,
+        "baselineCal": 0.6017391802852461,
+        "augmentedRaw": 0.5796978268199995,
+        "augmentedCal": 0.5986750423264978
+      }
+    },
+    {
+      "matchId": "9013571077",
+      "seriesKey": "[\"opendota\",\"1146080\"]",
+      "startedAt": "2026-09-24T08:09:18.000Z",
+      "scores": {
+        "baselineRaw": 0.6090095322559694,
+        "baselineCal": 0.6333021500371897,
+        "augmentedRaw": 0.6057916030169849,
+        "augmentedCal": 0.6305179589791033
+      }
+    },
+    {
+      "matchId": "9013623742",
+      "seriesKey": "[\"opendota\",\"1146094\"]",
+      "startedAt": "2026-09-24T09:21:18.000Z",
+      "scores": {
+        "baselineRaw": 0.5150725957507216,
+        "baselineCal": 0.5185817367394971,
+        "augmentedRaw": 0.525062020635266,
+        "augmentedCal": 0.5311597768911228
+      }
+    },
+    {
+      "matchId": "9013680828",
+      "seriesKey": "[\"opendota\",\"1146094\"]",
+      "startedAt": "2026-09-24T10:22:54.000Z",
+      "scores": {
+        "baselineRaw": 0.5508224388330276,
+        "baselineCal": 0.5625523104635793,
+        "augmentedRaw": 0.5414926480812484,
+        "augmentedCal": 0.5515469121838121
+      }
+    },
+    {
+      "matchId": "9013743409",
+      "seriesKey": "[\"opendota\",\"1146094\"]",
+      "startedAt": "2026-09-24T11:24:04.000Z",
+      "scores": {
+        "baselineRaw": 0.494506029140318,
+        "baselineCal": 0.4932260191857496,
+        "augmentedRaw": 0.506803902511447,
+        "augmentedCal": 0.5084629297898826
+      }
+    },
+    {
+      "matchId": "9013860061",
+      "seriesKey": "[\"opendota\",\"1146136\"]",
+      "startedAt": "2026-09-24T12:56:00.000Z",
+      "scores": {
+        "baselineRaw": 0.3952054823603251,
+        "baselineCal": 0.3717714322308655,
+        "augmentedRaw": 0.3946928967398361,
+        "augmentedCal": 0.37007002070051814
+      }
+    },
+    {
+      "matchId": "9013968851",
+      "seriesKey": "[\"opendota\",\"1146136\"]",
+      "startedAt": "2026-09-24T14:04:17.000Z",
+      "scores": {
+        "baselineRaw": 0.3504232224505811,
+        "baselineCal": 0.3184316758413068,
+        "augmentedRaw": 0.359114031636639,
+        "augmentedCal": 0.32728998661640274
+      }
+    },
+    {
+      "matchId": "9014106505",
+      "seriesKey": "[\"opendota\",\"1146200\"]",
+      "startedAt": "2026-09-24T15:24:52.000Z",
+      "scores": {
+        "baselineRaw": 0.6437259725886958,
+        "baselineCal": 0.6746770047025161,
+        "augmentedRaw": 0.6350541683148818,
+        "augmentedCal": 0.6657577020080097
+      }
+    },
+    {
+      "matchId": "9014237664",
+      "seriesKey": "[\"opendota\",\"1146200\"]",
+      "startedAt": "2026-09-24T16:43:41.000Z",
+      "scores": {
+        "baselineRaw": 0.6232135942709086,
+        "baselineCal": 0.6503241059050099,
+        "augmentedRaw": 0.62259313960997,
+        "augmentedCal": 0.6508202453679292
+      }
+    },
+    {
+      "matchId": "9014985952",
+      "seriesKey": "[\"opendota\",\"1146472\"]",
+      "startedAt": "2026-09-25T06:59:58.000Z",
+      "scores": {
+        "baselineRaw": 0.6119542186961865,
+        "baselineCal": 0.6368407768150236,
+        "augmentedRaw": 0.6176083917550268,
+        "augmentedCal": 0.644815329025434
+      }
+    },
+    {
+      "matchId": "9015048075",
+      "seriesKey": "[\"opendota\",\"1146472\"]",
+      "startedAt": "2026-09-25T08:12:33.000Z",
+      "scores": {
+        "baselineRaw": 0.5570152569846492,
+        "baselineCal": 0.5701418729059244,
+        "augmentedRaw": 0.5516206439904632,
+        "augmentedCal": 0.5640848992761484
+      }
+    },
+    {
+      "matchId": "9015110394",
+      "seriesKey": "[\"opendota\",\"1146472\"]",
+      "startedAt": "2026-09-25T09:22:29.000Z",
+      "scores": {
+        "baselineRaw": 0.5810322131886515,
+        "baselineCal": 0.5994585001304567,
+        "augmentedRaw": 0.5837746314926446,
+        "augmentedCal": 0.6036719696574604
+      }
+    },
+    {
+      "matchId": "9015175653",
+      "seriesKey": "[\"opendota\",\"1146494\"]",
+      "startedAt": "2026-09-25T10:34:32.000Z",
+      "scores": {
+        "baselineRaw": 0.39743337674833623,
+        "baselineCal": 0.37445701428267975,
+        "augmentedRaw": 0.3908920549054174,
+        "augmentedCal": 0.36546104599381135
+      }
+    },
+    {
+      "matchId": "9015251447",
+      "seriesKey": "[\"opendota\",\"1146494\"]",
+      "startedAt": "2026-09-25T11:44:10.000Z",
+      "scores": {
+        "baselineRaw": 0.47516313653492076,
+        "baselineCal": 0.46938899697803216,
+        "augmentedRaw": 0.4815091706791721,
+        "augmentedCal": 0.4770054264242007
+      }
+    },
+    {
+      "matchId": "9015395119",
+      "seriesKey": "[\"opendota\",\"1146494\"]",
+      "startedAt": "2026-09-25T13:26:32.000Z",
+      "scores": {
+        "baselineRaw": 0.46292230633123077,
+        "baselineCal": 0.45432642216309693,
+        "augmentedRaw": 0.46630839992091394,
+        "augmentedCal": 0.45812651111661173
+      }
+    },
+    {
+      "matchId": "9015520660",
+      "seriesKey": "[\"opendota\",\"1146566\"]",
+      "startedAt": "2026-09-25T14:41:06.000Z",
+      "scores": {
+        "baselineRaw": 0.51121456816987,
+        "baselineCal": 0.5138264716050517,
+        "augmentedRaw": 0.5022401028691693,
+        "augmentedCal": 0.5027864015130524
+      }
+    },
+    {
+      "matchId": "9015670863",
+      "seriesKey": "[\"opendota\",\"1146566\"]",
+      "startedAt": "2026-09-25T16:13:27.000Z",
+      "scores": {
+        "baselineRaw": 0.5487800339194688,
+        "baselineCal": 0.5600470034869758,
+        "augmentedRaw": 0.5516285643927371,
+        "augmentedCal": 0.5640946938251172
+      }
+    },
+    {
+      "matchId": "9015786726",
+      "seriesKey": "[\"opendota\",\"1146669\"]",
+      "startedAt": "2026-09-25T17:27:50.000Z",
+      "scores": {
+        "baselineRaw": 0.5981448497946699,
+        "baselineCal": 0.6202051461229887,
+        "augmentedRaw": 0.5995996379344675,
+        "augmentedCal": 0.6229935648993021
+      }
+    },
+    {
+      "matchId": "9015896010",
+      "seriesKey": "[\"opendota\",\"1146669\"]",
+      "startedAt": "2026-09-25T18:33:52.000Z",
+      "scores": {
+        "baselineRaw": 0.5514913139789496,
+        "baselineCal": 0.5633725488797551,
+        "augmentedRaw": 0.5596999766502815,
+        "augmentedCal": 0.5740663478997567
+      }
+    },
+    {
+      "matchId": "9015977795",
+      "seriesKey": "[\"opendota\",\"1146669\"]",
+      "startedAt": "2026-09-25T19:26:55.000Z",
+      "scores": {
+        "baselineRaw": 0.6010405733278122,
+        "baselineCal": 0.6237019213645464,
+        "augmentedRaw": 0.599761863657784,
+        "augmentedCal": 0.6231909697719897
+      }
+    },
+    {
+      "matchId": "9016550276",
+      "seriesKey": "[\"opendota\",\"1146895\"]",
+      "startedAt": "2026-09-26T07:00:01.000Z",
+      "scores": {
+        "baselineRaw": 0.5044275211043469,
+        "baselineCal": 0.5054591048878477,
+        "augmentedRaw": 0.5093582603608645,
+        "augmentedCal": 0.5116397779890043
+      }
+    },
+    {
+      "matchId": "9016621041",
+      "seriesKey": "[\"opendota\",\"1146895\"]",
+      "startedAt": "2026-09-26T08:11:57.000Z",
+      "scores": {
+        "baselineRaw": 0.4348184518994677,
+        "baselineCal": 0.41986733869319953,
+        "augmentedRaw": 0.45859700258951097,
+        "augmentedCal": 0.44856418294627953
+      }
+    },
+    {
+      "matchId": "9016711241",
+      "seriesKey": "[\"opendota\",\"1146945\"]",
+      "startedAt": "2026-09-26T09:33:57.000Z",
+      "scores": {
+        "baselineRaw": 0.6051772985564972,
+        "baselineCal": 0.628689718335858,
+        "augmentedRaw": 0.602329747299751,
+        "augmentedCal": 0.6263137914430014
+      }
+    },
+    {
+      "matchId": "9016800066",
+      "seriesKey": "[\"opendota\",\"1146945\"]",
+      "startedAt": "2026-09-26T10:45:55.000Z",
+      "scores": {
+        "baselineRaw": 0.5570904890874667,
+        "baselineCal": 0.5702340065444003,
+        "augmentedRaw": 0.5432249918505915,
+        "augmentedCal": 0.553693271816929
+      }
+    },
+    {
+      "matchId": "9016905513",
+      "seriesKey": "[\"opendota\",\"1147011\"]",
+      "startedAt": "2026-09-26T12:05:27.000Z",
+      "scores": {
+        "baselineRaw": 0.6481727700929997,
+        "baselineCal": 0.6799169831454394,
+        "augmentedRaw": 0.6357253130648329,
+        "augmentedCal": 0.6665590890952887
+      }
+    },
+    {
+      "matchId": "9017026154",
+      "seriesKey": "[\"opendota\",\"1147011\"]",
+      "startedAt": "2026-09-26T13:20:14.000Z",
+      "scores": {
+        "baselineRaw": 0.649947973256161,
+        "baselineCal": 0.6820046583789089,
+        "augmentedRaw": 0.6348452546882365,
+        "augmentedCal": 0.6655081791403975
+      }
+    },
+    {
+      "matchId": "9017174132",
+      "seriesKey": "[\"opendota\",\"1147128\"]",
+      "startedAt": "2026-09-26T14:43:57.000Z",
+      "scores": {
+        "baselineRaw": 0.4968678590075739,
+        "baselineCal": 0.4961380641757694,
+        "augmentedRaw": 0.49158773801311606,
+        "augmentedCal": 0.489536723788895
+      }
+    },
+    {
+      "matchId": "9017299527",
+      "seriesKey": "[\"opendota\",\"1147128\"]",
+      "startedAt": "2026-09-26T15:53:45.000Z",
+      "scores": {
+        "baselineRaw": 0.4488542851753138,
+        "baselineCal": 0.43705124306027415,
+        "augmentedRaw": 0.4656778224556687,
+        "augmentedCal": 0.45734413582592714
+      }
+    },
+    {
+      "matchId": "9018330255",
+      "seriesKey": "[\"opendota\",\"1147473\"]",
+      "startedAt": "2026-09-27T08:02:02.000Z",
+      "scores": {
+        "baselineRaw": 0.4623087728799621,
+        "baselineCal": 0.4535721294437189,
+        "augmentedRaw": 0.44212347249774986,
+        "augmentedCal": 0.4281846452148795
+      }
+    },
+    {
+      "matchId": "9018419766",
+      "seriesKey": "[\"opendota\",\"1147473\"]",
+      "startedAt": "2026-09-27T09:12:12.000Z",
+      "scores": {
+        "baselineRaw": 0.42506999974594983,
+        "baselineCal": 0.40797034270729254,
+        "augmentedRaw": 0.41764862945418063,
+        "augmentedCal": 0.39807167571669144
+      }
+    },
+    {
+      "matchId": "9018525157",
+      "seriesKey": "[\"opendota\",\"1147473\"]",
+      "startedAt": "2026-09-27T10:32:24.000Z",
+      "scores": {
+        "baselineRaw": 0.4937296294121988,
+        "baselineCal": 0.4922687793602153,
+        "augmentedRaw": 0.46893846326609945,
+        "augmentedCal": 0.4613904759818443
+      }
+    },
+    {
+      "matchId": "9018736585",
+      "seriesKey": "[\"opendota\",\"1147599\"]",
+      "startedAt": "2026-09-27T12:52:07.000Z",
+      "scores": {
+        "baselineRaw": 0.6611338085742844,
+        "baselineCal": 0.695102485261428,
+        "augmentedRaw": 0.6543791862514863,
+        "augmentedCal": 0.6886943021007981
+      }
+    },
+    {
+      "matchId": "9018837779",
+      "seriesKey": "[\"opendota\",\"1147599\"]",
+      "startedAt": "2026-09-27T13:46:59.000Z",
+      "scores": {
+        "baselineRaw": 0.6612589123098266,
+        "baselineCal": 0.695248401233319,
+        "augmentedRaw": 0.6708771917784212,
+        "augmentedCal": 0.7080295369910231
+      }
+    },
+    {
+      "matchId": "9018969340",
+      "seriesKey": "[\"opendota\",\"1147599\"]",
+      "startedAt": "2026-09-27T14:59:44.000Z",
+      "scores": {
+        "baselineRaw": 0.6888583029778477,
+        "baselineCal": 0.7271043997486593,
+        "augmentedRaw": 0.683431482167194,
+        "augmentedCal": 0.722575071177673
+      }
+    },
+    {
+      "matchId": "9036525071",
+      "seriesKey": "[\"opendota\",\"1152244\"]",
+      "startedAt": "2026-10-09T14:16:18.000Z",
+      "scores": {
+        "baselineRaw": 0.4635036203819167,
+        "baselineCal": 0.45504116967842306,
+        "augmentedRaw": 0.471816698924163,
+        "augmentedCal": 0.46496376493382413
+      }
+    },
+    {
+      "matchId": "9042812804",
+      "seriesKey": "[\"opendota\",\"1154105\"]",
+      "startedAt": "2026-10-13T09:01:00.000Z",
+      "scores": {
+        "baselineRaw": 0.4907648198582227,
+        "baselineCal": 0.48861360151333566,
+        "augmentedRaw": 0.4922632039843963,
+        "augmentedCal": 0.49037680018139823
+      }
+    },
+    {
+      "matchId": "9042886394",
+      "seriesKey": "[\"opendota\",\"1154105\"]",
+      "startedAt": "2026-10-13T10:22:24.000Z",
+      "scores": {
+        "baselineRaw": 0.5141110132257041,
+        "baselineCal": 0.5173966211733201,
+        "augmentedRaw": 0.5236352657228552,
+        "augmentedCal": 0.5293873732794352
+      }
+    },
+    {
+      "matchId": "9043084117",
+      "seriesKey": "[\"opendota\",\"1154158\"]",
+      "startedAt": "2026-10-13T13:04:58.000Z",
+      "scores": {
+        "baselineRaw": 0.4258350974130898,
+        "baselineCal": 0.40890280748767716,
+        "augmentedRaw": 0.4412772906518547,
+        "augmentedCal": 0.42713992697628195
+      }
+    },
+    {
+      "matchId": "9043219852",
+      "seriesKey": "[\"opendota\",\"1154158\"]",
+      "startedAt": "2026-10-13T14:19:24.000Z",
+      "scores": {
+        "baselineRaw": 0.47300384461509,
+        "baselineCal": 0.46673029165027763,
+        "augmentedRaw": 0.4622354498122523,
+        "augmentedCal": 0.4530744323523959
+      }
+    },
+    {
+      "matchId": "9043490716",
+      "seriesKey": "[\"opendota\",\"1154278\"]",
+      "startedAt": "2026-10-13T17:00:03.000Z",
+      "scores": {
+        "baselineRaw": 0.6092376822580493,
+        "baselineCal": 0.6335764926042682,
+        "augmentedRaw": 0.6049684267151926,
+        "augmentedCal": 0.6295188881038534
+      }
+    },
+    {
+      "matchId": "9043640925",
+      "seriesKey": "[\"opendota\",\"1154278\"]",
+      "startedAt": "2026-10-13T18:22:01.000Z",
+      "scores": {
+        "baselineRaw": 0.6112927708768957,
+        "baselineCal": 0.6360463445527728,
+        "augmentedRaw": 0.6152645180879979,
+        "augmentedCal": 0.6419862363393344
+      }
+    },
+    {
+      "matchId": "9045027883",
+      "seriesKey": "[\"opendota\",\"1154647\"]",
+      "startedAt": "2026-10-14T17:00:02.000Z",
+      "scores": {
+        "baselineRaw": 0.5804685977481803,
+        "baselineCal": 0.5987729848851835,
+        "augmentedRaw": 0.5887258420203013,
+        "augmentedCal": 0.6097304385057469
+      }
+    },
+    {
+      "matchId": "9045280553",
+      "seriesKey": "[\"opendota\",\"1154746\"]",
+      "startedAt": "2026-10-14T19:50:24.000Z",
+      "scores": {
+        "baselineRaw": 0.6211843029014295,
+        "baselineCal": 0.6478996941255618,
+        "augmentedRaw": 0.6359838492490479,
+        "augmentedCal": 0.6668677083603415
+      }
+    },
+    {
+      "matchId": "9047488648",
+      "seriesKey": "[\"opendota\",\"1155264\"]",
+      "startedAt": "2026-10-16T13:13:25.000Z",
+      "scores": {
+        "baselineRaw": 0.4994505032957094,
+        "baselineCal": 0.49932246504506583,
+        "augmentedRaw": 0.5210634086178672,
+        "augmentedCal": 0.5261918015482016
+      }
+    },
+    {
+      "matchId": "9047583318",
+      "seriesKey": "[\"opendota\",\"1155264\"]",
+      "startedAt": "2026-10-16T14:11:47.000Z",
+      "scores": {
+        "baselineRaw": 0.46419957946346846,
+        "baselineCal": 0.45589696073261315,
+        "augmentedRaw": 0.46855781087929177,
+        "augmentedCal": 0.4609180034928089
+      }
+    },
+    {
+      "matchId": "9049197742",
+      "seriesKey": "[\"opendota\",\"1155824\"]",
+      "startedAt": "2026-10-17T13:48:16.000Z",
+      "scores": {
+        "baselineRaw": 0.6867255085972963,
+        "baselineCal": 0.7246676374006603,
+        "augmentedRaw": 0.6753680198468357,
+        "augmentedCal": 0.7132500024681967
+      }
+    },
+    {
+      "matchId": "9049361938",
+      "seriesKey": "[\"opendota\",\"1155824\"]",
+      "startedAt": "2026-10-17T15:11:55.000Z",
+      "scores": {
+        "baselineRaw": 0.6937013128976538,
+        "baselineCal": 0.7326211577121886,
+        "augmentedRaw": 0.6909571048891692,
+        "augmentedCal": 0.7312198214842756
+      }
+    },
+    {
+      "matchId": "9049486027",
+      "seriesKey": "[\"opendota\",\"1155824\"]",
+      "startedAt": "2026-10-17T16:29:50.000Z",
+      "scores": {
+        "baselineRaw": 0.6745931799528028,
+        "baselineCal": 0.7107246358442932,
+        "augmentedRaw": 0.674819179592701,
+        "augmentedCal": 0.7126130099884732
+      }
+    },
+    {
+      "matchId": "9049625281",
+      "seriesKey": "[\"opendota\",\"1155982\"]",
+      "startedAt": "2026-10-17T17:43:09.000Z",
+      "scores": {
+        "baselineRaw": 0.6730894869679203,
+        "baselineCal": 0.7089871436962483,
+        "augmentedRaw": 0.6754556239005887,
+        "augmentedCal": 0.7133516505853637
+      }
+    },
+    {
+      "matchId": "9049716220",
+      "seriesKey": "[\"opendota\",\"1155982\"]",
+      "startedAt": "2026-10-17T18:31:59.000Z",
+      "scores": {
+        "baselineRaw": 0.6922734459102596,
+        "baselineCal": 0.7309970519301171,
+        "augmentedRaw": 0.7031495062119714,
+        "augmentedCal": 0.7450997388673614
+      }
+    },
+    {
+      "matchId": "9052687571",
+      "seriesKey": "[\"opendota\",\"1156918\"]",
+      "startedAt": "2026-10-19T15:58:27.000Z",
+      "scores": {
+        "baselineRaw": 0.58312549041274,
+        "baselineCal": 0.6020033521183589,
+        "augmentedRaw": 0.5928909755265392,
+        "augmentedCal": 0.614817906877258
+      }
+    },
+    {
+      "matchId": "9055405538",
+      "seriesKey": "[\"opendota\",\"1157594\"]",
+      "startedAt": "2026-10-21T15:49:44.000Z",
+      "scores": {
+        "baselineRaw": 0.5636525203977263,
+        "baselineCal": 0.5782636339359644,
+        "augmentedRaw": 0.5499842931526177,
+        "augmentedCal": 0.5620609767906382
+      }
+    },
+    {
+      "matchId": "9055504238",
+      "seriesKey": "[\"opendota\",\"1157594\"]",
+      "startedAt": "2026-10-21T16:52:03.000Z",
+      "scores": {
+        "baselineRaw": 0.6013200552402811,
+        "baselineCal": 0.6240391860641042,
+        "augmentedRaw": 0.6088991528350499,
+        "augmentedCal": 0.6342859880028203
+      }
+    },
+    {
+      "matchId": "9055602259",
+      "seriesKey": "[\"opendota\",\"1157637\"]",
+      "startedAt": "2026-10-21T18:10:26.000Z",
+      "scores": {
+        "baselineRaw": 0.6678464894076515,
+        "baselineCal": 0.7029133392547444,
+        "augmentedRaw": 0.668348354651444,
+        "augmentedCal": 0.7050815725633448
+      }
+    },
+    {
+      "matchId": "9055723516",
+      "seriesKey": "[\"opendota\",\"1157637\"]",
+      "startedAt": "2026-10-21T19:24:35.000Z",
+      "scores": {
+        "baselineRaw": 0.6990007326809476,
+        "baselineCal": 0.738631021390922,
+        "augmentedRaw": 0.7069071595894079,
+        "augmentedCal": 0.7493448812475584
+      }
+    },
+    {
+      "matchId": "9056271057",
+      "seriesKey": "[\"opendota\",\"1157834\"]",
+      "startedAt": "2026-10-22T09:20:04.000Z",
+      "scores": {
+        "baselineRaw": 0.7161206383323028,
+        "baselineCal": 0.7578454914520413,
+        "augmentedRaw": 0.6948310588332599,
+        "augmentedCal": 0.7356471295499081
+      }
+    },
+    {
+      "matchId": "9056685103",
+      "seriesKey": "[\"opendota\",\"1157928\"]",
+      "startedAt": "2026-10-22T14:58:56.000Z",
+      "scores": {
+        "baselineRaw": 0.30937515763788687,
+        "baselineCal": 0.2708806341423534,
+        "augmentedRaw": 0.30547308850998206,
+        "augmentedCal": 0.26469989209427375
+      }
+    },
+    {
+      "matchId": "9056844521",
+      "seriesKey": "[\"opendota\",\"1157928\"]",
+      "startedAt": "2026-10-22T16:31:23.000Z",
+      "scores": {
+        "baselineRaw": 0.3426992358850564,
+        "baselineCal": 0.3093744495163615,
+        "augmentedRaw": 0.33094068958537615,
+        "augmentedCal": 0.29408904446490086
+      }
+    },
+    {
+      "matchId": "9057674435",
+      "seriesKey": "[\"opendota\",\"1158184\"]",
+      "startedAt": "2026-10-23T09:19:02.000Z",
+      "scores": {
+        "baselineRaw": 0.5607876741481975,
+        "baselineCal": 0.5747597099549218,
+        "augmentedRaw": 0.5782672837637124,
+        "augmentedCal": 0.5969199039743772
+      }
+    },
+    {
+      "matchId": "9057739307",
+      "seriesKey": "[\"opendota\",\"1158194\"]",
+      "startedAt": "2026-10-23T10:30:35.000Z",
+      "scores": {
+        "baselineRaw": 0.3938550260091426,
+        "baselineCal": 0.3701448397975286,
+        "augmentedRaw": 0.40290568139669336,
+        "augmentedCal": 0.380056835067505
+      }
+    },
+    {
+      "matchId": "9057771854",
+      "seriesKey": "[\"opendota\",\"1158196\"]",
+      "startedAt": "2026-10-23T11:04:11.000Z",
+      "scores": {
+        "baselineRaw": 0.6722404596113681,
+        "baselineCal": 0.7080052177649424,
+        "augmentedRaw": 0.6863740984740956,
+        "augmentedCal": 0.7259621207684436
+      }
+    },
+    {
+      "matchId": "9057872455",
+      "seriesKey": "[\"opendota\",\"1158196\"]",
+      "startedAt": "2026-10-23T12:28:06.000Z",
+      "scores": {
+        "baselineRaw": 0.6043548881184708,
+        "baselineCal": 0.6276988324044579,
+        "augmentedRaw": 0.6032494805638134,
+        "augmentedCal": 0.6274313986620573
+      }
+    },
+    {
+      "matchId": "9059185615",
+      "seriesKey": "[\"opendota\",\"1158638\"]",
+      "startedAt": "2026-10-24T08:05:28.000Z",
+      "scores": {
+        "baselineRaw": 0.46572438828374907,
+        "baselineCal": 0.4577722614448343,
+        "augmentedRaw": 0.45529893538671945,
+        "augmentedCal": 0.444478442222791
+      }
+    },
+    {
+      "matchId": "9059262765",
+      "seriesKey": "[\"opendota\",\"1158638\"]",
+      "startedAt": "2026-10-24T09:16:12.000Z",
+      "scores": {
+        "baselineRaw": 0.4481688300155352,
+        "baselineCal": 0.4362107325057448,
+        "augmentedRaw": 0.4337128266171233,
+        "augmentedCal": 0.4178111927560564
+      }
+    },
+    {
+      "matchId": "9059876335",
+      "seriesKey": "[\"opendota\",\"1159021\"]",
+      "startedAt": "2026-10-24T16:06:05.000Z",
+      "scores": {
+        "baselineRaw": 0.7127989058346972,
+        "baselineCal": 0.7541420745739048,
+        "augmentedRaw": 0.7107978614156626,
+        "augmentedCal": 0.7537236075925609
+      }
+    },
+    {
+      "matchId": "9060001403",
+      "seriesKey": "[\"opendota\",\"1159021\"]",
+      "startedAt": "2026-10-24T17:10:04.000Z",
+      "scores": {
+        "baselineRaw": 0.6990956610861112,
+        "baselineCal": 0.7387384160639469,
+        "augmentedRaw": 0.7104409036140555,
+        "augmentedCal": 0.7533225927234518
+      }
+    },
+    {
+      "matchId": "9061631640",
+      "seriesKey": "[\"opendota\",\"1159662\"]",
+      "startedAt": "2026-10-25T16:02:44.000Z",
+      "scores": {
+        "baselineRaw": 0.4824221030270722,
+        "baselineCal": 0.4783309178359473,
+        "augmentedRaw": 0.488170475194726,
+        "augmentedCal": 0.4852870323734424
+      }
+    },
+    {
+      "matchId": "9061735400",
+      "seriesKey": "[\"opendota\",\"1159662\"]",
+      "startedAt": "2026-10-25T17:00:54.000Z",
+      "scores": {
+        "baselineRaw": 0.5165455615203672,
+        "baselineCal": 0.5203969733265422,
+        "augmentedRaw": 0.5263444114290902,
+        "augmentedCal": 0.5327526058466441
+      }
+    },
+    {
+      "matchId": "9062561406",
+      "seriesKey": "[\"opendota\",\"1160003\"]",
+      "startedAt": "2026-10-26T09:00:52.000Z",
+      "scores": {
+        "baselineRaw": 0.6790368811935664,
+        "baselineCal": 0.7158473412006967,
+        "augmentedRaw": 0.6667630033311024,
+        "augmentedCal": 0.7032304822737545
+      }
+    },
+    {
+      "matchId": "9062644050",
+      "seriesKey": "[\"opendota\",\"1160003\"]",
+      "startedAt": "2026-10-26T10:32:50.000Z",
+      "scores": {
+        "baselineRaw": 0.6208251287484788,
+        "baselineCal": 0.6474703178634741,
+        "augmentedRaw": 0.635025269640046,
+        "augmentedCal": 0.6657231878300263
+      }
+    },
+    {
+      "matchId": "9062717661",
+      "seriesKey": "[\"opendota\",\"1160003\"]",
+      "startedAt": "2026-10-26T11:43:24.000Z",
+      "scores": {
+        "baselineRaw": 0.6454542340822307,
+        "baselineCal": 0.6767152954288861,
+        "augmentedRaw": 0.6459639872229849,
+        "augmentedCal": 0.6787425710565415
+      }
+    },
+    {
+      "matchId": "9066273901",
+      "seriesKey": "[\"opendota\",\"1161145\"]",
+      "startedAt": "2026-10-28T20:31:45.000Z",
+      "scores": {
+        "baselineRaw": 0.6322372216549008,
+        "baselineCal": 0.6610725995045595,
+        "augmentedRaw": 0.6317458895749829,
+        "augmentedCal": 0.6618026245905198
+      }
+    },
+    {
+      "matchId": "9066349307",
+      "seriesKey": "[\"opendota\",\"1161145\"]",
+      "startedAt": "2026-10-28T21:46:37.000Z",
+      "scores": {
+        "baselineRaw": 0.6123645425785379,
+        "baselineCal": 0.6373334703746324,
+        "augmentedRaw": 0.6091036972761353,
+        "augmentedCal": 0.6345338077429575
+      }
+    },
+    {
+      "matchId": "9066391707",
+      "seriesKey": "[\"opendota\",\"1161145\"]",
+      "startedAt": "2026-10-28T22:49:20.000Z",
+      "scores": {
+        "baselineRaw": 0.5902357307208738,
+        "baselineCal": 0.61063322556527,
+        "augmentedRaw": 0.5754207807494444,
+        "augmentedCal": 0.5934249440919098
+      }
+    },
+    {
+      "matchId": "9067177642",
+      "seriesKey": "[\"opendota\",\"1161402\"]",
+      "startedAt": "2026-10-29T15:08:28.000Z",
+      "scores": {
+        "baselineRaw": 0.4956229443117383,
+        "baselineCal": 0.4946031169801897,
+        "augmentedRaw": 0.4909544917328183,
+        "augmentedCal": 0.48874917493596914
+      }
+    },
+    {
+      "matchId": "9067346550",
+      "seriesKey": "[\"opendota\",\"1161402\"]",
+      "startedAt": "2026-10-29T16:54:12.000Z",
+      "scores": {
+        "baselineRaw": 0.511614350342288,
+        "baselineCal": 0.5143192734613987,
+        "augmentedRaw": 0.5141396569595524,
+        "augmentedCal": 0.5175854238879861
+      }
+    },
+    {
+      "matchId": "9067412106",
+      "seriesKey": "[\"opendota\",\"1161402\"]",
+      "startedAt": "2026-10-29T17:39:37.000Z",
+      "scores": {
+        "baselineRaw": 0.48181118471577694,
+        "baselineCal": 0.4775781506928398,
+        "augmentedRaw": 0.4533696439695881,
+        "augmentedCal": 0.4420895947420636
+      }
+    },
+    {
+      "matchId": "9067529830",
+      "seriesKey": "[\"opendota\",\"1161529\"]",
+      "startedAt": "2026-10-29T18:56:11.000Z",
+      "scores": {
+        "baselineRaw": 0.6947519117350386,
+        "baselineCal": 0.7338148491583218,
+        "augmentedRaw": 0.6837899068639728,
+        "augmentedCal": 0.7229880937045665
+      }
+    },
+    {
+      "matchId": "9067617648",
+      "seriesKey": "[\"opendota\",\"1161529\"]",
+      "startedAt": "2026-10-29T20:05:54.000Z",
+      "scores": {
+        "baselineRaw": 0.7023310712011919,
+        "baselineCal": 0.7423931592017093,
+        "augmentedRaw": 0.7115797310957612,
+        "augmentedCal": 0.7546014683081265
+      }
+    },
+    {
+      "matchId": "9068795274",
+      "seriesKey": "[\"opendota\",\"1161942\"]",
+      "startedAt": "2026-10-30T17:23:31.000Z",
+      "scores": {
+        "baselineRaw": 0.5689145351095253,
+        "baselineCal": 0.5846924062769328,
+        "augmentedRaw": 0.559987532022039,
+        "augmentedCal": 0.5744212286113748
+      }
+    },
+    {
+      "matchId": "9068910292",
+      "seriesKey": "[\"opendota\",\"1161942\"]",
+      "startedAt": "2026-10-30T18:37:56.000Z",
+      "scores": {
+        "baselineRaw": 0.6097455351274497,
+        "baselineCal": 0.6341870634978576,
+        "augmentedRaw": 0.5992217993712031,
+        "augmentedCal": 0.6225337356949558
+      }
+    },
+    {
+      "matchId": "9069021061",
+      "seriesKey": "[\"opendota\",\"1161942\"]",
+      "startedAt": "2026-10-30T19:53:24.000Z",
+      "scores": {
+        "baselineRaw": 0.570589950952104,
+        "baselineCal": 0.586737296569886,
+        "augmentedRaw": 0.5499395058164289,
+        "augmentedCal": 0.5620055711710361
+      }
+    },
+    {
+      "matchId": "9069952836",
+      "seriesKey": "[\"opendota\",\"1162416\"]",
+      "startedAt": "2026-10-31T13:00:42.000Z",
+      "scores": {
+        "baselineRaw": 0.6905658141977437,
+        "baselineCal": 0.7290520858607279,
+        "augmentedRaw": 0.6870017179397979,
+        "augmentedCal": 0.7266834033150464
+      }
+    },
+    {
+      "matchId": "9070062078",
+      "seriesKey": "[\"opendota\",\"1162416\"]",
+      "startedAt": "2026-10-31T14:11:28.000Z",
+      "scores": {
+        "baselineRaw": 0.7304081037234388,
+        "baselineCal": 0.7736319619027058,
+        "augmentedRaw": 0.7180724689613784,
+        "augmentedCal": 0.7618639288552944
+      }
+    },
+    {
+      "matchId": "9070392472",
+      "seriesKey": "[\"opendota\",\"1162593\"]",
+      "startedAt": "2026-10-31T17:27:04.000Z",
+      "scores": {
+        "baselineRaw": 0.5694809429448772,
+        "baselineCal": 0.5853838345842601,
+        "augmentedRaw": 0.5776238620334044,
+        "augmentedCal": 0.5961302026466024
+      }
+    },
+    {
+      "matchId": "9070527945",
+      "seriesKey": "[\"opendota\",\"1162593\"]",
+      "startedAt": "2026-10-31T18:51:31.000Z",
+      "scores": {
+        "baselineRaw": 0.6197096454928847,
+        "baselineCal": 0.6461363000624647,
+        "augmentedRaw": 0.6184120542931733,
+        "augmentedCal": 0.6457845581459298
+      }
+    },
+    {
+      "matchId": "9072857576",
+      "seriesKey": "[\"opendota\",\"1163385\"]",
+      "startedAt": "2026-11-02T10:00:13.000Z",
+      "scores": {
+        "baselineRaw": 0.44767702253144653,
+        "baselineCal": 0.43560775116216494,
+        "augmentedRaw": 0.4387068175402285,
+        "augmentedCal": 0.4239677703931098
+      }
+    },
+    {
+      "matchId": "9073061913",
+      "seriesKey": "[\"opendota\",\"1163420\"]",
+      "startedAt": "2026-11-02T13:04:58.000Z",
+      "scores": {
+        "baselineRaw": 0.6637655813461776,
+        "baselineCal": 0.6981693355360706,
+        "augmentedRaw": 0.6542596839318546,
+        "augmentedCal": 0.6885533874062783
+      }
+    },
+    {
+      "matchId": "9073151566",
+      "seriesKey": "[\"opendota\",\"1163420\"]",
+      "startedAt": "2026-11-02T14:04:45.000Z",
+      "scores": {
+        "baselineRaw": 0.6845974499925102,
+        "baselineCal": 0.7222319338646643,
+        "augmentedRaw": 0.7078185576749334,
+        "augmentedCal": 0.750372137014176
+      }
+    },
+    {
+      "matchId": "9073589444",
+      "seriesKey": "[\"opendota\",\"1163541\"]",
+      "startedAt": "2026-11-02T19:04:35.000Z",
+      "scores": {
+        "baselineRaw": 0.5395155076324973,
+        "baselineCal": 0.5486702500143901,
+        "augmentedRaw": 0.5345423178633424,
+        "augmentedCal": 0.5429289810659819
+      }
+    },
+    {
+      "matchId": "9073699287",
+      "seriesKey": "[\"opendota\",\"1163541\"]",
+      "startedAt": "2026-11-02T20:23:06.000Z",
+      "scores": {
+        "baselineRaw": 0.6015149468822566,
+        "baselineCal": 0.6242743474693783,
+        "augmentedRaw": 0.6033592658372888,
+        "augmentedCal": 0.6275647718217373
+      }
+    },
+    {
+      "matchId": "9074841991",
+      "seriesKey": "[\"opendota\",\"1163854\"]",
+      "startedAt": "2026-11-03T17:43:06.000Z",
+      "scores": {
+        "baselineRaw": 0.5478165140502238,
+        "baselineCal": 0.5588647409497507,
+        "augmentedRaw": 0.5297837534166949,
+        "augmentedCal": 0.5370233392655078
+      }
+    },
+    {
+      "matchId": "9074943566",
+      "seriesKey": "[\"opendota\",\"1163854\"]",
+      "startedAt": "2026-11-03T18:44:57.000Z",
+      "scores": {
+        "baselineRaw": 0.4971603400081665,
+        "baselineCal": 0.4964986895652879,
+        "augmentedRaw": 0.5078349299867675,
+        "augmentedCal": 0.509745250179373
+      }
+    },
+    {
+      "matchId": "9075057224",
+      "seriesKey": "[\"opendota\",\"1163854\"]",
+      "startedAt": "2026-11-03T20:14:33.000Z",
+      "scores": {
+        "baselineRaw": 0.5369452301602732,
+        "baselineCal": 0.5455107145852859,
+        "augmentedRaw": 0.520268619939078,
+        "augmentedCal": 0.5252041067233486
+      }
+    },
+    {
+      "matchId": "9075145620",
+      "seriesKey": "[\"opendota\",\"1163983\"]",
+      "startedAt": "2026-11-03T21:32:56.000Z",
+      "scores": {
+        "baselineRaw": 0.5042148981314535,
+        "baselineCal": 0.5051969487626192,
+        "augmentedRaw": 0.5195107734051871,
+        "augmentedCal": 0.5242622554420177
+      }
+    },
+    {
+      "matchId": "9075218521",
+      "seriesKey": "[\"opendota\",\"1163983\"]",
+      "startedAt": "2026-11-03T22:44:37.000Z",
+      "scores": {
+        "baselineRaw": 0.4790259466374194,
+        "baselineCal": 0.47414666860333315,
+        "augmentedRaw": 0.4885551022003398,
+        "augmentedCal": 0.48576531910274706
+      }
+    },
+    {
+      "matchId": "9075703595",
+      "seriesKey": "[\"opendota\",\"1164132\"]",
+      "startedAt": "2026-11-04T11:05:55.000Z",
+      "scores": {
+        "baselineRaw": 0.47442227400914616,
+        "baselineCal": 0.4684767139417072,
+        "augmentedRaw": 0.4766189855505598,
+        "augmentedCal": 0.4709285014067545
+      }
+    },
+    {
+      "matchId": "9075797859",
+      "seriesKey": "[\"opendota\",\"1164132\"]",
+      "startedAt": "2026-11-04T12:12:38.000Z",
+      "scores": {
+        "baselineRaw": 0.41815163567481095,
+        "baselineCal": 0.39954906431869275,
+        "augmentedRaw": 0.4174860295069688,
+        "augmentedCal": 0.39787242737759215
+      }
+    },
+    {
+      "matchId": "9075909731",
+      "seriesKey": "[\"opendota\",\"1164182\"]",
+      "startedAt": "2026-11-04T13:37:17.000Z",
+      "scores": {
+        "baselineRaw": 0.6877385944440648,
+        "baselineCal": 0.7258256567870828,
+        "augmentedRaw": 0.6800240673001862,
+        "augmentedCal": 0.7186422638756601
+      }
+    },
+    {
+      "matchId": "9076056982",
+      "seriesKey": "[\"opendota\",\"1164182\"]",
+      "startedAt": "2026-11-04T15:05:32.000Z",
+      "scores": {
+        "baselineRaw": 0.7007871644263712,
+        "baselineCal": 0.7406505000096937,
+        "augmentedRaw": 0.6900655564135422,
+        "augmentedCal": 0.7301987113774586
+      }
+    },
+    {
+      "matchId": "9076387949",
+      "seriesKey": "[\"opendota\",\"1164341\"]",
+      "startedAt": "2026-11-04T19:04:15.000Z",
+      "scores": {
+        "baselineRaw": 0.583847047902058,
+        "baselineCal": 0.6028801378295842,
+        "augmentedRaw": 0.5847113368456027,
+        "augmentedCal": 0.6048190304405088
+      }
+    },
+    {
+      "matchId": "9076476183",
+      "seriesKey": "[\"opendota\",\"1164341\"]",
+      "startedAt": "2026-11-04T20:07:52.000Z",
+      "scores": {
+        "baselineRaw": 0.6259237440990995,
+        "baselineCal": 0.6535578790677063,
+        "augmentedRaw": 0.6129119139767554,
+        "augmentedCal": 0.6391431475014998
+      }
+    }
+  ]
+}
