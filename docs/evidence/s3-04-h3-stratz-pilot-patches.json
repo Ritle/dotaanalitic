@@ -1,0 +1,293 @@
+{
+  "format": "h3-stratz-pilot-patch-review-v1",
+  "scope": "exposed_development_only",
+  "inputs": {
+    ".tools/s3-04-h3-kill-history-r2.json": "3f7e05b7f05eae22f605971de1dfe978e7c87f414d4d71426c0e55bcffbd5e1d",
+    "docs/evidence/s3-04-h3-kill-rate-plan.json": "282048c0e80d473b9ec62564a9cd2be0f4aadb3a231c04b64c1e60471635af3b",
+    ".tools/h3-stratz-pilot-patch-receipts-r1.json": "af031bdf42a3a8ed1f41d82b57e1ebbc975e07cd2604162aac0c818b352a445b"
+  },
+  "catalogSha256": "9dfba7c206d928f2768d2b24e30d2a554cd6aebb46bedbc1347fae67c7ed5f41",
+  "maps": {
+    "8739610662": {
+      "matchId": "8739610662",
+      "versionId": 183,
+      "patchName": "7.40c",
+      "sourceSha256": "0736615def680f3aa4a90e928027d06b708320dedb1a3fc533841879e4f83e46",
+      "fetchedAt": "2026-11-24T19:07:20.495Z",
+      "knownAt": null
+    },
+    "8739710260": {
+      "matchId": "8739710260",
+      "versionId": 183,
+      "patchName": "7.40c",
+      "sourceSha256": "25a70261e268183189f8e556cd61528e3e8a7f6fb52175603f59a036a71a9a01",
+      "fetchedAt": "2026-11-24T19:07:22.246Z",
+      "knownAt": null
+    },
+    "8739472184": {
+      "matchId": "8739472184",
+      "versionId": 183,
+      "patchName": "7.40c",
+      "sourceSha256": "a6a28aaab6af3a5866c9cd01fba4dd8d9b500909895e82e117b167afe21efefb",
+      "fetchedAt": "2026-11-24T19:07:18.886Z",
+      "knownAt": null
+    },
+    "8813653439": {
+      "matchId": "8813653439",
+      "versionId": 187,
+      "patchName": "7.41c",
+      "sourceSha256": "0a2f9c5883f9b78927e5db3a8bbc4bd40c17794629b49e69f9557be4aec3224a",
+      "fetchedAt": "2026-11-24T19:07:25.541Z",
+      "knownAt": null
+    },
+    "8813775647": {
+      "matchId": "8813775647",
+      "versionId": 187,
+      "patchName": "7.41c",
+      "sourceSha256": "b214df196bdabc1e8f7503d9df747211d089b36e4f02a4ac10b265a019b6775c",
+      "fetchedAt": "2026-11-24T19:07:27.408Z",
+      "knownAt": null
+    },
+    "8813536582": {
+      "matchId": "8813536582",
+      "versionId": 187,
+      "patchName": "7.41c",
+      "sourceSha256": "438113daa2adc9a5dbbaa4c912e28448379e1be726017279e14d34bda391e167",
+      "fetchedAt": "2026-11-24T19:07:23.816Z",
+      "knownAt": null
+    },
+    "8886788497": {
+      "matchId": "8886788497",
+      "versionId": 188,
+      "patchName": "7.41d",
+      "sourceSha256": "8fe2836a1570cc8c50c3769d3199e08966590f6058c08a5436502a52d2036e27",
+      "fetchedAt": "2026-11-24T19:05:46.790Z",
+      "knownAt": null
+    },
+    "8886893266": {
+      "matchId": "8886893266",
+      "versionId": 188,
+      "patchName": "7.41d",
+      "sourceSha256": "7cacf1ec6eb6b82c113e8498043100d880ea5d0984c8363cd2933ef9dab45fef",
+      "fetchedAt": "2026-11-24T19:05:48.380Z",
+      "knownAt": null
+    },
+    "8886728756": {
+      "matchId": "8886728756",
+      "versionId": 188,
+      "patchName": "7.41d",
+      "sourceSha256": "0c50c2baaf18df9317b975d58fa5e5d9f40451c4ab4cfb983f3e3997f665c95d",
+      "fetchedAt": "2026-11-24T19:05:43.696Z",
+      "knownAt": null
+    },
+    "8885871759": {
+      "matchId": "8885871759",
+      "versionId": 188,
+      "patchName": "7.41d",
+      "sourceSha256": "0f364520d2537d14162c0b02dd9355ee68993196f95dd9c6857912faab65e042",
+      "fetchedAt": "2026-11-24T19:05:45.248Z",
+      "knownAt": null
+    },
+    "9009429875": {
+      "matchId": "9009429875",
+      "versionId": 190,
+      "patchName": "7.41f",
+      "sourceSha256": "ba04b90c386f08d7eaf3e4dc898f02133f1bea204d941312da15b8958452c0d0",
+      "fetchedAt": "2026-11-24T19:07:32.608Z",
+      "knownAt": null
+    },
+    "9009517003": {
+      "matchId": "9009517003",
+      "versionId": 190,
+      "patchName": "7.41f",
+      "sourceSha256": "14be4c98cf887a73a88472960659a7f86c71aa5b4c896d4e981f145209657577",
+      "fetchedAt": "2026-11-24T19:07:34.577Z",
+      "knownAt": null
+    },
+    "9009267070": {
+      "matchId": "9009267070",
+      "versionId": 190,
+      "patchName": "7.41f",
+      "sourceSha256": "6e679104d44b68d417f838914f27fb94c18d85198aebd75b1be079a402a0dd17",
+      "fetchedAt": "2026-11-24T19:07:29.257Z",
+      "knownAt": null
+    },
+    "9005874165": {
+      "matchId": "9005874165",
+      "versionId": 190,
+      "patchName": "7.41f",
+      "sourceSha256": "5ea896ccc7f8ee13bc55d6f51052989c4898fb45a615151e2ba8f510fc62f3a8",
+      "fetchedAt": "2026-11-24T19:07:30.869Z",
+      "knownAt": null
+    }
+  },
+  "windows": {
+    "train": {
+      "leagueId": "19422",
+      "seriesId": "1077669",
+      "targets": [
+        {
+          "matchId": "8739610662",
+          "priorMaps": [
+            "8739472184"
+          ],
+          "allyPairs": [
+            3,
+            3
+          ],
+          "opposingPairs": 9,
+          "heroesWithKills": [
+            3,
+            3
+          ],
+          "providerContextCovered": true
+        },
+        {
+          "matchId": "8739710260",
+          "priorMaps": [
+            "8739472184"
+          ],
+          "allyPairs": [
+            1,
+            1
+          ],
+          "opposingPairs": 4,
+          "heroesWithKills": [
+            2,
+            3
+          ],
+          "providerContextCovered": true
+        }
+      ],
+      "wholeProviderSeries": 1
+    },
+    "validation": {
+      "leagueId": "19696",
+      "seriesId": "1098321",
+      "targets": [
+        {
+          "matchId": "8813653439",
+          "priorMaps": [
+            "8813536582"
+          ],
+          "allyPairs": [
+            1,
+            1
+          ],
+          "opposingPairs": 4,
+          "heroesWithKills": [
+            2,
+            3
+          ],
+          "providerContextCovered": true
+        },
+        {
+          "matchId": "8813775647",
+          "priorMaps": [
+            "8813536582"
+          ],
+          "allyPairs": [
+            1,
+            3
+          ],
+          "opposingPairs": 6,
+          "heroesWithKills": [
+            3,
+            3
+          ],
+          "providerContextCovered": true
+        }
+      ],
+      "wholeProviderSeries": 1
+    },
+    "calibration": {
+      "leagueId": "19785",
+      "seriesId": "1118356",
+      "targets": [
+        {
+          "matchId": "8886788497",
+          "priorMaps": [
+            "8886728756",
+            "8885871759"
+          ],
+          "allyPairs": [
+            1,
+            1
+          ],
+          "opposingPairs": 4,
+          "heroesWithKills": [
+            4,
+            3
+          ],
+          "providerContextCovered": true
+        },
+        {
+          "matchId": "8886893266",
+          "priorMaps": [
+            "8886728756",
+            "8885871759"
+          ],
+          "allyPairs": [
+            1,
+            1
+          ],
+          "opposingPairs": 4,
+          "heroesWithKills": [
+            2,
+            3
+          ],
+          "providerContextCovered": true
+        }
+      ],
+      "wholeProviderSeries": 1
+    },
+    "development_test": {
+      "leagueId": "20279",
+      "seriesId": "1144999",
+      "targets": [
+        {
+          "matchId": "9009429875",
+          "priorMaps": [
+            "9009267070",
+            "9005874165"
+          ],
+          "allyPairs": [
+            1,
+            1
+          ],
+          "opposingPairs": 1,
+          "heroesWithKills": [
+            3,
+            3
+          ],
+          "providerContextCovered": true
+        },
+        {
+          "matchId": "9009517003",
+          "priorMaps": [
+            "9009267070",
+            "9005874165"
+          ],
+          "allyPairs": [
+            1,
+            1
+          ],
+          "opposingPairs": 2,
+          "heroesWithKills": [
+            4,
+            2
+          ],
+          "providerContextCovered": true
+        }
+      ],
+      "wholeProviderSeries": 1
+    }
+  },
+  "providerLabelledMaps": 14,
+  "providerCoveredTargetMaps": 8,
+  "wholeProviderSeries": 4,
+  "wholeCanonicalSeries": 0,
+  "wholeVerifiedAsOfSeries": 0,
+  "trainingPerformed": false,
+  "deployable": false
+}
