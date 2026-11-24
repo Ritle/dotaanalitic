@@ -1,0 +1,505 @@
+{
+  "format": "h3-ewc-calibration-plan-v1",
+  "scope": "exposed_development_only",
+  "window": "calibration",
+  "event": "Esports World Cup 2026",
+  "providerLeagueId": "19785",
+  "latePlan": [
+    "docs/evidence/s3-04-h3-late-pair-coverage.json",
+    "5d56694445744177e1d212c7421873b345237ad3b3c348201916b569bb4e576d"
+  ],
+  "inputs": {
+    "history": [
+      ".tools/s3-04-h3-pair-history.json",
+      "afb07045ac57e8f9178d08b9be0dcfa8add182592c03b975cdbfed50d659360d"
+    ],
+    "meta": [
+      ".tools/s304-r2-metadata-r1.json",
+      "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7"
+    ],
+    "targets": [
+      "docs/evidence/s3-04-h3-pair-coverage.json",
+      "fb8251946eab6d38a7853f85829b82afd8207f87fba9b4488e8edc4d3be84a6d"
+    ]
+  },
+  "targets": {
+    "maps": 102,
+    "wholeObservedSeries": 50,
+    "mapsInWholeSeries": 102
+  },
+  "anyNumberOfEarlierDrafts": {
+    "maps": 90,
+    "wholeObservedSeries": 42,
+    "mapsInWholeSeries": 86
+  },
+  "singleWitnessMultiMapSeries": 0,
+  "twoWitnessMultiMapSeries": 23,
+  "mapsInTwoWitnessSeries": 48,
+  "selectionOrder": [
+    "fewest_required_headers",
+    "earliest_first_target",
+    "series_key"
+  ],
+  "candidates": [
+    {
+      "seriesKey": "[\"opendota\",\"1118356\"]",
+      "targetMatchIds": [
+        "8886788497",
+        "8886893266"
+      ],
+      "earlierMatchIds": [
+        "8886728756",
+        "8885871759"
+      ],
+      "requiredHeaderIds": [
+        "8886728756",
+        "8885871759",
+        "8886788497",
+        "8886893266"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1118572\"]",
+      "targetMatchIds": [
+        "8887988797",
+        "8888083694"
+      ],
+      "earlierMatchIds": [
+        "8886815251",
+        "8886005043"
+      ],
+      "requiredHeaderIds": [
+        "8886815251",
+        "8886005043",
+        "8887988797",
+        "8888083694"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1118877\"]",
+      "targetMatchIds": [
+        "8889452983",
+        "8889513730"
+      ],
+      "earlierMatchIds": [
+        "8888279558",
+        "8887260104"
+      ],
+      "requiredHeaderIds": [
+        "8888279558",
+        "8887260104",
+        "8889452983",
+        "8889513730"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1118876\"]",
+      "targetMatchIds": [
+        "8889452921",
+        "8889538949"
+      ],
+      "earlierMatchIds": [
+        "8887988797",
+        "8886815251"
+      ],
+      "requiredHeaderIds": [
+        "8887988797",
+        "8886815251",
+        "8889452921",
+        "8889538949"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1118878\"]",
+      "targetMatchIds": [
+        "8889468264",
+        "8889524021"
+      ],
+      "earlierMatchIds": [
+        "8888771711",
+        "8885928262"
+      ],
+      "requiredHeaderIds": [
+        "8888771711",
+        "8885928262",
+        "8889468264",
+        "8889524021"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1118894\"]",
+      "targetMatchIds": [
+        "8889615310",
+        "8889699098"
+      ],
+      "earlierMatchIds": [
+        "8887260104",
+        "8886815251"
+      ],
+      "requiredHeaderIds": [
+        "8887260104",
+        "8886815251",
+        "8889615310",
+        "8889699098"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1118895\"]",
+      "targetMatchIds": [
+        "8889621582",
+        "8889733840"
+      ],
+      "earlierMatchIds": [
+        "8886893266",
+        "8885473599"
+      ],
+      "requiredHeaderIds": [
+        "8886893266",
+        "8885473599",
+        "8889621582",
+        "8889733840"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1119035\"]",
+      "targetMatchIds": [
+        "8890206902",
+        "8890301402"
+      ],
+      "earlierMatchIds": [
+        "8888682602",
+        "8888555097"
+      ],
+      "requiredHeaderIds": [
+        "8888682602",
+        "8888555097",
+        "8890206902",
+        "8890301402"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1119315\"]",
+      "targetMatchIds": [
+        "8891371442",
+        "8891497910"
+      ],
+      "earlierMatchIds": [
+        "8890206902",
+        "8889452983"
+      ],
+      "requiredHeaderIds": [
+        "8890206902",
+        "8889452983",
+        "8891371442",
+        "8891497910"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1119680\"]",
+      "targetMatchIds": [
+        "8892829232",
+        "8892923329"
+      ],
+      "earlierMatchIds": [
+        "8891438996",
+        "8891371442"
+      ],
+      "requiredHeaderIds": [
+        "8891438996",
+        "8891371442",
+        "8892829232",
+        "8892923329"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1119682\"]",
+      "targetMatchIds": [
+        "8892835652",
+        "8892958964"
+      ],
+      "earlierMatchIds": [
+        "8889513730",
+        "8887114313"
+      ],
+      "requiredHeaderIds": [
+        "8889513730",
+        "8887114313",
+        "8892835652",
+        "8892958964"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1119733\"]",
+      "targetMatchIds": [
+        "8893070561",
+        "8893165071"
+      ],
+      "earlierMatchIds": [
+        "8891371442",
+        "8886005043"
+      ],
+      "requiredHeaderIds": [
+        "8891371442",
+        "8886005043",
+        "8893070561",
+        "8893165071"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1119737\"]",
+      "targetMatchIds": [
+        "8893079555",
+        "8893208737"
+      ],
+      "earlierMatchIds": [
+        "8888555097",
+        "8886893266"
+      ],
+      "requiredHeaderIds": [
+        "8888555097",
+        "8886893266",
+        "8893079555",
+        "8893208737"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1119761\"]",
+      "targetMatchIds": [
+        "8893106015",
+        "8893253595"
+      ],
+      "earlierMatchIds": [
+        "8888693655",
+        "8885195787"
+      ],
+      "requiredHeaderIds": [
+        "8888693655",
+        "8885195787",
+        "8893106015",
+        "8893253595"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1120661\"]",
+      "targetMatchIds": [
+        "8897585705",
+        "8897695379"
+      ],
+      "earlierMatchIds": [
+        "8891325877",
+        "8887432754"
+      ],
+      "requiredHeaderIds": [
+        "8891325877",
+        "8887432754",
+        "8897585705",
+        "8897695379"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1120748\"]",
+      "targetMatchIds": [
+        "8898003442",
+        "8898117600"
+      ],
+      "earlierMatchIds": [
+        "8887075626",
+        "8885871759"
+      ],
+      "requiredHeaderIds": [
+        "8887075626",
+        "8885871759",
+        "8898003442",
+        "8898117600"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1120911\"]",
+      "targetMatchIds": [
+        "8899028080",
+        "8899120700"
+      ],
+      "earlierMatchIds": [
+        "8897696869",
+        "8889513730"
+      ],
+      "requiredHeaderIds": [
+        "8897696869",
+        "8889513730",
+        "8899028080",
+        "8899120700"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1120991\"]",
+      "targetMatchIds": [
+        "8899307453",
+        "8899420575"
+      ],
+      "earlierMatchIds": [
+        "8896140998",
+        "8886641793"
+      ],
+      "requiredHeaderIds": [
+        "8896140998",
+        "8886641793",
+        "8899307453",
+        "8899420575"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1121211\"]",
+      "targetMatchIds": [
+        "8900508749",
+        "8900623530"
+      ],
+      "earlierMatchIds": [
+        "8897841991",
+        "8886005043"
+      ],
+      "requiredHeaderIds": [
+        "8897841991",
+        "8886005043",
+        "8900508749",
+        "8900623530"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1121275\"]",
+      "targetMatchIds": [
+        "8900771154",
+        "8900882416"
+      ],
+      "earlierMatchIds": [
+        "8899120700",
+        "8891217710"
+      ],
+      "requiredHeaderIds": [
+        "8899120700",
+        "8891217710",
+        "8900771154",
+        "8900882416"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1121542\"]",
+      "targetMatchIds": [
+        "8902107148",
+        "8902173969"
+      ],
+      "earlierMatchIds": [
+        "8900882416",
+        "8891349244"
+      ],
+      "requiredHeaderIds": [
+        "8900882416",
+        "8891349244",
+        "8902107148",
+        "8902173969"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1120368\"]",
+      "targetMatchIds": [
+        "8896139222",
+        "8896234088",
+        "8896380183"
+      ],
+      "earlierMatchIds": [
+        "8893079555",
+        "8891108985"
+      ],
+      "requiredHeaderIds": [
+        "8893079555",
+        "8891108985",
+        "8896139222",
+        "8896234088",
+        "8896380183"
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1120721\"]",
+      "targetMatchIds": [
+        "8897841991",
+        "8897971312",
+        "8898084910"
+      ],
+      "earlierMatchIds": [
+        "8896486914",
+        "8891371442"
+      ],
+      "requiredHeaderIds": [
+        "8896486914",
+        "8891371442",
+        "8897841991",
+        "8897971312",
+        "8898084910"
+      ]
+    }
+  ],
+  "pilot": {
+    "seriesKey": "[\"opendota\",\"1118356\"]",
+    "targetMatchIds": [
+      "8886788497",
+      "8886893266"
+    ],
+    "earlierMatchIds": [
+      "8886728756",
+      "8885871759"
+    ],
+    "requiredHeaderIds": [
+      "8886728756",
+      "8885871759",
+      "8886788497",
+      "8886893266"
+    ]
+  },
+  "coverage": [
+    {
+      "matchId": "8886788497",
+      "priorMaps": 2,
+      "allyA": 1,
+      "allyB": 1,
+      "enemy": 4
+    },
+    {
+      "matchId": "8886893266",
+      "priorMaps": 2,
+      "allyA": 1,
+      "allyB": 1,
+      "enemy": 4
+    }
+  ],
+  "requestedMaps": [
+    {
+      "matchId": "8886728756",
+      "seriesId": "1118336",
+      "startedAtUs": "1783511220000000",
+      "completedAtUs": "1783513197000000",
+      "receiptSha256": "15c0c97a4f983fe567ccbb1cb6fef95814a016006634eb55a4897d9e5916cbe2"
+    },
+    {
+      "matchId": "8885871759",
+      "seriesId": "1118190",
+      "startedAtUs": "1783448179000000",
+      "completedAtUs": "1783450071000000",
+      "receiptSha256": "2a48eac46499a9295b8af91c8cb1680b29e8922109c8558086a05e7a73c46688"
+    },
+    {
+      "matchId": "8886788497",
+      "seriesId": "1118356",
+      "startedAtUs": "1783513891000000",
+      "completedAtUs": "1783516474000000",
+      "receiptSha256": "85ca28b422b882a3729b38398470450d9d695967dea02ea5ce00c294ba791daf"
+    },
+    {
+      "matchId": "8886893266",
+      "seriesId": "1118356",
+      "startedAtUs": "1783518544000000",
+      "completedAtUs": "1783522420000000",
+      "receiptSha256": "599b0d8556c8357e520200f5abd00a5f0c5ac1b61151e124352058ab762504cc"
+    }
+  ],
+  "replaysFetched": 0,
+  "trainingPerformed": false
+}
