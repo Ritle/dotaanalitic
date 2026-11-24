@@ -1,0 +1,1203 @@
+{
+  "format": "h3-ewc-client-values-v1",
+  "scope": "exposed_development_only",
+  "sourceSha256": "63c63db6a64c6b76191c3a40774d4b12ee69b634473fd41bfa32294e45f04db9",
+  "patchAuditSha256": "b8a69a64fee81ac1b17983123286751fde0ebcffdb154d4f6425aa021ccd0943",
+  "sources": {
+    "6799": [
+      {
+        "path": "scripts/npc/npc_heroes.txt",
+        "url": "https://raw.githubusercontent.com/dotabuff/d2vpkr/5fe586b96f6ba615cfddaf40422033d7bbb4c076/dota/scripts/npc/npc_heroes.txt",
+        "sha256": "e0c6b3558cb64a5c36c93fe1aca84ed4441c24e674eaa06e0b76ddc97ab9a66c"
+      },
+      {
+        "path": "scripts/npc/heroes/npc_dota_hero_alchemist.txt",
+        "url": "https://raw.githubusercontent.com/dotabuff/d2vpkr/5fe586b96f6ba615cfddaf40422033d7bbb4c076/dota/scripts/npc/heroes/npc_dota_hero_alchemist.txt",
+        "sha256": "4b30285f674967fb153a6dc5678701e2c4cf2fe18430cf9cb190e9263d28616d"
+      }
+    ],
+    "6852": [
+      {
+        "path": "scripts/npc/npc_heroes.txt",
+        "url": "https://raw.githubusercontent.com/dotabuff/d2vpkr/553404072e75a3a1c7d7dad97be10ef0d2943814/dota/scripts/npc/npc_heroes.txt",
+        "sha256": "6f3dfe887238aef9d40d958060e65636a7d55807aaa11ebb02bfb774506c12e4"
+      },
+      {
+        "path": "scripts/npc/heroes/npc_dota_hero_alchemist.txt",
+        "url": "https://raw.githubusercontent.com/dotabuff/d2vpkr/553404072e75a3a1c7d7dad97be10ef0d2943814/dota/scripts/npc/heroes/npc_dota_hero_alchemist.txt",
+        "sha256": "05b3e021448660ae3d89d2203a1a07cce8e082a88fc8ad219dae1eb36c45b01e"
+      }
+    ]
+  },
+  "sideFields": [
+    "meanAttackRange",
+    "meanMoveSpeed",
+    "control",
+    "initiation",
+    "burst",
+    "durability",
+    "escape",
+    "push"
+  ],
+  "deltaOrder": [
+    "meanAttackRangeDelta",
+    "meanMoveSpeedDelta",
+    "controlHeroCountDelta",
+    "initiationHeroCountDelta",
+    "burstHeroCountDelta",
+    "durabilityHeroCountDelta",
+    "escapeHeroCountDelta",
+    "pushHeroCountDelta"
+  ],
+  "profiles": {
+    "6799": [
+      {
+        "id": 3,
+        "name": "npc_dota_hero_bane",
+        "range": 425,
+        "speed": 305,
+        "roles": [
+          "Disabler",
+          "Durable",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 6,
+        "name": "npc_dota_hero_drow_ranger",
+        "range": 625,
+        "speed": 310,
+        "roles": [
+          "Carry",
+          "Disabler",
+          "Pusher"
+        ]
+      },
+      {
+        "id": 11,
+        "name": "npc_dota_hero_nevermore",
+        "range": 525,
+        "speed": 305,
+        "roles": [
+          "Carry",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 17,
+        "name": "npc_dota_hero_storm_spirit",
+        "range": 480,
+        "speed": 285,
+        "roles": [
+          "Carry",
+          "Disabler",
+          "Escape",
+          "Initiator",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 21,
+        "name": "npc_dota_hero_windrunner",
+        "range": 600,
+        "speed": 285,
+        "roles": [
+          "Carry",
+          "Disabler",
+          "Escape",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 26,
+        "name": "npc_dota_hero_lion",
+        "range": 600,
+        "speed": 290,
+        "roles": [
+          "Disabler",
+          "Initiator",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 28,
+        "name": "npc_dota_hero_slardar",
+        "range": 150,
+        "speed": 300,
+        "roles": [
+          "Carry",
+          "Disabler",
+          "Durable",
+          "Escape",
+          "Initiator"
+        ]
+      },
+      {
+        "id": 50,
+        "name": "npc_dota_hero_dazzle",
+        "range": 575,
+        "speed": 305,
+        "roles": [
+          "Disabler",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 51,
+        "name": "npc_dota_hero_rattletrap",
+        "range": 150,
+        "speed": 310,
+        "roles": [
+          "Disabler",
+          "Durable",
+          "Initiator",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 55,
+        "name": "npc_dota_hero_dark_seer",
+        "range": 150,
+        "speed": 295,
+        "roles": [
+          "Disabler",
+          "Escape",
+          "Initiator"
+        ]
+      },
+      {
+        "id": 56,
+        "name": "npc_dota_hero_clinkz",
+        "range": 600,
+        "speed": 285,
+        "roles": [
+          "Carry",
+          "Escape",
+          "Pusher"
+        ]
+      },
+      {
+        "id": 65,
+        "name": "npc_dota_hero_batrider",
+        "range": 400,
+        "speed": 310,
+        "roles": [
+          "Disabler",
+          "Escape",
+          "Initiator"
+        ]
+      },
+      {
+        "id": 73,
+        "name": "npc_dota_hero_alchemist",
+        "range": 150,
+        "speed": 290,
+        "roles": [
+          "Carry",
+          "Disabler",
+          "Durable",
+          "Initiator",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 74,
+        "name": "npc_dota_hero_invoker",
+        "range": 600,
+        "speed": 280,
+        "roles": [
+          "Carry",
+          "Disabler",
+          "Escape",
+          "Nuker",
+          "Pusher"
+        ]
+      },
+      {
+        "id": 83,
+        "name": "npc_dota_hero_treant",
+        "range": 150,
+        "speed": 280,
+        "roles": [
+          "Disabler",
+          "Durable",
+          "Escape",
+          "Initiator",
+          "Support"
+        ]
+      },
+      {
+        "id": 85,
+        "name": "npc_dota_hero_undying",
+        "range": 150,
+        "speed": 300,
+        "roles": [
+          "Disabler",
+          "Durable",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 86,
+        "name": "npc_dota_hero_rubick",
+        "range": 550,
+        "speed": 290,
+        "roles": [
+          "Disabler",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 88,
+        "name": "npc_dota_hero_nyx_assassin",
+        "range": 150,
+        "speed": 310,
+        "roles": [
+          "Disabler",
+          "Escape",
+          "Initiator",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 96,
+        "name": "npc_dota_hero_centaur",
+        "range": 150,
+        "speed": 300,
+        "roles": [
+          "Disabler",
+          "Durable",
+          "Escape",
+          "Initiator",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 100,
+        "name": "npc_dota_hero_tusk",
+        "range": 150,
+        "speed": 310,
+        "roles": [
+          "Disabler",
+          "Initiator",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 106,
+        "name": "npc_dota_hero_ember_spirit",
+        "range": 150,
+        "speed": 300,
+        "roles": [
+          "Carry",
+          "Disabler",
+          "Escape",
+          "Initiator",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 107,
+        "name": "npc_dota_hero_earth_spirit",
+        "range": 150,
+        "speed": 290,
+        "roles": [
+          "Disabler",
+          "Durable",
+          "Escape",
+          "Initiator",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 109,
+        "name": "npc_dota_hero_terrorblade",
+        "range": 150,
+        "speed": 315,
+        "roles": [
+          "Carry",
+          "Nuker",
+          "Pusher"
+        ]
+      },
+      {
+        "id": 110,
+        "name": "npc_dota_hero_phoenix",
+        "range": 500,
+        "speed": 280,
+        "roles": [
+          "Disabler",
+          "Escape",
+          "Initiator",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 123,
+        "name": "npc_dota_hero_hoodwink",
+        "range": 575,
+        "speed": 315,
+        "roles": [
+          "Disabler",
+          "Escape",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 131,
+        "name": "npc_dota_hero_ringmaster",
+        "range": 575,
+        "speed": 310,
+        "roles": [
+          "Disabler",
+          "Escape",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 155,
+        "name": "npc_dota_hero_largo",
+        "range": 150,
+        "speed": 290,
+        "roles": [
+          "Disabler",
+          "Durable",
+          "Support"
+        ]
+      }
+    ],
+    "6852": [
+      {
+        "id": 3,
+        "name": "npc_dota_hero_bane",
+        "range": 425,
+        "speed": 305,
+        "roles": [
+          "Disabler",
+          "Durable",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 6,
+        "name": "npc_dota_hero_drow_ranger",
+        "range": 625,
+        "speed": 310,
+        "roles": [
+          "Carry",
+          "Disabler",
+          "Pusher"
+        ]
+      },
+      {
+        "id": 11,
+        "name": "npc_dota_hero_nevermore",
+        "range": 525,
+        "speed": 305,
+        "roles": [
+          "Carry",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 17,
+        "name": "npc_dota_hero_storm_spirit",
+        "range": 480,
+        "speed": 285,
+        "roles": [
+          "Carry",
+          "Disabler",
+          "Escape",
+          "Initiator",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 21,
+        "name": "npc_dota_hero_windrunner",
+        "range": 600,
+        "speed": 285,
+        "roles": [
+          "Carry",
+          "Disabler",
+          "Escape",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 26,
+        "name": "npc_dota_hero_lion",
+        "range": 600,
+        "speed": 290,
+        "roles": [
+          "Disabler",
+          "Initiator",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 28,
+        "name": "npc_dota_hero_slardar",
+        "range": 150,
+        "speed": 300,
+        "roles": [
+          "Carry",
+          "Disabler",
+          "Durable",
+          "Escape",
+          "Initiator"
+        ]
+      },
+      {
+        "id": 50,
+        "name": "npc_dota_hero_dazzle",
+        "range": 575,
+        "speed": 305,
+        "roles": [
+          "Disabler",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 51,
+        "name": "npc_dota_hero_rattletrap",
+        "range": 150,
+        "speed": 310,
+        "roles": [
+          "Disabler",
+          "Durable",
+          "Initiator",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 55,
+        "name": "npc_dota_hero_dark_seer",
+        "range": 150,
+        "speed": 295,
+        "roles": [
+          "Disabler",
+          "Escape",
+          "Initiator"
+        ]
+      },
+      {
+        "id": 56,
+        "name": "npc_dota_hero_clinkz",
+        "range": 600,
+        "speed": 285,
+        "roles": [
+          "Carry",
+          "Escape",
+          "Pusher"
+        ]
+      },
+      {
+        "id": 65,
+        "name": "npc_dota_hero_batrider",
+        "range": 400,
+        "speed": 310,
+        "roles": [
+          "Disabler",
+          "Escape",
+          "Initiator"
+        ]
+      },
+      {
+        "id": 73,
+        "name": "npc_dota_hero_alchemist",
+        "range": 150,
+        "speed": 290,
+        "roles": [
+          "Carry",
+          "Disabler",
+          "Durable",
+          "Initiator",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 74,
+        "name": "npc_dota_hero_invoker",
+        "range": 600,
+        "speed": 280,
+        "roles": [
+          "Carry",
+          "Disabler",
+          "Escape",
+          "Nuker",
+          "Pusher"
+        ]
+      },
+      {
+        "id": 83,
+        "name": "npc_dota_hero_treant",
+        "range": 150,
+        "speed": 280,
+        "roles": [
+          "Disabler",
+          "Durable",
+          "Escape",
+          "Initiator",
+          "Support"
+        ]
+      },
+      {
+        "id": 85,
+        "name": "npc_dota_hero_undying",
+        "range": 150,
+        "speed": 300,
+        "roles": [
+          "Disabler",
+          "Durable",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 86,
+        "name": "npc_dota_hero_rubick",
+        "range": 550,
+        "speed": 290,
+        "roles": [
+          "Disabler",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 88,
+        "name": "npc_dota_hero_nyx_assassin",
+        "range": 150,
+        "speed": 310,
+        "roles": [
+          "Disabler",
+          "Escape",
+          "Initiator",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 96,
+        "name": "npc_dota_hero_centaur",
+        "range": 150,
+        "speed": 300,
+        "roles": [
+          "Disabler",
+          "Durable",
+          "Escape",
+          "Initiator",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 100,
+        "name": "npc_dota_hero_tusk",
+        "range": 150,
+        "speed": 310,
+        "roles": [
+          "Disabler",
+          "Initiator",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 106,
+        "name": "npc_dota_hero_ember_spirit",
+        "range": 150,
+        "speed": 300,
+        "roles": [
+          "Carry",
+          "Disabler",
+          "Escape",
+          "Initiator",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 107,
+        "name": "npc_dota_hero_earth_spirit",
+        "range": 150,
+        "speed": 290,
+        "roles": [
+          "Disabler",
+          "Durable",
+          "Escape",
+          "Initiator",
+          "Nuker"
+        ]
+      },
+      {
+        "id": 109,
+        "name": "npc_dota_hero_terrorblade",
+        "range": 150,
+        "speed": 315,
+        "roles": [
+          "Carry",
+          "Nuker",
+          "Pusher"
+        ]
+      },
+      {
+        "id": 110,
+        "name": "npc_dota_hero_phoenix",
+        "range": 500,
+        "speed": 280,
+        "roles": [
+          "Disabler",
+          "Escape",
+          "Initiator",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 123,
+        "name": "npc_dota_hero_hoodwink",
+        "range": 575,
+        "speed": 315,
+        "roles": [
+          "Disabler",
+          "Escape",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 131,
+        "name": "npc_dota_hero_ringmaster",
+        "range": 575,
+        "speed": 310,
+        "roles": [
+          "Disabler",
+          "Escape",
+          "Nuker",
+          "Support"
+        ]
+      },
+      {
+        "id": 155,
+        "name": "npc_dota_hero_largo",
+        "range": 150,
+        "speed": 290,
+        "roles": [
+          "Disabler",
+          "Durable",
+          "Support"
+        ]
+      }
+    ]
+  },
+  "abilityChanges": [
+    {
+      "path": "alchemist_acid_spray/TooltipSummaryProperties",
+      "before": null,
+      "after": "duration;armor_reduction;damage"
+    },
+    {
+      "path": "alchemist_berserk_potion/HasShardUpgrade",
+      "before": "1",
+      "after": null
+    },
+    {
+      "path": "alchemist_berserk_potion/TooltipSummaryProperties",
+      "before": null,
+      "after": "duration;attack_speed;hp_regen;move_speed"
+    },
+    {
+      "path": "alchemist_chemical_rage/TooltipSummaryProperties",
+      "before": null,
+      "after": "duration;base_attack_time;bonus_health_regen;bonus_movespeed"
+    },
+    {
+      "path": "alchemist_corrosive_weaponry/FakeSubAbilityNames",
+      "before": null,
+      "after": "alchemist_attack;alchemist_acid_spray;alchemist_unstable_concoction"
+    },
+    {
+      "path": "alchemist_corrosive_weaponry/TooltipSummaryProperties",
+      "before": null,
+      "after": "#DOTA_Tooltip_ability_alchemist_corrosive_weaponry___stacks;slow_per_stack;attack_dmg_per_stack"
+    },
+    {
+      "path": "alchemist_unstable_concoction/AbilityValues/brew_explosion",
+      "before": "5.5",
+      "after": null
+    },
+    {
+      "path": "alchemist_unstable_concoction/AbilityValues/brew_explosion/display_type",
+      "before": null,
+      "after": "kDuration"
+    },
+    {
+      "path": "alchemist_unstable_concoction/AbilityValues/brew_explosion/value",
+      "before": null,
+      "after": "5.5"
+    },
+    {
+      "path": "alchemist_unstable_concoction/AbilityValues/brew_time",
+      "before": "5.0",
+      "after": null
+    },
+    {
+      "path": "alchemist_unstable_concoction/AbilityValues/brew_time/display_type",
+      "before": null,
+      "after": "kDuration"
+    },
+    {
+      "path": "alchemist_unstable_concoction/AbilityValues/brew_time/value",
+      "before": null,
+      "after": "5.0"
+    },
+    {
+      "path": "alchemist_unstable_concoction/AbilityValues/max_stun",
+      "before": "1.7 2.2 2.7 3.2",
+      "after": null
+    },
+    {
+      "path": "alchemist_unstable_concoction/AbilityValues/max_stun/display_type",
+      "before": null,
+      "after": "kDebuffDuration"
+    },
+    {
+      "path": "alchemist_unstable_concoction/AbilityValues/max_stun/value",
+      "before": null,
+      "after": "1.7 2.2 2.7 3.2"
+    },
+    {
+      "path": "alchemist_unstable_concoction/AbilityValues/min_stun",
+      "before": "0.25",
+      "after": null
+    },
+    {
+      "path": "alchemist_unstable_concoction/AbilityValues/min_stun/display_type",
+      "before": null,
+      "after": "kDebuffDuration"
+    },
+    {
+      "path": "alchemist_unstable_concoction/AbilityValues/min_stun/value",
+      "before": null,
+      "after": "0.25"
+    },
+    {
+      "path": "alchemist_unstable_concoction/TooltipSummaryProperties",
+      "before": null,
+      "after": "brew_explosion;#DOTA_Tooltip_ability_alchemist_unstable_concoction___max_effects;move_speed"
+    }
+  ],
+  "maps": [
+    {
+      "matchId": "8886728756",
+      "seriesId": "1118336",
+      "cutoffAtUs": "1783511220000000",
+      "radiant": [
+        106,
+        109,
+        131,
+        107,
+        55
+      ],
+      "dire": [
+        11,
+        28,
+        88,
+        155,
+        65
+      ],
+      "byBuild": {
+        "6799": {
+          "radiant": [
+            235,
+            302,
+            4,
+            3,
+            4,
+            1,
+            4,
+            1
+          ],
+          "dire": [
+            275,
+            303,
+            4,
+            3,
+            2,
+            2,
+            3,
+            0
+          ],
+          "radiantMinusDire": [
+            -40,
+            -1,
+            0,
+            0,
+            2,
+            -1,
+            1,
+            1
+          ]
+        },
+        "6852": {
+          "radiant": [
+            235,
+            302,
+            4,
+            3,
+            4,
+            1,
+            4,
+            1
+          ],
+          "dire": [
+            275,
+            303,
+            4,
+            3,
+            2,
+            2,
+            3,
+            0
+          ],
+          "radiantMinusDire": [
+            -40,
+            -1,
+            0,
+            0,
+            2,
+            -1,
+            1,
+            1
+          ]
+        }
+      },
+      "changedFields": [],
+      "strictProfileFeatures": null,
+      "strictHistory": {
+        "features": {
+          "allySynergyDelta": null,
+          "enemyMatchupDelta": null,
+          "shorterGameMinutesDelta": null,
+          "killsPer10MinutesDelta": null
+        },
+        "eligibleMaps": 0,
+        "reasons": [
+          "TARGET_PATCH_UNKNOWN"
+        ]
+      }
+    },
+    {
+      "matchId": "8885871759",
+      "seriesId": "1118190",
+      "cutoffAtUs": "1783448179000000",
+      "radiant": [
+        51,
+        56,
+        123,
+        155,
+        17
+      ],
+      "dire": [
+        96,
+        21,
+        3,
+        74,
+        6
+      ],
+      "byBuild": {
+        "6799": {
+          "radiant": [
+            391,
+            297,
+            4,
+            2,
+            3,
+            2,
+            3,
+            1
+          ],
+          "dire": [
+            480,
+            296,
+            5,
+            1,
+            4,
+            2,
+            3,
+            2
+          ],
+          "radiantMinusDire": [
+            -89,
+            1,
+            -1,
+            1,
+            -1,
+            0,
+            0,
+            -1
+          ]
+        },
+        "6852": {
+          "radiant": [
+            391,
+            297,
+            4,
+            2,
+            3,
+            2,
+            3,
+            1
+          ],
+          "dire": [
+            480,
+            296,
+            5,
+            1,
+            4,
+            2,
+            3,
+            2
+          ],
+          "radiantMinusDire": [
+            -89,
+            1,
+            -1,
+            1,
+            -1,
+            0,
+            0,
+            -1
+          ]
+        }
+      },
+      "changedFields": [],
+      "strictProfileFeatures": null,
+      "strictHistory": {
+        "features": {
+          "allySynergyDelta": null,
+          "enemyMatchupDelta": null,
+          "shorterGameMinutesDelta": null,
+          "killsPer10MinutesDelta": null
+        },
+        "eligibleMaps": 0,
+        "reasons": [
+          "TARGET_PATCH_UNKNOWN"
+        ]
+      }
+    },
+    {
+      "matchId": "8886788497",
+      "seriesId": "1118356",
+      "cutoffAtUs": "1783513891000000",
+      "radiant": [
+        21,
+        123,
+        55,
+        100,
+        106
+      ],
+      "dire": [
+        11,
+        74,
+        96,
+        26,
+        83
+      ],
+      "byBuild": {
+        "6799": {
+          "radiant": [
+            325,
+            301,
+            5,
+            3,
+            4,
+            0,
+            4,
+            0
+          ],
+          "dire": [
+            405,
+            291,
+            4,
+            3,
+            4,
+            2,
+            3,
+            1
+          ],
+          "radiantMinusDire": [
+            -80,
+            10,
+            1,
+            0,
+            0,
+            -2,
+            1,
+            -1
+          ]
+        },
+        "6852": {
+          "radiant": [
+            325,
+            301,
+            5,
+            3,
+            4,
+            0,
+            4,
+            0
+          ],
+          "dire": [
+            405,
+            291,
+            4,
+            3,
+            4,
+            2,
+            3,
+            1
+          ],
+          "radiantMinusDire": [
+            -80,
+            10,
+            1,
+            0,
+            0,
+            -2,
+            1,
+            -1
+          ]
+        }
+      },
+      "changedFields": [],
+      "strictProfileFeatures": null,
+      "strictHistory": {
+        "features": {
+          "allySynergyDelta": null,
+          "enemyMatchupDelta": null,
+          "shorterGameMinutesDelta": null,
+          "killsPer10MinutesDelta": null
+        },
+        "eligibleMaps": 0,
+        "reasons": [
+          "TARGET_PATCH_UNKNOWN"
+        ]
+      }
+    },
+    {
+      "matchId": "8886893266",
+      "seriesId": "1118356",
+      "cutoffAtUs": "1783518544000000",
+      "radiant": [
+        21,
+        74,
+        85,
+        86,
+        110
+      ],
+      "dire": [
+        73,
+        123,
+        155,
+        50,
+        106
+      ],
+      "byBuild": {
+        "6799": {
+          "radiant": [
+            480,
+            287,
+            5,
+            1,
+            5,
+            1,
+            3,
+            1
+          ],
+          "dire": [
+            320,
+            300,
+            5,
+            2,
+            4,
+            2,
+            2,
+            0
+          ],
+          "radiantMinusDire": [
+            160,
+            -13,
+            0,
+            -1,
+            1,
+            -1,
+            1,
+            1
+          ]
+        },
+        "6852": {
+          "radiant": [
+            480,
+            287,
+            5,
+            1,
+            5,
+            1,
+            3,
+            1
+          ],
+          "dire": [
+            320,
+            300,
+            5,
+            2,
+            4,
+            2,
+            2,
+            0
+          ],
+          "radiantMinusDire": [
+            160,
+            -13,
+            0,
+            -1,
+            1,
+            -1,
+            1,
+            1
+          ]
+        }
+      },
+      "changedFields": [],
+      "strictProfileFeatures": null,
+      "strictHistory": {
+        "features": {
+          "allySynergyDelta": null,
+          "enemyMatchupDelta": null,
+          "shorterGameMinutesDelta": null,
+          "killsPer10MinutesDelta": null
+        },
+        "eligibleMaps": 0,
+        "reasons": [
+          "TARGET_PATCH_UNKNOWN"
+        ]
+      }
+    }
+  ],
+  "trainingPerformed": false,
+  "deployable": false
+}
