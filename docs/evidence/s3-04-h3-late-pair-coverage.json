@@ -1,0 +1,1261 @@
+{
+  "format": "h3-late-pair-coverage-v1",
+  "scope": "exposed_development_only",
+  "eventAudit": [
+    "docs/evidence/s3-04-h3-event-patch-coverage.json",
+    "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7"
+  ],
+  "knownHeaders": [
+    "docs/evidence/s3-04-h3-wallachia-replay-revisions.json",
+    "883efa35e512a857e2bc4fa64d395e24cd4a74813774f35f2611f424ddfddfdc"
+  ],
+  "lookbackDays": 90,
+  "seriesBasis": "all_observed_members_in_frozen_metadata",
+  "commonWitnessBasis": "at_least_two_targets_and_latest_common_prior_in_same_league",
+  "firstPilotOrder": [
+    "fewest_new_headers",
+    "most_common_witness_series_in_event",
+    "earliest_first_map",
+    "series_key"
+  ],
+  "firstPilotHeaderIds": [
+    "8809490207",
+    "8810894092",
+    "8810990695",
+    "8946285985",
+    "8948155771",
+    "8948244379",
+    "9009267070",
+    "9009429875",
+    "9009517003"
+  ],
+  "periods": [
+    {
+      "window": "validation",
+      "targets": {
+        "maps": 306,
+        "wholeObservedSeries": 170,
+        "mapsInWholeSeries": 306
+      },
+      "allEventsHistoryBeforePatch": {
+        "maps": 305,
+        "wholeObservedSeries": 169,
+        "mapsInWholeSeries": 304
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 270,
+        "wholeObservedSeries": 142,
+        "mapsInWholeSeries": 258
+      },
+      "commonWitnessSeries": 3,
+      "uniqueHeadersForOneWitnessCandidates": [
+        "8809490207",
+        "8810452708",
+        "8810894092",
+        "8810990695",
+        "8811618989",
+        "8811706161",
+        "8813536582",
+        "8813653439",
+        "8813775647"
+      ],
+      "twoWitnessFallback": null,
+      "firstPilot": {
+        "leagueId": "1533",
+        "name": "DreamLeague Season 29",
+        "seriesKey": "[\"opendota\",\"1097425\"]",
+        "targetMatchIds": [
+          "8810894092",
+          "8810990695"
+        ],
+        "earlierMatchId": "8809490207",
+        "knownBuildConflict": false,
+        "requiredHeaderIds": [
+          "8809490207",
+          "8810894092",
+          "8810990695"
+        ],
+        "eventCandidates": 3
+      },
+      "events": [
+        {
+          "leagueId": "1114",
+          "providerLeagueId": "19699",
+          "name": "Road To EWC 2026 Regional Qualifiers",
+          "targets": {
+            "maps": 6,
+            "wholeObservedSeries": 3,
+            "mapsInWholeSeries": 6
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 5,
+            "wholeObservedSeries": 2,
+            "mapsInWholeSeries": 5
+          },
+          "commonWitnessSeries": []
+        },
+        {
+          "leagueId": "1524",
+          "providerLeagueId": "19575",
+          "name": "ESL challenger China powered By ACL",
+          "targets": {
+            "maps": 1,
+            "wholeObservedSeries": 1,
+            "mapsInWholeSeries": 1
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "commonWitnessSeries": []
+        },
+        {
+          "leagueId": "1533",
+          "providerLeagueId": "19696",
+          "name": "DreamLeague Season 29",
+          "targets": {
+            "maps": 175,
+            "wholeObservedSeries": 74,
+            "mapsInWholeSeries": 175
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 164,
+            "wholeObservedSeries": 67,
+            "mapsInWholeSeries": 158
+          },
+          "commonWitnessSeries": [
+            {
+              "seriesKey": "[\"opendota\",\"1097425\"]",
+              "targetMatchIds": [
+                "8810894092",
+                "8810990695"
+              ],
+              "earlierMatchId": "8809490207",
+              "knownBuildConflict": false,
+              "requiredHeaderIds": [
+                "8809490207",
+                "8810894092",
+                "8810990695"
+              ]
+            },
+            {
+              "seriesKey": "[\"opendota\",\"1097655\"]",
+              "targetMatchIds": [
+                "8811618989",
+                "8811706161"
+              ],
+              "earlierMatchId": "8810452708",
+              "knownBuildConflict": false,
+              "requiredHeaderIds": [
+                "8810452708",
+                "8811618989",
+                "8811706161"
+              ]
+            },
+            {
+              "seriesKey": "[\"opendota\",\"1098321\"]",
+              "targetMatchIds": [
+                "8813653439",
+                "8813775647"
+              ],
+              "earlierMatchId": "8813536582",
+              "knownBuildConflict": false,
+              "requiredHeaderIds": [
+                "8813536582",
+                "8813653439",
+                "8813775647"
+              ]
+            }
+          ]
+        },
+        {
+          "leagueId": "1569",
+          "providerLeagueId": "19893",
+          "name": "The International 2026 - Regional Qualifier China",
+          "targets": {
+            "maps": 12,
+            "wholeObservedSeries": 5,
+            "mapsInWholeSeries": 12
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 7,
+            "wholeObservedSeries": 1,
+            "mapsInWholeSeries": 3
+          },
+          "commonWitnessSeries": []
+        },
+        {
+          "leagueId": "1576",
+          "providerLeagueId": "19891",
+          "name": "The International 2026 - Regional Qualifier South America",
+          "targets": {
+            "maps": 4,
+            "wholeObservedSeries": 2,
+            "mapsInWholeSeries": 4
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 4,
+            "wholeObservedSeries": 2,
+            "mapsInWholeSeries": 4
+          },
+          "commonWitnessSeries": []
+        },
+        {
+          "leagueId": "1611",
+          "providerLeagueId": "19894",
+          "name": "The International 2026 - Regional Qualifier Southeast Asia",
+          "targets": {
+            "maps": 2,
+            "wholeObservedSeries": 1,
+            "mapsInWholeSeries": 2
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "commonWitnessSeries": []
+        },
+        {
+          "leagueId": "1614",
+          "providerLeagueId": "19892",
+          "name": "The International 2026 - Regional Qualifier Europe",
+          "targets": {
+            "maps": 4,
+            "wholeObservedSeries": 2,
+            "mapsInWholeSeries": 4
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "commonWitnessSeries": []
+        },
+        {
+          "leagueId": "4482",
+          "providerLeagueId": "19101",
+          "name": "BLAST SLAM VII",
+          "targets": {
+            "maps": 102,
+            "wholeObservedSeries": 82,
+            "mapsInWholeSeries": 102
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 90,
+            "wholeObservedSeries": 70,
+            "mapsInWholeSeries": 88
+          },
+          "commonWitnessSeries": []
+        }
+      ]
+    },
+    {
+      "window": "calibration",
+      "targets": {
+        "maps": 284,
+        "wholeObservedSeries": 124,
+        "mapsInWholeSeries": 284
+      },
+      "allEventsHistoryBeforePatch": {
+        "maps": 283,
+        "wholeObservedSeries": 123,
+        "mapsInWholeSeries": 281
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 239,
+        "wholeObservedSeries": 96,
+        "mapsInWholeSeries": 221
+      },
+      "commonWitnessSeries": 2,
+      "uniqueHeadersForOneWitnessCandidates": [
+        "8946285985",
+        "8948155771",
+        "8948244379",
+        "8958478716",
+        "8960365292",
+        "8960411225"
+      ],
+      "twoWitnessFallback": null,
+      "firstPilot": {
+        "leagueId": "1826",
+        "name": "The International 2026",
+        "seriesKey": "[\"opendota\",\"1130950\"]",
+        "targetMatchIds": [
+          "8948155771",
+          "8948244379"
+        ],
+        "earlierMatchId": "8946285985",
+        "knownBuildConflict": false,
+        "requiredHeaderIds": [
+          "8946285985",
+          "8948155771",
+          "8948244379"
+        ],
+        "eventCandidates": 2
+      },
+      "events": [
+        {
+          "leagueId": "24",
+          "providerLeagueId": "19944",
+          "name": "EPL Masters 2026",
+          "targets": {
+            "maps": 5,
+            "wholeObservedSeries": 2,
+            "mapsInWholeSeries": 5
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 5,
+            "wholeObservedSeries": 2,
+            "mapsInWholeSeries": 5
+          },
+          "commonWitnessSeries": []
+        },
+        {
+          "leagueId": "1641",
+          "providerLeagueId": "19785",
+          "name": "Esports World Cup 2026",
+          "targets": {
+            "maps": 102,
+            "wholeObservedSeries": 50,
+            "mapsInWholeSeries": 102
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 90,
+            "wholeObservedSeries": 42,
+            "mapsInWholeSeries": 86
+          },
+          "commonWitnessSeries": []
+        },
+        {
+          "leagueId": "1786",
+          "providerLeagueId": "20009",
+          "name": "1win Essence II",
+          "targets": {
+            "maps": 16,
+            "wholeObservedSeries": 8,
+            "mapsInWholeSeries": 16
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 9,
+            "wholeObservedSeries": 2,
+            "mapsInWholeSeries": 4
+          },
+          "commonWitnessSeries": []
+        },
+        {
+          "leagueId": "1801",
+          "providerLeagueId": "19917",
+          "name": "The Games of the Future 2026",
+          "targets": {
+            "maps": 15,
+            "wholeObservedSeries": 6,
+            "mapsInWholeSeries": 15
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 4,
+            "wholeObservedSeries": 1,
+            "mapsInWholeSeries": 2
+          },
+          "commonWitnessSeries": []
+        },
+        {
+          "leagueId": "1826",
+          "providerLeagueId": "19719",
+          "name": "The International 2026",
+          "targets": {
+            "maps": 146,
+            "wholeObservedSeries": 58,
+            "mapsInWholeSeries": 146
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 131,
+            "wholeObservedSeries": 49,
+            "mapsInWholeSeries": 124
+          },
+          "commonWitnessSeries": [
+            {
+              "seriesKey": "[\"opendota\",\"1130950\"]",
+              "targetMatchIds": [
+                "8948155771",
+                "8948244379"
+              ],
+              "earlierMatchId": "8946285985",
+              "knownBuildConflict": false,
+              "requiredHeaderIds": [
+                "8946285985",
+                "8948155771",
+                "8948244379"
+              ]
+            },
+            {
+              "seriesKey": "[\"opendota\",\"1132977\"]",
+              "targetMatchIds": [
+                "8960365292",
+                "8960411225"
+              ],
+              "earlierMatchId": "8958478716",
+              "knownBuildConflict": false,
+              "requiredHeaderIds": [
+                "8958478716",
+                "8960365292",
+                "8960411225"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "window": "development_test",
+      "targets": {
+        "maps": 186,
+        "wholeObservedSeries": 85,
+        "mapsInWholeSeries": 184
+      },
+      "allEventsHistoryBeforePatch": {
+        "maps": 186,
+        "wholeObservedSeries": 85,
+        "mapsInWholeSeries": 184
+      },
+      "sameEventPairsBeforePatch": {
+        "maps": 158,
+        "wholeObservedSeries": 66,
+        "mapsInWholeSeries": 140
+      },
+      "commonWitnessSeries": 0,
+      "uniqueHeadersForOneWitnessCandidates": [],
+      "twoWitnessFallback": [
+        {
+          "seriesKey": "[\"opendota\",\"1161145\"]",
+          "targetMatchIds": [
+            "9066273901",
+            "9066349307",
+            "9066391707"
+          ],
+          "earlierMatchIds": [
+            "9057872455",
+            "9057771854"
+          ],
+          "requiredHeaderIds": [
+            "9057872455",
+            "9057771854",
+            "9066273901",
+            "9066349307",
+            "9066391707"
+          ],
+          "leagueId": "1",
+          "name": "PARI UNIVERSE by FISSURE",
+          "eventCandidates": 2
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1162593\"]",
+          "targetMatchIds": [
+            "9070392472",
+            "9070527945"
+          ],
+          "earlierMatchIds": [
+            "9068795274",
+            "9059262765"
+          ],
+          "requiredHeaderIds": [
+            "9068795274",
+            "9059262765",
+            "9070392472",
+            "9070527945"
+          ],
+          "leagueId": "1",
+          "name": "PARI UNIVERSE by FISSURE",
+          "eventCandidates": 2
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1137457\"]",
+          "targetMatchIds": [
+            "8980769413",
+            "8980878142",
+            "8980994942"
+          ],
+          "earlierMatchIds": [
+            "8976665322",
+            "8910535715"
+          ],
+          "requiredHeaderIds": [
+            "8976665322",
+            "8910535715",
+            "8980769413",
+            "8980878142",
+            "8980994942"
+          ],
+          "leagueId": "24",
+          "name": "EPL Masters 2026",
+          "eventCandidates": 12
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1155264\"]",
+          "targetMatchIds": [
+            "9047488648",
+            "9047583318"
+          ],
+          "earlierMatchIds": [
+            "9045729824",
+            "8920787889"
+          ],
+          "requiredHeaderIds": [
+            "9045729824",
+            "8920787889",
+            "9047488648",
+            "9047583318"
+          ],
+          "leagueId": "24",
+          "name": "EPL Masters 2026",
+          "eventCandidates": 12
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1155982\"]",
+          "targetMatchIds": [
+            "9049625281",
+            "9049716220"
+          ],
+          "earlierMatchIds": [
+            "9048138629",
+            "8971007454"
+          ],
+          "requiredHeaderIds": [
+            "9048138629",
+            "8971007454",
+            "9049625281",
+            "9049716220"
+          ],
+          "leagueId": "24",
+          "name": "EPL Masters 2026",
+          "eventCandidates": 12
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1157594\"]",
+          "targetMatchIds": [
+            "9055405538",
+            "9055504238"
+          ],
+          "earlierMatchIds": [
+            "9054109070",
+            "9043084117"
+          ],
+          "requiredHeaderIds": [
+            "9054109070",
+            "9043084117",
+            "9055405538",
+            "9055504238"
+          ],
+          "leagueId": "24",
+          "name": "EPL Masters 2026",
+          "eventCandidates": 12
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1157637\"]",
+          "targetMatchIds": [
+            "9055602259",
+            "9055723516"
+          ],
+          "earlierMatchIds": [
+            "9054109070",
+            "8985886048"
+          ],
+          "requiredHeaderIds": [
+            "9054109070",
+            "8985886048",
+            "9055602259",
+            "9055723516"
+          ],
+          "leagueId": "24",
+          "name": "EPL Masters 2026",
+          "eventCandidates": 12
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1157928\"]",
+          "targetMatchIds": [
+            "9056685103",
+            "9056844521"
+          ],
+          "earlierMatchIds": [
+            "9056258736",
+            "8984639408"
+          ],
+          "requiredHeaderIds": [
+            "9056258736",
+            "8984639408",
+            "9056685103",
+            "9056844521"
+          ],
+          "leagueId": "24",
+          "name": "EPL Masters 2026",
+          "eventCandidates": 12
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1159662\"]",
+          "targetMatchIds": [
+            "9061631640",
+            "9061735400"
+          ],
+          "earlierMatchIds": [
+            "9056685103",
+            "9054109070"
+          ],
+          "requiredHeaderIds": [
+            "9056685103",
+            "9054109070",
+            "9061631640",
+            "9061735400"
+          ],
+          "leagueId": "24",
+          "name": "EPL Masters 2026",
+          "eventCandidates": 12
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1163854\"]",
+          "targetMatchIds": [
+            "9074841991",
+            "9074943566",
+            "9075057224"
+          ],
+          "earlierMatchIds": [
+            "9056685103",
+            "9056309568"
+          ],
+          "requiredHeaderIds": [
+            "9056685103",
+            "9056309568",
+            "9074841991",
+            "9074943566",
+            "9075057224"
+          ],
+          "leagueId": "24",
+          "name": "EPL Masters 2026",
+          "eventCandidates": 12
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1163983\"]",
+          "targetMatchIds": [
+            "9075145620",
+            "9075218521"
+          ],
+          "earlierMatchIds": [
+            "9075057224",
+            "9049486027"
+          ],
+          "requiredHeaderIds": [
+            "9075057224",
+            "9049486027",
+            "9075145620",
+            "9075218521"
+          ],
+          "leagueId": "24",
+          "name": "EPL Masters 2026",
+          "eventCandidates": 12
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1164132\"]",
+          "targetMatchIds": [
+            "9075703595",
+            "9075797859"
+          ],
+          "earlierMatchIds": [
+            "9075057224",
+            "9056844521"
+          ],
+          "requiredHeaderIds": [
+            "9075057224",
+            "9056844521",
+            "9075703595",
+            "9075797859"
+          ],
+          "leagueId": "24",
+          "name": "EPL Masters 2026",
+          "eventCandidates": 12
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1164182\"]",
+          "targetMatchIds": [
+            "9075909731",
+            "9076056982"
+          ],
+          "earlierMatchIds": [
+            "9051212593",
+            "9048877833"
+          ],
+          "requiredHeaderIds": [
+            "9051212593",
+            "9048877833",
+            "9075909731",
+            "9076056982"
+          ],
+          "leagueId": "24",
+          "name": "EPL Masters 2026",
+          "eventCandidates": 12
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1164341\"]",
+          "targetMatchIds": [
+            "9076387949",
+            "9076476183"
+          ],
+          "earlierMatchIds": [
+            "9075909731",
+            "9056258736"
+          ],
+          "requiredHeaderIds": [
+            "9075909731",
+            "9056258736",
+            "9076387949",
+            "9076476183"
+          ],
+          "leagueId": "24",
+          "name": "EPL Masters 2026",
+          "eventCandidates": 12
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1144525\"]",
+          "targetMatchIds": [
+            "9007874144",
+            "9007989894"
+          ],
+          "earlierMatchIds": [
+            "9007720090",
+            "9005981988"
+          ],
+          "requiredHeaderIds": [
+            "9007720090",
+            "9005981988",
+            "9007874144",
+            "9007989894"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1144540\"]",
+          "targetMatchIds": [
+            "9007918871",
+            "9008041645"
+          ],
+          "earlierMatchIds": [
+            "9006097685",
+            "9005981988"
+          ],
+          "requiredHeaderIds": [
+            "9006097685",
+            "9005981988",
+            "9007918871",
+            "9008041645"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1144646\"]",
+          "targetMatchIds": [
+            "9008160103",
+            "9008297395"
+          ],
+          "earlierMatchIds": [
+            "9008041645",
+            "9007208887"
+          ],
+          "requiredHeaderIds": [
+            "9008041645",
+            "9007208887",
+            "9008160103",
+            "9008297395"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1144740\"]",
+          "targetMatchIds": [
+            "9008413867",
+            "9008510292"
+          ],
+          "earlierMatchIds": [
+            "9008292090",
+            "9006604405"
+          ],
+          "requiredHeaderIds": [
+            "9008292090",
+            "9006604405",
+            "9008413867",
+            "9008510292"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1144979\"]",
+          "targetMatchIds": [
+            "9009267070",
+            "9009316435",
+            "9009369303"
+          ],
+          "earlierMatchIds": [
+            "9007618767",
+            "9006604405"
+          ],
+          "requiredHeaderIds": [
+            "9007618767",
+            "9006604405",
+            "9009267070",
+            "9009316435",
+            "9009369303"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1144978\"]",
+          "targetMatchIds": [
+            "9009267022",
+            "9009315261"
+          ],
+          "earlierMatchIds": [
+            "9007874144",
+            "9006097685"
+          ],
+          "requiredHeaderIds": [
+            "9007874144",
+            "9006097685",
+            "9009267022",
+            "9009315261"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1144999\"]",
+          "targetMatchIds": [
+            "9009429875",
+            "9009517003"
+          ],
+          "earlierMatchIds": [
+            "9009267070",
+            "9005874165"
+          ],
+          "requiredHeaderIds": [
+            "9009267070",
+            "9009429875",
+            "9009517003"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1145115\"]",
+          "targetMatchIds": [
+            "9009863450",
+            "9010021798"
+          ],
+          "earlierMatchIds": [
+            "9008292090",
+            "9007989894"
+          ],
+          "requiredHeaderIds": [
+            "9008292090",
+            "9007989894",
+            "9009863450",
+            "9010021798"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1145136\"]",
+          "targetMatchIds": [
+            "9009924057",
+            "9010014985"
+          ],
+          "earlierMatchIds": [
+            "9009607812",
+            "9005881535"
+          ],
+          "requiredHeaderIds": [
+            "9009607812",
+            "9005881535",
+            "9009924057",
+            "9010014985"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1145355\"]",
+          "targetMatchIds": [
+            "9010744805",
+            "9010797995"
+          ],
+          "earlierMatchIds": [
+            "9010695310",
+            "9007918871"
+          ],
+          "requiredHeaderIds": [
+            "9010695310",
+            "9007918871",
+            "9010744805",
+            "9010797995"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1145377\"]",
+          "targetMatchIds": [
+            "9010847796",
+            "9010913001"
+          ],
+          "earlierMatchIds": [
+            "9009863450",
+            "9009517003"
+          ],
+          "requiredHeaderIds": [
+            "9009863450",
+            "9009517003",
+            "9010847796",
+            "9010913001"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1145708\"]",
+          "targetMatchIds": [
+            "9012123019",
+            "9012167647"
+          ],
+          "earlierMatchIds": [
+            "9010740459",
+            "9009924057"
+          ],
+          "requiredHeaderIds": [
+            "9010740459",
+            "9009924057",
+            "9012167647"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1145719\"]",
+          "targetMatchIds": [
+            "9012243731",
+            "9012316577",
+            "9012384862"
+          ],
+          "earlierMatchIds": [
+            "9009747865",
+            "9005874165"
+          ],
+          "requiredHeaderIds": [
+            "9009747865",
+            "9012243731",
+            "9012316577",
+            "9012384862"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1145780\"]",
+          "targetMatchIds": [
+            "9012488967",
+            "9012612710"
+          ],
+          "earlierMatchIds": [
+            "9012167647",
+            "9011229961"
+          ],
+          "requiredHeaderIds": [
+            "9012167647",
+            "9011229961",
+            "9012488967",
+            "9012612710"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1146080\"]",
+          "targetMatchIds": [
+            "9013522151",
+            "9013571077"
+          ],
+          "earlierMatchIds": [
+            "9010744805",
+            "9009429875"
+          ],
+          "requiredHeaderIds": [
+            "9010744805",
+            "9009429875",
+            "9013571077"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1146136\"]",
+          "targetMatchIds": [
+            "9013860061",
+            "9013968851"
+          ],
+          "earlierMatchIds": [
+            "9009517003",
+            "9007784381"
+          ],
+          "requiredHeaderIds": [
+            "9009517003",
+            "9007784381",
+            "9013860061",
+            "9013968851"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1146472\"]",
+          "targetMatchIds": [
+            "9014985952",
+            "9015048075",
+            "9015110394"
+          ],
+          "earlierMatchIds": [
+            "9014106505",
+            "9012243731"
+          ],
+          "requiredHeaderIds": [
+            "9014106505",
+            "9012243731",
+            "9015048075",
+            "9015110394"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1146566\"]",
+          "targetMatchIds": [
+            "9015520660",
+            "9015670863"
+          ],
+          "earlierMatchIds": [
+            "9013522151",
+            "9010744805"
+          ],
+          "requiredHeaderIds": [
+            "9010744805",
+            "9015520660",
+            "9015670863"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1146895\"]",
+          "targetMatchIds": [
+            "9016550276",
+            "9016621041"
+          ],
+          "earlierMatchIds": [
+            "9013571077",
+            "9008730653"
+          ],
+          "requiredHeaderIds": [
+            "9013571077",
+            "9008730653",
+            "9016621041"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1146945\"]",
+          "targetMatchIds": [
+            "9016711241",
+            "9016800066"
+          ],
+          "earlierMatchIds": [
+            "9013571077",
+            "9012123019"
+          ],
+          "requiredHeaderIds": [
+            "9013571077",
+            "9016711241",
+            "9016800066"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1147011\"]",
+          "targetMatchIds": [
+            "9016905513",
+            "9017026154"
+          ],
+          "earlierMatchIds": [
+            "9016711241",
+            "9012123019"
+          ],
+          "requiredHeaderIds": [
+            "9016711241",
+            "9016905513",
+            "9017026154"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        },
+        {
+          "seriesKey": "[\"opendota\",\"1147473\"]",
+          "targetMatchIds": [
+            "9018330255",
+            "9018419766",
+            "9018525157"
+          ],
+          "earlierMatchIds": [
+            "9016800066",
+            "9010014985"
+          ],
+          "requiredHeaderIds": [
+            "9016800066",
+            "9010014985",
+            "9018330255",
+            "9018419766",
+            "9018525157"
+          ],
+          "leagueId": "1973",
+          "name": "PGL Wallachia 2026 Season 9",
+          "eventCandidates": 22
+        }
+      ],
+      "firstPilot": {
+        "seriesKey": "[\"opendota\",\"1144999\"]",
+        "targetMatchIds": [
+          "9009429875",
+          "9009517003"
+        ],
+        "earlierMatchIds": [
+          "9009267070",
+          "9005874165"
+        ],
+        "requiredHeaderIds": [
+          "9009267070",
+          "9009429875",
+          "9009517003"
+        ],
+        "leagueId": "1973",
+        "name": "PGL Wallachia 2026 Season 9",
+        "eventCandidates": 22
+      },
+      "events": [
+        {
+          "leagueId": "1",
+          "providerLeagueId": "20395",
+          "name": "PARI UNIVERSE by FISSURE",
+          "targets": {
+            "maps": 23,
+            "wholeObservedSeries": 10,
+            "mapsInWholeSeries": 23
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 12,
+            "wholeObservedSeries": 2,
+            "mapsInWholeSeries": 5
+          },
+          "commonWitnessSeries": []
+        },
+        {
+          "leagueId": "24",
+          "providerLeagueId": "19944",
+          "name": "EPL Masters 2026",
+          "targets": {
+            "maps": 43,
+            "wholeObservedSeries": 22,
+            "mapsInWholeSeries": 43
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 43,
+            "wholeObservedSeries": 22,
+            "mapsInWholeSeries": 43
+          },
+          "commonWitnessSeries": []
+        },
+        {
+          "leagueId": "1093",
+          "providerLeagueId": "20359",
+          "name": "DreamLeague Season 30 Qualifiers",
+          "targets": {
+            "maps": 7,
+            "wholeObservedSeries": 5,
+            "mapsInWholeSeries": 7
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 4,
+            "wholeObservedSeries": 2,
+            "mapsInWholeSeries": 2
+          },
+          "commonWitnessSeries": []
+        },
+        {
+          "leagueId": "1205",
+          "providerLeagueId": "20393",
+          "name": "PARI Universe by FISSURE Closed Qualifiers",
+          "targets": {
+            "maps": 2,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 0,
+            "wholeObservedSeries": 0,
+            "mapsInWholeSeries": 0
+          },
+          "commonWitnessSeries": []
+        },
+        {
+          "leagueId": "1973",
+          "providerLeagueId": "20279",
+          "name": "PGL Wallachia 2026 Season 9",
+          "targets": {
+            "maps": 111,
+            "wholeObservedSeries": 48,
+            "mapsInWholeSeries": 111
+          },
+          "sameEventPairsBeforePatch": {
+            "maps": 99,
+            "wholeObservedSeries": 40,
+            "mapsInWholeSeries": 90
+          },
+          "commonWitnessSeries": []
+        }
+      ]
+    }
+  ],
+  "replaysFetched": 0,
+  "trainingPerformed": false
+}
