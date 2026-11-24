@@ -1,0 +1,645 @@
+{
+  "format": "h3-ewc-kill-coverage-v1",
+  "scope": "exposed_development_only",
+  "bundleSha256": "2c120e4bf0d28070aa1e6b97e2df6ddc90ac7bd2ba87fab359f5f7fd28d2e471",
+  "buildReportSha256": "9ef00af6edfd3d4e05533489e6966e39f5b307e7a8968b5772420d1bdaedc6a9",
+  "historySha256": "afb07045ac57e8f9178d08b9be0dcfa8add182592c03b975cdbfed50d659360d",
+  "serverBuild": "6852",
+  "priorMaps": [
+    {
+      "matchId": "8886728756",
+      "seriesId": "1118336",
+      "startedAtUs": "1783511220000000",
+      "completedAtUs": "1783513197000000",
+      "durationSeconds": 1977,
+      "source": {
+        "provider": "opendota",
+        "endpoint": "/matches/8886728756",
+        "fetchedAt": "2026-11-06T14:17:14.819Z",
+        "knownAt": null,
+        "payloadSha256": "15c0c97a4f983fe567ccbb1cb6fef95814a016006634eb55a4897d9e5916cbe2",
+        "adapterVersion": "opendota-provider-v2"
+      },
+      "players": [
+        {
+          "slot": 0,
+          "heroId": 106,
+          "kills": 8
+        },
+        {
+          "slot": 1,
+          "heroId": 109,
+          "kills": 8
+        },
+        {
+          "slot": 2,
+          "heroId": 131,
+          "kills": 2
+        },
+        {
+          "slot": 3,
+          "heroId": 107,
+          "kills": 7
+        },
+        {
+          "slot": 4,
+          "heroId": 55,
+          "kills": 2
+        },
+        {
+          "slot": 128,
+          "heroId": 11,
+          "kills": 2
+        },
+        {
+          "slot": 129,
+          "heroId": 28,
+          "kills": 1
+        },
+        {
+          "slot": 130,
+          "heroId": 88,
+          "kills": 0
+        },
+        {
+          "slot": 131,
+          "heroId": 155,
+          "kills": 0
+        },
+        {
+          "slot": 132,
+          "heroId": 65,
+          "kills": 4
+        }
+      ],
+      "verifiedAccounts": 10
+    },
+    {
+      "matchId": "8885871759",
+      "seriesId": "1118190",
+      "startedAtUs": "1783448179000000",
+      "completedAtUs": "1783450071000000",
+      "durationSeconds": 1892,
+      "source": {
+        "provider": "opendota",
+        "endpoint": "/matches/8885871759",
+        "fetchedAt": "2026-11-06T14:17:05.812Z",
+        "knownAt": null,
+        "payloadSha256": "2a48eac46499a9295b8af91c8cb1680b29e8922109c8558086a05e7a73c46688",
+        "adapterVersion": "opendota-provider-v2"
+      },
+      "players": [
+        {
+          "slot": 0,
+          "heroId": 51,
+          "kills": 0
+        },
+        {
+          "slot": 1,
+          "heroId": 56,
+          "kills": 5
+        },
+        {
+          "slot": 2,
+          "heroId": 123,
+          "kills": 4
+        },
+        {
+          "slot": 3,
+          "heroId": 155,
+          "kills": 4
+        },
+        {
+          "slot": 4,
+          "heroId": 17,
+          "kills": 3
+        },
+        {
+          "slot": 128,
+          "heroId": 96,
+          "kills": 6
+        },
+        {
+          "slot": 129,
+          "heroId": 21,
+          "kills": 4
+        },
+        {
+          "slot": 130,
+          "heroId": 3,
+          "kills": 2
+        },
+        {
+          "slot": 131,
+          "heroId": 74,
+          "kills": 8
+        },
+        {
+          "slot": 132,
+          "heroId": 6,
+          "kills": 6
+        }
+      ],
+      "verifiedAccounts": 10
+    }
+  ],
+  "targets": [
+    {
+      "matchId": "8886788497",
+      "cutoffAtUs": "1783513891000000",
+      "canonicalPatchId": null,
+      "retrospective": {
+        "radiant": {
+          "covered": 4,
+          "meanKillsPer10": 1.3929748128851773,
+          "heroes": [
+            {
+              "slot": 0,
+              "heroId": 21,
+              "name": "Windranger",
+              "priorMatchIds": [
+                "8885871759"
+              ],
+              "n": 1,
+              "kills": 4,
+              "seconds": 1892,
+              "killsPer10": 1.2684989429175475
+            },
+            {
+              "slot": 1,
+              "heroId": 123,
+              "name": "Hoodwink",
+              "priorMatchIds": [
+                "8885871759"
+              ],
+              "n": 1,
+              "kills": 4,
+              "seconds": 1892,
+              "killsPer10": 1.2684989429175475
+            },
+            {
+              "slot": 2,
+              "heroId": 55,
+              "name": "Dark Seer",
+              "priorMatchIds": [
+                "8886728756"
+              ],
+              "n": 1,
+              "kills": 2,
+              "seconds": 1977,
+              "killsPer10": 0.6069802731411229
+            },
+            {
+              "slot": 3,
+              "heroId": 100,
+              "name": "Tusk",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 4,
+              "heroId": 106,
+              "name": "Ember Spirit",
+              "priorMatchIds": [
+                "8886728756"
+              ],
+              "n": 1,
+              "kills": 8,
+              "seconds": 1977,
+              "killsPer10": 2.4279210925644916
+            }
+          ]
+        },
+        "dire": {
+          "covered": 3,
+          "meanKillsPer10": 1.6822421911175132,
+          "heroes": [
+            {
+              "slot": 128,
+              "heroId": 11,
+              "name": "Shadow Fiend",
+              "priorMatchIds": [
+                "8886728756"
+              ],
+              "n": 1,
+              "kills": 2,
+              "seconds": 1977,
+              "killsPer10": 0.6069802731411229
+            },
+            {
+              "slot": 129,
+              "heroId": 74,
+              "name": "Invoker",
+              "priorMatchIds": [
+                "8885871759"
+              ],
+              "n": 1,
+              "kills": 8,
+              "seconds": 1892,
+              "killsPer10": 2.536997885835095
+            },
+            {
+              "slot": 130,
+              "heroId": 96,
+              "name": "Centaur Warrunner",
+              "priorMatchIds": [
+                "8885871759"
+              ],
+              "n": 1,
+              "kills": 6,
+              "seconds": 1892,
+              "killsPer10": 1.9027484143763214
+            },
+            {
+              "slot": 131,
+              "heroId": 26,
+              "name": "Lion",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 132,
+              "heroId": 83,
+              "name": "Treant Protector",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            }
+          ]
+        },
+        "radiantMinusDire": -0.28926737823233584
+      },
+      "withTimelyReceipt": {
+        "radiant": {
+          "covered": 0,
+          "meanKillsPer10": null,
+          "heroes": [
+            {
+              "slot": 0,
+              "heroId": 21,
+              "name": "Windranger",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 1,
+              "heroId": 123,
+              "name": "Hoodwink",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 2,
+              "heroId": 55,
+              "name": "Dark Seer",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 3,
+              "heroId": 100,
+              "name": "Tusk",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 4,
+              "heroId": 106,
+              "name": "Ember Spirit",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            }
+          ]
+        },
+        "dire": {
+          "covered": 0,
+          "meanKillsPer10": null,
+          "heroes": [
+            {
+              "slot": 128,
+              "heroId": 11,
+              "name": "Shadow Fiend",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 129,
+              "heroId": 74,
+              "name": "Invoker",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 130,
+              "heroId": 96,
+              "name": "Centaur Warrunner",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 131,
+              "heroId": 26,
+              "name": "Lion",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 132,
+              "heroId": 83,
+              "name": "Treant Protector",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            }
+          ]
+        },
+        "radiantMinusDire": null
+      }
+    },
+    {
+      "matchId": "8886893266",
+      "cutoffAtUs": "1783518544000000",
+      "canonicalPatchId": null,
+      "retrospective": {
+        "radiant": {
+          "covered": 2,
+          "meanKillsPer10": 1.9027484143763211,
+          "heroes": [
+            {
+              "slot": 0,
+              "heroId": 21,
+              "name": "Windranger",
+              "priorMatchIds": [
+                "8885871759"
+              ],
+              "n": 1,
+              "kills": 4,
+              "seconds": 1892,
+              "killsPer10": 1.2684989429175475
+            },
+            {
+              "slot": 1,
+              "heroId": 74,
+              "name": "Invoker",
+              "priorMatchIds": [
+                "8885871759"
+              ],
+              "n": 1,
+              "kills": 8,
+              "seconds": 1892,
+              "killsPer10": 2.536997885835095
+            },
+            {
+              "slot": 2,
+              "heroId": 85,
+              "name": "Undying",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 3,
+              "heroId": 86,
+              "name": "Rubick",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 4,
+              "heroId": 110,
+              "name": "Phoenix",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            }
+          ]
+        },
+        "dire": {
+          "covered": 3,
+          "meanKillsPer10": 1.4389117874799697,
+          "heroes": [
+            {
+              "slot": 128,
+              "heroId": 73,
+              "name": "Alchemist",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 129,
+              "heroId": 123,
+              "name": "Hoodwink",
+              "priorMatchIds": [
+                "8885871759"
+              ],
+              "n": 1,
+              "kills": 4,
+              "seconds": 1892,
+              "killsPer10": 1.2684989429175475
+            },
+            {
+              "slot": 130,
+              "heroId": 155,
+              "name": "Largo",
+              "priorMatchIds": [
+                "8886728756",
+                "8885871759"
+              ],
+              "n": 2,
+              "kills": 4,
+              "seconds": 3869,
+              "killsPer10": 0.6203153269578703
+            },
+            {
+              "slot": 131,
+              "heroId": 50,
+              "name": "Dazzle",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 132,
+              "heroId": 106,
+              "name": "Ember Spirit",
+              "priorMatchIds": [
+                "8886728756"
+              ],
+              "n": 1,
+              "kills": 8,
+              "seconds": 1977,
+              "killsPer10": 2.4279210925644916
+            }
+          ]
+        },
+        "radiantMinusDire": 0.4638366268963514
+      },
+      "withTimelyReceipt": {
+        "radiant": {
+          "covered": 0,
+          "meanKillsPer10": null,
+          "heroes": [
+            {
+              "slot": 0,
+              "heroId": 21,
+              "name": "Windranger",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 1,
+              "heroId": 74,
+              "name": "Invoker",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 2,
+              "heroId": 85,
+              "name": "Undying",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 3,
+              "heroId": 86,
+              "name": "Rubick",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 4,
+              "heroId": 110,
+              "name": "Phoenix",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            }
+          ]
+        },
+        "dire": {
+          "covered": 0,
+          "meanKillsPer10": null,
+          "heroes": [
+            {
+              "slot": 128,
+              "heroId": 73,
+              "name": "Alchemist",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 129,
+              "heroId": 123,
+              "name": "Hoodwink",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 130,
+              "heroId": 155,
+              "name": "Largo",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 131,
+              "heroId": 50,
+              "name": "Dazzle",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            },
+            {
+              "slot": 132,
+              "heroId": 106,
+              "name": "Ember Spirit",
+              "priorMatchIds": [],
+              "n": 0,
+              "kills": null,
+              "seconds": 0,
+              "killsPer10": null
+            }
+          ]
+        },
+        "radiantMinusDire": null
+      }
+    }
+  ],
+  "trainingPerformed": false,
+  "deployable": false
+}
