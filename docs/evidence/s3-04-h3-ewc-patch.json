@@ -1,0 +1,109 @@
+{
+  "format": "h3-ewc-patch-review-v1",
+  "scope": "exposed_development_only",
+  "buildAuditSha256": "9ef00af6edfd3d4e05533489e6966e39f5b307e7a8968b5772420d1bdaedc6a9",
+  "releasesSha256": "e61506fe60a31250a14542a7801c7425b4bba299efb89b375744b71404761f90",
+  "historySha256": "afb07045ac57e8f9178d08b9be0dcfa8add182592c03b975cdbfed50d659360d",
+  "heroCatalogueSha256": "4dbfd1fb45e925a9ce814ad9ab4d87e99cd1423d0fb0e70d9e3c50e8fb59db42",
+  "bundleSha256": "6f979579af94fc1af6bcc7b84dd97de04d42c70c37db9d58ced8c6b50a9bdb26",
+  "announcements": [
+    {
+      "patch": "7.41d",
+      "url": "https://steamcommunity.com/games/dota2/announcements/detail/672870947178414451",
+      "publishedAt": "2026-06-05T00:45:14Z"
+    },
+    {
+      "patch": "7.41e",
+      "url": "https://steamcommunity.com/games/dota2/announcements/detail/678505520073540066",
+      "publishedAt": "2026-07-30T23:58:15Z"
+    }
+  ],
+  "rulebook": {
+    "url": "https://cdn.esportsworldcup.com/resources/uploads/Dota_2_at_2026_Esports_World_Cup_Rulebook_dec2d6e169.pdf",
+    "sha256": "cbc54ff98bb39ffb624d62ad305f5733e49f5bd51019f38f1eb6463e81f9fff8",
+    "section": "7.3",
+    "page": 32,
+    "clause": "All games have to be played with the most up to date version of \u201cDota 2\u201d by Valve.",
+    "namedVersions": [],
+    "retrievedAt": "2026-11-24T10:40:29+00:00",
+    "httpLastModified": "2026-07-27T10:49:02+00:00",
+    "publishedAt": null
+  },
+  "latestArchivedNotes": "7.41d",
+  "latestKeyCount": 210,
+  "localizationSha256": "69a38ed69a919af920f916ca5d6e297d8dfa1851c7e2d9fbb53272a1a8c6be23",
+  "archiveCommitAt": "2026-07-07T00:00:17Z",
+  "npcFiles": 148,
+  "differingNpcFiles": [
+    "scripts/npc/heroes/npc_dota_hero_abaddon.txt",
+    "scripts/npc/heroes/npc_dota_hero_alchemist.txt",
+    "scripts/npc/heroes/npc_dota_hero_bounty_hunter.txt",
+    "scripts/npc/heroes/npc_dota_hero_faceless_void.txt",
+    "scripts/npc/heroes/npc_dota_hero_lina.txt",
+    "scripts/npc/heroes/npc_dota_hero_monkey_king.txt",
+    "scripts/npc/heroes/npc_dota_hero_morphling.txt",
+    "scripts/npc/heroes/npc_dota_hero_muerta.txt",
+    "scripts/npc/heroes/npc_dota_hero_shadow_shaman.txt",
+    "scripts/npc/heroes/npc_dota_hero_sniper.txt",
+    "scripts/npc/heroes/npc_dota_hero_spirit_breaker.txt",
+    "scripts/npc/heroes/npc_dota_hero_techies.txt",
+    "scripts/npc/heroes/npc_dota_hero_winter_wyvern.txt",
+    "scripts/npc/items.txt",
+    "scripts/npc/npc_abilities.txt",
+    "scripts/npc/npc_ability_ids.txt",
+    "scripts/npc/npc_heroes.txt",
+    "scripts/npc/npc_units.txt",
+    "scripts/npc/portraits.txt",
+    "scripts/npc/portraits_full_body.txt",
+    "scripts/npc/portraits_full_body_loadout.txt"
+  ],
+  "compiledNotesIndexMatches": false,
+  "maps": [
+    {
+      "matchId": "8886728756",
+      "seriesId": "1118336",
+      "startedAt": "2026-07-08T11:47:00+00:00",
+      "serverBuild": "6852",
+      "differentPickedHeroFiles": [],
+      "inferredPatch": "7.41d",
+      "canonicalPatch": null,
+      "patchKnownAt": null
+    },
+    {
+      "matchId": "8885871759",
+      "seriesId": "1118190",
+      "startedAt": "2026-07-07T18:16:19+00:00",
+      "serverBuild": "6852",
+      "differentPickedHeroFiles": [],
+      "inferredPatch": "7.41d",
+      "canonicalPatch": null,
+      "patchKnownAt": null
+    },
+    {
+      "matchId": "8886788497",
+      "seriesId": "1118356",
+      "startedAt": "2026-07-08T12:31:31+00:00",
+      "serverBuild": "6852",
+      "differentPickedHeroFiles": [],
+      "inferredPatch": "7.41d",
+      "canonicalPatch": null,
+      "patchKnownAt": null
+    },
+    {
+      "matchId": "8886893266",
+      "seriesId": "1118356",
+      "startedAt": "2026-07-08T13:49:04+00:00",
+      "serverBuild": "6852",
+      "differentPickedHeroFiles": [
+        "scripts/npc/heroes/npc_dota_hero_alchemist.txt"
+      ],
+      "inferredPatch": "7.41d",
+      "canonicalPatch": null,
+      "patchKnownAt": null
+    }
+  ],
+  "evidenceClass": "retrospective_inference",
+  "explicitBuildToPatchBinding": false,
+  "confirmedAsOfMaps": 0,
+  "trainingPerformed": false
+}

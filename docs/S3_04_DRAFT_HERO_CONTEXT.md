@@ -791,6 +791,24 @@ python -B tools/research/audit_h3_mid_economy.py verify
 
 Следующий шаг — проверить, указывает ли источник Valve или организатора EWC версию патча для сборки `6852` либо для дат и этапов всех четырёх карт. Для каждого подтверждения сохранить источник и время его публикации. При недостатке доказательств патч остаётся неизвестным.
 
+## Игровой патч Esports World Cup
+
+На обеих картах Nigma Galaxy — Aurora Gaming и на двух картах их истории наиболее вероятен **7.41d**. Все четыре реплея содержат серверную сборку 6852. Valve объявила 7.41d 5 июня в 00:45 UTC, а следующую версию 7.41e — 30 июля в 23:58 UTC. Матчи прошли 7–8 июля. [Релиз 7.41d](https://steamcommunity.com/games/dota2/announcements/detail/672870947178414451) · [Релиз 7.41e](https://steamcommunity.com/games/dota2/announcements/detail/678505520073540066)
+
+Пункт 7.3 регламента распространяет требование играть на актуальной версии Valve на все игры турнира. Номер патча в тексте отсутствует. У полученной редакции PDF дата последнего изменения HTTP — 27 июля, а дата первой публикации неизвестна. По этой копии нельзя установить, какая редакция была доступна участникам 7–8 июля. [Регламент, стр. 32](https://cdn.esportsworldcup.com/resources/uploads/Dota_2_at_2026_Esports_World_Cup_Rulebook_dec2d6e169.pdf#page=32)
+
+Архив клиента 6852 датирован 7 июля, 00:00:17 UTC, до старта первой из четырёх карт. Его английский файл описаний патчей побайтно совпал с файлом релизной сборки 6799. Последнему номеру 7.41d соответствуют 210 ключей. Метаданные клиента и сервера подтверждают версию 6852. История описаний поддерживает ретроспективную оценку всех четырёх карт. Прямого указания на активный игровой патч в этих источниках нет, поэтому у всех карт `canonicalPatch` и `patchKnownAt` равны `null`. [Файл описаний](https://github.com/dotabuff/d2vpkr/blob/553404072e75a3a1c7d7dad97be10ef0d2943814/dota/resource/localization/patchnotes/patchnotes_english.txt) · [Версия сборки](https://github.com/SteamTracking/GameTracking-Dota2/blob/d6f1edb57876cc7ab1e8ee3dde696ba7dab41b47/game/dota/steam.inf)
+
+У 21 из 148 файлов `scripts/npc` различаются записи в индексе пакета. Среди файлов выбранных героев различие найдено только у Alchemist на карте `8886893266`. Изменились также общие файлы героев и способностей. Следующая проверка должна показать, изменилось ли значение хотя бы одного признака Draft Lab на любой из четырёх карт. [Различия по файлам и картам](evidence/s3-04-h3-ewc-patch.json)
+
+Воспроизведение из корня проекта на любом из двух ПК при подключённом общем реестре:
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get-report h3-ewc-patch-sources.json .tools/h3-ewc-patch-sources.json
+node --env-file=.env tools/research/shared-research-artifact.mjs get-report s3-04-h3-pair-history.json .tools/s3-04-h3-pair-history.json
+python -B tools/research/review_h3_ewc_patch.py verify
+```
+
 ## Покрытие данных
 
 23 ноября один ограниченный запрос OpenDota Explorer по уже изученному BLAST IX (`20208`) подтвердил положительную длительность, наличие исхода, десять уникальных героев и десять значений убийств для **12 из 12** выбранных карт. Это проверка наличия полей на одной выборке. SHA-256 JSON с ID и флагами доступности `dd831ca5d8fd51d12b2eec808d721f4f3834e03a5e7593ed2b8a815cd5520e2d`. Штатный аудит через квоты локальной БД остановился до запросов OpenDota. Read-only подключение к PostgreSQL вернуло `EACCES`. Запрос покрытия ранними башнями через Explorer вернул HTTP 400. [Квитанция проверки](evidence/s3-04-draft-hero-context-source-coverage.json) · [Поля OpenDota](https://github.com/odota/core/blob/master/sql/create_tables.sql)
