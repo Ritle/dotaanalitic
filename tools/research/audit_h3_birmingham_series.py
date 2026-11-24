@@ -2,6 +2,7 @@
 import argparse
 import base64
 import bz2
+from compression.zstd import ZstdDecompressor
 import json
 import re
 import subprocess
@@ -28,6 +29,15 @@ def plans():
     return pilots
 
 
+def prefix_header(data):
+    if data.startswith(b'BZh'):
+        decoder = bz2.BZ2Decompressor()
+    else:
+        require(data.startswith(bytes.fromhex('28b52ffd')), 'Unknown replay compression')
+        decoder = ZstdDecompressor()
+    return header(decoder.decompress(data,max_length=4096))
+
+
 def fetch_prefix(url):
     request = Request(url, headers={'Range': f'bytes=0-{LIMIT-1}', 'Accept-Encoding':'identity'})
     try:
@@ -38,7 +48,7 @@ def fetch_prefix(url):
             require(size and int(size[1]) >= LIMIT and response.headers.get('ETag'), 'Invalid range or entity')
             data = response.read(LIMIT+1)
             require(len(data) == LIMIT, 'Truncated or oversized replay prefix')
-            header(bz2.BZ2Decompressor().decompress(data,max_length=4096))
+            prefix_header(data)
             return dict(status=206,contentRange=content_range,etag=response.headers['ETag'],
                         sha256=sha(data),bytesBase64=base64.b64encode(data).decode())
     except HTTPError as exc:
@@ -106,7 +116,7 @@ def run(mode):
             continue
         data = base64.b64decode(row['bytesBase64'],validate=True)
         require(row['status'] == 206 and sha(data) == row['sha256'] and len(data) == LIMIT,'Corrupt replay prefix')
-        builds[mid] = header(bz2.BZ2Decompressor().decompress(data,max_length=4096))['directoryVersion']
+        builds[mid] = prefix_header(data)['directoryVersion']
     series = [review_series(plan,maps,builds) for plan in pilots]
     require({t['matchId']:t['pairs'] for t in series[0]['targets']} == first['sameBuildPairCounts'],
             'Pilot reproduction failed')

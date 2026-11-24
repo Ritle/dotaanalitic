@@ -48,17 +48,27 @@ def receipt_range(text, start):
     return (fields['etag'], int(match[3]))
 
 
-def archived_replay_url(m):
+def archived_replay_url(m, league_id=19422):
     mid = m['matchId']
-    obs = json.loads(Path(f'.tools/v1-retest-collection-20261106/store/outcomes/map-{mid}.1.json').read_bytes())['record']['observation']
-    source, payload = obs['source'], json.loads(obs['rawBody'])
-    require(source['endpoint'] == '/matches/'+mid and source['provider'] == 'opendota' and
-            sha(obs['rawBody'].encode()) == source['payloadSha256'] == m['receiptSha256'] and
-            str(payload['match_id']) == mid and str(payload['series_id']) == m['seriesId'] and
-            payload['leagueid'] == 19422, 'Source receipt differs from registered map')
-    url = f"http://replay{payload['cluster']}.valve.net/570/{mid}_{payload['replay_salt']}.dem.bz2"
-    require(url == payload['replay_url'], 'Replay identity differs')
-    return url
+    for path in (Path(f'.tools/v1-retest-collection-20261106/store/outcomes/map-{mid}.1.json'),
+                 Path(f'.tools/v1-historical-collection-20261106/store/records/map-{mid}.json')):
+        if not path.exists():
+            continue
+        row = json.loads(path.read_bytes())
+        obs = row.get('record',row)['observation']
+        if obs['source']['payloadSha256'] != m['receiptSha256']:
+            continue
+        source, payload = obs['source'], json.loads(obs['rawBody'])
+        require(source['endpoint'] == '/matches/'+mid and source['provider'] == 'opendota' and
+                sha(obs['rawBody'].encode()) == source['payloadSha256'] and str(payload['match_id']) == mid and
+                str(payload['series_id']) == m['seriesId'] and payload['leagueid'] == league_id,
+                'Source receipt differs from registered map')
+        cluster, salt = payload['cluster'], payload['replay_salt']
+        require(type(cluster) is int and type(salt) is int and cluster > 0 and salt > 0, 'Invalid replay locator')
+        allowed = [f'http://replay{cluster}.{domain}/570/{mid}_{salt}.dem.bz2' for domain in ('valve.net','dota2.com.cn')]
+        require(payload['replay_url'] in allowed, 'Replay identity differs')
+        return payload['replay_url']
+    raise ValueError('Missing pinned map receipt: '+mid)
 
 
 def capture(maps):
@@ -93,18 +103,25 @@ def capture(maps):
 
 def overlap(prior, target, prior_build, target_build):
     require(prior_build and prior_build == target_build, 'Different or unknown server build')
-    require(prior['seriesId'] and target['seriesId'] and prior['seriesId'] != target['seriesId'] and
-            int(prior['completedAtUs']) < int(target['startedAtUs']) and
-            int(prior['startedAtUs']) >= int(target['startedAtUs'])-90*86400*1000000, 'Ineligible earlier map')
+    return pair_coverage([prior],target)
+
+
+def pair_coverage(priors, target):
     def sides(m):
         return [[p['heroId'] for p in m['players'] if (p['slot'] >= 128) == dire] for dire in (False, True)]
     def allies(side):
         return {tuple(sorted(pair)) for pair in combinations(side,2)}
-    a, b = sides(prior)
+    observed, opponents = set(), set()
+    for prior in priors:
+        require(prior['seriesId'] and target['seriesId'] and prior['seriesId'] != target['seriesId'] and
+                int(prior['completedAtUs']) < int(target['startedAtUs']) and
+                int(prior['startedAtUs']) >= int(target['startedAtUs'])-90*86400*1000000, 'Ineligible earlier map')
+        a, b = sides(prior)
+        observed.update(allies(a),allies(b))
+        opponents.update(product(a,b),product(b,a))
     r, d = sides(target)
-    observed = allies(a) | allies(b)
     return dict(radiantAlly=len(allies(r) & observed), direAlly=len(allies(d) & observed),
-                opposing=len(set(product(r,d)) & (set(product(a,b)) | set(product(b,a)))))
+                opposing=len(set(product(r,d)) & opponents))
 
 
 def review(bundle, maps):
