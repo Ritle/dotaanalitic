@@ -1,0 +1,574 @@
+{
+  "format": "h3-kill-history-coverage-v1",
+  "scope": "exposed_development_only",
+  "parentSha256": "afb07045ac57e8f9178d08b9be0dcfa8add182592c03b975cdbfed50d659360d",
+  "targetReportSha256": "fb8251946eab6d38a7853f85829b82afd8207f87fba9b4488e8edc4d3be84a6d",
+  "receiptProjectionSha256": "fc48d72410d41f47a2a2c7675584d9883e11306cd6e49ef05fd7eba90189a1c5",
+  "revisionSha256": "3f7e05b7f05eae22f605971de1dfe978e7c87f414d4d71426c0e55bcffbd5e1d",
+  "counts": {
+    "maps": 2243,
+    "sources": {
+      "raw_response": 2107,
+      "import_projection": 28
+    },
+    "slots": {
+      "known_positive": 19758,
+      "known_zero": 1531,
+      "unverified_identity": 61,
+      "missing_receipt": 1080
+    },
+    "mapsWithCounters": {
+      "allTen": 2102,
+      "partial": 33,
+      "none": 108
+    },
+    "unavailable": [
+      {
+        "matchId": "8643189704",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8643275129",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8651442322",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8652632561",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8652714203",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8698487856",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8698594348",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8829935670",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8971987707",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8974985429",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8975110449",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8980769413",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8980878142",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8980994942",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8984433236",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8984639408",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8984703068",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8985721401",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "8985886048",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9031755269",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9031849890",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9036525071",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9042812804",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9042886394",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9043084117",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9043219852",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9043490716",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9043640925",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9044653942",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9044797513",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9045027883",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9045280553",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9045729824",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9046398999",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9046513502",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9046648464",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9046718524",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9046816073",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9047488648",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9047583318",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9047858548",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9047975789",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9048097533",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9048138629",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9048226345",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9048309060",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9048684915",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9048749977",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9048877833",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9048983711",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9049094334",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9049197742",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9049361938",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9049486027",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9049625281",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9049716220",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9051212593",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9051367680",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9051454022",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9051573372",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9051682783",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9051744853",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9053969598",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9054109070",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9055405538",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9055504238",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9055602259",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9055723516",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9056258736",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9056271057",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9056309568",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9056685103",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9056844521",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9057674435",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9057739307",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9057771854",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9057872455",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9059185615",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9059262765",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9059876335",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9060001403",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9062561406",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9062644050",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9062717661",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9066273901",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9066349307",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9066391707",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9067529830",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9067617648",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9069952836",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9070062078",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9070392472",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9070527945",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9073061913",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9073151566",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9073589444",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9073699287",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9074841991",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9074943566",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9075057224",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9075145620",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9075218521",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9075703595",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9075797859",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9075909731",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9076056982",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9076387949",
+        "reason": "missing_receipt"
+      },
+      {
+        "matchId": "9076476183",
+        "reason": "missing_receipt"
+      }
+    ]
+  },
+  "windows": {
+    "train": {
+      "targets": {
+        "maps": 881,
+        "wholeObservedSeries": 421,
+        "mapsInWholeSeries": 881
+      },
+      "retrospectiveBothSides": {
+        "maps": 881,
+        "wholeObservedSeries": 421,
+        "mapsInWholeSeries": 881
+      },
+      "retrospectiveAllTen": {
+        "maps": 830,
+        "wholeObservedSeries": 385,
+        "mapsInWholeSeries": 798
+      },
+      "knownBeforeStartBothSides": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "knownBeforeStartAllTen": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      }
+    },
+    "validation": {
+      "targets": {
+        "maps": 306,
+        "wholeObservedSeries": 170,
+        "mapsInWholeSeries": 306
+      },
+      "retrospectiveBothSides": {
+        "maps": 306,
+        "wholeObservedSeries": 170,
+        "mapsInWholeSeries": 306
+      },
+      "retrospectiveAllTen": {
+        "maps": 305,
+        "wholeObservedSeries": 169,
+        "mapsInWholeSeries": 304
+      },
+      "knownBeforeStartBothSides": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "knownBeforeStartAllTen": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      }
+    },
+    "calibration": {
+      "targets": {
+        "maps": 284,
+        "wholeObservedSeries": 124,
+        "mapsInWholeSeries": 284
+      },
+      "retrospectiveBothSides": {
+        "maps": 284,
+        "wholeObservedSeries": 124,
+        "mapsInWholeSeries": 284
+      },
+      "retrospectiveAllTen": {
+        "maps": 280,
+        "wholeObservedSeries": 120,
+        "mapsInWholeSeries": 275
+      },
+      "knownBeforeStartBothSides": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "knownBeforeStartAllTen": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      }
+    },
+    "development_test": {
+      "targets": {
+        "maps": 186,
+        "wholeObservedSeries": 85,
+        "mapsInWholeSeries": 184
+      },
+      "retrospectiveBothSides": {
+        "maps": 186,
+        "wholeObservedSeries": 85,
+        "mapsInWholeSeries": 184
+      },
+      "retrospectiveAllTen": {
+        "maps": 183,
+        "wholeObservedSeries": 82,
+        "mapsInWholeSeries": 177
+      },
+      "knownBeforeStartBothSides": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      },
+      "knownBeforeStartAllTen": {
+        "maps": 0,
+        "wholeObservedSeries": 0,
+        "mapsInWholeSeries": 0
+      }
+    }
+  },
+  "lookbackDays": 90,
+  "patchPolicy": "all_patches_descriptive",
+  "trainingPerformed": false,
+  "deployable": false
+}
