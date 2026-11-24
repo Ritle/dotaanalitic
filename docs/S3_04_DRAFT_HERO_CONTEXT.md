@@ -776,6 +776,21 @@ python -B tools/research/audit_h3_mid_economy.py verify
 
 Для офлайн-повтора нужны файлы `s3-04-h3-pair-history.json` и `s304-r2-metadata-r1.json` в `.tools/`. Команда `node --experimental-strip-types tools/research/plan-h3-ewc-calibration.mts verify` воспроизводит список кандидатов, выбор серии и счётчики по картам. План опубликован в общем реестре как `s3-04-h3-ewc-calibration-plan.json`, SHA-256 `3e0c35740dfee20c29450e91b85f7e3be4199b1f0242b62c10e4fe7d9b9eaa06`. [Расчёт](../tools/research/plan-h3-ewc-calibration.mts)
 
+## Сборка и пары героев Nigma Galaxy — Aurora Gaming
+
+Прочитан первый МиБ каждого из четырёх заранее выбранных реплеев. Все четыре запроса к Valve вернули HTTP 206. Заголовки обеих карт серии `1118356` и двух более ранних карт (`8885871759`, `8886728756`) содержат одну серверную версию — `6852`. Отбор истории по этой версии сохранил все найденные ранее пары. [Заголовки и расчёт по картам](evidence/s3-04-h3-ewc-calibration-builds.json)
+
+| Целевая карта | Союзная пара Radiant из истории | Союзная пара Dire из истории | Противостояния из истории |
+| --- | --- | --- | ---: |
+| 1 · `8886788497` | Dark Seer + Ember Spirit | Invoker + Centaur Warrunner | 4 |
+| 2 · `8886893266` | Windranger + Invoker | Hoodwink + Largo | 4 |
+
+Это первая целая серия с подтверждённой историей пар на той же сборке в калибровочном окне. Вместе с пятью сериями Birmingham в обучении, одной серией DreamLeague в валидации и одной серией Wallachia в поздней проверке подтверждены **8 серий и 16 целевых карт**. Выборки формировались по наличию истории пар. По ним ещё предстоит установить игровой патч и определить, улучшают ли эти признаки прогноз на новых картах. [Обучение](evidence/s3-04-h3-birmingham-series.json) · [Валидация](evidence/s3-04-h3-dreamleague29-validation.json) · [Позднее окно](evidence/s3-04-h3-late-pilot-builds.json)
+
+В общем реестре доступны пакет `h3-ewc-calibration-prefixes.json` (SHA-256 `61a571cbcbe5cb51d521443a8cc30329ea7338b56437538c69cf1083db69cbf3`) и отчёт `s3-04-h3-ewc-calibration-builds.json` (SHA-256 `9ef00af6edfd3d4e05533489e6966e39f5b307e7a8968b5772420d1bdaedc6a9`). Для офлайн-повтора поместите пакет и закреплённую историю `s3-04-h3-pair-history.json` в `.tools/`. Команда `python -B tools/research/review_h3_ewc_calibration.py verify` на Python 3.14+ сверяет исходные данные с планом и пересчитывает обе карты. [Код проверки](../tools/research/review_h3_ewc_calibration.py)
+
+Следующий шаг — проверить, указывает ли источник Valve или организатора EWC версию патча для сборки `6852` либо для дат и этапов всех четырёх карт. Для каждого подтверждения сохранить источник и время его публикации. При недостатке доказательств патч остаётся неизвестным.
+
 ## Покрытие данных
 
 23 ноября один ограниченный запрос OpenDota Explorer по уже изученному BLAST IX (`20208`) подтвердил положительную длительность, наличие исхода, десять уникальных героев и десять значений убийств для **12 из 12** выбранных карт. Это проверка наличия полей на одной выборке. SHA-256 JSON с ID и флагами доступности `dd831ca5d8fd51d12b2eec808d721f4f3834e03a5e7593ed2b8a815cd5520e2d`. Штатный аудит через квоты локальной БД остановился до запросов OpenDota. Read-only подключение к PostgreSQL вернуло `EACCES`. Запрос покрытия ранними башнями через Explorer вернул HTTP 400. [Квитанция проверки](evidence/s3-04-draft-hero-context-source-coverage.json) · [Поля OpenDota](https://github.com/odota/core/blob/master/sql/create_tables.sql)

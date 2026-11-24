@@ -1,0 +1,128 @@
+{
+  "format": "h3-ewc-calibration-builds-v1",
+  "scope": "exposed_development_only",
+  "window": "calibration",
+  "providerLeagueId": "19785",
+  "planSha256": "3e0c35740dfee20c29450e91b85f7e3be4199b1f0242b62c10e4fe7d9b9eaa06",
+  "historySha256": "afb07045ac57e8f9178d08b9be0dcfa8add182592c03b975cdbfed50d659360d",
+  "bundleSha256": "61a571cbcbe5cb51d521443a8cc30329ea7338b56437538c69cf1083db69cbf3",
+  "headers": {
+    "8886728756": {
+      "source": "capture",
+      "url": "http://replay274.valve.net/570/8886728756_1677496001.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-24T10:21:16.114765+00:00",
+      "attempts": [
+        {
+          "url": "http://replay274.valve.net/570/8886728756_1677496001.dem.bz2",
+          "at": "2026-11-24T10:21:15.196153+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "81e8032cc2ea0cc5976033e26e3b37a05c29286e85ac178e1b9c3ae44df3ae40",
+      "serverBuild": "6852"
+    },
+    "8885871759": {
+      "source": "capture",
+      "url": "http://replay273.valve.net/570/8885871759_584213739.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-24T10:21:17.462691+00:00",
+      "attempts": [
+        {
+          "url": "http://replay273.valve.net/570/8885871759_584213739.dem.bz2",
+          "at": "2026-11-24T10:21:16.148360+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "ce2efd55cbe05bcb6df90bf07d3cc273f6ea2aa076caa8ec77b80a24d118ebdb",
+      "serverBuild": "6852"
+    },
+    "8886788497": {
+      "source": "capture",
+      "url": "http://replay272.valve.net/570/8886788497_27838412.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-24T10:21:18.384638+00:00",
+      "attempts": [
+        {
+          "url": "http://replay272.valve.net/570/8886788497_27838412.dem.bz2",
+          "at": "2026-11-24T10:21:17.497119+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "b34119014540b32b8e923c566b0d98f4a74a2eabf5e65f93dc53490407fcc845",
+      "serverBuild": "6852"
+    },
+    "8886893266": {
+      "source": "capture",
+      "url": "http://replay274.valve.net/570/8886893266_968600719.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-24T10:21:19.329780+00:00",
+      "attempts": [
+        {
+          "url": "http://replay274.valve.net/570/8886893266_968600719.dem.bz2",
+          "at": "2026-11-24T10:21:18.462596+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "fda8528280b588c2b540fb189ef1f5a650af59bd828a14ca3e54d1e324c47f73",
+      "serverBuild": "6852"
+    }
+  },
+  "series": {
+    "name": "Esports World Cup 2026",
+    "seriesKey": "[\"opendota\",\"1118356\"]",
+    "historicalBuilds": {
+      "8886728756": "6852",
+      "8885871759": "6852"
+    },
+    "targets": [
+      {
+        "matchId": "8886788497",
+        "serverBuild": "6852",
+        "status": "covered",
+        "matchingWitnessIds": [
+          "8886728756",
+          "8885871759"
+        ],
+        "differentBuildWitnessIds": [],
+        "missingWitnessIds": [],
+        "pairsBeforeBuildCheck": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 4
+        },
+        "sameBuildPairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 4
+        }
+      },
+      {
+        "matchId": "8886893266",
+        "serverBuild": "6852",
+        "status": "covered",
+        "matchingWitnessIds": [
+          "8886728756",
+          "8885871759"
+        ],
+        "differentBuildWitnessIds": [],
+        "missingWitnessIds": [],
+        "pairsBeforeBuildCheck": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 4
+        },
+        "sameBuildPairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 4
+        }
+      }
+    ],
+    "oneBuildForAllInputs": true,
+    "wholeSeriesCovered": true
+  },
+  "canonicalPatch": null,
+  "observedBeforeTargets": false,
+  "trainingPerformed": false
+}

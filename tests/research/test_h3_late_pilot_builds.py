@@ -25,6 +25,25 @@ class LatePilotTests(unittest.TestCase):
         for target in result['targets']:
             self.assertEqual(target['sameBuildPairs'], dict(radiantAlly=10, direAlly=10, opposing=25))
 
+    def test_partial_history_on_matching_build_does_not_cover_a_whole_draft(self):
+        maps = dict(MAPS)
+        for mid, heroes in [
+            ('1', [1, 2, 11, 12, 13, 6, 14, 15, 16, 17]),
+            ('2', [6, 7, 18, 19, 20, 21, 22, 23, 24, 25]),
+        ]:
+            maps[mid] = {
+                **MAPS[mid],
+                'players': [dict(p, heroId=h) for p, h in zip(PLAYERS, heroes, strict=True)],
+            }
+        report = check_series(PILOT, maps, {'1': '100', '2': '101', '3': '100', '4': '101'})
+        self.assertFalse(report['wholeSeriesCovered'])
+        first, second = report['targets']
+        self.assertEqual(first['sameBuildPairs'], dict(radiantAlly=1, direAlly=0, opposing=2))
+        self.assertEqual(second['sameBuildPairs'], dict(radiantAlly=0, direAlly=1, opposing=0))
+        for target in report['targets']:
+            self.assertEqual(target['pairsBeforeBuildCheck'], dict(radiantAlly=1, direAlly=1, opposing=2))
+            self.assertEqual(target['status'], 'different_build')
+
     def test_one_matching_witness_can_cover_series(self):
         for other in (None, '101'):
             result = check_series(PILOT, MAPS, {'1': '100', '2': other, '3': '100', '4': '100'})
