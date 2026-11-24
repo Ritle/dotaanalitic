@@ -51,6 +51,28 @@ def capture_url(url):
     return dict(status=None, attempts=attempts)
 
 
+def cached_receipt(cache, mid, match, league_id):
+    url = archived_replay_url(match, league_id)
+    path = cache / (mid + '.json')
+    if not path.exists():
+        receipt = capture_url(url)
+        save(
+            path,
+            dict(
+                url=url,
+                discoveryReceiptSha256=match['receiptSha256'],
+                fetchedAt=datetime.now(timezone.utc).isoformat(),
+                **receipt,
+            ),
+        )
+    row = json.loads(path.read_bytes())
+    require(
+        row['url'] == url and row['discoveryReceiptSha256'] == match['receiptSha256'],
+        'Wrong cached source',
+    )
+    return row
+
+
 def capture(plan, maps):
     require(not SOURCE.exists(), 'Frozen replay bundle already exists')
     cache = Path('.tools/h3-late-pilot-header-cache')
@@ -60,25 +82,7 @@ def capture(plan, maps):
         pilot = period['firstPilot']
         (event,) = [e for e in period['events'] if e['leagueId'] == pilot['leagueId']]
         for mid in pilot['requiredHeaderIds']:
-            url = archived_replay_url(maps[mid], int(event['providerLeagueId']))
-            path = cache / (mid + '.json')
-            if not path.exists():
-                receipt = capture_url(url)
-                save(
-                    path,
-                    dict(
-                        url=url,
-                        discoveryReceiptSha256=maps[mid]['receiptSha256'],
-                        fetchedAt=datetime.now(timezone.utc).isoformat(),
-                        **receipt,
-                    ),
-                )
-            row = json.loads(path.read_bytes())
-            require(
-                row['url'] == url and row['discoveryReceiptSha256'] == maps[mid]['receiptSha256'],
-                'Wrong cached source',
-            )
-            receipts[mid] = row
+            receipts[mid] = cached_receipt(cache, mid, maps[mid], int(event['providerLeagueId']))
     require(set(receipts) == set(plan['firstPilotHeaderIds']), 'Different requests from frozen plan')
     save(SOURCE, dict(format='h3-late-pilot-replay-prefixes-v1', planSha256=PLAN[1], receipts=receipts))
 
@@ -129,6 +133,47 @@ def check_series(pilot, maps, builds):
     )
 
 
+def captured_header(mid, match, r):
+    url = r['url']
+    require(
+        r['discoveryReceiptSha256'] == match['receiptSha256']
+        and re.fullmatch(
+            r'http://replay[0-9]+\.(?:valve\.net|dota2\.com\.cn)/570/'
+            + re.escape(mid)
+            + r'_[0-9]+\.dem\.bz2',
+            url,
+        ),
+        'Replay identity differs',
+    )
+    build, digest = None, None
+    if r['status'] == 206:
+        data = base64.b64decode(r['bytesBase64'], validate=True)
+        require(len(data) == LIMIT and sha(data) == r['sha256'], 'Damaged replay prefix')
+        decoded = prefix_header(data)
+        build, digest = decoded['directoryVersion'], decoded['headerSha256']
+    else:
+        require(r['status'] in (None, 401, 403, 404, 410), 'Unexpected replay status')
+    attempts = r.get('attempts', [dict(url=r['url'], at=r['fetchedAt'], httpStatus=r['status'])])
+    expected_urls = [url, url.replace('http://', 'https://', 1)]
+    require(
+        1 <= len(attempts) <= 2
+        and [a['url'] for a in attempts] == expected_urls[: len(attempts)]
+        and all(a.get('transportError') for a in attempts[:-1])
+        and attempts[-1].get('httpStatus') == r['status']
+        and (r['status'] is not None or all(a.get('transportError') for a in attempts)),
+        'Invalid fetch record',
+    )
+    return dict(
+        source='capture',
+        url=r['url'],
+        httpStatus=r['status'],
+        fetchedAt=r['fetchedAt'],
+        attempts=attempts,
+        headerSha256=digest,
+        serverBuild=build,
+    )
+
+
 def run(mode):
     plan = read_pinned(*PLAN)
     require(plan['scope'] == 'exposed_development_only', 'Unexpected research scope')
@@ -160,45 +205,7 @@ def run(mode):
                 source='prior_audit', headerSha256=s['headerSha256'], serverBuild=s['directoryVersion']
             )
             continue
-        r = receipts[mid]
-        url = r['url']
-        require(
-            r['discoveryReceiptSha256'] == maps[mid]['receiptSha256']
-            and re.fullmatch(
-                r'http://replay[0-9]+\.(?:valve\.net|dota2\.com\.cn)/570/'
-                + re.escape(mid)
-                + r'_[0-9]+\.dem\.bz2',
-                url,
-            ),
-            'Replay identity differs',
-        )
-        build, digest = None, None
-        if r['status'] == 206:
-            data = base64.b64decode(r['bytesBase64'], validate=True)
-            require(len(data) == LIMIT and sha(data) == r['sha256'], 'Damaged replay prefix')
-            decoded = prefix_header(data)
-            build, digest = decoded['directoryVersion'], decoded['headerSha256']
-        else:
-            require(r['status'] in (None, 401, 403, 404, 410), 'Unexpected replay status')
-        attempts = r.get('attempts', [dict(url=r['url'], at=r['fetchedAt'], httpStatus=r['status'])])
-        expected_urls = [url, url.replace('http://', 'https://', 1)]
-        require(
-            1 <= len(attempts) <= 2
-            and [a['url'] for a in attempts] == expected_urls[: len(attempts)]
-            and all(a.get('transportError') for a in attempts[:-1])
-            and attempts[-1].get('httpStatus') == r['status']
-            and (r['status'] is not None or all(a.get('transportError') for a in attempts)),
-            'Invalid fetch record',
-        )
-        headers[mid] = dict(
-            source='capture',
-            url=r['url'],
-            httpStatus=r['status'],
-            fetchedAt=r['fetchedAt'],
-            attempts=attempts,
-            headerSha256=digest,
-            serverBuild=build,
-        )
+        headers[mid] = captured_header(mid, maps[mid], receipts[mid])
     builds = {mid: h['serverBuild'] for mid, h in headers.items()}
     periods = {p['window']: check_series(p['firstPilot'], maps, builds) for p in plan['periods']}
     report = dict(

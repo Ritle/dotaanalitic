@@ -1,0 +1,322 @@
+{
+  "format": "h3-dreamleague29-validation-v1",
+  "scope": "exposed_development_only",
+  "window": "validation",
+  "providerLeagueId": "19696",
+  "planSha256": "5d56694445744177e1d212c7421873b345237ad3b3c348201916b569bb4e576d",
+  "historySha256": "afb07045ac57e8f9178d08b9be0dcfa8add182592c03b975cdbfed50d659360d",
+  "firstAuditSha256": "01cd1bb811a83b886526f531de1b090631fa69460a8b07acd3c3af1be758f2ab",
+  "bundleSha256": "ae171e605ca84ee6b40f812248fac450541a709ecaf791472003f3272e989645",
+  "reusedHeaderIds": [
+    "8809490207",
+    "8810894092",
+    "8810990695"
+  ],
+  "newHeaderIds": [
+    "8810452708",
+    "8811618989",
+    "8811706161",
+    "8813536582",
+    "8813653439",
+    "8813775647"
+  ],
+  "headers": {
+    "8809490207": {
+      "source": "capture",
+      "url": "http://replay274.valve.net/570/8809490207_887858842.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-24T01:57:45.800734+00:00",
+      "attempts": [
+        {
+          "url": "http://replay274.valve.net/570/8809490207_887858842.dem.bz2",
+          "at": "2026-11-24T01:57:45.800734+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "538ed5037288dbd40fceb8b9921a48fca66fedbad66f3d09ceb3f856a1ce3e9c",
+      "serverBuild": "6787"
+    },
+    "8810894092": {
+      "source": "capture",
+      "url": "http://replay272.valve.net/570/8810894092_1083037451.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-24T01:57:46.627859+00:00",
+      "attempts": [
+        {
+          "url": "http://replay272.valve.net/570/8810894092_1083037451.dem.bz2",
+          "at": "2026-11-24T01:57:46.627859+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "cb616d38fc96a22188b9b9c242add5b44e56ced4192914d3c36f8a59ca6c62cb",
+      "serverBuild": "6788"
+    },
+    "8810990695": {
+      "source": "capture",
+      "url": "http://replay273.valve.net/570/8810990695_1599434996.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-24T01:57:48.219026+00:00",
+      "attempts": [
+        {
+          "url": "http://replay273.valve.net/570/8810990695_1599434996.dem.bz2",
+          "at": "2026-11-24T01:57:48.219026+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "d07ba6e45fd2e1ec78bf8617f2dbe1381fbaba3aa4e24a865cf66d09c63c8b32",
+      "serverBuild": "6788"
+    },
+    "8810452708": {
+      "source": "capture",
+      "url": "http://replay271.valve.net/570/8810452708_1952099757.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-24T02:12:49.837496+00:00",
+      "attempts": [
+        {
+          "url": "http://replay271.valve.net/570/8810452708_1952099757.dem.bz2",
+          "at": "2026-11-24T02:12:48.315120+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "a46f62bf55c41b3fba6ff65574e872971ad245b3d5eafa10e3bb4b7e3021b362",
+      "serverBuild": "6788"
+    },
+    "8811618989": {
+      "source": "capture",
+      "url": "http://replay272.valve.net/570/8811618989_922697554.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-24T02:12:51.018985+00:00",
+      "attempts": [
+        {
+          "url": "http://replay272.valve.net/570/8811618989_922697554.dem.bz2",
+          "at": "2026-11-24T02:12:49.876517+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "8650e81e5179ff1cd7f0491a425473c9f4a25447fd3ea7f1c9c412db83319afe",
+      "serverBuild": "6789"
+    },
+    "8811706161": {
+      "source": "capture",
+      "url": "http://replay271.valve.net/570/8811706161_1754232134.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-24T02:12:52.637907+00:00",
+      "attempts": [
+        {
+          "url": "http://replay271.valve.net/570/8811706161_1754232134.dem.bz2",
+          "at": "2026-11-24T02:12:51.064863+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "c72e5700ab46c4a170c7ccefe2198dec22b961b48f6d78b2b7329adc38f6579a",
+      "serverBuild": "6789"
+    },
+    "8813536582": {
+      "source": "capture",
+      "url": "http://replay272.valve.net/570/8813536582_906776678.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-24T02:12:54.207196+00:00",
+      "attempts": [
+        {
+          "url": "http://replay272.valve.net/570/8813536582_906776678.dem.bz2",
+          "at": "2026-11-24T02:12:52.708974+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "94adec128922c13709c9186f9f77593454b8e0ea3f3bdace6539b726023d831e",
+      "serverBuild": "6790"
+    },
+    "8813653439": {
+      "source": "capture",
+      "url": "http://replay273.valve.net/570/8813653439_1046957094.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-24T02:12:55.725342+00:00",
+      "attempts": [
+        {
+          "url": "http://replay273.valve.net/570/8813653439_1046957094.dem.bz2",
+          "at": "2026-11-24T02:12:54.378474+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "bccaf42063b75f8238cbef8d874dfec879da3e207df44651dc3df1fad07b4ff9",
+      "serverBuild": "6790"
+    },
+    "8813775647": {
+      "source": "capture",
+      "url": "http://replay273.valve.net/570/8813775647_302963199.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-24T02:12:56.755717+00:00",
+      "attempts": [
+        {
+          "url": "http://replay273.valve.net/570/8813775647_302963199.dem.bz2",
+          "at": "2026-11-24T02:12:55.876686+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "9ef1a2e34d1d3715fbd1cc5d6d2aab3fd1ea638afa0fc26cbaed1dc162b9c620",
+      "serverBuild": "6790"
+    }
+  },
+  "series": [
+    {
+      "name": "DreamLeague Season 29",
+      "seriesKey": "[\"opendota\",\"1097425\"]",
+      "historicalBuilds": {
+        "8809490207": "6787"
+      },
+      "targets": [
+        {
+          "matchId": "8810894092",
+          "serverBuild": "6788",
+          "status": "different_build",
+          "matchingWitnessIds": [],
+          "differentBuildWitnessIds": [
+            "8809490207"
+          ],
+          "missingWitnessIds": [],
+          "pairsBeforeBuildCheck": {
+            "radiantAlly": 3,
+            "direAlly": 1,
+            "opposing": 6
+          },
+          "sameBuildPairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          }
+        },
+        {
+          "matchId": "8810990695",
+          "serverBuild": "6788",
+          "status": "different_build",
+          "matchingWitnessIds": [],
+          "differentBuildWitnessIds": [
+            "8809490207"
+          ],
+          "missingWitnessIds": [],
+          "pairsBeforeBuildCheck": {
+            "radiantAlly": 1,
+            "direAlly": 3,
+            "opposing": 6
+          },
+          "sameBuildPairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          }
+        }
+      ],
+      "oneBuildForAllInputs": false,
+      "wholeSeriesCovered": false
+    },
+    {
+      "name": "DreamLeague Season 29",
+      "seriesKey": "[\"opendota\",\"1097655\"]",
+      "historicalBuilds": {
+        "8810452708": "6788"
+      },
+      "targets": [
+        {
+          "matchId": "8811618989",
+          "serverBuild": "6789",
+          "status": "different_build",
+          "matchingWitnessIds": [],
+          "differentBuildWitnessIds": [
+            "8810452708"
+          ],
+          "missingWitnessIds": [],
+          "pairsBeforeBuildCheck": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 4
+          },
+          "sameBuildPairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          }
+        },
+        {
+          "matchId": "8811706161",
+          "serverBuild": "6789",
+          "status": "different_build",
+          "matchingWitnessIds": [],
+          "differentBuildWitnessIds": [
+            "8810452708"
+          ],
+          "missingWitnessIds": [],
+          "pairsBeforeBuildCheck": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 4
+          },
+          "sameBuildPairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          }
+        }
+      ],
+      "oneBuildForAllInputs": false,
+      "wholeSeriesCovered": false
+    },
+    {
+      "name": "DreamLeague Season 29",
+      "seriesKey": "[\"opendota\",\"1098321\"]",
+      "historicalBuilds": {
+        "8813536582": "6790"
+      },
+      "targets": [
+        {
+          "matchId": "8813653439",
+          "serverBuild": "6790",
+          "status": "covered",
+          "matchingWitnessIds": [
+            "8813536582"
+          ],
+          "differentBuildWitnessIds": [],
+          "missingWitnessIds": [],
+          "pairsBeforeBuildCheck": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 4
+          },
+          "sameBuildPairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 4
+          }
+        },
+        {
+          "matchId": "8813775647",
+          "serverBuild": "6790",
+          "status": "covered",
+          "matchingWitnessIds": [
+            "8813536582"
+          ],
+          "differentBuildWitnessIds": [],
+          "missingWitnessIds": [],
+          "pairsBeforeBuildCheck": {
+            "radiantAlly": 1,
+            "direAlly": 3,
+            "opposing": 6
+          },
+          "sameBuildPairs": {
+            "radiantAlly": 1,
+            "direAlly": 3,
+            "opposing": 6
+          }
+        }
+      ],
+      "oneBuildForAllInputs": true,
+      "wholeSeriesCovered": true
+    }
+  ],
+  "seriesCount": 3,
+  "targetCount": 6,
+  "coveredSeries": 1,
+  "coveredTargets": 2,
+  "canonicalPatch": null,
+  "observedBeforeTargets": false,
+  "trainingPerformed": false
+}
