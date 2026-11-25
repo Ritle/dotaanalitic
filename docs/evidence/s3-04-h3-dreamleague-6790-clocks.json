@@ -1,0 +1,270 @@
+{
+  "format": "h3-dreamleague-6790-provider-clocks-v1",
+  "scope": "exposed_development_only",
+  "inputs": {
+    ".tools/s3-04-h3-kill-history-r2.json": "3f7e05b7f05eae22f605971de1dfe978e7c87f414d4d71426c0e55bcffbd5e1d",
+    ".tools/s304-r2-metadata-r1.json": "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7",
+    "docs/evidence/s3-04-h3-stratz-pilot-patches.json": "0ef6ab346b34a796a5c2291466b5a8b70703690a86bf694f4ad152f275ee6321",
+    "docs/evidence/s3-04-h3-dreamleague29-validation.json": "2fb7a01dc5411b3f277e9e7312fd97a25f9a65d723cea97e13d787ca8ab9b820",
+    ".tools/h3-three-clocks-r1/stratz-8813536582.json": "8925251f97cfb90aa2dd3d2e2f3649343cbb256987d6d9c1ad4ae1b693829080",
+    ".tools/h3-dl29-6790-receipts-r1.json": "a84695b165bb46ef7894563b9fb52ddb322c704bb4a8186a25eb6d88656cda7e"
+  },
+  "seriesId": "1098321",
+  "providerLeagueId": "19696",
+  "alternativePoolSize": 102,
+  "matchDayPairCandidateIds": [
+    "8812989097",
+    "8813059358",
+    "8813075789",
+    "8813156153",
+    "8813352678",
+    "8813352696",
+    "8813441620"
+  ],
+  "originalId": "8813536582",
+  "headers": {
+    "8812989097": {
+      "source": "capture",
+      "url": "http://replay273.valve.net/570/8812989097_1180681212.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-25T13:03:42.385100+00:00",
+      "attempts": [
+        {
+          "at": "2026-11-25T13:03:39.979794+00:00",
+          "httpStatus": 206,
+          "url": "http://replay273.valve.net/570/8812989097_1180681212.dem.bz2"
+        }
+      ],
+      "headerSha256": "e066ebac38d39fd159ffe0c38ca69fce3b9fbd483fc02a123ff391f49065f65a",
+      "serverBuild": "6790"
+    },
+    "8813059358": {
+      "source": "capture",
+      "url": "http://replay274.valve.net/570/8813059358_1805513876.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-25T13:04:52.721980+00:00",
+      "attempts": [
+        {
+          "at": "2026-11-25T13:04:50.105998+00:00",
+          "httpStatus": 206,
+          "url": "http://replay274.valve.net/570/8813059358_1805513876.dem.bz2"
+        }
+      ],
+      "headerSha256": "e7ec9554a10029008deb8c488d368e0ece30d8bb2b4ddb60b1caa9ae3c6adbdf",
+      "serverBuild": "6790"
+    },
+    "8813075789": {
+      "source": "capture",
+      "url": "http://replay273.valve.net/570/8813075789_1536157756.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-25T13:03:43.781274+00:00",
+      "attempts": [
+        {
+          "at": "2026-11-25T13:03:42.555461+00:00",
+          "httpStatus": 206,
+          "url": "http://replay273.valve.net/570/8813075789_1536157756.dem.bz2"
+        }
+      ],
+      "headerSha256": "eb6a2904fba197fc65c7044f3d972535cc6b3735ec4c67bab6e763670dd3780f",
+      "serverBuild": "6790"
+    },
+    "8813156153": {
+      "source": "capture",
+      "url": "http://replay273.valve.net/570/8813156153_1021528160.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-25T13:04:56.766620+00:00",
+      "attempts": [
+        {
+          "at": "2026-11-25T13:04:54.731841+00:00",
+          "httpStatus": 206,
+          "url": "http://replay273.valve.net/570/8813156153_1021528160.dem.bz2"
+        }
+      ],
+      "headerSha256": "195e909a1c8173eaa0d5d5b675be324e78bacf8f62eb7bbc34c051590ddf3584",
+      "serverBuild": "6790"
+    },
+    "8813352678": {
+      "source": "capture",
+      "url": "http://replay271.valve.net/570/8813352678_1820649823.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-25T13:04:58.710865+00:00",
+      "attempts": [
+        {
+          "at": "2026-11-25T13:04:56.986758+00:00",
+          "httpStatus": 206,
+          "url": "http://replay271.valve.net/570/8813352678_1820649823.dem.bz2"
+        }
+      ],
+      "headerSha256": "b4a14c97e704ec0006fb37037c9ca70afe9ce63a13dd4ec1d31944f7e4f3d05f",
+      "serverBuild": "6790"
+    },
+    "8813352696": {
+      "source": "capture",
+      "url": "http://replay274.valve.net/570/8813352696_455264729.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-25T13:04:54.515614+00:00",
+      "attempts": [
+        {
+          "at": "2026-11-25T13:04:52.951350+00:00",
+          "httpStatus": 206,
+          "url": "http://replay274.valve.net/570/8813352696_455264729.dem.bz2"
+        }
+      ],
+      "headerSha256": "daeda7c2ecb538b5a45faa8b5870c1656f0e5fa54dee5388e637d95fdaafd4b9",
+      "serverBuild": "6790"
+    },
+    "8813441620": {
+      "source": "capture",
+      "url": "http://replay272.valve.net/570/8813441620_2091921761.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-11-25T13:02:38.607176+00:00",
+      "attempts": [
+        {
+          "at": "2026-11-25T13:02:36.999230+00:00",
+          "httpStatus": 206,
+          "url": "http://replay272.valve.net/570/8813441620_2091921761.dem.bz2"
+        }
+      ],
+      "headerSha256": "9b56eb219fc2557333b9bcff029ed09313c26970abeacd761171d675044f7bcc",
+      "serverBuild": "6790"
+    }
+  },
+  "clocks": {
+    "8813536582": {
+      "parsedDateTime": 1778959389,
+      "statsDateTime": 1778959396,
+      "fetchedAt": "2026-11-25T12:46:28.802Z"
+    },
+    "8812989097": {
+      "parsedDateTime": 1778956170,
+      "statsDateTime": 1778956174,
+      "fetchedAt": "2026-11-25T13:04:03.778Z"
+    },
+    "8813059358": {
+      "parsedDateTime": 1778935548,
+      "statsDateTime": 1778935552,
+      "fetchedAt": "2026-11-25T13:05:07.862Z"
+    },
+    "8813075789": {
+      "parsedDateTime": 1778959375,
+      "statsDateTime": 1778959379,
+      "fetchedAt": "2026-11-25T13:04:05.919Z"
+    },
+    "8813156153": {
+      "parsedDateTime": 1778939499,
+      "statsDateTime": 1778939505,
+      "fetchedAt": "2026-11-25T13:05:12.394Z"
+    },
+    "8813352678": {
+      "parsedDateTime": 1778957149,
+      "statsDateTime": 1778957151,
+      "fetchedAt": "2026-11-25T13:05:15.174Z"
+    },
+    "8813352696": {
+      "parsedDateTime": 1778959337,
+      "statsDateTime": 1778959340,
+      "fetchedAt": "2026-11-25T13:05:09.983Z"
+    },
+    "8813441620": {
+      "parsedDateTime": 1778959337,
+      "statsDateTime": 1778959341,
+      "fetchedAt": "2026-11-25T13:02:57.158Z"
+    }
+  },
+  "targets": [
+    {
+      "matchId": "8813653439",
+      "cutoffAtUs": "1778955300000000",
+      "sameBuildBeforeClockFilter": {
+        "historyIds": [
+          "8813536582",
+          "8812989097",
+          "8813059358",
+          "8813075789",
+          "8813156153",
+          "8813352678",
+          "8813352696",
+          "8813441620"
+        ],
+        "pairs": {
+          "radiantAlly": 2,
+          "direAlly": 5,
+          "opposing": 8
+        },
+        "heroesWithKills": [
+          4,
+          5
+        ],
+        "covered": true
+      },
+      "afterClockFilter": {
+        "historyIds": [
+          "8813059358",
+          "8813156153"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 2
+        },
+        "heroesWithKills": [
+          2,
+          4
+        ],
+        "covered": true
+      }
+    },
+    {
+      "matchId": "8813775647",
+      "cutoffAtUs": "1778961301000000",
+      "sameBuildBeforeClockFilter": {
+        "historyIds": [
+          "8813536582",
+          "8812989097",
+          "8813059358",
+          "8813075789",
+          "8813156153",
+          "8813352678",
+          "8813352696",
+          "8813441620"
+        ],
+        "pairs": {
+          "radiantAlly": 3,
+          "direAlly": 4,
+          "opposing": 9
+        },
+        "heroesWithKills": [
+          4,
+          4
+        ],
+        "covered": true
+      },
+      "afterClockFilter": {
+        "historyIds": [
+          "8813536582",
+          "8812989097",
+          "8813059358",
+          "8813075789",
+          "8813156153",
+          "8813352678",
+          "8813352696",
+          "8813441620"
+        ],
+        "pairs": {
+          "radiantAlly": 3,
+          "direAlly": 4,
+          "opposing": 9
+        },
+        "heroesWithKills": [
+          4,
+          4
+        ],
+        "covered": true
+      }
+    }
+  ],
+  "wholeSeriesCovered": true,
+  "verifiedAsOfSeries": 0,
+  "trainingPerformed": false,
+  "deployable": false
+}

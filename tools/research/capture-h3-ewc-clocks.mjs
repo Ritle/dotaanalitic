@@ -5,7 +5,9 @@ import {join} from 'node:path';
 
 const directory = process.argv[2];
 const otherPilots = process.argv[3] === '--pilot-history';
-assert(process.argv.length === (otherPilots ? 4 : 3));
+const historyMap = process.argv[3] === '--history-map' ? process.argv[4] : undefined;
+if (historyMap) assert(/^[1-9][0-9]{0,18}$/.test(historyMap));
+assert(process.argv.length === (historyMap ? 5 : otherPilots ? 4 : 3));
 const token = process.env.STRATZ_API_TOKEN?.trim().replace(/^Bearer\s+/i,'');
 assert(directory && token && !/[\r\n]/.test(token));
 await mkdir(directory,{recursive:true});
@@ -39,7 +41,7 @@ async function capture(name, url, options = {}) {
 // Target identities and drafts for the other pilots already have frozen STRATZ receipts.
 const maps = otherPilots ? [['8739472184',true],['8813536582',true],['9009267070',true],['9005874165',true],['8809303579',true]] :
   [['8886728756',true],['8885871759',true],['8886788497',false],['8886893266',false],['8885473599',true]];
-for (const [id, history] of maps) {
+for (const [id, history] of (historyMap ? [[historyMap,true]] : maps)) {
   const fields = 'id seriesId leagueId startDateTime durationSeconds parsedDateTime statsDateTime gameVersionId';
   const query = `query EwcClock { match(id:${id}) { ${fields} ${history ? 'players { playerSlot heroId kills }' : ''} } }`;
   const r = await capture('stratz-'+id, 'https://api.stratz.com/graphql', {method:'POST', headers:{
@@ -48,7 +50,7 @@ for (const [id, history] of maps) {
   assert(r.status === 200 && !JSON.parse(r.body).errors?.length, 'STRATZ map unavailable: '+id);
   await new Promise(resolve => setTimeout(resolve,1200));
 }
-if (otherPilots) process.exit(0);
+if (otherPilots || historyMap) process.exit(0);
 for (const [name, target] of [['rulebook',pdf], ['rule-page',rules],
   ['od-8886728756','https://api.opendota.com/api/matches/8886728756'],
   ['od-8885871759','https://api.opendota.com/api/matches/8885871759'],
