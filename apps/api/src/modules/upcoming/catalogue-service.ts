@@ -2,27 +2,44 @@ import {randomUUID,createHash} from 'node:crypto';
 import {IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db} from '@dota/db';
 import {catalogueCandidates,catalogueDirectoryCandidates,catalogueTeamCandidate,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews,CatalogueObservationSchema,createProviderRuntime,
  OpenDotaTeamDirectoryClient,OpenDotaPlayerSearchClient,discoveryKey,discoveryQuery,discoveryCandidates,rankPlayerCandidatesByHistory,PostgresProviderBudget,type CatalogueObservation} from '@dota/ingestion';
-import {CatalogIdSchema,RosterCatalogueStateSchema,RosterCatalogueSearchResultSchema,RosterCataloguePreparedSchema,type RosterCatalogueApply,type RosterCataloguePrepared} from '@dota/contracts';
+import {CatalogIdSchema,RosterCatalogueStateSchema,RosterCatalogueSearchResultSchema,RosterCataloguePreparedSchema,TournamentTeamPreparationSchema,type ExpectedTeam,type RosterCatalogueApply,type RosterCataloguePrepared,type RosterCatalogueState} from '@dota/contracts';
 import {UpcomingService} from './service.js';
 import {rosterNameCandidates} from './roster-name-candidates.js';
 import {readRosterRegistry} from '../catalog/roster-context-source.js';
 export type CatalogueProvider=(key:string,query?:string)=>Promise<unknown>;
+type TournamentTeam={tournamentId:string;teamId:string};
+type Scope=string|TournamentTeam;
 export class RosterCatalogueService{
  readonly repository:RosterCatalogueRepository;
  private readonly pending=new Map<string,Promise<CatalogueObservation>>();
  constructor(private readonly db:Db,private readonly upcoming:UpcomingService,private readonly provider:CatalogueProvider){this.repository=new RosterCatalogueRepository(db);}
  /** Shared cached registry refresh for descriptive cards; no match or identity writes. */
  async refreshRegistry(){return this.source('registry');}
- private async context(matchId:string){const match=await this.upcoming.findMatch(matchId);
+ private async context(scope:Scope){
+  if(typeof scope!=='string'){
+   const rosters=await this.upcoming.tournament(scope.tournamentId);
+   if(!rosters?.snapshot)throw new RosterCatalogueError('source_unavailable');
+   const team=rosters.snapshot.data.find(t=>t.providerTeamId===scope.teamId);
+   if(!team)throw new RosterCatalogueError('invalid');
+   return {tournamentId:scope.tournamentId,opponents:[team],rosters};
+  }
+  const match=await this.upcoming.findMatch(scope);
   if(!match||match.opponents.length!==2||!['not_started','running'].includes(match.status)||match.status==='not_started'&&match.scheduledAt!==null&&match.scheduledAt<=new Date().toISOString())throw new RosterCatalogueError('invalid');
-  const rosters=await this.upcoming.tournament(match.tournament.providerTournamentId);return {match,rosters};
+  const tournamentId=match.tournament.providerTournamentId;
+  return {tournamentId,opponents:match.opponents,rosters:await this.upcoming.tournament(tournamentId)};
  }
- async state(owner:string,matchId:string){const {match,rosters}=await this.context(matchId);
-  const teams=await Promise.all(match.opponents.map(async t=>{const players=rosters?.snapshot?.data.find(r=>r.providerTeamId===t.providerTeamId)?.players??[];
-   const binding=await this.repository.latest(owner,t.providerTeamId);
+ private async currentBinding(owner:string,teamId:string,players:ExpectedTeam['players']){
+   const binding=await this.repository.latest(owner,teamId);
    if(binding)binding.usable=binding.usable&&binding.players.every(p=>players.some(r=>r.providerPlayerId===p.providerPlayerId));
+   return binding;
+ }
+ private async teamState(owner:string,t:Pick<ExpectedTeam,'providerTeamId'|'name'>,players:ExpectedTeam['players']){
+   const binding=await this.currentBinding(owner,t.providerTeamId,players);
    const linkedPlayers=await Promise.all(players.map(async p=>({...p,linkToken:(await new PlayerCatalogueRepository(this.db).link(owner,p.providerPlayerId)).token})));
-   return {...t,players:linkedPlayers,binding};}));
+   return {...t,players:linkedPlayers,binding};
+ }
+ async state(owner:string,matchId:string){const {opponents,rosters}=await this.context(matchId);
+  const teams=await Promise.all(opponents.map(t=>this.teamState(owner,t,rosters?.snapshot?.data.find(r=>r.providerTeamId===t.providerTeamId)?.players??[])));
   return RosterCatalogueStateSchema.parse({matchId,rosterSha256:rosters?.snapshot?.source.payloadSha256??null,rosterFetchedAt:rosters?.snapshot?.source.fetchedAt??null,teams});
  }
  private source(key:string,query?:string):Promise<CatalogueObservation>{const pending=this.pending.get(key);if(pending)return pending;
@@ -63,11 +80,15 @@ export class RosterCatalogueService{
    ...(unavailable?{warning:'source_unavailable'}:!external&&!results.length?{warning:'external_search_deferred'}:{})});
  }
  async prepare(owner:string,matchId:string,externalSearch=true){
-  const state=await this.state(owner,matchId),local=new PlayerCatalogueRepository(this.db);
-  const result:RosterCataloguePrepared={matchId,rosterSha256:state.rosterSha256,registrySha256:null,preparedAt:new Date().toISOString(),teams:[]};
+  const state=await this.state(owner,matchId);
+  return RosterCataloguePreparedSchema.parse({matchId,rosterSha256:state.rosterSha256,...await this.prepareTeams(owner,state.teams,externalSearch)});
+ }
+ private async prepareTeams(owner:string,teams:RosterCatalogueState['teams'],externalSearch:boolean){
+  const local=new PlayerCatalogueRepository(this.db);
+  const result:Pick<RosterCataloguePrepared,'registrySha256'|'preparedAt'|'teams'>={registrySha256:null,preparedAt:new Date().toISOString(),teams:[]};
   // Bounded cold lookup: at most three distinct external name searches per preparation.
   let external=externalSearch?3:0;
-  for(const team of state.teams){const prepared:RosterCataloguePrepared['teams'][number]={providerTeamId:team.providerTeamId,players:[]};
+  for(const team of teams){const prepared:RosterCataloguePrepared['teams'][number]={providerTeamId:team.providerTeamId,players:[]};
    for(const p of team.players){const link=await local.link(owner,p.providerPlayerId),cards=await local.cards(link.rows.map(r=>r.playerId));
     if(link.rows.length){const valid=link.rows.length===1&&cards.length===1&&cards[0]!.id===link.rows[0]!.accountId;
      prepared.players.push({...p,linkToken:link.token,status:valid?'linked':'conflict',candidates:cards});continue;}
@@ -77,26 +98,49 @@ export class RosterCatalogueService{
     prepared.players.push({...p,linkToken:link.token,status:search.items.length>1?'ambiguous':search.items.length===1?'suggested':search.warning?'source_unavailable':'not_found',...(search.warning?{reason:search.warning}:{}),candidates:search.items});
    }result.teams.push(prepared);
   }
-  return RosterCataloguePreparedSchema.parse(result);
+  return result;
  }
- async search(matchId:string,kind:'teams'|'players',query:string){await this.context(matchId);
+ async prepareTournamentTeam(owner:string,scope:TournamentTeam){
+  const {rosters}=await this.context(scope);
+  if(rosters?.status!=='ready'||!rosters.snapshot)throw new RosterCatalogueError('source_changed');
+  const team=rosters.snapshot.data.find(t=>t.providerTeamId===scope.teamId)!;
+  const state={...team,binding:await this.currentBinding(owner,scope.teamId,team.players)};
+  const rosterSha256=rosters.snapshot.source.payloadSha256;
+  const base={providerTeamId:scope.teamId,rosterSha256,revision:state.binding?.revision??0,registrySha256:null,players:[],binding:state.binding};
+  if(state.binding?.usable)return TournamentTeamPreparationSchema.parse({...base,status:'ready'});
+  if(team.players.length<5)return TournamentTeamPreparationSchema.parse({...base,status:'incomplete'});
+  const {teams,registrySha256}=await this.prepareTeams(owner,[state],false);
+  const players=teams[0]!.players;
+  const pairs=players.flatMap(p=>{
+   const c=p.candidates[0];
+   return p.status==='linked'&&c?.localPlayerId?[{providerPlayerId:p.providerPlayerId,accountId:c.id,localPlayerId:c.localPlayerId,linkToken:p.linkToken}]:[];
+  });
+  const overlaps=rosters.snapshot.data.some(other=>other.providerTeamId!==scope.teamId&&other.players.some(p=>pairs.some(r=>r.providerPlayerId===p.providerPlayerId)));
+  if(!state.binding&&team.name?.trim()&&players.length===5&&pairs.length===5&&!overlaps&&new Set(pairs.map(p=>p.providerPlayerId)).size===5&&new Set(pairs.map(p=>p.accountId)).size===5){
+   const binding=await this.apply(owner,scope,{providerTeamId:scope.teamId,teamId:scope.teamId,teamProvider:'pandascore',players:pairs,expectedRevision:0,
+    rosterSha256,registrySha256:null,requestId:randomUUID(),confirmedByOwner:true},'previously_verified_player_links');
+   return TournamentTeamPreparationSchema.parse({...base,binding,revision:binding.revision,status:'ready'});
+  }
+  return TournamentTeamPreparationSchema.parse({...base,registrySha256,players,status:'review'});
+ }
+ async search(matchId:Scope,kind:'teams'|'players',query:string){await this.context(matchId);
   if(kind==='players')return this.players(query);
   const numeric=CatalogIdSchema.safeParse(query),key=numeric.success?'team:'+numeric.data:'directory',observation=await this.source(key);
   const candidate=kind==='teams'&&numeric.success?catalogueTeamCandidate(observation,numeric.data):null;
   const items=numeric.success?(candidate?[candidate]:[]):catalogueDirectoryCandidates(observation,query);
   return RosterCatalogueSearchResultSchema.parse({items,source:'opendota',sourceEndpoint:observation.source.endpoint,fetchedAt:observation.source.fetchedAt,payloadSha256:observation.source.payloadSha256});}
- async apply(owner:string,matchId:string,request:RosterCatalogueApply){
-  const {match}=await this.context(matchId);if(!match.opponents.some(t=>t.providerTeamId===request.providerTeamId))throw new RosterCatalogueError('invalid');
+ async apply(owner:string,matchId:Scope,request:RosterCatalogueApply,selectionBasis?:'previously_verified_player_links'){
+  const {opponents}=await this.context(matchId);if(!opponents.some(t=>t.providerTeamId===request.providerTeamId))throw new RosterCatalogueError('invalid');
   // Serialize preparation across processes without holding a pooled connection during HTTP.
   const lease=await this.repository.prepareLease(owner,request.providerTeamId);
-  try{return await this.applySelected(owner,matchId,request,lease);}finally{await this.repository.releasePreparation(owner,request.providerTeamId,lease);}
+  try{return await this.applySelected(owner,matchId,request,lease,selectionBasis);}finally{await this.repository.releasePreparation(owner,request.providerTeamId,lease);}
  }
- private async applySelected(owner:string,matchId:string,request:RosterCatalogueApply,lease:string){
-  let {match,rosters}=await this.context(matchId);const team=rosters?.snapshot?.data.find(t=>t.providerTeamId===request.providerTeamId);
-  if(!match.opponents.some(t=>t.providerTeamId===request.providerTeamId)||!team||!request.players.every(p=>team.players.some(r=>r.providerPlayerId===p.providerPlayerId)))throw new RosterCatalogueError('invalid');
+ private async applySelected(owner:string,matchId:Scope,request:RosterCatalogueApply,lease:string,selectionBasis?:'previously_verified_player_links'){
+  let {tournamentId,opponents,rosters}=await this.context(matchId);const team=rosters?.snapshot?.data.find(t=>t.providerTeamId===request.providerTeamId);
+  if(!opponents.some(t=>t.providerTeamId===request.providerTeamId)||!team||!request.players.every(p=>team.players.some(r=>r.providerPlayerId===p.providerPlayerId)))throw new RosterCatalogueError('invalid');
   const replay=await this.repository.replay(owner,request);if(replay)return replay;
   // Saving authorizes one bounded refresh of a stale roster; changed bytes still require owner review.
-  if(rosters?.status==='stale')rosters=await this.upcoming.tournament(match.tournament.providerTournamentId,true);
+  if(rosters?.status==='stale')rosters=await this.upcoming.tournament(tournamentId,true);
   if(rosters?.status!=='ready'||rosters.snapshot?.source.payloadSha256!==request.rosterSha256)throw new RosterCatalogueError('source_changed');
   if(await this.repository.revision(owner,request.providerTeamId)!==request.expectedRevision)throw new RosterCatalogueError('conflict');
   const local=new PlayerCatalogueRepository(this.db);await local.checkLinks(owner,request);
@@ -127,7 +171,7 @@ export class RosterCatalogueService{
    return {...p,playerId:card?.localPlayerId??row!.playerId!,name:card?.name??row!.alias,proMaps:0,identityStatus:'verified' as const};});
   // This owner association supports current role hints only, never historical identity evidence.
   const roleRepo=new RoleProfileRepository(this.db),old=await roleRepo.binding(owner,localTeam.id);
-  const roleBinding={...old.binding,pandaTournamentId:match.tournament.providerTournamentId,pandaTeamId:request.providerTeamId,
+  const roleBinding={...old.binding,pandaTournamentId:tournamentId,pandaTeamId:request.providerTeamId,
    pandaPlayers:players.map(p=>({playerId:p.playerId,providerPlayerId:p.providerPlayerId}))};
   if(JSON.stringify(old.binding)!==JSON.stringify(roleBinding))await roleRepo.saveBinding(owner,localTeam.id,{requestId:randomUUID(),expectedRevision:old.revision,binding:roleBinding,confirmedByOwner:true});
   const localSnapshot=localCards.map(c=>({...c,aliases:undefined}));
@@ -135,7 +179,7 @@ export class RosterCatalogueService{
   return this.repository.save(owner,request,{providerTeamId:request.providerTeamId,teamId:localTeam.id,teamName:localTeam.name,
    revision:request.expectedRevision+1,recordedAt:new Date().toISOString(),players,usable:true,
    source:{provider:registry||profiles.length?'opendota':'local',fetchedAt:source.fetchedAt,payloadSha256:source.payloadSha256,
-    ...(localSnapshot.length?{localCards:localSnapshot}:{}),
+    ...(selectionBasis?{selectionBasis}:{}),...(localSnapshot.length?{localCards:localSnapshot}:{}),
     rosterFetchedAt:rosters.snapshot!.source.fetchedAt,rosterSha256:request.rosterSha256,
     ...(profiles.length?{profiles:profiles.map(p=>({accountId:p.source.endpoint.slice(9),fetchedAt:p.source.fetchedAt,payloadSha256:p.source.payloadSha256}))}:{}),
     team:reusedTeam?previousSource!:{provider:panda?'pandascore':'opendota',externalTeamId:request.teamId,fetchedAt:panda?rosters.snapshot!.source.fetchedAt:teamSource!.source.fetchedAt,

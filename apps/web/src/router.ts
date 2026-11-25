@@ -20,6 +20,7 @@ export const router = createRouter({
     { path: '/live', component: LiveView, meta: { requiresAuth: true } },
     { path: '/live/:matchId(\\d+)/draft', name:'live-draft', component: LiveView, meta: { requiresAuth: true } },
     { path: '/upcoming', component: UpcomingView, meta: { requiresAuth: true } },
+    { path: '/tournament-rosters/:id(\\d+)?', component: ()=>import('./views/TournamentRostersView.vue'), meta: { requiresAuth: true } },
     { path: '/schedule-targets/:requestId', component: ScheduleTargetView, meta: { requiresAuth: true } },
     { path: '/forecast-journal', component: ForecastJournalView, meta: { requiresAuth: true } },
     { path: '/compare', name: 'compare', component: CompareView, meta: { requiresAuth: true } },

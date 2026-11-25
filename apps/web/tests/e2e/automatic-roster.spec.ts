@@ -42,6 +42,19 @@ async function open(page:Page){
  await page.getByRole('link',{name:'Предстоящие матчи →'}).click();await page.getByRole('button',{name:'Выбрать',exact:true}).click();
 }
 const card=(page:Page,slot:string)=>page.getByRole('article',{name:'Выбранный состав '+slot,exact:true});
+test('owner prepares tournament accounts before opening a match and its catalogue reuses the five',async({page})=>{
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
+ const beta=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta'})});
+ await expect(beta).toContainText('Требуется подтверждение');await beta.getByRole('button',{name:'Проверить пятёрку'}).click();
+ await beta.getByRole('button',{name:'Подтвердить пять аккаунтов'}).click();await expect(beta).toContainText('Аккаунты пятёрки готовы');
+ const matchState=(await http(url)).json();expect(matchState.teams[1].binding).toMatchObject({usable:true,revision:1});
+ await page.reload();await expect(page.getByText('Аккаунты пятёрки готовы')).toBeVisible();
+ expect(((await http(url)).json()).teams[1].binding.revision).toBe(1);expect(calls).toEqual(['registry']);
+ await page.getByRole('link',{name:'К предстоящим матчам →'}).click();
+ await page.getByRole('button',{name:'Выбрать',exact:true}).click();await expect(card(page,'B')).toContainText('Выбрано 5 / 5');
+ expect(((await http(url)).json()).teams[1].binding.revision).toBe(1);
+});
 test('automatic preparation displays candidates, selects five of six without technical forms, and reuses saved fives',async({page})=>{
  const preparations:unknown[]=[],writes:string[]=[];page.on('request',r=>{if(r.url().endsWith('/catalogue/prepare'))preparations.push(r.postDataJSON());if(r.method()==='POST')writes.push(new URL(r.url()).pathname);});
  await open(page);await expect(card(page,'B').getByRole('combobox',{name:'B: роль игрока 1',exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'Подтвердить пятёрки и роли',exact:true})).toBeDisabled();

@@ -38,6 +38,16 @@ export class UpcomingService{
     return pages.sort((a,b)=>b.source.fetchedAt.localeCompare(a.source.fetchedAt));
   }
   async findMatch(id:string){return (await this.cachedSchedules()).flatMap(p=>p.data).find(m=>m.providerMatchId===id);}
+  async tournaments(){
+    const options=new Map<string,{label:string;opponents:Map<string,{providerTeamId:string;name:string|null}>}>();
+    for(const page of await this.cachedSchedules())for(const match of page.data){
+      const id=match.tournament.providerTournamentId;
+      const entry=options.get(id)??{label:[match.league.name,match.eventSeries?.name,match.tournament.name].filter(Boolean).join(' · ')||id,opponents:new Map()};
+      for(const team of match.opponents)if(!entry.opponents.has(team.providerTeamId))entry.opponents.set(team.providerTeamId,team);
+      options.set(id,entry);
+    }
+    return Array.from(options,([id,entry])=>({id,label:entry.label,opponents:[...entry.opponents.values()]}));
+  }
   async tournament(id:string,refresh=false):Promise<UpcomingRostersResponse|null>{
     if(!(await this.cachedSchedules()).some(s=>s.data.some(m=>m.tournament.providerTournamentId===id)))return null;
     return this.load('tournament:'+id,refresh) as Promise<UpcomingRostersResponse>;

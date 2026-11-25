@@ -1,0 +1,126 @@
+<script setup lang="ts">
+import {computed,ref,watch,onMounted,onBeforeUnmount} from 'vue';
+import {useRoute,useRouter} from 'vue-router';
+import {useQueryClient} from '@tanstack/vue-query';
+import {TournamentRosterOptionsSchema,TournamentTeamPreparationSchema,UpcomingRostersResponseSchema,SchedulePageResponseSchema,type TournamentTeamPreparation,type ExpectedTeam} from '@dota/contracts';
+import {ownerAuth,accountAccess} from '../auth';
+import {readCatalog,dateLabel} from '../catalog';
+import TournamentTeamReview from '../components/TournamentTeamReview.vue';
+
+const route=useRoute(),router=useRouter(),cache=useQueryClient(),owner=computed(()=>accountAccess.value?.canManageLineups===true);
+const tournament=computed(()=>String(route.params.id??''));
+const options=ref<ReturnType<typeof TournamentRosterOptionsSchema.parse>>([]),teams=ref<ExpectedTeam[]>([]),prepared=ref<Record<string,TournamentTeamPreparation>>({});
+const missing=computed(()=>options.value.find(o=>o.id===tournament.value)?.opponents.filter(o=>!teams.value.some(t=>t.providerTeamId===o.providerTeamId))??[]);
+const errors=ref<Record<string,string>>({}),expanded=ref(''),pageError=ref(''),optionsError=ref(''),loadingOptions=ref(true),loading=ref(false);
+const source=ref(''),fresh=ref(false),rosterHash=ref('');
+const lifetime=new AbortController();
+let controller=new AbortController();
+onBeforeUnmount(()=>{lifetime.abort();controller.abort();});
+const write=()=>({method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:'{}'});
+const message=(e:unknown)=>e instanceof Error?e.message:'Не удалось получить данные.';
+const teamPath=(id:string)=>`upcoming/tournaments/${tournament.value}/teams/${id}/catalogue`;
+async function list(){
+ loadingOptions.value=true;optionsError.value='';
+ try{
+  let rows=await readCatalog('upcoming/tournaments',TournamentRosterOptionsSchema,lifetime.signal);
+  if(!rows.length&&owner.value){
+   await readCatalog('upcoming/refresh',SchedulePageResponseSchema,lifetime.signal,write());
+   rows=await readCatalog('upcoming/tournaments',TournamentRosterOptionsSchema,lifetime.signal);
+  }
+  options.value=rows;
+  if(!tournament.value&&rows[0])await router.replace('/tournament-rosters/'+rows[0].id);
+ }catch(e){if(!lifetime.signal.aborted)optionsError.value=message(e);}
+ finally{loadingOptions.value=false;}
+}
+onMounted(list);
+async function prepare(id:string,signal:AbortSignal){
+ delete errors.value[id];
+ try{
+  const value=await readCatalog(teamPath(id)+'/prepare',TournamentTeamPreparationSchema,signal,write());
+  if(signal.aborted)return;
+  if(value.rosterSha256!==rosterHash.value)throw Error('Заявка изменилась. Обновите составы турнира.');
+  prepared.value[id]=value;
+ }catch(e){if(!signal.aborted)errors.value[id]=message(e);}
+}
+async function load(force=false){
+ controller.abort();controller=new AbortController();const signal=controller.signal,id=tournament.value;
+ expanded.value='';teams.value=[];prepared.value={};errors.value={};pageError.value='';source.value='';fresh.value=false;loading.value=!!id;
+ if(!id)return;
+ try{
+  const path='upcoming/tournaments/'+id;
+  let roster=await readCatalog(path,UpcomingRostersResponseSchema,signal);
+  if(owner.value&&roster.configured&&(force||roster.status!=='ready')&&!roster.refreshing&&!roster.retryAt)
+   roster=await readCatalog(path+'/refresh',UpcomingRostersResponseSchema,signal,write());
+  if(signal.aborted)return;
+  if(!roster.snapshot){pageError.value=roster.configured?'Заявки пока недоступны. Повторите загрузку позже.':'Источник расписания не настроен.';return;}
+  source.value=roster.snapshot.source.fetchedAt;teams.value=roster.snapshot.data;rosterHash.value=roster.snapshot.source.payloadSha256;fresh.value=roster.status==='ready';
+  if(fresh.value&&owner.value){
+   for(const team of teams.value){if(signal.aborted)return;await prepare(team.providerTeamId,signal);}
+   if(!signal.aborted&&Object.values(prepared.value).some(t=>t.status==='ready'))await invalidateMatchCatalogues();
+  }
+ }catch(e){if(!signal.aborted)pageError.value=message(e);}
+ finally{if(!signal.aborted)loading.value=false;}
+}
+watch(tournament,()=>load(),{immediate:true});
+const ready=computed(()=>Object.values(prepared.value).filter(t=>t.status==='ready').length);
+const review=computed(()=>Object.values(prepared.value).filter(t=>t.status==='review').length);
+function select(event:Event){void router.push('/tournament-rosters/'+(event.target as HTMLSelectElement).value);}
+function reviewMessage(team:TournamentTeamPreparation){
+ if(team.players.length>5)return `В заявке ${team.players.length} игроков. Выберите стартовую пятёрку.`;
+ if(team.binding&&!team.binding.usable)return 'Сохранённая пятёрка или связи аккаунтов изменились.';
+ const unlinked=team.players.filter(p=>p.status!=='linked').length;
+ return unlinked?`Аккаунтов для проверки: ${unlinked} из ${team.players.length}.`:'Проверьте участие пятерых игроков в этой команде.';
+}
+function invalidateMatchCatalogues(){
+ return Promise.all([cache.invalidateQueries({queryKey:['roster-catalogue']}),cache.invalidateQueries({queryKey:['roster-prepared']})]);
+}
+async function saved(id:string){
+ expanded.value='';await prepare(id,controller.signal);await invalidateMatchCatalogues();
+}
+</script>
+<template>
+ <main class="shell"><RouterLink to="/">← Личный кабинет</RouterLink>
+  <h1>Составы турниров</h1>
+  <p>Выберите турнир. Сервис проверит заявки всех участников и подставит сохранённые аккаунты в предстоящие встречи.</p>
+  <label v-if="options.length">Турнир <select :value="tournament" @change="select"><option v-for="o in options" :key="o.id" :value="o.id">{{o.label}}</option></select></label>
+  <p v-if="optionsError" role="alert">{{optionsError}} <button @click="list">Повторить</button></p>
+  <p v-else-if="!options.length&&!loadingOptions&&!tournament">В расписании пока нет турниров. <RouterLink to="/upcoming">Открыть расписание</RouterLink></p>
+  <section v-if="tournament" class="panel">
+   <button v-if="owner" type="button" :disabled="loading" @click="load(true)">Обновить заявки</button>
+   <p v-if="source" class="hint">Заявки PandaScore · {{dateLabel(source)}}</p>
+   <p v-if="pageError" role="alert">{{pageError}}</p>
+   <p v-else-if="source&&!fresh" class="warning">Заявки устарели. Для проверки аккаунтов нужны свежие составы.</p>
+   <p v-else-if="source&&!teams.length">Источник пока не опубликовал участников.</p>
+   <p v-if="teams.length&&owner&&fresh" role="status">Пятёрки готовы {{ready}} из {{teams.length+missing.length}} · требуют подтверждения {{review}}<span v-if="loading"> · проверяем заявки…</span></p>
+   <p v-else-if="loading" role="status">Загружаем заявки…</p>
+   <p v-if="!owner" class="hint">Подтверждать аккаунты может владелец.</p>
+   <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||errors[team.providerTeamId]}">
+    <h2>{{team.name??'Команда '+team.providerTeamId}}</h2>
+    <p v-if="errors[team.providerTeamId]" role="alert">{{errors[team.providerTeamId]}} <button @click="prepare(team.providerTeamId,controller.signal)">Повторить проверку</button></p>
+    <template v-else-if="prepared[team.providerTeamId]?.status==='ready'">
+     <strong>✓ Аккаунты пятёрки готовы</strong>
+     <p>{{prepared[team.providerTeamId]?.binding?.players.map(p=>p.name).join(' · ')}}</p>
+     <span v-if="prepared[team.providerTeamId]?.binding?.source.selectionBasis" class="hint">Подготовлено автоматически по подтверждённым аккаунтам.</span>
+    </template>
+    <template v-else>
+     <p>{{team.players.map(p=>p.name??p.providerPlayerId).join(' · ')||'Список игроков пуст'}}</p>
+     <template v-if="prepared[team.providerTeamId]?.status==='review'">
+      <strong>Требуется подтверждение</strong>
+      <p>{{reviewMessage(prepared[team.providerTeamId]!)}}</p>
+      <button :aria-expanded="expanded===team.providerTeamId" @click="expanded=expanded===team.providerTeamId?'':team.providerTeamId">{{expanded===team.providerTeamId?'Свернуть':'Проверить пятёрку'}}</button>
+      <TournamentTeamReview v-if="expanded===team.providerTeamId" :team="prepared[team.providerTeamId]!" :name="team.name" :path="teamPath(team.providerTeamId)" @saved="saved(team.providerTeamId)" @reload="load()"/>
+     </template>
+     <strong v-else-if="team.players.length<5">Неполная заявка · {{team.players.length}} / 5</strong>
+    </template>
+   </article>
+   <article v-for="team in missing" :key="team.providerTeamId">
+    <h2>{{team.name??'Команда '+team.providerTeamId}}</h2>
+    <strong>{{source?'Состав отсутствует в заявках турнира':'Состав ещё не загружен'}}</strong>
+   </article>
+  </section>
+  <RouterLink to="/upcoming">К предстоящим матчам →</RouterLink>
+ </main>
+</template>
+<style scoped>
+.shell{max-width:72rem;margin:auto}select{max-width:100%;margin-block:var(--space-3)}article{padding:var(--space-3);border-bottom:1px solid var(--color-border)}article h2{font-size:1.1rem;margin:0}article p{margin:.5rem 0}article.attention{border-inline-start:4px solid #e6ad45}article button{margin-inline:.75rem}article strong{display:inline-block}
+</style>

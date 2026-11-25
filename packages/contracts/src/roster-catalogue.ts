@@ -16,6 +16,7 @@ export const RosterCatalogueApplySchema=z.object({requestId:z.uuid(),providerTea
 export const RosterCatalogueBindingSchema=z.object({providerTeamId:Id,teamId:Id,teamName:z.string(),revision:z.number().int().positive(),recordedAt:Time,
  players:z.array(Pair.extend({playerId:Id,name:z.string(),proMaps:z.number().int().nonnegative(),identityStatus:z.enum(['verified','unknown','conflict'])})).length(5),
  source:z.object({provider:z.enum(['opendota','local']),fetchedAt:Time,payloadSha256:Sha,rosterFetchedAt:Time,rosterSha256:Sha,
+  selectionBasis:z.literal('previously_verified_player_links').optional(),
   team:z.object({provider:z.enum(['opendota','pandascore']),externalTeamId:Id,fetchedAt:Time,payloadSha256:Sha}).optional(),
   profiles:z.array(z.object({accountId:Steam32Schema,fetchedAt:Time,payloadSha256:Sha})).max(5).optional(),localCards:z.array(RosterCatalogueCandidateSchema).max(5).optional()}),usable:z.boolean()}).strict();
 export const RosterCatalogueStateSchema=z.object({matchId:Id,rosterSha256:Sha.nullable(),rosterFetchedAt:Time.nullable(),
@@ -29,3 +30,10 @@ export const RosterCataloguePreparedPlayerSchema=z.object({providerPlayerId:Id,n
 export const RosterCataloguePreparedSchema=z.object({matchId:Id,rosterSha256:Sha.nullable(),registrySha256:Sha.nullable(),preparedAt:Time,
  teams:z.array(z.object({providerTeamId:Id,players:z.array(RosterCataloguePreparedPlayerSchema).max(30)})).max(2)}).strict();
 export type RosterCataloguePrepared=z.infer<typeof RosterCataloguePreparedSchema>;
+export const TournamentRosterOptionsSchema=z.array(z.object({id:Id,label:z.string(),opponents:z.array(z.object({providerTeamId:Id,name:z.string().nullable()}))}));
+export const TournamentTeamPreparationSchema=z.object({
+ providerTeamId:Id, rosterSha256:Sha, registrySha256:Sha.nullable(), revision:z.number().int().nonnegative(),
+ status:z.enum(['ready','review','incomplete']), players:z.array(RosterCataloguePreparedPlayerSchema).max(30),
+ binding:RosterCatalogueBindingSchema.nullable()
+}).strict();
+export type TournamentTeamPreparation=z.infer<typeof TournamentTeamPreparationSchema>;

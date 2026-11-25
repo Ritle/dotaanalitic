@@ -4,18 +4,19 @@ import {RosterCatalogueSearchResultSchema,type RosterCatalogueCandidate} from '@
 import {readCatalog,dateLabel} from '../catalog';
 import {ownerAuth} from '../auth';
 import {preferredHistoryCandidate} from '../roster-preparation';
-const props=defineProps<{matchId:string;kind:'teams'|'players';label:string;initialQuery:string;suggestions?:RosterCatalogueCandidate[]}>();
+const props=defineProps<{matchId?:string;cataloguePath?:string;kind:'teams'|'players';label:string;initialQuery:string;suggestions?:RosterCatalogueCandidate[]}>();
+const searchPath=computed(()=>(props.cataloguePath??`upcoming/${props.matchId}/catalogue`)+'/search');
 const model=defineModel<RosterCatalogueCandidate|null>({required:true}),emit=defineEmits<{source:[sha:string|null]}>();
 const query=ref(props.initialQuery),items=ref<RosterCatalogueCandidate[]|null>(null),busy=ref(false),error=ref(''),fetchedAt=ref('');
 const displayed=computed(()=>items.value??props.suggestions??null);
 const preferred=computed(()=>displayed.value&&displayed.value.length>1?preferredHistoryCandidate(displayed.value):null);
 async function choose(item:RosterCatalogueCandidate){if(!item.discovery){model.value=item;return;}busy.value=true;error.value='';
- try{const r=await readCatalog(`upcoming/${props.matchId}/catalogue/search`,RosterCatalogueSearchResultSchema,new AbortController().signal,{method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify({kind:'players',query:item.id})});
+ try{const r=await readCatalog(searchPath.value,RosterCatalogueSearchResultSchema,new AbortController().signal,{method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify({kind:'players',query:item.id})});
   emit('source',r.registrySha256===undefined?r.payloadSha256:r.registrySha256);const verified=r.items.find(p=>p.id===item.id&&!p.discovery);if(!verified)throw Error('Не удалось проверить числовой профиль.');model.value=verified;
  }catch(e){error.value=e instanceof Error?e.message:'Профиль недоступен.';}finally{busy.value=false;}
 }
 async function search(){busy.value=true;error.value='';items.value=null;
- try{const r=await readCatalog(`upcoming/${props.matchId}/catalogue/search`,RosterCatalogueSearchResultSchema,new AbortController().signal,{method:'POST',
+ try{const r=await readCatalog(searchPath.value,RosterCatalogueSearchResultSchema,new AbortController().signal,{method:'POST',
   headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify({kind:props.kind,query:query.value})});
   if(props.kind==='players')emit('source',r.registrySha256===undefined?r.payloadSha256:r.registrySha256);items.value=r.items;fetchedAt.value=r.fetchedAt;if(r.warning)error.value='Часть источников недоступна. Показаны доступные кандидаты; повторите поиск позже.';
  }catch(e){error.value=e instanceof Error?e.message:'Не удалось найти запись.';}finally{busy.value=false;}

@@ -4,6 +4,7 @@ import {CatalogIdSchema,SchedulePageQuerySchema} from '@dota/contracts';
 import {UpcomingService} from './service.js';
 const Empty=z.object({}).strict();
 export function registerUpcoming(app:FastifyInstance,service:UpcomingService){
+  app.get('/api/v1/upcoming/tournaments',()=>service.tournaments());
   for(const method of ['GET','POST'] as const){
     const suffix=method==='POST'?'/refresh':'';
     app.route({method,url:'/api/v1/upcoming'+suffix,handler:async(req,reply)=>{

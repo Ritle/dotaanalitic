@@ -102,6 +102,7 @@ onBeforeUnmount(()=>{disposed=true;requestController?.abort();if(autoTimer)clear
 <template>
   <section class="shell upcoming"><RouterLink to="/">← Личный кабинет</RouterLink>
     <p class="eyebrow">DOTA 2 · РАСПИСАНИЕ</p><h1>Предстоящие матчи</h1>
+    <RouterLink to="/tournament-rosters">Подготовить составы турнира</RouterLink>
     <p>Выберите встречу, сверьте ожидаемые составы и подготовьте свой сценарий одной карты.</p>
     <p>Уже начавшиеся встречи — в разделе <RouterLink to="/live">Live — матчи сейчас</RouterLink>.</p>
     <section class="panel" aria-label="Расписание встреч">
@@ -149,6 +150,7 @@ onBeforeUnmount(()=>{disposed=true;requestController?.abort();if(autoTimer)clear
     </section>
     <p v-if="error" class="error" role="alert">{{error}}</p>
     <section v-if="selected" ref="selectedPanel" class="panel" tabindex="-1" aria-label="Ожидаемые составы">
+      <RouterLink :to="`/tournament-rosters/${selected.tournament.providerTournamentId}`">Составы всех участников этого турнира →</RouterLink>
       <button type="button" :disabled="busy" @click="selectedId=''">Закрыть встречу</button>
       <div class="account-row"><h2>{{participants?.complete?(selected.name??participants.label):participants?.label}}</h2><button :disabled="busy||!rosters.data.value?.configured" @click="refresh('rosters')">Обновить составы</button></div>
       <p>{{moscow(selected.scheduledAt)}} · {{selected.league.name}} · {{selected.tournament.name}}</p>
