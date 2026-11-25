@@ -226,5 +226,29 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   const sharedHistory=await app.inject({method:'POST',url:secondEventRoute+'prepare',headers:headers(),payload:{}});
   expect(sharedHistory.json()).toMatchObject({status:'review',binding:null,
    historyOrganization:{basis:'owner_selected_profile',externalTeamId:'71'},recentAccounts:expect.arrayContaining([expect.objectContaining({teamName:binding.teamName})])});
+  expect((await call('74114')).json().historyComparison).toBeNull();
+
+  const {rows:[standIn]}=await sql<{id:string}>`INSERT INTO players(nickname,opendota_account_id)
+   VALUES('Synthetic stand-in',990001) RETURNING id`.execute(database.db);
+  const five:{playerId:string;accountId:string}[]=[...binding.players.slice(0,4),{playerId:standIn!.id,accountId:'990001'}];
+  for(const [id,minutes,pro,size] of [[99201,180,true,5],[99202,90,true,4],[99203,60,false,5],[99204,1,true,5]] as const){
+   await sql`INSERT INTO matches(id,radiant_team_id,started_at,duration_seconds,radiant_win,is_pro,ingest_state)
+    VALUES(${id},${binding.teamId},now()-make_interval(mins=>${minutes}),120,true,${pro},'accepted')`.execute(database.db);
+   for(const [slot,p] of five.slice(0,size).entries()){
+    await sql`INSERT INTO match_players(match_id,player_slot,side,player_id,hero_id,source_account_id,player_name_snapshot)
+     VALUES(${id},${slot},'radiant',${p.playerId},99001,${p.accountId},${'In-game '+p.accountId})`.execute(database.db);
+   }
+  }
+  await write([{...entrant,players:entrant.players.map((p,i)=>i===3?{...p,name:'In-game 990001'}:p)}]);
+  const comparison=(await call('74114')).json().historyComparison;
+  expect(comparison).toMatchObject({mapId:'99201',side:'radiant',
+   registration:[...binding.players.slice(0,3).map((p:{accountId:string})=>({accountId:p.accountId,status:'played'})),
+    {accountId:null,status:'unverified'},{accountId:null,status:'unverified'}],
+   mapPlayers:five.map(p=>({accountId:p.accountId,name:'In-game '+p.accountId}))});
+  await write([newTeam]);
+  const readyComparison=(await call('74113')).json();
+  expect(readyComparison).toMatchObject({status:'ready',historyComparison:{mapId:'99201',
+   registration:[...binding.players.slice(0,4).map((p:{accountId:string})=>({accountId:p.accountId,status:'played'})),
+    {accountId:binding.players[4].accountId,status:'absent'}]}});
  }finally{await write(original.data);}
 });

@@ -7,6 +7,7 @@ import {ownerAuth,accountAccess} from '../auth';
 import {readCatalog,dateLabel} from '../catalog';
 import TournamentTeamReview from '../components/TournamentTeamReview.vue';
 import TournamentHistoryOrganization from '../components/TournamentHistoryOrganization.vue';
+import TournamentHistoryComparison from '../components/TournamentHistoryComparison.vue';
 import HistoryRefresh from '../components/HistoryRefresh.vue';
 
 const route=useRoute(),router=useRouter(),cache=useQueryClient(),owner=computed(()=>accountAccess.value?.canManageLineups===true);
@@ -100,11 +101,13 @@ async function confirmedHistory(id:string,organization:NonNullable<TournamentTea
  const team=prepared.value[id];
  if(!team)return;
  team.historyOrganization=organization;
+ delete team.historyComparison;
  if(resetTeam.value===id)resetTeam.value='';
- if('basis' in organization){
-  if(expanded.value===id)expanded.value='';
-  await prepare(id,controller.signal);
+ if(expanded.value===id){
+  if('basis' in organization)expanded.value='';
+  else{hintsOutdated.value[id]=true;return;}
  }
+ await prepare(id,controller.signal);
 }
 async function reloadHints(id:string){
  if(expanded.value===id)expanded.value='';
@@ -132,7 +135,7 @@ function historyFinished(id:string){
    <p v-if="teams.length&&owner&&fresh" role="status">Пятёрки готовы {{ready}} из {{teams.length+missing.length}} · требуют подтверждения {{review}}<span v-if="loading"> · проверяем заявки…</span></p>
    <p v-else-if="loading" role="status">Загружаем заявки…</p>
    <p v-if="!owner" class="hint">Подтверждать аккаунты может владелец.</p>
-   <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||errors[team.providerTeamId]}">
+   <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||errors[team.providerTeamId]||prepared[team.providerTeamId]?.historyComparison?.registration.some(p=>p.status==='absent')}">
     <h2>{{team.name??'Команда '+team.providerTeamId}}</h2>
     <p v-if="resetTeam===team.providerTeamId" role="status">{{prepared[team.providerTeamId]&&!prepared[team.providerTeamId]?.historyOrganization?'Привязка отменена. Других предложений OpenDota по картам пока нет.':'Привязка отменена.'}}</p>
     <TournamentHistoryOrganization v-if="owner&&!errors[team.providerTeamId]&&prepared[team.providerTeamId]&&(prepared[team.providerTeamId]?.historyOrganization||prepared[team.providerTeamId]?.binding?.source.team?.provider!=='opendota')"
@@ -140,6 +143,9 @@ function historyFinished(id:string){
      @confirmed="confirmedHistory(team.providerTeamId,$event)" @reset="resetHistory(team.providerTeamId)"/>
     <HistoryRefresh v-if="owner&&historyTeamIds[team.providerTeamId]" :key="historyTeamIds[team.providerTeamId]"
      :team-id="historyTeamIds[team.providerTeamId]!" compact @finished="historyFinished(team.providerTeamId)"/>
+    <TournamentHistoryComparison v-if="owner&&prepared[team.providerTeamId]?.historyComparison"
+     :comparison="prepared[team.providerTeamId]!.historyComparison!"/>
+    <p v-else-if="owner&&prepared[team.providerTeamId]?.historyComparison===null" class="hint">В локальной pro-истории пока нет карты с пятью установленными аккаунтами команды.</p>
     <p v-if="hintsOutdated[team.providerTeamId]" role="status">
      История обновилась. Перечитайте подсказки, когда закончите проверку аккаунтов.
      <button type="button" @click="reloadHints(team.providerTeamId)">Перечитать подсказки</button>

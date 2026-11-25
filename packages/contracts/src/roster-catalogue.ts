@@ -54,10 +54,18 @@ export const TournamentMapOrganizationsSchema=z.object({
 export type TournamentMapOrganizations=z.infer<typeof TournamentMapOrganizationsSchema>;
 export const ResetTournamentOrganizationSchema=z.object({decisionId:z.uuid()}).strict();
 export const ResetTournamentOrganizationResponseSchema=z.object({status:z.literal('reset')}).strict();
+const TournamentHistoryComparisonSchema=z.object({
+ mapId:Id,startedAt:Time,side:z.enum(['radiant','dire']),externalTeamId:Id,teamName:z.string(),
+ registration:z.array(z.object({providerPlayerId:Id,name:z.string().nullable(),accountId:Steam32Schema.nullable(),
+  status:z.enum(['played','absent','unverified'])}).strict()).max(30),
+ mapPlayers:z.array(z.object({accountId:Steam32Schema,name:z.string().nullable()}).strict()).length(5)
+}).strict();
+export type TournamentHistoryComparison=z.infer<typeof TournamentHistoryComparisonSchema>;
 export const TournamentTeamPreparationSchema=z.object({
  providerTeamId:Id, rosterSha256:Sha, registrySha256:Sha.nullable(), revision:z.number().int().nonnegative(),
  status:z.enum(['ready','review','incomplete']), players:z.array(RosterCataloguePreparedPlayerSchema).max(30),
  historyOrganization:TournamentHistoryOrganizationSchema.optional(),
+ historyComparison:TournamentHistoryComparisonSchema.nullable().optional(),
  recentAccounts:z.array(z.object({
   account:RosterCatalogueCandidateSchema, teamName:z.string(), matchId:Id, startedAt:Time,
   maps:z.number().int().min(1).max(10), nameAtMatch:z.string().nullable(),sharedRoster:z.literal(true).optional()

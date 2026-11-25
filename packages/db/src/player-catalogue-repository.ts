@@ -4,7 +4,7 @@ import type {RosterCatalogueApply,RosterCatalogueCandidate} from '@dota/contract
 import {RoleProfileRepository} from './role-profile-repository.js';
 import {RosterCatalogueError} from './roster-catalogue-repository.js';
 type Link={playerId:string;accountId:string;decisionId:string};
-type HistoryTeam={id:string;externalTeamId:string;name:string;matchIds:string[]|null};
+export type HistoryTeam={id:string;externalTeamId:string;name:string;matchIds:string[]|null};
 export class PlayerCatalogueRepository{
  constructor(private readonly db:Db){}
  async link(owner:string,providerPlayerId:string){
@@ -80,6 +80,32 @@ export class PlayerCatalogueRepository{
  }
  async recentTeamAccounts(openDotaTeamId:string|null,teamName:string|null,links:readonly {accountId:string;localPlayerId:string}[]=[]){
   return this.historyAccounts(await this.resolveHistoryTeam(openDotaTeamId,teamName,links));
+ }
+ async latestHistoryFive(team:HistoryTeam){
+  const {rows}=await sql<{mapId:string;startedAt:Date;side:'radiant'|'dire';mapPlayers:{accountId:string;name:string|null}[]}>`
+   SELECT m.id::text AS "mapId",m.started_at AS "startedAt",
+    CASE WHEN m.radiant_team_id=${team.id} THEN 'radiant' ELSE 'dire' END AS side,
+    lineup.players AS "mapPlayers"
+   FROM matches m
+   CROSS JOIN LATERAL (
+    SELECT jsonb_agg(jsonb_build_object('accountId',p.source_account_id::text,'name',p.player_name_snapshot) ORDER BY p.player_slot) AS players
+    FROM match_players p
+    WHERE p.match_id=m.id AND p.player_id IS NOT NULL AND p.source_account_id BETWEEN 1 AND 4294967295
+     AND (p.team_id IS NULL OR p.team_id=${team.id})
+     AND p.side=CASE WHEN m.radiant_team_id=${team.id} THEN 'radiant' ELSE 'dire' END
+     AND NOT EXISTS (
+      SELECT 1 FROM match_players other WHERE other.match_id=m.id AND other.player_slot<>p.player_slot
+       AND (other.source_account_id=p.source_account_id OR other.player_id=p.player_id))
+    HAVING count(*)=5
+   ) lineup
+   WHERE (m.radiant_team_id=${team.id} OR m.dire_team_id=${team.id})
+    AND m.radiant_team_id IS DISTINCT FROM m.dire_team_id
+    AND ${team.matchIds?sql`m.id=ANY(${team.matchIds}::bigint[])`:sql`true`}
+    AND m.is_pro IS TRUE AND m.ingest_state<>'conflict' AND m.radiant_win IS NOT NULL AND m.duration_seconds>0
+    AND m.started_at<now() AND m.started_at+make_interval(secs=>m.duration_seconds)<=now()
+   ORDER BY m.started_at DESC,m.id DESC LIMIT 1`.execute(this.db);
+  const latest=rows[0];
+  return latest?{...latest,startedAt:latest.startedAt.toISOString()}:null;
  }
  async historyAccounts(team:HistoryTeam|null){
   if(!team)return [];
