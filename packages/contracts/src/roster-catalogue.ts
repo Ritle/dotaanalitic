@@ -39,6 +39,19 @@ export const TournamentHistoryOrganizationSchema=z.union([
 ]);
 export const ConfirmTournamentOrganizationSchema=z.object({externalTeamId:Id,rosterSha256:Sha,confirmedByOwner:z.literal(true)}).strict();
 export const SelectTournamentOrganizationSchema=ConfirmTournamentOrganizationSchema.extend({requestId:z.uuid()});
+export const TournamentMapOrganizationLookupSchema=z.object({mapId:Id}).strict();
+const MapOrganizationSide=z.object({externalTeamId:Id.nullable(),name:z.string().max(256).nullable()}).strict();
+export const TournamentMapOrganizationsSchema=z.object({
+ mapId:Id,
+ source:z.object({provider:z.literal('opendota'),fetchedAt:Time,payloadSha256:Sha}).strict()
+}).and(z.discriminatedUnion('status',[
+ z.object({status:z.literal('incomplete'),sides:z.tuple([])}),
+ z.object({status:z.literal('ready'),startedAt:Time,sides:z.tuple([
+  MapOrganizationSide.extend({side:z.literal('radiant')}),
+  MapOrganizationSide.extend({side:z.literal('dire')})
+ ])})
+]));
+export type TournamentMapOrganizations=z.infer<typeof TournamentMapOrganizationsSchema>;
 export const ResetTournamentOrganizationSchema=z.object({decisionId:z.uuid()}).strict();
 export const ResetTournamentOrganizationResponseSchema=z.object({status:z.literal('reset')}).strict();
 export const TournamentTeamPreparationSchema=z.object({

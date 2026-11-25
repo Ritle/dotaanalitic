@@ -1,4 +1,4 @@
-import {randomBytes,randomUUID} from 'node:crypto';
+import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {beforeAll,afterAll,test,expect} from 'vitest';
 import type {FastifyInstance} from 'fastify';
 import {PlayerCatalogueRepository,sql} from '@dota/db';
@@ -10,13 +10,22 @@ import {readConfig} from '../src/config';
 import {AuthService} from '../src/modules/auth/service';
 let database:Awaited<ReturnType<typeof testDatabase>>,app:FastifyInstance,cookie:string,csrf:string,rosterSha:string;
 const fixture=syntheticCatalogue(),route='/api/v1/upcoming/70001/catalogue';
+const mapCalls:string[]=[];
 const headers=()=>({cookie,origin:'http://localhost:5173','x-csrf-token':csrf});
 const post=(suffix:string,payload:unknown)=>app.inject({method:'POST',url:route+'/'+suffix,headers:headers(),payload});
 const input=()=>({requestId:randomUUID(),providerTeamId:'74001',teamId:'71',expectedRevision:0,rosterSha256:rosterSha,
  registrySha256:fixture.registry.source.payloadSha256,players:Array.from({length:5},(_,i)=>({providerPlayerId:String(75001+i),accountId:String(1001+i)})),confirmedByOwner:true});
 beforeAll(async()=>{
  database=await testDatabase();const password=randomBytes(24).toString('base64url');await new AuthService(database.db).provision('synthetic-bridge',password);
- app=await buildApp(readConfig({DATABASE_URL:database.url,PANDASCORE_API_TOKEN:scheduleToken}),{db:database.db,logger:false,catalogueProvider:async (key,query)=>{return fixture.provider(key,query);},
+ app=await buildApp(readConfig({DATABASE_URL:database.url,PANDASCORE_API_TOKEN:scheduleToken}),{db:database.db,logger:false,catalogueProvider:async (key,query)=>{
+  if(!key.startsWith('map:'))return fixture.provider(key,query);
+  const id=Number(key.slice(4)),fetchedAt=new Date().toISOString();
+  mapCalls.push(key);
+  const rawBody=JSON.stringify({match_id:id===920003?920004:id,start_time:Math.floor(Date.now()/1000)-3600,
+   duration:900,radiant_win:id===920002?null:false,radiant_team_id:71,dire_team_id:id===920005?null:704,
+   radiant_team:{team_id:71,name:'Synthetic Radiant'},dire_team:id===920005?null:{team_id:704,name:'Synthetic Dire'}});
+  return {rawBody,source:{endpoint:'/matches/'+id,fetchedAt,payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
+ },
   pandascoreFetch:async url=>{
    if(!url.pathname.endsWith('/rosters')){
     const [match]=syntheticSchedule();return Response.json([match,{...match,id:70002,tournament:{id:71002,name:'Later event'}}]);
@@ -31,6 +40,35 @@ beforeAll(async()=>{
  rosterSha=(await app.inject({url:route,headers:{cookie}})).json().rosterSha256;
 },30000);
 afterAll(async()=>{await app?.close();await database?.close();},30000);
+test('looks up both map sides for a tournament entrant and only saves an explicitly selected profile',async()=>{
+ const base='/api/v1/upcoming/tournaments/71001/teams/74002/catalogue';
+ const request=(path:string,payload:unknown,requestHeaders:Record<string,string>=headers())=>
+  app.inject({method:'POST',url:base+'/'+path,payload,headers:requestHeaders});
+ const lookup=(mapId:string)=>request('map-organizations',{mapId});
+ expect((await request('map-organizations',{mapId:'920001'},{cookie,origin:'http://localhost:5173'})).statusCode).toBe(403);
+ expect((await lookup('https://example.test/920001')).statusCode).toBe(400);
+ expect(mapCalls).toEqual([]);
+ const result=await lookup('920001');
+ expect(result.statusCode,result.body).toBe(200);
+ expect(result.json()).toMatchObject({mapId:'920001',source:{provider:'opendota'},status:'ready',sides:[
+  {side:'radiant',externalTeamId:'71',name:'Synthetic Radiant'},
+  {side:'dire',externalTeamId:'704',name:'Synthetic Dire'}
+ ]});
+ expect((await lookup('920001')).json()).toEqual(result.json());
+ expect(mapCalls).toEqual(['map:920001']);
+ expect((await lookup('920002')).json()).toMatchObject({status:'incomplete',sides:[]});
+ expect((await lookup('920002')).json()).toMatchObject({status:'incomplete',sides:[]});
+ expect(mapCalls.filter(key=>key==='map:920002')).toHaveLength(1);
+ expect((await lookup('920003')).statusCode).toBe(503);
+ expect((await lookup('920005')).json().sides[1]).toEqual({side:'dire',externalTeamId:null,name:null});
+ const count=()=>sql<{n:number}>`SELECT count(*)::int n FROM tournament_history_organizations WHERE panda_team_id=74002`.execute(database.db);
+ expect((await count()).rows[0]?.n).toBe(0);
+ const saved=await request('select-organization',{externalTeamId:result.json().sides[1].externalTeamId,
+  rosterSha256:rosterSha,confirmedByOwner:true,requestId:randomUUID()});
+ expect(saved.statusCode,saved.body).toBe(200);
+ expect(saved.json()).toMatchObject({externalTeamId:'704',status:'confirmed',basis:'owner_selected_profile'});
+ expect((await request('reset-organization',{decisionId:saved.json().decisionId})).statusCode).toBe(200);
+});
 test('prepares tournament entrants before their pairing and never guesses the five from a nickname or shared registration',async()=>{
  const applied=await post('apply',input());expect(applied.statusCode).toBe(200);
  const binding=applied.json(),player=binding.players[0],second=binding.players[1];

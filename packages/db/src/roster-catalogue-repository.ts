@@ -95,8 +95,8 @@ export class RosterCatalogueRepository{
    WHERE source_key=${key} AND (expires_at IS NULL OR expires_at<=clock_timestamp()) AND lease_until<=clock_timestamp() AND retry_at<=clock_timestamp() RETURNING source_key`.execute(tx);
   return r.rows.length?token:null;
  });}
- async publish(key:string,token:string,observation:{source:{fetchedAt:string}}){const r=await sql`UPDATE roster_catalogue_cache SET observation=${JSON.stringify(observation)}::jsonb,
-  expires_at=${observation.source.fetchedAt}::timestamptz+interval '1 hour',lease_token=NULL,lease_until='-infinity',retry_at='-infinity'
+ async publish(key:string,token:string,observation:{source:{fetchedAt:string}},ttlMinutes:1|60=60){const r=await sql`UPDATE roster_catalogue_cache SET observation=${JSON.stringify(observation)}::jsonb,
+  expires_at=${observation.source.fetchedAt}::timestamptz+make_interval(mins=>${ttlMinutes}),lease_token=NULL,lease_until='-infinity',retry_at='-infinity'
   WHERE source_key=${key} AND lease_token=${token}::uuid AND lease_until>clock_timestamp() RETURNING source_key`.execute(this.db);
   if(!r.rows.length)throw new RosterCatalogueError('source_unavailable');}
  async fail(key:string,token:string){await sql`UPDATE roster_catalogue_cache SET lease_token=NULL,lease_until='-infinity',retry_at=clock_timestamp()+interval '1 minute'

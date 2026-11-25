@@ -1,6 +1,6 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db} from '@dota/db';
-import {catalogueCandidates,catalogueDirectoryCandidates,catalogueTeamCandidate,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews,CatalogueObservationSchema,createProviderRuntime,
+import {catalogueCandidates,catalogueDirectoryCandidates,catalogueTeamCandidate,catalogueMapOrganizations,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews,CatalogueObservationSchema,createProviderRuntime,
  OpenDotaTeamDirectoryClient,OpenDotaPlayerSearchClient,discoveryKey,discoveryQuery,discoveryCandidates,rankPlayerCandidatesByHistory,PostgresProviderBudget,type CatalogueObservation} from '@dota/ingestion';
 import {CatalogIdSchema,RosterCatalogueStateSchema,RosterCatalogueSearchResultSchema,RosterCataloguePreparedSchema,TournamentTeamPreparationSchema,type ExpectedTeam,type RosterCatalogueApply,type RosterCataloguePrepared,type RosterCatalogueState} from '@dota/contracts';
 import {UpcomingService} from './service.js';
@@ -52,14 +52,16 @@ export class RosterCatalogueService{
   if(cached?.fresh){try{const observation=CatalogueObservationSchema.parse(cached.observation);if(key==='registry')readRosterRegistry(observation,new Date().toISOString());return observation;}
    catch{throw new RosterCatalogueError('source_unavailable');}}
   const lease=await this.repository.claim(key);if(!lease){const ready=await this.repository.cached(key);if(ready?.fresh)return CatalogueObservationSchema.parse(ready.observation);throw new RosterCatalogueError('source_unavailable');}
-  try{const observation=CatalogueObservationSchema.parse(await this.provider(key,query));
+  try{const observation=CatalogueObservationSchema.parse(await this.provider(key,query));let ttlMinutes:1|60=60;
    // Validate raw hash and registry/account structure before caching or exposing candidates.
    if(key==='registry')readRosterRegistry(observation,new Date().toISOString());
    else if(key==='directory')catalogueDirectoryCandidates(observation,'');
    else if(key.startsWith('search:'))discoveryCandidates(observation,query!);
    else if(key.startsWith('player:'))catalogueProfileCandidate(observation,key.slice(7));
-   else catalogueTeamCandidate(observation,key.slice(5));
-   await this.repository.publish(key,lease,observation);return observation;
+   else if(key.startsWith('map:')){
+    if(catalogueMapOrganizations(observation,key.slice(4)).status==='incomplete')ttlMinutes=1;
+   }else catalogueTeamCandidate(observation,key.slice(5));
+   await this.repository.publish(key,lease,observation,ttlMinutes);return observation;
   }catch{await this.repository.fail(key,lease);throw new RosterCatalogueError('source_unavailable');}
  }
  private async players(query:string,external=true,exactFirst=false){
@@ -192,6 +194,11 @@ export class RosterCatalogueService{
   await this.context(scope);
   return this.repository.resetHistoryOrganization(owner,scope.teamId,decisionId);
  }
+ async tournamentMapOrganizations(scope:TournamentTeam,mapId:string){
+  await this.context(scope);
+  try{return catalogueMapOrganizations(await this.source('map:'+mapId),mapId);}
+  catch{throw new RosterCatalogueError('source_unavailable');}
+ }
  async search(matchId:Scope,kind:'teams'|'players',query:string){await this.context(matchId);
   if(kind==='players')return this.players(query);
   const numeric=CatalogIdSchema.safeParse(query),key=numeric.success?'team:'+numeric.data:'directory',observation=await this.source(key);
@@ -262,6 +269,7 @@ export const liveCatalogueProvider=(databaseUrl:string):CatalogueProvider=>async
    return await new OpenDotaPlayerSearchClient(new PostgresProviderBudget(runtime.db,{rpm:Number(process.env.OPENDOTA_RPM_BUDGET??45),daily:Number(process.env.OPENDOTA_DAILY_BUDGET??2000),monthly:Number(process.env.OPENDOTA_MONTHLY_BUDGET??45000)}),{apiKey:process.env.OPENDOTA_API_KEY}).read(query);}
   if(key==='directory')return await new OpenDotaTeamDirectoryClient(new PostgresProviderBudget(runtime.db,{rpm:Number(process.env.OPENDOTA_RPM_BUDGET??45),
    daily:Number(process.env.OPENDOTA_DAILY_BUDGET??2000),monthly:Number(process.env.OPENDOTA_MONTHLY_BUDGET??45000)}),{apiKey:process.env.OPENDOTA_API_KEY}).read();
+  if(key.startsWith('map:'))return await runtime.client.getMatchSource(key.slice(4));
   return key==='registry'?await runtime.client.getProPlayers():key.startsWith('player:')?await runtime.client.getPlayer(key.slice(7)):await runtime.client.getTeam(key.slice(5));
  }finally{await runtime.close();}
 };

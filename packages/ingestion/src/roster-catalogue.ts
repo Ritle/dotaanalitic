@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {z} from 'zod';
-import {ReviewedCurrentCatalogueSchema,ReviewedCurrentAccountsSchema,Steam32Schema,type RosterCatalogueCandidate,type ProvisionBatch} from '@dota/contracts';
-import {ProPlayersSchema,TeamSchema} from './opendota/schemas.js';
+import {ReviewedCurrentCatalogueSchema,ReviewedCurrentAccountsSchema,Steam32Schema,TournamentMapOrganizationsSchema,type RosterCatalogueCandidate,type ProvisionBatch} from '@dota/contracts';
+import {MatchSchema,ProPlayersSchema,TeamSchema} from './opendota/schemas.js';
 import {TeamDirectorySchema} from './opendota/team-directory.js';
 import {prepareCurrentProfile} from './opendota/current-profile.js';
 import {playerNameMatches} from './player-discovery.js';
@@ -68,6 +68,30 @@ export function catalogueDirectoryCandidates(input:unknown,query:string):RosterC
 export function catalogueTeamCandidate(input:unknown,id:string):RosterCatalogueCandidate|null{
  const t=TeamSchema.parse(payload(input,`/teams/${id}`).raw);if(t.team_id!==id)throw new Error('catalogue_source_binding');
  return t.name?.trim()?{id:t.team_id,name:t.name,teamId:null,teamName:null}:null;
+}
+const MapOrganizationsSource=MatchSchema.pick({
+ match_id:true,start_time:true,duration:true,radiant_win:true,radiant_team_id:true,dire_team_id:true,radiant_team:true,dire_team:true
+});
+
+export function catalogueMapOrganizations(input:unknown,mapId:string){
+ const {raw,observation}=payload(input,`/matches/${mapId}`);
+ const match=MapOrganizationsSource.parse(raw);
+ if(match.match_id!==mapId)throw new Error('catalogue_source_binding');
+ const {fetchedAt,payloadSha256}=observation.source;
+ const base={mapId,source:{provider:'opendota',fetchedAt,payloadSha256}};
+ if(!match.start_time||!match.duration||typeof match.radiant_win!=='boolean'||
+    match.start_time+match.duration>Date.parse(fetchedAt)/1000){
+  return TournamentMapOrganizationsSchema.parse({...base,status:'incomplete',sides:[]});
+ }
+ function organization(topId:typeof match.radiant_team_id,team:typeof match.radiant_team){
+  if(topId&&team?.team_id&&topId!==team.team_id)throw new Error('catalogue_map_team_conflict');
+  return {externalTeamId:topId??team?.team_id??null,name:team?.name?.trim()||null};
+ }
+ const radiant=organization(match.radiant_team_id,match.radiant_team);
+ const dire=organization(match.dire_team_id,match.dire_team);
+ if(radiant.externalTeamId&&radiant.externalTeamId===dire.externalTeamId)throw new Error('catalogue_map_team_conflict');
+ return TournamentMapOrganizationsSchema.parse({...base,status:'ready',startedAt:new Date(match.start_time*1000).toISOString(),
+  sides:[{side:'radiant',...radiant},{side:'dire',...dire}]});
 }
 /** Organization metadata is optional for verified, explicitly selected player accounts. */
 export function prepareRosterAccounts(registryInput:unknown,accountIds:string[],reviewedAt:string){
