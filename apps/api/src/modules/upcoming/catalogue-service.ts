@@ -9,6 +9,10 @@ import {readRosterRegistry} from '../catalog/roster-context-source.js';
 export type CatalogueProvider=(key:string,query?:string)=>Promise<unknown>;
 type TournamentTeam={tournamentId:string;teamId:string};
 type Scope=string|TournamentTeam;
+type HistoryLink={providerPlayerId:string;accountId:string;localPlayerId:string};
+function overlapsOtherEntrant(teams:ExpectedTeam[],teamId:string,links:HistoryLink[]){
+ return teams.some(other=>other.providerTeamId!==teamId&&other.players.some(p=>links.some(r=>r.providerPlayerId===p.providerPlayerId)));
+}
 export class RosterCatalogueService{
  readonly repository:RosterCatalogueRepository;
  private readonly pending=new Map<string,Promise<CatalogueObservation>>();
@@ -107,23 +111,35 @@ export class RosterCatalogueService{
   const state={...team,binding:await this.currentBinding(owner,scope.teamId,team.players)};
   const rosterSha256=rosters.snapshot.source.payloadSha256;
   const base={providerTeamId:scope.teamId,rosterSha256,revision:state.binding?.revision??0,registrySha256:null,players:[],binding:state.binding};
-  if(state.binding?.usable)return TournamentTeamPreparationSchema.parse({...base,status:'ready'});
-  if(team.players.length<5)return TournamentTeamPreparationSchema.parse({...base,status:'incomplete'});
+  const local=new PlayerCatalogueRepository(this.db);
+  const confirmed=await this.repository.historyOrganization(owner,scope.teamId);
+  const explicit=state.binding?.source.team;
+  const organizationId=confirmed?.externalTeamId??(explicit?.provider==='opendota'?explicit.externalTeamId:null);
+  const resolveHistory=async(links:HistoryLink[])=>{
+   const overlaps=overlapsOtherEntrant(rosters.snapshot!.data,scope.teamId,links);
+   const history=await local.resolveHistoryTeam(organizationId,team.name,team.players.length===5&&!overlaps?links:[]);
+   const historyOrganization=confirmed??(history?.matchIds?{status:'suggested' as const,externalTeamId:history.externalTeamId,name:history.name,matchIds:history.matchIds}:undefined);
+   return {history,historyOrganization,overlaps};
+  };
+  if(state.binding?.usable){
+   const links=state.binding.players.map(p=>({...p,localPlayerId:p.playerId}));
+   const historyOrganization=confirmed??(!organizationId?(await resolveHistory(links)).historyOrganization:undefined);
+   return TournamentTeamPreparationSchema.parse({...base,status:'ready',historyOrganization});
+  }
+  if(team.players.length<5)return TournamentTeamPreparationSchema.parse({...base,status:'incomplete',historyOrganization:confirmed??undefined});
   const {teams,registrySha256}=await this.prepareTeams(owner,[state],false);
   const players=teams[0]!.players;
   const pairs=players.flatMap(p=>{
    const c=p.candidates[0];
    return p.status==='linked'&&c?.localPlayerId?[{providerPlayerId:p.providerPlayerId,accountId:c.id,localPlayerId:c.localPlayerId,linkToken:p.linkToken}]:[];
   });
-  const overlaps=rosters.snapshot.data.some(other=>other.providerTeamId!==scope.teamId&&other.players.some(p=>pairs.some(r=>r.providerPlayerId===p.providerPlayerId)));
+  const {history,historyOrganization,overlaps}=await resolveHistory(pairs);
   if(!state.binding&&team.name?.trim()&&players.length===5&&pairs.length===5&&!overlaps&&new Set(pairs.map(p=>p.providerPlayerId)).size===5&&new Set(pairs.map(p=>p.accountId)).size===5){
    const binding=await this.apply(owner,scope,{providerTeamId:scope.teamId,teamId:scope.teamId,teamProvider:'pandascore',players:pairs,expectedRevision:0,
     rosterSha256,registrySha256:null,requestId:randomUUID(),confirmedByOwner:true},'previously_verified_player_links');
-   return TournamentTeamPreparationSchema.parse({...base,binding,revision:binding.revision,status:'ready'});
+   return TournamentTeamPreparationSchema.parse({...base,binding,revision:binding.revision,status:'ready',historyOrganization});
   }
-  const organization=state.binding?.source.team;
-  const recentAccounts=await new PlayerCatalogueRepository(this.db).recentTeamAccounts(
-   organization?.provider==='opendota'?organization.externalTeamId:null,team.name,players.length===5&&!overlaps?pairs:[]);
+  const recentAccounts=await local.historyAccounts(history);
   const linked=new Set(players.filter(p=>p.status==='linked').flatMap(p=>p.candidates.map(c=>c.id)));
   for(const player of players){
    if(player.candidates.length||!['not_found','source_unavailable'].includes(player.status))continue;
@@ -134,7 +150,28 @@ export class RosterCatalogueService{
     delete player.reason;
    }
   }
-  return TournamentTeamPreparationSchema.parse({...base,registrySha256,players,recentAccounts,status:'review'});
+  return TournamentTeamPreparationSchema.parse({...base,registrySha256,players,recentAccounts,status:'review',historyOrganization});
+ }
+ async confirmTournamentOrganization(owner:string,scope:TournamentTeam,externalTeamId:string,rosterSha:string){
+  const {rosters}=await this.context(scope);
+  if(rosters?.status!=='ready'||rosters.snapshot?.source.payloadSha256!==rosterSha)throw new RosterCatalogueError('source_changed');
+  const saved=await this.repository.historyOrganization(owner,scope.teamId);
+  if(saved?.externalTeamId===externalTeamId)return saved;
+  const team=rosters.snapshot.data.find(t=>t.providerTeamId===scope.teamId);
+  if(saved||team?.players.length!==5)throw new RosterCatalogueError('conflict');
+  const binding=await this.repository.latest(owner,scope.teamId);
+  if(binding?.source.team?.provider==='opendota')throw new RosterCatalogueError('conflict');
+  const local=new PlayerCatalogueRepository(this.db),links:HistoryLink[]=[];
+  for(const p of team.players){
+   const {rows}=await local.link(owner,p.providerPlayerId);
+   if(rows.length===1)links.push({providerPlayerId:p.providerPlayerId,accountId:rows[0]!.accountId,localPlayerId:rows[0]!.playerId});
+  }
+  const cards=await local.cards(links.map(p=>p.localPlayerId));
+  const verified=links.filter(p=>cards.some(c=>c.localPlayerId===p.localPlayerId&&c.id===p.accountId));
+  if(overlapsOtherEntrant(rosters.snapshot.data,scope.teamId,verified))throw new RosterCatalogueError('conflict');
+  const current=await local.resolveHistoryTeam(null,team.name,verified);
+  if(current?.externalTeamId!==externalTeamId||!current.matchIds)throw new RosterCatalogueError('conflict');
+  return this.repository.confirmHistoryOrganization(owner,scope.teamId,scope.tournamentId,rosterSha,externalTeamId,current.matchIds);
  }
  async search(matchId:Scope,kind:'teams'|'players',query:string){await this.context(matchId);
   if(kind==='players')return this.players(query);

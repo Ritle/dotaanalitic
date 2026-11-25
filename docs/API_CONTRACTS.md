@@ -1,5 +1,11 @@
 # API контракт MVP — `/api/v1`
 
+## S1-16 · Источник истории турнирной команды
+
+В ответе `POST /upcoming/tournaments/:id/teams/:teamId/catalogue/prepare` поле `historyOrganization` присутствует при доказанном совпадении по картам или ранее сохранённом решении. Поля `externalTeamId`, `name`, `matchIds` обозначают организацию OpenDota и карты, послужившие основанием. Статус принимает значения `suggested` и `confirmed`.
+
+Владелец сохраняет решение через `POST /upcoming/tournaments/:id/teams/:teamId/catalogue/confirm-organization` с CSRF и телом `{externalTeamId, rosterSha256, confirmedByOwner:true}`. Сервер проверяет актуальность заявки и заново ищет доказательства в локальной БД. При успехе возвращается организация со статусом `confirmed`, при конфликте данных — HTTP 409. Повтор того же подтверждения в актуальной заявке возвращает сохранённое решение. Связь применяется к поиску истории команды PandaScore на других турнирах. Подтверждение аккаунтов остаётся отдельной операцией.
+
 ## S3-04 — сохранение исследовательского расчёта драфта (2026-11-14)
 
 Owner-only `POST /scenarios/:id/draft-captures` после commit capture автоматически

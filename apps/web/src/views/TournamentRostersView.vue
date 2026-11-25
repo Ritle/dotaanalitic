@@ -6,6 +6,7 @@ import {TournamentRosterOptionsSchema,TournamentTeamPreparationSchema,UpcomingRo
 import {ownerAuth,accountAccess} from '../auth';
 import {readCatalog,dateLabel} from '../catalog';
 import TournamentTeamReview from '../components/TournamentTeamReview.vue';
+import TournamentHistoryOrganization from '../components/TournamentHistoryOrganization.vue';
 
 const route=useRoute(),router=useRouter(),cache=useQueryClient(),owner=computed(()=>accountAccess.value?.canManageLineups===true);
 const tournament=computed(()=>String(route.params.id??''));
@@ -96,6 +97,9 @@ async function saved(id:string){
    <p v-if="!owner" class="hint">Подтверждать аккаунты может владелец.</p>
    <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||errors[team.providerTeamId]}">
     <h2>{{team.name??'Команда '+team.providerTeamId}}</h2>
+    <TournamentHistoryOrganization v-if="owner&&prepared[team.providerTeamId]?.historyOrganization"
+     :organization="prepared[team.providerTeamId]!.historyOrganization!" :path="teamPath(team.providerTeamId)" :roster-sha256="rosterHash"
+     @confirmed="prepared[team.providerTeamId]!.historyOrganization=$event"/>
     <p v-if="errors[team.providerTeamId]" role="alert">{{errors[team.providerTeamId]}} <button @click="prepare(team.providerTeamId,controller.signal)">Повторить проверку</button></p>
     <template v-else-if="prepared[team.providerTeamId]?.status==='ready'">
      <strong>✓ Аккаунты пятёрки готовы</strong>

@@ -17,7 +17,14 @@ const input=()=>({requestId:randomUUID(),providerTeamId:'74001',teamId:'71',expe
 beforeAll(async()=>{
  database=await testDatabase();const password=randomBytes(24).toString('base64url');await new AuthService(database.db).provision('synthetic-bridge',password);
  app=await buildApp(readConfig({DATABASE_URL:database.url,PANDASCORE_API_TOKEN:scheduleToken}),{db:database.db,logger:false,catalogueProvider:async (key,query)=>{return fixture.provider(key,query);},
-  pandascoreFetch:async url=>{if(!url.pathname.endsWith('/rosters'))return Response.json(syntheticSchedule());const r=syntheticRosters();r.rosters.forEach((t,i)=>t.players.forEach((p,j)=>{p.name=fixture.players[i*6+j]!.name;}));return Response.json(r);}});
+  pandascoreFetch:async url=>{
+   if(!url.pathname.endsWith('/rosters')){
+    const [match]=syntheticSchedule();return Response.json([match,{...match,id:70002,tournament:{id:71002,name:'Later event'}}]);
+   }
+   const r=syntheticRosters();r.rosters.forEach((t,i)=>t.players.forEach((p,j)=>{p.name=fixture.players[i*6+j]!.name;}));
+   if(url.pathname.includes('/71002/'))r.rosters=[{...r.rosters[1]!,id:74114,name:'New event name'}];
+   return Response.json(r);
+  }});
  const login=await app.inject({method:'POST',url:'/api/v1/auth/login',headers:{origin:'http://localhost:5173'},payload:{login:'synthetic-bridge',password}});
  const cookies=login.headers['set-cookie'];cookie=(Array.isArray(cookies)?cookies:[cookies??'']).map(c=>c.split(';')[0]).join('; ');csrf=login.json().csrfToken;
  for(const url of ['/api/v1/upcoming/refresh','/api/v1/upcoming/tournaments/71001/refresh'])expect((await app.inject({method:'POST',url,headers:headers(),payload:{}})).statusCode).toBe(200);
@@ -84,15 +91,38 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   await historyMap(99101,binding.teamId,true);
   expect((await call('74114')).json().recentAccounts).toEqual([]);
   await historyMap(99102,binding.teamId,false);
+  await write([{...newTeam,name:'Different name for the ready five'}]);
+  expect((await call('74113')).json()).toMatchObject({status:'ready',historyOrganization:{status:'suggested',externalTeamId:'71'}});
+  await write([entrant]);
   const fallback=await call('74114');expect(fallback.statusCode,fallback.body).toBe(200);
   const history=fallback.json().recentAccounts;
   expect(fallback.json()).toMatchObject({status:'review',binding:null});expect(history).toHaveLength(4);
   for(const row of history)expect(row).toMatchObject({maps:2,sharedRoster:true,teamName:binding.teamName});
+  expect(fallback.json().historyOrganization).toMatchObject({status:'suggested',externalTeamId:'71',name:binding.teamName});
+  const confirmOrg={externalTeamId:'71',rosterSha256:rosterSha,confirmedByOwner:true};
+  expect((await call('74114','confirm-organization',{...confirmOrg,externalTeamId:'72'})).statusCode).toBe(409);
+  expect((await call('74114','confirm-organization',{...confirmOrg,rosterSha256:'a'.repeat(64)})).statusCode).toBe(409);
   const links=binding.players.slice(0,3).map((p:{accountId:string;playerId:string})=>({accountId:p.accountId,localPlayerId:p.playerId}));
   expect(await catalogue.recentTeamAccounts(null,null,links.slice(0,2))).toEqual([]);
   expect(await catalogue.recentTeamAccounts('999999',null,links)).toEqual([]);
   const rival=await sql<{id:string}>`INSERT INTO teams(name,opendota_team_id) VALUES('Other organization',99002) RETURNING id`.execute(database.db);
   await historyMap(99103,rival.rows[0]!.id,false);
   expect((await call('74114')).json().recentAccounts).toEqual([]);
+  expect((await call('74114','confirm-organization',confirmOrg)).statusCode).toBe(409);
+  await sql`UPDATE matches SET is_pro=false WHERE id=99103`.execute(database.db);
+  const previousCalls=fixture.calls.length;
+  const parallel=await Promise.all([call('74114','confirm-organization',confirmOrg),call('74114','confirm-organization',confirmOrg)]);
+  for(const saved of parallel){
+   expect(saved.statusCode,saved.body).toBe(200);
+   expect(saved.json()).toMatchObject({status:'confirmed',externalTeamId:'71'});
+  }
+  expect(fixture.calls).toHaveLength(previousCalls);
+  const savedRows=await sql<{n:number}>`SELECT count(*)::int AS n FROM tournament_history_organizations WHERE panda_team_id=74114`.execute(database.db);
+  expect(savedRows.rows[0]?.n).toBe(1);
+  // A different tournament, same PandaScore team ID, different five, no shared-map quorum.
+  expect((await app.inject({method:'POST',url:'/api/v1/upcoming/tournaments/71002/refresh',headers:headers(),payload:{}})).statusCode).toBe(200);
+  const changed=(await app.inject({method:'POST',url:'/api/v1/upcoming/tournaments/71002/teams/74114/catalogue/prepare',headers:headers(),payload:{}})).json();
+  expect(changed).toMatchObject({status:'review',binding:null,historyOrganization:{status:'confirmed',externalTeamId:'71'}});
+  expect(changed.recentAccounts.length).toBeGreaterThan(0);
  }finally{await write(original.data);}
 });

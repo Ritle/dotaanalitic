@@ -31,9 +31,14 @@ export const RosterCataloguePreparedSchema=z.object({matchId:Id,rosterSha256:Sha
  teams:z.array(z.object({providerTeamId:Id,players:z.array(RosterCataloguePreparedPlayerSchema).max(30)})).max(2)}).strict();
 export type RosterCataloguePrepared=z.infer<typeof RosterCataloguePreparedSchema>;
 export const TournamentRosterOptionsSchema=z.array(z.object({id:Id,label:z.string(),opponents:z.array(z.object({providerTeamId:Id,name:z.string().nullable()}))}));
+export const TournamentHistoryOrganizationSchema=z.object({
+ status:z.enum(['suggested','confirmed']),externalTeamId:Id,name:z.string(),matchIds:z.array(Id).min(2).max(10)
+}).strict();
+export const ConfirmTournamentOrganizationSchema=z.object({externalTeamId:Id,rosterSha256:Sha,confirmedByOwner:z.literal(true)}).strict();
 export const TournamentTeamPreparationSchema=z.object({
  providerTeamId:Id, rosterSha256:Sha, registrySha256:Sha.nullable(), revision:z.number().int().nonnegative(),
  status:z.enum(['ready','review','incomplete']), players:z.array(RosterCataloguePreparedPlayerSchema).max(30),
+ historyOrganization:TournamentHistoryOrganizationSchema.optional(),
  recentAccounts:z.array(z.object({
   account:RosterCatalogueCandidateSchema, teamName:z.string(), matchId:Id, startedAt:Time,
   maps:z.number().int().min(1).max(10), nameAtMatch:z.string().nullable(),sharedRoster:z.literal(true).optional()

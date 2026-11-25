@@ -8,6 +8,26 @@ import {appendAliasEvidence} from './identity-repository.js';
 export class RosterCatalogueError extends Error{constructor(readonly code:'invalid'|'conflict'|'source_unavailable'|'source_changed'){super(code);}}
 export class RosterCatalogueRepository{
  constructor(private readonly db:Db){}
+ async historyOrganization(owner:string,pandaTeamId:string){
+  const result=await sql<{externalTeamId:string;name:string;matchIds:string[]}>`
+   SELECT h.opendota_team_id AS "externalTeamId",t.name,h.match_ids AS "matchIds"
+   FROM tournament_history_organizations h JOIN teams t ON t.opendota_team_id=h.opendota_team_id
+   WHERE h.owner_user_id=${owner}::uuid AND h.panda_team_id=${pandaTeamId}`.execute(this.db);
+  return result.rows[0]?{status:'confirmed' as const,...result.rows[0]}:null;
+ }
+ async confirmHistoryOrganization(owner:string,teamId:string,tournamentId:string,rosterSha:string,externalId:string,matchIds:string[]){
+  return this.db.transaction().execute(async tx=>{
+   const roster=await sql`SELECT cache_key FROM upcoming_source_cache WHERE cache_key=${'tournament:'+tournamentId}
+    AND payload#>>'{source,payloadSha256}'=${rosterSha} AND expires_at>clock_timestamp() FOR SHARE`.execute(tx);
+   if(!roster.rows.length)throw new RosterCatalogueError('source_changed');
+   await sql`INSERT INTO tournament_history_organizations(owner_user_id,panda_team_id,tournament_id,roster_sha256,opendota_team_id,match_ids)
+    VALUES(${owner}::uuid,${teamId},${tournamentId},${rosterSha},${externalId},${matchIds}::bigint[])
+    ON CONFLICT (owner_user_id,panda_team_id) DO NOTHING`.execute(tx);
+   const saved=await new RosterCatalogueRepository(tx).historyOrganization(owner,teamId);
+   if(saved?.externalTeamId!==externalId)throw new RosterCatalogueError('conflict');
+   return saved;
+  });
+ }
  async openDotaTeam(id:string,name:string,tag:string|null,fetchedAt:string){return this.db.transaction().execute(async tx=>{
   await sql`SELECT pg_advisory_xact_lock(hashtextextended(${`catalogue-team:opendota:${id}`},0))`.execute(tx);
   const existing=(await sql<{id:string;name:string}>`SELECT id,name FROM teams WHERE opendota_team_id=${id}`.execute(tx)).rows[0];if(existing)return existing;
