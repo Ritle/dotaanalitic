@@ -252,7 +252,9 @@ test('prepares tournament entrants before their pairing and never guesses the fi
     {accountId:binding.players[4].accountId,status:'absent'}]}});
   const withReserve={...newTeam,players:first.players};
   await write([withReserve]);
-  expect((await call('74113')).json()).toMatchObject({players:[],roleReadiness:'not_confirmed'});
+  const unconfirmedRoles=(await call('74113')).json();
+  expect(unconfirmedRoles).toMatchObject({players:[],roleReadiness:'not_confirmed'});
+  expect(unconfirmedRoles.confirmedRoles).toBeUndefined();
   const opened=await call('74113','prepare',{editSaved:true});
   expect(opened.statusCode,opened.body).toBe(200);
   const edit=opened.json();
@@ -268,7 +270,7 @@ test('prepares tournament entrants before their pairing and never guesses the fi
    lineup:edit.binding.players.map((p:{playerId:string},i:number)=>({playerId:p.playerId,rolePos:i+1}))
   }});
   expect(template.statusCode,template.body).toBe(200);
-  expect((await call('74113')).json()).toMatchObject({status:'ready',roleReadiness:'confirmed'});
+  expect((await call('74113')).json()).toMatchObject({status:'ready',roleReadiness:'confirmed',confirmedRoles:template.json().lineup});
   const templateBefore=(await app.inject({url:templatePath,headers:{cookie}})).json();
   const revised={
    requestId:randomUUID(),providerTeamId:'74113',teamProvider:'pandascore',teamId:'74113',expectedRevision:edit.revision,
@@ -284,16 +286,21 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   expect(appliedEdit.json().players.map((p:{accountId:string})=>p.accountId)).not.toContain('1005');
   expect((await call('74113','apply',revised)).json()).toEqual(appliedEdit.json());
   expect((await app.inject({url:templatePath,headers:{cookie}})).json()).toEqual(templateBefore);
-  expect((await call('74113')).json()).toMatchObject({status:'ready',revision:2,roleReadiness:'lineup_changed'});
+  const changedRoles=(await call('74113')).json();
+  expect(changedRoles).toMatchObject({status:'ready',revision:2,roleReadiness:'lineup_changed'});
+  expect(changedRoles.confirmedRoles).toBeUndefined();
   const newTemplate=await app.inject({method:'POST',url:templatePath,headers:headers(),payload:{
    requestId:randomUUID(),expectedRevision:1,confirmedByOwner:true,
    lineup:appliedEdit.json().players.map((p:{playerId:string},i:number)=>({playerId:p.playerId,rolePos:i+1})).reverse()
   }});
   expect(newTemplate.statusCode,newTemplate.body).toBe(200);
-  expect((await call('74113','prepare',{editSaved:true})).json()).toMatchObject({status:'ready',revision:2,roleReadiness:'confirmed'});
+  expect((await call('74113','prepare',{editSaved:true})).json()).toMatchObject({
+   status:'ready',revision:2,roleReadiness:'confirmed',confirmedRoles:newTemplate.json().lineup
+  });
   await write([{...withReserve,players:withReserve.players.filter(p=>p.providerPlayerId!==edit.players[5].providerPlayerId)}]);
   const changedRegistration=(await call('74113')).json();
   expect(changedRegistration).toMatchObject({status:'review',binding:{usable:false}});
   expect(changedRegistration.roleReadiness).toBeUndefined();
+  expect(changedRegistration.confirmedRoles).toBeUndefined();
  }finally{await write(original.data);}
 });

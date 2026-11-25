@@ -6,6 +6,8 @@ import {TournamentRosterOptionsSchema,TournamentTeamPreparationSchema,UpcomingRo
 import {ownerAuth,accountAccess} from '../auth';
 import {readCatalog,dateLabel,moscowDateLabel} from '../catalog';
 import {upcomingParticipants,upcomingTeamLabel} from '../upcoming-participants';
+import {roleName} from '../role-suggestions';
+import {roleSortedRows} from '../role-display';
 import TournamentTeamReview from '../components/TournamentTeamReview.vue';
 import TournamentHistoryOrganization from '../components/TournamentHistoryOrganization.vue';
 import TournamentHistoryComparison from '../components/TournamentHistoryComparison.vue';
@@ -14,6 +16,13 @@ import HistoryRefresh from '../components/HistoryRefresh.vue';
 const route=useRoute(),router=useRouter(),cache=useQueryClient(),owner=computed(()=>accountAccess.value?.canManageLineups===true);
 const tournament=computed(()=>String(route.params.id??''));
 const options=ref<ReturnType<typeof TournamentRosterOptionsSchema.parse>>([]),teams=ref<ExpectedTeam[]>([]),prepared=ref<Record<string,TournamentTeamPreparation>>({});
+const confirmedRoleRows=computed(()=>Object.fromEntries(Object.entries(prepared.value).flatMap(([id,team])=>{
+ if(!team.binding?.usable||team.roleReadiness!=='confirmed'||!team.confirmedRoles)return [];
+ const names=new Map(team.binding.players.map(player=>[player.playerId,player.name]));
+ if(team.confirmedRoles.some(role=>!names.has(role.playerId)))return [];
+ const rows=roleSortedRows(team.confirmedRoles,role=>role.rolePos).map(role=>({...role,name:names.get(role.playerId)!}));
+ return [[id,rows] as const];
+})));
 const selectedTournament=computed(()=>options.value.find(o=>o.id===tournament.value));
 const missing=computed(()=>selectedTournament.value?.opponents.filter(o=>!teams.value.some(t=>t.providerTeamId===o.providerTeamId))??[]);
 const matchesByTeam=computed(()=>{
@@ -221,8 +230,14 @@ function historyFinished(id:string){
     </p>
     <p v-if="errors[team.providerTeamId]" role="alert">{{errors[team.providerTeamId]}} <button @click="prepare(team.providerTeamId,controller.signal)">Повторить проверку</button></p>
     <template v-else-if="prepared[team.providerTeamId]?.status==='ready'">
-     <strong>✓ Аккаунты пятёрки готовы</strong>
-     <p>{{prepared[team.providerTeamId]?.binding?.players.map(p=>p.name).join(' · ')}}</p>
+     <strong>{{confirmedRoleRows[team.providerTeamId]?'✓ Роли пятёрки подтверждены':'✓ Аккаунты пятёрки готовы'}}</strong>
+     <dl v-if="confirmedRoleRows[team.providerTeamId]" class="confirmed-roles" aria-label="Подтверждённые роли">
+      <div v-for="player in confirmedRoleRows[team.providerTeamId]" :key="player.playerId">
+       <dt>{{roleName(player.rolePos)}}</dt>
+       <dd>{{player.name}}</dd>
+      </div>
+     </dl>
+     <p v-else>{{prepared[team.providerTeamId]?.binding?.players.map(p=>p.name).join(' · ')}}</p>
      <span v-if="prepared[team.providerTeamId]?.binding?.source.selectionBasis" class="hint">Подготовлено автоматически по подтверждённым аккаунтам.</span>
      <button v-if="!prepared[team.providerTeamId]?.historyComparison" type="button" :aria-expanded="expanded===team.providerTeamId"
       :disabled="editLoading===team.providerTeamId" @click="toggleReview(team.providerTeamId)">
@@ -276,6 +291,10 @@ function historyFinished(id:string){
 .team-matches ul{padding-inline-start:var(--space-4)}
 .team-matches li{margin-block:var(--space-2)}
 .team-matches a{display:block}
+.confirmed-roles{margin-block:var(--space-2) var(--space-3)}
+.confirmed-roles div{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:var(--space-2);margin-block:var(--space-1)}
+.confirmed-roles dt{color:var(--color-muted)}
+.confirmed-roles dd{margin:0;overflow-wrap:anywhere}
 .role-status{display:block}
 .role-status.success{color:var(--color-success)}
 </style>
