@@ -8,7 +8,7 @@ import {ownerAuth,accountAccess} from '../auth';
 import CatalogPicker from './CatalogPicker.vue';
 import OwnerLineupTemplate from './OwnerLineupTemplate.vue';
 import UpcomingTeamSummary from './UpcomingTeamSummary.vue';
-import UpcomingForecast from './UpcomingForecast.vue';
+import SeriesForecastReadiness from './SeriesForecastReadiness.vue';
 import LiveEstimate from './LiveEstimate.vue';
 import DraftEditor from './DraftEditor.vue';
 import UpcomingLineupCompare from './UpcomingLineupCompare.vue';
@@ -192,10 +192,9 @@ async function create(){
     <p v-else class="hint">Сохранение карты доступно владельцу.</p>
   </section>
   <section ref="roleReview" tabindex="-1" aria-label="Составы для сравнения" class="comparison-start">
-    <h3>{{liveDraft?'Составы карты':'Составы и прогноз'}}</h3>
+    <h3>{{liveDraft?'Составы карты':live?'Составы и оценка':'Составы команд'}}</h3>
     <p v-if="liveDraft" class="hint">Используйте сохранённые пятёрки или уточните участников этой карты.</p>
     <p v-else-if="live" class="hint">Проверьте пятёрки и получите условную оценку их силы без учёта текущей игры.</p>
-    <p v-else class="hint">Проверьте составы и роли, затем получите прогноз первой карты или сравните историю игроков. Карта для прогноза подготовится автоматически.</p>
     <div class="manual-columns"><article v-for="slot in (['A','B'] as const)" :key="slot" :aria-label="`Выбранный состав ${slot}`">
       <h4>{{preparedLabels['team:'+(slot==='A'?form.teamAId:form.teamBId)]??(participants.complete?upcomingTeamLabel(match.opponents[slot==='A'?0:1]!):`Команда ${slot}`)}}</h4>
       <template v-if="proposed(slot)">
@@ -230,7 +229,10 @@ async function create(){
     <button v-if="canManageLineups" type="button" :disabled="!canConfirm||confirmed" :aria-pressed="confirmed" @click="confirmLineups">{{busy?'Подтверждаем…':'Подтвердить пятёрки и роли'}}</button>
     <p v-if="confirmed" role="status">Используются сохранённые пятёрки и роли. Повторное подтверждение не требуется.</p>
     <p v-if="error&&!liveDraft" role="alert" class="error">{{error}}</p>
-    <component :is="live?LiveEstimate:UpcomingForecast" v-if="participants.complete&&!liveDraft" :key="match.providerMatchId" :match="match" :input="input.success?input.data:null" :confirmed="confirmed" :disabled="busy" @busy="busy=$event" />
+    <template v-if="participants.complete&&!liveDraft">
+      <LiveEstimate v-if="live" :key="match.providerMatchId" :match="match" :input="input.success?input.data:null" :confirmed="confirmed" :disabled="busy" @busy="busy=$event" />
+      <SeriesForecastReadiness v-else :match="match" />
+    </template>
     <UpcomingLineupCompare v-if="!liveDraft" :input="busy?null:comparisonInput" :player-labels="preparedLabels" />
   </section>
   <fieldset class="catalogue-lock" :disabled="busy||!canManageLineups"><ExpectedRosterCatalogue v-if="participants.complete" ref="catalogue" :match-id="match.providerMatchId" :roster-version="rosterVersion" :automatic-allowed="automaticAllowed" @apply="useBinding" @saved="useSaved" @preparation="preparation=$event" /></fieldset>

@@ -6,6 +6,8 @@ The owner selected S3-09: the primary five-player-lineup forecast targets the wh
 
 Owner decision 2026-11-23. The independent S3-09 release cohort requires verified whole-series completion strictly before `2026-11-23T12:42:00.000Z`. The cutoff is fixed across imports and later replays. Prospective plans serve separate monitoring. See `docs/S3_09_SERIES_INDEPENDENT_SCOPE.md#постоянная-отсечка-для-независимой-выборки`.
 
+Owner decision 2026-11-26. The current pre-draft product mode is winner of the whole meeting. Draft Lab covers a single map after hero selection. Retire the pre-draft first-map action from Upcoming and Draft Lab, and drop the tasks that would restore its production model or simplify its confirmation flow. Keep existing forecast snapshots and evaluation records available for audit. Continue independent series validation under S3-09.
+
 > This file is the primary operating contract for Codex in this repository. Read this file first, then the documentation listed below. This product is a personal **single-owner** Dota 2 **professional-match** analytics application, NOT a commercial/multi-user SaaS.
 
 ## v10 — owner-approved first prediction release (2026-11-02)

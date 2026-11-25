@@ -53,9 +53,32 @@ test('owner prepares tournament accounts before opening a match and its catalogu
  const matchState=(await http(url)).json();expect(matchState.teams[1].binding).toMatchObject({usable:true,revision:1});
  await page.reload();await expect(page.getByText('Аккаунты пятёрки готовы')).toBeVisible();
  expect(((await http(url)).json()).teams[1].binding.revision).toBe(1);expect(calls).toEqual(['registry']);
- await page.getByRole('link',{name:'К предстоящим матчам →'}).click();
- await page.getByRole('button',{name:'Выбрать',exact:true}).click();await expect(card(page,'B')).toContainText('Выбрано 5 / 5');
+ await beta.locator('a[href="/upcoming?match=70001"]').click();
+ await expect(page).toHaveURL(/\/upcoming\?match=70001$/);await expect(card(page,'B')).toContainText('Выбрано 5 / 5');
+ await expect(page.getByRole('region',{name:'Прогноз всей встречи'})).toContainText('Победитель встречи · BO3');
  expect(((await http(url)).json()).teams[1].binding.revision).toBe(1);
+});
+
+test('upcoming shows the series gate without an option to request a map before the draft',async({page})=>{
+ const forecastRequests:string[]=[];
+ page.on('request',request=>{
+  if(/\/70001\/forecast(?:$|-progress\/)/.test(new URL(request.url()).pathname))forecastRequests.push(request.method());
+ });
+ await page.route('**/upcoming/70001/series-forecast/readiness',async route=>{
+  const response=await route.fetch(),data=await response.json();
+  await route.fulfill({response,json:{...data,reasons:['SCHEDULE_SOURCE_STALE',...data.reasons]}});
+ });
+ await open(page);
+ const series=page.getByRole('region',{name:'Прогноз всей встречи',exact:true});
+ await expect(series.getByRole('heading',{name:'Победитель встречи · BO3',exact:true})).toBeVisible();
+ await expect(series.getByRole('status')).toContainText('Прогноз серии пока недоступен.');
+ await expect(series.getByText('Расписание устарело. Обновите список встреч.')).toBeVisible();
+ await expect(page.getByText('Отдельный прогноз первой карты',{exact:true})).toHaveCount(0);
+ await expect(page.getByRole('button',{name:'Получить прогноз первой карты',exact:true})).toHaveCount(0);
+ await page.setViewportSize({width:360,height:800});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ expect(forecastRequests).toEqual([]);
+ expect((await sql`SELECT 1 FROM upcoming_forecast_preparations`.execute(database.db)).rows).toHaveLength(0);
 });
 
 test('tournament queues missing history in match order and rereads the lineup after the worker finishes',async({page})=>{

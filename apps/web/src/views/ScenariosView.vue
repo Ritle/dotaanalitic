@@ -53,6 +53,7 @@ const originTarget=useQuery({queryKey:computed(()=>['schedule-target',originTarg
   queryFn:({signal})=>readCatalog(`schedule-targets/${encodeURIComponent(originTargetId.value)}`,V1ScheduleTargetSavedSchema,signal)});
 const fromLive=computed(()=>route.query.from==='live'&&!isNew.value&&route.path.endsWith('/draft'));
 const mapMode=computed(()=>fromLive.value||!!originTargetId.value||(!isNew.value&&!!saved.value?.input.scheduledAt));
+const draftMode=computed(()=>mapMode.value||route.path.endsWith('/draft'));
 const initializedTarget=ref(''),importedTarget=ref(''),importedConfirmedAt=ref<number|null>(null);
 const manualTemplateChoice=computed(()=>isNew.value&&!originTargetId.value&&!!form.teamAId&&!!form.teamBId&&
   !draft.value.assignments.length&&!manualRoles.A&&!manualRoles.B&&
@@ -240,10 +241,9 @@ async function save(){
           <button type="submit" :disabled="!mapReady">{{busy?'Сохранение…':(mapMode?'Сохранить карту':'Сохранить сценарий')}}</button>
           <p v-if="error" role="alert" class="error">{{error}}</p><button v-if="conflict" type="button" :disabled="busy" @click="reload">Загрузить сохранённую редакцию · заменить мои правки</button>
           <DraftCapture v-if="saved&&hasCompleteDraft(saved)&&accountAccess?.role==='owner'" :key="saved.id+':'+saved.revision" :scenario="saved" :target-id="originTargetId" :requested="captureRequested===saved.id+':'+saved.revision" :dirty="dirty" @reload="reload" />
-          <div v-if="mapMode" class="prediction-stage"><strong>Прогноз после драфта</strong><p class="hint">Модель ещё не доступна. Выбранные герои не меняют прогноз до драфта.</p></div>
-          <p v-if="saved && !dirty && !fromLive"><RouterLink :to="originTargetId?{path:`/schedule-targets/${originTargetId}`,query:{scenario:saved.id}}:`/scenarios/${saved.id}/prediction`">Открыть расчёт одной карты</RouterLink></p>
-      <p v-else-if="saved&&!fromLive" class="hint">Сохраните изменения, чтобы перейти к расчёту карты.</p>
-          <p v-if="mapMode&&saved&&!dirty&&!fromLive" class="hint">Расчёт выше — для карты 1 до драфта.</p>
+          <div v-if="draftMode" class="prediction-stage"><strong>Прогноз после драфта</strong><p class="hint">Модель пока недоступна.</p></div>
+          <p v-else-if="saved && !dirty"><RouterLink :to="`/scenarios/${saved.id}/prediction`">Открыть расчёт одной карты</RouterLink></p>
+          <p v-else-if="saved" class="hint">Сохраните изменения, чтобы перейти к расчёту карты.</p>
           <DraftAssessment v-if="currentAssessment" :assessment="currentAssessment" :saved="!preview" :compact="mapMode" />
           </aside>
         </fieldset>

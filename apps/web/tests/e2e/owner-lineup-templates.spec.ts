@@ -58,8 +58,7 @@ test('owner confirms once, reuses roles after reload and records only changed as
  await prepareSaved(page);expect(writes).toHaveLength(2);await expect(template(page,'A')).toContainText('Подтвердил synthetic-auto-roster');
  await expect(template(page,'A')).toContainText('редакция 1');await expect(confirm(page)).toBeDisabled();await expect(confirm(page)).toHaveAttribute('aria-pressed','true');expect(writes).toHaveLength(2);
  await reopen(page);await expect(role(page,'A')).toHaveValue('4');await expect(role(page,'B')).toHaveValue('3');await expect(confirm(page)).toHaveAttribute('aria-pressed','true');
- await page.getByText('Отдельный прогноз первой карты',{exact:true}).click();
- await expect(page.getByRole('button',{name:'Получить прогноз первой карты',exact:true})).toBeEnabled();expect(writes).toHaveLength(2);
+ await expect(page.getByRole('region',{name:'Прогноз всей встречи'})).toContainText('Победитель встречи · BO3');expect(writes).toHaveLength(2);
  await role(page,'A').selectOption('2');await confirm(page).click();await expect(confirm(page)).toHaveAttribute('aria-pressed','true');expect(writes).toHaveLength(3);await expect(template(page,'A')).toContainText('редакция 2');
  expect((await sql`SELECT id FROM owner_lineup_templates`.execute(database.db)).rows).toHaveLength(3);
  await page.setViewportSize({width:360,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

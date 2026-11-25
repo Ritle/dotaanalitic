@@ -85,7 +85,8 @@ test('requires confirmed templates then prepares a map without a second lineup c
   await expect(page.getByRole('heading',{name:'Сценарий · редакция 1',exact:true})).toBeVisible();
   await page.getByRole('link',{name:'Открыть Draft Lab →',exact:true}).click();
   expect(new URL(page.url()).searchParams.get('scheduleTarget')).toBe(f.target.record.request.requestId);
-  await expect(page.getByRole('link',{name:'Открыть расчёт одной карты',exact:true})).toHaveAttribute('href',f.url+'?scenario='+new URL(page.url()).pathname.split('/')[2]);
+  await expect(page.getByRole('link',{name:'Открыть расчёт одной карты',exact:true})).toHaveCount(0);
+  await expect(page.getByText('Прогноз после драфта',{exact:true})).toBeVisible();
   await page.getByRole('link',{name:'← Вернуться к назначению карты',exact:true}).click();
   await expect(page.getByRole('region',{name:'Прогноз назначенной карты'})).toContainText('Команды, турнир, время и карта 1 совпадают');
   await page.getByRole('button',{name:'Рассчитать назначенную карту',exact:true}).click();

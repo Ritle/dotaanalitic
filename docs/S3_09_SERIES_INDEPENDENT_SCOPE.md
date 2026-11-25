@@ -201,7 +201,7 @@ node --env-file=.env tools/research/review-series-exposure.mjs .tools/s309-expos
 
 ### Проверка карточки Team Yandex — PlayTime
 
-В рабочем расписании найдена встреча PandaScore `1816442` из BLAST SLAM IX (`11187`). Формат BO3, старт по расписанию 20 ноября 2026 года в 11:00 UTC (14:00 МСК). Первая проверка вернула `SCHEDULE_SOURCE_STALE` и `SERIES_MODEL_NOT_VALIDATED`. После обновления страницы расписания в 02:15:25 UTC встреча сохранилась и остался только `SERIES_MODEL_NOT_VALIDATED`. В карточке эта причина выводится основным статусом. Сообщения о состоянии расписания отображаются ниже. [Расписание BLAST](https://blast.tv/dota/tournaments/blast-slam-ix/series), [карточка](../apps/web/src/components/SeriesForecastReadiness.vue), [браузерная проверка](../apps/web/tests/e2e/quick-forecast.spec.ts).
+В рабочем расписании найдена встреча PandaScore `1816442` из BLAST SLAM IX (`11187`). Формат BO3, старт по расписанию 20 ноября 2026 года в 11:00 UTC (14:00 МСК). Первая проверка вернула `SCHEDULE_SOURCE_STALE` и `SERIES_MODEL_NOT_VALIDATED`. После обновления страницы расписания в 02:15:25 UTC встреча сохранилась и остался только `SERIES_MODEL_NOT_VALIDATED`. В карточке эта причина выводится основным статусом. Сообщения о состоянии расписания отображаются ниже. [Расписание BLAST](https://blast.tv/dota/tournaments/blast-slam-ix/series), [карточка](../apps/web/src/components/SeriesForecastReadiness.vue), [браузерная проверка отображения статусов](../apps/web/tests/e2e/automatic-roster.spec.ts).
 
 Один сценарий в Edge и два теста API прошли на временной PostgreSQL. Первый параллельный запуск пакетных тестов API завершился ошибкой загрузки тестового модуля Draft Shadow. Последовательный повтор прошёл во всех 161 тестах API.
 
