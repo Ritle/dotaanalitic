@@ -12,3 +12,4 @@ export const SchedulePageCacheDataSchema=z.object({data:z.array(UpcomingMatchSch
 export const SchedulePageResponseSchema=UpcomingScheduleResponseSchema.omit({snapshot:true})
   .extend({snapshot:SchedulePageCacheDataSchema.nullable()}).strict();
 export type SchedulePageResponse=z.infer<typeof SchedulePageResponseSchema>;
+export const UpcomingMatchLinkSchema=z.object({match:UpcomingMatchSchema,page:SchedulePageNumberSchema}).strict();

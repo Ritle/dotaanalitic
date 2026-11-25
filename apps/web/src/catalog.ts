@@ -42,3 +42,5 @@ export async function readCatalog<T>(path: string, schema: {parse(value:unknown)
 export const dateLabel = (value: string | null) => value ? new Intl.DateTimeFormat('ru-RU',{
   dateStyle:'medium',timeStyle:'short',timeZone:'UTC'
 }).format(new Date(value))+' UTC' : 'неизвестно';
+const moscowDate=new Intl.DateTimeFormat('ru-RU',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Moscow'});
+export const moscowDateLabel=(value:string|null)=>value?moscowDate.format(new Date(value))+' МСК':'Время не объявлено';

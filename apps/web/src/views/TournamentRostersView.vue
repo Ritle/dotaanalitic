@@ -4,7 +4,8 @@ import {useRoute,useRouter} from 'vue-router';
 import {useQueryClient} from '@tanstack/vue-query';
 import {TournamentRosterOptionsSchema,TournamentTeamPreparationSchema,UpcomingRostersResponseSchema,SchedulePageResponseSchema,type TournamentTeamPreparation,type ExpectedTeam} from '@dota/contracts';
 import {ownerAuth,accountAccess} from '../auth';
-import {readCatalog,dateLabel} from '../catalog';
+import {readCatalog,dateLabel,moscowDateLabel} from '../catalog';
+import {upcomingParticipants} from '../upcoming-participants';
 import TournamentTeamReview from '../components/TournamentTeamReview.vue';
 import TournamentHistoryOrganization from '../components/TournamentHistoryOrganization.vue';
 import TournamentHistoryComparison from '../components/TournamentHistoryComparison.vue';
@@ -13,7 +14,21 @@ import HistoryRefresh from '../components/HistoryRefresh.vue';
 const route=useRoute(),router=useRouter(),cache=useQueryClient(),owner=computed(()=>accountAccess.value?.canManageLineups===true);
 const tournament=computed(()=>String(route.params.id??''));
 const options=ref<ReturnType<typeof TournamentRosterOptionsSchema.parse>>([]),teams=ref<ExpectedTeam[]>([]),prepared=ref<Record<string,TournamentTeamPreparation>>({});
-const missing=computed(()=>options.value.find(o=>o.id===tournament.value)?.opponents.filter(o=>!teams.value.some(t=>t.providerTeamId===o.providerTeamId))??[]);
+const selectedTournament=computed(()=>options.value.find(o=>o.id===tournament.value));
+const missing=computed(()=>selectedTournament.value?.opponents.filter(o=>!teams.value.some(t=>t.providerTeamId===o.providerTeamId))??[]);
+const matchesByTeam=computed(()=>{
+ const result=new Map<string,{id:string;scheduledAt:string;label:string;canReviewRoles:boolean}[]>();
+ for(const match of selectedTournament.value?.matches??[]){
+  const pairing=upcomingParticipants(match);
+  for(const team of pairing.teams){
+   const rows=result.get(team.providerTeamId)??[];
+   if(rows.length===3)continue;
+   rows.push({id:match.providerMatchId,scheduledAt:match.scheduledAt,label:pairing.label,canReviewRoles:pairing.complete});
+   result.set(team.providerTeamId,rows);
+  }
+ }
+ return result;
+});
 const errors=ref<Record<string,string>>({}),expanded=ref(''),pageError=ref(''),optionsError=ref(''),loadingOptions=ref(true),loading=ref(false);
 const resetTeam=ref(''),savedTeam=ref('');
 const editLoading=ref(''),editError=ref('');
@@ -206,6 +221,18 @@ function historyFinished(id:string){
      <TournamentTeamReview v-else-if="prepared[team.providerTeamId]?.players.length" :team="prepared[team.providerTeamId]!"
       :name="team.name" :path="teamPath(team.providerTeamId)" @saved="saved(team.providerTeamId)" @reload="load()"/>
     </template>
+    <section v-if="matchesByTeam.has(team.providerTeamId)" class="team-matches">
+     <h3>Ближайшие матчи в расписании</h3>
+     <ul>
+      <li v-for="match in matchesByTeam.get(team.providerTeamId)" :key="match.id">
+       {{moscowDateLabel(match.scheduledAt)}} · {{match.label}}
+       <RouterLink :to="{path:'/upcoming',query:{match:match.id}}"
+        :aria-label="(owner&&match.canReviewRoles?'Проверить роли':'Открыть матч')+' — '+match.label">
+        {{owner&&match.canReviewRoles?'Проверить роли':'Открыть матч'}}
+       </RouterLink>
+      </li>
+     </ul>
+    </section>
    </article>
    <article v-for="team in missing" :key="team.providerTeamId">
     <h2>{{team.name??'Команда '+team.providerTeamId}}</h2>
@@ -217,4 +244,9 @@ function historyFinished(id:string){
 </template>
 <style scoped>
 .shell{max-width:72rem;margin:auto}select{max-width:100%;margin-block:var(--space-3)}article{padding:var(--space-3);border-bottom:1px solid var(--color-border)}article h2{font-size:1.1rem;margin:0}article p{margin:.5rem 0}article.attention{border-inline-start:4px solid #e6ad45}article button{margin-inline:.75rem}article strong{display:inline-block}
+.team-matches{margin-block:var(--space-3);overflow-wrap:anywhere}
+.team-matches h3{font-size:1rem;margin-block-end:var(--space-2)}
+.team-matches ul{padding-inline-start:var(--space-4)}
+.team-matches li{margin-block:var(--space-2)}
+.team-matches a{display:block}
 </style>

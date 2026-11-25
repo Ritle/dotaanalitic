@@ -5,6 +5,13 @@ import {UpcomingService} from './service.js';
 const Empty=z.object({}).strict();
 export function registerUpcoming(app:FastifyInstance,service:UpcomingService){
   app.get('/api/v1/upcoming/tournaments',()=>service.tournaments());
+  app.get<{Params:{id:string}}>('/api/v1/upcoming/matches/:id',async(req,reply)=>{
+    const id=CatalogIdSchema.safeParse(req.params.id);
+    if(!id.success||!Empty.safeParse(req.query).success)
+      return reply.code(400).send({error:{code:'VALIDATION_ERROR',message:'Некорректный ID встречи.',requestId:req.id}});
+    const match=await service.linkedMatch(id.data);
+    return match??reply.code(404).send({error:{code:'NOT_FOUND',message:'Встреча недоступна в предстоящем расписании.',requestId:req.id}});
+  });
   for(const method of ['GET','POST'] as const){
     const suffix=method==='POST'?'/refresh':'';
     app.route({method,url:'/api/v1/upcoming'+suffix,handler:async(req,reply)=>{

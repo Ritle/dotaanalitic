@@ -1,6 +1,6 @@
 import type {UpcomingMatch} from '@dota/contracts';
 export const upcomingTeamLabel=(team:UpcomingMatch['opponents'][number])=>team.name?.trim()||`Команда PandaScore #${team.providerTeamId}`;
-export function upcomingParticipants(match:UpcomingMatch){
+export function upcomingParticipants(match:Pick<UpcomingMatch,'opponents'>){
   const teams=match.opponents.filter((t,i,all)=>all.findIndex(p=>p.providerTeamId===t.providerTeamId)===i);
   const duplicate=teams.length!==match.opponents.length,complete=teams.length===2&&!duplicate;
   const label=complete?teams.map(upcomingTeamLabel).join(' — '):duplicate?'Участники требуют уточнения':

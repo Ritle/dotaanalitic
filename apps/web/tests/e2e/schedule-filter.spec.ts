@@ -99,3 +99,24 @@ test('cache refresh retains a missing event filter instead of silently showing a
  await expect(page.getByText('На этой странице нет предстоящих встреч выбранного турнира.',{exact:false})).toBeVisible();
  await filter(page).selectOption('');await expect(page.getByRole('row').filter({hasText:'Synthetic B1'})).toBeVisible();await unchanged();
 });
+test('opens a dated tournament match at role review and handles a link to a running match',async({page})=>{
+ await page.goto('/tournament-rosters/'+eventA);
+ const card=page.locator('article').filter({has:page.getByRole('heading',{name:'Synthetic team',exact:true})});
+ const action=card.getByRole('link',{name:'Проверить роли — Synthetic A1 — Synthetic rival',exact:true});
+ await expect(action).toHaveAttribute('href','/upcoming?match=1001');
+ await expect(card.getByRole('link',{name:/Проверить роли/})).toHaveCount(1);
+ await action.click();
+ await expect(page).toHaveURL(/\/upcoming\?match=1001$/);
+ await expect(panel(page).getByRole('heading',{level:2})).toHaveText('Synthetic A1');
+ await expect(panel(page).getByRole('region',{name:'Составы для сравнения',exact:true})).toBeFocused();
+ await expect(page.getByRole('row').filter({hasText:'Synthetic A1'}).getByRole('button',{name:'Выбрать'})).toHaveAttribute('aria-pressed','true');
+ await panel(page).getByRole('button',{name:'Закрыть встречу'}).click();
+ await expect(page).toHaveURL(/\/upcoming$/);
+ await expect(panel(page)).toHaveCount(0);
+ await page.goto('/upcoming?match=1005');
+ await expect(page.getByText('Встреча больше недоступна в предстоящем расписании.',{exact:true})).toBeVisible();
+ await expect(panel(page)).toHaveCount(0);
+ await page.getByRole('button',{name:'Закрыть ссылку'}).click();
+ await expect(page).toHaveURL(/\/upcoming$/);
+ await unchanged();
+});

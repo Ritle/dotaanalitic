@@ -2,8 +2,8 @@ import {ScheduleCacheRepository,SchedulePageRepository,PandaScoreQuotaRepository
 import type {LiveScheduleService} from '../live/service.js';
 import {PandaScoreClient,PandaScoreError,type PandaScoreBudget} from '@dota/ingestion';
 import {ScheduleCacheDataSchema,RostersCacheDataSchema,UpcomingScheduleResponseSchema,UpcomingRostersResponseSchema,
-  SchedulePageNumberSchema,SchedulePageCacheDataSchema,SchedulePageResponseSchema,schedulePageEndpoint,
-  type SchedulePageResponse,type UpcomingScheduleResponse,type UpcomingRostersResponse} from '@dota/contracts';
+  SchedulePageNumberSchema,SchedulePageCacheDataSchema,SchedulePageResponseSchema,schedulePageEndpoint,UpcomingMatchLinkSchema,
+  TournamentRosterOptionsSchema,type SchedulePageResponse,type UpcomingScheduleResponse,type UpcomingRostersResponse,type UpcomingMatch} from '@dota/contracts';
 
 export class DurablePandaScoreBudget implements PandaScoreBudget{
   constructor(private readonly repository:PandaScoreQuotaRepository,private readonly sleep=(ms:number)=>new Promise<void>(r=>setTimeout(r,ms))){}
@@ -16,6 +16,11 @@ export class DurablePandaScoreBudget implements PandaScoreBudget{
   }
   observe(status:number,retryAfterMs:number|null,remaining:number|null){return this.repository.observe(status,retryAfterMs,remaining);}
 }
+type CachedSchedule={page:number|null;snapshot:{source:{fetchedAt:string};data:UpcomingMatch[]}};
+function isUpcoming(match:UpcomingMatch,now:string){
+  return match.status==='not_started'&&(match.scheduledAt===null||match.scheduledAt>now);
+}
+
 export class UpcomingService{
   private readonly cache:ScheduleCacheRepository;private readonly quota:PandaScoreQuotaRepository;private readonly pages:SchedulePageRepository;
   constructor(db:Db,private readonly token?:string,private readonly fetcher?:(url:URL,init:RequestInit)=>Promise<Response>,private readonly live?:Pick<LiveScheduleService,'read'>){
@@ -32,24 +37,51 @@ export class UpcomingService{
   }
   private async cachedSchedules(){
     const first=await this.schedule(),rows=await this.pages.cached();
-    const pages=[...(first.snapshot?[first.snapshot]:[]),...rows.flatMap(r=>{const data=this.validPage(r.payload,r.page,r.now);return data?[data]:[];})];
+    const pages:CachedSchedule[]=[
+      ...(first.snapshot?[{page:1,snapshot:first.snapshot}]:[]),
+      ...rows.flatMap(row=>{
+        const snapshot=this.validPage(row.payload,row.page,row.now);
+        return snapshot?[{page:row.page,snapshot}]:[];
+      })
+    ];
     // Roster lookup only: Live never enters the upcoming cache or schedule-target admission.
-    const live=await this.live?.read(false);if(live?.status==='ready'&&live.snapshot)pages.push(live.snapshot);
-    return pages.sort((a,b)=>b.source.fetchedAt.localeCompare(a.source.fetchedAt));
+    const live=await this.live?.read(false);if(live?.status==='ready'&&live.snapshot)pages.push({page:null,snapshot:live.snapshot});
+    return pages.sort((a,b)=>b.snapshot.source.fetchedAt.localeCompare(a.snapshot.source.fetchedAt)||(a.page??0)-(b.page??0));
   }
-  async findMatch(id:string){return (await this.cachedSchedules()).flatMap(p=>p.data).find(m=>m.providerMatchId===id);}
+  private latestMatchEntries(pages:CachedSchedule[]){
+    const matches=new Map<string,{match:UpcomingMatch;page:number|null}>();
+    for(const {page,snapshot} of pages)for(const match of snapshot.data){
+      if(!matches.has(match.providerMatchId))matches.set(match.providerMatchId,{match,page});
+    }
+    return matches;
+  }
+  async findMatch(id:string){return this.latestMatchEntries(await this.cachedSchedules()).get(id)?.match;}
+  async linkedMatch(id:string){
+    const entry=this.latestMatchEntries(await this.cachedSchedules()).get(id);
+    if(!entry||entry.page===null||!isUpcoming(entry.match,new Date().toISOString()))return null;
+    return UpcomingMatchLinkSchema.parse(entry);
+  }
   async tournaments(){
-    const options=new Map<string,{label:string;opponents:Map<string,{providerTeamId:string;name:string|null}>}>();
-    for(const page of await this.cachedSchedules())for(const match of page.data){
+    const pages=await this.cachedSchedules(),now=new Date().toISOString();
+    type TournamentOption=ReturnType<typeof TournamentRosterOptionsSchema.parse>[number];
+    const options=new Map<string,{label:string;opponents:Map<string,TournamentOption['opponents'][number]>;matches:TournamentOption['matches']}>();
+    for(const {snapshot} of pages)for(const match of snapshot.data){
       const id=match.tournament.providerTournamentId;
-      const entry=options.get(id)??{label:[match.league.name,match.eventSeries?.name,match.tournament.name].filter(Boolean).join(' · ')||id,opponents:new Map()};
+      const entry=options.get(id)??{label:[match.league.name,match.eventSeries?.name,match.tournament.name].filter(Boolean).join(' · ')||id,opponents:new Map(),matches:[]};
       for(const team of match.opponents)if(!entry.opponents.has(team.providerTeamId))entry.opponents.set(team.providerTeamId,team);
       options.set(id,entry);
     }
-    return Array.from(options,([id,entry])=>({id,label:entry.label,opponents:[...entry.opponents.values()]}));
+    for(const {match,page} of this.latestMatchEntries(pages).values()){
+      const {providerMatchId,opponents,scheduledAt}=match;
+      if(page!==null&&scheduledAt&&isUpcoming(match,now)){
+        options.get(match.tournament.providerTournamentId)!.matches.push({providerMatchId,scheduledAt,opponents});
+      }
+    }
+    return TournamentRosterOptionsSchema.parse(Array.from(options,([id,entry])=>({id,label:entry.label,opponents:[...entry.opponents.values()],
+      matches:entry.matches.sort((a,b)=>a.scheduledAt.localeCompare(b.scheduledAt)||a.providerMatchId.localeCompare(b.providerMatchId))})));
   }
   async tournament(id:string,refresh=false):Promise<UpcomingRostersResponse|null>{
-    if(!(await this.cachedSchedules()).some(s=>s.data.some(m=>m.tournament.providerTournamentId===id)))return null;
+    if(!(await this.cachedSchedules()).some(s=>s.snapshot.data.some(m=>m.tournament.providerTournamentId===id)))return null;
     return this.load('tournament:'+id,refresh) as Promise<UpcomingRostersResponse>;
   }
   private async loadPage(page:number,refresh:boolean):Promise<SchedulePageResponse>{

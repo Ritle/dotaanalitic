@@ -99,4 +99,31 @@ test('a match moving between pages uses its newest observed context without merg
  expect(current).toMatchObject({name:'Synthetic page 2',tournament:{providerTournamentId:'71002'}});
  expect((await get(1)).json().snapshot.data[0].name).toBe('Synthetic page 1');
  expect((await get(2)).json().snapshot.data[0].name).toBe('Synthetic page 2');expect(calls).toHaveLength(2);
+ const matchPath='/api/v1/upcoming/matches/70001';
+ const lookup=(url:string)=>app.inject({url,headers:{cookie}});
+ expect((await app.inject({url:matchPath})).statusCode).toBe(401);
+ expect((await lookup('/api/v1/upcoming/matches/invalid')).statusCode).toBe(400);
+ expect((await lookup(matchPath+'?page=1')).statusCode).toBe(400);
+ expect((await lookup(matchPath)).json()).toMatchObject({page:2,match:{providerMatchId:'70001',tournament:{providerTournamentId:'71002'}}});
+ const list=()=>lookup('/api/v1/upcoming/tournaments').then(r=>r.json());
+ expect(await list()).toEqual(expect.arrayContaining([
+  expect.objectContaining({id:'71001',matches:[]}),
+  expect.objectContaining({id:'71002',matches:[expect.objectContaining({providerMatchId:'70001',opponents:expect.any(Array)})]})
+ ]));
+ const snapshot=(await get(2)).json().snapshot;
+ for(const change of [
+  {opponents:snapshot.data[0].opponents.slice(0,1)},
+  {status:'canceled'},
+  {scheduledAt:new Date(Date.now()-60000).toISOString()}
+ ]){
+  const data=[{...snapshot.data[0],...change}];
+  await sql`UPDATE upcoming_page_cache SET payload=${JSON.stringify({...snapshot,data})}::jsonb WHERE page=2`.execute(database.db);
+  if('opponents' in change){
+   expect((await lookup(matchPath)).json().match.opponents).toHaveLength(1);
+  }else{
+   expect((await lookup(matchPath)).statusCode).toBe(404);
+   expect((await list()).find((t:{id:string})=>t.id==='71002')?.matches).toEqual([]);
+  }
+ }
+ expect(calls).toHaveLength(2);
 });

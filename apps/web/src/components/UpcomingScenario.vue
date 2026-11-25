@@ -29,6 +29,12 @@ const templates=shallowReactive<Partial<Record<'A'|'B',InstanceType<typeof Owner
 const canManageLineups=computed(()=>accountAccess.value?.canManageLineups===true);
 const manualOpen=ref(false);let disposed=false;onBeforeUnmount(()=>{disposed=true;});
 const manualEditor=ref<HTMLDetailsElement|null>(null);
+const roleReview=ref<HTMLElement|null>(null);
+function focusRoles(){
+ roleReview.value?.focus({preventScroll:true});
+ roleReview.value?.scrollIntoView({block:'start',behavior:'instant'});
+}
+defineExpose({focusRoles});
 async function editLineups(){manualOpen.value=true;await nextTick();manualEditor.value?.querySelector('summary')?.focus();manualEditor.value?.scrollIntoView({block:'start'});}
 const preparedLabels=reactive<Record<string,string>>({});
 const catalogue=ref<InstanceType<typeof ExpectedRosterCatalogue>|null>(null),preparation=ref<RosterPreparationNotice[]>([]);
@@ -185,7 +191,7 @@ async function create(){
     </template>
     <p v-else class="hint">Сохранение карты доступно владельцу.</p>
   </section>
-  <section aria-label="Составы для сравнения" class="comparison-start">
+  <section ref="roleReview" tabindex="-1" aria-label="Составы для сравнения" class="comparison-start">
     <h3>{{liveDraft?'Составы карты':'Составы и прогноз'}}</h3>
     <p v-if="liveDraft" class="hint">Используйте сохранённые пятёрки или уточните участников этой карты.</p>
     <p v-else-if="live" class="hint">Проверьте пятёрки и получите условную оценку их силы без учёта текущей игры.</p>

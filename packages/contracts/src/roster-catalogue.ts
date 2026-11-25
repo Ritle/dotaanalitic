@@ -1,6 +1,7 @@
 import {z} from 'zod';
 import {CatalogIdSchema as Id} from './catalog.js';
 import {Steam32Schema} from './identity.js';
+import {UpcomingMatchSchema} from './upcoming.js';
 const Sha=z.string().regex(/^[a-f0-9]{64}$/),Time=z.iso.datetime({precision:3});
 export const RosterCatalogueSearchSchema=z.object({kind:z.enum(['teams','players']),query:z.string().trim().min(1).max(200)}).strict();
 export const RosterCataloguePrepareSchema=z.object({externalSearch:z.boolean().optional()}).strict();
@@ -31,7 +32,9 @@ export const RosterCataloguePreparedPlayerSchema=z.object({providerPlayerId:Id,n
 export const RosterCataloguePreparedSchema=z.object({matchId:Id,rosterSha256:Sha.nullable(),registrySha256:Sha.nullable(),preparedAt:Time,
  teams:z.array(z.object({providerTeamId:Id,players:z.array(RosterCataloguePreparedPlayerSchema).max(30)})).max(2)}).strict();
 export type RosterCataloguePrepared=z.infer<typeof RosterCataloguePreparedSchema>;
-export const TournamentRosterOptionsSchema=z.array(z.object({id:Id,label:z.string(),opponents:z.array(z.object({providerTeamId:Id,name:z.string().nullable()}))}));
+const TournamentUpcomingMatchSchema=UpcomingMatchSchema.pick({providerMatchId:true,opponents:true,scheduledAt:true}).extend({scheduledAt:Time});
+export const TournamentRosterOptionsSchema=z.array(z.object({id:Id,label:z.string(),opponents:z.array(z.object({providerTeamId:Id,name:z.string().nullable()})),
+ matches:z.array(TournamentUpcomingMatchSchema).default([])}));
 const HistoryOrganization=z.object({externalTeamId:Id,name:z.string()}).strict();
 export const TournamentHistoryOrganizationSchema=z.union([
  HistoryOrganization.extend({status:z.literal('suggested'),matchIds:z.array(Id).min(2).max(10)}),
