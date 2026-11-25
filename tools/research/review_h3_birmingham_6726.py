@@ -55,6 +55,11 @@ def candidate_context(target, pool, clocks):
                 essentialEvenIfAllOtherSourcesTimely=sorted(essential))
 
 
+def event_history(maps, meta, league, builds, build, interval):
+    return sorted((m for i,m in maps.items() if meta[i]['leagueId'] == league and builds.get(i,build) == build
+                   and interval[0] <= int(m['startedAtUs']) < interval[1]), key=lambda m:m['matchId'])
+
+
 def run():
     pins = (BASE, EVENTS, FIRST, LATEST, PLAN, SECOND, CLIENT, REFS)
     base, catalogue, first, latest, plan, second, client, refs = [read_pinned(*p) for p in pins]
@@ -94,8 +99,7 @@ def run():
             mid = key.removeprefix('stratz-')
             require(builds[mid] == '6726', 'History requires a verified replay')
             historical[mid] = clock_row(maps[mid], receipt, True, league=19422, version=184)
-    pool = sorted((m for i,m in maps.items() if meta[i]['leagueId'] == league and builds.get(i,'6726') == '6726'
-                   and interval[0] <= int(m['startedAtUs']) < interval[1]), key=lambda m:m['matchId'])
+    pool = event_history(maps, meta, league, builds, '6726', interval)
     prior = {i:candidate_context(maps[i], pool, clocks) for i in targets}
     for mid,c in historical.items():
         record_evidence(clocks, mid, {k:c[k] for k in ('parsedDateTime','statsDateTime')})

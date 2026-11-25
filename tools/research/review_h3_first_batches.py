@@ -13,7 +13,7 @@ PLAN = ('docs/evidence/s3-04-h3-series-request-plan.json', '1846f50c5eda91d7454a
 RECEIPTS = ('.tools/h3-first-batches-receipts.json', '1732e804a011077e218cbd18d5a8122186ac06546d9b8ddfbc90d210d049042b')
 VALVE = ('.tools/h2-membership-valve-20261123/sources.json', 'b1a0c71d7034e435827358dc77d9a538d81458d39f80b96a336f71dbed270b06')
 # STRATZ version IDs from the archived Birmingham and late-pilot clock checks.
-VERSIONS = {'19422': 183, '20279': 190}
+VERSIONS = {'19422': {'6725': 183, '6726': 184}, '20279': {'6934': 190}}
 REPORT = Path('docs/evidence/s3-04-h3-first-batches.json')
 
 
@@ -109,7 +109,9 @@ def review_batches(queue, receipts, sources, builds, clocks, locators, valve_ind
                   if not after_headers[mid]['complete'] and builds.get(mid) == builds.get(donor) == batch['buildHypothesis']}
         require(needed <= set(batch['clockIds']), 'Unplanned provider request')
         for mid in sorted(needed):
-            clock = clock_row(maps[mid], receipts['stratz-'+mid], True, league=int(league), version=VERSIONS[league])
+            version = VERSIONS[league].get(builds[mid])
+            require(version is not None, 'Missing STRATZ version for the observed replay build')
+            clock = clock_row(maps[mid], receipts['stratz-'+mid], True, league=int(league), version=version)
             verified_clocks[mid] = clock
             record_evidence(clocks, mid, {field:clock[field] for field in ('parsedDateTime', 'statsDateTime')})
     require(set(receipts) == header_ids | {'stratz-'+i for i in verified_clocks}, 'Unexpected receipt')
