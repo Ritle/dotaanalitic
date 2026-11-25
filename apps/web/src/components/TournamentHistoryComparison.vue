@@ -3,7 +3,8 @@ import {computed} from 'vue';
 import type {TournamentHistoryComparison} from '@dota/contracts';
 import {dateLabel} from '../catalog';
 
-const props=defineProps<{comparison:TournamentHistoryComparison}>();
+const props=defineProps<{comparison:TournamentHistoryComparison;editable?:boolean;editorOpen?:boolean;editorLoading?:boolean}>();
+const emit=defineEmits<{edit:[]}>();
 const matched=computed(()=>props.comparison.registration.filter(p=>p.status==='played'));
 const unverified=computed(()=>props.comparison.registration.filter(p=>p.status==='unverified').length);
 const absent=computed(()=>props.comparison.registration.filter(p=>p.status==='absent').length);
@@ -26,6 +27,9 @@ const statusText={
    {{comparison.teamName}} · {{comparison.side==='radiant'?'Radiant':'Dire'}} · {{dateLabel(comparison.startedAt)}} ·
    <a :href="'https://www.opendota.com/matches/'+comparison.mapId" target="_blank" rel="noopener noreferrer">Карта {{comparison.mapId}}</a>
   </p>
+  <button v-if="editable" type="button" :aria-expanded="editorOpen" :disabled="editorLoading" @click="emit('edit')">
+   {{editorLoading?'Загружаем пятёрку…':editorOpen?'Свернуть редактор':'Изменить пятёрку'}}
+  </button>
   <div class="lineups">
    <section>
     <h3>Заявка PandaScore</h3>

@@ -1,6 +1,6 @@
 import type {FastifyInstance} from 'fastify';
 import {z} from 'zod';
-import {CatalogIdSchema,ConfirmTournamentOrganizationSchema,SelectTournamentOrganizationSchema,ResetTournamentOrganizationSchema,RosterCatalogueSearchSchema,RosterCatalogueApplySchema,RosterCataloguePrepareSchema,TournamentMapOrganizationLookupSchema} from '@dota/contracts';
+import {CatalogIdSchema,ConfirmTournamentOrganizationSchema,SelectTournamentOrganizationSchema,ResetTournamentOrganizationSchema,RosterCatalogueSearchSchema,RosterCatalogueApplySchema,RosterCataloguePrepareSchema,TournamentMapOrganizationLookupSchema,TournamentTeamPrepareRequestSchema} from '@dota/contracts';
 import {RosterCatalogueError,RoleProfileQueryError} from '@dota/db';
 import {RosterCatalogueService} from './catalogue-service.js';
 export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalogueService){
@@ -29,7 +29,14 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
      const {mapId}=TournamentMapOrganizationLookupSchema.parse(req.body);
      return await service.tournamentMapOrganizations(scope,mapId);
     }
-    if(action==='prepare'){const options=RosterCataloguePrepareSchema.parse(req.body);return typeof scope==='string'?await service.prepare(owner,id,options.externalSearch??true):await service.prepareTournamentTeam(owner,scope);}
+    if(action==='prepare'){
+     if(typeof scope==='string'){
+      const {externalSearch}=RosterCataloguePrepareSchema.parse(req.body);
+      return await service.prepare(owner,id,externalSearch??true);
+     }
+     const {editSaved}=TournamentTeamPrepareRequestSchema.parse(req.body);
+     return await service.prepareTournamentTeam(owner,scope,editSaved);
+    }
     if(action==='search'){const q=RosterCatalogueSearchSchema.parse(req.body);return await service.search(scope,q.kind,q.query);}
     return await service.apply(owner,scope,RosterCatalogueApplySchema.parse(req.body));
    }catch(e){const code=e instanceof RosterCatalogueError?e.code:e instanceof RoleProfileQueryError?'conflict':e instanceof z.ZodError?'invalid':null;

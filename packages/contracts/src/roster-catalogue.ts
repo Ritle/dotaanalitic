@@ -4,6 +4,7 @@ import {Steam32Schema} from './identity.js';
 const Sha=z.string().regex(/^[a-f0-9]{64}$/),Time=z.iso.datetime({precision:3});
 export const RosterCatalogueSearchSchema=z.object({kind:z.enum(['teams','players']),query:z.string().trim().min(1).max(200)}).strict();
 export const RosterCataloguePrepareSchema=z.object({externalSearch:z.boolean().optional()}).strict();
+export const TournamentTeamPrepareRequestSchema=RosterCataloguePrepareSchema.extend({editSaved:z.literal(true).optional()});
 export const RosterCatalogueCandidateSchema=z.object({id:Id,name:z.string().max(256),teamId:Id.nullable(),teamName:z.string().max(256).nullable(),provider:z.enum(['opendota','pandascore']).optional(),profileSha256:Sha.optional(),
  localPlayerId:Id.optional(),discovery:z.boolean().optional(),reason:z.string().max(256).optional(),aliases:z.array(z.string().max(256)).max(30).optional(),proMaps:z.number().int().nonnegative().optional(),observedAt:Time.optional()}).strict();
 export const RosterCatalogueSearchResultSchema=z.object({items:z.array(RosterCatalogueCandidateSchema).max(25),source:z.enum(['opendota','local']),fetchedAt:Time,payloadSha256:Sha,

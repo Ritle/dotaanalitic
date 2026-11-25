@@ -27,7 +27,7 @@ export async function readCatalog<T>(path: string, schema: {parse(value:unknown)
     if(response.status===409)throw new CatalogRequestError(409,'Шаблон владельца уже изменён. Ручные роли сохранены. Перечитайте шаблон и подтвердите выбор заново.','LINEUP_TEMPLATE_CONFLICT');
     if(response.status===400)throw new CatalogRequestError(400,'Выберите пять разных игроков и роли 1–5.');
   }
-  if (!response.ok && /^upcoming\/\d+\/catalogue(?:\/(?:apply|prepare|search))?$/.test(path)) {
+  if (!response.ok && /^upcoming\/(?:\d+|tournaments\/\d+\/teams\/\d+)\/catalogue(?:\/(?:apply|prepare|search))?$/.test(path)) {
     // Only known application codes select local copy; never echo provider text/HTML.
     const parsed=CatalogueErrorCodeSchema.safeParse(await response.json().catch(()=>null));
     const code=parsed.success?parsed.data.error.code:undefined;

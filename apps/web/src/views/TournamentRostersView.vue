@@ -15,7 +15,9 @@ const tournament=computed(()=>String(route.params.id??''));
 const options=ref<ReturnType<typeof TournamentRosterOptionsSchema.parse>>([]),teams=ref<ExpectedTeam[]>([]),prepared=ref<Record<string,TournamentTeamPreparation>>({});
 const missing=computed(()=>options.value.find(o=>o.id===tournament.value)?.opponents.filter(o=>!teams.value.some(t=>t.providerTeamId===o.providerTeamId))??[]);
 const errors=ref<Record<string,string>>({}),expanded=ref(''),pageError=ref(''),optionsError=ref(''),loadingOptions=ref(true),loading=ref(false);
-const resetTeam=ref('');
+const resetTeam=ref(''),savedTeam=ref('');
+const editLoading=ref(''),editError=ref('');
+let editRequest=0;
 const hintsOutdated=ref<Record<string,boolean>>({});
 const historyTeamIds=computed(()=>Object.fromEntries(Object.entries(prepared.value).map(([id,team])=>{
  const organization=team.historyOrganization;
@@ -27,7 +29,7 @@ const source=ref(''),fresh=ref(false),rosterHash=ref('');
 const lifetime=new AbortController();
 let controller=new AbortController();
 onBeforeUnmount(()=>{lifetime.abort();controller.abort();});
-const write=()=>({method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:'{}'});
+const write=(body:object={})=>({method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(body)});
 const message=(e:unknown)=>e instanceof Error?e.message:'Не удалось получить данные.';
 const teamPath=(id:string)=>`upcoming/tournaments/${tournament.value}/teams/${id}/catalogue`;
 async function list(){
@@ -44,19 +46,24 @@ async function list(){
  finally{loadingOptions.value=false;}
 }
 onMounted(list);
+async function readPreparation(id:string,signal:AbortSignal,editSaved=false){
+ const value=await readCatalog(teamPath(id)+'/prepare',TournamentTeamPreparationSchema,signal,write(editSaved?{editSaved:true}:{}));
+ if(value.rosterSha256!==rosterHash.value)throw Error('Заявка изменилась. Обновите составы турнира.');
+ return value;
+}
 async function prepare(id:string,signal:AbortSignal){
  delete errors.value[id];
  try{
-  const value=await readCatalog(teamPath(id)+'/prepare',TournamentTeamPreparationSchema,signal,write());
+  const value=await readPreparation(id,signal);
   if(signal.aborted)return;
-  if(value.rosterSha256!==rosterHash.value)throw Error('Заявка изменилась. Обновите составы турнира.');
   prepared.value[id]=value;
  }catch(e){if(!signal.aborted)errors.value[id]=message(e);}
 }
 async function load(force=false){
  controller.abort();controller=new AbortController();const signal=controller.signal,id=tournament.value;
  expanded.value='';teams.value=[];prepared.value={};errors.value={};pageError.value='';source.value='';fresh.value=false;loading.value=!!id;
- resetTeam.value='';
+ editRequest++;editLoading.value='';editError.value='';
+ resetTeam.value='';savedTeam.value='';
  hintsOutdated.value={};
  if(!id)return;
  try{
@@ -84,11 +91,28 @@ function reviewMessage(team:TournamentTeamPreparation){
  const unlinked=team.players.filter(p=>p.status!=='linked').length;
  return unlinked?`Аккаунтов для проверки: ${unlinked} из ${team.players.length}.`:'Проверьте участие пятерых игроков в этой команде.';
 }
+async function loadSavedEditor(id:string){
+ const request=++editRequest,signal=controller.signal;
+ editLoading.value=id;editError.value='';
+ try{
+  const value=await readPreparation(id,signal,true);
+  if(signal.aborted||request!==editRequest||expanded.value!==id)return;
+  prepared.value[id]=value;
+ }catch(e){if(!signal.aborted&&request===editRequest&&expanded.value===id)editError.value=message(e);}
+ finally{if(request===editRequest)editLoading.value='';}
+}
+function toggleReview(id:string){
+ editError.value='';
+ if(expanded.value===id){expanded.value='';return;}
+ savedTeam.value='';
+ expanded.value=id;
+ if(prepared.value[id]?.status==='ready')void loadSavedEditor(id);
+}
 function invalidateMatchCatalogues(){
  return Promise.all([cache.invalidateQueries({queryKey:['roster-catalogue']}),cache.invalidateQueries({queryKey:['roster-prepared']})]);
 }
 async function saved(id:string){
- expanded.value='';await prepare(id,controller.signal);await invalidateMatchCatalogues();
+ savedTeam.value=id;expanded.value='';await prepare(id,controller.signal);await invalidateMatchCatalogues();
 }
 async function resetHistory(id:string){
  if(expanded.value===id)expanded.value='';
@@ -137,6 +161,7 @@ function historyFinished(id:string){
    <p v-if="!owner" class="hint">Подтверждать аккаунты может владелец.</p>
    <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||errors[team.providerTeamId]||prepared[team.providerTeamId]?.historyComparison?.registration.some(p=>p.status==='absent')}">
     <h2>{{team.name??'Команда '+team.providerTeamId}}</h2>
+    <p v-if="savedTeam===team.providerTeamId" role="status">Аккаунты пятёрки сохранены.</p>
     <p v-if="resetTeam===team.providerTeamId" role="status">{{prepared[team.providerTeamId]&&!prepared[team.providerTeamId]?.historyOrganization?'Привязка отменена. Других предложений OpenDota по картам пока нет.':'Привязка отменена.'}}</p>
     <TournamentHistoryOrganization v-if="owner&&!errors[team.providerTeamId]&&prepared[team.providerTeamId]&&(prepared[team.providerTeamId]?.historyOrganization||prepared[team.providerTeamId]?.binding?.source.team?.provider!=='opendota')"
      :organization="prepared[team.providerTeamId]?.historyOrganization" :path="teamPath(team.providerTeamId)" :roster-sha256="rosterHash" :team-name="team.name??''"
@@ -144,7 +169,10 @@ function historyFinished(id:string){
     <HistoryRefresh v-if="owner&&historyTeamIds[team.providerTeamId]" :key="historyTeamIds[team.providerTeamId]"
      :team-id="historyTeamIds[team.providerTeamId]!" compact @finished="historyFinished(team.providerTeamId)"/>
     <TournamentHistoryComparison v-if="owner&&prepared[team.providerTeamId]?.historyComparison"
-     :comparison="prepared[team.providerTeamId]!.historyComparison!"/>
+     :comparison="prepared[team.providerTeamId]!.historyComparison!"
+     :editable="prepared[team.providerTeamId]?.status==='ready'&&!errors[team.providerTeamId]"
+     :editor-open="expanded===team.providerTeamId" :editor-loading="editLoading===team.providerTeamId"
+     @edit="toggleReview(team.providerTeamId)"/>
     <p v-else-if="owner&&prepared[team.providerTeamId]?.historyComparison===null" class="hint">В локальной pro-истории пока нет карты с пятью установленными аккаунтами команды.</p>
     <p v-if="hintsOutdated[team.providerTeamId]" role="status">
      История обновилась. Перечитайте подсказки, когда закончите проверку аккаунтов.
@@ -155,16 +183,28 @@ function historyFinished(id:string){
      <strong>✓ Аккаунты пятёрки готовы</strong>
      <p>{{prepared[team.providerTeamId]?.binding?.players.map(p=>p.name).join(' · ')}}</p>
      <span v-if="prepared[team.providerTeamId]?.binding?.source.selectionBasis" class="hint">Подготовлено автоматически по подтверждённым аккаунтам.</span>
+     <button v-if="!prepared[team.providerTeamId]?.historyComparison" type="button" :aria-expanded="expanded===team.providerTeamId"
+      :disabled="editLoading===team.providerTeamId" @click="toggleReview(team.providerTeamId)">
+      {{editLoading===team.providerTeamId?'Загружаем пятёрку…':expanded===team.providerTeamId?'Свернуть редактор':'Изменить пятёрку'}}
+     </button>
     </template>
     <template v-else>
      <p>{{team.players.map(p=>p.name??p.providerPlayerId).join(' · ')||'Список игроков пуст'}}</p>
      <template v-if="prepared[team.providerTeamId]?.status==='review'">
       <strong>Требуется подтверждение</strong>
       <p>{{reviewMessage(prepared[team.providerTeamId]!)}}</p>
-      <button :aria-expanded="expanded===team.providerTeamId" @click="expanded=expanded===team.providerTeamId?'':team.providerTeamId">{{expanded===team.providerTeamId?'Свернуть':'Проверить пятёрку'}}</button>
-      <TournamentTeamReview v-if="expanded===team.providerTeamId" :team="prepared[team.providerTeamId]!" :name="team.name" :path="teamPath(team.providerTeamId)" @saved="saved(team.providerTeamId)" @reload="load()"/>
+      <button :aria-expanded="expanded===team.providerTeamId" @click="toggleReview(team.providerTeamId)">{{expanded===team.providerTeamId?'Свернуть':'Проверить пятёрку'}}</button>
      </template>
      <strong v-else-if="team.players.length<5">Неполная заявка · {{team.players.length}} / 5</strong>
+    </template>
+    <template v-if="owner&&expanded===team.providerTeamId&&!errors[team.providerTeamId]">
+     <p v-if="editLoading===team.providerTeamId" role="status">Загружаем сохранённые аккаунты…</p>
+     <template v-else-if="editError">
+      <p role="alert">{{editError}}</p>
+      <button type="button" @click="loadSavedEditor(team.providerTeamId)">Повторить загрузку</button>
+     </template>
+     <TournamentTeamReview v-else-if="prepared[team.providerTeamId]?.players.length" :team="prepared[team.providerTeamId]!"
+      :name="team.name" :path="teamPath(team.providerTeamId)" @saved="saved(team.providerTeamId)" @reload="load()"/>
     </template>
    </article>
    <article v-for="team in missing" :key="team.providerTeamId">

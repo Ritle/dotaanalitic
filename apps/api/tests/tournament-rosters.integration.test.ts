@@ -250,5 +250,38 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   expect(readyComparison).toMatchObject({status:'ready',historyComparison:{mapId:'99201',
    registration:[...binding.players.slice(0,4).map((p:{accountId:string})=>({accountId:p.accountId,status:'played'})),
     {accountId:binding.players[4].accountId,status:'absent'}]}});
+  const withReserve={...newTeam,players:first.players};
+  await write([withReserve]);
+  expect((await call('74113')).json().players).toEqual([]);
+  const opened=await call('74113','prepare',{editSaved:true});
+  expect(opened.statusCode,opened.body).toBe(200);
+  const edit=opened.json();
+  expect(edit).toMatchObject({status:'ready',revision:1,binding:{usable:true,players:expect.arrayContaining([
+   expect.objectContaining({accountId:'1005'})
+  ])}});
+  expect(edit.players).toHaveLength(6);
+  expect(edit.players.slice(0,5).map((p:{status:string})=>p.status)).toEqual(Array(5).fill('linked'));
+  expect(edit.players[5].candidates).toContainEqual(expect.objectContaining({id:'1006'}));
+  const templatePath='/api/v1/teams/'+edit.binding.teamId+'/lineup-template';
+  const template=await app.inject({method:'POST',url:templatePath,headers:headers(),payload:{
+   requestId:randomUUID(),expectedRevision:0,confirmedByOwner:true,
+   lineup:edit.binding.players.map((p:{playerId:string},i:number)=>({playerId:p.playerId,rolePos:i+1}))
+  }});
+  expect(template.statusCode,template.body).toBe(200);
+  const templateBefore=(await app.inject({url:templatePath,headers:{cookie}})).json();
+  const revised={
+   requestId:randomUUID(),providerTeamId:'74113',teamProvider:'pandascore',teamId:'74113',expectedRevision:edit.revision,
+   confirmedByOwner:true,rosterSha256:edit.rosterSha256,registrySha256:edit.registrySha256,
+   players:[...edit.players.slice(0,4).map((p:{providerPlayerId:string;linkToken:string;candidates:{id:string;localPlayerId:string}[]})=>({
+    providerPlayerId:p.providerPlayerId,linkToken:p.linkToken,accountId:p.candidates[0]!.id,localPlayerId:p.candidates[0]!.localPlayerId
+   })),{providerPlayerId:edit.players[5].providerPlayerId,linkToken:edit.players[5].linkToken,accountId:'1006'}]
+  };
+  expect((await call('74113','apply',{...revised,expectedRevision:0})).statusCode).toBe(409);
+  const appliedEdit=await call('74113','apply',revised);
+  expect(appliedEdit.statusCode,appliedEdit.body).toBe(200);
+  expect(appliedEdit.json()).toMatchObject({revision:2,usable:true,players:expect.arrayContaining([expect.objectContaining({accountId:'1006'})])});
+  expect(appliedEdit.json().players.map((p:{accountId:string})=>p.accountId)).not.toContain('1005');
+  expect((await call('74113','apply',revised)).json()).toEqual(appliedEdit.json());
+  expect((await app.inject({url:templatePath,headers:{cookie}})).json()).toEqual(templateBefore);
  }finally{await write(original.data);}
 });
