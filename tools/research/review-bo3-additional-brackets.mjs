@@ -85,11 +85,14 @@ export function reviewEdition(source, policy, rows, frozen, inventory) {
     item.status = 'time_unresolved';
   }
   for (const item of listed) {
+    if (inventory.pandaScoreMeetingIds.includes(item.meetingId)) {
+      item.status = 'previously_seen';
+      continue;
+    }
     if (item.candidates.length !== 1) continue;
     const [id] = item.candidates;
     if (claims.get(id) !== 1) continue;
-    const exposed = inventory.pandaScoreMeetingIds.includes(item.meetingId) || inventory.openDotaSeriesIds.includes(id)
-      || groups.get(id).some(m => inventory.mapIds.includes(m.match_id));
+    const exposed = inventory.openDotaSeriesIds.includes(id) || groups.get(id).some(m => inventory.mapIds.includes(m.match_id));
     if (exposed) item.status = 'previously_seen';
     else if (!frozen.candidateSeriesIds.includes(id)) item.status = 'outside_frozen_candidates';
     else item.status = policy.priorScoreScopeUnknown ? 'prior_score_scope_unknown' : 'requires_identity_evidence';

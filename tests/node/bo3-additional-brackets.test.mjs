@@ -65,6 +65,12 @@ test('two meetings cannot claim the same series even if both have a unique time 
   x.source.meetings.total++;
   assert.equal(x.run().counts.time_unresolved,2);
 });
+test('a known PandaScore meeting stays excluded when OpenDota has no map rows', () => {
+  const x = fixture();
+  x.inventory.pandaScoreMeetingIds = ['1'];
+  x.rows.length = 0;
+  assert.equal(x.run().counts.previously_seen,1);
+});
 test('rejects truncated pages, duplicate identifiers and unlisted stages', () => {
   const a = fixture();
   a.source.meetings.total++;
