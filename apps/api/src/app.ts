@@ -11,6 +11,7 @@ import {ComparisonHistoryService,registerComparisonHistory} from './modules/hist
 import type {PlayerHistoryProvider} from '@dota/ingestion';
 import {registerLineupTemplates} from './modules/catalog/lineup-templates-http.js';
 import {LineupTemplateRepository} from './modules/catalog/lineup-templates-repository.js';
+import {AutomaticLineupRoles} from './modules/catalog/automatic-lineup-roles.js';
 import Fastify from 'fastify';
 import cors from '@fastify/cors';
 import { readConfig } from './config.js';
@@ -122,7 +123,8 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   registerDisplayLabels(app,db);
   registerContextCatalog(app,db);
   registerRoleSuggestions(app,new RoleSuggestionRepository(db));
-  registerRoleProfiles(app,new RoleProfileService(db,config,options.roleProfileFetch));
+  const roleProfiles=new RoleProfileService(db,config,options.roleProfileFetch);
+  registerRoleProfiles(app,roleProfiles);
   registerRankedPractice(app,new RankedPracticeService(db,config,options.rankedPracticeFetch));
   registerProMaps(app, new ProMapRepository(db));
   registerRoster(app, new RosterRepository(db));
@@ -158,10 +160,11 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   registerUpcoming(app,upcomingService);
   registerQuickForecast(app,new QuickForecastService(db,upcomingService,pagePredictions,undefined,optionalTier));
   registerSeriesReadiness(app,new SeriesReadinessService(db));
-  const rosterCatalogue=new RosterCatalogueService(db,upcomingService,options.catalogueProvider??liveCatalogueProvider(config.DATABASE_URL));
+  const automaticRoles=new AutomaticLineupRoles(db,roleProfiles);
+  const rosterCatalogue=new RosterCatalogueService(db,upcomingService,options.catalogueProvider??liveCatalogueProvider(config.DATABASE_URL),automaticRoles);
   registerRosterCatalogue(app,rosterCatalogue);
   registerRosterContext(app,new RosterContextService(db,()=>rosterCatalogue.refreshRegistry()));
-  registerLineupTemplates(app,new LineupTemplateRepository(db));
+  registerLineupTemplates(app,new LineupTemplateRepository(db),automaticRoles);
   registerTeamActivity(app,new TeamActivityRepository(db));
   registerScheduleTargets(app,freshScheduleTargets);
   registerTier1Scopes(app,new Tier1ScopeRepository(db));

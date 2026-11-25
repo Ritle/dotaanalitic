@@ -5,7 +5,7 @@ import RosterCataloguePicker from './RosterCataloguePicker.vue';
 import {ownerAuth} from '../auth';
 import {readCatalog,CatalogRequestError} from '../catalog';
 
-const props=defineProps<{team:TournamentTeamPreparation;path:string;name:string|null}>();
+const props=defineProps<{team:Omit<TournamentTeamPreparation,'roleReadiness'>;path:string;name:string|null}>();
 const emit=defineEmits<{saved:[];reload:[]}>();
 const players=props.team.players;
 const saved=props.team.binding?.usable?props.team.binding:null;

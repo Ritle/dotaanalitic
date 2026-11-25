@@ -58,6 +58,7 @@ test('owner confirms once, reuses roles after reload and records only changed as
  await prepareSaved(page);expect(writes).toHaveLength(2);await expect(template(page,'A')).toContainText('Подтвердил synthetic-auto-roster');
  await expect(template(page,'A')).toContainText('редакция 1');await expect(confirm(page)).toBeDisabled();await expect(confirm(page)).toHaveAttribute('aria-pressed','true');expect(writes).toHaveLength(2);
  await reopen(page);await expect(role(page,'A')).toHaveValue('4');await expect(role(page,'B')).toHaveValue('3');await expect(confirm(page)).toHaveAttribute('aria-pressed','true');
+ await page.getByText('Отдельный прогноз первой карты',{exact:true}).click();
  await expect(page.getByRole('button',{name:'Получить прогноз первой карты',exact:true})).toBeEnabled();expect(writes).toHaveLength(2);
  await role(page,'A').selectOption('2');await confirm(page).click();await expect(confirm(page)).toHaveAttribute('aria-pressed','true');expect(writes).toHaveLength(3);await expect(template(page,'A')).toContainText('редакция 2');
  expect((await sql`SELECT id FROM owner_lineup_templates`.execute(database.db)).rows).toHaveLength(3);
@@ -77,7 +78,7 @@ test('a replacement makes the old template inapplicable and needs an explicit ow
 
 test('manual roles survive a late template response',async({page})=>{
  await prepareSaved(page);let release!:()=>void,started!:()=>void;const gate=new Promise<void>(r=>release=r),entered=new Promise<void>(r=>started=r);let held=false;
- await page.route('**/api/v1/teams/*/lineup-template',async route=>{
+ await page.route('**/api/v1/teams/*/lineup-template*',async route=>{
   if(route.request().method()==='GET'&&!held){held=true;const response=await route.fetch();started();await gate;await route.fulfill({response});}else await route.continue();
  });
  await reopen(page);await entered;await role(page,'A').selectOption('5');release();await expect(template(page,'A')).toContainText('редакция 1');await expect(role(page,'A')).toHaveValue('5');await expect(confirm(page)).toHaveAttribute('aria-pressed','false');
@@ -102,7 +103,7 @@ test('reserved user role sees owner assignments without editing controls or auto
 test('leaving during template lookup cannot start a template write for a disposed page',async({page})=>{
  let release!:()=>void,started!:()=>void,finished!:()=>void;
  const gate=new Promise<void>(r=>release=r),entered=new Promise<void>(r=>started=r),done=new Promise<void>(r=>finished=r);let held=false,writes=0;
- await page.route('**/api/v1/teams/*/lineup-template',async route=>{
+ await page.route('**/api/v1/teams/*/lineup-template*',async route=>{
   if(route.request().method()==='GET'&&!held){held=true;const response=await route.fetch();started();await gate;await route.fulfill({response}).catch(()=>undefined);finished();}else{if(route.request().method()==='POST')writes++;await route.continue();}
  });
  await chooseFive(page);await confirm(page).click();await entered;await page.goto('/');release();await done;

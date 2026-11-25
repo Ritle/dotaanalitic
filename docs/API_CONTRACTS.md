@@ -378,6 +378,7 @@ Owner GET `/api/v1/teams/:id/activity` returns nullable current record, latest 2
 
 - `GET /api/v1/auth/access`: authenticated, `{role: 'owner'|'user', canManageLineups: boolean}`; роль читается из БД при каждой аутентификации. Не является endpoint изменения прав.
 - `GET /api/v1/teams/:id/lineup-template`: authenticated, общий для читателей шаблон команды; `{teamId,current,history,hasMore}`. `current:null` при отсутствии шаблона, история до20 редакций. Неизвестная команда404.
+- Необязательный query `playerIds` принимает пять разных внутренних ID через запятую. Если последний шаблон владельца не совпадает с запрошенной пятёркой, GET может вернуть `automatic:{teamId,lineup,source:'pro_maps',mapCount,recordedAt,expiresAt}` для тех же проверенных аккаунтов. `current` и `history` содержат только записи владельца. GET читает сохранённые данные.
 - `POST /api/v1/teams/:id/lineup-template`: только active owner + Origin/CSRF; `{requestId: UUID, expectedRevision: integer>=0, confirmedByOwner:true, lineup:[{playerId: bigint-string, rolePos:1..5}]}`. Ровно5 разных локальных игроков и5 разных ролей, strict payload; дополнительные claims роли/автора не принимаются.
 - Ответ POST200: `{teamId,revision,lineup,confirmedBy:{id,login},confirmedAt:UTC ISO}`. Автор/время серверные. RequestId replay возвращает прежний результат, другое тело с тем же ключом или stale revision409. Некорректные данные400; запись от user403 OWNER_REQUIRED; неаутентифицированный запрос401.
 - Запись immutable/append-only, общая revision на canonical teamId; actor row lock защищает от гонки смены роли. GET не выдаёт шаблон за официальный текущий ростер. Применение — exact-five + same teamId и сохранение порядка текущих карточек/stand-in.
@@ -387,6 +388,8 @@ Account role user зарезервирована для будущего рас�
 constraint и owner-only CLI provisioning сохранены. Это не реализация
 multi-account onboarding или полного набора user-разрешений.
 [Порядок работы и ограничения](S2_01_OWNER_LINEUP_TEMPLATES.md).
+
+`POST /api/v1/upcoming/tournaments/:id/teams/:teamId/catalogue/prepare` может подготовить роли для пригодной сохранённой пятёрки, даже если у команды ещё нет соперника. При успехе он возвращает `roleReadiness:'automatic'` и `automaticRoles` формата выше. `confirmedRoles` возвращаются для совпадающего шаблона владельца. Режим `editSaved:true` читает уже сохранённые назначения. Работают существующие ограничения active owner, CSRF и свежести заявки.
 
 
 ## Автоматическая история сравнения — 12 ноября

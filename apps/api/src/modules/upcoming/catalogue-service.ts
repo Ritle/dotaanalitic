@@ -8,6 +8,7 @@ import {recentMapNameCandidates,rosterNameCandidates} from './roster-name-candid
 import {readRosterRegistry} from '../catalog/roster-context-source.js';
 import {LineupTemplateRepository} from '../catalog/lineup-templates-repository.js';
 import {templateMatchesPlayers,TournamentTeamRolesPreparationSchema,type TournamentTeamRolesPreparation} from '../catalog/lineup-templates-contract.js';
+import {AutomaticLineupRoles} from '../catalog/automatic-lineup-roles.js';
 import type {RosterCatalogueBinding} from '@dota/contracts';
 export type CatalogueProvider=(key:string,query?:string)=>Promise<unknown>;
 type TournamentTeam={tournamentId:string;teamId:string};
@@ -25,7 +26,8 @@ function overlapsOtherEntrant(teams:ExpectedTeam[],teamId:string,links:HistoryLi
 export class RosterCatalogueService{
  readonly repository:RosterCatalogueRepository;
  private readonly pending=new Map<string,Promise<CatalogueObservation>>();
- constructor(private readonly db:Db,private readonly upcoming:UpcomingService,private readonly provider:CatalogueProvider){this.repository=new RosterCatalogueRepository(db);}
+ constructor(private readonly db:Db,private readonly upcoming:UpcomingService,private readonly provider:CatalogueProvider,
+  private readonly automaticRoles=new AutomaticLineupRoles(db)){this.repository=new RosterCatalogueRepository(db);}
  /** Shared cached registry refresh for descriptive cards; no match or identity writes. */
  async refreshRegistry(){return this.source('registry');}
  private async context(scope:Scope){
@@ -116,14 +118,16 @@ export class RosterCatalogueService{
   }
   return result;
  }
- private async savedRoles(binding:RosterCatalogueBinding|null):Promise<Pick<TournamentTeamRolesPreparation,'roleReadiness'|'confirmedRoles'>>{
+ private async savedRoles(owner:string,binding:RosterCatalogueBinding|null,prepare=true):Promise<Pick<TournamentTeamRolesPreparation,'roleReadiness'|'confirmedRoles'|'automaticRoles'>>{
   if(!binding?.usable)return {};
   try{
    const template=await new LineupTemplateRepository(this.db).current(binding.teamId);
-   if(!template)return {roleReadiness:'not_confirmed'};
-   if(Date.parse(template.confirmedAt)>Date.now())return {roleReadiness:'unavailable'};
-   if(!templateMatchesPlayers(binding.teamId,binding.players.map(p=>p.playerId),template))return {roleReadiness:'lineup_changed'};
-   return {roleReadiness:'confirmed',confirmedRoles:template.lineup};
+   const ids=binding.players.map(p=>p.playerId);
+   if(template&&Date.parse(template.confirmedAt)>Date.now())return {roleReadiness:'unavailable'};
+   if(templateMatchesPlayers(binding.teamId,ids,template))return {roleReadiness:'confirmed',confirmedRoles:template.lineup};
+   const automatic=prepare?await this.automaticRoles.prepare(owner,binding):await this.automaticRoles.forPlayers(binding.teamId,ids);
+   if(automatic)return {roleReadiness:'automatic',automaticRoles:automatic};
+   return {roleReadiness:template?'lineup_changed':'not_confirmed'};
   }catch{return {roleReadiness:'unavailable'};}
  }
  async prepareTournamentTeam(owner:string,scope:TournamentTeam,editSaved=false){
@@ -170,7 +174,7 @@ export class RosterCatalogueService{
    const links=state.binding.players.map(p=>({...p,localPlayerId:p.playerId}));
    const {history,historyOrganization}=await resolveHistory(links);
    return TournamentTeamRolesPreparationSchema.parse({...base,status:'ready',historyOrganization,historyComparison:await compareHistory(history,links),
-    ...await this.savedRoles(state.binding)});
+    ...await this.savedRoles(owner,state.binding)});
   }
   if(team.players.length<5){
    const {history,historyOrganization}=await resolveHistory([]);
@@ -185,7 +189,7 @@ export class RosterCatalogueService{
    const binding=await this.apply(owner,scope,{providerTeamId:scope.teamId,teamId:scope.teamId,teamProvider:'pandascore',players:pairs,expectedRevision:0,
     rosterSha256,registrySha256:null,requestId:randomUUID(),confirmedByOwner:true},'previously_verified_player_links');
    return TournamentTeamRolesPreparationSchema.parse({...base,binding,revision:binding.revision,status:'ready',historyOrganization,historyComparison,
-    ...await this.savedRoles(binding)});
+    ...await this.savedRoles(owner,binding)});
   }
   const recentAccounts=await local.historyAccounts(history);
   const linked=new Set(players.filter(p=>p.status==='linked').flatMap(p=>p.candidates.map(c=>c.id)));
@@ -199,7 +203,7 @@ export class RosterCatalogueService{
    }
   }
   return TournamentTeamRolesPreparationSchema.parse({...base,registrySha256,players,recentAccounts,
-   status:state.binding?.usable?'ready':'review',historyOrganization,historyComparison,...await this.savedRoles(state.binding)});
+   status:state.binding?.usable?'ready':'review',historyOrganization,historyComparison,...await this.savedRoles(owner,state.binding,false)});
  }
  async confirmTournamentOrganization(owner:string,scope:TournamentTeam,externalTeamId:string,rosterSha:string){
   const {rosters}=await this.context(scope);

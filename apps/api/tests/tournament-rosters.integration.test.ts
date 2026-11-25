@@ -1,5 +1,6 @@
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {beforeAll,afterAll,test,expect} from 'vitest';
+import {RosterCatalogueBindingSchema} from '@dota/contracts';
 import type {FastifyInstance} from 'fastify';
 import {PlayerCatalogueRepository,sql} from '@dota/db';
 import {testDatabase} from '../../../tests/helpers/postgres';
@@ -303,4 +304,50 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   expect(changedRegistration.roleReadiness).toBeUndefined();
   expect(changedRegistration.confirmedRoles).toBeUndefined();
  }finally{await write(original.data);}
+});
+
+test('saves stable same-side pro roles once and prefers later owner edits',async()=>{
+ const prepare=()=>app.inject({method:'POST',url:'/api/v1/upcoming/tournaments/71001/teams/74001/catalogue/prepare',headers:headers(),payload:{}});
+ const initial=(await prepare()).json();
+ const binding=RosterCatalogueBindingSchema.parse(initial.binding);
+ const count=async()=>Number((await sql<{n:string}>`SELECT count(*) AS n FROM automatic_lineup_roles WHERE team_id=${binding.teamId}`.execute(database.db)).rows[0]!.n);
+ const seed=async(id:number,{pro=true,split=false,days=1}={})=>{
+  const startedAt=new Date(Math.floor(Date.now()/1000)*1000-days*86400000).toISOString();
+  await sql`INSERT INTO matches(id,radiant_team_id,started_at,is_pro,ingest_state,duration_seconds,radiant_win)
+    VALUES(${id},${binding.teamId},${startedAt},${pro},'accepted',1800,true)`.execute(database.db);
+  const players=binding.players.map((p,i)=>({player_slot:split&&i<2?128+i:i,account_id:p.accountId,lane_role:[1,2,3,3,1][i],gold_per_min:[600,650,500,300,250][i]}));
+  for(const [i,p] of players.entries())await sql`INSERT INTO match_players(match_id,player_slot,side,player_id,hero_id,source_account_id,gpm)
+    VALUES(${id},${p.player_slot},${p.player_slot<128?'radiant':'dire'},${binding.players[i]!.playerId},99001,${p.account_id},${p.gold_per_min})`.execute(database.db);
+  const payload=JSON.stringify({match_id:id,start_time:Date.parse(startedAt)/1000,duration:1800,radiant_win:true,players});
+  const hash=createHash('sha256').update(payload).digest('hex');
+  await sql`INSERT INTO provider_ingest_receipts(provider,provider_match_id,canonical_match_id,adapter_version,normalizer_version,
+    context_sha256,payload_sha256,fetched_at,source_payload,status,reasons)
+    VALUES('opendota',${id},${id},'synthetic','synthetic',${hash},${hash},now(),${payload}::jsonb,'accepted','[]')`.execute(database.db);
+ };
+ for(const [id,options] of [[99501,{}],[99502,{}],[99503,{pro:false}],[99504,{split:true}],[99505,{days:31}]] as const)await seed(id,options);
+ expect((await prepare()).json().roleReadiness).toBe('not_confirmed');
+ expect(await count()).toBe(0);
+ await seed(99506);
+ const [first,repeat]=await Promise.all([prepare(),prepare()]);
+ expect(first.statusCode,first.body).toBe(200);
+ const prepared=first.json();
+ expect(prepared).toMatchObject({roleReadiness:'automatic',automaticRoles:{source:'pro_maps',mapCount:3}});
+ expect(prepared.confirmedRoles).toBeUndefined();
+ expect(repeat.json().automaticRoles).toEqual(prepared.automaticRoles);
+ expect(await count()).toBe(1);
+ const ids=binding.players.map(p=>p.playerId);
+ const path='/api/v1/teams/'+binding.teamId+'/lineup-template';
+ const read=(players:string[])=>app.inject({url:path+'?playerIds='+players.join(','),headers:{cookie}});
+ expect((await read([...ids].reverse())).json()).toMatchObject({current:null,automatic:prepared.automaticRoles});
+ expect((await read([...ids.slice(0,4),'99999'])).json().automatic).toBeUndefined();
+ const evidence=(await sql<{evidence:{matchId:string}[]}>`SELECT evidence FROM automatic_lineup_roles WHERE team_id=${binding.teamId}`.execute(database.db)).rows[0]!.evidence;
+ expect(evidence.map(e=>e.matchId).sort()).toEqual(['99501','99502','99506']);
+ const lineup=ids.map((playerId,i)=>({playerId,rolePos:5-i}));
+ const edited=await app.inject({method:'POST',url:path,headers:headers(),payload:{lineup,expectedRevision:0,requestId:randomUUID(),confirmedByOwner:true}});
+ expect(edited.statusCode,edited.body).toBe(200);
+ const reviewed=(await prepare()).json();
+ expect(reviewed).toMatchObject({roleReadiness:'confirmed',confirmedRoles:lineup});
+ expect(reviewed.automaticRoles).toBeUndefined();
+ expect((await read(ids)).json().automatic).toBeUndefined();
+ expect(await count()).toBe(1);
 });

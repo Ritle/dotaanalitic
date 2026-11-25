@@ -10,6 +10,7 @@ import {upcomingParticipants,upcomingTeamLabel} from '../upcoming-participants';
 import {roleName} from '../role-suggestions';
 import {roleSortedRows} from '../role-display';
 import TournamentTeamReview from '../components/TournamentTeamReview.vue';
+import TournamentTeamRoles from '../components/TournamentTeamRoles.vue';
 import TournamentHistoryOrganization from '../components/TournamentHistoryOrganization.vue';
 import TournamentHistoryComparison from '../components/TournamentHistoryComparison.vue';
 import HistoryRefresh from '../components/HistoryRefresh.vue';
@@ -17,11 +18,12 @@ import HistoryRefresh from '../components/HistoryRefresh.vue';
 const route=useRoute(),router=useRouter(),cache=useQueryClient(),owner=computed(()=>accountAccess.value?.canManageLineups===true);
 const tournament=computed(()=>String(route.params.id??''));
 const options=ref<ReturnType<typeof TournamentRosterOptionsSchema.parse>>([]),teams=ref<ExpectedTeam[]>([]),prepared=ref<Record<string,TournamentTeamRolesPreparation>>({});
-const confirmedRoleRows=computed(()=>Object.fromEntries(Object.entries(prepared.value).flatMap(([id,team])=>{
- if(!team.binding?.usable||team.roleReadiness!=='confirmed'||!team.confirmedRoles)return [];
+const savedRoleRows=computed(()=>Object.fromEntries(Object.entries(prepared.value).flatMap(([id,team])=>{
+ const saved=team.roleReadiness==='confirmed'?team.confirmedRoles:team.roleReadiness==='automatic'?team.automaticRoles?.lineup:undefined;
+ if(!team.binding?.usable||!saved)return [];
  const names=new Map(team.binding.players.map(player=>[player.playerId,player.name]));
- if(team.confirmedRoles.some(role=>!names.has(role.playerId)))return [];
- const rows=roleSortedRows(team.confirmedRoles,role=>role.rolePos).map(role=>({...role,name:names.get(role.playerId)!}));
+ if(saved.some(role=>!names.has(role.playerId)))return [];
+ const rows=roleSortedRows(saved,role=>role.rolePos).map(role=>({...role,name:names.get(role.playerId)!}));
  return [[id,rows] as const];
 })));
 const selectedTournament=computed(()=>options.value.find(o=>o.id===tournament.value));
@@ -41,7 +43,7 @@ const matchesByTeam=computed(()=>{
  return result;
 });
 const errors=ref<Record<string,string>>({}),expanded=ref(''),pageError=ref(''),optionsError=ref(''),loadingOptions=ref(true),loading=ref(false);
-const resetTeam=ref(''),savedTeam=ref('');
+const resetTeam=ref(''),savedTeam=ref(''),roleEditor=ref('');
 const editLoading=ref(''),editError=ref('');
 let editRequest=0;
 const hintsOutdated=ref<Record<string,boolean>>({});
@@ -64,18 +66,19 @@ function matchRoleReadiness(opponents:UpcomingMatch['opponents']){
    new Set(players.map(p=>p.providerPlayerId)).size!==10)){
   return {tone:'warning',messages:['Проверьте составы обеих команд · сохранённые связи пересекаются']};
  }
- const messages=sides.flatMap(({opponent,preparation})=>{
+ const unresolved=sides.flatMap(({opponent,preparation})=>{
   const name=upcomingTeamLabel(opponent);
   if(!fresh.value||errors.value[opponent.providerTeamId])return ['Проверка недоступна · '+name];
   if(preparation?.status!=='ready'||!preparation.binding?.usable)return ['Проверьте состав · '+name];
   switch(preparation.roleReadiness){
-   case 'confirmed':return [];
+   case 'confirmed':case 'automatic':return [];
    case 'lineup_changed':return ['Проверьте роли для новой пятёрки · '+name];
    case 'not_confirmed':return ['Роли ещё не подтверждены · '+name];
    default:return ['Проверка ролей недоступна · '+name];
   }
  });
- return messages.length?{tone:'warning',messages}:{tone:'success',messages:['Роли обеих команд подтверждены']};
+ const automatic=sides.filter(s=>s.preparation?.roleReadiness==='automatic').map(s=>'Роли сохранены автоматически · '+upcomingTeamLabel(s.opponent));
+ return unresolved.length?{tone:'warning',messages:[...unresolved,...automatic]}:{tone:'success',messages:automatic.length?automatic:['Роли обеих команд подтверждены']};
 }
 const lifetime=new AbortController();
 let controller=new AbortController();
@@ -114,7 +117,7 @@ async function load(force=false){
  controller.abort();controller=new AbortController();const signal=controller.signal,id=tournament.value;
  expanded.value='';teams.value=[];prepared.value={};errors.value={};pageError.value='';source.value='';fresh.value=false;loading.value=!!id;
  editRequest++;editLoading.value='';editError.value='';
- resetTeam.value='';savedTeam.value='';
+ resetTeam.value='';savedTeam.value='';roleEditor.value='';
  hintsOutdated.value={};
  if(!id)return;
  try{
@@ -210,7 +213,7 @@ function historyFinished(id:string){
    <p v-if="teams.length&&owner&&fresh" role="status">Пятёрки готовы {{ready}} из {{teams.length+missing.length}} · требуют подтверждения {{review}}<span v-if="loading"> · проверяем заявки…</span></p>
    <p v-else-if="loading" role="status">Загружаем заявки…</p>
    <p v-if="!owner" class="hint">Подтверждать аккаунты может владелец.</p>
-   <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||errors[team.providerTeamId]||prepared[team.providerTeamId]?.historyComparison?.registration.some(p=>p.status==='absent')}">
+   <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||prepared[team.providerTeamId]?.status==='ready'&&!savedRoleRows[team.providerTeamId]||errors[team.providerTeamId]||prepared[team.providerTeamId]?.historyComparison?.registration.some(p=>p.status==='absent')}">
     <h2>{{team.name??'Команда '+team.providerTeamId}}</h2>
     <p v-if="savedTeam===team.providerTeamId" role="status">Аккаунты пятёрки сохранены.</p>
     <p v-if="resetTeam===team.providerTeamId" role="status">{{prepared[team.providerTeamId]&&!prepared[team.providerTeamId]?.historyOrganization?'Привязка отменена. Других предложений OpenDota по картам пока нет.':'Привязка отменена.'}}</p>
@@ -231,9 +234,11 @@ function historyFinished(id:string){
     </p>
     <p v-if="errors[team.providerTeamId]" role="alert">{{errors[team.providerTeamId]}} <button @click="prepare(team.providerTeamId,controller.signal)">Повторить проверку</button></p>
     <template v-else-if="prepared[team.providerTeamId]?.status==='ready'">
-     <strong>{{confirmedRoleRows[team.providerTeamId]?'✓ Роли пятёрки подтверждены':'✓ Аккаунты пятёрки готовы'}}</strong>
-     <dl v-if="confirmedRoleRows[team.providerTeamId]" class="confirmed-roles" aria-label="Подтверждённые роли">
-      <div v-for="player in confirmedRoleRows[team.providerTeamId]" :key="player.playerId">
+     <strong>{{prepared[team.providerTeamId]?.roleReadiness==='confirmed'&&savedRoleRows[team.providerTeamId]?'✓ Роли пятёрки подтверждены':prepared[team.providerTeamId]?.roleReadiness==='automatic'&&savedRoleRows[team.providerTeamId]?'✓ Роли сохранены автоматически':'✓ Аккаунты пятёрки готовы'}}</strong>
+     <p v-if="prepared[team.providerTeamId]?.roleReadiness==='automatic'&&prepared[team.providerTeamId]?.automaticRoles" class="hint">{{prepared[team.providerTeamId]?.automaticRoles?.mapCount}} pro-карт этой пятёрки · {{dateLabel(prepared[team.providerTeamId]!.automaticRoles!.recordedAt)}}</p>
+     <p v-else-if="!savedRoleRows[team.providerTeamId]" class="warning">{{prepared[team.providerTeamId]?.roleReadiness==='unavailable'?'Проверка ролей пока недоступна.':'Роли требуют проверки. Однозначной расстановки пока нет.'}}</p>
+     <dl v-if="savedRoleRows[team.providerTeamId]" class="confirmed-roles" :aria-label="prepared[team.providerTeamId]?.confirmedRoles?'Подтверждённые роли':'Автоматически сохранённые роли'">
+      <div v-for="player in savedRoleRows[team.providerTeamId]" :key="player.playerId">
        <dt>{{roleName(player.rolePos)}}</dt>
        <dd>{{player.name}}</dd>
       </div>
@@ -244,6 +249,10 @@ function historyFinished(id:string){
       :disabled="editLoading===team.providerTeamId" @click="toggleReview(team.providerTeamId)">
       {{editLoading===team.providerTeamId?'Загружаем пятёрку…':expanded===team.providerTeamId?'Свернуть редактор':'Изменить пятёрку'}}
      </button>
+     <button v-if="owner&&prepared[team.providerTeamId]?.binding?.usable" type="button" :aria-expanded="roleEditor===team.providerTeamId"
+      @click="roleEditor=roleEditor===team.providerTeamId?'':team.providerTeamId">{{roleEditor===team.providerTeamId?'Закрыть редактор ролей':savedRoleRows[team.providerTeamId]?'Изменить роли':'Назначить роли'}}</button>
+     <TournamentTeamRoles v-if="roleEditor===team.providerTeamId&&prepared[team.providerTeamId]?.binding?.usable" :key="prepared[team.providerTeamId]!.revision"
+      :binding="prepared[team.providerTeamId]!.binding!" @saved="roleEditor='';prepare(team.providerTeamId,controller.signal)" />
     </template>
     <template v-else>
      <p>{{team.players.map(p=>p.name??p.providerPlayerId).join(' · ')||'Список игроков пуст'}}</p>
