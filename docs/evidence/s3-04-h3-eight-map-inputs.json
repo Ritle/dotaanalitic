@@ -1,0 +1,709 @@
+{
+  "format": "h3-eight-map-input-audit-v1",
+  "inputs": {
+    "docs/evidence/s3-04-h3-birmingham-clocks.json": "eb532dc1ed35ebe9adccb72116b21a22769a06bca180ad8aed863e2117e452f3",
+    "docs/evidence/s3-04-h3-dreamleague-6790-clocks.json": "89f6f55d71abb21d4480c30f2a861fb2b11f56dcd89cf4b8c0baf110d5356d1d",
+    "docs/evidence/s3-04-h3-ewc-provider-clocks.json": "fec35a3fb9c9431e99064ca3abaca4e243ec19fbecdd2fa50eef09d48d0759b5",
+    "docs/evidence/s3-04-h3-ewc-client-values.json": "a108b4f4246aac2de35d0cfeccf532b61221bda576f7593be0b920c7a8bd0f24",
+    "docs/evidence/s3-04-h3-three-pilot-clocks.json": "1d05f5a6c1d1b9b3be11534cc1ed04e2c80a0a9d2450572e197935f17269dd7a",
+    "docs/evidence/s3-04-h3-late-pilot-builds.json": "01cd1bb811a83b886526f531de1b090631fa69460a8b07acd3c3af1be758f2ab",
+    ".tools/s3-04-h3-kill-history-r2.json": "3f7e05b7f05eae22f605971de1dfe978e7c87f414d4d71426c0e55bcffbd5e1d",
+    ".tools/s304-hero-dataset-r1/dataset.json": "51d07fc0531a07f004a41598f195efd31b1222a25b663f1a8f78af74f8a8856a",
+    "docs/evidence/s3-04-h3-profile-comparison-plan.json": "dba52bc4f361ea33e024972020d9e5f029bb0ecbc2c3db29a0690eeece775513",
+    ".tools/h3-sept-pilot-refs.json": "28ce0fd8083e37b72a007c669d2ed487f261648466e84173bbf31e71d1059f80",
+    ".tools/h3-eight-catalogue-0c16f00b.json": "a975b2272938b732b27a7c53c526bfcdf8377d68859457cd33b47a4d993bbb3a",
+    ".tools/h3-sept-pilot-37eff36be952e536d0c370712fa6be8ccc287ccd.json": "7aad66fa9196ce684edd0c43cf0f62413eb00f84a4eb15febc5c97a110ed7a88",
+    ".tools/h3-sept-pilot-bf193a550f778dec35debf4d71d05a86bebcc418.json": "520a3ae33260593f54d5d749a92022d7d5af0ed60d8bebec8e81ff7eb12104ad"
+  },
+  "scope": "previously_exposed_development_only",
+  "featureOrder": {
+    "h2": [
+      "eloLogit",
+      "observedHeroPracticeLog90Delta"
+    ],
+    "context": [
+      "allySynergyDelta",
+      "enemyMatchupDelta",
+      "shorterGameMinutesDelta",
+      "killsPer10MinutesDelta"
+    ],
+    "profiles": [
+      "meanAttackRangeDelta",
+      "meanMoveSpeedDelta",
+      "controlHeroCountDelta",
+      "initiationHeroCountDelta",
+      "burstHeroCountDelta",
+      "durabilityHeroCountDelta",
+      "escapeHeroCountDelta",
+      "pushHeroCountDelta"
+    ]
+  },
+  "summary": {
+    "retrospectiveCompleteMaps": 8,
+    "retrospectiveCompleteSeries": 4,
+    "strictCompleteMaps": 0
+  },
+  "rows": [
+    {
+      "matchId": "8740873838",
+      "seriesId": "1078185",
+      "split": "train",
+      "startedAt": "2026-03-23T15:00:00.000Z",
+      "teamASide": "radiant",
+      "serverBuild": "6725",
+      "canonicalPatchId": null,
+      "targetDraftVerifiedAsOf": false,
+      "h2": {
+        "features": {
+          "eloLogit": 0.5617232802943302,
+          "observedHeroPracticeLog90Delta": -0.1795883186411913
+        },
+        "eloSnapshotSha256": "b0f69b461bb8d3f5a2f378e5bea7acfcdeb577a298f964221876ac794aa0288d",
+        "practiceSnapshotSha256": "0990ab5bfaef95965b016290cdba981037d9b82a9e163bc40e00fbd4426fdf53",
+        "availability": "reconstructed_development"
+      },
+      "context": {
+        "historyIds": [
+          "8739850995",
+          "8740039531"
+        ],
+        "maps": 2,
+        "mapsWithKnownAt": 0,
+        "mapsFetchedBeforeCutoff": 0,
+        "coverage": {
+          "heroes": 5,
+          "heroesWithKills": 5,
+          "alliesA": 1,
+          "alliesB": 1,
+          "enemies": 4
+        },
+        "sameBuildDiagnostic": {
+          "allySynergyDelta": -0.04483611626468769,
+          "enemyMatchupDelta": -0.021036265965272048,
+          "shorterGameMinutesDelta": -1.4013888888888815,
+          "killsPer10MinutesDelta": -0.07758909045466217
+        },
+        "strictFeatures": {
+          "allySynergyDelta": null,
+          "enemyMatchupDelta": null,
+          "shorterGameMinutesDelta": null,
+          "killsPer10MinutesDelta": null
+        },
+        "strictReasons": [
+          "TARGET_PATCH_UNKNOWN"
+        ]
+      },
+      "profiles": {
+        "source": {
+          "provider": "opendota-dotaconstants",
+          "revision": "0c16f00b08b7c7eff36c898ebad2dcb6d957aae2",
+          "url": "https://raw.githubusercontent.com/odota/dotaconstants/0c16f00b08b7c7eff36c898ebad2dcb6d957aae2/build/heroes.json",
+          "revisionPublishedAt": "2025-12-16T00:54:36Z",
+          "observedAt": "2026-11-25T13:35:18.510Z",
+          "sha256": "a975b2272938b732b27a7c53c526bfcdf8377d68859457cd33b47a4d993bbb3a"
+        },
+        "archivalDeltas": {
+          "meanAttackRangeDelta": -25,
+          "meanMoveSpeedDelta": 1,
+          "controlHeroCountDelta": 0,
+          "initiationHeroCountDelta": 0,
+          "burstHeroCountDelta": -2,
+          "durabilityHeroCountDelta": 0,
+          "escapeHeroCountDelta": 1,
+          "pushHeroCountDelta": -4
+        },
+        "clientRevision": "1f73c9aca23b30a29ca04308136f46fda86ad34e",
+        "clientDeltas": {
+          "meanAttackRangeDelta": -25,
+          "meanMoveSpeedDelta": 1
+        },
+        "strictFeatures": null,
+        "strictReasons": [
+          "CATALOGUE_NOT_AVAILABLE_BEFORE_CUTOFF",
+          "CATALOGUE_PATCH_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "matchId": "8740958775",
+      "seriesId": "1078185",
+      "split": "train",
+      "startedAt": "2026-03-23T16:05:00.000Z",
+      "teamASide": "dire",
+      "serverBuild": "6725",
+      "canonicalPatchId": null,
+      "targetDraftVerifiedAsOf": false,
+      "h2": {
+        "features": {
+          "eloLogit": 0.3270986348375374,
+          "observedHeroPracticeLog90Delta": -0.11507282898071236
+        },
+        "eloSnapshotSha256": "05e82e2c9d8660335d157734e75eebf9dd6fa79de05200defc9bd14aaf22eff9",
+        "practiceSnapshotSha256": "dbe67851508d5e3d13d09e70fd021fc08fec3e690afb8adb972066f947acdda8",
+        "availability": "reconstructed_development"
+      },
+      "context": {
+        "historyIds": [
+          "8739850995",
+          "8740039531"
+        ],
+        "maps": 2,
+        "mapsWithKnownAt": 0,
+        "mapsFetchedBeforeCutoff": 0,
+        "coverage": {
+          "heroes": 6,
+          "heroesWithKills": 6,
+          "alliesA": 1,
+          "alliesB": 1,
+          "enemies": 3
+        },
+        "sameBuildDiagnostic": {
+          "allySynergyDelta": -0.04483611626468769,
+          "enemyMatchupDelta": -0.006501274249752952,
+          "shorterGameMinutesDelta": 8.408333333333339,
+          "killsPer10MinutesDelta": -0.310906295853097
+        },
+        "strictFeatures": {
+          "allySynergyDelta": null,
+          "enemyMatchupDelta": null,
+          "shorterGameMinutesDelta": null,
+          "killsPer10MinutesDelta": null
+        },
+        "strictReasons": [
+          "TARGET_PATCH_UNKNOWN"
+        ]
+      },
+      "profiles": {
+        "source": {
+          "provider": "opendota-dotaconstants",
+          "revision": "0c16f00b08b7c7eff36c898ebad2dcb6d957aae2",
+          "url": "https://raw.githubusercontent.com/odota/dotaconstants/0c16f00b08b7c7eff36c898ebad2dcb6d957aae2/build/heroes.json",
+          "revisionPublishedAt": "2025-12-16T00:54:36Z",
+          "observedAt": "2026-11-25T13:35:18.510Z",
+          "sha256": "a975b2272938b732b27a7c53c526bfcdf8377d68859457cd33b47a4d993bbb3a"
+        },
+        "archivalDeltas": {
+          "meanAttackRangeDelta": 75,
+          "meanMoveSpeedDelta": 8,
+          "controlHeroCountDelta": 0,
+          "initiationHeroCountDelta": 0,
+          "burstHeroCountDelta": 0,
+          "durabilityHeroCountDelta": 2,
+          "escapeHeroCountDelta": -1,
+          "pushHeroCountDelta": -2
+        },
+        "clientRevision": "1f73c9aca23b30a29ca04308136f46fda86ad34e",
+        "clientDeltas": {
+          "meanAttackRangeDelta": 75,
+          "meanMoveSpeedDelta": 8
+        },
+        "strictFeatures": null,
+        "strictReasons": [
+          "CATALOGUE_NOT_AVAILABLE_BEFORE_CUTOFF",
+          "CATALOGUE_PATCH_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "matchId": "8813653439",
+      "seriesId": "1098321",
+      "split": "validation",
+      "startedAt": "2026-05-16T18:15:00.000Z",
+      "teamASide": "dire",
+      "serverBuild": "6790",
+      "canonicalPatchId": null,
+      "targetDraftVerifiedAsOf": false,
+      "h2": {
+        "features": {
+          "eloLogit": -0.31344937142472507,
+          "observedHeroPracticeLog90Delta": -0.17736984134120037
+        },
+        "eloSnapshotSha256": "28eb72271209dfbb0ac18f82ae019e7aa8e4ee5ea6976e6aaf701efc30ea8c8b",
+        "practiceSnapshotSha256": "f5dc7a76a0eec78c624766dcefb8d630a9fcdb2ee9c3530fee410b3d4fea51d5",
+        "availability": "reconstructed_development"
+      },
+      "context": {
+        "historyIds": [
+          "8813059358",
+          "8813156153"
+        ],
+        "maps": 2,
+        "mapsWithKnownAt": 0,
+        "mapsFetchedBeforeCutoff": 0,
+        "coverage": {
+          "heroes": 6,
+          "heroesWithKills": 6,
+          "alliesA": 1,
+          "alliesB": 1,
+          "enemies": 2
+        },
+        "sameBuildDiagnostic": {
+          "allySynergyDelta": 0.045351473922902494,
+          "enemyMatchupDelta": 0.02154708037060978,
+          "shorterGameMinutesDelta": -8.174999999999997,
+          "killsPer10MinutesDelta": 1.163849604251289
+        },
+        "strictFeatures": {
+          "allySynergyDelta": null,
+          "enemyMatchupDelta": null,
+          "shorterGameMinutesDelta": null,
+          "killsPer10MinutesDelta": null
+        },
+        "strictReasons": [
+          "TARGET_PATCH_UNKNOWN"
+        ]
+      },
+      "profiles": {
+        "source": {
+          "provider": "opendota-dotaconstants",
+          "revision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+          "url": "https://raw.githubusercontent.com/odota/dotaconstants/37eff36be952e536d0c370712fa6be8ccc287ccd/build/heroes.json",
+          "revisionPublishedAt": "2026-03-25T13:10:09Z",
+          "observedAt": "2026-11-23T17:33:54.385Z",
+          "sha256": "7aad66fa9196ce684edd0c43cf0f62413eb00f84a4eb15febc5c97a110ed7a88"
+        },
+        "archivalDeltas": {
+          "meanAttackRangeDelta": -56,
+          "meanMoveSpeedDelta": -4,
+          "controlHeroCountDelta": 0,
+          "initiationHeroCountDelta": 3,
+          "burstHeroCountDelta": 1,
+          "durabilityHeroCountDelta": 1,
+          "escapeHeroCountDelta": 0,
+          "pushHeroCountDelta": 1
+        },
+        "clientRevision": "bc4a96e69a181398d0d1be3cc8173a2991234c77",
+        "clientDeltas": {
+          "meanAttackRangeDelta": -61,
+          "meanMoveSpeedDelta": -4
+        },
+        "strictFeatures": null,
+        "strictReasons": [
+          "CATALOGUE_NOT_AVAILABLE_BEFORE_CUTOFF",
+          "CATALOGUE_PATCH_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "matchId": "8813775647",
+      "seriesId": "1098321",
+      "split": "validation",
+      "startedAt": "2026-05-16T19:55:01.000Z",
+      "teamASide": "radiant",
+      "serverBuild": "6790",
+      "canonicalPatchId": null,
+      "targetDraftVerifiedAsOf": false,
+      "h2": {
+        "features": {
+          "eloLogit": -0.4690204976876183,
+          "observedHeroPracticeLog90Delta": 0.06107632991023659
+        },
+        "eloSnapshotSha256": "13b75313c65c45f119294b61bb22a9d0aef609a10a34b0842fbbeb668d5dc03e",
+        "practiceSnapshotSha256": "8b21285fe4827f78868b564c563f42e4f9b64e58d6224f16e0edf0dd4e973f98",
+        "availability": "reconstructed_development"
+      },
+      "context": {
+        "historyIds": [
+          "8813536582",
+          "8812989097",
+          "8813059358",
+          "8813075789",
+          "8813156153",
+          "8813352678",
+          "8813352696",
+          "8813441620"
+        ],
+        "maps": 8,
+        "mapsWithKnownAt": 0,
+        "mapsFetchedBeforeCutoff": 0,
+        "coverage": {
+          "heroes": 8,
+          "heroesWithKills": 8,
+          "alliesA": 3,
+          "alliesB": 4,
+          "enemies": 9
+        },
+        "sameBuildDiagnostic": {
+          "allySynergyDelta": 0.022861900579291886,
+          "enemyMatchupDelta": 0.010039860673227199,
+          "shorterGameMinutesDelta": 3.8184027777777843,
+          "killsPer10MinutesDelta": -0.11788333408537
+        },
+        "strictFeatures": {
+          "allySynergyDelta": null,
+          "enemyMatchupDelta": null,
+          "shorterGameMinutesDelta": null,
+          "killsPer10MinutesDelta": null
+        },
+        "strictReasons": [
+          "TARGET_PATCH_UNKNOWN"
+        ]
+      },
+      "profiles": {
+        "source": {
+          "provider": "opendota-dotaconstants",
+          "revision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+          "url": "https://raw.githubusercontent.com/odota/dotaconstants/37eff36be952e536d0c370712fa6be8ccc287ccd/build/heroes.json",
+          "revisionPublishedAt": "2026-03-25T13:10:09Z",
+          "observedAt": "2026-11-23T17:33:54.385Z",
+          "sha256": "7aad66fa9196ce684edd0c43cf0f62413eb00f84a4eb15febc5c97a110ed7a88"
+        },
+        "archivalDeltas": {
+          "meanAttackRangeDelta": -20,
+          "meanMoveSpeedDelta": -8,
+          "controlHeroCountDelta": -3,
+          "initiationHeroCountDelta": 0,
+          "burstHeroCountDelta": 2,
+          "durabilityHeroCountDelta": 0,
+          "escapeHeroCountDelta": 2,
+          "pushHeroCountDelta": 1
+        },
+        "clientRevision": "bc4a96e69a181398d0d1be3cc8173a2991234c77",
+        "clientDeltas": {
+          "meanAttackRangeDelta": -20,
+          "meanMoveSpeedDelta": -8
+        },
+        "strictFeatures": null,
+        "strictReasons": [
+          "CATALOGUE_NOT_AVAILABLE_BEFORE_CUTOFF",
+          "CATALOGUE_PATCH_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "matchId": "8886788497",
+      "seriesId": "1118356",
+      "split": "calibration",
+      "startedAt": "2026-07-08T12:31:31.000Z",
+      "teamASide": "dire",
+      "serverBuild": "6852",
+      "canonicalPatchId": null,
+      "targetDraftVerifiedAsOf": false,
+      "h2": {
+        "features": {
+          "eloLogit": 0.6087866659490168,
+          "observedHeroPracticeLog90Delta": 0.370912074093417
+        },
+        "eloSnapshotSha256": "344d8de2f6fbd8048570a47d6590a6c985caa7bc795d4fc24273416bd7e6fe4b",
+        "practiceSnapshotSha256": "67a5f568ddacd60c83fabac4b4450c8c93e51703a0341e619c94ca70986753cb",
+        "availability": "reconstructed_development"
+      },
+      "context": {
+        "historyIds": [
+          "8885871759",
+          "8885473599"
+        ],
+        "maps": 2,
+        "mapsWithKnownAt": 0,
+        "mapsFetchedBeforeCutoff": 0,
+        "coverage": {
+          "heroes": 6,
+          "heroesWithKills": 6,
+          "alliesA": 1,
+          "alliesB": 1,
+          "enemies": 3
+        },
+        "sameBuildDiagnostic": {
+          "allySynergyDelta": -0.0005668934240362841,
+          "enemyMatchupDelta": 0.022675736961451243,
+          "shorterGameMinutesDelta": 1.1166666666666742,
+          "killsPer10MinutesDelta": 2.552307663943436
+        },
+        "strictFeatures": {
+          "allySynergyDelta": null,
+          "enemyMatchupDelta": null,
+          "shorterGameMinutesDelta": null,
+          "killsPer10MinutesDelta": null
+        },
+        "strictReasons": [
+          "TARGET_PATCH_UNKNOWN"
+        ]
+      },
+      "profiles": {
+        "source": {
+          "provider": "opendota-dotaconstants",
+          "revision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+          "url": "https://raw.githubusercontent.com/odota/dotaconstants/37eff36be952e536d0c370712fa6be8ccc287ccd/build/heroes.json",
+          "revisionPublishedAt": "2026-03-25T13:10:09Z",
+          "observedAt": "2026-11-23T17:33:54.385Z",
+          "sha256": "7aad66fa9196ce684edd0c43cf0f62413eb00f84a4eb15febc5c97a110ed7a88"
+        },
+        "archivalDeltas": {
+          "meanAttackRangeDelta": 80,
+          "meanMoveSpeedDelta": -9,
+          "controlHeroCountDelta": -1,
+          "initiationHeroCountDelta": 0,
+          "burstHeroCountDelta": 0,
+          "durabilityHeroCountDelta": 2,
+          "escapeHeroCountDelta": -1,
+          "pushHeroCountDelta": 1
+        },
+        "clientRevision": "37b9c616693b9cde3dec9dcae5c48cb9381aa731",
+        "clientDeltas": {
+          "meanAttackRangeDelta": 80,
+          "meanMoveSpeedDelta": -10,
+          "controlHeroCountDelta": -1,
+          "initiationHeroCountDelta": 0,
+          "burstHeroCountDelta": 0,
+          "durabilityHeroCountDelta": 2,
+          "escapeHeroCountDelta": -1,
+          "pushHeroCountDelta": 1
+        },
+        "strictFeatures": null,
+        "strictReasons": [
+          "CATALOGUE_NOT_AVAILABLE_BEFORE_CUTOFF",
+          "CATALOGUE_PATCH_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "matchId": "8886893266",
+      "seriesId": "1118356",
+      "split": "calibration",
+      "startedAt": "2026-07-08T13:49:04.000Z",
+      "teamASide": "radiant",
+      "serverBuild": "6852",
+      "canonicalPatchId": null,
+      "targetDraftVerifiedAsOf": false,
+      "h2": {
+        "features": {
+          "eloLogit": 0.7385920547469526,
+          "observedHeroPracticeLog90Delta": 0.6262095575944031
+        },
+        "eloSnapshotSha256": "00dc46db2619daf48f08a64f0331117f1459d6823d108c432f66c332a361b1a8",
+        "practiceSnapshotSha256": "f8becf0f736c4eb5bf80ea9708b99eae8193672f6b2ab3d6ef5e1f58cb5a1523",
+        "availability": "reconstructed_development"
+      },
+      "context": {
+        "historyIds": [
+          "8885871759",
+          "8885473599"
+        ],
+        "maps": 2,
+        "mapsWithKnownAt": 0,
+        "mapsFetchedBeforeCutoff": 0,
+        "coverage": {
+          "heroes": 4,
+          "heroesWithKills": 4,
+          "alliesA": 1,
+          "alliesB": 1,
+          "enemies": 4
+        },
+        "sameBuildDiagnostic": {
+          "allySynergyDelta": 0.04648526077097506,
+          "enemyMatchupDelta": 0.016724638573378067,
+          "shorterGameMinutesDelta": 0,
+          "killsPer10MinutesDelta": 0.40840254548637733
+        },
+        "strictFeatures": {
+          "allySynergyDelta": null,
+          "enemyMatchupDelta": null,
+          "shorterGameMinutesDelta": null,
+          "killsPer10MinutesDelta": null
+        },
+        "strictReasons": [
+          "TARGET_PATCH_UNKNOWN"
+        ]
+      },
+      "profiles": {
+        "source": {
+          "provider": "opendota-dotaconstants",
+          "revision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+          "url": "https://raw.githubusercontent.com/odota/dotaconstants/37eff36be952e536d0c370712fa6be8ccc287ccd/build/heroes.json",
+          "revisionPublishedAt": "2026-03-25T13:10:09Z",
+          "observedAt": "2026-11-23T17:33:54.385Z",
+          "sha256": "7aad66fa9196ce684edd0c43cf0f62413eb00f84a4eb15febc5c97a110ed7a88"
+        },
+        "archivalDeltas": {
+          "meanAttackRangeDelta": 165,
+          "meanMoveSpeedDelta": -13,
+          "controlHeroCountDelta": 0,
+          "initiationHeroCountDelta": -1,
+          "burstHeroCountDelta": 1,
+          "durabilityHeroCountDelta": -1,
+          "escapeHeroCountDelta": 1,
+          "pushHeroCountDelta": 1
+        },
+        "clientRevision": "37b9c616693b9cde3dec9dcae5c48cb9381aa731",
+        "clientDeltas": {
+          "meanAttackRangeDelta": 160,
+          "meanMoveSpeedDelta": -13,
+          "controlHeroCountDelta": 0,
+          "initiationHeroCountDelta": -1,
+          "burstHeroCountDelta": 1,
+          "durabilityHeroCountDelta": -1,
+          "escapeHeroCountDelta": 1,
+          "pushHeroCountDelta": 1
+        },
+        "strictFeatures": null,
+        "strictReasons": [
+          "CATALOGUE_NOT_AVAILABLE_BEFORE_CUTOFF",
+          "CATALOGUE_PATCH_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "matchId": "9009429875",
+      "seriesId": "1144999",
+      "split": "development_test",
+      "startedAt": "2026-09-21T10:24:51.000Z",
+      "teamASide": "dire",
+      "serverBuild": "6934",
+      "canonicalPatchId": null,
+      "targetDraftVerifiedAsOf": false,
+      "h2": {
+        "features": {
+          "eloLogit": -0.4479049227089093,
+          "observedHeroPracticeLog90Delta": -0.541610040220442
+        },
+        "eloSnapshotSha256": "6bfe918cb89f457485b0d43b010edbb6345cc066887de209c5e3f687735fd879",
+        "practiceSnapshotSha256": "4d95699c2bb7224762170a54f6e87d5b18849557da6c241b3733441e360431a3",
+        "availability": "reconstructed_development"
+      },
+      "context": {
+        "historyIds": [
+          "9009267070",
+          "9005874165"
+        ],
+        "maps": 2,
+        "mapsWithKnownAt": 0,
+        "mapsFetchedBeforeCutoff": 0,
+        "coverage": {
+          "heroes": 6,
+          "heroesWithKills": 6,
+          "alliesA": 1,
+          "alliesB": 1,
+          "enemies": 1
+        },
+        "sameBuildDiagnostic": {
+          "allySynergyDelta": 0,
+          "enemyMatchupDelta": 0.02154708037060978,
+          "shorterGameMinutesDelta": -4.111111111111107,
+          "killsPer10MinutesDelta": 0.04636200208155916
+        },
+        "strictFeatures": {
+          "allySynergyDelta": null,
+          "enemyMatchupDelta": null,
+          "shorterGameMinutesDelta": null,
+          "killsPer10MinutesDelta": null
+        },
+        "strictReasons": [
+          "TARGET_PATCH_UNKNOWN"
+        ]
+      },
+      "profiles": {
+        "source": {
+          "provider": "opendota-dotaconstants",
+          "revision": "bf193a550f778dec35debf4d71d05a86bebcc418",
+          "url": "https://raw.githubusercontent.com/odota/dotaconstants/bf193a550f778dec35debf4d71d05a86bebcc418/build/heroes.json",
+          "revisionPublishedAt": "2026-09-19T17:38:13Z",
+          "observedAt": "2026-11-23T17:33:54.314Z",
+          "sha256": "520a3ae33260593f54d5d749a92022d7d5af0ed60d8bebec8e81ff7eb12104ad"
+        },
+        "archivalDeltas": {
+          "meanAttackRangeDelta": -80,
+          "meanMoveSpeedDelta": 9,
+          "controlHeroCountDelta": 1,
+          "initiationHeroCountDelta": 1,
+          "burstHeroCountDelta": -1,
+          "durabilityHeroCountDelta": 1,
+          "escapeHeroCountDelta": 1,
+          "pushHeroCountDelta": 0
+        },
+        "clientRevision": "4f14a90a85b46cdfb37b9bbea6ff10b71725aa2e",
+        "clientDeltas": {
+          "meanAttackRangeDelta": -80,
+          "meanMoveSpeedDelta": 9
+        },
+        "strictFeatures": null,
+        "strictReasons": [
+          "CATALOGUE_NOT_AVAILABLE_BEFORE_CUTOFF",
+          "CATALOGUE_PATCH_UNVERIFIED"
+        ]
+      }
+    },
+    {
+      "matchId": "9009517003",
+      "seriesId": "1144999",
+      "split": "development_test",
+      "startedAt": "2026-09-21T11:42:34.000Z",
+      "teamASide": "radiant",
+      "serverBuild": "6934",
+      "canonicalPatchId": null,
+      "targetDraftVerifiedAsOf": false,
+      "h2": {
+        "features": {
+          "eloLogit": -0.22312067306546657,
+          "observedHeroPracticeLog90Delta": -0.27725887222397805
+        },
+        "eloSnapshotSha256": "1f270d88fd3d62899b9a973444332a72adc7a8f7bae238356e3d26a86daf4519",
+        "practiceSnapshotSha256": "89b9f9e38522beefbc8c8040526f6a6b1e4cb10cc01279ad18aab573338db792",
+        "availability": "reconstructed_development"
+      },
+      "context": {
+        "historyIds": [
+          "9009267070",
+          "9005874165"
+        ],
+        "maps": 2,
+        "mapsWithKnownAt": 0,
+        "mapsFetchedBeforeCutoff": 0,
+        "coverage": {
+          "heroes": 6,
+          "heroesWithKills": 6,
+          "alliesA": 1,
+          "alliesB": 1,
+          "enemies": 2
+        },
+        "sameBuildDiagnostic": {
+          "allySynergyDelta": -0.045351473922902494,
+          "enemyMatchupDelta": -0.021547080370609782,
+          "shorterGameMinutesDelta": -3.0833333333333286,
+          "killsPer10MinutesDelta": -1.2035197275049676
+        },
+        "strictFeatures": {
+          "allySynergyDelta": null,
+          "enemyMatchupDelta": null,
+          "shorterGameMinutesDelta": null,
+          "killsPer10MinutesDelta": null
+        },
+        "strictReasons": [
+          "TARGET_PATCH_UNKNOWN"
+        ]
+      },
+      "profiles": {
+        "source": {
+          "provider": "opendota-dotaconstants",
+          "revision": "bf193a550f778dec35debf4d71d05a86bebcc418",
+          "url": "https://raw.githubusercontent.com/odota/dotaconstants/bf193a550f778dec35debf4d71d05a86bebcc418/build/heroes.json",
+          "revisionPublishedAt": "2026-09-19T17:38:13Z",
+          "observedAt": "2026-11-23T17:33:54.314Z",
+          "sha256": "520a3ae33260593f54d5d749a92022d7d5af0ed60d8bebec8e81ff7eb12104ad"
+        },
+        "archivalDeltas": {
+          "meanAttackRangeDelta": 5,
+          "meanMoveSpeedDelta": -15,
+          "controlHeroCountDelta": 1,
+          "initiationHeroCountDelta": -1,
+          "burstHeroCountDelta": -1,
+          "durabilityHeroCountDelta": 1,
+          "escapeHeroCountDelta": -2,
+          "pushHeroCountDelta": 0
+        },
+        "clientRevision": "4f14a90a85b46cdfb37b9bbea6ff10b71725aa2e",
+        "clientDeltas": {
+          "meanAttackRangeDelta": 5,
+          "meanMoveSpeedDelta": -15
+        },
+        "strictFeatures": null,
+        "strictReasons": [
+          "CATALOGUE_NOT_AVAILABLE_BEFORE_CUTOFF",
+          "CATALOGUE_PATCH_UNVERIFIED"
+        ]
+      }
+    }
+  ],
+  "trainingPerformed": false,
+  "scoringPerformed": false,
+  "deployable": false
+}

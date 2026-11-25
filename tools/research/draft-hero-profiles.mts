@@ -66,6 +66,20 @@ function summarizeTeam(profiles: ReadonlyMap<number, HeroProfile>, ids: number[]
     durability: count(capabilities.durability), escape: count(capabilities.escape), push: count(capabilities.push)};
 }
 
+export function describeProfileDeltas(teamA: ReturnType<typeof summarizeTeam>, teamB: ReturnType<typeof summarizeTeam>) {
+  if (teamA.cataloguedHeroes !== 5 || teamB.cataloguedHeroes !== 5) return null;
+  return {
+    meanAttackRangeDelta: teamA.meanAttackRange! - teamB.meanAttackRange!,
+    meanMoveSpeedDelta: teamA.meanMoveSpeed! - teamB.meanMoveSpeed!,
+    controlHeroCountDelta: teamA.control! - teamB.control!,
+    initiationHeroCountDelta: teamA.initiation! - teamB.initiation!,
+    burstHeroCountDelta: teamA.burst! - teamB.burst!,
+    durabilityHeroCountDelta: teamA.durability! - teamB.durability!,
+    escapeHeroCountDelta: teamA.escape! - teamB.escape!,
+    pushHeroCountDelta: teamA.push! - teamB.push!,
+  };
+}
+
 export function createDraftHeroProfileBuilder(input: unknown) {
   const catalogue = catalogueSchema.parse(input);
   const profiles = new Map(catalogue.heroes.map(hero => [hero.id, hero]));
@@ -85,16 +99,7 @@ export function createDraftHeroProfileBuilder(input: unknown) {
       if (binding.canonicalPatchId !== draft.canonicalPatchId) reasons.push('CATALOGUE_PATCH_MISMATCH');
       if (BigInt(Date.parse(binding.verifiedAt)) * 1000n >= cutoff) reasons.push('CATALOGUE_PATCH_PROOF_NOT_AVAILABLE_BEFORE_CUTOFF');
     }
-    const features = reasons.length ? null : {
-      meanAttackRangeDelta: teamA.meanAttackRange! - teamB.meanAttackRange!,
-      meanMoveSpeedDelta: teamA.meanMoveSpeed! - teamB.meanMoveSpeed!,
-      controlHeroCountDelta: teamA.control! - teamB.control!,
-      initiationHeroCountDelta: teamA.initiation! - teamB.initiation!,
-      burstHeroCountDelta: teamA.burst! - teamB.burst!,
-      durabilityHeroCountDelta: teamA.durability! - teamB.durability!,
-      escapeHeroCountDelta: teamA.escape! - teamB.escape!,
-      pushHeroCountDelta: teamA.push! - teamB.push!,
-    };
+    const features = reasons.length ? null : describeProfileDeltas(teamA, teamB);
     return {format: 'draft-hero-profile-features-v1', featureOrder: DRAFT_HERO_PROFILE_FEATURE_ORDER,
       source: {...catalogue.source}, patchBinding: binding ? {...binding} : null, teamA, teamB,
       status: features === null ? 'descriptive_only' : 'computed_research_only', reasons, features, deployable: false};

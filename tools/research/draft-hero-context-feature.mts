@@ -31,7 +31,7 @@ const mean = (values: readonly number[]) => values.length ? values.reduce((sum, 
 const delta = (a: number | null, b: number | null) => a === null || b === null ? null : a - b;
 const distinct = (values: readonly number[]) => new Set(values).size === values.length;
 
-export function createDraftHeroContextFeatureBuilder(input: unknown) {
+export function prepareDraftHeroHistory(input: unknown) {
   const history = historySchema.parse(input);
   const snapshotAt = BigInt(history.snapshotAtUs);
   if (new Set(history.maps.map(map => map.matchId)).size !== history.maps.length) throw Error('duplicate_history_map');
@@ -49,6 +49,68 @@ export function createDraftHeroContextFeatureBuilder(input: unknown) {
     return {...map, start, end, known, fetched, heroes, minutes: Number(end - start) / 60000000};
   }).sort((a, b) => a.start < b.start ? -1 : a.start > b.start ? 1 : a.matchId.localeCompare(b.matchId));
 
+  return {history, maps};
+}
+
+// The caller supplies maps already selected by its provenance and cutoff rules.
+export function summarizeDraftHeroHistory(eligible: ReturnType<typeof prepareDraftHeroHistory>['maps'],
+                                          teamA: number[], teamB: number[]) {
+  const referenceMass = DRAFT_HERO_CONTEXT_POLICY.referenceMass;
+  const heroStats = new Map([...teamA, ...teamB].map(heroId => {
+    const games = eligible.flatMap(map => {
+      const row = map.heroes.find(member => member.heroId === heroId);
+      return row ? [{map, row, won: row.side === 'radiant' ? map.radiantWin : !map.radiantWin}] : [];
+    });
+    const won = games.filter(game => game.won).length;
+    const killGames = games.filter(game => game.row.kills !== null);
+    const minutes = mean(games.map(game => game.map.minutes));
+    const killMinutes = killGames.reduce((sum, game) => sum + game.map.minutes, 0);
+    return [heroId, {
+      heroId, nRaw: games.length, nEff: games.length || null, wins: won, winRate: games.length ? won / games.length : null,
+      smoothedWinRate: games.length ? (won + referenceMass / 2) / (games.length + referenceMass) : null,
+      meanGameMinutes: minutes, killMaps: killGames.length,
+      killsPer10Minutes: killMinutes ? 10 * killGames.reduce((sum, game) => sum + game.row.kills!, 0) / killMinutes : null,
+    }] as const;
+  }));
+  function pair(kind: 'ally' | 'enemy', heroA: number, heroB: number) {
+    const rows = pairObservations(eligible, kind, heroA, heroB);
+    const nRaw = rows.length, wins = rows.filter(row => row.won).length;
+    const a = heroStats.get(heroA)!.smoothedWinRate, b = heroStats.get(heroB)!.smoothedWinRate;
+    const reference = a === null || b === null ? null : kind === 'ally'
+      ? (a + b) / 2
+      : a * (1 - b) / (a * (1 - b) + b * (1 - a));
+    return {heroA, heroB, nRaw, nEff: nRaw || null, wins, winRate: nRaw ? wins / nRaw : null, reference,
+      adjustedEdge: nRaw && reference !== null ? (wins - reference * nRaw) / (nRaw + referenceMass) : null};
+  }
+  const allyPairs = (team: number[]) => team.flatMap((a, index) => team.slice(index + 1).map(b => pair('ally', a, b)));
+  const alliesA = allyPairs(teamA), alliesB = allyPairs(teamB);
+  const enemies = teamA.flatMap(a => teamB.map(b => pair('enemy', a, b)));
+  const valueMean = <T,>(rows: readonly T[], read: (row: T) => number | null) =>
+    mean(rows.flatMap(row => {const value = read(row); return value === null ? [] : [value];}));
+  const pairMean = (rows: typeof enemies) => valueMean(rows, row => row.adjustedEdge);
+  const heroMean = (team: number[], key: 'meanGameMinutes' | 'killsPer10Minutes') =>
+    valueMean(team, heroId => heroStats.get(heroId)![key]);
+  const features = {
+    allySynergyDelta: delta(pairMean(alliesA), pairMean(alliesB)),
+    enemyMatchupDelta: pairMean(enemies),
+    shorterGameMinutesDelta: delta(heroMean(teamB, 'meanGameMinutes'), heroMean(teamA, 'meanGameMinutes')),
+    killsPer10MinutesDelta: delta(heroMean(teamA, 'killsPer10Minutes'), heroMean(teamB, 'killsPer10Minutes')),
+  };
+  const heroes = [...heroStats.values()];
+  return {features,
+    coverage: {
+      heroes: heroes.filter(row => row.nRaw > 0).length,
+      heroesWithKills: heroes.filter(row => row.killMaps > 0).length,
+      alliesA: alliesA.filter(row => row.nRaw > 0).length,
+      alliesB: alliesB.filter(row => row.nRaw > 0).length,
+      enemies: enemies.filter(row => row.nRaw > 0).length,
+    },
+    heroStats: heroes, alliesA, alliesB, enemies,
+  };
+}
+
+export function createDraftHeroContextFeatureBuilder(input: unknown) {
+  const {history, maps} = prepareDraftHeroHistory(input);
   return (rawScenario: unknown) => {
     const scenario = scenarioSchema.parse(rawScenario);
     const teamA = scenario.teamA.slice().sort((a, b) => a - b), teamB = scenario.teamB.slice().sort((a, b) => a - b);
@@ -66,62 +128,15 @@ export function createDraftHeroContextFeatureBuilder(input: unknown) {
     const mapsWithoutAsOfProof = candidates.filter(map => !isAvailable(map)).length;
     if (!eligible.length && !reasons.length) reasons.push('NO_ELIGIBLE_HISTORY');
 
-    const referenceMass = DRAFT_HERO_CONTEXT_POLICY.referenceMass;
-    const heroStats = new Map([...teamA, ...teamB].map(heroId => {
-      const games = eligible.flatMap(map => {
-        const row = map.heroes.find(member => member.heroId === heroId);
-        return row ? [{map, row, won: row.side === 'radiant' ? map.radiantWin : !map.radiantWin}] : [];
-      });
-      const won = games.filter(game => game.won).length;
-      const killGames = games.filter(game => game.row.kills !== null);
-      const minutes = mean(games.map(game => game.map.minutes));
-      const killMinutes = killGames.reduce((sum, game) => sum + game.map.minutes, 0);
-      return [heroId, {
-        heroId, nRaw: games.length, nEff: games.length || null, wins: won, winRate: games.length ? won / games.length : null,
-        smoothedWinRate: games.length ? (won + referenceMass / 2) / (games.length + referenceMass) : null,
-        meanGameMinutes: minutes, killMaps: killGames.length,
-        killsPer10Minutes: killMinutes ? 10 * killGames.reduce((sum, game) => sum + game.row.kills!, 0) / killMinutes : null,
-      }] as const;
-    }));
-    function pair(kind: 'ally' | 'enemy', heroA: number, heroB: number) {
-      const rows = pairObservations(eligible, kind, heroA, heroB);
-      const nRaw = rows.length, wins = rows.filter(row => row.won).length;
-      const a = heroStats.get(heroA)!.smoothedWinRate, b = heroStats.get(heroB)!.smoothedWinRate;
-      const reference = a === null || b === null ? null : kind === 'ally'
-        ? (a + b) / 2
-        : a * (1 - b) / (a * (1 - b) + b * (1 - a));
-      return {heroA, heroB, nRaw, nEff: nRaw || null, wins, winRate: nRaw ? wins / nRaw : null, reference,
-        adjustedEdge: nRaw && reference !== null ? (wins - reference * nRaw) / (nRaw + referenceMass) : null};
-    }
-    const allyPairs = (team: number[]) => team.flatMap((a, index) => team.slice(index + 1).map(b => pair('ally', a, b)));
-    const alliesA = allyPairs(teamA), alliesB = allyPairs(teamB);
-    const enemies = teamA.flatMap(a => teamB.map(b => pair('enemy', a, b)));
-    const valueMean = <T,>(rows: readonly T[], read: (row: T) => number | null) =>
-      mean(rows.flatMap(row => {const value = read(row); return value === null ? [] : [value];}));
-    const pairMean = (rows: typeof enemies) => valueMean(rows, row => row.adjustedEdge);
-    const heroMean = (team: number[], key: 'meanGameMinutes' | 'killsPer10Minutes') =>
-      valueMean(team, heroId => heroStats.get(heroId)![key]);
-    const features = {
-      allySynergyDelta: delta(pairMean(alliesA), pairMean(alliesB)),
-      enemyMatchupDelta: pairMean(enemies),
-      shorterGameMinutesDelta: delta(heroMean(teamB, 'meanGameMinutes'), heroMean(teamA, 'meanGameMinutes')),
-      killsPer10MinutesDelta: delta(heroMean(teamA, 'killsPer10Minutes'), heroMean(teamB, 'killsPer10Minutes')),
-    };
-    if (eligible.length && Object.values(features).some(value => value === null)) reasons.push('INCOMPLETE_FEATURE_COVERAGE');
-    const heroes = [...heroStats.values()];
+    const stats = summarizeDraftHeroHistory(eligible, teamA, teamB);
+    if (eligible.length && Object.values(stats.features).some(value => value === null)) reasons.push('INCOMPLETE_FEATURE_COVERAGE');
     return {
-      format: 'draft-hero-context-features-v1', policy: DRAFT_HERO_CONTEXT_POLICY, features,
+      format: 'draft-hero-context-features-v1', policy: DRAFT_HERO_CONTEXT_POLICY, features: stats.features,
       status: reasons.length ? 'insufficient_data' : 'computed_research_only',
       scenario: {...scenario, teamA, teamB}, historySourceSha256: history.sourceSha256, snapshotAtUs: history.snapshotAtUs,
       eligibleMaps: eligible.length, mapsWithoutAsOfProof, usedMatchIds: eligible.map(map => map.matchId),
-      coverage: {
-        heroes: heroes.filter(row => row.nRaw > 0).length,
-        heroesWithKills: heroes.filter(row => row.killMaps > 0).length,
-        alliesA: alliesA.filter(row => row.nRaw > 0).length,
-        alliesB: alliesB.filter(row => row.nRaw > 0).length,
-        enemies: enemies.filter(row => row.nRaw > 0).length,
-      },
-      heroStats: heroes, alliesA, alliesB, enemies, reasons, syntheticOnly: history.syntheticOnly, deployable: false,
+      coverage: stats.coverage, heroStats: stats.heroStats, alliesA: stats.alliesA, alliesB: stats.alliesB,
+      enemies: stats.enemies, reasons, syntheticOnly: history.syntheticOnly, deployable: false,
     };
   };
 }

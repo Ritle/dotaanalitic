@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {buildDraftHeroCatalogue, createDraftHeroProfileBuilder} from '../../tools/research/draft-hero-profiles.mts';
+import {buildDraftHeroCatalogue, createDraftHeroProfileBuilder, describeProfileDeltas} from '../../tools/research/draft-hero-profiles.mts';
 
 const revision = 'a'.repeat(40);
 const observedAt = '2026-11-23T10:00:00.000Z';
@@ -35,7 +35,10 @@ test('shows descriptive capability coverage and keeps inferred model features un
   assert.equal(result.teamA.meanAttackRange, 550);
   assert.deepEqual(result.reasons, ['CATALOGUE_PATCH_UNVERIFIED']);
   assert.equal(result.features, null);
+  assert.equal(describeProfileDeltas(result.teamA,result.teamB)?.controlHeroCountDelta,5);
+  assert.equal(describeProfileDeltas(result.teamB,result.teamA)?.controlHeroCountDelta,-5);
   const missing = build({...draft, teamB: [6, 7, 8, 9, 42]});
+  assert.equal(describeProfileDeltas(missing.teamA,missing.teamB),null);
   assert.equal(missing.teamB.cards.at(-1)!.profile, null);
   assert.equal(missing.teamB.cataloguedHeroes, 4);
   assert.equal(missing.teamB.meanAttackRange, null);

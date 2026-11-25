@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {createDraftHeroContextFeatureBuilder} from '../../tools/research/draft-hero-context-feature.mts';
+import {createDraftHeroContextFeatureBuilder, prepareDraftHeroHistory, summarizeDraftHeroHistory} from '../../tools/research/draft-hero-context-feature.mts';
 
 const cutoff = 1800000000000000n;
 const minute = 60000000n;
@@ -16,6 +16,18 @@ const historyMap = (id: string, a = teamA, b = teamB, duration = 40) => ({
 });
 const build = (maps: ReturnType<typeof historyMap>[]) => createDraftHeroContextFeatureBuilder({
   format: 'verified-draft-hero-context-history-v1', snapshotAtUs: String(cutoff + minute), sourceSha256: sha, syntheticOnly: true, maps,
+});
+
+test('research arithmetic matches eligible features while an unknown patch keeps strict output empty', () => {
+  const prior = historyMap('1');
+  const prepared = prepareDraftHeroHistory({format:'verified-draft-hero-context-history-v1',
+    snapshotAtUs:String(cutoff + minute), sourceSha256:sha, syntheticOnly:true, maps:[prior]});
+  for (const [a,b] of [[teamA,teamB],[teamB,teamA]]) {
+    const run = build([prior]);
+    const diagnostic = summarizeDraftHeroHistory(prepared.maps, a!, b!);
+    assert.deepEqual(diagnostic.features, run({...scenario,teamA:a,teamB:b}).features);
+    assert(Object.values(run({...scenario,canonicalPatchId:null,teamA:a,teamB:b}).features).every(v=>v===null));
+  }
 });
 
 test('computes directed counters, unordered allies, duration and kills with observable sample sizes', () => {
