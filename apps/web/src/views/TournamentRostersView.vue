@@ -2,7 +2,8 @@
 import {computed,ref,watch,onMounted,onBeforeUnmount} from 'vue';
 import {useRoute,useRouter} from 'vue-router';
 import {useQueryClient} from '@tanstack/vue-query';
-import {TournamentRosterOptionsSchema,TournamentTeamPreparationSchema,UpcomingRostersResponseSchema,SchedulePageResponseSchema,type TournamentTeamPreparation,type ExpectedTeam,type UpcomingMatch} from '@dota/contracts';
+import {TournamentRosterOptionsSchema,UpcomingRostersResponseSchema,SchedulePageResponseSchema,type ExpectedTeam,type UpcomingMatch} from '@dota/contracts';
+import {TournamentTeamRolesPreparationSchema,type TournamentTeamRolesPreparation} from '../../../api/src/modules/catalog/lineup-templates-contract';
 import {ownerAuth,accountAccess} from '../auth';
 import {readCatalog,dateLabel,moscowDateLabel} from '../catalog';
 import {upcomingParticipants,upcomingTeamLabel} from '../upcoming-participants';
@@ -15,7 +16,7 @@ import HistoryRefresh from '../components/HistoryRefresh.vue';
 
 const route=useRoute(),router=useRouter(),cache=useQueryClient(),owner=computed(()=>accountAccess.value?.canManageLineups===true);
 const tournament=computed(()=>String(route.params.id??''));
-const options=ref<ReturnType<typeof TournamentRosterOptionsSchema.parse>>([]),teams=ref<ExpectedTeam[]>([]),prepared=ref<Record<string,TournamentTeamPreparation>>({});
+const options=ref<ReturnType<typeof TournamentRosterOptionsSchema.parse>>([]),teams=ref<ExpectedTeam[]>([]),prepared=ref<Record<string,TournamentTeamRolesPreparation>>({});
 const confirmedRoleRows=computed(()=>Object.fromEntries(Object.entries(prepared.value).flatMap(([id,team])=>{
  if(!team.binding?.usable||team.roleReadiness!=='confirmed'||!team.confirmedRoles)return [];
  const names=new Map(team.binding.players.map(player=>[player.playerId,player.name]));
@@ -97,7 +98,7 @@ async function list(){
 }
 onMounted(list);
 async function readPreparation(id:string,signal:AbortSignal,editSaved=false){
- const value=await readCatalog(teamPath(id)+'/prepare',TournamentTeamPreparationSchema,signal,write(editSaved?{editSaved:true}:{}));
+ const value=await readCatalog(teamPath(id)+'/prepare',TournamentTeamRolesPreparationSchema,signal,write(editSaved?{editSaved:true}:{}));
  if(value.rosterSha256!==rosterHash.value)throw Error('Заявка изменилась. Обновите составы турнира.');
  return value;
 }
@@ -135,7 +136,7 @@ watch(tournament,()=>load(),{immediate:true});
 const ready=computed(()=>Object.values(prepared.value).filter(t=>t.status==='ready').length);
 const review=computed(()=>Object.values(prepared.value).filter(t=>t.status==='review').length);
 function select(event:Event){void router.push('/tournament-rosters/'+(event.target as HTMLSelectElement).value);}
-function reviewMessage(team:TournamentTeamPreparation){
+function reviewMessage(team:TournamentTeamRolesPreparation){
  if(team.players.length>5)return `В заявке ${team.players.length} игроков. Выберите стартовую пятёрку.`;
  if(team.binding&&!team.binding.usable)return 'Сохранённая пятёрка или связи аккаунтов изменились.';
  const unlinked=team.players.filter(p=>p.status!=='linked').length;
@@ -171,7 +172,7 @@ async function resetHistory(id:string){
  delete hintsOutdated.value[id];
  await prepare(id,controller.signal);
 }
-async function confirmedHistory(id:string,organization:NonNullable<TournamentTeamPreparation['historyOrganization']>){
+async function confirmedHistory(id:string,organization:NonNullable<TournamentTeamRolesPreparation['historyOrganization']>){
  const team=prepared.value[id];
  if(!team)return;
  team.historyOrganization=organization;

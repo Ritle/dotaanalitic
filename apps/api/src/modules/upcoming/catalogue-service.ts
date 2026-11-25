@@ -2,13 +2,13 @@ import {randomUUID,createHash} from 'node:crypto';
 import {IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db,type HistoryTeam} from '@dota/db';
 import {catalogueCandidates,catalogueDirectoryCandidates,catalogueTeamCandidate,catalogueMapOrganizations,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews,CatalogueObservationSchema,createProviderRuntime,
  OpenDotaTeamDirectoryClient,OpenDotaPlayerSearchClient,discoveryKey,discoveryQuery,discoveryCandidates,rankPlayerCandidatesByHistory,PostgresProviderBudget,type CatalogueObservation} from '@dota/ingestion';
-import {CatalogIdSchema,RosterCatalogueStateSchema,RosterCatalogueSearchResultSchema,RosterCataloguePreparedSchema,TournamentTeamPreparationSchema,type ExpectedTeam,type RosterCatalogueApply,type RosterCataloguePrepared,type RosterCatalogueState,type TournamentHistoryComparison} from '@dota/contracts';
+import {CatalogIdSchema,RosterCatalogueStateSchema,RosterCatalogueSearchResultSchema,RosterCataloguePreparedSchema,type ExpectedTeam,type RosterCatalogueApply,type RosterCataloguePrepared,type RosterCatalogueState,type TournamentHistoryComparison} from '@dota/contracts';
 import {UpcomingService} from './service.js';
 import {recentMapNameCandidates,rosterNameCandidates} from './roster-name-candidates.js';
 import {readRosterRegistry} from '../catalog/roster-context-source.js';
 import {LineupTemplateRepository} from '../catalog/lineup-templates-repository.js';
-import {templateMatchesPlayers} from '../catalog/lineup-templates-contract.js';
-import type {RosterCatalogueBinding,TournamentTeamPreparation} from '@dota/contracts';
+import {templateMatchesPlayers,TournamentTeamRolesPreparationSchema,type TournamentTeamRolesPreparation} from '../catalog/lineup-templates-contract.js';
+import type {RosterCatalogueBinding} from '@dota/contracts';
 export type CatalogueProvider=(key:string,query?:string)=>Promise<unknown>;
 type TournamentTeam={tournamentId:string;teamId:string};
 type Scope=string|TournamentTeam;
@@ -116,7 +116,7 @@ export class RosterCatalogueService{
   }
   return result;
  }
- private async savedRoles(binding:RosterCatalogueBinding|null):Promise<Pick<TournamentTeamPreparation,'roleReadiness'|'confirmedRoles'>>{
+ private async savedRoles(binding:RosterCatalogueBinding|null):Promise<Pick<TournamentTeamRolesPreparation,'roleReadiness'|'confirmedRoles'>>{
   if(!binding?.usable)return {};
   try{
    const template=await new LineupTemplateRepository(this.db).current(binding.teamId);
@@ -169,12 +169,12 @@ export class RosterCatalogueService{
   if(state.binding?.usable&&!editSaved){
    const links=state.binding.players.map(p=>({...p,localPlayerId:p.playerId}));
    const {history,historyOrganization}=await resolveHistory(links);
-   return TournamentTeamPreparationSchema.parse({...base,status:'ready',historyOrganization,historyComparison:await compareHistory(history,links),
+   return TournamentTeamRolesPreparationSchema.parse({...base,status:'ready',historyOrganization,historyComparison:await compareHistory(history,links),
     ...await this.savedRoles(state.binding)});
   }
   if(team.players.length<5){
    const {history,historyOrganization}=await resolveHistory([]);
-   return TournamentTeamPreparationSchema.parse({...base,status:'incomplete',historyOrganization,historyComparison:await compareHistory(history,[])});
+   return TournamentTeamRolesPreparationSchema.parse({...base,status:'incomplete',historyOrganization,historyComparison:await compareHistory(history,[])});
   }
   const {teams,registrySha256}=await this.prepareTeams(owner,[state],false);
   const players=teams[0]!.players;
@@ -184,7 +184,7 @@ export class RosterCatalogueService{
   if(!editSaved&&!state.binding&&team.name?.trim()&&players.length===5&&pairs.length===5&&!overlaps&&new Set(pairs.map(p=>p.providerPlayerId)).size===5&&new Set(pairs.map(p=>p.accountId)).size===5){
    const binding=await this.apply(owner,scope,{providerTeamId:scope.teamId,teamId:scope.teamId,teamProvider:'pandascore',players:pairs,expectedRevision:0,
     rosterSha256,registrySha256:null,requestId:randomUUID(),confirmedByOwner:true},'previously_verified_player_links');
-   return TournamentTeamPreparationSchema.parse({...base,binding,revision:binding.revision,status:'ready',historyOrganization,historyComparison,
+   return TournamentTeamRolesPreparationSchema.parse({...base,binding,revision:binding.revision,status:'ready',historyOrganization,historyComparison,
     ...await this.savedRoles(binding)});
   }
   const recentAccounts=await local.historyAccounts(history);
@@ -198,7 +198,7 @@ export class RosterCatalogueService{
     delete player.reason;
    }
   }
-  return TournamentTeamPreparationSchema.parse({...base,registrySha256,players,recentAccounts,
+  return TournamentTeamRolesPreparationSchema.parse({...base,registrySha256,players,recentAccounts,
    status:state.binding?.usable?'ready':'review',historyOrganization,historyComparison,...await this.savedRoles(state.binding)});
  }
  async confirmTournamentOrganization(owner:string,scope:TournamentTeam,externalTeamId:string,rosterSha:string){

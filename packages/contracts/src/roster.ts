@@ -3,8 +3,6 @@ import {CatalogIdSchema} from './catalog.js';
 import {SampleEvidenceSchema} from './sample.js';
 const Time=z.iso.datetime({precision:3}),Count=z.number().int().nonnegative();
 export const RosterMemberSchema=z.object({playerId:CatalogIdSchema.nullable(),rolePos:z.number().int().min(1).max(5),isStandin:z.boolean().default(false)}).strict();
-export const ConfirmedLineupRolesSchema=z.array(RosterMemberSchema.pick({playerId:true,rolePos:true}).extend({playerId:CatalogIdSchema})).length(5)
- .refine(rows=>new Set(rows.map(p=>p.playerId)).size===5&&new Set(rows.map(p=>p.rolePos)).size===5,'Five distinct players and roles required');
 export const RosterLineupSchema=z.array(RosterMemberSchema).length(5).refine(rows=>new Set(rows.map(p=>p.rolePos)).size===5&&
   new Set(rows.flatMap(p=>p.playerId??[])).size===rows.filter(p=>p.playerId!==null).length,{message:'Duplicate role or player'});
 export const RosterRequestSchema=z.object({lineup:RosterLineupSchema,expectedLineup:RosterLineupSchema.nullable().default(null),

@@ -2,7 +2,6 @@ import {z} from 'zod';
 import {CatalogIdSchema as Id} from './catalog.js';
 import {Steam32Schema} from './identity.js';
 import {UpcomingMatchSchema} from './upcoming.js';
-import {ConfirmedLineupRolesSchema} from './roster.js';
 const Sha=z.string().regex(/^[a-f0-9]{64}$/),Time=z.iso.datetime({precision:3});
 export const RosterCatalogueSearchSchema=z.object({kind:z.enum(['teams','players']),query:z.string().trim().min(1).max(200)}).strict();
 export const RosterCataloguePrepareSchema=z.object({externalSearch:z.boolean().optional()}).strict();
@@ -74,7 +73,6 @@ export const TournamentTeamPreparationSchema=z.object({
  historyOrganization:TournamentHistoryOrganizationSchema.optional(),
  historyComparison:TournamentHistoryComparisonSchema.nullable().optional(),
  roleReadiness:TournamentRoleReadinessSchema.optional(),
- confirmedRoles:ConfirmedLineupRolesSchema.optional(),
  recentAccounts:z.array(z.object({
   account:RosterCatalogueCandidateSchema, teamName:z.string(), matchId:Id, startedAt:Time,
   maps:z.number().int().min(1).max(10), nameAtMatch:z.string().nullable(),sharedRoster:z.literal(true).optional()
