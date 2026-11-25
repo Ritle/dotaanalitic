@@ -1,0 +1,88 @@
+{
+  "format": "bo3-primary-exclusion-verification-v1",
+  "inputs": {
+    "references": "ccd4ae1eb3f926918a8d118ef2e4aeeb955428165bae75cdeb06adaeb0771801",
+    "pc2": "4adbbe00e174c156c01976e8b408521fbc4d21467b10f4915db83fa09f6bf93e",
+    "screening": "3874359884c049be92849e1793d9a8a5a831f92eb9def35129fef81d7fbf2d96"
+  },
+  "files": 112,
+  "rowsRead": 23121,
+  "excludedSeries": 180,
+  "distinctTargetMaps": 431,
+  "developmentPacks": [
+    "03a8ad4fbd724e5a68a5564672c28aeb2cb34d7d9c82b5f2dbc28d545fc6b8ee",
+    "f5b4dbe73800a74aa87b3d330070b7d587d7cec7bc05f26734ab7dd105c862d2"
+  ],
+  "packedPageCount": 240,
+  "candidateOrHeldSeriesSeenInPacks": [],
+  "byLeague": [
+    {
+      "leagueId": "17417",
+      "series": 6,
+      "maps": 15
+    },
+    {
+      "leagueId": "17418",
+      "series": 3,
+      "maps": 7
+    },
+    {
+      "leagueId": "17588",
+      "series": 18,
+      "maps": 44
+    },
+    {
+      "leagueId": "17795",
+      "series": 2,
+      "maps": 5
+    },
+    {
+      "leagueId": "17907",
+      "series": 38,
+      "maps": 90
+    },
+    {
+      "leagueId": "18046",
+      "series": 19,
+      "maps": 41
+    },
+    {
+      "leagueId": "18107",
+      "series": 5,
+      "maps": 11
+    },
+    {
+      "leagueId": "18111",
+      "series": 30,
+      "maps": 76
+    },
+    {
+      "leagueId": "18359",
+      "series": 26,
+      "maps": 58
+    },
+    {
+      "leagueId": "18633",
+      "series": 9,
+      "maps": 22
+    },
+    {
+      "leagueId": "18863",
+      "series": 24,
+      "maps": 62
+    }
+  ],
+  "verifiedRowFields": [
+    "duration",
+    "leagueid",
+    "lobby_type",
+    "match_id",
+    "series_id",
+    "slots",
+    "start_time",
+    "tier"
+  ],
+  "originalScreenCandidates": 13,
+  "dreamLeague27Held": 46,
+  "registrationAllowed": false
+}

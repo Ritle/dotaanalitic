@@ -639,3 +639,41 @@ node tools/research/review-winter-bo3-catalogues.mjs .tools/winter-bo3-new-check
 Пакет `historical-bo3-exposure-holds-20261123.json` доступен в [общем реестре](SHARED_RESEARCH_REGISTRY.md#пакет-воспроизводимого-исследования). SHA-256 манифеста `8f52cd9bd09d5d8d82a714e4193f73471bbc51307aeab8fb4b61e4702ca19985`, SHA-256 отчёта `3874359884c049be92849e1793d9a8a5a831f92eb9def35129fef81d7fbf2d96`. Из корня восстановленного пакета запустите `node tools/research/review-historical-bo3-provenance.mjs .tools/bo3-historical-provenance-with-holds-input-20261123.json`.
 
 Следующий шаг — принять доказательства ПК2, проверить хеши оригиналов и происхождение исключений. Для DreamLeague 27 нужен датированный снимок просмотренной страницы с привязкой к ID серий или подтверждённый список просмотренных встреч. До появления такого доказательства все 46 остаются вне подсчёта.
+
+## Проверка первичных файлов ПК2 на ПК1, 25 ноября
+
+ПК1 скачал из общего реестра 112 оригиналов и два архива разработки. Для каждого оригинала проверены SHA-256 файла и ответа OpenDota, идентификатор запроса, время получения и полное совпадение квитанции с её копией в архиве разработки. В 23 121 строке страниц найдены все 431 целевая карта из 180 BO3 в 11 лигах. Повторные появления одной карты на нескольких страницах посчитаны один раз. Для каждой карты совпали лига, серия и перечень первичных страниц. [Отчёт с разбивкой по лигам](evidence/s3-09-bo3-primary-exclusions-20261125.json)
+
+В архивы разработки уже попали продолжительность карт и фактические игровые слоты с аккаунтами. Столбцов с победителем или счётом в ответах нет. Все 180 серий остаются исключёнными целиком. Проверены также все 240 страниц двух архивов: среди пар ID лиги и серии не найдено совпадений с оставшимися кандидатами первоначального и расширенного поиска или с 46 отложенными сериями DreamLeague 27. Эта сверка охватывает два конкретных архива. Неизвестный охват страницы ESL и межпровайдерские привязки требуют отдельных доказательств.
+
+Для первоначального набора остаются 13 предварительных кандидатов, минимум для BO3 — 100. Даже если подтвердится независимость всех 46 отложенных, получится не более 59. Следующий шаг ПК1 — проверить метаданные основных этапов дополнительных завершённых турниров до фиксированной отсечки, их полный перечень BO3 и привязки к просмотренным встречам. Оценка на турнирах другого уровня потребует отдельного обозначения области применения.
+
+### Как повторить с любого ПК
+
+При открытом туннеле к [общему реестру](SHARED_RESEARCH_REGISTRY.md) запустите команды из корня проекта. Для результата закреплён SHA-256 `a4785d6c785770ff32aa52295705ce26ace5bd7ce5db0a242cd2144f0f4dd39d`. Команды получают версии входов, указанные в проверенном отчёте. Уже загруженные объекты проверяет сам скрипт.
+
+```powershell
+$dir = New-Item -Type Directory -Force .tools/bo3-source-acceptance-r1
+function Get-Bo3Object($digest) {
+  $path = Join-Path $dir.FullName ($digest + '.json')
+  if (!(Test-Path -LiteralPath $path)) {
+    node --env-file=.env tools/research/shared-research-artifact.mjs get $digest $path
+    if ($LASTEXITCODE) { throw "Ошибка загрузки $digest" }
+  }
+  if ((Get-FileHash -LiteralPath $path).Hash.ToLowerInvariant() -ne $digest) { throw "Ошибка SHA-256 $digest" }
+}
+$reportHash = 'a4785d6c785770ff32aa52295705ce26ace5bd7ce5db0a242cd2144f0f4dd39d'
+Get-Bo3Object $reportHash
+$report = Get-Content -Raw -LiteralPath (Join-Path $dir.FullName ($reportHash + '.json')) | ConvertFrom-Json
+foreach ($inputHash in $report.inputs.PSObject.Properties.Value) { Get-Bo3Object $inputHash }
+$pc2 = Get-Content -Raw -LiteralPath (Join-Path $dir.FullName ($report.inputs.pc2 + '.json')) | ConvertFrom-Json
+foreach ($digest in ($report.developmentPacks + $pc2.sourceFiles.sha256)) { Get-Bo3Object $digest }
+node tools/research/review-bo3-primary-exclusions.mjs $dir.FullName
+```
+
+Если в рабочей ветке другого ПК скрипт ещё отсутствует, его копия доступна в том же реестре. Создайте файл под новым именем и запустите его тем же Node.js.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get a01afda20ddb7aeed73a53a425f393d39138af765101051f4c3f8a7b9b8d7111 .tools/review-bo3-primary-exclusions-r1.mjs
+node .tools/review-bo3-primary-exclusions-r1.mjs $dir.FullName
+```
