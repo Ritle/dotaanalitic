@@ -6,7 +6,6 @@ from pathlib import Path
 
 from audit_h3_expansion import PINS, digest, index, load_sources
 from plan_h3_series_requests import BASE, EVENTS, LATEST, attach_locators, observations_through_dreamleague, rank_events
-from review_h3_dreamleague_two_series import record_evidence
 from review_h3_first_batches import audit_rows, source_membership
 from review_h3_late_pilot_builds import read_pinned, require
 
@@ -38,12 +37,7 @@ def rank():
     base, latest, first, catalogue, brackets = [read_pinned(*p) for p in (BASE, LATEST, FIRST, EVENTS, BRACKETS)]
     sources = load_sources()
     require(digest(PINS.read_bytes()) == first['sourcePinsSha256'] == base['sourcePinsSha256'], 'Corpus changed')
-    builds, clocks = observations_through_dreamleague(sources, latest)
-    for mid, h in first['headers'].items():
-        if h['serverBuild'] is not None:
-            record_evidence(builds, mid, h['serverBuild'])
-    for mid, c in first['historicalClocks'].items():
-        record_evidence(clocks, mid, {k:c[k] for k in ('parsedDateTime','statsDateTime')})
+    builds, clocks = observations_through_dreamleague(sources, latest, first)
     audit, rows = audit_rows(sources, builds, clocks)
     require({w:v['complete'] for w,v in audit['windows'].items()} == {w:v['after'] for w,v in first['windows'].items()},
             'Latest coverage changed')

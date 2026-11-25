@@ -126,13 +126,14 @@ def event_batch(groups, builds, clocks, starts, maps):
                 reusedHistory={k: sorted(v) for k,v in sorted(history_uses.items()) if len(v)>1})
 
 
-def observations_through_dreamleague(sources, latest):
+def observations_through_dreamleague(sources, latest, *later_reports):
     builds, clocks = observations(sources)
-    for mid, h in latest['headers'].items():
-        if h['serverBuild'] is not None:
-            record_evidence(builds, mid, h['serverBuild'])
-    for mid, c in latest['historicalClocks'].items():
-        record_evidence(clocks, mid, {k:c[k] for k in ('parsedDateTime','statsDateTime')})
+    for report in (latest, *later_reports):
+        for mid, h in report['headers'].items():
+            if h['serverBuild'] is not None:
+                record_evidence(builds, mid, h['serverBuild'])
+        for mid, c in report['historicalClocks'].items():
+            record_evidence(clocks, mid, {k:c[k] for k in ('parsedDateTime','statsDateTime')})
     return builds, clocks
 
 

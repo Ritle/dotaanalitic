@@ -75,10 +75,18 @@ def run():
     queue, receipts, latest, locators, valve_index = [read_pinned(*p) for p in (PLAN, RECEIPTS, LATEST, LOCATORS, VALVE)]
     sources = load_sources()
     require(digest(PINS.read_bytes()) == queue['sourcePinsSha256'] == latest['sourcePinsSha256'], 'Source set changed')
-    maps = index(sources['history']['maps'])
     builds, clocks = observations_through_dreamleague(sources, latest)
+    report, _, _ = review_batches(queue, receipts, sources, builds, clocks, locators, valve_index,
+                                  queue['baselineCoverage'], dict([PLAN, RECEIPTS, LATEST, LOCATORS, VALVE]),
+                                  report_format='h3-first-series-batches-v1', check_score=False)
+    return report
+
+
+def review_batches(queue, receipts, sources, builds, clocks, locators, valve_index, baseline, inputs,
+                   *, report_format, check_score):
+    maps = index(sources['history']['maps'])
     before, before_rows = audit_rows(sources, builds, clocks)
-    require({w:s['complete'] for w,s in before['windows'].items()} == queue['baselineCoverage'], 'Baseline differs')
+    require({w:s['complete'] for w,s in before['windows'].items()} == baseline, 'Baseline differs')
     batches = [(event, b) for event in queue['events'] if event['providerLeagueId'] in VERSIONS
                for b in event['batches'] if b['buildHypothesis'] is not None]
     header_ids = {mid for _, b in batches for mid in b['headerIds']}
@@ -109,7 +117,6 @@ def run():
     current, after = audit_rows(sources, builds, clocks)
     gained = changed_coverage(before_rows, after)
     groups = []
-    inputs = dict([PLAN, RECEIPTS, LATEST, LOCATORS, VALVE])
     for event, batch in batches:
         league = event['providerLeagueId']
         source, = [v for v in valve_index if v['key'] == league]
@@ -135,17 +142,18 @@ def run():
                                    complete=row['complete']))
             groups.append(dict(seriesKey=key, window=event['window'], leagueId=league, drafts=drafts,
                                frozenSeriesCovered=all(d['complete'] for d in drafts),
-                               valveMembership=source_membership(archive, members, sid)))
+                               valveMembership=source_membership(archive, members, sid, check_score=check_score)))
     targets = {d['matchId'] for g in groups for d in g['drafts']}
-    return dict(format='h3-first-series-batches-v1', scope='exposed_development_only', inputs=inputs,
+    report = dict(format=report_format, scope='exposed_development_only', inputs=inputs,
                 sourcePinsSha256=queue['sourcePinsSha256'], headers=headers, historicalClocks=verified_clocks,
                 targetSeries=groups, newlyCoveredMaps=gained, additionalMapsOutsideBatch=sorted(set(gained)-targets),
                 wholeByFrozenMembership=sum(g['frozenSeriesCovered'] for g in groups),
                 coveredWithCompleteValveList=sum(g['frozenSeriesCovered'] and g['valveMembership']['status']=='complete_map_list'
                                                  for g in groups),
-                windows={w:dict(before=queue['baselineCoverage'][w], after=s['complete']) for w,s in current['windows'].items()},
+                windows={w:dict(before=baseline[w], after=s['complete']) for w,s in current['windows'].items()},
                 partialSeries=current['partiallyCoveredSeries'], strictEligibleMaps=current['strictEligibleMaps'],
                 scored=False, trainingPerformed=False, deployable=False)
+    return report, before_rows, after
 
 
 if __name__ == '__main__':
