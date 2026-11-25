@@ -1,0 +1,237 @@
+{
+  "format": "h3-three-pilot-processing-times-v1",
+  "scope": "exposed_development_only",
+  "inputs": {
+    ".tools/s3-04-h3-kill-history-r2.json": "3f7e05b7f05eae22f605971de1dfe978e7c87f414d4d71426c0e55bcffbd5e1d",
+    ".tools/s304-r2-metadata-r1.json": "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7",
+    "docs/evidence/s3-04-h3-stratz-pilot-patches.json": "0ef6ab346b34a796a5c2291466b5a8b70703690a86bf694f4ad152f275ee6321",
+    "docs/evidence/s3-04-h3-dreamleague29-validation.json": "2fb7a01dc5411b3f277e9e7312fd97a25f9a65d723cea97e13d787ca8ab9b820",
+    ".tools/h3-three-clocks-r1/8809303579.json": "6cdc6a60029e7b9906426c60ae3b31814f281dd4c6b7304a3018a52ac4efa328",
+    ".tools/h3-three-clocks-r1/stratz-8739472184.json": "adadfc2b4684b973b361cec75cc5a0f2b628d348ff41d7ac1b4689844fee77c9",
+    ".tools/h3-three-clocks-r1/stratz-8809303579.json": "4c188323120d589ad3b35f3d42aea0126c7e9893268161d213c8e3d831b951b6",
+    ".tools/h3-three-clocks-r1/stratz-8813536582.json": "8925251f97cfb90aa2dd3d2e2f3649343cbb256987d6d9c1ad4ae1b693829080",
+    ".tools/h3-three-clocks-r1/stratz-9005874165.json": "49cf0e7065a1721008921230abe47ad1341b29e303ef19fbba4e00aeb37ca95a",
+    ".tools/h3-three-clocks-r1/stratz-9009267070.json": "15b26b2d248834e7551b75da083191f0d7da6965798f960146c1edf4cddf355c"
+  },
+  "windows": {
+    "train": {
+      "seriesId": "1077669",
+      "leagueId": "19422",
+      "version": 183,
+      "clocks": {
+        "8739472184": {
+          "parsedDateTime": 1774656933,
+          "statsDateTime": 1774656937,
+          "fetchedAt": "2026-11-25T12:46:26.786Z"
+        }
+      },
+      "targets": [
+        {
+          "matchId": "8739610662",
+          "cutoffAtUs": "1774192151000000",
+          "originalAfterClockFilter": {
+            "historyIds": [],
+            "pairs": {
+              "radiantAlly": 0,
+              "direAlly": 0,
+              "opposing": 0
+            },
+            "heroesWithKills": [
+              0,
+              0
+            ],
+            "covered": false
+          }
+        },
+        {
+          "matchId": "8739710260",
+          "cutoffAtUs": "1774196210000000",
+          "originalAfterClockFilter": {
+            "historyIds": [],
+            "pairs": {
+              "radiantAlly": 0,
+              "direAlly": 0,
+              "opposing": 0
+            },
+            "heroesWithKills": [
+              0,
+              0
+            ],
+            "covered": false
+          }
+        }
+      ],
+      "wholeSeriesCovered": false,
+      "alternativePoolSize": 8,
+      "pooledAlternativeCoverageBeforeClockAndBuild": [
+        {
+          "radiantAlly": 0,
+          "direAlly": 0,
+          "opposing": 2
+        },
+        {
+          "radiantAlly": 3,
+          "direAlly": 3,
+          "opposing": 9
+        }
+      ]
+    },
+    "validation": {
+      "seriesId": "1098321",
+      "leagueId": "19696",
+      "version": 187,
+      "clocks": {
+        "8813536582": {
+          "parsedDateTime": 1778959389,
+          "statsDateTime": 1778959396,
+          "fetchedAt": "2026-11-25T12:46:28.802Z"
+        },
+        "8809303579": {
+          "parsedDateTime": 1778684007,
+          "statsDateTime": 1778684012,
+          "fetchedAt": "2026-11-25T12:48:43.669Z"
+        }
+      },
+      "targets": [
+        {
+          "matchId": "8813653439",
+          "cutoffAtUs": "1778955300000000",
+          "originalAfterClockFilter": {
+            "historyIds": [],
+            "pairs": {
+              "radiantAlly": 0,
+              "direAlly": 0,
+              "opposing": 0
+            },
+            "heroesWithKills": [
+              0,
+              0
+            ],
+            "covered": false
+          }
+        },
+        {
+          "matchId": "8813775647",
+          "cutoffAtUs": "1778961301000000",
+          "originalAfterClockFilter": {
+            "historyIds": [
+              "8813536582"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 3,
+              "opposing": 6
+            },
+            "heroesWithKills": [
+              3,
+              3
+            ],
+            "covered": true
+          }
+        }
+      ],
+      "wholeSeriesCovered": false,
+      "alternativePoolSize": 102,
+      "pooledAlternativeCoverageBeforeClockAndBuild": [
+        {
+          "radiantAlly": 6,
+          "direAlly": 10,
+          "opposing": 19
+        },
+        {
+          "radiantAlly": 8,
+          "direAlly": 5,
+          "opposing": 13
+        }
+      ],
+      "replacementReview": {
+        "matchId": "8809303579",
+        "header": {
+          "source": "capture",
+          "url": "http://replay273.valve.net/570/8809303579_1583732160.dem.bz2",
+          "httpStatus": 206,
+          "fetchedAt": "2026-11-25T12:48:39.775117+00:00",
+          "attempts": [
+            {
+              "url": "http://replay273.valve.net/570/8809303579_1583732160.dem.bz2",
+              "at": "2026-11-25T12:48:37.767489+00:00",
+              "httpStatus": 206
+            }
+          ],
+          "headerSha256": "6101a51f33286a6c94252a1dd3e389889b629bdfaf50c77ea7f850da837d0f4c",
+          "serverBuild": "6787"
+        },
+        "targetBuilds": [
+          "6790",
+          "6790"
+        ],
+        "reason": "different_server_build"
+      }
+    },
+    "development_test": {
+      "seriesId": "1144999",
+      "leagueId": "20279",
+      "version": 190,
+      "clocks": {
+        "9009267070": {
+          "parsedDateTime": 1789986232,
+          "statsDateTime": 1789986239,
+          "fetchedAt": "2026-11-25T12:46:30.267Z"
+        },
+        "9005874165": {
+          "parsedDateTime": 1789810344,
+          "statsDateTime": 1789810349,
+          "fetchedAt": "2026-11-25T12:46:31.715Z"
+        }
+      },
+      "targets": [
+        {
+          "matchId": "9009429875",
+          "cutoffAtUs": "1789986291000000",
+          "originalAfterClockFilter": {
+            "historyIds": [
+              "9009267070",
+              "9005874165"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 1,
+              "opposing": 1
+            },
+            "heroesWithKills": [
+              3,
+              3
+            ],
+            "covered": true
+          }
+        },
+        {
+          "matchId": "9009517003",
+          "cutoffAtUs": "1789990954000000",
+          "originalAfterClockFilter": {
+            "historyIds": [
+              "9009267070",
+              "9005874165"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 1,
+              "opposing": 2
+            },
+            "heroesWithKills": [
+              4,
+              2
+            ],
+            "covered": true
+          }
+        }
+      ],
+      "wholeSeriesCovered": true
+    }
+  },
+  "wholeSeriesCovered": 1,
+  "coveredTargets": 3,
+  "verifiedAsOfSeries": 0,
+  "trainingPerformed": false,
+  "deployable": false
+}

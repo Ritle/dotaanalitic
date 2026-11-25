@@ -4,6 +4,8 @@ import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
 const directory = process.argv[2];
+const otherPilots = process.argv[3] === '--pilot-history';
+assert(process.argv.length === (otherPilots ? 4 : 3));
 const token = process.env.STRATZ_API_TOKEN?.trim().replace(/^Bearer\s+/i,'');
 assert(directory && token && !/[\r\n]/.test(token));
 await mkdir(directory,{recursive:true});
@@ -34,16 +36,19 @@ async function capture(name, url, options = {}) {
   console.log(name,receipt.status ?? receipt.error);
   return receipt;
 }
-// The fifth ID is the earliest completed replacement from the frozen EWC history.
-for (const [id, history] of [['8886728756',true],['8885871759',true],['8886788497',false],['8886893266',false],['8885473599',true]]) {
+// Target identities and drafts for the other pilots already have frozen STRATZ receipts.
+const maps = otherPilots ? [['8739472184',true],['8813536582',true],['9009267070',true],['9005874165',true],['8809303579',true]] :
+  [['8886728756',true],['8885871759',true],['8886788497',false],['8886893266',false],['8885473599',true]];
+for (const [id, history] of maps) {
   const fields = 'id seriesId leagueId startDateTime durationSeconds parsedDateTime statsDateTime gameVersionId';
   const query = `query EwcClock { match(id:${id}) { ${fields} ${history ? 'players { playerSlot heroId kills }' : ''} } }`;
   const r = await capture('stratz-'+id, 'https://api.stratz.com/graphql', {method:'POST', headers:{
     Authorization:'Bearer '+token, 'Content-Type':'application/json', 'User-Agent':'STRATZ_API'
   }, body:JSON.stringify({query})});
-  if (r.status !== 200 || JSON.parse(r.body).errors?.length) break;
+  assert(r.status === 200 && !JSON.parse(r.body).errors?.length, 'STRATZ map unavailable: '+id);
   await new Promise(resolve => setTimeout(resolve,1200));
 }
+if (otherPilots) process.exit(0);
 for (const [name, target] of [['rulebook',pdf], ['rule-page',rules],
   ['od-8886728756','https://api.opendota.com/api/matches/8886728756'],
   ['od-8885871759','https://api.opendota.com/api/matches/8885871759'],

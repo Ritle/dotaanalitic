@@ -35,14 +35,14 @@ def body(receipt):
     return json.loads(receipt['body'])
 
 
-def clock_row(m, receipt, earlier):
+def clock_row(m, receipt, earlier, *, league=19785, version=188):
     payload = body(receipt)
     require(receipt['url'] == 'https://api.stratz.com/graphql' and not payload.get('errors'), 'Invalid STRATZ response')
     source = payload['data']['match']
     start, end = int(m['startedAtUs']), int(m['completedAtUs'])
     require(m['isPro'] is True and str(source['id']) == m['matchId'] and str(source['seriesId']) == m['seriesId']
-            and source['leagueId'] == 19785 and source['startDateTime'] * 10**6 == start
-            and start + source['durationSeconds'] * 10**6 == end and source['gameVersionId'] == 188,
+            and source['leagueId'] == league and source['startDateTime'] * 10**6 == start
+            and start + source['durationSeconds'] * 10**6 == end and source['gameVersionId'] == version,
             'Map, league, clocks or version differ')
     if earlier:
         slots = sorted((p['playerSlot'], p['heroId'], p['kills']) for p in source['players'])
