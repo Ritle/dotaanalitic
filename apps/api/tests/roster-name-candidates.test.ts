@@ -1,6 +1,14 @@
 import {expect,test} from 'vitest';
-import {rosterNameCandidates} from '../src/modules/upcoming/roster-name-candidates';
+import {recentMapNameCandidates,rosterNameCandidates} from '../src/modules/upcoming/roster-name-candidates';
 const candidates=(names:string[])=>names.map((name,i)=>({id:String(i+1),name,teamId:null,teamName:null}));
+test('recent professional map variants retain ties, map provenance and short-name boundaries',()=>{
+ const rows=candidates(['医者example','Alpha_The_Fourth','examplech','500']).map(account=>({account,
+  matchId:'900',startedAt:'2026-11-24T12:00:00.000Z',maps:2,teamName:'Team',nameAtMatch:null}));
+ expect(recentMapNameCandidates(rows,'Example').map(c=>c.id)).toEqual(['1','3']);
+ expect(recentMapNameCandidates(rows,'ATF')[0]).toMatchObject({id:'2',reason:expect.stringContaining('900')});
+ expect(recentMapNameCandidates(rows,'50')).toEqual([]);
+ expect(recentMapNameCandidates(rows,'')).toEqual([]);
+});
 test('short names require whole-token boundaries, including Unicode and numeric nicknames',()=>{
  expect(rosterNameCandidates(candidates(['Thiolicor','Oli','oli','OLIVER']),'Oli').map(p=>p.id)).toEqual(['2','3']);
  expect(rosterNameCandidates(candidates(['Thiolicor','SYN.Oli','Oli~','Oli2']),'Oli').map(p=>p.id)).toEqual(['2','3']);

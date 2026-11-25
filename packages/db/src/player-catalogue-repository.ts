@@ -45,6 +45,34 @@ export class PlayerCatalogueRepository{
    return [{id:identity.accountIds[0]!,name:p.nickname,localPlayerId:p.id,teamId:null,teamName:null,aliases:p.aliases,proMaps:p.n,
     ...(p.observed?{observedAt:p.observed.toISOString()}:{}),reason:'Подтверждённый локальный аккаунт; совпадение ника не подтверждает участие'}];});
  }
+ async recentTeamAccounts(openDotaTeamId:string|null,teamName:string|null){
+  if(!openDotaTeamId&&!teamName?.trim())return [];
+  // A unique name can scope suggestions when the owner has not linked the organization.
+  const teamFilter=openDotaTeamId?sql`opendota_team_id=${openDotaTeamId}::bigint`:sql`lower(name)=lower(${teamName?.trim()??''}) AND opendota_team_id IS NOT NULL`;
+  const rows=(await sql<{player_id:string;source_account_id:string;match_id:string;started_at:Date;maps:number;team_name:string;player_name_snapshot:string|null}>`
+   WITH organizations AS (SELECT id,name FROM teams WHERE ${teamFilter}),
+   recent AS (SELECT m.id,m.started_at,t.name AS team_name,t.id AS team_id,m.radiant_team_id=t.id AS radiant
+    FROM matches m JOIN organizations t ON t.id IN (m.radiant_team_id,m.dire_team_id)
+    WHERE (SELECT count(*) FROM organizations)=1 AND m.is_pro IS TRUE AND m.ingest_state<>'conflict'
+     AND m.radiant_win IS NOT NULL AND m.duration_seconds>0 AND m.started_at>=now()-interval '45 days'
+     AND m.started_at+make_interval(secs=>m.duration_seconds)<=now()
+    ORDER BY m.started_at DESC,m.id DESC LIMIT 10)
+   SELECT DISTINCT ON (mp.player_id,mp.source_account_id) mp.player_id,mp.source_account_id,r.id AS match_id,
+    r.started_at,r.team_name,mp.player_name_snapshot,count(*) OVER (PARTITION BY mp.player_id,mp.source_account_id)::int AS maps
+   FROM recent r JOIN match_players mp ON mp.match_id=r.id
+   WHERE mp.player_id IS NOT NULL AND mp.source_account_id IS NOT NULL AND (mp.team_id IS NULL OR mp.team_id=r.team_id)
+    AND NOT EXISTS (SELECT 1 FROM match_players other WHERE other.match_id=mp.match_id AND other.player_slot<>mp.player_slot
+     AND (other.player_id=mp.player_id OR other.source_account_id=mp.source_account_id))
+    AND ((r.radiant IS TRUE AND mp.player_slot BETWEEN 0 AND 4 AND mp.side='radiant')
+      OR (r.radiant IS NOT TRUE AND mp.player_slot BETWEEN 128 AND 132 AND mp.side='dire'))
+   ORDER BY mp.player_id,mp.source_account_id,r.started_at DESC,r.id DESC`.execute(this.db)).rows;
+  const cards=await this.cards(rows.map(row=>row.player_id));
+  return rows.flatMap(row=>{
+   const account=cards.find(c=>c.localPlayerId===row.player_id&&c.id===row.source_account_id);
+   return account?[{account,matchId:row.match_id,startedAt:row.started_at.toISOString(),maps:row.maps,
+    teamName:row.team_name,nameAtMatch:row.player_name_snapshot}]:[];
+  }).sort((a,b)=>b.startedAt.localeCompare(a.startedAt)||b.maps-a.maps);
+ }
  async search(query:string){
   const q=query.trim().toLowerCase();if(!q)return [];
   const ids=(await sql<{id:string}>`SELECT p.id FROM players p WHERE p.opendota_account_id::text=${q}

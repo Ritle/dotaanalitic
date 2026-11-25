@@ -12,6 +12,10 @@ const selected=ref(players.length===5?players.map(p=>p.providerPlayerId):players
 const accounts=ref<Record<string,RosterCatalogueCandidate|null>>(Object.fromEntries(players.map(p=>[p.providerPlayerId,
  (p.status==='suggested'||p.status==='linked')&&p.candidates.length===1&&!p.candidates[0]?.discovery?p.candidates[0]!:null])));
 const registry=ref(props.team.registrySha256),showLinked=ref(false),saving=ref(false),error=ref(''),conflict=ref(false);
+function mapOptions(playerId:string){
+ const taken=new Set(selected.value.filter(id=>id!==playerId).map(id=>accounts.value[id]?.id));
+ return props.team.recentAccounts?.filter(row=>!taken.has(row.account.id))??[];
+}
 const organisation=ref<RosterCatalogueCandidate|null>(null);
 const sourceTeam=props.team.binding?.source.team;
 const pairs=computed(()=>players.filter(p=>selected.value.includes(p.providerPlayerId)).flatMap(p=>{
@@ -46,6 +50,15 @@ async function save(){
   <div v-for="p in players" :key="p.providerPlayerId" v-show="p.status!=='linked'||showLinked||players.length!==5">
    <label><input v-model="selected" type="checkbox" :value="p.providerPlayerId"/> {{p.name??p.providerPlayerId}}</label>
    <span> · {{statuses[p.status]}}</span>
+   <details v-if="selected.includes(p.providerPlayerId)&&p.status!=='linked'&&mapOptions(p.providerPlayerId).length" :open="!accounts[p.providerPlayerId]">
+    <summary>Аккаунты из недавних pro-карт</summary>
+    <p class="hint">До 10 последних локальных карт команды за 45 дней. Выберите аккаунт, если узнаёте игрока.</p>
+    <ul><li v-for="hint in mapOptions(p.providerPlayerId)" :key="hint.account.id">
+     <button type="button" :aria-pressed="accounts[p.providerPlayerId]?.id===hint.account.id" @click="accounts[p.providerPlayerId]=hint.account">{{hint.account.name}} · ID {{hint.account.id}}</button>
+     {{hint.teamName}} · карт: {{hint.maps}} · <a :href="'https://www.opendota.com/matches/'+hint.matchId" target="_blank" rel="noopener noreferrer">{{new Date(hint.startedAt).toLocaleDateString('ru-RU')}}</a>
+     <span v-if="hint.nameAtMatch&&hint.nameAtMatch!==hint.account.name"> · в карте {{hint.nameAtMatch}}</span>
+    </li></ul>
+   </details>
    <RosterCataloguePicker v-if="selected.includes(p.providerPlayerId)" :model-value="accounts[p.providerPlayerId]??null" @update:model-value="accounts[p.providerPlayerId]=$event" kind="players" :catalogue-path="path" :label="'Аккаунт '+(p.name??p.providerPlayerId)" :initial-query="p.name??''" :suggestions="p.candidates" @source="observe"/>
   </div>
   <p>Игроков выбрано {{selected.length}} / 5 · разных аккаунтов {{new Set(pairs.map(p=>p.accountId)).size}} / 5</p>

@@ -1,7 +1,7 @@
 import {randomBytes,randomUUID} from 'node:crypto';
 import {beforeAll,afterAll,test,expect} from 'vitest';
 import type {FastifyInstance} from 'fastify';
-import {sql} from '@dota/db';
+import {PlayerCatalogueRepository,sql} from '@dota/db';
 import {testDatabase} from '../../../tests/helpers/postgres';
 import {syntheticSchedule,syntheticRosters,scheduleToken} from '../../../tests/helpers/upcoming';
 import {syntheticCatalogue} from '../../../tests/helpers/roster-catalogue';
@@ -25,12 +25,36 @@ beforeAll(async()=>{
 },30000);
 afterAll(async()=>{await app?.close();await database?.close();},30000);
 test('prepares tournament entrants before their pairing and never guesses the five from a nickname or shared registration',async()=>{
- expect((await post('apply',input())).statusCode).toBe(200);
+ const applied=await post('apply',input());expect(applied.statusCode).toBe(200);
+ const binding=applied.json(),player=binding.players[0],second=binding.players[1];
+ await sql`INSERT INTO heroes(id,localized_name,internal_name) VALUES(99001,'Synthetic hint','synthetic_hint')`.execute(database.db);
+ for(const [id,days,pro,slot,account] of [
+  [99001,1,true,128,player.accountId],[99002,2,true,0,player.accountId],[99003,3,false,128,player.accountId],
+  [99004,46,true,128,player.accountId],[99005,-1,true,128,player.accountId],[99006,1,true,128,second.accountId]
+ ] as const){
+  await sql`INSERT INTO matches(id,dire_team_id,started_at,duration_seconds,radiant_win,is_pro,ingest_state)
+   VALUES(${id},${binding.teamId},now()-make_interval(days=>${days}),60,true,${pro},'accepted')`.execute(database.db);
+  await sql`INSERT INTO match_players(match_id,player_slot,side,player_id,hero_id,source_account_id,player_name_snapshot)
+   VALUES(${id},${slot},${slot===128?'dire':'radiant'},${player.playerId},99001,${account},'Alpha_The_Fourth')`.execute(database.db);
+ }
+ const catalogue=new PlayerCatalogueRepository(database.db);
+ const hints=await catalogue.recentTeamAccounts('71',null);
+ expect(hints).toHaveLength(1);expect(hints[0]).toMatchObject({account:{id:player.accountId},maps:1,matchId:'99001'});
+ expect(await catalogue.recentTeamAccounts(null,binding.teamName)).toEqual(hints);
  const call=(id:string,action='prepare',payload:unknown={})=>app.inject({method:'POST',url:`/api/v1/upcoming/tournaments/71001/teams/${id}/catalogue/${action}`,headers:headers(),payload});
  const original=(await sql<{payload:{data:{providerTeamId:string;players:{providerPlayerId:string;name:string}[]}[]}}>`SELECT payload FROM upcoming_source_cache WHERE cache_key='tournament:71001'`.execute(database.db)).rows[0]!.payload;
  const first=original.data[0]!,newTeam={...first,providerTeamId:'74113',players:first.players.slice(0,5)};
  const write=async(data:typeof original.data)=>sql`UPDATE upcoming_source_cache SET payload=${JSON.stringify({...original,data})}::jsonb WHERE cache_key='tournament:71001'`.execute(database.db);
  try{
+  const secondTeam=original.data[1]!;
+  const renamed={...secondTeam,name:binding.teamName,players:secondTeam.players.map((p,i)=>i===0?{...p,name:'ATF'}:p)};
+  await write([renamed]);
+  const proposed=await call(renamed.providerTeamId);
+  expect(proposed.statusCode,proposed.body).toBe(200);
+  expect(proposed.json()).toMatchObject({status:'review',binding:null,recentAccounts:[{matchId:'99001'}]});
+  expect(proposed.json().players[0]).toMatchObject({status:'suggested',candidates:[{id:player.accountId,reason:expect.stringContaining('99001')}]});
+  await sql`INSERT INTO teams(name,opendota_team_id) VALUES(${binding.teamName},99001)`.execute(database.db);
+  expect(await catalogue.recentTeamAccounts(null,binding.teamName)).toEqual([]);
   expect((await app.inject({url:'/api/v1/upcoming/tournaments',headers:{cookie}})).json()).toContainEqual(expect.objectContaining({id:'71001',label:expect.stringContaining('финал')}));
   await write([...original.data,newTeam]);
   expect((await call('74113')).json()).toMatchObject({status:'review',binding:null});

@@ -1,5 +1,21 @@
-import type {RosterCatalogueCandidate} from '@dota/contracts';
+import type {RosterCatalogueCandidate,TournamentTeamPreparation} from '@dota/contracts';
 import {discoveryQuery} from '@dota/ingestion';
+
+/** Within recent team maps only, nickname variants may suggest a card for owner review. */
+export function recentMapNameCandidates(rows:NonNullable<TournamentTeamPreparation['recentAccounts']>,query:string){
+ const q=discoveryQuery(query);
+ if(!q)return [];
+ return rows.flatMap(row=>{
+  const names=[row.account.name,...row.account.aliases??[],row.nameAtMatch??''].map(discoveryQuery);
+  const matches=names.some(n=>{
+   if(n===q)return true;
+   const words=n.match(/[a-z0-9]+/g)??[];
+   if(/^[a-z]{3,5}$/.test(q)&&words.length===q.length&&words.map(w=>w[0]).join('')===q)return true;
+   return /^[a-z]{5,}$/.test(q)&&words.some(w=>w.startsWith(q)&&w.length<=q.length+2);
+  });
+  return matches?[{...row.account,reason:`Pro-карта ${row.matchId} · ${row.startedAt.slice(0,10)} · карт в выборке: ${row.maps}. Проверьте аккаунт.`}]:[];
+ });
+}
 
 /** Conservative automatic discovery only. A name never verifies an account or attendance. */
 export function rosterNameCandidates(candidates:readonly RosterCatalogueCandidate[],query:string):RosterCatalogueCandidate[]{

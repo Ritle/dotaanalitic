@@ -4,7 +4,7 @@ import {catalogueCandidates,catalogueDirectoryCandidates,catalogueTeamCandidate,
  OpenDotaTeamDirectoryClient,OpenDotaPlayerSearchClient,discoveryKey,discoveryQuery,discoveryCandidates,rankPlayerCandidatesByHistory,PostgresProviderBudget,type CatalogueObservation} from '@dota/ingestion';
 import {CatalogIdSchema,RosterCatalogueStateSchema,RosterCatalogueSearchResultSchema,RosterCataloguePreparedSchema,TournamentTeamPreparationSchema,type ExpectedTeam,type RosterCatalogueApply,type RosterCataloguePrepared,type RosterCatalogueState} from '@dota/contracts';
 import {UpcomingService} from './service.js';
-import {rosterNameCandidates} from './roster-name-candidates.js';
+import {recentMapNameCandidates,rosterNameCandidates} from './roster-name-candidates.js';
 import {readRosterRegistry} from '../catalog/roster-context-source.js';
 export type CatalogueProvider=(key:string,query?:string)=>Promise<unknown>;
 type TournamentTeam={tournamentId:string;teamId:string};
@@ -121,7 +121,20 @@ export class RosterCatalogueService{
     rosterSha256,registrySha256:null,requestId:randomUUID(),confirmedByOwner:true},'previously_verified_player_links');
    return TournamentTeamPreparationSchema.parse({...base,binding,revision:binding.revision,status:'ready'});
   }
-  return TournamentTeamPreparationSchema.parse({...base,registrySha256,players,status:'review'});
+  const organization=state.binding?.source.team;
+  const recentAccounts=await new PlayerCatalogueRepository(this.db).recentTeamAccounts(
+   organization?.provider==='opendota'?organization.externalTeamId:null,team.name);
+  const linked=new Set(players.filter(p=>p.status==='linked').flatMap(p=>p.candidates.map(c=>c.id)));
+  for(const player of players){
+   if(player.candidates.length||!['not_found','source_unavailable'].includes(player.status))continue;
+   const options=recentMapNameCandidates(recentAccounts,player.name??'').filter(c=>!linked.has(c.id)).slice(0,25);
+   if(options.length){
+    player.candidates=options;
+    player.status=options.length===1?'suggested':'ambiguous';
+    delete player.reason;
+   }
+  }
+  return TournamentTeamPreparationSchema.parse({...base,registrySha256,players,recentAccounts,status:'review'});
  }
  async search(matchId:Scope,kind:'teams'|'players',query:string){await this.context(matchId);
   if(kind==='players')return this.players(query);
