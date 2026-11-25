@@ -21,13 +21,16 @@ REPORT = Path('docs/evidence/s3-04-h3-series-request-plan.json')
 BATCH_SIZE = 3
 
 
-def expected_build(mid, starts, builds, anchors, dated):
+def expected_build(mid, starts, builds, anchors, dated, intervals=None):
     if mid in builds or not anchors:
         return builds.get(mid)
     if mid in dated:
-        return dated[mid]
-    nearest = min(anchors, key=lambda i: (abs(starts[i] - starts[mid]), starts[i], i))
-    return builds[nearest]
+        build = dated[mid]
+    else:
+        nearest = min(anchors, key=lambda i: (abs(starts[i] - starts[mid]), starts[i], i))
+        build = builds[nearest]
+    bounds = (intervals or {}).get(build)
+    return build if not bounds or bounds[0] <= starts[mid] < bounds[1] else None
 
 
 def donor_options(target, pool, clocks, builds, hypothesis):
@@ -169,8 +172,10 @@ def rank_events(base, catalogue, sources, builds, clocks, ready, membership=None
         for row in rows:
             groups[row['series']].append(row['id'])
         anchors = [mid for mid in builds if meta[mid]['leagueId'] == league]
-        expected = {m['matchId']: expected_build(m['matchId'], starts, builds, anchors, dated)
-                    for m in eligible_history[league]}
+        def hypothesis(mid):
+            return expected_build(mid, starts, builds, anchors, dated, sources.get('requestBuildIntervals'))
+
+        expected = {m['matchId']: hypothesis(m['matchId']) for m in eligible_history[league]}
         pools = defaultdict(list)
         for m in eligible_history[league]:
             pools[expected[m['matchId']]].append(m)
@@ -187,7 +192,7 @@ def rank_events(base, catalogue, sources, builds, clocks, ready, membership=None
             if not pending:
                 excluded['alreadyCovered'] += 1
                 continue
-            hypotheses = {expected_build(mid, starts, builds, anchors, dated) for mid in ids}
+            hypotheses = {hypothesis(mid) for mid in ids}
             if len(hypotheses) != 1:
                 excluded['multipleBuildHypotheses'] += 1
                 continue
@@ -212,7 +217,7 @@ def rank_events(base, catalogue, sources, builds, clocks, ready, membership=None
             by_build[build].append(dict(series=key, targets=sorted(ids), pending=pending,
                                         options=options, confirmed=confirmed))
         batches = [dict(buildHypothesis=build, **event_batch(gs, builds, clocks, starts, maps))
-                   for build, gs in sorted(by_build.items())]
+                   for build, gs in sorted(by_build.items(), key=lambda item: (item[0] is None, item[0]))]
         require(sum(b['candidateSeries'] for b in batches)+sum(excluded.values()) == len(groups),
                 'Series denominator differs')
         results.append(dict(window=window, leagueId=league, name=events[league]['name'].strip(),

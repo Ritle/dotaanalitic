@@ -79,11 +79,15 @@ def exact_profiles(src, names):
     crc, size = src['birmSource']['indices']['6725']['entries']['scripts/npc/npc_heroes.txt']
     require([zlib.crc32(birm),len(birm)] == [int(crc,16),size], 'Client 6725 archive index mismatch')
     binaries = {'6725':birm,'6852':base64.b64decode(src['ewcSource']['files']['6852']['scripts/npc/npc_heroes.txt'],validate=True)}
+    for build, index_sha in src.get('matchingBirminghamIndices', {}).items():
+        require(build not in binaries and index_sha == src['birmSource']['indices']['6725']['sha256'],
+                'Different client package index')
+        binaries[build] = birm
     for c in src['mayRefs']:
         build = c['commit']['message'].strip().removeprefix('Client ')
         require(build in {'6787','6788','6789','6790'} and build not in binaries, 'Unknown May client')
         binaries[build] = raw(src['mayClient'],c['sha']) if build == '6787' else src[build]
-    require(len(binaries) == 6, 'Missing client revision')
+    require({'6725','6787','6788','6789','6790','6852'} <= binaries.keys(), 'Missing client revision')
     # Several revisions contain identical bytes. Parse a file only once.
     parsed = {}
     profiles = {}
