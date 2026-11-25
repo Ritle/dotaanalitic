@@ -84,8 +84,17 @@ test('whole-meeting mode is explicit and cannot silently create a first-map fore
  await page.setViewportSize({width:360,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  await quick(page).screenshot({path:'.tools/s309-series-mobile.png'});
 });
-test('one click prepares the map and displays the result in the selected meeting; reload only reads',async({page})=>{
- await prepare(page);let writes=0;page.on('request',r=>{if(r.method()==='POST'&&r.url().endsWith('/70001/forecast'))writes++;});
+test('tournament card opens the saved fives and one click saves the first-map result; reload only reads',async({page})=>{
+ await prepare(page,true,false);
+ await page.goto('/tournament-rosters/71001');
+ const alpha=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Alpha',exact:true})});
+ await expect(alpha.getByText('Роли обеих команд подтверждены',{exact:true})).toBeVisible();
+ await alpha.locator('a[href="/upcoming?match=70001"]').click();
+ await expect(page).toHaveURL(/\/upcoming\?match=70001$/);
+ for(const slot of ['A','B'])await expect(card(page,slot)).toContainText('Выбрано 5 / 5');
+ await expect(confirm(page)).toHaveAttribute('aria-pressed','true');
+ await page.getByText('Отдельный прогноз первой карты',{exact:true}).click();
+ let writes=0;page.on('request',r=>{if(r.method()==='POST'&&r.url().endsWith('/70001/forecast'))writes++;});
  await getForecast(page).click();await expect(quick(page).getByRole('article',{name:'Сохранённый расчёт',exact:true})).toContainText('Нет активной проверенной модели');
  expect(page.url()).toContain('/upcoming');expect(writes).toBe(1);
  await expect(quick(page).getByRole('region',{name:'Сохранённый состав A',exact:true})).toHaveCount(0);
@@ -95,7 +104,7 @@ test('one click prepares the map and displays the result in the selected meeting
  expect((await sql`SELECT * FROM upcoming_forecast_preparations`.execute(database.db)).rows).toHaveLength(1);
  await quick(page).screenshot({path:'test-results/quick-forecast-desktop.png'});
  await page.setViewportSize({width:360,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);await quick(page).screenshot({path:'test-results/quick-forecast-mobile.png'});
- await page.reload();await page.getByRole('button',{name:'Выбрать',exact:true}).click();
+ await page.reload();
  await expect(quick(page).getByRole('article',{name:'Сохранённый расчёт',exact:true})).toBeVisible();expect(writes).toBe(1);
  await quick(page).getByRole('link',{name:'Открыть журнал прогнозов →',exact:true}).click();
  await expect(page.getByRole('region',{name:'Текущие прогнозы',exact:true})).toContainText('Прогноз не выдан');
