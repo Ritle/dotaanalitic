@@ -10,3 +10,7 @@ export const LineupTemplateSchema=z.object({teamId:CatalogIdSchema,revision:z.nu
 export const LineupTemplateReportSchema=z.object({teamId:CatalogIdSchema,current:LineupTemplateSchema.nullable(),history:z.array(LineupTemplateSchema).max(20),hasMore:z.boolean()}).strict();
 export type LineupTemplateWrite=z.infer<typeof LineupTemplateWriteSchema>;
 export type LineupTemplate=z.infer<typeof LineupTemplateSchema>;
+export function templateMatchesPlayers(teamId:string,playerIds:readonly (string|null)[],template:LineupTemplate|null|undefined):template is LineupTemplate{
+ return !!template&&template.teamId===teamId&&playerIds.length===5&&new Set(playerIds).size===5&&
+  TemplateLineupSchema.safeParse(template.lineup).success&&template.lineup.every(p=>playerIds.includes(p.playerId));
+}

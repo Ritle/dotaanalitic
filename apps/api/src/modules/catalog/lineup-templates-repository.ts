@@ -5,6 +5,10 @@ const record=(r:Row)=>LineupTemplateSchema.parse({teamId:r.team_id,revision:r.re
 export class LineupTemplateError extends Error{constructor(readonly code:'not_found'|'conflict'|'forbidden'|'invalid'){super(code);}}
 export class LineupTemplateRepository{
  constructor(private readonly db:Db){}
+ async current(teamId:string){
+  const row=(await sql<Row>`SELECT * FROM owner_lineup_templates WHERE team_id=${teamId} ORDER BY revision DESC LIMIT 1`.execute(this.db)).rows[0];
+  return row?record(row):null;
+ }
  async report(teamId:string){
   if(!(await sql`SELECT id FROM teams WHERE id=${teamId}`.execute(this.db)).rows.length)throw new LineupTemplateError('not_found');
   const rows=(await sql<Row>`SELECT * FROM owner_lineup_templates WHERE team_id=${teamId} ORDER BY revision DESC LIMIT 21`.execute(this.db)).rows;

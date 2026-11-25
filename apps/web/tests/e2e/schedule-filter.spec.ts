@@ -104,6 +104,8 @@ test('opens a dated tournament match at role review and handles a link to a runn
  const card=page.locator('article').filter({has:page.getByRole('heading',{name:'Synthetic team',exact:true})});
  const action=card.getByRole('link',{name:'Проверить роли — Synthetic A1 — Synthetic rival',exact:true});
  await expect(action).toHaveAttribute('href','/upcoming?match=1001');
+ await expect(card.getByText('Проверьте состав · Synthetic A1', {exact:true})).toBeVisible();
+ await expect(card.getByText('Проверьте состав · Synthetic rival', {exact:true})).toBeVisible();
  await expect(card.getByRole('link',{name:/Проверить роли/})).toHaveCount(1);
  await action.click();
  await expect(page).toHaveURL(/\/upcoming\?match=1001$/);

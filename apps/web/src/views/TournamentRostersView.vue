@@ -2,10 +2,10 @@
 import {computed,ref,watch,onMounted,onBeforeUnmount} from 'vue';
 import {useRoute,useRouter} from 'vue-router';
 import {useQueryClient} from '@tanstack/vue-query';
-import {TournamentRosterOptionsSchema,TournamentTeamPreparationSchema,UpcomingRostersResponseSchema,SchedulePageResponseSchema,type TournamentTeamPreparation,type ExpectedTeam} from '@dota/contracts';
+import {TournamentRosterOptionsSchema,TournamentTeamPreparationSchema,UpcomingRostersResponseSchema,SchedulePageResponseSchema,type TournamentTeamPreparation,type ExpectedTeam,type UpcomingMatch} from '@dota/contracts';
 import {ownerAuth,accountAccess} from '../auth';
 import {readCatalog,dateLabel,moscowDateLabel} from '../catalog';
-import {upcomingParticipants} from '../upcoming-participants';
+import {upcomingParticipants,upcomingTeamLabel} from '../upcoming-participants';
 import TournamentTeamReview from '../components/TournamentTeamReview.vue';
 import TournamentHistoryOrganization from '../components/TournamentHistoryOrganization.vue';
 import TournamentHistoryComparison from '../components/TournamentHistoryComparison.vue';
@@ -17,13 +17,14 @@ const options=ref<ReturnType<typeof TournamentRosterOptionsSchema.parse>>([]),te
 const selectedTournament=computed(()=>options.value.find(o=>o.id===tournament.value));
 const missing=computed(()=>selectedTournament.value?.opponents.filter(o=>!teams.value.some(t=>t.providerTeamId===o.providerTeamId))??[]);
 const matchesByTeam=computed(()=>{
- const result=new Map<string,{id:string;scheduledAt:string;label:string;canReviewRoles:boolean}[]>();
+ const result=new Map<string,{id:string;scheduledAt:string;label:string;needsRoleReview:boolean;roles:ReturnType<typeof matchRoleReadiness>|null}[]>();
  for(const match of selectedTournament.value?.matches??[]){
   const pairing=upcomingParticipants(match);
+  const roles=owner.value&&pairing.complete?matchRoleReadiness(pairing.teams):null;
   for(const team of pairing.teams){
    const rows=result.get(team.providerTeamId)??[];
    if(rows.length===3)continue;
-   rows.push({id:match.providerMatchId,scheduledAt:match.scheduledAt,label:pairing.label,canReviewRoles:pairing.complete});
+   rows.push({id:match.providerMatchId,scheduledAt:match.scheduledAt,label:pairing.label,needsRoleReview:!!roles&&roles.tone!=='success',roles});
    result.set(team.providerTeamId,rows);
   }
  }
@@ -41,6 +42,31 @@ const historyTeamIds=computed(()=>Object.fromEntries(Object.entries(prepared.val
  return [id,historyTeamId];
 })));
 const source=ref(''),fresh=ref(false),rosterHash=ref('');
+function matchRoleReadiness(opponents:UpcomingMatch['opponents']){
+ const sides=opponents.map(opponent=>({opponent,preparation:prepared.value[opponent.providerTeamId]}));
+ if(loading.value&&sides.some(({opponent,preparation})=>!preparation&&!errors.value[opponent.providerTeamId])){
+  return {tone:'hint',messages:['Проверяем составы и роли…']};
+ }
+ const bindings=sides.flatMap(({preparation})=>preparation?.binding?.usable?[preparation.binding]:[]);
+ const players=bindings.flatMap(binding=>binding.players);
+ if(bindings.length===2&&(bindings[0]!.teamId===bindings[1]!.teamId||
+   new Set(players.map(p=>p.playerId)).size!==10||new Set(players.map(p=>p.accountId)).size!==10||
+   new Set(players.map(p=>p.providerPlayerId)).size!==10)){
+  return {tone:'warning',messages:['Проверьте составы обеих команд · сохранённые связи пересекаются']};
+ }
+ const messages=sides.flatMap(({opponent,preparation})=>{
+  const name=upcomingTeamLabel(opponent);
+  if(!fresh.value||errors.value[opponent.providerTeamId])return ['Проверка недоступна · '+name];
+  if(preparation?.status!=='ready'||!preparation.binding?.usable)return ['Проверьте состав · '+name];
+  switch(preparation.roleReadiness){
+   case 'confirmed':return [];
+   case 'lineup_changed':return ['Проверьте роли для новой пятёрки · '+name];
+   case 'not_confirmed':return ['Роли ещё не подтверждены · '+name];
+   default:return ['Проверка ролей недоступна · '+name];
+  }
+ });
+ return messages.length?{tone:'warning',messages}:{tone:'success',messages:['Роли обеих команд подтверждены']};
+}
 const lifetime=new AbortController();
 let controller=new AbortController();
 onBeforeUnmount(()=>{lifetime.abort();controller.abort();});
@@ -226,9 +252,10 @@ function historyFinished(id:string){
      <ul>
       <li v-for="match in matchesByTeam.get(team.providerTeamId)" :key="match.id">
        {{moscowDateLabel(match.scheduledAt)}} · {{match.label}}
+       <span v-for="notice in match.roles?.messages" :key="notice" class="role-status" :class="match.roles?.tone">{{notice}}</span>
        <RouterLink :to="{path:'/upcoming',query:{match:match.id}}"
-        :aria-label="(owner&&match.canReviewRoles?'Проверить роли':'Открыть матч')+' — '+match.label">
-        {{owner&&match.canReviewRoles?'Проверить роли':'Открыть матч'}}
+        :aria-label="(match.needsRoleReview?'Проверить роли':'Открыть матч')+' — '+match.label">
+        {{match.needsRoleReview?'Проверить роли':'Открыть матч'}}
        </RouterLink>
       </li>
      </ul>
@@ -249,4 +276,6 @@ function historyFinished(id:string){
 .team-matches ul{padding-inline-start:var(--space-4)}
 .team-matches li{margin-block:var(--space-2)}
 .team-matches a{display:block}
+.role-status{display:block}
+.role-status.success{color:var(--color-success)}
 </style>

@@ -65,11 +65,14 @@ const TournamentHistoryComparisonSchema=z.object({
  mapPlayers:z.array(z.object({accountId:Steam32Schema,name:z.string().nullable()}).strict()).length(5)
 }).strict();
 export type TournamentHistoryComparison=z.infer<typeof TournamentHistoryComparisonSchema>;
+const TournamentRoleReadinessSchema=z.enum(['confirmed','not_confirmed','lineup_changed','unavailable']);
+export type TournamentRoleReadiness=z.infer<typeof TournamentRoleReadinessSchema>;
 export const TournamentTeamPreparationSchema=z.object({
  providerTeamId:Id, rosterSha256:Sha, registrySha256:Sha.nullable(), revision:z.number().int().nonnegative(),
  status:z.enum(['ready','review','incomplete']), players:z.array(RosterCataloguePreparedPlayerSchema).max(30),
  historyOrganization:TournamentHistoryOrganizationSchema.optional(),
  historyComparison:TournamentHistoryComparisonSchema.nullable().optional(),
+ roleReadiness:TournamentRoleReadinessSchema.optional(),
  recentAccounts:z.array(z.object({
   account:RosterCatalogueCandidateSchema, teamName:z.string(), matchId:Id, startedAt:Time,
   maps:z.number().int().min(1).max(10), nameAtMatch:z.string().nullable(),sharedRoster:z.literal(true).optional()
