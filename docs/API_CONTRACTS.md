@@ -8,6 +8,8 @@
 
 Подтверждённый источник содержит `decisionId`. Владелец может отозвать его через `POST /upcoming/tournaments/:id/teams/:teamId/catalogue/reset-organization` с CSRF и телом `{decisionId}`. Успешный отзыв возвращает `{status:'reset'}`. Повторный отзыв допустим до подтверждения другого источника. Устаревший ID при новом подтверждении возвращает HTTP 409. Отозванное решение хранится в БД. Последующий `prepare` исключает этот ID OpenDota из автоматического подбора.
 
+Ручной поиск использует `POST /upcoming/tournaments/:id/teams/:teamId/catalogue/search` с `{kind:'teams',query}`. `POST /upcoming/tournaments/:id/teams/:teamId/catalogue/select-organization` принимает `{externalTeamId, rosterSha256, confirmedByOwner:true, requestId}`. Сервер проверяет числовой профиль OpenDota и сохраняет его хеш и время получения. Результат содержит `basis:'owner_selected_profile'`, `matchIds:[]` и `decisionId`. После отмены решение можно принять заново с новым `requestId`. Повтор старого запроса возвращает конфликт.
+
 ## S3-04 — сохранение исследовательского расчёта драфта (2026-11-14)
 
 Owner-only `POST /scenarios/:id/draft-captures` после commit capture автоматически

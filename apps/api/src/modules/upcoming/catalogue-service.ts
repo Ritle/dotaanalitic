@@ -173,7 +173,20 @@ export class RosterCatalogueService{
   const rejected=await this.repository.rejectedHistoryOrganizations(owner,scope.teamId);
   const current=await local.resolveHistoryTeam(null,team.name,verified,rejected);
   if(current?.externalTeamId!==externalTeamId||!current.matchIds)throw new RosterCatalogueError('conflict');
-  return this.repository.confirmHistoryOrganization(owner,scope.teamId,scope.tournamentId,rosterSha,externalTeamId,current.matchIds);
+  return this.repository.confirmHistoryOrganization(owner,scope.teamId,scope.tournamentId,rosterSha,externalTeamId,{matchIds:current.matchIds});
+ }
+ async selectTournamentOrganization(owner:string,scope:TournamentTeam,externalTeamId:string,rosterSha:string,requestId:string){
+  const {rosters}=await this.context(scope);
+  if(rosters?.status!=='ready'||rosters.snapshot?.source.payloadSha256!==rosterSha)throw new RosterCatalogueError('source_changed');
+  const saved=await this.repository.historyOrganization(owner,scope.teamId);
+  if(saved?.decisionId===requestId&&saved.externalTeamId===externalTeamId)return saved;
+  const binding=await this.repository.latest(owner,scope.teamId);
+  if(saved||binding?.source.team?.provider==='opendota'||await this.repository.historyDecisionUsed(requestId))throw new RosterCatalogueError('conflict');
+  const observation=await this.source('team:'+externalTeamId);
+  const candidate=catalogueTeamCandidate(observation,externalTeamId);
+  if(!candidate)throw new RosterCatalogueError('invalid');
+  const profile={name:candidate.name,fetchedAt:observation.source.fetchedAt,payloadSha256:observation.source.payloadSha256};
+  return this.repository.confirmHistoryOrganization(owner,scope.teamId,scope.tournamentId,rosterSha,externalTeamId,{profile,requestId});
  }
  async resetTournamentOrganization(owner:string,scope:TournamentTeam,decisionId:string){
   await this.context(scope);

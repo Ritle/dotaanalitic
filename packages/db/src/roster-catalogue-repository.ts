@@ -6,32 +6,53 @@ import {RoleProfileRepository} from './role-profile-repository.js';
 import {PlayerCatalogueRepository} from './player-catalogue-repository.js';
 import {appendAliasEvidence} from './identity-repository.js';
 export class RosterCatalogueError extends Error{constructor(readonly code:'invalid'|'conflict'|'source_unavailable'|'source_changed'){super(code);}}
+type HistoryEvidence={matchIds:string[]}|{profile:{name:string;fetchedAt:string;payloadSha256:string};requestId:string};
 export class RosterCatalogueRepository{
  constructor(private readonly db:Db){}
  async historyOrganization(owner:string,pandaTeamId:string){
-  const result=await sql<{externalTeamId:string;name:string;matchIds:string[];decisionId:string}>`
-   SELECT h.opendota_team_id AS "externalTeamId",t.name,h.match_ids AS "matchIds",h.decision_id AS "decisionId"
+  const result=await sql<{externalTeamId:string;name:string;matchIds:string[];decisionId:string;manual:boolean}>`
+   SELECT h.opendota_team_id AS "externalTeamId",t.name,h.match_ids AS "matchIds",h.decision_id AS "decisionId",
+    h.profile_sha256 IS NOT NULL AS manual
    FROM tournament_history_organizations h JOIN teams t ON t.opendota_team_id=h.opendota_team_id
    WHERE h.owner_user_id=${owner}::uuid AND h.panda_team_id=${pandaTeamId} AND h.revoked_at IS NULL`.execute(this.db);
-  return result.rows[0]?{status:'confirmed' as const,...result.rows[0]}:null;
+  if(!result.rows[0])return null;
+  const {manual,...decision}=result.rows[0];
+  return {status:'confirmed' as const,...decision,...(manual?{basis:'owner_selected_profile' as const}:{})};
  }
  async rejectedHistoryOrganizations(owner:string,teamId:string){
   const result=await sql<{opendota_team_id:string}>`SELECT opendota_team_id FROM tournament_history_organizations
    WHERE owner_user_id=${owner}::uuid AND panda_team_id=${teamId} AND revoked_at IS NOT NULL`.execute(this.db);
   return result.rows.map(row=>row.opendota_team_id);
  }
- async confirmHistoryOrganization(owner:string,teamId:string,tournamentId:string,rosterSha:string,externalId:string,matchIds:string[]){
+ async historyDecisionUsed(decisionId:string){
+  const result=await sql`SELECT decision_id FROM tournament_history_organizations WHERE decision_id=${decisionId}::uuid`.execute(this.db);
+  return result.rows.length>0;
+ }
+ async confirmHistoryOrganization(owner:string,teamId:string,tournamentId:string,rosterSha:string,externalId:string,evidence:HistoryEvidence){
   return this.db.transaction().execute(async tx=>{
    await sql`SELECT pg_advisory_xact_lock(hashtextextended(${`history-organization:${owner}:${teamId}`},0))`.execute(tx);
    const roster=await sql`SELECT cache_key FROM upcoming_source_cache WHERE cache_key=${'tournament:'+tournamentId}
     AND payload#>>'{source,payloadSha256}'=${rosterSha} AND expires_at>clock_timestamp() FOR SHARE`.execute(tx);
    if(!roster.rows.length)throw new RosterCatalogueError('source_changed');
-   await sql`INSERT INTO tournament_history_organizations(owner_user_id,panda_team_id,tournament_id,roster_sha256,opendota_team_id,match_ids)
-    VALUES(${owner}::uuid,${teamId},${tournamentId},${rosterSha},${externalId},${matchIds}::bigint[])
-    ON CONFLICT DO NOTHING`.execute(tx);
-   const saved=await new RosterCatalogueRepository(tx).historyOrganization(owner,teamId);
-   if(saved?.externalTeamId!==externalId)throw new RosterCatalogueError('conflict');
-   return saved;
+   const repo=new RosterCatalogueRepository(tx);
+   const active=await repo.historyOrganization(owner,teamId);
+   if(active){
+    if(active.externalTeamId===externalId&&(!('profile' in evidence)||active.decisionId===evidence.requestId))return active;
+    throw new RosterCatalogueError('conflict');
+   }
+   const manual='profile' in evidence?evidence:null;
+   if(manual){
+    await sql`INSERT INTO teams(opendota_team_id,name,synced_at) VALUES(${externalId},${manual.profile.name},${manual.profile.fetchedAt})
+     ON CONFLICT(opendota_team_id) DO NOTHING`.execute(tx);
+   }else if((await repo.rejectedHistoryOrganizations(owner,teamId)).includes(externalId))throw new RosterCatalogueError('conflict');
+   const matchIds='matchIds' in evidence?evidence.matchIds:[];
+   const inserted=await sql`INSERT INTO tournament_history_organizations(
+     owner_user_id,panda_team_id,tournament_id,roster_sha256,opendota_team_id,match_ids,decision_id,profile_sha256,profile_fetched_at)
+    VALUES(${owner}::uuid,${teamId},${tournamentId},${rosterSha},${externalId},${matchIds}::bigint[],
+     ${manual?.requestId??randomUUID()}::uuid,${manual?.profile.payloadSha256??null},${manual?.profile.fetchedAt??null})
+    ON CONFLICT DO NOTHING RETURNING decision_id`.execute(tx);
+   if(!inserted.rows.length)throw new RosterCatalogueError('conflict');
+   return repo.historyOrganization(owner,teamId);
   });
  }
  async resetHistoryOrganization(owner:string,teamId:string,decisionId:string){

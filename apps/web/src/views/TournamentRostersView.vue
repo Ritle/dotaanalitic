@@ -86,11 +86,15 @@ async function resetHistory(id:string){
  resetTeam.value=id;
  await prepare(id,controller.signal);
 }
-function confirmedHistory(id:string,organization:NonNullable<TournamentTeamPreparation['historyOrganization']>){
+async function confirmedHistory(id:string,organization:NonNullable<TournamentTeamPreparation['historyOrganization']>){
  const team=prepared.value[id];
  if(!team)return;
  team.historyOrganization=organization;
  if(resetTeam.value===id)resetTeam.value='';
+ if('basis' in organization){
+  if(expanded.value===id)expanded.value='';
+  await prepare(id,controller.signal);
+ }
 }
 </script>
 <template>
@@ -112,8 +116,8 @@ function confirmedHistory(id:string,organization:NonNullable<TournamentTeamPrepa
    <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||errors[team.providerTeamId]}">
     <h2>{{team.name??'Команда '+team.providerTeamId}}</h2>
     <p v-if="resetTeam===team.providerTeamId" role="status">{{prepared[team.providerTeamId]&&!prepared[team.providerTeamId]?.historyOrganization?'Привязка отменена. Других предложений OpenDota по картам пока нет.':'Привязка отменена.'}}</p>
-    <TournamentHistoryOrganization v-if="owner&&prepared[team.providerTeamId]?.historyOrganization"
-     :organization="prepared[team.providerTeamId]!.historyOrganization!" :path="teamPath(team.providerTeamId)" :roster-sha256="rosterHash"
+    <TournamentHistoryOrganization v-if="owner&&!errors[team.providerTeamId]&&prepared[team.providerTeamId]&&(prepared[team.providerTeamId]?.historyOrganization||prepared[team.providerTeamId]?.binding?.source.team?.provider!=='opendota')"
+     :organization="prepared[team.providerTeamId]?.historyOrganization" :path="teamPath(team.providerTeamId)" :roster-sha256="rosterHash" :team-name="team.name??''"
      @confirmed="confirmedHistory(team.providerTeamId,$event)" @reset="resetHistory(team.providerTeamId)"/>
     <p v-if="errors[team.providerTeamId]" role="alert">{{errors[team.providerTeamId]}} <button @click="prepare(team.providerTeamId,controller.signal)">Повторить проверку</button></p>
     <template v-else-if="prepared[team.providerTeamId]?.status==='ready'">

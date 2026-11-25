@@ -153,5 +153,35 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   const reviewed=await sql<{active:boolean}>`SELECT revoked_at IS NULL AS active FROM tournament_history_organizations
    WHERE panda_team_id=74114 ORDER BY opendota_team_id`.execute(database.db);
   expect(reviewed.rows).toEqual([{active:false},{active:true}]);
+  const manual=(externalTeamId:string)=>({externalTeamId,rosterSha256:rosterSha,requestId:randomUUID(),confirmedByOwner:true});
+  // Manual selection is available for an already prepared five, with only profile evidence.
+  await write([{...newTeam,name:'Different name for the ready five'}]);
+  expect((await call('74113','search',{kind:'teams',query:'Profile-only'})).json().items).toContainEqual(expect.objectContaining({id:'704'}));
+  expect((await call('74113','search',{kind:'teams',query:'704'})).json().items).toContainEqual(expect.objectContaining({id:'704'}));
+  const beforeInvalid=(await call('74113')).json().historyOrganization;
+  expect((await call('74113','select-organization',{...manual('704'),rosterSha256:'a'.repeat(64)})).statusCode).toBe(409);
+  expect((await call('74113','select-organization',manual('999999'))).statusCode).toBe(503);
+  expect((await call('74113')).json().historyOrganization).toEqual(beforeInvalid);
+  const selection=manual('704');
+  const savedManual=await call('74113','select-organization',selection);
+  expect(savedManual.statusCode,savedManual.body).toBe(200);
+  expect(savedManual.json()).toMatchObject({decisionId:selection.requestId,status:'confirmed',basis:'owner_selected_profile',externalTeamId:'704',matchIds:[]});
+  expect((await call('74113','select-organization',selection)).json()).toEqual(savedManual.json());
+  expect((await call('74113','select-organization',manual('71'))).statusCode).toBe(409);
+  expect((await call('74113')).json()).toMatchObject({status:'ready',binding:{usable:true,revision:1}});
+  expect((await call('74113','reset-organization',{decisionId:selection.requestId})).statusCode).toBe(200);
+  expect((await call('74113','select-organization',selection)).statusCode).toBe(409);
+  const restored=await call('74113','select-organization',manual('71'));
+  expect(restored.statusCode,restored.body).toBe(200);
+  expect(restored.json()).toMatchObject({basis:'owner_selected_profile',externalTeamId:'71'});
+  const proof=await sql`SELECT profile_sha256,profile_fetched_at FROM tournament_history_organizations WHERE decision_id=${selection.requestId}::uuid`.execute(database.db);
+  expect(proof.rows).toMatchObject([{profile_sha256:expect.stringMatching(/^[a-f0-9]{64}$/),profile_fetched_at:expect.any(Date)}]);
+  await write([entrant]);
+  expect((await call('74114','reset-organization',{decisionId:replacement.json().decisionId})).statusCode).toBe(200);
+  const manualHistory=await call('74114','select-organization',manual('71'));
+  expect(manualHistory.statusCode,manualHistory.body).toBe(200);
+  const sharedHistory=await app.inject({method:'POST',url:secondEventRoute+'prepare',headers:headers(),payload:{}});
+  expect(sharedHistory.json()).toMatchObject({status:'review',binding:null,
+   historyOrganization:{basis:'owner_selected_profile',externalTeamId:'71'},recentAccounts:expect.arrayContaining([expect.objectContaining({teamName:binding.teamName})])});
  }finally{await write(original.data);}
 });
