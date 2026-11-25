@@ -60,7 +60,12 @@ test('comparison prepares missing personal history once, keeps local report and 
  await compare(page).click();await expect(result(page)).toBeVisible();await expect(panel).toHaveCount(0);expect(posts).toBe(before);expect(sourceCalls).toHaveLength(calls);
 });
 test('a late preparation response cannot restore a comparison after lineup edits',async({page})=>{
- await prepare(page);await confirm(page).click();let unblock:()=>void=()=>undefined;const paused=new Promise<void>(r=>unblock=r);
+ await prepare(page);
+ const confirmation=confirm(page);
+ await expect.poll(async()=>await confirmation.isEnabled()||(await confirmation.getAttribute('aria-pressed'))==='true').toBe(true);
+ if(await confirmation.isEnabled())await confirmation.click();
+ await expect(confirmation).toHaveAttribute('aria-pressed','true');
+ let unblock:()=>void=()=>undefined;const paused=new Promise<void>(r=>unblock=r);
  await page.route('**/api/v1/players/comparison-history',async route=>{const response=await route.fetch();await paused;await route.fulfill({response}).catch(()=>undefined);});
  await compare(page).click();await expect(result(page)).toBeVisible();await page.getByLabel('A: замена игрока 1',{exact:false}).check();unblock();
  await expect(result(page)).toHaveCount(0);await expect(page.getByRole('region',{name:'Подготовка истории для сравнения',exact:true})).toHaveCount(0);await expect(compare(page)).toBeDisabled();

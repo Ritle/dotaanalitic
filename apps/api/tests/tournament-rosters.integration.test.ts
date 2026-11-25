@@ -19,12 +19,16 @@ const input=()=>({requestId:randomUUID(),providerTeamId:'74001',teamId:'71',expe
 beforeAll(async()=>{
  database=await testDatabase();const password=randomBytes(24).toString('base64url');await new AuthService(database.db).provision('synthetic-bridge',password);
  app=await buildApp(readConfig({DATABASE_URL:database.url,PANDASCORE_API_TOKEN:scheduleToken}),{db:database.db,logger:false,catalogueProvider:async (key,query)=>{
+  if(key==='team:705'){
+   const rawBody=JSON.stringify({team_id:705,name:'Synthetic Dire'});
+   return {rawBody,source:{endpoint:'/teams/705',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
+  }
   if(!key.startsWith('map:'))return fixture.provider(key,query);
   const id=Number(key.slice(4)),fetchedAt=new Date().toISOString();
   mapCalls.push(key);
   const rawBody=JSON.stringify({match_id:id===920003?920004:id,start_time:Math.floor(Date.now()/1000)-3600,
-   duration:900,radiant_win:id===920002?null:false,radiant_team_id:71,dire_team_id:id===920005?null:704,
-   radiant_team:{team_id:71,name:'Synthetic Radiant'},dire_team:id===920005?null:{team_id:704,name:'Synthetic Dire'}});
+   duration:900,radiant_win:id===920002?null:false,radiant_team_id:71,dire_team_id:id===920005?null:705,
+   radiant_team:{team_id:71,name:'Synthetic Radiant'},dire_team:id===920005?null:{team_id:705,name:'Synthetic Dire'}});
   return {rawBody,source:{endpoint:'/matches/'+id,fetchedAt,payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
  },
   pandascoreFetch:async url=>{
@@ -53,7 +57,7 @@ test('looks up both map sides for a tournament entrant and only saves an explici
  expect(result.statusCode,result.body).toBe(200);
  expect(result.json()).toMatchObject({mapId:'920001',source:{provider:'opendota'},status:'ready',sides:[
   {side:'radiant',externalTeamId:'71',name:'Synthetic Radiant'},
-  {side:'dire',externalTeamId:'704',name:'Synthetic Dire'}
+  {side:'dire',externalTeamId:'705',name:'Synthetic Dire'}
  ]});
  expect((await lookup('920001')).json()).toEqual(result.json());
  expect(mapCalls).toEqual(['map:920001']);
@@ -64,10 +68,18 @@ test('looks up both map sides for a tournament entrant and only saves an explici
  expect((await lookup('920005')).json().sides[1]).toEqual({side:'dire',externalTeamId:null,name:null});
  const count=()=>sql<{n:number}>`SELECT count(*)::int n FROM tournament_history_organizations WHERE panda_team_id=74002`.execute(database.db);
  expect((await count()).rows[0]?.n).toBe(0);
+ expect((await request('prepare',{prepareHistory:true})).json().history).toBeUndefined();
  const saved=await request('select-organization',{externalTeamId:result.json().sides[1].externalTeamId,
   rosterSha256:rosterSha,confirmedByOwner:true,requestId:randomUUID()});
  expect(saved.statusCode,saved.body).toBe(200);
- expect(saved.json()).toMatchObject({externalTeamId:'704',status:'confirmed',basis:'owner_selected_profile'});
+ expect(saved.json()).toMatchObject({externalTeamId:'705',status:'confirmed',basis:'owner_selected_profile'});
+ const runs=()=>sql<{id:string}>`SELECT r.id FROM history_refresh_runs r JOIN teams t ON t.id=r.team_id WHERE t.opendota_team_id=705`.execute(database.db);
+ expect((await request('prepare',{editSaved:true,prepareHistory:true})).json().history).toBeUndefined();
+ expect((await runs()).rows).toHaveLength(0);
+ const prepared=await Promise.all([request('prepare',{prepareHistory:true}),request('prepare',{prepareHistory:true})]);
+ expect(prepared[0]!.json().history.run).toMatchObject({status:'queued'});
+ expect(prepared[1]!.json().history.run.id).toBe(prepared[0]!.json().history.run.id);
+ expect((await runs()).rows).toHaveLength(1);
  expect((await request('reset-organization',{decisionId:saved.json().decisionId})).statusCode).toBe(200);
 });
 test('prepares tournament entrants before their pairing and never guesses the five from a nickname or shared registration',async()=>{
@@ -307,15 +319,16 @@ test('prepares tournament entrants before their pairing and never guesses the fi
 });
 
 test('saves stable same-side pro roles once and prefers later owner edits',async()=>{
- const prepare=()=>app.inject({method:'POST',url:'/api/v1/upcoming/tournaments/71001/teams/74001/catalogue/prepare',headers:headers(),payload:{}});
+ const prepare=(payload={})=>app.inject({method:'POST',url:'/api/v1/upcoming/tournaments/71001/teams/74001/catalogue/prepare',headers:headers(),payload});
  const initial=(await prepare()).json();
  const binding=RosterCatalogueBindingSchema.parse(initial.binding);
  const count=async()=>Number((await sql<{n:string}>`SELECT count(*) AS n FROM automatic_lineup_roles WHERE team_id=${binding.teamId}`.execute(database.db)).rows[0]!.n);
- const seed=async(id:number,{pro=true,split=false,days=1}={})=>{
+ const seed=async(id:number,{pro=true,split=false,days=1,swapped=false}={})=>{
   const startedAt=new Date(Math.floor(Date.now()/1000)*1000-days*86400000).toISOString();
   await sql`INSERT INTO matches(id,radiant_team_id,started_at,is_pro,ingest_state,duration_seconds,radiant_win)
     VALUES(${id},${binding.teamId},${startedAt},${pro},'accepted',1800,true)`.execute(database.db);
-  const players=binding.players.map((p,i)=>({player_slot:split&&i<2?128+i:i,account_id:p.accountId,lane_role:[1,2,3,3,1][i],gold_per_min:[600,650,500,300,250][i]}));
+  const gpm=swapped?[250,650,500,300,600]:[600,650,500,300,250];
+  const players=binding.players.map((p,i)=>({player_slot:split&&i<2?128+i:i,account_id:p.accountId,lane_role:[1,2,3,3,1][i],gold_per_min:gpm[i]}));
   for(const [i,p] of players.entries())await sql`INSERT INTO match_players(match_id,player_slot,side,player_id,hero_id,source_account_id,gpm)
     VALUES(${id},${p.player_slot},${p.player_slot<128?'radiant':'dire'},${binding.players[i]!.playerId},99001,${p.account_id},${p.gold_per_min})`.execute(database.db);
   const payload=JSON.stringify({match_id:id,start_time:Date.parse(startedAt)/1000,duration:1800,radiant_win:true,players});
@@ -342,6 +355,18 @@ test('saves stable same-side pro roles once and prefers later owner edits',async
  expect((await read([...ids.slice(0,4),'99999'])).json().automatic).toBeUndefined();
  const evidence=(await sql<{evidence:{matchId:string}[]}>`SELECT evidence FROM automatic_lineup_roles WHERE team_id=${binding.teamId}`.execute(database.db)).rows[0]!.evidence;
  expect(evidence.map(e=>e.matchId).sort()).toEqual(['99501','99502','99506']);
+ const fresh=(await prepare({prepareHistory:true})).json();
+ expect(fresh.history).toMatchObject({available:true,run:null});
+ await sql`INSERT INTO history_refresh_runs(id,owner_user_id,team_id,provider_team_id,status,processed,accepted,duplicates,finished_at)
+   SELECT ${randomUUID()}::uuid,id,${binding.teamId},71,'completed',1,1,1,clock_timestamp() FROM app_users`.execute(database.db);
+ expect((await read(ids)).json().automatic).toEqual(prepared.automaticRoles);
+ await seed(99507,{swapped:true});
+ const runId=randomUUID();
+ await sql`INSERT INTO history_refresh_runs(id,owner_user_id,team_id,provider_team_id,status,processed,accepted,finished_at,next_allowed_at)
+   SELECT ${runId}::uuid,id,${binding.teamId},71,'completed',1,1,clock_timestamp(),clock_timestamp()-interval '1 minute' FROM app_users`.execute(database.db);
+ expect((await read(ids)).json().automatic).toBeUndefined();
+ expect((await prepare({prepareHistory:true})).json()).toMatchObject({roleReadiness:'not_confirmed',history:{run:{id:runId,status:'completed'},retryAt:null}});
+ expect(await count()).toBe(1);
  const lineup=ids.map((playerId,i)=>({playerId,rolePos:5-i}));
  const edited=await app.inject({method:'POST',url:path,headers:headers(),payload:{lineup,expectedRevision:0,requestId:randomUUID(),confirmedByOwner:true}});
  expect(edited.statusCode,edited.body).toBe(200);

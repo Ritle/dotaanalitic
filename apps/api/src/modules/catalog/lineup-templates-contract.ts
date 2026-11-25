@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CatalogIdSchema,OwnerLoginSchema,TournamentTeamPreparationSchema} from '@dota/contracts';
+import {CatalogIdSchema,HistoryRefreshResponseSchema,OwnerLoginSchema,TournamentTeamPreparationSchema} from '@dota/contracts';
 export const OwnerPermissionErrorSchema=z.object({error:z.object({code:z.literal('OWNER_REQUIRED')})});
 export const AccountAccessSchema=z.object({role:z.enum(['owner','user']),canManageLineups:z.boolean()}).strict();
 export const TemplateLineupSchema=z.array(z.object({playerId:CatalogIdSchema,rolePos:z.number().int().min(1).max(5)}).strict()).length(5)
@@ -10,7 +10,8 @@ export const AutomaticLineupSchema=z.object({teamId:CatalogIdSchema,lineup:Templ
 export type AutomaticLineup=z.infer<typeof AutomaticLineupSchema>;
 export const TournamentTeamRolesPreparationSchema=TournamentTeamPreparationSchema.extend({
  roleReadiness:z.enum(['confirmed','automatic','not_confirmed','lineup_changed','unavailable']).optional(),
- confirmedRoles:TemplateLineupSchema.optional(),automaticRoles:AutomaticLineupSchema.optional()});
+ confirmedRoles:TemplateLineupSchema.optional(),automaticRoles:AutomaticLineupSchema.optional(),
+ history:HistoryRefreshResponseSchema.optional(),historyQueueUnavailable:z.literal(true).optional()});
 export type TournamentTeamRolesPreparation=z.infer<typeof TournamentTeamRolesPreparationSchema>;
 export const LineupTemplateWriteSchema=z.object({requestId:z.uuid().transform(id=>id.toLowerCase()),expectedRevision:z.number().int().min(0).max(2147483646),confirmedByOwner:z.literal(true),lineup:TemplateLineupSchema}).strict();
 export const LineupTemplateSchema=z.object({teamId:CatalogIdSchema,revision:z.number().int().positive(),lineup:TemplateLineupSchema,

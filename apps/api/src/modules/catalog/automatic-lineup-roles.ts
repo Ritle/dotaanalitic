@@ -11,6 +11,14 @@ type Row={team_id:string;account_ids:string[];lineup:unknown;map_count:number;re
 const format=(row:Row)=>AutomaticLineupSchema.parse({teamId:row.team_id,lineup:row.lineup,source:'pro_maps',mapCount:row.map_count,
  recordedAt:row.recorded_at.toISOString(),expiresAt:row.expires_at.toISOString()});
 const columns=sql`team_id,account_ids,lineup,jsonb_array_length(evidence) AS map_count,recorded_at,expires_at`;
+type SqlFragment=ReturnType<typeof sql>;
+const newlyImportedHistory=(bindingId:string|SqlFragment,after:string|SqlFragment)=>sql`EXISTS (
+ SELECT 1 FROM expected_roster_catalogue_bindings b
+ LEFT JOIN tournament_history_organizations h ON h.owner_user_id=b.owner_user_id AND h.panda_team_id=b.provider_team_id AND h.revoked_at IS NULL
+ LEFT JOIN teams source ON source.opendota_team_id=h.opendota_team_id
+ JOIN history_refresh_runs r ON r.team_id=coalesce(source.id,b.team_id)
+ WHERE b.id=${bindingId} AND r.accepted>r.duplicates AND r.finished_at>${after}::timestamptz
+)`;
 
 export function stableExactFiveRoles(report:RoleProfilesReport,matchIds:ReadonlySet<string>){
  const players=report.history.players;
@@ -39,6 +47,7 @@ export class AutomaticLineupRoles {
     WHERE team_id=${teamId} AND player_ids=${playerIds}::bigint[]
     AND (${accounts??null}::bigint[] IS NULL OR account_ids=${accounts??null}::bigint[])
     AND recorded_at<=clock_timestamp() AND expires_at>clock_timestamp()
+    AND NOT ${newlyImportedHistory(sql`automatic_lineup_roles.binding_id`,sql`automatic_lineup_roles.recorded_at`)}
     ORDER BY recorded_at DESC,id DESC LIMIT 1`.execute(this.db)).rows[0];
  }
 
@@ -83,6 +92,8 @@ export class AutomaticLineupRoles {
    if(templateMatchesPlayers(binding.teamId,playerIds,manual))return null;
    const replay=await new AutomaticLineupRoles(tx).latest(binding.teamId,playerIds,accounts);
    if(replay)return format(replay);
+   const {changed}=(await sql<{changed:boolean}>`SELECT ${newlyImportedHistory(latest.id,report.history.snapshotAt)} AS changed`.execute(tx)).rows[0]!;
+   if(changed)return null;
    const row=(await sql<Row>`INSERT INTO automatic_lineup_roles(team_id,binding_id,player_ids,account_ids,lineup,evidence,policy_version,expires_at)
      VALUES(${binding.teamId},${latest.id},${playerIds}::bigint[],${accounts}::bigint[],${JSON.stringify(result.lineup)}::jsonb,
      ${JSON.stringify(result.evidence)}::jsonb,${POLICY},clock_timestamp()+interval '24 hours') RETURNING ${columns}`.execute(tx)).rows[0]!;

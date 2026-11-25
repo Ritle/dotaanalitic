@@ -1,4 +1,5 @@
 import {syntheticPlayerHistory} from '../../../../tests/helpers/player-history';
+import {syntheticHistoryProvider} from '../../../../tests/helpers/history-refresh';
 import {test,expect,type Page} from '@playwright/test';
 import {randomBytes,createHash,randomUUID} from 'node:crypto';
 import type {FastifyInstance} from 'fastify';
@@ -6,6 +7,7 @@ import {testDatabase} from '../../../../tests/helpers/postgres';
 import {syntheticSchedule,syntheticRosters,scheduleToken} from '../../../../tests/helpers/upcoming';
 import {syntheticCatalogue} from '../../../../tests/helpers/roster-catalogue';
 import {sql,IdentityRepository} from '../../../../packages/db/src/index';
+import {createHistoryQueue,registerHistoryWorker,HISTORY_QUEUE} from '../../../../packages/ingestion/dist/index.js';
 import {buildApp} from '../../../api/src/app';
 import {readConfig} from '../../../api/src/config';
 import {AuthService} from '../../../api/src/modules/auth/service';
@@ -54,6 +56,47 @@ test('owner prepares tournament accounts before opening a match and its catalogu
  await page.getByRole('link',{name:'К предстоящим матчам →'}).click();
  await page.getByRole('button',{name:'Выбрать',exact:true}).click();await expect(card(page,'B')).toContainText('Выбрано 5 / 5');
  expect(((await http(url)).json()).teams[1].binding.revision).toBe(1);
+});
+
+test('tournament queues missing history in match order and rereads the lineup after the worker finishes',async({page})=>{
+ const roster=(await http('/api/v1/upcoming/tournaments/71001')).json();
+ const sha=roster.snapshot.source.payloadSha256;
+ await sql`INSERT INTO teams(id,opendota_team_id,name) VALUES(201,31,'Synthetic Alpha history'),(202,32,'Synthetic Beta history')`.execute(database.db);
+ await sql`INSERT INTO tournament_history_organizations(owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids)
+  SELECT id,provider_team,source_team,71001,${sha},ARRAY[1,2]::bigint[] FROM app_users CROSS JOIN (VALUES(74001,31),(74002,32)) teams(provider_team,source_team)`.execute(database.db);
+ await page.route('**/api/v1/upcoming/tournaments',async route=>{
+  const response=await route.fetch(),tournaments=await response.json();
+  const match=tournaments[0].matches[0];
+  tournaments[0].matches.push({...match,providerMatchId:'70005',opponents:[match.opponents[1]],scheduledAt:new Date(Date.now()+3600000).toISOString()});
+  await route.fulfill({response,json:tournaments});
+ });
+ const preparations:string[]=[],manual:string[]=[];
+ page.on('request',r=>{
+  const path=new URL(r.url()).pathname;
+  if(r.method()==='POST'&&path.endsWith('/catalogue/prepare'))preparations.push(path.split('/').at(-3)!);
+  if(r.method()==='POST'&&path.endsWith('/history-refresh'))manual.push(path);
+ });
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
+ const beta=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta',exact:true})});
+ const history=beta.getByRole('region',{name:'Обновление pro-истории'});
+ await expect(history.getByText('История в очереди',{exact:true})).toBeVisible();
+ await expect.poll(()=>preparations.slice(0,2)).toEqual(['74002','74001']);
+ await expect(history.getByRole('button',{name:'Загрузить последние pro-карты'})).toHaveCount(0);
+ await page.reload();await expect(history.getByText('История в очереди',{exact:true})).toBeVisible();
+ await expect.poll(()=>preparations.length).toBe(4);
+ const runs=await sql<{team_id:string}>`SELECT team_id FROM history_refresh_runs ORDER BY created_at`.execute(database.db);
+ expect(runs.rows.map(r=>r.team_id)).toEqual(['202','201']);
+ expect(manual).toEqual([]);
+ const boss=await createHistoryQueue(database.url);
+ try{
+  await registerHistoryWorker(boss,database.db,()=>syntheticHistoryProvider());
+  await expect.poll(()=>preparations.filter(id=>id==='74002').length,{timeout:15000}).toBe(3);
+  await history.getByText('История pro-карт',{exact:true}).click();
+  await expect(history.getByText(/Обработано 2 из 2/)).toBeVisible();
+  expect(manual).toEqual([]);
+  expect((await sql`SELECT id FROM history_refresh_runs WHERE team_id=202`.execute(database.db)).rows).toHaveLength(1);
+ }finally{await boss.offWork(HISTORY_QUEUE);await boss.stop({graceful:true,timeout:10000});}
 });
 test('automatic preparation displays candidates, selects five of six without technical forms, and reuses saved fives',async({page})=>{
  const preparations:unknown[]=[],writes:string[]=[];page.on('request',r=>{if(r.url().endsWith('/catalogue/prepare'))preparations.push(r.postDataJSON());if(r.method()==='POST')writes.push(new URL(r.url()).pathname);});

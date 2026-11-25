@@ -3,7 +3,9 @@ import {z} from 'zod';
 import {CatalogIdSchema,ConfirmTournamentOrganizationSchema,SelectTournamentOrganizationSchema,ResetTournamentOrganizationSchema,RosterCatalogueSearchSchema,RosterCatalogueApplySchema,RosterCataloguePrepareSchema,TournamentMapOrganizationLookupSchema,TournamentTeamPrepareRequestSchema} from '@dota/contracts';
 import {RosterCatalogueError,RoleProfileQueryError} from '@dota/db';
 import {RosterCatalogueService} from './catalogue-service.js';
-export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalogueService){
+import type {HistoryRefreshService} from '../history/service.js';
+const TournamentPreparationRequestSchema=TournamentTeamPrepareRequestSchema.extend({prepareHistory:z.literal(true).optional()});
+export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalogueService,history:HistoryRefreshService){
  const common=['search','apply','prepare'] as const;
  for(const tournament of [false,true])for(const action of tournament?[...common,'confirm-organization','select-organization','reset-organization','map-organizations'] as const:['state',...common] as const){
   const base=tournament?'/api/v1/upcoming/tournaments/:id/teams/:teamId/catalogue':'/api/v1/upcoming/:id/catalogue';
@@ -34,8 +36,25 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
       const {externalSearch}=RosterCataloguePrepareSchema.parse(req.body);
       return await service.prepare(owner,id,externalSearch??true);
      }
-     const {editSaved}=TournamentTeamPrepareRequestSchema.parse(req.body);
-     return await service.prepareTournamentTeam(owner,scope,editSaved);
+     const {editSaved,prepareHistory}=TournamentPreparationRequestSchema.parse(req.body);
+     const preparationStartedAt=new Date().toISOString();
+     const result=await service.prepareTournamentTeam(owner,scope,editSaved);
+     const historyTeamId=result.historyOrganization?.status==='confirmed'?result.historyOrganization.localTeamId:
+      result.binding?.usable&&result.binding.source.team?.provider==='opendota'?result.binding.teamId:undefined;
+     if(editSaved||!prepareHistory||!historyTeamId)return result;
+     const needsEvidence=result.historyComparison===null||result.roleReadiness==='not_confirmed'||result.roleReadiness==='lineup_changed';
+     let current:Awaited<ReturnType<HistoryRefreshService['prepareTournament']>>;
+     try{
+      current=await history.prepareTournament(owner,historyTeamId,needsEvidence);
+     }catch{
+      req.log.warn({teamId:historyTeamId},'Tournament history queue unavailable');
+      return {...result,historyQueueUnavailable:true};
+     }
+     const run=current?.run;
+     if(run?.finishedAt&&run.accepted>run.duplicates&&run.finishedAt>=preparationStartedAt){
+      return {...await service.prepareTournamentTeam(owner,scope),history:current};
+     }
+     return current?{...result,history:current}:result;
     }
     if(action==='search'){const q=RosterCatalogueSearchSchema.parse(req.body);return await service.search(scope,q.kind,q.query);}
     return await service.apply(owner,scope,RosterCatalogueApplySchema.parse(req.body));

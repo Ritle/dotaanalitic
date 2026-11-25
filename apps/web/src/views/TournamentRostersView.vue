@@ -2,7 +2,7 @@
 import {computed,ref,watch,onMounted,onBeforeUnmount} from 'vue';
 import {useRoute,useRouter} from 'vue-router';
 import {useQueryClient} from '@tanstack/vue-query';
-import {TournamentRosterOptionsSchema,UpcomingRostersResponseSchema,SchedulePageResponseSchema,type ExpectedTeam,type UpcomingMatch} from '@dota/contracts';
+import {TournamentRosterOptionsSchema,UpcomingRostersResponseSchema,SchedulePageResponseSchema,type ExpectedTeam,type HistoryRefreshResponse,type UpcomingMatch} from '@dota/contracts';
 import {TournamentTeamRolesPreparationSchema,type TournamentTeamRolesPreparation} from '../../../api/src/modules/catalog/lineup-templates-contract';
 import {ownerAuth,accountAccess} from '../auth';
 import {readCatalog,dateLabel,moscowDateLabel} from '../catalog';
@@ -50,7 +50,7 @@ const hintsOutdated=ref<Record<string,boolean>>({});
 const historyTeamIds=computed(()=>Object.fromEntries(Object.entries(prepared.value).map(([id,team])=>{
  const organization=team.historyOrganization;
  const historyTeamId=organization?.status==='confirmed'?organization.localTeamId:
-  team.binding?.source.team?.provider==='opendota'?team.binding.teamId:undefined;
+  team.binding?.usable&&team.binding.source.team?.provider==='opendota'?team.binding.teamId:undefined;
  return [id,historyTeamId];
 })));
 const source=ref(''),fresh=ref(false),rosterHash=ref('');
@@ -86,7 +86,9 @@ onBeforeUnmount(()=>{lifetime.abort();controller.abort();});
 const write=(body:object={})=>({method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(body)});
 const message=(e:unknown)=>e instanceof Error?e.message:'Не удалось получить данные.';
 const teamPath=(id:string)=>`upcoming/tournaments/${tournament.value}/teams/${id}/catalogue`;
-async function list(){
+let pendingOptions:Promise<void>|null=null;
+function list(){return pendingOptions??=loadOptions().finally(()=>{pendingOptions=null;});}
+async function loadOptions(){
  loadingOptions.value=true;optionsError.value='';
  try{
   let rows=await readCatalog('upcoming/tournaments',TournamentRosterOptionsSchema,lifetime.signal);
@@ -101,7 +103,7 @@ async function list(){
 }
 onMounted(list);
 async function readPreparation(id:string,signal:AbortSignal,editSaved=false){
- const value=await readCatalog(teamPath(id)+'/prepare',TournamentTeamRolesPreparationSchema,signal,write(editSaved?{editSaved:true}:{}));
+ const value=await readCatalog(teamPath(id)+'/prepare',TournamentTeamRolesPreparationSchema,signal,write(editSaved?{editSaved:true}:{prepareHistory:true}));
  if(value.rosterSha256!==rosterHash.value)throw Error('Заявка изменилась. Обновите составы турнира.');
  return value;
 }
@@ -110,6 +112,9 @@ async function prepare(id:string,signal:AbortSignal){
  try{
   const value=await readPreparation(id,signal);
   if(signal.aborted)return;
+  const history=value.history;
+  if(history)cache.setQueryData<HistoryRefreshResponse>(['history-refresh',history.teamId],previous=>
+   (previous?.run?.updatedAt??'')>(history.run?.updatedAt??'')?previous:history);
   prepared.value[id]=value;
  }catch(e){if(!signal.aborted)errors.value[id]=message(e);}
 }
@@ -129,7 +134,14 @@ async function load(force=false){
   if(!roster.snapshot){pageError.value=roster.configured?'Заявки пока недоступны. Повторите загрузку позже.':'Источник расписания не настроен.';return;}
   source.value=roster.snapshot.source.fetchedAt;teams.value=roster.snapshot.data;rosterHash.value=roster.snapshot.source.payloadSha256;fresh.value=roster.status==='ready';
   if(fresh.value&&owner.value){
-   for(const team of teams.value){if(signal.aborted)return;await prepare(team.providerTeamId,signal);}
+   if(loadingOptions.value)await list();
+   const firstMatch=new Map<string,number>();
+   for(const match of selectedTournament.value?.matches??[])for(const team of match.opponents){
+    const next=Date.parse(match.scheduledAt);
+    firstMatch.set(team.providerTeamId,Math.min(next,firstMatch.get(team.providerTeamId)??Infinity));
+   }
+   const order=[...teams.value].sort((a,b)=>(firstMatch.get(a.providerTeamId)??Number.MAX_SAFE_INTEGER)-(firstMatch.get(b.providerTeamId)??Number.MAX_SAFE_INTEGER));
+   for(const team of order){if(signal.aborted)return;await prepare(team.providerTeamId,signal);}
    if(!signal.aborted&&Object.values(prepared.value).some(t=>t.status==='ready'))await invalidateMatchCatalogues();
   }
  }catch(e){if(!signal.aborted)pageError.value=message(e);}
@@ -191,6 +203,8 @@ async function reloadHints(id:string){
  if(expanded.value===id)expanded.value='';
  delete hintsOutdated.value[id];
  await prepare(id,controller.signal);
+ const teamId=prepared.value[id]?.binding?.teamId;
+ if(teamId)await cache.invalidateQueries({queryKey:['owner-lineup-template',teamId]});
 }
 function historyFinished(id:string){
  if(expanded.value===id)hintsOutdated.value[id]=true;
@@ -217,17 +231,6 @@ function historyFinished(id:string){
     <h2>{{team.name??'Команда '+team.providerTeamId}}</h2>
     <p v-if="savedTeam===team.providerTeamId" role="status">Аккаунты пятёрки сохранены.</p>
     <p v-if="resetTeam===team.providerTeamId" role="status">{{prepared[team.providerTeamId]&&!prepared[team.providerTeamId]?.historyOrganization?'Привязка отменена. Других предложений OpenDota по картам пока нет.':'Привязка отменена.'}}</p>
-    <TournamentHistoryOrganization v-if="owner&&!errors[team.providerTeamId]&&prepared[team.providerTeamId]&&(prepared[team.providerTeamId]?.historyOrganization||prepared[team.providerTeamId]?.binding?.source.team?.provider!=='opendota')"
-     :organization="prepared[team.providerTeamId]?.historyOrganization" :path="teamPath(team.providerTeamId)" :roster-sha256="rosterHash" :team-name="team.name??''"
-     @confirmed="confirmedHistory(team.providerTeamId,$event)" @reset="resetHistory(team.providerTeamId)"/>
-    <HistoryRefresh v-if="owner&&historyTeamIds[team.providerTeamId]" :key="historyTeamIds[team.providerTeamId]"
-     :team-id="historyTeamIds[team.providerTeamId]!" compact @finished="historyFinished(team.providerTeamId)"/>
-    <TournamentHistoryComparison v-if="owner&&prepared[team.providerTeamId]?.historyComparison"
-     :comparison="prepared[team.providerTeamId]!.historyComparison!"
-     :editable="prepared[team.providerTeamId]?.status==='ready'&&!errors[team.providerTeamId]"
-     :editor-open="expanded===team.providerTeamId" :editor-loading="editLoading===team.providerTeamId"
-     @edit="toggleReview(team.providerTeamId)"/>
-    <p v-else-if="owner&&prepared[team.providerTeamId]?.historyComparison===null" class="hint">В локальной pro-истории пока нет карты с пятью установленными аккаунтами команды.</p>
     <p v-if="hintsOutdated[team.providerTeamId]" role="status">
      История обновилась. Перечитайте подсказки, когда закончите проверку аккаунтов.
      <button type="button" @click="reloadHints(team.providerTeamId)">Перечитать подсказки</button>
@@ -263,6 +266,11 @@ function historyFinished(id:string){
      </template>
      <strong v-else-if="team.players.length<5">Неполная заявка · {{team.players.length}} / 5</strong>
     </template>
+    <TournamentHistoryComparison v-if="owner&&prepared[team.providerTeamId]?.historyComparison"
+     :comparison="prepared[team.providerTeamId]!.historyComparison!"
+     :editable="prepared[team.providerTeamId]?.status==='ready'&&!errors[team.providerTeamId]"
+     :editor-open="expanded===team.providerTeamId" :editor-loading="editLoading===team.providerTeamId"
+     @edit="toggleReview(team.providerTeamId)"/>
     <template v-if="owner&&expanded===team.providerTeamId&&!errors[team.providerTeamId]">
      <p v-if="editLoading===team.providerTeamId" role="status">Загружаем сохранённые аккаунты…</p>
      <template v-else-if="editError">
@@ -272,6 +280,12 @@ function historyFinished(id:string){
      <TournamentTeamReview v-else-if="prepared[team.providerTeamId]?.players.length" :team="prepared[team.providerTeamId]!"
       :name="team.name" :path="teamPath(team.providerTeamId)" @saved="saved(team.providerTeamId)" @reload="load()"/>
     </template>
+    <p v-if="prepared[team.providerTeamId]?.historyQueueUnavailable" class="warning" role="status">Автоматическое обновление истории пока недоступно.</p>
+    <HistoryRefresh v-if="owner&&historyTeamIds[team.providerTeamId]" :key="historyTeamIds[team.providerTeamId]"
+     :team-id="historyTeamIds[team.providerTeamId]!" compact @finished="historyFinished(team.providerTeamId)"/>
+    <TournamentHistoryOrganization v-if="owner&&!errors[team.providerTeamId]&&prepared[team.providerTeamId]&&(prepared[team.providerTeamId]?.historyOrganization||prepared[team.providerTeamId]?.binding?.source.team?.provider!=='opendota')"
+     :organization="prepared[team.providerTeamId]?.historyOrganization" :path="teamPath(team.providerTeamId)" :roster-sha256="rosterHash" :team-name="team.name??''"
+     @confirmed="confirmedHistory(team.providerTeamId,$event)" @reset="resetHistory(team.providerTeamId)"/>
     <section v-if="matchesByTeam.has(team.providerTeamId)" class="team-matches">
      <h3>Ближайшие матчи в расписании</h3>
      <ul>

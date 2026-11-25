@@ -1,6 +1,7 @@
 import {HistoryRefreshRepository,historyRun,type Db} from '@dota/db';
 import {HistoryRefreshResponseSchema,CatalogIdSchema} from '@dota/contracts';
 import {createHistoryQueue,enqueueHistoryRefresh,HISTORY_QUEUE} from '@dota/ingestion';
+const DAY_MS=86_400_000;
 export class HistoryRefreshService{
   private readonly repo:HistoryRefreshRepository;
   private queue:ReturnType<typeof createHistoryQueue>|undefined;
@@ -27,5 +28,15 @@ export class HistoryRefreshService{
   async refresh(owner:string,teamId:string){
     const before=await this.read(owner,teamId);if(!before||!before.available)return before;
     await enqueueHistoryRefresh(await this.boss(),this.repo.db,owner,teamId);return this.read(owner,teamId);
+  }
+  async prepareTournament(owner:string,teamId:string,needsEvidence:boolean){
+    const history=await this.read(owner,teamId);
+    if(!history?.available||history.retryAt)return history;
+    const {run,localHistory}=history,now=Date.now();
+    if(run&&(run.status==='queued'||run.status==='running'||now-Date.parse(run.finishedAt??run.createdAt)<DAY_MS))return history;
+    const last=localHistory?.lastMapStartedAt;
+    if(!needsEvidence&&localHistory&&last&&localHistory.recentMaps>=3&&now-Date.parse(last)<3*DAY_MS)return history;
+    await enqueueHistoryRefresh(await this.boss(),this.repo.db,owner,teamId);
+    return this.read(owner,teamId);
   }
 }

@@ -162,13 +162,13 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   registerSeriesReadiness(app,new SeriesReadinessService(db));
   const automaticRoles=new AutomaticLineupRoles(db,roleProfiles);
   const rosterCatalogue=new RosterCatalogueService(db,upcomingService,options.catalogueProvider??liveCatalogueProvider(config.DATABASE_URL),automaticRoles);
-  registerRosterCatalogue(app,rosterCatalogue);
+  const history=new HistoryRefreshService(db,config.DATABASE_URL);
+  registerRosterCatalogue(app,rosterCatalogue,history);
   registerRosterContext(app,new RosterContextService(db,()=>rosterCatalogue.refreshRegistry()));
   registerLineupTemplates(app,new LineupTemplateRepository(db),automaticRoles);
   registerTeamActivity(app,new TeamActivityRepository(db));
   registerScheduleTargets(app,freshScheduleTargets);
   registerTier1Scopes(app,new Tier1ScopeRepository(db));
-  const history=new HistoryRefreshService(db,config.DATABASE_URL);
   app.addHook('onClose',async()=>history.close());
   registerHistoryRefresh(app,history);
   registerModelReadiness(app,new PredictionModelRegistry(db));
