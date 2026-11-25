@@ -19,35 +19,53 @@ SERIES = '["opendota","1078673"]'
 REPORT = Path('docs/evidence/s3-04-h3-birmingham-evening.json')
 
 
-def run():
-    pins = (LATEST, FIRST, SECOND, PLAN, QUEUE, CLIENT, LOCATORS, RECEIPTS, BRACKETS)
+def registered_batch(league, window, server_build, series, receipts_pin, report_format, *, prior_reports=()):
+    pins = (LATEST, FIRST, SECOND, PLAN, QUEUE, CLIENT, LOCATORS, receipts_pin, BRACKETS)
     latest, first, second, plan, queue, client, locators, receipts, brackets = [read_pinned(*p) for p in pins]
+    previous = [read_pinned(*p) for p in prior_reports]
     sources = load_sources()
     require(digest(PINS.read_bytes()) == queue['sourcePinsSha256'] == plan['sourcePinsSha256'], 'Corpus changed')
     build = queue['build']
     sha = client_index(client, sources['birmSource']['indices']['6725'])
     require(build == '6726' and sha == queue['packageIndexSha256'], 'Profile source changed')
     sources['matchingBirminghamIndices'] = {build:sha}
-    builds, clocks = observations_through_dreamleague(sources, latest, first, second, queue)
-    event, = [e for e in queue['events'] if e['providerLeagueId'] == '19422' and e['window'] == 'train']
-    batch, = [b for b in event['batches'] if b['buildHypothesis'] == build]
-    group, = batch['batch']
-    require(group['series'] == SERIES, 'Selected batch differs from registered series')
+    builds, clocks = observations_through_dreamleague(sources, latest, first, second, queue, *previous)
+    event, = [e for e in queue['events'] if e['providerLeagueId'] == league and e['window'] == window]
+    batch, = [b for b in event['batches'] if b['buildHypothesis'] == server_build]
+    require([g['series'] for g in batch['batch']] == list(series), 'Selected batch differs from registered series')
     scoped = dict(queue, events=[dict(event, batches=[batch])])
     baseline = {w:v['frozen'] for w,v in queue['windows'].items()}
+    bracket_baseline = {w:v['bracketConfirmed'] for w,v in queue['windows'].items()}
+    for prior in previous:
+        require(prior['sourcePinsSha256'] == queue['sourcePinsSha256']
+                and baseline == {w:v['before'] for w,v in prior['windows'].items()}
+                and bracket_baseline == {w:v['bracketBefore'] for w,v in prior['windows'].items()},
+                'Prior batch does not continue this corpus')
+        baseline = {w:v['after'] for w,v in prior['windows'].items()}
+        bracket_baseline = {w:v['bracketAfter'] for w,v in prior['windows'].items()}
     report, before, after = review_batches(
-        scoped, receipts, sources, builds, clocks, locators, brackets.values(), baseline, dict(pins),
-        report_format='h3-birmingham-evening-v1', check_score=True)
-    target, = report['targetSeries']
+        scoped, receipts, sources, builds, clocks, locators, brackets.values(), baseline, dict((*pins,*prior_reports)),
+        report_format=report_format, check_score=True)
     membership = plan['membership']
-    require(target['valveMembership']['status'] == 'complete_map_list' and
-            target['valveMembership'] == membership[SERIES], 'Valve series differs from registration')
+    for target in report['targetSeries']:
+        require(target['valveMembership']['status'] == 'complete_map_list' and
+                target['valveMembership'] == membership[target['seriesKey']], 'Valve series differs from registration')
     initial, final = bracket_totals(before, membership), bracket_totals(after, membership)
     for window, counts in report['windows'].items():
-        require(initial[window] == queue['windows'][window]['bracketConfirmed'], 'Bracket baseline changed')
+        require(initial[window] == bracket_baseline[window], 'Bracket baseline changed')
         counts.update(bracketBefore=initial[window], bracketAfter=final[window])
+    return report, sources, builds, clocks
+
+
+def run():
+    build = '6726'
+    report, sources, builds, clocks = registered_batch(
+        '19422', 'train', build, [SERIES], RECEIPTS, 'h3-birmingham-evening-v1')
     maps = index(sources['history']['maps'])
-    pool = event_history(maps, index(sources['meta']), event['leagueId'], builds, build, queue['requestWindowUs'])
+    target, = report['targetSeries']
+    meta = index(sources['meta'])
+    league, = {meta[draft['matchId']]['leagueId'] for draft in target['drafts']}
+    pool = event_history(maps, meta, league, builds, build, read_pinned(*QUEUE)['requestWindowUs'])
     for draft in target['drafts']:
         mid = draft['matchId']
         if draft['build'] != build:
