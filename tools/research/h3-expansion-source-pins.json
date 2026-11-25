@@ -1,0 +1,158 @@
+{
+  "h2": {
+    "path": ".tools/s304-hero-dataset-r1/dataset.json",
+    "sha256": "51d07fc0531a07f004a41598f195efd31b1222a25b663f1a8f78af74f8a8856a"
+  },
+  "meta": {
+    "path": ".tools/s304-r2-metadata-r1.json",
+    "sha256": "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7"
+  },
+  "history": {
+    "path": ".tools/s3-04-h3-kill-history-r2.json",
+    "sha256": "3f7e05b7f05eae22f605971de1dfe978e7c87f414d4d71426c0e55bcffbd5e1d"
+  },
+  "rules": {
+    "path": "tools/research/h3-expansion-source-policy.json",
+    "sha256": "32df059f133c03a7d760fd2a12cc2cc43bec87230114b5b612b2f7510af5e0f0"
+  },
+  "floors": {
+    "path": "tools/research/player-hero-experiment-policy.json",
+    "sha256": "32785db3ae5c7e227940c44fa2be5bfd1a9be747ab9cf4479e4a39932be810c9"
+  },
+  "refs": {
+    "path": ".tools/h3-expansion-catalogues-r1/refs.json",
+    "sha256": "46b3b36d5cdc884ba4d2c4c6bed1f225cfd6081c5666d7541e524489dc1aaa41",
+    "url": "https://api.github.com/repos/odota/dotaconstants/commits?path=build%2Fheroes.json&until=2026-11-05T00%3A00%3A00Z&per_page=20",
+    "localFileModifiedAt": "2026-11-25T13:56:15.237422+00:00"
+  },
+  "mayRefs": {
+    "path": ".tools/h3-expansion-catalogues-r1/client-may-refs.json",
+    "sha256": "d6394386931929a3525012984f23785cc1e885c5c76dd48f10e5f3b7422d6613",
+    "url": "https://api.github.com/repos/dotabuff/d2vpkr/commits?since=2026-05-10T00:00:00Z&until=2026-05-17T00:00:00Z&per_page=100",
+    "localFileModifiedAt": "2026-11-25T13:58:10.195832+00:00"
+  },
+  "earlyClient": {
+    "path": ".tools/h3-windows-client-sources.json",
+    "sha256": "aff6b0f59bbdb174305c54b69bcddc4f774d27b17ed03c7a8dcd9222ca7ebafa"
+  },
+  "mayClient": {
+    "path": ".tools/h3-validation-client-sources.json",
+    "sha256": "fa63e72950c5cd014daf45f32e614571ec77dfdaade356f9fea29dee4a9beadd"
+  },
+  "birmSource": {
+    "path": ".tools/h3-birmingham-build-sources.json",
+    "sha256": "e1dc4e24bcfb8afafc549febbae73cd3d3cc7cf6bd764bcdb6862d224bebc8bc"
+  },
+  "ewcSource": {
+    "path": ".tools/h3-ewc-client-values-sources.json",
+    "sha256": "63c63db6a64c6b76191c3a40774d4b12ee69b634473fd41bfa32294e45f04db9"
+  },
+  "eight-map-inputs": {
+    "path": "docs/evidence/s3-04-h3-eight-map-inputs.json",
+    "sha256": "b166bf9858e9e0ed71e89e7d2dead6d5f4557fdee3601b86eb82596aa19bf289"
+  },
+  "birmingham-clocks": {
+    "path": "docs/evidence/s3-04-h3-birmingham-clocks.json",
+    "sha256": "eb532dc1ed35ebe9adccb72116b21a22769a06bca180ad8aed863e2117e452f3"
+  },
+  "dreamleague29-validation": {
+    "path": "docs/evidence/s3-04-h3-dreamleague29-validation.json",
+    "sha256": "2fb7a01dc5411b3f277e9e7312fd97a25f9a65d723cea97e13d787ca8ab9b820"
+  },
+  "dreamleague-6790-clocks": {
+    "path": "docs/evidence/s3-04-h3-dreamleague-6790-clocks.json",
+    "sha256": "89f6f55d71abb21d4480c30f2a861fb2b11f56dcd89cf4b8c0baf110d5356d1d"
+  },
+  "ewc-calibration-builds": {
+    "path": "docs/evidence/s3-04-h3-ewc-calibration-builds.json",
+    "sha256": "9ef00af6edfd3d4e05533489e6966e39f5b307e7a8968b5772420d1bdaedc6a9"
+  },
+  "ewc-provider-clocks": {
+    "path": "docs/evidence/s3-04-h3-ewc-provider-clocks.json",
+    "sha256": "fec35a3fb9c9431e99064ca3abaca4e243ec19fbecdd2fa50eef09d48d0759b5"
+  },
+  "late-pilot-builds": {
+    "path": "docs/evidence/s3-04-h3-late-pilot-builds.json",
+    "sha256": "01cd1bb811a83b886526f531de1b090631fa69460a8b07acd3c3af1be758f2ab"
+  },
+  "three-pilot-clocks": {
+    "path": "docs/evidence/s3-04-h3-three-pilot-clocks.json",
+    "sha256": "1d05f5a6c1d1b9b3be11534cc1ed04e2c80a0a9d2450572e197935f17269dd7a"
+  },
+  "wallachia-replay-revisions": {
+    "path": "docs/evidence/s3-04-h3-wallachia-replay-revisions.json",
+    "sha256": "883efa35e512a857e2bc4fa64d395e24cd4a74813774f35f2611f424ddfddfdc"
+  },
+  "wallachia-full-client": {
+    "path": "docs/evidence/s3-04-h3-wallachia-full-client.json",
+    "sha256": "1a162239505fbb55302c479f41142d88816fbc07524a26b89d006d55883aa5a8"
+  },
+  "profile-comparison-plan": {
+    "path": "docs/evidence/s3-04-h3-profile-comparison-plan.json",
+    "sha256": "dba52bc4f361ea33e024972020d9e5f029bb0ecbc2c3db29a0690eeece775513"
+  },
+  "development-coverage": {
+    "path": "docs/evidence/s3-04-h3-development-coverage.json",
+    "sha256": "3e99815196c5af863180ec0a76cb29295793716ae63fcbdd8aedc5e4aae0a6a5"
+  },
+  "cat-bf193a550f778dec35debf4d71d05a86bebcc418": {
+    "path": ".tools/h3-sept-pilot-bf193a550f778dec35debf4d71d05a86bebcc418.json",
+    "sha256": "520a3ae33260593f54d5d749a92022d7d5af0ed60d8bebec8e81ff7eb12104ad",
+    "url": "https://raw.githubusercontent.com/odota/dotaconstants/bf193a550f778dec35debf4d71d05a86bebcc418/build/heroes.json",
+    "localFileModifiedAt": "2026-11-23T17:33:54.314596+00:00"
+  },
+  "cat-37eff36be952e536d0c370712fa6be8ccc287ccd": {
+    "path": ".tools/h3-sept-pilot-37eff36be952e536d0c370712fa6be8ccc287ccd.json",
+    "sha256": "7aad66fa9196ce684edd0c43cf0f62413eb00f84a4eb15febc5c97a110ed7a88",
+    "url": "https://raw.githubusercontent.com/odota/dotaconstants/37eff36be952e536d0c370712fa6be8ccc287ccd/build/heroes.json",
+    "localFileModifiedAt": "2026-11-23T17:33:54.385913+00:00"
+  },
+  "cat-0c16f00b08b7c7eff36c898ebad2dcb6d957aae2": {
+    "path": ".tools/h3-eight-catalogue-0c16f00b.json",
+    "sha256": "a975b2272938b732b27a7c53c526bfcdf8377d68859457cd33b47a4d993bbb3a",
+    "url": "https://raw.githubusercontent.com/odota/dotaconstants/0c16f00b08b7c7eff36c898ebad2dcb6d957aae2/build/heroes.json",
+    "localFileModifiedAt": "2026-11-25T13:35:18.510975+00:00"
+  },
+  "cat-06d368dcf747579d0379f4d3915bb2dbb51d435a": {
+    "path": ".tools/h3-expansion-catalogues-r1/06d368dcf747579d0379f4d3915bb2dbb51d435a.json",
+    "sha256": "f7ac21492313c2e8cf56e11668b3fbddd27aa0e2f530dd8f0ddea02a0e3b4ad4",
+    "url": "https://raw.githubusercontent.com/odota/dotaconstants/06d368dcf747579d0379f4d3915bb2dbb51d435a/build/heroes.json",
+    "localFileModifiedAt": "2026-11-25T13:56:29.070653+00:00"
+  },
+  "cat-7810e1b2914abe801ddc5a5c445ea0b8f06ec913": {
+    "path": ".tools/h3-expansion-catalogues-r1/7810e1b2914abe801ddc5a5c445ea0b8f06ec913.json",
+    "sha256": "6975fbbb9284cc791ea24ba3b5106ccd4a979945fba466f52efe3d1cd5f2331d",
+    "url": "https://raw.githubusercontent.com/odota/dotaconstants/7810e1b2914abe801ddc5a5c445ea0b8f06ec913/build/heroes.json",
+    "localFileModifiedAt": "2026-11-25T13:56:29.815747+00:00"
+  },
+  "cat-72882a4ceaeedd0b0ac8e83072bb4153b5dee733": {
+    "path": ".tools/h3-expansion-catalogues-r1/72882a4ceaeedd0b0ac8e83072bb4153b5dee733.json",
+    "sha256": "51060ea46aef2d2e4d8659f7d3e96d5009c9e1c7fbaa55f70d6d0a740e319b3a",
+    "url": "https://raw.githubusercontent.com/odota/dotaconstants/72882a4ceaeedd0b0ac8e83072bb4153b5dee733/build/heroes.json",
+    "localFileModifiedAt": "2026-11-25T13:56:30.617374+00:00"
+  },
+  "cat-f94368e89b5aadbb51461f859432b8f9d170a749": {
+    "path": ".tools/h3-expansion-catalogues-r1/f94368e89b5aadbb51461f859432b8f9d170a749.json",
+    "sha256": "77199ce95e91ebb07e1b6fed45236fdf01f8b57dc74bf9dfd060e5686843fd91",
+    "url": "https://raw.githubusercontent.com/odota/dotaconstants/f94368e89b5aadbb51461f859432b8f9d170a749/build/heroes.json",
+    "localFileModifiedAt": "2026-11-25T13:56:31.415265+00:00"
+  },
+  "6788": {
+    "path": ".tools/h3-expansion-catalogues-r1/client-6788.txt",
+    "sha256": "b052c9681a7ee3d943d6d38f916076b1f5b9d1ed7716fb053f5377dd66d585dd",
+    "url": "https://raw.githubusercontent.com/dotabuff/d2vpkr/24cf2b3530847a5d419f66bc0bd78492107ee3f9/dota/scripts/npc/npc_heroes.txt",
+    "localFileModifiedAt": "2026-11-25T13:58:42.151584+00:00"
+  },
+  "6789": {
+    "path": ".tools/h3-expansion-catalogues-r1/client-6789.txt",
+    "sha256": "b052c9681a7ee3d943d6d38f916076b1f5b9d1ed7716fb053f5377dd66d585dd",
+    "url": "https://raw.githubusercontent.com/dotabuff/d2vpkr/4c52e5406af88b01a5c68ab3e03c02b6399c0b81/dota/scripts/npc/npc_heroes.txt",
+    "localFileModifiedAt": "2026-11-25T13:58:39.877353+00:00"
+  },
+  "6790": {
+    "path": ".tools/h3-expansion-catalogues-r1/client-6790.txt",
+    "sha256": "b052c9681a7ee3d943d6d38f916076b1f5b9d1ed7716fb053f5377dd66d585dd",
+    "url": "https://raw.githubusercontent.com/dotabuff/d2vpkr/f6adc3a6c5d9d20254ad3e1231c419fb54956e62/dota/scripts/npc/npc_heroes.txt",
+    "localFileModifiedAt": "2026-11-25T13:58:38.518533+00:00"
+  }
+}

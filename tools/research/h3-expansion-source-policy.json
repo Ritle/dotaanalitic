@@ -1,0 +1,32 @@
+{
+  "format": "h3-expansion-source-policy-v1",
+  "scope": "previously_exposed_development_only",
+  "speedAndRange": {
+    "source": "archived_client_for_observed_replay_directory_version",
+    "acceptedEvidence": [
+      "client_revision_identified_by_build",
+      "identical_client_file_bound_to_build_index"
+    ],
+    "aggregation": "unscaled_mean_of_five_team_A_minus_mean_of_five_team_B",
+    "missing": "null_without_fallback",
+    "dateSelectedClient": "diagnostic_only",
+    "catalogue": "diagnostic_only"
+  },
+  "capabilityTags": {
+    "source": "opendota_dotaconstants",
+    "revision": "latest_catalogue_commit_strictly_before_target_start",
+    "requireAllTenHeroes": true
+  },
+  "history": {
+    "lookbackDays": 90,
+    "requireProfessionalMap": true,
+    "requireSameObservedBuild": true,
+    "excludeWholeTargetSeries": true,
+    "requireCompletedBeforeStart": true,
+    "requireBothStratzProcessingClocksBeforeStart": true,
+    "requireHistoricalSlotHeroKillAgreement": true
+  },
+  "independentTest": false,
+  "trainingPerformed": false,
+  "activationAllowed": false
+}
