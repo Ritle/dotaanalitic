@@ -171,14 +171,18 @@ def repair_queue(rows, members, maps, meta, builds, clocks):
 
 def audit():
     s = load_sources()
+    return audit_sources(s, *observations(s))
+
+
+def audit_sources(s, builds, clocks):
     rule = s['rules']
     require(rule['format'] == 'h3-expansion-source-policy-v1' and not rule['activationAllowed']
             and rule['speedAndRange']['missing'] == 'null_without_fallback'
             and rule['history']['lookbackDays'] == 90, 'Wrong comparison policy')
     require(not s['h2']['independentTest'] and not s['h2']['syntheticOnly'] and not s['history']['syntheticOnly'], 'Wrong cohort')
     maps = index(s['history']['maps'])
-    builds, clocks = observations(s)
     require(builds.keys() <= maps.keys(), 'Map outside frozen history')
+    require(clocks.keys() <= builds.keys(), 'Historical clock lacks a replay header')
     by_build = defaultdict(list)
     for mid, build in sorted(builds.items()):
         by_build[build].append(maps[mid])
