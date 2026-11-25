@@ -34,7 +34,8 @@ it('requires owner, origin, CSRF and strict numeric/empty payloads; GET creates 
   expect((await app.inject({method:'POST',url:path(),headers:{cookie,origin:'http://localhost:5173'},payload:{}})).statusCode).toBe(403);
   expect((await app.inject({method:'POST',url:path(),headers:{cookie,origin:'http://localhost:5173','x-csrf-token':csrf},payload:{teamId:'103'}})).statusCode).toBe(400);
   expect((await get('invalid')).statusCode).toBe(400);expect((await get('999')).statusCode).toBe(404);
-  const idle=await get();expect(idle.headers['cache-control']).toBe('no-store');expect(idle.json()).toMatchObject({available:true,run:null});
+  const idle=await get();expect(idle.headers['cache-control']).toBe('no-store');
+  expect(idle.json()).toMatchObject({available:true,run:null,localHistory:{totalMaps:0,recentMaps:0,lastMapStartedAt:null}});
   expect((await get('102')).json()).toMatchObject({available:false,run:null});expect((await post('102')).json().run).toBeNull();
   expect((await sql`SELECT * FROM history_refresh_runs`.execute(database.db)).rows).toHaveLength(0);expect(requests).toBe(0);
 });
@@ -54,11 +55,23 @@ it('commits one durable run/job across simultaneous POSTs, API restart and runni
 });
 it('imports validated maps and exposes counts, timestamps, safe audit and a durable cooldown',async()=>{
   const r=await terminal('101');expect(r.run).toMatchObject({status:'completed',selected:2,processed:2,accepted:2,duplicates:0,sourceErrors:0});
+  expect(r.localHistory).toMatchObject({totalMaps:2,recentMaps:0,lastMapStartedAt:expect.any(String)});
   expect(r.run!.sourceFetchedAt).not.toBeNull();expect(r.retryAt).not.toBeNull();expect(requests).toBe(5);
   const report=await app.inject({url:'/api/v1/teams/101/matches',headers:{cookie}});expect(report.json().summary.nRaw).toBe(2);
   expect((await post()).json().run.id).toBe(r.run!.id);expect(requests).toBe(5);
   const row=await new HistoryRefreshRepository(database.db).get(r.run!.id);expect(row!.audits).toHaveLength(1);
   expect(JSON.stringify(row!.audits)).not.toMatch(/rawBody|players|password|Authorization/);
+});
+it('counts only completed local pro maps on either side, with a separate 45-day count',async()=>{
+  await sql`INSERT INTO matches(id,radiant_team_id,dire_team_id,started_at,duration_seconds,radiant_win,is_pro,ingest_state) VALUES
+   (99201,102,NULL,now()-interval '1 day',300,true,true,'accepted'),
+   (99202,NULL,102,now()-interval '46 days',300,true,true,'accepted'),
+   (99203,102,NULL,now()-interval '2 days',300,true,false,'accepted'),
+   (99204,NULL,102,now()-interval '3 days',300,true,true,'conflict'),
+   (99205,NULL,102,now()+interval '1 day',300,true,true,'accepted'),
+   (99206,102,NULL,now()-interval '1 second',300,true,true,'accepted'),
+   (99207,102,NULL,now()-interval '4 days',300,NULL,true,'accepted')`.execute(database.db);
+  expect((await get('102')).json()).toMatchObject({available:false,localHistory:{totalMaps:2,recentMaps:1,lastMapStartedAt:expect.any(String)}});
 });
 it('a new permitted refresh reuses exact maps and keeps revisions stable',async()=>{
   await sql`UPDATE history_refresh_runs SET next_allowed_at=clock_timestamp()-interval '1 second' WHERE team_id=101`.execute(database.db);

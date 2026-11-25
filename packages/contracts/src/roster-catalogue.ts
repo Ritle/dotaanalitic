@@ -34,8 +34,8 @@ export const TournamentRosterOptionsSchema=z.array(z.object({id:Id,label:z.strin
 const HistoryOrganization=z.object({externalTeamId:Id,name:z.string()}).strict();
 export const TournamentHistoryOrganizationSchema=z.union([
  HistoryOrganization.extend({status:z.literal('suggested'),matchIds:z.array(Id).min(2).max(10)}),
- HistoryOrganization.extend({status:z.literal('confirmed'),decisionId:z.uuid(),matchIds:z.array(Id).min(2).max(10)}),
- HistoryOrganization.extend({status:z.literal('confirmed'),decisionId:z.uuid(),basis:z.literal('owner_selected_profile'),matchIds:z.tuple([])})
+ HistoryOrganization.extend({status:z.literal('confirmed'),decisionId:z.uuid(),localTeamId:Id.optional(),matchIds:z.array(Id).min(2).max(10)}),
+ HistoryOrganization.extend({status:z.literal('confirmed'),decisionId:z.uuid(),localTeamId:Id.optional(),basis:z.literal('owner_selected_profile'),matchIds:z.tuple([])})
 ]);
 export const ConfirmTournamentOrganizationSchema=z.object({externalTeamId:Id,rosterSha256:Sha,confirmedByOwner:z.literal(true)}).strict();
 export const SelectTournamentOrganizationSchema=ConfirmTournamentOrganizationSchema.extend({requestId:z.uuid()});

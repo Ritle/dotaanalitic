@@ -10,6 +10,8 @@
 
 Ручной поиск использует `POST /upcoming/tournaments/:id/teams/:teamId/catalogue/search` с `{kind:'teams',query}`. `POST /upcoming/tournaments/:id/teams/:teamId/catalogue/select-organization` принимает `{externalTeamId, rosterSha256, confirmedByOwner:true, requestId}`. Сервер проверяет числовой профиль OpenDota и сохраняет его хеш и время получения. Результат содержит `basis:'owner_selected_profile'`, `matchIds:[]` и `decisionId`. После отмены решение можно принять заново с новым `requestId`. Повтор старого запроса возвращает конфликт.
 
+Подтверждённый `historyOrganization` также содержит `localTeamId`. Он используется для обращения к существующему `GET/POST /teams/:id/history-refresh`, где `:id` — внутренний ID организации. Поле `localHistory` возвращает `totalMaps`, `recentMaps` за 45 дней и `lastMapStartedAt`. Считаются завершённые локальные pro-карты с известным исходом вне статуса конфликта. Лимит импорта и повторное использование задач остаются в контракте очереди истории.
+
 ## S3-04 — сохранение исследовательского расчёта драфта (2026-11-14)
 
 Owner-only `POST /scenarios/:id/draft-captures` после commit capture автоматически

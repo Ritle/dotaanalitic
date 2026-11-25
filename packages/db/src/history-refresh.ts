@@ -12,6 +12,18 @@ export const historyRun=(r:HistoryRow)=>HistoryRunSchema.parse({id:r.id,teamId:r
 export class HistoryRefreshRepository{
   constructor(readonly db:Db){}
   async team(id:string){return (await sql<{id:string;opendota_team_id:string|null}>`SELECT id,opendota_team_id FROM teams WHERE id=${id}`.execute(this.db)).rows[0]??null;}
+  async teamCoverage(id:string){
+    const result=await sql<{totalMaps:number;recentMaps:number;lastMapStartedAt:Date|null}>`
+      SELECT count(*)::int AS "totalMaps",
+        (count(*) FILTER (WHERE started_at>=statement_timestamp()-interval '45 days'))::int AS "recentMaps",
+        max(started_at) AS "lastMapStartedAt"
+      FROM matches
+      WHERE (radiant_team_id=${id} OR dire_team_id=${id}) AND is_pro IS TRUE AND ingest_state<>'conflict'
+        AND radiant_win IS NOT NULL AND duration_seconds>0 AND started_at<statement_timestamp()
+        AND started_at+make_interval(secs=>duration_seconds)<=statement_timestamp()`.execute(this.db);
+    const coverage=result.rows[0]!;
+    return {...coverage,lastMapStartedAt:coverage.lastMapStartedAt?.toISOString()??null};
+  }
   async latest(owner:string,team:string){return (await sql<HistoryRow>`SELECT * FROM history_refresh_runs WHERE owner_user_id=${owner}::uuid AND team_id=${team}
     ORDER BY created_at DESC,id DESC LIMIT 1`.execute(this.db)).rows[0]??null;}
   async get(id:string){return (await sql<HistoryRow>`SELECT * FROM history_refresh_runs WHERE id=${id}::uuid`.execute(this.db)).rows[0]??null;}

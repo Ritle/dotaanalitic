@@ -166,6 +166,11 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   const savedManual=await call('74113','select-organization',selection);
   expect(savedManual.statusCode,savedManual.body).toBe(200);
   expect(savedManual.json()).toMatchObject({decisionId:selection.requestId,status:'confirmed',basis:'owner_selected_profile',externalTeamId:'704',matchIds:[]});
+  const localTeamId=savedManual.json().localTeamId;
+  expect(localTeamId).toMatch(/^[1-9][0-9]*$/);
+  const status=await app.inject({url:`/api/v1/teams/${localTeamId}/history-refresh`,headers:{cookie}});
+  expect(status.statusCode,status.body).toBe(200);
+  expect(status.json()).toMatchObject({teamId:localTeamId,available:true,run:null,localHistory:{totalMaps:0,recentMaps:0}});
   expect((await call('74113','select-organization',selection)).json()).toEqual(savedManual.json());
   expect((await call('74113','select-organization',manual('71'))).statusCode).toBe(409);
   expect((await call('74113')).json()).toMatchObject({status:'ready',binding:{usable:true,revision:1}});

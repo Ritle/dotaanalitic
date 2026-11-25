@@ -6,6 +6,8 @@ export const HistoryRunSchema=z.object({id:z.uuid(),teamId:CatalogIdSchema,statu
   attempt:z.number().int().min(0).max(3),selected:N.nullable(),processed:N,accepted:N,duplicates:N,excluded:N,sourceErrors:N,conflicts:N,
   errorCode:z.enum(['source_unavailable','import_failed','worker_unavailable']).nullable()}).strict();
 export const HistoryRefreshResponseSchema=z.object({teamId:CatalogIdSchema,available:z.boolean(),retryAt:Time.nullable(),
-  run:HistoryRunSchema.nullable(),message:z.string().max(400)}).strict();
+  run:HistoryRunSchema.nullable(),message:z.string().max(400),
+  localHistory:z.object({totalMaps:z.number().int().nonnegative(),recentMaps:z.number().int().nonnegative(),lastMapStartedAt:Time.nullable()}).strict().optional()
+}).strict();
 export type HistoryRun=z.infer<typeof HistoryRunSchema>;
 export type HistoryRefreshResponse=z.infer<typeof HistoryRefreshResponseSchema>;

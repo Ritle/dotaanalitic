@@ -7,6 +7,7 @@ import {ownerAuth,accountAccess} from '../auth';
 import {readCatalog,dateLabel} from '../catalog';
 import TournamentTeamReview from '../components/TournamentTeamReview.vue';
 import TournamentHistoryOrganization from '../components/TournamentHistoryOrganization.vue';
+import HistoryRefresh from '../components/HistoryRefresh.vue';
 
 const route=useRoute(),router=useRouter(),cache=useQueryClient(),owner=computed(()=>accountAccess.value?.canManageLineups===true);
 const tournament=computed(()=>String(route.params.id??''));
@@ -14,6 +15,13 @@ const options=ref<ReturnType<typeof TournamentRosterOptionsSchema.parse>>([]),te
 const missing=computed(()=>options.value.find(o=>o.id===tournament.value)?.opponents.filter(o=>!teams.value.some(t=>t.providerTeamId===o.providerTeamId))??[]);
 const errors=ref<Record<string,string>>({}),expanded=ref(''),pageError=ref(''),optionsError=ref(''),loadingOptions=ref(true),loading=ref(false);
 const resetTeam=ref('');
+const hintsOutdated=ref<Record<string,boolean>>({});
+const historyTeamIds=computed(()=>Object.fromEntries(Object.entries(prepared.value).map(([id,team])=>{
+ const organization=team.historyOrganization;
+ const historyTeamId=organization?.status==='confirmed'?organization.localTeamId:
+  team.binding?.source.team?.provider==='opendota'?team.binding.teamId:undefined;
+ return [id,historyTeamId];
+})));
 const source=ref(''),fresh=ref(false),rosterHash=ref('');
 const lifetime=new AbortController();
 let controller=new AbortController();
@@ -48,6 +56,7 @@ async function load(force=false){
  controller.abort();controller=new AbortController();const signal=controller.signal,id=tournament.value;
  expanded.value='';teams.value=[];prepared.value={};errors.value={};pageError.value='';source.value='';fresh.value=false;loading.value=!!id;
  resetTeam.value='';
+ hintsOutdated.value={};
  if(!id)return;
  try{
   const path='upcoming/tournaments/'+id;
@@ -84,6 +93,7 @@ async function resetHistory(id:string){
  if(expanded.value===id)expanded.value='';
  delete prepared.value[id];
  resetTeam.value=id;
+ delete hintsOutdated.value[id];
  await prepare(id,controller.signal);
 }
 async function confirmedHistory(id:string,organization:NonNullable<TournamentTeamPreparation['historyOrganization']>){
@@ -95,6 +105,15 @@ async function confirmedHistory(id:string,organization:NonNullable<TournamentTea
   if(expanded.value===id)expanded.value='';
   await prepare(id,controller.signal);
  }
+}
+async function reloadHints(id:string){
+ if(expanded.value===id)expanded.value='';
+ delete hintsOutdated.value[id];
+ await prepare(id,controller.signal);
+}
+function historyFinished(id:string){
+ if(expanded.value===id)hintsOutdated.value[id]=true;
+ else void reloadHints(id);
 }
 </script>
 <template>
@@ -119,6 +138,12 @@ async function confirmedHistory(id:string,organization:NonNullable<TournamentTea
     <TournamentHistoryOrganization v-if="owner&&!errors[team.providerTeamId]&&prepared[team.providerTeamId]&&(prepared[team.providerTeamId]?.historyOrganization||prepared[team.providerTeamId]?.binding?.source.team?.provider!=='opendota')"
      :organization="prepared[team.providerTeamId]?.historyOrganization" :path="teamPath(team.providerTeamId)" :roster-sha256="rosterHash" :team-name="team.name??''"
      @confirmed="confirmedHistory(team.providerTeamId,$event)" @reset="resetHistory(team.providerTeamId)"/>
+    <HistoryRefresh v-if="owner&&historyTeamIds[team.providerTeamId]" :key="historyTeamIds[team.providerTeamId]"
+     :team-id="historyTeamIds[team.providerTeamId]!" compact @finished="historyFinished(team.providerTeamId)"/>
+    <p v-if="hintsOutdated[team.providerTeamId]" role="status">
+     История обновилась. Перечитайте подсказки, когда закончите проверку аккаунтов.
+     <button type="button" @click="reloadHints(team.providerTeamId)">Перечитать подсказки</button>
+    </p>
     <p v-if="errors[team.providerTeamId]" role="alert">{{errors[team.providerTeamId]}} <button @click="prepare(team.providerTeamId,controller.signal)">Повторить проверку</button></p>
     <template v-else-if="prepared[team.providerTeamId]?.status==='ready'">
      <strong>✓ Аккаунты пятёрки готовы</strong>

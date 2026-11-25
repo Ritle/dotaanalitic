@@ -10,8 +10,8 @@ type HistoryEvidence={matchIds:string[]}|{profile:{name:string;fetchedAt:string;
 export class RosterCatalogueRepository{
  constructor(private readonly db:Db){}
  async historyOrganization(owner:string,pandaTeamId:string){
-  const result=await sql<{externalTeamId:string;name:string;matchIds:string[];decisionId:string;manual:boolean}>`
-   SELECT h.opendota_team_id AS "externalTeamId",t.name,h.match_ids AS "matchIds",h.decision_id AS "decisionId",
+  const result=await sql<{externalTeamId:string;localTeamId:string;name:string;matchIds:string[];decisionId:string;manual:boolean}>`
+   SELECT h.opendota_team_id AS "externalTeamId",t.id AS "localTeamId",t.name,h.match_ids AS "matchIds",h.decision_id AS "decisionId",
     h.profile_sha256 IS NOT NULL AS manual
    FROM tournament_history_organizations h JOIN teams t ON t.opendota_team_id=h.opendota_team_id
    WHERE h.owner_user_id=${owner}::uuid AND h.panda_team_id=${pandaTeamId} AND h.revoked_at IS NULL`.execute(this.db);

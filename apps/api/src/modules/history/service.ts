@@ -20,7 +20,7 @@ export class HistoryRefreshService{
     const messages={queued:'Обновление в очереди. Ожидаем обработку.',running:'Загружаем и проверяем завершённые профессиональные карты.',
       completed:'Обновление завершено. Описательная статистика перечитана.',partial:'Обновление завершено частично. Проверьте объём и ошибки.',
       error:'Не удалось завершить обновление. Повторите после указанного времени.'};
-    return HistoryRefreshResponseSchema.parse({teamId,available,run,
+    return HistoryRefreshResponseSchema.parse({teamId,available,run,localHistory:await this.repo.teamCoverage(teamId),
       retryAt:row&&row.next_allowed_at.getTime()>Date.now()?row.next_allowed_at.toISOString():null,
       message:!available?'У организации нет подтверждённого числового ID OpenDota.':run?messages[run.status]:'Можно загрузить до 10 последних завершённых pro-карт организации.'});
   }
