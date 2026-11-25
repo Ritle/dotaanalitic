@@ -1,0 +1,148 @@
+"""Offline replay of the two anchored batches in the H3 development request plan."""
+import argparse
+import json
+from pathlib import Path
+
+from audit_h3_expansion import PINS, audit_sources, digest, index, load_sources
+from plan_h3_series_requests import LATEST, LOCATORS, observations_through_dreamleague
+from review_h3_dreamleague_two_series import changed_coverage, record_evidence
+from review_h3_ewc_clocks import clock_row, coverage, processed_before
+from review_h3_late_pilot_builds import captured_header, read_pinned, require
+
+PLAN = ('docs/evidence/s3-04-h3-series-request-plan.json', '1846f50c5eda91d7454ae02a79ea52666f5dbf707fc0e9d614ab97148d165078')
+RECEIPTS = ('.tools/h3-first-batches-receipts.json', '1732e804a011077e218cbd18d5a8122186ac06546d9b8ddfbc90d210d049042b')
+VALVE = ('.tools/h2-membership-valve-20261123/sources.json', 'b1a0c71d7034e435827358dc77d9a538d81458d39f80b96a336f71dbed270b06')
+# STRATZ version IDs from the archived Birmingham and late-pilot clock checks.
+VERSIONS = {'19422': 183, '20279': 190}
+REPORT = Path('docs/evidence/s3-04-h3-first-batches.json')
+
+
+def source_membership(archive, targets, series_id):
+    def nodes(groups):
+        for group in groups:
+            yield from group['nodes']
+            yield from nodes(group['node_groups'])
+
+    local = set(targets)
+    matches = [n for n in nodes(archive['node_groups'])
+               if any(str(m['match_id']) in local for m in n['matches'])]
+    if len(matches) != 1:
+        return dict(status='ambiguous_or_missing_bracket_node')
+    node = matches[0]
+    native_id = str(node['series_id'])
+    infos = [s for s in archive['series_infos'] if str(s['series_id']) == native_id]
+    ids = [str(m['match_id']) for m in node['matches']]
+    best_of = {1:1, 2:3, 3:5, 4:2}.get(node['node_type'])
+    if len(infos) != 1 or native_id != series_id or len(set(ids)) != len(ids):
+        return dict(status='ambiguous_or_conflicting_series_info')
+    info = infos[0]
+    if (sorted(ids) != sorted(map(str, info['match_ids'])) or
+            best_of != {0:1, 1:3, 2:5, 3:2}.get(info['series_type']) or
+            {node['team_id_1'], node['team_id_2']} != {info['team_id_1'], info['team_id_2']}):
+        return dict(status='bracket_and_series_info_disagree')
+    missing, extra = set(ids) - local, local - set(ids)
+    if missing or extra:
+        status = 'different_map_list'
+    elif not (node['has_started'] is True and node['is_completed'] is True):
+        status = 'node_not_completed'
+    elif not best_of or not best_of//2 + 1 <= len(ids) <= best_of:
+        status = 'map_count_outside_format'
+    else:
+        status = 'complete_map_list'
+    return dict(status=status, valveSeriesId=native_id, nodeId=node['node_id'], bestOf=best_of,
+                sourceMapIds=ids, missingFromLocal=sorted(missing), extraLocal=sorted(extra))
+
+
+def audit_rows(sources, builds, clocks):
+    audit = audit_sources(sources, builds, clocks)
+    return audit, {r['id']: r for r in audit['maps']}
+
+
+def run():
+    queue, receipts, latest, locators, valve_index = [read_pinned(*p) for p in (PLAN, RECEIPTS, LATEST, LOCATORS, VALVE)]
+    sources = load_sources()
+    require(digest(PINS.read_bytes()) == queue['sourcePinsSha256'] == latest['sourcePinsSha256'], 'Source set changed')
+    maps = index(sources['history']['maps'])
+    builds, clocks = observations_through_dreamleague(sources, latest)
+    before, before_rows = audit_rows(sources, builds, clocks)
+    require({w:s['complete'] for w,s in before['windows'].items()} == queue['baselineCoverage'], 'Baseline differs')
+    batches = [(event, b) for event in queue['events'] if event['providerLeagueId'] in VERSIONS
+               for b in event['batches'] if b['buildHypothesis'] is not None]
+    header_ids = {mid for _, b in batches for mid in b['headerIds']}
+    require({k for k in receipts if k.isdecimal()} == header_ids, 'Replay requests differ from plan')
+    headers = {}
+    for mid in sorted(header_ids):
+        receipt = receipts[mid]
+        require(locators[mid]['sourceSha256'] == maps[mid]['receiptSha256'] and receipt['url'] == locators[mid]['url'],
+                'Replay differs from registered locator')
+        header = captured_header(mid, maps[mid], receipt)
+        headers[mid] = header
+        if header['serverBuild'] is not None:
+            record_evidence(builds, mid, header['serverBuild'])
+
+    _, after_headers = audit_rows(sources, builds, clocks)
+    verified_clocks = {}
+    for event, batch in batches:
+        league = event['providerLeagueId']
+        needed = {donor for g in batch['batch'] for mid, donor in g['historyToVerify'].items()
+                  if not after_headers[mid]['complete'] and builds.get(mid) == builds.get(donor) == batch['buildHypothesis']}
+        require(needed <= set(batch['clockIds']), 'Unplanned provider request')
+        for mid in sorted(needed):
+            clock = clock_row(maps[mid], receipts['stratz-'+mid], True, league=int(league), version=VERSIONS[league])
+            verified_clocks[mid] = clock
+            record_evidence(clocks, mid, {field:clock[field] for field in ('parsedDateTime', 'statsDateTime')})
+    require(set(receipts) == header_ids | {'stratz-'+i for i in verified_clocks}, 'Unexpected receipt')
+
+    current, after = audit_rows(sources, builds, clocks)
+    gained = changed_coverage(before_rows, after)
+    groups = []
+    inputs = dict([PLAN, RECEIPTS, LATEST, LOCATORS, VALVE])
+    for event, batch in batches:
+        league = event['providerLeagueId']
+        source, = [v for v in valve_index if v['key'] == league]
+        archive = read_pinned(source['file'], source['sha256'])
+        require(source['status'] == 200 and str(archive['info']['league_id']) == league, 'Wrong Valve league')
+        inputs[source['file']] = source['sha256']
+        for g in batch['batch']:
+            key = g['series']
+            provider, sid = json.loads(key)
+            members = {m['matchId'] for m in sources['meta'] if m['seriesProvider'] == provider and m['sourceSeriesId'] == sid}
+            require(members == set(g['targets']), 'Frozen series membership differs')
+            drafts = []
+            for mid in g['targets']:
+                row = after[mid]
+                require(row['window'] == event['window'] and row['series'] == key, 'Target identity changed')
+                t = maps[mid]
+                donor = g['historyToVerify'].get(mid)
+                context = coverage([maps[i] for i in row['timely']], t)
+                drafts.append(dict(matchId=mid, cutoffAtUs=t['startedAtUs'], build=row['build'],
+                                   clientDelta=row['client'], context=context, plannedHistoryId=donor,
+                                   plannedHistoryProcessedBeforeStart=processed_before(clocks[donor], int(t['startedAtUs']))
+                                   if donor in clocks else None, coveredAfterHeaders=after_headers[mid]['complete'],
+                                   complete=row['complete']))
+            groups.append(dict(seriesKey=key, window=event['window'], leagueId=league, drafts=drafts,
+                               frozenSeriesCovered=all(d['complete'] for d in drafts),
+                               valveMembership=source_membership(archive, members, sid)))
+    targets = {d['matchId'] for g in groups for d in g['drafts']}
+    return dict(format='h3-first-series-batches-v1', scope='exposed_development_only', inputs=inputs,
+                sourcePinsSha256=queue['sourcePinsSha256'], headers=headers, historicalClocks=verified_clocks,
+                targetSeries=groups, newlyCoveredMaps=gained, additionalMapsOutsideBatch=sorted(set(gained)-targets),
+                wholeByFrozenMembership=sum(g['frozenSeriesCovered'] for g in groups),
+                coveredWithCompleteValveList=sum(g['frozenSeriesCovered'] and g['valveMembership']['status']=='complete_map_list'
+                                                 for g in groups),
+                windows={w:dict(before=queue['baselineCoverage'][w], after=s['complete']) for w,s in current['windows'].items()},
+                partialSeries=current['partiallyCoveredSeries'], strictEligibleMaps=current['strictEligibleMaps'],
+                scored=False, trainingPerformed=False, deployable=False)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('mode', choices=('write', 'verify'))
+    args = parser.parse_args()
+    result = run()
+    if args.mode == 'write':
+        with REPORT.open('x', encoding='utf8', newline='\n') as out:
+            out.write(json.dumps(result, indent=2, allow_nan=False)+'\n')
+    else:
+        require(result == json.loads(REPORT.read_bytes()), 'Published batch report differs')
+    print(json.dumps(result['windows']))

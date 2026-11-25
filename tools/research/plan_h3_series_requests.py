@@ -126,17 +126,22 @@ def event_batch(groups, builds, clocks, starts, maps):
                 reusedHistory={k: sorted(v) for k,v in sorted(history_uses.items()) if len(v)>1})
 
 
-def plan():
-    base, latest, catalogue = [read_pinned(*p) for p in (BASE, LATEST, EVENTS)]
-    sources = load_sources()
-    require(digest(PINS.read_bytes()) == base['sourcePinsSha256'] == latest['sourcePinsSha256'],
-            'Frozen corpus changed')
+def observations_through_dreamleague(sources, latest):
     builds, clocks = observations(sources)
     for mid, h in latest['headers'].items():
         if h['serverBuild'] is not None:
             record_evidence(builds, mid, h['serverBuild'])
     for mid, c in latest['historicalClocks'].items():
         record_evidence(clocks, mid, {k:c[k] for k in ('parsedDateTime','statsDateTime')})
+    return builds, clocks
+
+
+def plan():
+    base, latest, catalogue = [read_pinned(*p) for p in (BASE, LATEST, EVENTS)]
+    sources = load_sources()
+    require(digest(PINS.read_bytes()) == base['sourcePinsSha256'] == latest['sourcePinsSha256'],
+            'Frozen corpus changed')
+    builds, clocks = observations_through_dreamleague(sources, latest)
     maps = index(sources['history']['maps'])
     names = {hero['name']:hero['id'] for key, table in sources.items()
              if key.startswith('cat-') for hero in table.values()}
