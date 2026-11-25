@@ -44,6 +44,10 @@ async function save(){
 <template>
  <fieldset :disabled="saving||conflict">
   <legend>Проверка заявки</legend>
+  <p v-if="team.recentAccounts?.[0]?.sharedRoster" class="hint">
+   Подсказки из карт «{{team.recentAccounts[0].teamName}}» в OpenDota. Минимум на двух картах за эту команду вместе играли трое или больше подтверждённых участников заявки.
+   <a :href="'https://www.opendota.com/matches/'+team.recentAccounts[0].matchId" target="_blank" rel="noopener noreferrer">Последняя карта</a>
+  </p>
   <p v-if="players.length>5">В заявке есть запасные. Выберите пять участников.</p>
   <RosterCataloguePicker v-if="!name&&!sourceTeam" v-model="organisation" :catalogue-path="path" label="Организация OpenDota" kind="teams" initial-query=""/>
   <label v-if="players.length===5&&players.some(p=>p.status==='linked')"><input v-model="showLinked" type="checkbox"/> Показать подтверждённые аккаунты</label>

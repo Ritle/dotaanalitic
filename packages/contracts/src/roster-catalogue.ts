@@ -36,7 +36,7 @@ export const TournamentTeamPreparationSchema=z.object({
  status:z.enum(['ready','review','incomplete']), players:z.array(RosterCataloguePreparedPlayerSchema).max(30),
  recentAccounts:z.array(z.object({
   account:RosterCatalogueCandidateSchema, teamName:z.string(), matchId:Id, startedAt:Time,
-  maps:z.number().int().min(1).max(10), nameAtMatch:z.string().nullable()
+  maps:z.number().int().min(1).max(10), nameAtMatch:z.string().nullable(),sharedRoster:z.literal(true).optional()
  })).optional(),
  binding:RosterCatalogueBindingSchema.nullable()
 }).strict();

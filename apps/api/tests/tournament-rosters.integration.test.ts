@@ -67,5 +67,32 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   await write([{...newTeam,players:newTeam.players.slice(0,4)}]);
   expect((await call('74113')).json()).toMatchObject({status:'incomplete',binding:{usable:false}});
   expect((await call('999999')).statusCode).toBe(400);
+  // An unfamiliar tournament name can show history from independently linked teammates.
+  const entrant={...newTeam,name:'Synthetic alternate organization',providerTeamId:'74114',
+   players:[...first.players.slice(0,3),...secondTeam.players.slice(0,2)]};
+  await write([entrant]);
+  await sql`INSERT INTO heroes(id,localized_name,internal_name)
+   SELECT n,'Synthetic '||n,'synthetic_'||n FROM generate_series(99011,99014) n`.execute(database.db);
+  async function historyMap(id:number,teamId:string,radiant:boolean){
+   await sql`INSERT INTO matches(id,radiant_team_id,dire_team_id,started_at,duration_seconds,radiant_win,is_pro,ingest_state)
+    VALUES(${id},${radiant?teamId:null},${radiant?null:teamId},now()-interval '4 days',60,true,true,'accepted')`.execute(database.db);
+   for(const [i,p] of binding.players.slice(0,4).entries()){
+    await sql`INSERT INTO match_players(match_id,player_slot,side,player_id,hero_id,source_account_id)
+     VALUES(${id},${(radiant?0:128)+i},${radiant?'radiant':'dire'},${p.playerId},${99011+i},${p.accountId})`.execute(database.db);
+   }
+  }
+  await historyMap(99101,binding.teamId,true);
+  expect((await call('74114')).json().recentAccounts).toEqual([]);
+  await historyMap(99102,binding.teamId,false);
+  const fallback=await call('74114');expect(fallback.statusCode,fallback.body).toBe(200);
+  const history=fallback.json().recentAccounts;
+  expect(fallback.json()).toMatchObject({status:'review',binding:null});expect(history).toHaveLength(4);
+  for(const row of history)expect(row).toMatchObject({maps:2,sharedRoster:true,teamName:binding.teamName});
+  const links=binding.players.slice(0,3).map((p:{accountId:string;playerId:string})=>({accountId:p.accountId,localPlayerId:p.playerId}));
+  expect(await catalogue.recentTeamAccounts(null,null,links.slice(0,2))).toEqual([]);
+  expect(await catalogue.recentTeamAccounts('999999',null,links)).toEqual([]);
+  const rival=await sql<{id:string}>`INSERT INTO teams(name,opendota_team_id) VALUES('Other organization',99002) RETURNING id`.execute(database.db);
+  await historyMap(99103,rival.rows[0]!.id,false);
+  expect((await call('74114')).json().recentAccounts).toEqual([]);
  }finally{await write(original.data);}
 });

@@ -123,7 +123,7 @@ export class RosterCatalogueService{
   }
   const organization=state.binding?.source.team;
   const recentAccounts=await new PlayerCatalogueRepository(this.db).recentTeamAccounts(
-   organization?.provider==='opendota'?organization.externalTeamId:null,team.name);
+   organization?.provider==='opendota'?organization.externalTeamId:null,team.name,players.length===5&&!overlaps?pairs:[]);
   const linked=new Set(players.filter(p=>p.status==='linked').flatMap(p=>p.candidates.map(c=>c.id)));
   for(const player of players){
    if(player.candidates.length||!['not_found','source_unavailable'].includes(player.status))continue;

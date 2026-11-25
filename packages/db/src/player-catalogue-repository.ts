@@ -45,15 +45,40 @@ export class PlayerCatalogueRepository{
    return [{id:identity.accountIds[0]!,name:p.nickname,localPlayerId:p.id,teamId:null,teamName:null,aliases:p.aliases,proMaps:p.n,
     ...(p.observed?{observedAt:p.observed.toISOString()}:{}),reason:'Подтверждённый локальный аккаунт; совпадение ника не подтверждает участие'}];});
  }
- async recentTeamAccounts(openDotaTeamId:string|null,teamName:string|null){
-  if(!openDotaTeamId&&!teamName?.trim())return [];
-  // A unique name can scope suggestions when the owner has not linked the organization.
+ private async sharedRosterMaps(links:readonly {accountId:string;localPlayerId:string}[]){
+  if(links.length<3||links.length>5||new Set(links.map(p=>p.accountId)).size!==links.length||
+     new Set(links.map(p=>p.localPlayerId)).size!==links.length)return null;
+  const rows=(await sql<{team_id:string;ids:string[];maps:number}>`
+   WITH anchors AS (SELECT * FROM unnest(${links.map(p=>p.accountId)}::bigint[],${links.map(p=>p.localPlayerId)}::bigint[]) AS a(account_id,player_id)),
+   sides AS (
+    SELECT m.id,m.started_at,t.id AS team_id
+    FROM anchors a JOIN match_players mp ON mp.source_account_id=a.account_id AND mp.player_id=a.player_id
+    JOIN matches m ON m.id=mp.match_id
+    JOIN teams t ON t.id=CASE WHEN mp.side='radiant' AND mp.player_slot BETWEEN 0 AND 4 THEN m.radiant_team_id
+                             WHEN mp.side='dire' AND mp.player_slot BETWEEN 128 AND 132 THEN m.dire_team_id END
+    WHERE t.opendota_team_id IS NOT NULL AND m.radiant_team_id IS DISTINCT FROM m.dire_team_id
+     AND (mp.team_id IS NULL OR mp.team_id=t.id)
+     AND m.is_pro IS TRUE AND m.ingest_state<>'conflict' AND m.radiant_win IS NOT NULL AND m.duration_seconds>0
+     AND m.started_at>=now()-interval '45 days' AND m.started_at+make_interval(secs=>m.duration_seconds)<=now()
+     AND NOT EXISTS (SELECT 1 FROM match_players other WHERE other.match_id=m.id AND other.player_slot<>mp.player_slot
+      AND (other.player_id=mp.player_id OR other.source_account_id=mp.source_account_id))
+    GROUP BY m.id,m.started_at,t.id HAVING count(DISTINCT a.account_id)>=3
+   )
+   SELECT team_id,(array_agg(id::text ORDER BY started_at DESC,id DESC))[1:10] AS ids,count(*)::int AS maps
+   FROM sides GROUP BY team_id LIMIT 2`.execute(this.db)).rows;
+  return rows.length===1&&rows[0]!.maps>=2?rows[0]!:null;
+ }
+ async recentTeamAccounts(openDotaTeamId:string|null,teamName:string|null,links:readonly {accountId:string;localPlayerId:string}[]=[]){
   const teamFilter=openDotaTeamId?sql`opendota_team_id=${openDotaTeamId}::bigint`:sql`lower(name)=lower(${teamName?.trim()??''}) AND opendota_team_id IS NOT NULL`;
+  const named=openDotaTeamId||teamName?.trim()?(await sql<{id:string}>`SELECT id FROM teams WHERE ${teamFilter} LIMIT 2`.execute(this.db)).rows:[];
+  if(named.length>1)return [];
+  const shared=!openDotaTeamId&&!named.length?await this.sharedRosterMaps(links):null;
+  const teamId=named[0]?.id??shared?.team_id;
+  if(!teamId)return [];
   const rows=(await sql<{player_id:string;source_account_id:string;match_id:string;started_at:Date;maps:number;team_name:string;player_name_snapshot:string|null}>`
-   WITH organizations AS (SELECT id,name FROM teams WHERE ${teamFilter}),
-   recent AS (SELECT m.id,m.started_at,t.name AS team_name,t.id AS team_id,m.radiant_team_id=t.id AS radiant
-    FROM matches m JOIN organizations t ON t.id IN (m.radiant_team_id,m.dire_team_id)
-    WHERE (SELECT count(*) FROM organizations)=1 AND m.is_pro IS TRUE AND m.ingest_state<>'conflict'
+   WITH recent AS (SELECT m.id,m.started_at,t.name AS team_name,t.id AS team_id,m.radiant_team_id=t.id AS radiant
+    FROM matches m JOIN teams t ON t.id IN (m.radiant_team_id,m.dire_team_id)
+    WHERE t.id=${teamId} AND ${shared?sql`m.id=ANY(${shared.ids}::bigint[])`:sql`true`} AND m.is_pro IS TRUE AND m.ingest_state<>'conflict'
      AND m.radiant_win IS NOT NULL AND m.duration_seconds>0 AND m.started_at>=now()-interval '45 days'
      AND m.started_at+make_interval(secs=>m.duration_seconds)<=now()
     ORDER BY m.started_at DESC,m.id DESC LIMIT 10)
@@ -70,7 +95,7 @@ export class PlayerCatalogueRepository{
   return rows.flatMap(row=>{
    const account=cards.find(c=>c.localPlayerId===row.player_id&&c.id===row.source_account_id);
    return account?[{account,matchId:row.match_id,startedAt:row.started_at.toISOString(),maps:row.maps,
-    teamName:row.team_name,nameAtMatch:row.player_name_snapshot}]:[];
+    teamName:row.team_name,nameAtMatch:row.player_name_snapshot,...(shared?{sharedRoster:true as const}:{})}]:[];
   }).sort((a,b)=>b.startedAt.localeCompare(a.startedAt)||b.maps-a.maps);
  }
  async search(query:string){
