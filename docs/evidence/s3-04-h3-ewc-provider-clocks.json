@@ -1,0 +1,168 @@
+{
+  "format": "h3-ewc-provider-clocks-v1",
+  "inputs": {
+    ".tools/h3-ewc-clock-receipts-r1.json": "7c86144927cbf984e481f9877cc88b1902144ccf38d40167a01f64f857a26810",
+    ".tools/s3-04-h3-kill-history-r2.json": "3f7e05b7f05eae22f605971de1dfe978e7c87f414d4d71426c0e55bcffbd5e1d",
+    ".tools/s304-r2-metadata-r1.json": "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7",
+    "docs/evidence/s3-04-h3-ewc-patch.json": "b8a69a64fee81ac1b17983123286751fde0ebcffdb154d4f6425aa021ccd0943",
+    "docs/evidence/s3-04-h3-stratz-pilot-patches.json": "0ef6ab346b34a796a5c2291466b5a8b70703690a86bf694f4ad152f275ee6321"
+  },
+  "seriesId": "1118356",
+  "eventHistoryPool": 11,
+  "alternativeIdsInOrder": [
+    "8885473599",
+    "8885974297"
+  ],
+  "replay": {
+    "source": "capture",
+    "url": "http://replay273.valve.net/570/8885473599_1848890905.dem.bz2",
+    "httpStatus": 206,
+    "fetchedAt": "2026-11-25T12:34:38.193785+00:00",
+    "attempts": [
+      {
+        "url": "http://replay273.valve.net/570/8885473599_1848890905.dem.bz2",
+        "at": "2026-11-25T12:34:36.501388+00:00",
+        "httpStatus": 206
+      }
+    ],
+    "headerSha256": "73309e30c14f930fbf7b4043884767be1a65714207e50f5af6933f164268fd2c",
+    "serverBuild": "6852"
+  },
+  "clocks": {
+    "8885473599": {
+      "parsedDateTime": 1783439488,
+      "statsDateTime": 1783439493,
+      "fetchedAt": "2026-11-25T12:33:49.426Z"
+    },
+    "8885871759": {
+      "parsedDateTime": 1783464780,
+      "statsDateTime": 1783464790,
+      "fetchedAt": "2026-11-25T12:32:03.289Z"
+    },
+    "8886728756": {
+      "parsedDateTime": 1783521990,
+      "statsDateTime": 1783521998,
+      "fetchedAt": "2026-11-25T12:32:00.649Z"
+    },
+    "8886788497": {
+      "parsedDateTime": 1783535029,
+      "statsDateTime": 1783535038,
+      "fetchedAt": "2026-11-25T12:32:04.808Z"
+    },
+    "8886893266": {
+      "parsedDateTime": 1783532031,
+      "statsDateTime": 1783532043,
+      "fetchedAt": "2026-11-25T12:32:06.512Z"
+    }
+  },
+  "coveredUsingProviderProcessingTimes": [
+    "8886788497",
+    "8886893266"
+  ],
+  "targets": [
+    {
+      "matchId": "8886788497",
+      "cutoffAtUs": "1783513891000000",
+      "originalAfterClockFilter": {
+        "historyIds": [
+          "8885871759"
+        ],
+        "pairs": {
+          "radiantAlly": 0,
+          "direAlly": 1,
+          "opposing": 2
+        },
+        "heroesWithKills": [
+          2,
+          2
+        ],
+        "covered": false
+      },
+      "withReplacement": {
+        "historyIds": [
+          "8885871759",
+          "8885473599"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 3
+        },
+        "heroesWithKills": [
+          3,
+          3
+        ],
+        "covered": true
+      },
+      "canonicalPatch": null,
+      "verifiedAsOf": false
+    },
+    {
+      "matchId": "8886893266",
+      "cutoffAtUs": "1783518544000000",
+      "originalAfterClockFilter": {
+        "historyIds": [
+          "8885871759"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 4
+        },
+        "heroesWithKills": [
+          2,
+          2
+        ],
+        "covered": true
+      },
+      "withReplacement": {
+        "historyIds": [
+          "8885871759",
+          "8885473599"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 4
+        },
+        "heroesWithKills": [
+          2,
+          2
+        ],
+        "covered": true
+      },
+      "canonicalPatch": null,
+      "verifiedAsOf": false
+    }
+  ],
+  "archive": {
+    "rulebook": {
+      "target": "https://cdn.esportsworldcup.com/resources/uploads/Dota_2_at_2026_Esports_World_Cup_Rulebook_dec2d6e169.pdf",
+      "through": "20260708134903",
+      "capturedRows": 0
+    },
+    "rule-page": {
+      "target": "https://resources.esportsworldcup.com/en/competitive-ops/rulebooks/dota2",
+      "through": "20260708134903",
+      "capturedRows": 0
+    },
+    "od-8886728756": {
+      "target": "https://api.opendota.com/api/matches/8886728756",
+      "through": "20260708134903",
+      "capturedRows": 0
+    },
+    "od-8885871759": {
+      "target": "https://api.opendota.com/api/matches/8885871759",
+      "through": "20260708134903",
+      "capturedRows": 0
+    },
+    "od-8885473599": {
+      "target": "https://api.opendota.com/api/matches/8885473599",
+      "through": "20260708134903",
+      "capturedRows": 0
+    }
+  },
+  "wholeVerifiedAsOfSeries": 0,
+  "trainingPerformed": false,
+  "deployable": false
+}
