@@ -9,23 +9,40 @@ export class RosterCatalogueError extends Error{constructor(readonly code:'inval
 export class RosterCatalogueRepository{
  constructor(private readonly db:Db){}
  async historyOrganization(owner:string,pandaTeamId:string){
-  const result=await sql<{externalTeamId:string;name:string;matchIds:string[]}>`
-   SELECT h.opendota_team_id AS "externalTeamId",t.name,h.match_ids AS "matchIds"
+  const result=await sql<{externalTeamId:string;name:string;matchIds:string[];decisionId:string}>`
+   SELECT h.opendota_team_id AS "externalTeamId",t.name,h.match_ids AS "matchIds",h.decision_id AS "decisionId"
    FROM tournament_history_organizations h JOIN teams t ON t.opendota_team_id=h.opendota_team_id
-   WHERE h.owner_user_id=${owner}::uuid AND h.panda_team_id=${pandaTeamId}`.execute(this.db);
+   WHERE h.owner_user_id=${owner}::uuid AND h.panda_team_id=${pandaTeamId} AND h.revoked_at IS NULL`.execute(this.db);
   return result.rows[0]?{status:'confirmed' as const,...result.rows[0]}:null;
+ }
+ async rejectedHistoryOrganizations(owner:string,teamId:string){
+  const result=await sql<{opendota_team_id:string}>`SELECT opendota_team_id FROM tournament_history_organizations
+   WHERE owner_user_id=${owner}::uuid AND panda_team_id=${teamId} AND revoked_at IS NOT NULL`.execute(this.db);
+  return result.rows.map(row=>row.opendota_team_id);
  }
  async confirmHistoryOrganization(owner:string,teamId:string,tournamentId:string,rosterSha:string,externalId:string,matchIds:string[]){
   return this.db.transaction().execute(async tx=>{
+   await sql`SELECT pg_advisory_xact_lock(hashtextextended(${`history-organization:${owner}:${teamId}`},0))`.execute(tx);
    const roster=await sql`SELECT cache_key FROM upcoming_source_cache WHERE cache_key=${'tournament:'+tournamentId}
     AND payload#>>'{source,payloadSha256}'=${rosterSha} AND expires_at>clock_timestamp() FOR SHARE`.execute(tx);
    if(!roster.rows.length)throw new RosterCatalogueError('source_changed');
    await sql`INSERT INTO tournament_history_organizations(owner_user_id,panda_team_id,tournament_id,roster_sha256,opendota_team_id,match_ids)
     VALUES(${owner}::uuid,${teamId},${tournamentId},${rosterSha},${externalId},${matchIds}::bigint[])
-    ON CONFLICT (owner_user_id,panda_team_id) DO NOTHING`.execute(tx);
+    ON CONFLICT DO NOTHING`.execute(tx);
    const saved=await new RosterCatalogueRepository(tx).historyOrganization(owner,teamId);
    if(saved?.externalTeamId!==externalId)throw new RosterCatalogueError('conflict');
    return saved;
+  });
+ }
+ async resetHistoryOrganization(owner:string,teamId:string,decisionId:string){
+  return this.db.transaction().execute(async tx=>{
+   await sql`SELECT pg_advisory_xact_lock(hashtextextended(${`history-organization:${owner}:${teamId}`},0))`.execute(tx);
+   const active=await new RosterCatalogueRepository(tx).historyOrganization(owner,teamId);
+   if(active&&active.decisionId!==decisionId)throw new RosterCatalogueError('conflict');
+   const result=await sql`UPDATE tournament_history_organizations SET revoked_at=COALESCE(revoked_at,clock_timestamp())
+    WHERE owner_user_id=${owner}::uuid AND panda_team_id=${teamId} AND decision_id=${decisionId}::uuid RETURNING decision_id`.execute(tx);
+   if(!result.rows.length)throw new RosterCatalogueError('conflict');
+   return {status:'reset' as const};
   });
  }
  async openDotaTeam(id:string,name:string,tag:string|null,fetchedAt:string){return this.db.transaction().execute(async tx=>{

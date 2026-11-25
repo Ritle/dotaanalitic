@@ -46,7 +46,7 @@ export class PlayerCatalogueRepository{
    return [{id:identity.accountIds[0]!,name:p.nickname,localPlayerId:p.id,teamId:null,teamName:null,aliases:p.aliases,proMaps:p.n,
     ...(p.observed?{observedAt:p.observed.toISOString()}:{}),reason:'Подтверждённый локальный аккаунт; совпадение ника не подтверждает участие'}];});
  }
- private async sharedRosterMaps(links:readonly {accountId:string;localPlayerId:string}[]){
+ private async sharedRosterMaps(links:readonly {accountId:string;localPlayerId:string}[],rejectedIds:readonly string[]){
   if(links.length<3||links.length>5||new Set(links.map(p=>p.accountId)).size!==links.length||
      new Set(links.map(p=>p.localPlayerId)).size!==links.length)return null;
   const rows=(await sql<HistoryTeam & {maps:number}>`
@@ -57,7 +57,8 @@ export class PlayerCatalogueRepository{
     JOIN matches m ON m.id=mp.match_id
     JOIN teams t ON t.id=CASE WHEN mp.side='radiant' AND mp.player_slot BETWEEN 0 AND 4 THEN m.radiant_team_id
                              WHEN mp.side='dire' AND mp.player_slot BETWEEN 128 AND 132 THEN m.dire_team_id END
-    WHERE t.opendota_team_id IS NOT NULL AND m.radiant_team_id IS DISTINCT FROM m.dire_team_id
+    WHERE t.opendota_team_id IS NOT NULL AND t.opendota_team_id<>ALL(${rejectedIds}::bigint[])
+     AND m.radiant_team_id IS DISTINCT FROM m.dire_team_id
      AND (mp.team_id IS NULL OR mp.team_id=t.id)
      AND m.is_pro IS TRUE AND m.ingest_state<>'conflict' AND m.radiant_win IS NOT NULL AND m.duration_seconds>0
      AND m.started_at>=now()-interval '45 days' AND m.started_at+make_interval(secs=>m.duration_seconds)<=now()
@@ -70,11 +71,12 @@ export class PlayerCatalogueRepository{
    FROM sides s JOIN teams t ON t.id=s.team_id GROUP BY t.id LIMIT 2`.execute(this.db)).rows;
   return rows.length===1&&rows[0]!.maps>=2?rows[0]!:null;
  }
- async resolveHistoryTeam(openDotaTeamId:string|null,teamName:string|null,links:readonly {accountId:string;localPlayerId:string}[]=[]):Promise<HistoryTeam|null>{
-  const teamFilter=openDotaTeamId?sql`opendota_team_id=${openDotaTeamId}::bigint`:sql`lower(name)=lower(${teamName?.trim()??''}) AND opendota_team_id IS NOT NULL`;
+ async resolveHistoryTeam(openDotaTeamId:string|null,teamName:string|null,links:readonly {accountId:string;localPlayerId:string}[]=[],rejectedIds:readonly string[]=[]):Promise<HistoryTeam|null>{
+  const teamFilter=openDotaTeamId?sql`opendota_team_id=${openDotaTeamId}::bigint`:sql`lower(name)=lower(${teamName?.trim()??''})
+   AND opendota_team_id IS NOT NULL AND opendota_team_id<>ALL(${rejectedIds}::bigint[])`;
   const named=openDotaTeamId||teamName?.trim()?(await sql<HistoryTeam>`SELECT id,opendota_team_id AS "externalTeamId",name,NULL AS "matchIds" FROM teams WHERE ${teamFilter} LIMIT 2`.execute(this.db)).rows:[];
   if(named.length===1)return named[0]!;
-  return !openDotaTeamId&&!named.length?this.sharedRosterMaps(links):null;
+  return !openDotaTeamId&&!named.length?this.sharedRosterMaps(links,rejectedIds):null;
  }
  async recentTeamAccounts(openDotaTeamId:string|null,teamName:string|null,links:readonly {accountId:string;localPlayerId:string}[]=[]){
   return this.historyAccounts(await this.resolveHistoryTeam(openDotaTeamId,teamName,links));

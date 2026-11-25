@@ -117,7 +117,8 @@ export class RosterCatalogueService{
   const organizationId=confirmed?.externalTeamId??(explicit?.provider==='opendota'?explicit.externalTeamId:null);
   const resolveHistory=async(links:HistoryLink[])=>{
    const overlaps=overlapsOtherEntrant(rosters.snapshot!.data,scope.teamId,links);
-   const history=await local.resolveHistoryTeam(organizationId,team.name,team.players.length===5&&!overlaps?links:[]);
+   const rejected=organizationId?[]:await this.repository.rejectedHistoryOrganizations(owner,scope.teamId);
+   const history=await local.resolveHistoryTeam(organizationId,team.name,team.players.length===5&&!overlaps?links:[],rejected);
    const historyOrganization=confirmed??(history?.matchIds?{status:'suggested' as const,externalTeamId:history.externalTeamId,name:history.name,matchIds:history.matchIds}:undefined);
    return {history,historyOrganization,overlaps};
   };
@@ -169,9 +170,14 @@ export class RosterCatalogueService{
   const cards=await local.cards(links.map(p=>p.localPlayerId));
   const verified=links.filter(p=>cards.some(c=>c.localPlayerId===p.localPlayerId&&c.id===p.accountId));
   if(overlapsOtherEntrant(rosters.snapshot.data,scope.teamId,verified))throw new RosterCatalogueError('conflict');
-  const current=await local.resolveHistoryTeam(null,team.name,verified);
+  const rejected=await this.repository.rejectedHistoryOrganizations(owner,scope.teamId);
+  const current=await local.resolveHistoryTeam(null,team.name,verified,rejected);
   if(current?.externalTeamId!==externalTeamId||!current.matchIds)throw new RosterCatalogueError('conflict');
   return this.repository.confirmHistoryOrganization(owner,scope.teamId,scope.tournamentId,rosterSha,externalTeamId,current.matchIds);
+ }
+ async resetTournamentOrganization(owner:string,scope:TournamentTeam,decisionId:string){
+  await this.context(scope);
+  return this.repository.resetHistoryOrganization(owner,scope.teamId,decisionId);
  }
  async search(matchId:Scope,kind:'teams'|'players',query:string){await this.context(matchId);
   if(kind==='players')return this.players(query);

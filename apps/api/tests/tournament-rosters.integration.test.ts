@@ -93,6 +93,12 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   await historyMap(99102,binding.teamId,false);
   await write([{...newTeam,name:'Different name for the ready five'}]);
   expect((await call('74113')).json()).toMatchObject({status:'ready',historyOrganization:{status:'suggested',externalTeamId:'71'}});
+  const readyConfirm=await call('74113','confirm-organization',{externalTeamId:'71',rosterSha256:rosterSha,confirmedByOwner:true});
+  expect(readyConfirm.statusCode,readyConfirm.body).toBe(200);
+  expect((await call('74113','reset-organization',{decisionId:readyConfirm.json().decisionId})).statusCode).toBe(200);
+  const readyAfterReset=(await call('74113')).json();
+  expect(readyAfterReset).toMatchObject({status:'ready',binding:{usable:true,revision:1}});
+  expect(readyAfterReset.historyOrganization).toBeUndefined();
   await write([entrant]);
   const fallback=await call('74114');expect(fallback.statusCode,fallback.body).toBe(200);
   const history=fallback.json().recentAccounts;
@@ -124,5 +130,28 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   const changed=(await app.inject({method:'POST',url:'/api/v1/upcoming/tournaments/71002/teams/74114/catalogue/prepare',headers:headers(),payload:{}})).json();
   expect(changed).toMatchObject({status:'review',binding:null,historyOrganization:{status:'confirmed',externalTeamId:'71'}});
   expect(changed.recentAccounts.length).toBeGreaterThan(0);
+  const reset={decisionId:parallel[0]!.json().decisionId};
+  const secondEventRoute='/api/v1/upcoming/tournaments/71002/teams/74114/catalogue/';
+  expect((await app.inject({method:'POST',url:secondEventRoute+'reset-organization',headers:{cookie,origin:'http://localhost:5173'},payload:reset})).statusCode).toBe(403);
+  expect((await call('74114','reset-organization',{decisionId:randomUUID()})).statusCode).toBe(409);
+  expect((await app.inject({method:'POST',url:secondEventRoute+'reset-organization',headers:headers(),payload:reset})).statusCode).toBe(200);
+  expect((await call('74114','reset-organization',reset)).statusCode).toBe(200);
+  expect((await call('74114','confirm-organization',confirmOrg)).statusCode).toBe(409);
+  const resetState=(await call('74114')).json();
+  expect(resetState).toMatchObject({status:'review',binding:null,recentAccounts:[]});
+  expect(resetState.historyOrganization).toBeUndefined();
+  const afterReset=(await app.inject({method:'POST',url:secondEventRoute+'prepare',headers:headers(),payload:{}})).json();
+  expect(afterReset.historyOrganization).toBeUndefined();
+  expect(afterReset.recentAccounts).toEqual([]);
+  await sql`UPDATE matches SET is_pro=true WHERE id=99103`.execute(database.db);
+  await historyMap(99104,rival.rows[0]!.id,true);
+  const alternative=(await call('74114')).json();
+  expect(alternative.historyOrganization).toMatchObject({status:'suggested',externalTeamId:'99002'});
+  const replacement=await call('74114','confirm-organization',{...confirmOrg,externalTeamId:'99002'});
+  expect(replacement.statusCode,replacement.body).toBe(200);
+  expect((await call('74114','reset-organization',reset)).statusCode).toBe(409);
+  const reviewed=await sql<{active:boolean}>`SELECT revoked_at IS NULL AS active FROM tournament_history_organizations
+   WHERE panda_team_id=74114 ORDER BY opendota_team_id`.execute(database.db);
+  expect(reviewed.rows).toEqual([{active:false},{active:true}]);
  }finally{await write(original.data);}
 });

@@ -13,6 +13,7 @@ const tournament=computed(()=>String(route.params.id??''));
 const options=ref<ReturnType<typeof TournamentRosterOptionsSchema.parse>>([]),teams=ref<ExpectedTeam[]>([]),prepared=ref<Record<string,TournamentTeamPreparation>>({});
 const missing=computed(()=>options.value.find(o=>o.id===tournament.value)?.opponents.filter(o=>!teams.value.some(t=>t.providerTeamId===o.providerTeamId))??[]);
 const errors=ref<Record<string,string>>({}),expanded=ref(''),pageError=ref(''),optionsError=ref(''),loadingOptions=ref(true),loading=ref(false);
+const resetTeam=ref('');
 const source=ref(''),fresh=ref(false),rosterHash=ref('');
 const lifetime=new AbortController();
 let controller=new AbortController();
@@ -46,6 +47,7 @@ async function prepare(id:string,signal:AbortSignal){
 async function load(force=false){
  controller.abort();controller=new AbortController();const signal=controller.signal,id=tournament.value;
  expanded.value='';teams.value=[];prepared.value={};errors.value={};pageError.value='';source.value='';fresh.value=false;loading.value=!!id;
+ resetTeam.value='';
  if(!id)return;
  try{
   const path='upcoming/tournaments/'+id;
@@ -78,6 +80,18 @@ function invalidateMatchCatalogues(){
 async function saved(id:string){
  expanded.value='';await prepare(id,controller.signal);await invalidateMatchCatalogues();
 }
+async function resetHistory(id:string){
+ if(expanded.value===id)expanded.value='';
+ delete prepared.value[id];
+ resetTeam.value=id;
+ await prepare(id,controller.signal);
+}
+function confirmedHistory(id:string,organization:NonNullable<TournamentTeamPreparation['historyOrganization']>){
+ const team=prepared.value[id];
+ if(!team)return;
+ team.historyOrganization=organization;
+ if(resetTeam.value===id)resetTeam.value='';
+}
 </script>
 <template>
  <main class="shell"><RouterLink to="/">← Личный кабинет</RouterLink>
@@ -97,9 +111,10 @@ async function saved(id:string){
    <p v-if="!owner" class="hint">Подтверждать аккаунты может владелец.</p>
    <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||errors[team.providerTeamId]}">
     <h2>{{team.name??'Команда '+team.providerTeamId}}</h2>
+    <p v-if="resetTeam===team.providerTeamId" role="status">{{prepared[team.providerTeamId]&&!prepared[team.providerTeamId]?.historyOrganization?'Привязка отменена. Других предложений OpenDota по картам пока нет.':'Привязка отменена.'}}</p>
     <TournamentHistoryOrganization v-if="owner&&prepared[team.providerTeamId]?.historyOrganization"
      :organization="prepared[team.providerTeamId]!.historyOrganization!" :path="teamPath(team.providerTeamId)" :roster-sha256="rosterHash"
-     @confirmed="prepared[team.providerTeamId]!.historyOrganization=$event"/>
+     @confirmed="confirmedHistory(team.providerTeamId,$event)" @reset="resetHistory(team.providerTeamId)"/>
     <p v-if="errors[team.providerTeamId]" role="alert">{{errors[team.providerTeamId]}} <button @click="prepare(team.providerTeamId,controller.signal)">Повторить проверку</button></p>
     <template v-else-if="prepared[team.providerTeamId]?.status==='ready'">
      <strong>✓ Аккаунты пятёрки готовы</strong>

@@ -1,11 +1,11 @@
 import type {FastifyInstance} from 'fastify';
 import {z} from 'zod';
-import {CatalogIdSchema,ConfirmTournamentOrganizationSchema,RosterCatalogueSearchSchema,RosterCatalogueApplySchema,RosterCataloguePrepareSchema} from '@dota/contracts';
+import {CatalogIdSchema,ConfirmTournamentOrganizationSchema,ResetTournamentOrganizationSchema,RosterCatalogueSearchSchema,RosterCatalogueApplySchema,RosterCataloguePrepareSchema} from '@dota/contracts';
 import {RosterCatalogueError,RoleProfileQueryError} from '@dota/db';
 import {RosterCatalogueService} from './catalogue-service.js';
 export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalogueService){
- for(const tournament of [false,true])for(const action of ['state','search','apply','prepare','confirm-organization'] as const){
-  if(tournament&&action==='state'||!tournament&&action==='confirm-organization')continue;
+ for(const tournament of [false,true])for(const action of ['state','search','apply','prepare','confirm-organization','reset-organization'] as const){
+  if(tournament&&action==='state'||!tournament&&(action==='confirm-organization'||action==='reset-organization'))continue;
   const base=tournament?'/api/v1/upcoming/tournaments/:id/teams/:teamId/catalogue':'/api/v1/upcoming/:id/catalogue';
   app.route<{Params:{id:string;teamId?:string}}>({method:action==='state'?'GET':'POST',
   url:base+(action==='state'?'':'/'+action),config:{rateLimit:{max:action==='prepare'&&tournament?120:60,timeWindow:'1 minute'}},handler:async(req,reply)=>{
@@ -16,6 +16,10 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
     if(action==='confirm-organization'&&typeof scope!=='string'){
      const body=ConfirmTournamentOrganizationSchema.parse(req.body);
      return await service.confirmTournamentOrganization(owner,scope,body.externalTeamId,body.rosterSha256);
+    }
+    if(action==='reset-organization'&&typeof scope!=='string'){
+     const {decisionId}=ResetTournamentOrganizationSchema.parse(req.body);
+     return await service.resetTournamentOrganization(owner,scope,decisionId);
     }
     if(action==='prepare'){const options=RosterCataloguePrepareSchema.parse(req.body);return typeof scope==='string'?await service.prepare(owner,id,options.externalSearch??true):await service.prepareTournamentTeam(owner,scope);}
     if(action==='search'){const q=RosterCatalogueSearchSchema.parse(req.body);return await service.search(scope,q.kind,q.query);}
