@@ -136,17 +136,11 @@ def observations_through_dreamleague(sources, latest):
     return builds, clocks
 
 
-def plan():
-    base, latest, catalogue = [read_pinned(*p) for p in (BASE, LATEST, EVENTS)]
-    sources = load_sources()
-    require(digest(PINS.read_bytes()) == base['sourcePinsSha256'] == latest['sourcePinsSha256'],
-            'Frozen corpus changed')
-    builds, clocks = observations_through_dreamleague(sources, latest)
+def rank_events(base, catalogue, sources, builds, clocks, ready, membership=None):
     maps = index(sources['history']['maps'])
     names = {hero['name']:hero['id'] for key, table in sources.items()
              if key.startswith('cat-') for hero in table.values()}
     profiles = exact_profiles(sources, names)
-    locators = read_pinned(*LOCATORS)
     meta = index(sources['meta'])
     starts = {mid:int(m['startedAtUs']) for mid,m in maps.items()}
     members = defaultdict(set)
@@ -157,7 +151,6 @@ def plan():
     versions = {r['revision']: r['name'].removeprefix('Client ') for r in wall['revisions']}
     dated = {r['matchId']: versions[r['clientRevision']] for r in wall['maps']}
     event_rows = defaultdict(list)
-    ready = set(latest['newlyCoveredMaps']) | {r['id'] for r in base['maps'] if r['complete']}
     for row in base['maps']:
         if row['window'] in ('train', 'development_test'):
             event_rows[(row['window'], meta[row['id']]['leagueId'])].append(row)
@@ -185,6 +178,9 @@ def plan():
         for key, ids in sorted(groups.items()):
             if set(ids) != members[tuple(json.loads(key))]:
                 excluded['incompleteFrozenSeries'] += 1
+                continue
+            if membership is not None and membership[key]['status'] != 'complete_map_list':
+                excluded[membership[key]['status']] += 1
                 continue
             pending = sorted(set(ids) - ready)
             if not pending:
@@ -216,7 +212,18 @@ def plan():
                                         options=options, confirmed=confirmed))
         batches = [dict(buildHypothesis=build, **event_batch(gs, builds, clocks, starts, maps))
                    for build, gs in sorted(by_build.items())]
-        for batch in batches:
+        require(sum(b['candidateSeries'] for b in batches)+sum(excluded.values()) == len(groups),
+                'Series denominator differs')
+        results.append(dict(window=window, leagueId=league, name=events[league]['name'].strip(),
+                            providerLeagueId=events[league]['providerLeagueId'], targetMaps=len(rows),
+                            observedSeries=len(groups), confirmedBuilds=sorted({builds[i] for i in anchors}),
+                            excluded=dict(sorted(excluded.items())), batches=batches))
+    return results
+
+
+def attach_locators(events, locators, maps):
+    for event in events:
+        for batch in event['batches']:
             missing_locators = []
             for mid in batch['headerIds']:
                 receipt = locators[mid]
@@ -227,12 +234,17 @@ def plan():
                     require(re.fullmatch(r'http://replay[0-9]+\.(?:valve\.net|dota2\.com\.cn)/570/'
                                          + mid + r'_[0-9]+\.dem\.bz2', receipt['url']), 'Replay locator mismatch')
             batch['missingLocalReplayLocators'] = missing_locators
-        require(sum(b['candidateSeries'] for b in batches)+sum(excluded.values()) == len(groups),
-                'Series denominator differs')
-        results.append(dict(window=window, leagueId=league, name=events[league]['name'].strip(),
-                            providerLeagueId=events[league]['providerLeagueId'], targetMaps=len(rows),
-                            observedSeries=len(groups), confirmedBuilds=sorted({builds[i] for i in anchors}),
-                            excluded=dict(sorted(excluded.items())), batches=batches))
+
+
+def plan():
+    base, latest, catalogue = [read_pinned(*p) for p in (BASE, LATEST, EVENTS)]
+    sources = load_sources()
+    require(digest(PINS.read_bytes()) == base['sourcePinsSha256'] == latest['sourcePinsSha256'],
+            'Frozen corpus changed')
+    builds, clocks = observations_through_dreamleague(sources, latest)
+    ready = set(latest['newlyCoveredMaps']) | {r['id'] for r in base['maps'] if r['complete']}
+    results = rank_events(base, catalogue, sources, builds, clocks, ready)
+    attach_locators(results, read_pinned(*LOCATORS), index(sources['history']['maps']))
     return dict(format='h3-whole-series-request-plan-v1', inputs=dict([BASE,LATEST,EVENTS,LOCATORS]),
                 sourcePinsSha256=base['sourcePinsSha256'], scope='exposed_development_only',
                 maxFirstBatchPerBuild=BATCH_SIZE, modelTrained=False, outcomesScored=False,

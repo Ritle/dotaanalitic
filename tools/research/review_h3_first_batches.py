@@ -17,7 +17,7 @@ VERSIONS = {'19422': 183, '20279': 190}
 REPORT = Path('docs/evidence/s3-04-h3-first-batches.json')
 
 
-def source_membership(archive, targets, series_id):
+def source_membership(archive, targets, series_id, *, check_score=False):
     def nodes(groups):
         for group in groups:
             yield from group['nodes']
@@ -47,10 +47,23 @@ def source_membership(archive, targets, series_id):
         status = 'node_not_completed'
     elif not best_of or not best_of//2 + 1 <= len(ids) <= best_of:
         status = 'map_count_outside_format'
+    elif check_score and not terminal_score(node, best_of, len(ids)):
+        status = 'source_score_inconsistent'
     else:
         status = 'complete_map_list'
     return dict(status=status, valveSeriesId=native_id, nodeId=node['node_id'], bestOf=best_of,
                 sourceMapIds=ids, missingFromLocal=sorted(missing), extraLocal=sorted(extra))
+
+
+def terminal_score(node, best_of, map_count):
+    teams = [node['team_id_1'], node['team_id_2']]
+    scores = [node.get('team_1_wins'), node.get('team_2_wins')]
+    if (any(type(t) is not int or t <= 0 for t in teams) or teams[0] == teams[1]
+            or any(type(n) is not int or n < 0 for n in scores) or sum(scores) != map_count):
+        return False
+    wins = [m.get('winning_team_id') for m in node['matches']]
+    return (scores == [wins.count(t) for t in teams]
+            and (map_count == 2 if best_of == 2 else max(scores) == best_of//2 + 1 and min(scores) < max(scores)))
 
 
 def audit_rows(sources, builds, clocks):
