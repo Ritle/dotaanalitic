@@ -1,0 +1,16 @@
+{
+  "format": "bo3-historical-v2-policy",
+  "candidate": "direct-player-mean-elo-bo3-v1",
+  "specSha256": "2c52583456d8c90ee369eef83b7aab7f91dee91203a56e74fc87fce62cfced2f",
+  "from": "2023-01-01T00:00:00.000Z",
+  "completedStrictlyBefore": "2026-11-23T12:42:00.000Z",
+  "primary": "Historical conditional replication on the eight already inventoried 2023 editions discussed with the owner; one observation per whole professional BO3. No substitution or expansion based on a score.",
+  "primaryEditions": ["15089","15251","15438","15439","15475","15739","15728","15910"],
+  "scheduleSha256": "d53db176be9e077cbbd202aba1837184832d4f6c826699165ae56e0c916fb9df",
+  "laterPeriod": "Audit 2024-2026 separately against existing historical exposure evidence. Do not pool later or developmental editions to rescue the primary result. This historical test cannot establish modern prospective performance.",
+  "denominator": "All actually played main-stage BO3 of the fixed editions except definite prior exposure of any sibling or series, or technical decisions. Missing features, unresolved membership and uncertain exposure remain in the denominator.",
+  "exposure": "Union latest shared inventory and frozen PC inventories. Audit earlier model-visible placement or score snippets and bracket implications before target labels. Unresolved exposure cannot be scored. Protect all target maps from rating updates.",
+  "identities": "Use ten distinct native numeric Steam accounts in the correct slots of the first map. Reject conflicting evidence and multi-account mappings; do not join by nickname or bridge alternate accounts. Retrospective lineup only.",
+  "history": "The previously frozen 36 pro/premium regional DPC 2023 divisions; complete eligible series, known accounts and strictly earlier completed pro maps. Use native numeric accounts as keys, no local-person ID substitution. Frozen start ratings, K=32, scale=400, minimum five prior maps per player. Include neither target editions nor protected histories.",
+  "gate": "At least 100 scored, two editions and 80% of eligible denominator. All numeric quality, calibration, paired bootstrap and chronological checks from the pinned candidate specification remain in force. One terminal evaluation, immutable input and output receipts. Never activate automatically."
+}
