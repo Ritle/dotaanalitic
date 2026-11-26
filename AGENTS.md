@@ -8,7 +8,7 @@ Owner decision 2026-11-23. The independent S3-09 release cohort requires verifie
 
 Owner decision 2026-11-26. The current pre-draft product mode is winner of the whole meeting. Draft Lab covers a single map after hero selection. Retire the pre-draft first-map action from Upcoming and Draft Lab, and drop the tasks that would restore its production model or simplify its confirmation flow. Keep existing forecast snapshots and evaluation records available for audit.
 
-S3-09 status 2026-11-26. The historical BO3 release check is blocked by insufficient eligible independent series. Resume `S3-09/series-independent-scope` when new verifiable evidence for historical Tier 1 editions is available under the fixed cutoff. See `docs/S3_09_SERIES_INDEPENDENT_SCOPE.md#статус-допуска-bo3-на-26-ноября`.
+S3-09 status 2026-11-26. The registered historical V2 assessment of direct Elo closed with a failed quality gate on 100 whole BO3 series. Those series are recorded as exposed. Develop any new candidate on previously designated development editions. A new release check needs its own registration and untouched series under the owner’s fixed cutoff. See `docs/S3_09_BO3_HISTORICAL_V2_RESULT.md` and `docs/IMPLEMENTATION_PLAN.md`.
 
 > This file is the primary operating contract for Codex in this repository. Read this file first, then the documentation listed below. This product is a personal **single-owner** Dota 2 **professional-match** analytics application, NOT a commercial/multi-user SaaS.
 

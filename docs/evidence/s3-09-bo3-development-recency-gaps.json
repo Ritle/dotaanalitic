@@ -1,0 +1,36 @@
+{
+  "format": "bo3-development-recency-gaps-v1",
+  "reportSha256": "67d7ae19b2078078876afcba390ab830ffcf5dcd5988259b1511aec039ee042b",
+  "purpose": "posthoc_participation_diagnostic",
+  "deployable": false,
+  "accountedEditions": [
+    "19696",
+    "19719",
+    "19785"
+  ],
+  "windowDays": 30,
+  "pooled": {
+    "appearancesOver30": 430,
+    "withRecentExcludedMap": 406,
+    "withoutRecentExcludedMap": 24
+  },
+  "editions": {
+    "19696": {
+      "appearancesOver30": 109,
+      "withRecentExcludedMap": 96,
+      "withoutRecentExcludedMap": 13
+    },
+    "19719": {
+      "appearancesOver30": 221,
+      "withRecentExcludedMap": 210,
+      "withoutRecentExcludedMap": 11
+    },
+    "19785": {
+      "appearancesOver30": 100,
+      "withRecentExcludedMap": 100,
+      "withoutRecentExcludedMap": 0
+    }
+  },
+  "accountsOver30": 81,
+  "accountsWithResidualGaps": 24
+}
