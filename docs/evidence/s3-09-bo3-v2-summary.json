@@ -1,0 +1,317 @@
+{
+  "format": "historical-bo3-v2-public-summary",
+  "resultSha256": "f05f20a7de6282a30c95fc0ed8c3fc02346648b10a20fdb48a95f398e69da37d",
+  "planSha256": "212cb38ad0daa4b09534c07de90855e8888f4ccf6dc45c0ba4e8b30aad707e27",
+  "receiptSha256": "c64717844618320bff2fa2cb94598217e89129471894003d85a6485b3f080a90",
+  "status": "failed",
+  "coverage": {
+    "played": 156,
+    "eligible": 119,
+    "ready": 100,
+    "editions": 8
+  },
+  "overall": {
+    "n": 100,
+    "correct": 52,
+    "ties": 0,
+    "losses": {
+      "directElo": {
+        "brier": 0.2560136209375101,
+        "logLoss": 0.706027040477636
+      },
+      "iidBO3": {
+        "brier": 0.2685899120392116,
+        "logLoss": 0.7365102227454865
+      },
+      "constant": {
+        "brier": 0.25,
+        "logLoss": 0.6931471805599458
+      }
+    }
+  },
+  "byEdition": {
+    "15089": {
+      "n": 14,
+      "correct": 10,
+      "ties": 0,
+      "losses": {
+        "directElo": {
+          "brier": 0.2558037639176705,
+          "logLoss": 0.7054385644693354
+        },
+        "iidBO3": {
+          "brier": 0.2613267405021021,
+          "logLoss": 0.7183579473992548
+        },
+        "constant": {
+          "brier": 0.25,
+          "logLoss": 0.6931471805599453
+        }
+      }
+    },
+    "15251": {
+      "n": 15,
+      "correct": 8,
+      "ties": 0,
+      "losses": {
+        "directElo": {
+          "brier": 0.2504940080055805,
+          "logLoss": 0.6967660334540097
+        },
+        "iidBO3": {
+          "brier": 0.25974987226404883,
+          "logLoss": 0.7248324787712913
+        },
+        "constant": {
+          "brier": 0.25,
+          "logLoss": 0.6931471805599453
+        }
+      }
+    },
+    "15438": {
+      "n": 14,
+      "correct": 5,
+      "ties": 0,
+      "losses": {
+        "directElo": {
+          "brier": 0.2763941094061361,
+          "logLoss": 0.7467058688053021
+        },
+        "iidBO3": {
+          "brier": 0.2981525902009529,
+          "logLoss": 0.7951764555137687
+        },
+        "constant": {
+          "brier": 0.25,
+          "logLoss": 0.6931471805599453
+        }
+      }
+    },
+    "15439": {
+      "n": 22,
+      "correct": 15,
+      "ties": 0,
+      "losses": {
+        "directElo": {
+          "brier": 0.21858679347417806,
+          "logLoss": 0.6279972433742764
+        },
+        "iidBO3": {
+          "brier": 0.2151508970587443,
+          "logLoss": 0.6189297458912862
+        },
+        "constant": {
+          "brier": 0.25,
+          "logLoss": 0.6931471805599453
+        }
+      }
+    },
+    "15475": {
+      "n": 11,
+      "correct": 5,
+      "ties": 0,
+      "losses": {
+        "directElo": {
+          "brier": 0.2673644542711825,
+          "logLoss": 0.7305298863993563
+        },
+        "iidBO3": {
+          "brier": 0.28505853268774356,
+          "logLoss": 0.7757377866733564
+        },
+        "constant": {
+          "brier": 0.25,
+          "logLoss": 0.6931471805599453
+        }
+      }
+    },
+    "15728": {
+      "n": 17,
+      "correct": 6,
+      "ties": 0,
+      "losses": {
+        "directElo": {
+          "brier": 0.29136573295847457,
+          "logLoss": 0.7793525175571875
+        },
+        "iidBO3": {
+          "brier": 0.3235877062158619,
+          "logLoss": 0.8574839860052428
+        },
+        "constant": {
+          "brier": 0.25,
+          "logLoss": 0.6931471805599453
+        }
+      }
+    },
+    "15739": {
+      "n": 1,
+      "correct": 0,
+      "ties": 0,
+      "losses": {
+        "directElo": {
+          "brier": 0.4356463092697981,
+          "logLoss": 1.0789128486007673
+        },
+        "iidBO3": {
+          "brier": 0.5356120820961974,
+          "logLoss": 1.3162282690084064
+        },
+        "constant": {
+          "brier": 0.25,
+          "logLoss": 0.6931471805599453
+        }
+      }
+    },
+    "15910": {
+      "n": 6,
+      "correct": 3,
+      "ties": 0,
+      "losses": {
+        "directElo": {
+          "brier": 0.20906658735920525,
+          "logLoss": 0.6069196214014286
+        },
+        "iidBO3": {
+          "brier": 0.2040776345823773,
+          "logLoss": 0.5910045596806972
+        },
+        "constant": {
+          "brier": 0.25,
+          "logLoss": 0.6931471805599453
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "code": "COMPLETE_INVENTORY",
+      "actual": 1,
+      "operator": ">=",
+      "threshold": 1,
+      "passed": true
+    },
+    {
+      "code": "SCORED_SERIES",
+      "actual": 100,
+      "operator": ">=",
+      "threshold": 100,
+      "passed": true
+    },
+    {
+      "code": "SCORED_EDITIONS",
+      "actual": 8,
+      "operator": ">=",
+      "threshold": 2,
+      "passed": true
+    },
+    {
+      "code": "COVERAGE",
+      "actual": 0.8403361344537815,
+      "operator": ">=",
+      "threshold": 0.8,
+      "passed": true
+    },
+    {
+      "code": "MINIMUM_HALF",
+      "actual": 50,
+      "operator": ">=",
+      "threshold": 50,
+      "passed": true
+    },
+    {
+      "code": "BRIER",
+      "actual": 0.2560136209375101,
+      "operator": "<=",
+      "threshold": 0.245,
+      "passed": false
+    },
+    {
+      "code": "LOG_LOSS",
+      "actual": 0.7060270404776361,
+      "operator": "<=",
+      "threshold": 0.685,
+      "passed": false
+    },
+    {
+      "code": "MEAN_BIAS",
+      "actual": 0.0331996912121108,
+      "operator": "<=",
+      "threshold": 0.05,
+      "passed": true
+    },
+    {
+      "code": "ECE",
+      "actual": 0.0543591080215802,
+      "operator": "<=",
+      "threshold": 0.08,
+      "passed": true
+    },
+    {
+      "code": "ECE_UPPER95",
+      "actual": 0.15195324046855135,
+      "operator": "<=",
+      "threshold": 0.15,
+      "passed": false
+    },
+    {
+      "code": "constantBrierUpper95",
+      "actual": 0.026347414973094157,
+      "operator": "<",
+      "threshold": 0,
+      "passed": false
+    },
+    {
+      "code": "constantLogLossUpper95",
+      "actual": 0.05568667584593197,
+      "operator": "<",
+      "threshold": 0,
+      "passed": false
+    },
+    {
+      "code": "iidBrierUpper95",
+      "actual": -0.003866990438327049,
+      "operator": "<=",
+      "threshold": 0.01,
+      "passed": true
+    },
+    {
+      "code": "iidLogLossUpper95",
+      "actual": -0.008330217162390715,
+      "operator": "<=",
+      "threshold": 0.01,
+      "passed": true
+    },
+    {
+      "code": "FIRST_BRIER_DELTA",
+      "actual": -0.008907816623789111,
+      "operator": "<=",
+      "threshold": 0.02,
+      "passed": true
+    },
+    {
+      "code": "FIRST_LOG_LOSS_DELTA",
+      "actual": -0.01754973374804526,
+      "operator": "<=",
+      "threshold": 0.04,
+      "passed": true
+    },
+    {
+      "code": "SECOND_BRIER_DELTA",
+      "actual": 0.020935058498809566,
+      "operator": "<=",
+      "threshold": 0.02,
+      "passed": false
+    },
+    {
+      "code": "SECOND_LOG_LOSS_DELTA",
+      "actual": 0.043309453583426666,
+      "operator": "<=",
+      "threshold": 0.04,
+      "passed": false
+    }
+  ],
+  "substitutions": {
+    "unknown": 100
+  }
+}
