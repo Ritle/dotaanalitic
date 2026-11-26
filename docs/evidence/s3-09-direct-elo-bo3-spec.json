@@ -1,0 +1,174 @@
+{
+  "format": "direct-elo-bo3-spec-v1",
+  "candidateId": "direct-player-mean-elo-bo3-v1",
+  "status": "specified_not_registered",
+  "target": "winner_of_whole_professional_series_before_first_map",
+  "bestOf": 3,
+  "parentPolicy": {
+    "path": "tools/research/series-validation-policy.json",
+    "sha256": "2c3e6dbabac4301329c022af637050d3dff1ada81a662ce41dc4272d1a57edaa"
+  },
+  "sources": [
+    {
+      "path": "tools/research/direct-elo-bo3-spec.mjs",
+      "sha256": "013045fe2a28f17638593f38268353317e3e8313050999a1ff84df179aaefd22"
+    },
+    {
+      "path": "tools/research/series-release-scope.mjs",
+      "sha256": "3fd1cf42bb827ed12a46ac6116d4b23290a03c1d2484b4d441172628af8f59f8"
+    },
+    {
+      "path": "tools/research/series-development-core.mjs",
+      "sha256": "062ac35ad4b96fd7f7e44f2dbf19e463792fa1630bef1c40088f6d5d73564db6"
+    },
+    {
+      "path": "packages/prediction/src/v1-features.ts",
+      "sha256": "fc51493bb6246e4290f4ae87b13050698b93d4c39d4940a9933ba520a5967aa5"
+    },
+    {
+      "path": "packages/prediction/src/v1-candidate.ts",
+      "sha256": "738ed4f3d31cbfd0a483daab710ea487933890596d9b2de9e8cbac8eeb4effd5"
+    },
+    {
+      "path": "packages/prediction/src/series/candidate.ts",
+      "sha256": "fa59a3036ae7beb028ea50c90879650e70dedec4e5b192c3a8acc81f92109f56"
+    },
+    {
+      "path": "packages/analytics/src/forecast-metrics.ts",
+      "sha256": "9c7bc43711b5451426e5ff4215d9e90c97a2300ae1ecf19ce9dcea2ecf7d3918"
+    }
+  ],
+  "candidate": {
+    "initialRating": 1500,
+    "k": 32,
+    "scale": 400,
+    "minCompletedProMapsPerPlayer": 5,
+    "featureProfile": "player-mean-elo-completed-strict-v1",
+    "difference": "mean_of_five_team_A_ratings_minus_mean_of_five_team_B_ratings",
+    "seriesProbability": "1 / (1 + 10 ** (-difference / 400))",
+    "fittedParameters": 0
+  },
+  "scope": {
+    "version": "series-release-completed-history-v1",
+    "completedBefore": "2026-11-23T12:42:00.000Z",
+    "tier": 1,
+    "dataset": {
+      "unit": "one_series_one_label",
+      "teamA": "lower numeric canonical team ID",
+      "cutoff": "strictly before verified first actual map start; all target-series maps excluded from history",
+      "input": "10 distinct verified identities from expected lineup frozen pre-series, or explicitly reconstructed first-map lineup in conditional cohort",
+      "cohort": "conditional reconstructed historical evaluation and prospective issued forecasts reported separately; never claim historical pre-start availability from backfill",
+      "midSeriesSubstitution": "record as stratum; never replace first-map lineup with later map lineup or remove a losing series after inspecting results",
+      "membership": "complete source-backed map inventory checked against canonical maps, verified format, teams, terminal score, no advantage or technical win; no mandatory second provider; null canonical series.status alone is not rejection",
+      "labels": "verified pro map outcomes composed into one series result, kept separate from features",
+      "exposure": "old map holdouts, reviewed diagnostics and any exposed sibling exclude entire series from independent target cohort; unknown is not untouched",
+      "development": "existing exposed history allowed for development only; not reused as independent release test",
+      "split": "chronological whole series; fitted changes require earlier train/calibration/validation blocks and a newly registered untouched test",
+      "denominator": "all played series in registered editions and window; explicit exclusions, unavailable inputs and missing membership retained; unknown remote inventory means insufficient"
+    },
+    "excludedDevelopmentEditionIds": [
+      "17765",
+      "17891",
+      "18058",
+      "18358",
+      "19696",
+      "19719",
+      "19785"
+    ],
+    "history": "exclude every map in the registered target editions and all protected holdouts from rating updates for both formulas",
+    "decision": "one predeclared primary candidate; comparators scored on exactly the same series"
+  },
+  "evaluation": {
+    "gatePerFormat": true,
+    "minimumSeriesPerFormat": 100,
+    "minimumEventsPerFormat": 2,
+    "minimumCoverage": 0.8,
+    "maximumBrier": 0.245,
+    "maximumLogLoss": 0.685,
+    "maximumEce": 0.08,
+    "maximumEceUpper95": 0.15,
+    "maximumMeanProbabilityBias": 0.05,
+    "bins": [
+      0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1
+    ],
+    "bootstrap": {
+      "unit": "series",
+      "pairedDraws": 10000,
+      "seed": 20261116,
+      "rng": "Mulberry32",
+      "upperQuantile": 0.95,
+      "quantileInterpolation": "linear_index_n_minus_one_times_q"
+    },
+    "stability": "sort by verified series start and native key; chronological halves each at least 50 series, Brier delta versus constant <=0.02 and logloss delta <=0.04",
+    "probabilityClip": 1e-15,
+    "assessment": "one terminal assessment after fixed window and outcome grace; no metric peeking, outcome-driven stopping, or extending window to pass",
+    "insufficient": "do not publish probability; missing BO5 evidence cannot borrow BO3 approval",
+    "interpretation": "engineering pilot thresholds, not a power calculation or guarantee; bootstrap conditional on observed series does not eliminate dependence between shared teams/events",
+    "pairedDifferences": "directElo loss minus comparator loss",
+    "pairedUpper95": {
+      "constant": {
+        "probability": 0.5,
+        "metrics": [
+          "brier",
+          "logLoss"
+        ],
+        "operator": "<",
+        "threshold": 0
+      },
+      "iidBO3": {
+        "probability": "p*p*(3-2*p), p=directElo",
+        "metrics": [
+          "brier",
+          "logLoss"
+        ],
+        "operator": "<=",
+        "threshold": 0.01
+      }
+    },
+    "probabilityBias": "absolute value of mean(team A probability minus team A outcome)",
+    "reliability": "team A orientation; bins left-closed, last upper bound inclusive; ECE weighted by observed series count",
+    "stabilitySplit": "earliest floor(n/2) scored series, followed by the remainder",
+    "bootstrapDraw": "sample n scored whole series with replacement per draw; identical sampled indices for all comparators; recompute ECE per draw",
+    "decision": "all gates required at one terminal assessment; no fallback selection using this cohort"
+  },
+  "registration": {
+    "requiredBeforeOutcomes": "freeze executable, environment, reviewed native event IDs, window, membership collection and global exposure inventory before opening target outcomes; untouched historical editions may be used for conditional validation; prospective claims additionally require registration and persisted forecasts before target series start; no later expansion after metric inspection",
+    "additionallyPin": [
+      "this specification digest",
+      "complete executable and evaluator manifest",
+      "historical scope and eligibility evidence from both PCs",
+      "complete edition denominator and chronological window"
+    ],
+    "registeredAt": null,
+    "editionIds": null
+  },
+  "syntheticProbes": [
+    {
+      "difference": -400,
+      "directElo": 0.09090909090909091,
+      "iidBO3": 0.023290758827948913,
+      "constant": 0.5
+    },
+    {
+      "difference": 0,
+      "directElo": 0.5,
+      "iidBO3": 0.5,
+      "constant": 0.5
+    },
+    {
+      "difference": 400,
+      "directElo": 0.9090909090909091,
+      "iidBO3": 0.976709241172051,
+      "constant": 0.5
+    }
+  ],
+  "independentOutcomesOpened": 0,
+  "deployable": false,
+  "collectionAllowed": false,
+  "activationAllowed": false
+}
