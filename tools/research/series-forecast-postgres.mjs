@@ -57,22 +57,25 @@ export async function captureScheduledRehearsal(db,input,binding) {
   return {sha256:sha,committedBy:seen};
 }
 
-// Timing review only. Synthetic provider results never count as canonical professional labels.
-export async function reviewRehearsalTiming(db,id) {
+// Synthetic provider results never count as canonical professional labels.
+export async function readRehearsalEvidence(db,id) {
   const row = (await sql`SELECT f.receipt_text,f.receipt_sha,
     to_char(w.seen_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS seen,
-    r.observation_text,r.observation_sha256,r.terminal,r.recorded_at >= (r.observation_text::jsonb#>>'{source,fetchedAt}')::timestamptz AS source_recorded
+    r.id::text AS result_id,r.observation_text,r.observation_sha256,r.terminal,
+    r.recorded_at >= (r.observation_text::jsonb#>>'{source,fetchedAt}')::timestamptz AS source_recorded
     FROM bo3_rehearsal.forecasts f LEFT JOIN bo3_rehearsal.commit_witnesses w USING(match_id)
     LEFT JOIN LATERAL (SELECT * FROM journal_provider_result_receipts WHERE provider_match_id=f.match_id
       ORDER BY id DESC LIMIT 1) r ON true WHERE f.match_id=${id}::bigint`.execute(db)).rows[0];
   assert(row,'forecast missing');
   assert.equal(registrySha(row.receipt_text),row.receipt_sha,'forecast integrity');
   const {observation,binding,calculation,preparedAt} = JSON.parse(row.receipt_text);
-  if (calculation.status !== 'ready') return 'FORECAST_UNAVAILABLE';
-  if (!row.seen) return 'NO_COMMIT_WITNESS';
-  if (atUs(row.seen)<atUs(preparedAt)) return 'DATABASE_CLOCK_CONFLICT';
-  if (atUs(row.seen)>=atUs(observation.match.scheduledAt)) return 'NOT_BEFORE_SCHEDULED_START';
-  if (!row.terminal) return 'FIRST_MAP_START_UNCONFIRMED';
+  const snapshot = {forecastSha256:row.receipt_sha,probability:calculation.seriesProbability,committedBy:row.seen};
+  const status = reason => ({...snapshot,reason,outcome:null});
+  if (calculation.status !== 'ready') return status('FORECAST_UNAVAILABLE');
+  if (!row.seen) return status('NO_COMMIT_WITNESS');
+  if (atUs(row.seen)<atUs(preparedAt)) return status('DATABASE_CLOCK_CONFLICT');
+  if (atUs(row.seen)>=atUs(observation.match.scheduledAt)) return status('NOT_BEFORE_SCHEDULED_START');
+  if (!row.terminal) return status('FIRST_MAP_START_UNCONFIRMED');
   assert.equal(registrySha(row.observation_text),row.observation_sha256,'result integrity');
   const {data,source} = JSON.parse(row.observation_text);
   const match = observation.match;
@@ -83,14 +86,23 @@ export async function reviewRehearsalTiming(db,id) {
   assert(row.source_recorded,'invalid result clock');
   if (String(data.serie_id)!==match.eventSeries.providerEventSeriesId ||
       String(data.tournament_id)!==match.tournament.providerTournamentId ||
-      String(data.league_id)!==match.league.providerLeagueId) return 'RESULT_SCOPE_CHANGED';
+      String(data.league_id)!==match.league.providerLeagueId) return status('RESULT_SCOPE_CHANGED');
   const result = checkPandaSeriesResult(data,{id:match.providerMatchId,teamA:binding.providerTeamAId,
     teamB:binding.providerTeamBId},source.fetchedAt);
-  if (result.status !== 'verified_provider_result' || result.bestOf !== 3) return 'FIRST_MAP_START_UNCONFIRMED';
+  if (result.status !== 'verified_provider_result' || result.bestOf !== 3) return status('FIRST_MAP_START_UNCONFIRMED');
   const first = data.games.find(game=>game.position===1);
   // Use the actual position-1 game timestamp, not the series lobby time. PostgreSQL preserves microseconds.
-  const {before} = (await sql`SELECT ${row.seen}::timestamptz < ${first.begin_at}::timestamptz AS before`.execute(db)).rows[0];
-  return before ? 'BEFORE_FIRST_MAP' : 'NOT_BEFORE_FIRST_MAP';
+  const {before,first_map_at} = (await sql`SELECT ${row.seen}::timestamptz < ${first.begin_at}::timestamptz AS before,
+    to_char(${first.begin_at}::timestamptz AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS first_map_at`.execute(db)).rows[0];
+  if (!before) return status('NOT_BEFORE_FIRST_MAP');
+  return {...snapshot,reason:'BEFORE_FIRST_MAP',resultId:row.result_id,outcome:{
+    teamAWon:result.teamAWon,scoreA:result.scoreA,scoreB:result.scoreB,firstMapAt:first_map_at,
+    endedAt:result.endedAt,providerGameIds:result.providerGameIds
+  }};
+}
+
+export async function reviewRehearsalTiming(db,id) {
+  return (await readRehearsalEvidence(db,id)).reason;
 }
 
 export async function reviewRehearsalSample(db) {

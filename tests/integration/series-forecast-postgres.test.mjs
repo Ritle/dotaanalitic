@@ -9,6 +9,8 @@ import {publishTargetSchedule,syntheticTargetMatch} from '../helpers/schedule-ta
 import {rehearsalInput} from '../fixtures/series-forecast-rehearsal.mjs';
 import {editionHttpComparison} from '../fixtures/bo3-edition-http-comparison.mjs';
 import {captureScheduledRehearsal,reviewRehearsalTiming,reviewRehearsalSample} from '../../tools/research/series-forecast-postgres.mjs';
+import {linkRehearsalOutcome,readRehearsalJournal} from '../../tools/research/series-journal-rehearsal.mjs';
+import {forecastVerdict} from '../../apps/web/src/forecast-verdict.ts';
 import {reviewEditionCoverage} from '../../tools/research/series-edition-coverage.mjs';
 import {sql} from '../../packages/db/dist/index.js';
 import {registrySha} from '../../packages/db/dist/v1-registry.js';
@@ -33,22 +35,67 @@ async function setup(id,age=1000,editionId='8') {
   input.scenario.cutoffAtUs=cutoff;
   return {input,match,binding:{snapshotSha256:observation.sha,providerTeamAId:'74',providerTeamBId:'75'}};
 }
-async function result(match,start,edition=match.eventSeries.providerEventSeriesId) {
+async function result(match,start,edition=match.eventSeries.providerEventSeriesId,winner='74',split=false) {
   const t=Date.parse(start),at=ms=>new Date(t+ms).toISOString(),id=match.providerMatchId;
-  const game=(n,begin,end)=>({id:String(100+n),match_id:id,position:n,status:'finished',finished:true,
-    forfeit:false,begin_at:begin,end_at:end,winner:{type:'Team',id:'74'}});
+  const loser=winner==='74'?'75':'74';
+  const game=(n,begin,end,side)=>({id:String(100+n),match_id:id,position:n,status:'finished',finished:true,
+    forfeit:false,begin_at:begin,end_at:end,winner:{type:'Team',id:side}});
+  const games=[game(2,at(12),at(20),winner),game(1,start,at(10),split?loser:winner)];
+  if (split) games.push(game(3,at(22),at(30),winner));
+  const end=split?30:20;
   const data={id,name:'Synthetic BO3',status:'finished',videogame:{slug:'dota-2'},number_of_games:3,
-    match_type:'best_of',forfeit:false,draw:false,game_advantage:null,begin_at:at(-5000),end_at:at(20),
+    match_type:'best_of',forfeit:false,draw:false,game_advantage:null,begin_at:at(-5000),end_at:at(end),
     league_id:'72',serie_id:edition,tournament_id:'71',opponents:['75','74'].map(id=>({type:'Team',opponent:{id,name:null}})),
-    winner_type:'Team',winner_id:'74',results:[{team_id:'74',score:2},{team_id:'75',score:0}],
-    games:[game(2,at(12),at(20)),game(1,start,at(10))]};
-  await sql`SELECT pg_sleep_until(${at(21)}::timestamptz)`.execute(db);
+    winner_type:'Team',winner_id:winner,results:['74','75'].map(team_id=>({team_id,score:team_id===winner?2:Number(split)})),games};
+  await sql`SELECT pg_sleep_until(${at(end+1)}::timestamptz)`.execute(db);
   const source={provider:'pandascore',endpoint:'/matches/'+id,adapterVersion:'synthetic-bo3-result-test',
-    fetchedAt:at(21),payloadSha256:registrySha(JSON.stringify(data))};
+    fetchedAt:at(end+1),payloadSha256:registrySha(JSON.stringify(data))};
   const text=JSON.stringify({source,data});
   await sql`INSERT INTO journal_provider_result_receipts(provider_match_id,observation_text,observation_sha256,terminal)
     VALUES(${id},${text},${registrySha(text)},true)`.execute(db);
 }
+test('journal links one whole-series result without altering the frozen forecast or inflating accuracy',async()=>{
+  const empty=(await readRehearsalJournal(db)).metrics;
+  const {input,binding,match}=await setup('1101');
+  const before=await captureScheduledRehearsal(db,input,binding);
+  const pending=await linkRehearsalOutcome(db,'1101');
+  expect(pending).toMatchObject({targetUnit:'series',status:'pending_verification',actualWinner:null,score:null});
+  expect(forecastVerdict(pending).label).toBe('Ожидает результата');
+  expect((await readRehearsalJournal(db)).metrics).toEqual(empty);
+
+  const gameOne=new Date(Date.parse(before.committedBy)+100).toISOString();
+  await result(match,gameOne);
+  const [a,b]=await Promise.all([linkRehearsalOutcome(db,'1101'),linkRehearsalOutcome(db,'1101')]);
+  expect(a).toEqual(b);
+  expect(a).toMatchObject({status:'primary',score:[2,0],actualWinner:'A',forecastSha256:before.sha256,
+    probability:pending.probability,committedBy:before.committedBy});
+  expect(forecastVerdict(a).label).toBe('Прогноз верен');
+  expect((await readRehearsalJournal(db)).metrics).toMatchObject({n:empty.n+1,correct:empty.correct+1});
+  expect(await captureScheduledRehearsal(db,input,binding)).toEqual(before);
+  await result(match,gameOne);
+  expect(await linkRehearsalOutcome(db,'1101')).toEqual(a);
+  await expect(sql`UPDATE bo3_rehearsal.outcomes SET outcome='{}' WHERE match_id=1101`.execute(db)).rejects.toThrow('Immutable');
+
+  const second=await setup('1102');
+  const wrong=await captureScheduledRehearsal(db,second.input,second.binding);
+  await result(second.match,new Date(Date.parse(wrong.committedBy)+100).toISOString(),undefined,'75',true);
+  const incorrect=await linkRehearsalOutcome(db,'1102');
+  expect(incorrect).toMatchObject({actualWinner:'B',status:'primary',score:[1,2]});
+  expect(forecastVerdict(incorrect).label).toBe('Прогноз неверен');
+  expect((await readRehearsalJournal(db)).metrics).toMatchObject({n:empty.n+2,accuracyN:empty.accuracyN+2,correct:empty.correct+1});
+
+  const late=await setup('1103');
+  const savedLate=await captureScheduledRehearsal(db,late.input,late.binding);
+  await result(late.match,new Date(Date.parse(savedLate.committedBy)-5).toISOString());
+  expect(await linkRehearsalOutcome(db,'1103')).toMatchObject({status:'excluded',reason:'NOT_BEFORE_FIRST_MAP',resultReceiptId:null});
+  expect((await readRehearsalJournal(db)).metrics.n).toBe(empty.n+2);
+  await result(match,gameOne,undefined,'75');
+  const changed=await linkRehearsalOutcome(db,'1101');
+  expect(changed).toMatchObject({status:'excluded',reason:'RESULT_EVIDENCE_CHANGED',sourceChangedSinceRefresh:true,
+    resultReceiptId:a.resultReceiptId,score:[2,0]});
+  expect(forecastVerdict(changed).label).toBe('Нужна повторная проверка');
+  expect((await readRehearsalJournal(db)).metrics).toMatchObject({n:empty.n+1,correct:empty.correct});
+});
 test('one immutable receipt under concurrent calls; replays after a schedule change and conflicts on changed inputs',async()=>{
   const {input,binding,match}=await setup('1001');
   const capture=()=>captureScheduledRehearsal(db,input,binding);
