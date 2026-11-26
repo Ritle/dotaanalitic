@@ -28,6 +28,11 @@ test('changing target and later map outcomes cannot change any feature-result by
   for(const m of history.maps.filter(m=>['100','101','200'].includes(m.matchId)))m.teamAWon=false;
   history.sourceFingerprint='c'.repeat(64);assert.deepEqual(buildSeriesFeatures(history,target),before);
 });
+test('an earlier game from an excluded tournament cannot change Elo or coverage',()=>{
+  const {history,target,make}=fixture(),before=buildSeriesFeatures(history,target);
+  history.maps.push(make('99','other-target-series',6500,6600));
+  assert.deepEqual(buildSeriesFeatures(history,target,new Set(['99','100','101'])),before);
+});
 test('even an erroneously earlier sibling is excluded by series key, not just listed IDs',()=>{
   const {history,target,make}=fixture(),before=buildSeriesFeatures(history,target);history.maps.push(make('99','target',6500,6600));
   assert.deepEqual(buildSeriesFeatures(history,target),before);

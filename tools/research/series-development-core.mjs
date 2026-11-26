@@ -8,13 +8,13 @@ const us=t=>(BigInt(Date.parse(t))*1000n).toString();
 const cmp=(a,b)=>BigInt(a)<BigInt(b)?-1:BigInt(a)>BigInt(b)?1:0;
 
 /** No series label is accepted by this boundary. Filter BEFORE the map builder's eligibility checks. */
-export function buildSeriesFeatures(history,target){
+export function buildSeriesFeatures(history,target,excludedHistoryMapIds=new Set()){
   const cutoff=BigInt(target.cutoffAtUs),excluded=new Set(target.mapIds);
   assert.equal(excluded.size,target.mapIds.length,'duplicate_target_map');
   assert(excluded.has(target.firstMapId),'first_map_outside_series');
   const first=history.maps.find(m=>m.matchId===target.firstMapId);assert(first,'first_map_missing');
   assert.equal(first.startedAtUs,target.cutoffAtUs,'first_map_cutoff_mismatch');assert.equal(first.seriesKey,target.seriesKey,'first_map_series_mismatch');
-  const maps=history.maps.filter(m=>!excluded.has(m.matchId)&&m.seriesKey!==target.seriesKey&&
+  const maps=history.maps.filter(m=>!excluded.has(m.matchId)&&!excludedHistoryMapIds.has(m.matchId)&&m.seriesKey!==target.seriesKey&&
     BigInt(m.startedAtUs)<cutoff&&BigInt(m.completedAtUs)<cutoff);
   const body={...history,maps};delete body.sourceFingerprint;
   const scoped={...body,sourceFingerprint:hash(body)};
@@ -27,7 +27,7 @@ export function buildSeriesFeatures(history,target){
 }
 
 /** Membership/corpus have already passed their pinned archive replay at the CLI boundary. */
-export function buildSeriesDevelopmentDataset(inventoryInput,membership,corpus){
+export function buildSeriesDevelopmentDataset(inventoryInput,membership,corpus,excludedHistoryMapIds=new Set()){
   assert.equal(membership.format,'series-membership-audit-v1');assert.equal(corpus.format,'series-corpus-export-v1');
   const prepared=prepareReleaseHistory(inventoryInput),{inventory,history}=prepared;
   const source=new Map(inventory.source.candidates.map(m=>[m.matchId,m]));
@@ -62,7 +62,7 @@ export function buildSeriesDevelopmentDataset(inventoryInput,membership,corpus){
       input={seriesKey,mapIds:target.mapIds,firstMapId:first.matchId,cutoffAtUs:us(target.verifiedSeriesStartAt),teamAId,teamBId,
         teamA:aIsRadiant?lineup.teamA:lineup.teamB,teamB:aIsRadiant?lineup.teamB:lineup.teamA,
         lineupSource:'verified-map-receipt:'+lineup.outcomeReceiptId,selectedAtUs:lineup.fetchedAtUs};
-      result=buildSeriesFeatures(history,input);reasons.push(...result.reasons);
+      result=buildSeriesFeatures(history,input,excludedHistoryMapIds);reasons.push(...result.reasons);
     }
     rows.push({seriesKey,bestOf:target.bestOf,input,result,status:result?.status??'unavailable',reasons:[...new Set(reasons)].sort()});
     assert([teamAId,teamBId].includes(target.winnerTeamId),'series_winner_binding');

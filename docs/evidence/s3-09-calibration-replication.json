@@ -1,0 +1,2889 @@
+{
+  "format": "bo3-calibration-replication-v1",
+  "purpose": "development_only",
+  "independent": false,
+  "deployable": false,
+  "registration": "0a832c10abca7dd3ba092b7646205df68c53d817",
+  "inputs": {
+    "inventory": [
+      ".tools/s309-development-inventory-r1.json",
+      "ddb668a0f5f4c6ffaf28db15354de3a237e978ff58c87075f5fbf8209ee86c2b"
+    ],
+    "corpus": [
+      ".tools/s309-corpus-r2.json",
+      "ecf8fefa6b70eb513e00cec59d18c8c1e111f7b47c6fbe434e539253a2b73c9a"
+    ],
+    "exposure": [
+      ".tools/s304-series-reconciliation-r1.json",
+      "ddffc46af97c411bba20e5d3c407a30584f8be076e8511f866df3eb73173c9e3"
+    ],
+    "valve": [
+      "docs/evidence/s3-09-calibration-replication-valve.json.gz",
+      "b4dbfcfcc82b4b66b12b45afde44e0da6ffed08eb30bf0c1588fcb7eb52341aa"
+    ]
+  },
+  "editionNames": {
+    "19696": "DreamLeague 29",
+    "19719": "The International 2026",
+    "19785": "Esports World Cup 2026"
+  },
+  "emptyNodes": {
+    "19696": 0,
+    "19719": 8,
+    "19785": 8
+  },
+  "sources": [
+    {
+      "path": "19696",
+      "sha256": "beac74abaccc19af2e26c9870ee05e2b75ff15c99d521cb63cd5ac3d5927ba8d",
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=19696&delay_seconds=0",
+      "fetchedAt": "2026-11-26T00:44:59.0874267Z"
+    },
+    {
+      "path": "19719",
+      "sha256": "098fe6681a4ccffd05e45083eaa74a6bf592803b16c94980802718f3918ac206",
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=19719&delay_seconds=0",
+      "fetchedAt": "2026-11-26T00:45:00.1911477Z"
+    },
+    {
+      "path": "19785",
+      "sha256": "821f99847a1dff88efbbcd796888bcbc9fa6807c6a6bf08c29e90ed194fceb45",
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=19785&delay_seconds=0",
+      "fetchedAt": "2026-11-26T00:45:00.8357397Z"
+    }
+  ],
+  "historyExcludedMapCount": 492,
+  "editions": {
+    "19696": {
+      "played": 73,
+      "scored": 59,
+      "withFavourite": 59,
+      "n": 40,
+      "wins": 27,
+      "observed": 0.675,
+      "meanSeries": 0.7650899067078315,
+      "meanElo": 0.6887903129895493
+    },
+    "19719": {
+      "played": 57,
+      "scored": 55,
+      "withFavourite": 55,
+      "n": 37,
+      "wins": 23,
+      "observed": 0.6216216216216216,
+      "meanSeries": 0.7286963776933149,
+      "meanElo": 0.6605984550653492
+    },
+    "19785": {
+      "played": 14,
+      "scored": 14,
+      "withFavourite": 14,
+      "n": 10,
+      "wins": 7,
+      "observed": 0.7,
+      "meanSeries": 0.7690020661613058,
+      "meanElo": 0.6914941888739541
+    }
+  },
+  "pooled": {
+    "played": 144,
+    "scored": 128,
+    "withFavourite": 128,
+    "n": 87,
+    "wins": 57,
+    "observed": 0.6551724137931034,
+    "meanSeries": 0.7500618724664248,
+    "meanElo": 0.6771114625947061
+  },
+  "calibration": {
+    "format": "bo3-favourite-calibration-v1",
+    "purpose": "development_only",
+    "independent": false,
+    "deployable": false,
+    "ties": 0,
+    "pooled": {
+      "n": 128,
+      "wins": 82,
+      "bySeriesProbability": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 30,
+          "wins": 15,
+          "observed": 0.5,
+          "meanSeries": 0.5579591175645642,
+          "meanElo": 0.5387584457468418
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 29,
+          "wins": 17,
+          "observed": 0.5862068965517241,
+          "meanSeries": 0.6567312412747236,
+          "meanElo": 0.6061900110990015
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 29,
+          "wins": 16,
+          "observed": 0.5517241379310345,
+          "meanSeries": 0.7466161711312131,
+          "meanElo": 0.6714547159754499
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 29,
+          "wins": 24,
+          "observed": 0.8275862068965517,
+          "meanSeries": 0.8468382049933375,
+          "meanElo": 0.7536896607096668
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 11,
+          "wins": 10,
+          "observed": 0.9090909090909091,
+          "meanSeries": 0.9300410842065129,
+          "meanElo": 0.840727725820127
+        }
+      ],
+      "byEloProbability": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 40,
+          "wins": 21,
+          "observed": 0.525,
+          "meanSeries": 0.5761183588440666,
+          "meanElo": 0.5510683481923954
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 45,
+          "wins": 25,
+          "observed": 0.5555555555555556,
+          "meanSeries": 0.7114827025602566,
+          "meanElo": 0.645640449282161
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 32,
+          "wins": 26,
+          "observed": 0.8125,
+          "meanSeries": 0.8416468894544271,
+          "meanElo": 0.7492155147734884
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 10,
+          "wins": 9,
+          "observed": 0.9,
+          "meanSeries": 0.9252801471203392,
+          "meanElo": 0.8336997754041677
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 1,
+          "wins": 1,
+          "observed": 1,
+          "meanSeries": 0.9776504550682491,
+          "meanElo": 0.9110072299797197
+        }
+      ]
+    },
+    "editions": {
+      "19696": {
+        "n": 59,
+        "wins": 40,
+        "bySeriesProbability": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 12,
+            "wins": 7,
+            "observed": 0.5833333333333334,
+            "meanSeries": 0.5641502812855573,
+            "meanElo": 0.5429189953446718
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 8,
+            "wins": 4,
+            "observed": 0.5,
+            "meanSeries": 0.6430653690020458,
+            "meanElo": 0.5967011237877164
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 16,
+            "wins": 9,
+            "observed": 0.5625,
+            "meanSeries": 0.743097023510315,
+            "meanElo": 0.6688805702848999
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 16,
+            "wins": 14,
+            "observed": 0.875,
+            "meanSeries": 0.8480950587582406,
+            "meanElo": 0.7547446502951152
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 7,
+            "wins": 6,
+            "observed": 0.8571428571428571,
+            "meanSeries": 0.9377354431138872,
+            "meanElo": 0.8510619939833283
+          }
+        ],
+        "byEloProbability": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 17,
+            "wins": 9,
+            "observed": 0.5294117647058824,
+            "meanSeries": 0.5827071276034841,
+            "meanElo": 0.5555012589625926
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 16,
+            "wins": 9,
+            "observed": 0.5625,
+            "meanSeries": 0.7202165635383738,
+            "meanElo": 0.651831771528802
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 19,
+            "wins": 16,
+            "observed": 0.8421052631578947,
+            "meanSeries": 0.8391533398877226,
+            "meanElo": 0.7470426693101648
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 6,
+            "wins": 5,
+            "observed": 0.8333333333333334,
+            "meanSeries": 0.9310829411214937,
+            "meanElo": 0.8410711213172629
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 1,
+            "wins": 1,
+            "observed": 1,
+            "meanSeries": 0.9776504550682491,
+            "meanElo": 0.9110072299797197
+          }
+        ]
+      },
+      "19719": {
+        "n": 55,
+        "wins": 33,
+        "bySeriesProbability": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 15,
+            "wins": 7,
+            "observed": 0.4666666666666667,
+            "meanSeries": 0.5539121679956719,
+            "meanElo": 0.536027863563122
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 18,
+            "wins": 11,
+            "observed": 0.6111111111111112,
+            "meanSeries": 0.6634369873474861,
+            "meanElo": 0.6108636482992745
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 12,
+            "wins": 7,
+            "observed": 0.5833333333333334,
+            "meanSeries": 0.75050551176566,
+            "meanElo": 0.6743077442834524
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 7,
+            "wins": 5,
+            "observed": 0.7142857142857143,
+            "meanSeries": 0.8591191516014255,
+            "meanElo": 0.7649863195185065
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 3,
+            "wins": 3,
+            "observed": 1,
+            "meanSeries": 0.9215167729914002,
+            "meanElo": 0.8281694702699607
+          }
+        ],
+        "byEloProbability": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 19,
+            "wins": 10,
+            "observed": 0.5263157894736842,
+            "meanSeries": 0.5703652118358983,
+            "meanElo": 0.5471799962818882
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 26,
+            "wins": 15,
+            "observed": 0.5769230769230769,
+            "meanSeries": 0.7084490541729107,
+            "meanElo": 0.6435091009568972
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 7,
+            "wins": 5,
+            "observed": 0.7142857142857143,
+            "meanSeries": 0.8591191516014255,
+            "meanElo": 0.7649863195185065
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 3,
+            "wins": 3,
+            "observed": 1,
+            "meanSeries": 0.9215167729914002,
+            "meanElo": 0.8281694702699607
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "observed": null,
+            "meanSeries": null,
+            "meanElo": null
+          }
+        ]
+      },
+      "19785": {
+        "n": 14,
+        "wins": 9,
+        "bySeriesProbability": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 3,
+            "wins": 1,
+            "observed": 0.3333333333333333,
+            "meanSeries": 0.5534292105250528,
+            "meanElo": 0.5357691582741198
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 3,
+            "wins": 2,
+            "observed": 0.6666666666666666,
+            "meanSeries": 0.6529390908986231,
+            "meanElo": 0.6034518873941243
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 1,
+            "wins": 0,
+            "observed": 0,
+            "meanSeries": 0.7562504454522262,
+            "meanElo": 0.6784047073282197
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 6,
+            "wins": 5,
+            "observed": 0.8333333333333334,
+            "meanSeries": 0.8291588239108272,
+            "meanElo": 0.7376969198714916
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 1,
+            "wins": 1,
+            "observed": 1,
+            "meanSeries": 0.9017535055002301,
+            "meanElo": 0.8060626153282175
+          }
+        ],
+        "byEloProbability": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "n": 4,
+            "wins": 2,
+            "observed": 0.5,
+            "meanSeries": 0.5754435399053419,
+            "meanElo": 0.5506981489939656
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "n": 3,
+            "wins": 1,
+            "observed": 0.3333333333333333,
+            "meanSeries": 0.691193730033962,
+            "meanElo": 0.631091749452363
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "n": 6,
+            "wins": 5,
+            "observed": 0.8333333333333334,
+            "meanSeries": 0.8291588239108272,
+            "meanElo": 0.7376969198714916
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "n": 1,
+            "wins": 1,
+            "observed": 1,
+            "meanSeries": 0.9017535055002301,
+            "meanElo": 0.8060626153282175
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "n": 0,
+            "wins": 0,
+            "observed": null,
+            "meanSeries": null,
+            "meanElo": null
+          }
+        ]
+      }
+    }
+  },
+  "series": [
+    {
+      "edition": "19696",
+      "nodeId": "29",
+      "valveSeriesId": "1098540",
+      "mapIds": [
+        "8814473655",
+        "8814554021",
+        "8814642533"
+      ],
+      "localSeriesId": "1098540",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 180.96776627816575,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "30",
+      "valveSeriesId": "1097135",
+      "mapIds": [
+        "8809696561",
+        "8809794923",
+        "8809802771",
+        "8809888784"
+      ],
+      "localSeriesId": "1097135",
+      "membershipReasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "SOURCE_AFTER_CORPUS_SNAPSHOT",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ],
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    },
+    {
+      "edition": "19696",
+      "nodeId": "31",
+      "valveSeriesId": "1097799",
+      "mapIds": [
+        "8812138635",
+        "8812258249"
+      ],
+      "localSeriesId": "1097799",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 70.7922392534856,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "32",
+      "valveSeriesId": "1096969",
+      "mapIds": [
+        "8809166456",
+        "8809227928",
+        "8809303579"
+      ],
+      "localSeriesId": "1096969",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 34.43924412002298,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "33",
+      "valveSeriesId": "1097653",
+      "mapIds": [
+        "8811618959",
+        "8811683230"
+      ],
+      "localSeriesId": "1097653",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 290.65383742677614,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "34",
+      "valveSeriesId": "1097382",
+      "mapIds": [
+        "8810642364",
+        "8810792178"
+      ],
+      "localSeriesId": "1097382",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 232.64300593055873,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "35",
+      "valveSeriesId": "1098159",
+      "mapIds": [
+        "8813239365",
+        "8813352678"
+      ],
+      "localSeriesId": "1098159",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 189.81177133620213,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "36",
+      "valveSeriesId": "1096965",
+      "mapIds": [
+        "8809159511",
+        "8809244962"
+      ],
+      "localSeriesId": "1096965",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ]
+    },
+    {
+      "edition": "19696",
+      "nodeId": "37",
+      "valveSeriesId": "1097656",
+      "mapIds": [
+        "8811618995",
+        "8811687114"
+      ],
+      "localSeriesId": "1097656",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 110.17552702468015,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "38",
+      "valveSeriesId": "1098161",
+      "mapIds": [
+        "8813240600",
+        "8813355676",
+        "8813453376"
+      ],
+      "localSeriesId": "1098161",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 146.52852215814278,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "39",
+      "valveSeriesId": "1097380",
+      "mapIds": [
+        "8810636217",
+        "8810741766"
+      ],
+      "localSeriesId": "1097380",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 109.68607114861038,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "40",
+      "valveSeriesId": "1097124",
+      "mapIds": [
+        "8809655926",
+        "8809726019"
+      ],
+      "localSeriesId": "1097124",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -51.675239652392975,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "41",
+      "valveSeriesId": "1097798",
+      "mapIds": [
+        "8812138607",
+        "8812274718"
+      ],
+      "localSeriesId": "1097798",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 8.844005058036373,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "42",
+      "valveSeriesId": "1098185",
+      "mapIds": [
+        "8813287573",
+        "8813398413",
+        "8813536582"
+      ],
+      "localSeriesId": "1098185",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ]
+    },
+    {
+      "edition": "19696",
+      "nodeId": "43",
+      "valveSeriesId": "1097359",
+      "mapIds": [
+        "8810600432",
+        "8810706519"
+      ],
+      "localSeriesId": "1097359",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ]
+    },
+    {
+      "edition": "19696",
+      "nodeId": "44",
+      "valveSeriesId": "1097797",
+      "mapIds": [
+        "8812138585",
+        "8812233361"
+      ],
+      "localSeriesId": "1097797",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ]
+    },
+    {
+      "edition": "19696",
+      "nodeId": "45",
+      "valveSeriesId": "1097655",
+      "mapIds": [
+        "8811618989",
+        "8811706161"
+      ],
+      "localSeriesId": "1097655",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ]
+    },
+    {
+      "edition": "19696",
+      "nodeId": "46",
+      "valveSeriesId": "1098541",
+      "mapIds": [
+        "8814473986",
+        "8814549253"
+      ],
+      "localSeriesId": "1098541",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ]
+    },
+    {
+      "edition": "19696",
+      "nodeId": "47",
+      "valveSeriesId": "1097125",
+      "mapIds": [
+        "8809656567",
+        "8809747666"
+      ],
+      "localSeriesId": "1097125",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 36.35299513346263,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "48",
+      "valveSeriesId": "1096963",
+      "mapIds": [
+        "8809158835",
+        "8809242493",
+        "8809425113"
+      ],
+      "localSeriesId": "1096963",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 219.86159817329053,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "49",
+      "valveSeriesId": "1098542",
+      "mapIds": [
+        "8814475396",
+        "8814561483",
+        "8814673909"
+      ],
+      "localSeriesId": "1098542",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -161.85076667707312,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "50",
+      "valveSeriesId": "1097371",
+      "mapIds": [
+        "8810614945",
+        "8810753165"
+      ],
+      "localSeriesId": "1097371",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 119.01953208271652,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "51",
+      "valveSeriesId": "1098539",
+      "mapIds": [
+        "8814473618",
+        "8814558995",
+        "8814645393"
+      ],
+      "localSeriesId": "1098539",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 256.21459330675316,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "52",
+      "valveSeriesId": "1097809",
+      "mapIds": [
+        "8812155277",
+        "8812263063"
+      ],
+      "localSeriesId": "1097809",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -198.20376181053575,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "53",
+      "valveSeriesId": "1097654",
+      "mapIds": [
+        "8811620119",
+        "8811680490"
+      ],
+      "localSeriesId": "1097654",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 155.37252721617915,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "54",
+      "valveSeriesId": "1098158",
+      "mapIds": [
+        "8813239180",
+        "8813352696",
+        "8813441620"
+      ],
+      "localSeriesId": "1098158",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 58.010831496217406,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "55",
+      "valveSeriesId": "1097137",
+      "mapIds": [
+        "8809710774",
+        "8809797141"
+      ],
+      "localSeriesId": "1097137",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -100.84206609057401,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "56",
+      "valveSeriesId": "1096964",
+      "mapIds": [
+        "8809158915",
+        "8809246462"
+      ],
+      "localSeriesId": "1096964",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -42.8312345943566,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "1",
+      "valveSeriesId": "1097425",
+      "mapIds": [
+        "8810894092",
+        "8810990695"
+      ],
+      "localSeriesId": "1097425",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 230.55664263599147,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "2",
+      "valveSeriesId": "1098673",
+      "mapIds": [
+        "8814800807",
+        "8814932055"
+      ],
+      "localSeriesId": "1098673",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 66.26238382610586,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "3",
+      "valveSeriesId": "1098277",
+      "mapIds": [
+        "8813551147",
+        "8813650766",
+        "8813745846"
+      ],
+      "localSeriesId": "1098277",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 175.263085153362,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "4",
+      "valveSeriesId": "1097729",
+      "mapIds": [
+        "8811838048",
+        "8811941658"
+      ],
+      "localSeriesId": "1097729",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 105.67669883078338,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "5",
+      "valveSeriesId": "1097302",
+      "mapIds": [
+        "8810373970",
+        "8810441572",
+        "8810508497"
+      ],
+      "localSeriesId": "1097302",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 173.51019683273194,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "6",
+      "valveSeriesId": "1098054",
+      "mapIds": [
+        "8812989097",
+        "8813051930"
+      ],
+      "localSeriesId": "1098054",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -24.496673434802915,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "7",
+      "valveSeriesId": "1097037",
+      "mapIds": [
+        "8809385333",
+        "8809490207"
+      ],
+      "localSeriesId": "1097037",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 84.07923696611192,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "8",
+      "valveSeriesId": "1098321",
+      "mapIds": [
+        "8813653439",
+        "8813775647"
+      ],
+      "localSeriesId": "1098321",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -164.2942588098856,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "9",
+      "valveSeriesId": "1098055",
+      "mapIds": [
+        "8812989544",
+        "8813075789",
+        "8813156153"
+      ],
+      "localSeriesId": "1098055",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -55.29355748262947,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "10",
+      "valveSeriesId": "1097301",
+      "mapIds": [
+        "8810373967",
+        "8810429061",
+        "8810506148"
+      ],
+      "localSeriesId": "1097301",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 124.87994380520809,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "11",
+      "valveSeriesId": "1097034",
+      "mapIds": [
+        "8809373469",
+        "8809470214"
+      ],
+      "localSeriesId": "1097034",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 404.0668394687234,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "12",
+      "valveSeriesId": "1097727",
+      "mapIds": [
+        "8811845697",
+        "8811958377",
+        "8812041728"
+      ],
+      "localSeriesId": "1097727",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 206.05996920118855,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "13",
+      "valveSeriesId": "1098656",
+      "mapIds": [
+        "8814771003",
+        "8814944245"
+      ],
+      "localSeriesId": "1098656",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 314.6358796021034,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "14",
+      "valveSeriesId": "1097300",
+      "mapIds": [
+        "8810373959",
+        "8810452708"
+      ],
+      "localSeriesId": "1097300",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 109.00070132725614,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "15",
+      "valveSeriesId": "1097427",
+      "mapIds": [
+        "8810894235",
+        "8810989536",
+        "8811095968"
+      ],
+      "localSeriesId": "1097427",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -39.41431500467752,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "16",
+      "valveSeriesId": "1098053",
+      "mapIds": [
+        "8812990272",
+        "8813059358"
+      ],
+      "localSeriesId": "1098053",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 239.7725806588378,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "17",
+      "valveSeriesId": "1097097",
+      "mapIds": [
+        "8809536007",
+        "8809634682"
+      ],
+      "localSeriesId": "1097097",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 41.765710391302946,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "18",
+      "valveSeriesId": "1097728",
+      "mapIds": [
+        "8811838021",
+        "8811930872"
+      ],
+      "localSeriesId": "1097728",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 150.34162079221778,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "19",
+      "valveSeriesId": "1097052",
+      "mapIds": [
+        "8809412954",
+        "8809504168",
+        "8809600367"
+      ],
+      "localSeriesId": "1097052",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 69.58638632257862,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "20",
+      "valveSeriesId": "1097731",
+      "mapIds": [
+        "8811839782",
+        "8811974004"
+      ],
+      "localSeriesId": "1097731",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 348.77328198609393,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "21",
+      "valveSeriesId": "1098659",
+      "mapIds": [
+        "8814775838",
+        "8814885502",
+        "8815026096"
+      ],
+      "localSeriesId": "1098659",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 150.76641171855908,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "22",
+      "valveSeriesId": "1097428",
+      "mapIds": [
+        "8810895940",
+        "8810991986",
+        "8811075585"
+      ],
+      "localSeriesId": "1097428",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 259.3423221194739,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "23",
+      "valveSeriesId": "1098646",
+      "mapIds": [
+        "8814748706",
+        "8814858474",
+        "8814994202"
+      ],
+      "localSeriesId": "1098646",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 279.1868956635153,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "24",
+      "valveSeriesId": "1098307",
+      "mapIds": [
+        "8813604844",
+        "8813707883",
+        "8813780451",
+        "8813802531"
+      ],
+      "localSeriesId": "1098307",
+      "membershipReasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "SOURCE_AFTER_CORPUS_SNAPSHOT",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ],
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    },
+    {
+      "edition": "19696",
+      "nodeId": "25",
+      "valveSeriesId": "1098052",
+      "mapIds": [
+        "8812989027",
+        "8813055101"
+      ],
+      "localSeriesId": "1098052",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 189.7559357968953,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "26",
+      "valveSeriesId": "1097426",
+      "mapIds": [
+        "8810894132",
+        "8811000876"
+      ],
+      "localSeriesId": "1097426",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -198.00687026753485,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "27",
+      "valveSeriesId": "1098281",
+      "mapIds": [
+        "8813556518",
+        "8813657190"
+      ],
+      "localSeriesId": "1098281",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 89.43095986662001,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "28",
+      "valveSeriesId": "1097299",
+      "mapIds": [
+        "8810373935",
+        "8810453731"
+      ],
+      "localSeriesId": "1097299",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -108.57591040091484,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "109",
+      "valveSeriesId": "1099328",
+      "mapIds": [
+        "8817062805",
+        "8817145578"
+      ],
+      "localSeriesId": "1099328",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -36.92847921947828,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "110",
+      "valveSeriesId": "1099424",
+      "mapIds": [
+        "8817309538",
+        "8817437213"
+      ],
+      "localSeriesId": "1099424",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ]
+    },
+    {
+      "edition": "19696",
+      "nodeId": "111",
+      "valveSeriesId": "1099398",
+      "mapIds": [
+        "8817248835",
+        "8817364827",
+        "8817480844"
+      ],
+      "localSeriesId": "1099398",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 103.45014635658595,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "112",
+      "valveSeriesId": "1099484",
+      "mapIds": [
+        "8817588541",
+        "8817670980",
+        "8817760291"
+      ],
+      "localSeriesId": "1099484",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 174.68760106734635,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "113",
+      "valveSeriesId": "1100062",
+      "mapIds": [
+        "8819659855",
+        "8819762321",
+        "8819831686"
+      ],
+      "localSeriesId": "1100062",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 32.65790710310034,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "114",
+      "valveSeriesId": "1100135",
+      "mapIds": [
+        "8819933287",
+        "8820011939",
+        "8820090629"
+      ],
+      "localSeriesId": "1100135",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ]
+    },
+    {
+      "edition": "19696",
+      "nodeId": "115",
+      "valveSeriesId": "1101022",
+      "mapIds": [
+        "8822238357",
+        "8822330030",
+        "8822412074"
+      ],
+      "localSeriesId": "1101022",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ]
+    },
+    {
+      "edition": "19696",
+      "nodeId": "121",
+      "valveSeriesId": "1099664",
+      "mapIds": [
+        "8818236072",
+        "8818298714",
+        "8818365999"
+      ],
+      "localSeriesId": "1099664",
+      "membershipReasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE",
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE"
+      ]
+    },
+    {
+      "edition": "19696",
+      "nodeId": "122",
+      "valveSeriesId": "1099821",
+      "mapIds": [
+        "8818801707",
+        "8818882603",
+        "8818947976"
+      ],
+      "localSeriesId": "1099821",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 142.86446136126347,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "123",
+      "valveSeriesId": "1099727",
+      "mapIds": [
+        "8818469042",
+        "8818592824",
+        "8818701153"
+      ],
+      "localSeriesId": "1099727",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 202.3975637267879,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "124",
+      "valveSeriesId": "1099987",
+      "mapIds": [
+        "8819416362",
+        "8819488294",
+        "8819559937"
+      ],
+      "localSeriesId": "1099987",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -24.496673434802915,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "125",
+      "valveSeriesId": "1100407",
+      "mapIds": [
+        "8820614299",
+        "8820696424",
+        "8820791846"
+      ],
+      "localSeriesId": "1100407",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -109.00070132725614,
+      "teamAWon": false
+    },
+    {
+      "edition": "19696",
+      "nodeId": "126",
+      "valveSeriesId": "1100511",
+      "mapIds": [
+        "8820939983",
+        "8821039753",
+        "8821169334"
+      ],
+      "localSeriesId": "1100511",
+      "membershipReasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE",
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE"
+      ]
+    },
+    {
+      "edition": "19696",
+      "nodeId": "127",
+      "valveSeriesId": "1100638",
+      "mapIds": [
+        "8821255705",
+        "8821342421"
+      ],
+      "localSeriesId": "1100638",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -0.5754840860156492,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "128",
+      "valveSeriesId": "1100890",
+      "mapIds": [
+        "8821954344",
+        "8822088303"
+      ],
+      "localSeriesId": "1100890",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 113.83793249908081,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "129",
+      "valveSeriesId": "1101120",
+      "mapIds": [
+        "8822520406",
+        "8822593932"
+      ],
+      "localSeriesId": "1101120",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 36.35299513346263,
+      "teamAWon": true
+    },
+    {
+      "edition": "19696",
+      "nodeId": "130",
+      "valveSeriesId": "1101452",
+      "mapIds": [
+        "8823502263",
+        "8823581121"
+      ],
+      "localSeriesId": "1101452",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [
+        "INSUFFICIENT_PLAYER_HISTORY"
+      ]
+    },
+    {
+      "edition": "19719",
+      "nodeId": "1",
+      "valveSeriesId": "1130024",
+      "mapIds": [
+        "8942993144",
+        "8943034557",
+        "8943072784"
+      ],
+      "localSeriesId": "1130024",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 90.13079449036445,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "2",
+      "valveSeriesId": "1130028",
+      "mapIds": [
+        "8943000927",
+        "8943038404"
+      ],
+      "localSeriesId": "1130028",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -130.9469684168364,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "3",
+      "valveSeriesId": "1130032",
+      "mapIds": [
+        "8943013334",
+        "8943055466"
+      ],
+      "localSeriesId": "1130032",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -237.44700442167414,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "4",
+      "valveSeriesId": "1130027",
+      "mapIds": [
+        "8943010675",
+        "8943053016",
+        "8943098449"
+      ],
+      "localSeriesId": "1130027",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 191.2499320857878,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "5",
+      "valveSeriesId": "1130051",
+      "mapIds": [
+        "8943143428",
+        "8943200897"
+      ],
+      "localSeriesId": "1130051",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 32.94183035482911,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "6",
+      "valveSeriesId": "1130045",
+      "mapIds": [
+        "8943091110",
+        "8943148045"
+      ],
+      "localSeriesId": "1130045",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 65.43914746653172,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "7",
+      "valveSeriesId": "1130047",
+      "mapIds": [
+        "8943097729",
+        "8943171995"
+      ],
+      "localSeriesId": "1130047",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -181.31519370267506,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "8",
+      "valveSeriesId": "1130053",
+      "mapIds": [
+        "8943142948",
+        "8943182700"
+      ],
+      "localSeriesId": "1130053",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 279.38676792012484,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "28",
+      "valveSeriesId": "1130069",
+      "mapIds": [
+        "8943267925",
+        "8943364918",
+        "8943477775"
+      ],
+      "localSeriesId": "1130069",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 26.572615093212107,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "29",
+      "valveSeriesId": "1130060",
+      "mapIds": [
+        "8943202720",
+        "8943278347",
+        "8943357930"
+      ],
+      "localSeriesId": "1130060",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 89.30263145937852,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "30",
+      "valveSeriesId": "1130063",
+      "mapIds": [
+        "8943235603",
+        "8943332564",
+        "8943466067"
+      ],
+      "localSeriesId": "1130063",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -127.69175268863546,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "31",
+      "valveSeriesId": "1130066",
+      "mapIds": [
+        "8943244303",
+        "8943324841"
+      ],
+      "localSeriesId": "1130066",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -17.19740454545922,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "32",
+      "valveSeriesId": "1130278",
+      "mapIds": [
+        "8944475884",
+        "8944521792"
+      ],
+      "localSeriesId": "1130278",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -76.327010706269,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "33",
+      "valveSeriesId": "1130281",
+      "mapIds": [
+        "8944475950",
+        "8944525313",
+        "8944570404"
+      ],
+      "localSeriesId": "1130281",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -128.44654583195802,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "34",
+      "valveSeriesId": "1130282",
+      "mapIds": [
+        "8944476051",
+        "8944506550"
+      ],
+      "localSeriesId": "1130282",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -72.04635264157696,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "35",
+      "valveSeriesId": "1130279",
+      "mapIds": [
+        "8944475901",
+        "8944521919",
+        "8944566156"
+      ],
+      "localSeriesId": "1130279",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -85.5010746216351,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "36",
+      "valveSeriesId": "1130305",
+      "mapIds": [
+        "8944565060",
+        "8944612322"
+      ],
+      "localSeriesId": "1130305",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 17.772106244462293,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "37",
+      "valveSeriesId": "1130309",
+      "mapIds": [
+        "8944611964",
+        "8944695348",
+        "8944764687"
+      ],
+      "localSeriesId": "1130309",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 98.10314030812833,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "38",
+      "valveSeriesId": "1130301",
+      "mapIds": [
+        "8944553935",
+        "8944602781"
+      ],
+      "localSeriesId": "1130301",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -138.91931423460028,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "39",
+      "valveSeriesId": "1130312",
+      "mapIds": [
+        "8944628326",
+        "8944692094"
+      ],
+      "localSeriesId": "1130312",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -28.42496609142404,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "40",
+      "valveSeriesId": "1130320",
+      "mapIds": [
+        "8944680063",
+        "8944752572",
+        "8944819470"
+      ],
+      "localSeriesId": "1130320",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -33.92788430327096,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "41",
+      "valveSeriesId": "1130328",
+      "mapIds": [
+        "8944841068",
+        "8944931337",
+        "8945052416"
+      ],
+      "localSeriesId": "1130328",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 86.04741942895998,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "42",
+      "valveSeriesId": "1130317",
+      "mapIds": [
+        "8944676424",
+        "8944742846",
+        "8944834423"
+      ],
+      "localSeriesId": "1130317",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -73.4769198331453,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "43",
+      "valveSeriesId": "1130324",
+      "mapIds": [
+        "8944738770",
+        "8944814087"
+      ],
+      "localSeriesId": "1130324",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 84.07050743006675,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "44",
+      "valveSeriesId": "1130536",
+      "mapIds": [
+        "8946161801",
+        "8946227017",
+        "8946283971"
+      ],
+      "localSeriesId": "1130536",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -13.654849179992652,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "45",
+      "valveSeriesId": "1130535",
+      "mapIds": [
+        "8946161784",
+        "8946231092",
+        "8946288549"
+      ],
+      "localSeriesId": "1130535",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -58.39136217000009,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "46",
+      "valveSeriesId": "1130534",
+      "mapIds": [
+        "8946161660",
+        "8946228708",
+        "8946285985"
+      ],
+      "localSeriesId": "1130534",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -220.5685093019415,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "47",
+      "valveSeriesId": "1130533",
+      "mapIds": [
+        "8946161629",
+        "8946228107",
+        "8946260898"
+      ],
+      "localSeriesId": "1130533",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 264.61665100869345,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "48",
+      "valveSeriesId": "1130567",
+      "mapIds": [
+        "8946351114",
+        "8946428867"
+      ],
+      "localSeriesId": "1130567",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -89.00771121232333,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "49",
+      "valveSeriesId": "1130564",
+      "mapIds": [
+        "8946337070",
+        "8946414154",
+        "8946495628"
+      ],
+      "localSeriesId": "1130564",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 16.450698305863853,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "50",
+      "valveSeriesId": "1130566",
+      "mapIds": [
+        "8946343023",
+        "8946416702"
+      ],
+      "localSeriesId": "1130566",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -30.45280675051663,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "51",
+      "valveSeriesId": "1130559",
+      "mapIds": [
+        "8946303764",
+        "8946386614"
+      ],
+      "localSeriesId": "1130559",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 81.95851925616853,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "52",
+      "valveSeriesId": "1130619",
+      "mapIds": [
+        "8946552436",
+        "8946650558"
+      ],
+      "localSeriesId": "1130619",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 69.30039051863537,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "53",
+      "valveSeriesId": "1130622",
+      "mapIds": [
+        "8946563158",
+        "8946649932"
+      ],
+      "localSeriesId": "1130622",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 25.679003968482448,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "54",
+      "valveSeriesId": "1130625",
+      "mapIds": [
+        "8946572751",
+        "8946690366"
+      ],
+      "localSeriesId": "1130625",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -56.96079497843175,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "55",
+      "valveSeriesId": "1130641",
+      "mapIds": [
+        "8946648249",
+        "8946758310",
+        "8946889239"
+      ],
+      "localSeriesId": "1130641",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -8.800508848749814,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "56",
+      "valveSeriesId": "1130669",
+      "mapIds": [
+        "8946740853",
+        "8946860406",
+        "8946996385"
+      ],
+      "localSeriesId": "1130669",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -42.399126402998036,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "57",
+      "valveSeriesId": "1130710",
+      "mapIds": [
+        "8946858055",
+        "8947050343"
+      ],
+      "localSeriesId": "1130710",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 113.4697824194293,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "58",
+      "valveSeriesId": "1130665",
+      "mapIds": [
+        "8946735226",
+        "8946872708",
+        "8947008125"
+      ],
+      "localSeriesId": "1130665",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 144.89724413782187,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "9",
+      "valveSeriesId": "1130919",
+      "mapIds": [
+        "8947983249",
+        "8948040486"
+      ],
+      "localSeriesId": "1130919",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 147.0915894687962,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "10",
+      "valveSeriesId": "1130934",
+      "mapIds": [
+        "8948026518",
+        "8948094765"
+      ],
+      "localSeriesId": "1130934",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -30.45280675051663,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "11",
+      "valveSeriesId": "1130941",
+      "mapIds": [
+        "8948094346",
+        "8948151326",
+        "8948235815"
+      ],
+      "localSeriesId": "1130941",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 102.24222087346448,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "12",
+      "valveSeriesId": "1130950",
+      "mapIds": [
+        "8948155771",
+        "8948244379"
+      ],
+      "localSeriesId": "1130950",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -122.46536899381317,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "13",
+      "valveSeriesId": "1130974",
+      "mapIds": [
+        "8948311007",
+        "8948420293",
+        "8948533452"
+      ],
+      "localSeriesId": "1130974",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 136.924898320058,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "14",
+      "valveSeriesId": "1132142",
+      "mapIds": [
+        "8955197224",
+        "8955247801"
+      ],
+      "localSeriesId": "1132142",
+      "membershipReasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE",
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE"
+      ]
+    },
+    {
+      "edition": "19719",
+      "nodeId": "15",
+      "valveSeriesId": "1132161",
+      "mapIds": [
+        "8955304019",
+        "8955383956",
+        "8955456108"
+      ],
+      "localSeriesId": "1132161",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 17.772106244462293,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "16",
+      "valveSeriesId": "1132178",
+      "mapIds": [
+        "8955549026",
+        "8955653541"
+      ],
+      "localSeriesId": "1132178",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -128.44654583195802,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "17",
+      "valveSeriesId": "1132197",
+      "mapIds": [
+        "8955796155",
+        "8955934230",
+        "8956096810"
+      ],
+      "localSeriesId": "1132197",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 229.05010872496473,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "18",
+      "valveSeriesId": "1132388",
+      "mapIds": [
+        "8957180942",
+        "8957272720",
+        "8957364447"
+      ],
+      "localSeriesId": "1132388",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -89.00771121232333,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "19",
+      "valveSeriesId": "1132426",
+      "mapIds": [
+        "8957527957",
+        "8957749452",
+        "8957890399"
+      ],
+      "localSeriesId": "1132426",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 275.84421255465827,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "20",
+      "valveSeriesId": "1132678",
+      "mapIds": [
+        "8958842370",
+        "8958950792",
+        "8959067169"
+      ],
+      "localSeriesId": "1132678",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 73.36671892290565,
+      "teamAWon": false
+    },
+    {
+      "edition": "19719",
+      "nodeId": "22",
+      "valveSeriesId": "1132343",
+      "mapIds": [
+        "8956780728",
+        "8956821666",
+        "8956877335"
+      ],
+      "localSeriesId": "1132343",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 89.30263145937852,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "23",
+      "valveSeriesId": "1132374",
+      "mapIds": [
+        "8956943534",
+        "8957013760",
+        "8957086928"
+      ],
+      "localSeriesId": "1132374",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -81.65244200226448,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "24",
+      "valveSeriesId": "1132647",
+      "mapIds": [
+        "8958607830",
+        "8958667855",
+        "8958734008"
+      ],
+      "localSeriesId": "1132647",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 220.24959987621492,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "25",
+      "valveSeriesId": "1132622",
+      "mapIds": [
+        "8958478716",
+        "8958538533"
+      ],
+      "localSeriesId": "1132622",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -33.92788430327096,
+      "teamAWon": true
+    },
+    {
+      "edition": "19719",
+      "nodeId": "26",
+      "valveSeriesId": "1132773",
+      "mapIds": [
+        "8959222564"
+      ],
+      "localSeriesId": "1132773",
+      "membershipReasons": [
+        "NO_VALID_TERMINAL_SCORE",
+        "SOURCE_AFTER_CORPUS_SNAPSHOT",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ],
+      "reasons": [
+        "NO_VALID_TERMINAL_SCORE",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    },
+    {
+      "edition": "19719",
+      "nodeId": "27",
+      "valveSeriesId": "1132977",
+      "mapIds": [
+        "8960365292",
+        "8960411225"
+      ],
+      "localSeriesId": "1132977",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -162.37443013522898,
+      "teamAWon": true
+    },
+    {
+      "edition": "19785",
+      "nodeId": "139",
+      "valveSeriesId": "1120473",
+      "mapIds": [
+        "8896645659",
+        "8896731473"
+      ],
+      "localSeriesId": "1120473",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 247.48289786010787,
+      "teamAWon": true
+    },
+    {
+      "edition": "19785",
+      "nodeId": "143",
+      "valveSeriesId": "1120370",
+      "mapIds": [
+        "8896140998",
+        "8896267691",
+        "8896486914"
+      ],
+      "localSeriesId": "1120370",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 67.17456567666159,
+      "teamAWon": true
+    },
+    {
+      "edition": "19785",
+      "nodeId": "145",
+      "valveSeriesId": "1120368",
+      "mapIds": [
+        "8896139222",
+        "8896234088",
+        "8896380183"
+      ],
+      "localSeriesId": "1120368",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -78.31182555223427,
+      "teamAWon": false
+    },
+    {
+      "edition": "19785",
+      "nodeId": "146",
+      "valveSeriesId": "1120748",
+      "mapIds": [
+        "8898003442",
+        "8898117600"
+      ],
+      "localSeriesId": "1120748",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 29.84853034915136,
+      "teamAWon": true
+    },
+    {
+      "edition": "19785",
+      "nodeId": "147",
+      "valveSeriesId": "1120721",
+      "mapIds": [
+        "8897841991",
+        "8897971312",
+        "8898084910"
+      ],
+      "localSeriesId": "1120721",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 44.48402625213339,
+      "teamAWon": false
+    },
+    {
+      "edition": "19785",
+      "nodeId": "148",
+      "valveSeriesId": "1120662",
+      "mapIds": [
+        "8897588873",
+        "8897696869",
+        "8897831774"
+      ],
+      "localSeriesId": "1120662",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -0.5470254867352651,
+      "teamAWon": true
+    },
+    {
+      "edition": "19785",
+      "nodeId": "149",
+      "valveSeriesId": "1120661",
+      "mapIds": [
+        "8897585705",
+        "8897695379"
+      ],
+      "localSeriesId": "1120661",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 163.0010698329911,
+      "teamAWon": false
+    },
+    {
+      "edition": "19785",
+      "nodeId": "161",
+      "valveSeriesId": "1121275",
+      "mapIds": [
+        "8900771154",
+        "8900882416"
+      ],
+      "localSeriesId": "1121275",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 176.6871542125325,
+      "teamAWon": true
+    },
+    {
+      "edition": "19785",
+      "nodeId": "162",
+      "valveSeriesId": "1121211",
+      "mapIds": [
+        "8900508749",
+        "8900623530"
+      ],
+      "localSeriesId": "1121211",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 129.67166783281618,
+      "teamAWon": false
+    },
+    {
+      "edition": "19785",
+      "nodeId": "163",
+      "valveSeriesId": "1120911",
+      "mapIds": [
+        "8899028080",
+        "8899120700"
+      ],
+      "localSeriesId": "1120911",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": -162.37443013522898,
+      "teamAWon": false
+    },
+    {
+      "edition": "19785",
+      "nodeId": "164",
+      "valveSeriesId": "1120991",
+      "mapIds": [
+        "8899307453",
+        "8899420575"
+      ],
+      "localSeriesId": "1120991",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 175.68177033904544,
+      "teamAWon": true
+    },
+    {
+      "edition": "19785",
+      "nodeId": "165",
+      "valveSeriesId": "1121542",
+      "mapIds": [
+        "8902107148",
+        "8902173969"
+      ],
+      "localSeriesId": "1121542",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 189.1536090803463,
+      "teamAWon": true
+    },
+    {
+      "edition": "19785",
+      "nodeId": "166",
+      "valveSeriesId": "1121633",
+      "mapIds": [
+        "8902338515",
+        "8902431810",
+        "8902610619"
+      ],
+      "localSeriesId": "1121633",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 73.36671892290565,
+      "teamAWon": false
+    },
+    {
+      "edition": "19785",
+      "nodeId": "168",
+      "valveSeriesId": "1121968",
+      "mapIds": [
+        "8903705555",
+        "8903789784"
+      ],
+      "localSeriesId": "1121968",
+      "membershipReasons": [
+        "SOURCE_AFTER_CORPUS_SNAPSHOT"
+      ],
+      "reasons": [],
+      "difference": 213.40385320007226,
+      "teamAWon": true
+    }
+  ]
+}
