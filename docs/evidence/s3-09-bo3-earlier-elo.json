@@ -1,0 +1,1228 @@
+{
+  "format": "bo3-historical-elo-screen-v1",
+  "inputSha256": "1a09dd7700738e3cb234fc709beeba057ab2b3a7188fa46b179571e11e554925",
+  "registryObservedAt": "2026-11-26T12:28:20.428Z",
+  "registryRevisions": [
+    "46f33cd082e1f89bb5dd15faeed829a953c8802046b7fcf7f02a1623da0d0481",
+    "657ef8fee7e5b1418daa87a689c9f26d3c8b3e53fc493172d001902e3972dbb3",
+    "87b5ee88e2cc8ba346faaf7be23ef5d270c636b4d270868ff4f08a1efa651791",
+    "87cfe7aa6dafde3d886d806263a4220d5b6cd0ecdc1e1f8443f1a2ecd995775c",
+    "a46d1d1f5c2e8ba81db33e599f3bebf9d6a63a60c7fad064d10e30c031ee9027",
+    "b3b624a96a7ceb65ff7adcfb9089eb58d0f5a0332e460223f114bd783d1db88e",
+    "bd777386c576295bb8d3b0015a1ed47086cd244572f7f7b7e10a1a0ce8902113",
+    "c163e736ef0e706cd4f297da846b5052bc2a2e14b4d0860038e92bb5f424ac9a"
+  ],
+  "releaseScope": {
+    "version": "series-release-completed-history-v1",
+    "completedBefore": "2026-11-23T12:42:00.000Z"
+  },
+  "editions": [
+    {
+      "leagueId": "15089",
+      "name": "Lima Major 2023",
+      "openDotaGroups": 91,
+      "previouslySeen": 11,
+      "openDotaCandidates": 80,
+      "valveBo3NodesWithMaps": 19,
+      "exactCandidates": 16,
+      "tenWithFive": 16,
+      "targets": [
+        {
+          "seriesId": "754633",
+          "firstMapId": "7035784236",
+          "startedAt": "2023-02-26T21:00:32.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "754634",
+          "firstMapId": "7035784250",
+          "startedAt": "2023-02-26T21:00:32.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "755109",
+          "firstMapId": "7038185720",
+          "startedAt": "2023-02-28T16:46:04.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "755197",
+          "firstMapId": "7038477203",
+          "startedAt": "2023-02-28T20:28:39.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "755311",
+          "firstMapId": "7038809431",
+          "startedAt": "2023-03-01T05:02:52.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "755389",
+          "firstMapId": "7039465659",
+          "startedAt": "2023-03-01T15:36:25.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "755491",
+          "firstMapId": "7039857655",
+          "startedAt": "2023-03-01T20:51:15.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "755703",
+          "firstMapId": "7040836084",
+          "startedAt": "2023-03-02T15:24:24.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "755774",
+          "firstMapId": "7041109950",
+          "startedAt": "2023-03-02T18:50:36.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "755817",
+          "firstMapId": "7041270227",
+          "startedAt": "2023-03-02T21:21:34.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "756011",
+          "firstMapId": "7042210203",
+          "startedAt": "2023-03-03T15:11:30.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "756175",
+          "firstMapId": "7042833672",
+          "startedAt": "2023-03-03T23:37:00.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "756374",
+          "firstMapId": "7044002507",
+          "startedAt": "2023-03-04T15:28:30.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "756434",
+          "firstMapId": "7044281786",
+          "startedAt": "2023-03-04T18:07:01.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "756512",
+          "firstMapId": "7044549780",
+          "startedAt": "2023-03-04T21:30:31.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "756801",
+          "firstMapId": "7045891492",
+          "startedAt": "2023-03-05T16:04:00.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        }
+      ]
+    },
+    {
+      "leagueId": "15251",
+      "name": "ESL One The Berlin Major powered by Intel",
+      "openDotaGroups": 90,
+      "previouslySeen": 10,
+      "openDotaCandidates": 79,
+      "valveBo3NodesWithMaps": 17,
+      "exactCandidates": 15,
+      "tenWithFive": 15,
+      "targets": [
+        {
+          "seriesId": "773764",
+          "firstMapId": "7134046739",
+          "startedAt": "2023-05-01T11:30:38.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "773810",
+          "firstMapId": "7134413342",
+          "startedAt": "2023-05-01T15:10:59.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "773855",
+          "firstMapId": "7134681745",
+          "startedAt": "2023-05-01T17:49:03.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "773982",
+          "firstMapId": "7135771657",
+          "startedAt": "2023-05-02T13:35:08.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "774034",
+          "firstMapId": "7136128051",
+          "startedAt": "2023-05-02T17:18:29.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "774159",
+          "firstMapId": "7136973650",
+          "startedAt": "2023-05-03T10:00:01.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "774173",
+          "firstMapId": "7137241978",
+          "startedAt": "2023-05-03T13:35:02.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "774230",
+          "firstMapId": "7137569836",
+          "startedAt": "2023-05-03T17:05:14.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "774551",
+          "firstMapId": "7139727701",
+          "startedAt": "2023-05-05T10:00:25.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "774577",
+          "firstMapId": "7139987891",
+          "startedAt": "2023-05-05T13:47:26.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "774629",
+          "firstMapId": "7140320560",
+          "startedAt": "2023-05-05T17:05:42.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "774776",
+          "firstMapId": "7141310864",
+          "startedAt": "2023-05-06T10:22:53.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "774851",
+          "firstMapId": "7141687549",
+          "startedAt": "2023-05-06T14:20:24.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "774924",
+          "firstMapId": "7142013921",
+          "startedAt": "2023-05-06T17:21:55.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "775040",
+          "firstMapId": "7143067772",
+          "startedAt": "2023-05-07T10:02:36.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        }
+      ]
+    },
+    {
+      "leagueId": "15438",
+      "name": "The Bali Major",
+      "openDotaGroups": 91,
+      "previouslySeen": 9,
+      "openDotaCandidates": 82,
+      "valveBo3NodesWithMaps": 19,
+      "exactCandidates": 18,
+      "tenWithFive": 18,
+      "targets": [
+        {
+          "seriesId": "789429",
+          "firstMapId": "7226195064",
+          "startedAt": "2023-07-03T07:38:54.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "789441",
+          "firstMapId": "7226373795",
+          "startedAt": "2023-07-03T11:21:05.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "789772",
+          "firstMapId": "7228595565",
+          "startedAt": "2023-07-05T02:00:03.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "789795",
+          "firstMapId": "7228711178",
+          "startedAt": "2023-07-05T05:33:20.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "789815",
+          "firstMapId": "7228904892",
+          "startedAt": "2023-07-05T09:56:05.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "789835",
+          "firstMapId": "7229116456",
+          "startedAt": "2023-07-05T13:15:23.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "789983",
+          "firstMapId": "7230010951",
+          "startedAt": "2023-07-06T06:30:50.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "789997",
+          "firstMapId": "7230176965",
+          "startedAt": "2023-07-06T10:10:02.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "790022",
+          "firstMapId": "7230388521",
+          "startedAt": "2023-07-06T13:33:51.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "790184",
+          "firstMapId": "7231099152",
+          "startedAt": "2023-07-07T02:16:12.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "790234",
+          "firstMapId": "7231242153",
+          "startedAt": "2023-07-07T05:54:45.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "790247",
+          "firstMapId": "7231416611",
+          "startedAt": "2023-07-07T09:57:09.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "790268",
+          "firstMapId": "7231634088",
+          "startedAt": "2023-07-07T13:05:50.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "790420",
+          "firstMapId": "7232452945",
+          "startedAt": "2023-07-08T02:00:14.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "790432",
+          "firstMapId": "7232588488",
+          "startedAt": "2023-07-08T05:10:05.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "790441",
+          "firstMapId": "7232728474",
+          "startedAt": "2023-07-08T08:06:51.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "790458",
+          "firstMapId": "7232914458",
+          "startedAt": "2023-07-08T10:47:06.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "790637",
+          "firstMapId": "7234007802",
+          "startedAt": "2023-07-09T03:00:31.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        }
+      ]
+    },
+    {
+      "leagueId": "15439",
+      "name": "DreamLeague Season 20 powered by Intel",
+      "openDotaGroups": 89,
+      "previouslySeen": 14,
+      "openDotaCandidates": 73,
+      "valveBo3NodesWithMaps": 32,
+      "exactCandidates": 25,
+      "tenWithFive": 25,
+      "targets": [
+        {
+          "seriesId": "784978",
+          "firstMapId": "7202270636",
+          "startedAt": "2023-06-16T09:25:00.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "785046",
+          "firstMapId": "7202777399",
+          "startedAt": "2023-06-16T15:59:01.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "785110",
+          "firstMapId": "7203054103",
+          "startedAt": "2023-06-16T19:38:01.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "785271",
+          "firstMapId": "7203995809",
+          "startedAt": "2023-06-17T13:03:03.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "785320",
+          "firstMapId": "7204289767",
+          "startedAt": "2023-06-17T16:15:04.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "785359",
+          "firstMapId": "7204541793",
+          "startedAt": "2023-06-17T19:25:08.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "785506",
+          "firstMapId": "7205502505",
+          "startedAt": "2023-06-18T12:25:03.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "785564",
+          "firstMapId": "7205829888",
+          "startedAt": "2023-06-18T15:56:10.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "785626",
+          "firstMapId": "7206105278",
+          "startedAt": "2023-06-18T19:24:59.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "785751",
+          "firstMapId": "7206661832",
+          "startedAt": "2023-06-19T08:57:07.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "785773",
+          "firstMapId": "7206901586",
+          "startedAt": "2023-06-19T12:50:01.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "785826",
+          "firstMapId": "7207380984",
+          "startedAt": "2023-06-19T18:46:06.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "785960",
+          "firstMapId": "7207979119",
+          "startedAt": "2023-06-20T08:55:07.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "785986",
+          "firstMapId": "7208187024",
+          "startedAt": "2023-06-20T12:25:03.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "786042",
+          "firstMapId": "7208503084",
+          "startedAt": "2023-06-20T15:57:09.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "786241",
+          "firstMapId": "7209310817",
+          "startedAt": "2023-06-21T08:55:01.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "786265",
+          "firstMapId": "7209523933",
+          "startedAt": "2023-06-21T12:30:02.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "786315",
+          "firstMapId": "7209809826",
+          "startedAt": "2023-06-21T15:55:06.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "786471",
+          "firstMapId": "7210697231",
+          "startedAt": "2023-06-22T08:55:04.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "786553",
+          "firstMapId": "7211229027",
+          "startedAt": "2023-06-22T15:55:00.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "786626",
+          "firstMapId": "7211490484",
+          "startedAt": "2023-06-22T19:24:59.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "786804",
+          "firstMapId": "7212442854",
+          "startedAt": "2023-06-23T13:55:02.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "787042",
+          "firstMapId": "7213848451",
+          "startedAt": "2023-06-24T12:55:03.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "787114",
+          "firstMapId": "7214205845",
+          "startedAt": "2023-06-24T16:59:03.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "787323",
+          "firstMapId": "7215158468",
+          "startedAt": "2023-06-25T10:55:05.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        }
+      ]
+    },
+    {
+      "leagueId": "15475",
+      "name": "Riyadh Masters 2023 by Gamers8",
+      "openDotaGroups": 109,
+      "previouslySeen": 9,
+      "openDotaCandidates": 99,
+      "valveBo3NodesWithMaps": 16,
+      "exactCandidates": 14,
+      "tenWithFive": 14,
+      "targets": [
+        {
+          "seriesId": "793469",
+          "firstMapId": "7249621449",
+          "startedAt": "2023-07-20T14:30:01.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "793504",
+          "firstMapId": "7249839727",
+          "startedAt": "2023-07-20T17:05:01.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "793505",
+          "firstMapId": "7249842726",
+          "startedAt": "2023-07-20T17:16:01.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "794764",
+          "firstMapId": "7256043942",
+          "startedAt": "2023-07-25T08:04:30.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "794785",
+          "firstMapId": "7256277256",
+          "startedAt": "2023-07-25T12:34:31.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "794915",
+          "firstMapId": "7256848028",
+          "startedAt": "2023-07-25T19:44:02.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "795043",
+          "firstMapId": "7257347067",
+          "startedAt": "2023-07-26T09:01:33.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "795069",
+          "firstMapId": "7257614691",
+          "startedAt": "2023-07-26T12:54:01.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "795140",
+          "firstMapId": "7258005870",
+          "startedAt": "2023-07-26T17:40:17.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "795283",
+          "firstMapId": "7258681611",
+          "startedAt": "2023-07-27T09:01:46.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "795301",
+          "firstMapId": "7258880345",
+          "startedAt": "2023-07-27T12:35:46.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "795532",
+          "firstMapId": "7260006364",
+          "startedAt": "2023-07-28T09:03:41.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "795572",
+          "firstMapId": "7260344376",
+          "startedAt": "2023-07-28T13:50:53.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "795624",
+          "firstMapId": "7260671379",
+          "startedAt": "2023-07-28T17:33:16.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        }
+      ]
+    },
+    {
+      "leagueId": "15739",
+      "name": "DreamLeague Season 21 powered by Intel",
+      "openDotaGroups": 39,
+      "previouslySeen": 7,
+      "openDotaCandidates": 31,
+      "valveBo3NodesWithMaps": 9,
+      "exactCandidates": 7,
+      "tenWithFive": 7,
+      "targets": [
+        {
+          "seriesId": "808969",
+          "firstMapId": "7345142335",
+          "startedAt": "2023-09-21T13:25:31.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "809209",
+          "firstMapId": "7346297594",
+          "startedAt": "2023-09-22T09:55:01.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "809254",
+          "firstMapId": "7346692390",
+          "startedAt": "2023-09-22T14:37:06.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "809310",
+          "firstMapId": "7346991299",
+          "startedAt": "2023-09-22T17:28:04.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "809487",
+          "firstMapId": "7347951078",
+          "startedAt": "2023-09-23T09:56:40.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "809633",
+          "firstMapId": "7348719534",
+          "startedAt": "2023-09-23T17:13:07.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "809840",
+          "firstMapId": "7349788555",
+          "startedAt": "2023-09-24T09:55:58.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        }
+      ]
+    },
+    {
+      "leagueId": "15728",
+      "name": "The International 2023",
+      "openDotaGroups": 71,
+      "previouslySeen": 13,
+      "openDotaCandidates": 56,
+      "valveBo3NodesWithMaps": 30,
+      "exactCandidates": 24,
+      "tenWithFive": 24,
+      "targets": [
+        {
+          "seriesId": "815624",
+          "firstMapId": "7380454553",
+          "startedAt": "2023-10-14T00:21:40.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "815916",
+          "firstMapId": "7382010427",
+          "startedAt": "2023-10-14T19:28:14.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "815958",
+          "firstMapId": "7382176499",
+          "startedAt": "2023-10-14T21:45:36.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "815974",
+          "firstMapId": "7382271393",
+          "startedAt": "2023-10-14T23:46:25.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "816260",
+          "firstMapId": "7383689600",
+          "startedAt": "2023-10-15T17:00:10.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "816310",
+          "firstMapId": "7383855952",
+          "startedAt": "2023-10-15T18:57:45.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "816382",
+          "firstMapId": "7384142800",
+          "startedAt": "2023-10-16T00:46:30.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "817884",
+          "firstMapId": "7391463411",
+          "startedAt": "2023-10-20T21:20:56.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "817899",
+          "firstMapId": "7391585748",
+          "startedAt": "2023-10-21T00:14:00.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "817928",
+          "firstMapId": "7391681832",
+          "startedAt": "2023-10-21T03:04:15.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "818191",
+          "firstMapId": "7392908789",
+          "startedAt": "2023-10-21T17:11:36.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "818269",
+          "firstMapId": "7393331922",
+          "startedAt": "2023-10-21T22:45:49.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "818297",
+          "firstMapId": "7393464447",
+          "startedAt": "2023-10-22T02:05:28.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "818581",
+          "firstMapId": "7394832000",
+          "startedAt": "2023-10-22T17:11:42.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "818634",
+          "firstMapId": "7395048377",
+          "startedAt": "2023-10-22T19:40:18.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "818663",
+          "firstMapId": "7395201088",
+          "startedAt": "2023-10-22T22:25:39.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "818717",
+          "firstMapId": "7395366323",
+          "startedAt": "2023-10-23T03:27:12.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "819833",
+          "firstMapId": "7402531427",
+          "startedAt": "2023-10-27T17:27:51.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "819879",
+          "firstMapId": "7402717428",
+          "startedAt": "2023-10-27T19:44:10.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "819927",
+          "firstMapId": "7403057517",
+          "startedAt": "2023-10-28T03:35:07.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "820160",
+          "firstMapId": "7404249421",
+          "startedAt": "2023-10-28T17:13:46.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "820236",
+          "firstMapId": "7404577536",
+          "startedAt": "2023-10-28T21:00:03.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "820276",
+          "firstMapId": "7404889653",
+          "startedAt": "2023-10-29T04:13:46.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "820513",
+          "firstMapId": "7406129687",
+          "startedAt": "2023-10-29T17:09:45.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        }
+      ]
+    },
+    {
+      "leagueId": "15910",
+      "name": "ESL One Kuala Lumpur powered by Intel",
+      "openDotaGroups": 39,
+      "previouslySeen": 0,
+      "openDotaCandidates": 39,
+      "valveBo3NodesWithMaps": 9,
+      "exactCandidates": 9,
+      "tenWithFive": 9,
+      "targets": [
+        {
+          "seriesId": "834349",
+          "firstMapId": "7485907625",
+          "startedAt": "2023-12-13T10:03:00.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "834355",
+          "firstMapId": "7485924853",
+          "startedAt": "2023-12-13T10:20:22.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "834745",
+          "firstMapId": "7488426091",
+          "startedAt": "2023-12-15T04:02:20.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "834776",
+          "firstMapId": "7488645978",
+          "startedAt": "2023-12-15T07:58:41.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "834791",
+          "firstMapId": "7488857284",
+          "startedAt": "2023-12-15T11:29:20.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "834995",
+          "firstMapId": "7490179388",
+          "startedAt": "2023-12-16T04:02:40.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "835018",
+          "firstMapId": "7490375757",
+          "startedAt": "2023-12-16T07:36:40.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "835059",
+          "firstMapId": "7490664666",
+          "startedAt": "2023-12-16T11:05:30.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        },
+        {
+          "seriesId": "835344",
+          "firstMapId": "7492063573",
+          "startedAt": "2023-12-17T04:01:45.000Z",
+          "fullRoster": true,
+          "minimumObservedEarlierMaps": 5,
+          "allTenHaveFive": true
+        }
+      ]
+    },
+    {
+      "leagueId": "16169",
+      "name": "BetBoom Dacha Dubai 2024",
+      "openDotaGroups": 13,
+      "previouslySeen": 13,
+      "openDotaCandidates": 0,
+      "valveBo3NodesWithMaps": null,
+      "exactCandidates": 0,
+      "tenWithFive": 0,
+      "targets": []
+    },
+    {
+      "leagueId": "16201",
+      "name": "DreamLeague Season 22 powered by Intel",
+      "openDotaGroups": 31,
+      "previouslySeen": 31,
+      "openDotaCandidates": 0,
+      "valveBo3NodesWithMaps": null,
+      "exactCandidates": 0,
+      "tenWithFive": 0,
+      "targets": []
+    },
+    {
+      "leagueId": "16901",
+      "name": "Clavision DOTA League S1 : Snow-Ruyi",
+      "openDotaGroups": 35,
+      "previouslySeen": 35,
+      "openDotaCandidates": 0,
+      "valveBo3NodesWithMaps": null,
+      "exactCandidates": 0,
+      "tenWithFive": 0,
+      "targets": []
+    },
+    {
+      "leagueId": "16905",
+      "name": "Elite League Season 2 Main Event – presented by ESB",
+      "openDotaGroups": 75,
+      "previouslySeen": 75,
+      "openDotaCandidates": 0,
+      "valveBo3NodesWithMaps": null,
+      "exactCandidates": 0,
+      "tenWithFive": 0,
+      "targets": []
+    },
+    {
+      "leagueId": "17126",
+      "name": "BetBoom Dacha Belgrade 2024",
+      "openDotaGroups": 13,
+      "previouslySeen": 13,
+      "openDotaCandidates": 0,
+      "valveBo3NodesWithMaps": null,
+      "exactCandidates": 0,
+      "tenWithFive": 0,
+      "targets": []
+    },
+    {
+      "leagueId": "17414",
+      "name": "BLAST SLAM I",
+      "openDotaGroups": 8,
+      "previouslySeen": 8,
+      "openDotaCandidates": 0,
+      "valveBo3NodesWithMaps": null,
+      "exactCandidates": 0,
+      "tenWithFive": 0,
+      "targets": []
+    }
+  ],
+  "summary": {
+    "metadataMaps": 2027,
+    "exactCandidates": 128,
+    "fullRosters": 128,
+    "uniqueAccounts": 146,
+    "earlierMapWitnesses": 229,
+    "tenWithFive": 128,
+    "beforeBothLocalWindows": 128
+  },
+  "localEloWindows": [
+    {
+      "sha256": "ddb668a0f5f4c6ffaf28db15354de3a237e978ff58c87075f5fbf8209ee86c2b",
+      "fromAt": "2024-01-01T00:00:00.000Z"
+    },
+    {
+      "sha256": "a48a89f8c05f8edaee7ff3183dc688d8a0c9054ef1437de4658c1d69079bfab1",
+      "fromAt": "2024-01-01T00:00:00.000Z"
+    }
+  ],
+  "independentSeriesAdmitted": 0,
+  "registrationAllowed": false
+}
