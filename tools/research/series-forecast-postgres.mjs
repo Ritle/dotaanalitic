@@ -9,6 +9,48 @@ import {prepareSeriesRehearsal} from './series-forecast-rehearsal.mjs';
 const scheduleClock = sql`to_char(clock_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`;
 const atUs = iso => BigInt(Date.parse(iso))*1000n + BigInt((iso.match(/\.(\d+)Z$/)?.[1] ?? '').padEnd(6,'0').slice(3,6));
 
+export function scheduleIdentity(m) {
+  return {id:m.providerMatchId,edition:m.eventSeries?.providerEventSeriesId,tournament:m.tournament.providerTournamentId,
+    league:m.league.providerLeagueId,bestOf:m.seriesBestOf,start:m.scheduledAt,
+    teams:m.opponents.map(t=>t.providerTeamId).sort()};
+}
+
+export async function prepareScheduledReceipt(db,tx,input,binding,previous=null) {
+  const id = input.target.seriesId;
+  assert.deepEqual(Object.keys(binding).sort(),['providerTeamAId','providerTeamBId','snapshotSha256'],'unexpected binding fields');
+  await sql`LOCK TABLE upcoming_source_observations,upcoming_page_observations IN SHARE MODE`.execute(tx);
+  const preview = await new FreshPageScheduleTargetRepository(db).preview(id,tx);
+  assert(preview.eligible,preview.reasons.join(','));
+  const o = preview.observation, m = o.match, target = input.target;
+  assert.equal(o.adapterVersion,'synthetic-target-test','synthetic schedule required');
+  assert.equal(o.snapshotSha256,binding.snapshotSha256,'schedule revision mismatch');
+  assert.equal(m.eventSeries?.providerEventSeriesId,target.editionId,'event edition mismatch');
+  assert.equal(m.seriesBestOf,3,'scheduled format mismatch');
+  assert.equal(m.scheduledAt,target.scheduledAt,'scheduled start mismatch');
+  assert.equal(o.fetchedAt,target.scheduleObservedAt,'source clock mismatch');
+  assert.deepEqual([binding.providerTeamAId,binding.providerTeamBId].sort(),
+    m.opponents.map(t=>t.providerTeamId).sort(),'scheduled participants mismatch');
+  // A refetch may verify the same schedule after a frozen history cutoff. Only the
+  // earlier, already persisted observation can then establish knowledge at the cutoff.
+  let observation=o;
+  if (previous && atUs(o.recordedAt)>BigInt(input.scenario.cutoffAtUs)) {
+    assert.deepEqual(scheduleIdentity(previous.match),scheduleIdentity(m),'schedule changed after cutoff');
+    observation=previous;
+    input={...input,target:{...target,scheduleObservedAt:previous.fetchedAt}};
+    binding={...binding,snapshotSha256:previous.snapshotSha256};
+  }
+  assert(atUs(observation.recordedAt)<=BigInt(input.scenario.cutoffAtUs),'schedule recorded after cutoff');
+  // Separate the calculation time from the later proof that the forecasts were committed.
+  const {recordedAt:preparedAt,issuedAt:provisionalTime,...calculation} =
+    await prepareSeriesRehearsal(input,preview.checkedAt);
+  const body = JSON.stringify({format:'bo3-pg-rehearsal-v1',preparedAt,binding,observation,calculation,
+    ...(observation===o ? {} : {recheckedScheduleSha256:o.snapshotSha256})});
+  const digest = registrySha(body);
+  const {at} = (await sql`SELECT ${scheduleClock} AS at`.execute(tx)).rows[0];
+  assert(!scheduleFreshnessReason(o.fetchedAt,at) && atUs(at)<atUs(m.scheduledAt),'schedule expired during calculation');
+  return {body,digest};
+}
+
 // The binding maps the synthetic canonical sides to the two provider teams explicitly.
 export async function captureScheduledRehearsal(db,input,binding) {
   assert(!db.isTransaction,'commit witness requires independent transactions');
@@ -24,26 +66,7 @@ export async function captureScheduledRehearsal(db,input,binding) {
       assert.equal(prior.request_sha,requestSha,'conflicting series request');
       return prior.receipt_sha;
     }
-    await sql`LOCK TABLE upcoming_source_observations,upcoming_page_observations IN SHARE MODE`.execute(tx);
-    const preview = await new FreshPageScheduleTargetRepository(db).preview(id,tx);
-    assert(preview.eligible,preview.reasons.join(','));
-    const o = preview.observation, m = o.match, target = input.target;
-    assert.equal(o.adapterVersion,'synthetic-target-test','synthetic schedule required');
-    assert.equal(o.snapshotSha256,binding.snapshotSha256,'schedule revision mismatch');
-    assert.equal(m.eventSeries?.providerEventSeriesId,target.editionId,'event edition mismatch');
-    assert.equal(m.seriesBestOf,3,'scheduled format mismatch');
-    assert.equal(m.scheduledAt,target.scheduledAt,'scheduled start mismatch');
-    assert.equal(o.fetchedAt,target.scheduleObservedAt,'source clock mismatch');
-    assert(atUs(o.recordedAt)<=BigInt(input.scenario.cutoffAtUs),'schedule recorded after cutoff');
-    assert.deepEqual([binding.providerTeamAId,binding.providerTeamBId].sort(),
-      m.opponents.map(t=>t.providerTeamId).sort(),'scheduled participants mismatch');
-    // Separate the calculation time from the later proof that the forecasts were committed.
-    const {recordedAt:preparedAt,issuedAt:provisionalTime,...calculation} =
-      await prepareSeriesRehearsal(input,preview.checkedAt);
-    const body = JSON.stringify({format:'bo3-pg-rehearsal-v1',preparedAt,binding,observation:o,calculation});
-    const digest = registrySha(body);
-    const {at} = (await sql`SELECT ${scheduleClock} AS at`.execute(tx)).rows[0];
-    assert(!scheduleFreshnessReason(o.fetchedAt,at) && atUs(at)<atUs(m.scheduledAt),'schedule expired during calculation');
+    const {body,digest} = await prepareScheduledReceipt(db,tx,input,binding);
     await sql`INSERT INTO bo3_rehearsal.forecasts(match_id,request_sha,receipt_text,receipt_sha)
       VALUES(${id}::bigint,${requestSha},${body},${digest})`.execute(tx);
     return digest;
@@ -66,6 +89,10 @@ export async function readRehearsalEvidence(db,id) {
     FROM bo3_rehearsal.forecasts f LEFT JOIN bo3_rehearsal.commit_witnesses w USING(match_id)
     LEFT JOIN LATERAL (SELECT * FROM journal_provider_result_receipts WHERE provider_match_id=f.match_id
       ORDER BY id DESC LIMIT 1) r ON true WHERE f.match_id=${id}::bigint`.execute(db)).rows[0];
+  return evaluateRehearsalEvidence(db,row);
+}
+
+export async function evaluateRehearsalEvidence(db,row) {
   assert(row,'forecast missing');
   assert.equal(registrySha(row.receipt_text),row.receipt_sha,'forecast integrity');
   const {observation,binding,calculation,preparedAt} = JSON.parse(row.receipt_text);

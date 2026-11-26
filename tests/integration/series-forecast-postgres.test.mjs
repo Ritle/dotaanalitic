@@ -1,4 +1,5 @@
 import {afterAll,beforeAll,expect,test} from 'vitest';
+import {randomUUID} from 'node:crypto';
 import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
@@ -10,6 +11,7 @@ import {rehearsalInput} from '../fixtures/series-forecast-rehearsal.mjs';
 import {editionHttpComparison} from '../fixtures/bo3-edition-http-comparison.mjs';
 import {captureScheduledRehearsal,reviewRehearsalTiming,reviewRehearsalSample} from '../../tools/research/series-forecast-postgres.mjs';
 import {linkRehearsalOutcome,readRehearsalJournal} from '../../tools/research/series-journal-rehearsal.mjs';
+import {captureRevision,saveRevision,reviewRevisions} from '../../tools/research/series-journal-revisions.mjs';
 import {forecastVerdict} from '../../apps/web/src/forecast-verdict.ts';
 import {reviewEditionCoverage} from '../../tools/research/series-edition-coverage.mjs';
 import {sql} from '../../packages/db/dist/index.js';
@@ -54,6 +56,104 @@ async function result(match,start,edition=match.eventSeries.providerEventSeriesI
   await sql`INSERT INTO journal_provider_result_receipts(provider_match_id,observation_text,observation_sha256,terminal)
     VALUES(${id},${text},${registrySha(text)},true)`.execute(db);
 }
+const command=baseRevision=>({requestId:randomUUID(),baseRevision});
+function swapped(input) {
+  const next=structuredClone(input);
+  const {teamA,teamB}=next.scenario;
+  [teamA[0],teamB[0]]=[teamB[0],teamA[0]];
+  return next;
+}
+
+test('revisions coalesce two concurrent clients and replay the original UUID after X to Y to X',async()=>{
+  const {input,binding,match}=await setup('1201');
+  const first=command(0),other=command(0),capture=(cmd,data=input)=>captureRevision(db,cmd,data,binding);
+  const [a,b]=await Promise.all([capture(first),capture(other)]);
+  expect(a).toEqual(b);
+  expect(a).toMatchObject({syntheticOnly:true,revision:1});
+  expect(a.probability).not.toBeNull();
+  const replacement=swapped(input);
+  await expect(capture(first,replacement)).rejects.toMatchObject({statusCode:409,code:'REQUEST_REUSED'});
+  const second=await capture(command(1),replacement);
+  expect(second.revision).toBe(2);
+  await expect(capture(command(1))).rejects.toMatchObject({statusCode:409,currentRevision:2});
+  const third=await capture(command(2));
+  expect(third.revision).toBe(3);
+  expect(third.probability).toBe(a.probability);
+  await result(match,new Date(Date.parse(third.committedBy)+10).toISOString());
+  const staleServerInputs=structuredClone(input);
+  staleServerInputs.scenario.cutoffAtUs='0';
+  expect(await capture(first,staleServerInputs)).toEqual(a);
+  expect(await capture(other)).toEqual(a);
+  const reviewed=await reviewRevisions(db,'1201');
+  expect(reviewed.primaryRevision).toBe(3);
+  expect(reviewed.history.map(r=>r.revision)).toEqual([3,2,1]);
+  await expect(sql`UPDATE bo3_rehearsal.revisions SET input_sha='changed' WHERE match_id=1201`.execute(db)).rejects.toThrow('Immutable');
+});
+
+test('concurrent competing edits based on the same revision require a fresh decision',async()=>{
+  const {input,binding}=await setup('1202');
+  await captureRevision(db,command(0),input,binding);
+  const y=swapped(input),z=structuredClone(input);
+  z.scenario.lineup.revision='2';
+  const results=await Promise.allSettled([y,z].map(data=>captureRevision(db,command(1),data,binding)));
+  expect(results.filter(r=>r.status==='fulfilled').map(r=>r.value.revision)).toEqual([2]);
+  expect(results.find(r=>r.status==='rejected')?.reason).toMatchObject({code:'REVISION_CHANGED',currentRevision:2});
+  expect(await reviewRevisions(db,'1202')).toMatchObject({primaryRevision:null,history:[{revision:2},{revision:1}]});
+});
+
+test('selects an earlier revision when the later witness equals the actual first-map start',async()=>{
+  const {input,binding,match}=await setup('1203');
+  const first=await captureRevision(db,command(0),input,binding);
+  const second=await captureRevision(db,command(1),swapped(input),binding);
+  const {after}=(await sql`SELECT to_char((${second.committedBy}::timestamptz + interval '1 microsecond')
+    AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS after`.execute(db)).rows[0];
+  await result(match,after);
+  expect((await reviewRevisions(db,'1203')).primaryRevision).toBe(2);
+  await result(match,second.committedBy);
+  expect(await reviewRevisions(db,'1203')).toMatchObject({primaryRevision:1,history:[
+    {revision:2,reason:'NOT_BEFORE_FIRST_MAP'},{revision:1,reason:'BEFORE_FIRST_MAP'}]});
+  await result(match,first.committedBy);
+  expect((await reviewRevisions(db,'1203')).primaryRevision).toBeNull();
+});
+
+test('refetch of the same schedule preserves the revision and its historical evidence',async()=>{
+  const {input,binding,match}=await setup('1205');
+  const initial=await captureRevision(db,command(0),input,binding);
+  const fetched=new Date().toISOString();
+  const observation=await publishTargetSchedule(db,[{...match,opponents:[...match.opponents].reverse()}],fetched);
+  input.target.scheduleObservedAt=fetched;
+  binding.snapshotSha256=observation.sha;
+  expect(await captureRevision(db,command(1),input,binding)).toEqual(initial);
+  const changed={...match,scheduledAt:new Date(Date.parse(match.scheduledAt)+60000).toISOString()};
+  const newer=await publishTargetSchedule(db,[changed],fetched);
+  input.target.scheduledAt=changed.scheduledAt;
+  await expect(captureRevision(db,command(1),input,{...binding,snapshotSha256:newer.sha})).rejects.toThrow('after cutoff');
+  expect((await reviewRevisions(db,'1205')).history).toHaveLength(1);
+});
+
+test('an unavailable recalculation leaves the previous timely version eligible',async()=>{
+  const {input,binding,match}=await setup('1206');
+  await captureRevision(db,command(0),input,binding);
+  input.history.maps=[];
+  const empty=await captureRevision(db,command(1),input,binding);
+  expect(empty).toMatchObject({revision:2,probability:null});
+  await result(match,new Date(Date.parse(empty.committedBy)+10).toISOString());
+  expect(await reviewRevisions(db,'1206')).toMatchObject({primaryRevision:1,history:[
+    {reason:'FORECAST_UNAVAILABLE'},{reason:'BEFORE_FIRST_MAP'}]});
+});
+
+test('retry after the revision committed cannot recover an issuance clock after play started',async()=>{
+  const {input,binding,match}=await setup('1204');
+  const request=command(0);
+  expect(await saveRevision(db,request,input,binding)).toBe(1);
+  expect(await reviewRevisions(db,'1204')).toMatchObject({primaryRevision:null,history:[{reason:'NO_COMMIT_WITNESS'}]});
+  await publishTargetSchedule(db,[{...match,status:'running'}]);
+  const retry=await captureRevision(db,request,input,binding);
+  expect(retry).toMatchObject({revision:1,probability:null});
+  expect(await captureRevision(db,request,input,binding)).toEqual(retry);
+  expect(await reviewRevisions(db,'1204')).toMatchObject({primaryRevision:null,history:[{reason:'SCHEDULE_CHANGED_BEFORE_WITNESS'}]});
+});
+
 test('journal links one whole-series result without altering the frozen forecast or inflating accuracy',async()=>{
   const empty=(await readRehearsalJournal(db)).metrics;
   const {input,binding,match}=await setup('1101');
