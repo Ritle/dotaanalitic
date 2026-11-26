@@ -16,9 +16,17 @@ export function findLeague(body, plan) {
 
 export function projectGraph(bytes, receipt) {
   const {rows} = valveMembershipSource(bytes, receipt, receipt.file);
+  const pendingGroups = JSON.parse(bytes).node_groups.slice();
+  const markedIncomplete = new Set();
+  // The membership parser already validates graph depth, shape and node IDs.
+  for (const group of pendingGroups) {
+    pendingGroups.push(...group.node_groups);
+    for (const node of group.nodes) if (node.is_completed === false) markedIncomplete.add(String(node.node_id));
+  }
   return rows.filter(row => row.bestOf === 3).map(row => ({
     nodeId: row.nodeId, teams: row.teams.slice().sort(), matches: row.matches, reasons: row.reasons,
     reportedStartAt: row.reportedSeriesStartAt ?? row.reportedNodeStartAt,
+    markedIncomplete: markedIncomplete.has(row.nodeId),
     terminal: row.reasons.length === 0 && Math.max(...row.score) === 2 && Math.min(...row.score) <= 1
   }));
 }
@@ -52,6 +60,7 @@ function candidateSeries(graph, maps, plan) {
 export function summarizeTiming(plan, receipts, expectedSlots) {
   const graphs = new Map(), maps = new Map(), seenNodes = new Map();
   const conflictedMaps = new Set(), conflictedNodes = new Set();
+  const unfinishedGraphs = new Map();
   for (const receipt of receipts.toSorted((a,b) => a.fetchedAt.localeCompare(b.fetchedAt))) {
     if (receipt.kind === 'map' && receipt.value) {
       const key = receipt.value.matchId, previous = maps.get(key);
@@ -60,7 +69,13 @@ export function summarizeTiming(plan, receipts, expectedSlots) {
     }
     if (receipt.kind === 'graph' && receipt.value) for (const value of receipt.value) {
       seenNodes.set(value.nodeId, value);
-      if (!value.terminal) continue;
+      if (!value.terminal) {
+        if (value.markedIncomplete) {
+          if (!unfinishedGraphs.has(value.nodeId)) unfinishedGraphs.set(value.nodeId, []);
+          unfinishedGraphs.get(value.nodeId).push({at:receipt.fetchedAt,teams:value.teams});
+        }
+        continue;
+      }
       const previous = graphs.get(value.nodeId);
       const identity = row => JSON.stringify([row.teams, row.matches.toSorted((a,b) => a.id.localeCompare(b.id))]);
       if (previous && identity(previous.value) !== identity(value)) conflictedNodes.add(value.nodeId);
@@ -80,13 +95,33 @@ export function summarizeTiming(plan, receipts, expectedSlots) {
   }).sort((a,b) => a.startedAt.localeCompare(b.startedAt) || a.nodeId.localeCompare(b.nodeId));
   const verified = new Set(complete.map(series => series.nodeId));
   const unresolved = [...seenNodes.values()].filter(value => !verified.has(value.nodeId));
+  const lateEvidence = {terminalGraphMapDetailsPending:0, unfinishedGraphObserved:0, noConclusiveGraphReceipt:0};
   const rows = complete.map(series => {
     const target = complete.find(target => target.startedAt >= series.completedAt && target.teams.some(team => series.teams.includes(team)));
     const hasPossibleEarlierSeries = target && unresolved.some(node => node.teams.some(team => series.teams.includes(team)) &&
       (!node.reportedStartAt || (node.reportedStartAt >= series.completedAt && node.reportedStartAt <= target.startedAt)));
     const next = hasPossibleEarlierSeries ? undefined : target;
-    return {...series, nextNodeId:next?.nodeId ?? null, nextStartedAt:next?.startedAt ?? null,
-      timing:!next ? 'unknown' : series.completeObservedAt < next.startedAt ? 'before_start' : 'no_complete_receipt_before_start'};
+    const row = {...series, nextNodeId:next?.nodeId ?? null, nextStartedAt:next?.startedAt ?? null,
+      preStartEvidence:null, lastUnfinishedGraphObservedAt:null};
+    if (!next) return {...row,timing:'unknown'};
+    if (series.completeObservedAt < next.startedAt) return {...row,timing:'before_start'};
+    if (series.membershipObservedAt < next.startedAt) {
+      lateEvidence.terminalGraphMapDetailsPending++;
+      row.preStartEvidence = 'terminal_graph_map_details_pending';
+    } else {
+      const observations = unfinishedGraphs.get(series.nodeId) ?? [];
+      const evidence = observations.findLast(({at,teams}) => series.completedAt <= at && at < next.startedAt &&
+        teams[0] === series.teams[0] && teams[1] === series.teams[1]);
+      row.lastUnfinishedGraphObservedAt = evidence?.at ?? null;
+      if (row.lastUnfinishedGraphObservedAt !== null) {
+        lateEvidence.unfinishedGraphObserved++;
+        row.preStartEvidence = 'unfinished_graph_observed';
+      } else {
+        lateEvidence.noConclusiveGraphReceipt++;
+        row.preStartEvidence = 'no_conclusive_graph_receipt';
+      }
+    }
+    return {...row,timing:'no_complete_receipt_before_start'};
   });
   const successfulGraphSlots = new Set(receipts.filter(r => r.kind === 'graph' && Array.isArray(r.value)).map(r => r.slot)).size;
   const beforeStart = rows.filter(row => row.timing === 'before_start').length;
@@ -94,7 +129,7 @@ export function summarizeTiming(plan, receipts, expectedSlots) {
   const comparableDeadlines = beforeStart + noCompleteReceiptBeforeStart;
   return {expectedBo3:plan.expectedBo3, observedNodes:seenNodes.size, verifiedBo3:rows.length,
     missingOrUnresolvedBo3:Math.max(0,plan.expectedBo3 - rows.length),
-    comparableDeadlines, beforeStart, noCompleteReceiptBeforeStart,
+    comparableDeadlines, beforeStart, noCompleteReceiptBeforeStart, lateEvidence,
     documentedBeforeStartRate:comparableDeadlines ? beforeStart / comparableDeadlines : null,
     noVerifiedNextStart:rows.filter(row => row.timing === 'unknown').length,
     expectedSlots, successfulGraphSlots,

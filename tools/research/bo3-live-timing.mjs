@@ -40,7 +40,13 @@ async function readJournal(verifyBodies = false) {
       assert.match(receipt.bodySha256,/^[a-f0-9]{64}$/u);
       const body = await readFile(join(directory,receipt.bodySha256+'.body'));
       assert.equal(sha(body),receipt.bodySha256);
-      if (!receipt.error) assert.deepEqual(projectReceipt(body,receipt),receipt.value,'receipt projection changed');
+      if (!receipt.error) {
+        const projected = projectReceipt(body,receipt);
+        const legacyGraph = receipt.kind === 'graph' && receipt.value.every(row => !Object.hasOwn(row,'markedIncomplete'));
+        const expected = legacyGraph ? projected.map(({markedIncomplete,...row}) => row) : projected;
+        assert.deepEqual(expected,receipt.value,'receipt projection changed');
+        receipt.value = projected;
+      }
     }
     receipts.push(receipt);
   }

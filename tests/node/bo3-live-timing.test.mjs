@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
@@ -25,6 +25,12 @@ const details = [
   map('104',later.value[0].teams,at('01:20'),at('01:38'))
 ];
 const report = receipts => summarizeTiming(plan,receipts,432);
+const graphUrl = 'https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=21300&delay_seconds=0';
+const playedGraph = () => ({info:{league_id:21300},
+  series_infos:[{series_id:31,series_type:1,team_id_1:10,team_id_2:20,match_ids:[101,102]}],
+  node_groups:[{node_groups:[],nodes:[{node_id:1,node_type:2,series_id:31,team_id_1:10,team_id_2:20,
+    team_1_wins:2,team_2_wins:0,has_started:true,is_completed:true,
+    matches:[101,102].map(match_id => ({match_id,winning_team_id:10,duration:600}))}]}]});
 
 test('catalogue requires the exact main edition and rejects duplicate or qualifying IDs', () => {
   const main = {name:plan.edition,league_id:21300};
@@ -35,14 +41,19 @@ test('catalogue requires the exact main edition and rejects duplicate or qualify
 });
 
 test('archived Valve graph and map use the roster validators and a terminal BO3', () => {
-  const body = Buffer.from(JSON.stringify({info:{league_id:21300},
-    series_infos:[{series_id:31,series_type:1,team_id_1:10,team_id_2:20,match_ids:[101,102]}],
-    node_groups:[{node_groups:[],nodes:[{node_id:1,node_type:2,series_id:31,team_id_1:10,team_id_2:20,
-      team_1_wins:2,team_2_wins:0,has_started:true,is_completed:true,
-      matches:[101,102].map(match_id => ({match_id,winning_team_id:10,duration:600}))}]}]}));
-  const graphUrl = 'https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=21300&delay_seconds=0';
+  const body = Buffer.from(JSON.stringify(playedGraph()));
   const result = projectGraph(body,{url:graphUrl,file:'graph',sha256:sha(body),fetchedAt:at('00:35')});
   assert.equal(result[0].terminal,true);
+  assert.equal(result[0].markedIncomplete,false);
+  const graphWithoutCompletion = JSON.parse(body);
+  const node = graphWithoutCompletion.node_groups[0].nodes[0];
+  for (const completion of [undefined,false]) {
+    node.is_completed = completion;
+    const bytes = Buffer.from(JSON.stringify(graphWithoutCompletion));
+    const [row] = projectGraph(bytes,{url:graphUrl,file:'graph',sha256:sha(bytes),fetchedAt:at('00:35')});
+    assert.equal(row.terminal,false);
+    assert.equal(row.markedIncomplete,completion === false);
+  }
   const mapUrl = 'https://www.dota2.com/webapi/IDOTA2DPC/GetLeagueMatchMinimal/v001?league_id=21300&match_id=101';
   const players = [0,1,2,3,4,128,129,130,131,132].map((player_slot,i) =>
     ({player_slot,account_id:100+i,team_number:Number(i>=5)}));
@@ -61,6 +72,32 @@ test('last complete receipt sets availability and equality at start is too late'
   assert.equal(before.noVerifiedNextStart,1);
   const late = report([earlier,later,...details.slice(1),{...details[0],fetchedAt:at('01:00')}]);
   assert.equal(late.noCompleteReceiptBeforeStart,1);
+  assert.equal(late.rows[0].preStartEvidence,'terminal_graph_map_details_pending');
+  assert.equal(late.lateEvidence.terminalGraphMapDetailsPending,1);
+});
+
+test('distinguishes a verified unfinished node from a missing pre-start receipt', () => {
+  const lateGraph = {...earlier,slot:4,fetchedAt:at('01:05')};
+  const unfinished = {...earlier,slot:2,fetchedAt:at('00:50'),
+    value:[{...earlier.value[0],terminal:false,markedIncomplete:true,reasons:['SOURCE_NODE_NOT_COMPLETED']}]};
+  const reportWithEvidence = report([unfinished,lateGraph,later,...details]);
+  assert.equal(reportWithEvidence.rows[0].preStartEvidence,'unfinished_graph_observed');
+  assert.equal(reportWithEvidence.rows[0].lastUnfinishedGraphObservedAt,at('00:50'));
+  assert.equal(reportWithEvidence.lateEvidence.unfinishedGraphObserved,1);
+
+  for (const receipts of [
+    [{...unfinished,fetchedAt:at('00:25')}],
+    [{...unfinished,fetchedAt:at('01:00')}],
+    [{...unfinished,value:[]}],
+    [{...unfinished,value:[{...unfinished.value[0],markedIncomplete:false}]}],
+    [{...unfinished,value:[{...unfinished.value[0],teams:['10','99']}]}],
+    []
+  ]) {
+    const missing = report([...receipts,lateGraph,later,...details]);
+    assert.equal(missing.rows[0].preStartEvidence,'no_conclusive_graph_receipt');
+    assert.equal(missing.rows[0].lastUnfinishedGraphObservedAt,null);
+    assert.equal(missing.lateEvidence.noConclusiveGraphReceipt,1);
+  }
 });
 
 test('missing and conflicting receipts cannot establish complete history', () => {
@@ -95,6 +132,31 @@ test('poll reservations prevent duplicate requests and persist Retry-After acros
     assert.equal(report.reservedSlots,2);
     assert.equal(report.attemptsWithoutReceipt,0);
     assert.equal(report.documentedBeforeStartRate,null);
+  } finally {
+    await rm(journal,{recursive:true,force:true});
+  }
+});
+
+test('report accepts a verified graph receipt saved by the earlier collector', async () => {
+  const journal = await mkdtemp(join(tmpdir(),'bo3-timing-legacy-test-'));
+  try {
+    const payload = playedGraph();
+    payload.node_groups[0].nodes[0].is_completed = false;
+    const bytes = Buffer.from(JSON.stringify(payload));
+    const bodySha256 = sha(bytes), fetchedAt = at('00:35');
+    const projection = projectGraph(bytes,{url:graphUrl,file:'graph',fetchedAt,sha256:bodySha256});
+    const receipt = {kind:'graph',slot:1,url:graphUrl,fetchedAt,bodySha256,httpStatus:200,
+      value:projection.map(({markedIncomplete,...row}) => row)};
+    const planBytes = await readFile('tools/research/bo3-live-timing-plan.json');
+    await writeFile(join(journal,'slot-1.json'),JSON.stringify({slot:1,planSha256:sha(planBytes)}));
+    await writeFile(join(journal,'attempt-1-0.json'),'{}');
+    await writeFile(join(journal,bodySha256+'.body'),bytes);
+    await writeFile(join(journal,'receipt-1-0.json'),JSON.stringify(receipt));
+    const path = join(journal,'output.json');
+    execFileSync(process.execPath,['tools/research/bo3-live-timing.mjs','report',journal,path]);
+    const result = JSON.parse(await readFile(path,'utf8'));
+    assert.equal(result.successfulGraphSlots,1);
+    assert.equal(result.observedNodes,1);
   } finally {
     await rm(journal,{recursive:true,force:true});
   }
