@@ -1,0 +1,2213 @@
+{
+  "format": "bo3-pair-comparison-v1",
+  "purpose": "development_only",
+  "independent": false,
+  "deployable": false,
+  "registration": "50a4384",
+  "availability": "actual_opening_lineups_reconstructed_and_historical_results_at_completion",
+  "coverageSha256": "5f8097f19895773c03c5924b91aebddaa0a8d77f7cdcd2d0ed300f11fd1761a7",
+  "baselineSha256": "9f221676fe1f813e5c79b66c10934968fb903ccabd33195979df989ab93579ea",
+  "additionalInventorySha256": "a2818d2f9374a3c1ef600c150129a9210e60f3cc8789b212d63ed0e7f904cbe8",
+  "eloPerIntensityUnit": 10,
+  "pooled": {
+    "played": 144,
+    "scored": 138,
+    "adjusted": 108,
+    "baseline": {
+      "n": 138,
+      "accuracyN": 138,
+      "correct": 89,
+      "ties": 0,
+      "accuracy": 0.644927536231884,
+      "brier": 0.21481139824838583,
+      "logLoss": 0.618205234475034,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.1,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "upperInclusive": false,
+          "n": 8,
+          "meanProbability": 0.26156092555710714,
+          "observedWinRate": 0.125
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "upperInclusive": false,
+          "n": 18,
+          "meanProbability": 0.3522851459342183,
+          "observedWinRate": 0.4444444444444444
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "upperInclusive": false,
+          "n": 26,
+          "meanProbability": 0.4499556733463506,
+          "observedWinRate": 0.4230769230769231
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "upperInclusive": false,
+          "n": 21,
+          "meanProbability": 0.5582421876110429,
+          "observedWinRate": 0.5714285714285714
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "upperInclusive": false,
+          "n": 29,
+          "meanProbability": 0.6444611639025492,
+          "observedWinRate": 0.5172413793103449
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "upperInclusive": false,
+          "n": 24,
+          "meanProbability": 0.7490088700259959,
+          "observedWinRate": 0.7916666666666666
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "upperInclusive": false,
+          "n": 11,
+          "meanProbability": 0.831441050521816,
+          "observedWinRate": 0.9090909090909091
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "upperInclusive": true,
+          "n": 1,
+          "meanProbability": 0.9127529628326041,
+          "observedWinRate": 1
+        }
+      ]
+    },
+    "candidate": {
+      "n": 138,
+      "accuracyN": 138,
+      "correct": 89,
+      "ties": 0,
+      "accuracy": 0.644927536231884,
+      "brier": 0.21602734314080493,
+      "logLoss": 0.6204788680669134,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.1,
+          "upperInclusive": false,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "upperInclusive": false,
+          "n": 1,
+          "meanProbability": 0.17710654221225983,
+          "observedWinRate": 0
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "upperInclusive": false,
+          "n": 9,
+          "meanProbability": 0.2665760220548516,
+          "observedWinRate": 0.1111111111111111
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "upperInclusive": false,
+          "n": 17,
+          "meanProbability": 0.3554279594738689,
+          "observedWinRate": 0.47058823529411764
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "upperInclusive": false,
+          "n": 25,
+          "meanProbability": 0.4499119687761688,
+          "observedWinRate": 0.44
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "upperInclusive": false,
+          "n": 16,
+          "meanProbability": 0.552229266466699,
+          "observedWinRate": 0.5625
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "upperInclusive": false,
+          "n": 31,
+          "meanProbability": 0.6401335780156279,
+          "observedWinRate": 0.5483870967741935
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "upperInclusive": false,
+          "n": 23,
+          "meanProbability": 0.7501644907321483,
+          "observedWinRate": 0.782608695652174
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "upperInclusive": false,
+          "n": 15,
+          "meanProbability": 0.8354304968832599,
+          "observedWinRate": 0.8
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "upperInclusive": true,
+          "n": 1,
+          "meanProbability": 0.9196678864476345,
+          "observedWinRate": 1
+        }
+      ]
+    },
+    "changedSeries": [],
+    "bothImproved": false
+  },
+  "editions": {
+    "19696": {
+      "played": 73,
+      "scored": 69,
+      "adjusted": 45,
+      "baseline": {
+        "n": 69,
+        "accuracyN": 69,
+        "correct": 47,
+        "ties": 0,
+        "accuracy": 0.6811594202898551,
+        "brier": 0.20671771199564237,
+        "logLoss": 0.6022110009745044,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.1,
+            "upperInclusive": false,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "upperInclusive": false,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "upperInclusive": false,
+            "n": 3,
+            "meanProbability": 0.2639388723304061,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "upperInclusive": false,
+            "n": 8,
+            "meanProbability": 0.3568702081986451,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "upperInclusive": false,
+            "n": 10,
+            "meanProbability": 0.45477201520424637,
+            "observedWinRate": 0.4
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "upperInclusive": false,
+            "n": 8,
+            "meanProbability": 0.553919550296789,
+            "observedWinRate": 0.625
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "upperInclusive": false,
+            "n": 17,
+            "meanProbability": 0.6448778428960602,
+            "observedWinRate": 0.5882352941176471
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "upperInclusive": false,
+            "n": 15,
+            "meanProbability": 0.746681324836596,
+            "observedWinRate": 0.8
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "upperInclusive": false,
+            "n": 7,
+            "meanProbability": 0.8386083355012749,
+            "observedWinRate": 0.8571428571428571
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "upperInclusive": true,
+            "n": 1,
+            "meanProbability": 0.9127529628326041,
+            "observedWinRate": 1
+          }
+        ]
+      },
+      "candidate": {
+        "n": 69,
+        "accuracyN": 69,
+        "correct": 47,
+        "ties": 0,
+        "accuracy": 0.6811594202898551,
+        "brier": 0.20615290231050717,
+        "logLoss": 0.6010914275645687,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.1,
+            "upperInclusive": false,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "upperInclusive": false,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "upperInclusive": false,
+            "n": 4,
+            "meanProbability": 0.266266378224565,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "upperInclusive": false,
+            "n": 7,
+            "meanProbability": 0.3610215684236719,
+            "observedWinRate": 0.5714285714285714
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "upperInclusive": false,
+            "n": 10,
+            "meanProbability": 0.45355877802563754,
+            "observedWinRate": 0.4
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "upperInclusive": false,
+            "n": 8,
+            "meanProbability": 0.555056519072277,
+            "observedWinRate": 0.625
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "upperInclusive": false,
+            "n": 15,
+            "meanProbability": 0.64154740821964,
+            "observedWinRate": 0.6
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "upperInclusive": false,
+            "n": 15,
+            "meanProbability": 0.7439872205906828,
+            "observedWinRate": 0.8
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "upperInclusive": false,
+            "n": 9,
+            "meanProbability": 0.8397284272137351,
+            "observedWinRate": 0.7777777777777778
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "upperInclusive": true,
+            "n": 1,
+            "meanProbability": 0.9196678864476345,
+            "observedWinRate": 1
+          }
+        ]
+      },
+      "changedSeries": [],
+      "bothImproved": true
+    },
+    "19719": {
+      "played": 57,
+      "scored": 55,
+      "adjusted": 49,
+      "baseline": {
+        "n": 55,
+        "accuracyN": 55,
+        "correct": 33,
+        "ties": 0,
+        "accuracy": 0.6,
+        "brier": 0.2281205677890181,
+        "logLoss": 0.6456387699815724,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.1,
+            "upperInclusive": false,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "upperInclusive": false,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "upperInclusive": false,
+            "n": 4,
+            "meanProbability": 0.25500363208783644,
+            "observedWinRate": 0.25
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "upperInclusive": false,
+            "n": 10,
+            "meanProbability": 0.3486170961226766,
+            "observedWinRate": 0.4
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "upperInclusive": false,
+            "n": 14,
+            "meanProbability": 0.44642746410802514,
+            "observedWinRate": 0.42857142857142855
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "upperInclusive": false,
+            "n": 9,
+            "meanProbability": 0.5541517392147578,
+            "observedWinRate": 0.5555555555555556
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "upperInclusive": false,
+            "n": 11,
+            "meanProbability": 0.6403296703642094,
+            "observedWinRate": 0.45454545454545453
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "upperInclusive": false,
+            "n": 4,
+            "meanProbability": 0.7569556500500098,
+            "observedWinRate": 0.75
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "upperInclusive": false,
+            "n": 3,
+            "meanProbability": 0.824501126732415,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "upperInclusive": true,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "candidate": {
+        "n": 55,
+        "accuracyN": 55,
+        "correct": 33,
+        "ties": 0,
+        "accuracy": 0.6,
+        "brier": 0.229969218629371,
+        "logLoss": 0.648740276191287,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.1,
+            "upperInclusive": false,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "upperInclusive": false,
+            "n": 1,
+            "meanProbability": 0.17710654221225983,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "upperInclusive": false,
+            "n": 4,
+            "meanProbability": 0.26534815700147146,
+            "observedWinRate": 0.25
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "upperInclusive": false,
+            "n": 10,
+            "meanProbability": 0.3515124332090067,
+            "observedWinRate": 0.4
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "upperInclusive": false,
+            "n": 13,
+            "meanProbability": 0.44581523913872434,
+            "observedWinRate": 0.46153846153846156
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "upperInclusive": false,
+            "n": 6,
+            "meanProbability": 0.5427857552311871,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "upperInclusive": false,
+            "n": 14,
+            "meanProbability": 0.6440819473298202,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "upperInclusive": false,
+            "n": 2,
+            "meanProbability": 0.7537191916340767,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "upperInclusive": false,
+            "n": 5,
+            "meanProbability": 0.8304516891924726,
+            "observedWinRate": 0.8
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "upperInclusive": true,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "changedSeries": [],
+      "bothImproved": false
+    },
+    "19785": {
+      "played": 14,
+      "scored": 14,
+      "adjusted": 14,
+      "baseline": {
+        "n": 14,
+        "accuracyN": 14,
+        "correct": 9,
+        "ties": 0,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.20241568587013709,
+        "logLoss": 0.5892593529519569,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.1,
+            "upperInclusive": false,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "upperInclusive": false,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "upperInclusive": false,
+            "n": 1,
+            "meanProbability": 0.28065625911429326,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "upperInclusive": false,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "upperInclusive": false,
+            "n": 2,
+            "meanProbability": 0.4505714287251507,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "upperInclusive": false,
+            "n": 4,
+            "meanProbability": 0.5760909711311926,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "upperInclusive": false,
+            "n": 1,
+            "meanProbability": 0.6828240499345992,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "upperInclusive": false,
+            "n": 5,
+            "meanProbability": 0.7496340815749849,
+            "observedWinRate": 0.8
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "upperInclusive": false,
+            "n": 1,
+            "meanProbability": 0.8020898270338067,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "upperInclusive": true,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "candidate": {
+        "n": 14,
+        "accuracyN": 14,
+        "correct": 9,
+        "ties": 0,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.20992257638504888,
+        "logLoss": 0.605004292911287,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.1,
+            "upperInclusive": false,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.1,
+            "upper": 0.2,
+            "upperInclusive": false,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.3,
+            "upperInclusive": false,
+            "n": 1,
+            "meanProbability": 0.27272605758951857,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.3,
+            "upper": 0.4,
+            "upperInclusive": false,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.5,
+            "upperInclusive": false,
+            "n": 2,
+            "meanProbability": 0.45830666517221486,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "upperInclusive": false,
+            "n": 2,
+            "meanProbability": 0.569250789750922,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "upperInclusive": false,
+            "n": 2,
+            "meanProbability": 0.6018912662861899,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "upperInclusive": false,
+            "n": 6,
+            "meanProbability": 0.7644227657851689,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "upperInclusive": false,
+            "n": 1,
+            "meanProbability": 0.821643162362919,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "upperInclusive": true,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "changedSeries": [],
+      "bothImproved": false
+    }
+  },
+  "passedDevelopmentRule": false,
+  "rows": [
+    {
+      "seriesId": "1098540",
+      "edition": "19696",
+      "eloDifference": 183.53614916026913,
+      "adjustment": 18.106994554658556,
+      "applied": true,
+      "baseline": 0.7420247604108139,
+      "candidate": 0.7614691926397932,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097135",
+      "edition": "19696",
+      "baseline": null,
+      "candidate": null,
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    },
+    {
+      "seriesId": "1097799",
+      "edition": "19696",
+      "eloDifference": 72.58562717599898,
+      "adjustment": -0.20129426007951423,
+      "applied": true,
+      "baseline": 0.6029654174716451,
+      "candidate": 0.6026879835253108,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1096969",
+      "edition": "19696",
+      "eloDifference": 38.580563817837174,
+      "adjustment": 4.418097297587131,
+      "applied": true,
+      "baseline": 0.55529480608569,
+      "candidate": 0.5615660413781013,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097653",
+      "edition": "19696",
+      "eloDifference": 300.596288659548,
+      "adjustment": 14.97366674645849,
+      "applied": true,
+      "baseline": 0.8494599116769571,
+      "candidate": 0.8601536465864141,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097382",
+      "edition": "19696",
+      "eloDifference": 208.1439588820274,
+      "adjustment": 17.551827117796215,
+      "applied": true,
+      "baseline": 0.768199600643198,
+      "candidate": 0.7857018930877102,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1098159",
+      "edition": "19696",
+      "eloDifference": 191.3727308615214,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.7505653926271115,
+      "candidate": 0.7505653926271115,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1096965",
+      "edition": "19696",
+      "eloDifference": 67.9386376235766,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.5965441610270446,
+      "candidate": 0.5965441610270446,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097656",
+      "edition": "19696",
+      "eloDifference": 110.95052198427015,
+      "adjustment": 18.30828881473807,
+      "applied": true,
+      "baseline": 0.6544555874050378,
+      "candidate": 0.6778859814734984,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1098161",
+      "edition": "19696",
+      "eloDifference": 144.95558534243196,
+      "adjustment": 13.688897257071426,
+      "applied": true,
+      "baseline": 0.6972911151771946,
+      "candidate": 0.7136608805983794,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097380",
+      "edition": "19696",
+      "eloDifference": 117.06013949927888,
+      "adjustment": -3.133327808200068,
+      "applied": true,
+      "baseline": 0.6623652230360314,
+      "candidate": 0.6583197608867104,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1097124",
+      "edition": "19696",
+      "eloDifference": -24.607809721758258,
+      "adjustment": 0.5551674368623427,
+      "applied": true,
+      "baseline": 0.4646456132922018,
+      "candidate": 0.4654406580736608,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1097798",
+      "edition": "19696",
+      "eloDifference": 7.836581701252271,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.511275835498039,
+      "candidate": 0.511275835498039,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1098185",
+      "edition": "19696",
+      "eloDifference": -43.01188436069356,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.4384152174502775,
+      "candidate": 0.4384152174502775,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1097359",
+      "edition": "19696",
+      "eloDifference": -77.01694771885536,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.39094416690581874,
+      "candidate": 0.39094416690581874,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097797",
+      "edition": "19696",
+      "eloDifference": 184.99877712285547,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.7436331799892802,
+      "candidate": 0.7436331799892802,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097655",
+      "edition": "19696",
+      "eloDifference": 92.54644734533485,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.630121987244575,
+      "candidate": 0.630121987244575,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1098541",
+      "edition": "19696",
+      "eloDifference": 75.77521932482887,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.607352533748059,
+      "candidate": 0.607352533748059,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097125",
+      "edition": "19696",
+      "eloDifference": 34.005063358161806,
+      "adjustment": -4.6193915576666456,
+      "applied": true,
+      "baseline": 0.5487815532687005,
+      "candidate": 0.5421888288860367,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1096963",
+      "edition": "19696",
+      "eloDifference": 228.01066148354903,
+      "adjustment": 15.174961006538004,
+      "applied": true,
+      "baseline": 0.7879370231177629,
+      "candidate": 0.8021662696499001,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1098542",
+      "edition": "19696",
+      "eloDifference": -135.5583317060284,
+      "adjustment": -17.75312137787573,
+      "applied": true,
+      "baseline": 0.314247370470037,
+      "candidate": 0.29265343031344515,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1097371",
+      "edition": "19696",
+      "eloDifference": 118.78710368552242,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.6645848486149959,
+      "candidate": 0.6645848486149959,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1098539",
+      "edition": "19696",
+      "eloDifference": 262.01572484171083,
+      "adjustment": 10.555569448871358,
+      "applied": true,
+      "baseline": 0.8188067201956891,
+      "candidate": 0.8276476364636786,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097809",
+      "edition": "19696",
+      "eloDifference": -169.56339506419022,
+      "adjustment": -13.133729820209084,
+      "applied": true,
+      "baseline": 0.273669223098811,
+      "candidate": 0.2589008617829451,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1097654",
+      "edition": "19696",
+      "eloDifference": 152.79216704368423,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.7067273893495605,
+      "candidate": 0.7067273893495605,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1098158",
+      "edition": "19696",
+      "eloDifference": 92.45232977752062,
+      "adjustment": -2.5781603713377255,
+      "applied": true,
+      "baseline": 0.6299957056230103,
+      "candidate": 0.626529608907844,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097137",
+      "edition": "19696",
+      "eloDifference": -109.2235577980266,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.3477959898966268,
+      "candidate": 0.3477959898966268,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1096964",
+      "edition": "19696",
+      "eloDifference": -16.771228020505987,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.4758829917849541,
+      "candidate": 0.4758829917849541,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1097425",
+      "edition": "19696",
+      "eloDifference": 236.72203338169743,
+      "adjustment": 15.840152745594791,
+      "applied": true,
+      "baseline": 0.7961951763447606,
+      "candidate": 0.8105925198105415,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1098673",
+      "edition": "19696",
+      "eloDifference": 71.53005804833151,
+      "adjustment": 14.692333283852648,
+      "applied": true,
+      "baseline": 0.6015098458372413,
+      "candidate": 0.621597887906548,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1098277",
+      "edition": "19696",
+      "eloDifference": 184.44943593872677,
+      "adjustment": 14.202660237407185,
+      "applied": true,
+      "baseline": 0.7430298529445604,
+      "candidate": 0.7583277825634711,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1097729",
+      "edition": "19696",
+      "eloDifference": 126.892535267639,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.6749044860097241,
+      "candidate": 0.6749044860097241,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097302",
+      "edition": "19696",
+      "eloDifference": 171.11899211354012,
+      "adjustment": -0.1844469220361411,
+      "applied": true,
+      "baseline": 0.7281071370034689,
+      "candidate": 0.7278968921557888,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1098054",
+      "edition": "19696",
+      "eloDifference": -29.648235130851845,
+      "adjustment": -3.356845330514737,
+      "applied": true,
+      "baseline": 0.4574360263011042,
+      "candidate": 0.45264423615747373,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097037",
+      "edition": "19696",
+      "eloDifference": 70.61133838138198,
+      "adjustment": 7.451172191618909,
+      "applied": true,
+      "baseline": 0.6002415188184784,
+      "candidate": 0.6104879926629505,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1098321",
+      "edition": "19696",
+      "eloDifference": -165.19197533336592,
+      "adjustment": -1.1478194617421433,
+      "applied": true,
+      "baseline": 0.2786995487583966,
+      "candidate": 0.2773732370465777,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1098055",
+      "edition": "19696",
+      "eloDifference": -52.272597442970664,
+      "adjustment": -1.6374925081876057,
+      "applied": true,
+      "baseline": 0.4253362000018411,
+      "candidate": 0.4230338441621764,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097301",
+      "edition": "19696",
+      "eloDifference": 109.82949811405842,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.6529948027753754,
+      "candidate": 0.6529948027753754,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1097034",
+      "edition": "19696",
+      "eloDifference": 407.84102549523755,
+      "adjustment": 15.65570582355865,
+      "applied": true,
+      "baseline": 0.9127529628326041,
+      "candidate": 0.9196678864476345,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097727",
+      "edition": "19696",
+      "eloDifference": 207.07379825084558,
+      "adjustment": 12.483307415080054,
+      "applied": true,
+      "baseline": 0.7671008233300158,
+      "candidate": 0.7796919817539756,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1098656",
+      "edition": "19696",
+      "eloDifference": 307.3333717630794,
+      "adjustment": 23.2913249372137,
+      "applied": true,
+      "baseline": 0.8543523192882946,
+      "candidate": 0.8702565196085047,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097300",
+      "edition": "19696",
+      "eloDifference": 112.91937789039525,
+      "adjustment": -0.4896730464454624,
+      "applied": true,
+      "baseline": 0.6570141111792619,
+      "candidate": 0.6563786268939683,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1097427",
+      "edition": "19696",
+      "eloDifference": -55.36247721930749,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.4209945415142755,
+      "candidate": 0.4209945415142755,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1098053",
+      "edition": "19696",
+      "eloDifference": 242.64905016187163,
+      "adjustment": 14.507886361816507,
+      "applied": true,
+      "baseline": 0.8016756398934658,
+      "candidate": 0.8146200524179624,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097097",
+      "edition": "19696",
+      "eloDifference": 41.88182291747967,
+      "adjustment": 11.33548795333791,
+      "applied": true,
+      "baseline": 0.5599825291741993,
+      "candidate": 0.5759924928510198,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097728",
+      "edition": "19696",
+      "eloDifference": 142.1413964297135,
+      "adjustment": 22.143505475471557,
+      "applied": true,
+      "baseline": 0.693860839881025,
+      "candidate": 0.7202495745647939,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1097052",
+      "edition": "19696",
+      "eloDifference": 57.55690067108776,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.582081528913358,
+      "candidate": 0.582081528913358,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1097731",
+      "edition": "19696",
+      "eloDifference": 355.5684280522669,
+      "adjustment": 14.018213315371044,
+      "applied": true,
+      "baseline": 0.8856255386852793,
+      "candidate": 0.8935485566699376,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1098659",
+      "edition": "19696",
+      "eloDifference": 154.80120080787492,
+      "adjustment": 10.845814906892448,
+      "applied": true,
+      "baseline": 0.7091186365002834,
+      "candidate": 0.7218267182908069,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097428",
+      "edition": "19696",
+      "eloDifference": 255.06077432010875,
+      "adjustment": 21.653832429026096,
+      "applied": true,
+      "baseline": 0.8127909205373183,
+      "candidate": 0.8310233454847555,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1098646",
+      "edition": "19696",
+      "eloDifference": 298.0115273811791,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.8475472982319205,
+      "candidate": 0.8475472982319205,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1098307",
+      "edition": "19696",
+      "baseline": null,
+      "candidate": null,
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    },
+    {
+      "seriesId": "1098052",
+      "edition": "19696",
+      "eloDifference": 197.503873649021,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.7571143768119459,
+      "candidate": 0.7571143768119459,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097426",
+      "edition": "19696",
+      "eloDifference": -200.76722724439196,
+      "adjustment": -3.172398408478596,
+      "applied": true,
+      "baseline": 0.23944784513401068,
+      "candidate": 0.23613798375529196,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1098281",
+      "edition": "19696",
+      "eloDifference": 100.50765373215813,
+      "adjustment": -7.63561911365505,
+      "applied": true,
+      "baseline": 0.6407379662415245,
+      "candidate": 0.630558704385532,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1097299",
+      "edition": "19696",
+      "eloDifference": -100.25957351223383,
+      "adjustment": -10.808017522133646,
+      "applied": true,
+      "baseline": 0.35959082999571296,
+      "candidate": 0.3453920295569986,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1099328",
+      "edition": "19696",
+      "eloDifference": -37.651804923686086,
+      "adjustment": 1.9584003974878428,
+      "applied": true,
+      "baseline": 0.4460258260753519,
+      "candidate": 0.4488130152495357,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1099424",
+      "edition": "19696",
+      "eloDifference": -132.9362867273503,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.31750908568859004,
+      "candidate": 0.31750908568859004,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1099398",
+      "edition": "19696",
+      "eloDifference": 92.49072292340065,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.6300472215206031,
+      "candidate": 0.6300472215206031,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1099484",
+      "edition": "19696",
+      "eloDifference": 180.80269437320248,
+      "adjustment": 11.541669077228383,
+      "applied": true,
+      "baseline": 0.7390012457006812,
+      "candidate": 0.7516110602630806,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1100062",
+      "edition": "19696",
+      "eloDifference": 19.905095747401674,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.5286144351385799,
+      "candidate": 0.5286144351385799,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1100135",
+      "edition": "19696",
+      "eloDifference": -77.01694771885536,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.39094416690581874,
+      "candidate": 0.39094416690581874,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1101022",
+      "edition": "19696",
+      "eloDifference": -23.106788613291883,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.4667955995828574,
+      "candidate": 0.4667955995828574,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1099664",
+      "edition": "19696",
+      "baseline": null,
+      "candidate": null,
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE"
+      ]
+    },
+    {
+      "seriesId": "1099821",
+      "edition": "19696",
+      "eloDifference": 147.85320014270815,
+      "adjustment": 1.2674330909628662,
+      "applied": true,
+      "baseline": 0.700800239658904,
+      "candidate": 0.7023278004830983,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1099727",
+      "edition": "19696",
+      "eloDifference": 200.8749243509269,
+      "adjustment": 17.987380925437833,
+      "applied": true,
+      "baseline": 0.7606650381165946,
+      "candidate": 0.7790041936814439,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1099987",
+      "edition": "19696",
+      "eloDifference": -29.648235130851845,
+      "adjustment": -3.356845330514737,
+      "applied": true,
+      "baseline": 0.4574360263011042,
+      "candidate": 0.45264423615747373,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1100407",
+      "edition": "19696",
+      "eloDifference": -112.91937789039525,
+      "adjustment": 0.4896730464454624,
+      "applied": true,
+      "baseline": 0.34298588882073805,
+      "candidate": 0.34362137310603175,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1100511",
+      "edition": "19696",
+      "baseline": null,
+      "candidate": null,
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE"
+      ]
+    },
+    {
+      "seriesId": "1100638",
+      "edition": "19696",
+      "eloDifference": -3.6467415655242803,
+      "adjustment": -2.6609911601788028,
+      "applied": true,
+      "baseline": 0.49475210973849665,
+      "candidate": 0.49092344012369066,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1100890",
+      "edition": "19696",
+      "eloDifference": 117.14939588418883,
+      "adjustment": 12.80421530438029,
+      "applied": true,
+      "baseline": 0.66248011864924,
+      "candidate": 0.6787586967389037,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1101120",
+      "edition": "19696",
+      "eloDifference": 34.005063358161806,
+      "adjustment": -4.6193915576666456,
+      "applied": true,
+      "baseline": 0.5487815532687005,
+      "candidate": 0.5421888288860367,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1101452",
+      "edition": "19696",
+      "eloDifference": -77.01694771885536,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.39094416690581874,
+      "candidate": 0.39094416690581874,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130024",
+      "edition": "19719",
+      "eloDifference": 99.12745335602949,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.6389070299949359,
+      "candidate": 0.6389070299949359,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130028",
+      "edition": "19719",
+      "eloDifference": -126.66495047506965,
+      "adjustment": -28.529881715905763,
+      "applied": true,
+      "baseline": 0.32538302315365764,
+      "candidate": 0.2904141942119557,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130032",
+      "edition": "19719",
+      "eloDifference": -239.24498664337693,
+      "adjustment": -27.598615562771833,
+      "applied": true,
+      "baseline": 0.20145828835018695,
+      "candidate": 0.17710654221225983,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130027",
+      "edition": "19719",
+      "eloDifference": 204.86381621205578,
+      "adjustment": 22.019440675601516,
+      "applied": true,
+      "baseline": 0.7648202859275293,
+      "candidate": 0.7868505908772316,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130051",
+      "edition": "19719",
+      "eloDifference": 33.250287631228275,
+      "adjustment": -11.798208127575887,
+      "applied": true,
+      "baseline": 0.5477054564499994,
+      "candidate": 0.5308328523604718,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130045",
+      "edition": "19719",
+      "eloDifference": 67.56951245929963,
+      "adjustment": 13.670578413587373,
+      "applied": true,
+      "baseline": 0.5960326477712856,
+      "candidate": 0.6148287079260134,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130047",
+      "edition": "19719",
+      "eloDifference": -153.91016284040234,
+      "adjustment": -16.474757828113695,
+      "applied": true,
+      "baseline": 0.291940499749357,
+      "candidate": 0.2727302096639623,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130053",
+      "edition": "19719",
+      "eloDifference": 265.5597472990946,
+      "adjustment": 27.12878450846722,
+      "applied": true,
+      "baseline": 0.8218138015845424,
+      "candidate": 0.8435457660671178,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130069",
+      "edition": "19719",
+      "eloDifference": 19.57695147537629,
+      "adjustment": 13.743877660454462,
+      "applied": true,
+      "baseline": 0.5281437189133944,
+      "candidate": 0.5478060477482151,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130060",
+      "edition": "19719",
+      "eloDifference": 86.81401230829329,
+      "adjustment": 1.8817854570258685,
+      "applied": true,
+      "baseline": 0.6223986105517373,
+      "candidate": 0.6249410365675676,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130063",
+      "edition": "19719",
+      "eloDifference": -125.31331433140258,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.32709325860141547,
+      "candidate": 0.32709325860141547,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130066",
+      "edition": "19719",
+      "eloDifference": -25.766023860014002,
+      "adjustment": 2.813051610159798,
+      "applied": true,
+      "baseline": 0.4629875397085241,
+      "candidate": 0.4670159893648668,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130278",
+      "edition": "19719",
+      "eloDifference": -77.05261782333855,
+      "adjustment": -10.362318453023747,
+      "applied": true,
+      "baseline": 0.3908952766627068,
+      "candidate": 0.37678875889430996,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130281",
+      "edition": "19719",
+      "eloDifference": -129.12492687761187,
+      "adjustment": 6.757769569823964,
+      "applied": true,
+      "baseline": 0.3222823285276958,
+      "candidate": 0.33083697564956055,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130282",
+      "edition": "19719",
+      "eloDifference": -43.60725738583551,
+      "adjustment": -17.910647502665835,
+      "applied": true,
+      "baseline": 0.43757158413379943,
+      "candidate": 0.41238235035015935,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130279",
+      "edition": "19719",
+      "eloDifference": -68.86530796218312,
+      "adjustment": -20.215975664703812,
+      "applied": true,
+      "baseline": 0.40217263726042796,
+      "candidate": 0.37453898877805425,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130305",
+      "edition": "19719",
+      "eloDifference": 8.226559649901901,
+      "adjustment": 13.894242166476447,
+      "applied": true,
+      "baseline": 0.511836759019971,
+      "candidate": 0.5317914466084028,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130309",
+      "edition": "19719",
+      "eloDifference": 98.16440413376768,
+      "adjustment": 1.7314209510038836,
+      "applied": true,
+      "baseline": 0.6376270760776463,
+      "candidate": 0.6399268330729457,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130301",
+      "edition": "19719",
+      "eloDifference": -125.70190125280783,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.32660110323184877,
+      "candidate": 0.32660110323184877,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130312",
+      "edition": "19719",
+      "eloDifference": -26.15461078141925,
+      "adjustment": 8.315067279306128,
+      "applied": true,
+      "baseline": 0.4624314288094644,
+      "candidate": 0.4743493713708862,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130320",
+      "edition": "19719",
+      "eloDifference": -34.37976789234358,
+      "adjustment": -13.641631960965892,
+      "applied": true,
+      "baseline": 0.4506843927784459,
+      "candidate": 0.43132839192239586,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130328",
+      "edition": "19719",
+      "eloDifference": 86.4520769466169,
+      "adjustment": -3.4784560618818183,
+      "applied": true,
+      "baseline": 0.6219088322737717,
+      "candidate": 0.6171891543516577,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130317",
+      "edition": "19719",
+      "eloDifference": -43.667800450107734,
+      "adjustment": -6.0834929224684675,
+      "applied": true,
+      "baseline": 0.43748581579311857,
+      "candidate": 0.42888752450631235,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130324",
+      "edition": "19719",
+      "eloDifference": 68.8047648979109,
+      "adjustment": 32.04313024490118,
+      "applied": true,
+      "baseline": 0.5977435667553517,
+      "candidate": 0.641188694529661,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130536",
+      "edition": "19719",
+      "eloDifference": -30.78542480237047,
+      "adjustment": 6.399688395205083,
+      "applied": true,
+      "baseline": 0.4558117968514597,
+      "candidate": 0.46496361895129495,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130535",
+      "edition": "19719",
+      "eloDifference": -51.87773541254046,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.42589187490539365,
+      "candidate": 0.42589187490539365,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130534",
+      "edition": "19719",
+      "eloDifference": -194.61244615440546,
+      "adjustment": -19.71545670971959,
+      "applied": true,
+      "baseline": 0.24595948113750854,
+      "candidate": 0.22552216654044932,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130533",
+      "edition": "19719",
+      "eloDifference": 270.19056132004584,
+      "adjustment": 29.044163392568265,
+      "applied": true,
+      "baseline": 0.8256839290767544,
+      "candidate": 0.8484548846800267,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130567",
+      "edition": "19719",
+      "eloDifference": -98.17794966196539,
+      "adjustment": 0.1408603258248231,
+      "applied": true,
+      "baseline": 0.36235490746192633,
+      "candidate": 0.36254228002855504,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130564",
+      "edition": "19719",
+      "eloDifference": 14.789270888769579,
+      "adjustment": 1.7700355773401366,
+      "applied": true,
+      "baseline": 0.5212706261636897,
+      "candidate": 0.5238127292094499,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130566",
+      "edition": "19719",
+      "eloDifference": -29.351891488528736,
+      "adjustment": -3.3910633876278773,
+      "applied": true,
+      "baseline": 0.4578594391764095,
+      "candidate": 0.4530181079948425,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130559",
+      "edition": "19719",
+      "eloDifference": 73.8847089045396,
+      "adjustment": 16.629338879658526,
+      "applied": true,
+      "baseline": 0.6047542785613425,
+      "candidate": 0.6273910945753294,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130619",
+      "edition": "19719",
+      "eloDifference": 73.43557891886212,
+      "adjustment": 33.95850912900222,
+      "applied": true,
+      "baseline": 0.604136132266746,
+      "candidate": 0.649811346544904,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130622",
+      "edition": "19719",
+      "eloDifference": 55.98293231444586,
+      "adjustment": 7.732794347030261,
+      "applied": true,
+      "baseline": 0.5798758250180516,
+      "candidate": 0.5906800088521807,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130625",
+      "edition": "19719",
+      "eloDifference": -51.817192348268236,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.42597709153552793,
+      "candidate": 0.42597709153552793,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130641",
+      "edition": "19719",
+      "eloDifference": -11.35039182547439,
+      "adjustment": 0.15036450602198492,
+      "applied": true,
+      "baseline": 0.48367128173556734,
+      "candidate": 0.48388744591230537,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130669",
+      "edition": "19719",
+      "eloDifference": -42.67284993099497,
+      "adjustment": 3.2793135079421454,
+      "applied": true,
+      "baseline": 0.4388957828693575,
+      "candidate": 0.4435498420721933,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130710",
+      "edition": "19719",
+      "eloDifference": 107.07445347149564,
+      "adjustment": 16.65828533228001,
+      "applied": true,
+      "baseline": 0.6493925352196586,
+      "candidate": 0.6709009849781374,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130665",
+      "edition": "19719",
+      "eloDifference": 143.91419776638145,
+      "adjustment": -4.987733992483827,
+      "applied": true,
+      "baseline": 0.696024280239029,
+      "candidate": 0.6899156552991739,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130919",
+      "edition": "19719",
+      "eloDifference": 150.94464570429773,
+      "adjustment": 13.63196378725112,
+      "applied": true,
+      "baseline": 0.7045182639421992,
+      "candidate": 0.7205877923909219,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130934",
+      "edition": "19719",
+      "eloDifference": -29.351891488528736,
+      "adjustment": -3.3910633876278773,
+      "applied": true,
+      "baseline": 0.4578594391764095,
+      "candidate": 0.4530181079948425,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130941",
+      "edition": "19719",
+      "eloDifference": 106.6858665500904,
+      "adjustment": 22.160301001426337,
+      "applied": true,
+      "baseline": 0.6488830667626191,
+      "candidate": 0.6773670857852319,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1130950",
+      "edition": "19719",
+      "eloDifference": -96.44804202063779,
+      "adjustment": -17.984035758715706,
+      "applied": true,
+      "baseline": 0.36465891492371205,
+      "candidate": 0.34102630746236867,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1130974",
+      "edition": "19719",
+      "eloDifference": 144.87724698864326,
+      "adjustment": 0,
+      "applied": false,
+      "baseline": 0.6971959215070798,
+      "candidate": 0.6971959215070798,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1132142",
+      "edition": "19719",
+      "baseline": null,
+      "candidate": null,
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE"
+      ]
+    },
+    {
+      "seriesId": "1132161",
+      "edition": "19719",
+      "eloDifference": 8.226559649901901,
+      "adjustment": 13.894242166476447,
+      "applied": true,
+      "baseline": 0.511836759019971,
+      "candidate": 0.5317914466084028,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1132178",
+      "edition": "19719",
+      "eloDifference": -129.12492687761187,
+      "adjustment": 6.757769569823964,
+      "applied": true,
+      "baseline": 0.3222823285276958,
+      "candidate": 0.33083697564956055,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1132197",
+      "edition": "19719",
+      "eloDifference": 224.82935460883732,
+      "adjustment": 30.261302666909646,
+      "applied": true,
+      "baseline": 0.7848609155376683,
+      "candidate": 0.8128170940270066,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1132388",
+      "edition": "19719",
+      "eloDifference": -98.17794966196539,
+      "adjustment": 0.1408603258248231,
+      "applied": true,
+      "baseline": 0.36235490746192633,
+      "candidate": 0.36254228002855504,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1132426",
+      "edition": "19719",
+      "eloDifference": 270.5791482414511,
+      "adjustment": 23.542147723421934,
+      "applied": true,
+      "baseline": 0.8260056495359483,
+      "candidate": 0.8446311792980746,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1132678",
+      "edition": "19719",
+      "eloDifference": 65.32674510799006,
+      "adjustment": 7.024722716966751,
+      "applied": true,
+      "baseline": 0.5929202938211062,
+      "candidate": 0.6026426809172781,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1132343",
+      "edition": "19719",
+      "eloDifference": 86.81401230829329,
+      "adjustment": 1.8817854570258685,
+      "applied": true,
+      "baseline": 0.6223986105517373,
+      "candidate": 0.6249410365675676,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1132374",
+      "edition": "19719",
+      "eloDifference": -83.3751332449981,
+      "adjustment": 0.03861462633625301,
+      "applied": true,
+      "baseline": 0.3822649126741807,
+      "candidate": 0.38231740376583884,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1132647",
+      "edition": "19719",
+      "eloDifference": 213.47896278336293,
+      "adjustment": 30.41166717293163,
+      "applied": true,
+      "baseline": 0.7736231347926422,
+      "candidate": 0.802809521890137,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1132622",
+      "edition": "19719",
+      "eloDifference": -34.37976789234358,
+      "adjustment": -13.641631960965892,
+      "applied": true,
+      "baseline": 0.4506843927784459,
+      "candidate": 0.43132839192239586,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1132773",
+      "edition": "19719",
+      "baseline": null,
+      "candidate": null,
+      "reasons": [
+        "NO_VALID_TERMINAL_SCORE",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    },
+    {
+      "seriesId": "1132977",
+      "edition": "19719",
+      "eloDifference": -163.50469476995545,
+      "adjustment": -6.883862391141928,
+      "applied": true,
+      "baseline": 0.28065625911429326,
+      "candidate": 0.27272605758951857,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1120473",
+      "edition": "19785",
+      "eloDifference": 243.10195593098683,
+      "adjustment": 22.25543685793894,
+      "applied": true,
+      "baseline": 0.8020898270338067,
+      "candidate": 0.821643162362919,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1120370",
+      "edition": "19785",
+      "eloDifference": 69.47919126326178,
+      "adjustment": 1.7827580870545034,
+      "applied": true,
+      "baseline": 0.5986766982122632,
+      "candidate": 0.6011398516551019,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1120368",
+      "edition": "19785",
+      "eloDifference": -66.79536385103052,
+      "adjustment": 24.591050563647624,
+      "applied": true,
+      "baseline": 0.4050408015137133,
+      "candidate": 0.43956010009950236,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1120748",
+      "edition": "19785",
+      "eloDifference": 30.815529043426295,
+      "adjustment": 4.148040442246144,
+      "applied": true,
+      "baseline": 0.5442311879314242,
+      "candidate": 0.5501474534490811,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1120721",
+      "edition": "19785",
+      "eloDifference": 47.925152477899246,
+      "adjustment": 14.120862222027828,
+      "applied": true,
+      "baseline": 0.5685357045599765,
+      "candidate": 0.5883541260527628,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1120662",
+      "edition": "19785",
+      "eloDifference": -2.708623829892531,
+      "adjustment": -13.24763368719303,
+      "applied": true,
+      "baseline": 0.4961020559365881,
+      "candidate": 0.4770532302449273,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1120661",
+      "edition": "19785",
+      "eloDifference": 178.61514855805262,
+      "adjustment": 37.55394426814783,
+      "applied": true,
+      "baseline": 0.7365651197394617,
+      "candidate": 0.7763236430113402,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1121275",
+      "edition": "19785",
+      "eloDifference": 168.98785543054942,
+      "adjustment": 39.254478635440265,
+      "applied": true,
+      "baseline": 0.7256717293964101,
+      "candidate": 0.7683004245553208,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1121211",
+      "edition": "19785",
+      "eloDifference": 133.20342387861638,
+      "adjustment": 15.914379334047908,
+      "applied": true,
+      "baseline": 0.6828240499345992,
+      "candidate": 0.7023243946377468,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1120911",
+      "edition": "19785",
+      "eloDifference": -163.50469476995545,
+      "adjustment": -6.883862391141928,
+      "applied": true,
+      "baseline": 0.28065625911429326,
+      "candidate": 0.27272605758951857,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1120991",
+      "edition": "19785",
+      "eloDifference": 199.74048039667946,
+      "adjustment": 27.05076548929926,
+      "applied": true,
+      "baseline": 0.7594741342613406,
+      "candidate": 0.7867617448848239,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1121542",
+      "edition": "19785",
+      "eloDifference": 191.1468036154613,
+      "adjustment": 16.06568706912561,
+      "applied": true,
+      "baseline": 0.7503218297832531,
+      "candidate": 0.7672434288193718,
+      "teamAWon": true
+    },
+    {
+      "seriesId": "1121633",
+      "edition": "19785",
+      "eloDifference": 65.32674510799006,
+      "adjustment": 7.024722716966751,
+      "applied": true,
+      "baseline": 0.5929202938211062,
+      "candidate": 0.6026426809172781,
+      "teamAWon": false
+    },
+    {
+      "seriesId": "1121968",
+      "edition": "19785",
+      "eloDifference": 215.98302184943145,
+      "adjustment": 9.590080237958407,
+      "applied": true,
+      "baseline": 0.776137594694459,
+      "candidate": 0.7855829588024104,
+      "teamAWon": true
+    }
+  ]
+}

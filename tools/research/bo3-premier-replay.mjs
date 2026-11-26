@@ -68,7 +68,7 @@ export async function evaluatePremierStudy(inventoryPath, inspectHistory){
     if (inspectHistory && after.difference !== null) {
       const {teamA, teamB, cutoffAtUs, seriesKey, mapIds} = target;
       inspectHistory(row.seriesId, {teamA, teamB, cutoffAtUs, seriesKey, mapIds},
-        [...maps, ...prior, ...documented.flatMap(({group}) => group.maps)]);
+        [...maps, ...prior, ...documented.flatMap(({group}) => group.maps)], after.difference);
     }
     assert(!changes.has(row.seriesId));
     changes.set(row.seriesId,{teamAWon:row.teamAWon,minimumPlayerMaps:after.minimumPlayerMaps,
