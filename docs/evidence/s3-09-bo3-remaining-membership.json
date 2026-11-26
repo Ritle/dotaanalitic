@@ -1,0 +1,608 @@
+{
+  "format": "bo3-remaining-membership-metadata-v1",
+  "purpose": "historical_scope_review",
+  "priorFile": {
+    "path": ".tools/bo3-historical-provenance-with-holds-20261123.json",
+    "sha256": "3874359884c049be92849e1793d9a8a5a831f92eb9def35129fef81d7fbf2d96"
+  },
+  "developmentInputs": [
+    {
+      "path": ".tools/s309-development-inventory-r1.json",
+      "sha256": "ddb668a0f5f4c6ffaf28db15354de3a237e978ff58c87075f5fbf8209ee86c2b"
+    },
+    {
+      "path": ".tools/s309-wallachia-replayed-inventory-profiles.json",
+      "sha256": "a48a89f8c05f8edaee7ff3183dc688d8a0c9054ef1437de4658c1d69079bfab1"
+    },
+    {
+      "path": ".tools/s309-corpus-r2.json",
+      "sha256": "ecf8fefa6b70eb513e00cec59d18c8c1e111f7b47c6fbe434e539253a2b73c9a"
+    }
+  ],
+  "metadataInputs": [
+    {
+      "path": ".tools/bo3-historical-map-metadata-20261123.json",
+      "sha256": "81f6f8aca278bb35f94aaa6185f13a578edad500a0e6f3581b1da4af77c36bb0"
+    },
+    {
+      "path": ".tools/bo3-historical-map-metadata-20261123-r2.json",
+      "sha256": "386fba6080da92a2a60f7ce456f68b22ef687c952e797baa68fc8ece9422fded"
+    },
+    {
+      "path": ".tools/bo3-historical-map-metadata-20261123-r3.json",
+      "sha256": "f0c19525362732fcf170e786543eb0ad88ed17d4f2d3e80d87711d94276f7d5a"
+    }
+  ],
+  "registry": {
+    "observedAt": "2026-11-26T11:54:00.703Z",
+    "revisions": [
+      "46f33cd082e1f89bb5dd15faeed829a953c8802046b7fcf7f02a1623da0d0481",
+      "657ef8fee7e5b1418daa87a689c9f26d3c8b3e53fc493172d001902e3972dbb3",
+      "87b5ee88e2cc8ba346faaf7be23ef5d270c636b4d270868ff4f08a1efa651791",
+      "87cfe7aa6dafde3d886d806263a4220d5b6cd0ecdc1e1f8443f1a2ecd995775c",
+      "a46d1d1f5c2e8ba81db33e599f3bebf9d6a63a60c7fad064d10e30c031ee9027",
+      "b3b624a96a7ceb65ff7adcfb9089eb58d0f5a0332e460223f114bd783d1db88e",
+      "bd777386c576295bb8d3b0015a1ed47086cd244572f7f7b7e10a1a0ce8902113",
+      "c163e736ef0e706cd4f297da846b5052bc2a2e14b4d0860038e92bb5f424ac9a"
+    ]
+  },
+  "editions": [
+    {
+      "leagueId": "18046",
+      "name": "FISSURE Special",
+      "previousObservedBo3": 25,
+      "window": {
+        "from": "2025-04-05T00:00:00.000Z",
+        "until": "2025-04-14T00:00:00.000Z",
+        "source": "https://fissure.pro/news/fissure-announces-a-new-dota-tournament"
+      },
+      "source": {
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=18046&delay_seconds=0",
+        "rawSha256": "f9c84e4df61a6eeea82dcbef49206838a977339250c6156ba8ba29e6166b2de8",
+        "fetchedAt": "2026-11-26T11:54:05.358Z"
+      },
+      "rows": [
+        {
+          "seriesId": "964509",
+          "openDotaMaps": [
+            "8242681802",
+            "8242737340"
+          ],
+          "nodes": [
+            {
+              "nodeId": "2",
+              "seriesId": "964509",
+              "type": 2,
+              "started": true,
+              "completed": true,
+              "maps": [
+                "8242681802",
+                "8242737340"
+              ]
+            }
+          ],
+          "infos": [
+            {
+              "seriesId": "964509",
+              "type": 1,
+              "maps": [
+                "8242681802",
+                "8242737340"
+              ]
+            }
+          ],
+          "nativeMaps": [
+            "8242681802",
+            "8242737340"
+          ],
+          "issues": [],
+          "exposureHits": []
+        },
+        {
+          "seriesId": "965010",
+          "openDotaMaps": [
+            "8244393751",
+            "8244519931"
+          ],
+          "nodes": [
+            {
+              "nodeId": "8",
+              "seriesId": "965010",
+              "type": 2,
+              "started": true,
+              "completed": true,
+              "maps": [
+                "8244393751",
+                "8244519931"
+              ]
+            }
+          ],
+          "infos": [
+            {
+              "seriesId": "965010",
+              "type": 1,
+              "maps": [
+                "8244393751",
+                "8244519931"
+              ]
+            }
+          ],
+          "nativeMaps": [
+            "8244393751",
+            "8244519931"
+          ],
+          "issues": [],
+          "exposureHits": []
+        },
+        {
+          "seriesId": "966028",
+          "openDotaMaps": [
+            "8249056258",
+            "8249145527"
+          ],
+          "nodes": [
+            {
+              "nodeId": "20",
+              "seriesId": "966028",
+              "type": 2,
+              "started": true,
+              "completed": true,
+              "maps": [
+                "8249056258",
+                "8249145527"
+              ]
+            }
+          ],
+          "infos": [
+            {
+              "seriesId": "966028",
+              "type": 1,
+              "maps": [
+                "8249056258",
+                "8249145527"
+              ]
+            }
+          ],
+          "nativeMaps": [
+            "8249056258",
+            "8249145527"
+          ],
+          "issues": [],
+          "exposureHits": []
+        },
+        {
+          "seriesId": "966248",
+          "openDotaMaps": [
+            "8250108090",
+            "8250171342"
+          ],
+          "nodes": [
+            {
+              "nodeId": "22",
+              "seriesId": "966248",
+              "type": 2,
+              "started": true,
+              "completed": true,
+              "maps": [
+                "8250108090",
+                "8250171342"
+              ]
+            }
+          ],
+          "infos": [
+            {
+              "seriesId": "966248",
+              "type": 1,
+              "maps": [
+                "8250108090",
+                "8250171342"
+              ]
+            }
+          ],
+          "nativeMaps": [
+            "8250108090",
+            "8250171342"
+          ],
+          "issues": [],
+          "exposureHits": []
+        }
+      ]
+    },
+    {
+      "leagueId": "18633",
+      "name": "FISSURE Universe Episode 7",
+      "previousObservedBo3": 14,
+      "window": {
+        "from": "2025-10-05T00:00:00.000Z",
+        "until": "2025-10-13T00:00:00.000Z",
+        "source": "https://fissure.pro/news/fissure-universe-ep7-starts-on-october-5"
+      },
+      "source": {
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=18633&delay_seconds=0",
+        "rawSha256": "9e824258fae94273062372e595e3cdbbe1d0ddda7846691f859171d24bca9154",
+        "fetchedAt": "2026-11-26T11:54:06.163Z"
+      },
+      "rows": [
+        {
+          "seriesId": "1020854",
+          "openDotaMaps": [
+            "8504182767",
+            "8504307578"
+          ],
+          "nodes": [
+            {
+              "nodeId": "34",
+              "seriesId": "1020854",
+              "type": 2,
+              "started": true,
+              "completed": true,
+              "maps": [
+                "8504182767",
+                "8504307578"
+              ]
+            }
+          ],
+          "infos": [
+            {
+              "seriesId": "1020854",
+              "type": 1,
+              "maps": [
+                "8504182767",
+                "8504307578"
+              ]
+            }
+          ],
+          "nativeMaps": [
+            "8504182767",
+            "8504307578"
+          ],
+          "issues": [],
+          "exposureHits": []
+        }
+      ]
+    },
+    {
+      "leagueId": "18863",
+      "name": "FISSURE PLAYGROUND 2",
+      "previousObservedBo3": 47,
+      "window": {
+        "from": "2025-10-23T00:00:00.000Z",
+        "until": "2025-11-03T00:00:00.000Z",
+        "source": "https://fissure.pro/events/FPG2DOTA"
+      },
+      "source": {
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=18863&delay_seconds=0",
+        "rawSha256": "53daaff494d8c49ccad49fb6334d69a96e53333aa6d9d3c6a946559ace705e20",
+        "fetchedAt": "2026-11-26T11:54:06.816Z"
+      },
+      "rows": [
+        {
+          "seriesId": "1027229",
+          "openDotaMaps": [
+            "8527204055",
+            "8527314625",
+            "8527395643"
+          ],
+          "nodes": [
+            {
+              "nodeId": "31",
+              "seriesId": "1027229",
+              "type": 2,
+              "started": true,
+              "completed": true,
+              "maps": [
+                "8527204055",
+                "8527314625",
+                "8527395643"
+              ]
+            }
+          ],
+          "infos": [
+            {
+              "seriesId": "1027229",
+              "type": 1,
+              "maps": [
+                "8527204055",
+                "8527314625",
+                "8527395643"
+              ]
+            }
+          ],
+          "nativeMaps": [
+            "8527204055",
+            "8527314625",
+            "8527395643"
+          ],
+          "issues": [],
+          "exposureHits": []
+        }
+      ]
+    },
+    {
+      "leagueId": "17420",
+      "name": "SLAM V",
+      "previousObservedBo3": 11,
+      "window": {
+        "from": "2025-11-25T00:00:00.000Z",
+        "until": "2025-12-08T00:00:00.000Z",
+        "source": "https://assets.blast.tv/rulebook/2025_BLAST_DOTA_Slam_Rulebook.pdf"
+      },
+      "source": {
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=17420&delay_seconds=0",
+        "rawSha256": "df512f2c39a0d2a0ce7bac1ab439d267f25bbb6a3beadfe14cee2ba18cea9052",
+        "fetchedAt": "2026-11-26T11:54:07.499Z"
+      },
+      "rows": [
+        {
+          "seriesId": "1041689",
+          "openDotaMaps": [
+            "8583743794",
+            "8583851046",
+            "8583955565"
+          ],
+          "nodes": [
+            {
+              "nodeId": "67",
+              "seriesId": "1041689",
+              "type": 2,
+              "started": true,
+              "completed": true,
+              "maps": [
+                "8583743794",
+                "8583851046",
+                "8583955565"
+              ]
+            }
+          ],
+          "infos": [
+            {
+              "seriesId": "1041689",
+              "type": 1,
+              "maps": [
+                "8583743794",
+                "8583851046",
+                "8583955565"
+              ]
+            }
+          ],
+          "nativeMaps": [
+            "8583743794",
+            "8583851046",
+            "8583955565"
+          ],
+          "issues": [],
+          "exposureHits": []
+        },
+        {
+          "seriesId": "1041687",
+          "openDotaMaps": [
+            "8583736672",
+            "8583867438"
+          ],
+          "nodes": [
+            {
+              "nodeId": "68",
+              "seriesId": "1041687",
+              "type": 2,
+              "started": true,
+              "completed": true,
+              "maps": [
+                "8583736672",
+                "8583867438"
+              ]
+            }
+          ],
+          "infos": [
+            {
+              "seriesId": "1041687",
+              "type": 1,
+              "maps": [
+                "8583736672",
+                "8583867438"
+              ]
+            }
+          ],
+          "nativeMaps": [
+            "8583736672",
+            "8583867438"
+          ],
+          "issues": [],
+          "exposureHits": []
+        },
+        {
+          "seriesId": "1041765",
+          "openDotaMaps": [
+            "8584006279",
+            "8584125715"
+          ],
+          "nodes": [
+            {
+              "nodeId": "70",
+              "seriesId": "1041765",
+              "type": 2,
+              "started": true,
+              "completed": true,
+              "maps": [
+                "8584006279",
+                "8584125715"
+              ]
+            }
+          ],
+          "infos": [
+            {
+              "seriesId": "1041765",
+              "type": 1,
+              "maps": [
+                "8584006279",
+                "8584125715"
+              ]
+            }
+          ],
+          "nativeMaps": [
+            "8584006279",
+            "8584125715"
+          ],
+          "issues": [],
+          "exposureHits": []
+        },
+        {
+          "seriesId": "1041783",
+          "openDotaMaps": [
+            "8584089737",
+            "8584197263"
+          ],
+          "nodes": [
+            {
+              "nodeId": "69",
+              "seriesId": "1041783",
+              "type": 2,
+              "started": true,
+              "completed": true,
+              "maps": [
+                "8584089737",
+                "8584197263"
+              ]
+            }
+          ],
+          "infos": [
+            {
+              "seriesId": "1041783",
+              "type": 1,
+              "maps": [
+                "8584089737",
+                "8584197263"
+              ]
+            }
+          ],
+          "nativeMaps": [
+            "8584089737",
+            "8584197263"
+          ],
+          "issues": [],
+          "exposureHits": []
+        },
+        {
+          "seriesId": "1041827",
+          "openDotaMaps": [
+            "8584303494",
+            "8584411768",
+            "8584493873"
+          ],
+          "nodes": [
+            {
+              "nodeId": "71",
+              "seriesId": "1041827",
+              "type": 2,
+              "started": true,
+              "completed": true,
+              "maps": [
+                "8584303494",
+                "8584411768",
+                "8584493873"
+              ]
+            }
+          ],
+          "infos": [
+            {
+              "seriesId": "1041827",
+              "type": 1,
+              "maps": [
+                "8584303494",
+                "8584411768",
+                "8584493873"
+              ]
+            }
+          ],
+          "nativeMaps": [
+            "8584303494",
+            "8584411768",
+            "8584493873"
+          ],
+          "issues": [],
+          "exposureHits": []
+        },
+        {
+          "seriesId": "1043291",
+          "openDotaMaps": [
+            "8590894249",
+            "8590957766"
+          ],
+          "nodes": [
+            {
+              "nodeId": "75",
+              "seriesId": "1043291",
+              "type": 2,
+              "started": true,
+              "completed": true,
+              "maps": [
+                "8590894249",
+                "8590957766"
+              ]
+            }
+          ],
+          "infos": [
+            {
+              "seriesId": "1043291",
+              "type": 1,
+              "maps": [
+                "8590894249",
+                "8590957766"
+              ]
+            }
+          ],
+          "nativeMaps": [
+            "8590894249",
+            "8590957766"
+          ],
+          "issues": [],
+          "exposureHits": []
+        },
+        {
+          "seriesId": "1043623",
+          "openDotaMaps": [
+            "8592409166",
+            "8592494459"
+          ],
+          "nodes": [
+            {
+              "nodeId": "87",
+              "seriesId": "1043623",
+              "type": 2,
+              "started": true,
+              "completed": true,
+              "maps": [
+                "8592409166",
+                "8592494459"
+              ]
+            }
+          ],
+          "infos": [
+            {
+              "seriesId": "1043623",
+              "type": 1,
+              "maps": [
+                "8592409166",
+                "8592494459"
+              ]
+            }
+          ],
+          "nativeMaps": [
+            "8592409166",
+            "8592494459"
+          ],
+          "issues": [],
+          "exposureHits": []
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "screened": 13,
+    "exactMembership": 13,
+    "exposed": 0,
+    "exactWithoutCheckedExposure": 13
+  },
+  "independentSeriesAdmitted": 0,
+  "registrationAllowed": false,
+  "deployable": false
+}
