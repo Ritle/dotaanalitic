@@ -7,6 +7,7 @@ import {createJournal,readJournal,JournalRequestError,journalStatus,journalReaso
 import ForecastLineups from '../components/ForecastLineups.vue';
 import ForecastJournalRow from '../components/ForecastJournalRow.vue';
 import CurrentForecastJournal from '../components/CurrentForecastJournal.vue';
+import SeriesForecastJournal from '../components/SeriesForecastJournal.vue';
 import {dateLabel} from '../catalog';
 const route=useRoute(),router=useRouter(),cache=useQueryClient();
 const selectedId=computed(()=>typeof route.query.report==='string'?route.query.report:'');
@@ -43,10 +44,13 @@ async function refresh(){error.value='';await history.refetch();if(selectedId.va
   <main class="journal-page">
     <RouterLink to="/">← Личный кабинет</RouterLink>
     <h1>Журнал прогнозов</h1>
-    <p>Статистика собственных предматчевых прогнозов одной карты и проверенных профессиональных результатов.</p>
+    <p>Предматчевые расчёты BO3, прогнозы карт и сохранённые отчёты.</p>
     <nav class="journal-actions" aria-label="Действия журнала"><a href="#journal-create">Создать новый отчёт</a><a href="#journal-history">История отчётов</a></nav>
     <RouterLink v-if="selectedId" :to="{path:'/forecast-journal'}">← Все текущие прогнозы</RouterLink>
-    <CurrentForecastJournal v-else />
+    <template v-else>
+      <SeriesForecastJournal />
+      <CurrentForecastJournal />
+    </template>
     <p v-if="selectedId&&saved.isFetching.value&&!busy" role="status">Загрузка сохранённого отчёта…</p>
     <p v-if="selectedId&&saved.error.value&&!busy&&!pending" role="alert" class="error">{{ saved.error.value.message }}</p>
     <article v-if="selected" class="panel" aria-label="Сохранённый отчёт журнала">

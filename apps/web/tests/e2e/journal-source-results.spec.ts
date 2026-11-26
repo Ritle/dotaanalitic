@@ -15,6 +15,7 @@ test('table automatically separates correct, incorrect, not started and source f
   if(url.pathname==='/api/v1/auth/access')return r.fulfill({json:{role:'owner',canManageLineups:true}});
   if(url.pathname==='/api/v1/forecast-journal')return r.fulfill({json:{items:[],nextBeforeRevision:null}});
   if(url.pathname==='/api/v1/forecast-journal/current')return r.fulfill({json:feed});
+  if(url.pathname==='/api/v1/forecast-journal/series')return r.fulfill({json:{items:[],nextCursor:null}});
   if(url.pathname==='/api/v1/catalog-labels')return r.fulfill({json:{source:'local_catalogue',readAt:feed.readAt,teams:[{id:base.scenario.teamAId,name:'Synthetic A'},{id:base.scenario.teamBId,name:'Synthetic B'}],players:[]}});
   if(url.pathname.startsWith('/api/v1/forecast-journal/results/')){
    const id=url.pathname.endsWith('/refresh')?url.pathname.split('/').at(-2)!:url.pathname.split('/').at(-1)!,i=ids.indexOf(id);requests.push(id);

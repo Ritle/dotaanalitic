@@ -14,6 +14,7 @@ test('current feed shows a new probability without report creation and keeps arc
   if(url.pathname==='/api/v1/auth/me')return route.fulfill({json:{owner:{id:archive.requestId,login:'synthetic-current'},expiresAt:'2099-01-01T00:00:00.000Z',csrfToken:'synthetic'}});
   if(url.pathname==='/api/v1/auth/access')return route.fulfill({json:{role:'owner',canManageLineups:true}});
   if(url.pathname==='/api/v1/forecast-journal/current')return route.fulfill({json:response()});
+  if(url.pathname==='/api/v1/forecast-journal/series')return route.fulfill({json:{items:[],nextCursor:null}});
   if(url.pathname==='/api/v1/forecast-journal')return route.fulfill({json:{items:[{requestId:archive.requestId,revision:archive.revision,sha256:archive.sha256,capturedAt:archive.capturedAt,filters:archive.summary.filters,n:1,accuracy:1}],nextBeforeRevision:null}});
   if(url.pathname==='/api/v1/forecast-journal/'+archive.requestId)return route.fulfill({json:archive});
   if(url.pathname==='/api/v1/catalog-labels')return route.fulfill({json:{source:'local_catalogue',readAt:'2026-11-16T12:00:00.000Z',teams:[{id:row.scenario.teamAId,name:'Synthetic A'},{id:row.scenario.teamBId,name:'Synthetic B'}],players:[]}});
@@ -31,4 +32,51 @@ test('current feed shows a new probability without report creation and keeps arc
  await expect(page.getByRole('article',{name:'Сохранённый отчёт журнала',exact:true})).toContainText('Прогноз верен');
  await expect(feed).toHaveCount(0);await page.getByRole('link',{name:'← Все текущие прогнозы',exact:true}).click();
  await expect(card).toContainText('Результат не проверен');expect(writes).toBe(0);expect(errors).toEqual([]);
+});
+
+test('BO3 shows an empty state, then one row with lazily loaded versions',async({page})=>{
+ const checkedAt='2026-11-27T09:00:00.000Z',matchId='9007199254742999';
+ const team=(providerTeamId:string,name:string|null)=>({providerTeamId,name,catalogueBindingId:null,roleTemplateId:null});
+ const snapshot={targetUnit:'series',provider:'pandascore',providerMatchId:matchId,bestOf:3,
+  scheduledAt:'2026-11-28T09:00:00.000Z',checkedAt,sourceFetchedAt:checkedAt,sourceSha256:'a'.repeat(64),
+  leagueId:'71',editionId:'72',tournamentId:'73',teamA:team('74','Synthetic A'),teamB:team('75',null),
+  status:'unavailable',teamAWinProbability:null,teamBWinProbability:null,modelVersion:null,reasons:['SERIES_MODEL_NOT_VALIDATED']};
+ const revision=(n:number)=>({id:String(100+n),revision:n,snapshot,countsInMetrics:false});
+ let populated=false;
+ const historyQueries:string[]=[];
+ await page.route('**/health',r=>r.fulfill({json:{status:'ok'}}));
+ await page.route('**/api/v1/**',r=>{
+  const url=new URL(r.request().url());
+  const journal='/api/v1/forecast-journal';
+  if(url.pathname===journal+'/series') return r.fulfill({json:{items:populated?[revision(2)]:[],nextCursor:null}});
+  if(url.pathname===journal+'/series/'+matchId){
+   historyQueries.push(url.search);
+   return r.fulfill({json:url.searchParams.has('beforeRevision')?
+    {items:[revision(1)],nextBeforeRevision:null}:{items:[revision(2)],nextBeforeRevision:2}});
+  }
+  if(url.pathname===journal+'/current') return r.fulfill({json:{readAt:checkedAt,items:[],nextCursor:null}});
+  if(url.pathname===journal) return r.fulfill({json:{items:[],nextBeforeRevision:null}});
+  if(url.pathname==='/api/v1/auth/me') return r.fulfill({json:{owner:{id:journalViewFixture().requestId,login:'synthetic'},
+   expiresAt:'2099-01-01T00:00:00.000Z',csrfToken:'synthetic'}});
+  return r.fulfill({json:{role:'owner',canManageLineups:true}});
+ });
+ await page.goto('/forecast-journal');
+ const series=page.getByRole('region',{name:'Предматчевые расчёты BO3',exact:true});
+ await expect(series).toContainText('Сохранённых попыток BO3 пока нет.');
+ populated=true;
+ await series.getByRole('button',{name:'Обновить серии'}).click();
+ const row=series.getByRole('row').filter({hasText:'Synthetic A'});
+ await expect(row).toHaveCount(1);
+ await expect(row).toContainText('ID 75');
+ await expect(row).toContainText('Прогноз не выдан');
+ await expect(row).not.toContainText('%');
+ expect(historyQueries).toEqual([]);
+ await row.getByText('Версии расчёта',{exact:true}).focus();
+ await page.keyboard.press('Enter');
+ await expect(row.getByRole('listitem')).toContainText('Версия 2');
+ await row.getByRole('button',{name:'Ранние версии'}).click();
+ await expect(row.getByRole('listitem')).toContainText('Версия 1');
+ expect(historyQueries).toEqual(['?asOf=102','?asOf=102&beforeRevision=2']);
+ await page.setViewportSize({width:360,height:800});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
