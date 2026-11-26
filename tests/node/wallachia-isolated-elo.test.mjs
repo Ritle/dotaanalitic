@@ -50,3 +50,23 @@ test('both canonical Elo replays compare identical series and retain unresolved 
   assert.equal(result.import.before.artifacts,result.import.after.artifacts);
   assert.equal(result.targetSeriesScored,0);
 });
+
+test('development outcomes cover exactly the frozen ready series and each series has one vote', async () => {
+  const read = async name => JSON.parse(await readFile(new URL(name, dir)));
+  const profile = await read('s3-09-wallachia-profile-elo.json');
+  const report = await read('s3-09-wallachia-development-evaluation.json');
+  const capture = await read('s3-09-wallachia-development-outcomes.json');
+  const maps = JSON.parse(capture.body).rows;
+  for (const edition of report.editions) {
+    const expected = profile.replay.filter(r => r.edition === edition.edition && r.status === 'ready' && !r.membershipHeld);
+    const actual = new Set(maps.filter(m => m.leagueid === edition.edition).map(m => m.series_id));
+    assert.deepEqual(actual, new Set(expected.map(r => r.seriesId)));
+    assert.equal(edition.models.series.n, actual.size);
+    const bracket = valve.snapshots.find(s => s.edition === edition.edition);
+    assert.equal(edition.played, bracket.graph.filter(n => n.type === 2 && n.started && n.completed).length);
+  }
+  const correct = report.editions.reduce((sum, e) => sum + e.models.series.correct, 0);
+  assert.equal(report.pooled.models.series.accuracy, correct / 113);
+  assert.equal(report.independent, false);
+  assert.equal(report.deployable, false);
+});
