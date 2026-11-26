@@ -1,0 +1,4569 @@
+{
+  "format": "historical-bo3-2024-screen-v1",
+  "inputSha256": "9cd4104d7ba2bf8e237484e4d946619fbaf8ac5d9323c790974ea11137a153ad",
+  "releaseScope": {
+    "version": "series-release-completed-history-v1",
+    "completedBefore": "2026-11-23T12:42:00.000Z"
+  },
+  "registryObservedAt": "2026-11-26T12:12:28.418Z",
+  "registryRevisions": [
+    "46f33cd082e1f89bb5dd15faeed829a953c8802046b7fcf7f02a1623da0d0481",
+    "657ef8fee7e5b1418daa87a689c9f26d3c8b3e53fc493172d001902e3972dbb3",
+    "87b5ee88e2cc8ba346faaf7be23ef5d270c636b4d270868ff4f08a1efa651791",
+    "87cfe7aa6dafde3d886d806263a4220d5b6cd0ecdc1e1f8443f1a2ecd995775c",
+    "a46d1d1f5c2e8ba81db33e599f3bebf9d6a63a60c7fad064d10e30c031ee9027",
+    "b3b624a96a7ceb65ff7adcfb9089eb58d0f5a0332e460223f114bd783d1db88e",
+    "bd777386c576295bb8d3b0015a1ed47086cd244572f7f7b7e10a1a0ce8902113",
+    "c163e736ef0e706cd4f297da846b5052bc2a2e14b4d0860038e92bb5f424ac9a"
+  ],
+  "editions": [
+    {
+      "name": "DreamLeague Season 23 powered by Intel",
+      "leagueId": "16632",
+      "pandaEditionId": "7547",
+      "stages": [
+        {
+          "id": 13629,
+          "name": "Group A",
+          "tier": "s",
+          "listed": 16,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 1,
+          "technicalBo3": 0
+        },
+        {
+          "id": 13630,
+          "name": "Group B",
+          "tier": "s",
+          "listed": 15,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 13648,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 10,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 9,
+          "technicalBo3": 2
+        }
+      ],
+      "providerTiers": [
+        "s"
+      ],
+      "listedMeetings": 41,
+      "finishedBo3": 10,
+      "observedOpenDotaBo3": 11,
+      "previouslySeenOpenDotaBo3": 11,
+      "valveBo3NodesWithMaps": 10,
+      "valveBo3NodesWithSeenMap": 10,
+      "valveBo3": [
+        {
+          "nodeId": "31",
+          "valveSeriesId": "877633",
+          "maps": [
+            "7750021083",
+            "7750157597",
+            "7750258646"
+          ],
+          "previouslySeenMaps": [
+            "7750021083",
+            "7750157597",
+            "7750258646"
+          ]
+        },
+        {
+          "nodeId": "32",
+          "valveSeriesId": "877787",
+          "maps": [
+            "7751224080",
+            "7751322223"
+          ],
+          "previouslySeenMaps": [
+            "7751224080",
+            "7751322223"
+          ]
+        },
+        {
+          "nodeId": "33",
+          "valveSeriesId": "877839",
+          "maps": [
+            "7751669998",
+            "7751854778"
+          ],
+          "previouslySeenMaps": [
+            "7751669998",
+            "7751854778"
+          ]
+        },
+        {
+          "nodeId": "34",
+          "valveSeriesId": "878424",
+          "maps": [
+            "7756299375",
+            "7756466330"
+          ],
+          "previouslySeenMaps": [
+            "7756299375",
+            "7756466330"
+          ]
+        },
+        {
+          "nodeId": "36",
+          "valveSeriesId": "878098",
+          "maps": [
+            "7753420462",
+            "7753545003",
+            "7753651483"
+          ],
+          "previouslySeenMaps": [
+            "7753420462",
+            "7753545003",
+            "7753651483"
+          ]
+        },
+        {
+          "nodeId": "37",
+          "valveSeriesId": "878178",
+          "maps": [
+            "7754342100"
+          ],
+          "previouslySeenMaps": [
+            "7754342100"
+          ]
+        },
+        {
+          "nodeId": "38",
+          "valveSeriesId": "878208",
+          "maps": [
+            "7754569589",
+            "7754719060"
+          ],
+          "previouslySeenMaps": [
+            "7754569589",
+            "7754719060"
+          ]
+        },
+        {
+          "nodeId": "39",
+          "valveSeriesId": "878354",
+          "maps": [
+            "7755832761",
+            "7755997663",
+            "7756127989"
+          ],
+          "previouslySeenMaps": [
+            "7755832761",
+            "7755997663",
+            "7756127989"
+          ]
+        },
+        {
+          "nodeId": "40",
+          "valveSeriesId": "878491",
+          "maps": [
+            "7756811275",
+            "7756985078"
+          ],
+          "previouslySeenMaps": [
+            "7756811275",
+            "7756985078"
+          ]
+        },
+        {
+          "nodeId": "41",
+          "valveSeriesId": "878647",
+          "maps": [
+            "7758350202",
+            "7758497248",
+            "7758644765"
+          ],
+          "previouslySeenMaps": [
+            "7758350202",
+            "7758497248",
+            "7758644765"
+          ]
+        }
+      ],
+      "emptyValveBo3Nodes": [],
+      "statuses": {
+        "previously_seen": 8,
+        "technical": 2
+      },
+      "metadataCandidates": 0,
+      "candidateFraction": 0,
+      "rows": [
+        {
+          "meetingId": "974304",
+          "stage": 13648,
+          "status": "previously_seen",
+          "candidates": [
+            "877787"
+          ]
+        },
+        {
+          "meetingId": "974305",
+          "stage": 13648,
+          "status": "previously_seen",
+          "candidates": [
+            "877839"
+          ]
+        },
+        {
+          "meetingId": "974306",
+          "stage": 13648,
+          "status": "previously_seen",
+          "candidates": [
+            "878424"
+          ]
+        },
+        {
+          "meetingId": "974307",
+          "stage": 13648,
+          "status": "technical",
+          "candidates": []
+        },
+        {
+          "meetingId": "974308",
+          "stage": 13648,
+          "status": "technical",
+          "candidates": []
+        },
+        {
+          "meetingId": "974309",
+          "stage": 13648,
+          "status": "previously_seen",
+          "candidates": [
+            "878208"
+          ]
+        },
+        {
+          "meetingId": "974311",
+          "stage": 13648,
+          "status": "previously_seen",
+          "candidates": [
+            "878354"
+          ]
+        },
+        {
+          "meetingId": "974312",
+          "stage": 13648,
+          "status": "previously_seen",
+          "candidates": [
+            "878491"
+          ]
+        },
+        {
+          "meetingId": "974313",
+          "stage": 13648,
+          "status": "previously_seen",
+          "candidates": [
+            "878647"
+          ]
+        },
+        {
+          "meetingId": "976048",
+          "stage": 13629,
+          "status": "previously_seen",
+          "candidates": [
+            "877633"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PGL Wallachia 2024 Season 1",
+      "leagueId": "16669",
+      "pandaEditionId": "7491",
+      "stages": [
+        {
+          "id": 13520,
+          "name": "Group Stage",
+          "tier": "a",
+          "listed": 33,
+          "canceled": 0,
+          "otherFormat": 0,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 33,
+          "technicalBo3": 0
+        },
+        {
+          "id": 13525,
+          "name": "Playoffs",
+          "tier": "a",
+          "listed": 14,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 13,
+          "technicalBo3": 0
+        }
+      ],
+      "providerTiers": [
+        "a"
+      ],
+      "listedMeetings": 47,
+      "finishedBo3": 46,
+      "observedOpenDotaBo3": 46,
+      "previouslySeenOpenDotaBo3": 46,
+      "valveBo3NodesWithMaps": 46,
+      "valveBo3NodesWithSeenMap": 46,
+      "valveBo3": [
+        {
+          "nodeId": "1",
+          "valveSeriesId": "874771",
+          "maps": [
+            "7730021780",
+            "7730069646",
+            "7730133537"
+          ],
+          "previouslySeenMaps": [
+            "7730021780",
+            "7730069646",
+            "7730133537"
+          ]
+        },
+        {
+          "nodeId": "2",
+          "valveSeriesId": "874770",
+          "maps": [
+            "7730022870",
+            "7730072056",
+            "7730134225"
+          ],
+          "previouslySeenMaps": [
+            "7730022870",
+            "7730072056",
+            "7730134225"
+          ]
+        },
+        {
+          "nodeId": "3",
+          "valveSeriesId": "874789",
+          "maps": [
+            "7730227263",
+            "7730326336"
+          ],
+          "previouslySeenMaps": [
+            "7730227263",
+            "7730326336"
+          ]
+        },
+        {
+          "nodeId": "4",
+          "valveSeriesId": "874790",
+          "maps": [
+            "7730278895",
+            "7730369152"
+          ],
+          "previouslySeenMaps": [
+            "7730278895",
+            "7730369152"
+          ]
+        },
+        {
+          "nodeId": "5",
+          "valveSeriesId": "874806",
+          "maps": [
+            "7730472325",
+            "7730615195"
+          ],
+          "previouslySeenMaps": [
+            "7730472325",
+            "7730615195"
+          ]
+        },
+        {
+          "nodeId": "6",
+          "valveSeriesId": "874807",
+          "maps": [
+            "7730481235",
+            "7730610116"
+          ],
+          "previouslySeenMaps": [
+            "7730481235",
+            "7730610116"
+          ]
+        },
+        {
+          "nodeId": "7",
+          "valveSeriesId": "874850",
+          "maps": [
+            "7730767660",
+            "7730901855"
+          ],
+          "previouslySeenMaps": [
+            "7730767660",
+            "7730901855"
+          ]
+        },
+        {
+          "nodeId": "8",
+          "valveSeriesId": "874843",
+          "maps": [
+            "7730749344",
+            "7730877759"
+          ],
+          "previouslySeenMaps": [
+            "7730749344",
+            "7730877759"
+          ]
+        },
+        {
+          "nodeId": "9",
+          "valveSeriesId": "874975",
+          "maps": [
+            "7731736056",
+            "7731820975"
+          ],
+          "previouslySeenMaps": [
+            "7731736056",
+            "7731820975"
+          ]
+        },
+        {
+          "nodeId": "10",
+          "valveSeriesId": "874976",
+          "maps": [
+            "7731736121",
+            "7731797545"
+          ],
+          "previouslySeenMaps": [
+            "7731736121",
+            "7731797545"
+          ]
+        },
+        {
+          "nodeId": "11",
+          "valveSeriesId": "874998",
+          "maps": [
+            "7731924013",
+            "7732013176"
+          ],
+          "previouslySeenMaps": [
+            "7731924013",
+            "7732013176"
+          ]
+        },
+        {
+          "nodeId": "12",
+          "valveSeriesId": "874986",
+          "maps": [
+            "7731859997",
+            "7731937602",
+            "7732018313"
+          ],
+          "previouslySeenMaps": [
+            "7731859997",
+            "7731937602",
+            "7732018313"
+          ]
+        },
+        {
+          "nodeId": "13",
+          "valveSeriesId": "875028",
+          "maps": [
+            "7732123760",
+            "7732253347",
+            "7732370435"
+          ],
+          "previouslySeenMaps": [
+            "7732123760",
+            "7732253347",
+            "7732370435"
+          ]
+        },
+        {
+          "nodeId": "14",
+          "valveSeriesId": "875031",
+          "maps": [
+            "7732132775",
+            "7732286887"
+          ],
+          "previouslySeenMaps": [
+            "7732132775",
+            "7732286887"
+          ]
+        },
+        {
+          "nodeId": "15",
+          "valveSeriesId": "875091",
+          "maps": [
+            "7732531375",
+            "7732688381",
+            "7732827601"
+          ],
+          "previouslySeenMaps": [
+            "7732531375",
+            "7732688381",
+            "7732827601"
+          ]
+        },
+        {
+          "nodeId": "16",
+          "valveSeriesId": "875068",
+          "maps": [
+            "7732401003",
+            "7732533981",
+            "7732673031"
+          ],
+          "previouslySeenMaps": [
+            "7732401003",
+            "7732533981",
+            "7732673031"
+          ]
+        },
+        {
+          "nodeId": "17",
+          "valveSeriesId": "875245",
+          "maps": [
+            "7733618455",
+            "7733695535"
+          ],
+          "previouslySeenMaps": [
+            "7733618455",
+            "7733695535"
+          ]
+        },
+        {
+          "nodeId": "18",
+          "valveSeriesId": "875243",
+          "maps": [
+            "7733617386",
+            "7733691363"
+          ],
+          "previouslySeenMaps": [
+            "7733617386",
+            "7733691363"
+          ]
+        },
+        {
+          "nodeId": "19",
+          "valveSeriesId": "875256",
+          "maps": [
+            "7733772830",
+            "7733876242"
+          ],
+          "previouslySeenMaps": [
+            "7733772830",
+            "7733876242"
+          ]
+        },
+        {
+          "nodeId": "20",
+          "valveSeriesId": "875259",
+          "maps": [
+            "7733790198",
+            "7733889907",
+            "7734048598"
+          ],
+          "previouslySeenMaps": [
+            "7733790198",
+            "7733889907",
+            "7734048598"
+          ]
+        },
+        {
+          "nodeId": "21",
+          "valveSeriesId": "875280",
+          "maps": [
+            "7733987602",
+            "7734120309"
+          ],
+          "previouslySeenMaps": [
+            "7733987602",
+            "7734120309"
+          ]
+        },
+        {
+          "nodeId": "22",
+          "valveSeriesId": "875303",
+          "maps": [
+            "7734160971",
+            "7734278278",
+            "7734423484"
+          ],
+          "previouslySeenMaps": [
+            "7734160971",
+            "7734278278",
+            "7734423484"
+          ]
+        },
+        {
+          "nodeId": "23",
+          "valveSeriesId": "875324",
+          "maps": [
+            "7734257155",
+            "7734379122",
+            "7734516605"
+          ],
+          "previouslySeenMaps": [
+            "7734257155",
+            "7734379122",
+            "7734516605"
+          ]
+        },
+        {
+          "nodeId": "24",
+          "valveSeriesId": "875367",
+          "maps": [
+            "7734566088",
+            "7734677496"
+          ],
+          "previouslySeenMaps": [
+            "7734566088",
+            "7734677496"
+          ]
+        },
+        {
+          "nodeId": "25",
+          "valveSeriesId": "875509",
+          "maps": [
+            "7735361893",
+            "7735410058"
+          ],
+          "previouslySeenMaps": [
+            "7735361893",
+            "7735410058"
+          ]
+        },
+        {
+          "nodeId": "26",
+          "valveSeriesId": "875515",
+          "maps": [
+            "7735467596",
+            "7735521357"
+          ],
+          "previouslySeenMaps": [
+            "7735467596",
+            "7735521357"
+          ]
+        },
+        {
+          "nodeId": "27",
+          "valveSeriesId": "875523",
+          "maps": [
+            "7735608076",
+            "7735693587",
+            "7735807633"
+          ],
+          "previouslySeenMaps": [
+            "7735608076",
+            "7735693587",
+            "7735807633"
+          ]
+        },
+        {
+          "nodeId": "28",
+          "valveSeriesId": "875703",
+          "maps": [
+            "7736889691",
+            "7736943183"
+          ],
+          "previouslySeenMaps": [
+            "7736889691",
+            "7736943183"
+          ]
+        },
+        {
+          "nodeId": "29",
+          "valveSeriesId": "875713",
+          "maps": [
+            "7737022358",
+            "7737097375",
+            "7737160066"
+          ],
+          "previouslySeenMaps": [
+            "7737022358",
+            "7737097375",
+            "7737160066"
+          ]
+        },
+        {
+          "nodeId": "30",
+          "valveSeriesId": "875739",
+          "maps": [
+            "7737267318",
+            "7737389955"
+          ],
+          "previouslySeenMaps": [
+            "7737267318",
+            "7737389955"
+          ]
+        },
+        {
+          "nodeId": "31",
+          "valveSeriesId": "875915",
+          "maps": [
+            "7738557420",
+            "7738629033",
+            "7738707282"
+          ],
+          "previouslySeenMaps": [
+            "7738557420",
+            "7738629033",
+            "7738707282"
+          ]
+        },
+        {
+          "nodeId": "32",
+          "valveSeriesId": "875900",
+          "maps": [
+            "7738389254",
+            "7738431210",
+            "7738491484"
+          ],
+          "previouslySeenMaps": [
+            "7738389254",
+            "7738431210",
+            "7738491484"
+          ]
+        },
+        {
+          "nodeId": "33",
+          "valveSeriesId": "875940",
+          "maps": [
+            "7738827516",
+            "7738958681"
+          ],
+          "previouslySeenMaps": [
+            "7738827516",
+            "7738958681"
+          ]
+        },
+        {
+          "nodeId": "34",
+          "valveSeriesId": "876099",
+          "maps": [
+            "7739857156",
+            "7739897731"
+          ],
+          "previouslySeenMaps": [
+            "7739857156",
+            "7739897731"
+          ]
+        },
+        {
+          "nodeId": "35",
+          "valveSeriesId": "876107",
+          "maps": [
+            "7739981261",
+            "7740080779",
+            "7740167896"
+          ],
+          "previouslySeenMaps": [
+            "7739981261",
+            "7740080779",
+            "7740167896"
+          ]
+        },
+        {
+          "nodeId": "36",
+          "valveSeriesId": "876137",
+          "maps": [
+            "7740293784",
+            "7740415320"
+          ],
+          "previouslySeenMaps": [
+            "7740293784",
+            "7740415320"
+          ]
+        },
+        {
+          "nodeId": "37",
+          "valveSeriesId": "876159",
+          "maps": [
+            "7740519071",
+            "7740620672",
+            "7740723197"
+          ],
+          "previouslySeenMaps": [
+            "7740519071",
+            "7740620672",
+            "7740723197"
+          ]
+        },
+        {
+          "nodeId": "38",
+          "valveSeriesId": "876349",
+          "maps": [
+            "7741879654",
+            "7742025452"
+          ],
+          "previouslySeenMaps": [
+            "7741879654",
+            "7742025452"
+          ]
+        },
+        {
+          "nodeId": "39",
+          "valveSeriesId": "876376",
+          "maps": [
+            "7742150004",
+            "7742271523",
+            "7742378951"
+          ],
+          "previouslySeenMaps": [
+            "7742150004",
+            "7742271523",
+            "7742378951"
+          ]
+        },
+        {
+          "nodeId": "40",
+          "valveSeriesId": "876573",
+          "maps": [
+            "7743377159",
+            "7743492002"
+          ],
+          "previouslySeenMaps": [
+            "7743377159",
+            "7743492002"
+          ]
+        },
+        {
+          "nodeId": "42",
+          "valveSeriesId": "876298",
+          "maps": [
+            "7741332700",
+            "7741499600",
+            "7741527930"
+          ],
+          "previouslySeenMaps": [
+            "7741332700",
+            "7741499600",
+            "7741527930"
+          ]
+        },
+        {
+          "nodeId": "43",
+          "valveSeriesId": "876323",
+          "maps": [
+            "7741610189",
+            "7741747073"
+          ],
+          "previouslySeenMaps": [
+            "7741610189",
+            "7741747073"
+          ]
+        },
+        {
+          "nodeId": "44",
+          "valveSeriesId": "876515",
+          "maps": [
+            "7743128107",
+            "7743232904"
+          ],
+          "previouslySeenMaps": [
+            "7743128107",
+            "7743232904"
+          ]
+        },
+        {
+          "nodeId": "45",
+          "valveSeriesId": "876488",
+          "maps": [
+            "7742965164",
+            "7743046989"
+          ],
+          "previouslySeenMaps": [
+            "7742965164",
+            "7743046989"
+          ]
+        },
+        {
+          "nodeId": "46",
+          "valveSeriesId": "876632",
+          "maps": [
+            "7743627074",
+            "7743754465"
+          ],
+          "previouslySeenMaps": [
+            "7743627074",
+            "7743754465"
+          ]
+        },
+        {
+          "nodeId": "47",
+          "valveSeriesId": "876786",
+          "maps": [
+            "7744813911",
+            "7744904385",
+            "7745014809"
+          ],
+          "previouslySeenMaps": [
+            "7744813911",
+            "7744904385",
+            "7745014809"
+          ]
+        }
+      ],
+      "emptyValveBo3Nodes": [],
+      "statuses": {
+        "time_unresolved": 12,
+        "previously_seen": 34
+      },
+      "metadataCandidates": 0,
+      "candidateFraction": 0,
+      "rows": [
+        {
+          "meetingId": "965772",
+          "stage": 13520,
+          "status": "time_unresolved",
+          "candidates": [
+            "874771",
+            "874770"
+          ]
+        },
+        {
+          "meetingId": "965774",
+          "stage": 13520,
+          "status": "time_unresolved",
+          "candidates": [
+            "874789",
+            "874790"
+          ]
+        },
+        {
+          "meetingId": "965775",
+          "stage": 13520,
+          "status": "time_unresolved",
+          "candidates": [
+            "874789",
+            "874790"
+          ]
+        },
+        {
+          "meetingId": "965776",
+          "stage": 13520,
+          "status": "time_unresolved",
+          "candidates": [
+            "874806",
+            "874807"
+          ]
+        },
+        {
+          "meetingId": "965778",
+          "stage": 13520,
+          "status": "time_unresolved",
+          "candidates": [
+            "874806",
+            "874807"
+          ]
+        },
+        {
+          "meetingId": "965779",
+          "stage": 13520,
+          "status": "time_unresolved",
+          "candidates": [
+            "874843",
+            "874850"
+          ]
+        },
+        {
+          "meetingId": "965780",
+          "stage": 13520,
+          "status": "time_unresolved",
+          "candidates": [
+            "874843",
+            "874850"
+          ]
+        },
+        {
+          "meetingId": "965782",
+          "stage": 13520,
+          "status": "time_unresolved",
+          "candidates": [
+            "874771",
+            "874770"
+          ]
+        },
+        {
+          "meetingId": "966253",
+          "stage": 13520,
+          "status": "time_unresolved",
+          "candidates": [
+            "874976",
+            "874975"
+          ]
+        },
+        {
+          "meetingId": "966254",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "874998"
+          ]
+        },
+        {
+          "meetingId": "966255",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875028"
+          ]
+        },
+        {
+          "meetingId": "966256",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875068"
+          ]
+        },
+        {
+          "meetingId": "966257",
+          "stage": 13520,
+          "status": "time_unresolved",
+          "candidates": [
+            "874975"
+          ]
+        },
+        {
+          "meetingId": "966258",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "874986"
+          ]
+        },
+        {
+          "meetingId": "966259",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875031"
+          ]
+        },
+        {
+          "meetingId": "966260",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875091"
+          ]
+        },
+        {
+          "meetingId": "966261",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875280"
+          ]
+        },
+        {
+          "meetingId": "966262",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875367"
+          ]
+        },
+        {
+          "meetingId": "966263",
+          "stage": 13520,
+          "status": "time_unresolved",
+          "candidates": [
+            "875243",
+            "875245"
+          ]
+        },
+        {
+          "meetingId": "966266",
+          "stage": 13520,
+          "status": "time_unresolved",
+          "candidates": [
+            "875243",
+            "875245"
+          ]
+        },
+        {
+          "meetingId": "966267",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875259"
+          ]
+        },
+        {
+          "meetingId": "966268",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875256"
+          ]
+        },
+        {
+          "meetingId": "966269",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875303"
+          ]
+        },
+        {
+          "meetingId": "966270",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875324"
+          ]
+        },
+        {
+          "meetingId": "966271",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875509"
+          ]
+        },
+        {
+          "meetingId": "966273",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875713"
+          ]
+        },
+        {
+          "meetingId": "966274",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875703"
+          ]
+        },
+        {
+          "meetingId": "966275",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875523"
+          ]
+        },
+        {
+          "meetingId": "966276",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875515"
+          ]
+        },
+        {
+          "meetingId": "966277",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875739"
+          ]
+        },
+        {
+          "meetingId": "966278",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875900"
+          ]
+        },
+        {
+          "meetingId": "966279",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875915"
+          ]
+        },
+        {
+          "meetingId": "966280",
+          "stage": 13520,
+          "status": "previously_seen",
+          "candidates": [
+            "875940"
+          ]
+        },
+        {
+          "meetingId": "966283",
+          "stage": 13525,
+          "status": "previously_seen",
+          "candidates": [
+            "876099"
+          ]
+        },
+        {
+          "meetingId": "966284",
+          "stage": 13525,
+          "status": "previously_seen",
+          "candidates": [
+            "876107"
+          ]
+        },
+        {
+          "meetingId": "966285",
+          "stage": 13525,
+          "status": "previously_seen",
+          "candidates": [
+            "876137"
+          ]
+        },
+        {
+          "meetingId": "966286",
+          "stage": 13525,
+          "status": "previously_seen",
+          "candidates": [
+            "876159"
+          ]
+        },
+        {
+          "meetingId": "966287",
+          "stage": 13525,
+          "status": "previously_seen",
+          "candidates": [
+            "876349"
+          ]
+        },
+        {
+          "meetingId": "966288",
+          "stage": 13525,
+          "status": "previously_seen",
+          "candidates": [
+            "876376"
+          ]
+        },
+        {
+          "meetingId": "966289",
+          "stage": 13525,
+          "status": "previously_seen",
+          "candidates": [
+            "876573"
+          ]
+        },
+        {
+          "meetingId": "966291",
+          "stage": 13525,
+          "status": "previously_seen",
+          "candidates": [
+            "876298"
+          ]
+        },
+        {
+          "meetingId": "966292",
+          "stage": 13525,
+          "status": "previously_seen",
+          "candidates": [
+            "876323"
+          ]
+        },
+        {
+          "meetingId": "966293",
+          "stage": 13525,
+          "status": "previously_seen",
+          "candidates": [
+            "876515"
+          ]
+        },
+        {
+          "meetingId": "966294",
+          "stage": 13525,
+          "status": "previously_seen",
+          "candidates": [
+            "876488"
+          ]
+        },
+        {
+          "meetingId": "966296",
+          "stage": 13525,
+          "status": "previously_seen",
+          "candidates": [
+            "876632"
+          ]
+        },
+        {
+          "meetingId": "966298",
+          "stage": 13525,
+          "status": "previously_seen",
+          "candidates": [
+            "876786"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Riyadh Masters 2024 at Esports World Cup",
+      "leagueId": "16881",
+      "pandaEditionId": "7704",
+      "stages": [
+        {
+          "id": 13962,
+          "name": "Play-In Group A",
+          "tier": "s",
+          "listed": 16,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 1,
+          "technicalBo3": 0
+        },
+        {
+          "id": 13963,
+          "name": "Play-In Group B",
+          "tier": "s",
+          "listed": 15,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 13967,
+          "name": "Decider",
+          "tier": "s",
+          "listed": 2,
+          "canceled": 0,
+          "otherFormat": 0,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 2,
+          "technicalBo3": 0
+        },
+        {
+          "id": 13964,
+          "name": "Group A",
+          "tier": "s",
+          "listed": 28,
+          "canceled": 0,
+          "otherFormat": 28,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 13965,
+          "name": "Group B",
+          "tier": "s",
+          "listed": 28,
+          "canceled": 0,
+          "otherFormat": 28,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 13966,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 18,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 17,
+          "technicalBo3": 0
+        }
+      ],
+      "providerTiers": [
+        "s"
+      ],
+      "listedMeetings": 107,
+      "finishedBo3": 20,
+      "observedOpenDotaBo3": 20,
+      "previouslySeenOpenDotaBo3": 20,
+      "valveBo3NodesWithMaps": 20,
+      "valveBo3NodesWithSeenMap": 20,
+      "valveBo3": [
+        {
+          "nodeId": "111",
+          "valveSeriesId": "889001",
+          "maps": [
+            "7831860821",
+            "7831986231",
+            "7832091795"
+          ],
+          "previouslySeenMaps": [
+            "7831860821",
+            "7831986231",
+            "7832091795"
+          ]
+        },
+        {
+          "nodeId": "31",
+          "valveSeriesId": "889178",
+          "maps": [
+            "7833305923",
+            "7833461070"
+          ],
+          "previouslySeenMaps": [
+            "7833305923",
+            "7833461070"
+          ]
+        },
+        {
+          "nodeId": "32",
+          "valveSeriesId": "889218",
+          "maps": [
+            "7833666616",
+            "7833796201"
+          ],
+          "previouslySeenMaps": [
+            "7833666616",
+            "7833796201"
+          ]
+        },
+        {
+          "nodeId": "89",
+          "valveSeriesId": "891195",
+          "maps": [
+            "7848798413",
+            "7848934087",
+            "7849059577"
+          ],
+          "previouslySeenMaps": [
+            "7848798413",
+            "7848934087",
+            "7849059577"
+          ]
+        },
+        {
+          "nodeId": "90",
+          "valveSeriesId": "891196",
+          "maps": [
+            "7848823089",
+            "7848928616"
+          ],
+          "previouslySeenMaps": [
+            "7848823089",
+            "7848928616"
+          ]
+        },
+        {
+          "nodeId": "91",
+          "valveSeriesId": "891239",
+          "maps": [
+            "7849272766",
+            "7849385453"
+          ],
+          "previouslySeenMaps": [
+            "7849272766",
+            "7849385453"
+          ]
+        },
+        {
+          "nodeId": "92",
+          "valveSeriesId": "891171",
+          "maps": [
+            "7848536941",
+            "7848625476"
+          ],
+          "previouslySeenMaps": [
+            "7848536941",
+            "7848625476"
+          ]
+        },
+        {
+          "nodeId": "93",
+          "valveSeriesId": "891655",
+          "maps": [
+            "7852207326",
+            "7852317052",
+            "7852464796"
+          ],
+          "previouslySeenMaps": [
+            "7852207326",
+            "7852317052",
+            "7852464796"
+          ]
+        },
+        {
+          "nodeId": "94",
+          "valveSeriesId": "891694",
+          "maps": [
+            "7852592904",
+            "7852698000",
+            "7852822920"
+          ],
+          "previouslySeenMaps": [
+            "7852592904",
+            "7852698000",
+            "7852822920"
+          ]
+        },
+        {
+          "nodeId": "95",
+          "valveSeriesId": "892136",
+          "maps": [
+            "7855616138",
+            "7855764808"
+          ],
+          "previouslySeenMaps": [
+            "7855616138",
+            "7855764808"
+          ]
+        },
+        {
+          "nodeId": "101",
+          "valveSeriesId": "891408",
+          "maps": [
+            "7850187669",
+            "7850272657"
+          ],
+          "previouslySeenMaps": [
+            "7850187669",
+            "7850272657"
+          ]
+        },
+        {
+          "nodeId": "102",
+          "valveSeriesId": "891427",
+          "maps": [
+            "7850438566",
+            "7850565344",
+            "7850721681"
+          ],
+          "previouslySeenMaps": [
+            "7850438566",
+            "7850565344",
+            "7850721681"
+          ]
+        },
+        {
+          "nodeId": "103",
+          "valveSeriesId": "891468",
+          "maps": [
+            "7850869216",
+            "7851034612"
+          ],
+          "previouslySeenMaps": [
+            "7850869216",
+            "7851034612"
+          ]
+        },
+        {
+          "nodeId": "104",
+          "valveSeriesId": "891627",
+          "maps": [
+            "7851826996",
+            "7851898926",
+            "7851982927"
+          ],
+          "previouslySeenMaps": [
+            "7851826996",
+            "7851898926",
+            "7851982927"
+          ]
+        },
+        {
+          "nodeId": "105",
+          "valveSeriesId": "891824",
+          "maps": [
+            "7853469583",
+            "7853560438"
+          ],
+          "previouslySeenMaps": [
+            "7853469583",
+            "7853560438"
+          ]
+        },
+        {
+          "nodeId": "106",
+          "valveSeriesId": "891844",
+          "maps": [
+            "7853705433",
+            "7853819516",
+            "7853986291"
+          ],
+          "previouslySeenMaps": [
+            "7853705433",
+            "7853819516",
+            "7853986291"
+          ]
+        },
+        {
+          "nodeId": "107",
+          "valveSeriesId": "891889",
+          "maps": [
+            "7854143682",
+            "7854261244",
+            "7854383844"
+          ],
+          "previouslySeenMaps": [
+            "7854143682",
+            "7854261244",
+            "7854383844"
+          ]
+        },
+        {
+          "nodeId": "108",
+          "valveSeriesId": "892046",
+          "maps": [
+            "7855219298",
+            "7855328588",
+            "7855450331"
+          ],
+          "previouslySeenMaps": [
+            "7855219298",
+            "7855328588",
+            "7855450331"
+          ]
+        },
+        {
+          "nodeId": "109",
+          "valveSeriesId": "892187",
+          "maps": [
+            "7855917471",
+            "7856054820"
+          ],
+          "previouslySeenMaps": [
+            "7855917471",
+            "7856054820"
+          ]
+        },
+        {
+          "nodeId": "110",
+          "valveSeriesId": "892387",
+          "maps": [
+            "7857283180",
+            "7857392699"
+          ],
+          "previouslySeenMaps": [
+            "7857283180",
+            "7857392699"
+          ]
+        }
+      ],
+      "emptyValveBo3Nodes": [
+        {
+          "nodeId": 97,
+          "started": false,
+          "completed": false
+        },
+        {
+          "nodeId": 98,
+          "started": false,
+          "completed": false
+        },
+        {
+          "nodeId": 99,
+          "started": false,
+          "completed": false
+        },
+        {
+          "nodeId": 100,
+          "started": false,
+          "completed": false
+        }
+      ],
+      "statuses": {
+        "previously_seen": 20
+      },
+      "metadataCandidates": 0,
+      "candidateFraction": 0,
+      "rows": [
+        {
+          "meetingId": "997007",
+          "stage": 13967,
+          "status": "previously_seen",
+          "candidates": [
+            "889178"
+          ]
+        },
+        {
+          "meetingId": "997008",
+          "stage": 13967,
+          "status": "previously_seen",
+          "candidates": [
+            "889218"
+          ]
+        },
+        {
+          "meetingId": "1001553",
+          "stage": 13962,
+          "status": "previously_seen",
+          "candidates": [
+            "889001"
+          ]
+        },
+        {
+          "meetingId": "1001850",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "891195"
+          ]
+        },
+        {
+          "meetingId": "1001851",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "891239"
+          ]
+        },
+        {
+          "meetingId": "1001852",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "891196"
+          ]
+        },
+        {
+          "meetingId": "1001853",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "891171"
+          ]
+        },
+        {
+          "meetingId": "1001854",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "891655"
+          ]
+        },
+        {
+          "meetingId": "1001855",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "891694"
+          ]
+        },
+        {
+          "meetingId": "1001856",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "892136"
+          ]
+        },
+        {
+          "meetingId": "1001858",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "892387"
+          ]
+        },
+        {
+          "meetingId": "1001859",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "892187"
+          ]
+        },
+        {
+          "meetingId": "1001860",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "891889"
+          ]
+        },
+        {
+          "meetingId": "1001861",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "892046"
+          ]
+        },
+        {
+          "meetingId": "1001862",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "891824"
+          ]
+        },
+        {
+          "meetingId": "1001863",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "891844"
+          ]
+        },
+        {
+          "meetingId": "1001864",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "891408"
+          ]
+        },
+        {
+          "meetingId": "1001865",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "891427"
+          ]
+        },
+        {
+          "meetingId": "1001866",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "891468"
+          ]
+        },
+        {
+          "meetingId": "1001867",
+          "stage": 13966,
+          "status": "previously_seen",
+          "candidates": [
+            "891627"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The International 2024",
+      "leagueId": "16935",
+      "pandaEditionId": "7873",
+      "stages": [
+        {
+          "id": 14480,
+          "name": "Group C",
+          "tier": "s",
+          "listed": 7,
+          "canceled": 0,
+          "otherFormat": 6,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 1,
+          "technicalBo3": 0
+        },
+        {
+          "id": 14478,
+          "name": "Group A",
+          "tier": "s",
+          "listed": 6,
+          "canceled": 0,
+          "otherFormat": 6,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 14479,
+          "name": "Group B",
+          "tier": "s",
+          "listed": 7,
+          "canceled": 0,
+          "otherFormat": 6,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 1,
+          "technicalBo3": 0
+        },
+        {
+          "id": 14481,
+          "name": "Group D",
+          "tier": "s",
+          "listed": 6,
+          "canceled": 0,
+          "otherFormat": 6,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 14384,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 22,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 21,
+          "technicalBo3": 0
+        },
+        {
+          "id": 14491,
+          "name": "Seeding Decider",
+          "tier": "s",
+          "listed": 8,
+          "canceled": 0,
+          "otherFormat": 0,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 8,
+          "technicalBo3": 0
+        }
+      ],
+      "providerTiers": [
+        "s"
+      ],
+      "listedMeetings": 56,
+      "finishedBo3": 31,
+      "observedOpenDotaBo3": 32,
+      "previouslySeenOpenDotaBo3": 32,
+      "valveBo3NodesWithMaps": 31,
+      "valveBo3NodesWithSeenMap": 31,
+      "valveBo3": [
+        {
+          "nodeId": "56",
+          "valveSeriesId": "903655",
+          "maps": [
+            "7929556224",
+            "7929598163"
+          ],
+          "previouslySeenMaps": [
+            "7929556224",
+            "7929598163"
+          ]
+        },
+        {
+          "nodeId": "55",
+          "valveSeriesId": "903625",
+          "maps": [
+            "7929316152",
+            "7929405044"
+          ],
+          "previouslySeenMaps": [
+            "7929316152",
+            "7929405044"
+          ]
+        },
+        {
+          "nodeId": "25",
+          "valveSeriesId": "903790",
+          "maps": [
+            "7930252755",
+            "7930304864"
+          ],
+          "previouslySeenMaps": [
+            "7930252755",
+            "7930304864"
+          ]
+        },
+        {
+          "nodeId": "26",
+          "valveSeriesId": "903803",
+          "maps": [
+            "7930378771",
+            "7930461959",
+            "7930529022"
+          ],
+          "previouslySeenMaps": [
+            "7930378771",
+            "7930461959",
+            "7930529022"
+          ]
+        },
+        {
+          "nodeId": "27",
+          "valveSeriesId": "903824",
+          "maps": [
+            "7930666447",
+            "7930776393"
+          ],
+          "previouslySeenMaps": [
+            "7930666447",
+            "7930776393"
+          ]
+        },
+        {
+          "nodeId": "28",
+          "valveSeriesId": "903863",
+          "maps": [
+            "7930893265",
+            "7930995251",
+            "7931106306"
+          ],
+          "previouslySeenMaps": [
+            "7930893265",
+            "7930995251",
+            "7931106306"
+          ]
+        },
+        {
+          "nodeId": "29",
+          "valveSeriesId": "903988",
+          "maps": [
+            "7931767717",
+            "7931849156",
+            "7931926847"
+          ],
+          "previouslySeenMaps": [
+            "7931767717",
+            "7931849156",
+            "7931926847"
+          ]
+        },
+        {
+          "nodeId": "30",
+          "valveSeriesId": "904030",
+          "maps": [
+            "7932026809",
+            "7932133662"
+          ],
+          "previouslySeenMaps": [
+            "7932026809",
+            "7932133662"
+          ]
+        },
+        {
+          "nodeId": "31",
+          "valveSeriesId": "904063",
+          "maps": [
+            "7932276041",
+            "7932411449"
+          ],
+          "previouslySeenMaps": [
+            "7932276041",
+            "7932411449"
+          ]
+        },
+        {
+          "nodeId": "32",
+          "valveSeriesId": "904104",
+          "maps": [
+            "7932554733",
+            "7932637495",
+            "7932744081"
+          ],
+          "previouslySeenMaps": [
+            "7932554733",
+            "7932637495",
+            "7932744081"
+          ]
+        },
+        {
+          "nodeId": "33",
+          "valveSeriesId": "904247",
+          "maps": [
+            "7933465064",
+            "7933540966"
+          ],
+          "previouslySeenMaps": [
+            "7933465064",
+            "7933540966"
+          ]
+        },
+        {
+          "nodeId": "34",
+          "valveSeriesId": "904265",
+          "maps": [
+            "7933607087",
+            "7933710437"
+          ],
+          "previouslySeenMaps": [
+            "7933607087",
+            "7933710437"
+          ]
+        },
+        {
+          "nodeId": "35",
+          "valveSeriesId": "904282",
+          "maps": [
+            "7933833565",
+            "7933944690"
+          ],
+          "previouslySeenMaps": [
+            "7933833565",
+            "7933944690"
+          ]
+        },
+        {
+          "nodeId": "36",
+          "valveSeriesId": "904312",
+          "maps": [
+            "7934129660",
+            "7934252472",
+            "7934359821"
+          ],
+          "previouslySeenMaps": [
+            "7934129660",
+            "7934252472",
+            "7934359821"
+          ]
+        },
+        {
+          "nodeId": "37",
+          "valveSeriesId": "905365",
+          "maps": [
+            "7940884177",
+            "7940981142"
+          ],
+          "previouslySeenMaps": [
+            "7940884177",
+            "7940981142"
+          ]
+        },
+        {
+          "nodeId": "38",
+          "valveSeriesId": "905389",
+          "maps": [
+            "7941137970",
+            "7941236956"
+          ],
+          "previouslySeenMaps": [
+            "7941137970",
+            "7941236956"
+          ]
+        },
+        {
+          "nodeId": "39",
+          "valveSeriesId": "905613",
+          "maps": [
+            "7942358571",
+            "7942490677"
+          ],
+          "previouslySeenMaps": [
+            "7942358571",
+            "7942490677"
+          ]
+        },
+        {
+          "nodeId": "41",
+          "valveSeriesId": "904483",
+          "maps": [
+            "7935041049",
+            "7935087384",
+            "7935152091"
+          ],
+          "previouslySeenMaps": [
+            "7935041049",
+            "7935087384",
+            "7935152091"
+          ]
+        },
+        {
+          "nodeId": "42",
+          "valveSeriesId": "904497",
+          "maps": [
+            "7935234871",
+            "7935308931"
+          ],
+          "previouslySeenMaps": [
+            "7935234871",
+            "7935308931"
+          ]
+        },
+        {
+          "nodeId": "43",
+          "valveSeriesId": "904699",
+          "maps": [
+            "7936398486",
+            "7936468334",
+            "7936520519"
+          ],
+          "previouslySeenMaps": [
+            "7936398486",
+            "7936468334",
+            "7936520519"
+          ]
+        },
+        {
+          "nodeId": "44",
+          "valveSeriesId": "904715",
+          "maps": [
+            "7936609569",
+            "7936701967"
+          ],
+          "previouslySeenMaps": [
+            "7936609569",
+            "7936701967"
+          ]
+        },
+        {
+          "nodeId": "45",
+          "valveSeriesId": "904515",
+          "maps": [
+            "7935409271",
+            "7935519998"
+          ],
+          "previouslySeenMaps": [
+            "7935409271",
+            "7935519998"
+          ]
+        },
+        {
+          "nodeId": "46",
+          "valveSeriesId": "904535",
+          "maps": [
+            "7935628244",
+            "7935724693"
+          ],
+          "previouslySeenMaps": [
+            "7935628244",
+            "7935724693"
+          ]
+        },
+        {
+          "nodeId": "47",
+          "valveSeriesId": "904731",
+          "maps": [
+            "7936796980",
+            "7936911418",
+            "7937026070"
+          ],
+          "previouslySeenMaps": [
+            "7936796980",
+            "7936911418",
+            "7937026070"
+          ]
+        },
+        {
+          "nodeId": "48",
+          "valveSeriesId": "904764",
+          "maps": [
+            "7937136410",
+            "7937235680",
+            "7937293101"
+          ],
+          "previouslySeenMaps": [
+            "7937136410",
+            "7937235680",
+            "7937293101"
+          ]
+        },
+        {
+          "nodeId": "49",
+          "valveSeriesId": "905323",
+          "maps": [
+            "7940501580",
+            "7940546722"
+          ],
+          "previouslySeenMaps": [
+            "7940501580",
+            "7940546722"
+          ]
+        },
+        {
+          "nodeId": "50",
+          "valveSeriesId": "905339",
+          "maps": [
+            "7940653890",
+            "7940718744"
+          ],
+          "previouslySeenMaps": [
+            "7940653890",
+            "7940718744"
+          ]
+        },
+        {
+          "nodeId": "51",
+          "valveSeriesId": "905547",
+          "maps": [
+            "7941965902",
+            "7942030630"
+          ],
+          "previouslySeenMaps": [
+            "7941965902",
+            "7942030630"
+          ]
+        },
+        {
+          "nodeId": "52",
+          "valveSeriesId": "905578",
+          "maps": [
+            "7942136774",
+            "7942208056"
+          ],
+          "previouslySeenMaps": [
+            "7942136774",
+            "7942208056"
+          ]
+        },
+        {
+          "nodeId": "53",
+          "valveSeriesId": "905659",
+          "maps": [
+            "7942638105",
+            "7942767036"
+          ],
+          "previouslySeenMaps": [
+            "7942638105",
+            "7942767036"
+          ]
+        },
+        {
+          "nodeId": "54",
+          "valveSeriesId": "905818",
+          "maps": [
+            "7943623713",
+            "7943704335",
+            "7943810234"
+          ],
+          "previouslySeenMaps": [
+            "7943623713",
+            "7943704335",
+            "7943810234"
+          ]
+        }
+      ],
+      "emptyValveBo3Nodes": [],
+      "statuses": {
+        "previously_seen": 29,
+        "time_unresolved": 2
+      },
+      "metadataCandidates": 0,
+      "candidateFraction": 0,
+      "rows": [
+        {
+          "meetingId": "1028196",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "904247"
+          ]
+        },
+        {
+          "meetingId": "1028197",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "904265"
+          ]
+        },
+        {
+          "meetingId": "1028198",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "904282"
+          ]
+        },
+        {
+          "meetingId": "1028199",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "904312"
+          ]
+        },
+        {
+          "meetingId": "1028200",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "905365"
+          ]
+        },
+        {
+          "meetingId": "1028201",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "905389"
+          ]
+        },
+        {
+          "meetingId": "1028202",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "905613"
+          ]
+        },
+        {
+          "meetingId": "1028203",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "904483"
+          ]
+        },
+        {
+          "meetingId": "1028204",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "904497"
+          ]
+        },
+        {
+          "meetingId": "1028205",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "904699"
+          ]
+        },
+        {
+          "meetingId": "1028206",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "904715"
+          ]
+        },
+        {
+          "meetingId": "1028208",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "904515"
+          ]
+        },
+        {
+          "meetingId": "1028210",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "904535"
+          ]
+        },
+        {
+          "meetingId": "1028212",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "904731"
+          ]
+        },
+        {
+          "meetingId": "1028213",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "904764"
+          ]
+        },
+        {
+          "meetingId": "1028215",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "905323"
+          ]
+        },
+        {
+          "meetingId": "1028216",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "905339"
+          ]
+        },
+        {
+          "meetingId": "1028219",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "905547"
+          ]
+        },
+        {
+          "meetingId": "1028220",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "905578"
+          ]
+        },
+        {
+          "meetingId": "1028221",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "905659"
+          ]
+        },
+        {
+          "meetingId": "1028222",
+          "stage": 14384,
+          "status": "previously_seen",
+          "candidates": [
+            "905818"
+          ]
+        },
+        {
+          "meetingId": "1035460",
+          "stage": 14480,
+          "status": "previously_seen",
+          "candidates": [
+            "903625"
+          ]
+        },
+        {
+          "meetingId": "1035495",
+          "stage": 14479,
+          "status": "previously_seen",
+          "candidates": [
+            "903655"
+          ]
+        },
+        {
+          "meetingId": "1035628",
+          "stage": 14491,
+          "status": "time_unresolved",
+          "candidates": []
+        },
+        {
+          "meetingId": "1035630",
+          "stage": 14491,
+          "status": "previously_seen",
+          "candidates": [
+            "903803"
+          ]
+        },
+        {
+          "meetingId": "1035631",
+          "stage": 14491,
+          "status": "previously_seen",
+          "candidates": [
+            "903824"
+          ]
+        },
+        {
+          "meetingId": "1035632",
+          "stage": 14491,
+          "status": "previously_seen",
+          "candidates": [
+            "903863"
+          ]
+        },
+        {
+          "meetingId": "1035633",
+          "stage": 14491,
+          "status": "time_unresolved",
+          "candidates": []
+        },
+        {
+          "meetingId": "1035634",
+          "stage": 14491,
+          "status": "previously_seen",
+          "candidates": [
+            "904030"
+          ]
+        },
+        {
+          "meetingId": "1035635",
+          "stage": 14491,
+          "status": "previously_seen",
+          "candidates": [
+            "904063"
+          ]
+        },
+        {
+          "meetingId": "1035637",
+          "stage": 14491,
+          "status": "previously_seen",
+          "candidates": [
+            "904104"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PGL Wallachia 2024 Season 2",
+      "leagueId": "17119",
+      "pandaEditionId": "8019",
+      "stages": [
+        {
+          "id": 14668,
+          "name": "Group Stage",
+          "tier": "a",
+          "listed": 33,
+          "canceled": 1,
+          "otherFormat": 0,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 32,
+          "technicalBo3": 0
+        },
+        {
+          "id": 14685,
+          "name": "Playoffs",
+          "tier": "a",
+          "listed": 14,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 13,
+          "technicalBo3": 0
+        }
+      ],
+      "providerTiers": [
+        "a"
+      ],
+      "listedMeetings": 47,
+      "finishedBo3": 45,
+      "observedOpenDotaBo3": 45,
+      "previouslySeenOpenDotaBo3": 45,
+      "valveBo3NodesWithMaps": 45,
+      "valveBo3NodesWithSeenMap": 45,
+      "valveBo3": [
+        {
+          "nodeId": "1",
+          "valveSeriesId": "911667",
+          "maps": [
+            "7972029054",
+            "7972080754",
+            "7972143214"
+          ],
+          "previouslySeenMaps": [
+            "7972029054",
+            "7972080754",
+            "7972143214"
+          ]
+        },
+        {
+          "nodeId": "2",
+          "valveSeriesId": "911669",
+          "maps": [
+            "7972029465",
+            "7972088536"
+          ],
+          "previouslySeenMaps": [
+            "7972029465",
+            "7972088536"
+          ]
+        },
+        {
+          "nodeId": "3",
+          "valveSeriesId": "911696",
+          "maps": [
+            "7972206434",
+            "7972356320",
+            "7972445566"
+          ],
+          "previouslySeenMaps": [
+            "7972206434",
+            "7972356320",
+            "7972445566"
+          ]
+        },
+        {
+          "nodeId": "5",
+          "valveSeriesId": "911748",
+          "maps": [
+            "7972578191",
+            "7972675517",
+            "7972768294"
+          ],
+          "previouslySeenMaps": [
+            "7972578191",
+            "7972675517",
+            "7972768294"
+          ]
+        },
+        {
+          "nodeId": "6",
+          "valveSeriesId": "911722",
+          "maps": [
+            "7972392908",
+            "7972506299",
+            "7972617541"
+          ],
+          "previouslySeenMaps": [
+            "7972392908",
+            "7972506299",
+            "7972617541"
+          ]
+        },
+        {
+          "nodeId": "8",
+          "valveSeriesId": "911779",
+          "maps": [
+            "7972708656",
+            "7972825686"
+          ],
+          "previouslySeenMaps": [
+            "7972708656",
+            "7972825686"
+          ]
+        },
+        {
+          "nodeId": "9",
+          "valveSeriesId": "912026",
+          "maps": [
+            "7973602934",
+            "7973665209"
+          ],
+          "previouslySeenMaps": [
+            "7973602934",
+            "7973665209"
+          ]
+        },
+        {
+          "nodeId": "10",
+          "valveSeriesId": "912027",
+          "maps": [
+            "7973603110",
+            "7973689166"
+          ],
+          "previouslySeenMaps": [
+            "7973603110",
+            "7973689166"
+          ]
+        },
+        {
+          "nodeId": "11",
+          "valveSeriesId": "912048",
+          "maps": [
+            "7973734261",
+            "7973809955"
+          ],
+          "previouslySeenMaps": [
+            "7973734261",
+            "7973809955"
+          ]
+        },
+        {
+          "nodeId": "12",
+          "valveSeriesId": "912061",
+          "maps": [
+            "7973769812",
+            "7973869110"
+          ],
+          "previouslySeenMaps": [
+            "7973769812",
+            "7973869110"
+          ]
+        },
+        {
+          "nodeId": "13",
+          "valveSeriesId": "912093",
+          "maps": [
+            "7973889148",
+            "7973999193",
+            "7974106301"
+          ],
+          "previouslySeenMaps": [
+            "7973889148",
+            "7973999193",
+            "7974106301"
+          ]
+        },
+        {
+          "nodeId": "14",
+          "valveSeriesId": "912118",
+          "maps": [
+            "7973977216",
+            "7974102995",
+            "7974206675"
+          ],
+          "previouslySeenMaps": [
+            "7973977216",
+            "7974102995",
+            "7974206675"
+          ]
+        },
+        {
+          "nodeId": "15",
+          "valveSeriesId": "912180",
+          "maps": [
+            "7974260231",
+            "7974427275",
+            "7974538106"
+          ],
+          "previouslySeenMaps": [
+            "7974260231",
+            "7974427275",
+            "7974538106"
+          ]
+        },
+        {
+          "nodeId": "16",
+          "valveSeriesId": "912204",
+          "maps": [
+            "7974318443",
+            "7974424237",
+            "7974567836"
+          ],
+          "previouslySeenMaps": [
+            "7974318443",
+            "7974424237",
+            "7974567836"
+          ]
+        },
+        {
+          "nodeId": "17",
+          "valveSeriesId": "912443",
+          "maps": [
+            "7975331380",
+            "7975410015",
+            "7975493346"
+          ],
+          "previouslySeenMaps": [
+            "7975331380",
+            "7975410015",
+            "7975493346"
+          ]
+        },
+        {
+          "nodeId": "18",
+          "valveSeriesId": "912442",
+          "maps": [
+            "7975330082",
+            "7975406864"
+          ],
+          "previouslySeenMaps": [
+            "7975330082",
+            "7975406864"
+          ]
+        },
+        {
+          "nodeId": "19",
+          "valveSeriesId": "912488",
+          "maps": [
+            "7975593614",
+            "7975678493",
+            "7975795134"
+          ],
+          "previouslySeenMaps": [
+            "7975593614",
+            "7975678493",
+            "7975795134"
+          ]
+        },
+        {
+          "nodeId": "20",
+          "valveSeriesId": "912472",
+          "maps": [
+            "7975496693",
+            "7975567356"
+          ],
+          "previouslySeenMaps": [
+            "7975496693",
+            "7975567356"
+          ]
+        },
+        {
+          "nodeId": "21",
+          "valveSeriesId": "912556",
+          "maps": [
+            "7975935708",
+            "7976071241"
+          ],
+          "previouslySeenMaps": [
+            "7975935708",
+            "7976071241"
+          ]
+        },
+        {
+          "nodeId": "22",
+          "valveSeriesId": "912502",
+          "maps": [
+            "7975646156",
+            "7975795916",
+            "7975918514"
+          ],
+          "previouslySeenMaps": [
+            "7975646156",
+            "7975795916",
+            "7975918514"
+          ]
+        },
+        {
+          "nodeId": "23",
+          "valveSeriesId": "912605",
+          "maps": [
+            "7976180048",
+            "7976279063",
+            "7976403107"
+          ],
+          "previouslySeenMaps": [
+            "7976180048",
+            "7976279063",
+            "7976403107"
+          ]
+        },
+        {
+          "nodeId": "24",
+          "valveSeriesId": "912582",
+          "maps": [
+            "7976086048",
+            "7976210737"
+          ],
+          "previouslySeenMaps": [
+            "7976086048",
+            "7976210737"
+          ]
+        },
+        {
+          "nodeId": "26",
+          "valveSeriesId": "911689",
+          "maps": [
+            "7972169966",
+            "7972235565",
+            "7972307189"
+          ],
+          "previouslySeenMaps": [
+            "7972169966",
+            "7972235565",
+            "7972307189"
+          ]
+        },
+        {
+          "nodeId": "121",
+          "valveSeriesId": "912850",
+          "maps": [
+            "7977018485",
+            "7977090502",
+            "7977150376"
+          ],
+          "previouslySeenMaps": [
+            "7977018485",
+            "7977090502",
+            "7977150376"
+          ]
+        },
+        {
+          "nodeId": "122",
+          "valveSeriesId": "912881",
+          "maps": [
+            "7977231132",
+            "7977339226",
+            "7977416843"
+          ],
+          "previouslySeenMaps": [
+            "7977231132",
+            "7977339226",
+            "7977416843"
+          ]
+        },
+        {
+          "nodeId": "123",
+          "valveSeriesId": "912900",
+          "maps": [
+            "7977518413",
+            "7977645739",
+            "7977765617"
+          ],
+          "previouslySeenMaps": [
+            "7977518413",
+            "7977645739",
+            "7977765617"
+          ]
+        },
+        {
+          "nodeId": "124",
+          "valveSeriesId": "913088",
+          "maps": [
+            "7978447086",
+            "7978508953"
+          ],
+          "previouslySeenMaps": [
+            "7978447086",
+            "7978508953"
+          ]
+        },
+        {
+          "nodeId": "125",
+          "valveSeriesId": "913114",
+          "maps": [
+            "7978584525",
+            "7978651098"
+          ],
+          "previouslySeenMaps": [
+            "7978584525",
+            "7978651098"
+          ]
+        },
+        {
+          "nodeId": "126",
+          "valveSeriesId": "913124",
+          "maps": [
+            "7978710029",
+            "7978813381",
+            "7978911604"
+          ],
+          "previouslySeenMaps": [
+            "7978710029",
+            "7978813381",
+            "7978911604"
+          ]
+        },
+        {
+          "nodeId": "127",
+          "valveSeriesId": "913383",
+          "maps": [
+            "7979825770",
+            "7979879905"
+          ],
+          "previouslySeenMaps": [
+            "7979825770",
+            "7979879905"
+          ]
+        },
+        {
+          "nodeId": "128",
+          "valveSeriesId": "913405",
+          "maps": [
+            "7979950674",
+            "7980019306"
+          ],
+          "previouslySeenMaps": [
+            "7979950674",
+            "7980019306"
+          ]
+        },
+        {
+          "nodeId": "129",
+          "valveSeriesId": "913424",
+          "maps": [
+            "7980095953",
+            "7980205862",
+            "7980310157"
+          ],
+          "previouslySeenMaps": [
+            "7980095953",
+            "7980205862",
+            "7980310157"
+          ]
+        },
+        {
+          "nodeId": "130",
+          "valveSeriesId": "913651",
+          "maps": [
+            "7981268223",
+            "7981341947"
+          ],
+          "previouslySeenMaps": [
+            "7981268223",
+            "7981341947"
+          ]
+        },
+        {
+          "nodeId": "131",
+          "valveSeriesId": "913641",
+          "maps": [
+            "7981185211",
+            "7981220550"
+          ],
+          "previouslySeenMaps": [
+            "7981185211",
+            "7981220550"
+          ]
+        },
+        {
+          "nodeId": "132",
+          "valveSeriesId": "913667",
+          "maps": [
+            "7981398073",
+            "7981523234",
+            "7981664422"
+          ],
+          "previouslySeenMaps": [
+            "7981398073",
+            "7981523234",
+            "7981664422"
+          ]
+        },
+        {
+          "nodeId": "133",
+          "valveSeriesId": "913712",
+          "maps": [
+            "7981790118",
+            "7981891602",
+            "7981997041"
+          ],
+          "previouslySeenMaps": [
+            "7981790118",
+            "7981891602",
+            "7981997041"
+          ]
+        },
+        {
+          "nodeId": "134",
+          "valveSeriesId": "913970",
+          "maps": [
+            "7982969675",
+            "7983098966",
+            "7983208637"
+          ],
+          "previouslySeenMaps": [
+            "7982969675",
+            "7983098966",
+            "7983208637"
+          ]
+        },
+        {
+          "nodeId": "135",
+          "valveSeriesId": "914036",
+          "maps": [
+            "7983320808",
+            "7983419849"
+          ],
+          "previouslySeenMaps": [
+            "7983320808",
+            "7983419849"
+          ]
+        },
+        {
+          "nodeId": "136",
+          "valveSeriesId": "914345",
+          "maps": [
+            "7984472803",
+            "7984592920",
+            "7984737209"
+          ],
+          "previouslySeenMaps": [
+            "7984472803",
+            "7984592920",
+            "7984737209"
+          ]
+        },
+        {
+          "nodeId": "138",
+          "valveSeriesId": "913913",
+          "maps": [
+            "7982554414",
+            "7982619181",
+            "7982662818"
+          ],
+          "previouslySeenMaps": [
+            "7982554414",
+            "7982619181",
+            "7982662818"
+          ]
+        },
+        {
+          "nodeId": "139",
+          "valveSeriesId": "913942",
+          "maps": [
+            "7982708667",
+            "7982787349",
+            "7982874526"
+          ],
+          "previouslySeenMaps": [
+            "7982708667",
+            "7982787349",
+            "7982874526"
+          ]
+        },
+        {
+          "nodeId": "140",
+          "valveSeriesId": "914291",
+          "maps": [
+            "7984260412",
+            "7984349828"
+          ],
+          "previouslySeenMaps": [
+            "7984260412",
+            "7984349828"
+          ]
+        },
+        {
+          "nodeId": "141",
+          "valveSeriesId": "914219",
+          "maps": [
+            "7984069935",
+            "7984117984",
+            "7984189875"
+          ],
+          "previouslySeenMaps": [
+            "7984069935",
+            "7984117984",
+            "7984189875"
+          ]
+        },
+        {
+          "nodeId": "142",
+          "valveSeriesId": "914478",
+          "maps": [
+            "7984902984",
+            "7985003339",
+            "7985116716"
+          ],
+          "previouslySeenMaps": [
+            "7984902984",
+            "7985003339",
+            "7985116716"
+          ]
+        },
+        {
+          "nodeId": "143",
+          "valveSeriesId": "914632",
+          "maps": [
+            "7985816345",
+            "7985929572",
+            "7986033321"
+          ],
+          "previouslySeenMaps": [
+            "7985816345",
+            "7985929572",
+            "7986033321"
+          ]
+        }
+      ],
+      "emptyValveBo3Nodes": [
+        {
+          "nodeId": 4,
+          "started": false,
+          "completed": false
+        },
+        {
+          "nodeId": 7,
+          "started": true,
+          "completed": true
+        }
+      ],
+      "statuses": {
+        "previously_seen": 41,
+        "time_unresolved": 4
+      },
+      "metadataCandidates": 0,
+      "candidateFraction": 0,
+      "rows": [
+        {
+          "meetingId": "1049940",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "911667"
+          ]
+        },
+        {
+          "meetingId": "1049941",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "911669"
+          ]
+        },
+        {
+          "meetingId": "1049942",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "911696"
+          ]
+        },
+        {
+          "meetingId": "1049943",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "911689"
+          ]
+        },
+        {
+          "meetingId": "1049944",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "911748"
+          ]
+        },
+        {
+          "meetingId": "1049945",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "911722"
+          ]
+        },
+        {
+          "meetingId": "1049947",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "911779"
+          ]
+        },
+        {
+          "meetingId": "1049948",
+          "stage": 14668,
+          "status": "time_unresolved",
+          "candidates": [
+            "912026",
+            "912027"
+          ]
+        },
+        {
+          "meetingId": "1049949",
+          "stage": 14668,
+          "status": "time_unresolved",
+          "candidates": [
+            "912026",
+            "912027"
+          ]
+        },
+        {
+          "meetingId": "1049950",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912048"
+          ]
+        },
+        {
+          "meetingId": "1049951",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912061"
+          ]
+        },
+        {
+          "meetingId": "1049952",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912093"
+          ]
+        },
+        {
+          "meetingId": "1049953",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912118"
+          ]
+        },
+        {
+          "meetingId": "1049954",
+          "stage": 14668,
+          "status": "time_unresolved",
+          "candidates": [
+            "912180",
+            "912204"
+          ]
+        },
+        {
+          "meetingId": "1049955",
+          "stage": 14668,
+          "status": "time_unresolved",
+          "candidates": []
+        },
+        {
+          "meetingId": "1049958",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912443"
+          ]
+        },
+        {
+          "meetingId": "1049959",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912442"
+          ]
+        },
+        {
+          "meetingId": "1049960",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912472"
+          ]
+        },
+        {
+          "meetingId": "1049961",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912488"
+          ]
+        },
+        {
+          "meetingId": "1049962",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912605"
+          ]
+        },
+        {
+          "meetingId": "1049963",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912556"
+          ]
+        },
+        {
+          "meetingId": "1049964",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912582"
+          ]
+        },
+        {
+          "meetingId": "1049965",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912502"
+          ]
+        },
+        {
+          "meetingId": "1049968",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912850"
+          ]
+        },
+        {
+          "meetingId": "1049969",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "913088"
+          ]
+        },
+        {
+          "meetingId": "1049970",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912881"
+          ]
+        },
+        {
+          "meetingId": "1049971",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "913114"
+          ]
+        },
+        {
+          "meetingId": "1049972",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "912900"
+          ]
+        },
+        {
+          "meetingId": "1049974",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "913124"
+          ]
+        },
+        {
+          "meetingId": "1049975",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "913383"
+          ]
+        },
+        {
+          "meetingId": "1049976",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "913405"
+          ]
+        },
+        {
+          "meetingId": "1049977",
+          "stage": 14668,
+          "status": "previously_seen",
+          "candidates": [
+            "913424"
+          ]
+        },
+        {
+          "meetingId": "1049986",
+          "stage": 14685,
+          "status": "previously_seen",
+          "candidates": [
+            "913641"
+          ]
+        },
+        {
+          "meetingId": "1049987",
+          "stage": 14685,
+          "status": "previously_seen",
+          "candidates": [
+            "913651"
+          ]
+        },
+        {
+          "meetingId": "1049988",
+          "stage": 14685,
+          "status": "previously_seen",
+          "candidates": [
+            "913667"
+          ]
+        },
+        {
+          "meetingId": "1049989",
+          "stage": 14685,
+          "status": "previously_seen",
+          "candidates": [
+            "913712"
+          ]
+        },
+        {
+          "meetingId": "1049990",
+          "stage": 14685,
+          "status": "previously_seen",
+          "candidates": [
+            "913970"
+          ]
+        },
+        {
+          "meetingId": "1049991",
+          "stage": 14685,
+          "status": "previously_seen",
+          "candidates": [
+            "914036"
+          ]
+        },
+        {
+          "meetingId": "1049992",
+          "stage": 14685,
+          "status": "previously_seen",
+          "candidates": [
+            "914345"
+          ]
+        },
+        {
+          "meetingId": "1049993",
+          "stage": 14685,
+          "status": "previously_seen",
+          "candidates": [
+            "913913"
+          ]
+        },
+        {
+          "meetingId": "1049994",
+          "stage": 14685,
+          "status": "previously_seen",
+          "candidates": [
+            "913942"
+          ]
+        },
+        {
+          "meetingId": "1049995",
+          "stage": 14685,
+          "status": "previously_seen",
+          "candidates": [
+            "914291"
+          ]
+        },
+        {
+          "meetingId": "1049996",
+          "stage": 14685,
+          "status": "previously_seen",
+          "candidates": [
+            "914219"
+          ]
+        },
+        {
+          "meetingId": "1049997",
+          "stage": 14685,
+          "status": "previously_seen",
+          "candidates": [
+            "914478"
+          ]
+        },
+        {
+          "meetingId": "1049998",
+          "stage": 14685,
+          "status": "previously_seen",
+          "candidates": [
+            "914632"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DreamLeague Season 24 powered by Intel",
+      "leagueId": "17272",
+      "pandaEditionId": "8089",
+      "stages": [
+        {
+          "id": 14830,
+          "name": "Stage 1 - Group A",
+          "tier": "s",
+          "listed": 28,
+          "canceled": 0,
+          "otherFormat": 28,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 14831,
+          "name": "Stage 1 - Group B",
+          "tier": "s",
+          "listed": 28,
+          "canceled": 0,
+          "otherFormat": 28,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 14833,
+          "name": "Stage 2 - Group Stage",
+          "tier": "s",
+          "listed": 29,
+          "canceled": 0,
+          "otherFormat": 0,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 29,
+          "technicalBo3": 0
+        },
+        {
+          "id": 14832,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 4,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 3,
+          "technicalBo3": 0
+        }
+      ],
+      "providerTiers": [
+        "s"
+      ],
+      "listedMeetings": 89,
+      "finishedBo3": 32,
+      "observedOpenDotaBo3": 31,
+      "previouslySeenOpenDotaBo3": 31,
+      "valveBo3NodesWithMaps": 32,
+      "valveBo3NodesWithSeenMap": 32,
+      "valveBo3": [
+        {
+          "nodeId": "57",
+          "valveSeriesId": "921415",
+          "maps": [
+            "8014829806",
+            "8014902934",
+            "8014962401"
+          ],
+          "previouslySeenMaps": [
+            "8014829806",
+            "8014902934",
+            "8014962401"
+          ]
+        },
+        {
+          "nodeId": "58",
+          "valveSeriesId": "923479",
+          "maps": [
+            "8023446689",
+            "8023551388"
+          ],
+          "previouslySeenMaps": [
+            "8023446689",
+            "8023551388"
+          ]
+        },
+        {
+          "nodeId": "59",
+          "valveSeriesId": "923200",
+          "maps": [
+            "8022073219",
+            "8022169035"
+          ],
+          "previouslySeenMaps": [
+            "8022073219",
+            "8022169035"
+          ]
+        },
+        {
+          "nodeId": "60",
+          "valveSeriesId": "922617",
+          "maps": [
+            "8019572135",
+            "8019679799"
+          ],
+          "previouslySeenMaps": [
+            "8019572135",
+            "8019679799"
+          ]
+        },
+        {
+          "nodeId": "61",
+          "valveSeriesId": "921784",
+          "maps": [
+            "8016323810",
+            "8016425064"
+          ],
+          "previouslySeenMaps": [
+            "8016323810",
+            "8016425064"
+          ]
+        },
+        {
+          "nodeId": "62",
+          "valveSeriesId": "922991",
+          "maps": [
+            "8021275162",
+            "8021365873",
+            "8021416504"
+          ],
+          "previouslySeenMaps": [
+            "8021275162",
+            "8021365873",
+            "8021416504"
+          ]
+        },
+        {
+          "nodeId": "63",
+          "valveSeriesId": "922297",
+          "maps": [
+            "8018290710",
+            "8018369934",
+            "8018435024"
+          ],
+          "previouslySeenMaps": [
+            "8018290710",
+            "8018369934",
+            "8018435024"
+          ]
+        },
+        {
+          "nodeId": "64",
+          "valveSeriesId": "923239",
+          "maps": [
+            "8022396496",
+            "8022488183"
+          ],
+          "previouslySeenMaps": [
+            "8022396496",
+            "8022488183"
+          ]
+        },
+        {
+          "nodeId": "65",
+          "valveSeriesId": "921962",
+          "maps": [
+            "8017189664",
+            "8017283095",
+            "8017398362"
+          ],
+          "previouslySeenMaps": [
+            "8017189664",
+            "8017283095",
+            "8017398362"
+          ]
+        },
+        {
+          "nodeId": "66",
+          "valveSeriesId": "921609",
+          "maps": [
+            "8015721625",
+            "8015814406",
+            "8015935909"
+          ],
+          "previouslySeenMaps": [
+            "8015721625",
+            "8015814406",
+            "8015935909"
+          ]
+        },
+        {
+          "nodeId": "67",
+          "valveSeriesId": "923520",
+          "maps": [
+            "8023785272",
+            "8023945110",
+            "8024046426"
+          ],
+          "previouslySeenMaps": [
+            "8023785272",
+            "8023945110",
+            "8024046426"
+          ]
+        },
+        {
+          "nodeId": "68",
+          "valveSeriesId": "922667",
+          "maps": [
+            "8019814167",
+            "8019898177",
+            "8019968420"
+          ],
+          "previouslySeenMaps": [
+            "8019814167",
+            "8019898177",
+            "8019968420"
+          ]
+        },
+        {
+          "nodeId": "69",
+          "valveSeriesId": "922881",
+          "maps": [
+            "8020636511",
+            "8020767830"
+          ],
+          "previouslySeenMaps": [
+            "8020636511",
+            "8020767830"
+          ]
+        },
+        {
+          "nodeId": "70",
+          "valveSeriesId": "921543",
+          "maps": [
+            "8015433695",
+            "8015519857",
+            "8015615203"
+          ],
+          "previouslySeenMaps": [
+            "8015433695",
+            "8015519857",
+            "8015615203"
+          ]
+        },
+        {
+          "nodeId": "71",
+          "valveSeriesId": "921188",
+          "maps": [
+            "8013830085",
+            "8013912017"
+          ],
+          "previouslySeenMaps": [
+            "8013830085",
+            "8013912017"
+          ]
+        },
+        {
+          "nodeId": "72",
+          "valveSeriesId": "922927",
+          "maps": [
+            "8021002636",
+            "8021129866"
+          ],
+          "previouslySeenMaps": [
+            "8021002636",
+            "8021129866"
+          ]
+        },
+        {
+          "nodeId": "73",
+          "valveSeriesId": "922209",
+          "maps": [
+            "8018066865",
+            "8018187764"
+          ],
+          "previouslySeenMaps": [
+            "8018066865",
+            "8018187764"
+          ]
+        },
+        {
+          "nodeId": "74",
+          "valveSeriesId": "922559",
+          "maps": [
+            "8019177827",
+            "8019344340"
+          ],
+          "previouslySeenMaps": [
+            "8019177827",
+            "8019344340"
+          ]
+        },
+        {
+          "nodeId": "75",
+          "valveSeriesId": "922851",
+          "maps": [
+            "8020400910",
+            "8020459703",
+            "8020517372"
+          ],
+          "previouslySeenMaps": [
+            "8020400910",
+            "8020459703",
+            "8020517372"
+          ]
+        },
+        {
+          "nodeId": "76",
+          "valveSeriesId": "922467",
+          "maps": [
+            "8018876444",
+            "8018957268",
+            "8019055926"
+          ],
+          "previouslySeenMaps": [
+            "8018876444",
+            "8018957268",
+            "8019055926"
+          ]
+        },
+        {
+          "nodeId": "77",
+          "valveSeriesId": "921231",
+          "maps": [
+            "8014076717",
+            "8014218908",
+            "8014326286"
+          ],
+          "previouslySeenMaps": [
+            "8014076717",
+            "8014218908",
+            "8014326286"
+          ]
+        },
+        {
+          "nodeId": "78",
+          "valveSeriesId": "923444",
+          "maps": [
+            "8023198798",
+            "8023263489",
+            "8023323084"
+          ],
+          "previouslySeenMaps": [
+            "8023198798",
+            "8023263489",
+            "8023323084"
+          ]
+        },
+        {
+          "nodeId": "79",
+          "valveSeriesId": "922072",
+          "maps": [
+            "8017637141",
+            "8017791697",
+            "8017939749"
+          ],
+          "previouslySeenMaps": [
+            "8017637141",
+            "8017791697",
+            "8017939749"
+          ]
+        },
+        {
+          "nodeId": "80",
+          "valveSeriesId": "923594",
+          "maps": [
+            "8024146851",
+            "8024205263"
+          ],
+          "previouslySeenMaps": [
+            "8024146851",
+            "8024205263"
+          ]
+        },
+        {
+          "nodeId": "81",
+          "valveSeriesId": "923176",
+          "maps": [
+            "8021814206",
+            "8021871164"
+          ],
+          "previouslySeenMaps": [
+            "8021814206",
+            "8021871164"
+          ]
+        },
+        {
+          "nodeId": "82",
+          "valveSeriesId": "923280",
+          "maps": [
+            "8022609387",
+            "8022696821"
+          ],
+          "previouslySeenMaps": [
+            "8022609387",
+            "8022696821"
+          ]
+        },
+        {
+          "nodeId": "83",
+          "valveSeriesId": "921304",
+          "maps": [
+            "8014444044",
+            "8014584231",
+            "8014739929"
+          ],
+          "previouslySeenMaps": [
+            "8014444044",
+            "8014584231",
+            "8014739929"
+          ]
+        },
+        {
+          "nodeId": "84",
+          "valveSeriesId": "921705",
+          "maps": [
+            "8016072997",
+            "8016189082"
+          ],
+          "previouslySeenMaps": [
+            "8016072997",
+            "8016189082"
+          ]
+        },
+        {
+          "nodeId": "89",
+          "valveSeriesId": "923796",
+          "maps": [
+            "8025187844",
+            "8025337855",
+            "8025468831"
+          ],
+          "previouslySeenMaps": [
+            "8025187844",
+            "8025337855",
+            "8025468831"
+          ]
+        },
+        {
+          "nodeId": "85",
+          "valveSeriesId": "924214",
+          "maps": [
+            "8027500320",
+            "8027712452",
+            "8027824663"
+          ],
+          "previouslySeenMaps": [
+            "8027500320",
+            "8027712452",
+            "8027824663"
+          ]
+        },
+        {
+          "nodeId": "87",
+          "valveSeriesId": "924118",
+          "maps": [
+            "8027003149",
+            "8027204751"
+          ],
+          "previouslySeenMaps": [
+            "8027003149",
+            "8027204751"
+          ]
+        },
+        {
+          "nodeId": "88",
+          "valveSeriesId": "924466",
+          "maps": [
+            "8028916514",
+            "8029070932"
+          ],
+          "previouslySeenMaps": [
+            "8028916514",
+            "8029070932"
+          ]
+        }
+      ],
+      "emptyValveBo3Nodes": [],
+      "statuses": {
+        "time_unresolved": 2,
+        "previously_seen": 30
+      },
+      "metadataCandidates": 0,
+      "candidateFraction": 0,
+      "rows": [
+        {
+          "meetingId": "1061964",
+          "stage": 14833,
+          "status": "time_unresolved",
+          "candidates": []
+        },
+        {
+          "meetingId": "1061965",
+          "stage": 14833,
+          "status": "time_unresolved",
+          "candidates": []
+        },
+        {
+          "meetingId": "1061967",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "921304"
+          ]
+        },
+        {
+          "meetingId": "1061968",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "921415"
+          ]
+        },
+        {
+          "meetingId": "1061969",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "921543"
+          ]
+        },
+        {
+          "meetingId": "1061970",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "921609"
+          ]
+        },
+        {
+          "meetingId": "1061971",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "921705"
+          ]
+        },
+        {
+          "meetingId": "1061972",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "921784"
+          ]
+        },
+        {
+          "meetingId": "1061973",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "922072"
+          ]
+        },
+        {
+          "meetingId": "1061974",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "921962"
+          ]
+        },
+        {
+          "meetingId": "1061975",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "922209"
+          ]
+        },
+        {
+          "meetingId": "1061976",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "922297"
+          ]
+        },
+        {
+          "meetingId": "1061978",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "922467"
+          ]
+        },
+        {
+          "meetingId": "1061979",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "922559"
+          ]
+        },
+        {
+          "meetingId": "1061980",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "922617"
+          ]
+        },
+        {
+          "meetingId": "1061981",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "922667"
+          ]
+        },
+        {
+          "meetingId": "1061982",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "922851"
+          ]
+        },
+        {
+          "meetingId": "1061983",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "922881"
+          ]
+        },
+        {
+          "meetingId": "1061985",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "922927"
+          ]
+        },
+        {
+          "meetingId": "1061986",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "922991"
+          ]
+        },
+        {
+          "meetingId": "1061987",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "923176"
+          ]
+        },
+        {
+          "meetingId": "1061988",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "923200"
+          ]
+        },
+        {
+          "meetingId": "1061989",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "923239"
+          ]
+        },
+        {
+          "meetingId": "1061990",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "923280"
+          ]
+        },
+        {
+          "meetingId": "1061991",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "923444"
+          ]
+        },
+        {
+          "meetingId": "1061992",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "923479"
+          ]
+        },
+        {
+          "meetingId": "1061994",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "923520"
+          ]
+        },
+        {
+          "meetingId": "1061995",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "923594"
+          ]
+        },
+        {
+          "meetingId": "1061996",
+          "stage": 14832,
+          "status": "previously_seen",
+          "candidates": [
+            "924214"
+          ]
+        },
+        {
+          "meetingId": "1061997",
+          "stage": 14832,
+          "status": "previously_seen",
+          "candidates": [
+            "924118"
+          ]
+        },
+        {
+          "meetingId": "1061998",
+          "stage": 14832,
+          "status": "previously_seen",
+          "candidates": [
+            "924466"
+          ]
+        },
+        {
+          "meetingId": "1069927",
+          "stage": 14833,
+          "status": "previously_seen",
+          "candidates": [
+            "923796"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ESL One Bangkok 2024 powered by Intel",
+      "leagueId": "17509",
+      "pandaEditionId": "8704",
+      "stages": [
+        {
+          "id": 15525,
+          "name": "Group A",
+          "tier": "s",
+          "listed": 16,
+          "canceled": 0,
+          "otherFormat": 16,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 15526,
+          "name": "Group B",
+          "tier": "s",
+          "listed": 15,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 15413,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 10,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 9,
+          "technicalBo3": 0
+        }
+      ],
+      "providerTiers": [
+        "s"
+      ],
+      "listedMeetings": 41,
+      "finishedBo3": 9,
+      "observedOpenDotaBo3": 9,
+      "previouslySeenOpenDotaBo3": 9,
+      "valveBo3NodesWithMaps": 9,
+      "valveBo3NodesWithSeenMap": 9,
+      "valveBo3": [
+        {
+          "nodeId": "31",
+          "valveSeriesId": "934038",
+          "maps": [
+            "8077886942",
+            "8077928766",
+            "8077976291"
+          ],
+          "previouslySeenMaps": [
+            "8077886942",
+            "8077928766",
+            "8077976291"
+          ]
+        },
+        {
+          "nodeId": "32",
+          "valveSeriesId": "934067",
+          "maps": [
+            "8078037126",
+            "8078097515",
+            "8078156582"
+          ],
+          "previouslySeenMaps": [
+            "8078037126",
+            "8078097515",
+            "8078156582"
+          ]
+        },
+        {
+          "nodeId": "33",
+          "valveSeriesId": "934556",
+          "maps": [
+            "8080792538",
+            "8080862140",
+            "8080947274"
+          ],
+          "previouslySeenMaps": [
+            "8080792538",
+            "8080862140",
+            "8080947274"
+          ]
+        },
+        {
+          "nodeId": "35",
+          "valveSeriesId": "934270",
+          "maps": [
+            "8079176651",
+            "8079228550"
+          ],
+          "previouslySeenMaps": [
+            "8079176651",
+            "8079228550"
+          ]
+        },
+        {
+          "nodeId": "36",
+          "valveSeriesId": "934299",
+          "maps": [
+            "8079327920",
+            "8079370474"
+          ],
+          "previouslySeenMaps": [
+            "8079327920",
+            "8079370474"
+          ]
+        },
+        {
+          "nodeId": "37",
+          "valveSeriesId": "934319",
+          "maps": [
+            "8079490782",
+            "8079670064",
+            "8079759171"
+          ],
+          "previouslySeenMaps": [
+            "8079490782",
+            "8079670064",
+            "8079759171"
+          ]
+        },
+        {
+          "nodeId": "38",
+          "valveSeriesId": "934510",
+          "maps": [
+            "8080604817",
+            "8080662959"
+          ],
+          "previouslySeenMaps": [
+            "8080604817",
+            "8080662959"
+          ]
+        },
+        {
+          "nodeId": "39",
+          "valveSeriesId": "934632",
+          "maps": [
+            "8081123387",
+            "8081265971",
+            "8081398148"
+          ],
+          "previouslySeenMaps": [
+            "8081123387",
+            "8081265971",
+            "8081398148"
+          ]
+        },
+        {
+          "nodeId": "40",
+          "valveSeriesId": "934868",
+          "maps": [
+            "8082223614",
+            "8082298912",
+            "8082397846"
+          ],
+          "previouslySeenMaps": [
+            "8082223614",
+            "8082298912",
+            "8082397846"
+          ]
+        }
+      ],
+      "emptyValveBo3Nodes": [],
+      "statuses": {
+        "previously_seen": 9
+      },
+      "metadataCandidates": 0,
+      "candidateFraction": 0,
+      "rows": [
+        {
+          "meetingId": "1083778",
+          "stage": 15413,
+          "status": "previously_seen",
+          "candidates": [
+            "934038"
+          ]
+        },
+        {
+          "meetingId": "1083779",
+          "stage": 15413,
+          "status": "previously_seen",
+          "candidates": [
+            "934067"
+          ]
+        },
+        {
+          "meetingId": "1083780",
+          "stage": 15413,
+          "status": "previously_seen",
+          "candidates": [
+            "934556"
+          ]
+        },
+        {
+          "meetingId": "1083782",
+          "stage": 15413,
+          "status": "previously_seen",
+          "candidates": [
+            "934270"
+          ]
+        },
+        {
+          "meetingId": "1083783",
+          "stage": 15413,
+          "status": "previously_seen",
+          "candidates": [
+            "934299"
+          ]
+        },
+        {
+          "meetingId": "1083785",
+          "stage": 15413,
+          "status": "previously_seen",
+          "candidates": [
+            "934319"
+          ]
+        },
+        {
+          "meetingId": "1083786",
+          "stage": 15413,
+          "status": "previously_seen",
+          "candidates": [
+            "934510"
+          ]
+        },
+        {
+          "meetingId": "1083787",
+          "stage": 15413,
+          "status": "previously_seen",
+          "candidates": [
+            "934632"
+          ]
+        },
+        {
+          "meetingId": "1083788",
+          "stage": 15413,
+          "status": "previously_seen",
+          "candidates": [
+            "934868"
+          ]
+        }
+      ]
+    }
+  ],
+  "maps": 950,
+  "finishedBo3": 193,
+  "metadataCandidates": 0,
+  "independentSeriesAdmitted": 0,
+  "registrationAllowed": false
+}
