@@ -38,8 +38,8 @@ export function membership(maps, grid) {
     info.maps.length === ids.length && ids.every(id => info.maps.includes(id)) ? 'series_list_only' : 'unresolved';
 }
 
-export function review(input) {
-  assert.equal(input.format, 'bo3-2021-calendar-input-v1');
+export function reviewCalendar(input, {year, inputSha256, events, placementReview, disclosedFixtures}) {
+  assert.equal(input.format, 'bo3-'+year+'-calendar-input-v1');
   const {inventory} = input.registry;
   const nativeMap = new Map(input.maps.rows.map(m => [m.match_id,m]));
   assert(input.maps.rows.length && input.maps.rows.every(m => m.total === nativeMap.size));
@@ -92,8 +92,12 @@ export function review(input) {
   const matches = editions.flatMap(e=>e.matches);
   assert.equal(new Set(matches.map(m=>m.meetingId)).size,matches.length);
   assert.equal(matches.filter(m=>m.direct).length,disclosedFixtures.length);
-  return {format:'bo3-2021-calendar-review-v1',inputSha256,registryRevisions:input.registry.revisions,
+  return {format:'bo3-'+year+'-calendar-review-v1',inputSha256,registryRevisions:input.registry.revisions,
     registryObservedAt:input.registry.observedAt,editions,independentSeriesAdmitted:0};
+}
+
+export function review(input) {
+  return reviewCalendar(input, {year:2021,inputSha256,events,placementReview,disclosedFixtures});
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

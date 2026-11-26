@@ -1,0 +1,90 @@
+{
+  "format": "bo3-animajor-calendar-disclosures-v1",
+  "historySha256": "2b7ac346f16ae345a89c4cdeeb6ad16cdc2ca141f62522ffb3a08487e1c429a9",
+  "disclosureSha256": "3d63a44a699b8789dedf082a2dc18ecdeaa7d68b5e6b56aaf40de53c48a98e40",
+  "edition": "3628",
+  "leagueId": "12964",
+  "matches": [
+    {
+      "meetingId": "593768",
+      "stage": 6098,
+      "seriesId": "568473",
+      "mapIds": [
+        "6036054100",
+        "6036109553",
+        "6036146532"
+      ],
+      "scheduleStatus": "requires_identity_evidence",
+      "membership": "verified_node",
+      "registered": false,
+      "direct": false,
+      "placementReview": true,
+      "disclosure": "ELIMINATION_BEFORE_KNOWN_FINAL"
+    },
+    {
+      "meetingId": "593772",
+      "stage": 6098,
+      "seriesId": "568571",
+      "mapIds": [
+        "6036747392",
+        "6036850305",
+        "6036978461"
+      ],
+      "scheduleStatus": "requires_identity_evidence",
+      "membership": "verified_node",
+      "registered": false,
+      "direct": false,
+      "placementReview": true,
+      "disclosure": "ELIMINATION_BEFORE_KNOWN_FINAL"
+    },
+    {
+      "meetingId": "593774",
+      "stage": 6098,
+      "seriesId": "568815",
+      "mapIds": [
+        "6038118011",
+        "6038190628"
+      ],
+      "scheduleStatus": "requires_identity_evidence",
+      "membership": "verified_node",
+      "registered": false,
+      "direct": false,
+      "placementReview": true,
+      "disclosure": "ELIMINATION_BEFORE_KNOWN_FINAL"
+    },
+    {
+      "meetingId": "593776",
+      "stage": 6098,
+      "seriesId": "568895",
+      "mapIds": [
+        "6038642649",
+        "6038753175",
+        "6038835198"
+      ],
+      "scheduleStatus": "requires_identity_evidence",
+      "membership": "verified_node",
+      "registered": false,
+      "direct": false,
+      "placementReview": true,
+      "disclosure": "ELIMINATION_BEFORE_KNOWN_FINAL"
+    },
+    {
+      "meetingId": "593777",
+      "stage": 6098,
+      "seriesId": "569210",
+      "mapIds": [
+        "6040147446",
+        "6040270220",
+        "6040431300"
+      ],
+      "scheduleStatus": "requires_identity_evidence",
+      "membership": "verified_node",
+      "registered": false,
+      "direct": true,
+      "placementReview": true,
+      "disclosure": "ELIMINATION_BEFORE_KNOWN_FINAL"
+    }
+  ],
+  "newlyExcluded": 4,
+  "independentSeriesAdmitted": 0
+}
