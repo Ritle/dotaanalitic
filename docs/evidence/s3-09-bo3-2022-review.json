@@ -1,0 +1,4304 @@
+{
+  "format": "bo3-2022-schedule-and-roster-review-v1",
+  "digests": {
+    "input": "f03e3abd129ef92aed858514581d26dbd0f62ee54e05b32808136bcc3298b18d",
+    "previous": "45101b4bf9061b6868de543586692231339194b769293b885ea631ef54444c82"
+  },
+  "registryObservedAt": "2026-11-26T14:04:01.982Z",
+  "revisions": [
+    "46f33cd082e1f89bb5dd15faeed829a953c8802046b7fcf7f02a1623da0d0481",
+    "657ef8fee7e5b1418daa87a689c9f26d3c8b3e53fc493172d001902e3972dbb3",
+    "87b5ee88e2cc8ba346faaf7be23ef5d270c636b4d270868ff4f08a1efa651791",
+    "87cfe7aa6dafde3d886d806263a4220d5b6cd0ecdc1e1f8443f1a2ecd995775c",
+    "a46d1d1f5c2e8ba81db33e599f3bebf9d6a63a60c7fad064d10e30c031ee9027",
+    "b3b624a96a7ceb65ff7adcfb9089eb58d0f5a0332e460223f114bd783d1db88e",
+    "bd777386c576295bb8d3b0015a1ed47086cd244572f7f7b7e10a1a0ce8902113",
+    "c163e736ef0e706cd4f297da846b5052bc2a2e14b4d0860038e92bb5f424ac9a",
+    "f46d2f2819e501f23634613fff5b917bfd49468f6a4c9640b9803595655c3eec"
+  ],
+  "identityObservedAt": "2026-11-26T14:06:49.307Z",
+  "editions": [
+    {
+      "name": "GAMERS GALAXY Invitational Series Dubai 2022",
+      "leagueId": "13994",
+      "edition": "4435",
+      "listed": 30,
+      "stages": [
+        {
+          "id": 7652,
+          "name": "Group B",
+          "tier": "a",
+          "listed": 9,
+          "canceled": 3,
+          "otherFormat": 6,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 7651,
+          "name": "Group A",
+          "tier": "a",
+          "listed": 11,
+          "canceled": 0,
+          "otherFormat": 11,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 7664,
+          "name": "Play-In",
+          "tier": "a",
+          "listed": 2,
+          "canceled": 0,
+          "otherFormat": 0,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 2,
+          "technicalBo3": 0
+        },
+        {
+          "id": 7665,
+          "name": "Playoffs",
+          "tier": "a",
+          "listed": 8,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 7,
+          "technicalBo3": 0
+        }
+      ],
+      "finishedBo3": 9,
+      "initial": 6,
+      "bound": 6,
+      "unbound": [],
+      "fullRosters": 6,
+      "numericHistory": 6,
+      "tenVerified": 1,
+      "verifiedHistory": 0,
+      "finalistHold": 0,
+      "forced": 0,
+      "matches": [
+        {
+          "meetingId": "624711",
+          "stage": 7664,
+          "status": "time_unresolved",
+          "candidates": []
+        },
+        {
+          "meetingId": "624712",
+          "stage": 7664,
+          "status": "schedule_bound",
+          "candidates": [
+            "647515"
+          ],
+          "seriesId": "647515",
+          "firstMap": "6458717536",
+          "startedAt": "2022-03-03T15:16:18.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "87278757",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 27,
+              "verified": 4
+            },
+            {
+              "account": "121769650",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "89117038",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "84772440",
+              "numeric": 17,
+              "verified": 0
+            },
+            {
+              "account": "38628747",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "238239590",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "126212866",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "145550466",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "97658618",
+              "numeric": 14,
+              "verified": 2
+            }
+          ]
+        },
+        {
+          "meetingId": "624713",
+          "stage": 7665,
+          "status": "schedule_bound",
+          "candidates": [
+            "647740"
+          ],
+          "seriesId": "647740",
+          "firstMap": "6459689683",
+          "startedAt": "2022-03-04T10:05:48.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "117483894",
+              "numeric": 7,
+              "verified": 0
+            },
+            {
+              "account": "183719386",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "105248644",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "34505203",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "82262664",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "101356886",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "113995822",
+              "numeric": 14,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "624714",
+          "stage": 7665,
+          "status": "schedule_bound",
+          "candidates": [
+            "647759"
+          ],
+          "seriesId": "647759",
+          "firstMap": "6459915003",
+          "startedAt": "2022-03-04T13:10:54.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "10366616",
+              "numeric": 18,
+              "verified": 0
+            },
+            {
+              "account": "100058342",
+              "numeric": 18,
+              "verified": 0
+            },
+            {
+              "account": "94786276",
+              "numeric": 18,
+              "verified": 0
+            },
+            {
+              "account": "86698277",
+              "numeric": 18,
+              "verified": 0
+            },
+            {
+              "account": "103735745",
+              "numeric": 22,
+              "verified": 4
+            },
+            {
+              "account": "392565237",
+              "numeric": 8,
+              "verified": 3
+            },
+            {
+              "account": "155494381",
+              "numeric": 8,
+              "verified": 3
+            },
+            {
+              "account": "156328257",
+              "numeric": 8,
+              "verified": 3
+            },
+            {
+              "account": "100594231",
+              "numeric": 8,
+              "verified": 3
+            },
+            {
+              "account": "324277900",
+              "numeric": 8,
+              "verified": 3
+            }
+          ]
+        },
+        {
+          "meetingId": "624715",
+          "stage": 7665,
+          "status": "previously_seen",
+          "candidates": [
+            "647807"
+          ]
+        },
+        {
+          "meetingId": "624716",
+          "stage": 7665,
+          "status": "schedule_bound",
+          "candidates": [
+            "647991"
+          ],
+          "seriesId": "647991",
+          "firstMap": "6461239818",
+          "startedAt": "2022-03-05T09:57:41.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "87278757",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 27,
+              "verified": 4
+            },
+            {
+              "account": "121769650",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "89117038",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "84772440",
+              "numeric": 17,
+              "verified": 0
+            },
+            {
+              "account": "392565237",
+              "numeric": 8,
+              "verified": 3
+            },
+            {
+              "account": "155494381",
+              "numeric": 8,
+              "verified": 3
+            },
+            {
+              "account": "156328257",
+              "numeric": 8,
+              "verified": 3
+            },
+            {
+              "account": "100594231",
+              "numeric": 8,
+              "verified": 3
+            },
+            {
+              "account": "324277900",
+              "numeric": 8,
+              "verified": 3
+            }
+          ]
+        },
+        {
+          "meetingId": "624717",
+          "stage": 7665,
+          "status": "previously_seen",
+          "candidates": [
+            "648085"
+          ]
+        },
+        {
+          "meetingId": "624718",
+          "stage": 7665,
+          "status": "schedule_bound",
+          "candidates": [
+            "648020"
+          ],
+          "seriesId": "648020",
+          "firstMap": "6461507534",
+          "startedAt": "2022-03-05T12:58:21.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "105248644",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "34505203",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "82262664",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "101356886",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "113995822",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "10366616",
+              "numeric": 18,
+              "verified": 0
+            },
+            {
+              "account": "100058342",
+              "numeric": 18,
+              "verified": 0
+            },
+            {
+              "account": "94786276",
+              "numeric": 18,
+              "verified": 0
+            },
+            {
+              "account": "86698277",
+              "numeric": 18,
+              "verified": 0
+            },
+            {
+              "account": "103735745",
+              "numeric": 22,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "624719",
+          "stage": 7665,
+          "status": "schedule_bound",
+          "candidates": [
+            "648350"
+          ],
+          "seriesId": "648350",
+          "firstMap": "6463097205",
+          "startedAt": "2022-03-06T10:53:52.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "105248644",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "34505203",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "82262664",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "101356886",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "113995822",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "392565237",
+              "numeric": 8,
+              "verified": 3
+            },
+            {
+              "account": "100594231",
+              "numeric": 8,
+              "verified": 3
+            },
+            {
+              "account": "324277900",
+              "numeric": 8,
+              "verified": 3
+            },
+            {
+              "account": "156328257",
+              "numeric": 8,
+              "verified": 3
+            },
+            {
+              "account": "155494381",
+              "numeric": 8,
+              "verified": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ESL One Stockholm 2022",
+      "leagueId": "14173",
+      "edition": "4636",
+      "listed": 66,
+      "stages": [
+        {
+          "id": 8078,
+          "name": "Group A",
+          "tier": "s",
+          "listed": 21,
+          "canceled": 0,
+          "otherFormat": 21,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 8079,
+          "name": "Group B",
+          "tier": "s",
+          "listed": 27,
+          "canceled": 6,
+          "otherFormat": 21,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 8069,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 18,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 17,
+          "technicalBo3": 0
+        }
+      ],
+      "finishedBo3": 17,
+      "initial": 15,
+      "bound": 15,
+      "unbound": [],
+      "fullRosters": 15,
+      "numericHistory": 15,
+      "tenVerified": 5,
+      "verifiedHistory": 1,
+      "finalistHold": 8,
+      "forced": 6,
+      "matches": [
+        {
+          "meetingId": "631603",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "669060"
+          ],
+          "seriesId": "669060",
+          "firstMap": "6578354994",
+          "startedAt": "2022-05-20T10:00:10.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "292921272",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "157989498",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "119631156",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "164685175",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "153836240",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "117421467",
+              "numeric": 10,
+              "verified": 0
+            },
+            {
+              "account": "195108598",
+              "numeric": 10,
+              "verified": 0
+            },
+            {
+              "account": "235505993",
+              "numeric": 10,
+              "verified": 0
+            },
+            {
+              "account": "106305042",
+              "numeric": 10,
+              "verified": 0
+            },
+            {
+              "account": "177411785",
+              "numeric": 10,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "631604",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "669098"
+          ],
+          "seriesId": "669098",
+          "firstMap": "6578674296",
+          "startedAt": "2022-05-20T14:09:48.000Z",
+          "binding": "map_intervals",
+          "finalistHold": true,
+          "disclosure": "ELIMINATION_BEFORE_KNOWN_FINAL",
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "183719386",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "88271237",
+              "numeric": 22,
+              "verified": 4
+            },
+            {
+              "account": "93618577",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 14,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "631605",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "669374"
+          ],
+          "seriesId": "669374",
+          "firstMap": "6579931950",
+          "startedAt": "2022-05-21T10:04:18.000Z",
+          "binding": "map_intervals",
+          "finalistHold": true,
+          "disclosure": "ELIMINATION_BEFORE_KNOWN_FINAL",
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "183719386",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "88271237",
+              "numeric": 22,
+              "verified": 4
+            },
+            {
+              "account": "93618577",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "155332459",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "408729743",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "352545711",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "117089283",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "339235645",
+              "numeric": 9,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "631606",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "669194"
+          ],
+          "seriesId": "669194",
+          "firstMap": "6579091075",
+          "startedAt": "2022-05-20T18:42:49.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "91730177",
+              "numeric": 22,
+              "verified": 0
+            },
+            {
+              "account": "116934015",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "97590558",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "190826739",
+              "numeric": 22,
+              "verified": 0
+            },
+            {
+              "account": "16497807",
+              "numeric": 24,
+              "verified": 0
+            },
+            {
+              "account": "292921272",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "119631156",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "164685175",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "157989498",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "153836240",
+              "numeric": 16,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "631607",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "669427"
+          ],
+          "seriesId": "669427",
+          "firstMap": "6580245004",
+          "startedAt": "2022-05-21T13:41:25.000Z",
+          "binding": "map_intervals",
+          "finalistHold": true,
+          "disclosure": "ONLY_ONE_PARTICIPANT_IN_KNOWN_FINAL",
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "38628747",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "238239590",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "126212866",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "145550466",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "97658618",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "10366616",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "100058342",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "94786276",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "86698277",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "103735745",
+              "numeric": 27,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "631608",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "669498"
+          ],
+          "seriesId": "669498",
+          "firstMap": "6580625364",
+          "startedAt": "2022-05-21T17:43:57.000Z",
+          "binding": "map_intervals",
+          "finalistHold": true,
+          "disclosure": "ELIMINATION_BEFORE_KNOWN_FINAL",
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "91730177",
+              "numeric": 22,
+              "verified": 0
+            },
+            {
+              "account": "116934015",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "97590558",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "190826739",
+              "numeric": 22,
+              "verified": 0
+            },
+            {
+              "account": "16497807",
+              "numeric": 24,
+              "verified": 0
+            },
+            {
+              "account": "183719386",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "88271237",
+              "numeric": 22,
+              "verified": 4
+            },
+            {
+              "account": "93618577",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 14,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "631609",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "669715"
+          ],
+          "seriesId": "669715",
+          "firstMap": "6581622092",
+          "startedAt": "2022-05-22T10:00:08.000Z",
+          "binding": "map_intervals",
+          "finalistHold": true,
+          "disclosure": "ELIMINATION_BEFORE_KNOWN_FINAL",
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "10366616",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "100058342",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "94786276",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "86698277",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "103735745",
+              "numeric": 27,
+              "verified": 4
+            },
+            {
+              "account": "183719386",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "88271237",
+              "numeric": 22,
+              "verified": 4
+            },
+            {
+              "account": "93618577",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 14,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "631881",
+          "stage": 8069,
+          "status": "previously_seen",
+          "candidates": [
+            "668020"
+          ]
+        },
+        {
+          "meetingId": "631882",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "668051"
+          ],
+          "seriesId": "668051",
+          "firstMap": "6572937926",
+          "startedAt": "2022-05-16T13:10:00.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "117421467",
+              "numeric": 10,
+              "verified": 0
+            },
+            {
+              "account": "195108598",
+              "numeric": 10,
+              "verified": 0
+            },
+            {
+              "account": "235505993",
+              "numeric": 10,
+              "verified": 0
+            },
+            {
+              "account": "106305042",
+              "numeric": 10,
+              "verified": 0
+            },
+            {
+              "account": "177411785",
+              "numeric": 10,
+              "verified": 0
+            },
+            {
+              "account": "155332459",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "408729743",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "352545711",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "117089283",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "339235645",
+              "numeric": 9,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "631883",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "668094"
+          ],
+          "seriesId": "668094",
+          "firstMap": "6573291227",
+          "startedAt": "2022-05-16T16:56:59.000Z",
+          "binding": "map_intervals",
+          "finalistHold": true,
+          "disclosure": "SCOPE_REVIEW",
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "183719386",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "88271237",
+              "numeric": 22,
+              "verified": 4
+            },
+            {
+              "account": "167976729",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "38628747",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "238239590",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "126212866",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "145550466",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "97658618",
+              "numeric": 14,
+              "verified": 2
+            }
+          ]
+        },
+        {
+          "meetingId": "631884",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "668138"
+          ],
+          "seriesId": "668138",
+          "firstMap": "6573503063",
+          "startedAt": "2022-05-16T19:44:59.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "91730177",
+              "numeric": 22,
+              "verified": 0
+            },
+            {
+              "account": "116934015",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "97590558",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "190826739",
+              "numeric": 22,
+              "verified": 0
+            },
+            {
+              "account": "16497807",
+              "numeric": 24,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "631885",
+          "stage": 8069,
+          "status": "previously_seen",
+          "candidates": [
+            "668267"
+          ]
+        },
+        {
+          "meetingId": "631886",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "668295"
+          ],
+          "seriesId": "668295",
+          "firstMap": "6574385083",
+          "startedAt": "2022-05-17T13:35:08.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "117421467",
+              "numeric": 10,
+              "verified": 0
+            },
+            {
+              "account": "195108598",
+              "numeric": 10,
+              "verified": 0
+            },
+            {
+              "account": "235505993",
+              "numeric": 10,
+              "verified": 0
+            },
+            {
+              "account": "106305042",
+              "numeric": 10,
+              "verified": 0
+            },
+            {
+              "account": "177411785",
+              "numeric": 10,
+              "verified": 0
+            },
+            {
+              "account": "54580962",
+              "numeric": 22,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 24,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 22,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 20,
+              "verified": 0
+            },
+            {
+              "account": "72312627",
+              "numeric": 24,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "631887",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "668354"
+          ],
+          "seriesId": "668354",
+          "firstMap": "6574739883",
+          "startedAt": "2022-05-17T17:22:09.000Z",
+          "binding": "map_intervals",
+          "finalistHold": true,
+          "disclosure": "ELIMINATION_BEFORE_KNOWN_FINAL",
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "183719386",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "88271237",
+              "numeric": 22,
+              "verified": 4
+            },
+            {
+              "account": "167976729",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 14,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "631888",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "668524"
+          ],
+          "seriesId": "668524",
+          "firstMap": "6575506610",
+          "startedAt": "2022-05-18T10:00:05.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": true,
+          "shortHistory": []
+        },
+        {
+          "meetingId": "631889",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "668557"
+          ],
+          "seriesId": "668557",
+          "firstMap": "6575811382",
+          "startedAt": "2022-05-18T13:55:14.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "155332459",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "408729743",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "352545711",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "117089283",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "339235645",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "10366616",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "100058342",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "94786276",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "86698277",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "103735745",
+              "numeric": 27,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "631890",
+          "stage": 8069,
+          "status": "schedule_bound",
+          "candidates": [
+            "668626"
+          ],
+          "seriesId": "668626",
+          "firstMap": "6576116877",
+          "startedAt": "2022-05-18T17:19:09.000Z",
+          "binding": "map_intervals",
+          "finalistHold": true,
+          "disclosure": "SCOPE_REVIEW",
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "38628747",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "238239590",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "126212866",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "145550466",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "97658618",
+              "numeric": 14,
+              "verified": 2
+            },
+            {
+              "account": "91730177",
+              "numeric": 22,
+              "verified": 0
+            },
+            {
+              "account": "116934015",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "97590558",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "190826739",
+              "numeric": 22,
+              "verified": 0
+            },
+            {
+              "account": "16497807",
+              "numeric": 24,
+              "verified": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Riyadh Masters 2022",
+      "leagueId": "14391",
+      "edition": "4857",
+      "listed": 25,
+      "stages": [
+        {
+          "id": 8503,
+          "name": "Group A",
+          "tier": "a",
+          "listed": 10,
+          "canceled": 0,
+          "otherFormat": 10,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 8504,
+          "name": "Group B",
+          "tier": "a",
+          "listed": 10,
+          "canceled": 0,
+          "otherFormat": 10,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 8505,
+          "name": "Playoffs",
+          "tier": "a",
+          "listed": 5,
+          "canceled": 0,
+          "otherFormat": 0,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 5,
+          "technicalBo3": 0
+        }
+      ],
+      "finishedBo3": 5,
+      "initial": 2,
+      "bound": 2,
+      "unbound": [],
+      "fullRosters": 2,
+      "numericHistory": 2,
+      "tenVerified": 0,
+      "verifiedHistory": 0,
+      "finalistHold": 0,
+      "forced": 0,
+      "matches": [
+        {
+          "meetingId": "641985",
+          "stage": 8505,
+          "status": "schedule_bound",
+          "candidates": [
+            "688048"
+          ],
+          "seriesId": "688048",
+          "firstMap": "6674445805",
+          "startedAt": "2022-07-23T14:28:19.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "898754153",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "173978074",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "118134220",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "157475523",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "111114687",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "105248644",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 27,
+              "verified": 4
+            },
+            {
+              "account": "82262664",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "101356886",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "34505203",
+              "numeric": 19,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "641986",
+          "stage": 8505,
+          "status": "previously_seen",
+          "candidates": [
+            "688173"
+          ]
+        },
+        {
+          "meetingId": "641987",
+          "stage": 8505,
+          "status": "schedule_bound",
+          "candidates": [
+            "688378"
+          ],
+          "seriesId": "688378",
+          "firstMap": "6675726202",
+          "startedAt": "2022-07-24T10:59:40.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "898754153",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "173978074",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "118134220",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "157475523",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "111114687",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "183719386",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "90125566",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 27,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "641988",
+          "stage": 8505,
+          "status": "previously_seen",
+          "candidates": [
+            "688454"
+          ]
+        },
+        {
+          "meetingId": "641990",
+          "stage": 8505,
+          "status": "previously_seen",
+          "candidates": [
+            "688559"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PGL Arlington Major 2022",
+      "leagueId": "14417",
+      "edition": "4910",
+      "listed": 82,
+      "stages": [
+        {
+          "id": 8607,
+          "name": "Group A",
+          "tier": "s",
+          "listed": 36,
+          "canceled": 0,
+          "otherFormat": 36,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 8608,
+          "name": "Group B",
+          "tier": "s",
+          "listed": 28,
+          "canceled": 0,
+          "otherFormat": 28,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 8676,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 18,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 17,
+          "technicalBo3": 0
+        }
+      ],
+      "finishedBo3": 17,
+      "initial": 13,
+      "bound": 12,
+      "unbound": [
+        "693616"
+      ],
+      "fullRosters": 12,
+      "numericHistory": 12,
+      "tenVerified": 2,
+      "verifiedHistory": 0,
+      "finalistHold": 0,
+      "forced": 0,
+      "matches": [
+        {
+          "meetingId": "644765",
+          "stage": 8676,
+          "status": "schedule_bound",
+          "candidates": [
+            "693421"
+          ],
+          "seriesId": "693421",
+          "firstMap": "6699654301",
+          "startedAt": "2022-08-09T15:00:38.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "898754153",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "173978074",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "118134220",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "157475523",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "111114687",
+              "numeric": 12,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "644766",
+          "stage": 8676,
+          "status": "schedule_bound",
+          "candidates": [
+            "693470"
+          ],
+          "seriesId": "693470",
+          "firstMap": "6699866232",
+          "startedAt": "2022-08-09T17:33:13.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "183719386",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "88271237",
+              "numeric": 22,
+              "verified": 4
+            },
+            {
+              "account": "93618577",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 27,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 17,
+              "verified": 2
+            }
+          ]
+        },
+        {
+          "meetingId": "644767",
+          "stage": 8676,
+          "status": "previously_seen",
+          "candidates": [
+            "693571"
+          ]
+        },
+        {
+          "meetingId": "644768",
+          "stage": 8676,
+          "status": "time_unresolved",
+          "candidates": []
+        },
+        {
+          "meetingId": "644769",
+          "stage": 8676,
+          "status": "schedule_bound",
+          "candidates": [
+            "693980"
+          ],
+          "seriesId": "693980",
+          "firstMap": "6702442824",
+          "startedAt": "2022-08-11T15:01:42.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "292921272",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "164685175",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "119631156",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "157989498",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "153836240",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "238239590",
+              "numeric": 17,
+              "verified": 2
+            },
+            {
+              "account": "145550466",
+              "numeric": 17,
+              "verified": 2
+            },
+            {
+              "account": "97658618",
+              "numeric": 17,
+              "verified": 2
+            }
+          ]
+        },
+        {
+          "meetingId": "644770",
+          "stage": 8676,
+          "status": "schedule_bound",
+          "candidates": [
+            "693820"
+          ],
+          "seriesId": "693820",
+          "firstMap": "6701544513",
+          "startedAt": "2022-08-10T22:29:50.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "311360822",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "106863163",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "94738847",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "139876032",
+              "numeric": 15,
+              "verified": 2
+            },
+            {
+              "account": "94296097",
+              "numeric": 13,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "644771",
+          "stage": 8676,
+          "status": "schedule_bound",
+          "candidates": [
+            "693781"
+          ],
+          "seriesId": "693781",
+          "firstMap": "6701351134",
+          "startedAt": "2022-08-10T19:10:49.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "126212866",
+              "numeric": 17,
+              "verified": 2
+            },
+            {
+              "account": "86745912",
+              "numeric": 24,
+              "verified": 0
+            },
+            {
+              "account": "154715080",
+              "numeric": 24,
+              "verified": 0
+            },
+            {
+              "account": "124801257",
+              "numeric": 20,
+              "verified": 0
+            },
+            {
+              "account": "94155156",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 24,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "644772",
+          "stage": 8676,
+          "status": "schedule_bound",
+          "candidates": [
+            "693720"
+          ],
+          "seriesId": "693720",
+          "firstMap": "6701044160",
+          "startedAt": "2022-08-10T15:18:45.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 28,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 28,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 26,
+              "verified": 0
+            },
+            {
+              "account": "72312627",
+              "numeric": 30,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "644773",
+          "stage": 8676,
+          "status": "schedule_bound",
+          "candidates": [
+            "694365"
+          ],
+          "seriesId": "694365",
+          "firstMap": "6704207370",
+          "startedAt": "2022-08-12T18:36:30.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "292921272",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "157989498",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "119631156",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "164685175",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "153836240",
+              "numeric": 16,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "644774",
+          "stage": 8676,
+          "status": "schedule_bound",
+          "candidates": [
+            "694272"
+          ],
+          "seriesId": "694272",
+          "firstMap": "6703895960",
+          "startedAt": "2022-08-12T15:00:52.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "126212866",
+              "numeric": 17,
+              "verified": 2
+            }
+          ]
+        },
+        {
+          "meetingId": "644775",
+          "stage": 8676,
+          "status": "schedule_bound",
+          "candidates": [
+            "694038"
+          ],
+          "seriesId": "694038",
+          "firstMap": "6702750795",
+          "startedAt": "2022-08-11T18:54:39.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "898754153",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "173978074",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "118134220",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "157475523",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "111114687",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "183719386",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "88271237",
+              "numeric": 22,
+              "verified": 4
+            },
+            {
+              "account": "401792574",
+              "numeric": 27,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "644776",
+          "stage": 8676,
+          "status": "previously_seen",
+          "candidates": [
+            "694088"
+          ]
+        },
+        {
+          "meetingId": "644777",
+          "stage": 8676,
+          "status": "schedule_bound",
+          "candidates": [
+            "694644"
+          ],
+          "seriesId": "694644",
+          "firstMap": "6705491479",
+          "startedAt": "2022-08-13T15:04:20.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "183719386",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "88271237",
+              "numeric": 22,
+              "verified": 4
+            },
+            {
+              "account": "167976729",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 27,
+              "verified": 0
+            },
+            {
+              "account": "119631156",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "157989498",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "153836240",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "292921272",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "164685175",
+              "numeric": 16,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "644778",
+          "stage": 8676,
+          "status": "schedule_bound",
+          "candidates": [
+            "694421"
+          ],
+          "seriesId": "694421",
+          "firstMap": "6704430831",
+          "startedAt": "2022-08-12T22:05:21.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "126212866",
+              "numeric": 17,
+              "verified": 2
+            },
+            {
+              "account": "148215639",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "107803494",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 15,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "644779",
+          "stage": 8676,
+          "status": "schedule_bound",
+          "candidates": [
+            "694783"
+          ],
+          "seriesId": "694783",
+          "firstMap": "6706053009",
+          "startedAt": "2022-08-13T22:13:40.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "183719386",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "88271237",
+              "numeric": 22,
+              "verified": 4
+            },
+            {
+              "account": "167976729",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 27,
+              "verified": 0
+            },
+            {
+              "account": "148215639",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "107803494",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 15,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "644780",
+          "stage": 8676,
+          "status": "previously_seen",
+          "candidates": [
+            "694738"
+          ]
+        },
+        {
+          "meetingId": "644781",
+          "stage": 8676,
+          "status": "time_unresolved",
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "name": "ESL One Malaysia  2022",
+      "leagueId": "14388",
+      "edition": "4960",
+      "listed": 40,
+      "stages": [
+        {
+          "id": 8736,
+          "name": "Group A",
+          "tier": "a",
+          "listed": 15,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 8737,
+          "name": "Group B",
+          "tier": "a",
+          "listed": 15,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 8738,
+          "name": "Playoffs",
+          "tier": "a",
+          "listed": 10,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 9,
+          "technicalBo3": 0
+        }
+      ],
+      "finishedBo3": 9,
+      "initial": 9,
+      "bound": 9,
+      "unbound": [],
+      "fullRosters": 9,
+      "numericHistory": 9,
+      "tenVerified": 2,
+      "verifiedHistory": 0,
+      "finalistHold": 6,
+      "forced": 4,
+      "matches": [
+        {
+          "meetingId": "645800",
+          "stage": 8738,
+          "status": "schedule_bound",
+          "candidates": [
+            "698316",
+            "698317"
+          ],
+          "seriesId": "698317",
+          "firstMap": "6723461082",
+          "startedAt": "2022-08-25T10:10:05.000Z",
+          "binding": "parallel_opponents",
+          "finalistHold": true,
+          "disclosure": "SCOPE_REVIEW",
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "389022189",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "148215639",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "107803494",
+              "numeric": 15,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "645801",
+          "stage": 8738,
+          "status": "schedule_bound",
+          "candidates": [
+            "698316",
+            "698317"
+          ],
+          "seriesId": "698316",
+          "firstMap": "6723460824",
+          "startedAt": "2022-08-25T10:10:01.000Z",
+          "binding": "parallel_opponents",
+          "finalistHold": true,
+          "disclosure": "SCOPE_REVIEW",
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "183719386",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "117483894",
+              "numeric": 7,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 27,
+              "verified": 0
+            },
+            {
+              "account": "87278757",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "111030315",
+              "numeric": 26,
+              "verified": 0
+            },
+            {
+              "account": "127617979",
+              "numeric": 20,
+              "verified": 0
+            },
+            {
+              "account": "121769650",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "86725175",
+              "numeric": 13,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "645802",
+          "stage": 8738,
+          "status": "schedule_bound",
+          "candidates": [
+            "698583"
+          ],
+          "seriesId": "698583",
+          "firstMap": "6724688911",
+          "startedAt": "2022-08-26T04:45:01.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "38628747",
+              "numeric": 17,
+              "verified": 2
+            },
+            {
+              "account": "238239590",
+              "numeric": 17,
+              "verified": 2
+            },
+            {
+              "account": "126212866",
+              "numeric": 17,
+              "verified": 2
+            },
+            {
+              "account": "145550466",
+              "numeric": 17,
+              "verified": 2
+            },
+            {
+              "account": "97658618",
+              "numeric": 17,
+              "verified": 2
+            }
+          ]
+        },
+        {
+          "meetingId": "645803",
+          "stage": 8738,
+          "status": "schedule_bound",
+          "candidates": [
+            "698599"
+          ],
+          "seriesId": "698599",
+          "firstMap": "6724835680",
+          "startedAt": "2022-08-26T07:40:29.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "155332459",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "408729743",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "352545711",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "117089283",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "339235645",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "82262664",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 27,
+              "verified": 4
+            },
+            {
+              "account": "389033587",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "101356886",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "34505203",
+              "numeric": 19,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "645804",
+          "stage": 8738,
+          "status": "schedule_bound",
+          "candidates": [
+            "698615"
+          ],
+          "seriesId": "698615",
+          "firstMap": "6725018798",
+          "startedAt": "2022-08-26T11:05:17.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "389022189",
+              "numeric": 14,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "645805",
+          "stage": 8738,
+          "status": "schedule_bound",
+          "candidates": [
+            "698856"
+          ],
+          "seriesId": "698856",
+          "firstMap": "6726269373",
+          "startedAt": "2022-08-27T04:03:18.000Z",
+          "binding": "map_intervals",
+          "finalistHold": true,
+          "disclosure": "ELIMINATION_BEFORE_KNOWN_FINAL",
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "155332459",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "408729743",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "352545711",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "117089283",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "339235645",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "117483894",
+              "numeric": 7,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "183719386",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 27,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "645806",
+          "stage": 8738,
+          "status": "schedule_bound",
+          "candidates": [
+            "698921"
+          ],
+          "seriesId": "698921",
+          "firstMap": "6726755759",
+          "startedAt": "2022-08-27T11:16:45.000Z",
+          "binding": "map_intervals",
+          "finalistHold": true,
+          "disclosure": "ELIMINATION_BEFORE_KNOWN_FINAL",
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "183719386",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "117483894",
+              "numeric": 7,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 27,
+              "verified": 0
+            },
+            {
+              "account": "389022189",
+              "numeric": 14,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "645807",
+          "stage": 8738,
+          "status": "schedule_bound",
+          "candidates": [
+            "698883"
+          ],
+          "seriesId": "698883",
+          "firstMap": "6726554219",
+          "startedAt": "2022-08-27T08:31:23.000Z",
+          "binding": "map_intervals",
+          "finalistHold": true,
+          "disclosure": "ONLY_ONE_PARTICIPANT_IN_KNOWN_FINAL",
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "148215639",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "107803494",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "87278757",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "111030315",
+              "numeric": 26,
+              "verified": 0
+            },
+            {
+              "account": "127617979",
+              "numeric": 20,
+              "verified": 0
+            },
+            {
+              "account": "86725175",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "121769650",
+              "numeric": 32,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "645808",
+          "stage": 8738,
+          "status": "schedule_bound",
+          "candidates": [
+            "699228"
+          ],
+          "seriesId": "699228",
+          "firstMap": "6728055442",
+          "startedAt": "2022-08-28T04:04:20.000Z",
+          "binding": "map_intervals",
+          "finalistHold": true,
+          "disclosure": "ELIMINATION_BEFORE_KNOWN_FINAL",
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "87278757",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "111030315",
+              "numeric": 26,
+              "verified": 0
+            },
+            {
+              "account": "127617979",
+              "numeric": 20,
+              "verified": 0
+            },
+            {
+              "account": "121769650",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "86725175",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "183719386",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "117483894",
+              "numeric": 7,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 27,
+              "verified": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The International 2022",
+      "leagueId": "14268",
+      "edition": "5182",
+      "listed": 116,
+      "stages": [
+        {
+          "id": 9155,
+          "name": "Group A",
+          "tier": "s",
+          "listed": 48,
+          "canceled": 1,
+          "otherFormat": 47,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 9156,
+          "name": "Group B",
+          "tier": "s",
+          "listed": 46,
+          "canceled": 0,
+          "otherFormat": 45,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 1,
+          "technicalBo3": 0
+        },
+        {
+          "id": 9165,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 22,
+          "canceled": 0,
+          "otherFormat": 5,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 17,
+          "technicalBo3": 0
+        }
+      ],
+      "finishedBo3": 18,
+      "initial": 18,
+      "bound": 18,
+      "unbound": [],
+      "fullRosters": 18,
+      "numericHistory": 18,
+      "tenVerified": 5,
+      "verifiedHistory": 0,
+      "finalistHold": 0,
+      "forced": 0,
+      "matches": [
+        {
+          "meetingId": "657871",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "715352"
+          ],
+          "seriesId": "715352",
+          "firstMap": "6813739089",
+          "startedAt": "2022-10-20T02:04:45.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "155332459",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "408729743",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "352545711",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "117089283",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "339235645",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "86745912",
+              "numeric": 24,
+              "verified": 0
+            },
+            {
+              "account": "154715080",
+              "numeric": 24,
+              "verified": 0
+            },
+            {
+              "account": "124801257",
+              "numeric": 20,
+              "verified": 0
+            },
+            {
+              "account": "94155156",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 24,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657872",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "715367"
+          ],
+          "seriesId": "715367",
+          "firstMap": "6813815540",
+          "startedAt": "2022-10-20T04:23:40.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "898754153",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "173978074",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "118134220",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "157475523",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "111114687",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "87278757",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "111030315",
+              "numeric": 26,
+              "verified": 0
+            },
+            {
+              "account": "127617979",
+              "numeric": 20,
+              "verified": 0
+            },
+            {
+              "account": "121769650",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "86725175",
+              "numeric": 13,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657873",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "715610"
+          ],
+          "seriesId": "715610",
+          "firstMap": "6815136578",
+          "startedAt": "2022-10-21T02:06:31.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "10366616",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "100058342",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "94786276",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "86698277",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "103735745",
+              "numeric": 27,
+              "verified": 4
+            },
+            {
+              "account": "183719386",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "90125566",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 27,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657874",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "715632"
+          ],
+          "seriesId": "715632",
+          "firstMap": "6815213517",
+          "startedAt": "2022-10-21T04:15:21.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "107803494",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "148215639",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "54580962",
+              "numeric": 28,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 28,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 26,
+              "verified": 0
+            },
+            {
+              "account": "72312627",
+              "numeric": 30,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657875",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "715944"
+          ],
+          "seriesId": "715944",
+          "firstMap": "6817124589",
+          "startedAt": "2022-10-22T09:29:48.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "87278757",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "111030315",
+              "numeric": 26,
+              "verified": 0
+            },
+            {
+              "account": "127617979",
+              "numeric": 20,
+              "verified": 0
+            },
+            {
+              "account": "121769650",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "86725175",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "155332459",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "408729743",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "352545711",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "117089283",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "339235645",
+              "numeric": 9,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657876",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "715989"
+          ],
+          "seriesId": "715989",
+          "firstMap": "6817320059",
+          "startedAt": "2022-10-22T11:58:55.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "10366616",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "100058342",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "94786276",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "86698277",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "103735745",
+              "numeric": 27,
+              "verified": 4
+            },
+            {
+              "account": "129958758",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "148215639",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "107803494",
+              "numeric": 15,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657877",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "718133"
+          ],
+          "seriesId": "718133",
+          "firstMap": "6829521976",
+          "startedAt": "2022-10-29T08:39:07.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "87278757",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "111030315",
+              "numeric": 26,
+              "verified": 0
+            },
+            {
+              "account": "121769650",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "127617979",
+              "numeric": 20,
+              "verified": 0
+            },
+            {
+              "account": "86725175",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "10366616",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "100058342",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "94786276",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "86698277",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "103735745",
+              "numeric": 27,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "657882",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "715641"
+          ],
+          "seriesId": "715641",
+          "firstMap": "6815303281",
+          "startedAt": "2022-10-21T06:44:39.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "292921272",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "153836240",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "119631156",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "164685175",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "157989498",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "86745912",
+              "numeric": 24,
+              "verified": 0
+            },
+            {
+              "account": "154715080",
+              "numeric": 24,
+              "verified": 0
+            },
+            {
+              "account": "124801257",
+              "numeric": 20,
+              "verified": 0
+            },
+            {
+              "account": "94155156",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 24,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657883",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "715654"
+          ],
+          "seriesId": "715654",
+          "firstMap": "6815420310",
+          "startedAt": "2022-10-21T09:09:07.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "898754153",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "173978074",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "118134220",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "157475523",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "111114687",
+              "numeric": 12,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657887",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "715879"
+          ],
+          "seriesId": "715879",
+          "firstMap": "6816712704",
+          "startedAt": "2022-10-22T02:05:16.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "183719386",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "90125566",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 27,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657892",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "715904"
+          ],
+          "seriesId": "715904",
+          "firstMap": "6816889894",
+          "startedAt": "2022-10-22T05:50:01.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 28,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 28,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 26,
+              "verified": 0
+            },
+            {
+              "account": "72312627",
+              "numeric": 30,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657893",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "716256"
+          ],
+          "seriesId": "716256",
+          "firstMap": "6818469926",
+          "startedAt": "2022-10-23T02:03:58.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "898754153",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "173978074",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "118134220",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "157475523",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "111114687",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "292921272",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "119631156",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "164685175",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "157989498",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "153836240",
+              "numeric": 16,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657895",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "716287"
+          ],
+          "seriesId": "716287",
+          "firstMap": "6818633775",
+          "startedAt": "2022-10-23T05:40:45.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "183719386",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "90125566",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 25,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 27,
+              "verified": 0
+            },
+            {
+              "account": "54580962",
+              "numeric": 28,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 28,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 26,
+              "verified": 0
+            },
+            {
+              "account": "72312627",
+              "numeric": 30,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657896",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "716303"
+          ],
+          "seriesId": "716303",
+          "firstMap": "6818781180",
+          "startedAt": "2022-10-23T07:50:49.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "898754153",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "173978074",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "118134220",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "157475523",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "111114687",
+              "numeric": 12,
+              "verified": 0
+            },
+            {
+              "account": "148215639",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "107803494",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 15,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657897",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "716345"
+          ],
+          "seriesId": "716345",
+          "firstMap": "6818958825",
+          "startedAt": "2022-10-23T10:12:20.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "155332459",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "408729743",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "352545711",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "117089283",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "339235645",
+              "numeric": 9,
+              "verified": 0
+            },
+            {
+              "account": "54580962",
+              "numeric": 28,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 28,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 26,
+              "verified": 0
+            },
+            {
+              "account": "72312627",
+              "numeric": 30,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657898",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "718088"
+          ],
+          "seriesId": "718088",
+          "firstMap": "6829184970",
+          "startedAt": "2022-10-29T04:21:47.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "148215639",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "107803494",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "54580962",
+              "numeric": 28,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 28,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 26,
+              "verified": 0
+            },
+            {
+              "account": "72312627",
+              "numeric": 30,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "657899",
+          "stage": 9165,
+          "status": "schedule_bound",
+          "candidates": [
+            "718446"
+          ],
+          "seriesId": "718446",
+          "firstMap": "6831574509",
+          "startedAt": "2022-10-30T04:08:43.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": false,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "87278757",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "111030315",
+              "numeric": 26,
+              "verified": 0
+            },
+            {
+              "account": "127617979",
+              "numeric": 20,
+              "verified": 0
+            },
+            {
+              "account": "121769650",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "86725175",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "54580962",
+              "numeric": 28,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 28,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 26,
+              "verified": 0
+            },
+            {
+              "account": "72312627",
+              "numeric": 30,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "659296",
+          "stage": 9156,
+          "status": "schedule_bound",
+          "candidates": [
+            "714871"
+          ],
+          "seriesId": "714871",
+          "firstMap": "6811142966",
+          "startedAt": "2022-10-18T09:50:01.000Z",
+          "binding": "map_intervals",
+          "finalistHold": false,
+          "disclosure": null,
+          "fullRoster": true,
+          "fiveEarlier": true,
+          "tenVerified": true,
+          "fiveVerified": false,
+          "shortHistory": [
+            {
+              "account": "375507918",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "301750126",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "87012746",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "193815691",
+              "numeric": 13,
+              "verified": 0
+            },
+            {
+              "account": "143278997",
+              "numeric": 13,
+              "verified": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "listed": 359,
+    "finishedBo3": 75,
+    "initial": 63,
+    "bound": 62,
+    "fullRosters": 62,
+    "numericHistory": 62,
+    "tenVerified": 15,
+    "verifiedHistory": 1,
+    "finalistHold": 14,
+    "forced": 10
+  },
+  "witnessPool": {
+    "series": 144,
+    "maps": 305,
+    "rejected": [
+      {
+        "series": "600999",
+        "reasons": [
+          "overlapping_maps"
+        ],
+        "maps": 5
+      },
+      {
+        "series": "602921",
+        "reasons": [
+          "protected"
+        ],
+        "maps": 2
+      },
+      {
+        "series": "641989",
+        "reasons": [
+          "overlapping_maps"
+        ],
+        "maps": 5
+      },
+      {
+        "series": "658247",
+        "reasons": [
+          "overlapping_maps"
+        ],
+        "maps": 3
+      },
+      {
+        "series": "662795",
+        "reasons": [
+          "protected"
+        ],
+        "maps": 3
+      },
+      {
+        "series": "685661",
+        "reasons": [
+          "protected"
+        ],
+        "maps": 1
+      }
+    ]
+  },
+  "independentSeriesAdmitted": 0,
+  "seriesScored": 0
+}

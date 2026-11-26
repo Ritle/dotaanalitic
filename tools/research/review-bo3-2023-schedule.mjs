@@ -48,7 +48,7 @@ export function resolveParallelPair(fixtures, groups) {
     matchingOpponentNames:matches[i][g],nativeTeams:groups[g].teams.map(t => t.id)}));
 }
 
-function parallelBindings(report, meetings, mapGroups, byMap) {
+export function parallelBindings(report, meetings, mapGroups, byMap) {
   const accepted = new Map();
   const pairs = new Map();
   for (const row of report.meetings.filter(r => r.candidates.length === 2 && r.status === 'time_unresolved')) {
