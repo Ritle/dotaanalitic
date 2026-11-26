@@ -1,0 +1,234 @@
+{
+  "format": "bo3-six-series-source-audit-v1",
+  "purpose": "development_only",
+  "independent": false,
+  "deployable": false,
+  "registration": "73d3a93",
+  "hashes": {
+    "selection": "bd607cd4b7e7377812f413a1e577b4742d0346c8ad6acf6ea9785adb2d9c8e87",
+    "valve": "b4dbfcfcc82b4b66b12b45afde44e0da6ffed08eb30bf0c1588fcb7eb52341aa",
+    "corpus": "ecf8fefa6b70eb513e00cec59d18c8c1e111f7b47c6fbe434e539253a2b73c9a",
+    "inventory": "a48a89f8c05f8edaee7ff3183dc688d8a0c9054ef1437de4658c1d69079bfab1",
+    "openDota": "857482939c9ca7c5bb5b642ea3c05c3aa51bfd55052f45869c6ef01bd28e4dde",
+    "panda": "12429945a0f067941ec6c887c4d86cf1d13aa360f42fe37ea3f99579c36589ba",
+    "details": "c4c34da911cf5953b95dd00fe66a0105750a347ccd422ebf20f7ada6dd0e0c0b",
+    "tiSearch": "66ccb37b8ada56d55e36b9637b357dddf916f59c06089295ea920a9dc6898ba3",
+    "stratzLeague": "5715da3909af72d48157622b5ce961d4d7b4adf368b227c862cbaa0ed3bb6946",
+    "stratzAccounts": "9db257fe85b0e0bc21896e425a2a5ddf640a734dee4bacdb8d9391933df43cfa"
+  },
+  "replayCandidates": 5,
+  "rows": [
+    {
+      "seriesId": "1097135",
+      "edition": "19696",
+      "pandaId": 1487775,
+      "teams": [
+        "Team Liquid",
+        "Team Spirit"
+      ],
+      "valveTeamIds": [
+        "2163",
+        "7119388"
+      ],
+      "score": [
+        1,
+        2
+      ],
+      "countedMapIds": [
+        "8809696561",
+        "8809802771",
+        "8809888784"
+      ],
+      "missing": [],
+      "uncounted": [
+        {
+          "mapId": "8809794923",
+          "duration": 3096,
+          "overlapsCounted": [
+            "8809802771"
+          ]
+        }
+      ],
+      "sourceComplete": true,
+      "localGroupMapIds": [
+        "8809696561",
+        "8809802771",
+        "8809888784"
+      ],
+      "unlinked": [],
+      "status": "ready_for_development_replay"
+    },
+    {
+      "seriesId": "1098307",
+      "edition": "19696",
+      "pandaId": 1487813,
+      "teams": [
+        "PARIVISION",
+        "PlayTime"
+      ],
+      "valveTeamIds": [
+        "9572001",
+        "10020555"
+      ],
+      "score": [
+        1,
+        2
+      ],
+      "countedMapIds": [
+        "8813604844",
+        "8813707883",
+        "8813802531"
+      ],
+      "missing": [],
+      "uncounted": [
+        {
+          "mapId": "8813780451",
+          "duration": 3128,
+          "overlapsCounted": [
+            "8813802531"
+          ]
+        }
+      ],
+      "sourceComplete": true,
+      "localGroupMapIds": [
+        "8813604844",
+        "8813707883",
+        "8813802531"
+      ],
+      "unlinked": [],
+      "status": "ready_for_development_replay"
+    },
+    {
+      "seriesId": "1099664",
+      "edition": "19696",
+      "pandaId": 1487831,
+      "teams": [
+        "Tundra Esports",
+        "Virtus.pro"
+      ],
+      "valveTeamIds": [
+        "10150413",
+        "9895392"
+      ],
+      "score": [
+        2,
+        1
+      ],
+      "countedMapIds": [
+        "8818236072",
+        "8818298714",
+        "8818365999"
+      ],
+      "missing": [],
+      "uncounted": [],
+      "sourceComplete": true,
+      "localGroupMapIds": [
+        "8818236072",
+        "8818298714"
+      ],
+      "unlinked": [
+        "8818365999"
+      ],
+      "status": "ready_for_development_replay"
+    },
+    {
+      "seriesId": "1100511",
+      "edition": "19696",
+      "pandaId": 1487838,
+      "teams": [
+        "BetBoom Team",
+        "PlayTime"
+      ],
+      "valveTeamIds": [
+        "8255888",
+        "10020555"
+      ],
+      "score": [
+        1,
+        2
+      ],
+      "countedMapIds": [
+        "8820939983",
+        "8821039753",
+        "8821169334"
+      ],
+      "missing": [],
+      "uncounted": [],
+      "sourceComplete": true,
+      "localGroupMapIds": [
+        "8820939983",
+        "8821039753"
+      ],
+      "unlinked": [
+        "8821169334"
+      ],
+      "status": "ready_for_development_replay"
+    },
+    {
+      "seriesId": "1132142",
+      "edition": "19719",
+      "pandaId": 1638165,
+      "teams": [
+        "Iron Wing",
+        "Team Spirit"
+      ],
+      "valveTeamIds": [
+        "10150413",
+        "7119388"
+      ],
+      "score": [
+        0,
+        2
+      ],
+      "countedMapIds": [
+        "8955197224",
+        "8955247801"
+      ],
+      "missing": [],
+      "uncounted": [],
+      "sourceComplete": true,
+      "localGroupMapIds": [
+        "8955247801"
+      ],
+      "unlinked": [
+        "8955197224"
+      ],
+      "status": "ready_for_development_replay"
+    },
+    {
+      "seriesId": "1132773",
+      "edition": "19719",
+      "pandaId": 1638238,
+      "teams": [
+        "BoomBoys",
+        "Team Spirit"
+      ],
+      "valveTeamIds": [
+        "8255888",
+        "7119388"
+      ],
+      "score": [
+        0,
+        2
+      ],
+      "countedMapIds": [
+        "8959222564"
+      ],
+      "missing": [
+        {
+          "gameId": 738788,
+          "position": 2,
+          "duration": 2728,
+          "beginAt": "2026-08-22T14:20:54Z"
+        }
+      ],
+      "uncounted": [],
+      "sourceComplete": false,
+      "localGroupMapIds": [
+        "8959222564"
+      ],
+      "unlinked": [],
+      "status": "missing_counted_map"
+    }
+  ]
+}

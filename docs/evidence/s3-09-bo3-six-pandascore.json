@@ -1,0 +1,381 @@
+{
+  "format": "bo3-six-pandascore-projections-v1",
+  "rows": [
+    {
+      "url": "https://api.pandascore.co/dota2/matches/past?range%5Bbegin_at%5D=2026-05-13T00%3A00%3A00Z%2C2026-05-13T23%3A59%3A59Z&per_page=100",
+      "fetchedAt": "2026-11-26T22:05:44.762Z",
+      "bodySha256": "6818367d3bd4cf3ee4e7e436f691bab9cd0485728334be1055edc09a9aaac27c",
+      "id": 1487775,
+      "name": "TS vs Liquid",
+      "serieId": 10590,
+      "league": "DreamLeague",
+      "tournament": "Group A",
+      "beginAt": "2026-05-13T17:41:20Z",
+      "numberOfGames": 3,
+      "status": "finished",
+      "forfeit": false,
+      "opponents": [
+        {
+          "id": 1669,
+          "name": "Team Spirit"
+        },
+        {
+          "id": 1647,
+          "name": "Team Liquid"
+        }
+      ],
+      "results": [
+        {
+          "team_id": 1669,
+          "score": 2
+        },
+        {
+          "team_id": 1647,
+          "score": 1
+        }
+      ],
+      "games": [
+        {
+          "id": 736083,
+          "matchId": 1487775,
+          "position": 1,
+          "beginAt": "2026-05-13T17:41:21Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 3069,
+          "winnerId": 1669
+        },
+        {
+          "id": 736084,
+          "matchId": 1487775,
+          "position": 2,
+          "beginAt": "2026-05-13T19:13:18Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 3161,
+          "winnerId": 1647
+        },
+        {
+          "id": 736085,
+          "matchId": 1487775,
+          "position": 3,
+          "beginAt": "2026-05-13T20:38:37Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 2847,
+          "winnerId": 1669
+        }
+      ]
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/matches/past?range%5Bbegin_at%5D=2026-05-16T00%3A00%3A00Z%2C2026-05-16T23%3A59%3A59Z&per_page=100",
+      "fetchedAt": "2026-11-26T22:05:49.246Z",
+      "bodySha256": "69042a360f232adb3e8dbe09c573dc5cb8b862f229600f4f20e325c72b66be71",
+      "id": 1487813,
+      "name": "PARI vs PlayTime",
+      "serieId": 10590,
+      "league": "DreamLeague",
+      "tournament": "Group B",
+      "beginAt": "2026-05-16T17:45:05Z",
+      "numberOfGames": 3,
+      "status": "finished",
+      "forfeit": false,
+      "opponents": [
+        {
+          "id": 135712,
+          "name": "PARIVISION"
+        },
+        {
+          "id": 137885,
+          "name": "PlayTime"
+        }
+      ],
+      "results": [
+        {
+          "team_id": 135712,
+          "score": 1
+        },
+        {
+          "team_id": 137885,
+          "score": 2
+        }
+      ],
+      "games": [
+        {
+          "id": 736197,
+          "matchId": 1487813,
+          "position": 1,
+          "beginAt": "2026-05-16T17:45:06Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 3019,
+          "winnerId": 137885
+        },
+        {
+          "id": 736198,
+          "matchId": 1487813,
+          "position": 2,
+          "beginAt": "2026-05-16T19:05:21Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 1773,
+          "winnerId": 135712
+        },
+        {
+          "id": 736199,
+          "matchId": 1487813,
+          "position": 3,
+          "beginAt": "2026-05-16T20:07:37Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 2431,
+          "winnerId": 137885
+        }
+      ]
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/matches/past?range%5Bbegin_at%5D=2026-05-20T00%3A00%3A00Z%2C2026-05-20T23%3A59%3A59Z&per_page=100",
+      "fetchedAt": "2026-11-26T22:06:25.069Z",
+      "bodySha256": "ec78a40014fe9d7bcd70fbf1774aa3f7a918b8003446c14b99ff9f17b08f5393",
+      "id": 1487831,
+      "name": "Lower Bracket Round 1 Match 1: Tundra vs VP",
+      "serieId": 10590,
+      "league": "DreamLeague",
+      "tournament": "Playoffs",
+      "beginAt": "2026-05-20T10:03:27Z",
+      "numberOfGames": 3,
+      "status": "finished",
+      "forfeit": false,
+      "opponents": [
+        {
+          "id": 128439,
+          "name": "Tundra Esports"
+        },
+        {
+          "id": 1651,
+          "name": "Virtus.pro"
+        }
+      ],
+      "results": [
+        {
+          "score": 2,
+          "team_id": 128439
+        },
+        {
+          "score": 1,
+          "team_id": 1651
+        }
+      ],
+      "games": [
+        {
+          "id": 736251,
+          "matchId": 1487831,
+          "position": 1,
+          "beginAt": "2026-05-20T10:03:28Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 2630,
+          "winnerId": 1651
+        },
+        {
+          "id": 736252,
+          "matchId": 1487831,
+          "position": 2,
+          "beginAt": "2026-05-20T11:19:18Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 2091,
+          "winnerId": 128439
+        },
+        {
+          "id": 736253,
+          "matchId": 1487831,
+          "position": 3,
+          "beginAt": "2026-05-20T12:25:06Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 2386,
+          "winnerId": 128439
+        }
+      ]
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/matches/past?range%5Bbegin_at%5D=2026-05-22T00%3A00%3A00Z%2C2026-05-22T23%3A59%3A59Z&per_page=100",
+      "fetchedAt": "2026-11-26T22:06:29.659Z",
+      "bodySha256": "b13d18d41c93863343d34091da13ff735c01e5f3e98eed24aa2fff2f1730c3e3",
+      "id": 1487838,
+      "name": "Lower Bracket Round 2 Match 2: BB vs PlayTime",
+      "serieId": 10590,
+      "league": "DreamLeague",
+      "tournament": "Playoffs",
+      "beginAt": "2026-05-22T15:01:31Z",
+      "numberOfGames": 3,
+      "status": "finished",
+      "forfeit": false,
+      "opponents": [
+        {
+          "id": 130768,
+          "name": "BetBoom Team"
+        },
+        {
+          "id": 137885,
+          "name": "PlayTime"
+        }
+      ],
+      "results": [
+        {
+          "team_id": 130768,
+          "score": 1
+        },
+        {
+          "team_id": 137885,
+          "score": 2
+        }
+      ],
+      "games": [
+        {
+          "id": 736272,
+          "matchId": 1487838,
+          "position": 1,
+          "beginAt": "2026-05-22T15:01:32Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 2365,
+          "winnerId": 130768
+        },
+        {
+          "id": 736273,
+          "matchId": 1487838,
+          "position": 2,
+          "beginAt": "2026-05-22T16:14:08Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 4384,
+          "winnerId": 137885
+        },
+        {
+          "id": 736274,
+          "matchId": 1487838,
+          "position": 3,
+          "beginAt": "2026-05-22T17:54:02Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 2026,
+          "winnerId": 137885
+        }
+      ]
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/matches/past?range%5Bbegin_at%5D=2026-08-20T00%3A00%3A00Z%2C2026-08-20T23%3A59%3A59Z&per_page=100",
+      "fetchedAt": "2026-11-26T22:06:34.230Z",
+      "bodySha256": "736e57c22aa5e2c737f1d5902d5c8713346af3e290bda55cd9da3936bcab1f2c",
+      "id": 1638165,
+      "name": "Upper bracket quarterfinal 1 match 1: IW vs TS",
+      "serieId": 10828,
+      "league": "The International",
+      "tournament": "Playoffs",
+      "beginAt": "2026-08-20T02:29:29Z",
+      "numberOfGames": 3,
+      "status": "finished",
+      "forfeit": false,
+      "opponents": [
+        {
+          "id": 138994,
+          "name": "Iron Wing"
+        },
+        {
+          "id": 1669,
+          "name": "Team Spirit"
+        }
+      ],
+      "results": [
+        {
+          "team_id": 138994,
+          "score": 0
+        },
+        {
+          "team_id": 1669,
+          "score": 2
+        }
+      ],
+      "games": [
+        {
+          "id": 738754,
+          "matchId": 1638165,
+          "position": 1,
+          "beginAt": "2026-08-20T02:29:30Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 3744,
+          "winnerId": 1669
+        },
+        {
+          "id": 738755,
+          "matchId": 1638165,
+          "position": 2,
+          "beginAt": "2026-08-20T04:12:33Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 2646,
+          "winnerId": 1669
+        }
+      ]
+    },
+    {
+      "url": "https://api.pandascore.co/dota2/matches/past?range%5Bbegin_at%5D=2026-08-22T00%3A00%3A00Z%2C2026-08-22T23%3A59%3A59Z&per_page=100",
+      "fetchedAt": "2026-11-26T22:05:53.776Z",
+      "bodySha256": "a9101ec95f3525cc80041dc9ac80bd701b528ba5b7bb672aeb25ae520747e5eb",
+      "id": 1638238,
+      "name": "Lower bracket semifinal: BB vs TS",
+      "serieId": 10828,
+      "league": "The International",
+      "tournament": "Playoffs",
+      "beginAt": "2026-08-22T13:10:49Z",
+      "numberOfGames": 3,
+      "status": "finished",
+      "forfeit": false,
+      "opponents": [
+        {
+          "id": 138993,
+          "name": "BoomBoys"
+        },
+        {
+          "id": 1669,
+          "name": "Team Spirit"
+        }
+      ],
+      "results": [
+        {
+          "score": 0,
+          "team_id": 138993
+        },
+        {
+          "score": 2,
+          "team_id": 1669
+        }
+      ],
+      "games": [
+        {
+          "id": 738787,
+          "matchId": 1638238,
+          "position": 1,
+          "beginAt": "2026-08-22T13:10:50Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 2128,
+          "winnerId": 1669
+        },
+        {
+          "id": 738788,
+          "matchId": 1638238,
+          "position": 2,
+          "beginAt": "2026-08-22T14:20:54Z",
+          "status": "finished",
+          "forfeit": false,
+          "length": 2728,
+          "winnerId": 1669
+        }
+      ]
+    }
+  ]
+}
