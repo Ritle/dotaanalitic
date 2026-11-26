@@ -1,0 +1,142 @@
+{
+  "format": "direct-elo-bo3-rehearsal-v1",
+  "syntheticOnly": true,
+  "specSha256": "2c52583456d8c90ee369eef83b7aab7f91dee91203a56e74fc87fce62cfced2f",
+  "deployable": false,
+  "activationAllowed": false,
+  "status": "passed",
+  "played": 400,
+  "scored": 400,
+  "excluded": [],
+  "checks": [
+    {
+      "code": "COMPLETE_INVENTORY",
+      "actual": 1,
+      "operator": ">=",
+      "threshold": 1,
+      "passed": true
+    },
+    {
+      "code": "SCORED_SERIES",
+      "actual": 400,
+      "operator": ">=",
+      "threshold": 100,
+      "passed": true
+    },
+    {
+      "code": "SCORED_EDITIONS",
+      "actual": 2,
+      "operator": ">=",
+      "threshold": 2,
+      "passed": true
+    },
+    {
+      "code": "COVERAGE",
+      "actual": 1,
+      "operator": ">=",
+      "threshold": 0.8,
+      "passed": true
+    },
+    {
+      "code": "MINIMUM_HALF",
+      "actual": 200,
+      "operator": ">=",
+      "threshold": 50,
+      "passed": true
+    },
+    {
+      "code": "BRIER",
+      "actual": 0.09000000000000032,
+      "operator": "<=",
+      "threshold": 0.245,
+      "passed": true
+    },
+    {
+      "code": "LOG_LOSS",
+      "actual": 0.3250829733914465,
+      "operator": "<=",
+      "threshold": 0.685,
+      "passed": true
+    },
+    {
+      "code": "MEAN_BIAS",
+      "actual": 5.0029425047171116e-17,
+      "operator": "<=",
+      "threshold": 0.05,
+      "passed": true
+    },
+    {
+      "code": "ECE",
+      "actual": 5.0029425047171116e-17,
+      "operator": "<=",
+      "threshold": 0.08,
+      "passed": true
+    },
+    {
+      "code": "ECE_UPPER95",
+      "actual": 0.03250000000000016,
+      "operator": "<=",
+      "threshold": 0.15,
+      "passed": true
+    },
+    {
+      "code": "constantBrierUpper95",
+      "actual": -0.1400000000000003,
+      "operator": "<",
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "code": "constantLogLossUpper95",
+      "actual": -0.31313359273509406,
+      "operator": "<",
+      "threshold": 0,
+      "passed": true
+    },
+    {
+      "code": "iidBrierUpper95",
+      "actual": -0.0015840000000000001,
+      "operator": "<=",
+      "threshold": 0.01,
+      "passed": true
+    },
+    {
+      "code": "iidLogLossUpper95",
+      "actual": -0.024283462635048027,
+      "operator": "<=",
+      "threshold": 0.01,
+      "passed": true
+    },
+    {
+      "code": "FIRST_BRIER_DELTA",
+      "actual": -0.15999999999999945,
+      "operator": "<=",
+      "threshold": 0.02,
+      "passed": true
+    },
+    {
+      "code": "FIRST_LOG_LOSS_DELTA",
+      "actual": -0.3680642071684974,
+      "operator": "<=",
+      "threshold": 0.04,
+      "passed": true
+    },
+    {
+      "code": "SECOND_BRIER_DELTA",
+      "actual": -0.15999999999999945,
+      "operator": "<=",
+      "threshold": 0.02,
+      "passed": true
+    },
+    {
+      "code": "SECOND_LOG_LOSS_DELTA",
+      "actual": -0.3680642071684974,
+      "operator": "<=",
+      "threshold": 0.04,
+      "passed": true
+    }
+  ],
+  "reasons": [],
+  "inputSha256": "bc9bcbf9ff5de69e7f79ac8c7308a69d99e54d80ccc1109b7fdaf3d9354a9d27",
+  "manifestSha256": "890f528f3bd903c381037087cff65cb2c01dc64bca18b0bf477cacb7b45684f5"
+}
