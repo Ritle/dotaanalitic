@@ -1,0 +1,2795 @@
+{
+  "format": "bo3-five-replay-v1",
+  "purpose": "development_only",
+  "independent": false,
+  "deployable": false,
+  "registration": "9caf067",
+  "baselineSha256": "9f221676fe1f813e5c79b66c10934968fb903ccabd33195979df989ab93579ea",
+  "auditSha256": "435349da9da278d2369b46037cc1a8820caf930a71ffdd64f898e3d196f7b845",
+  "availability": "conditional_historical_results_at_completion",
+  "documentedTournamentUpdates": 0,
+  "pooled": {
+    "played": 144,
+    "pairedBefore": {
+      "n": 138,
+      "correct": 89,
+      "ties": 0,
+      "accuracy": 0.644927536231884,
+      "brier": 0.21481139824838583,
+      "logLoss": 0.618205234475034
+    },
+    "pairedAfter": {
+      "n": 138,
+      "correct": 89,
+      "ties": 0,
+      "accuracy": 0.644927536231884,
+      "brier": 0.21481139824838583,
+      "logLoss": 0.618205234475034
+    },
+    "newlyCovered": {
+      "n": 5,
+      "correct": 1,
+      "ties": 0,
+      "accuracy": 0.2,
+      "brier": 0.3480721826890316,
+      "logLoss": 0.899267360358135
+    },
+    "allAfter": {
+      "n": 143,
+      "correct": 90,
+      "ties": 0,
+      "accuracy": 0.6293706293706294,
+      "brier": 0.21947086623582096,
+      "logLoss": 0.6280325815338836
+    },
+    "lost": []
+  },
+  "editions": {
+    "19696": {
+      "played": 73,
+      "pairedBefore": {
+        "n": 69,
+        "correct": 47,
+        "ties": 0,
+        "accuracy": 0.6811594202898551,
+        "brier": 0.20671771199564237,
+        "logLoss": 0.6022110009745044
+      },
+      "pairedAfter": {
+        "n": 69,
+        "correct": 47,
+        "ties": 0,
+        "accuracy": 0.6811594202898551,
+        "brier": 0.20671771199564237,
+        "logLoss": 0.6022110009745044
+      },
+      "newlyCovered": {
+        "n": 4,
+        "correct": 1,
+        "ties": 0,
+        "accuracy": 0.25,
+        "brier": 0.3653511499241263,
+        "logLoss": 0.9363036975988115
+      },
+      "allAfter": {
+        "n": 73,
+        "correct": 48,
+        "ties": 0,
+        "accuracy": 0.6575342465753424,
+        "brier": 0.21540995516980588,
+        "logLoss": 0.6205174501046035
+      },
+      "lost": []
+    },
+    "19719": {
+      "played": 57,
+      "pairedBefore": {
+        "n": 55,
+        "correct": 33,
+        "ties": 0,
+        "accuracy": 0.6,
+        "brier": 0.2281205677890181,
+        "logLoss": 0.6456387699815724
+      },
+      "pairedAfter": {
+        "n": 55,
+        "correct": 33,
+        "ties": 0,
+        "accuracy": 0.6,
+        "brier": 0.2281205677890181,
+        "logLoss": 0.6456387699815724
+      },
+      "newlyCovered": {
+        "n": 1,
+        "correct": 0,
+        "ties": 0,
+        "accuracy": 0,
+        "brier": 0.27895631374865276,
+        "logLoss": 0.7511220113954292
+      },
+      "allAfter": {
+        "n": 56,
+        "correct": 33,
+        "ties": 0,
+        "accuracy": 0.5892857142857143,
+        "brier": 0.22902834896686872,
+        "logLoss": 0.6475223992925342
+      },
+      "lost": []
+    },
+    "19785": {
+      "played": 14,
+      "pairedBefore": {
+        "n": 14,
+        "correct": 9,
+        "ties": 0,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.20241568587013709,
+        "logLoss": 0.5892593529519569
+      },
+      "pairedAfter": {
+        "n": 14,
+        "correct": 9,
+        "ties": 0,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.20241568587013709,
+        "logLoss": 0.5892593529519569
+      },
+      "newlyCovered": {
+        "n": 0,
+        "correct": 0,
+        "ties": 0,
+        "accuracy": null,
+        "brier": null,
+        "logLoss": null
+      },
+      "allAfter": {
+        "n": 14,
+        "correct": 9,
+        "ties": 0,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.20241568587013709,
+        "logLoss": 0.5892593529519569
+      },
+      "lost": []
+    }
+  },
+  "rows": [
+    {
+      "edition": "19696",
+      "seriesId": "1098540",
+      "nodeId": "29",
+      "openingMapId": "8814473655",
+      "cutoffAtUs": "1779011705000000",
+      "teamIds": [
+        "2",
+        "3044"
+      ],
+      "teamAWon": true,
+      "before": 0.7420247604108139,
+      "after": 0.7420247604108139,
+      "minimumPlayerMaps": 40,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097135",
+      "nodeId": "30",
+      "openingMapId": "8809696561",
+      "cutoffAtUs": "1778693579000000",
+      "teamIds": [
+        "1",
+        "2"
+      ],
+      "teamAWon": true,
+      "before": null,
+      "after": 0.33952027377289173,
+      "minimumPlayerMaps": 10,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": [],
+      "names": [
+        "Team Spirit",
+        "Team Liquid"
+      ],
+      "countedMapIds": [
+        "8809696561",
+        "8809802771",
+        "8809888784"
+      ]
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097799",
+      "nodeId": "31",
+      "openingMapId": "8812138635",
+      "cutoffAtUs": "1778864102000000",
+      "teamIds": [
+        "2",
+        "611"
+      ],
+      "teamAWon": false,
+      "before": 0.6029654174716451,
+      "after": 0.6029654174716451,
+      "minimumPlayerMaps": 118,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1096969",
+      "nodeId": "32",
+      "openingMapId": "8809166456",
+      "cutoffAtUs": "1778666709000000",
+      "teamIds": [
+        "2",
+        "321"
+      ],
+      "teamAWon": true,
+      "before": 0.55529480608569,
+      "after": 0.55529480608569,
+      "minimumPlayerMaps": 82,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097653",
+      "nodeId": "33",
+      "openingMapId": "8811618959",
+      "cutoffAtUs": "1778838900000000",
+      "teamIds": [
+        "2",
+        "3251"
+      ],
+      "teamAWon": true,
+      "before": 0.8494599116769571,
+      "after": 0.8494599116769571,
+      "minimumPlayerMaps": 54,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097382",
+      "nodeId": "34",
+      "openingMapId": "8810642364",
+      "cutoffAtUs": "1778766844000000",
+      "teamIds": [
+        "2",
+        "6"
+      ],
+      "teamAWon": true,
+      "before": 0.768199600643198,
+      "after": 0.768199600643198,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098159",
+      "nodeId": "35",
+      "openingMapId": "8813239365",
+      "cutoffAtUs": "1778937909000000",
+      "teamIds": [
+        "2",
+        "8560"
+      ],
+      "teamAWon": true,
+      "before": 0.7505653926271115,
+      "after": 0.7505653926271115,
+      "minimumPlayerMaps": 22,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1096965",
+      "nodeId": "36",
+      "openingMapId": "8809159511",
+      "cutoffAtUs": "1778666159000000",
+      "teamIds": [
+        "1",
+        "3044"
+      ],
+      "teamAWon": true,
+      "before": 0.5965441610270446,
+      "after": 0.5965441610270446,
+      "minimumPlayerMaps": 10,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097656",
+      "nodeId": "37",
+      "openingMapId": "8811618995",
+      "cutoffAtUs": "1778838903000000",
+      "teamIds": [
+        "611",
+        "3044"
+      ],
+      "teamAWon": true,
+      "before": 0.6544555874050378,
+      "after": 0.6544555874050378,
+      "minimumPlayerMaps": 40,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098161",
+      "nodeId": "38",
+      "openingMapId": "8813240600",
+      "cutoffAtUs": "1778937961000000",
+      "teamIds": [
+        "321",
+        "3044"
+      ],
+      "teamAWon": true,
+      "before": 0.6972911151771946,
+      "after": 0.6972911151771946,
+      "minimumPlayerMaps": 40,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097380",
+      "nodeId": "39",
+      "openingMapId": "8810636217",
+      "cutoffAtUs": "1778766606000000",
+      "teamIds": [
+        "3044",
+        "3251"
+      ],
+      "teamAWon": false,
+      "before": 0.6623652230360314,
+      "after": 0.6623652230360314,
+      "minimumPlayerMaps": 40,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097124",
+      "nodeId": "40",
+      "openingMapId": "8809655926",
+      "cutoffAtUs": "1778691301000000",
+      "teamIds": [
+        "6",
+        "3044"
+      ],
+      "teamAWon": false,
+      "before": 0.4646456132922018,
+      "after": 0.4646456132922018,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097798",
+      "nodeId": "41",
+      "openingMapId": "8812138607",
+      "cutoffAtUs": "1778864101000000",
+      "teamIds": [
+        "3044",
+        "8560"
+      ],
+      "teamAWon": true,
+      "before": 0.511275835498039,
+      "after": 0.511275835498039,
+      "minimumPlayerMaps": 22,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098185",
+      "nodeId": "42",
+      "openingMapId": "8813287573",
+      "cutoffAtUs": "1778939824000000",
+      "teamIds": [
+        "1",
+        "611"
+      ],
+      "teamAWon": false,
+      "before": 0.4384152174502775,
+      "after": 0.4384152174502775,
+      "minimumPlayerMaps": 10,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097359",
+      "nodeId": "43",
+      "openingMapId": "8810600432",
+      "cutoffAtUs": "1778765133000000",
+      "teamIds": [
+        "1",
+        "321"
+      ],
+      "teamAWon": true,
+      "before": 0.39094416690581874,
+      "after": 0.39094416690581874,
+      "minimumPlayerMaps": 10,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097797",
+      "nodeId": "44",
+      "openingMapId": "8812138585",
+      "cutoffAtUs": "1778864100000000",
+      "teamIds": [
+        "1",
+        "3251"
+      ],
+      "teamAWon": true,
+      "before": 0.7436331799892802,
+      "after": 0.7436331799892802,
+      "minimumPlayerMaps": 10,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097655",
+      "nodeId": "45",
+      "openingMapId": "8811618989",
+      "cutoffAtUs": "1778838902000000",
+      "teamIds": [
+        "1",
+        "6"
+      ],
+      "teamAWon": true,
+      "before": 0.630121987244575,
+      "after": 0.630121987244575,
+      "minimumPlayerMaps": 10,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098541",
+      "nodeId": "46",
+      "openingMapId": "8814473986",
+      "cutoffAtUs": "1779011723000000",
+      "teamIds": [
+        "1",
+        "8560"
+      ],
+      "teamAWon": true,
+      "before": 0.607352533748059,
+      "after": 0.607352533748059,
+      "minimumPlayerMaps": 10,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097125",
+      "nodeId": "47",
+      "openingMapId": "8809656567",
+      "cutoffAtUs": "1778691334000000",
+      "teamIds": [
+        "321",
+        "611"
+      ],
+      "teamAWon": false,
+      "before": 0.5487815532687005,
+      "after": 0.5487815532687005,
+      "minimumPlayerMaps": 82,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1096963",
+      "nodeId": "48",
+      "openingMapId": "8809158835",
+      "cutoffAtUs": "1778666101000000",
+      "teamIds": [
+        "611",
+        "3251"
+      ],
+      "teamAWon": true,
+      "before": 0.7879370231177629,
+      "after": 0.7879370231177629,
+      "minimumPlayerMaps": 54,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098542",
+      "nodeId": "49",
+      "openingMapId": "8814475396",
+      "cutoffAtUs": "1779011798000000",
+      "teamIds": [
+        "6",
+        "611"
+      ],
+      "teamAWon": false,
+      "before": 0.314247370470037,
+      "after": 0.314247370470037,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097371",
+      "nodeId": "50",
+      "openingMapId": "8810614945",
+      "cutoffAtUs": "1778765760000000",
+      "teamIds": [
+        "611",
+        "8560"
+      ],
+      "teamAWon": true,
+      "before": 0.6645848486149959,
+      "after": 0.6645848486149959,
+      "minimumPlayerMaps": 22,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098539",
+      "nodeId": "51",
+      "openingMapId": "8814473618",
+      "cutoffAtUs": "1779011702000000",
+      "teamIds": [
+        "321",
+        "3251"
+      ],
+      "teamAWon": true,
+      "before": 0.8188067201956891,
+      "after": 0.8188067201956891,
+      "minimumPlayerMaps": 54,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097809",
+      "nodeId": "52",
+      "openingMapId": "8812155277",
+      "cutoffAtUs": "1778864881000000",
+      "teamIds": [
+        "6",
+        "321"
+      ],
+      "teamAWon": false,
+      "before": 0.273669223098811,
+      "after": 0.273669223098811,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097654",
+      "nodeId": "53",
+      "openingMapId": "8811620119",
+      "cutoffAtUs": "1778838990000000",
+      "teamIds": [
+        "321",
+        "8560"
+      ],
+      "teamAWon": true,
+      "before": 0.7067273893495605,
+      "after": 0.7067273893495605,
+      "minimumPlayerMaps": 22,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098158",
+      "nodeId": "54",
+      "openingMapId": "8813239180",
+      "cutoffAtUs": "1778937901000000",
+      "teamIds": [
+        "6",
+        "3251"
+      ],
+      "teamAWon": true,
+      "before": 0.6299957056230103,
+      "after": 0.6299957056230103,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097137",
+      "nodeId": "55",
+      "openingMapId": "8809710774",
+      "cutoffAtUs": "1778694313000000",
+      "teamIds": [
+        "3251",
+        "8560"
+      ],
+      "teamAWon": true,
+      "before": 0.3477959898966268,
+      "after": 0.3477959898966268,
+      "minimumPlayerMaps": 22,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1096964",
+      "nodeId": "56",
+      "openingMapId": "8809158915",
+      "cutoffAtUs": "1778666108000000",
+      "teamIds": [
+        "6",
+        "8560"
+      ],
+      "teamAWon": false,
+      "before": 0.4758829917849541,
+      "after": 0.4758829917849541,
+      "minimumPlayerMaps": 22,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097425",
+      "nodeId": "1",
+      "openingMapId": "8810894092",
+      "cutoffAtUs": "1778777700000000",
+      "teamIds": [
+        "607",
+        "2716"
+      ],
+      "teamAWon": false,
+      "before": 0.7961951763447606,
+      "after": 0.7961951763447606,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098673",
+      "nodeId": "2",
+      "openingMapId": "8814800807",
+      "cutoffAtUs": "1779026220000000",
+      "teamIds": [
+        "317",
+        "2716"
+      ],
+      "teamAWon": false,
+      "before": 0.6015098458372413,
+      "after": 0.6015098458372413,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098277",
+      "nodeId": "3",
+      "openingMapId": "8813551147",
+      "cutoffAtUs": "1778950617000000",
+      "teamIds": [
+        "302",
+        "2716"
+      ],
+      "teamAWon": false,
+      "before": 0.7430298529445604,
+      "after": 0.7430298529445604,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097729",
+      "nodeId": "4",
+      "openingMapId": "8811838048",
+      "cutoffAtUs": "1778851503000000",
+      "teamIds": [
+        "623",
+        "2716"
+      ],
+      "teamAWon": true,
+      "before": 0.6749044860097241,
+      "after": 0.6749044860097241,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097302",
+      "nodeId": "5",
+      "openingMapId": "8810373970",
+      "cutoffAtUs": "1778752501000000",
+      "teamIds": [
+        "2716",
+        "3050"
+      ],
+      "teamAWon": true,
+      "before": 0.7281071370034689,
+      "after": 0.7281071370034689,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098054",
+      "nodeId": "6",
+      "openingMapId": "8812989097",
+      "cutoffAtUs": "1778925305000000",
+      "teamIds": [
+        "2716",
+        "3943"
+      ],
+      "teamAWon": true,
+      "before": 0.4574360263011042,
+      "after": 0.4574360263011042,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097037",
+      "nodeId": "7",
+      "openingMapId": "8809385333",
+      "cutoffAtUs": "1778679212000000",
+      "teamIds": [
+        "2716",
+        "3049"
+      ],
+      "teamAWon": true,
+      "before": 0.6002415188184784,
+      "after": 0.6002415188184784,
+      "minimumPlayerMaps": 29,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098321",
+      "nodeId": "8",
+      "openingMapId": "8813653439",
+      "cutoffAtUs": "1778955300000000",
+      "teamIds": [
+        "317",
+        "607"
+      ],
+      "teamAWon": false,
+      "before": 0.2786995487583966,
+      "after": 0.2786995487583966,
+      "minimumPlayerMaps": 104,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098055",
+      "nodeId": "9",
+      "openingMapId": "8812989544",
+      "cutoffAtUs": "1778925330000000",
+      "teamIds": [
+        "302",
+        "607"
+      ],
+      "teamAWon": true,
+      "before": 0.4253362000018411,
+      "after": 0.4253362000018411,
+      "minimumPlayerMaps": 104,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097301",
+      "nodeId": "10",
+      "openingMapId": "8810373967",
+      "cutoffAtUs": "1778752500000000",
+      "teamIds": [
+        "607",
+        "623"
+      ],
+      "teamAWon": false,
+      "before": 0.6529948027753754,
+      "after": 0.6529948027753754,
+      "minimumPlayerMaps": 69,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097034",
+      "nodeId": "11",
+      "openingMapId": "8809373469",
+      "cutoffAtUs": "1778678718000000",
+      "teamIds": [
+        "607",
+        "3050"
+      ],
+      "teamAWon": true,
+      "before": 0.9127529628326041,
+      "after": 0.9127529628326041,
+      "minimumPlayerMaps": 42,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097727",
+      "nodeId": "12",
+      "openingMapId": "8811845697",
+      "cutoffAtUs": "1778851831000000",
+      "teamIds": [
+        "607",
+        "3943"
+      ],
+      "teamAWon": true,
+      "before": 0.7671008233300158,
+      "after": 0.7671008233300158,
+      "minimumPlayerMaps": 52,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098656",
+      "nodeId": "13",
+      "openingMapId": "8814771003",
+      "cutoffAtUs": "1779025144000000",
+      "teamIds": [
+        "607",
+        "3049"
+      ],
+      "teamAWon": true,
+      "before": 0.8543523192882946,
+      "after": 0.8543523192882946,
+      "minimumPlayerMaps": 29,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097300",
+      "nodeId": "14",
+      "openingMapId": "8810373959",
+      "cutoffAtUs": "1778752500000000",
+      "teamIds": [
+        "302",
+        "317"
+      ],
+      "teamAWon": false,
+      "before": 0.6570141111792619,
+      "after": 0.6570141111792619,
+      "minimumPlayerMaps": 112,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097427",
+      "nodeId": "15",
+      "openingMapId": "8810894235",
+      "cutoffAtUs": "1778777707000000",
+      "teamIds": [
+        "317",
+        "623"
+      ],
+      "teamAWon": false,
+      "before": 0.4209945415142755,
+      "after": 0.4209945415142755,
+      "minimumPlayerMaps": 69,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098053",
+      "nodeId": "16",
+      "openingMapId": "8812990272",
+      "cutoffAtUs": "1778925372000000",
+      "teamIds": [
+        "317",
+        "3050"
+      ],
+      "teamAWon": true,
+      "before": 0.8016756398934658,
+      "after": 0.8016756398934658,
+      "minimumPlayerMaps": 42,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097097",
+      "nodeId": "17",
+      "openingMapId": "8809536007",
+      "cutoffAtUs": "1778685611000000",
+      "teamIds": [
+        "317",
+        "3943"
+      ],
+      "teamAWon": true,
+      "before": 0.5599825291741993,
+      "after": 0.5599825291741993,
+      "minimumPlayerMaps": 52,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097728",
+      "nodeId": "18",
+      "openingMapId": "8811838021",
+      "cutoffAtUs": "1778851501000000",
+      "teamIds": [
+        "317",
+        "3049"
+      ],
+      "teamAWon": false,
+      "before": 0.693860839881025,
+      "after": 0.693860839881025,
+      "minimumPlayerMaps": 29,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097052",
+      "nodeId": "19",
+      "openingMapId": "8809412954",
+      "cutoffAtUs": "1778680412000000",
+      "teamIds": [
+        "302",
+        "623"
+      ],
+      "teamAWon": false,
+      "before": 0.582081528913358,
+      "after": 0.582081528913358,
+      "minimumPlayerMaps": 69,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097731",
+      "nodeId": "20",
+      "openingMapId": "8811839782",
+      "cutoffAtUs": "1778851575000000",
+      "teamIds": [
+        "302",
+        "3050"
+      ],
+      "teamAWon": false,
+      "before": 0.8856255386852793,
+      "after": 0.8856255386852793,
+      "minimumPlayerMaps": 42,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098659",
+      "nodeId": "21",
+      "openingMapId": "8814775838",
+      "cutoffAtUs": "1779025321000000",
+      "teamIds": [
+        "302",
+        "3943"
+      ],
+      "teamAWon": true,
+      "before": 0.7091186365002834,
+      "after": 0.7091186365002834,
+      "minimumPlayerMaps": 52,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097428",
+      "nodeId": "22",
+      "openingMapId": "8810895940",
+      "cutoffAtUs": "1778777790000000",
+      "teamIds": [
+        "302",
+        "3049"
+      ],
+      "teamAWon": true,
+      "before": 0.8127909205373183,
+      "after": 0.8127909205373183,
+      "minimumPlayerMaps": 29,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098646",
+      "nodeId": "23",
+      "openingMapId": "8814748706",
+      "cutoffAtUs": "1779024300000000",
+      "teamIds": [
+        "623",
+        "3050"
+      ],
+      "teamAWon": true,
+      "before": 0.8475472982319205,
+      "after": 0.8475472982319205,
+      "minimumPlayerMaps": 42,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098307",
+      "nodeId": "24",
+      "openingMapId": "8813604844",
+      "cutoffAtUs": "1778953080000000",
+      "teamIds": [
+        "623",
+        "3943"
+      ],
+      "teamAWon": false,
+      "before": null,
+      "after": 0.6364023730739983,
+      "minimumPlayerMaps": 52,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": [],
+      "names": [
+        "PARIVISION",
+        "PlayTime"
+      ],
+      "countedMapIds": [
+        "8813604844",
+        "8813707883",
+        "8813802531"
+      ]
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098052",
+      "nodeId": "25",
+      "openingMapId": "8812989027",
+      "cutoffAtUs": "1778925300000000",
+      "teamIds": [
+        "623",
+        "3049"
+      ],
+      "teamAWon": true,
+      "before": 0.7571143768119459,
+      "after": 0.7571143768119459,
+      "minimumPlayerMaps": 29,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097426",
+      "nodeId": "26",
+      "openingMapId": "8810894132",
+      "cutoffAtUs": "1778777702000000",
+      "teamIds": [
+        "3050",
+        "3943"
+      ],
+      "teamAWon": false,
+      "before": 0.23944784513401068,
+      "after": 0.23944784513401068,
+      "minimumPlayerMaps": 42,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098281",
+      "nodeId": "27",
+      "openingMapId": "8813556518",
+      "cutoffAtUs": "1778950860000000",
+      "teamIds": [
+        "3049",
+        "3050"
+      ],
+      "teamAWon": true,
+      "before": 0.6407379662415245,
+      "after": 0.6407379662415245,
+      "minimumPlayerMaps": 29,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097299",
+      "nodeId": "28",
+      "openingMapId": "8810373935",
+      "cutoffAtUs": "1778752498000000",
+      "teamIds": [
+        "3049",
+        "3943"
+      ],
+      "teamAWon": false,
+      "before": 0.35959082999571296,
+      "after": 0.35959082999571296,
+      "minimumPlayerMaps": 29,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099328",
+      "nodeId": "109",
+      "openingMapId": "8817062805",
+      "cutoffAtUs": "1779187621000000",
+      "teamIds": [
+        "611",
+        "3638"
+      ],
+      "teamAWon": true,
+      "before": 0.4460258260753519,
+      "after": 0.4460258260753519,
+      "minimumPlayerMaps": 118,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099424",
+      "nodeId": "110",
+      "openingMapId": "8817309538",
+      "cutoffAtUs": "1779199524000000",
+      "teamIds": [
+        "1",
+        "607"
+      ],
+      "teamAWon": true,
+      "before": 0.31750908568859004,
+      "after": 0.31750908568859004,
+      "minimumPlayerMaps": 10,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099398",
+      "nodeId": "111",
+      "openingMapId": "8817248835",
+      "cutoffAtUs": "1779197100000000",
+      "teamIds": [
+        "2",
+        "623"
+      ],
+      "teamAWon": false,
+      "before": 0.6300472215206031,
+      "after": 0.6300472215206031,
+      "minimumPlayerMaps": 69,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099484",
+      "nodeId": "112",
+      "openingMapId": "8817588541",
+      "cutoffAtUs": "1779212129000000",
+      "teamIds": [
+        "321",
+        "2716"
+      ],
+      "teamAWon": true,
+      "before": 0.7390012457006812,
+      "after": 0.7390012457006812,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100062",
+      "nodeId": "113",
+      "openingMapId": "8819659855",
+      "cutoffAtUs": "1779371443000000",
+      "teamIds": [
+        "611",
+        "623"
+      ],
+      "teamAWon": false,
+      "before": 0.5286144351385799,
+      "after": 0.5286144351385799,
+      "minimumPlayerMaps": 69,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100135",
+      "nodeId": "114",
+      "openingMapId": "8819933287",
+      "cutoffAtUs": "1779384182000000",
+      "teamIds": [
+        "1",
+        "321"
+      ],
+      "teamAWon": true,
+      "before": 0.39094416690581874,
+      "after": 0.39094416690581874,
+      "minimumPlayerMaps": 10,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1101022",
+      "nodeId": "115",
+      "openingMapId": "8822238357",
+      "cutoffAtUs": "1779544145000000",
+      "teamIds": [
+        "1",
+        "623"
+      ],
+      "teamAWon": false,
+      "before": 0.4667955995828574,
+      "after": 0.4667955995828574,
+      "minimumPlayerMaps": 10,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099664",
+      "nodeId": "121",
+      "openingMapId": "8818236072",
+      "cutoffAtUs": "1779270970000000",
+      "teamIds": [
+        "3251",
+        "3638"
+      ],
+      "teamAWon": false,
+      "before": null,
+      "after": 0.1780996275449922,
+      "minimumPlayerMaps": 54,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": [],
+      "names": [
+        "Virtus.pro",
+        "Tundra Esports"
+      ],
+      "countedMapIds": [
+        "8818236072",
+        "8818298714",
+        "8818365999"
+      ]
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099821",
+      "nodeId": "122",
+      "openingMapId": "8818801707",
+      "cutoffAtUs": "1779299825000000",
+      "teamIds": [
+        "2",
+        "317"
+      ],
+      "teamAWon": false,
+      "before": 0.700800239658904,
+      "after": 0.700800239658904,
+      "minimumPlayerMaps": 112,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099727",
+      "nodeId": "123",
+      "openingMapId": "8818469042",
+      "cutoffAtUs": "1779284341000000",
+      "teamIds": [
+        "607",
+        "3044"
+      ],
+      "teamAWon": true,
+      "before": 0.7606650381165946,
+      "after": 0.7606650381165946,
+      "minimumPlayerMaps": 40,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099987",
+      "nodeId": "124",
+      "openingMapId": "8819416362",
+      "cutoffAtUs": "1779357359000000",
+      "teamIds": [
+        "2716",
+        "3943"
+      ],
+      "teamAWon": false,
+      "before": 0.4574360263011042,
+      "after": 0.4574360263011042,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100407",
+      "nodeId": "125",
+      "openingMapId": "8820614299",
+      "cutoffAtUs": "1779444142000000",
+      "teamIds": [
+        "317",
+        "3638"
+      ],
+      "teamAWon": false,
+      "before": 0.34298588882073805,
+      "after": 0.34298588882073805,
+      "minimumPlayerMaps": 112,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100511",
+      "nodeId": "126",
+      "openingMapId": "8820939983",
+      "cutoffAtUs": "1779461704000000",
+      "teamIds": [
+        "607",
+        "3943"
+      ],
+      "teamAWon": false,
+      "before": null,
+      "after": 0.7671008233300158,
+      "minimumPlayerMaps": 52,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": [],
+      "names": [
+        "BetBoom Team",
+        "PlayTime"
+      ],
+      "countedMapIds": [
+        "8820939983",
+        "8821039753",
+        "8821169334"
+      ]
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100638",
+      "nodeId": "127",
+      "openingMapId": "8821255705",
+      "cutoffAtUs": "1779476346000000",
+      "teamIds": [
+        "321",
+        "3638"
+      ],
+      "teamAWon": true,
+      "before": 0.49475210973849665,
+      "after": 0.49475210973849665,
+      "minimumPlayerMaps": 82,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100890",
+      "nodeId": "128",
+      "openingMapId": "8821954344",
+      "cutoffAtUs": "1779530122000000",
+      "teamIds": [
+        "611",
+        "3943"
+      ],
+      "teamAWon": true,
+      "before": 0.66248011864924,
+      "after": 0.66248011864924,
+      "minimumPlayerMaps": 52,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1101120",
+      "nodeId": "129",
+      "openingMapId": "8822520406",
+      "cutoffAtUs": "1779555661000000",
+      "teamIds": [
+        "321",
+        "611"
+      ],
+      "teamAWon": true,
+      "before": 0.5487815532687005,
+      "after": 0.5487815532687005,
+      "minimumPlayerMaps": 82,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1101452",
+      "nodeId": "130",
+      "openingMapId": "8823502263",
+      "cutoffAtUs": "1779620103000000",
+      "teamIds": [
+        "1",
+        "321"
+      ],
+      "teamAWon": false,
+      "before": 0.39094416690581874,
+      "after": 0.39094416690581874,
+      "minimumPlayerMaps": 10,
+      "historyMaps": 1386,
+      "historySha256": "fc2f8bb0efeeb49d02d3281cd657616a86a0c26bb1dad2cf2d3787df6a5a9504",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130024",
+      "nodeId": "1",
+      "openingMapId": "8942993144",
+      "cutoffAtUs": "1786590206000000",
+      "teamIds": [
+        "611",
+        "3170"
+      ],
+      "teamAWon": true,
+      "before": 0.6389070299949359,
+      "after": 0.6389070299949359,
+      "minimumPlayerMaps": 11,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130028",
+      "nodeId": "2",
+      "openingMapId": "8943000927",
+      "cutoffAtUs": "1786591134000000",
+      "teamIds": [
+        "3049",
+        "3638"
+      ],
+      "teamAWon": false,
+      "before": 0.32538302315365764,
+      "after": 0.32538302315365764,
+      "minimumPlayerMaps": 49,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130032",
+      "nodeId": "3",
+      "openingMapId": "8943013334",
+      "cutoffAtUs": "1786592330000000",
+      "teamIds": [
+        "63",
+        "607"
+      ],
+      "teamAWon": false,
+      "before": 0.20145828835018695,
+      "after": 0.20145828835018695,
+      "minimumPlayerMaps": 12,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130027",
+      "nodeId": "4",
+      "openingMapId": "8943010675",
+      "cutoffAtUs": "1786592010000000",
+      "teamIds": [
+        "623",
+        "3045"
+      ],
+      "teamAWon": true,
+      "before": 0.7648202859275293,
+      "after": 0.7648202859275293,
+      "minimumPlayerMaps": 13,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130051",
+      "nodeId": "5",
+      "openingMapId": "8943143428",
+      "cutoffAtUs": "1786605530000000",
+      "teamIds": [
+        "1",
+        "317"
+      ],
+      "teamAWon": true,
+      "before": 0.5477054564499994,
+      "after": 0.5477054564499994,
+      "minimumPlayerMaps": 25,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130045",
+      "nodeId": "6",
+      "openingMapId": "8943091110",
+      "cutoffAtUs": "1786600669000000",
+      "teamIds": [
+        "2",
+        "3044"
+      ],
+      "teamAWon": true,
+      "before": 0.5960326477712856,
+      "after": 0.5960326477712856,
+      "minimumPlayerMaps": 59,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130047",
+      "nodeId": "7",
+      "openingMapId": "8943097729",
+      "cutoffAtUs": "1786601346000000",
+      "teamIds": [
+        "6",
+        "321"
+      ],
+      "teamAWon": false,
+      "before": 0.291940499749357,
+      "after": 0.291940499749357,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130053",
+      "nodeId": "8",
+      "openingMapId": "8943142948",
+      "cutoffAtUs": "1786605492000000",
+      "teamIds": [
+        "5",
+        "2176"
+      ],
+      "teamAWon": true,
+      "before": 0.8218138015845424,
+      "after": 0.8218138015845424,
+      "minimumPlayerMaps": 13,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130069",
+      "nodeId": "28",
+      "openingMapId": "8943267925",
+      "cutoffAtUs": "1786615605000000",
+      "teamIds": [
+        "611",
+        "623"
+      ],
+      "teamAWon": false,
+      "before": 0.5281437189133944,
+      "after": 0.5281437189133944,
+      "minimumPlayerMaps": 80,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130060",
+      "nodeId": "29",
+      "openingMapId": "8943202720",
+      "cutoffAtUs": "1786610593000000",
+      "teamIds": [
+        "607",
+        "3638"
+      ],
+      "teamAWon": true,
+      "before": 0.6223986105517373,
+      "after": 0.6223986105517373,
+      "minimumPlayerMaps": 127,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130063",
+      "nodeId": "30",
+      "openingMapId": "8943235603",
+      "cutoffAtUs": "1786612632000000",
+      "teamIds": [
+        "3045",
+        "3170"
+      ],
+      "teamAWon": false,
+      "before": 0.32709325860141547,
+      "after": 0.32709325860141547,
+      "minimumPlayerMaps": 11,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130066",
+      "nodeId": "31",
+      "openingMapId": "8943244303",
+      "cutoffAtUs": "1786613552000000",
+      "teamIds": [
+        "63",
+        "3049"
+      ],
+      "teamAWon": false,
+      "before": 0.4629875397085241,
+      "after": 0.4629875397085241,
+      "minimumPlayerMaps": 12,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130278",
+      "nodeId": "32",
+      "openingMapId": "8944475884",
+      "cutoffAtUs": "1786672933000000",
+      "teamIds": [
+        "1",
+        "321"
+      ],
+      "teamAWon": true,
+      "before": 0.3908952766627068,
+      "after": 0.3908952766627068,
+      "minimumPlayerMaps": 25,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130281",
+      "nodeId": "33",
+      "openingMapId": "8944475950",
+      "cutoffAtUs": "1786672925000000",
+      "teamIds": [
+        "2",
+        "5"
+      ],
+      "teamAWon": true,
+      "before": 0.3222823285276958,
+      "after": 0.3222823285276958,
+      "minimumPlayerMaps": 125,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130282",
+      "nodeId": "34",
+      "openingMapId": "8944476051",
+      "cutoffAtUs": "1786672883000000",
+      "teamIds": [
+        "6",
+        "317"
+      ],
+      "teamAWon": true,
+      "before": 0.43757158413379943,
+      "after": 0.43757158413379943,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130279",
+      "nodeId": "35",
+      "openingMapId": "8944475901",
+      "cutoffAtUs": "1786672825000000",
+      "teamIds": [
+        "2176",
+        "3044"
+      ],
+      "teamAWon": false,
+      "before": 0.40217263726042796,
+      "after": 0.40217263726042796,
+      "minimumPlayerMaps": 13,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130305",
+      "nodeId": "36",
+      "openingMapId": "8944565060",
+      "cutoffAtUs": "1786682030000000",
+      "teamIds": [
+        "607",
+        "623"
+      ],
+      "teamAWon": false,
+      "before": 0.511836759019971,
+      "after": 0.511836759019971,
+      "minimumPlayerMaps": 80,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130309",
+      "nodeId": "37",
+      "openingMapId": "8944611964",
+      "cutoffAtUs": "1786686441000000",
+      "teamIds": [
+        "611",
+        "3638"
+      ],
+      "teamAWon": false,
+      "before": 0.6376270760776463,
+      "after": 0.6376270760776463,
+      "minimumPlayerMaps": 133,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130301",
+      "nodeId": "38",
+      "openingMapId": "8944553935",
+      "cutoffAtUs": "1786680697000000",
+      "teamIds": [
+        "3049",
+        "3170"
+      ],
+      "teamAWon": true,
+      "before": 0.32660110323184877,
+      "after": 0.32660110323184877,
+      "minimumPlayerMaps": 11,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130312",
+      "nodeId": "39",
+      "openingMapId": "8944628326",
+      "cutoffAtUs": "1786687826000000",
+      "teamIds": [
+        "63",
+        "3045"
+      ],
+      "teamAWon": false,
+      "before": 0.4624314288094644,
+      "after": 0.4624314288094644,
+      "minimumPlayerMaps": 12,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130320",
+      "nodeId": "40",
+      "openingMapId": "8944680063",
+      "cutoffAtUs": "1786692382000000",
+      "teamIds": [
+        "1",
+        "2"
+      ],
+      "teamAWon": true,
+      "before": 0.4506843927784459,
+      "after": 0.4506843927784459,
+      "minimumPlayerMaps": 25,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130328",
+      "nodeId": "41",
+      "openingMapId": "8944841068",
+      "cutoffAtUs": "1786703093000000",
+      "teamIds": [
+        "5",
+        "321"
+      ],
+      "teamAWon": false,
+      "before": 0.6219088322737717,
+      "after": 0.6219088322737717,
+      "minimumPlayerMaps": 106,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130317",
+      "nodeId": "42",
+      "openingMapId": "8944676424",
+      "cutoffAtUs": "1786691652000000",
+      "teamIds": [
+        "6",
+        "3044"
+      ],
+      "teamAWon": false,
+      "before": 0.43748581579311857,
+      "after": 0.43748581579311857,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130324",
+      "nodeId": "43",
+      "openingMapId": "8944738770",
+      "cutoffAtUs": "1786696586000000",
+      "teamIds": [
+        "317",
+        "2176"
+      ],
+      "teamAWon": true,
+      "before": 0.5977435667553517,
+      "after": 0.5977435667553517,
+      "minimumPlayerMaps": 13,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130536",
+      "nodeId": "44",
+      "openingMapId": "8946161801",
+      "cutoffAtUs": "1786759216000000",
+      "teamIds": [
+        "63",
+        "2176"
+      ],
+      "teamAWon": true,
+      "before": 0.4558117968514597,
+      "after": 0.4558117968514597,
+      "minimumPlayerMaps": 12,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130535",
+      "nodeId": "45",
+      "openingMapId": "8946161784",
+      "cutoffAtUs": "1786759285000000",
+      "teamIds": [
+        "317",
+        "3170"
+      ],
+      "teamAWon": false,
+      "before": 0.42589187490539365,
+      "after": 0.42589187490539365,
+      "minimumPlayerMaps": 11,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130534",
+      "nodeId": "46",
+      "openingMapId": "8946161660",
+      "cutoffAtUs": "1786759222000000",
+      "teamIds": [
+        "6",
+        "611"
+      ],
+      "teamAWon": false,
+      "before": 0.24595948113750854,
+      "after": 0.24595948113750854,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130533",
+      "nodeId": "47",
+      "openingMapId": "8946161629",
+      "cutoffAtUs": "1786759328000000",
+      "teamIds": [
+        "5",
+        "3045"
+      ],
+      "teamAWon": true,
+      "before": 0.8256839290767544,
+      "after": 0.8256839290767544,
+      "minimumPlayerMaps": 13,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130567",
+      "nodeId": "48",
+      "openingMapId": "8946351114",
+      "cutoffAtUs": "1786774766000000",
+      "teamIds": [
+        "1",
+        "623"
+      ],
+      "teamAWon": false,
+      "before": 0.36235490746192633,
+      "after": 0.36235490746192633,
+      "minimumPlayerMaps": 25,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130564",
+      "nodeId": "49",
+      "openingMapId": "8946337070",
+      "cutoffAtUs": "1786773738000000",
+      "teamIds": [
+        "2",
+        "3638"
+      ],
+      "teamAWon": true,
+      "before": 0.5212706261636897,
+      "after": 0.5212706261636897,
+      "minimumPlayerMaps": 137,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130566",
+      "nodeId": "50",
+      "openingMapId": "8946343023",
+      "cutoffAtUs": "1786774196000000",
+      "teamIds": [
+        "321",
+        "607"
+      ],
+      "teamAWon": true,
+      "before": 0.4578594391764095,
+      "after": 0.4578594391764095,
+      "minimumPlayerMaps": 106,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130559",
+      "nodeId": "51",
+      "openingMapId": "8946303764",
+      "cutoffAtUs": "1786771584000000",
+      "teamIds": [
+        "3044",
+        "3049"
+      ],
+      "teamAWon": false,
+      "before": 0.6047542785613425,
+      "after": 0.6047542785613425,
+      "minimumPlayerMaps": 49,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130619",
+      "nodeId": "52",
+      "openingMapId": "8946552436",
+      "cutoffAtUs": "1786786408000000",
+      "teamIds": [
+        "317",
+        "3045"
+      ],
+      "teamAWon": false,
+      "before": 0.604136132266746,
+      "after": 0.604136132266746,
+      "minimumPlayerMaps": 13,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130622",
+      "nodeId": "53",
+      "openingMapId": "8946563158",
+      "cutoffAtUs": "1786786469000000",
+      "teamIds": [
+        "6",
+        "63"
+      ],
+      "teamAWon": true,
+      "before": 0.5798758250180516,
+      "after": 0.5798758250180516,
+      "minimumPlayerMaps": 12,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130625",
+      "nodeId": "54",
+      "openingMapId": "8946572751",
+      "cutoffAtUs": "1786786867000000",
+      "teamIds": [
+        "3044",
+        "3170"
+      ],
+      "teamAWon": false,
+      "before": 0.42597709153552793,
+      "after": 0.42597709153552793,
+      "minimumPlayerMaps": 11,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130641",
+      "nodeId": "55",
+      "openingMapId": "8946648249",
+      "cutoffAtUs": "1786790506000000",
+      "teamIds": [
+        "607",
+        "611"
+      ],
+      "teamAWon": false,
+      "before": 0.48367128173556734,
+      "after": 0.48367128173556734,
+      "minimumPlayerMaps": 127,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130669",
+      "nodeId": "56",
+      "openingMapId": "8946740853",
+      "cutoffAtUs": "1786794757000000",
+      "teamIds": [
+        "2",
+        "321"
+      ],
+      "teamAWon": true,
+      "before": 0.4388957828693575,
+      "after": 0.4388957828693575,
+      "minimumPlayerMaps": 106,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130710",
+      "nodeId": "57",
+      "openingMapId": "8946858055",
+      "cutoffAtUs": "1786798574000000",
+      "teamIds": [
+        "1",
+        "3049"
+      ],
+      "teamAWon": false,
+      "before": 0.6493925352196586,
+      "after": 0.6493925352196586,
+      "minimumPlayerMaps": 25,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130665",
+      "nodeId": "58",
+      "openingMapId": "8946735226",
+      "cutoffAtUs": "1786794277000000",
+      "teamIds": [
+        "5",
+        "3638"
+      ],
+      "teamAWon": false,
+      "before": 0.696024280239029,
+      "after": 0.696024280239029,
+      "minimumPlayerMaps": 125,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130919",
+      "nodeId": "9",
+      "openingMapId": "8947983249",
+      "cutoffAtUs": "1786845606000000",
+      "teamIds": [
+        "611",
+        "3044"
+      ],
+      "teamAWon": true,
+      "before": 0.7045182639421992,
+      "after": 0.7045182639421992,
+      "minimumPlayerMaps": 59,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130934",
+      "nodeId": "10",
+      "openingMapId": "8948026518",
+      "cutoffAtUs": "1786849200000000",
+      "teamIds": [
+        "321",
+        "607"
+      ],
+      "teamAWon": false,
+      "before": 0.4578594391764095,
+      "after": 0.4578594391764095,
+      "minimumPlayerMaps": 106,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130941",
+      "nodeId": "11",
+      "openingMapId": "8948094346",
+      "cutoffAtUs": "1786854758000000",
+      "teamIds": [
+        "1",
+        "3045"
+      ],
+      "teamAWon": true,
+      "before": 0.6488830667626191,
+      "after": 0.6488830667626191,
+      "minimumPlayerMaps": 13,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130950",
+      "nodeId": "12",
+      "openingMapId": "8948155771",
+      "cutoffAtUs": "1786859192000000",
+      "teamIds": [
+        "6",
+        "3638"
+      ],
+      "teamAWon": false,
+      "before": 0.36465891492371205,
+      "after": 0.36465891492371205,
+      "minimumPlayerMaps": 39,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130974",
+      "nodeId": "13",
+      "openingMapId": "8948311007",
+      "cutoffAtUs": "1786867685000000",
+      "teamIds": [
+        "5",
+        "3170"
+      ],
+      "teamAWon": true,
+      "before": 0.6971959215070798,
+      "after": 0.6971959215070798,
+      "minimumPlayerMaps": 11,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132142",
+      "nodeId": "14",
+      "openingMapId": "8955197224",
+      "cutoffAtUs": "1787193389000000",
+      "teamIds": [
+        "1",
+        "3638"
+      ],
+      "teamAWon": true,
+      "before": null,
+      "after": 0.4718368493082343,
+      "minimumPlayerMaps": 25,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": [],
+      "names": [
+        "Team Spirit",
+        "Iron Wing"
+      ],
+      "countedMapIds": [
+        "8955197224",
+        "8955247801"
+      ]
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132161",
+      "nodeId": "15",
+      "openingMapId": "8955304019",
+      "cutoffAtUs": "1787204896000000",
+      "teamIds": [
+        "607",
+        "623"
+      ],
+      "teamAWon": false,
+      "before": 0.511836759019971,
+      "after": 0.511836759019971,
+      "minimumPlayerMaps": 80,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132178",
+      "nodeId": "16",
+      "openingMapId": "8955549026",
+      "cutoffAtUs": "1787221768000000",
+      "teamIds": [
+        "2",
+        "5"
+      ],
+      "teamAWon": false,
+      "before": 0.3222823285276958,
+      "after": 0.3222823285276958,
+      "minimumPlayerMaps": 125,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132197",
+      "nodeId": "17",
+      "openingMapId": "8955796155",
+      "cutoffAtUs": "1787232121000000",
+      "teamIds": [
+        "611",
+        "3049"
+      ],
+      "teamAWon": false,
+      "before": 0.7848609155376683,
+      "after": 0.7848609155376683,
+      "minimumPlayerMaps": 49,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132388",
+      "nodeId": "18",
+      "openingMapId": "8957180942",
+      "cutoffAtUs": "1787307607000000",
+      "teamIds": [
+        "1",
+        "623"
+      ],
+      "teamAWon": false,
+      "before": 0.36235490746192633,
+      "after": 0.36235490746192633,
+      "minimumPlayerMaps": 25,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132426",
+      "nodeId": "19",
+      "openingMapId": "8957527957",
+      "cutoffAtUs": "1787321521000000",
+      "teamIds": [
+        "5",
+        "3049"
+      ],
+      "teamAWon": true,
+      "before": 0.8260056495359483,
+      "after": 0.8260056495359483,
+      "minimumPlayerMaps": 49,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132678",
+      "nodeId": "20",
+      "openingMapId": "8958842370",
+      "cutoffAtUs": "1787388429000000",
+      "teamIds": [
+        "5",
+        "623"
+      ],
+      "teamAWon": false,
+      "before": 0.5929202938211062,
+      "after": 0.5929202938211062,
+      "minimumPlayerMaps": 80,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132343",
+      "nodeId": "22",
+      "openingMapId": "8956780728",
+      "cutoffAtUs": "1787278164000000",
+      "teamIds": [
+        "607",
+        "3638"
+      ],
+      "teamAWon": true,
+      "before": 0.6223986105517373,
+      "after": 0.6223986105517373,
+      "minimumPlayerMaps": 127,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132374",
+      "nodeId": "23",
+      "openingMapId": "8956943534",
+      "cutoffAtUs": "1787292976000000",
+      "teamIds": [
+        "2",
+        "611"
+      ],
+      "teamAWon": true,
+      "before": 0.3822649126741807,
+      "after": 0.3822649126741807,
+      "minimumPlayerMaps": 133,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132647",
+      "nodeId": "24",
+      "openingMapId": "8958607830",
+      "cutoffAtUs": "1787374948000000",
+      "teamIds": [
+        "607",
+        "3049"
+      ],
+      "teamAWon": true,
+      "before": 0.7736231347926422,
+      "after": 0.7736231347926422,
+      "minimumPlayerMaps": 49,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132622",
+      "nodeId": "25",
+      "openingMapId": "8958478716",
+      "cutoffAtUs": "1787364744000000",
+      "teamIds": [
+        "1",
+        "2"
+      ],
+      "teamAWon": true,
+      "before": 0.4506843927784459,
+      "after": 0.4506843927784459,
+      "minimumPlayerMaps": 25,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132773",
+      "nodeId": "26",
+      "before": null,
+      "after": null,
+      "reasons": [
+        "MISSING_COUNTED_MAP"
+      ],
+      "missing": [
+        {
+          "gameId": 738788,
+          "position": 2,
+          "duration": 2728,
+          "beginAt": "2026-08-22T14:20:54Z"
+        }
+      ]
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132977",
+      "nodeId": "27",
+      "openingMapId": "8960365292",
+      "cutoffAtUs": "1787451068000000",
+      "teamIds": [
+        "1",
+        "5"
+      ],
+      "teamAWon": true,
+      "before": 0.28065625911429326,
+      "after": 0.28065625911429326,
+      "minimumPlayerMaps": 25,
+      "historyMaps": 1666,
+      "historySha256": "98204ae8c09e39f443dfcbdec0efc090f05017446905e984e024cee442deaebb",
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120473",
+      "nodeId": "139",
+      "openingMapId": "8896645659",
+      "cutoffAtUs": "1784047022000000",
+      "teamIds": [
+        "3170",
+        "3238"
+      ],
+      "teamAWon": true,
+      "before": 0.8020898270338067,
+      "after": 0.8020898270338067,
+      "minimumPlayerMaps": 91,
+      "historyMaps": 1594,
+      "historySha256": "e599fc8812236ee14ecb62052be60346814388efe90f502f0b07a83b5c8b9b7a",
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120370",
+      "nodeId": "143",
+      "openingMapId": "8896140998",
+      "cutoffAtUs": "1784027364000000",
+      "teamIds": [
+        "2",
+        "317"
+      ],
+      "teamAWon": true,
+      "before": 0.5986766982122632,
+      "after": 0.5986766982122632,
+      "minimumPlayerMaps": 123,
+      "historyMaps": 1594,
+      "historySha256": "e599fc8812236ee14ecb62052be60346814388efe90f502f0b07a83b5c8b9b7a",
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120368",
+      "nodeId": "145",
+      "openingMapId": "8896139222",
+      "cutoffAtUs": "1784026864000000",
+      "teamIds": [
+        "3251",
+        "3335"
+      ],
+      "teamAWon": false,
+      "before": 0.4050408015137133,
+      "after": 0.4050408015137133,
+      "minimumPlayerMaps": 14,
+      "historyMaps": 1594,
+      "historySha256": "e599fc8812236ee14ecb62052be60346814388efe90f502f0b07a83b5c8b9b7a",
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120748",
+      "nodeId": "146",
+      "openingMapId": "8898003442",
+      "cutoffAtUs": "1784130021000000",
+      "teamIds": [
+        "607",
+        "3170"
+      ],
+      "teamAWon": true,
+      "before": 0.5442311879314242,
+      "after": 0.5442311879314242,
+      "minimumPlayerMaps": 96,
+      "historyMaps": 1594,
+      "historySha256": "e599fc8812236ee14ecb62052be60346814388efe90f502f0b07a83b5c8b9b7a",
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120721",
+      "nodeId": "147",
+      "openingMapId": "8897841991",
+      "cutoffAtUs": "1784124113000000",
+      "teamIds": [
+        "2748",
+        "3044"
+      ],
+      "teamAWon": false,
+      "before": 0.5685357045599765,
+      "after": 0.5685357045599765,
+      "minimumPlayerMaps": 50,
+      "historyMaps": 1594,
+      "historySha256": "e599fc8812236ee14ecb62052be60346814388efe90f502f0b07a83b5c8b9b7a",
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120662",
+      "nodeId": "148",
+      "openingMapId": "8897588873",
+      "cutoffAtUs": "1784113637000000",
+      "teamIds": [
+        "1",
+        "2"
+      ],
+      "teamAWon": true,
+      "before": 0.4961020559365881,
+      "after": 0.4961020559365881,
+      "minimumPlayerMaps": 25,
+      "historyMaps": 1594,
+      "historySha256": "e599fc8812236ee14ecb62052be60346814388efe90f502f0b07a83b5c8b9b7a",
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120661",
+      "nodeId": "149",
+      "openingMapId": "8897585705",
+      "cutoffAtUs": "1784113191000000",
+      "teamIds": [
+        "321",
+        "3335"
+      ],
+      "teamAWon": false,
+      "before": 0.7365651197394617,
+      "after": 0.7365651197394617,
+      "minimumPlayerMaps": 14,
+      "historyMaps": 1594,
+      "historySha256": "e599fc8812236ee14ecb62052be60346814388efe90f502f0b07a83b5c8b9b7a",
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1121275",
+      "nodeId": "161",
+      "openingMapId": "8900771154",
+      "cutoffAtUs": "1784297631000000",
+      "teamIds": [
+        "607",
+        "3049"
+      ],
+      "teamAWon": true,
+      "before": 0.7256717293964101,
+      "after": 0.7256717293964101,
+      "minimumPlayerMaps": 43,
+      "historyMaps": 1594,
+      "historySha256": "e599fc8812236ee14ecb62052be60346814388efe90f502f0b07a83b5c8b9b7a",
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1121211",
+      "nodeId": "162",
+      "openingMapId": "8900508749",
+      "cutoffAtUs": "1784286301000000",
+      "teamIds": [
+        "611",
+        "3044"
+      ],
+      "teamAWon": false,
+      "before": 0.6828240499345992,
+      "after": 0.6828240499345992,
+      "minimumPlayerMaps": 50,
+      "historyMaps": 1594,
+      "historySha256": "e599fc8812236ee14ecb62052be60346814388efe90f502f0b07a83b5c8b9b7a",
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120911",
+      "nodeId": "163",
+      "openingMapId": "8899028080",
+      "cutoffAtUs": "1784200005000000",
+      "teamIds": [
+        "1",
+        "5"
+      ],
+      "teamAWon": false,
+      "before": 0.28065625911429326,
+      "after": 0.28065625911429326,
+      "minimumPlayerMaps": 25,
+      "historyMaps": 1594,
+      "historySha256": "e599fc8812236ee14ecb62052be60346814388efe90f502f0b07a83b5c8b9b7a",
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120991",
+      "nodeId": "164",
+      "openingMapId": "8899307453",
+      "cutoffAtUs": "1784211550000000",
+      "teamIds": [
+        "16",
+        "3335"
+      ],
+      "teamAWon": true,
+      "before": 0.7594741342613406,
+      "after": 0.7594741342613406,
+      "minimumPlayerMaps": 14,
+      "historyMaps": 1594,
+      "historySha256": "e599fc8812236ee14ecb62052be60346814388efe90f502f0b07a83b5c8b9b7a",
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1121542",
+      "nodeId": "165",
+      "openingMapId": "8902107148",
+      "cutoffAtUs": "1784372800000000",
+      "teamIds": [
+        "607",
+        "3044"
+      ],
+      "teamAWon": true,
+      "before": 0.7503218297832531,
+      "after": 0.7503218297832531,
+      "minimumPlayerMaps": 50,
+      "historyMaps": 1594,
+      "historySha256": "e599fc8812236ee14ecb62052be60346814388efe90f502f0b07a83b5c8b9b7a",
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1121633",
+      "nodeId": "166",
+      "openingMapId": "8902338515",
+      "cutoffAtUs": "1784382596000000",
+      "teamIds": [
+        "5",
+        "16"
+      ],
+      "teamAWon": false,
+      "before": 0.5929202938211062,
+      "after": 0.5929202938211062,
+      "minimumPlayerMaps": 80,
+      "historyMaps": 1594,
+      "historySha256": "e599fc8812236ee14ecb62052be60346814388efe90f502f0b07a83b5c8b9b7a",
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1121968",
+      "nodeId": "168",
+      "openingMapId": "8903705555",
+      "cutoffAtUs": "1784455780000000",
+      "teamIds": [
+        "5",
+        "3044"
+      ],
+      "teamAWon": true,
+      "before": 0.776137594694459,
+      "after": 0.776137594694459,
+      "minimumPlayerMaps": 50,
+      "historyMaps": 1594,
+      "historySha256": "e599fc8812236ee14ecb62052be60346814388efe90f502f0b07a83b5c8b9b7a",
+      "reasons": []
+    }
+  ]
+}
