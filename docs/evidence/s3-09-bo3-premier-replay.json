@@ -1,0 +1,1618 @@
+{
+  "format": "bo3-premier-history-development-v1",
+  "purpose": "development_only",
+  "independent": false,
+  "deployable": false,
+  "registration": "579245a",
+  "baselineSha256": "c4db0ad833213b65e3c8c4b5d8e16e78628b54091e2387c7750ba600b2afbf02",
+  "additionalInventorySha256": "a2818d2f9374a3c1ef600c150129a9210e60f3cc8789b212d63ed0e7f904cbe8",
+  "inventoryFingerprint": "af53b2381fd68dc8f1911480f5e299b398daf37d70852653f5dbbffa6ef4aa5b",
+  "additionalMaps": [
+    "8753565836",
+    "8757404869",
+    "8757529698",
+    "8758458334",
+    "8758516093",
+    "8760986413",
+    "8761051241",
+    "8762128911",
+    "8762190571",
+    "8762271616"
+  ],
+  "availability": "conditional_historical_results_at_completion",
+  "addedMapsDocumentedBeforeAnyTarget": 0,
+  "pooled": {
+    "played": 144,
+    "pairedBefore": {
+      "n": 128,
+      "correct": 82,
+      "ties": 0,
+      "accuracy": 0.640625,
+      "brier": 0.2125193389167529,
+      "logLoss": 0.6129534072229271
+    },
+    "pairedAfter": {
+      "n": 128,
+      "correct": 82,
+      "ties": 0,
+      "accuracy": 0.640625,
+      "brier": 0.21370199516179839,
+      "logLoss": 0.6157164611932525
+    },
+    "newlyCovered": {
+      "n": 10,
+      "correct": 7,
+      "ties": 0,
+      "accuracy": 0.7,
+      "brier": 0.22901175775670485,
+      "logLoss": 0.6500615324818421
+    },
+    "allAfter": {
+      "n": 138,
+      "correct": 89,
+      "ties": 0,
+      "accuracy": 0.644927536231884,
+      "brier": 0.2148113982483858,
+      "logLoss": 0.6182052344750345
+    },
+    "lost": []
+  },
+  "editions": {
+    "19696": {
+      "played": 73,
+      "pairedBefore": {
+        "n": 59,
+        "correct": 40,
+        "ties": 0,
+        "accuracy": 0.6779661016949152,
+        "brier": 0.20144786148113028,
+        "logLoss": 0.5907185719902193
+      },
+      "pairedAfter": {
+        "n": 59,
+        "correct": 40,
+        "ties": 0,
+        "accuracy": 0.6779661016949152,
+        "brier": 0.2029390601717335,
+        "logLoss": 0.5941007413969898
+      },
+      "newlyCovered": {
+        "n": 10,
+        "correct": 7,
+        "ties": 0,
+        "accuracy": 0.7,
+        "brier": 0.22901175775670485,
+        "logLoss": 0.6500615324818421
+      },
+      "allAfter": {
+        "n": 69,
+        "correct": 47,
+        "ties": 0,
+        "accuracy": 0.6811594202898551,
+        "brier": 0.2067177119956424,
+        "logLoss": 0.6022110009745044
+      },
+      "lost": []
+    },
+    "19719": {
+      "played": 57,
+      "pairedBefore": {
+        "n": 55,
+        "correct": 33,
+        "ties": 0,
+        "accuracy": 0.6,
+        "brier": 0.22703090721624444,
+        "logLoss": 0.642974350371561
+      },
+      "pairedAfter": {
+        "n": 55,
+        "correct": 33,
+        "ties": 0,
+        "accuracy": 0.6,
+        "brier": 0.2281205677890181,
+        "logLoss": 0.6456387699815724
+      },
+      "newlyCovered": {
+        "n": 0,
+        "correct": 0,
+        "ties": 0,
+        "accuracy": null,
+        "brier": null,
+        "logLoss": null
+      },
+      "allAfter": {
+        "n": 55,
+        "correct": 33,
+        "ties": 0,
+        "accuracy": 0.6,
+        "brier": 0.2281205677890181,
+        "logLoss": 0.6456387699815724
+      },
+      "lost": []
+    },
+    "19785": {
+      "played": 14,
+      "pairedBefore": {
+        "n": 14,
+        "correct": 9,
+        "ties": 0,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.20216797550458923,
+        "logLoss": 0.5887179361911336
+      },
+      "pairedAfter": {
+        "n": 14,
+        "correct": 9,
+        "ties": 0,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.20241568587013709,
+        "logLoss": 0.5892593529519569
+      },
+      "newlyCovered": {
+        "n": 0,
+        "correct": 0,
+        "ties": 0,
+        "accuracy": null,
+        "brier": null,
+        "logLoss": null
+      },
+      "allAfter": {
+        "n": 14,
+        "correct": 9,
+        "ties": 0,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.20241568587013709,
+        "logLoss": 0.5892593529519569
+      },
+      "lost": []
+    }
+  },
+  "rows": [
+    {
+      "edition": "19696",
+      "seriesId": "1098540",
+      "nodeId": "29",
+      "teamAWon": true,
+      "minimumPlayerMaps": 40,
+      "before": 0.7405893290861323,
+      "after": 0.7420247604108139,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097135",
+      "nodeId": "30",
+      "before": null,
+      "after": null,
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097799",
+      "nodeId": "31",
+      "teamAWon": false,
+      "minimumPlayerMaps": 118,
+      "before": 0.6030794916190431,
+      "after": 0.6029654174716451,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1096969",
+      "nodeId": "32",
+      "teamAWon": true,
+      "minimumPlayerMaps": 82,
+      "before": 0.5532316551018595,
+      "after": 0.55529480608569,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097653",
+      "nodeId": "33",
+      "teamAWon": true,
+      "minimumPlayerMaps": 54,
+      "before": 0.848275108329048,
+      "after": 0.8494599116769571,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097382",
+      "nodeId": "34",
+      "teamAWon": true,
+      "minimumPlayerMaps": 39,
+      "before": 0.7894099059047339,
+      "after": 0.768199600643198,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098159",
+      "nodeId": "35",
+      "teamAWon": true,
+      "minimumPlayerMaps": 22,
+      "before": 0.7538911849417134,
+      "after": 0.7505653926271115,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1096965",
+      "nodeId": "36",
+      "teamAWon": true,
+      "minimumPlayerMaps": 10,
+      "before": null,
+      "after": 0.5965441610270446,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097656",
+      "nodeId": "37",
+      "teamAWon": true,
+      "minimumPlayerMaps": 40,
+      "before": 0.652652898597378,
+      "after": 0.6544555874050378,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098161",
+      "nodeId": "38",
+      "teamAWon": true,
+      "minimumPlayerMaps": 40,
+      "before": 0.6974738386624093,
+      "after": 0.6972911151771946,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097380",
+      "nodeId": "39",
+      "teamAWon": false,
+      "minimumPlayerMaps": 40,
+      "before": 0.6619737156041864,
+      "after": 0.6623652230360314,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097124",
+      "nodeId": "40",
+      "teamAWon": false,
+      "minimumPlayerMaps": 39,
+      "before": 0.4323331366319224,
+      "after": 0.4646456132922018,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097798",
+      "nodeId": "41",
+      "teamAWon": true,
+      "minimumPlayerMaps": 22,
+      "before": 0.5176028252546119,
+      "after": 0.511275835498039,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098185",
+      "nodeId": "42",
+      "teamAWon": false,
+      "minimumPlayerMaps": 10,
+      "before": null,
+      "after": 0.4384152174502775,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097359",
+      "nodeId": "43",
+      "teamAWon": true,
+      "minimumPlayerMaps": 10,
+      "before": null,
+      "after": 0.39094416690581874,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097797",
+      "nodeId": "44",
+      "teamAWon": true,
+      "minimumPlayerMaps": 10,
+      "before": null,
+      "after": 0.7436331799892802,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097655",
+      "nodeId": "45",
+      "teamAWon": true,
+      "minimumPlayerMaps": 10,
+      "before": null,
+      "after": 0.630121987244575,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098541",
+      "nodeId": "46",
+      "teamAWon": true,
+      "minimumPlayerMaps": 10,
+      "before": null,
+      "after": 0.607352533748059,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097125",
+      "nodeId": "47",
+      "teamAWon": false,
+      "minimumPlayerMaps": 82,
+      "before": 0.5509664672858117,
+      "after": 0.5487815532687005,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1096963",
+      "nodeId": "48",
+      "teamAWon": true,
+      "minimumPlayerMaps": 54,
+      "before": 0.7863097161211361,
+      "after": 0.7879370231177629,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098542",
+      "nodeId": "49",
+      "teamAWon": false,
+      "minimumPlayerMaps": 39,
+      "before": 0.28842224400600786,
+      "after": 0.314247370470037,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097371",
+      "nodeId": "50",
+      "teamAWon": true,
+      "minimumPlayerMaps": 22,
+      "before": 0.6684451925203233,
+      "after": 0.6645848486149959,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098539",
+      "nodeId": "51",
+      "teamAWon": true,
+      "minimumPlayerMaps": 54,
+      "before": 0.8186754844440918,
+      "after": 0.8188067201956891,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097809",
+      "nodeId": "52",
+      "teamAWon": false,
+      "minimumPlayerMaps": 39,
+      "before": 0.24831195860450309,
+      "after": 0.273669223098811,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097654",
+      "nodeId": "53",
+      "teamAWon": true,
+      "minimumPlayerMaps": 22,
+      "before": 0.7121271651055785,
+      "after": 0.7067273893495605,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098158",
+      "nodeId": "54",
+      "teamAWon": true,
+      "minimumPlayerMaps": 39,
+      "before": 0.5986309322312852,
+      "after": 0.6299957056230103,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097137",
+      "nodeId": "55",
+      "teamAWon": true,
+      "minimumPlayerMaps": 22,
+      "before": 0.35396359659076376,
+      "after": 0.3477959898966268,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1096964",
+      "nodeId": "56",
+      "teamAWon": false,
+      "minimumPlayerMaps": 22,
+      "before": 0.44969628925881894,
+      "after": 0.4758829917849541,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097425",
+      "nodeId": "1",
+      "teamAWon": false,
+      "minimumPlayerMaps": 39,
+      "before": 0.7961028673494954,
+      "after": 0.7961951763447606,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098673",
+      "nodeId": "2",
+      "teamAWon": false,
+      "minimumPlayerMaps": 39,
+      "before": 0.601795665604676,
+      "after": 0.6015098458372413,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098277",
+      "nodeId": "3",
+      "teamAWon": false,
+      "minimumPlayerMaps": 39,
+      "before": 0.7434398100033133,
+      "after": 0.7430298529445604,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097729",
+      "nodeId": "4",
+      "teamAWon": true,
+      "minimumPlayerMaps": 39,
+      "before": 0.6754577315265217,
+      "after": 0.6749044860097241,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097302",
+      "nodeId": "5",
+      "teamAWon": true,
+      "minimumPlayerMaps": 39,
+      "before": 0.7273773895426189,
+      "after": 0.7281071370034689,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098054",
+      "nodeId": "6",
+      "teamAWon": true,
+      "minimumPlayerMaps": 39,
+      "before": 0.4574772441002872,
+      "after": 0.4574360263011042,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097037",
+      "nodeId": "7",
+      "teamAWon": true,
+      "minimumPlayerMaps": 29,
+      "before": 0.5993574245730365,
+      "after": 0.6002415188184784,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098321",
+      "nodeId": "8",
+      "teamAWon": false,
+      "minimumPlayerMaps": 104,
+      "before": 0.279053762480606,
+      "after": 0.2786995487583966,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098055",
+      "nodeId": "9",
+      "teamAWon": true,
+      "minimumPlayerMaps": 104,
+      "before": 0.42600043254240083,
+      "after": 0.4253362000018411,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097301",
+      "nodeId": "10",
+      "teamAWon": false,
+      "minimumPlayerMaps": 69,
+      "before": 0.6522939797072544,
+      "after": 0.6529948027753754,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097034",
+      "nodeId": "11",
+      "teamAWon": true,
+      "minimumPlayerMaps": 42,
+      "before": 0.9124137694337826,
+      "after": 0.9127529628326041,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097727",
+      "nodeId": "12",
+      "teamAWon": true,
+      "minimumPlayerMaps": 52,
+      "before": 0.7670288709448189,
+      "after": 0.7671008233300158,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098656",
+      "nodeId": "13",
+      "teamAWon": true,
+      "minimumPlayerMaps": 29,
+      "before": 0.8538224411375764,
+      "after": 0.8543523192882946,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097300",
+      "nodeId": "14",
+      "teamAWon": false,
+      "minimumPlayerMaps": 112,
+      "before": 0.6572294281262591,
+      "after": 0.6570141111792619,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097427",
+      "nodeId": "15",
+      "teamAWon": false,
+      "minimumPlayerMaps": 69,
+      "before": 0.42067035907228423,
+      "after": 0.4209945415142755,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098053",
+      "nodeId": "16",
+      "teamAWon": true,
+      "minimumPlayerMaps": 42,
+      "before": 0.8012793668272271,
+      "after": 0.8016756398934658,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097097",
+      "nodeId": "17",
+      "teamAWon": true,
+      "minimumPlayerMaps": 52,
+      "before": 0.560317274908187,
+      "after": 0.5599825291741993,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097728",
+      "nodeId": "18",
+      "teamAWon": false,
+      "minimumPlayerMaps": 29,
+      "before": 0.6933315490351043,
+      "after": 0.693860839881025,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097052",
+      "nodeId": "19",
+      "teamAWon": false,
+      "minimumPlayerMaps": 69,
+      "before": 0.581990439126289,
+      "after": 0.582081528913358,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097731",
+      "nodeId": "20",
+      "teamAWon": false,
+      "minimumPlayerMaps": 42,
+      "before": 0.8854699716308442,
+      "after": 0.8856255386852793,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098659",
+      "nodeId": "21",
+      "teamAWon": true,
+      "minimumPlayerMaps": 52,
+      "before": 0.7095957707719966,
+      "after": 0.7091186365002834,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097428",
+      "nodeId": "22",
+      "teamAWon": true,
+      "minimumPlayerMaps": 29,
+      "before": 0.8125572544916474,
+      "after": 0.8127909205373183,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098646",
+      "nodeId": "23",
+      "teamAWon": true,
+      "minimumPlayerMaps": 42,
+      "before": 0.8473972929604993,
+      "after": 0.8475472982319205,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098307",
+      "nodeId": "24",
+      "before": null,
+      "after": null,
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098052",
+      "nodeId": "25",
+      "teamAWon": true,
+      "minimumPlayerMaps": 29,
+      "before": 0.7569009125573111,
+      "after": 0.7571143768119459,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097426",
+      "nodeId": "26",
+      "teamAWon": false,
+      "minimumPlayerMaps": 42,
+      "before": 0.24014953314713466,
+      "after": 0.23944784513401068,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098281",
+      "nodeId": "27",
+      "teamAWon": true,
+      "minimumPlayerMaps": 29,
+      "before": 0.6407379662415245,
+      "after": 0.6407379662415245,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097299",
+      "nodeId": "28",
+      "teamAWon": false,
+      "minimumPlayerMaps": 29,
+      "before": 0.360477719015236,
+      "after": 0.35959082999571296,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099328",
+      "nodeId": "109",
+      "teamAWon": true,
+      "minimumPlayerMaps": 118,
+      "before": 0.44355573157821054,
+      "after": 0.4460258260753519,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099424",
+      "nodeId": "110",
+      "teamAWon": true,
+      "minimumPlayerMaps": 10,
+      "before": null,
+      "after": 0.31750908568859004,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099398",
+      "nodeId": "111",
+      "teamAWon": false,
+      "minimumPlayerMaps": 69,
+      "before": 0.6277366360376567,
+      "after": 0.6300472215206031,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099484",
+      "nodeId": "112",
+      "teamAWon": true,
+      "minimumPlayerMaps": 39,
+      "before": 0.7391889419148766,
+      "after": 0.7390012457006812,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100062",
+      "nodeId": "113",
+      "teamAWon": false,
+      "minimumPlayerMaps": 69,
+      "before": 0.5260279894293629,
+      "after": 0.5286144351385799,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100135",
+      "nodeId": "114",
+      "teamAWon": true,
+      "minimumPlayerMaps": 10,
+      "before": null,
+      "after": 0.39094416690581874,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1101022",
+      "nodeId": "115",
+      "teamAWon": false,
+      "minimumPlayerMaps": 10,
+      "before": null,
+      "after": 0.4667955995828574,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099664",
+      "nodeId": "121",
+      "before": null,
+      "after": null,
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE"
+      ]
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099821",
+      "nodeId": "122",
+      "teamAWon": false,
+      "minimumPlayerMaps": 112,
+      "before": 0.6990001624120277,
+      "after": 0.700800239658904,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099727",
+      "nodeId": "123",
+      "teamAWon": true,
+      "minimumPlayerMaps": 40,
+      "before": 0.7605418924261246,
+      "after": 0.7606650381165946,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099987",
+      "nodeId": "124",
+      "teamAWon": false,
+      "minimumPlayerMaps": 39,
+      "before": 0.4574772441002872,
+      "after": 0.4574360263011042,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100407",
+      "nodeId": "125",
+      "teamAWon": false,
+      "minimumPlayerMaps": 112,
+      "before": 0.3427705718737409,
+      "after": 0.34298588882073805,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100511",
+      "nodeId": "126",
+      "before": null,
+      "after": null,
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE"
+      ]
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100638",
+      "nodeId": "127",
+      "teamAWon": true,
+      "minimumPlayerMaps": 82,
+      "before": 0.49445843170605647,
+      "after": 0.49475210973849665,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100890",
+      "nodeId": "128",
+      "teamAWon": true,
+      "minimumPlayerMaps": 52,
+      "before": 0.6607589232190362,
+      "after": 0.66248011864924,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1101120",
+      "nodeId": "129",
+      "teamAWon": true,
+      "minimumPlayerMaps": 82,
+      "before": 0.5509664672858117,
+      "after": 0.5487815532687005,
+      "reasons": []
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1101452",
+      "nodeId": "130",
+      "teamAWon": false,
+      "minimumPlayerMaps": 10,
+      "before": null,
+      "after": 0.39094416690581874,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130024",
+      "nodeId": "1",
+      "teamAWon": true,
+      "minimumPlayerMaps": 11,
+      "before": 0.6381711868976007,
+      "after": 0.6389070299949359,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130028",
+      "nodeId": "2",
+      "teamAWon": false,
+      "minimumPlayerMaps": 49,
+      "before": 0.3254293145731268,
+      "after": 0.32538302315365764,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130032",
+      "nodeId": "3",
+      "teamAWon": false,
+      "minimumPlayerMaps": 12,
+      "before": 0.20198108188531166,
+      "after": 0.20145828835018695,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130027",
+      "nodeId": "4",
+      "teamAWon": true,
+      "minimumPlayerMaps": 13,
+      "before": 0.7644194155498578,
+      "after": 0.7648202859275293,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130051",
+      "nodeId": "5",
+      "teamAWon": true,
+      "minimumPlayerMaps": 25,
+      "before": 0.5463427447430262,
+      "after": 0.5477054564499994,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130045",
+      "nodeId": "6",
+      "teamAWon": true,
+      "minimumPlayerMaps": 59,
+      "before": 0.5948190586015188,
+      "after": 0.5960326477712856,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130047",
+      "nodeId": "7",
+      "teamAWon": false,
+      "minimumPlayerMaps": 39,
+      "before": 0.2659027991543336,
+      "after": 0.291940499749357,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130053",
+      "nodeId": "8",
+      "teamAWon": true,
+      "minimumPlayerMaps": 13,
+      "before": 0.832964366581244,
+      "after": 0.8218138015845424,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130069",
+      "nodeId": "28",
+      "teamAWon": false,
+      "minimumPlayerMaps": 80,
+      "before": 0.5269130899443663,
+      "after": 0.5281437189133944,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130060",
+      "nodeId": "29",
+      "teamAWon": true,
+      "minimumPlayerMaps": 127,
+      "before": 0.6218892610596005,
+      "after": 0.6223986105517373,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130063",
+      "nodeId": "30",
+      "teamAWon": false,
+      "minimumPlayerMaps": 11,
+      "before": 0.32796914487361933,
+      "after": 0.32709325860141547,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130066",
+      "nodeId": "31",
+      "teamAWon": false,
+      "minimumPlayerMaps": 12,
+      "before": 0.4632036078102122,
+      "after": 0.4629875397085241,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130278",
+      "nodeId": "32",
+      "teamAWon": true,
+      "minimumPlayerMaps": 25,
+      "before": 0.3897899329732118,
+      "after": 0.3908952766627068,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130281",
+      "nodeId": "33",
+      "teamAWon": true,
+      "minimumPlayerMaps": 125,
+      "before": 0.32155396337030145,
+      "after": 0.3222823285276958,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130282",
+      "nodeId": "34",
+      "teamAWon": true,
+      "minimumPlayerMaps": 39,
+      "before": 0.4057866831850781,
+      "after": 0.43757158413379943,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130279",
+      "nodeId": "35",
+      "teamAWon": false,
+      "minimumPlayerMaps": 13,
+      "before": 0.38314496792299363,
+      "after": 0.40217263726042796,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130305",
+      "nodeId": "36",
+      "teamAWon": false,
+      "minimumPlayerMaps": 80,
+      "before": 0.51128118096746,
+      "after": 0.511836759019971,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130309",
+      "nodeId": "37",
+      "teamAWon": false,
+      "minimumPlayerMaps": 133,
+      "before": 0.6364985954240265,
+      "after": 0.6376270760776463,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130301",
+      "nodeId": "38",
+      "teamAWon": true,
+      "minimumPlayerMaps": 11,
+      "before": 0.3270198677592601,
+      "after": 0.32660110323184877,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130312",
+      "nodeId": "39",
+      "teamAWon": false,
+      "minimumPlayerMaps": 12,
+      "before": 0.4621320752807514,
+      "after": 0.4624314288094644,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130320",
+      "nodeId": "40",
+      "teamAWon": true,
+      "minimumPlayerMaps": 25,
+      "before": 0.4502484476098253,
+      "after": 0.4506843927784459,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130328",
+      "nodeId": "41",
+      "teamAWon": false,
+      "minimumPlayerMaps": 106,
+      "before": 0.6220153470508997,
+      "after": 0.6219088322737717,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130317",
+      "nodeId": "42",
+      "teamAWon": false,
+      "minimumPlayerMaps": 39,
+      "before": 0.4053893861113579,
+      "after": 0.43748581579311857,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130324",
+      "nodeId": "43",
+      "teamAWon": true,
+      "minimumPlayerMaps": 13,
+      "before": 0.6164654737462503,
+      "after": 0.5977435667553517,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130536",
+      "nodeId": "44",
+      "teamAWon": true,
+      "minimumPlayerMaps": 12,
+      "before": 0.4758307060135185,
+      "after": 0.4558117968514597,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130535",
+      "nodeId": "45",
+      "teamAWon": false,
+      "minimumPlayerMaps": 11,
+      "before": 0.42609005364967706,
+      "after": 0.42589187490539365,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130534",
+      "nodeId": "46",
+      "teamAWon": false,
+      "minimumPlayerMaps": 39,
+      "before": 0.2232774742931745,
+      "after": 0.24595948113750854,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130533",
+      "nodeId": "47",
+      "teamAWon": true,
+      "minimumPlayerMaps": 13,
+      "before": 0.8251698008528953,
+      "after": 0.8256839290767544,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130567",
+      "nodeId": "48",
+      "teamAWon": false,
+      "minimumPlayerMaps": 25,
+      "before": 0.36086861894656685,
+      "after": 0.36235490746192633,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130564",
+      "nodeId": "49",
+      "teamAWon": true,
+      "minimumPlayerMaps": 137,
+      "before": 0.5201174784919614,
+      "after": 0.5212706261636897,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130566",
+      "nodeId": "50",
+      "teamAWon": true,
+      "minimumPlayerMaps": 106,
+      "before": 0.457966156135053,
+      "after": 0.4578594391764095,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130559",
+      "nodeId": "51",
+      "teamAWon": false,
+      "minimumPlayerMaps": 49,
+      "before": 0.6048036303437104,
+      "after": 0.6047542785613425,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130619",
+      "nodeId": "52",
+      "teamAWon": false,
+      "minimumPlayerMaps": 13,
+      "before": 0.6033786611715687,
+      "after": 0.604136132266746,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130622",
+      "nodeId": "53",
+      "teamAWon": true,
+      "minimumPlayerMaps": 12,
+      "before": 0.5473364320257462,
+      "after": 0.5798758250180516,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130625",
+      "nodeId": "54",
+      "teamAWon": false,
+      "minimumPlayerMaps": 11,
+      "before": 0.4264930867040681,
+      "after": 0.42597709153552793,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130641",
+      "nodeId": "55",
+      "teamAWon": false,
+      "minimumPlayerMaps": 127,
+      "before": 0.48434908383443803,
+      "after": 0.48367128173556734,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130669",
+      "nodeId": "56",
+      "teamAWon": true,
+      "minimumPlayerMaps": 106,
+      "before": 0.4381857449757261,
+      "after": 0.4388957828693575,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130710",
+      "nodeId": "57",
+      "teamAWon": false,
+      "minimumPlayerMaps": 25,
+      "before": 0.6478900794886909,
+      "after": 0.6493925352196586,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130665",
+      "nodeId": "58",
+      "teamAWon": false,
+      "minimumPlayerMaps": 125,
+      "before": 0.6957525983999067,
+      "after": 0.696024280239029,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130919",
+      "nodeId": "9",
+      "teamAWon": true,
+      "minimumPlayerMaps": 59,
+      "before": 0.7034141658173023,
+      "after": 0.7045182639421992,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130934",
+      "nodeId": "10",
+      "teamAWon": false,
+      "minimumPlayerMaps": 106,
+      "before": 0.457966156135053,
+      "after": 0.4578594391764095,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130941",
+      "nodeId": "11",
+      "teamAWon": true,
+      "minimumPlayerMaps": 13,
+      "before": 0.6469061834264103,
+      "after": 0.6488830667626191,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130950",
+      "nodeId": "12",
+      "teamAWon": false,
+      "minimumPlayerMaps": 39,
+      "before": 0.3348190551349935,
+      "after": 0.36465891492371205,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130974",
+      "nodeId": "13",
+      "teamAWon": true,
+      "minimumPlayerMaps": 11,
+      "before": 0.6972822131326935,
+      "after": 0.6971959215070798,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132142",
+      "nodeId": "14",
+      "before": null,
+      "after": null,
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE"
+      ]
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132161",
+      "nodeId": "15",
+      "teamAWon": false,
+      "minimumPlayerMaps": 80,
+      "before": 0.51128118096746,
+      "after": 0.511836759019971,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132178",
+      "nodeId": "16",
+      "teamAWon": false,
+      "minimumPlayerMaps": 125,
+      "before": 0.32155396337030145,
+      "after": 0.3222823285276958,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132197",
+      "nodeId": "17",
+      "teamAWon": false,
+      "minimumPlayerMaps": 49,
+      "before": 0.7839999366671073,
+      "after": 0.7848609155376683,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132388",
+      "nodeId": "18",
+      "teamAWon": false,
+      "minimumPlayerMaps": 25,
+      "before": 0.36086861894656685,
+      "after": 0.36235490746192633,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132426",
+      "nodeId": "19",
+      "teamAWon": true,
+      "minimumPlayerMaps": 49,
+      "before": 0.8257907331323656,
+      "after": 0.8260056495359483,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132678",
+      "nodeId": "20",
+      "teamAWon": false,
+      "minimumPlayerMaps": 80,
+      "before": 0.592596684837219,
+      "after": 0.5929202938211062,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132343",
+      "nodeId": "22",
+      "teamAWon": true,
+      "minimumPlayerMaps": 127,
+      "before": 0.6218892610596005,
+      "after": 0.6223986105517373,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132374",
+      "nodeId": "23",
+      "teamAWon": true,
+      "minimumPlayerMaps": 133,
+      "before": 0.38232635216275707,
+      "after": 0.3822649126741807,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132647",
+      "nodeId": "24",
+      "teamAWon": true,
+      "minimumPlayerMaps": 49,
+      "before": 0.773206477806846,
+      "after": 0.7736231347926422,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132622",
+      "nodeId": "25",
+      "teamAWon": true,
+      "minimumPlayerMaps": 25,
+      "before": 0.4502484476098253,
+      "after": 0.4506843927784459,
+      "reasons": []
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132773",
+      "nodeId": "26",
+      "before": null,
+      "after": null,
+      "reasons": [
+        "NO_VALID_TERMINAL_SCORE",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1132977",
+      "nodeId": "27",
+      "teamAWon": true,
+      "minimumPlayerMaps": 25,
+      "before": 0.2796282246762333,
+      "after": 0.28065625911429326,
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120473",
+      "nodeId": "139",
+      "teamAWon": true,
+      "minimumPlayerMaps": 91,
+      "before": 0.8020677930206356,
+      "after": 0.8020898270338067,
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120370",
+      "nodeId": "143",
+      "teamAWon": true,
+      "minimumPlayerMaps": 123,
+      "before": 0.5975779288762483,
+      "after": 0.5986766982122632,
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120368",
+      "nodeId": "145",
+      "teamAWon": false,
+      "minimumPlayerMaps": 14,
+      "before": 0.4028012850690225,
+      "after": 0.4050408015137133,
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120748",
+      "nodeId": "146",
+      "teamAWon": true,
+      "minimumPlayerMaps": 96,
+      "before": 0.544555965734213,
+      "after": 0.5442311879314242,
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120721",
+      "nodeId": "147",
+      "teamAWon": false,
+      "minimumPlayerMaps": 50,
+      "before": 0.5683572733534199,
+      "after": 0.5685357045599765,
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120662",
+      "nodeId": "148",
+      "teamAWon": true,
+      "minimumPlayerMaps": 25,
+      "before": 0.49579993705995024,
+      "after": 0.4961020559365881,
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120661",
+      "nodeId": "149",
+      "teamAWon": false,
+      "minimumPlayerMaps": 14,
+      "before": 0.7365307811424963,
+      "after": 0.7365651197394617,
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1121275",
+      "nodeId": "161",
+      "teamAWon": true,
+      "minimumPlayerMaps": 43,
+      "before": 0.7251422747029789,
+      "after": 0.7256717293964101,
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1121211",
+      "nodeId": "162",
+      "teamAWon": false,
+      "minimumPlayerMaps": 50,
+      "before": 0.681440085330387,
+      "after": 0.6828240499345992,
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120911",
+      "nodeId": "163",
+      "teamAWon": false,
+      "minimumPlayerMaps": 25,
+      "before": 0.2796282246762333,
+      "after": 0.28065625911429326,
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120991",
+      "nodeId": "164",
+      "teamAWon": true,
+      "minimumPlayerMaps": 14,
+      "before": 0.7597693243701293,
+      "after": 0.7594741342613406,
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1121542",
+      "nodeId": "165",
+      "teamAWon": true,
+      "minimumPlayerMaps": 50,
+      "before": 0.7498317922492256,
+      "after": 0.7503218297832531,
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1121633",
+      "nodeId": "166",
+      "teamAWon": false,
+      "minimumPlayerMaps": 80,
+      "before": 0.592596684837219,
+      "after": 0.5929202938211062,
+      "reasons": []
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1121968",
+      "nodeId": "168",
+      "teamAWon": true,
+      "minimumPlayerMaps": 50,
+      "before": 0.7758069967336518,
+      "after": 0.776137594694459,
+      "reasons": []
+    }
+  ]
+}
