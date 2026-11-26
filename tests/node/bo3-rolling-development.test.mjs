@@ -32,6 +32,27 @@ test('both tournament deltas use the state visible at each start, and an overlap
   assert.deepEqual(replayRolling(base.toReversed(),[current],target),actual);
   assert(Math.abs(replayRolling(base,[current],{...target,teamA:b,teamB:a}).difference+expected)<1e-10);
 });
+
+test('a pending series leaves the next BO3 scoreable from earlier history and only updates later targets',()=>{
+  const pending={...group,confirmed:null};
+  const earlier={...group,seriesKey:'earlier',completed:8n,confirmed:9n,maps:[map(12,5,8,'earlier')]};
+  const at=(time,latest)=>{
+    const next={...target,cutoffAtUs:String(time)};
+    const updates=priorSeries([earlier,latest],next,'archived_evidence');
+    return replayRolling(history,updates,next);
+  };
+  const before=at(30,pending);
+  assert(Number.isFinite(before.difference));
+  assert.deepEqual(before.addedSeries,['earlier']);
+  for(const incomplete of [{...group,confirmed:19n},{...group,completed:null,confirmed:29n},{...group,confirmed:undefined}]){
+    assert.deepEqual(at(30,incomplete),before);
+  }
+  assert.deepEqual(at(30,group),before);
+  assert.deepEqual(at(35,group),before);
+  assert.deepEqual(at(36,group).addedSeries,['earlier','prior']);
+  assert.deepEqual(at(21,{...group,confirmed:20n}).addedSeries,['earlier','prior']);
+  assert.equal(replayRolling([],priorSeries([pending],target,'archived_evidence'),target).difference,null);
+});
 test('new history can cure only the minimum map count, with identity exclusions preserved',()=>{
   const short=history.slice(0,3),added=[{group,release:20n}];
   assert.equal(replayRolling(short,[],target).difference,null);

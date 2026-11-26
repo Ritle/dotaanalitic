@@ -16,7 +16,8 @@ export function priorSeries(groups,target,availability){
   const ownMaps=new Set(target.mapIds),cutoff=BigInt(target.cutoffAtUs);
   return groups.filter(group=>group.edition===target.edition&&group.seriesKey!==target.seriesKey)
     .map(group=>({group,release:availability==='at_completion'?group.completed:group.confirmed}))
-    .filter(({group,release})=>release<cutoff&&group.maps.every(m=>!ownMaps.has(m.matchId)));
+    .filter(({group,release})=>typeof group.completed==='bigint' && typeof release==='bigint' &&
+      group.completed<=release && release<cutoff && group.maps.every(m=>!ownMaps.has(m.matchId)));
 }
 
 // Freeze the expectation before map one. The later lineups determine credit only at release.
