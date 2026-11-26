@@ -1,0 +1,284 @@
+{
+  "format": "bo3-seven-edition-comparison-v1",
+  "purpose": "development_only",
+  "independent": false,
+  "deployable": false,
+  "inputs": {
+    "s3-09-series-development-evaluation.json": "59794592350a3ab77d40bbc67e6560ba537d61306226b9ec2df84b0a58816018",
+    "s3-09-wallachia-development-evaluation.json": "f969f078428020925abb6e11f28cdbff61085c448b92f7cff5cbc1a4d0550679",
+    "s3-09-calibration-replication.json": "fa6fd6fd8d85113a26c8088f6018229bd5c5d80c7d5af91eaa6fd010a6da8510"
+  },
+  "editions": [
+    {
+      "edition": "DreamLeague 25",
+      "n": 28,
+      "correct": 18,
+      "ties": 0,
+      "elo": {
+        "brier": 0.22112765220793204,
+        "logLoss": 0.6351601900507468
+      },
+      "bo3": {
+        "brier": 0.21693235136981243,
+        "logLoss": 0.62932557332886
+      },
+      "bo3MinusElo": {
+        "brier": -0.004195300838119614,
+        "logLoss": -0.005834616721886787
+      }
+    },
+    {
+      "edition": "PGL Wallachia 3",
+      "n": 36,
+      "correct": 21,
+      "ties": 0,
+      "elo": {
+        "brier": 0.2438233374983207,
+        "logLoss": 0.6811357786434604
+      },
+      "bo3": {
+        "brier": 0.2521639808875767,
+        "logLoss": 0.7050349927559286
+      },
+      "bo3MinusElo": {
+        "brier": 0.008340643389255997,
+        "logLoss": 0.023899214112468203
+      }
+    },
+    {
+      "edition": "PGL Wallachia 4",
+      "n": 39,
+      "correct": 24,
+      "ties": 0,
+      "elo": {
+        "brier": 0.21483916121108387,
+        "logLoss": 0.6157167037481982
+      },
+      "bo3": {
+        "brier": 0.21611634817990316,
+        "logLoss": 0.6131484782104251
+      },
+      "bo3MinusElo": {
+        "brier": 0.0012771869688192883,
+        "logLoss": -0.002568225537773139
+      }
+    },
+    {
+      "edition": "PGL Wallachia 5",
+      "n": 38,
+      "correct": 22,
+      "ties": 0,
+      "elo": {
+        "brier": 0.2519915177063434,
+        "logLoss": 0.6998167660775348
+      },
+      "bo3": {
+        "brier": 0.264998392746348,
+        "logLoss": 0.7376256071379699
+      },
+      "bo3MinusElo": {
+        "brier": 0.013006875040004584,
+        "logLoss": 0.03780884106043503
+      }
+    },
+    {
+      "edition": "DreamLeague 29",
+      "n": 59,
+      "correct": 40,
+      "ties": 0,
+      "elo": {
+        "brier": 0.20281952442360351,
+        "logLoss": 0.5933381196315805
+      },
+      "bo3": {
+        "brier": 0.20601728340202108,
+        "logLoss": 0.6073301825394838
+      },
+      "bo3MinusElo": {
+        "brier": 0.003197758978417564,
+        "logLoss": 0.013992062907903335
+      }
+    },
+    {
+      "edition": "The International 2026",
+      "n": 55,
+      "correct": 33,
+      "ties": 0,
+      "elo": {
+        "brier": 0.2291476260934599,
+        "logLoss": 0.647577845619779
+      },
+      "bo3": {
+        "brier": 0.2363296544367798,
+        "logLoss": 0.6636526533055901
+      },
+      "bo3MinusElo": {
+        "brier": 0.007182028343319907,
+        "logLoss": 0.016074807685811043
+      }
+    },
+    {
+      "edition": "Esports World Cup 2026",
+      "n": 14,
+      "correct": 9,
+      "ties": 0,
+      "elo": {
+        "brier": 0.20055707198771386,
+        "logLoss": 0.5848879187163918
+      },
+      "bo3": {
+        "brier": 0.20273588741541654,
+        "logLoss": 0.5828427688383625
+      },
+      "bo3MinusElo": {
+        "brier": 0.0021788154277026794,
+        "logLoss": -0.0020451498780292843
+      }
+    }
+  ],
+  "pooled": {
+    "n": 269,
+    "correct": 167,
+    "ties": 0,
+    "elo": {
+      "brier": 0.224166876415598,
+      "logLoss": 0.6383774101824986
+    },
+    "bo3": {
+      "brier": 0.22915218881874694,
+      "logLoss": 0.6521863010380857
+    },
+    "bo3MinusElo": {
+      "brier": 0.00498531240314895,
+      "logLoss": 0.01380889085558712
+    }
+  },
+  "leaveOneOut": [
+    {
+      "omitted": "DreamLeague 25",
+      "n": 241,
+      "correct": 149,
+      "ties": 0,
+      "elo": {
+        "brier": 0.22451998130279568,
+        "logLoss": 0.6387511950940714
+      },
+      "bo3": {
+        "brier": 0.23057192097049034,
+        "logLoss": 0.654842319195174
+      },
+      "bo3MinusElo": {
+        "brier": 0.006051939667694656,
+        "logLoss": 0.016091124101102583
+      }
+    },
+    {
+      "omitted": "PGL Wallachia 3",
+      "n": 233,
+      "correct": 146,
+      "ties": 0,
+      "elo": {
+        "brier": 0.22112982663457645,
+        "logLoss": 0.6317709669868136
+      },
+      "bo3": {
+        "brier": 0.22559671879952858,
+        "logLoss": 0.6440208379400498
+      },
+      "bo3MinusElo": {
+        "brier": 0.004466892164952135,
+        "logLoss": 0.012249870953236264
+      }
+    },
+    {
+      "omitted": "PGL Wallachia 4",
+      "n": 230,
+      "correct": 143,
+      "ties": 0,
+      "elo": {
+        "brier": 0.22574853247201562,
+        "logLoss": 0.6422198777952712
+      },
+      "bo3": {
+        "brier": 0.23136261397055086,
+        "logLoss": 0.6588057579523411
+      },
+      "bo3MinusElo": {
+        "brier": 0.005614081498535234,
+        "logLoss": 0.016585880157069854
+      }
+    },
+    {
+      "omitted": "PGL Wallachia 5",
+      "n": 231,
+      "correct": 145,
+      "ties": 0,
+      "elo": {
+        "brier": 0.21958966269677407,
+        "logLoss": 0.6282705031521463
+      },
+      "bo3": {
+        "brier": 0.22325541068347057,
+        "logLoss": 0.6381313502510917
+      },
+      "bo3MinusElo": {
+        "brier": 0.0036657479866964993,
+        "logLoss": 0.009860847098945413
+      }
+    },
+    {
+      "omitted": "DreamLeague 29",
+      "n": 210,
+      "correct": 127,
+      "ties": 0,
+      "elo": {
+        "brier": 0.23016446578477737,
+        "logLoss": 0.6510313060991852
+      },
+      "bo3": {
+        "brier": 0.2356519955786842,
+        "logLoss": 0.66478873433055
+      },
+      "bo3MinusElo": {
+        "brier": 0.00548752979390682,
+        "logLoss": 0.013757428231364721
+      }
+    },
+    {
+      "omitted": "The International 2026",
+      "n": 214,
+      "correct": 134,
+      "ties": 0,
+      "elo": {
+        "brier": 0.22288677719932506,
+        "logLoss": 0.6360128122897396
+      },
+      "bo3": {
+        "brier": 0.22730751307579458,
+        "logLoss": 0.6492393413431663
+      },
+      "bo3MinusElo": {
+        "brier": 0.004420735876469517,
+        "logLoss": 0.013226529053426694
+      }
+    },
+    {
+      "omitted": "Esports World Cup 2026",
+      "n": 255,
+      "correct": 158,
+      "ties": 0,
+      "elo": {
+        "brier": 0.225463100972423,
+        "logLoss": 0.6413140881453437
+      },
+      "bo3": {
+        "brier": 0.23060249556245918,
+        "logLoss": 0.6559933969235606
+      },
+      "bo3MinusElo": {
+        "brier": 0.005139394590036178,
+        "logLoss": 0.014679308778216882
+      }
+    }
+  ]
+}
