@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {execFileSync,spawnSync} from 'node:child_process';
 import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -159,5 +159,41 @@ test('report accepts a verified graph receipt saved by the earlier collector', a
     assert.equal(result.observedNodes,1);
   } finally {
     await rm(journal,{recursive:true,force:true});
+  }
+});
+
+test('scheduled final report waits for close and is safe to rerun', async () => {
+  const directory = await mkdtemp(join(tmpdir(),'bo3-timing-final-test-'));
+  const output = join(directory,'final.json');
+  function run(time, expectedError = false) {
+    const fixture = "Date.now = () => Date.parse(" + JSON.stringify(time) + ")";
+    const preload = 'data:text/javascript;base64,' + Buffer.from(fixture).toString('base64');
+    const result = spawnSync(process.execPath,['--import',preload,'tools/research/bo3-live-timing.mjs',
+      'report-final',join(directory,'journal'),output],{encoding:'utf8'});
+    if (expectedError) {
+      assert.equal(result.status,1);
+      assert.match(result.stderr,/final report differs/);
+      return;
+    }
+    assert.equal(result.status,0,result.stderr);
+    return JSON.parse(result.stdout);
+  }
+  try {
+    assert.equal(run('2026-12-07T23:59:59.999Z').status,'not_due');
+    await assert.rejects(readFile(output),{code:'ENOENT'});
+    assert.equal(run('2026-12-08T00:00:00.000Z').status,'saved');
+    const bytes = await readFile(output);
+    const report = JSON.parse(bytes);
+    assert.equal(report.state,'window_closed');
+    assert.equal(report.missedElapsedSlots,432);
+    assert.equal(report.documentedBeforeStartRate,null);
+    assert.equal(run('2026-12-10T00:00:00.000Z').status,'already_saved');
+    assert.deepEqual(await readFile(output),bytes);
+    const previousBytes = JSON.stringify({...report,missedElapsedSlots:431});
+    await writeFile(output,previousBytes);
+    run('2026-12-10T00:00:00.000Z',true);
+    assert.equal(await readFile(output,'utf8'),previousBytes);
+  } finally {
+    await rm(directory,{recursive:true,force:true});
   }
 });

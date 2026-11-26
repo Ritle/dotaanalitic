@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {mkdir, readFile, readdir, writeFile} from 'node:fs/promises';
-import {join} from 'node:path';
+import {link, mkdir, mkdtemp, readFile, readdir, rmdir, unlink, writeFile} from 'node:fs/promises';
+import {dirname, join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {retryAfterMilliseconds} from '../../packages/ingestion/dist/opendota/client.js';
 import {leagueMapOriginal, leagueRosterOriginal} from '../../packages/ingestion/dist/valve/league-lineup-evidence.js';
@@ -15,8 +15,8 @@ const start = Date.parse(plan.windowStart), end = Date.parse(plan.windowEnd);
 const slotMs = plan.intervalMinutes * 60_000;
 const slots = (end - start) / slotMs;
 const [action, directory, output, ...extra] = process.argv.slice(2);
-assert(directory && !extra.length && ((action === 'poll' && !output) || (action === 'report' && output)),
-  'usage: bo3-live-timing.mjs poll JOURNAL | report JOURNAL NEW_REPORT');
+assert(directory && !extra.length && ((action === 'poll' && !output) || (['report','report-final'].includes(action) && output)),
+  'usage: bo3-live-timing.mjs poll JOURNAL | report JOURNAL NEW_REPORT | report-final JOURNAL FINAL_REPORT');
 assert(Number.isInteger(slots) && slots > 0);
 
 async function save(path, value) {
@@ -157,17 +157,42 @@ async function poll() {
   return 'observed';
 }
 
-if (action === 'poll') console.log(JSON.stringify({status:await poll()}));
-else {
+async function saveFinalReport(bytes) {
+  const temp = await mkdtemp(join(dirname(output),'.bo3-final-'));
+  const staged = join(temp,'report.json');
+  try {
+    await writeFile(staged,bytes,{flag:'wx',flush:true});
+    try {
+      await link(staged,output);
+      return 'saved';
+    } catch (error) {
+      if (error.code !== 'EEXIST') throw error;
+      assert(await readFile(output,'utf8') === bytes,'final report differs from the saved file');
+      return 'already_saved';
+    }
+  } finally {
+    await unlink(staged).catch(error => { if (error.code !== 'ENOENT') throw error; });
+    await rmdir(temp);
+  }
+}
+
+async function report() {
+  const asOf = Date.now();
+  if (action === 'report-final' && asOf < end) return {status:'not_due'};
   const {receipts,reservations,attempts} = await readJournal(true);
-  const elapsedSlots = Math.min(slots,Math.max(0,Math.floor((Date.now()-start)/slotMs)));
+  const elapsedSlots = Math.min(slots,Math.max(0,Math.floor((asOf-start)/slotMs)));
   const summary = summarizeTiming(plan,receipts,slots);
   const result = {format:'bo3-live-timing-observation-v1', planSha256:sha(planBytes),
-    state:Date.now() < start ? 'not_started' : Date.now() < end ? 'collecting' : 'window_closed',
+    state:asOf < start ? 'not_started' : asOf < end ? 'collecting' : 'window_closed',
     ...summary, elapsedSlots, reservedSlots:reservations.length, reservedAttempts:attempts.length,
     missedElapsedSlots:elapsedSlots - reservations.filter(name => Number(name.slice(5,-5)) < elapsedSlots).length,
     attemptsWithoutReceipt:attempts.length - receipts.length};
-  await writeFile(output, JSON.stringify(result,null,2)+'\n',{flag:'wx'});
-  console.log(JSON.stringify({state:result.state,verifiedBo3:result.verifiedBo3,beforeStart:result.beforeStart,
-    noCompleteReceiptBeforeStart:result.noCompleteReceiptBeforeStart}));
+  const bytes = JSON.stringify(result,null,2)+'\n';
+  let status = 'saved';
+  if (action === 'report-final') status = await saveFinalReport(bytes);
+  else await writeFile(output,bytes,{flag:'wx'});
+  return {status,state:result.state,verifiedBo3:result.verifiedBo3,beforeStart:result.beforeStart,
+    noCompleteReceiptBeforeStart:result.noCompleteReceiptBeforeStart};
 }
+
+console.log(JSON.stringify(action === 'poll' ? {status:await poll()} : await report()));
