@@ -1,0 +1,1573 @@
+{
+  "format": "bo3-2021-calendar-review-v1",
+  "inputSha256": "2b7ac346f16ae345a89c4cdeeb6ad16cdc2ca141f62522ffb3a08487e1c429a9",
+  "registryRevisions": [
+    "46f33cd082e1f89bb5dd15faeed829a953c8802046b7fcf7f02a1623da0d0481",
+    "657ef8fee7e5b1418daa87a689c9f26d3c8b3e53fc493172d001902e3972dbb3",
+    "87b5ee88e2cc8ba346faaf7be23ef5d270c636b4d270868ff4f08a1efa651791",
+    "87cfe7aa6dafde3d886d806263a4220d5b6cd0ecdc1e1f8443f1a2ecd995775c",
+    "8982e2bf419906869e0f5648dc6ee8779cd8aefb2ced3764164bc7a47cf9e743",
+    "a46d1d1f5c2e8ba81db33e599f3bebf9d6a63a60c7fad064d10e30c031ee9027",
+    "b3b624a96a7ceb65ff7adcfb9089eb58d0f5a0332e460223f114bd783d1db88e",
+    "bd777386c576295bb8d3b0015a1ed47086cd244572f7f7b7e10a1a0ce8902113",
+    "c163e736ef0e706cd4f297da846b5052bc2a2e14b4d0860038e92bb5f424ac9a",
+    "f46d2f2819e501f23634613fff5b917bfd49468f6a4c9640b9803595655c3eec"
+  ],
+  "registryObservedAt": "2026-11-26T14:36:50.195Z",
+  "editions": [
+    {
+      "name": "Singapore Major",
+      "edition": "3408",
+      "leagueId": "12906",
+      "listed": 62,
+      "stages": [
+        {
+          "id": 5633,
+          "name": "Wild Card",
+          "tier": "s",
+          "listed": 16,
+          "canceled": 0,
+          "otherFormat": 16,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 5632,
+          "name": "Group Stage",
+          "tier": "s",
+          "listed": 28,
+          "canceled": 0,
+          "otherFormat": 28,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 5631,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 18,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 17,
+          "technicalBo3": 0
+        }
+      ],
+      "matches": [
+        {
+          "meetingId": "587871",
+          "stage": 5631,
+          "seriesId": "545778",
+          "mapIds": [
+            "5918691827",
+            "5918743805"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587872",
+          "stage": 5631,
+          "seriesId": "545798",
+          "mapIds": [
+            "5918832729",
+            "5918906877",
+            "5918982217"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587873",
+          "stage": 5631,
+          "seriesId": "545812",
+          "mapIds": [
+            "5919074158",
+            "5919165162"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587874",
+          "stage": 5631,
+          "seriesId": "545828",
+          "mapIds": [
+            "5919286556",
+            "5919422016"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587875",
+          "stage": 5631,
+          "seriesId": "546128",
+          "mapIds": [
+            "5920889352",
+            "5920993291",
+            "5921084683"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587876",
+          "stage": 5631,
+          "seriesId": "546116",
+          "mapIds": [
+            "5920714068",
+            "5920806694"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587877",
+          "stage": 5631,
+          "seriesId": "546102",
+          "mapIds": [
+            "5920564188",
+            "5920638214"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587878",
+          "stage": 5631,
+          "seriesId": "546053",
+          "mapIds": [
+            "5920377449",
+            "5920449253",
+            "5920494710"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587879",
+          "stage": 5631,
+          "seriesId": "546393",
+          "mapIds": [
+            "5922162182",
+            "5922226336"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587880",
+          "stage": 5631,
+          "seriesId": null,
+          "mapIds": [],
+          "scheduleStatus": "time_unresolved",
+          "membership": "unresolved",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587881",
+          "stage": 5631,
+          "seriesId": "546473",
+          "mapIds": [
+            "5922768273",
+            "5922871615"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587882",
+          "stage": 5631,
+          "seriesId": "546460",
+          "mapIds": [
+            "5922512609",
+            "5922602670",
+            "5922679457"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587883",
+          "stage": 5631,
+          "seriesId": "546780",
+          "mapIds": [
+            "5924343990",
+            "5924430391",
+            "5924507520"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587884",
+          "stage": 5631,
+          "seriesId": "546724",
+          "mapIds": [
+            "5924068428",
+            "5924160626",
+            "5924231037"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587885",
+          "stage": 5631,
+          "seriesId": "546843",
+          "mapIds": [
+            "5924956181",
+            "5925119996"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587886",
+          "stage": 5631,
+          "seriesId": "546806",
+          "mapIds": [
+            "5924610089",
+            "5924712320",
+            "5924812056"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "587887",
+          "stage": 5631,
+          "seriesId": "547066",
+          "mapIds": [
+            "5926065815",
+            "5926148072",
+            "5926212113"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        }
+      ]
+    },
+    {
+      "name": "WePlay AniMajor",
+      "edition": "3628",
+      "leagueId": "12964",
+      "listed": 63,
+      "stages": [
+        {
+          "id": 6096,
+          "name": "Wild Card",
+          "tier": "s",
+          "listed": 16,
+          "canceled": 0,
+          "otherFormat": 16,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 6097,
+          "name": "Group Stage",
+          "tier": "s",
+          "listed": 29,
+          "canceled": 0,
+          "otherFormat": 29,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 6098,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 18,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 17,
+          "technicalBo3": 0
+        }
+      ],
+      "matches": [
+        {
+          "meetingId": "593760",
+          "stage": 6098,
+          "seriesId": "568235",
+          "mapIds": [
+            "6034640592",
+            "6034687123"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593761",
+          "stage": 6098,
+          "seriesId": "568108",
+          "mapIds": [
+            "6033930417",
+            "6034022746"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593762",
+          "stage": 6098,
+          "seriesId": "568095",
+          "mapIds": [
+            "6033763787",
+            "6033828511"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593763",
+          "stage": 6098,
+          "seriesId": "568180",
+          "mapIds": [
+            "6034417665",
+            "6034484929",
+            "6034561846"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593764",
+          "stage": 6098,
+          "seriesId": "568637",
+          "mapIds": [
+            "6037154028",
+            "6037257217",
+            "6037335318"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593765",
+          "stage": 6098,
+          "seriesId": "568701",
+          "mapIds": [
+            "6037420834",
+            "6037504112",
+            "6037565900"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593766",
+          "stage": 6098,
+          "seriesId": null,
+          "mapIds": [],
+          "scheduleStatus": "time_unresolved",
+          "membership": "unresolved",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593768",
+          "stage": 6098,
+          "seriesId": "568473",
+          "mapIds": [
+            "6036054100",
+            "6036109553",
+            "6036146532"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593769",
+          "stage": 6098,
+          "seriesId": "568331",
+          "mapIds": [
+            "6035159079",
+            "6035237462",
+            "6035334054"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593770",
+          "stage": 6098,
+          "seriesId": "568353",
+          "mapIds": [
+            "6035455715",
+            "6035584181",
+            "6035690975"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "verified_node",
+          "registered": true,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593771",
+          "stage": 6098,
+          "seriesId": "568425",
+          "mapIds": [
+            "6035807546",
+            "6035901389",
+            "6035969848"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593772",
+          "stage": 6098,
+          "seriesId": "568571",
+          "mapIds": [
+            "6036747392",
+            "6036850305",
+            "6036978461"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593773",
+          "stage": 6098,
+          "seriesId": "568557",
+          "mapIds": [
+            "6036563229",
+            "6036636251"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "verified_node",
+          "registered": true,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593774",
+          "stage": 6098,
+          "seriesId": "568815",
+          "mapIds": [
+            "6038118011",
+            "6038190628"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593775",
+          "stage": 6098,
+          "seriesId": "568842",
+          "mapIds": [
+            "6038301641",
+            "6038381308",
+            "6038489826"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593776",
+          "stage": 6098,
+          "seriesId": "568895",
+          "mapIds": [
+            "6038642649",
+            "6038753175",
+            "6038835198"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "593777",
+          "stage": 6098,
+          "seriesId": "569210",
+          "mapIds": [
+            "6040147446",
+            "6040270220",
+            "6040431300"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": true,
+          "placementReview": true
+        }
+      ]
+    },
+    {
+      "name": "ESL One Summer",
+      "edition": "3697",
+      "leagueId": "13228",
+      "listed": 22,
+      "stages": [
+        {
+          "id": 6241,
+          "name": "Playoffs",
+          "tier": "a",
+          "listed": 22,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 21,
+          "technicalBo3": 0
+        }
+      ],
+      "matches": [
+        {
+          "meetingId": "597987",
+          "stage": 6241,
+          "seriesId": null,
+          "mapIds": [],
+          "scheduleStatus": "time_unresolved",
+          "membership": "unresolved",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "597988",
+          "stage": 6241,
+          "seriesId": null,
+          "mapIds": [],
+          "scheduleStatus": "time_unresolved",
+          "membership": "unresolved",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "597989",
+          "stage": 6241,
+          "seriesId": "570094",
+          "mapIds": [
+            "6044798651",
+            "6044912534"
+          ],
+          "scheduleStatus": "time_unresolved",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "597990",
+          "stage": 6241,
+          "seriesId": "570095",
+          "mapIds": [
+            "6044800348",
+            "6044920853"
+          ],
+          "scheduleStatus": "time_unresolved",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "597991",
+          "stage": 6241,
+          "seriesId": "570143",
+          "mapIds": [
+            "6045055332",
+            "6045126712"
+          ],
+          "scheduleStatus": "time_unresolved",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "597992",
+          "stage": 6241,
+          "seriesId": "570142",
+          "mapIds": [
+            "6045050854",
+            "6045131188"
+          ],
+          "scheduleStatus": "time_unresolved",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "597993",
+          "stage": 6241,
+          "seriesId": "570324",
+          "mapIds": [
+            "6045945211",
+            "6046047547"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "597994",
+          "stage": 6241,
+          "seriesId": "570325",
+          "mapIds": [
+            "6045945212",
+            "6046061195",
+            "6046161478"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "597995",
+          "stage": 6241,
+          "seriesId": "570562",
+          "mapIds": [
+            "6047370399",
+            "6047454799",
+            "6047550708"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "597996",
+          "stage": 6241,
+          "seriesId": "570612",
+          "mapIds": [
+            "6047661988",
+            "6047788894"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "597997",
+          "stage": 6241,
+          "seriesId": "570980",
+          "mapIds": [
+            "6049229017",
+            "6049360832",
+            "6049437221"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "597999",
+          "stage": 6241,
+          "seriesId": null,
+          "mapIds": [],
+          "scheduleStatus": "time_unresolved",
+          "membership": "unresolved",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "598000",
+          "stage": 6241,
+          "seriesId": null,
+          "mapIds": [],
+          "scheduleStatus": "time_unresolved",
+          "membership": "unresolved",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "598001",
+          "stage": 6241,
+          "seriesId": "570360",
+          "mapIds": [
+            "6046220760",
+            "6046319155",
+            "6046399362"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "598002",
+          "stage": 6241,
+          "seriesId": "570370",
+          "mapIds": [
+            "6046275234",
+            "6046389369"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "598003",
+          "stage": 6241,
+          "seriesId": "570674",
+          "mapIds": [
+            "6047895488",
+            "6047991403"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "598004",
+          "stage": 6241,
+          "seriesId": "570676",
+          "mapIds": [
+            "6047897871",
+            "6047986029",
+            "6048044058"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "598005",
+          "stage": 6241,
+          "seriesId": "570916",
+          "mapIds": [
+            "6048938116",
+            "6049053288"
+          ],
+          "scheduleStatus": "time_unresolved",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "598006",
+          "stage": 6241,
+          "seriesId": "570915",
+          "mapIds": [
+            "6048937284",
+            "6049050352"
+          ],
+          "scheduleStatus": "time_unresolved",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "598007",
+          "stage": 6241,
+          "seriesId": "571060",
+          "mapIds": [
+            "6049557684",
+            "6049652918"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        },
+        {
+          "meetingId": "598008",
+          "stage": 6241,
+          "seriesId": "571321",
+          "mapIds": [
+            "6050625911",
+            "6050732096"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": false
+        }
+      ]
+    },
+    {
+      "name": "ESL One Fall",
+      "edition": "3851",
+      "leagueId": "13404",
+      "listed": 40,
+      "stages": [
+        {
+          "id": 6527,
+          "name": "Group A",
+          "tier": "a",
+          "listed": 15,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 6528,
+          "name": "Group B",
+          "tier": "a",
+          "listed": 15,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 6529,
+          "name": "Playoffs",
+          "tier": "a",
+          "listed": 10,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 9,
+          "technicalBo3": 0
+        }
+      ],
+      "matches": [
+        {
+          "meetingId": "603222",
+          "stage": 6529,
+          "seriesId": "589569",
+          "mapIds": [
+            "6153016177",
+            "6153147424"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "series_list_only",
+          "registered": true,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "603223",
+          "stage": 6529,
+          "seriesId": "589617",
+          "mapIds": [
+            "6153272077",
+            "6153361873"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "603224",
+          "stage": 6529,
+          "seriesId": "589807",
+          "mapIds": [
+            "6154175643",
+            "6154267880"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "603225",
+          "stage": 6529,
+          "seriesId": "589854",
+          "mapIds": [
+            "6154455603",
+            "6154570036",
+            "6154675285"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "603226",
+          "stage": 6529,
+          "seriesId": "589909",
+          "mapIds": [
+            "6154786603",
+            "6154881115",
+            "6154941567"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "series_list_only",
+          "registered": true,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "603227",
+          "stage": 6529,
+          "seriesId": "590078",
+          "mapIds": [
+            "6155765447",
+            "6155875492"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "603228",
+          "stage": 6529,
+          "seriesId": "590135",
+          "mapIds": [
+            "6156066114",
+            "6156190097"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "603229",
+          "stage": 6529,
+          "seriesId": "590200",
+          "mapIds": [
+            "6156352752",
+            "6156443804",
+            "6156510875"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "603230",
+          "stage": 6529,
+          "seriesId": "590426",
+          "mapIds": [
+            "6157433167",
+            "6157557980",
+            "6157638906"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        }
+      ]
+    },
+    {
+      "name": "OGA Dota PIT Invitational",
+      "edition": "3906",
+      "leagueId": "13503",
+      "listed": 14,
+      "stages": [
+        {
+          "id": 6642,
+          "name": "Playoffs",
+          "tier": "a",
+          "listed": 14,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 13,
+          "technicalBo3": 0
+        }
+      ],
+      "matches": [
+        {
+          "meetingId": "605272",
+          "stage": 6642,
+          "seriesId": "592458",
+          "mapIds": [
+            "6168849197",
+            "6168910510",
+            "6168983552"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "605273",
+          "stage": 6642,
+          "seriesId": "592490",
+          "mapIds": [
+            "6169097127",
+            "6169213827",
+            "6169342597"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "series_list_only",
+          "registered": true,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "605274",
+          "stage": 6642,
+          "seriesId": "592548",
+          "mapIds": [
+            "6169450409",
+            "6169543435"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "605275",
+          "stage": 6642,
+          "seriesId": "592601",
+          "mapIds": [
+            "6169613197",
+            "6169661277"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "605276",
+          "stage": 6642,
+          "seriesId": "592703",
+          "mapIds": [
+            "6170157369",
+            "6170221606",
+            "6170284378"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "605277",
+          "stage": 6642,
+          "seriesId": "592724",
+          "mapIds": [
+            "6170364481",
+            "6170462486",
+            "6170557905"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "605278",
+          "stage": 6642,
+          "seriesId": "592756",
+          "mapIds": [
+            "6170660632",
+            "6170759302",
+            "6170849397"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "series_list_only",
+          "registered": true,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "605279",
+          "stage": 6642,
+          "seriesId": "592832",
+          "mapIds": [
+            "6170918883",
+            "6170984276"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "605280",
+          "stage": 6642,
+          "seriesId": "592954",
+          "mapIds": [
+            "6171471249",
+            "6171542154"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "series_list_only",
+          "registered": true,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "605281",
+          "stage": 6642,
+          "seriesId": "592968",
+          "mapIds": [
+            "6171624395",
+            "6171708953",
+            "6171801458"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "605282",
+          "stage": 6642,
+          "seriesId": "592991",
+          "mapIds": [
+            "6171891378",
+            "6171980397"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "series_list_only",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "605283",
+          "stage": 6642,
+          "seriesId": "593022",
+          "mapIds": [
+            "6172054123",
+            "6172154984"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "series_list_only",
+          "registered": true,
+          "direct": true,
+          "placementReview": true
+        },
+        {
+          "meetingId": "605284",
+          "stage": 6642,
+          "seriesId": "593260",
+          "mapIds": [
+            "6173246264",
+            "6173366796"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "series_list_only",
+          "registered": true,
+          "direct": false,
+          "placementReview": true
+        }
+      ]
+    },
+    {
+      "name": "The International 2021",
+      "edition": "4012",
+      "leagueId": "13256",
+      "listed": 94,
+      "stages": [
+        {
+          "id": 6866,
+          "name": "Group A",
+          "tier": "s",
+          "listed": 36,
+          "canceled": 0,
+          "otherFormat": 36,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 6867,
+          "name": "Group B",
+          "tier": "s",
+          "listed": 36,
+          "canceled": 0,
+          "otherFormat": 36,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 6868,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 22,
+          "canceled": 0,
+          "otherFormat": 5,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 17,
+          "technicalBo3": 0
+        }
+      ],
+      "matches": [
+        {
+          "meetingId": "609164",
+          "stage": 6868,
+          "seriesId": "602349",
+          "mapIds": [
+            "6219447985",
+            "6219497713",
+            "6219558229"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "verified_node",
+          "registered": true,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609165",
+          "stage": 6868,
+          "seriesId": "602364",
+          "mapIds": [
+            "6219661981",
+            "6219755267"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609166",
+          "stage": 6868,
+          "seriesId": "602541",
+          "mapIds": [
+            "6220692458",
+            "6220754493",
+            "6220816055"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609167",
+          "stage": 6868,
+          "seriesId": "602556",
+          "mapIds": [
+            "6220901992",
+            "6220981844",
+            "6221083701"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609168",
+          "stage": 6868,
+          "seriesId": "602771",
+          "mapIds": [
+            "6222484405",
+            "6222622987"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609169",
+          "stage": 6868,
+          "seriesId": "602813",
+          "mapIds": [
+            "6222759193",
+            "6222850462"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609170",
+          "stage": 6868,
+          "seriesId": "603238",
+          "mapIds": [
+            "6225151294",
+            "6225233668"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609176",
+          "stage": 6868,
+          "seriesId": "602588",
+          "mapIds": [
+            "6221203314",
+            "6221296920"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "verified_node",
+          "registered": true,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609177",
+          "stage": 6868,
+          "seriesId": "602627",
+          "mapIds": [
+            "6221412840",
+            "6221491372"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609178",
+          "stage": 6868,
+          "seriesId": "602731",
+          "mapIds": [
+            "6222023409",
+            "6222126346"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609179",
+          "stage": 6868,
+          "seriesId": "602743",
+          "mapIds": [
+            "6222200561",
+            "6222256714",
+            "6222355816"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609180",
+          "stage": 6868,
+          "seriesId": "602921",
+          "mapIds": [
+            "6223390469",
+            "6223446359"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "verified_node",
+          "registered": true,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609181",
+          "stage": 6868,
+          "seriesId": "602932",
+          "mapIds": [
+            "6223515865",
+            "6223583227",
+            "6223662107"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": true,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609182",
+          "stage": 6868,
+          "seriesId": "602965",
+          "mapIds": [
+            "6223756939",
+            "6223877657",
+            "6224010002"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "verified_node",
+          "registered": true,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609183",
+          "stage": 6868,
+          "seriesId": "603215",
+          "mapIds": [
+            "6224962333",
+            "6225051773"
+          ],
+          "scheduleStatus": "requires_identity_evidence",
+          "membership": "verified_node",
+          "registered": false,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609184",
+          "stage": 6868,
+          "seriesId": "603280",
+          "mapIds": [
+            "6225350158",
+            "6225461282"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "verified_node",
+          "registered": true,
+          "direct": false,
+          "placementReview": true
+        },
+        {
+          "meetingId": "609185",
+          "stage": 6868,
+          "seriesId": "603552",
+          "mapIds": [
+            "6226709723",
+            "6226789510",
+            "6226873670"
+          ],
+          "scheduleStatus": "previously_seen",
+          "membership": "verified_node",
+          "registered": true,
+          "direct": false,
+          "placementReview": true
+        }
+      ]
+    }
+  ],
+  "independentSeriesAdmitted": 0
+}

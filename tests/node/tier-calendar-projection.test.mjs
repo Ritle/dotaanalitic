@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {projectTierCalendar} from '../../tools/research/project-tier-calendar.mjs';
+
+const header = '# | Tier | Tournament | Organizer | Date | Prize | Venue | Count | Winner | Runner-up';
+const first = '1 | Tier 1 | | Invitational | Host | Sep 06–10, 2021 | amount | venue | 8 | hidden first | hidden second';
+const second = '2 | Tier 2 | | Other | Host | Jan 01–09, 2021 | amount | venue | 8 | hidden | hidden';
+
+test('annual table projection drops placements and unrelated text', () => {
+  assert.deepEqual(projectTierCalendar(['preface',header,first,second,'unrelated results'].join('\n'),2021),
+    [{rank:1,tournament:'Invitational',dates:'Sep 06–10, 2021'}]);
+});
+
+test('incomplete or shifted search fragments fail without reproducing source rows', () => {
+  for (const lines of [[header,first],[header,first.replace('| |','|'),second],[header,first,second.replace('2 |','3 |')]]) {
+    assert.throws(()=>projectTierCalendar(lines.join('\n'),2021), e=> e instanceof Error && !e.message.includes('hidden'));
+  }
+});
