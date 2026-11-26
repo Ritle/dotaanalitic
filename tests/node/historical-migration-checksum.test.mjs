@@ -6,7 +6,9 @@ import { isHistoricalCrlfChecksum } from '../../scripts/lib/historical-migration
 
 const filenames = ['053_owner_lineup_templates.sql', '054_upcoming_forecast_preparations.sql'];
 const sha = text => createHash('sha256').update(text).digest('hex');
-const read = filename => fs.readFileSync(new URL('../../packages/db/migrations/' + filename, import.meta.url), 'utf8');
+// The archived scenario compares a canonical LF checkout to a CRLF ledger.
+// Construct that input even when this test itself runs in a Windows checkout.
+const read = filename => fs.readFileSync(new URL('../../packages/db/migrations/' + filename, import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 
 test('recognizes only the two archived Windows byte sequences', () => {
   for (const filename of filenames) {
