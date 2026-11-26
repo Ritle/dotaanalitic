@@ -40,7 +40,7 @@ export function playerAges(cutoff,used,byId,players){
     return Number(BigInt(cutoff)-end)/dayUs;
   });
 }
-function archive(raw){
+export function archive(raw){
   assert.equal(raw.source.syntheticOnly,false);
   // Some inventory receipts predate the requested warmup. Remove them before outcome processing.
   assert(raw.source.request.fromAt==='2024-01-01T00:00:00.000Z');
@@ -59,7 +59,7 @@ function scoreSnapshot(result,scenario,archive){
   const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
   return {status:'ready',used,ages,difference:result.features.eloDifference,adjusted:mean(adjusted.slice(0,5))-mean(adjusted.slice(5))};
 }
-function snapshotReader(archive,excluded){
+export function featureSnapshotReader(archive,excluded){
   const eligible=archive.history.maps.filter(m=>!excluded.has(m.matchId));
   const {sourceFingerprint,...body}=archive.history;
   let priorCount=-1,builder;
@@ -72,8 +72,12 @@ function snapshotReader(archive,excluded){
       builder=createV1FeatureBuilder({...scoped,sourceFingerprint:sha(canonicalContextJson(scoped))});
       priorCount=maps.length;
     }
-    return scoreSnapshot(builder(scenario),scenario,archive);
+    return builder(scenario);
   };
+}
+function snapshotReader(archive,excluded){
+  const read=featureSnapshotReader(archive,excluded);
+  return scenario=>scoreSnapshot(read(scenario),scenario,archive);
 }
 function ageSummary(sets){
   const sorted=sets.flat().sort((a,b)=>a-b);
