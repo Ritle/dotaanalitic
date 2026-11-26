@@ -82,10 +82,26 @@ for (const edition of graph.snapshots) {
       wins[teamIds.indexOf(winner)]++;
     }
     assert(Math.max(...wins)===2 && Math.min(...wins)<2, 'incomplete BO3');
-    subset.push({id:row.seriesId,teams,difference,teamAWon:wins[0]===2});
+    subset.push({id:row.seriesId,edition:edition.edition,teams,difference,teamAWon:wins[0]===2});
   }
   samples.push(...subset);
   editions.push({edition:edition.edition,played:bracket.length,scored:subset.length,models:metrics(subset)});
 }
-console.log(JSON.stringify({format:'wallachia-bo3-development-v1',purpose:'development_only',independent:false,deployable:false,inventory:profile.inventory,
-  sourceFetchedAt:outcomes.fetchedAt,editions,pooled:{played:editions.reduce((n,e)=>n+e.played,0),scored:samples.length,models:metrics(samples)}},null,2));
+if (process.argv[2] === '--favourite-calibration') {
+  const {reviewFavourites} = await import('./review-series-favourites.mjs');
+  const evidence = JSON.parse(await readFile(dir + 's3-09-series-development.json'));
+  const dreamLeague = JSON.parse(await verifiedFile(evidence.artifact.path, evidence.artifact.sha256)).result;
+  assert(dreamLeague.purpose === 'development_only' && dreamLeague.independent === false && dreamLeague.syntheticOnly === false);
+  const labels = new Map(dreamLeague.labels.map(label => [label.seriesKey, label]));
+  const observations = dreamLeague.rows.filter(row => row.bestOf === 3 && row.status === 'ready').map(row => {
+    const label = labels.get(row.seriesKey);
+    assert(row.input.teamAId === label.teamAId && row.input.teamBId === label.teamBId);
+    return {id:row.seriesKey.replace(/^opendota:/,''),edition:'DL25',difference:row.result.features.eloDifference,teamAWon:label.teamAWon};
+  });
+  assert.equal(observations.length,28);
+  console.log(JSON.stringify(reviewFavourites([...samples,...observations]),null,2));
+} else {
+  assert.equal(process.argv.length,2,'Unknown evaluation option');
+  console.log(JSON.stringify({format:'wallachia-bo3-development-v1',purpose:'development_only',independent:false,deployable:false,inventory:profile.inventory,
+    sourceFetchedAt:outcomes.fetchedAt,editions,pooled:{played:editions.reduce((n,e)=>n+e.played,0),scored:samples.length,models:metrics(samples)}},null,2));
+}

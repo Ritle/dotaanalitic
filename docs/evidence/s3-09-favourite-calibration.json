@@ -1,0 +1,499 @@
+{
+  "format": "bo3-favourite-calibration-v1",
+  "purpose": "development_only",
+  "independent": false,
+  "deployable": false,
+  "ties": 0,
+  "pooled": {
+    "n": 141,
+    "wins": 85,
+    "bySeriesProbability": [
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "n": 45,
+        "wins": 24,
+        "observed": 0.5333333333333333,
+        "meanSeries": 0.5518148690175895,
+        "meanElo": 0.5346450206344547
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "n": 46,
+        "wins": 26,
+        "observed": 0.5652173913043478,
+        "meanSeries": 0.6428766732084892,
+        "meanElo": 0.596603220604759
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "n": 29,
+        "wins": 19,
+        "observed": 0.6551724137931034,
+        "meanSeries": 0.7541943707489441,
+        "meanElo": 0.6772242624189659
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "n": 17,
+        "wins": 12,
+        "observed": 0.7058823529411765,
+        "meanSeries": 0.8417351552112903,
+        "meanElo": 0.7487777191796203
+      },
+      {
+        "lower": 0.9,
+        "upper": 1,
+        "n": 4,
+        "wins": 4,
+        "observed": 1,
+        "meanSeries": 0.9203514522789149,
+        "meanElo": 0.8269438223461401
+      }
+    ],
+    "byEloProbability": [
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "n": 70,
+        "wins": 40,
+        "observed": 0.5714285714285714,
+        "meanSeries": 0.576477107899724,
+        "meanElo": 0.551318556223515
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "n": 43,
+        "wins": 25,
+        "observed": 0.5813953488372093,
+        "meanSeries": 0.7062169617083675,
+        "meanElo": 0.6417779118715231
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "n": 24,
+        "wins": 16,
+        "observed": 0.6666666666666666,
+        "meanSeries": 0.8276834815522024,
+        "meanElo": 0.7367812402688073
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "n": 4,
+        "wins": 4,
+        "observed": 1,
+        "meanSeries": 0.9203514522789149,
+        "meanElo": 0.8269438223461401
+      },
+      {
+        "lower": 0.9,
+        "upper": 1,
+        "n": 0,
+        "wins": 0,
+        "observed": null,
+        "meanSeries": null,
+        "meanElo": null
+      }
+    ]
+  },
+  "editions": {
+    "17891": {
+      "n": 36,
+      "wins": 21,
+      "bySeriesProbability": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 15,
+          "wins": 8,
+          "observed": 0.5333333333333333,
+          "meanSeries": 0.5516334404840032,
+          "meanElo": 0.5345232974538211
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 10,
+          "wins": 5,
+          "observed": 0.5,
+          "meanSeries": 0.6483268156045819,
+          "meanElo": 0.6004271948459949
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 5,
+          "wins": 4,
+          "observed": 0.8,
+          "meanSeries": 0.7431891784580886,
+          "meanElo": 0.6689846028551429
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 5,
+          "wins": 3,
+          "observed": 0.6,
+          "meanSeries": 0.8413147398526754,
+          "meanElo": 0.7484343504648653
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 1,
+          "wins": 1,
+          "observed": 1,
+          "meanSeries": 0.9233886143700714,
+          "meanElo": 0.8303104243198084
+        }
+      ],
+      "byEloProbability": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 20,
+          "wins": 12,
+          "observed": 0.6,
+          "meanSeries": 0.568563412979489,
+          "meanElo": 0.5459627544941428
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 9,
+          "wins": 4,
+          "observed": 0.4444444444444444,
+          "meanSeries": 0.7012516559239571,
+          "meanElo": 0.6380063726276762
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 6,
+          "wins": 4,
+          "observed": 0.6666666666666666,
+          "meanSeries": 0.8329593653257152,
+          "meanElo": 0.7413172888892278
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 1,
+          "wins": 1,
+          "observed": 1,
+          "meanSeries": 0.9233886143700714,
+          "meanElo": 0.8303104243198084
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observed": null,
+          "meanSeries": null,
+          "meanElo": null
+        }
+      ]
+    },
+    "18058": {
+      "n": 39,
+      "wins": 24,
+      "bySeriesProbability": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 9,
+          "wins": 5,
+          "observed": 0.5555555555555556,
+          "meanSeries": 0.5538929803974041,
+          "meanElo": 0.5360481249651545
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 15,
+          "wins": 7,
+          "observed": 0.4666666666666667,
+          "meanSeries": 0.6376575621776769,
+          "meanElo": 0.592971674158728
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 8,
+          "wins": 5,
+          "observed": 0.625,
+          "meanSeries": 0.755110183125471,
+          "meanElo": 0.6780778268391049
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 4,
+          "wins": 4,
+          "observed": 1,
+          "meanSeries": 0.8431346525044516,
+          "meanElo": 0.7502002720414384
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 3,
+          "wins": 3,
+          "observed": 1,
+          "meanSeries": 0.9193390649151961,
+          "meanElo": 0.8258216216882506
+        }
+      ],
+      "byEloProbability": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 16,
+          "wins": 8,
+          "observed": 0.5,
+          "meanSeries": 0.5784695541420839,
+          "meanElo": 0.5526185723505391
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 13,
+          "wins": 8,
+          "observed": 0.6153846153846154,
+          "meanSeries": 0.6883521970880287,
+          "meanElo": 0.6287656060599444
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 7,
+          "wins": 5,
+          "observed": 0.7142857142857143,
+          "meanSeries": 0.8227469861208071,
+          "meanElo": 0.7326545576511432
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 3,
+          "wins": 3,
+          "observed": 1,
+          "meanSeries": 0.9193390649151961,
+          "meanElo": 0.8258216216882506
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observed": null,
+          "meanSeries": null,
+          "meanElo": null
+        }
+      ]
+    },
+    "18358": {
+      "n": 38,
+      "wins": 22,
+      "bySeriesProbability": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 12,
+          "wins": 7,
+          "observed": 0.5833333333333334,
+          "meanSeries": 0.5459734676555448,
+          "meanElo": 0.5307301608034242
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 10,
+          "wins": 6,
+          "observed": 0.6,
+          "meanSeries": 0.6420588635937583,
+          "meanElo": 0.5959674783582056
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 10,
+          "wins": 5,
+          "observed": 0.5,
+          "meanSeries": 0.7666897568552822,
+          "meanElo": 0.6866564492892253
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 6,
+          "wins": 4,
+          "observed": 0.6666666666666666,
+          "meanSeries": 0.8389441846218343,
+          "meanElo": 0.7463338053934604
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observed": null,
+          "meanSeries": null,
+          "meanElo": null
+        }
+      ],
+      "byEloProbability": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 19,
+          "wins": 12,
+          "observed": 0.631578947368421,
+          "meanSeries": 0.5774639782965737,
+          "meanElo": 0.5520463403979001
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 10,
+          "wins": 4,
+          "observed": 0.4,
+          "meanSeries": 0.7290319095579881,
+          "meanElo": 0.6586104994560749
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 9,
+          "wins": 6,
+          "observed": 0.6666666666666666,
+          "meanSeries": 0.8234109156525743,
+          "meanElo": 0.7331131751505899
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "wins": 0,
+          "observed": null,
+          "meanSeries": null,
+          "meanElo": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observed": null,
+          "meanSeries": null,
+          "meanElo": null
+        }
+      ]
+    },
+    "DL25": {
+      "n": 28,
+      "wins": 18,
+      "bySeriesProbability": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 9,
+          "wins": 4,
+          "observed": 0.4444444444444444,
+          "meanSeries": 0.5578276736764781,
+          "meanElo": 0.5386646013795183
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 11,
+          "wins": 8,
+          "observed": 0.7272727272727273,
+          "meanSeries": 0.6457824311765406,
+          "meanElo": 0.5986569366723632
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 6,
+          "wins": 5,
+          "observed": 0.8333333333333334,
+          "meanSeries": 0.7413186376453904,
+          "meanElo": 0.6672322480448672
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 2,
+          "wins": 1,
+          "observed": 0.5,
+          "meanSeries": 0.8483601107898732,
+          "meanElo": 0.754122776601351
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observed": null,
+          "meanSeries": null,
+          "meanElo": null
+        }
+      ],
+      "byEloProbability": [
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "n": 15,
+          "wins": 8,
+          "observed": 0.5333333333333333,
+          "meanSeries": 0.5836533892988439,
+          "meanElo": 0.5561510813729652
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "n": 11,
+          "wins": 9,
+          "observed": 0.8181818181818182,
+          "meanSeries": 0.7106515265836303,
+          "meanElo": 0.6449395439533079
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "n": 2,
+          "wins": 1,
+          "observed": 0.5,
+          "meanSeries": 0.8483601107898732,
+          "meanElo": 0.754122776601351
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "n": 0,
+          "wins": 0,
+          "observed": null,
+          "meanSeries": null,
+          "meanElo": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "n": 0,
+          "wins": 0,
+          "observed": null,
+          "meanSeries": null,
+          "meanElo": null
+        }
+      ]
+    }
+  }
+}
