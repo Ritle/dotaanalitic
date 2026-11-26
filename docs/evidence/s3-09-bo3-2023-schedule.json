@@ -1,0 +1,1823 @@
+{
+  "format": "bo3-2023-schedule-review-v1",
+  "inputDigests": {
+    "history": "1a09dd7700738e3cb234fc709beeba057ab2b3a7188fa46b179571e11e554925",
+    "schedule": "f95fad2322164b0b9fc82e16d65d4ebbd8c9120402a65edbbca31f417e26bb1b"
+  },
+  "registryObservedAt": "2026-11-26T13:07:17.585Z",
+  "registryRevisions": [
+    "46f33cd082e1f89bb5dd15faeed829a953c8802046b7fcf7f02a1623da0d0481",
+    "657ef8fee7e5b1418daa87a689c9f26d3c8b3e53fc493172d001902e3972dbb3",
+    "87b5ee88e2cc8ba346faaf7be23ef5d270c636b4d270868ff4f08a1efa651791",
+    "87cfe7aa6dafde3d886d806263a4220d5b6cd0ecdc1e1f8443f1a2ecd995775c",
+    "a46d1d1f5c2e8ba81db33e599f3bebf9d6a63a60c7fad064d10e30c031ee9027",
+    "b3b624a96a7ceb65ff7adcfb9089eb58d0f5a0332e460223f114bd783d1db88e",
+    "bd777386c576295bb8d3b0015a1ed47086cd244572f7f7b7e10a1a0ce8902113",
+    "c163e736ef0e706cd4f297da846b5052bc2a2e14b4d0860038e92bb5f424ac9a"
+  ],
+  "editions": [
+    {
+      "name": "Lima Major 2023",
+      "leagueId": "15089",
+      "edition": "5667",
+      "listed": 92,
+      "excludedQualifier": 0,
+      "tiers": [
+        "s"
+      ],
+      "stages": [
+        {
+          "id": 10017,
+          "name": "Group A",
+          "tier": "s",
+          "listed": 36,
+          "canceled": 0,
+          "otherFormat": 36,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 10018,
+          "name": "Group B",
+          "tier": "s",
+          "listed": 38,
+          "canceled": 0,
+          "otherFormat": 36,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 2,
+          "technicalBo3": 0
+        },
+        {
+          "id": 10028,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 18,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 17,
+          "technicalBo3": 0
+        }
+      ],
+      "denominator": 19,
+      "seenPandaScoreIds": 0,
+      "initialCandidates": 16,
+      "matched": 16,
+      "unmatchedCandidateIds": [],
+      "meetings": [
+        {
+          "meetingId": "732507",
+          "stage": 10028,
+          "status": "matched_candidate",
+          "candidates": [
+            "755109"
+          ]
+        },
+        {
+          "meetingId": "732508",
+          "stage": 10028,
+          "status": "matched_candidate",
+          "candidates": [
+            "755197"
+          ]
+        },
+        {
+          "meetingId": "732509",
+          "stage": 10028,
+          "status": "previously_seen",
+          "candidates": [
+            "755247"
+          ]
+        },
+        {
+          "meetingId": "732510",
+          "stage": 10028,
+          "status": "matched_candidate",
+          "candidates": [
+            "755311"
+          ]
+        },
+        {
+          "meetingId": "732511",
+          "stage": 10028,
+          "status": "matched_candidate",
+          "candidates": [
+            "755774"
+          ]
+        },
+        {
+          "meetingId": "732512",
+          "stage": 10028,
+          "status": "matched_candidate",
+          "candidates": [
+            "755817"
+          ]
+        },
+        {
+          "meetingId": "732513",
+          "stage": 10028,
+          "status": "matched_candidate",
+          "candidates": [
+            "756434"
+          ]
+        },
+        {
+          "meetingId": "732517",
+          "stage": 10028,
+          "status": "matched_candidate",
+          "candidates": [
+            "755703"
+          ]
+        },
+        {
+          "meetingId": "732518",
+          "stage": 10028,
+          "status": "previously_seen",
+          "candidates": [
+            "755519"
+          ]
+        },
+        {
+          "meetingId": "732519",
+          "stage": 10028,
+          "status": "matched_candidate",
+          "candidates": [
+            "755491"
+          ]
+        },
+        {
+          "meetingId": "732520",
+          "stage": 10028,
+          "status": "matched_candidate",
+          "candidates": [
+            "755389"
+          ]
+        },
+        {
+          "meetingId": "732521",
+          "stage": 10028,
+          "status": "previously_seen",
+          "candidates": [
+            "756110"
+          ]
+        },
+        {
+          "meetingId": "732522",
+          "stage": 10028,
+          "status": "matched_candidate",
+          "candidates": [
+            "756011"
+          ]
+        },
+        {
+          "meetingId": "732523",
+          "stage": 10028,
+          "status": "matched_candidate",
+          "candidates": [
+            "756374"
+          ]
+        },
+        {
+          "meetingId": "732524",
+          "stage": 10028,
+          "status": "matched_candidate",
+          "candidates": [
+            "756175"
+          ]
+        },
+        {
+          "meetingId": "732525",
+          "stage": 10028,
+          "status": "matched_candidate",
+          "candidates": [
+            "756512"
+          ]
+        },
+        {
+          "meetingId": "732526",
+          "stage": 10028,
+          "status": "matched_candidate",
+          "candidates": [
+            "756801"
+          ]
+        },
+        {
+          "meetingId": "736335",
+          "stage": 10018,
+          "status": "matched_candidate",
+          "candidates": [
+            "754633"
+          ]
+        },
+        {
+          "meetingId": "736347",
+          "stage": 10018,
+          "status": "matched_candidate",
+          "candidates": [
+            "754634"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ESL One The Berlin Major powered by Intel",
+      "leagueId": "15251",
+      "edition": "5851",
+      "listed": 93,
+      "excludedQualifier": 0,
+      "tiers": [
+        "s"
+      ],
+      "stages": [
+        {
+          "id": 10418,
+          "name": "Group A",
+          "tier": "s",
+          "listed": 39,
+          "canceled": 0,
+          "otherFormat": 39,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 10419,
+          "name": "Group B",
+          "tier": "s",
+          "listed": 36,
+          "canceled": 0,
+          "otherFormat": 36,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 10417,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 18,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 17,
+          "technicalBo3": 0
+        }
+      ],
+      "denominator": 17,
+      "seenPandaScoreIds": 0,
+      "initialCandidates": 15,
+      "matched": 15,
+      "unmatchedCandidateIds": [],
+      "meetings": [
+        {
+          "meetingId": "757910",
+          "stage": 10417,
+          "status": "previously_seen",
+          "candidates": [
+            "773745"
+          ]
+        },
+        {
+          "meetingId": "757911",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "773764"
+          ]
+        },
+        {
+          "meetingId": "757912",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "773810"
+          ]
+        },
+        {
+          "meetingId": "757913",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "773855"
+          ]
+        },
+        {
+          "meetingId": "757914",
+          "stage": 10417,
+          "status": "previously_seen",
+          "candidates": [
+            "773960"
+          ]
+        },
+        {
+          "meetingId": "757915",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "773982"
+          ]
+        },
+        {
+          "meetingId": "757916",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "774034"
+          ]
+        },
+        {
+          "meetingId": "757917",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "774159"
+          ]
+        },
+        {
+          "meetingId": "757918",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "774173"
+          ]
+        },
+        {
+          "meetingId": "757919",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "774230"
+          ]
+        },
+        {
+          "meetingId": "757920",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "774551"
+          ]
+        },
+        {
+          "meetingId": "757921",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "774577"
+          ]
+        },
+        {
+          "meetingId": "757922",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "774776"
+          ]
+        },
+        {
+          "meetingId": "757923",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "774629"
+          ]
+        },
+        {
+          "meetingId": "757924",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "774851"
+          ]
+        },
+        {
+          "meetingId": "757925",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "774924"
+          ]
+        },
+        {
+          "meetingId": "757926",
+          "stage": 10417,
+          "status": "matched_candidate",
+          "candidates": [
+            "775040"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Bali Major",
+      "leagueId": "15438",
+      "edition": "6061",
+      "listed": 94,
+      "excludedQualifier": 0,
+      "tiers": [
+        "s"
+      ],
+      "stages": [
+        {
+          "id": 10851,
+          "name": "Group A",
+          "tier": "s",
+          "listed": 37,
+          "canceled": 0,
+          "otherFormat": 36,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 1,
+          "technicalBo3": 0
+        },
+        {
+          "id": 10852,
+          "name": "Group B",
+          "tier": "s",
+          "listed": 37,
+          "canceled": 0,
+          "otherFormat": 36,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 1,
+          "technicalBo3": 0
+        },
+        {
+          "id": 10853,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 20,
+          "canceled": 2,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 17,
+          "technicalBo3": 1
+        }
+      ],
+      "denominator": 19,
+      "seenPandaScoreIds": 0,
+      "initialCandidates": 18,
+      "matched": 17,
+      "unmatchedCandidateIds": [
+        "789795"
+      ],
+      "meetings": [
+        {
+          "meetingId": "799043",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "789772"
+          ]
+        },
+        {
+          "meetingId": "799044",
+          "stage": 10853,
+          "status": "technical",
+          "candidates": []
+        },
+        {
+          "meetingId": "799045",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "789815"
+          ]
+        },
+        {
+          "meetingId": "799046",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "789835"
+          ]
+        },
+        {
+          "meetingId": "799048",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "790268"
+          ]
+        },
+        {
+          "meetingId": "799049",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "790441"
+          ]
+        },
+        {
+          "meetingId": "799050",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "790432"
+          ]
+        },
+        {
+          "meetingId": "799051",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "790420"
+          ]
+        },
+        {
+          "meetingId": "799052",
+          "stage": 10853,
+          "status": "previously_seen",
+          "candidates": [
+            "789955"
+          ]
+        },
+        {
+          "meetingId": "799054",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "789983"
+          ]
+        },
+        {
+          "meetingId": "799055",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "790022"
+          ]
+        },
+        {
+          "meetingId": "799056",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "790184"
+          ]
+        },
+        {
+          "meetingId": "799057",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "790234"
+          ]
+        },
+        {
+          "meetingId": "799058",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "790458"
+          ]
+        },
+        {
+          "meetingId": "799060",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "790637"
+          ]
+        },
+        {
+          "meetingId": "803503",
+          "stage": 10851,
+          "status": "matched_candidate",
+          "candidates": [
+            "789429"
+          ]
+        },
+        {
+          "meetingId": "803541",
+          "stage": 10852,
+          "status": "matched_candidate",
+          "candidates": [
+            "789441"
+          ]
+        },
+        {
+          "meetingId": "805554",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "789997"
+          ]
+        },
+        {
+          "meetingId": "805555",
+          "stage": 10853,
+          "status": "matched_candidate",
+          "candidates": [
+            "790247"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DreamLeague Season 20 powered by Intel",
+      "leagueId": "15439",
+      "edition": "6003",
+      "listed": 94,
+      "excludedQualifier": 0,
+      "tiers": [
+        "a"
+      ],
+      "stages": [
+        {
+          "id": 10735,
+          "name": "Stage 1 - Group A",
+          "tier": "a",
+          "listed": 31,
+          "canceled": 0,
+          "otherFormat": 31,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 10736,
+          "name": "Stage 1 - Group B",
+          "tier": "a",
+          "listed": 30,
+          "canceled": 2,
+          "otherFormat": 28,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 10737,
+          "name": "Stage 2",
+          "tier": "a",
+          "listed": 29,
+          "canceled": 0,
+          "otherFormat": 0,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 29,
+          "technicalBo3": 0
+        },
+        {
+          "id": 10738,
+          "name": "Playoffs",
+          "tier": "a",
+          "listed": 4,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 3,
+          "technicalBo3": 0
+        }
+      ],
+      "denominator": 32,
+      "seenPandaScoreIds": 0,
+      "initialCandidates": 25,
+      "matched": 25,
+      "unmatchedCandidateIds": [],
+      "meetings": [
+        {
+          "meetingId": "787822",
+          "stage": 10737,
+          "status": "previously_seen",
+          "candidates": [
+            "785007"
+          ]
+        },
+        {
+          "meetingId": "787824",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "784978"
+          ]
+        },
+        {
+          "meetingId": "787825",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "785046"
+          ]
+        },
+        {
+          "meetingId": "787826",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "785110"
+          ]
+        },
+        {
+          "meetingId": "787827",
+          "stage": 10737,
+          "status": "previously_seen",
+          "candidates": [
+            "785220"
+          ]
+        },
+        {
+          "meetingId": "787828",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "785271"
+          ]
+        },
+        {
+          "meetingId": "787830",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "785320"
+          ]
+        },
+        {
+          "meetingId": "787831",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "785359"
+          ]
+        },
+        {
+          "meetingId": "787834",
+          "stage": 10737,
+          "status": "previously_seen",
+          "candidates": [
+            "785462"
+          ]
+        },
+        {
+          "meetingId": "787835",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "785506"
+          ]
+        },
+        {
+          "meetingId": "787836",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "785564"
+          ]
+        },
+        {
+          "meetingId": "787837",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "785626"
+          ]
+        },
+        {
+          "meetingId": "787838",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "785751"
+          ]
+        },
+        {
+          "meetingId": "787839",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "785773"
+          ]
+        },
+        {
+          "meetingId": "787840",
+          "stage": 10737,
+          "status": "previously_seen",
+          "candidates": [
+            "785792"
+          ]
+        },
+        {
+          "meetingId": "787841",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "785826"
+          ]
+        },
+        {
+          "meetingId": "787842",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "785960"
+          ]
+        },
+        {
+          "meetingId": "787843",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "785986"
+          ]
+        },
+        {
+          "meetingId": "787844",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "786042"
+          ]
+        },
+        {
+          "meetingId": "787845",
+          "stage": 10737,
+          "status": "previously_seen",
+          "candidates": [
+            "786127"
+          ]
+        },
+        {
+          "meetingId": "787846",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "786241"
+          ]
+        },
+        {
+          "meetingId": "787847",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "786265"
+          ]
+        },
+        {
+          "meetingId": "787849",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "786315"
+          ]
+        },
+        {
+          "meetingId": "787850",
+          "stage": 10737,
+          "status": "previously_seen",
+          "candidates": [
+            "786370"
+          ]
+        },
+        {
+          "meetingId": "787851",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "786471"
+          ]
+        },
+        {
+          "meetingId": "787852",
+          "stage": 10737,
+          "status": "previously_seen",
+          "candidates": [
+            "786505"
+          ]
+        },
+        {
+          "meetingId": "787853",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "786553"
+          ]
+        },
+        {
+          "meetingId": "787854",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "786626"
+          ]
+        },
+        {
+          "meetingId": "787856",
+          "stage": 10738,
+          "status": "matched_candidate",
+          "candidates": [
+            "787042"
+          ]
+        },
+        {
+          "meetingId": "787857",
+          "stage": 10738,
+          "status": "matched_candidate",
+          "candidates": [
+            "787323"
+          ]
+        },
+        {
+          "meetingId": "787858",
+          "stage": 10738,
+          "status": "matched_candidate",
+          "candidates": [
+            "787114"
+          ]
+        },
+        {
+          "meetingId": "799107",
+          "stage": 10737,
+          "status": "matched_candidate",
+          "candidates": [
+            "786804"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Riyadh Masters 2023 by Gamers8",
+      "leagueId": "15475",
+      "edition": "6055",
+      "listed": 121,
+      "excludedQualifier": 7,
+      "tiers": [
+        "a"
+      ],
+      "stages": [
+        {
+          "id": 10951,
+          "name": "Play-In Group A",
+          "tier": "a",
+          "listed": 15,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 10952,
+          "name": "Play-In Group B",
+          "tier": "a",
+          "listed": 15,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 10953,
+          "name": "Play-In Decider",
+          "tier": "a",
+          "listed": 4,
+          "canceled": 0,
+          "otherFormat": 0,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 4,
+          "technicalBo3": 0
+        },
+        {
+          "id": 10954,
+          "name": "Group A",
+          "tier": "a",
+          "listed": 31,
+          "canceled": 1,
+          "otherFormat": 30,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 10955,
+          "name": "Group B",
+          "tier": "a",
+          "listed": 31,
+          "canceled": 0,
+          "otherFormat": 31,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 10956,
+          "name": "Playoffs",
+          "tier": "a",
+          "listed": 18,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 17,
+          "technicalBo3": 0
+        }
+      ],
+      "denominator": 21,
+      "seenPandaScoreIds": 0,
+      "initialCandidates": 14,
+      "matched": 13,
+      "unmatchedCandidateIds": [
+        "794915"
+      ],
+      "meetings": [
+        {
+          "meetingId": "809340",
+          "stage": 10953,
+          "status": "outside_frozen_candidates",
+          "candidates": [
+            "793469",
+            "793472"
+          ],
+          "parallelBinding": {
+            "meetingId": "809340",
+            "seriesId": "793472",
+            "matchingOpponentNames": 2,
+            "nativeTeams": [
+              "8254400",
+              "8260983"
+            ]
+          }
+        },
+        {
+          "meetingId": "809341",
+          "stage": 10953,
+          "status": "matched_candidate",
+          "candidates": [
+            "793469",
+            "793472"
+          ],
+          "parallelBinding": {
+            "meetingId": "809341",
+            "seriesId": "793469",
+            "matchingOpponentNames": 1,
+            "nativeTeams": [
+              "2586976",
+              "8605863"
+            ]
+          }
+        },
+        {
+          "meetingId": "809342",
+          "stage": 10953,
+          "status": "matched_candidate",
+          "candidates": [
+            "793504",
+            "793505"
+          ],
+          "parallelBinding": {
+            "meetingId": "809342",
+            "seriesId": "793505",
+            "matchingOpponentNames": 2,
+            "nativeTeams": [
+              "7422789",
+              "8724984"
+            ]
+          }
+        },
+        {
+          "meetingId": "809343",
+          "stage": 10953,
+          "status": "matched_candidate",
+          "candidates": [
+            "793504",
+            "793505"
+          ],
+          "parallelBinding": {
+            "meetingId": "809343",
+            "seriesId": "793504",
+            "matchingOpponentNames": 2,
+            "nativeTeams": [
+              "1838315",
+              "8254145"
+            ]
+          }
+        },
+        {
+          "meetingId": "809422",
+          "stage": 10956,
+          "status": "matched_candidate",
+          "candidates": [
+            "794764"
+          ]
+        },
+        {
+          "meetingId": "809424",
+          "stage": 10956,
+          "status": "matched_candidate",
+          "candidates": [
+            "794785"
+          ]
+        },
+        {
+          "meetingId": "809425",
+          "stage": 10956,
+          "status": "previously_seen",
+          "candidates": [
+            "794842"
+          ]
+        },
+        {
+          "meetingId": "809426",
+          "stage": 10956,
+          "status": "time_unresolved",
+          "candidates": []
+        },
+        {
+          "meetingId": "809427",
+          "stage": 10956,
+          "status": "matched_candidate",
+          "candidates": [
+            "795301"
+          ]
+        },
+        {
+          "meetingId": "809430",
+          "stage": 10956,
+          "status": "previously_seen",
+          "candidates": [
+            "795343"
+          ]
+        },
+        {
+          "meetingId": "809431",
+          "stage": 10956,
+          "status": "time_unresolved",
+          "candidates": []
+        },
+        {
+          "meetingId": "809432",
+          "stage": 10956,
+          "status": "matched_candidate",
+          "candidates": [
+            "795043"
+          ]
+        },
+        {
+          "meetingId": "809433",
+          "stage": 10956,
+          "status": "matched_candidate",
+          "candidates": [
+            "795069"
+          ]
+        },
+        {
+          "meetingId": "809434",
+          "stage": 10956,
+          "status": "matched_candidate",
+          "candidates": [
+            "795140"
+          ]
+        },
+        {
+          "meetingId": "809435",
+          "stage": 10956,
+          "status": "matched_candidate",
+          "candidates": [
+            "795283"
+          ]
+        },
+        {
+          "meetingId": "809436",
+          "stage": 10956,
+          "status": "matched_candidate",
+          "candidates": [
+            "795532"
+          ]
+        },
+        {
+          "meetingId": "809437",
+          "stage": 10956,
+          "status": "matched_candidate",
+          "candidates": [
+            "795572"
+          ]
+        },
+        {
+          "meetingId": "809439",
+          "stage": 10956,
+          "status": "matched_candidate",
+          "candidates": [
+            "795624"
+          ]
+        },
+        {
+          "meetingId": "809441",
+          "stage": 10956,
+          "status": "time_unresolved",
+          "candidates": []
+        },
+        {
+          "meetingId": "809442",
+          "stage": 10956,
+          "status": "time_unresolved",
+          "candidates": []
+        },
+        {
+          "meetingId": "809443",
+          "stage": 10956,
+          "status": "time_unresolved",
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "name": "DreamLeague Season 21 powered by Intel",
+      "leagueId": "15739",
+      "edition": "6627",
+      "listed": 40,
+      "excludedQualifier": 0,
+      "tiers": [
+        "a"
+      ],
+      "stages": [
+        {
+          "id": 11879,
+          "name": "Group A",
+          "tier": "a",
+          "listed": 15,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 11881,
+          "name": "Group  B",
+          "tier": "a",
+          "listed": 15,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 11981,
+          "name": "Playoffs",
+          "tier": "a",
+          "listed": 10,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 9,
+          "technicalBo3": 0
+        }
+      ],
+      "denominator": 9,
+      "seenPandaScoreIds": 0,
+      "initialCandidates": 7,
+      "matched": 7,
+      "unmatchedCandidateIds": [],
+      "meetings": [
+        {
+          "meetingId": "842050",
+          "stage": 11981,
+          "status": "matched_candidate",
+          "candidates": [
+            "808969"
+          ]
+        },
+        {
+          "meetingId": "842051",
+          "stage": 11981,
+          "status": "previously_seen",
+          "candidates": [
+            "809011"
+          ]
+        },
+        {
+          "meetingId": "842052",
+          "stage": 11981,
+          "status": "matched_candidate",
+          "candidates": [
+            "809209"
+          ]
+        },
+        {
+          "meetingId": "842053",
+          "stage": 11981,
+          "status": "matched_candidate",
+          "candidates": [
+            "809254"
+          ]
+        },
+        {
+          "meetingId": "842054",
+          "stage": 11981,
+          "status": "matched_candidate",
+          "candidates": [
+            "809310"
+          ]
+        },
+        {
+          "meetingId": "842055",
+          "stage": 11981,
+          "status": "matched_candidate",
+          "candidates": [
+            "809487"
+          ]
+        },
+        {
+          "meetingId": "842057",
+          "stage": 11981,
+          "status": "matched_candidate",
+          "candidates": [
+            "809633"
+          ]
+        },
+        {
+          "meetingId": "842058",
+          "stage": 11981,
+          "status": "previously_seen",
+          "candidates": [
+            "809551"
+          ]
+        },
+        {
+          "meetingId": "842059",
+          "stage": 11981,
+          "status": "matched_candidate",
+          "candidates": [
+            "809840"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The International 2023",
+      "leagueId": "15728",
+      "edition": "6682",
+      "listed": 71,
+      "excludedQualifier": 0,
+      "tiers": [
+        "s"
+      ],
+      "stages": [
+        {
+          "id": 12081,
+          "name": "Stage 1 - Group D",
+          "tier": "s",
+          "listed": 10,
+          "canceled": 0,
+          "otherFormat": 10,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 12078,
+          "name": "Stage 1 - Group A",
+          "tier": "s",
+          "listed": 11,
+          "canceled": 0,
+          "otherFormat": 10,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 1,
+          "technicalBo3": 0
+        },
+        {
+          "id": 12079,
+          "name": "Stage 1 - Group B",
+          "tier": "s",
+          "listed": 10,
+          "canceled": 0,
+          "otherFormat": 10,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 12080,
+          "name": "Stage 1 - Group C",
+          "tier": "s",
+          "listed": 10,
+          "canceled": 0,
+          "otherFormat": 10,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 12082,
+          "name": "Stage 2",
+          "tier": "s",
+          "listed": 8,
+          "canceled": 0,
+          "otherFormat": 0,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 8,
+          "technicalBo3": 0
+        },
+        {
+          "id": 12207,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 22,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 21,
+          "technicalBo3": 0
+        }
+      ],
+      "denominator": 30,
+      "seenPandaScoreIds": 0,
+      "initialCandidates": 24,
+      "matched": 24,
+      "unmatchedCandidateIds": [],
+      "meetings": [
+        {
+          "meetingId": "852571",
+          "stage": 12082,
+          "status": "previously_seen",
+          "candidates": [
+            "815869"
+          ]
+        },
+        {
+          "meetingId": "852572",
+          "stage": 12082,
+          "status": "matched_candidate",
+          "candidates": [
+            "815958"
+          ]
+        },
+        {
+          "meetingId": "852573",
+          "stage": 12082,
+          "status": "matched_candidate",
+          "candidates": [
+            "816260"
+          ]
+        },
+        {
+          "meetingId": "852575",
+          "stage": 12082,
+          "status": "previously_seen",
+          "candidates": [
+            "816359"
+          ]
+        },
+        {
+          "meetingId": "852576",
+          "stage": 12082,
+          "status": "matched_candidate",
+          "candidates": [
+            "816382"
+          ]
+        },
+        {
+          "meetingId": "852577",
+          "stage": 12082,
+          "status": "matched_candidate",
+          "candidates": [
+            "816310"
+          ]
+        },
+        {
+          "meetingId": "852578",
+          "stage": 12082,
+          "status": "matched_candidate",
+          "candidates": [
+            "815974"
+          ]
+        },
+        {
+          "meetingId": "852579",
+          "stage": 12082,
+          "status": "matched_candidate",
+          "candidates": [
+            "815916"
+          ]
+        },
+        {
+          "meetingId": "856794",
+          "stage": 12078,
+          "status": "matched_candidate",
+          "candidates": [
+            "815624"
+          ]
+        },
+        {
+          "meetingId": "857362",
+          "stage": 12207,
+          "status": "previously_seen",
+          "candidates": [
+            "817813"
+          ]
+        },
+        {
+          "meetingId": "857363",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "817884"
+          ]
+        },
+        {
+          "meetingId": "857364",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "817899"
+          ]
+        },
+        {
+          "meetingId": "857365",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "817928"
+          ]
+        },
+        {
+          "meetingId": "857367",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "818191"
+          ]
+        },
+        {
+          "meetingId": "857368",
+          "stage": 12207,
+          "status": "previously_seen",
+          "candidates": [
+            "818237"
+          ]
+        },
+        {
+          "meetingId": "857369",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "818581"
+          ]
+        },
+        {
+          "meetingId": "857371",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "818634"
+          ]
+        },
+        {
+          "meetingId": "857372",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "818717"
+          ]
+        },
+        {
+          "meetingId": "857373",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "818663"
+          ]
+        },
+        {
+          "meetingId": "857374",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "818297"
+          ]
+        },
+        {
+          "meetingId": "857375",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "818269"
+          ]
+        },
+        {
+          "meetingId": "859103",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "819879"
+          ]
+        },
+        {
+          "meetingId": "859104",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "819833"
+          ]
+        },
+        {
+          "meetingId": "859105",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "820160"
+          ]
+        },
+        {
+          "meetingId": "859106",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "820236"
+          ]
+        },
+        {
+          "meetingId": "859108",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "820276"
+          ]
+        },
+        {
+          "meetingId": "859109",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "820513"
+          ]
+        },
+        {
+          "meetingId": "859110",
+          "stage": 12207,
+          "status": "previously_seen",
+          "candidates": [
+            "819908"
+          ]
+        },
+        {
+          "meetingId": "859112",
+          "stage": 12207,
+          "status": "matched_candidate",
+          "candidates": [
+            "819927"
+          ]
+        },
+        {
+          "meetingId": "859114",
+          "stage": 12207,
+          "status": "previously_seen",
+          "candidates": [
+            "820265"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ESL One Kuala Lumpur powered by Intel",
+      "leagueId": "15910",
+      "edition": "6783",
+      "listed": 40,
+      "excludedQualifier": 0,
+      "tiers": [
+        "s"
+      ],
+      "stages": [
+        {
+          "id": 12155,
+          "name": "Group A",
+          "tier": "s",
+          "listed": 15,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 12156,
+          "name": "Group B",
+          "tier": "s",
+          "listed": 15,
+          "canceled": 0,
+          "otherFormat": 15,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 12157,
+          "name": "Playoffs",
+          "tier": "s",
+          "listed": 10,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 9,
+          "technicalBo3": 0
+        }
+      ],
+      "denominator": 9,
+      "seenPandaScoreIds": 0,
+      "initialCandidates": 9,
+      "matched": 9,
+      "unmatchedCandidateIds": [],
+      "meetings": [
+        {
+          "meetingId": "882839",
+          "stage": 12157,
+          "status": "matched_candidate",
+          "candidates": [
+            "834349",
+            "834355"
+          ],
+          "parallelBinding": {
+            "meetingId": "882839",
+            "seriesId": "834349",
+            "matchingOpponentNames": 2,
+            "nativeTeams": [
+              "8574561",
+              "9247354"
+            ]
+          }
+        },
+        {
+          "meetingId": "882840",
+          "stage": 12157,
+          "status": "matched_candidate",
+          "candidates": [
+            "834349",
+            "834355"
+          ],
+          "parallelBinding": {
+            "meetingId": "882840",
+            "seriesId": "834355",
+            "matchingOpponentNames": 1,
+            "nativeTeams": [
+              "5",
+              "8599101"
+            ]
+          }
+        },
+        {
+          "meetingId": "882841",
+          "stage": 12157,
+          "status": "matched_candidate",
+          "candidates": [
+            "835018"
+          ]
+        },
+        {
+          "meetingId": "882843",
+          "stage": 12157,
+          "status": "matched_candidate",
+          "candidates": [
+            "834745"
+          ]
+        },
+        {
+          "meetingId": "882844",
+          "stage": 12157,
+          "status": "matched_candidate",
+          "candidates": [
+            "834776"
+          ]
+        },
+        {
+          "meetingId": "882845",
+          "stage": 12157,
+          "status": "matched_candidate",
+          "candidates": [
+            "834791"
+          ]
+        },
+        {
+          "meetingId": "882846",
+          "stage": 12157,
+          "status": "matched_candidate",
+          "candidates": [
+            "834995"
+          ]
+        },
+        {
+          "meetingId": "882847",
+          "stage": 12157,
+          "status": "matched_candidate",
+          "candidates": [
+            "835344"
+          ]
+        },
+        {
+          "meetingId": "882849",
+          "stage": 12157,
+          "status": "matched_candidate",
+          "candidates": [
+            "835059"
+          ]
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "matched": 126,
+    "denominator": 156,
+    "coverage": 0.8076923076923077,
+    "minimumForCoverage": 125,
+    "contributingEditions": 8,
+    "meetsScreeningVolume": true
+  },
+  "independentSeriesAdmitted": 0,
+  "registrationAllowed": false
+}
