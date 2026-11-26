@@ -1,5 +1,6 @@
 import {z} from 'zod';
 import {CatalogIdSchema} from '../catalog.js';
+import type {UpcomingMatch} from '../upcoming.js';
 export const SeriesBestOfSchema=z.union([z.literal(1),z.literal(3),z.literal(5)]);
 export type SeriesBestOf=z.infer<typeof SeriesBestOfSchema>;
 export const SeriesForecastReadinessSchema=z.object({
@@ -11,6 +12,17 @@ export const SeriesForecastReadinessSchema=z.object({
  modelVersion:z.null(),reasons:z.array(z.string().min(1)).min(1),
 }).strict();
 export type SeriesForecastReadiness=z.infer<typeof SeriesForecastReadinessSchema>;
+
+export function scheduledSeriesReadiness(observation:{match:UpcomingMatch;fetchedAt:string;snapshotSha256:string},
+ checkedAt:string,reasons:readonly string[]):SeriesForecastReadiness {
+ const m=observation.match;
+ const formatReasons=SeriesBestOfSchema.safeParse(m.seriesBestOf).success?[]:
+   [m.seriesBestOf===null?'SERIES_FORMAT_UNKNOWN':'SERIES_FORMAT_UNSUPPORTED'];
+ return SeriesForecastReadinessSchema.parse({targetUnit:'series',provider:'pandascore',providerMatchId:m.providerMatchId,
+   bestOf:m.seriesBestOf,scheduledAt:m.scheduledAt,checkedAt,sourceFetchedAt:observation.fetchedAt,sourceSha256:observation.snapshotSha256,
+   status:'unavailable',teamAWinProbability:null,teamBWinProbability:null,modelVersion:null,
+   reasons:[...reasons,...formatReasons,'SERIES_MODEL_NOT_VALIDATED']});
+}
 
 /** Research comparison only: these are source-checked outcomes, not training labels or published forecasts. */
 export const SeriesDiagnosticExampleSchema=z.object({

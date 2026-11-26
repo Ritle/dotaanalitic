@@ -1,6 +1,6 @@
 import {z} from 'zod';
 import {CatalogIdSchema} from '@dota/contracts';
-import {SeriesForecastReadinessSchema,SeriesBestOfSchema} from '../../../../../packages/contracts/dist/series/forecast.js';
+import {SeriesForecastReadinessSchema,scheduledSeriesReadiness} from '../../../../../packages/contracts/dist/series/forecast.js';
 import {FreshPageScheduleTargetRepository,type Db} from '@dota/db';
 import type {FastifyInstance} from 'fastify';
 
@@ -12,10 +12,8 @@ export class SeriesReadinessService{
   const base={targetUnit:'series' as const,provider:'pandascore' as const,providerMatchId:CatalogIdSchema.parse(id),
    status:'unavailable' as const,teamAWinProbability:null,teamBWinProbability:null,modelVersion:null};
   try{
-   const p=await this.targets.preview(id),m=p.observation.match;
-   return SeriesForecastReadinessSchema.parse({...base,bestOf:m.seriesBestOf,scheduledAt:m.scheduledAt,checkedAt:p.checkedAt,
-    sourceFetchedAt:p.observation.fetchedAt,sourceSha256:p.observation.snapshotSha256,
-    reasons:[...p.reasons,...(!SeriesBestOfSchema.safeParse(m.seriesBestOf).success?[m.seriesBestOf===null?'SERIES_FORMAT_UNKNOWN':'SERIES_FORMAT_UNSUPPORTED']:[]),'SERIES_MODEL_NOT_VALIDATED']});
+   const p=await this.targets.preview(id);
+   return scheduledSeriesReadiness(p.observation,p.checkedAt,p.reasons);
   }catch(e){
    if(!(e instanceof Error)||!['schedule_target_not_observed','schedule_target_history_limit'].includes(e.message))throw e;
    return SeriesForecastReadinessSchema.parse({...base,bestOf:null,scheduledAt:null,checkedAt:new Date().toISOString(),sourceFetchedAt:null,sourceSha256:null,

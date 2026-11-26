@@ -4,6 +4,9 @@ import type {FastifyInstance} from 'fastify';
 import {V1JournalViewSchema,V1JournalHistorySchema} from '@dota/contracts';
 import {V1JournalFeedSchema} from '../../../packages/contracts/dist/journal/feed.js';
 import {readV1JournalFeed} from '../../../packages/db/dist/journal/feed.js';
+import {SeriesJournalEntrySchema,SeriesJournalFeedSchema,SeriesJournalHistorySchema} from '../../../packages/contracts/dist/series/journal.js';
+import {SeriesJournalRepository} from '../../../packages/db/dist/journal/series.js';
+import {publishTargetSchedule,syntheticTargetMatch} from '../../../tests/helpers/schedule-target.js';
 import {ScenarioRepository,V1RuntimeRepository,V1JournalRepository,V1JournalService,sql} from '@dota/db';
 import {testDatabase} from '../../../tests/helpers/postgres.js';
 import {seedPredictionScenario} from '../../../tests/helpers/predictions.js';
@@ -15,6 +18,79 @@ const base='/api/v1/forecast-journal',body=()=>({requestId:randomUUID(),filters:
 const headers=()=>({cookie,origin:'http://localhost:5173','x-csrf-token':csrf});
 const post=(payload:unknown=body())=>app.inject({method:'POST',url:base,headers:headers(),payload});
 const get=(url=base)=>app.inject({url,headers:{cookie}});
+test('BO3 attempts share one journal row, retain the original retry and stay separate from map forecasts',async()=>{
+  const series=base+'/series', id='9007199254742999';
+  const match=syntheticTargetMatch({providerMatchId:id,eventSeries:{providerEventSeriesId:'8',name:'Synthetic edition'}});
+  const path='/api/v1/upcoming/'+id+'/series-forecast';
+  const request={requestId:randomUUID(),baseRevision:0};
+  const record=(payload:object)=>app.inject({method:'POST',url:path+'/attempts',headers:headers(),payload});
+  expect((await app.inject({url:series})).statusCode).toBe(401);
+  expect((await app.inject({url:series+'/'+id})).statusCode).toBe(401);
+  await publishTargetSchedule(database.db,[match]);
+  await new V1RuntimeRepository(database.db).create(owner,{requestId:randomUUID(),scenarioId,expectedRevision:1,
+    purpose:'what_if_single_map',targetScope:null});
+  expect((await get(path+'/readiness')).statusCode).toBe(200);
+  expect((await get(series)).json()).toEqual({items:[],nextCursor:null});
+  expect((await record({...request,teamAWinProbability:0.8})).statusCode).toBe(400);
+  expect((await app.inject({method:'POST',url:path+'/attempts',headers:{cookie,origin:'http://localhost:5173'},payload:request})).statusCode).toBe(403);
+  const [one,duplicate]=await Promise.all([record(request),record({...request,requestId:randomUUID()})]);
+  expect(one.statusCode).toBe(200);
+  const first=SeriesJournalEntrySchema.parse(one.json());
+  expect(duplicate.json()).toEqual(first);
+  expect(first).toMatchObject({revision:1,countsInMetrics:false,snapshot:{providerMatchId:id,teamAWinProbability:null,bestOf:3,
+    reasons:['SERIES_MODEL_NOT_VALIDATED'],teamA:{providerTeamId:'74'}}});
+  await publishTargetSchedule(database.db,[{...match,opponents:[...match.opponents].reverse()}]);
+  expect((await record({requestId:randomUUID(),baseRevision:1})).json()).toEqual(first);
+  const changed={...match,scheduledAt:new Date(Date.parse(match.scheduledAt!)+60000).toISOString(),opponents:[...match.opponents].reverse()};
+  await publishTargetSchedule(database.db,[changed]);
+  expect((await record({...request,requestId:randomUUID()})).statusCode).toBe(409);
+  const second=SeriesJournalEntrySchema.parse((await record({requestId:randomUUID(),baseRevision:1})).json());
+  expect(second).toMatchObject({revision:2,snapshot:{scheduledAt:changed.scheduledAt,teamA:{providerTeamId:'74'}}});
+  expect((await record(request)).json()).toEqual(first);
+  expect((await record({...request,baseRevision:2})).statusCode).toBe(409);
+  const page=await get(series);
+  expect(page.headers['cache-control']).toBe('no-store');
+  expect(SeriesJournalFeedSchema.parse(page.json()).items).toEqual([second]);
+  expect(SeriesJournalHistorySchema.parse((await get(series+'/'+id)).json()).items).toEqual([second,first]);
+  expect((await get(series+'/'+id+'?asOf='+first.id)).json().items).toEqual([first]);
+  expect((await get(series+'?ownerId='+owner)).statusCode).toBe(400);
+  const journal=new SeriesJournalRepository(database.db),foreign=randomUUID();
+  expect((await journal.list(foreign)).items).toEqual([]);
+  expect((await journal.history(foreign,id)).items).toEqual([]);
+  expect((await get(base+'/current')).json().items).toHaveLength(1);
+  await expect(sql`UPDATE series_journal_revisions SET revision=3 WHERE id=${first.id}`.execute(database.db)).rejects.toThrow('Immutable');
+  await publishTargetSchedule(database.db,[{...changed,opponents:[changed.opponents[0]!,{providerTeamId:'888',name:'Replacement'}]}]);
+  expect((await record({requestId:randomUUID(),baseRevision:2})).json().error.code).toBe('TARGET_CHANGED');
+  await publishTargetSchedule(database.db,[{...changed,seriesBestOf:2}]);
+  expect((await record({requestId:randomUUID(),baseRevision:2})).statusCode).toBe(409);
+  expect((await record(request)).json()).toEqual(first);
+  await sql`UPDATE app_users SET account_role='user' WHERE id=${owner}::uuid`.execute(database.db);
+  expect((await record(request)).statusCode).toBe(403);
+});
+test('series pagination stays on its initial revisions when another attempt commits between pages',async()=>{
+  const match=syntheticTargetMatch({providerMatchId:'101',eventSeries:{providerEventSeriesId:'8',name:'Synthetic edition'}});
+  const journal=new SeriesJournalRepository(database.db);
+  await publishTargetSchedule(database.db,[match]);
+  const first=await journal.record(owner,'101',{requestId:randomUUID(),baseRevision:0});
+  // Additional synthetic schedules have the same display fields. Give each its own target and SHA.
+  await sql`WITH samples AS (
+    SELECT n,jsonb_set(${JSON.stringify(first.snapshot)}::jsonb,'{providerMatchId}',to_jsonb(n::text))::text AS bytes
+    FROM generate_series(102,151) n)
+    INSERT INTO series_journal_revisions(owner_user_id,provider_match_id,revision,snapshot_text,snapshot_sha256)
+    SELECT ${owner}::uuid,n,1,bytes,encode(sha256(convert_to(bytes,'UTF8')),'hex') FROM samples ORDER BY n`.execute(database.db);
+  const page=SeriesJournalFeedSchema.parse((await get(base+'/series')).json());
+  expect(page.items).toHaveLength(50);
+  await publishTargetSchedule(database.db,[{...match,scheduledAt:new Date(Date.parse(match.scheduledAt!)+60000).toISOString()}]);
+  await journal.record(owner,'101',{requestId:randomUUID(),baseRevision:1});
+  const last=SeriesJournalFeedSchema.parse((await get(base+'/series?'+new URLSearchParams(page.nextCursor!).toString())).json());
+  expect(last).toEqual({items:[first],nextCursor:null});
+  expect((await journal.list(owner)).items[0]).toMatchObject({revision:2,snapshot:{providerMatchId:'101'}});
+  await expect(sql`INSERT INTO series_journal_revisions(owner_user_id,provider_match_id,revision,snapshot_text,snapshot_sha256)
+    SELECT owner_user_id,provider_match_id,3,snapshot_text,repeat('0',64) FROM series_journal_revisions WHERE id=${first.id}`.execute(database.db)).rejects.toThrow();
+  const forged=JSON.stringify({...first.snapshot,status:'done',teamAWinProbability:0.8,teamBWinProbability:0.2});
+  await expect(sql`INSERT INTO series_journal_revisions(owner_user_id,provider_match_id,revision,snapshot_text,snapshot_sha256)
+    VALUES(${owner}::uuid,101,3,${forged},encode(sha256(convert_to(${forged},'UTF8')),'hex'))`.execute(database.db)).rejects.toThrow();
+});
 test('current journal immediately reads saved attempts without a report or writes and isolates owners',async()=>{
   const path=base+'/current';
   expect((await app.inject({url:path})).statusCode).toBe(401);

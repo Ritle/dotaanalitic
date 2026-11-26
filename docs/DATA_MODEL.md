@@ -1,5 +1,11 @@
 # Модель данных и правила SQL
 
+## S3-09 · Журнал серий (SQL 083)
+
+`series_journal_revisions` хранит исходный JSON, его SHA-256 и последовательный номер версии для пары «учётная запись, встреча PandaScore». `series_journal_requests` связывает принятый UUID с конкретной версией и исходным `baseRevision`. Обе таблицы допускают только добавление записей. Несколько запросов с одинаковыми входами могут вести к одной версии.
+
+До регистрации и активации модели BO3 ограничение базы разрешает только попытки с пустыми вероятностями и статусом `unavailable`. Записи отделены от прогнозов карт, исходов и обучающих данных. [API чтения и записи](API_CONTRACTS.md)
+
 ## S2-07 — контекст известных ranked-карт (SQL046)
 
 ranked_context_receipts: immutable UUID receipt, parent_observation_id→ranked_practice_observations, canonical player/account, identity_revision, policy_version, actual fetched_at, payload (knownAt=null/map event times/raw SHA), raw_body и recorded_at. Update/delete запрещены прежним immutable trigger; source observations не переписываются. ranked_context_map_cache: account+match+policy PK, receipt FK, expires_at; найденные согласованные факты24h, negative/conflict1h. ranked_context_leases: account PK, lease token/until120s, retry_at/failure_code, shared STRATZ budget отдельно. Parent/identity/membership/lease проверяются атомарно при записи; кэш повторно сверяется с текущим parent при чтении. Контекст не входит в matches/pro/training tables и не увеличивает N/WR. [API и ограничения](S2_07_STRATZ_ENRICHMENT.md).

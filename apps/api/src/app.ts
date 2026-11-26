@@ -43,6 +43,7 @@ import {registerPredictions} from './modules/scenarios/predictions-http.js';
 import {V1JournalService} from '@dota/db';
 import {registerJournal} from './modules/scenarios/journal-http.js';
 import {registerJournalFeed} from './modules/scenarios/journal-feed-http.js';
+import {registerSeriesJournal} from './modules/scenarios/series-journal-http.js';
 import {registerJournalResults} from './modules/scenarios/journal-result-http.js';
 import {JournalResultService} from './modules/scenarios/journal-result-service.js';
 import type { FastifyServerOptions, FastifyReply } from 'fastify';
@@ -152,6 +153,7 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   registerScheduledLifecycle(app,new V1ScheduledLifecycleService(db));
   registerJournal(app,await V1JournalService.open(db));
   registerJournalFeed(app,db);
+  registerSeriesJournal(app,db);
   registerJournalResults(app,new JournalResultService(db,config.PANDASCORE_API_TOKEN,options.pandascoreFetch));
   const liveService=new LiveScheduleService(db,config.PANDASCORE_API_TOKEN,options.pandascoreFetch);
   registerLiveSchedule(app,liveService);
