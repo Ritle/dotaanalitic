@@ -1,0 +1,373 @@
+{
+  "format": "bo3-player-history-shortfalls-v1",
+  "purpose": "development_coverage_only",
+  "deployable": false,
+  "studySha": "c4db0ad833213b65e3c8c4b5d8e16e78628b54091e2387c7750ba600b2afbf02",
+  "sourcePayloadSha256": "2417405a7c4c9e267b7a977c904aaaa85644461610b81a03f0323cb5a712cfb7",
+  "sourceFetchedAt": "2026-11-26T19:07:25.821Z",
+  "sourceRows": 10,
+  "distinctAccounts": 31,
+  "missingInventoryBindings": [
+    {
+      "account": "194979527",
+      "archivedAlias": "shigetsu",
+      "openDotaEvidence": "7142c99e593c59d6c105d351d5e794ee8172730b0ec465c8b84879731bbf9698",
+      "valveEvidence": "ea23f380f151cacdbee951cebd2950d4543b360a2f24d3d0979225a1b908a073",
+      "maps": 10
+    }
+  ],
+  "qualifiedMaps": [
+    {
+      "matchId": "8762271616",
+      "seriesId": "1083901",
+      "leagueId": "19255",
+      "league": "Premier Series",
+      "completedAt": "2026-04-07T21:24:44.000Z"
+    },
+    {
+      "matchId": "8762190571",
+      "seriesId": "1083901",
+      "leagueId": "19255",
+      "league": "Premier Series",
+      "completedAt": "2026-04-07T19:52:41.000Z"
+    },
+    {
+      "matchId": "8762128911",
+      "seriesId": "1083901",
+      "leagueId": "19255",
+      "league": "Premier Series",
+      "completedAt": "2026-04-07T18:36:53.000Z"
+    },
+    {
+      "matchId": "8761051241",
+      "seriesId": "1083629",
+      "leagueId": "19255",
+      "league": "Premier Series",
+      "completedAt": "2026-04-06T22:16:03.000Z"
+    },
+    {
+      "matchId": "8760986413",
+      "seriesId": "1083629",
+      "leagueId": "19255",
+      "league": "Premier Series",
+      "completedAt": "2026-04-06T21:15:52.000Z"
+    },
+    {
+      "matchId": "8758516093",
+      "seriesId": "1083026",
+      "leagueId": "19255",
+      "league": "Premier Series",
+      "completedAt": "2026-04-05T08:31:04.000Z"
+    },
+    {
+      "matchId": "8758458334",
+      "seriesId": "1083026",
+      "leagueId": "19255",
+      "league": "Premier Series",
+      "completedAt": "2026-04-05T07:34:13.000Z"
+    },
+    {
+      "matchId": "8757529698",
+      "seriesId": "1082717",
+      "leagueId": "19255",
+      "league": "Premier Series",
+      "completedAt": "2026-04-04T16:03:58.000Z"
+    },
+    {
+      "matchId": "8757404869",
+      "seriesId": "1082717",
+      "leagueId": "19255",
+      "league": "Premier Series",
+      "completedAt": "2026-04-04T14:35:54.000Z"
+    },
+    {
+      "matchId": "8753565836",
+      "seriesId": "1081674",
+      "leagueId": "19255",
+      "league": "Premier Series",
+      "completedAt": "2026-04-01T19:51:28.000Z"
+    }
+  ],
+  "rows": [
+    {
+      "edition": "19696",
+      "seriesId": "1096965",
+      "firstMap": "8809159511",
+      "cutoffAtUs": "1778666159000000",
+      "gaps": [
+        {
+          "playerId": "18",
+          "accountId": "218231587",
+          "maps": 0
+        }
+      ],
+      "priorTournamentMaps": 0,
+      "sourceWitnesses": [
+        "8762271616",
+        "8762190571",
+        "8762128911",
+        "8761051241",
+        "8760986413",
+        "8758516093",
+        "8758458334",
+        "8757529698",
+        "8757404869",
+        "8753565836"
+      ],
+      "observedBeforeCutoff": 0,
+      "providerTeamId": "7119388"
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097359",
+      "firstMap": "8810600432",
+      "cutoffAtUs": "1778765133000000",
+      "gaps": [
+        {
+          "playerId": "18",
+          "accountId": "218231587",
+          "maps": 0
+        }
+      ],
+      "priorTournamentMaps": 2,
+      "sourceWitnesses": [
+        "8762271616",
+        "8762190571",
+        "8762128911",
+        "8761051241",
+        "8760986413",
+        "8758516093",
+        "8758458334",
+        "8757529698",
+        "8757404869",
+        "8753565836"
+      ],
+      "observedBeforeCutoff": 0,
+      "providerTeamId": "7119388"
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097655",
+      "firstMap": "8811618989",
+      "cutoffAtUs": "1778838902000000",
+      "gaps": [
+        {
+          "playerId": "18",
+          "accountId": "218231587",
+          "maps": 0
+        }
+      ],
+      "priorTournamentMaps": 4,
+      "sourceWitnesses": [
+        "8762271616",
+        "8762190571",
+        "8762128911",
+        "8761051241",
+        "8760986413",
+        "8758516093",
+        "8758458334",
+        "8757529698",
+        "8757404869",
+        "8753565836"
+      ],
+      "observedBeforeCutoff": 0,
+      "providerTeamId": "7119388"
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097797",
+      "firstMap": "8812138585",
+      "cutoffAtUs": "1778864100000000",
+      "gaps": [
+        {
+          "playerId": "18",
+          "accountId": "218231587",
+          "maps": 0
+        }
+      ],
+      "priorTournamentMaps": 6,
+      "sourceWitnesses": [
+        "8762271616",
+        "8762190571",
+        "8762128911",
+        "8761051241",
+        "8760986413",
+        "8758516093",
+        "8758458334",
+        "8757529698",
+        "8757404869",
+        "8753565836"
+      ],
+      "observedBeforeCutoff": 0,
+      "providerTeamId": "7119388"
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098185",
+      "firstMap": "8813287573",
+      "cutoffAtUs": "1778939824000000",
+      "gaps": [
+        {
+          "playerId": "18",
+          "accountId": "218231587",
+          "maps": 0
+        }
+      ],
+      "priorTournamentMaps": 8,
+      "sourceWitnesses": [
+        "8762271616",
+        "8762190571",
+        "8762128911",
+        "8761051241",
+        "8760986413",
+        "8758516093",
+        "8758458334",
+        "8757529698",
+        "8757404869",
+        "8753565836"
+      ],
+      "observedBeforeCutoff": 0,
+      "providerTeamId": "7119388"
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098541",
+      "firstMap": "8814473986",
+      "cutoffAtUs": "1779011723000000",
+      "gaps": [
+        {
+          "playerId": "18",
+          "accountId": "218231587",
+          "maps": 0
+        }
+      ],
+      "priorTournamentMaps": 11,
+      "sourceWitnesses": [
+        "8762271616",
+        "8762190571",
+        "8762128911",
+        "8761051241",
+        "8760986413",
+        "8758516093",
+        "8758458334",
+        "8757529698",
+        "8757404869",
+        "8753565836"
+      ],
+      "observedBeforeCutoff": 0,
+      "providerTeamId": "7119388"
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099424",
+      "firstMap": "8817309538",
+      "cutoffAtUs": "1779199524000000",
+      "gaps": [
+        {
+          "playerId": "18",
+          "accountId": "218231587",
+          "maps": 0
+        }
+      ],
+      "priorTournamentMaps": 13,
+      "sourceWitnesses": [
+        "8762271616",
+        "8762190571",
+        "8762128911",
+        "8761051241",
+        "8760986413",
+        "8758516093",
+        "8758458334",
+        "8757529698",
+        "8757404869",
+        "8753565836"
+      ],
+      "observedBeforeCutoff": 0,
+      "providerTeamId": "7119388"
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100135",
+      "firstMap": "8819933287",
+      "cutoffAtUs": "1779384182000000",
+      "gaps": [
+        {
+          "playerId": "18",
+          "accountId": "218231587",
+          "maps": 0
+        }
+      ],
+      "priorTournamentMaps": 15,
+      "sourceWitnesses": [
+        "8762271616",
+        "8762190571",
+        "8762128911",
+        "8761051241",
+        "8760986413",
+        "8758516093",
+        "8758458334",
+        "8757529698",
+        "8757404869",
+        "8753565836"
+      ],
+      "observedBeforeCutoff": 0,
+      "providerTeamId": "7119388"
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1101022",
+      "firstMap": "8822238357",
+      "cutoffAtUs": "1779544145000000",
+      "gaps": [
+        {
+          "playerId": "18",
+          "accountId": "218231587",
+          "maps": 0
+        }
+      ],
+      "priorTournamentMaps": 18,
+      "sourceWitnesses": [
+        "8762271616",
+        "8762190571",
+        "8762128911",
+        "8761051241",
+        "8760986413",
+        "8758516093",
+        "8758458334",
+        "8757529698",
+        "8757404869",
+        "8753565836"
+      ],
+      "observedBeforeCutoff": 0,
+      "providerTeamId": "7119388"
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1101452",
+      "firstMap": "8823502263",
+      "cutoffAtUs": "1779620103000000",
+      "gaps": [
+        {
+          "playerId": "18",
+          "accountId": "218231587",
+          "maps": 0
+        }
+      ],
+      "priorTournamentMaps": 21,
+      "sourceWitnesses": [
+        "8762271616",
+        "8762190571",
+        "8762128911",
+        "8761051241",
+        "8760986413",
+        "8758516093",
+        "8758458334",
+        "8757529698",
+        "8757404869",
+        "8753565836"
+      ],
+      "observedBeforeCutoff": 0,
+      "providerTeamId": "7119388"
+    }
+  ]
+}
