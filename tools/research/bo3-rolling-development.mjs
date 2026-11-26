@@ -50,12 +50,14 @@ function acceptedUpdates(membership,groupById,auditById,archive,validIds){
       if(BigInt(m.completedAtUs)>completed)completed=BigInt(m.completedAtUs);
       for(const clock of [m.fetchedAtUs,m.labelVerifiedAtUs,m.completedAtUs])if(BigInt(clock)>confirmed)confirmed=BigInt(clock);
     }
-    eligible.push({edition:row.source.valveLeagueId,seriesKey,maps,completed,confirmed});
+    eligible.push({edition:row.source.valveLeagueId,seriesKey,maps,completed,confirmed,bestOf:group.bestOf,
+      teamAId:group.teamAId,teamBId:group.teamBId,winnerTeamId:audit.observedWinnerTeamId,
+      radiantByMap:new Map(group.maps.map(m=>[m.id,m.radiant]))});
   }
   const ids=eligible.flatMap(g=>g.maps.map(m=>m.matchId));assert.equal(new Set(ids).size,ids.length);
   return {eligible,held};
 }
-async function run(){
+export async function evaluateRollingStudy(inspect){
   const study=await pinned(pinnedStudy),reference=await pinned(study.inputs.reference),corpus=await pinned(study.inputs.corpus);
   const exposure=await pinned(reference.inputs.exposure),valve=await pinned(reference.inputs.valve);
   const inventory=archive(await pinned(study.inputs.expanded));
@@ -107,8 +109,10 @@ async function run(){
     assert.equal(base.status,old.expanded.status);
     assert.equal(row.baseline.difference,base.features?.eloDifference??null,'Elo kernel mismatch');
     assert.equal(row.baseline.difference,old.expanded.difference??null,'frozen expanded Elo mismatch');
-    row.conditional=replayRolling(maps,priorSeries(eligible,target,'at_completion'),target,base.reasons);
-    row.documented=replayRolling(maps,priorSeries(eligible,target,'archived_evidence'),target,base.reasons);
+    const conditional=priorSeries(eligible,target,'at_completion'),documented=priorSeries(eligible,target,'archived_evidence');
+    row.conditional=replayRolling(maps,conditional,target,base.reasons);
+    row.documented=replayRolling(maps,documented,target,base.reasons);
+    inspect?.({row,target,maps,conditional,documented,reasons:base.reasons});
   }
   const pooled=summarize(rows);assert.equal(pooled.played,144);assert.equal(pooled.paired,128);
   for(const metric of ['brier','logLoss','correct'])assert.equal(pooled.pairedScores.baseline[metric],study.pooled.scores.expanded[metric]);
@@ -122,5 +126,5 @@ async function run(){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const [path]=process.argv.slice(2);assert(path);
-  const report=await run();await writeFile(path,JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(report.pooled);
+  const report=await evaluateRollingStudy();await writeFile(path,JSON.stringify(report,null,2)+'\n',{flag:'wx'});console.log(report.pooled);
 }

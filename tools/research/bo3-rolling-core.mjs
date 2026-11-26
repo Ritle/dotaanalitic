@@ -19,10 +19,42 @@ export function priorSeries(groups,target,availability){
     .filter(({group,release})=>release<cutoff&&group.maps.every(m=>!ownMaps.has(m.matchId)));
 }
 
-// A map freezes its delta at start. Tournament deltas are applied together at series release.
-export function replayRolling(background,updates,target,baselineReasons=[]){
+// Freeze the expectation before map one. The later lineups determine credit only at release.
+function seriesEntry(group,entries){
+  const {teamAId,teamBId,winnerTeamId,radiantByMap}=group;
+  assert(teamAId&&teamBId&&teamAId!==teamBId&&[teamAId,teamBId].includes(winnerTeamId));
+  const orderedMaps=entries.toSorted((x,y)=>cmp(x.start,y.start)||cmp(x.id,y.id));
+  assert([1,3,5].includes(group.bestOf)&&orderedMaps.length>0&&orderedMaps.length<=group.bestOf,'unverified format');
+  const needed=Math.floor(group.bestOf/2)+1,score=[0,0],counts=[new Map(),new Map()];
+  let opening,priorEnd;
+  for(const map of orderedMaps){
+    assert(priorEnd===undefined||priorEnd<=map.start,'overlapping maps of one series');
+    priorEnd=map.end;
+    const radiant=radiantByMap.get(String(map.id));assert([teamAId,teamBId].includes(radiant),'unbound map side');
+    const sides=radiant===teamAId?[map.a,map.b]:[map.b,map.a];
+    opening??=sides;
+    assert(!score.includes(needed),'extra map after clinch');
+    const winner=map.won?radiant:(radiant===teamAId?teamBId:teamAId);
+    score[winner===teamAId?0:1]++;
+    for(const [i,players] of sides.entries())for(const p of players){
+      assert(!counts[1-i].has(p.playerId),'player switched teams within series');
+      counts[i].set(p.playerId,1+(counts[i].get(p.playerId)??0));
+    }
+  }
+  assert.equal(score[winnerTeamId===teamAId?0:1],needed,'winner disagrees with verified map results');
+  assert.equal(priorEnd,group.completed);
+  const allocations=counts.flatMap((side,i)=>[...side.entries()].map(([playerId,n])=>({
+    playerId,n,weight:(i===0?1:-1)*n/orderedMaps.length
+  })));
+  return {id:orderedMaps[0].id,start:orderedMaps[0].start,a:opening[0],b:opening[1],won:winnerTeamId===teamAId,
+    allocations,replacement:counts.some(side=>side.size>5)};
+}
+// The background always updates per map. Tournament updates wait for full series release.
+export function replayRolling(background,updates,target,baselineReasons=[],mode='per_map'){
+  assert(['per_map','per_series'].includes(mode));
   const events=[],seen=new Set(),own=new Set(target.mapIds),cutoff=BigInt(target.cutoffAtUs);
-  function add(map,release){
+  const replacements=[];
+  function mapEntry(map,release){
     const start=BigInt(map.startedAtUs),end=BigInt(map.completedAtUs);
     assert(start<end&&end<=release&&release<cutoff,'map outside availability window');
     assert(!seen.has(map.matchId)&&!own.has(map.matchId)&&map.seriesKey!==target.seriesKey,'duplicate or target map');
@@ -30,14 +62,26 @@ export function replayRolling(background,updates,target,baselineReasons=[]){
     assert.equal(map.isPro,true);assert.equal(typeof map.teamAWon,'boolean');
     const a=ordered(map.teamA),b=ordered(map.teamB);
     assert(a.length===5&&b.length===5&&new Set([...a,...b].map(p=>p.playerId)).size===10,'invalid lineup');
-    const entry={id:BigInt(map.matchId),a,b,won:map.teamAWon};
-    events.push({at:start,kind:0,entry},{at:release,kind:1,entry});
+    return {id:BigInt(map.matchId),start,end,a,b,won:map.teamAWon};
   }
-  for(const map of background)add(map,BigInt(map.completedAtUs));
+  function schedule(entry,release){
+    events.push({at:entry.start,kind:0,entry},{at:release,kind:1,entry});
+  }
+  for(const map of background){
+    const release=BigInt(map.completedAtUs);
+    schedule(mapEntry(map,release),release);
+  }
   for(const {group,release} of updates){
     assert(group.edition===target.edition&&group.seriesKey!==target.seriesKey&&release>=group.completed);
     assert(group.maps.every(m=>m.seriesKey===group.seriesKey));
-    for(const map of group.maps)add(map,release);
+    const entries=group.maps.map(map=>mapEntry(map,release));
+    if(mode==='per_map'){
+      for(const entry of entries)schedule(entry,release);
+    }else{
+      const entry=seriesEntry(group,entries);
+      if(entry.replacement)replacements.push(group.seriesKey);
+      schedule(entry,release);
+    }
   }
   events.sort((a,b)=>cmp(a.at,b.at)||a.kind-b.kind||cmp(a.entry.id,b.entry.id));
   const states=new Map(),deltas=new Map();
@@ -49,15 +93,18 @@ export function replayRolling(background,updates,target,baselineReasons=[]){
       continue;
     }
     const delta=deltas.get(entry.id);assert(Number.isFinite(delta));
-    for(const [side,sign] of [[entry.a,1],[entry.b,-1]])for(const p of side){
-      const prev=state(p.playerId);
-      states.set(p.playerId,{rating:prev.rating+sign*delta,n:prev.n+1});
-    }
+    const apply=(playerId,n,weight)=>{
+      const prev=state(playerId);
+      states.set(playerId,{rating:prev.rating+weight*delta,n:prev.n+n});
+    };
+    if(entry.allocations){for(const p of entry.allocations)apply(p.playerId,p.n,p.weight);}
+    else{for(const [side,sign] of [[entry.a,1],[entry.b,-1]])for(const p of side)apply(p.playerId,1,sign);}
   }
   const minimum=Math.min(...[...target.teamA,...target.teamB].map(p=>state(p.playerId).n));
   const reasons=baselineReasons.filter(r=>r!=='INSUFFICIENT_PLAYER_HISTORY');
   if(minimum<minCompletedProMapsPerPlayer)reasons.push('INSUFFICIENT_PLAYER_HISTORY');
   const difference=reasons.length?null:mean(ordered(target.teamA))-mean(ordered(target.teamB));
   return {difference,reasons,minimumPlayerMaps:minimum,addedSeries:updates.map(u=>u.group.seriesKey).sort(),
-    addedMaps:updates.reduce((n,u)=>n+u.group.maps.length,0)};
+    addedMaps:updates.reduce((n,u)=>n+u.group.maps.length,0),
+    ...(mode==='per_series'?{replacementSeries:replacements.sort()}:{})};
 }
