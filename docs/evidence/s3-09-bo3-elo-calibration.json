@@ -1,0 +1,343 @@
+{
+  "format": "bo3-elo-shrinkage-v1",
+  "registration": "e7ad69b",
+  "inputs": {
+    "replay": "9f221676fe1f813e5c79b66c10934968fb903ccabd33195979df989ab93579ea",
+    "coverage": "5f8097f19895773c03c5924b91aebddaa0a8d77f7cdcd2d0ed300f11fd1761a7",
+    "valveCalendar": "b4dbfcfcc82b4b66b12b45afde44e0da6ffed08eb30bf0c1588fcb7eb52341aa"
+  },
+  "purpose": "development_only",
+  "independent": false,
+  "deployable": false,
+  "availability": "conditional_historical_results_at_completion",
+  "played": 144,
+  "scored": 138,
+  "excluded": [
+    {
+      "seriesId": "1097135",
+      "edition": "19696",
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    },
+    {
+      "seriesId": "1098307",
+      "edition": "19696",
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    },
+    {
+      "seriesId": "1099664",
+      "edition": "19696",
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE"
+      ]
+    },
+    {
+      "seriesId": "1100511",
+      "edition": "19696",
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE"
+      ]
+    },
+    {
+      "seriesId": "1132142",
+      "edition": "19719",
+      "reasons": [
+        "CANONICAL_MEMBERSHIP_MISMATCH",
+        "NO_VALID_TERMINAL_SCORE"
+      ]
+    },
+    {
+      "seriesId": "1132773",
+      "edition": "19719",
+      "reasons": [
+        "NO_VALID_TERMINAL_SCORE",
+        "SOURCE_SCORE_MAP_COUNT_MISMATCH"
+      ]
+    }
+  ],
+  "allBaseline": {
+    "n": 138,
+    "accuracyN": 138,
+    "correct": 89,
+    "ties": 0,
+    "accuracy": 0.644927536231884,
+    "brier": 0.21481139824838583,
+    "logLoss": 0.618205234475034,
+    "favoriteBins": [
+      {
+        "lower": 0.5,
+        "upper": 0.6,
+        "upperInclusive": false,
+        "n": 47,
+        "meanProbability": 0.553707200698442,
+        "observedWinRate": 0.574468085106383
+      },
+      {
+        "lower": 0.6,
+        "upper": 0.7,
+        "upperInclusive": false,
+        "n": 47,
+        "meanProbability": 0.6457072580076169,
+        "observedWinRate": 0.5319148936170213
+      },
+      {
+        "lower": 0.7,
+        "upper": 0.8,
+        "upperInclusive": false,
+        "n": 32,
+        "meanProbability": 0.74636642113022,
+        "observedWinRate": 0.8125
+      },
+      {
+        "lower": 0.8,
+        "upper": 0.9,
+        "upperInclusive": false,
+        "n": 11,
+        "meanProbability": 0.831441050521816,
+        "observedWinRate": 0.9090909090909091
+      },
+      {
+        "lower": 0.9,
+        "upper": 1,
+        "upperInclusive": true,
+        "n": 1,
+        "meanProbability": 0.9127529628326041,
+        "observedWinRate": 1
+      }
+    ]
+  },
+  "folds": [
+    {
+      "trainingEditions": [
+        "19696"
+      ],
+      "trainingN": 69,
+      "edition": "19785",
+      "slope": 1,
+      "baseline": {
+        "n": 14,
+        "accuracyN": 14,
+        "correct": 9,
+        "ties": 0,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.20241568587013709,
+        "logLoss": 0.5892593529519569,
+        "favoriteBins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "upperInclusive": false,
+            "n": 6,
+            "meanProbability": 0.5672035045124115,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "upperInclusive": false,
+            "n": 1,
+            "meanProbability": 0.6828240499345992,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "upperInclusive": false,
+            "n": 6,
+            "meanProbability": 0.7445856914601053,
+            "observedWinRate": 0.8333333333333334
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "upperInclusive": false,
+            "n": 1,
+            "meanProbability": 0.8020898270338067,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "upperInclusive": true,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "candidate": {
+        "n": 14,
+        "accuracyN": 14,
+        "correct": 9,
+        "ties": 0,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.20241568587013709,
+        "logLoss": 0.5892593529519569,
+        "favoriteBins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "upperInclusive": false,
+            "n": 6,
+            "meanProbability": 0.5672035045124115,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "upperInclusive": false,
+            "n": 1,
+            "meanProbability": 0.6828240499345992,
+            "observedWinRate": 0
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "upperInclusive": false,
+            "n": 6,
+            "meanProbability": 0.7445856914601053,
+            "observedWinRate": 0.8333333333333334
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "upperInclusive": false,
+            "n": 1,
+            "meanProbability": 0.8020898270338067,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "upperInclusive": true,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "bothImproved": false
+    },
+    {
+      "trainingEditions": [
+        "19696",
+        "19785"
+      ],
+      "trainingN": 83,
+      "edition": "19719",
+      "slope": 1,
+      "baseline": {
+        "n": 55,
+        "accuracyN": 55,
+        "correct": 33,
+        "ties": 0,
+        "accuracy": 0.6,
+        "brier": 0.2281205677890181,
+        "logLoss": 0.6456387699815724,
+        "favoriteBins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "upperInclusive": false,
+            "n": 23,
+            "meanProbability": 0.5537991806704552,
+            "observedWinRate": 0.5652173913043478
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "upperInclusive": false,
+            "n": 21,
+            "meanProbability": 0.6455931148942637,
+            "observedWinRate": 0.5238095238095238
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "upperInclusive": false,
+            "n": 8,
+            "meanProbability": 0.7509760089810866,
+            "observedWinRate": 0.75
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "upperInclusive": false,
+            "n": 3,
+            "meanProbability": 0.824501126732415,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "upperInclusive": true,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "candidate": {
+        "n": 55,
+        "accuracyN": 55,
+        "correct": 33,
+        "ties": 0,
+        "accuracy": 0.6,
+        "brier": 0.2281205677890181,
+        "logLoss": 0.6456387699815724,
+        "favoriteBins": [
+          {
+            "lower": 0.5,
+            "upper": 0.6,
+            "upperInclusive": false,
+            "n": 23,
+            "meanProbability": 0.5537991806704552,
+            "observedWinRate": 0.5652173913043478
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.7,
+            "upperInclusive": false,
+            "n": 21,
+            "meanProbability": 0.6455931148942637,
+            "observedWinRate": 0.5238095238095238
+          },
+          {
+            "lower": 0.7,
+            "upper": 0.8,
+            "upperInclusive": false,
+            "n": 8,
+            "meanProbability": 0.7509760089810866,
+            "observedWinRate": 0.75
+          },
+          {
+            "lower": 0.8,
+            "upper": 0.9,
+            "upperInclusive": false,
+            "n": 3,
+            "meanProbability": 0.824501126732415,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.9,
+            "upper": 1,
+            "upperInclusive": true,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "bothImproved": false
+    }
+  ],
+  "primaryEdition": "19719",
+  "passedDevelopmentRule": false
+}
