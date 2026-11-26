@@ -35,7 +35,7 @@ export function compareCoverage(rows){
   return {played:rows.length,pairedBefore:metrics(paired,'before'),pairedAfter:metrics(paired,'after'),
     newlyCovered:metrics(added,'after'),allAfter:metrics([...paired,...added],'after'),lost:lost.map(r=>r.seriesId)};
 }
-async function evaluate(inventoryPath){
+export async function evaluatePremierStudy(inventoryPath, inspectHistory){
   const bytes=await readFile(inventoryPath),inventory=JSON.parse(gunzipSync(bytes));
   const {history}=prepareReleaseHistory(inventory);
   const scope=await premierScope();
@@ -65,6 +65,11 @@ async function evaluate(inventoryPath){
     assert.equal(prior.length,10);
     assert(prior.every(m=>BigInt(m.completedAtUs)<cutoff && BigInt(m.fetchedAtUs)>cutoff && BigInt(m.labelVerifiedAtUs)>cutoff));
     const after=replayRolling([...maps,...prior],documented,target,reasons);
+    if (inspectHistory && after.difference !== null) {
+      const {teamA, teamB, cutoffAtUs, seriesKey, mapIds} = target;
+      inspectHistory(row.seriesId, {teamA, teamB, cutoffAtUs, seriesKey, mapIds},
+        [...maps, ...prior, ...documented.flatMap(({group}) => group.maps)]);
+    }
     assert(!changes.has(row.seriesId));
     changes.set(row.seriesId,{teamAWon:row.teamAWon,minimumPlayerMaps:after.minimumPlayerMaps,
       before:row.documented.difference===null?null:eloLink(row.documented.difference),
@@ -85,6 +90,6 @@ async function evaluate(inventoryPath){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const [inventory,out,...extra]=process.argv.slice(2);assert(inventory&&out&&!extra.length);
-  const report=await evaluate(inventory);await writeFile(out,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+  const report=await evaluatePremierStudy(inventory);await writeFile(out,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify(report.pooled));
 }
