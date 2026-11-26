@@ -1,0 +1,4275 @@
+{
+  "format": "bo3-dpc-history-coverage-v1",
+  "hashes": {
+    "dpcHistory": "2a16cee5e25a7738e9352f51bfdb50e7a9e28ac0619158deb199d6b31cab81c8",
+    "identities": "7de4a909312d78347df204694ae66b2d7cd4e112a8bb362fa321373488d89d1b",
+    "targets": "1a09dd7700738e3cb234fc709beeba057ab2b3a7188fa46b179571e11e554925",
+    "schedule": "d53db176be9e077cbbd202aba1837184832d4f6c826699165ae56e0c916fb9df",
+    "scheduleInput": "f95fad2322164b0b9fc82e16d65d4ebbd8c9120402a65edbbca31f417e26bb1b"
+  },
+  "identityObservedAt": "2026-11-26T13:22:53.548Z",
+  "canonicalHistory": [
+    {
+      "year": 2021,
+      "pro_maps": 5
+    },
+    {
+      "year": 2022,
+      "pro_maps": 5
+    },
+    {
+      "year": 2023,
+      "pro_maps": 5
+    }
+  ],
+  "summary": {
+    "leagues": 36,
+    "maps": 2534,
+    "acceptedMaps": 2452,
+    "verifiedMaps": 146,
+    "matched": 126,
+    "denominator": 156,
+    "minimum": 125,
+    "numeric": 116,
+    "verified": 24
+  },
+  "rejected": [
+    {
+      "series": "739702",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "740683",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "741343",
+      "reasons": [
+        "overlapping_maps"
+      ],
+      "maps": 4
+    },
+    {
+      "series": "742121",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "742786",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "743647",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 2
+    },
+    {
+      "series": "744154",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 2
+    },
+    {
+      "series": "744446",
+      "reasons": [
+        "overlapping_maps"
+      ],
+      "maps": 4
+    },
+    {
+      "series": "745266",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "746040",
+      "reasons": [
+        "overlapping_maps"
+      ],
+      "maps": 4
+    },
+    {
+      "series": "746667",
+      "reasons": [
+        "overlapping_maps"
+      ],
+      "maps": 4
+    },
+    {
+      "series": "749971",
+      "reasons": [
+        "overlapping_maps"
+      ],
+      "maps": 4
+    },
+    {
+      "series": "759817",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "761521",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "762615",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "763770",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 2
+    },
+    {
+      "series": "764251",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 2
+    },
+    {
+      "series": "765427",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 2
+    },
+    {
+      "series": "766151",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "769579",
+      "reasons": [
+        "overlapping_maps"
+      ],
+      "maps": 4
+    },
+    {
+      "series": "779403",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "779877",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "780379",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "780740",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "781158",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "781568",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    },
+    {
+      "series": "782120",
+      "reasons": [
+        "protected"
+      ],
+      "maps": 3
+    }
+  ],
+  "editions": [
+    {
+      "name": "Lima Major 2023",
+      "denominator": 19,
+      "matched": 16,
+      "numeric": 14,
+      "verified": 1,
+      "meetings": [
+        {
+          "meetingId": "732507",
+          "seriesId": "755109",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "255219872",
+            "183378746"
+          ],
+          "shortHistory": [
+            {
+              "account": "129958758",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "148215639",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "255219872",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 19,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "732508",
+          "seriesId": "755197",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "292921272",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "153836240",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "155332459",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "117089283",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "339235645",
+              "numeric": 15,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "732510",
+          "seriesId": "755311",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "100471531",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "301750126",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "101259972",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "375507918",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "193815691",
+              "numeric": 17,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "732511",
+          "seriesId": "755774",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "732512",
+          "seriesId": "755817",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326",
+            "86745912"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "86745912",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "154715080",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "94155156",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 14,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "732513",
+          "seriesId": "756434",
+          "fiveNumeric": false,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326",
+            "60943014"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "60943014",
+              "numeric": 0,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 16,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "732517",
+          "seriesId": "755703",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "100471531",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "301750126",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "101259972",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "375507918",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "193815691",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "134556694",
+              "numeric": 14,
+              "verified": 4
+            },
+            {
+              "account": "858106446",
+              "numeric": 14,
+              "verified": 4
+            },
+            {
+              "account": "167976729",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "161839895",
+              "numeric": 14,
+              "verified": 4
+            },
+            {
+              "account": "165564598",
+              "numeric": 14,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "732519",
+          "seriesId": "755491",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "119631156"
+          ],
+          "shortHistory": [
+            {
+              "account": "119631156",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "408729743",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "352545711",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "157989498",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "164685175",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "292921272",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "155332459",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "153836240",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "117089283",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "339235645",
+              "numeric": 15,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "732520",
+          "seriesId": "755389",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "183378746",
+            "255219872"
+          ],
+          "shortHistory": [
+            {
+              "account": "183378746",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "148215639",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "255219872",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 19,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "732522",
+          "seriesId": "756011",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "183378746",
+            "255219872"
+          ],
+          "shortHistory": [
+            {
+              "account": "129958758",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "148215639",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "255219872",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "292921272",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "153836240",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "155332459",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "117089283",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "339235645",
+              "numeric": 15,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "732523",
+          "seriesId": "756374",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "100471531",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "301750126",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "101259972",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "375507918",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "193815691",
+              "numeric": 17,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "732524",
+          "seriesId": "756175",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "86745912"
+          ],
+          "shortHistory": [
+            {
+              "account": "86745912",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "154715080",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "94155156",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "292921272",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "153836240",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "155332459",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "117089283",
+              "numeric": 15,
+              "verified": 4
+            },
+            {
+              "account": "339235645",
+              "numeric": 15,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "732525",
+          "seriesId": "756512",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "86745912"
+          ],
+          "shortHistory": [
+            {
+              "account": "100471531",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "301750126",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "101259972",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "375507918",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "193815691",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "86745912",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "154715080",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "94155156",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 14,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 14,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "732526",
+          "seriesId": "756801",
+          "fiveNumeric": false,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326",
+            "60943014"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "60943014",
+              "numeric": 0,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "100471531",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "301750126",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "101259972",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "375507918",
+              "numeric": 17,
+              "verified": 4
+            },
+            {
+              "account": "193815691",
+              "numeric": 17,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "736335",
+          "seriesId": "754633",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "119631156",
+            "255219872",
+            "183378746"
+          ],
+          "shortHistory": [
+            {
+              "account": "119631156",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "408729743",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "352545711",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "164685175",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "157989498",
+              "numeric": 15,
+              "verified": 0
+            },
+            {
+              "account": "148215639",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "255219872",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 19,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "736347",
+          "seriesId": "754634",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "108717482"
+          ],
+          "shortHistory": [
+            {
+              "account": "108717482",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "146711951",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "212560917",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "343084576",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "100594231",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "134556694",
+              "numeric": 14,
+              "verified": 4
+            },
+            {
+              "account": "858106446",
+              "numeric": 14,
+              "verified": 4
+            },
+            {
+              "account": "167976729",
+              "numeric": 23,
+              "verified": 0
+            },
+            {
+              "account": "161839895",
+              "numeric": 14,
+              "verified": 4
+            },
+            {
+              "account": "165564598",
+              "numeric": 14,
+              "verified": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ESL One The Berlin Major powered by Intel",
+      "denominator": 17,
+      "matched": 15,
+      "numeric": 15,
+      "verified": 3,
+      "meetings": [
+        {
+          "meetingId": "757911",
+          "seriesId": "773764",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "401792574",
+            "187824320",
+            "34505203",
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "401792574",
+              "numeric": 40,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 40,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 40,
+              "verified": 0
+            },
+            {
+              "account": "187824320",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "34505203",
+              "numeric": 36,
+              "verified": 0
+            },
+            {
+              "account": "54580962",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 32,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "757912",
+          "seriesId": "773810",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "159020918",
+            "86745912"
+          ],
+          "shortHistory": [
+            {
+              "account": "132851371",
+              "numeric": 31,
+              "verified": 2
+            },
+            {
+              "account": "159020918",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "86745912",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "154715080",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "94155156",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 30,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "757913",
+          "seriesId": "773855",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "757915",
+          "seriesId": "773982",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 32,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "757916",
+          "seriesId": "774034",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "86745912"
+          ],
+          "shortHistory": [
+            {
+              "account": "86745912",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "154715080",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "94155156",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 30,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "757917",
+          "seriesId": "774159",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "757918",
+          "seriesId": "774173",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "401792574",
+            "187824320",
+            "34505203"
+          ],
+          "shortHistory": [
+            {
+              "account": "401792574",
+              "numeric": 40,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 40,
+              "verified": 0
+            },
+            {
+              "account": "187824320",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 40,
+              "verified": 0
+            },
+            {
+              "account": "34505203",
+              "numeric": 36,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "757919",
+          "seriesId": "774230",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "159020918"
+          ],
+          "shortHistory": [
+            {
+              "account": "132851371",
+              "numeric": 31,
+              "verified": 2
+            },
+            {
+              "account": "159020918",
+              "numeric": 30,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "757920",
+          "seriesId": "774551",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "183378746",
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "148215639",
+              "numeric": 37,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 36,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 37,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 37,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 37,
+              "verified": 0
+            },
+            {
+              "account": "54580962",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 32,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "757921",
+          "seriesId": "774577",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "757922",
+          "seriesId": "774776",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "401792574",
+            "187824320",
+            "34505203"
+          ],
+          "shortHistory": [
+            {
+              "account": "401792574",
+              "numeric": 40,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 40,
+              "verified": 0
+            },
+            {
+              "account": "187824320",
+              "numeric": 16,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 40,
+              "verified": 0
+            },
+            {
+              "account": "34505203",
+              "numeric": 36,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "757923",
+          "seriesId": "774629",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 32,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "757924",
+          "seriesId": "774851",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "159020918"
+          ],
+          "shortHistory": [
+            {
+              "account": "132851371",
+              "numeric": 31,
+              "verified": 2
+            },
+            {
+              "account": "159020918",
+              "numeric": 30,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "757925",
+          "seriesId": "774924",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 32,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "757926",
+          "seriesId": "775040",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326",
+            "159020918"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 32,
+              "verified": 0
+            },
+            {
+              "account": "132851371",
+              "numeric": 31,
+              "verified": 2
+            },
+            {
+              "account": "159020918",
+              "numeric": 30,
+              "verified": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Bali Major",
+      "denominator": 19,
+      "matched": 17,
+      "numeric": 14,
+      "verified": 2,
+      "meetings": [
+        {
+          "meetingId": "799043",
+          "seriesId": "789772",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "799045",
+          "seriesId": "789815",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "119631156"
+          ],
+          "shortHistory": [
+            {
+              "account": "1171243748",
+              "numeric": 27,
+              "verified": 0
+            },
+            {
+              "account": "408729743",
+              "numeric": 51,
+              "verified": 0
+            },
+            {
+              "account": "352545711",
+              "numeric": 51,
+              "verified": 0
+            },
+            {
+              "account": "157989498",
+              "numeric": 51,
+              "verified": 0
+            },
+            {
+              "account": "119631156",
+              "numeric": 51,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "799046",
+          "seriesId": "789835",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "183378746"
+          ],
+          "shortHistory": [
+            {
+              "account": "148215639",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 55,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 56,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "799048",
+          "seriesId": "790268",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "799049",
+          "seriesId": "790441",
+          "fiveNumeric": false,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "40547474"
+          ],
+          "shortHistory": [
+            {
+              "account": "40547474",
+              "numeric": 0,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "799050",
+          "seriesId": "790432",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "799051",
+          "seriesId": "790420",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "799054",
+          "seriesId": "789983",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "119631156",
+            "86745912"
+          ],
+          "shortHistory": [
+            {
+              "account": "1171243748",
+              "numeric": 27,
+              "verified": 0
+            },
+            {
+              "account": "408729743",
+              "numeric": 51,
+              "verified": 0
+            },
+            {
+              "account": "352545711",
+              "numeric": 51,
+              "verified": 0
+            },
+            {
+              "account": "119631156",
+              "numeric": 51,
+              "verified": 0
+            },
+            {
+              "account": "157989498",
+              "numeric": 51,
+              "verified": 0
+            },
+            {
+              "account": "86745912",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "154715080",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "94155156",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 45,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "799055",
+          "seriesId": "790022",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "183378746"
+          ],
+          "shortHistory": [
+            {
+              "account": "148215639",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 55,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "799056",
+          "seriesId": "790184",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "94738847"
+          ],
+          "shortHistory": [
+            {
+              "account": "185908355",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "106863163",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "94738847",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "101695162",
+              "numeric": 50,
+              "verified": 3
+            },
+            {
+              "account": "158847773",
+              "numeric": 49,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "799057",
+          "seriesId": "790234",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "119631156"
+          ],
+          "shortHistory": [
+            {
+              "account": "1171243748",
+              "numeric": 27,
+              "verified": 0
+            },
+            {
+              "account": "408729743",
+              "numeric": 51,
+              "verified": 0
+            },
+            {
+              "account": "352545711",
+              "numeric": 51,
+              "verified": 0
+            },
+            {
+              "account": "157989498",
+              "numeric": 51,
+              "verified": 0
+            },
+            {
+              "account": "119631156",
+              "numeric": 51,
+              "verified": 0
+            },
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "799058",
+          "seriesId": "790458",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "799060",
+          "seriesId": "790637",
+          "fiveNumeric": false,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326",
+            "40547474"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "40547474",
+              "numeric": 0,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "803503",
+          "seriesId": "789429",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "86745912"
+          ],
+          "shortHistory": [
+            {
+              "account": "86745912",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "154715080",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "94155156",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 45,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "803541",
+          "seriesId": "789441",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "94738847",
+            "84772440",
+            "262838756"
+          ],
+          "shortHistory": [
+            {
+              "account": "185908355",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "106863163",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "94738847",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "101695162",
+              "numeric": 50,
+              "verified": 3
+            },
+            {
+              "account": "158847773",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "84772440",
+              "numeric": 33,
+              "verified": 0
+            },
+            {
+              "account": "262838756",
+              "numeric": 53,
+              "verified": 0
+            },
+            {
+              "account": "145550466",
+              "numeric": 53,
+              "verified": 0
+            },
+            {
+              "account": "392565237",
+              "numeric": 53,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "805554",
+          "seriesId": "789997",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "94738847"
+          ],
+          "shortHistory": [
+            {
+              "account": "185908355",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "106863163",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "94738847",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "101695162",
+              "numeric": 50,
+              "verified": 3
+            },
+            {
+              "account": "158847773",
+              "numeric": 49,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "805555",
+          "seriesId": "790247",
+          "fiveNumeric": false,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "40547474",
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "40547474",
+              "numeric": 0,
+              "verified": 0
+            },
+            {
+              "account": "54580962",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "DreamLeague Season 20 powered by Intel",
+      "denominator": 32,
+      "matched": 25,
+      "numeric": 25,
+      "verified": 14,
+      "meetings": [
+        {
+          "meetingId": "787824",
+          "seriesId": "784978",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "183378746"
+          ],
+          "shortHistory": [
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            },
+            {
+              "account": "148215639",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 55,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 56,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "787825",
+          "seriesId": "785046",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "787826",
+          "seriesId": "785110",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "787828",
+          "seriesId": "785271",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "787830",
+          "seriesId": "785320",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "183378746"
+          ],
+          "shortHistory": [
+            {
+              "account": "148215639",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 55,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 56,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "787831",
+          "seriesId": "785359",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "787835",
+          "seriesId": "785506",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "787836",
+          "seriesId": "785564",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "787837",
+          "seriesId": "785626",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "183378746"
+          ],
+          "shortHistory": [
+            {
+              "account": "148215639",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 55,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 56,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "787838",
+          "seriesId": "785751",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "787839",
+          "seriesId": "785773",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "787841",
+          "seriesId": "785826",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "183378746"
+          ],
+          "shortHistory": [
+            {
+              "account": "148215639",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 55,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 56,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "787842",
+          "seriesId": "785960",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "787843",
+          "seriesId": "785986",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "787844",
+          "seriesId": "786042",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "787846",
+          "seriesId": "786241",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "787847",
+          "seriesId": "786265",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "787849",
+          "seriesId": "786315",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "183378746"
+          ],
+          "shortHistory": [
+            {
+              "account": "148215639",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 55,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 56,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "787851",
+          "seriesId": "786471",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "787853",
+          "seriesId": "786553",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "183378746"
+          ],
+          "shortHistory": [
+            {
+              "account": "148215639",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 55,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 56,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "787854",
+          "seriesId": "786626",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "787856",
+          "seriesId": "787042",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "787857",
+          "seriesId": "787323",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "787858",
+          "seriesId": "787114",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "799107",
+          "seriesId": "786804",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        }
+      ]
+    },
+    {
+      "name": "Riyadh Masters 2023 by Gamers8",
+      "denominator": 21,
+      "matched": 13,
+      "numeric": 11,
+      "verified": 1,
+      "meetings": [
+        {
+          "meetingId": "809341",
+          "seriesId": "793469",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "401792574"
+          ],
+          "shortHistory": [
+            {
+              "account": "167976729",
+              "numeric": 57,
+              "verified": 0
+            },
+            {
+              "account": "88271237",
+              "numeric": 33,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 57,
+              "verified": 0
+            },
+            {
+              "account": "56351509",
+              "numeric": 57,
+              "verified": 0
+            },
+            {
+              "account": "401792574",
+              "numeric": 48,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "809342",
+          "seriesId": "793505",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "94049589"
+          ],
+          "shortHistory": [
+            {
+              "account": "172099728",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "145065875",
+              "numeric": 43,
+              "verified": 0
+            },
+            {
+              "account": "94049589",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "123023873",
+              "numeric": 43,
+              "verified": 0
+            },
+            {
+              "account": "195108598",
+              "numeric": 43,
+              "verified": 0
+            },
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "809343",
+          "seriesId": "793504",
+          "fiveNumeric": false,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "112531417"
+          ],
+          "shortHistory": [
+            {
+              "account": "389022189",
+              "numeric": 55,
+              "verified": 0
+            },
+            {
+              "account": "173378701",
+              "numeric": 55,
+              "verified": 0
+            },
+            {
+              "account": "337575662",
+              "numeric": 55,
+              "verified": 0
+            },
+            {
+              "account": "399862798",
+              "numeric": 55,
+              "verified": 0
+            },
+            {
+              "account": "112531417",
+              "numeric": 0,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "809422",
+          "seriesId": "794764",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "203351055",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "809424",
+          "seriesId": "794785",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "809427",
+          "seriesId": "795301",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "809432",
+          "seriesId": "795043",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "203351055",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "809433",
+          "seriesId": "795069",
+          "fiveNumeric": false,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "40547474"
+          ],
+          "shortHistory": [
+            {
+              "account": "40547474",
+              "numeric": 0,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "809434",
+          "seriesId": "795140",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "183378746"
+          ],
+          "shortHistory": [
+            {
+              "account": "148215639",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 55,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 56,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "809435",
+          "seriesId": "795283",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "809436",
+          "seriesId": "795532",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "203351055",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "809437",
+          "seriesId": "795572",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "183378746"
+          ],
+          "shortHistory": [
+            {
+              "account": "148215639",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "111620041",
+              "numeric": 55,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "183378746",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "809439",
+          "seriesId": "795624",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        }
+      ]
+    },
+    {
+      "name": "DreamLeague Season 21 powered by Intel",
+      "denominator": 9,
+      "matched": 7,
+      "numeric": 7,
+      "verified": 0,
+      "meetings": [
+        {
+          "meetingId": "842050",
+          "seriesId": "808969",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "86745912"
+          ],
+          "shortHistory": [
+            {
+              "account": "86745912",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "154715080",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "94155156",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 45,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "842052",
+          "seriesId": "809209",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "898455820",
+              "numeric": 49,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "842053",
+          "seriesId": "809254",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "187824320",
+            "34505203"
+          ],
+          "shortHistory": [
+            {
+              "account": "88271237",
+              "numeric": 33,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 57,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 57,
+              "verified": 0
+            },
+            {
+              "account": "187824320",
+              "numeric": 33,
+              "verified": 0
+            },
+            {
+              "account": "34505203",
+              "numeric": 54,
+              "verified": 0
+            },
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "842054",
+          "seriesId": "809310",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "898455820",
+              "numeric": 49,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "842055",
+          "seriesId": "809487",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "187824320",
+            "34505203"
+          ],
+          "shortHistory": [
+            {
+              "account": "88271237",
+              "numeric": 33,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 57,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 57,
+              "verified": 0
+            },
+            {
+              "account": "187824320",
+              "numeric": 33,
+              "verified": 0
+            },
+            {
+              "account": "34505203",
+              "numeric": 54,
+              "verified": 0
+            },
+            {
+              "account": "94054712",
+              "numeric": 33,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "842057",
+          "seriesId": "809633",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "187824320",
+            "34505203"
+          ],
+          "shortHistory": [
+            {
+              "account": "88271237",
+              "numeric": 33,
+              "verified": 0
+            },
+            {
+              "account": "93618577",
+              "numeric": 57,
+              "verified": 0
+            },
+            {
+              "account": "167976729",
+              "numeric": 57,
+              "verified": 0
+            },
+            {
+              "account": "187824320",
+              "numeric": 33,
+              "verified": 0
+            },
+            {
+              "account": "34505203",
+              "numeric": 54,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "842059",
+          "seriesId": "809840",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "86745912"
+          ],
+          "shortHistory": [
+            {
+              "account": "86745912",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "154715080",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "94155156",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 45,
+              "verified": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The International 2023",
+      "denominator": 30,
+      "matched": 24,
+      "numeric": 24,
+      "verified": 3,
+      "meetings": [
+        {
+          "meetingId": "852572",
+          "seriesId": "815958",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "852573",
+          "seriesId": "816260",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "81306398",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "84853828",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "86822085",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "107579895",
+              "numeric": 37,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "852576",
+          "seriesId": "816382",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "94738847"
+          ],
+          "shortHistory": [
+            {
+              "account": "185908355",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "106863163",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "94738847",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "101695162",
+              "numeric": 50,
+              "verified": 3
+            },
+            {
+              "account": "158847773",
+              "numeric": 49,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "852577",
+          "seriesId": "816310",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "852578",
+          "seriesId": "815974",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "852579",
+          "seriesId": "815916",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "94049589"
+          ],
+          "shortHistory": [
+            {
+              "account": "238239590",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "346412363",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "136829091",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "184620877",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "97658618",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "172099728",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "145065875",
+              "numeric": 43,
+              "verified": 0
+            },
+            {
+              "account": "94049589",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "123023873",
+              "numeric": 43,
+              "verified": 0
+            },
+            {
+              "account": "195108598",
+              "numeric": 43,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "856794",
+          "seriesId": "815624",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "34505203",
+            "119576842"
+          ],
+          "shortHistory": [
+            {
+              "account": "34505203",
+              "numeric": 54,
+              "verified": 0
+            },
+            {
+              "account": "119576842",
+              "numeric": 51,
+              "verified": 0
+            },
+            {
+              "account": "106573901",
+              "numeric": 33,
+              "verified": 0
+            },
+            {
+              "account": "116585378",
+              "numeric": 51,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "857363",
+          "seriesId": "817884",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "857364",
+          "seriesId": "817899",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "857365",
+          "seriesId": "817928",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "94738847",
+            "126238768",
+            "84429681"
+          ],
+          "shortHistory": [
+            {
+              "account": "185908355",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "106863163",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "94738847",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "101695162",
+              "numeric": 50,
+              "verified": 3
+            },
+            {
+              "account": "158847773",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "87063175",
+              "numeric": 44,
+              "verified": 0
+            },
+            {
+              "account": "126238768",
+              "numeric": 46,
+              "verified": 0
+            },
+            {
+              "account": "81475303",
+              "numeric": 46,
+              "verified": 0
+            },
+            {
+              "account": "164685175",
+              "numeric": 42,
+              "verified": 0
+            },
+            {
+              "account": "84429681",
+              "numeric": 46,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "857367",
+          "seriesId": "818191",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "86745912"
+          ],
+          "shortHistory": [
+            {
+              "account": "238239590",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "346412363",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "136829091",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "184620877",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "97658618",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "86745912",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "154715080",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "94155156",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 45,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "857369",
+          "seriesId": "818581",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "81306398",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "84853828",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "86822085",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "107579895",
+              "numeric": 37,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "857371",
+          "seriesId": "818634",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "94054712",
+              "numeric": 33,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "857372",
+          "seriesId": "818717",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "94049589"
+          ],
+          "shortHistory": [
+            {
+              "account": "172099728",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "145065875",
+              "numeric": 43,
+              "verified": 0
+            },
+            {
+              "account": "94049589",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "123023873",
+              "numeric": 43,
+              "verified": 0
+            },
+            {
+              "account": "195108598",
+              "numeric": 43,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "857373",
+          "seriesId": "818663",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "857374",
+          "seriesId": "818297",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "132851371",
+              "numeric": 46,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "857375",
+          "seriesId": "818269",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "126238768",
+            "84429681"
+          ],
+          "shortHistory": [
+            {
+              "account": "87063175",
+              "numeric": 44,
+              "verified": 0
+            },
+            {
+              "account": "126238768",
+              "numeric": 46,
+              "verified": 0
+            },
+            {
+              "account": "81475303",
+              "numeric": 46,
+              "verified": 0
+            },
+            {
+              "account": "164685175",
+              "numeric": 42,
+              "verified": 0
+            },
+            {
+              "account": "84429681",
+              "numeric": 46,
+              "verified": 0
+            },
+            {
+              "account": "238239590",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "346412363",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "136829091",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "184620877",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "97658618",
+              "numeric": 48,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "859103",
+          "seriesId": "819879",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "94049589"
+          ],
+          "shortHistory": [
+            {
+              "account": "172099728",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "145065875",
+              "numeric": 43,
+              "verified": 0
+            },
+            {
+              "account": "94049589",
+              "numeric": 30,
+              "verified": 0
+            },
+            {
+              "account": "123023873",
+              "numeric": 43,
+              "verified": 0
+            },
+            {
+              "account": "195108598",
+              "numeric": 43,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "859104",
+          "seriesId": "819833",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "126238768",
+            "84429681"
+          ],
+          "shortHistory": [
+            {
+              "account": "87063175",
+              "numeric": 44,
+              "verified": 0
+            },
+            {
+              "account": "126238768",
+              "numeric": 46,
+              "verified": 0
+            },
+            {
+              "account": "81475303",
+              "numeric": 46,
+              "verified": 0
+            },
+            {
+              "account": "164685175",
+              "numeric": 42,
+              "verified": 0
+            },
+            {
+              "account": "84429681",
+              "numeric": 46,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "859105",
+          "seriesId": "820160",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "73562326"
+          ],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "73562326",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "859106",
+          "seriesId": "820236",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "94738847"
+          ],
+          "shortHistory": [
+            {
+              "account": "185908355",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "106863163",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "94738847",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "101695162",
+              "numeric": 50,
+              "verified": 3
+            },
+            {
+              "account": "158847773",
+              "numeric": 49,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "859108",
+          "seriesId": "820276",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "94738847"
+          ],
+          "shortHistory": [
+            {
+              "account": "185908355",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "106863163",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "94738847",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "101695162",
+              "numeric": 50,
+              "verified": 3
+            },
+            {
+              "account": "158847773",
+              "numeric": 49,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "859109",
+          "seriesId": "820513",
+          "fiveNumeric": true,
+          "fiveVerified": true,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": []
+        },
+        {
+          "meetingId": "859112",
+          "seriesId": "819927",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [
+            "94738847"
+          ],
+          "shortHistory": [
+            {
+              "account": "185908355",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "106863163",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "94738847",
+              "numeric": 19,
+              "verified": 0
+            },
+            {
+              "account": "101695162",
+              "numeric": 50,
+              "verified": 3
+            },
+            {
+              "account": "158847773",
+              "numeric": 49,
+              "verified": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ESL One Kuala Lumpur powered by Intel",
+      "denominator": 9,
+      "matched": 9,
+      "numeric": 6,
+      "verified": 0,
+      "meetings": [
+        {
+          "meetingId": "882839",
+          "seriesId": "834349",
+          "fiveNumeric": false,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "898455820",
+              "numeric": 49,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "185908355",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "137129583",
+              "numeric": 47,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "157475523",
+              "numeric": 0,
+              "verified": 0
+            },
+            {
+              "account": "158847773",
+              "numeric": 49,
+              "verified": 4
+            }
+          ]
+        },
+        {
+          "meetingId": "882840",
+          "seriesId": "834355",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "148215639",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 56,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "882841",
+          "seriesId": "835018",
+          "fiveNumeric": false,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "158847773",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "185908355",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "137129583",
+              "numeric": 47,
+              "verified": 0
+            },
+            {
+              "account": "157475523",
+              "numeric": 0,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 56,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "882843",
+          "seriesId": "834745",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "116585378",
+              "numeric": 51,
+              "verified": 0
+            },
+            {
+              "account": "54580962",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "882844",
+          "seriesId": "834776",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "238239590",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "97658618",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "136829091",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "184620877",
+              "numeric": 48,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "882845",
+          "seriesId": "834791",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "898455820",
+              "numeric": 49,
+              "verified": 0
+            },
+            {
+              "account": "25907144",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "54580962",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "882846",
+          "seriesId": "834995",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "148215639",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "207829314",
+              "numeric": 56,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "882847",
+          "seriesId": "835344",
+          "fiveNumeric": false,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "185908355",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "137129583",
+              "numeric": 47,
+              "verified": 0
+            },
+            {
+              "account": "129958758",
+              "numeric": 56,
+              "verified": 0
+            },
+            {
+              "account": "157475523",
+              "numeric": 0,
+              "verified": 0
+            },
+            {
+              "account": "158847773",
+              "numeric": 49,
+              "verified": 4
+            },
+            {
+              "account": "54580962",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        },
+        {
+          "meetingId": "882849",
+          "seriesId": "835059",
+          "fiveNumeric": true,
+          "fiveVerified": false,
+          "unresolvedTargetAccounts": [],
+          "shortHistory": [
+            {
+              "account": "54580962",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "126212866",
+              "numeric": 45,
+              "verified": 0
+            },
+            {
+              "account": "201358612",
+              "numeric": 50,
+              "verified": 0
+            },
+            {
+              "account": "77490514",
+              "numeric": 48,
+              "verified": 0
+            },
+            {
+              "account": "152962063",
+              "numeric": 50,
+              "verified": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "featuresComputed": 0,
+  "seriesScored": 0
+}
