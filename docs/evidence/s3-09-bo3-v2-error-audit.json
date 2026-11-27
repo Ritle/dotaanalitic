@@ -1,0 +1,232 @@
+{
+  "format": "bo3-v2-error-audit-v1",
+  "resultSha256": "f05f20a7de6282a30c95fc0ed8c3fc02346648b10a20fdb48a95f398e69da37d",
+  "historicalMaps": 2452,
+  "lastHistoryEnd": "2023-06-28T23:57:42.000Z",
+  "overall": {
+    "n": 100,
+    "correct": 52,
+    "meanConfidence": 0.6028985069409503,
+    "brier": 0.2560136209375101,
+    "logLoss": 0.7060270404776361
+  },
+  "halves": [
+    {
+      "n": 50,
+      "correct": 32,
+      "meanConfidence": 0.59104206509626,
+      "brier": 0.24109218337621083,
+      "logLoss": 0.6755974468118999,
+      "allTenStale": 14
+    },
+    {
+      "n": 50,
+      "correct": 20,
+      "meanConfidence": 0.6147549487856402,
+      "brier": 0.27093505849880956,
+      "logLoss": 0.736456634143372,
+      "allTenStale": 39
+    }
+  ],
+  "confidence": {
+    "60-70": {
+      "n": 36,
+      "correct": 19,
+      "meanConfidence": 0.6444504648524011,
+      "brier": 0.26026983980306734,
+      "logLoss": 0.7148047575571128
+    },
+    "50-60": {
+      "n": 52,
+      "correct": 25,
+      "meanConfidence": 0.5459105004717393,
+      "brier": 0.2591708872069726,
+      "logLoss": 0.7117098381886405
+    },
+    "70-80": {
+      "n": 12,
+      "correct": 8,
+      "meanConfidence": 0.7251906612398432,
+      "brier": 0.22956347717316838,
+      "logLoss": 0.6550684324915197
+    }
+  },
+  "age": {
+    "allWithin30Days": {
+      "n": 29,
+      "correct": 19,
+      "meanConfidence": 0.6101743352063742,
+      "brier": 0.22439880053523178,
+      "logLoss": 0.6393786200867179
+    },
+    "someOver30Days": {
+      "n": 18,
+      "correct": 10,
+      "meanConfidence": 0.590408589171973,
+      "brier": 0.2769029345846728,
+      "logLoss": 0.7525722391585745
+    },
+    "allOver30Days": {
+      "n": 53,
+      "correct": 23,
+      "meanConfidence": 0.6031592522266914,
+      "brier": 0.266217812371796,
+      "logLoss": 0.7266872407621596
+    }
+  },
+  "ageCountsByEdition": {
+    "15089": {
+      "allWithin30Days": 4,
+      "someOver30Days": 5,
+      "allOver30Days": 5
+    },
+    "15251": {
+      "someOver30Days": 4,
+      "allWithin30Days": 2,
+      "allOver30Days": 9
+    },
+    "15438": {
+      "allWithin30Days": 1,
+      "someOver30Days": 6,
+      "allOver30Days": 7
+    },
+    "15439": {
+      "allWithin30Days": 22
+    },
+    "15475": {
+      "someOver30Days": 3,
+      "allOver30Days": 8
+    },
+    "15728": {
+      "allOver30Days": 17
+    },
+    "15739": {
+      "allOver30Days": 1
+    },
+    "15910": {
+      "allOver30Days": 6
+    }
+  },
+  "maxAge": {
+    "allWithin90Days": {
+      "n": 75,
+      "correct": 42,
+      "meanConfidence": 0.5958424013770999,
+      "brier": 0.25069587130997867,
+      "logLoss": 0.6950799695650153
+    },
+    "someOver90Days": {
+      "n": 25,
+      "correct": 10,
+      "meanConfidence": 0.6240668236325018,
+      "brier": 0.2719668698201046,
+      "logLoss": 0.7388682532154983
+    }
+  },
+  "directOpponents": {
+    "neverFaced": {
+      "n": 75,
+      "correct": 40,
+      "meanConfidence": 0.6036898470305329,
+      "brier": 0.25303225127522366,
+      "logLoss": 0.698800152460832
+    },
+    "previouslyFaced": {
+      "n": 25,
+      "correct": 12,
+      "meanConfidence": 0.6005244866722014,
+      "brier": 0.2649577299243697,
+      "logLoss": 0.7277077045280491
+    }
+  },
+  "sharedOpponent": {
+    "none": {
+      "n": 49,
+      "correct": 31,
+      "meanConfidence": 0.600488256051707,
+      "brier": 0.24270911604352025,
+      "logLoss": 0.6780114576019689
+    },
+    "shared": {
+      "n": 51,
+      "correct": 21,
+      "meanConfidence": 0.6052142381874775,
+      "brier": 0.2687963805415398,
+      "logLoss": 0.7329439730444535
+    }
+  },
+  "connectivity": {
+    "separateComponents": {
+      "n": 11,
+      "correct": 8,
+      "meanConfidence": 0.5560287647389924,
+      "brier": 0.2553228974629533,
+      "logLoss": 0.704576055451223
+    },
+    "allTenConnected": {
+      "n": 89,
+      "correct": 44,
+      "meanConfidence": 0.6086913964265851,
+      "brier": 0.2560989912545903,
+      "logLoss": 0.7062063757056201
+    }
+  },
+  "withoutEdition": {
+    "15089": {
+      "n": 86,
+      "correct": 42,
+      "meanConfidence": 0.610943848725561,
+      "brier": 0.2560477837081818,
+      "logLoss": 0.7061228388975923
+    },
+    "15251": {
+      "n": 85,
+      "correct": 44,
+      "meanConfidence": 0.6027423019394084,
+      "brier": 0.256987670278439,
+      "logLoss": 0.7076613358347469
+    },
+    "15438": {
+      "n": 86,
+      "correct": 47,
+      "meanConfidence": 0.6036005401653968,
+      "brier": 0.25269586700075714,
+      "logLoss": 0.6994049056335976
+    },
+    "15439": {
+      "n": 78,
+      "correct": 37,
+      "meanConfidence": 0.6006164190270974,
+      "brier": 0.26656990560665517,
+      "logLoss": 0.7280354447888404
+    },
+    "15475": {
+      "n": 89,
+      "correct": 47,
+      "meanConfidence": 0.60251609007481,
+      "brier": 0.2546107089524496,
+      "logLoss": 0.7029985988468619
+    },
+    "15728": {
+      "n": 83,
+      "correct": 46,
+      "meanConfidence": 0.5980816328975926,
+      "brier": 0.2487728269091199,
+      "logLoss": 0.6910085692685712
+    },
+    "15739": {
+      "n": 99,
+      "correct": 52,
+      "meanConfidence": 0.6023213698206793,
+      "brier": 0.2541991493381941,
+      "logLoss": 0.7022605171632612
+    },
+    "15910": {
+      "n": 94,
+      "correct": 49,
+      "meanConfidence": 0.6021535947412114,
+      "brier": 0.2590102401020828,
+      "logLoss": 0.7123530459505855
+    }
+  }
+}
