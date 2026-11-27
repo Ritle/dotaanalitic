@@ -53,6 +53,8 @@ test('linked records distinguish discovery, assisted details and end time',()=>{
   assert.equal(result.maps[0].providers.panda.winner.previousMissAt,stamp('20'));
   assert.equal(result.maps[0].providers.od.nativeId.previousMissAt,null);
   assert.equal(result.pandaGames[0].firstWinner,stamp('30'));
+  assert.equal(result.calls.panda.maxDiscoveryGapSeconds,600);
+  assert.equal(result.calls.odDetail.maxDiscoveryGapSeconds,null);
   assert.equal(summarize([...rows,receipt('panda','31',panda(true,stamp('26')))],plan).maps[0].pandaEnd,null);
 });
 test('STRATZ live discovery is only attributed after independent exact series membership',()=>{

@@ -1,0 +1,479 @@
+{
+  "format": "bo3-provider-observation-v1",
+  "edition": "BLAST Slam IX",
+  "league": "20208",
+  "fixture": "1816499",
+  "series": "1173295",
+  "start": "2026-11-27T16:17:27.953Z",
+  "last": "2026-11-27T20:04:04.409Z",
+  "seriesFinishedSeen": "2026-11-27T19:44:02.440Z",
+  "cadenceSeconds": 120,
+  "calls": {
+    "panda": {
+      "attempts": 113,
+      "usable": 113,
+      "firstUsableAt": "2026-11-27T16:17:28.534Z",
+      "maxDiscoveryGapSeconds": 398,
+      "statuses": [
+        200
+      ],
+      "errors": []
+    },
+    "od": {
+      "attempts": 113,
+      "usable": 113,
+      "firstUsableAt": "2026-11-27T16:17:28.612Z",
+      "maxDiscoveryGapSeconds": 403,
+      "statuses": [
+        200
+      ],
+      "errors": []
+    },
+    "stratz": {
+      "attempts": 113,
+      "usable": 113,
+      "firstUsableAt": "2026-11-27T16:17:28.829Z",
+      "maxDiscoveryGapSeconds": 403,
+      "statuses": [
+        200
+      ],
+      "errors": []
+    },
+    "valve": {
+      "attempts": 113,
+      "usable": 113,
+      "firstUsableAt": "2026-11-27T16:17:29.059Z",
+      "maxDiscoveryGapSeconds": 403,
+      "statuses": [
+        200
+      ],
+      "errors": []
+    },
+    "odLive": {
+      "attempts": 111,
+      "usable": 111,
+      "firstUsableAt": "2026-11-27T16:20:01.707Z",
+      "maxDiscoveryGapSeconds": 403,
+      "statuses": [
+        200
+      ],
+      "errors": []
+    },
+    "stratzLive": {
+      "attempts": 111,
+      "usable": 111,
+      "firstUsableAt": "2026-11-27T16:20:01.738Z",
+      "maxDiscoveryGapSeconds": 403,
+      "statuses": [
+        200
+      ],
+      "errors": []
+    },
+    "odDetail": {
+      "attempts": 98,
+      "usable": 29,
+      "firstUsableAt": "2026-11-27T17:02:02.498Z",
+      "maxDiscoveryGapSeconds": null,
+      "statuses": [
+        404,
+        200
+      ],
+      "errors": []
+    },
+    "stratzDetail": {
+      "attempts": 89,
+      "usable": 89,
+      "firstUsableAt": "2026-11-27T16:20:02.286Z",
+      "maxDiscoveryGapSeconds": null,
+      "statuses": [
+        200
+      ],
+      "errors": []
+    },
+    "valveDetail": {
+      "attempts": 218,
+      "usable": 214,
+      "firstUsableAt": "2026-11-27T16:24:02.832Z",
+      "maxDiscoveryGapSeconds": null,
+      "statuses": [
+        200,
+        null
+      ],
+      "errors": [
+        "TypeError",
+        23
+      ]
+    },
+    "pandaDetail": {
+      "attempts": 1,
+      "usable": 0,
+      "firstUsableAt": null,
+      "maxDiscoveryGapSeconds": null,
+      "statuses": [
+        403
+      ],
+      "errors": []
+    }
+  },
+  "pandaGames": [
+    {
+      "position": "1",
+      "gameId": "742005",
+      "firstObserved": "2026-11-27T16:17:28.534Z",
+      "firstWinner": "2026-11-27T17:06:01.491Z"
+    },
+    {
+      "position": "2",
+      "gameId": "742006",
+      "firstObserved": "2026-11-27T16:17:28.534Z",
+      "firstWinner": "2026-11-27T18:42:07.107Z"
+    },
+    {
+      "position": "3",
+      "gameId": "742007",
+      "firstObserved": "2026-11-27T16:17:28.534Z",
+      "firstWinner": "2026-11-27T19:44:02.440Z"
+    }
+  ],
+  "maps": [
+    {
+      "native": "9107740595",
+      "position": "1",
+      "positionConflict": false,
+      "firstWinnerAt": "2026-11-27T17:02:01.555Z",
+      "pandaEnd": "2026-11-27T17:05:14.000Z",
+      "pandaEndConflict": false,
+      "providers": {
+        "valve": {
+          "ownGameId": null,
+          "nativeId": {
+            "at": "2026-11-27T17:16:03.440Z",
+            "route": "valve",
+            "previousMissAt": "2026-11-27T17:14:01.913Z"
+          },
+          "winner": {
+            "at": "2026-11-27T17:16:03.440Z",
+            "route": "valve",
+            "previousMissAt": "2026-11-27T17:14:01.913Z"
+          },
+          "observedWinnerIds": [
+            "9824702"
+          ],
+          "winnerAfterPandaEndSeconds": 649,
+          "tenPlayersAndHeroes": null,
+          "finalKdaAndGpm": null,
+          "goldByMinute": null,
+          "winnerAfterFirstObservedSeconds": 842
+        },
+        "od": {
+          "ownGameId": null,
+          "nativeId": {
+            "at": "2026-11-27T16:20:01.707Z",
+            "route": "odLive",
+            "previousMissAt": null
+          },
+          "winner": {
+            "at": "2026-11-27T17:02:01.555Z",
+            "route": "od",
+            "previousMissAt": "2026-11-27T17:00:01.614Z"
+          },
+          "observedWinnerIds": [
+            "9824702"
+          ],
+          "winnerAfterPandaEndSeconds": -192,
+          "tenPlayersAndHeroes": {
+            "at": "2026-11-27T16:20:01.707Z",
+            "route": "odLive",
+            "previousMissAt": null
+          },
+          "finalKdaAndGpm": {
+            "at": "2026-11-27T17:02:02.498Z",
+            "route": "odDetail",
+            "previousMissAt": "2026-11-27T17:00:02.176Z"
+          },
+          "goldByMinute": {
+            "at": "2026-11-27T17:20:04.602Z",
+            "route": "odDetail",
+            "previousMissAt": "2026-11-27T17:18:07.662Z"
+          },
+          "winnerAfterFirstObservedSeconds": 0
+        },
+        "stratz": {
+          "ownGameId": null,
+          "nativeId": null,
+          "winner": {
+            "at": "2026-11-27T17:06:02.597Z",
+            "route": "stratzDetail",
+            "previousMissAt": "2026-11-27T17:04:02.150Z"
+          },
+          "observedWinnerIds": [
+            "9824702"
+          ],
+          "winnerAfterPandaEndSeconds": 49,
+          "tenPlayersAndHeroes": {
+            "at": "2026-11-27T17:06:02.597Z",
+            "route": "stratzDetail",
+            "previousMissAt": "2026-11-27T17:04:02.150Z"
+          },
+          "finalKdaAndGpm": {
+            "at": "2026-11-27T17:06:02.597Z",
+            "route": "stratzDetail",
+            "previousMissAt": "2026-11-27T17:04:02.150Z"
+          },
+          "goldByMinute": null,
+          "winnerAfterFirstObservedSeconds": 241
+        },
+        "panda": {
+          "ownGameId": {
+            "at": "2026-11-27T16:17:28.534Z",
+            "route": "panda",
+            "previousMissAt": null
+          },
+          "nativeId": null,
+          "winner": {
+            "at": "2026-11-27T17:06:01.491Z",
+            "route": "panda",
+            "previousMissAt": "2026-11-27T17:04:01.426Z"
+          },
+          "observedWinnerIds": [
+            "135712"
+          ],
+          "winnerAfterPandaEndSeconds": 47,
+          "tenPlayersAndHeroes": null,
+          "finalKdaAndGpm": null,
+          "goldByMinute": null,
+          "winnerAfterFirstObservedSeconds": 240
+        }
+      }
+    },
+    {
+      "native": "9107847360",
+      "position": "2",
+      "positionConflict": false,
+      "firstWinnerAt": "2026-11-27T18:32:02.293Z",
+      "pandaEnd": "2026-11-27T18:40:36.000Z",
+      "pandaEndConflict": false,
+      "providers": {
+        "valve": {
+          "ownGameId": null,
+          "nativeId": {
+            "at": "2026-11-27T18:48:45.367Z",
+            "route": "valve",
+            "previousMissAt": "2026-11-27T18:42:02.800Z"
+          },
+          "winner": {
+            "at": "2026-11-27T18:48:45.367Z",
+            "route": "valve",
+            "previousMissAt": "2026-11-27T18:42:02.800Z"
+          },
+          "observedWinnerIds": [
+            "9467224"
+          ],
+          "winnerAfterPandaEndSeconds": 489,
+          "tenPlayersAndHeroes": null,
+          "finalKdaAndGpm": null,
+          "goldByMinute": null,
+          "winnerAfterFirstObservedSeconds": 1003
+        },
+        "od": {
+          "ownGameId": null,
+          "nativeId": {
+            "at": "2026-11-27T17:32:02.609Z",
+            "route": "odLive",
+            "previousMissAt": "2026-11-27T17:30:01.727Z"
+          },
+          "winner": {
+            "at": "2026-11-27T18:32:02.293Z",
+            "route": "od",
+            "previousMissAt": "2026-11-27T18:30:02.604Z"
+          },
+          "observedWinnerIds": [
+            "9467224"
+          ],
+          "winnerAfterPandaEndSeconds": -514,
+          "tenPlayersAndHeroes": {
+            "at": "2026-11-27T17:32:02.609Z",
+            "route": "odLive",
+            "previousMissAt": "2026-11-27T17:30:01.727Z"
+          },
+          "finalKdaAndGpm": {
+            "at": "2026-11-27T18:32:03.307Z",
+            "route": "odDetail",
+            "previousMissAt": "2026-11-27T18:30:04.755Z"
+          },
+          "goldByMinute": {
+            "at": "2026-11-27T18:52:06.684Z",
+            "route": "odDetail",
+            "previousMissAt": "2026-11-27T18:50:03.746Z"
+          },
+          "winnerAfterFirstObservedSeconds": 0
+        },
+        "stratz": {
+          "ownGameId": null,
+          "nativeId": null,
+          "winner": {
+            "at": "2026-11-27T18:48:46.809Z",
+            "route": "stratzDetail",
+            "previousMissAt": "2026-11-27T18:42:08.597Z"
+          },
+          "observedWinnerIds": [
+            "9467224"
+          ],
+          "winnerAfterPandaEndSeconds": 491,
+          "tenPlayersAndHeroes": {
+            "at": "2026-11-27T18:48:46.809Z",
+            "route": "stratzDetail",
+            "previousMissAt": "2026-11-27T18:42:08.597Z"
+          },
+          "finalKdaAndGpm": {
+            "at": "2026-11-27T18:48:46.809Z",
+            "route": "stratzDetail",
+            "previousMissAt": "2026-11-27T18:42:08.597Z"
+          },
+          "goldByMinute": null,
+          "winnerAfterFirstObservedSeconds": 1005
+        },
+        "panda": {
+          "ownGameId": {
+            "at": "2026-11-27T16:17:28.534Z",
+            "route": "panda",
+            "previousMissAt": null
+          },
+          "nativeId": null,
+          "winner": {
+            "at": "2026-11-27T18:42:07.107Z",
+            "route": "panda",
+            "previousMissAt": "2026-11-27T18:40:02.185Z"
+          },
+          "observedWinnerIds": [
+            "133882"
+          ],
+          "winnerAfterPandaEndSeconds": 91,
+          "tenPlayersAndHeroes": null,
+          "finalKdaAndGpm": null,
+          "goldByMinute": null,
+          "winnerAfterFirstObservedSeconds": 605
+        }
+      }
+    },
+    {
+      "native": "9107983470",
+      "position": "3",
+      "positionConflict": false,
+      "firstWinnerAt": "2026-11-27T19:38:02.265Z",
+      "pandaEnd": "2026-11-27T19:42:28.000Z",
+      "pandaEndConflict": false,
+      "providers": {
+        "valve": {
+          "ownGameId": null,
+          "nativeId": {
+            "at": "2026-11-27T19:38:03.060Z",
+            "route": "valve",
+            "previousMissAt": "2026-11-27T19:36:03.337Z"
+          },
+          "winner": {
+            "at": "2026-11-27T19:38:03.060Z",
+            "route": "valve",
+            "previousMissAt": "2026-11-27T19:36:03.337Z"
+          },
+          "observedWinnerIds": [
+            "9824702"
+          ],
+          "winnerAfterPandaEndSeconds": -265,
+          "tenPlayersAndHeroes": null,
+          "finalKdaAndGpm": null,
+          "goldByMinute": null,
+          "winnerAfterFirstObservedSeconds": 1
+        },
+        "od": {
+          "ownGameId": null,
+          "nativeId": {
+            "at": "2026-11-27T19:02:02.638Z",
+            "route": "odLive",
+            "previousMissAt": "2026-11-27T19:00:02.598Z"
+          },
+          "winner": {
+            "at": "2026-11-27T19:38:02.265Z",
+            "route": "od",
+            "previousMissAt": "2026-11-27T19:36:02.975Z"
+          },
+          "observedWinnerIds": [
+            "9824702"
+          ],
+          "winnerAfterPandaEndSeconds": -266,
+          "tenPlayersAndHeroes": {
+            "at": "2026-11-27T19:02:02.638Z",
+            "route": "odLive",
+            "previousMissAt": "2026-11-27T19:00:02.598Z"
+          },
+          "finalKdaAndGpm": {
+            "at": "2026-11-27T19:38:03.988Z",
+            "route": "odDetail",
+            "previousMissAt": "2026-11-27T19:36:04.523Z"
+          },
+          "goldByMinute": {
+            "at": "2026-11-27T19:56:07.439Z",
+            "route": "odDetail",
+            "previousMissAt": "2026-11-27T19:54:18.468Z"
+          },
+          "winnerAfterFirstObservedSeconds": 0
+        },
+        "stratz": {
+          "ownGameId": null,
+          "nativeId": null,
+          "winner": {
+            "at": "2026-11-27T19:56:08.138Z",
+            "route": "stratzDetail",
+            "previousMissAt": "2026-11-27T19:54:18.810Z"
+          },
+          "observedWinnerIds": [
+            "9824702"
+          ],
+          "winnerAfterPandaEndSeconds": 820,
+          "tenPlayersAndHeroes": {
+            "at": "2026-11-27T19:56:08.138Z",
+            "route": "stratzDetail",
+            "previousMissAt": "2026-11-27T19:54:18.810Z"
+          },
+          "finalKdaAndGpm": {
+            "at": "2026-11-27T19:56:08.138Z",
+            "route": "stratzDetail",
+            "previousMissAt": "2026-11-27T19:54:18.810Z"
+          },
+          "goldByMinute": null,
+          "winnerAfterFirstObservedSeconds": 1086
+        },
+        "panda": {
+          "ownGameId": {
+            "at": "2026-11-27T16:17:28.534Z",
+            "route": "panda",
+            "previousMissAt": null
+          },
+          "nativeId": null,
+          "winner": {
+            "at": "2026-11-27T19:44:02.440Z",
+            "route": "panda",
+            "previousMissAt": "2026-11-27T19:42:02.471Z"
+          },
+          "observedWinnerIds": [
+            "135712"
+          ],
+          "winnerAfterPandaEndSeconds": 94,
+          "tenPlayersAndHeroes": null,
+          "finalKdaAndGpm": null,
+          "goldByMinute": null,
+          "winnerAfterFirstObservedSeconds": 360
+        }
+      }
+    }
+  ],
+  "planSha256": "44d07b769881a09759ce4d9969d76dbfe7c65b47f9dafadd3b74181bb5894020",
+  "tiebreak": {
+    "originalEnd": "2026-11-27T19:00:00Z",
+    "extendedEnd": "2026-11-27T21:00:00Z",
+    "tieReceiptSha256": "0c3e5b6aa933af28012da19e77b487aafbcddddf43ae470bb412abe8107b68dd",
+    "extensionSha256": "c94da2df777b1db0340cd74bc1596bf17d62124ad99471113cbe72b2255f6eee",
+    "extraRequests": 352
+  },
+  "observationSha256": "f0fb5a7f2466f95f29e40484bb31fc7537e748345f6898eef11dc5ab886f0cf8"
+}

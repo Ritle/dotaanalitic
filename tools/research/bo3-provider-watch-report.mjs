@@ -19,7 +19,10 @@ export function summarize(input, plan) {
   const groups = [...new Set([...rows.map(r=>r.route)])];
   const calls = Object.fromEntries(groups.map(route=>{
     const calls = rows.filter(r=>r.route===route);
-    return [route,{attempts:calls.length,usable:calls.filter(r=>r.value).length,
+    const usable=calls.filter(r=>r.value);
+    const gaps=usable.slice(1).map((r,i)=>asSeconds(r.at,usable[i].at));
+    return [route,{attempts:calls.length,usable:usable.length,firstUsableAt:usable[0]?.at??null,
+      maxDiscoveryGapSeconds:!route.endsWith('Detail') && gaps.length ? Math.max(...gaps) : null,
       statuses:[...new Set(calls.map(r=>r.status))],errors:[...new Set(calls.map(r=>r.error).filter(Boolean))]}];
   }));
   const maps = [...seenIds].map(native=>{
@@ -44,7 +47,7 @@ export function summarize(input, plan) {
       providers[name] = {
         ownGameId:first(x=>name==='panda' && x.m.key===key),
         nativeId:first(x=>x.m.native && !x.r.route.endsWith('Detail')),
-        winner:result,
+        winner:result,observedWinnerIds:[...new Set(values.map(x=>x.m.winner).filter(Boolean))],
         winnerAfterPandaEndSeconds:asSeconds(result?.at,endedAt),
         tenPlayersAndHeroes:first(x=>x.m.detail),
         finalKdaAndGpm:first(x=>x.m.stats),
@@ -64,7 +67,8 @@ export function summarize(input, plan) {
       firstObserved:panda.find(r=>r.value?.maps.some(m=>m.key===key))?.at??null,
       firstWinner:panda.find(r=>r.value?.maps.some(m=>m.key===key && m.winner))?.at??null};
   });
-  return {fixture:plan.fixture,series:plan.series,start:rows.length?rows.map(r=>r.sent).sort()[0]:null,last:rows.at(-1)?.at??null,
+  return {format:'bo3-provider-observation-v1',edition:plan.edition,league:plan.league,fixture:plan.fixture,series:plan.series,
+    start:rows.length?rows.map(r=>r.sent).sort()[0]:null,last:rows.at(-1)?.at??null,
     seriesFinishedSeen:rows.find(r=>r.route==='panda' && r.value?.terminal)?.at??null,
     cadenceSeconds:plan.intervalSeconds,calls,pandaGames,maps};
 }
