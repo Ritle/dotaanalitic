@@ -57,20 +57,43 @@ test.each([2, 3])('refresh and reread a %i-map BO3 without a first-map target or
       return response.json();
     };
     const row = async () => (await app.inject({url:journal,headers:{cookie}})).json().items[0];
-    expect(await check()).toMatchObject({state:'provider',scoreA:2,scoreB:count-2,reason:'SERIES_MAP_MISSING',mapNumber:2});
+    const history = async (suffix='') => {
+      const response=await app.inject({url:journal+'/'+id+'/result/history'+suffix,headers:{cookie}});
+      expect(response.statusCode).toBe(200);
+      return response.json().items;
+    };
+    expect(await history()).toEqual([]);
+    const [initial,duplicate]=await Promise.all([check(),check()]);
+    expect(initial).toMatchObject({state:'provider',scoreA:2,scoreB:count-2,reason:'SERIES_MAP_MISSING',mapNumber:2});
+    expect(duplicate).toEqual(initial);
+    expect(await history()).toMatchObject([{revision:1,attemptRevision:1,result:initial}]);
     const ids = [maps.matchId, await maps.addSecondMap()];
     if(count===3) ids.push(await maps.addThirdMap());
     const verified = await check();
     expect(verified).toMatchObject({state:'verified',seriesId:'321',bindingBasis:count===2?'direct':'inventory',
       pairReviewId:expect.any(String),maps:ids.map((matchId,i)=>({matchId,providerGameId:String(100+i)}))});
     expect((await row()).result).toEqual(verified);
-    expect(await check()).toEqual(verified);
+    const priorVersions=await history();
+    expect(priorVersions).toMatchObject([{revision:2,result:verified},{revision:1,result:initial}]);
+    // Re-fetching identical provider bytes creates a different receipt but no new decision.
+    await sql`INSERT INTO journal_provider_result_receipts(provider_match_id,observation_text,observation_sha256,terminal)
+      SELECT provider_match_id,observation_text,observation_sha256,terminal FROM journal_provider_result_receipts WHERE id=${verified.receiptId}`.execute(db);
+    const repeated=await check();
+    expect(repeated.receiptId).not.toBe(verified.receiptId);
+    expect(repeated).toEqual({...verified,receiptId:repeated.receiptId});
+    expect(await history()).toEqual(priorVersions);
     await maps.ingest(count===3);
     const corrected = await row();
     expect(corrected.result).toMatchObject({state:'provider',scoreA:2,scoreB:count-2});
     expect(corrected.result.maps).toBeUndefined();
     expect(corrected.snapshot).toEqual(attempt.json().snapshot);
     expect(corrected.countsInMetrics).toBe(false);
+    expect(await history()).toEqual(priorVersions);
+    expect(await check()).toEqual(corrected.result);
+    expect(await history()).toMatchObject([{revision:3,result:corrected.result},...priorVersions]);
+    expect(await history('?beforeRevision=3')).toEqual(priorVersions);
+    expect((await app.inject({url:journal+'/'+id+'/result/history?beforeRevision=0',headers:{cookie}})).statusCode).toBe(400);
+    await expect(sql`DELETE FROM bo3_result_decisions WHERE revision=1`.execute(db)).rejects.toThrow();
     expect(transport).toHaveBeenCalledTimes(1);
     expect((await sql`SELECT 1 FROM v1_runtime_snapshots UNION ALL SELECT 1 FROM v1_schedule_targets`.execute(db)).rows).toEqual([]);
   } finally {

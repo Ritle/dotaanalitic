@@ -6,6 +6,7 @@ import {SeriesJournalConflict,SeriesJournalRepository} from '../../../../../pack
 import type {Db} from '@dota/db';
 import type {JournalResultService} from './journal-result-service.js';
 import {readSeriesResults} from './series-journal-result.js';
+import {readBo3DecisionHistory,recordBo3Decision} from './bo3-result-decisions.js';
 
 const empty=z.object({}).strict();
 const params=z.object({id:CatalogIdSchema}).strict();
@@ -33,10 +34,15 @@ export function registerSeriesJournal(app:FastifyInstance,db:Db,source:JournalRe
     const id=params.safeParse(req.params);
     if(!id.success || !empty.safeParse(req.query).success || !empty.safeParse(req.body).success) return invalid(reply);
     const owner=req.ownerSession!.owner.id;
-    const latest=(await journal.history(owner,id.data.id)).items[0];
+    const latest=await journal.latest(owner,id.data.id);
     if(!latest) return reply.code(404).send({error:{code:'NOT_FOUND',message:'Серия отсутствует в журнале.'}});
     if(!await source.refreshSeries(id.data.id)) return reply.code(503).send({error:{code:'RESULT_UNAVAILABLE',message:'Ответ PandaScore пока недоступен.'}});
-    return (await readSeriesResults(db,owner,[latest.snapshot])).get(id.data.id);
+    return recordBo3Decision(db,owner,id.data.id);
+  });
+  app.get('/api/v1/forecast-journal/series/:id/result/history',async(req,reply)=>{
+    const id=params.safeParse(req.params), query=historyQuery.omit({asOf:true}).safeParse(req.query);
+    if(!id.success || !query.success) return invalid(reply);
+    return readBo3DecisionHistory(db,req.ownerSession!.owner.id,id.data.id,query.data.beforeRevision);
   });
   app.get('/api/v1/forecast-journal/series/:id',async(req,reply)=>{
     const id=params.safeParse(req.params), query=historyQuery.safeParse(req.query);

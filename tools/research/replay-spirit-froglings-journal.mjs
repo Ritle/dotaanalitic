@@ -114,6 +114,13 @@ try {
   assert.deepEqual(items[0].snapshot,snapshot);
   assert.deepEqual(items[0].result,result);
   assert.equal(items[0].countsInMetrics,false);
+  const history = await app.inject({url:url+'/'+fixture+'/result/history',headers:{cookie}});
+  assert.equal(history.statusCode,200);
+  const checks = history.json().items;
+  assert.deepEqual(checks.map(check=>check.revision),[3,2,1]);
+  assert.deepEqual(checks[0].result,result);
+  assert.equal(checks[1].result.mapNumber,2);
+  assert.deepEqual(checks[2].result,initial);
   const {rows:[counts]} = await sql`SELECT (SELECT count(*)::int FROM training_dataset_maps) training,
     (SELECT count(*)::int FROM v1_schedule_result_bindings) first_map_bindings,
     (SELECT count(*)::int FROM journal_provider_result_receipts) result_receipts`.execute(db);

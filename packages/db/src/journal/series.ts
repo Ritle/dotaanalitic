@@ -89,6 +89,13 @@ export class SeriesJournalRepository {
     });
   }
 
+  async latest(owner:string,matchId:string) {
+    const {rows} = await sql<Stored>`SELECT ${columns} FROM series_journal_revisions j
+      WHERE owner_user_id=${owner}::uuid AND provider_match_id=${matchId}::bigint
+      ORDER BY revision DESC LIMIT 1`.execute(this.db);
+    return rows[0] && entry(rows[0]);
+  }
+
   async list(owner:string,cursor?:{asOf:string;before:string}) {
     const rows=(await sql<Stored>`WITH latest AS (
       SELECT max(id) AS id FROM series_journal_revisions WHERE owner_user_id=${owner}::uuid

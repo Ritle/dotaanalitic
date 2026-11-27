@@ -27,6 +27,11 @@ export const SeriesJournalResultSchema=z.discriminatedUnion('state',[
   })).min(2).max(3)})
 ]);
 export type SeriesJournalResult=z.infer<typeof SeriesJournalResultSchema>;
+export const Bo3DecisionHistorySchema=z.object({
+  items:z.array(z.object({revision:Revision,attemptRevision:Revision,checkedAt:z.iso.datetime(),
+    result:SeriesJournalResultSchema}).strict()).max(50),
+  nextBeforeRevision:Revision.nullable()
+}).strict();
 export const SeriesJournalFeedSchema=z.object({items:z.array(SeriesJournalEntrySchema.extend({
   result:SeriesJournalResultSchema.optional()
 })).max(50),

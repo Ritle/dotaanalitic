@@ -44,7 +44,7 @@ test('BO3 shows an empty state, then one row with lazily loaded versions',async(
  const revision=(n:number)=>({id:String(100+n),revision:n,snapshot,countsInMetrics:false});
  let populated=false,refreshes=0;
  const score={receiptId:'901',sourceSha256:'d'.repeat(64),fetchedAt:checkedAt,scoreA:1,scoreB:2};
- const result=()=>refreshes===1?{...score,state:'verified',seriesId:'321',bindingBasis:'direct',pairReviewId:'20',
+ const result=(version=refreshes)=>version===1?{...score,state:'verified',seriesId:'321',bindingBasis:'direct',pairReviewId:'20',
   maps:[1,2,3].map(n=>({providerGameId:String(100+n),matchId:String(200+n),outcomeReceiptId:String(300+n)}))}
   :{...score,state:'provider',reason:'SERIES_MAP_WINNER_CONFLICT',mapNumber:2};
  const historyQueries:string[]=[];
@@ -61,6 +61,10 @@ test('BO3 shows an empty state, then one row with lazily loaded versions',async(
    historyQueries.push(url.search);
    return r.fulfill({json:url.searchParams.has('beforeRevision')?
     {items:[revision(1)],nextBeforeRevision:null}:{items:[revision(2)],nextBeforeRevision:2}});
+  }
+  if(url.pathname===journal+'/series/'+matchId+'/result/history'){
+   return r.fulfill({json:{items:[2,1].filter(n=>n<=refreshes).map(n=>({revision:n,attemptRevision:2,
+    checkedAt,result:result(n)})),nextBeforeRevision:null}});
   }
   if(url.pathname===journal+'/current') return r.fulfill({json:{readAt:checkedAt,items:[],nextCursor:null}});
   if(url.pathname===journal) return r.fulfill({json:{items:[],nextBeforeRevision:null}});
@@ -93,6 +97,11 @@ test('BO3 shows an empty state, then one row with lazily loaded versions',async(
  await row.getByRole('button',{name:'Ранние версии'}).click();
  await expect(row.getByRole('listitem')).toContainText('Версия 1');
  expect(historyQueries).toEqual(['?asOf=102','?asOf=102&beforeRevision=2']);
+ await row.getByText('История проверок счёта',{exact:true}).click();
+ const decisions=row.getByRole('list',{name:'Сохранённые проверки'});
+ await expect(decisions.getByRole('listitem')).toHaveCount(2);
+ await expect(decisions.getByRole('listitem').first()).toContainText('Карта 2. Источники указывают разных победителей');
+ await expect(decisions.getByRole('listitem').last()).toContainText('Подтверждено по pro-картам OpenDota (3)');
  await page.setViewportSize({width:360,height:800});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

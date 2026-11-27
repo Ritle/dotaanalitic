@@ -129,19 +129,21 @@ async function reconcile(db:Executor,owner:string,s:SeriesJournalSnapshot,r:Rece
     ...('reviewId' in selection?{pairReviewId:selection.reviewId}:{})};
 }
 
-export async function readSeriesResults(db:Db,owner:string,snapshots:SeriesJournalSnapshot[]) {
+export async function seriesResultsInSnapshot(tx:Executor,owner:string,snapshots:SeriesJournalSnapshot[]) {
   const results=new Map<string,SeriesJournalResult>();
   if(!snapshots.length) return results;
-  return db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
-    const ids=snapshots.map(s=>s.providerMatchId);
-    const {rows}=await sql<Receipt>`SELECT r.id::text,r.provider_match_id::text,r.observation_text,r.observation_sha256,r.recorded_at
-      FROM unnest(${ids}::bigint[]) m(id) CROSS JOIN LATERAL (
-        SELECT * FROM journal_provider_result_receipts WHERE provider_match_id=m.id ORDER BY id DESC LIMIT 1
-      ) r`.execute(tx);
-    for(const row of rows) {
-      const snapshot=snapshots.find(s=>s.providerMatchId===row.provider_match_id)!;
-      results.set(row.provider_match_id,await reconcile(tx,owner,snapshot,row));
-    }
-    return results;
-  });
+  const ids=snapshots.map(s=>s.providerMatchId);
+  const {rows}=await sql<Receipt>`SELECT r.id::text,r.provider_match_id::text,r.observation_text,r.observation_sha256,r.recorded_at
+    FROM unnest(${ids}::bigint[]) m(id) CROSS JOIN LATERAL (
+      SELECT * FROM journal_provider_result_receipts WHERE provider_match_id=m.id ORDER BY id DESC LIMIT 1
+    ) r`.execute(tx);
+  for(const row of rows) {
+    const snapshot=snapshots.find(s=>s.providerMatchId===row.provider_match_id)!;
+    results.set(row.provider_match_id,await reconcile(tx,owner,snapshot,row));
+  }
+  return results;
+}
+
+export function readSeriesResults(db:Db,owner:string,snapshots:SeriesJournalSnapshot[]) {
+  return db.transaction().setIsolationLevel('repeatable read').execute(tx=>seriesResultsInSnapshot(tx,owner,snapshots));
 }
