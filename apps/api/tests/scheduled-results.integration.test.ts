@@ -48,9 +48,14 @@ test('BO3 shows the source score and independently verifies every bound map befo
   expect((await readRow()).result).toBeUndefined();
   await save();
   expect((await readRow()).result).toMatchObject({state:'provider',scoreA:2,scoreB:0});
-  expect((await post('/result-binding',f.bindingBody())).statusCode).toBe(200);
-  expect((await readRow()).result.state).toBe('provider');
   const second=await f.addSecondMap();
+  const beforeBinding=await readRow();
+  expect(beforeBinding.result).toMatchObject({state:'provider',reason:'CANONICAL_MAPS_UNVERIFIED',scoreA:2,scoreB:0});
+  expect(beforeBinding.countsInMetrics).toBe(false);
+  expect(await sql`SELECT id FROM matches WHERE id IN (${f.matchId},${second}) AND is_pro=true`.execute(database.db))
+    .toMatchObject({rows:[expect.anything(),expect.anything()]});
+  expect((await sql`SELECT 1 FROM v1_schedule_result_bindings`.execute(database.db)).rows).toHaveLength(0);
+  expect((await post('/result-binding',f.bindingBody())).statusCode).toBe(200);
   const checked=await app.inject({method:'POST',url:check,headers:headers(),payload:{}});
   expect(checked.statusCode).toBe(200);
   expect(checked.json()).toMatchObject({state:'verified',maps:[{providerGameId:'100',matchId:f.matchId},{providerGameId:'101',matchId:second}]});
