@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {project} from '../../tools/research/bo3-provider-watch-core.mjs';
+import {project,tieReceipt} from '../../tools/research/bo3-provider-watch-core.mjs';
 import {summarize} from '../../tools/research/bo3-provider-watch-report.mjs';
 
 const plan={fixture:'123',league:'200',series:'17',node:'3',teams:['401','405'],games:['21','22','23'],intervalSeconds:120};
@@ -63,4 +63,12 @@ test('STRATZ live discovery is only attributed after independent exact series me
   assert.equal(summarize(rows,plan).maps[0].providers.stratz.nativeId.at,stamp('21'));
   assert.throws(()=>project('stratz',{errors:[{}]},plan));
   assert.deepEqual(project('stratz',{data:{league:null}},plan),{maps:[],missingLeague:true});
+});
+
+test('overtime needs two distinct winners in the same latest pre-deadline fixture receipt',()=>{
+  const item=(t,winners)=>receipt('panda',t,{maps:winners.map((winner,i)=>({key:String(i+1),winner}))});
+  const tie=item('31',['5','8']), sweep=item('32',['5','5']);
+  assert.equal(tieReceipt([tie],Date.parse(stamp('31'))),null);
+  assert.equal(tieReceipt([sweep,tie],Date.parse(stamp('33'))),null);
+  assert.equal(tieReceipt([sweep,tie],Date.parse(stamp('32'))),tie);
 });

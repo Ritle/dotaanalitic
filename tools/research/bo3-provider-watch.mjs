@@ -4,7 +4,7 @@ import {link,mkdir,readFile,readdir,unlink,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {retryAfterMilliseconds} from '../../packages/ingestion/dist/opendota/client.js';
-import {project} from './bo3-provider-watch-core.mjs';
+import {project,tieReceipt} from './bo3-provider-watch-core.mjs';
 
 const bytes = await readFile(new URL('./bo3-provider-watch-plan.json',import.meta.url));
 const plan = JSON.parse(bytes);
@@ -14,6 +14,9 @@ const [mode] = process.argv.slice(2);
 assert(['once','watch','report'].includes(mode));
 const iso = () => new Date().toISOString();
 const start = Date.parse(plan.start), end = Date.parse(plan.end), step = plan.intervalSeconds*1000;
+const extensionBytes=await readFile(new URL('./bo3-provider-watch-tiebreak.json',import.meta.url));
+const extension=JSON.parse(extensionBytes), latest=Date.parse(extension.end);
+assert(extension.planSha256===hash(bytes) && latest>end && latest-end<=2*3600000);
 const prefix = route => route.replace(/(Detail|Live)$/,'');
 const fields = 'id leagueId startDateTime endDateTime didRadiantWin radiantTeamId direTeamId players { steamAccountId heroId kills deaths assists goldPerMinute }';
 const headers = {'Content-Type':'application/json','User-Agent':'STRATZ_API',Authorization:'Bearer '+process.env.STRATZ_API_TOKEN};
@@ -26,6 +29,7 @@ async function ledger() {
   for (const file of files) {
     const row = JSON.parse(await readFile(join(journal,file)));
     assert.equal(row.plan,hash(bytes));
+    if(Number(file.split('-')[0])*step+start>=end) assert.equal(row.extension,hash(extensionBytes));
     rows.push(row);
   }
   return rows.sort((a,b)=>a.at.localeCompare(b.at));
@@ -35,6 +39,7 @@ async function request(slot,route,url,options,rows,target=null) {
   if (rows.some(r=>prefix(r.route) === prefix(route) && Date.parse(r.retryAt)>Date.now())) return;
   if (rows.some(r=>r.route === route && [401,403].includes(r.status))) return;
   const sent = iso(), result = {plan:hash(bytes),route,target,url,sent,status:null,at:null};
+  if(start+slot*step>=end) result.extension=hash(extensionBytes);
   if (options?.body) result.query = JSON.parse(options.body).query;
   try {
     const response = await fetch(url,{...options,redirect:'error',signal:AbortSignal.timeout(14000)});
@@ -71,8 +76,9 @@ async function request(slot,route,url,options,rows,target=null) {
 
 const terminal = rows => rows.find(r=>r.route==='panda' && r.value?.terminal);
 async function poll() {
-  if (Date.now()<start || Date.now()>=end) return false;
+  if (Date.now()<start || Date.now()>=latest) return false;
   const rows = await ledger();
+  if (Date.now()>=end && !tieReceipt(rows,end)) return false;
   if (terminal(rows) && Date.now()-Date.parse(terminal(rows).at)>20*60000) return false;
   const slot = Math.floor((Date.now()-start)/step);
   try {await writeFile(join(journal,'slot-'+slot),iso(),{flag:'wx'});}
@@ -119,7 +125,12 @@ async function verifiedReport(){
       checked.add(key);
     }
   }
+  const extra=rows.filter(r=>r.extension);
+  const tie=tieReceipt(rows,end);
+  if(extra.length) assert(tie,'overtime requires a tie observed in the original window');
   return {...summarize(rows,plan),planSha256:hash(bytes),
+    tiebreak:{originalEnd:plan.end,extendedEnd:extension.end,tieReceiptSha256:tie?.sha256??null,
+      extensionSha256:hash(extensionBytes),extraRequests:extra.length},
     observationSha256:hash(JSON.stringify(rows.slice().sort((a,b)=>a.sent.localeCompare(b.sent)||a.route.localeCompare(b.route))))};
 }
 
@@ -128,7 +139,7 @@ if(mode==='report'){
   console.log(JSON.stringify(await verifiedReport(),null,2));
 } else {
   assert(process.env.STRATZ_API_TOKEN && process.env.PANDASCORE_API_TOKEN,'provider tokens required');
-  while(await poll() && mode==='watch') await delay(Math.min(end-Date.now(),step-(Date.now()-start)%step+1000));
+  while(await poll() && mode==='watch') await delay(Math.min(latest-Date.now(),step-(Date.now()-start)%step+1000));
   if(mode==='watch' && Date.now()>=start){
     const report=JSON.stringify(await verifiedReport(),null,2)+'\n';
     const final=join(journal,'final.json');

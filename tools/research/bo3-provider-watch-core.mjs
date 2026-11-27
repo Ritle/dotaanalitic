@@ -102,3 +102,12 @@ export function project(route, body, plan, target) {
 function boxScore(players,gpm) {
   return players.every(p=>['kills','deaths','assists',gpm].every(k=>Number.isInteger(p[k]) && p[k]>=0));
 }
+
+export function tieReceipt(rows, deadline) {
+  // Use the latest successful fixture observation before the original boundary.
+  const last=rows.filter(r=>r.route==='panda' && r.value && Date.parse(r.at)<deadline)
+    .sort((a,b)=>b.at.localeCompare(a.at))[0];
+  if(!last) return null;
+  const [one,two]=['1','2'].map(key=>last.value.maps.find(m=>m.key===key)?.winner);
+  return one && two && one!==two ? last : null;
+}
