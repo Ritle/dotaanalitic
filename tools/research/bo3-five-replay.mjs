@@ -62,7 +62,7 @@ export function seriesWinner(maps, teamIds) {
   return wins[0] === 2;
 }
 
-export async function evaluate(inspectBackground) {
+export async function evaluate(inspectBackground, inspectRatings) {
   const baseline = await pinned(root+'bo3-premier-replay.json',baselineHash);
   const audit = await pinned(root+'bo3-six-source-audit.json',auditHash);
   const rolling = await pinned(root+'bo3-rolling-development.json',baseline.baselineSha256);
@@ -115,7 +115,8 @@ export async function evaluate(inspectBackground) {
     assert.deepEqual(added.map(m=>m.matchId).sort(),baseline.additionalMaps.toSorted());
     const used = [...background,...added];
     assert(used.every(m=>!excluded.has(m.matchId)));
-    const estimate = replayRolling(used,[],target,base.reasons);
+    const observe = inspectRatings && ((a, b) => inspectRatings(seriesId, a, b));
+    const estimate = replayRolling(used, [], target, base.reasons, 'per_map', undefined, observe);
     const after = estimate.difference === null ? null : eloLink(estimate.difference);
     if (inspectBackground) inspectBackground({seriesId,target,used,reasons:base.reasons,after,identities});
     const teamAWon = seriesWinner(maps,teamIds);

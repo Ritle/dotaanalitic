@@ -68,18 +68,22 @@ export function evaluateFold(training, evaluation) {
     bothImproved: candidate.brier < baseline.brier && candidate.logLoss < baseline.logLoss};
 }
 
-export async function study() {
-  const replay = await pinned('docs/evidence/s3-09-bo3-premier-replay.json', inputs.replay);
-  const coverage = await pinned('docs/evidence/s3-09-bo3-pair-coverage.json', inputs.coverage);
-  assert.equal(coverage.baselineSha256, inputs.replay);
+export async function editionWindows() {
   const bytes = await readFile('docs/evidence/s3-09-calibration-replication-valve.json.gz');
   assert.equal(sha(bytes), inputs.valveCalendar);
   const calendar = JSON.parse(gunzipSync(bytes));
-  const windows = new Map(editions.map(edition => {
+  return new Map(editions.map(edition => {
     const {info} = JSON.parse(calendar[edition].body);
     assert.equal(String(info.league_id), edition);
     return [edition, {start: BigInt(info.start_timestamp) * 1000000n, end: BigInt(info.end_timestamp) * 1000000n}];
   }));
+}
+
+export async function study() {
+  const replay = await pinned('docs/evidence/s3-09-bo3-premier-replay.json', inputs.replay);
+  const coverage = await pinned('docs/evidence/s3-09-bo3-pair-coverage.json', inputs.coverage);
+  assert.equal(coverage.baselineSha256, inputs.replay);
+  const windows = await editionWindows();
   const bySeries = new Map(coverage.rows.map(r => [r.seriesId, r]));
   assert.equal(bySeries.size, 144);
   assert.equal(coverage.rows.length, bySeries.size);

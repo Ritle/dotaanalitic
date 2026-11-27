@@ -51,7 +51,7 @@ function seriesEntry(group,entries){
     allocations,replacement:counts.some(side=>side.size>5)};
 }
 // The background always updates per map. Tournament updates wait for full series release.
-export function replayRolling(background,updates,target,baselineReasons=[],mode='per_map',inspectStart){
+export function replayRolling(background,updates,target,baselineReasons=[],mode='per_map',inspectStart,inspectRatings){
   assert(['per_map','per_series'].includes(mode));
   const events=[],seen=new Set(),own=new Set(target.mapIds),cutoff=BigInt(target.cutoffAtUs);
   const replacements=[];
@@ -107,6 +107,10 @@ export function replayRolling(background,updates,target,baselineReasons=[],mode=
   const reasons=baselineReasons.filter(r=>r!=='INSUFFICIENT_PLAYER_HISTORY');
   if(minimum<minCompletedProMapsPerPlayer)reasons.push('INSUFFICIENT_PLAYER_HISTORY');
   const difference=reasons.length?null:mean(ordered(target.teamA))-mean(ordered(target.teamB));
+  if (inspectRatings && difference !== null) {
+    const ratings = players => ordered(players).map(player => state(player.playerId).rating);
+    inspectRatings(ratings(target.teamA), ratings(target.teamB));
+  }
   return {difference,reasons,minimumPlayerMaps:minimum,addedSeries:updates.map(u=>u.group.seriesKey).sort(),
     addedMaps:updates.reduce((n,u)=>n+u.group.maps.length,0),
     ...(mode==='per_series'?{replacementSeries:replacements.sort()}:{})};
