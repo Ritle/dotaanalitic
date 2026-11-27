@@ -1,15 +1,55 @@
 <script setup lang="ts">
-import {computed} from 'vue';
-import {useQuery} from '@tanstack/vue-query';
+import {computed,onBeforeUnmount,ref} from 'vue';
+import {useQuery,useQueryClient} from '@tanstack/vue-query';
 import type {UpcomingMatch} from '@dota/contracts';
 import {SeriesForecastReadinessSchema} from '../../../../packages/contracts/dist/series/forecast.js';
-import {readCatalog,dateLabel} from '../catalog';
+import {SeriesJournalEntrySchema,SeriesJournalHistorySchema} from '../../../../packages/contracts/dist/series/journal.js';
+import {readCatalog,dateLabel,CatalogRequestError} from '../catalog';
+import {accountAccess,ownerAuth} from '../auth';
+import {readJournal} from '../journal';
 const props=defineProps<{match:UpcomingMatch}>();
+const cache=useQueryClient();
+const pending=ref<{requestId:string;baseRevision:number}|null>(null);
+const busy=ref(false),savedRevision=ref<number|null>(null),saveError=ref('');
+let active:AbortController|undefined;
+onBeforeUnmount(()=>active?.abort());
 const readiness=useQuery({queryKey:computed(()=>['series-forecast-readiness',props.match.providerMatchId]),retry:false,staleTime:60000,
  queryFn:({signal})=>readCatalog(`upcoming/${props.match.providerMatchId}/series-forecast/readiness`,SeriesForecastReadinessSchema,signal)});
 const format=computed(()=>readiness.data.value?.bestOf??props.match.seriesBestOf);
 const modelAwaitingValidation=computed(()=>readiness.data.value?.reasons.includes('SERIES_MODEL_NOT_VALIDATED'));
 const scheduleReasons=computed(()=>readiness.data.value?.reasons.filter(code=>code!=='SERIES_MODEL_NOT_VALIDATED')??[]);
+const canSave=computed(()=>accountAccess.value?.role==='owner' && (pending.value!==null ||
+ (readiness.data.value?.bestOf===3 && modelAwaitingValidation.value && scheduleReasons.value.length===0 && !!props.match.eventSeries)));
+async function saveAttempt(){
+ if(busy.value || !canSave.value || !ownerAuth.value)return;
+ const matchId=props.match.providerMatchId,csrfToken=ownerAuth.value.csrfToken;
+ const controller=new AbortController();
+ active=controller;busy.value=true;saveError.value='';savedRevision.value=null;
+ try{
+  if(!pending.value){
+   const history=await readJournal('/series/'+encodeURIComponent(matchId),SeriesJournalHistorySchema,controller.signal);
+   if(controller.signal.aborted || ownerAuth.value?.csrfToken!==csrfToken || accountAccess.value?.role!=='owner')return;
+   pending.value={requestId:crypto.randomUUID(),baseRevision:history.items[0]?.revision??0};
+  }
+  const saved=await readCatalog(`upcoming/${matchId}/series-forecast/attempts`,SeriesJournalEntrySchema,controller.signal,{
+   method:'POST',headers:{'content-type':'application/json','x-csrf-token':csrfToken},body:JSON.stringify(pending.value)
+  });
+  if(controller.signal.aborted)return;
+  pending.value=null;
+  savedRevision.value=saved.revision;
+  void cache.invalidateQueries({queryKey:['forecast-journal-series']});
+  void cache.invalidateQueries({queryKey:['forecast-journal-series-history',matchId]});
+ }catch(error){
+  if(controller.signal.aborted)return;
+  if(error instanceof CatalogRequestError && error.status===409){
+   pending.value=null;
+   saveError.value='Расписание или история встречи изменились. Проверьте актуальные сведения и сохраните попытку снова.';
+   void readiness.refetch();
+  }else{
+   saveError.value=pending.value?'Сохранение не подтверждено. Повторите тот же запрос.':'Не удалось прочитать историю встречи. Попробуйте снова.';
+  }
+ }finally{busy.value=false;}
+}
 const reason=(code:string)=>({SERIES_FORMAT_UNKNOWN:'Формат встречи пока неизвестен.',SERIES_FORMAT_UNSUPPORTED:'Этот формат пока не поддерживается. Для BO2 нужно отдельно учитывать ничью.',
  SERIES_SCHEDULE_UNAVAILABLE:'Обновите расписание: сведения о встрече ещё не сохранены.',SCHEDULE_SOURCE_STALE:'Расписание устарело. Обновите список встреч.',
  SCHEDULE_NOT_UPCOMING:'Встреча уже не находится в предстоящих.',SCHEDULE_START_UNKNOWN:'Время начала встречи неизвестно.',
@@ -26,7 +66,16 @@ const reason=(code:string)=>({SERIES_FORMAT_UNKNOWN:'Формат встречи
   <p v-for="code in scheduleReasons" :key="code" class="hint">{{reason(code)}}</p>
   <small v-if="readiness.data.value.sourceFetchedAt">Расписание получено: {{dateLabel(readiness.data.value.sourceFetchedAt)}}</small>
  </template>
+ <div v-if="canSave||savedRevision!==null||saveError" class="attempt-action">
+  <button v-if="canSave" type="button" :disabled="busy" @click="saveAttempt">
+   {{busy?'Сохраняем…':pending?'Повторить сохранение':'Сохранить попытку BO3'}}
+  </button>
+  <p v-if="saveError" role="alert">{{saveError}}</p>
+  <p v-if="savedRevision!==null" role="status">Попытка сохранена · версия {{savedRevision}}.</p>
+  <RouterLink v-if="savedRevision!==null" to="/forecast-journal">Открыть журнал прогнозов</RouterLink>
+ </div>
 </section></template>
 <style scoped>
 .series-forecast{margin-block:var(--space-4);padding:var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-sm);overflow-wrap:anywhere}
+.attempt-action{margin-block-start:var(--space-3)}
 </style>
