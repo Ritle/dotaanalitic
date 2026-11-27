@@ -42,7 +42,7 @@ function checkPage(receipt,query,w,after) {
   }
   return data.rows;
 }
-async function request(query,budget) {
+export async function requestExplorer(query,budget) {
   await budget.beforeRequest();
   const url=new URL('https://api.opendota.com/api/explorer');
   url.searchParams.set('sql',query);
@@ -76,7 +76,7 @@ export async function readExplorer(targets,source,budget=null) {
         try {receipt=JSON.parse(await readFile(path));}
         catch(error) {
           if(error.code!=='ENOENT' || !budget) throw error;
-          receipt=await request(query,budget);
+          receipt=await requestExplorer(query,budget);
           checkPage(receipt,query,w,after);
           await writeFile(path,JSON.stringify(receipt)+'\n',{flag:'wx'});
           await delay(1400);

@@ -62,7 +62,7 @@ export function seriesWinner(maps, teamIds) {
   return wins[0] === 2;
 }
 
-export async function evaluate() {
+export async function evaluate(inspectBackground) {
   const baseline = await pinned(root+'bo3-premier-replay.json',baselineHash);
   const audit = await pinned(root+'bo3-six-source-audit.json',auditHash);
   const rolling = await pinned(root+'bo3-rolling-development.json',baseline.baselineSha256);
@@ -71,7 +71,9 @@ export async function evaluate() {
   const history = archive(raw);
   const premierBytes = await readFile(root+'bo3-premier-inventory.json.gz');
   assert.equal(sha(premierBytes),baseline.additionalInventorySha256);
-  const premier = prepareReleaseHistory(JSON.parse(gunzipSync(premierBytes))).history;
+  const aprilInventory = JSON.parse(gunzipSync(premierBytes));
+  const premier = prepareReleaseHistory(aprilInventory).history;
+  const identities = inspectBackground ? [...raw.source.identities,...aprilInventory.source.identities] : null;
   const readPremier = createV1FeatureBuilder(premier);
   const editions = Object.keys(baseline.editions);
   const originals = await pinned(...rolling.inputs.original);
@@ -115,6 +117,7 @@ export async function evaluate() {
     assert(used.every(m=>!excluded.has(m.matchId)));
     const estimate = replayRolling(used,[],target,base.reasons);
     const after = estimate.difference === null ? null : eloLink(estimate.difference);
+    if (inspectBackground) inspectBackground({seriesId,target,used,reasons:base.reasons,after,identities});
     const teamAWon = seriesWinner(maps,teamIds);
     const row = {edition,seriesId,nodeId,openingMapId:opening.matchId,cutoffAtUs:scenario.cutoffAtUs,
       teamIds,teamAWon,before:old.after,after,minimumPlayerMaps:estimate.minimumPlayerMaps,
