@@ -48,7 +48,8 @@ export function checkCanonicalMaps(games:Game[],maps:CanonicalMap[]) {
   return {state:'verified' as const,maps:proof};
 }
 
-async function legacyTargets(db:Executor,owner:string,s:SeriesJournalSnapshot) {
+export async function readFirstMapAnchors(db:Executor,owner:string,s:Pick<SeriesJournalSnapshot,
+  'providerMatchId'|'editionId'|'leagueId'|'tournamentId'|'teamA'|'teamB'>) {
   return (await sql<FirstMapAnchor & {compatible:boolean}>`WITH anchors AS (
     SELECT b.match_id,b.provider_series_id,t.record_text::jsonb->'request' q,
       t.record_text::jsonb#>'{observation,match}' meeting
@@ -118,7 +119,7 @@ async function reconcile(db:Executor,owner:string,s:SeriesJournalSnapshot,r:Rece
     const g=parsed.games!.find(game=>game.id===id)!;
     return {id,winnerA:g.winner!.id===s.teamA.providerTeamId,begin:g.begin_at!,end:g.end_at!};
   });
-  const anchors=await legacyTargets(db,owner,s);
+  const anchors=await readFirstMapAnchors(db,owner,s);
   const [anchor]=anchors;
   if(anchors.length>1 || (anchor && !anchor.compatible)) return {...score,...unverified('BINDING_CONFLICT')};
   const selection=await selectBo3InSnapshot(db,owner,s,checked,anchor);

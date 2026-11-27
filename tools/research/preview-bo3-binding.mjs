@@ -1,38 +1,14 @@
-import {readFileSync} from 'node:fs';
 import {parseArgs} from 'node:util';
-import {namedArchiveRows} from './bo3-archive-dump.mjs';
-import {previewBo3Binding,sha} from './bo3-binding-preview.mjs';
+import {loadBindingArchive,defaultArchive} from './load-bo3-binding-archive.mjs';
+import {previewBo3Binding} from './bo3-binding-preview.mjs';
 
 function run() {
   const {values,positionals}=parseArgs({allowPositionals:true,options:{
-    archive:{type:'string',default:'tools/research/bo3-binding-archive.json'},json:{type:'boolean'}
+    archive:{type:'string',default:defaultArchive},json:{type:'boolean'}
   }});
   if(positionals.length!==1 || !/^[1-9]\d{0,18}$/.test(positionals[0]))
     throw new Error('Укажите ID встречи. Формат команды: preview-bo3-binding.mjs ID [--archive файл.json] [--json]');
-  const manifestBytes=readFileSync(values.archive);
-  const manifest=JSON.parse(manifestBytes);
-  if(manifest.format!=='bo3-binding-archive-v1') throw new Error('Неизвестный формат архива.');
-  function verified(file) {
-    const bytes=readFileSync(file.path);
-    if(sha(bytes)!==file.sha256) throw new Error('Контрольная сумма файла изменилась: '+file.path);
-    return bytes;
-  }
-  verified(manifest.dump);
-  const aliasAudit=JSON.parse(verified(manifest.aliases));
-  const metadata=JSON.parse(verified(manifest.metadata));
-  if(aliasAudit.format!=='s3-09-bo3-2026-candidate-audit-v1' || metadata.format!=='bo3-historical-map-metadata-v1')
-    throw new Error('Неизвестный формат перечня серий или карт.');
-  const details=[],detailFiles=[];
-  for(const file of manifest.details) {
-    try { details.push(...JSON.parse(verified(file)));detailFiles.push(file.sha256); }
-    catch(error) { if(error.code!=='ENOENT') throw error; }
-  }
-  const rows=name=>namedArchiveRows(manifest.dump.path,name);
-  const report=previewBo3Binding(positionals[0],{receipts:rows('journal_provider_result_receipts'),
-    bindings:rows('expected_roster_catalogue_bindings'),teams:rows('teams'),schedules:rows('upcoming_source_observations'),
-    aliases:aliasAudit.pandaAliases,metadata:metadata.rows,scopes:manifest.scopes,details,
-    evidence:{manifestSha256:sha(manifestBytes),dumpSha256:manifest.dump.sha256,metadataSha256:manifest.metadata.sha256,
-      aliasesSha256:manifest.aliases.sha256,detailFiles}});
+  const report=previewBo3Binding(positionals[0],loadBindingArchive(values.archive));
   if(values.json) { console.log(JSON.stringify(report,null,2));return; }
   const descriptions={
     SERIES_NOT_FINISHED:'В сохранённой квитанции серия ещё не завершена.',
@@ -62,6 +38,7 @@ function run() {
   for(const m of report.maps) console.log('Карта '+m.position+' · PandaScore '+m.providerGameId+' · OpenDota '+(m.openDotaMatchId??'—')+
     (m.reason?' · '+message(m.reason):m.winnerTeamId?' · победитель '+(report.teams.find(t=>t.providerTeamId===m.winnerTeamId)?.name??m.winnerTeamId):''));
   for(const reason of report.reasons) console.log('• '+message(reason));
+  if(report.bindingSha256) console.log('SHA-256 привязки '+report.bindingSha256);
 }
 try {run();} catch(error) {
   console.error(error instanceof SyntaxError?'Некорректный JSON в архиве.':error.message);

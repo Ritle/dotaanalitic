@@ -60,7 +60,8 @@ export class IngestionService {
       VALUES ('opendota',${matchId},${input.source.adapterVersion},${NORMALIZER_VERSION},${hash({phase:'received'})},
         ${input.source.payloadSha256},${input.source.fetchedAt},${eventAt},NULL,${json(input.projection)},'received','[]'::jsonb)
       ON CONFLICT DO NOTHING`.execute(this.db);
-    // No network call runs inside the canonical-map transaction.
+    // Fetch references before opening the map transaction. An enclosing offline
+    // batch supplies these references from its already verified archive.
     const heroes=await this.provider.getHeroes();
     const leagues=await this.provider.getLeagues();
     const heroReference=await reference(this.db,heroes);
@@ -70,7 +71,7 @@ export class IngestionService {
     const pro=classifyLeague(league?.tier);
     const source=input.source;
     const observedWinner=completedObservation(match,source.fetchedAt)?match.radiant_win??null:null;
-    return this.db.transaction().execute(async tx=>{
+    const applyMap=async (tx:Executor):Promise<ImportResult>=>{
       await sql`SELECT pg_advisory_xact_lock(hashtextextended(${`map:${matchId}`},0))`.execute(tx);
       if(heroes.data.length)await tx.insertInto('heroes').values(heroes.data.map(hero=>({id:hero.id,internal_name:hero.name,localized_name:hero.localized_name})))
         .onConflict(oc=>oc.doNothing()).execute();
@@ -211,6 +212,8 @@ export class IngestionService {
       await sql`UPDATE matches SET data_revision=data_revision+${changed?1:0} WHERE id=${matchId}`.execute(tx);
       const final=(await sql<{data_revision:string}>`SELECT data_revision FROM matches WHERE id=${matchId}`.execute(tx)).rows[0]!;
       return {matchId,receiptId:receipt.id,status,duplicate:false,dataRevision:final.data_revision};
-    });
+    };
+    // An offline batch can provide its own transaction for the receipts and all maps.
+    return this.db.isTransaction?applyMap(this.db):this.db.transaction().execute(applyMap);
   }
 }

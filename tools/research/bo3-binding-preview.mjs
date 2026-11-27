@@ -152,6 +152,10 @@ export function previewBo3Binding(fixture,archive) {
     if(nativeIds.length>1) report.reasons.push('ORGANIZATION_CONFLICT');
   }
   report.reasons=unique([...report.reasons,...report.maps.flatMap(m=>m.reason?[m.reason]:[])]);
-  if(!report.reasons.length) report.status='ready_for_review';
+  if(!report.reasons.length) {
+    report.status='ready_for_review';
+    report.played={startedAt:checked.startedAt,endedAt:checked.endedAt};
+    report.bindingSha256=sha(JSON.stringify(report));
+  }
   return report;
 }
