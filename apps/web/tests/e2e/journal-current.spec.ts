@@ -42,17 +42,20 @@ test('BO3 shows an empty state, then one row with lazily loaded versions',async(
   leagueId:'71',editionId:'72',tournamentId:'73',teamA:team('74','Synthetic A'),teamB:team('75',null),
   status:'unavailable',teamAWinProbability:null,teamBWinProbability:null,modelVersion:null,reasons:['SERIES_MODEL_NOT_VALIDATED']};
  const revision=(n:number)=>({id:String(100+n),revision:n,snapshot,countsInMetrics:false});
- let populated=false,refreshed=false;
- const result={state:'provider',reason:'CANONICAL_MAPS_UNVERIFIED',receiptId:'901',sourceSha256:'d'.repeat(64),fetchedAt:checkedAt,scoreA:1,scoreB:2};
+ let populated=false,refreshes=0;
+ const score={receiptId:'901',sourceSha256:'d'.repeat(64),fetchedAt:checkedAt,scoreA:1,scoreB:2};
+ const result=()=>refreshes===1?{...score,state:'verified',seriesId:'321',bindingBasis:'direct',pairReviewId:'20',
+  maps:[1,2,3].map(n=>({providerGameId:String(100+n),matchId:String(200+n),outcomeReceiptId:String(300+n)}))}
+  :{...score,state:'provider',reason:'SERIES_MAP_WINNER_CONFLICT',mapNumber:2};
  const historyQueries:string[]=[];
  await page.route('**/health',r=>r.fulfill({json:{status:'ok'}}));
  await page.route('**/api/v1/**',r=>{
   const url=new URL(r.request().url());
   const journal='/api/v1/forecast-journal';
-  if(url.pathname===journal+'/series') return r.fulfill({json:{items:populated?[{...revision(2),result:refreshed?result:undefined}]:[],nextCursor:null}});
+  if(url.pathname===journal+'/series') return r.fulfill({json:{items:populated?[{...revision(2),result:refreshes?result():undefined}]:[],nextCursor:null}});
   if(url.pathname===journal+'/series/'+matchId+'/result/refresh'){
    expect(r.request().method()).toBe('POST');expect(r.request().headers()['x-csrf-token']).toBe('synthetic');
-   refreshed=true;return r.fulfill({json:result});
+   refreshes++;return r.fulfill({json:result()});
   }
   if(url.pathname===journal+'/series/'+matchId){
    historyQueries.push(url.search);
@@ -78,7 +81,11 @@ test('BO3 shows an empty state, then one row with lazily loaded versions',async(
  await expect(row).toContainText('Счёт ещё не получен');
  await row.getByRole('button',{name:'Проверить счёт'}).click();
  await expect(row).toContainText('1:2');
- await expect(row).toContainText('По данным PandaScore, pro-карты ещё не подтверждены');
+ await expect(row).toContainText('Подтверждено по pro-картам OpenDota (3)');
+ await row.getByRole('button',{name:'Проверить счёт'}).click();
+ await expect(row).toContainText('Карта 2. Источники указывают разных победителей карты.');
+ await expect(row).not.toContainText('Подтверждено по pro-картам');
+ await expect(row).toContainText('1:2');
  expect(historyQueries).toEqual([]);
  await row.getByText('Версии расчёта',{exact:true}).focus();
  await page.keyboard.press('Enter');

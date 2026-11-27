@@ -22,21 +22,25 @@ beforeEach(async()=>{
   const cookies=login.headers['set-cookie'];cookie=(Array.isArray(cookies)?cookies:[cookies??'']).map(c=>c.split(';')[0]).join('; ');csrf=login.json().csrfToken;
 },30000);
 afterEach(async()=>{vi.restoreAllMocks();await app?.close();await database?.close();},30000);
+async function reviewSeries(seriesId:string,played:{startedAt:string;endedAt:string},revision:number) {
+  const {db}=database;
+  await sql`INSERT INTO tournament_history_organizations(owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids)
+    VALUES (${owner},74,111,71,repeat('a',64),ARRAY[5,6]),(${owner},75,222,71,repeat('b',64),ARRAY[7,8]) ON CONFLICT DO NOTHING`.execute(db);
+  const members=[{seriesId,fixtureId:f.meeting.providerMatchId,bestOf:3,...played}];
+  await sql`INSERT INTO bo3_pair_reviews(owner_user_id,panda_league_id,edition_id,tournament_id,panda_team_low,panda_team_high,
+    low_org_decision,high_org_decision,opendota_league_id,revision,covered_from,covered_until,complete,members,source_ref,source_sha256,fetched_at)
+    SELECT ${owner},72,73,71,74,75,a.decision_id,b.decision_id,77,${revision},${played.startedAt},${played.endedAt},false,
+      ${JSON.stringify(members)}::jsonb,'synthetic:direct-link',repeat('d',64),now()
+    FROM tournament_history_organizations a,tournament_history_organizations b
+    WHERE a.owner_user_id=${owner} AND b.owner_user_id=${owner} AND a.panda_team_id=74 AND b.panda_team_id=75`.execute(db);
+}
 test('a reviewed BO3 link cannot supersede a different accepted first-map binding',async()=>{
   const {db}=database, id=f.meeting.providerMatchId;
   const played={startedAt:new Date(f.start*1000).toISOString(),endedAt:new Date((f.start+1)*1000).toISOString()};
   const meeting={providerMatchId:id,leagueId:'72',editionId:'73',tournamentId:'71',teamA:{providerTeamId:'74'},teamB:{providerTeamId:'75'}};
   await sql`INSERT INTO series(league_id,team_a_id,team_b_id,provider,provider_series_id,best_of)
     VALUES (77,11,22,'opendota','654',3)`.execute(db);
-  await sql`INSERT INTO tournament_history_organizations(owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids)
-    VALUES (${owner},74,111,71,repeat('a',64),ARRAY[5,6]),(${owner},75,222,71,repeat('b',64),ARRAY[7,8])`.execute(db);
-  const members=[{seriesId:'654',fixtureId:id,bestOf:3,...played}];
-  await sql`INSERT INTO bo3_pair_reviews(owner_user_id,panda_league_id,edition_id,tournament_id,panda_team_low,panda_team_high,
-    low_org_decision,high_org_decision,opendota_league_id,revision,covered_from,covered_until,complete,members,source_ref,source_sha256,fetched_at)
-    SELECT ${owner},72,73,71,74,75,a.decision_id,b.decision_id,77,1,${played.startedAt},${played.endedAt},false,
-      ${JSON.stringify(members)}::jsonb,'synthetic:direct-link',repeat('d',64),now()
-    FROM tournament_history_organizations a,tournament_history_organizations b
-    WHERE a.owner_user_id=${owner} AND b.owner_user_id=${owner} AND a.panda_team_id=74 AND b.panda_team_id=75`.execute(db);
+  await reviewSeries('654',played,1);
   expect(await readBo3SeriesSelection(db,owner,meeting,played)).toMatchObject({seriesId:'654',basis:'direct'});
   expect((await post('/result-binding',f.bindingBody())).statusCode).toBe(200);
   expect(await readBo3SeriesSelection(db,owner,meeting,played)).toMatchObject({reason:'BINDING_CONFLICT'});
@@ -70,7 +74,7 @@ test('BO3 shows the source score and independently verifies every bound map befo
   expect((await readRow()).result).toMatchObject({state:'provider',scoreA:2,scoreB:0});
   const second=await f.addSecondMap();
   const beforeBinding=await readRow();
-  expect(beforeBinding.result).toMatchObject({state:'provider',reason:'CANONICAL_MAPS_UNVERIFIED',scoreA:2,scoreB:0});
+  expect(beforeBinding.result).toMatchObject({state:'provider',reason:'SCOPE_MAPPING_MISSING',scoreA:2,scoreB:0});
   expect(beforeBinding.countsInMetrics).toBe(false);
   expect(await sql`SELECT id FROM matches WHERE id IN (${f.matchId},${second}) AND is_pro=true`.execute(database.db))
     .toMatchObject({rows:[expect.anything(),expect.anything()]});
@@ -80,6 +84,13 @@ test('BO3 shows the source score and independently verifies every bound map befo
   expect(checked.statusCode).toBe(200);
   expect(checked.json()).toMatchObject({state:'verified',maps:[{providerGameId:'100',matchId:f.matchId},{providerGameId:'101',matchId:second}]});
   expect((await readRow()).countsInMetrics).toBe(false);
+  const played={startedAt:time(0),endedAt:time(11)};
+  await reviewSeries('321',played,1);
+  expect((await readRow()).result).toMatchObject({state:'verified',seriesId:'321',bindingBasis:'first_map'});
+  await reviewSeries('654',played,2);
+  expect((await readRow()).result).toMatchObject({state:'provider',reason:'BINDING_CONFLICT'});
+  await reviewSeries('321',played,3);
+  expect((await readRow()).result.state).toBe('verified');
   await sql`UPDATE matches SET is_pro=false WHERE id=${second}`.execute(database.db);
   expect((await readRow()).result.state).toBe('provider');
   data.serie_id=99;await save();

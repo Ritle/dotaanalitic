@@ -20,8 +20,9 @@ const Score=Source.extend({scoreA:z.number().int().min(0).max(2),scoreB:z.number
 export const SeriesJournalResultSchema=z.discriminatedUnion('state',[
   z.object({state:z.literal('invalid_receipt'),receiptId:Id}),
   Source.extend({state:z.literal('unresolved'),reason:z.string()}),
-  Score.extend({state:z.literal('provider'),reason:z.string()}),
-  Score.extend({state:z.literal('verified'),maps:z.array(z.object({
+  Score.extend({state:z.literal('provider'),reason:z.string(),mapNumber:z.number().int().min(1).max(3).optional()}),
+  Score.extend({state:z.literal('verified'),seriesId:Id.optional(),pairReviewId:Id.optional(),
+    bindingBasis:z.enum(['first_map','direct','inventory']).optional(),maps:z.array(z.object({
     providerGameId:Id,matchId:Id,outcomeReceiptId:Id
   })).min(2).max(3)})
 ]);

@@ -5,53 +5,78 @@ import type {SeriesJournalSnapshot,SeriesJournalResult} from '../../../../../pac
 import {checkPandaSeriesResult} from '../upcoming/series-result.js';
 import {PandaResultMatchSchema} from './journal-result-contract.js';
 
+import {selectBo3InSnapshot, type FirstMapAnchor} from './bo3-series-evidence.js';
+
 const observation=z.object({data:z.record(z.string(),z.unknown()),source:z.object({
   provider:z.literal('pandascore'),endpoint:z.string(),fetchedAt:z.iso.datetime({offset:true}),
   payloadSha256:z.string().regex(/^[a-f0-9]{64}$/)
 })});
 type Receipt={id:string;provider_match_id:string;observation_text:string;observation_sha256:string;recorded_at:Date};
 type Game={id:string;winnerA:boolean;begin:string;end:string};
-type CanonicalMap={id:string;position:number|null;first_id:string;number_verified:boolean;
+type CanonicalMap={id:string;position:number|null;first_id:string|null;number_verified:boolean;
   winner_a:boolean|null;receipt_id:string|null;began:Date;ended:Date|null};
 
-export function verifiedSeriesMaps(games:Game[],maps:CanonicalMap[]) {
-  if(maps.length!==games.length) return null;
+function unverified(reason:string, mapNumber?:number) {
+  return {state:'provider' as const,reason,...(mapNumber===undefined?{}:{mapNumber})};
+}
+
+export function checkCanonicalMaps(games:Game[],maps:CanonicalMap[]) {
   const ordered=[...maps].sort((a,b)=>(a.position??0)-(b.position??0));
-  if(ordered[0]?.id!==ordered[0]?.first_id || new Set(maps.map(m=>m.id)).size!==maps.length) return null;
+  if(maps.length < games.length) {
+    const positions=maps.map(m=>m.position);
+    const known=maps.every(m=>m.number_verified && m.position!==null && m.position>=1 && m.position<=games.length)
+      && new Set(positions).size===maps.length;
+    const missing=games.findIndex((_,i)=>!positions.includes(i+1));
+    return unverified('SERIES_MAP_MISSING',known && missing>=0?missing+1:undefined);
+  }
+  if(!games.length || maps.length!==games.length || new Set(maps.map(m=>m.id)).size!==maps.length)
+    return unverified('SERIES_MAP_SET_CONFLICT');
+  const first=ordered[0]!;
+  if(first.first_id!==null && first.id!==first.first_id) return unverified('BINDING_CONFLICT');
   const proof=[];
   for(const [i,game] of games.entries()) {
     const m=ordered[i]!;
+    if(m.position!==i+1 || !m.number_verified) return unverified('SERIES_MAP_ORDER_UNVERIFIED');
     const priorEnd=i>0?ordered[i-1]!.ended:null;
-    if(m.position!==i+1 || !m.number_verified || !m.receipt_id || m.winner_a!==game.winnerA ||
-       !m.ended || (priorEnd && priorEnd>m.began) ||
-       m.began.getTime()>=Date.parse(game.end) || m.ended.getTime()<=Date.parse(game.begin)) return null;
+    if(!m.ended || !(m.ended>m.began) || (priorEnd && priorEnd>m.began) ||
+       m.began.getTime()>=Date.parse(game.end) || m.ended.getTime()<=Date.parse(game.begin))
+      return unverified('SERIES_MAP_TIME_CONFLICT',i+1);
+    if(!m.receipt_id || m.winner_a===null) return unverified('CANONICAL_MAPS_UNVERIFIED',i+1);
+    if(m.winner_a!==game.winnerA) return unverified('SERIES_MAP_WINNER_CONFLICT',i+1);
     proof.push({providerGameId:game.id,matchId:m.id,outcomeReceiptId:m.receipt_id});
   }
-  return proof;
+  return {state:'verified' as const,maps:proof};
 }
 
-async function canonicalMaps(db:Executor,owner:string,s:SeriesJournalSnapshot) {
-  // An existing reviewed schedule binding identifies the first Dota map and its
-  // OpenDota series. Its schedule target also fixes the provider-to-local team IDs.
-  const {rows}=await sql<CanonicalMap>`WITH anchor AS (
-    SELECT DISTINCT b.match_id,b.provider_series_id,t.record_text::jsonb->'request' q
+async function legacyTargets(db:Executor,owner:string,s:SeriesJournalSnapshot) {
+  return (await sql<FirstMapAnchor & {compatible:boolean}>`WITH anchors AS (
+    SELECT b.match_id,b.provider_series_id,t.record_text::jsonb->'request' q,
+      t.record_text::jsonb#>'{observation,match}' meeting
     FROM v1_schedule_result_bindings b JOIN v1_schedule_targets t
       ON t.owner_user_id=b.owner_user_id AND t.request_id=b.target_request_id
     WHERE b.owner_user_id=${owner}::uuid AND b.provider_match_id=${s.providerMatchId}::bigint
-      AND t.record_text::jsonb#>>'{observation,match,eventSeries,providerEventSeriesId}'=${s.editionId}
-      AND t.record_text::jsonb#>>'{observation,match,tournament,providerTournamentId}'=${s.tournamentId}
-      AND t.record_text::jsonb#>>'{observation,match,league,providerLeagueId}'=${s.leagueId}
-      AND t.record_text::jsonb#>>'{observation,match,seriesBestOf}'='3'
-  ), target AS (
-    SELECT DISTINCT match_id,provider_series_id,q->>'leagueId' league,
-      CASE WHEN q->>'providerTeamAId'=${s.teamA.providerTeamId} THEN q->>'teamAId' ELSE q->>'teamBId' END a,
-      CASE WHEN q->>'providerTeamAId'=${s.teamA.providerTeamId} THEN q->>'teamBId' ELSE q->>'teamAId' END b
-    FROM anchor WHERE ARRAY[q->>'providerTeamAId',q->>'providerTeamBId'] @> ARRAY[${s.teamA.providerTeamId},${s.teamB.providerTeamId}]::text[]
-  ), bound AS (
-    SELECT t.*,sr.id FROM target t JOIN series sr ON sr.provider='opendota' AND sr.provider_series_id=t.provider_series_id
-    WHERE (SELECT count(*) FROM target)=1 AND sr.best_of=3 AND sr.league_id::text=t.league
-      AND (SELECT count(*) FROM series s2 WHERE s2.provider='opendota' AND s2.provider_series_id=t.provider_series_id)=1
-      AND ARRAY[sr.team_a_id::text,sr.team_b_id::text] @> ARRAY[t.a,t.b]
+  )
+  SELECT DISTINCT match_id::text AS "firstMapId", provider_series_id AS "seriesId", q->>'leagueId' AS "leagueId",
+    CASE WHEN q->>'providerTeamAId'=${s.teamA.providerTeamId} THEN q->>'teamAId' ELSE q->>'teamBId' END AS "teamAId",
+    CASE WHEN q->>'providerTeamAId'=${s.teamA.providerTeamId} THEN q->>'teamBId' ELSE q->>'teamAId' END AS "teamBId",
+    (meeting#>>'{eventSeries,providerEventSeriesId}'=${s.editionId} AND meeting#>>'{tournament,providerTournamentId}'=${s.tournamentId}
+      AND meeting#>>'{league,providerLeagueId}'=${s.leagueId} AND meeting->>'seriesBestOf'='3'
+      AND ARRAY[q->>'providerTeamAId',q->>'providerTeamBId'] @> ARRAY[${s.teamA.providerTeamId},${s.teamB.providerTeamId}]::text[]
+      AND NOT EXISTS(SELECT 1 FROM v1_schedule_result_bindings other WHERE other.owner_user_id=${owner}::uuid
+        AND other.provider_series_id=anchors.provider_series_id AND other.provider_match_id<>${s.providerMatchId}::bigint)) AS compatible
+  FROM anchors LIMIT 2`.execute(db)).rows;
+}
+
+type MapTarget = Omit<FirstMapAnchor,'firstMapId'> & {firstMapId:string|null};
+
+async function canonicalMaps(db:Executor,target:MapTarget) {
+  const {rows}=await sql<CanonicalMap>`WITH bound AS (
+    SELECT sr.id, sr.provider_series_id, ${target.firstMapId}::text match_id, sr.league_id::text league,
+      ${target.teamAId}::text a, ${target.teamBId}::text b
+    FROM series sr WHERE sr.provider='opendota' AND sr.provider_series_id=${target.seriesId}
+      AND sr.best_of=3 AND sr.league_id=${target.leagueId}::bigint
+      AND ARRAY[sr.team_a_id::text,sr.team_b_id::text] @> ARRAY[${target.teamAId},${target.teamBId}]::text[]
+      AND (SELECT count(*) FROM series s2 WHERE s2.provider='opendota' AND s2.provider_series_id=sr.provider_series_id)=1
   )
   SELECT m.id::text,m.map_number AS position,t.match_id::text first_id,m.started_at began,
     m.started_at+make_interval(secs=>m.duration_seconds) ended,
@@ -93,8 +118,15 @@ async function reconcile(db:Executor,owner:string,s:SeriesJournalSnapshot,r:Rece
     const g=parsed.games!.find(game=>game.id===id)!;
     return {id,winnerA:g.winner!.id===s.teamA.providerTeamId,begin:g.begin_at!,end:g.end_at!};
   });
-  const maps=verifiedSeriesMaps(games,await canonicalMaps(db,owner,s));
-  return maps?{...score,state:'verified',maps}:{...score,state:'provider',reason:'CANONICAL_MAPS_UNVERIFIED'};
+  const anchors=await legacyTargets(db,owner,s);
+  const [anchor]=anchors;
+  if(anchors.length>1 || (anchor && !anchor.compatible)) return {...score,...unverified('BINDING_CONFLICT')};
+  const selection=await selectBo3InSnapshot(db,owner,s,checked,anchor);
+  if(selection.status==='unresolved') return {...score,...unverified(selection.reason)};
+  const result=checkCanonicalMaps(games,await canonicalMaps(db,selection));
+  if(result.state==='provider') return {...score,...result};
+  return {...score,...result,seriesId:selection.seriesId,bindingBasis:selection.basis,
+    ...('reviewId' in selection?{pairReviewId:selection.reviewId}:{})};
 }
 
 export async function readSeriesResults(db:Db,owner:string,snapshots:SeriesJournalSnapshot[]) {

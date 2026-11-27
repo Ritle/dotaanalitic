@@ -17,10 +17,16 @@ export async function seedScheduledResult(db:Db,owner:string){
     realTarget:{provider:'pandascore',bindingVersion:1,providerMatchId:meeting.providerMatchId,mapNumber:1,targetRequestId:target.record.request.requestId,targetSha256:target.sha256},
     targetScope:{provider:'opendota',leagueId:'77',eventName:'Synthetic reviewed event',fromAt:'2024-01-01T00:00:00.000Z',until:'2100-01-01T00:00:00.000Z',tier:1,stage:'main_event',
       sourceUrl:'https://example.test/synthetic-tier1',rationale:'Synthetic reviewed Tier1 scope for outcome protocol only'}});
-  // These forecasts are unavailable (no active model); prospective admission is covered by
-  // the runtime/result integration suite. A completed map needs no real-time waiting here.
+  const maps=await seedCompletedBo3Maps(db);
+  const bindingBody=()=>({requestId:randomUUID(),providerSeriesId:'321',matchId:maps.matchId,sourceUrl:'https://example.test/synthetic-cross-provider-proof',
+    rationale:'Synthetic owner-reviewed association of this meeting and first professional map',confirmedByOwner:true as const});
+  return {target,scenario,forecast,meeting,bindingBody,...maps};
+}
+
+/** Completed local maps only, independent of schedule targets and map forecasts. */
+export async function seedCompletedBo3Maps(db:Db,firstRadiantWon=true){
   const matchId='9007199254742888',start=Math.floor(Date.now()/1000)-60;
-  let payload={match_id:matchId,start_time:start,duration:1,radiant_win:true,radiant_team_id:111,dire_team_id:222,leagueid:77,series_id:321,
+  let payload={match_id:matchId,start_time:start,duration:1,radiant_win:firstRadiantWon,radiant_team_id:111,dire_team_id:222,leagueid:77,series_id:321,
     players:Array.from({length:10},(_,i)=>({player_slot:i<5?i:i+123,hero_id:i+1,account_id:100001+i}))};
   async function ingest(won?:boolean){
     if(won!==undefined&&won!==payload.radiant_win){payload={...payload,radiant_win:won};await sql`UPDATE matches SET radiant_win=${won},data_revision=data_revision+1 WHERE id=${matchId}`.execute(db);}
@@ -39,16 +45,14 @@ export async function seedScheduledResult(db:Db,owner:string){
   await new MatchContextRepository(db).append({matchId,fact:{field:'map_number',value:1},eventAt:null,knownAt:null,fetchedAt:new Date().toISOString(),availability:'retrospective_fact',
     earliestStage:'post_match',provider:'synthetic-review',providerRecordId:'synthetic-map1',evidenceRef:'https://example.test/synthetic-map1',adapterVersion:'synthetic',reviewState:'accepted'});
   await new Promise(r=>setTimeout(r,5));
-  const bindingBody=()=>({requestId:randomUUID(),matchId,providerSeriesId:'321',sourceUrl:'https://example.test/synthetic-cross-provider-proof',
-    rationale:'Synthetic owner-reviewed association of this meeting and first professional map',confirmedByOwner:true as const});
-  async function addSecondMap(){
-    const id=(BigInt(matchId)+1n).toString();
-    await importMap({...payload,match_id:id,start_time:start+10,radiant_win:false,radiant_team_id:222,dire_team_id:111});
-    await sql`UPDATE matches SET series_id=${series.id}::uuid,map_number=2 WHERE id=${id}`.execute(db);
-    await new MatchContextRepository(db).append({matchId:id,fact:{field:'map_number',value:2},eventAt:null,knownAt:null,
+  async function addMap(position:2|3){
+    const id=(BigInt(matchId)+BigInt(position-1)).toString();
+    await importMap({...payload,match_id:id,start_time:start+(position-1)*10,radiant_win:false,radiant_team_id:222,dire_team_id:111});
+    await sql`UPDATE matches SET series_id=${series.id}::uuid,map_number=${position} WHERE id=${id}`.execute(db);
+    await new MatchContextRepository(db).append({matchId:id,fact:{field:'map_number',value:position},eventAt:null,knownAt:null,
       fetchedAt:new Date().toISOString(),availability:'retrospective_fact',earliestStage:'post_match',provider:'synthetic-review',
-      providerRecordId:'synthetic-map2',evidenceRef:'https://example.test/synthetic-map2',adapterVersion:'synthetic',reviewState:'accepted'});
+      providerRecordId:'synthetic-map'+position,evidenceRef:'https://example.test/synthetic-map'+position,adapterVersion:'synthetic',reviewState:'accepted'});
     return id;
   }
-  return {target,scenario,forecast,matchId,meeting,ingest,bindingBody,start,addSecondMap};
+  return {matchId,ingest,start,addSecondMap:()=>addMap(2),addThirdMap:()=>addMap(3)};
 }
