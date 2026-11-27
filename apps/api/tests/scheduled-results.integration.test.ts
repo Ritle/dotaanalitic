@@ -8,6 +8,7 @@ import {seedScheduledResult} from '../../../tests/helpers/scheduled-result.js';
 import {buildApp} from '../src/app.js';
 import {readConfig} from '../src/config.js';
 import {AuthService} from '../src/modules/auth/service.js';
+import {readBo3SeriesSelection} from '../src/modules/scenarios/bo3-series-evidence.js';
 let database:Awaited<ReturnType<typeof testDatabase>>,app:FastifyInstance,f:Awaited<ReturnType<typeof seedScheduledResult>>,owner:string,cookie:string,csrf:string;
 const root=()=>`/api/v1/schedule-targets/${f.target.record.request.requestId}/forecasts/${f.forecast.snapshot.request.requestId}`;
 const headers=()=>({cookie,origin:'http://localhost:5173','x-csrf-token':csrf});
@@ -21,6 +22,25 @@ beforeEach(async()=>{
   const cookies=login.headers['set-cookie'];cookie=(Array.isArray(cookies)?cookies:[cookies??'']).map(c=>c.split(';')[0]).join('; ');csrf=login.json().csrfToken;
 },30000);
 afterEach(async()=>{vi.restoreAllMocks();await app?.close();await database?.close();},30000);
+test('a reviewed BO3 link cannot supersede a different accepted first-map binding',async()=>{
+  const {db}=database, id=f.meeting.providerMatchId;
+  const played={startedAt:new Date(f.start*1000).toISOString(),endedAt:new Date((f.start+1)*1000).toISOString()};
+  const meeting={providerMatchId:id,leagueId:'72',editionId:'73',tournamentId:'71',teamA:{providerTeamId:'74'},teamB:{providerTeamId:'75'}};
+  await sql`INSERT INTO series(league_id,team_a_id,team_b_id,provider,provider_series_id,best_of)
+    VALUES (77,11,22,'opendota','654',3)`.execute(db);
+  await sql`INSERT INTO tournament_history_organizations(owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids)
+    VALUES (${owner},74,111,71,repeat('a',64),ARRAY[5,6]),(${owner},75,222,71,repeat('b',64),ARRAY[7,8])`.execute(db);
+  const members=[{seriesId:'654',fixtureId:id,bestOf:3,...played}];
+  await sql`INSERT INTO bo3_pair_reviews(owner_user_id,panda_league_id,edition_id,tournament_id,panda_team_low,panda_team_high,
+    low_org_decision,high_org_decision,opendota_league_id,revision,covered_from,covered_until,complete,members,source_ref,source_sha256,fetched_at)
+    SELECT ${owner},72,73,71,74,75,a.decision_id,b.decision_id,77,1,${played.startedAt},${played.endedAt},false,
+      ${JSON.stringify(members)}::jsonb,'synthetic:direct-link',repeat('d',64),now()
+    FROM tournament_history_organizations a,tournament_history_organizations b
+    WHERE a.owner_user_id=${owner} AND b.owner_user_id=${owner} AND a.panda_team_id=74 AND b.panda_team_id=75`.execute(db);
+  expect(await readBo3SeriesSelection(db,owner,meeting,played)).toMatchObject({seriesId:'654',basis:'direct'});
+  expect((await post('/result-binding',f.bindingBody())).statusCode).toBe(200);
+  expect(await readBo3SeriesSelection(db,owner,meeting,played)).toMatchObject({reason:'BINDING_CONFLICT'});
+});
 test('BO3 shows the source score and independently verifies every bound map before naming it confirmed',async()=>{
   const id=f.meeting.providerMatchId,series='/api/v1/forecast-journal/series';
   const readRow=async()=>{const response=await app.inject({url:series,headers:{cookie}});
