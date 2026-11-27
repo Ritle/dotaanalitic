@@ -1,0 +1,20 @@
+{
+  "edition": "BLAST Slam IX",
+  "fixture": "1816499",
+  "pandaTeams": [],
+  "league": "20208",
+  "series": "1173295",
+  "node": "36",
+  "teams": [
+    "9824702",
+    "9467224"
+  ],
+  "games": [
+    "742005",
+    "742006",
+    "742007"
+  ],
+  "intervalSeconds": 120,
+  "start": "2026-11-27T16:14:00Z",
+  "end": "2026-11-27T19:00:00Z"
+}
