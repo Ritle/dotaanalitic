@@ -9,10 +9,39 @@ import {AuthService} from '../../apps/api/dist/modules/auth/service.js';
 import {readSeriesResults} from '../../apps/api/dist/modules/scenarios/series-journal-result.js';
 import {testDatabase} from '../helpers/postgres.ts';
 import {defaultArchive,loadBindingArchive} from '../../tools/research/load-bo3-binding-archive.mjs';
-import {previewBo3Binding} from '../../tools/research/bo3-binding-preview.mjs';
+import {previewBo3Binding,sha} from '../../tools/research/bo3-binding-preview.mjs';
 import {importBo3Binding} from '../../tools/research/import-bo3-binding.mjs';
 import {collectBo3Details} from '../../tools/research/collect-bo3-binding-details.mjs';
 import {OpenDotaError} from '../../packages/ingestion/dist/index.js';
+
+test('pinned result replaces a stale observation only for its own fixture and with intact bytes',async()=>{
+  const base=loadBindingArchive(defaultArchive);
+  const fixture='1793327';
+  const prior=base.receipts.find(r=>r.provider_match_id===fixture);
+  const observation=JSON.parse(prior.observation_text);
+  observation.source.fetchedAt='2026-11-27T20:50:18.380Z';
+  const directory=await mkdtemp(join(tmpdir(),'dota-bo3-result-'));
+  const path=join(directory,'result.json'),manifestPath=join(directory,'manifest.json');
+  const bytes=JSON.stringify({observation,recordedAt:'2026-11-27T20:50:19.000Z'});
+  const pin={path,fixture,sha256:sha(bytes)};
+  try {
+    await writeFile(path,bytes);
+    await writeFile(manifestPath,JSON.stringify({...base.manifest,results:[pin]}));
+    const archive=loadBindingArchive(manifestPath);
+    assert.deepEqual(archive.receipts.slice(0,-1),base.receipts);
+    assert.equal(archive.receipts.at(-1).terminal,'f');
+    assert.equal(previewBo3Binding(fixture,archive).status,'ready_for_review');
+    await writeFile(manifestPath,JSON.stringify({...base.manifest,results:[{...pin,fixture:'1793341'}]}));
+    assert.throws(()=>loadBindingArchive(manifestPath),/RESULT_ARCHIVE_CONFLICT/);
+    await writeFile(manifestPath,JSON.stringify({...base.manifest,results:[pin]}));
+    await writeFile(path,bytes+' ');
+    assert.throws(()=>loadBindingArchive(manifestPath),/result\.json/);
+  } finally {
+    await rm(path,{force:true});
+    await rm(manifestPath,{force:true});
+    await rmdir(directory);
+  }
+});
 
 test('Valve pins the missing Aurora series field and the journal verifies all three outcomes',{
   skip:!process.env.BO3_VALVE_ARCHIVE

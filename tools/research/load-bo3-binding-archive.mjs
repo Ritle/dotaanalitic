@@ -30,6 +30,24 @@ export function loadBindingArchive(archivePath=defaultArchive,withReferences=fal
     evidence:{manifestSha256:sha(manifestBytes),dumpSha256:manifest.dump.sha256,metadataSha256:manifest.metadata.sha256,
       aliasesSha256:manifest.aliases.sha256,detailFiles}};
   if(withReferences) archive.references=rows('provider_reference_snapshots');
+  for (const pin of manifest.results??[]) {
+    const {observation,recordedAt}=JSON.parse(verified(pin));
+    const fixture=String(observation?.data?.id);
+    const source=observation?.source;
+    const previous=archive.receipts.filter(r=>r.provider_match_id===fixture);
+    if(!/^[1-9]\d{0,18}$/.test(fixture) || fixture!==pin.fixture ||
+      observation?.data?.status!=='finished' ||
+      source?.provider!=='pandascore' || source.endpoint!=='/matches/'+fixture ||
+      !(Date.parse(source.fetchedAt)<=Date.parse(recordedAt)) ||
+      previous.some(r=>!(Date.parse(r.recorded_at)<Date.parse(source.fetchedAt)))) {
+      throw new Error('RESULT_ARCHIVE_CONFLICT');
+    }
+    const id=archive.receipts.reduce((max,r)=>BigInt(r.id)>max?BigInt(r.id):max,0n)+1n;
+    const observation_text=JSON.stringify(observation);
+    // A series receipt does not make a legacy first-map decision terminal.
+    archive.receipts.push({id:String(id),provider_match_id:fixture,recorded_at:recordedAt,
+      observation_text,observation_sha256:sha(observation_text),terminal:'f'});
+  }
   if(manifest.valve) {
     const pin=manifest.valve,bytes=verified(pin);
     archive.valve=valveMembershipSource(bytes,{...pin,file:pin.path},pin.path);
