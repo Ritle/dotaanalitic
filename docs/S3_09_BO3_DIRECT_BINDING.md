@@ -110,3 +110,21 @@ if ($preview.status -eq 'ready_for_review') {
 Для Team Spirit — Froglings в `bo3_archive_qa` сохранена привязка № 1, серия `1167943`, карты `9088831675` и `9088923051`, счёт 0:2. Повтор вернул те же две квитанции исхода. Для Aurora — GamerLegion команда указала отсутствующую вторую карту и недостающие подробные ответы по первой и третьей. В одноразовой БД принудительный сбой перед сохранением привязки откатил обе уже обработанные карты. Два параллельных успешных запроса сохранили одну запись. [Импортёр](../tools/research/import-bo3-binding.mjs) · [Проверка с реальным архивом](../tests/archive/bo3-archive-binding-import.test.mjs)
 
 Для отдельного теста задайте `DATABASE_URL` тестового кластера с правом создания временной БД. Запуск из корня — `node --experimental-strip-types --test tests/archive/bo3-archive-binding-import.test.mjs`.
+
+## Догрузка известных карт
+
+Команда выбирает карты с причиной `DETAIL_MISSING` из предварительной сверки. Она использует сохранённые ответы и обращается в OpenDota только по известным ID, когда это единственное препятствие для привязки. Каждый ответ сохраняется сразу. При ограничении квоты или ошибке источника команда прекращает запросы и сообщает причину. Повтор из той же папки продолжает с недостающих карт. SHA-256 проверяется при чтении ответа и при открытии нового манифеста. Полные исходные ответы лежат в локальном архиве. Записи импорта в PostgreSQL содержат нормализованную проекцию.
+
+После `pnpm build` из корня проекта задайте `PG_RESTORE` и используйте `DATABASE_URL` из `.env` для общего счётчика запросов OpenDota. Для импорта задайте `BO3_ARCHIVE_DATABASE_URL` тестовой базы, как описано выше.
+
+```powershell
+$collection = node --env-file=.env tools/research/collect-bo3-binding-details.mjs 1806970 | ConvertFrom-Json
+$preview = node tools/research/preview-bo3-binding.mjs 1806970 --archive $collection.archivePath --json | ConvertFrom-Json
+if ($preview.status -eq 'ready_for_review') {
+  node tools/research/import-bo3-binding.mjs 1806970 --archive $collection.archivePath --expect $preview.bindingSha256
+}
+```
+
+У команды есть `--archive` для исходного манифеста и `--output` для локальной папки ответов. По умолчанию для этой встречи используется `.tools/bo3-details-1806970`. Если ответ сохранён и сверенная привязка готова, повторный запуск возвращает тот же манифест и ноль обращений к API.
+
+Для Team Liquid — LGD Gaming получены карты `9088481002`, `9088593108`, `9088710443`. Liquid выиграла первую карту, LGD — вторую и третью. В тестовой PostgreSQL журнал вернул `verified`, счёт 1:2 и три квитанции результата для серии OpenDota `1167834`. Повторный импорт вернул ту же привязку № 2. [Команда сбора](../tools/research/collect-bo3-binding-details.mjs)

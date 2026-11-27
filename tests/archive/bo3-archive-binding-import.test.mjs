@@ -11,6 +11,59 @@ import {testDatabase} from '../helpers/postgres.ts';
 import {defaultArchive,loadBindingArchive} from '../../tools/research/load-bo3-binding-archive.mjs';
 import {previewBo3Binding} from '../../tools/research/bo3-binding-preview.mjs';
 import {importBo3Binding} from '../../tools/research/import-bo3-binding.mjs';
+import {collectBo3Details} from '../../tools/research/collect-bo3-binding-details.mjs';
+import {OpenDotaError} from '../../packages/ingestion/dist/index.js';
+
+test('detail collection resumes after 429 and replays verified receipts without HTTP',async()=>{
+  const fixture='1793327';
+  const base=loadBindingArchive(defaultArchive);
+  const directory=await mkdtemp(join(tmpdir(),'dota-bo3-details-'));
+  try {
+    const manifest=join(directory,'base.json');
+    await writeFile(manifest,JSON.stringify({...base.manifest,details:[]}),{flag:'wx'});
+    const ids=previewBo3Binding(fixture,base).maps.map(m=>m.openDotaMatchId);
+    const requests=[];
+    let block=true;
+    const client=limit=>({
+      get requestsUsed(){return requests.length;},
+      async getMatchSource(id){
+        assert(requests.length<limit);
+        requests.push(id);
+        if(block && id===ids[1])throw new OpenDotaError('source_rate_limited',null,429,30000);
+        const {body,source}=base.details.find(d=>d.source.endpoint==='/matches/'+id);
+        return {rawBody:body,source};
+      }
+    });
+    const first=await collectBo3Details(fixture,manifest,directory,client);
+    assert.deepEqual(requests,ids);
+    assert.equal(first.error.httpStatus,429);
+    assert.deepEqual(first.downloaded,[ids[0]]);
+    assert.equal(first.preview.status,'incomplete');
+    requests.length=0;
+    block=false;
+    const resumed=await collectBo3Details(fixture,manifest,directory,client);
+    assert.deepEqual(requests,[ids[1]]);
+    assert.deepEqual(resumed.reused,[ids[0]]);
+    assert.equal(resumed.preview.status,'ready_for_review');
+    const noHttp=()=>{throw new Error('unexpected OpenDota request');};
+    const repeat=await collectBo3Details(fixture,manifest,directory,noHttp);
+    assert.equal(repeat.attempts,0);
+    assert.equal(repeat.archivePath,resumed.archivePath);
+    assert.equal(repeat.preview.bindingSha256,resumed.preview.bindingSha256);
+    assert.equal((await collectBo3Details('1793320',manifest,directory,noHttp)).attempts,0);
+    const cache=join(directory,'match-'+ids[0]+'.json');
+    const receipts=JSON.parse(await readFile(cache,'utf8'));
+    receipts[0].body+=' ';
+    await writeFile(cache,JSON.stringify(receipts));
+    await assert.rejects(collectBo3Details(fixture,manifest,directory,noHttp),/source_hash_mismatch/);
+    assert.throws(()=>loadBindingArchive(resumed.archivePath),/сумма/);
+  } finally {
+    // Only delete the test's own, uniquely named files.
+    const {readdir}=await import('node:fs/promises');
+    for (const name of await readdir(directory)) await rm(join(directory,name));
+    await rmdir(directory);
+  }
+});
 
 // Opt-in rehearsal with the pinned local archive and an isolated PostgreSQL server.
 test('archive import rechecks evidence, rolls back failures, deduplicates concurrent writes and passes journal verification',async()=>{

@@ -23,7 +23,7 @@ export function loadBindingArchive(archivePath=defaultArchive,withReferences=fal
     catch(error) { if(error.code!=='ENOENT') throw error; }
   }
   const rows=name=>namedArchiveRows(manifest.dump.path,name);
-  const archive={receipts:rows('journal_provider_result_receipts'),
+  const archive={manifest,receipts:rows('journal_provider_result_receipts'),
     bindings:rows('expected_roster_catalogue_bindings'),teams:rows('teams'),schedules:rows('upcoming_source_observations'),
     aliases:aliasAudit.pandaAliases,metadata:metadata.rows,scopes:manifest.scopes,details,
     evidence:{manifestSha256:sha(manifestBytes),dumpSha256:manifest.dump.sha256,metadataSha256:manifest.metadata.sha256,
