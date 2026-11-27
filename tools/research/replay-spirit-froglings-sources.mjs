@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {execFileSync} from 'node:child_process';
+import {readArchiveTable} from './bo3-archive-dump.mjs';
 import {readFileSync} from 'node:fs';
 import {checkPandaSeriesResult} from '../../apps/api/dist/modules/upcoming/series-result.js';
 
@@ -14,12 +14,7 @@ const mapDigests = {
 export function loadSources(dump, details) {
   assert.equal(sha(readFileSync(dump)), '6403c3a93354e248d844f0a9fe15732f47be9d2d8c40ede5d2ebd9afccd98668');
   // Read only COPY text for the four named tables. No SQL from the dump is executed.
-  function rows(table) {
-    const copy = execFileSync(process.env.PG_RESTORE || 'pg_restore', ['-a','-t',table,'-f','-',dump],
-      {encoding:'utf8',maxBuffer:128 * 1024 * 1024});
-    return copy.split(/\r?\n/).filter(line => /^[a-f0-9-]+\t/.test(line)).map(line =>
-      line.split('\t').map(field => field.replace(/\\([\\nrt])/g, (_, c) => ({n:'\n',r:'\r',t:'\t','\\':'\\'})[c])));
-  }
+  const rows = table => readArchiveTable(dump,table).rows;
   function only(matches) {
     assert.equal(matches.length, 1, 'archive selection must be unique');
     return matches[0];
