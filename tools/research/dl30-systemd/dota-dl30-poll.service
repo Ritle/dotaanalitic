@@ -1,0 +1,18 @@
+[Unit]
+Description=Collect DreamLeague 30 BO3 receipts
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=dota-dl30
+Group=dota-dl30
+StateDirectory=dota-dl30
+StateDirectoryMode=0700
+WorkingDirectory=/opt/dota-dl30
+ExecStart=/usr/bin/env node tools/research/bo3-live-timing.mjs poll /var/lib/dota-dl30/receipts
+TimeoutStartSec=5min
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

@@ -1,0 +1,10 @@
+[Unit]
+Description=DreamLeague 30 BO3 final report schedule
+
+[Timer]
+OnCalendar=2026-12-08 00:10:00 UTC
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

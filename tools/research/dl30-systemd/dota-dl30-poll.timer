@@ -1,0 +1,10 @@
+[Unit]
+Description=DreamLeague 30 BO3 observation schedule
+
+[Timer]
+OnCalendar=2026-12-02..07 *:00,20,40:00 UTC
+AccuracySec=1s
+Persistent=false
+
+[Install]
+WantedBy=timers.target
