@@ -26,8 +26,8 @@ export function checkCanonicalMaps(games:Game[],maps:CanonicalMap[]) {
     const positions=maps.map(m=>m.position);
     const known=maps.every(m=>m.number_verified && m.position!==null && m.position>=1 && m.position<=games.length)
       && new Set(positions).size===maps.length;
-    const missing=games.findIndex((_,i)=>!positions.includes(i+1));
-    return unverified('SERIES_MAP_MISSING',known && missing>=0?missing+1:undefined);
+    const missing=games.flatMap((_,i)=>positions.includes(i+1)?[]:[i+1]);
+    return unverified('SERIES_MAP_MISSING',known && missing.length===1?missing[0]:undefined);
   }
   if(!games.length || maps.length!==games.length || new Set(maps.map(m=>m.id)).size!==maps.length)
     return unverified('SERIES_MAP_SET_CONFLICT');

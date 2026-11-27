@@ -30,7 +30,9 @@ async function check() {
 </script>
 
 <template>
-  <SeriesScoreSummary :result="result"/>
+  <div aria-live="polite" aria-atomic="true">
+    <SeriesScoreSummary :result="result"/>
+  </div>
   <button v-if="accountAccess?.role==='owner'" :disabled="busy" @click="check">{{ busy?'Проверяем…':'Проверить счёт' }}</button>
   <span v-if="failed" role="alert">Не удалось обновить счёт. Попробуйте позже.</span>
   <SeriesDecisionHistory :match-id="matchId"/>

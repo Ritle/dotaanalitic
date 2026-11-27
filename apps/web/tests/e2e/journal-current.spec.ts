@@ -44,9 +44,12 @@ test('BO3 shows an empty state, then one row with lazily loaded versions',async(
  const revision=(n:number)=>({id:String(100+n),revision:n,snapshot,countsInMetrics:false});
  let populated=false,refreshes=0;
  const score={receiptId:'901',sourceSha256:'d'.repeat(64),fetchedAt:checkedAt,scoreA:1,scoreB:2};
- const result=(version=refreshes)=>version===1?{...score,state:'verified',seriesId:'321',bindingBasis:'direct',pairReviewId:'20',
-  maps:[1,2,3].map(n=>({providerGameId:String(100+n),matchId:String(200+n),outcomeReceiptId:String(300+n)}))}
-  :{...score,state:'provider',reason:'SERIES_MAP_WINNER_CONFLICT',mapNumber:2};
+ const result=(version=refreshes)=>{
+  if(version===1) return {...score,state:'provider',reason:'SERIES_MAP_MISSING',mapNumber:2};
+  if(version===2) return {...score,state:'verified',seriesId:'321',bindingBasis:'direct',pairReviewId:'20',
+   maps:[1,2,3].map(n=>({providerGameId:String(100+n),matchId:String(200+n),outcomeReceiptId:String(300+n)}))};
+  return {...score,state:'provider',reason:'SERIES_MAP_WINNER_CONFLICT',mapNumber:2};
+ };
  const historyQueries:string[]=[];
  await page.route('**/health',r=>r.fulfill({json:{status:'ok'}}));
  await page.route('**/api/v1/**',r=>{
@@ -63,7 +66,7 @@ test('BO3 shows an empty state, then one row with lazily loaded versions',async(
     {items:[revision(1)],nextBeforeRevision:null}:{items:[revision(2)],nextBeforeRevision:2}});
   }
   if(url.pathname===journal+'/series/'+matchId+'/result/history'){
-   return r.fulfill({json:{items:[2,1].filter(n=>n<=refreshes).map(n=>({revision:n,attemptRevision:2,
+   return r.fulfill({json:{items:[3,2,1].filter(n=>n<=refreshes).map(n=>({revision:n,attemptRevision:2,
     checkedAt,result:result(n)})),nextBeforeRevision:null}});
   }
   if(url.pathname===journal+'/current') return r.fulfill({json:{readAt:checkedAt,items:[],nextCursor:null}});
@@ -85,10 +88,13 @@ test('BO3 shows an empty state, then one row with lazily loaded versions',async(
  await expect(row).toContainText('Счёт ещё не получен');
  await row.getByRole('button',{name:'Проверить счёт'}).click();
  await expect(row).toContainText('1:2');
- await expect(row).toContainText('Подтверждено по pro-картам OpenDota (3)');
+ await expect(row).toContainText('Счёт PandaScore · сверка по картам не завершена');
+ await expect(row).toContainText('Карта 2. Нет данных в OpenDota.');
+ await row.getByRole('button',{name:'Проверить счёт'}).click();
+ await expect(row).toContainText('Счёт подтверждён по картам OpenDota (3)');
  await row.getByRole('button',{name:'Проверить счёт'}).click();
  await expect(row).toContainText('Карта 2. Источники указывают разных победителей карты.');
- await expect(row).not.toContainText('Подтверждено по pro-картам');
+ await expect(row).not.toContainText('Счёт подтверждён по картам OpenDota');
  await expect(row).toContainText('1:2');
  expect(historyQueries).toEqual([]);
  await row.getByText('Версии расчёта',{exact:true}).focus();
@@ -99,9 +105,10 @@ test('BO3 shows an empty state, then one row with lazily loaded versions',async(
  expect(historyQueries).toEqual(['?asOf=102','?asOf=102&beforeRevision=2']);
  await row.getByText('История проверок счёта',{exact:true}).click();
  const decisions=row.getByRole('list',{name:'Сохранённые проверки'});
- await expect(decisions.getByRole('listitem')).toHaveCount(2);
+ await expect(decisions.getByRole('listitem')).toHaveCount(3);
  await expect(decisions.getByRole('listitem').first()).toContainText('Карта 2. Источники указывают разных победителей');
- await expect(decisions.getByRole('listitem').last()).toContainText('Подтверждено по pro-картам OpenDota (3)');
+ await expect(decisions.getByRole('listitem').nth(1)).toContainText('Счёт подтверждён по картам OpenDota (3)');
+ await expect(decisions.getByRole('listitem').last()).toContainText('Карта 2. Нет данных в OpenDota.');
  await page.setViewportSize({width:360,height:800});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });

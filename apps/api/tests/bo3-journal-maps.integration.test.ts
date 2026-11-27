@@ -64,7 +64,8 @@ test.each([2, 3])('refresh and reread a %i-map BO3 without a first-map target or
     };
     expect(await history()).toEqual([]);
     const [initial,duplicate]=await Promise.all([check(),check()]);
-    expect(initial).toMatchObject({state:'provider',scoreA:2,scoreB:count-2,reason:'SERIES_MAP_MISSING',mapNumber:2});
+    expect(initial).toMatchObject({state:'provider',scoreA:2,scoreB:count-2,reason:'SERIES_MAP_MISSING'});
+    expect(initial.mapNumber).toBe(count===2?2:undefined);
     expect(duplicate).toEqual(initial);
     expect(await history()).toMatchObject([{revision:1,attemptRevision:1,result:initial}]);
     const ids = [maps.matchId, await maps.addSecondMap()];

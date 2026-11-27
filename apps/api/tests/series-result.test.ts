@@ -30,6 +30,7 @@ test('whole-series reconciliation checks identity, number, time and winner for e
   expect(checkCanonicalMaps(games,[maps[0]!,{...maps[1]!,...patch},maps[2]!]).state).toBe('provider');
  }
  expect(checkCanonicalMaps(games,maps.slice(1))).toMatchObject({state:'provider',reason:'SERIES_MAP_MISSING',mapNumber:1});
+ expect(checkCanonicalMaps(games,maps.slice(0,1))).toEqual({state:'provider',reason:'SERIES_MAP_MISSING'});
  expect(checkCanonicalMaps(games,maps.map(m=>({...m,first_id:'888'})))).toMatchObject({state:'provider',reason:'BINDING_CONFLICT'});
  const direct=maps.map(m=>({...m,first_id:null}));
  expect(checkCanonicalMaps(games.slice(0,2),direct)).toMatchObject({state:'provider',reason:'SERIES_MAP_SET_CONFLICT'});
