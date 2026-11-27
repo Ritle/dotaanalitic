@@ -59,7 +59,7 @@ function metrics(rows) {
     deltaBrier:after.brier-before.brier,deltaLogLoss:after.logLoss-before.logLoss};
 }
 
-async function paired(gatePath, resultsPath, sourcePath) {
+export async function paired(gatePath, resultsPath, sourcePath, inspectHistory) {
   const [inventory,gate,results] = await Promise.all([loadInventory(),pinned(gatePath,gateSha),pinned(resultsPath,resultsSha)]);
   assert.equal(gate.inventorySha,inventorySha);
   assert.deepEqual(await deriveGate(gate.inputs,inventory),{allowed:gate.allowed,held:gate.held});
@@ -101,10 +101,12 @@ async function paired(gatePath, resultsPath, sourcePath) {
     assert.equal(t.timelyIds.length,0);
     const added=t.additionalIds.filter(id=>history.has(id));
     for (const id of added) usedIds.add(id);
-    const estimate=replayRolling([...used,...added.map(id=>history.get(id))],[],target,reasons);
+    const additions = added.map(id=>history.get(id));
+    const estimate=replayRolling([...used,...additions],[],target,reasons);
     assert(Number.isFinite(estimate.difference));
     const after=eloLink(estimate.difference);
     if(!added.length) assert.equal(after,before,'unchanged history produced a different probability');
+    inspectHistory?.({seriesId,target,used,additions,reasons,before,after});
     forecasts.set(seriesId,{before,after,added});
   });
   assert.equal(sha(JSON.stringify(baseline,null,2)+'\n'),baselineSha,'old replay differs');

@@ -51,7 +51,7 @@ function seriesEntry(group,entries){
     allocations,replacement:counts.some(side=>side.size>5)};
 }
 // The background always updates per map. Tournament updates wait for full series release.
-export function replayRolling(background,updates,target,baselineReasons=[],mode='per_map'){
+export function replayRolling(background,updates,target,baselineReasons=[],mode='per_map',inspectStart){
   assert(['per_map','per_series'].includes(mode));
   const events=[],seen=new Set(),own=new Set(target.mapIds),cutoff=BigInt(target.cutoffAtUs);
   const replacements=[];
@@ -90,7 +90,9 @@ export function replayRolling(background,updates,target,baselineReasons=[],mode=
   const mean=players=>players.reduce((sum,p)=>sum+state(p.playerId).rating,0)/5;
   for(const {entry,kind} of events){
     if(kind===0){
-      deltas.set(entry.id,k*(Number(entry.won)-eloLink(mean(entry.a)-mean(entry.b))));
+      const delta=k*(Number(entry.won)-eloLink(mean(entry.a)-mean(entry.b)));
+      deltas.set(entry.id,delta);
+      if(inspectStart) inspectStart(entry,delta,playerId=>state(playerId).n);
       continue;
     }
     const delta=deltas.get(entry.id);assert(Number.isFinite(delta));

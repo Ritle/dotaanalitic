@@ -1,0 +1,1158 @@
+{
+  "format": "bo3-opponent-history-diagnostic-v1-summary",
+  "reportSha256": "eb055aec0a5913cb25c43e8e7a6a3f70ca8449d86293eb04e5cfa702ea47ab56",
+  "purpose": "conditional_development",
+  "deployable": false,
+  "registration": "0b6f5a3",
+  "parentSha": "c5241e3102c5a012d8f95482513b72d3dba9d095402a9501d057865e427f3910",
+  "minimum": 5,
+  "allSeries": {
+    "scores": {
+      "base": {
+        "n": 143,
+        "correct": 90,
+        "ties": 0,
+        "brier": 0.219470866235821,
+        "logLoss": 0.6280325815338836
+      },
+      "shortOnly": {
+        "n": 143,
+        "correct": 87,
+        "ties": 0,
+        "brier": 0.22241876291357612,
+        "logLoss": 0.6346530305741472
+      },
+      "establishedOnly": {
+        "n": 143,
+        "correct": 89,
+        "ties": 0,
+        "brier": 0.22273275862073508,
+        "logLoss": 0.6347226125437373
+      },
+      "all": {
+        "n": 143,
+        "correct": 88,
+        "ties": 0,
+        "brier": 0.22462107069478954,
+        "logLoss": 0.6392642449161187
+      }
+    },
+    "contributions": {
+      "brier": {
+        "short": 0.0024181043759047977,
+        "established": 0.0027321000830637515
+      },
+      "logLoss": {
+        "short": 0.005581040706322482,
+        "established": 0.005650622675912542
+      }
+    },
+    "mapGroups": {
+      "short": {
+        "uses": 373,
+        "distinct": 79,
+        "deltaBrier": 0.003314189150057336,
+        "deltaLogLoss": 0.007150876432510078
+      },
+      "mixed": {
+        "uses": 0,
+        "distinct": 0,
+        "deltaBrier": 0,
+        "deltaLogLoss": 0
+      },
+      "established": {
+        "uses": 428,
+        "distinct": 71,
+        "deltaBrier": 0.0018360153089111706,
+        "deltaLogLoss": 0.004080786949724999
+      }
+    },
+    "updates": {
+      "short": {
+        "won": {
+          "playerMapSeriesUses": 1182,
+          "meanPlayerEloDelta": 12.837980928956059
+        },
+        "lost": {
+          "playerMapSeriesUses": 519,
+          "meanPlayerEloDelta": -19.964508574809926
+        }
+      },
+      "established": {
+        "won": {
+          "playerMapSeriesUses": 1556,
+          "meanPlayerEloDelta": 11.713232217166647
+        },
+        "lost": {
+          "playerMapSeriesUses": 522,
+          "meanPlayerEloDelta": -18.2427234106699
+        }
+      }
+    },
+    "distinctMaps": 145
+  },
+  "changedSeries": {
+    "scores": {
+      "base": {
+        "n": 60,
+        "correct": 44,
+        "ties": 0,
+        "brier": 0.19629654943246785,
+        "logLoss": 0.5771905887335154
+      },
+      "shortOnly": {
+        "n": 60,
+        "correct": 41,
+        "ties": 0,
+        "brier": 0.2033223698477842,
+        "logLoss": 0.5929693256128096
+      },
+      "establishedOnly": {
+        "n": 60,
+        "correct": 43,
+        "ties": 0,
+        "brier": 0.20407072628317943,
+        "logLoss": 0.5931351626403334
+      },
+      "all": {
+        "n": 60,
+        "correct": 42,
+        "ties": 0,
+        "brier": 0.2085712033930094,
+        "logLoss": 0.6039593864611759
+      }
+    },
+    "contributions": {
+      "brier": {
+        "short": 0.005763148762573167,
+        "established": 0.0065115051979683924
+      },
+      "logLoss": {
+        "short": 0.01330148035006834,
+        "established": 0.013467317377592158
+      }
+    },
+    "mapGroups": {
+      "short": {
+        "uses": 373,
+        "distinct": 79,
+        "deltaBrier": 0.007898817474303316,
+        "deltaLogLoss": 0.01704292216414902
+      },
+      "mixed": {
+        "uses": 0,
+        "distinct": 0,
+        "deltaBrier": 0,
+        "deltaLogLoss": 0
+      },
+      "established": {
+        "uses": 428,
+        "distinct": 71,
+        "deltaBrier": 0.00437583648623829,
+        "deltaLogLoss": 0.009725875563511248
+      }
+    },
+    "updates": {
+      "short": {
+        "won": {
+          "playerMapSeriesUses": 1182,
+          "meanPlayerEloDelta": 12.837980928956059
+        },
+        "lost": {
+          "playerMapSeriesUses": 519,
+          "meanPlayerEloDelta": -19.964508574809926
+        }
+      },
+      "established": {
+        "won": {
+          "playerMapSeriesUses": 1556,
+          "meanPlayerEloDelta": 11.713232217166647
+        },
+        "lost": {
+          "playerMapSeriesUses": 522,
+          "meanPlayerEloDelta": -18.2427234106699
+        }
+      }
+    },
+    "distinctMaps": 145
+  },
+  "byEdition": {
+    "19696": {
+      "scores": {
+        "base": {
+          "n": 31,
+          "correct": 23,
+          "ties": 0,
+          "brier": 0.19687997691662126,
+          "logLoss": 0.5783872295444025
+        },
+        "shortOnly": {
+          "n": 31,
+          "correct": 20,
+          "ties": 0,
+          "brier": 0.20814914476851507,
+          "logLoss": 0.6031536341801778
+        },
+        "establishedOnly": {
+          "n": 31,
+          "correct": 23,
+          "ties": 0,
+          "brier": 0.20658598171580475,
+          "logLoss": 0.5988361346272896
+        },
+        "all": {
+          "n": 31,
+          "correct": 23,
+          "ties": 0,
+          "brier": 0.2133387852753432,
+          "logLoss": 0.6148236310691559
+        }
+      },
+      "contributions": {
+        "brier": {
+          "short": 0.009010985705716124,
+          "established": 0.007447822653005809
+        },
+        "logLoss": {
+          "short": 0.020376950538820826,
+          "established": 0.016059450985932644
+        }
+      },
+      "mapGroups": {
+        "short": {
+          "uses": 297,
+          "distinct": 36,
+          "deltaBrier": 0.012620501999326997,
+          "deltaLogLoss": 0.026704321517290703
+        },
+        "mixed": {
+          "uses": 0,
+          "distinct": 0,
+          "deltaBrier": 0,
+          "deltaLogLoss": 0
+        },
+        "established": {
+          "uses": 277,
+          "distinct": 32,
+          "deltaBrier": 0.003838306359394979,
+          "deltaLogLoss": 0.009732080007462751
+        }
+      },
+      "updates": {
+        "short": {
+          "won": {
+            "playerMapSeriesUses": 978,
+            "meanPlayerEloDelta": 12.843144048821973
+          },
+          "lost": {
+            "playerMapSeriesUses": 477,
+            "meanPlayerEloDelta": -20.195446842928423
+          }
+        },
+        "established": {
+          "won": {
+            "playerMapSeriesUses": 1131,
+            "meanPlayerEloDelta": 11.992742340961339
+          },
+          "lost": {
+            "playerMapSeriesUses": 240,
+            "meanPlayerEloDelta": -17.986095410229897
+          }
+        }
+      },
+      "distinctMaps": 63
+    },
+    "19719": {
+      "scores": {
+        "base": {
+          "n": 21,
+          "correct": 16,
+          "ties": 0,
+          "brier": 0.18633989495624367,
+          "logLoss": 0.5563905014185989
+        },
+        "shortOnly": {
+          "n": 21,
+          "correct": 16,
+          "ties": 0,
+          "brier": 0.18892056756773315,
+          "logLoss": 0.5626545958794835
+        },
+        "establishedOnly": {
+          "n": 21,
+          "correct": 16,
+          "ties": 0,
+          "brier": 0.18768956699269773,
+          "logLoss": 0.5587140805827617
+        },
+        "all": {
+          "n": 21,
+          "correct": 16,
+          "ties": 0,
+          "brier": 0.18935602754199302,
+          "logLoss": 0.5631090166494582
+        }
+      },
+      "contributions": {
+        "brier": {
+          "short": 0.0021235665803923803,
+          "established": 0.0008925660053569623
+        },
+        "logLoss": {
+          "short": 0.005329515263790552,
+          "established": 0.0013889999670687603
+        }
+      },
+      "mapGroups": {
+        "short": {
+          "uses": 30,
+          "distinct": 5,
+          "deltaBrier": 0.002762228066692184,
+          "deltaLogLoss": 0.006473213171496535
+        },
+        "mixed": {
+          "uses": 0,
+          "distinct": 0,
+          "deltaBrier": 0,
+          "deltaLogLoss": 0
+        },
+        "established": {
+          "uses": 106,
+          "distinct": 16,
+          "deltaBrier": 0.0002539045190571622,
+          "deltaLogLoss": 0.0002453020593628825
+        }
+      },
+      "updates": {
+        "short": {
+          "won": {
+            "playerMapSeriesUses": 120,
+            "meanPlayerEloDelta": 13.14467082223232
+          },
+          "lost": {
+            "playerMapSeriesUses": 30,
+            "meanPlayerEloDelta": -17.71821739849469
+          }
+        },
+        "established": {
+          "won": {
+            "playerMapSeriesUses": 280,
+            "meanPlayerEloDelta": 11.690162195575102
+          },
+          "lost": {
+            "playerMapSeriesUses": 202,
+            "meanPlayerEloDelta": -19.094689691470595
+          }
+        }
+      },
+      "distinctMaps": 21
+    },
+    "19785": {
+      "scores": {
+        "base": {
+          "n": 8,
+          "correct": 5,
+          "ties": 0,
+          "brier": 0.2201719859314615,
+          "logLoss": 0.6271538347929848
+        },
+        "shortOnly": {
+          "n": 8,
+          "correct": 5,
+          "ties": 0,
+          "brier": 0.2224233480150855,
+          "logLoss": 0.6330812954642386
+        },
+        "establishedOnly": {
+          "n": 8,
+          "correct": 4,
+          "ties": 0,
+          "brier": 0.23732465461927083,
+          "logLoss": 0.661399236592003
+        },
+        "all": {
+          "n": 8,
+          "correct": 3,
+          "ties": 0,
+          "brier": 0.24053666020788383,
+          "logLoss": 0.6690926593610111
+        }
+      },
+      "contributions": {
+        "brier": {
+          "short": 0.0027316838361185064,
+          "established": 0.017632990440303822
+        },
+        "logLoss": {
+          "short": 0.006810441720131011,
+          "established": 0.03512838284789532
+        }
+      },
+      "mapGroups": {
+        "short": {
+          "uses": 46,
+          "distinct": 38,
+          "deltaBrier": 0.0030858371348157906,
+          "deltaLogLoss": 0.0073504857764377166
+        },
+        "mixed": {
+          "uses": 0,
+          "distinct": 0,
+          "deltaBrier": 0,
+          "deltaLogLoss": 0
+        },
+        "established": {
+          "uses": 45,
+          "distinct": 23,
+          "deltaBrier": 0.01727883714160658,
+          "deltaLogLoss": 0.03458833879158861
+        }
+      },
+      "updates": {
+        "short": {
+          "won": {
+            "playerMapSeriesUses": 84,
+            "meanPlayerEloDelta": 12.339739042979772
+          },
+          "lost": {
+            "playerMapSeriesUses": 12,
+            "meanPlayerEloDelta": -16.400440357887607
+          }
+        },
+        "established": {
+          "won": {
+            "playerMapSeriesUses": 145,
+            "meanPlayerEloDelta": 9.57760225877918
+          },
+          "lost": {
+            "playerMapSeriesUses": 80,
+            "meanPlayerEloDelta": -16.861392552968194
+          }
+        }
+      },
+      "distinctMaps": 61
+    }
+  },
+  "series": [
+    {
+      "edition": "19696",
+      "seriesId": "1098540",
+      "cutoffAt": "2026-05-17T09:55:05.000Z",
+      "teamAWon": true,
+      "base": 0.7420247604108139,
+      "shortOnly": 0.7594847204285353,
+      "establishedOnly": 0.6926213443077153,
+      "all": 0.7079162545961514,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 3
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1096965",
+      "cutoffAt": "2026-05-13T09:55:59.000Z",
+      "teamAWon": true,
+      "base": 0.5965441610270446,
+      "shortOnly": 0.6187919491122253,
+      "establishedOnly": 0.5366765771761749,
+      "all": 0.5547427961573349,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 3
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097656",
+      "cutoffAt": "2026-05-15T09:55:03.000Z",
+      "teamAWon": true,
+      "base": 0.6544555874050378,
+      "shortOnly": 0.6752484187107143,
+      "establishedOnly": 0.597381529668938,
+      "all": 0.6147797403027092,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 3
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098161",
+      "cutoffAt": "2026-05-16T13:26:01.000Z",
+      "teamAWon": true,
+      "base": 0.6972911151771946,
+      "shortOnly": 0.7166224460647601,
+      "establishedOnly": 0.6434375276312085,
+      "all": 0.6599783330656107,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 3
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097380",
+      "cutoffAt": "2026-05-14T13:50:06.000Z",
+      "teamAWon": false,
+      "base": 0.6623652230360314,
+      "shortOnly": 0.6411858415491107,
+      "establishedOnly": 0.7146279474876172,
+      "all": 0.6995353231590911,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 3
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097124",
+      "cutoffAt": "2026-05-13T16:55:01.000Z",
+      "teamAWon": false,
+      "base": 0.4646456132922018,
+      "shortOnly": 0.48792325969633205,
+      "establishedOnly": 0.4047360277146804,
+      "all": 0.422410040869101,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 3
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097798",
+      "cutoffAt": "2026-05-15T16:55:01.000Z",
+      "teamAWon": true,
+      "base": 0.511275835498039,
+      "shortOnly": 0.4879456885822023,
+      "establishedOnly": 0.5718068639807958,
+      "all": 0.5538762117058319,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 3
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098673",
+      "cutoffAt": "2026-05-17T13:57:00.000Z",
+      "teamAWon": false,
+      "base": 0.6015098458372413,
+      "shortOnly": 0.5577588569060081,
+      "establishedOnly": 0.5971025261498694,
+      "all": 0.5560594383011818,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098054",
+      "cutoffAt": "2026-05-16T09:55:05.000Z",
+      "teamAWon": true,
+      "base": 0.4574360263011042,
+      "shortOnly": 0.4292216008235376,
+      "establishedOnly": 0.2983351676250518,
+      "all": 0.2989937993799846,
+      "addedMaps": 32,
+      "shortOrMixedMaps": 18
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097037",
+      "cutoffAt": "2026-05-13T13:33:32.000Z",
+      "teamAWon": true,
+      "base": 0.6002415188184784,
+      "shortOnly": 0.3575436532961586,
+      "establishedOnly": 0.5477962258924544,
+      "all": 0.3754686628170204,
+      "addedMaps": 21,
+      "shortOrMixedMaps": 13
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098321",
+      "cutoffAt": "2026-05-16T18:15:00.000Z",
+      "teamAWon": false,
+      "base": 0.2786995487583966,
+      "shortOnly": 0.24404851632808822,
+      "establishedOnly": 0.27502506335268234,
+      "all": 0.24278020112435722,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097727",
+      "cutoffAt": "2026-05-15T13:30:31.000Z",
+      "teamAWon": true,
+      "base": 0.7671008233300158,
+      "shortOnly": 0.7460773682771048,
+      "establishedOnly": 0.6246562113677658,
+      "all": 0.6253478764532737,
+      "addedMaps": 32,
+      "shortOrMixedMaps": 18
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098656",
+      "cutoffAt": "2026-05-17T13:39:04.000Z",
+      "teamAWon": true,
+      "base": 0.8543523192882946,
+      "shortOnly": 0.6849555387075282,
+      "establishedOnly": 0.8255558126300294,
+      "all": 0.7013752052433228,
+      "addedMaps": 21,
+      "shortOrMixedMaps": 13
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097300",
+      "cutoffAt": "2026-05-14T09:55:00.000Z",
+      "teamAWon": false,
+      "base": 0.6570141111792619,
+      "shortOnly": 0.6962925282381776,
+      "establishedOnly": 0.6611379875070842,
+      "all": 0.6977469235727322,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097427",
+      "cutoffAt": "2026-05-14T16:55:07.000Z",
+      "teamAWon": false,
+      "base": 0.4209945415142755,
+      "shortOnly": 0.37792127551651117,
+      "establishedOnly": 0.4165273534685493,
+      "all": 0.3763035543170727,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098053",
+      "cutoffAt": "2026-05-16T09:56:12.000Z",
+      "teamAWon": true,
+      "base": 0.8016756398934658,
+      "shortOnly": 0.7715548290441752,
+      "establishedOnly": 0.7987414357513625,
+      "all": 0.770338688688935,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097097",
+      "cutoffAt": "2026-05-13T15:20:11.000Z",
+      "teamAWon": true,
+      "base": 0.5599825291741993,
+      "shortOnly": 0.4867640187589525,
+      "establishedOnly": 0.3898853826154003,
+      "all": 0.35123797119768213,
+      "addedMaps": 40,
+      "shortOrMixedMaps": 20
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097728",
+      "cutoffAt": "2026-05-15T13:25:01.000Z",
+      "teamAWon": false,
+      "base": 0.693860839881025,
+      "shortOnly": 0.41242003794331966,
+      "establishedOnly": 0.6412308761096223,
+      "all": 0.4285590278921488,
+      "addedMaps": 29,
+      "shortOrMixedMaps": 15
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098659",
+      "cutoffAt": "2026-05-17T13:42:01.000Z",
+      "teamAWon": true,
+      "base": 0.7091186365002834,
+      "shortOnly": 0.6849789400556474,
+      "establishedOnly": 0.5514517374213463,
+      "all": 0.5522293789766572,
+      "addedMaps": 32,
+      "shortOrMixedMaps": 18
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097428",
+      "cutoffAt": "2026-05-14T16:56:30.000Z",
+      "teamAWon": true,
+      "base": 0.8127909205373183,
+      "shortOnly": 0.6167402276284983,
+      "establishedOnly": 0.7779132193403161,
+      "all": 0.6348196981206057,
+      "addedMaps": 21,
+      "shortOrMixedMaps": 13
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098307",
+      "cutoffAt": "2026-05-16T17:38:00.000Z",
+      "teamAWon": false,
+      "base": 0.6364023730739983,
+      "shortOnly": 0.6104643148960347,
+      "establishedOnly": 0.479527675071635,
+      "all": 0.47932424643947125,
+      "addedMaps": 32,
+      "shortOrMixedMaps": 18
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098052",
+      "cutoffAt": "2026-05-16T09:55:00.000Z",
+      "teamAWon": true,
+      "base": 0.7571143768119459,
+      "shortOnly": 0.5360400738578465,
+      "establishedOnly": 0.7154947616030818,
+      "all": 0.5551807349369726,
+      "addedMaps": 21,
+      "shortOrMixedMaps": 13
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097426",
+      "cutoffAt": "2026-05-14T16:55:02.000Z",
+      "teamAWon": false,
+      "base": 0.23944784513401068,
+      "shortOnly": 0.21924564518649964,
+      "establishedOnly": 0.13701837403127673,
+      "all": 0.13739060229817535,
+      "addedMaps": 32,
+      "shortOrMixedMaps": 18
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1098281",
+      "cutoffAt": "2026-05-16T17:01:00.000Z",
+      "teamAWon": true,
+      "base": 0.6407379662415245,
+      "shortOnly": 0.8279377315161989,
+      "establishedOnly": 0.6885329540867778,
+      "all": 0.8166579182922186,
+      "addedMaps": 21,
+      "shortOrMixedMaps": 13
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1097299",
+      "cutoffAt": "2026-05-14T09:54:58.000Z",
+      "teamAWon": false,
+      "base": 0.35959082999571296,
+      "shortOnly": 0.5362793758236747,
+      "establishedOnly": 0.3031921113431937,
+      "all": 0.4063367495532375,
+      "addedMaps": 50,
+      "shortOrMixedMaps": 26
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099821",
+      "cutoffAt": "2026-05-20T17:57:05.000Z",
+      "teamAWon": false,
+      "base": 0.700800239658904,
+      "shortOnly": 0.7370709908215527,
+      "establishedOnly": 0.7046343297020304,
+      "all": 0.7384034726688129,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099727",
+      "cutoffAt": "2026-05-20T13:39:01.000Z",
+      "teamAWon": true,
+      "base": 0.7606650381165946,
+      "shortOnly": 0.777242142194261,
+      "establishedOnly": 0.7134528114895102,
+      "all": 0.7281180555535934,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 3
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1099987",
+      "cutoffAt": "2026-05-21T09:55:59.000Z",
+      "teamAWon": false,
+      "base": 0.4574360263011042,
+      "shortOnly": 0.4344370754776445,
+      "establishedOnly": 0.31426385234652593,
+      "all": 0.3091148862653604,
+      "addedMaps": 28,
+      "shortOrMixedMaps": 17
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100407",
+      "cutoffAt": "2026-05-22T10:02:22.000Z",
+      "teamAWon": false,
+      "base": 0.34298588882073805,
+      "shortOnly": 0.3037074717618225,
+      "establishedOnly": 0.33886201249291587,
+      "all": 0.30225307642726784,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100511",
+      "cutoffAt": "2026-05-22T14:55:04.000Z",
+      "teamAWon": false,
+      "base": 0.7671008233300158,
+      "shortOnly": 0.749269181856899,
+      "establishedOnly": 0.6640000032858326,
+      "all": 0.6456656569269188,
+      "addedMaps": 23,
+      "shortOrMixedMaps": 15
+    },
+    {
+      "edition": "19696",
+      "seriesId": "1100890",
+      "cutoffAt": "2026-05-23T09:55:22.000Z",
+      "teamAWon": true,
+      "base": 0.66248011864924,
+      "shortOnly": 0.6374414658003676,
+      "establishedOnly": 0.5407902785374618,
+      "all": 0.5181212083928457,
+      "addedMaps": 19,
+      "shortOrMixedMaps": 11
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130024",
+      "cutoffAt": "2026-08-13T03:03:26.000Z",
+      "teamAWon": true,
+      "base": 0.6389070299949359,
+      "shortOnly": 0.6389070299949359,
+      "establishedOnly": 0.6557594088526401,
+      "all": 0.6557594088526401,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 0
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130027",
+      "cutoffAt": "2026-08-13T03:33:30.000Z",
+      "teamAWon": true,
+      "base": 0.7648202859275293,
+      "shortOnly": 0.749759061740672,
+      "establishedOnly": 0.7513128099761082,
+      "all": 0.7374756918064858,
+      "addedMaps": 6,
+      "shortOrMixedMaps": 3
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130051",
+      "cutoffAt": "2026-08-13T07:18:50.000Z",
+      "teamAWon": true,
+      "base": 0.5477054564499994,
+      "shortOnly": 0.5477054564499994,
+      "establishedOnly": 0.5237398936045803,
+      "all": 0.5237398936045803,
+      "addedMaps": 2,
+      "shortOrMixedMaps": 0
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130045",
+      "cutoffAt": "2026-08-13T05:57:49.000Z",
+      "teamAWon": true,
+      "base": 0.5960326477712856,
+      "shortOnly": 0.5648882940325325,
+      "establishedOnly": 0.6416953387019517,
+      "all": 0.6150452840051995,
+      "addedMaps": 5,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130053",
+      "cutoffAt": "2026-08-13T07:18:12.000Z",
+      "teamAWon": true,
+      "base": 0.8218138015845424,
+      "shortOnly": 0.8218138015845424,
+      "establishedOnly": 0.8184142764451913,
+      "all": 0.8184142764451913,
+      "addedMaps": 3,
+      "shortOrMixedMaps": 0
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130063",
+      "cutoffAt": "2026-08-13T09:17:12.000Z",
+      "teamAWon": false,
+      "base": 0.32709325860141547,
+      "shortOnly": 0.345382590294282,
+      "establishedOnly": 0.36034499636633016,
+      "all": 0.3772750861751662,
+      "addedMaps": 14,
+      "shortOrMixedMaps": 3
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130282",
+      "cutoffAt": "2026-08-14T02:01:23.000Z",
+      "teamAWon": true,
+      "base": 0.43757158413379943,
+      "shortOnly": 0.43757158413379943,
+      "establishedOnly": 0.4140138891442104,
+      "all": 0.4140138891442104,
+      "addedMaps": 2,
+      "shortOrMixedMaps": 0
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130279",
+      "cutoffAt": "2026-08-14T02:00:25.000Z",
+      "teamAWon": false,
+      "base": 0.40217263726042796,
+      "shortOnly": 0.37183404529716124,
+      "establishedOnly": 0.4552183262281407,
+      "all": 0.4270817009181811,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130301",
+      "cutoffAt": "2026-08-14T04:11:37.000Z",
+      "teamAWon": true,
+      "base": 0.32660110323184877,
+      "shortOnly": 0.32660110323184877,
+      "establishedOnly": 0.343041675694185,
+      "all": 0.343041675694185,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 0
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130312",
+      "cutoffAt": "2026-08-14T06:10:26.000Z",
+      "teamAWon": false,
+      "base": 0.4624314288094644,
+      "shortOnly": 0.44213018140202903,
+      "establishedOnly": 0.44417799963346644,
+      "all": 0.42630092186466945,
+      "addedMaps": 6,
+      "shortOrMixedMaps": 3
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130317",
+      "cutoffAt": "2026-08-14T07:14:12.000Z",
+      "teamAWon": false,
+      "base": 0.43748581579311857,
+      "shortOnly": 0.4062937525371273,
+      "establishedOnly": 0.48560312090732793,
+      "all": 0.45716444786152555,
+      "addedMaps": 5,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130324",
+      "cutoffAt": "2026-08-14T08:36:26.000Z",
+      "teamAWon": true,
+      "base": 0.5977435667553517,
+      "shortOnly": 0.5977435667553517,
+      "establishedOnly": 0.6152419951587748,
+      "all": 0.6152419951587748,
+      "addedMaps": 5,
+      "shortOrMixedMaps": 0
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130536",
+      "cutoffAt": "2026-08-15T02:00:16.000Z",
+      "teamAWon": true,
+      "base": 0.4558117968514597,
+      "shortOnly": 0.4558117968514597,
+      "establishedOnly": 0.4501018648875728,
+      "all": 0.4501018648875728,
+      "addedMaps": 3,
+      "shortOrMixedMaps": 0
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130535",
+      "cutoffAt": "2026-08-15T02:01:25.000Z",
+      "teamAWon": false,
+      "base": 0.42589187490539365,
+      "shortOnly": 0.42589187490539365,
+      "establishedOnly": 0.46793666767311565,
+      "all": 0.46793666767311565,
+      "addedMaps": 10,
+      "shortOrMixedMaps": 0
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130533",
+      "cutoffAt": "2026-08-15T02:02:08.000Z",
+      "teamAWon": true,
+      "base": 0.8256839290767544,
+      "shortOnly": 0.8135703842465812,
+      "establishedOnly": 0.8148257814628233,
+      "all": 0.8035987663657498,
+      "addedMaps": 6,
+      "shortOrMixedMaps": 3
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130559",
+      "cutoffAt": "2026-08-15T05:26:24.000Z",
+      "teamAWon": false,
+      "base": 0.6047542785613425,
+      "shortOnly": 0.6348894593532826,
+      "establishedOnly": 0.5576292408614848,
+      "all": 0.5855758516545493,
+      "addedMaps": 5,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130619",
+      "cutoffAt": "2026-08-15T09:33:28.000Z",
+      "teamAWon": false,
+      "base": 0.604136132266746,
+      "shortOnly": 0.5843765686477688,
+      "establishedOnly": 0.6095539154982583,
+      "all": 0.5921114038291216,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 3
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130625",
+      "cutoffAt": "2026-08-15T09:41:07.000Z",
+      "teamAWon": false,
+      "base": 0.42597709153552793,
+      "shortOnly": 0.4575157940743514,
+      "establishedOnly": 0.39694212214523517,
+      "all": 0.42456458073409636,
+      "addedMaps": 13,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130919",
+      "cutoffAt": "2026-08-16T02:00:06.000Z",
+      "teamAWon": true,
+      "base": 0.7045182639421992,
+      "shortOnly": 0.6772081629022472,
+      "establishedOnly": 0.7432015723825269,
+      "all": 0.7208166434529129,
+      "addedMaps": 5,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130941",
+      "cutoffAt": "2026-08-16T04:32:38.000Z",
+      "teamAWon": true,
+      "base": 0.6488830667626191,
+      "shortOnly": 0.6299890850236771,
+      "establishedOnly": 0.6319214052380432,
+      "all": 0.6148467490321485,
+      "addedMaps": 6,
+      "shortOrMixedMaps": 3
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130974",
+      "cutoffAt": "2026-08-16T08:08:05.000Z",
+      "teamAWon": true,
+      "base": 0.6971959215070798,
+      "shortOnly": 0.6971959215070798,
+      "establishedOnly": 0.7125518413728519,
+      "all": 0.7125518413728519,
+      "addedMaps": 8,
+      "shortOrMixedMaps": 0
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120473",
+      "cutoffAt": "2026-07-14T16:37:02.000Z",
+      "teamAWon": true,
+      "base": 0.8020898270338067,
+      "shortOnly": 0.7805109272283607,
+      "establishedOnly": 0.8538580412645634,
+      "all": 0.8347021616768417,
+      "addedMaps": 18,
+      "shortOrMixedMaps": 8
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120368",
+      "cutoffAt": "2026-07-14T11:01:04.000Z",
+      "teamAWon": false,
+      "base": 0.4050408015137133,
+      "shortOnly": 0.45023780498504856,
+      "establishedOnly": 0.4824310191815991,
+      "all": 0.5227570314302621,
+      "addedMaps": 18,
+      "shortOrMixedMaps": 10
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120748",
+      "cutoffAt": "2026-07-15T15:40:21.000Z",
+      "teamAWon": true,
+      "base": 0.5442311879314242,
+      "shortOnly": 0.5320913720322389,
+      "establishedOnly": 0.4964237629538517,
+      "all": 0.48403665098539617,
+      "addedMaps": 12,
+      "shortOrMixedMaps": 4
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120721",
+      "cutoffAt": "2026-07-15T14:01:53.000Z",
+      "teamAWon": false,
+      "base": 0.5685357045599765,
+      "shortOnly": 0.5425787598300347,
+      "establishedOnly": 0.5685357045599765,
+      "all": 0.5425787598300347,
+      "addedMaps": 2,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120661",
+      "cutoffAt": "2026-07-15T10:59:51.000Z",
+      "teamAWon": false,
+      "base": 0.7365651197394617,
+      "shortOnly": 0.7365651197394617,
+      "establishedOnly": 0.7654747028588039,
+      "all": 0.7654747028588039,
+      "addedMaps": 2,
+      "shortOrMixedMaps": 0
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1121275",
+      "cutoffAt": "2026-07-17T14:13:51.000Z",
+      "teamAWon": true,
+      "base": 0.7256717293964101,
+      "shortOnly": 0.6936720044574192,
+      "establishedOnly": 0.6982258196417013,
+      "all": 0.6660739185737001,
+      "addedMaps": 23,
+      "shortOrMixedMaps": 18
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1120991",
+      "cutoffAt": "2026-07-16T14:19:10.000Z",
+      "teamAWon": true,
+      "base": 0.7594741342613406,
+      "shortOnly": 0.7743903706556505,
+      "establishedOnly": 0.7896135160151158,
+      "all": 0.801280082845582,
+      "addedMaps": 9,
+      "shortOrMixedMaps": 2
+    },
+    {
+      "edition": "19785",
+      "seriesId": "1121633",
+      "cutoffAt": "2026-07-18T13:49:56.000Z",
+      "teamAWon": false,
+      "base": 0.5929202938211062,
+      "shortOnly": 0.5726275700213591,
+      "establishedOnly": 0.5885546307814201,
+      "all": 0.571084363475801,
+      "addedMaps": 7,
+      "shortOrMixedMaps": 2
+    }
+  ]
+}
