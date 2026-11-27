@@ -21,6 +21,10 @@ export class RankedPracticeService{
    observe:async(status,retry,h)=>{const now=Date.now(),zero=(name:string)=>h.get('x-ratelimit-remaining-'+name)==='0';
     await this.identities.blockStratz(Math.max(status===429?retry??60000:status>=500?retry??10000:0,zero('second')?1000:0,zero('minute')?60000:0,zero('hour')?3600000-now%3600000:0,zero('day')?86400000-now%86400000:0));}};
  }
+ createReader(provider:RankedProvider){
+  const token = provider === 'stratz' ? this.config.STRATZ_API_TOKEN : process.env.OPENDOTA_API_KEY;
+  return new RankedPracticeClient(provider, this.budget(provider), {token}, this.fetcher);
+ }
  async report(input:RankedPracticeRequest){
   const request=RankedPracticeRequestSchema.parse(input);
   if(!(await sql`SELECT id FROM players WHERE id=${request.playerId}::bigint`.execute(this.db)).rows.length)throw new RankedPracticeSourceError('invalid_player');
@@ -34,8 +38,7 @@ export class RankedPracticeService{
   if(enabled&&configured&&request.refresh){
    const lease=await this.repository.claim(request.provider,accountId);
    if(lease)try{
-    const token=request.provider==='stratz'?this.config.STRATZ_API_TOKEN:process.env.OPENDOTA_API_KEY;
-    const result=await new RankedPracticeClient(request.provider,this.budget(request.provider),{token},this.fetcher).read(accountId);
+    const result=await this.createReader(request.provider).read(accountId);
     const heroIds=[...new Set(result.observation.maps.map(m=>m.heroId))];
     const knownHeroes=new Set((await sql<{id:string}>`SELECT id::text FROM heroes WHERE id=ANY(${heroIds}::bigint[])`.execute(this.db)).rows.map(r=>r.id));
     const missingHeroes=result.observation.maps.filter(m=>!knownHeroes.has(m.heroId)).length;

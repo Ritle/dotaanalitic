@@ -9,6 +9,28 @@ const budget=()=>({calls:0,statuses:[] as number[],async beforeRequest(){this.ca
 const client=(payload:unknown,provider:'opendota'|'stratz'='opendota')=>new RankedPracticeClient(provider,budget(),{token:provider==='stratz'?'synthetic-ranked-token':undefined},async()=>new Response(JSON.stringify(payload)),()=>now);
 const stPayload=(matches:unknown)=>({data:{player:{steamAccountId:1000,matches}}});
 
+test('historical STRATZ window keeps the actual fetch clock and requires maps to finish before the cutoff', async () => {
+ const end = cutoff - 10800;
+ const result = await new RankedPracticeClient('stratz', budget(), {token:'test'}, async (_, init) => {
+  const {request} = JSON.parse(String(init?.body)).variables;
+  expect(request).toMatchObject({startDateTime:end-30*86400,endDateTime:end,lobbyTypeIds:[7],gameModeIds:[22]});
+  return new Response(JSON.stringify(stPayload([
+   stratz({startDateTime:end-1801,endDateTime:end-1}),
+   stratz({id:101,startDateTime:end-1800,endDateTime:end})
+  ])));
+ }, () => now).read('1000', new Date(end * 1000).toISOString());
+ expect(result.observation.maps.map(m => m.matchId)).toEqual(['100']);
+ expect(result.observation.fetchedAt).toBe(new Date(now).toISOString());
+ expect(result.observation.receipts[0]?.fetchedAt).toBe(result.observation.fetchedAt);
+});
+
+test('invalid historical windows are rejected before sending requests', async () => {
+ for (const date of ['invalid', new Date(now + 1000).toISOString(), new Date(now - 500).toISOString()]) {
+  await expect(client(stPayload([]), 'stratz').read('1000', date)).rejects.toMatchObject({code:'invalid_ranked_cutoff'});
+ }
+ await expect(client([]).read('1000', new Date(now).toISOString())).rejects.toMatchObject({code:'invalid_ranked_cutoff'});
+});
+
 test('ranked reader pins a current window, explicit filters, bounded projected query and source clocks',async()=>{
  const b=budget();let url='';const r=await new RankedPracticeClient('opendota',b,{},async(input)=>{url=String(input);return new Response(JSON.stringify([row({party_size:1,average_rank:80,lane_role:1})]));},()=>now).read('1000');
  const q=new URL(url).searchParams;expect(Object.fromEntries(q)).toMatchObject({lobby_type:'7',game_mode:'22',date:'31',significant:'0',limit:'100',offset:'0'});

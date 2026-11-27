@@ -24,9 +24,15 @@ export class RankedPracticeClient{
   if(options.token&&!/^[!-~]{1,4096}$/.test(options.token))throw new RankedPracticeSourceError('not_configured');
   if(provider==='stratz'&&!options.token)throw new RankedPracticeSourceError('not_configured');
  }
- async read(accountId:string):Promise<{observation:RankedPracticeObservation;rawBodies:string[]}>{
+ async read(accountId:string, stratzCutoffAt?:string):Promise<{observation:RankedPracticeObservation;rawBodies:string[]}>{
   CatalogIdSchema.parse(accountId);if(BigInt(accountId)>4294967295n)throw new RankedPracticeSourceError('invalid_account');
-  const cutoff=Math.floor(this.now()/1000),from=cutoff-30*86400,rawBodies:string[]=[],receipts:RankedPracticeObservation['receipts']=[];
+  const nowSeconds = Math.floor(this.now() / 1000);
+  const cutoff = stratzCutoffAt === undefined ? nowSeconds : Date.parse(stratzCutoffAt) / 1000;
+  if ((stratzCutoffAt !== undefined && this.provider !== 'stratz') ||
+      !Number.isSafeInteger(cutoff) || cutoff <= 30 * 86400 || cutoff > nowSeconds) {
+    throw new RankedPracticeSourceError('invalid_ranked_cutoff');
+  }
+  const from=cutoff-30*86400,rawBodies:string[]=[],receipts:RankedPracticeObservation['receipts']=[];
   const excluded:Record<string,number>={},maps=new Map<string,RankedPracticeMap>(),conflicting=new Set<string>();
   let receivedRows=0,duplicates=0,conflicts=0,pagination:RankedPracticeObservation['coverage']['pagination']='capped',stopReason:string|null=null;
   const exclude=(reason:string)=>{excluded[reason]=(excluded[reason]??0)+1;};
