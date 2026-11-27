@@ -1,5 +1,6 @@
 import {test,expect} from 'vitest';
 import {checkPandaSeriesResult} from '../src/modules/upcoming/series-result';
+import {verifiedSeriesMaps} from '../src/modules/scenarios/series-journal-result';
 const expected={id:'1',teamA:'10',teamB:'20'},fetchedAt='2026-01-03T00:00:00Z';
 const game=(position:number,winner:number)=>({id:100+position,position,match_id:1,status:'finished',finished:true,forfeit:false,
  begin_at:`2026-01-02T${9+position}:00:00Z`,end_at:`2026-01-02T${9+position}:45:00Z`,winner:{id:winner,type:'Team'}});
@@ -18,6 +19,18 @@ test('missing decisive map, conflicting result, changed teams, unknown format an
    expect(checkPandaSeriesResult({...m,...patch},expected,fetchedAt).status).toBe('unavailable');
   }
  expect(checkPandaSeriesResult(m,{...expected,teamA:'99'},fetchedAt).status).toBe('unavailable');
+});
+test('whole-series reconciliation checks identity, number, time and winner for each pro map',()=>{
+ const games=[false,true,true].map((winnerA,i)=>({id:String(101+i),winnerA,begin:game(i+1,10).begin_at,end:game(i+1,10).end_at}));
+ const maps=games.map((g,i)=>({id:String(501+i),position:i+1,first_id:'501',number_verified:true,winner_a:g.winnerA,
+  receipt_id:String(i+801),began:new Date(g.begin),ended:new Date(g.end)}));
+ expect(verifiedSeriesMaps(games,[...maps].reverse())?.map(m=>m.matchId)).toEqual(['501','502','503']);
+ for(const patch of [{id:'501'},{position:3},{number_verified:false},{winner_a:false},{receipt_id:null},
+  {began:new Date(games[0]!.begin)},{ended:new Date(games[0]!.end)}]){
+  expect(verifiedSeriesMaps(games,[maps[0]!,{...maps[1]!,...patch},maps[2]!])).toBeNull();
+ }
+ expect(verifiedSeriesMaps(games,maps.slice(1))).toBeNull();
+ expect(verifiedSeriesMaps(games,maps.map(m=>({...m,first_id:'888'})))).toBeNull();
 });
 test('2:0 can leave an unplayed placeholder but cannot have a played third map or overlap',()=>{
  const m={...match(),results:[{team_id:10,score:2},{team_id:20,score:0}],games:[game(1,10),game(2,10),{...game(3,20),status:'not_started',finished:false,begin_at:null,end_at:null,winner:null}]};

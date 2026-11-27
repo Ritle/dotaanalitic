@@ -153,8 +153,9 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   registerScheduledLifecycle(app,new V1ScheduledLifecycleService(db));
   registerJournal(app,await V1JournalService.open(db));
   registerJournalFeed(app,db);
-  registerSeriesJournal(app,db);
-  registerJournalResults(app,new JournalResultService(db,config.PANDASCORE_API_TOKEN,options.pandascoreFetch));
+  const journalResultSource=new JournalResultService(db,config.PANDASCORE_API_TOKEN,options.pandascoreFetch);
+  registerSeriesJournal(app,db,journalResultSource);
+  registerJournalResults(app,journalResultSource);
   const liveService=new LiveScheduleService(db,config.PANDASCORE_API_TOKEN,options.pandascoreFetch);
   registerLiveSchedule(app,liveService);
   registerLiveEstimates(app,new LiveEstimateService(db,liveService));

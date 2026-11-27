@@ -15,7 +15,20 @@ export const SeriesJournalEntrySchema=z.object({id:Id,revision:Revision,snapshot
   countsInMetrics:z.literal(false)}).strict();
 export const SeriesAttemptCommandSchema=z.object({requestId:z.uuid(),baseRevision:Revision.or(z.literal(0))}).strict();
 export const SeriesJournalCursorSchema=z.object({asOf:Id,before:Id}).strict().refine(c=>BigInt(c.before)<=BigInt(c.asOf));
-export const SeriesJournalFeedSchema=z.object({items:z.array(SeriesJournalEntrySchema).max(50),
+const Source=z.object({receiptId:Id,sourceSha256:z.string().regex(/^[a-f0-9]{64}$/),fetchedAt:z.iso.datetime({offset:true})});
+const Score=Source.extend({scoreA:z.number().int().min(0).max(2),scoreB:z.number().int().min(0).max(2)});
+export const SeriesJournalResultSchema=z.discriminatedUnion('state',[
+  z.object({state:z.literal('invalid_receipt'),receiptId:Id}),
+  Source.extend({state:z.literal('unresolved'),reason:z.string()}),
+  Score.extend({state:z.literal('provider'),reason:z.string()}),
+  Score.extend({state:z.literal('verified'),maps:z.array(z.object({
+    providerGameId:Id,matchId:Id,outcomeReceiptId:Id
+  })).min(2).max(3)})
+]);
+export type SeriesJournalResult=z.infer<typeof SeriesJournalResultSchema>;
+export const SeriesJournalFeedSchema=z.object({items:z.array(SeriesJournalEntrySchema.extend({
+  result:SeriesJournalResultSchema.optional()
+})).max(50),
   nextCursor:SeriesJournalCursorSchema.nullable()}).strict();
 export const SeriesJournalHistorySchema=z.object({items:z.array(SeriesJournalEntrySchema).max(50),
   nextBeforeRevision:Revision.nullable()}).strict();

@@ -14,7 +14,11 @@ export class JournalResultService{
  private readonly cache=new Map<string,{until:number;value:Promise<Observation|null>}>();
  private tail:Promise<unknown>=Promise.resolve();
  constructor(private readonly db:Db,private readonly token?:string,private readonly fetcher?:(url:URL,init:RequestInit)=>Promise<Response>){}
- private observation(id:string,target:ResultTarget,refresh:boolean){
+ async refreshSeries(id:string) {
+  this.cache.delete(id);
+  return this.observation(id,null,true);
+ }
+ private observation(id:string,target:ResultTarget|null,refresh:boolean){
   const old=this.cache.get(id);if(old&&old.until>Date.now())return old.value;
   for(const [key,value] of this.cache)if(value.until<=Date.now())this.cache.delete(key);
   if(this.cache.size>=100)throw Error('result_lookup_busy');
@@ -27,11 +31,13 @@ export class JournalResultService{
    if(saved){if(sha(saved.observation_text)!==saved.observation_sha256)throw Error('result_lookup_integrity');
     previous=JSON.parse(saved.observation_text) as Observation;
     if(saved.age<(refresh?60:300)||saved.terminal&&!refresh)return previous;}
-   if(!this.token)return null;
+   if(!this.token)return previous;
    const client=new PandaScoreResultClient({apiToken:this.token,maxRequests:1},{fetch:this.fetcher,budget:new DurablePandaScoreBudget(new PandaScoreQuotaRepository(this.db))});
    try{const result=await client.getMatch(id);const body=JSON.stringify(result);if(body.includes(this.token.trim()))throw Error('credential_echo');
-    const assessment=assessPandaResult(result.data,target,result.source);
-    const terminal=assessment.state==='finished'&&assessment.actualWinner!==null||assessment.state==='cancelled';
+    const assessment=target && assessPandaResult(result.data,target,result.source);
+    // "terminal" caches the legacy first-map decision. A series lookup can share
+    // the raw receipt without asserting that a first-map decision was made.
+    const terminal=!!assessment && (assessment.state==='finished'&&assessment.actualWinner!==null||assessment.state==='cancelled');
     await sql`INSERT INTO journal_provider_result_receipts(provider_match_id,observation_text,observation_sha256,terminal) VALUES(${id}::bigint,${body},${sha(body)},${terminal})`.execute(tx);
     return result;}
    catch(e){if(e instanceof PandaScoreError||e instanceof Error&&e.message==='credential_echo')return previous;throw e;}

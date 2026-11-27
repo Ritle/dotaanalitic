@@ -42,13 +42,18 @@ test('BO3 shows an empty state, then one row with lazily loaded versions',async(
   leagueId:'71',editionId:'72',tournamentId:'73',teamA:team('74','Synthetic A'),teamB:team('75',null),
   status:'unavailable',teamAWinProbability:null,teamBWinProbability:null,modelVersion:null,reasons:['SERIES_MODEL_NOT_VALIDATED']};
  const revision=(n:number)=>({id:String(100+n),revision:n,snapshot,countsInMetrics:false});
- let populated=false;
+ let populated=false,refreshed=false;
+ const result={state:'provider',reason:'CANONICAL_MAPS_UNVERIFIED',receiptId:'901',sourceSha256:'d'.repeat(64),fetchedAt:checkedAt,scoreA:1,scoreB:2};
  const historyQueries:string[]=[];
  await page.route('**/health',r=>r.fulfill({json:{status:'ok'}}));
  await page.route('**/api/v1/**',r=>{
   const url=new URL(r.request().url());
   const journal='/api/v1/forecast-journal';
-  if(url.pathname===journal+'/series') return r.fulfill({json:{items:populated?[revision(2)]:[],nextCursor:null}});
+  if(url.pathname===journal+'/series') return r.fulfill({json:{items:populated?[{...revision(2),result:refreshed?result:undefined}]:[],nextCursor:null}});
+  if(url.pathname===journal+'/series/'+matchId+'/result/refresh'){
+   expect(r.request().method()).toBe('POST');expect(r.request().headers()['x-csrf-token']).toBe('synthetic');
+   refreshed=true;return r.fulfill({json:result});
+  }
   if(url.pathname===journal+'/series/'+matchId){
    historyQueries.push(url.search);
    return r.fulfill({json:url.searchParams.has('beforeRevision')?
@@ -70,6 +75,10 @@ test('BO3 shows an empty state, then one row with lazily loaded versions',async(
  await expect(row).toContainText('ID 75');
  await expect(row).toContainText('Прогноз не выдан');
  await expect(row).not.toContainText('%');
+ await expect(row).toContainText('Счёт ещё не получен');
+ await row.getByRole('button',{name:'Проверить счёт'}).click();
+ await expect(row).toContainText('1:2');
+ await expect(row).toContainText('По данным PandaScore, pro-карты ещё не подтверждены');
  expect(historyQueries).toEqual([]);
  await row.getByText('Версии расчёта',{exact:true}).focus();
  await page.keyboard.press('Enter');

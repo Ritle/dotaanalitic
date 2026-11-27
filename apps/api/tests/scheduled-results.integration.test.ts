@@ -1,4 +1,4 @@
-import {randomBytes,randomUUID} from 'node:crypto';
+import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {beforeEach,afterEach,expect,test,vi} from 'vitest';
 import type {FastifyInstance} from 'fastify';
 import {V1ScheduledBindingViewSchema,V1ScheduledOutcomeViewSchema,V1ScheduledOutcomeHistorySchema} from '@dota/contracts';
@@ -21,6 +21,49 @@ beforeEach(async()=>{
   const cookies=login.headers['set-cookie'];cookie=(Array.isArray(cookies)?cookies:[cookies??'']).map(c=>c.split(';')[0]).join('; ');csrf=login.json().csrfToken;
 },30000);
 afterEach(async()=>{vi.restoreAllMocks();await app?.close();await database?.close();},30000);
+test('BO3 shows the source score and independently verifies every bound map before naming it confirmed',async()=>{
+  const id=f.meeting.providerMatchId,series='/api/v1/forecast-journal/series';
+  const readRow=async()=>{const response=await app.inject({url:series,headers:{cookie}});
+    expect(response.statusCode).toBe(200);return response.json().items[0];};
+  const attempt=await app.inject({method:'POST',url:'/api/v1/upcoming/'+id+'/series-forecast/attempts',
+    headers:headers(),payload:{requestId:randomUUID(),baseRevision:0}});
+  expect(attempt.statusCode).toBe(200);
+  const check=series+'/'+id+'/result/refresh';
+  expect((await app.inject({method:'POST',url:check,headers:{cookie,origin:'http://localhost:5173'},payload:{}})).statusCode).toBe(403);
+  expect((await app.inject({method:'POST',url:series+'/19/result/refresh',headers:headers(),payload:{}})).statusCode).toBe(404);
+  const time=(offset:number)=>new Date((f.start+offset)*1000).toISOString();
+  const data={id,name:'Synthetic BO3',videogame:{slug:'dota-2'},league_id:72,serie_id:73,tournament_id:71,
+    status:'finished',forfeit:false,number_of_games:3,match_type:'best_of',draw:false,game_advantage:null,
+    begin_at:time(0),end_at:time(11),winner_id:74,winner_type:'Team',
+    opponents:[75,74].map(n=>({type:'Team',opponent:{id:n,name:null}})),results:[{team_id:75,score:0},{team_id:74,score:2}],
+    games:[0,10].map((offset,i)=>({id:i+100,position:i+1,match_id:id,status:'finished',finished:true,forfeit:false,
+      begin_at:time(offset),end_at:time(offset+1),winner:{id:74,type:'Team'}}))};
+  const save=async()=>{
+    const hash=(text:string)=>createHash('sha256').update(text).digest('hex');
+    const bytes=JSON.stringify({data,source:{provider:'pandascore',endpoint:'/matches/'+id,
+      fetchedAt:new Date().toISOString(),payloadSha256:hash(JSON.stringify(data))}});
+    await sql`INSERT INTO journal_provider_result_receipts(provider_match_id,observation_text,observation_sha256,terminal)
+      VALUES(${id},${bytes},${hash(bytes)},true)`.execute(database.db);
+  };
+  expect((await readRow()).result).toBeUndefined();
+  await save();
+  expect((await readRow()).result).toMatchObject({state:'provider',scoreA:2,scoreB:0});
+  expect((await post('/result-binding',f.bindingBody())).statusCode).toBe(200);
+  expect((await readRow()).result.state).toBe('provider');
+  const second=await f.addSecondMap();
+  const checked=await app.inject({method:'POST',url:check,headers:headers(),payload:{}});
+  expect(checked.statusCode).toBe(200);
+  expect(checked.json()).toMatchObject({state:'verified',maps:[{providerGameId:'100',matchId:f.matchId},{providerGameId:'101',matchId:second}]});
+  expect((await readRow()).countsInMetrics).toBe(false);
+  await sql`UPDATE matches SET is_pro=false WHERE id=${second}`.execute(database.db);
+  expect((await readRow()).result.state).toBe('provider');
+  data.serie_id=99;await save();
+  expect((await readRow()).result).toMatchObject({state:'unresolved',reason:'SERIES_SCOPE_CHANGED'});
+  expect((await readRow()).snapshot).toEqual(attempt.json().snapshot);
+  await sql`INSERT INTO journal_provider_result_receipts(provider_match_id,observation_text,observation_sha256,terminal)
+    VALUES(${id},'broken',repeat('a',64),false)`.execute(database.db);
+  expect((await readRow()).result.state).toBe('invalid_receipt');
+});
 test('protects owner/session/CSRF/origin and refuses labels, redirection and backdated clocks',async()=>{
   for(const suffix of ['/result-binding','/outcomes'])expect((await app.inject({url:root()+suffix})).statusCode).toBe(401);
   expect((await app.inject({method:'POST',url:root()+'/result-binding',headers:{cookie,origin:'http://localhost:5173'},payload:f.bindingBody()})).statusCode).toBe(403);

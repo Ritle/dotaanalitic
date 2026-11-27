@@ -7,7 +7,7 @@ import {publishTargetSchedule,syntheticTargetMatch} from './schedule-target.js';
 export async function seedScheduledResult(db:Db,owner:string){
   const input=await seedPredictionScenario(db);
   await sql`UPDATE teams SET opendota_team_id=CASE id WHEN 11 THEN 111 ELSE 222 END WHERE id IN (11,22)`.execute(db);
-  const meeting=syntheticTargetMatch({scheduledAt:input.scheduledAt});await publishTargetSchedule(db,[meeting]);
+  const meeting=syntheticTargetMatch({scheduledAt:input.scheduledAt,eventSeries:{providerEventSeriesId:'73',name:'Synthetic edition'}});await publishTargetSchedule(db,[meeting]);
   const targets=new V1ScheduleTargetRepository(db),preview=await targets.preview(meeting.providerMatchId);
   const target=await targets.create(owner,{requestId:randomUUID(),providerMatchId:meeting.providerMatchId,observationId:preview.observation.id,
     observationSha256:preview.observation.snapshotSha256,expectedRevision:0,mapNumber:1,providerTeamAId:'74',providerTeamBId:'75',teamAId:'11',teamBId:'22',leagueId:'77',
@@ -24,10 +24,13 @@ export async function seedScheduledResult(db:Db,owner:string){
     players:Array.from({length:10},(_,i)=>({player_slot:i<5?i:i+123,hero_id:i+1,account_id:100001+i}))};
   async function ingest(won?:boolean){
     if(won!==undefined&&won!==payload.radiant_win){payload={...payload,radiant_win:won};await sql`UPDATE matches SET radiant_win=${won},data_revision=data_revision+1 WHERE id=${matchId}`.execute(db);}
+    await importMap(payload);
+  }
+  async function importMap(map:typeof payload){
     const client=new OpenDotaClient({},{fetch:async url=>new Response(JSON.stringify(url.pathname==='/api/heroes'?
       Array.from({length:10},(_,i)=>({id:i+1,name:`synthetic_${i}`,localized_name:`Synthetic ${i}`})):
-      url.pathname==='/api/leagues'?[{leagueid:77,name:'Synthetic event',tier:'professional'}]:payload))});
-    await new IngestionService(db,client).ingest(matchId);
+      url.pathname==='/api/leagues'?[{leagueid:77,name:'Synthetic event',tier:'professional'}]:map))});
+    await new IngestionService(db,client).ingest(map.match_id);
   }
   await ingest();
   const series=(await sql<{id:string}>`INSERT INTO series(league_id,team_a_id,team_b_id,provider,provider_series_id) VALUES(77,11,22,'opendota','321') RETURNING id`.execute(db)).rows[0]!;
@@ -38,5 +41,14 @@ export async function seedScheduledResult(db:Db,owner:string){
   await new Promise(r=>setTimeout(r,5));
   const bindingBody=()=>({requestId:randomUUID(),matchId,providerSeriesId:'321',sourceUrl:'https://example.test/synthetic-cross-provider-proof',
     rationale:'Synthetic owner-reviewed association of this meeting and first professional map',confirmedByOwner:true as const});
-  return {target,scenario,forecast,matchId,meeting,ingest,bindingBody};
+  async function addSecondMap(){
+    const id=(BigInt(matchId)+1n).toString();
+    await importMap({...payload,match_id:id,start_time:start+10,radiant_win:false,radiant_team_id:222,dire_team_id:111});
+    await sql`UPDATE matches SET series_id=${series.id}::uuid,map_number=2 WHERE id=${id}`.execute(db);
+    await new MatchContextRepository(db).append({matchId:id,fact:{field:'map_number',value:2},eventAt:null,knownAt:null,
+      fetchedAt:new Date().toISOString(),availability:'retrospective_fact',earliestStage:'post_match',provider:'synthetic-review',
+      providerRecordId:'synthetic-map2',evidenceRef:'https://example.test/synthetic-map2',adapterVersion:'synthetic',reviewState:'accepted'});
+    return id;
+  }
+  return {target,scenario,forecast,matchId,meeting,ingest,bindingBody,start,addSecondMap};
 }

@@ -480,6 +480,12 @@ SQL059: append-only evidence2MiB, одна verified-связь на capture, о�
 
 Защищённый GET `/api/v1/upcoming/:id/series-forecast/readiness` без query. Read-only сохранённое расписание; targetUnit:series, providerMatchId, bestOf (nullable, без default3), scheduledAt/checkedAt/sourceFetchedAt/sourceSha256, reasons. В foundation status:unavailable, teamAWinProbability/teamBWinProbability/modelVersion:null. Форматы1/3/5 отделены от BO2 и unknown; map activation не даёт series допуска. Нет внешних вызовов, создания карты/прогноза или записи результатов. 400 malformed/query;401 без сессии;503 внутренний сбой. [Контракт и ограничения](S3_09_SERIES_FORECAST_FOUNDATION.md).
 
+### Сверка счёта BO3
+
+`GET /api/v1/forecast-journal/series` дополняет строку необязательным полем `result` по последней локальной квитанции встречи. Без квитанции поле отсутствует. `provider` содержит счёт в порядке A/B сохранённой попытки, `verified` дополнительно содержит идентификаторы карт PandaScore, карт Dota и квитанций OpenDota. `unresolved` возвращает причину отсутствия счёта. Эти три состояния содержат ID квитанции PandaScore, SHA исходного ответа и время получения. При нарушении целостности `invalid_receipt` содержит только ID квитанции. История снимков и `countsInMetrics: false` сохраняют прежний контракт.
+
+`POST /api/v1/forecast-journal/series/:id/result/refresh` принимает пустой JSON от владельца с Origin и CSRF. Требует существующую попытку этой встречи. Возвращает объект результата, 404 для отсутствующей записи, 400 для неверного запроса, 503 при недоступном источнике без локальной квитанции. Бюджет PandaScore, блокировка встречи и минимальный интервал повторного запроса 60 секунд общие с журналом карт.
+
 ### S3-07: сохранённый результат и явная сверка
 
 GET результата читает SQL071-квитанцию: terminal без автоматического срока истечения, pending5мин. POST `/api/v1/forecast-journal/results/:requestId/refresh` принимает пустой JSON, требует session/Origin/CSRF; max6/min, общий cooldown встречи60с,404 чужая/неизвестная запись,400 malformed,503 failure. Успех имеет прежний JournalResultSchema; исправление добавляет квитанцию. Source clock остаётся временем получения исходных данных; при ошибке доступен прежний результат. [Детали](S3_07_PERSISTENT_PROVIDER_RESULTS.md).

@@ -5,6 +5,7 @@ import {SeriesJournalFeedSchema} from '../../../../packages/contracts/dist/serie
 import {readJournal} from '../journal';
 import {dateLabel} from '../catalog';
 import SeriesJournalHistory from './SeriesJournalHistory.vue';
+import SeriesJournalScore from './SeriesJournalScore.vue';
 
 type Cursor=NonNullable<Awaited<ReturnType<typeof loadPage>>['nextCursor']>;
 const pages=ref<(Cursor|null)[]>([null]);
@@ -32,7 +33,7 @@ async function refresh() {
       <table>
         <thead><tr>
           <th scope="col">Встреча</th><th scope="col">Начало по расписанию</th>
-          <th scope="col">Последняя попытка</th><th scope="col">Статус</th><th scope="col">История</th>
+          <th scope="col">Последняя попытка</th><th scope="col">Статус</th><th scope="col">Счёт BO3</th><th scope="col">История</th>
         </tr></thead>
         <tbody>
           <tr v-for="row in feed.data.value.items" :key="row.id">
@@ -41,6 +42,7 @@ async function refresh() {
             <td>{{dateLabel(row.snapshot.scheduledAt)}}</td>
             <td>{{dateLabel(row.snapshot.checkedAt)}}<small>Версия {{row.revision}}</small></td>
             <td><strong>Прогноз не выдан</strong><small>Модель BO3 ожидает независимой проверки.</small></td>
+            <td><SeriesJournalScore :match-id="row.snapshot.providerMatchId" :result="row.result" @updated="feed.refetch()" /></td>
             <td><SeriesJournalHistory :match-id="row.snapshot.providerMatchId" :as-of="row.id" /></td>
           </tr>
         </tbody>
