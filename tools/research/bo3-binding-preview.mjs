@@ -42,13 +42,15 @@ function scheduleFor(fixture,start,rows) {
   return {reason:'PRESTART_SCHEDULE_MISSING'};
 }
 
-function inspectDetail(row,detail,rosters,game) {
+function inspectDetail(row,detail,rosters,game,bracket) {
   const nativeId=String(row.match_id), {source,body}=detail;
   if(typeof body!=='string' || !digest(source?.payloadSha256) || sha(body)!==source.payloadSha256)
     return {reason:'DETAIL_HASH_MISMATCH'};
   let match;
   try { match=parseSource({source,rawBody:Buffer.from(body)},nativeId).match; } catch { /* invalid envelope */ }
-  if(!match || match.series_type!==1 || match.series_id!==String(row.series_id) || match.leagueid!==String(row.leagueid)
+  const seriesId=bracket?.providerSeriesId??String(row.series_id);
+  if(!match || (match.series_type!==1 && !(bracket && match.series_type==null))
+    || (match.series_id!==seriesId && !(bracket && match.series_id==null)) || match.leagueid!==String(row.leagueid)
     || match.lobby_type!==1 || match.start_time!==Number(row.start_time) || match.duration!==Number(row.duration)
     || !((match.start_time+match.duration)*1000<=Date.parse(source.fetchedAt))) return {reason:'DETAIL_METADATA_CONFLICT'};
   const teams=[],reasons=[];
@@ -70,8 +72,29 @@ function inspectDetail(row,detail,rosters,game) {
   if(unique(teams.map(t=>t.providerTeamId)).length!==2 || teams[0].openDotaTeamId===teams[1].openDotaTeamId)
     return {reason:'TEAM_SIDES_CONFLICT'};
   const winner=typeof match.radiant_win==='boolean'?teams[match.radiant_win?0:1].providerTeamId:null;
+  if(bracket) {
+    const valveMap=bracket.matches[game.position-1];
+    if(!teams.every(t=>bracket.teams.includes(t.openDotaTeamId)) || valveMap.duration!==match.duration ||
+      teams.find(t=>t.providerTeamId===winner)?.openDotaTeamId!==valveMap.winner)
+      return {reason:'VALVE_MAP_CONFLICT'};
+  }
   return {teams,winnerTeamId:winner,detailSha256:source.payloadSha256,
     ...(winner!==String(game.winner.id)?{reason:'MAP_WINNER_CONFLICT'}:{})};
+}
+
+// Bind the two namespaces using an independently identified first map.
+function resolveValveBracket(valve,alias,nativeRows) {
+  const first=alias.openDotaFirstMapId,series=alias.openDotaSeriesId;
+  const linked=valve.rows.filter(n=>n.providerSeriesId===series || n.mapIds.includes(first));
+  if(linked.length!==1) return {reason:'VALVE_SERIES_UNRESOLVED'};
+  const [bracket]=linked,ids=new Set(bracket.mapIds);
+  const overlaps=row=>row.mapIds.some(id=>ids.has(id));
+  const infos=valve.seriesInfos.filter(overlaps);
+  if(bracket.reasons.length || bracket.bestOf!==3 || bracket.providerSeriesId!==series || bracket.mapIds[0]!==first ||
+    infos.length!==1 || infos[0].seriesId!==series || JSON.stringify(infos[0].mapIds)!==JSON.stringify(bracket.mapIds) ||
+    valve.rows.some(n=>n!==bracket && overlaps(n)) || !nativeRows.some(r=>String(r.match_id)===first) ||
+    nativeRows.some(r=>!ids.has(String(r.match_id)))) return {reason:'VALVE_MEMBERSHIP_CONFLICT'};
+  return {bracket,ids};
 }
 
 export function previewBo3Binding(fixture,archive) {
@@ -87,7 +110,15 @@ export function previewBo3Binding(fixture,archive) {
   report.receiptSha256=receipt.observation_sha256;
   const aliases=archive.aliases.filter(a=>a.pandaScoreMatchId===fixture);
   const alias=aliases.length===1?aliases[0]:null;
-  const rows=alias?archive.metadata.filter(r=>String(r.series_id)===alias.openDotaSeriesId):[];
+  let rows=alias?archive.metadata.filter(r=>String(r.series_id)===alias.openDotaSeriesId):[];
+  let bracket;
+  if(alias && archive.valve) {
+    const selected=resolveValveBracket(archive.valve,alias,rows);
+    if(selected.reason) return fail(selected.reason);
+    bracket=selected.bracket;
+    rows=archive.metadata.filter(r=>selected.ids.has(String(r.match_id)));
+    report.valve={...archive.valve.source,nodeId:bracket.nodeId};
+  }
   const starts=rows.map(r=>Number(r.start_time)*1000).filter(t=>Number.isSafeInteger(t) && t>0);
   const cutoff=Math.min(Date.parse(data.begin_at),...starts);
   const schedule=scheduleFor(fixture,cutoff,archive.schedules);
@@ -118,11 +149,13 @@ export function previewBo3Binding(fixture,archive) {
   const scope=archive.scopes.filter(s=>s.pandaLeagueId===String(data.league_id) && s.editionId===String(data.serie_id));
   if(scope.length!==1) return fail('EDITION_MAPPING_UNRESOLVED');
   report.scope.openDotaLeagueId=scope[0].openDotaLeagueId;
+  if(bracket && (bracket.leagueId!==report.scope.openDotaLeagueId || bracket.mapIds.length!==games.length ||
+    Date.parse(report.valve.fetchedAt)<Date.parse(checked.endedAt))) return fail('VALVE_SERIES_CONFLICT');
   if(rows.length!==games.length) report.reasons.push('MAP_COUNT_MISMATCH');
   const candidateMapIds=new Set(rows.map(r=>String(r.match_id)));
-  if(archive.metadata.some(r=>candidateMapIds.has(String(r.match_id)) && String(r.series_id)!==alias.openDotaSeriesId))
+  if(archive.metadata.some(r=>candidateMapIds.has(String(r.match_id)) && String(r.series_id)!==alias.openDotaSeriesId && !(bracket && r.series_id==null)))
     return fail('MAP_SERIES_CONFLICT');
-  if(rows.some(r=>!id(r.match_id) || String(r.leagueid)!==scope[0].openDotaLeagueId || r.series_type!==1 ||
+  if(rows.some(r=>!id(r.match_id) || String(r.leagueid)!==scope[0].openDotaLeagueId || (r.series_type!==1 && !(bracket && r.series_type==null)) ||
     !Number.isSafeInteger(Number(r.start_time)) || Number(r.start_time)<=0 || !Number.isSafeInteger(r.duration) || r.duration<=0))
     return fail('MAP_METADATA_INVALID');
   const used=new Set();
@@ -135,14 +168,15 @@ export function previewBo3Binding(fixture,archive) {
     const row=hits[0],nativeId=String(row.match_id);
     slot.openDotaMatchId=nativeId;
     slot.startDeltaSeconds=Number(row.start_time)-Date.parse(g.begin_at)/1000;
-    if(used.has(nativeId) || Number(row.start_time)<previousEnd || (i===0 && nativeId!==alias.openDotaFirstMapId))
+    if(used.has(nativeId) || Number(row.start_time)<previousEnd || (i===0 && nativeId!==alias.openDotaFirstMapId) ||
+      (bracket && nativeId!==bracket.mapIds[i]))
       slot.reason='MAP_ORDER_CONFLICT';
     used.add(nativeId);
     previousEnd=Number(row.start_time)+row.duration;
     if(slot.reason) continue;
     const details=archive.details.filter(d=>d.source?.endpoint==='/matches/'+nativeId);
     if(details.length!==1) {slot.reason=details.length?'DETAIL_AMBIGUOUS':'DETAIL_MISSING';continue;}
-    Object.assign(slot,inspectDetail(row,details[0],rosters,g));
+    Object.assign(slot,inspectDetail(row,details[0],rosters,g,bracket));
   }
   for(const t of report.teams) {
     const matches=report.maps.flatMap(m=>(m.teams??[]).filter(s=>s.providerTeamId===t.providerTeamId));

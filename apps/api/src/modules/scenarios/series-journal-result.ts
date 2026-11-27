@@ -92,7 +92,17 @@ async function canonicalMaps(db:Executor,target:MapTarget) {
   FROM bound t JOIN matches m ON m.series_id=t.id
   CROSS JOIN LATERAL (SELECT verify_training_outcome(m.id,date_trunc('milliseconds',now()),'radiant') proof OFFSET 0) v
   LEFT JOIN provider_ingest_receipts r ON r.id=(v.proof->>'outcomeReceiptId')::bigint
-    AND r.source_payload->>'series_id'=t.provider_series_id AND m.league_id::text=t.league
+    AND m.league_id::text=t.league AND (r.source_payload->>'series_id'=t.provider_series_id OR (
+      r.source_payload->>'series_id' IS NULL AND (
+        SELECT bool_or(f.provider='valve' AND f.adapter_version='valve-league-bracket-v1'
+            AND f.provider_record_id=t.provider_series_id AND f.evidence_ref ~ '^sha256:[a-f0-9]{64}$'
+            AND f.context_sha256 IS NOT NULL AND f.availability_class='retrospective_fact'
+            AND f.earliest_stage='post_match')
+          AND bool_and(f.review_state='accepted' AND f.value IS NOT DISTINCT FROM to_jsonb(t.id))
+        FROM match_field_observations f WHERE f.match_id=m.id AND f.field_name='context.series_id'
+          AND f.review_state IN ('accepted','conflict') AND f.recorded_at<=now()
+          AND f.fetched_at<=now() AND (f.known_at IS NULL OR f.known_at<=now())
+      )))
   LIMIT 4`.execute(db);
   return rows;
 }

@@ -1,0 +1,34 @@
+{
+  "format": "bo3-binding-archive-v1",
+  "dump": {
+    "path": ".tools/backups/current-20261118T233000Z/dota_analytics-20261118T233000Z.dump",
+    "sha256": "6403c3a93354e248d844f0a9fe15732f47be9d2d8c40ede5d2ebd9afccd98668"
+  },
+  "aliases": {
+    "path": "docs/evidence/s3-09-bo3-2026-candidates.json",
+    "sha256": "c3ac114260db137598e7af0578acec97080dc5c55961dcf7db4264de7d483904"
+  },
+  "metadata": {
+    "path": ".tools/bo3-historical-map-metadata-20261123.json",
+    "sha256": "81f6f8aca278bb35f94aaa6185f13a578edad500a0e6f3581b1da4af77c36bb0"
+  },
+  "details": [
+    {
+      "path": ".tools/bo3-journal-spirit-froglings-opendota.json",
+      "sha256": "6aeec2c3c2f4099ceb01db60aba3879cb6904d32bde1df82c2346d9f783015d2"
+    }
+  ],
+  "scopes": [
+    {
+      "pandaLeagueId": "5528",
+      "editionId": "11185",
+      "openDotaLeagueId": "20486"
+    }
+  ],
+  "valve": {
+    "path": ".tools/bo3-valve-20486.json",
+    "sha256": "89c1097ff0271c08a870148dbbded63e623174ef943192f83135c2276a92a90f",
+    "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20486&delay_seconds=0",
+    "fetchedAt": "2026-11-27T20:31:10.994Z"
+  }
+}

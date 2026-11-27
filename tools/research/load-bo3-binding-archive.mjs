@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {namedArchiveRows} from './bo3-archive-dump.mjs';
 import {sha} from './bo3-binding-preview.mjs';
+import {valveMembershipSource} from './series-membership-core.mjs';
 
 export const defaultArchive='tools/research/bo3-binding-archive.json';
 export function loadBindingArchive(archivePath=defaultArchive,withReferences=false) {
@@ -29,6 +30,13 @@ export function loadBindingArchive(archivePath=defaultArchive,withReferences=fal
     evidence:{manifestSha256:sha(manifestBytes),dumpSha256:manifest.dump.sha256,metadataSha256:manifest.metadata.sha256,
       aliasesSha256:manifest.aliases.sha256,detailFiles}};
   if(withReferences) archive.references=rows('provider_reference_snapshots');
+  if(manifest.valve) {
+    const pin=manifest.valve,bytes=verified(pin);
+    archive.valve=valveMembershipSource(bytes,{...pin,file:pin.path},pin.path);
+    archive.valve.seriesInfos=JSON.parse(bytes).series_infos.map(s=>({
+      seriesId:String(s.series_id),mapIds:s.match_ids.map(String)
+    }));
+  }
   verified(manifest.dump);
   return archive;
 }

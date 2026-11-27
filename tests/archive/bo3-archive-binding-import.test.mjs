@@ -4,7 +4,7 @@ import {mkdtemp,readFile,rm,rmdir,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {test} from 'node:test';
-import {sql} from '../../packages/db/dist/index.js';
+import {MatchContextRepository,sql} from '../../packages/db/dist/index.js';
 import {AuthService} from '../../apps/api/dist/modules/auth/service.js';
 import {readSeriesResults} from '../../apps/api/dist/modules/scenarios/series-journal-result.js';
 import {testDatabase} from '../helpers/postgres.ts';
@@ -13,6 +13,43 @@ import {previewBo3Binding} from '../../tools/research/bo3-binding-preview.mjs';
 import {importBo3Binding} from '../../tools/research/import-bo3-binding.mjs';
 import {collectBo3Details} from '../../tools/research/collect-bo3-binding-details.mjs';
 import {OpenDotaError} from '../../packages/ingestion/dist/index.js';
+
+test('Valve pins the missing Aurora series field and the journal verifies all three outcomes',{
+  skip:!process.env.BO3_VALVE_ARCHIVE
+},async()=>{
+  const path=process.env.BO3_VALVE_ARCHIVE,fixture='1793320';
+  const archive=loadBindingArchive(path);
+  const preview=previewBo3Binding(fixture,archive);
+  assert.equal(preview.status,'ready_for_review');
+  const middle='9086957012';
+  assert.equal(JSON.parse(archive.details.find(d=>d.source.endpoint==='/matches/'+middle).body).series_id,null);
+  const database=await testDatabase(),{db}=database;
+  try {
+    const {id:owner}=await new AuthService(db).provision('valve-import-owner',randomBytes(32).toString('hex'));
+    const run=()=>importBo3Binding(db,fixture,preview.bindingSha256,path);
+    const first=await run();
+    assert.equal(first.status,'imported');
+    const second=await run();
+    assert.equal(second.status,'already_imported');
+    assert.deepEqual(second.maps,first.maps);
+    const {rows}=await sql`SELECT evidence_ref,availability_class,earliest_stage,known_at FROM match_field_observations
+      WHERE match_id=${middle} AND field_name='context.series_id' AND provider='valve'`.execute(db);
+    assert.deepEqual(rows,[{evidence_ref:'sha256:'+archive.valve.source.sha256,availability_class:'retrospective_fact',
+      earliest_stage:'post_match',known_at:null}]);
+    const meeting={providerMatchId:fixture,...preview.scope,teamA:preview.teams[0],teamB:preview.teams[1]};
+    const result=(await readSeriesResults(db,owner,[meeting])).get(fixture);
+    assert.equal(result.state,'verified',JSON.stringify(result));
+    assert.deepEqual([result.seriesId,result.scoreA,result.scoreB],['1167468',2,1]);
+    assert.deepEqual(result.maps,first.maps.map(({position,...m})=>m));
+    await new MatchContextRepository(db).append({matchId:middle,fact:{field:'series_id',value:null},eventAt:null,
+      knownAt:null,fetchedAt:new Date().toISOString(),availability:'retrospective_fact',earliestStage:'post_match',
+      provider:'valve',providerRecordId:'1167468',evidenceRef:'test:disputed-binding',adapterVersion:'valve-league-bracket-v1',
+      reviewState:'conflict'});
+    const disputed=(await readSeriesResults(db,owner,[meeting])).get(fixture);
+    assert.deepEqual([disputed.state,disputed.reason,disputed.mapNumber],['provider','CANONICAL_MAPS_UNVERIFIED',2]);
+    await assert.rejects(run(),/MAP_SERIES_CONFLICT/);
+  } finally {await database.close();}
+});
 
 test('detail collection resumes after 429 and replays verified receipts without HTTP',async()=>{
   const fixture='1793327';

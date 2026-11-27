@@ -76,3 +76,45 @@ test('reports the exact missing game, keeps independently matched positions and 
   assert.deepEqual(p.maps.map(m=>[m.openDotaMatchId,m.reason]),[['31',undefined],[null,'MAP_METADATA_MISSING'],['33','DETAIL_MISSING']]);
   assert(p.reasons.includes('MAP_COUNT_MISMATCH'));
 });
+
+function bracketArchive() {
+  const a=syntheticArchive(),mapIds=['31','32','33'];
+  a.valve={source:{fetchedAt:iso(455),sha256:'a'.repeat(64)},seriesInfos:[{seriesId:'81',mapIds:[...mapIds]}],
+    rows:[{providerSeriesId:'81',nodeId:'1',leagueId:'61',bestOf:3,mapIds,teams:['41','42'],reasons:[],
+      matches:mapIds.map((id,i)=>({id,duration:99,winner:i===1?'42':'41'}))}]};
+  const row=a.metadata[1],detail=a.details[1];
+  row.series_id=null;
+  row.series_type=null;
+  detail.body=JSON.stringify({...JSON.parse(detail.body),series_id:null,series_type:null});
+  detail.source.payloadSha256=sha(detail.body);
+  return a;
+}
+
+test('Valve corroborates missing series fields without changing the OpenDota receipt',()=>{
+  const a=bracketArchive(),before=structuredClone(a);
+  const report=previewBo3Binding('71',a);
+  assert.equal(report.status,'ready_for_review');
+  assert.deepEqual(report.maps.map(m=>m.openDotaMatchId),['31','32','33']);
+  assert.deepEqual(a,before);
+  a.details.splice(1,1);
+  assert.deepEqual(previewBo3Binding('71',a).reasons,['DETAIL_MISSING']);
+});
+
+for(const [scenario,reason,change] of [
+  ['order disagreement','VALVE_MEMBERSHIP_CONFLICT',a=>a.valve.seriesInfos[0].mapIds.reverse()],
+  ['map in two series','VALVE_MEMBERSHIP_CONFLICT',a=>a.valve.seriesInfos.push({seriesId:'82',mapIds:['32']})],
+  ['unfinished bracket node','VALVE_MEMBERSHIP_CONFLICT',a=>a.valve.rows[0].reasons.push('SOURCE_NODE_NOT_COMPLETED')],
+  ['different league','VALVE_SERIES_CONFLICT',a=>a.valve.rows[0].leagueId='62'],
+  ['early receipt','VALVE_SERIES_CONFLICT',a=>a.valve.source.fetchedAt=iso(101)],
+  ['different winner','VALVE_MAP_CONFLICT',a=>a.valve.rows[0].matches[1].winner='41'],
+  ['different duration','VALVE_MAP_CONFLICT',a=>a.valve.rows[0].matches[1].duration++],
+  ['conflicting metadata','MAP_SERIES_CONFLICT',a=>a.metadata[1].series_id='82'],
+  ['conflicting OpenDota detail','DETAIL_METADATA_CONFLICT',a=>{
+    const d=a.details[1];
+    d.body=JSON.stringify({...JSON.parse(d.body),series_id:'82'});
+    d.source.payloadSha256=sha(d.body);
+  }]
+]) test('Valve evidence rejects '+scenario,()=>{
+  const a=bracketArchive();change(a);
+  assert(previewBo3Binding('71',a).reasons.includes(reason));
+});

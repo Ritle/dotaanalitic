@@ -144,13 +144,26 @@ export async function importBo3Binding(db,fixture,expected,archivePath=defaultAr
       const saved=await importer.ingest(id);
       requireFact(['partial','accepted'].includes(saved.status),'MAP_IMPORT_CONFLICT');
       const {rows:[stored]}=await sql`SELECT series_id,map_number FROM matches WHERE id=${id} FOR UPDATE`.execute(tx);
-      requireFact(stored?.series_id===series.id && (stored.map_number===null || stored.map_number===map.position),'MAP_ORDER_OR_SERIES_CONFLICT');
+      requireFact(stored && (stored.series_id===series.id || (r.valve && stored.series_id===null)) &&
+        (stored.map_number===null || stored.map_number===map.position),'MAP_ORDER_OR_SERIES_CONFLICT');
+      if(r.valve) {
+        const {rows:disputed}=await sql`SELECT 1 FROM match_field_observations WHERE match_id=${id} AND
+          field_name IN ('series_id','context.series_id') AND (review_state='conflict' OR
+            (review_state='accepted' AND value<>'null'::jsonb AND value #>> '{}' <>
+              CASE WHEN field_name='context.series_id' THEN ${series.id}::text ELSE ${r.candidateSeriesId}::text END)) LIMIT 1`.execute(tx);
+        requireFact(!disputed.length,'MAP_SERIES_CONFLICT');
+        if(stored.series_id===null) await sql`UPDATE matches SET series_id=${series.id} WHERE id=${id}`.execute(tx);
+        await context.append({matchId:id,fact:{field:'series_id',value:series.id},eventAt:null,knownAt:null,
+          fetchedAt:r.valve.fetchedAt,availability:'retrospective_fact',earliestStage:'post_match',provider:'valve',
+          providerRecordId:r.candidateSeriesId,evidenceRef:'sha256:'+r.valve.sha256,adapterVersion:'valve-league-bracket-v1',reviewState:'accepted'});
+      }
       const {rows:conflicts}=await sql`SELECT 1 FROM match_field_observations WHERE match_id=${id} AND field_name='context.map_number'
         AND (review_state='conflict' OR (review_state='accepted' AND value<>to_jsonb(${map.position}::int))) LIMIT 1`.execute(tx);
       requireFact(!conflicts.length,'MAP_ORDER_CONFLICT');
       if(stored.map_number===null) await sql`UPDATE matches SET map_number=${map.position} WHERE id=${id}`.execute(tx);
       await context.append({matchId:id,fact:{field:'map_number',value:map.position},eventAt:null,knownAt:null,
-        fetchedAt:source.fetchedAt,availability:'retrospective_fact',earliestStage:'post_match',provider:'pandascore-opendota',
+        fetchedAt:r.valve?new Date(Math.max(Date.parse(source.fetchedAt),Date.parse(r.valve.fetchedAt))).toISOString():source.fetchedAt,
+        availability:'retrospective_fact',earliestStage:'post_match',provider:r.valve?'pandascore-opendota-valve':'pandascore-opendota',
         providerRecordId:map.providerGameId,evidenceRef:'sha256:'+expected,adapterVersion:'archive-bo3-binding-v1',reviewState:'accepted'});
       const {rows:[{proof}]}=await sql`SELECT verify_training_outcome(${id},date_trunc('milliseconds',clock_timestamp()),'radiant') proof`.execute(tx);
       requireFact(proof.status==='verified' && proof.outcomeReceiptId===saved.receiptId &&
@@ -161,6 +174,7 @@ export async function importBo3Binding(db,fixture,expected,archivePath=defaultAr
     }
     const {rows:[total]}=await sql`SELECT count(*)::int n FROM matches WHERE series_id=${series.id}`.execute(tx);
     requireFact(total.n===maps.length,'SERIES_MAP_SET_CONFLICT');
+    if(r.valve) times.push(Date.parse(r.valve.fetchedAt));
     const review=await saveReview(tx,owner,r,teams,localLeague.id,new Date(Math.max(...times,Date.parse(receipt.recorded_at))).toISOString());
     return {...review,fixture,seriesId:r.candidateSeriesId,bindingSha256:r.bindingSha256,score:r.score,maps};
   });

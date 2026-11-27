@@ -128,3 +128,26 @@ if ($preview.status -eq 'ready_for_review') {
 У команды есть `--archive` для исходного манифеста и `--output` для локальной папки ответов. По умолчанию для этой встречи используется `.tools/bo3-details-1806970`. Если ответ сохранён и сверенная привязка готова, повторный запуск возвращает тот же манифест и ноль обращений к API.
 
 Для Team Liquid — LGD Gaming получены карты `9088481002`, `9088593108`, `9088710443`. Liquid выиграла первую карту, LGD — вторую и третью. В тестовой PostgreSQL журнал вернул `verified`, счёт 1:2 и три квитанции результата для серии OpenDota `1167834`. Повторный импорт вернул ту же привязку № 2. [Команда сбора](../tools/research/collect-bo3-binding-details.mjs)
+
+## Aurora — GamerLegion
+
+12 ноября 2026 года Aurora выиграла 2:1 на 1win Essence III. Первый и третий матчи в архиве OpenDota ссылаются на серию `1167468`. У второй карты поле `series_id` пустое и в перечне метаданных, и в подробном ответе. В сетке Valve узел 28 и список карт серии лиги 20486 дают одни и те же три ID в одном порядке. Обе подтверждённые до встречи пятёрки совпали с фактическими участниками всех карт. [Сетка Valve](https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20486&delay_seconds=0)
+
+| Карта | Игра PandaScore | Карта OpenDota / Valve | Победитель |
+| --- | --- | --- | --- |
+| 1 | 741497 | 9086875606 | GamerLegion |
+| 2 | 741498 | 9086957012 | Aurora |
+| 3 | 741499 | 9087068600 | Aurora |
+
+Импорт в изолированную базу записывает связь с серией как отдельное послематчевое свидетельство Valve. Журнал принимает эту связь при пустом ID в квитанции OpenDota. Положительный конфликтующий ID, спорное свидетельство, расхождение по командам, порядку или победителю препятствуют подтверждению. В QA журнал вернул `verified` для встречи PandaScore `1793320`, привязка № 3, квитанции исходов 17, 19 и 21.
+
+Для повторения используйте тот же архив PostgreSQL и переменные окружения, что и выше. Приватный реестр хранит исходный ответ Valve и три подробных ответа OpenDota. Манифест `archive-bdcc5cb100e8a2025cd408d19a0d730ae519e01116d69f1dd2ebbb36507e34b4.json` опубликован по имени. Через `get-report` получите манифест, через `get` — файлы по указанным в нём SHA-256 и путям. [Команды реестра](SHARED_RESEARCH_REGISTRY.md#обмен-отчётами-по-имени)
+
+```powershell
+$collection = node --env-file=.env tools/research/collect-bo3-binding-details.mjs 1793320 --archive tools/research/bo3-1win-valve-archive.json | ConvertFrom-Json
+if ($collection.preview.status -eq 'ready_for_review') {
+  node tools/research/import-bo3-binding.mjs 1793320 --archive $collection.archivePath --expect $collection.preview.bindingSha256
+  $env:BO3_VALVE_ARCHIVE = $collection.archivePath
+  node --experimental-strip-types --test tests/archive/bo3-archive-binding-import.test.mjs
+}
+```
