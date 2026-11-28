@@ -84,6 +84,51 @@ node tools/research/bo5-expanded-history.mjs .tools/bo5-expanded-replay.json
 node --env-file=.env tools/research/shared-research-artifact.mjs get c4383ddb0e0d16aa2be7c56e8d81ec705c81e6a3da0eec84e72728a35aa4a7d1 .tools/bo5-expanded-result.json
 ```
 
+### Какие карты своего турнира Elo видел перед каждой BO5
+
+В 4 из 23 встреч в Elo вошли все карты обеих организаций из более ранних серий, перечисленных Valve в той же лиге. Самый большой пробел обнаружен на The International 2025. У одной команды в рейтинге были 5 из 21 карты турнира, у второй — 0 из 24. В объединении у них 42 карты, включая три очные. Из этих 42 в архиве отсутствуют 37. Для сравнения, на DreamLeague Season 25 вошли все 66 карт.
+
+Всего получено 739 пар «целевая BO5 и предшествующая карта». В рейтинг вошли 590. Ещё в 136 случаях карты, перечисленные Valve, отсутствовали в снимке из 2452 карт. Это **135 уникальных ID** для возможного восстановления. В 13 случаях карты были локально, но девять принадлежали другим зарезервированным BO5, у трёх отсутствовала проверенная привязка к серии, у одной не прошли проверку личности игроков. Списки ID и причины по каждой встрече доступны в общем отчёте.
+
+| Турнир | BO5 OpenDota | Первая команда Valve · вошло/перечислено | Вторая команда Valve · вошло/перечислено | Отсутствует в архиве | Есть, пропущено в Elo |
+|---|---:|---|---|---:|---:|
+| DreamLeague Season 25 powered by Intel | 954249 | Tundra Esports · 33/33 | Team Spirit · 35/35 | 0 | 0 |
+| The International 2025 | 1010717 | Xtreme Gaming · 5/21 | Team Falcons · 0/24 | 37 | 0 |
+| DreamLeague Season 28 Qualifiers | 1054258 | 8254145 · 3/7 | 9691969 · 2/15 | 17 | 0 |
+| DreamLeague Season 28 Qualifiers | 1054474 | 9885130 · 1/7 | 9303484 · 6/10 | 8 | 0 |
+| EPL Championship 2025-2026 | 1059356 | 9600141 · 3/10 | 2576071 · 5/17 | 19 | 0 |
+| PGL Wallachia Season #7 Asia Closed Qualifiers | 1059452 | Team Nemesis · 7/10 | Vici Gaming · 6/8 | 5 | 0 |
+| PGL Wallachia Season #7 EEU Closed Qualifiers | 1059530 | _PowerRangers · 3/11 | enjoy · 5/7 | 10 | 0 |
+| PGL Wallachia Season #7 WEU Closed Qualifiers | 1059539 | Pipsqueak+4 · 4/10 | Yellow Submarine · 3/7 | 9 | 1 |
+| PGL Wallachia Season #7 AMER Closed Qualifiers | 1059647 | HEROIC · 7/11 | Perú Rejects · 7/7 | 4 | 0 |
+| BLAST SLAM VI | 1064245 | Team Falcons · 13/13 | Team Liquid · 13/13 | 0 | 0 |
+| BLAST SLAM VI | 1064393 | Team Yandex · 13/14 | HEROIC · 15/15 | 1 | 0 |
+| BLAST SLAM VI | 1064569 | Team Liquid · 13/18 | OG · 11/11 | 0 | 5 |
+| BLAST SLAM VI | 1064645 | Natus Vincere · 11/11 | Team Yandex · 13/18 | 1 | 4 |
+| DreamLeague Season 28 | 1069888 | Tundra Esports · 33/34 | Aurora Gaming · 38/39 | 1 | 1 |
+| PGL Wallachia 2026 Season 7 | 1074881 | Team Yandex · 17/17 | Team Liquid · 20/20 | 0 | 0 |
+| ESL One Birmingham 2026 | 1080543 | Tundra Esports · 18/19 | Team Yandex · 21/22 | 0 | 1 |
+| PGL Wallachia 2026 Season 8 | 1091202 | BETBOOM TEAM · 15/15 | Aurora Gaming · 19/19 | 0 | 0 |
+| DreamLeague Season 29 | 1101572 | TEAM VISION · 28/29 | Aurora Gaming · 29/29 | 1 | 0 |
+| Road To EWC 2026 Regional Qualifiers | 1105852 | 9691969 · 6/12 | 9678463 · 6/8 | 8 | 0 |
+| BLAST SLAM VII | 1107308 | Team Yandex · 21/21 | LGD Gaming · 22/23 | 1 | 0 |
+| Esports World Cup 2026 | 1122069 | PARIVISION · 8/15 | BETBOOM TEAM · 10/16 | 13 | 0 |
+| The International 2026 | 1133004 | TEAM VISION · 19/19 | Team Spirit · 23/24 | 0 | 1 |
+| PGL Wallachia 2026 Season 9 | 1147599 | Team Yandex · 14/14 | Natus Vincere · 21/22 | 1 | 0 |
+
+В колонках команд карты очной встречи входят в обе строки подсчёта. В двух последних колонках каждая карта посчитана один раз на целевую BO5. Для двух квалификаций DreamLeague S28 таблица отражает историю, обработанную Elo, хотя порог для выдачи оценки не был достигнут. Организации сопоставлены по числовым ID в той же лиге, состав мог меняться. Предшествующие карты других организаций в персональном рейтинге игрока находятся вне этого подсчёта.
+
+Сверены полные сохранённые ответы Valve по 19 лигам и фактические ID из воспроизведённого расчёта Elo. Для карт, внесённых в архив, проверены начало и завершение строго до первой карты BO5. Для отсутствующих известны ID и начало соответствующей серии, точное время окончания каждой карты ещё требует проверки. Прежних локальных карт команд, отсутствующих в списках Valve, не обнаружено. Полнота относится к опубликованным спискам лиги. В квалификациях DreamLeague S28, Road To EWC и в EPL не было второй проверки по узлам сетки. Сведения об играх, которые могли отсутствовать в обоих источниках, остаются неизвестными.
+
+Подписи команд взяты по числовому ID из сохранённого ответа Valve для этой лиги. Там, где однозначного названия в ответе нет, указан ID. Для повторения нужны входы расширенного исследования из предыдущего раздела, собранные пакеты и свободные пути для скачивания. Для просмотра результата достаточно последней команды.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get c4383ddb0e0d16aa2be7c56e8d81ec705c81e6a3da0eec84e72728a35aa4a7d1 .tools/bo5-expanded-history-23.json
+node --env-file=.env tools/research/shared-research-artifact.mjs get bc7b8e3b3b0f78514f96297b4190258eece00baa8a745b891bba80ed3e9445ac .tools/bo5-path-sources.json
+node tools/research/bo5-tournament-path.mjs review .tools/bo5-path-sources.json bc7b8e3b3b0f78514f96297b4190258eece00baa8a745b891bba80ed3e9445ac .tools/bo5-path-local-review.json
+node --env-file=.env tools/research/shared-research-artifact.mjs get 8432e24243354dca244e2d8dbd14d536cc235b1e9bfebb2ee6e03a6d4b6d1be7 .tools/bo5-path-registry-review.json
+```
+
 <details>
 <summary>Локальные BO5 по изданиям и годам</summary>
 
