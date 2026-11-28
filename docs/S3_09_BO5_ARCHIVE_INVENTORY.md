@@ -129,6 +129,31 @@ node tools/research/bo5-tournament-path.mjs review .tools/bo5-path-sources.json 
 node --env-file=.env tools/research/shared-research-artifact.mjs get 8432e24243354dca244e2d8dbd14d536cc235b1e9bfebb2ee6e03a6d4b6d1be7 .tools/bo5-path-registry-review.json
 ```
 
+### Допуск 37 карт перед финалом The International 2025
+
+В исследовательском повторе по исходным 368 картам вероятность выиграть серию составила **63,21% для Xtreme Gaming и 36,79% для Team Falcons**. Стороны проверены по числовым ID первой карты `8461476910`. Отчёт повторного расчёта совпал по SHA-256 с ранее опубликованным. Оценка условна при восстановленной стартовой пятёрке.
+
+Архив времён OpenDota подтвердил ID и время всех 37 карт из 15 серий. Последняя закончилась 13 сентября 2025 года в 18:23:36 UTC, финал начался 14 сентября в 13:02:30 UTC. В снимке общего реестра от 28 ноября (16 ревизий) **каждый ID карты и каждый ID соответствующей серии уже зарегистрирован**. Все эти совпадения также воспроизводятся по архиву ПК2 от 22 ноября. По условию отбора дополнительной истории это 37 исключений до чтения результатов. Число добавленных карт равно нулю. Влияние полного пути финалистов на вероятность победы остаётся неизвестным. [Правило отбора дополнительной истории](S3_09_BO3_FRESH_PAIRED_REPLAY.md)
+
+Сверка остальных пропусков по ID выявила следующий доступный участок. Из 25 отсутствующих карт перед двумя квалификационными BO5 DreamLeague S28 у 23 отсутствует пересечение по ID карты, серии и соседних карт из списка этой серии Valve. Это 17 из 17 для `1054258` и 6 из 8 для `1054474`. Две карты серии `1053829` исключены. Перед чтением исходов остальных карт требуется проверить полный перечень членов серий и связь по времени с зарегистрированными встречами PandaScore. Эти две BO5 полезны для проверки порога истории игроков. Пригодность для основных финалов Tier 1 оценивается отдельно.
+
+Для повторения используйте собранные пакеты и входы двух предыдущих разделов. Вход с перечнем пропусков должен лежать в `.tools/bo5-path-review.json`. Скачивайте только недостающие файлы в свободные пути.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get 8432e24243354dca244e2d8dbd14d536cc235b1e9bfebb2ee6e03a6d4b6d1be7 .tools/bo5-path-review.json
+node --env-file=.env tools/research/shared-research-artifact.mjs get 423b3247168601f78d30a24f6236590a536487c43055df8693702728fdca7af7 .tools/bo5-ti25-registry.json
+node --env-file=.env tools/research/shared-research-artifact.mjs get 7aa011f37fbb3f0c527b1f88f7f9a143aab2569c95b4bc0d292b37c86c6e03c0 .tools/series-bo3-pc2-r13-verified.json
+node --env-file=.env tools/research/shared-research-artifact.mjs get 81f6f8aca278bb35f94aaa6185f13a578edad500a0e6f3581b1da4af77c36bb0 .tools/bo3-historical-map-metadata-20261123.json
+node tools/research/bo5-expanded-history.mjs .tools/bo5-ti25-control.json
+node tools/research/bo5-ti25-history-screen.mjs .tools/bo5-ti25-replay.json
+```
+
+Готовый отчёт с решением по каждой карте можно получить одной командой.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get 6014878da0f62be7271dc3cf71c7479db070d8fda941482cc00cc740fe5234dc .tools/bo5-ti25-reviewed.json
+```
+
 <details>
 <summary>Локальные BO5 по изданиям и годам</summary>
 
