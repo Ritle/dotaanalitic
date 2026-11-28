@@ -14,6 +14,7 @@ import {pinned,sha} from './bo3-premier-details.mjs';
 import {buildSeriesFeatures} from './series-development-core.mjs';
 import {replayRolling} from './bo3-rolling-core.mjs';
 import {pathToFileURL} from 'node:url';
+import {unifiedReport} from './bo5-unified-evaluation.mjs';
 
 const pins = {
   inventory:['.tools/s309-wallachia-replayed-inventory-profiles.json','a48a89f8c05f8edaee7ff3183dc688d8a0c9054ef1437de4658c1d69079bfab1'],
@@ -63,7 +64,7 @@ async function main() {
     } finally {await runtime.close();}
     return;
   }
-  assert.equal(mode,'review');
+  assert(['review','cohort'].includes(mode));
   const packed = await readFile(file);
   assert.equal(sha(packed),digest);
   const bundle = JSON.parse(gunzipSync(packed));
@@ -93,7 +94,9 @@ async function main() {
       startedAtUs:String(BigInt(row.start_time)*1000000n),completedAtUs:String(BigInt(row.start_time+row.duration)*1000000n),
       teamA:players.slice(0,5),teamB:players.slice(5),teamAWon:row.radiant_win};
   });
-  const finals = ids.map(id=>{
+  const fullCohort = mode==='cohort';
+  const targetIds = fullCohort ? prior.full.details.map(row=>row.id) : ids;
+  const finals = targetIds.map(id=>{
     const ref = prior.full.details.find(s=>s.id===id), entry = series.find(s=>s.seriesId===id);
     const first = history.maps.find(m=>m.matchId===ref.firstMap);
     const radiant = inventory.source.candidates.find(m=>m.matchId===ref.firstMap).radiantTeamId===ref.teamAId;
@@ -106,12 +109,19 @@ async function main() {
       [ref.earlierMapsUsed,ref.playersMeetingMinimum,ref.minimumEarlierMaps,ref.reasons]);
     const additions = maps.filter(m=>BigInt(m.completedAtUs)<BigInt(target.cutoffAtUs));
     const background = history.maps.filter(m=>used.has(m.matchId));
+    if (fullCohort) {
+      const control = replayRolling(background,[],target,old.reasons);
+      assert.equal(control.difference===null ? null : seriesCandidateProbability(eloLink(control.difference),5),
+        ref.seriesProbability,'background-only replay differs from the previous probability');
+      assert.equal(first.startedAtUs,String(BigInt(Date.parse(ref.start))*1000n));
+    }
     const scored = replayRolling([...background,...additions],[],target,old.reasons);
     const players = [...old.teamA,...old.teamB].map(p=>({account:p.accountId,before:p.maps,
       after:p.maps+additions.filter(m=>[...m.teamA,...m.teamB].some(q=>q.playerId===p.playerId)).length}));
     assert.equal(Math.min(...players.map(p=>p.after)),scored.minimumPlayerMaps);
     const probability = scored.difference===null ? null : seriesCandidateProbability(eloLink(scored.difference),5);
-    return {id,start:ref.start,teamAId:ref.teamAId,teamBId:ref.teamBId,teamAWon:ref.teamAWon,
+    return {id,...(fullCohort?{firstMap:ref.firstMap,league:entry.leagueId,edition:entry.name}:{}),
+      start:ref.start,teamAId:ref.teamAId,teamBId:ref.teamBId,teamAWon:ref.teamAWon,
       baselineMaps:used.size,addedMaps:additions.map(m=>m.matchId),players,
       minimum:scored.minimumPlayerMaps,playersReady:players.filter(p=>p.after>=V1_FEATURE_POLICY.minCompletedProMapsPerPlayer).length,
       reasons:scored.reasons,researchSeriesProbability:probability};
@@ -120,7 +130,21 @@ async function main() {
     historyAvailability:prior.historyAvailability,lineupBasis:prior.lineupBasis,pins,accountSourceSha256:digest,
     frozenHistoryRevision:inventory.source.identityRevision,previewRevision:bundle.revision,
     distinctAccounts:all.length,accounts:extra.rows,blockedSeries:[...heldSeries].sort(),finals};
-  const bytes = JSON.stringify(result,null,2)+'\n';
+  let report = result;
+  if (fullCohort) {
+    const qualifierReportSha = '1c94002821f45d25fcdfb2f7c7fd93493a06edeedc6a500b5d0a928a478956f8';
+    const qualifierReport = await pinned('.tools/bo5-dl28q-report.json',qualifierReportSha);
+    assert.equal(digest,qualifierReport.accountSourceSha256);
+    assert.equal(series.length,23);
+    assert.equal(finals.length,series.length);
+    for (const expected of qualifierReport.finals) {
+      const {firstMap,league,edition,...actual} = finals.find(row=>row.id===expected.id);
+      assert.deepEqual(actual,expected,'published qualifier replay differs');
+    }
+    report = {...result,format:'bo5-unified-development-v1',qualifierReportSha,recipe:prior.recipe,
+      excludedTargetMaps:excluded.size,...unifiedReport(prior.full.details,finals)};
+  }
+  const bytes = JSON.stringify(report,null,2)+'\n';
   await writeFile(output,bytes,{flag:'wx'});
   console.log(sha(bytes),finals.map(s=>[s.id,s.playersReady,s.minimum,s.researchSeriesProbability]));
 }
