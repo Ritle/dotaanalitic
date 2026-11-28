@@ -15,6 +15,7 @@ import {buildSeriesFeatures} from './series-development-core.mjs';
 import {replayRolling} from './bo3-rolling-core.mjs';
 import {pathToFileURL} from 'node:url';
 import {unifiedReport} from './bo5-unified-evaluation.mjs';
+import {recentForm,summarize} from './bo5-recent-form.mjs';
 
 const pins = {
   inventory:['.tools/s309-wallachia-replayed-inventory-profiles.json','a48a89f8c05f8edaee7ff3183dc688d8a0c9054ef1437de4658c1d69079bfab1'],
@@ -64,7 +65,7 @@ async function main() {
     } finally {await runtime.close();}
     return;
   }
-  assert(['review','cohort'].includes(mode));
+  assert(['review','cohort','form'].includes(mode));
   const packed = await readFile(file);
   assert.equal(sha(packed),digest);
   const bundle = JSON.parse(gunzipSync(packed));
@@ -94,7 +95,8 @@ async function main() {
       startedAtUs:String(BigInt(row.start_time)*1000000n),completedAtUs:String(BigInt(row.start_time+row.duration)*1000000n),
       teamA:players.slice(0,5),teamB:players.slice(5),teamAWon:row.radiant_win};
   });
-  const fullCohort = mode==='cohort';
+  const fullCohort = mode!=='review';
+  const formRows = [];
   const targetIds = fullCohort ? prior.full.details.map(row=>row.id) : ids;
   const finals = targetIds.map(id=>{
     const ref = prior.full.details.find(s=>s.id===id), entry = series.find(s=>s.seriesId===id);
@@ -115,11 +117,21 @@ async function main() {
         ref.seriesProbability,'background-only replay differs from the previous probability');
       assert.equal(first.startedAtUs,String(BigInt(Date.parse(ref.start))*1000n));
     }
-    const scored = replayRolling([...background,...additions],[],target,old.reasons);
+    const form = mode==='form' ? recentForm(target) : null;
+    const scored = replayRolling([...background,...additions],[],target,old.reasons,'per_map',form?.observe);
     const players = [...old.teamA,...old.teamB].map(p=>({account:p.accountId,before:p.maps,
       after:p.maps+additions.filter(m=>[...m.teamA,...m.teamB].some(q=>q.playerId===p.playerId)).length}));
     assert.equal(Math.min(...players.map(p=>p.after)),scored.minimumPlayerMaps);
     const probability = scored.difference===null ? null : seriesCandidateProbability(eloLink(scored.difference),5);
+    if (form) {
+      assert(Number.isFinite(probability));
+      const signals = form.finish();
+      for (const p of [...signals.teamA.players,...signals.teamB.players])
+        assert.equal(p.mapIds.length,Math.min(20,players.find(row=>row.account===p.account).after));
+      formRows.push({id,edition:entry.name,league:entry.leagueId,start:ref.start,
+        teamAId:ref.teamAId,teamBId:ref.teamBId,winner:ref.teamAWon?'A':'B',
+        eloFavorite:probability===0.5?'tie':probability>0.5?'A':'B',...signals});
+    }
     return {id,...(fullCohort?{firstMap:ref.firstMap,league:entry.leagueId,edition:entry.name}:{}),
       start:ref.start,teamAId:ref.teamAId,teamBId:ref.teamBId,teamAWon:ref.teamAWon,
       baselineMaps:used.size,addedMaps:additions.map(m=>m.matchId),players,
@@ -144,8 +156,17 @@ async function main() {
     report = {...result,format:'bo5-unified-development-v1',qualifierReportSha,recipe:prior.recipe,
       excludedTargetMaps:excluded.size,...unifiedReport(prior.full.details,finals)};
   }
+  if (mode==='form') {
+    const parentSha = 'c488d9a580aa115ade8cfe680143386d6ff7392413b294c1d175d3f240218f61';
+    assert.equal(sha(JSON.stringify(report,null,2)+'\n'),parentSha,'unified control changed');
+    const byStage = Object.fromEntries(['qualifiers','mainEvents'].map(stage=>[stage,
+      summarize(formRows.filter(r=>report.groups[stage].editions.includes(r.league)))]));
+    report = {format:'bo5-recent-form-v1',developmentOnly:true,independent:false,deployable:false,
+      parentSha,accountSourceSha256:digest,pins,policyRegistration:'038972b',historyAvailability:prior.historyAvailability,
+      lineupBasis:prior.lineupBasis,summary:summarize(formRows),byStage,rows:formRows};
+  }
   const bytes = JSON.stringify(report,null,2)+'\n';
   await writeFile(output,bytes,{flag:'wx'});
-  console.log(sha(bytes),finals.map(s=>[s.id,s.playersReady,s.minimum,s.researchSeriesProbability]));
+  console.log(sha(bytes),mode==='form'?report.summary:finals.map(s=>[s.id,s.playersReady,s.minimum,s.researchSeriesProbability]));
 }
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) await main();
