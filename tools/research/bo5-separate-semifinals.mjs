@@ -42,8 +42,9 @@ function verifiedFeeder({series,team,endedAt},league,history) {
   return {series,winner:team,teams:h.teams,endedAt:canonicalEnd};
 }
 
-// This previously exposed final has an incomplete target map list, but the
-// first observed map agrees with the native start and both feeder winners.
+// Archived timing lead based on the first observed map of a single provider
+// fragment. The full-final reconciliation in bo5-blast6-final.mjs corrects
+// this cutoff while preserving the original report for reproducibility.
 function blastTiming(raw,corpus,history) {
   const groups=new Map();
   function visit(g) {
