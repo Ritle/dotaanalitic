@@ -62,4 +62,4 @@ node --env-file=.env tools/research/shared-research-artifact.mjs get 260e0567f18
 Get-FileHash .tools/bo5-form-replay.json,.tools/bo5-form-downloaded.json
 ```
 
-Следующая проверка использует более многочисленные [BO3 турниров разработки](S3_09_BO3_DEVELOPMENT_RECENCY.md). Те же окна и те же правила дадут сопоставимые результаты на каждом турнире; результаты BO3 и BO5 учитываются раздельно.
+Проверка на более многочисленных BO3 завершена. При тех же окнах и правилах форма игроков дала 72 верных выбора из 128, Elo — 82. [Сопоставимые результаты по трём турнирам BO3](S3_09_BO3_RECENT_FORM.md)
