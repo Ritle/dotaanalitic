@@ -99,7 +99,7 @@ async function registration(g) {
   return exposureSnapshot('series-review',{bo5QualifierGate:sha(JSON.stringify(g))},fromKeys(g.allowed, series));
 }
 
-async function reserve(g, snapshot) {
+export async function reserve(g, snapshot) {
   const db = new pg.Client({connectionString:process.env.RESEARCH_DATABASE_URL});
   await db.connect();
   try {

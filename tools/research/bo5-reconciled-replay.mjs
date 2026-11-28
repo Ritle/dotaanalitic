@@ -58,7 +58,7 @@ export function summarize(rows) {
     neutral:forecastMetrics(observations.map(r=>({...r,probability:0.5})))};
 }
 
-async function run() {
+export async function prepareReconciled() {
   const [control,audit,blast]=await Promise.all([pins.control,pins.audit,pins.blast].map(p=>pinned(...p)));
   assert.equal(control.recipe,'fixed_player_mean_Elo_then_constant_independent_map_probability_series_transform');
   const {inventory,archive,gate,outcomes}=Object.fromEntries(await Promise.all(
@@ -121,6 +121,11 @@ async function run() {
   assert.equal(extra.revision,control.previewRevision);
   assert.deepEqual([...extra.heldSeries],control.blockedSeries);
 
+  return {control,inventory,history,targets,extra,excludedIds,excludedSeries,audit};
+}
+
+export function reportReconciled(prepared,groups=[]) {
+  const {control,inventory,history,targets,extra,excludedIds,excludedSeries,audit}=prepared;
   const byOld=new Map(control.finals.map(r=>[r.id,r]));
   const rows=targets.map(t=>{
     const cutoff=evidenceMicros(t.start);
@@ -133,7 +138,8 @@ async function run() {
         revision:hash({firstMapId:t.firstMap,teamA:t.teamA,teamB:t.teamB,identityRevision:history.identityRevision})}};
     const base=createV1FeatureBuilder({...body,sourceFingerprint:hash(body)})(scenario);
     const used=new Set(base.history.usedMatchIds);
-    const additional=extra.maps.filter(allowed);
+    const additions=groups.filter(g=>BigInt(g.latestCompletionUs)<cutoff && g.maps.every(allowed));
+    const additional=[...extra.maps.filter(allowed),...additions.flatMap(g=>g.maps)];
     const background=body.maps.filter(m=>used.has(m.matchId));
     assert.equal(background.length,used.size);
     const replay=replayRolling([...background,...additional],[],{...t,seriesKey:key(t.sourceSeries),cutoffAtUs:String(cutoff)},base.reasons);
@@ -161,7 +167,7 @@ async function run() {
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [out,...extra]=process.argv.slice(2);
   assert(out && !extra.length,'expected a new output path');
-  const bytes=JSON.stringify(await run(),null,2)+'\n';
+  const bytes=JSON.stringify(reportReconciled(await prepareReconciled()),null,2)+'\n';
   await writeFile(out,bytes,{flag:'wx'});
   console.log(sha(bytes));
 }
