@@ -38,34 +38,25 @@ export function checkMap(row, member, fetchedAt) {
   assert.equal(new Set(accounts).size,10);
 }
 
-async function main() {
-  const [mode,file,digest,output] = process.argv.slice(2);
-  const {inventory,prior,archive,gate,outcomes} = Object.fromEntries(await Promise.all(
-    Object.entries(pins).map(async ([k,v])=>[k,await pinned(...v)])));
+export function verifyQualifierRows(gate,outcomes) {
   const rows = verifyPage(outcomes,sourceQuery('outcomes',gate.allowed));
   assert.deepEqual(rows.map(r=>r.id).sort(),gate.allowed);
   const memberIds = JSON.parse(gate.inputs.membership.body).rows.map(r=>r.id).sort();
   assert.deepEqual(memberIds,gate.allowed,'a sibling of a research series was withheld');
   const catalogue = verifyPage(gate.inputs.editions,sourceQuery('editions',['19089']));
   for (const row of rows) checkMap(row,catalogue.find(m=>m.id===row.id),outcomes.fetchedAt);
+  return rows;
+}
+
+function qualifierAccounts(rows,inventory) {
   const resolve = resolveRoster(inventory.source.identities);
   const all = [...new Set(rows.flatMap(r=>r.players.map(([,id])=>id)))].sort();
   const missing = all.filter(id=>resolve(id)?.playerId.startsWith('-'));
-  if (mode==='accounts') {
-    await mkdir('.tools/bo5-account-sources',{recursive:true});
-    const runtime = createProviderRuntime(process.env,30);
-    try {
-      const state = await sql`SELECT revision FROM identity_registry_state WHERE singleton`.execute(runtime.db);
-      const result = await collect(runtime.db,runtime.client,missing,state.rows[0].revision,
-        '.tools/bo5-account-sources',pins.outcomes[1]);
-      result.frozenHistoryRevision = inventory.source.identityRevision;
-      const bytes = gzipSync(JSON.stringify(result));
-      await writeFile(file,bytes,{flag:'wx'});
-      console.log(sha(bytes));
-    } finally {await runtime.close();}
-    return;
-  }
-  assert(['review','cohort','form'].includes(mode));
+  return {resolve,all,missing};
+}
+
+export async function qualifierHistory(rows,inventory,file,digest,excluded) {
+  const {resolve,all,missing}=qualifierAccounts(rows,inventory);
   const packed = await readFile(file);
   assert.equal(sha(packed),digest);
   const bundle = JSON.parse(gunzipSync(packed));
@@ -82,10 +73,6 @@ async function main() {
     const assigned = extra.bindings[id];
     return assigned ? {accountId:id,playerId:assigned.startsWith('steam:')?'-'+id:assigned} : null;
   }
-  const {history} = prepareReleaseHistory(inventory);
-  const series = archive.local.filter(s=>s.fullSeries && s.firstMapFiveEach);
-  const excluded = new Set(series.flatMap(s=>s.mapIds));
-  assert.equal(excluded.size,prior.excludedTargetMaps);
   const existing = new Set(inventory.source.candidates.map(m=>m.matchId));
   const heldSeries = new Set(rows.filter(r=>r.players.some(([,id])=>!binding(id))).map(r=>r.series));
   const maps = rows.filter(r=>!heldSeries.has(r.series)).map(row=>{
@@ -95,6 +82,35 @@ async function main() {
       startedAtUs:String(BigInt(row.start_time)*1000000n),completedAtUs:String(BigInt(row.start_time+row.duration)*1000000n),
       teamA:players.slice(0,5),teamB:players.slice(5),teamAWon:row.radiant_win};
   });
+  return {all,extra,maps,heldSeries,revision:bundle.revision};
+}
+
+async function main() {
+  const [mode,file,digest,output] = process.argv.slice(2);
+  const {inventory,prior,archive,gate,outcomes} = Object.fromEntries(await Promise.all(
+    Object.entries(pins).map(async ([k,v])=>[k,await pinned(...v)])));
+  const rows = verifyQualifierRows(gate,outcomes);
+  if (mode==='accounts') {
+    const {missing}=qualifierAccounts(rows,inventory);
+    await mkdir('.tools/bo5-account-sources',{recursive:true});
+    const runtime = createProviderRuntime(process.env,30);
+    try {
+      const state = await sql`SELECT revision FROM identity_registry_state WHERE singleton`.execute(runtime.db);
+      const result = await collect(runtime.db,runtime.client,missing,state.rows[0].revision,
+        '.tools/bo5-account-sources',pins.outcomes[1]);
+      result.frozenHistoryRevision = inventory.source.identityRevision;
+      const bytes = gzipSync(JSON.stringify(result));
+      await writeFile(file,bytes,{flag:'wx'});
+      console.log(sha(bytes));
+    } finally {await runtime.close();}
+    return;
+  }
+  assert(['review','cohort','form'].includes(mode));
+  const {history} = prepareReleaseHistory(inventory);
+  const series = archive.local.filter(s=>s.fullSeries && s.firstMapFiveEach);
+  const excluded = new Set(series.flatMap(s=>s.mapIds));
+  assert.equal(excluded.size,prior.excludedTargetMaps);
+  const {all,extra,maps,heldSeries,revision}=await qualifierHistory(rows,inventory,file,digest,excluded);
   const fullCohort = mode!=='review';
   const formRows = [];
   const targetIds = fullCohort ? prior.full.details.map(row=>row.id) : ids;
@@ -140,7 +156,7 @@ async function main() {
   });
   const result = {format:'bo5-dl28q-coverage-v1',developmentOnly:true,independent:false,deployable:false,
     historyAvailability:prior.historyAvailability,lineupBasis:prior.lineupBasis,pins,accountSourceSha256:digest,
-    frozenHistoryRevision:inventory.source.identityRevision,previewRevision:bundle.revision,
+    frozenHistoryRevision:inventory.source.identityRevision,previewRevision:revision,
     distinctAccounts:all.length,accounts:extra.rows,blockedSeries:[...heldSeries].sort(),finals};
   let report = result;
   if (fullCohort) {
