@@ -58,7 +58,7 @@ export function scopedBindings(original, decisions) {
   return {rows,bindings};
 }
 
-async function collect(db,client,accounts,revision,dir) {
+export async function collect(db,client,accounts,revision,dir,evidenceParent=parentHash) {
   const catalogue = new RosterCatalogueRepository(db), provisioner = new IdentityProvisioner(db);
   async function observation(key,filename,fetch) {
     const path = join(dir,filename+'.json');
@@ -93,7 +93,7 @@ async function collect(db,client,accounts,revision,dir) {
   }
   const end = await sql`SELECT revision FROM identity_registry_state WHERE singleton`.execute(db);
   assert.equal(end.rows[0].revision,revision);
-  return {format:'bo5-finalist-account-sources-v1',parentHash,revision,sources,plans};
+  return {format:'bo5-finalist-account-sources-v1',parentHash:evidenceParent,revision,sources,plans};
 }
 
 function gaps(finals) {
