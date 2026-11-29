@@ -63,6 +63,28 @@ PandaScore опубликовал основную редакцию `11243` ли
 node --env-file=.env tools/research/shared-research-artifact.mjs get 73aaa9058326c246654351a05d95b480fb31b2c1c0353fa5cf079990ee62d4f9 .tools/dl30-team-account-review.json
 ```
 
+## Аккаунты Tidebound, Xtreme, Nemesis и Resilience
+
+На 30 ноября 2026 года в 00:18 МСК для всех 20 игроков найдено подтверждение Steam-аккаунта в локальном реестре идентичностей, ревизия `1269`. Профили игроков PandaScore указывают на те же команды, что и каталожные пятёрки. У каждого аккаунта найдена хотя бы одна карта с положительной классификацией как профессиональная. Роли в таблице взяты из профилей PandaScore. Запрос заявки основного этапа `22545` в 00:15 МСК вернул пустой список. [Участники ESL](https://pro.eslgaming.com/dreamleague/) · [Заявки этапа PandaScore](https://api.pandascore.co/tournaments/22545/rosters)
+
+| Роль | Team Tidebound · 136140 | Xtreme Gaming · 128329 | Team Nemesis · 136650 | Team Resilience · 138494 |
+| --- | --- | --- | --- | --- |
+| Carry | shiro · `320252024` | Ame · `898754153` | JaCkky · `392565237` | Erika · `170896543` |
+| Mid | NothingToSay · `173978074` | Xm · `137129583` | Ken · `218367241` | Echozz · `315272623` |
+| Offlane | Yang · `139937922` | Zeal · `147767183` | Jabz · `100471531` | niu · `145957968` |
+| Semi Support | planet · `150961567` | XinQ · `157475523` | Jhocam · `152859296` | TK · `391423488` |
+| Hard Support | y` · `111114687` | BoBoKa · `207829314` | NARMAN · `343084576` | zzq · `249835593` |
+
+Пятёрка Xtreme Gaming совпала с каталожной на четырёх картах BLAST Slam IX. У Team Nemesis также четыре совпадения. Карта `9102662210` проверена для обеих сторон и считается одной картой. Пятёрка Team Resilience совпала на четырёх картах китайского отбора DreamLeague 30. Те же пять PandaScore ID есть в заявке отбора `22193`. Имена `J`, `JACKBOYS` и `YSR-04E` в OpenDota соответствуют Jabz, JaCkky и Erika. [Карта Xtreme — Nemesis](https://www.opendota.com/matches/9102662210) · [Финал китайского отбора](https://www.opendota.com/matches/9045865531) · [Заявка отбора](https://api.pandascore.co/tournaments/22193/rosters) · [Профиль Jabz](https://dota2protracker.com/player/Jabz) · [Профиль JaCkky](https://liquipedia.net/dota2/JaCkky) · [Профиль Erika](https://liquipedia.net/dota2/Erika)
+
+У Tidebound в четырёх последних картах, возвращённых через список команды OpenDota, играла пятёрка декабря 2025 года с Echozz и niu. Две карты китайского отбора BLAST от 17 октября 2026 года найдены по ID и подтверждают текущую каталожную пятёрку с NothingToSay и Yang. OpenDota классифицирует эти карты как `excluded`. Они подтверждают, кто играл, и исключены из подсчёта профессионального покрытия. У Yang и NothingToSay отдельно проверено по две про-карты в истории других команд. Для shiro выбран аккаунт из слотов Tidebound, поскольку в реестре OpenDota есть второй игрок с таким же ником без учёта регистра. [Список матчей Tidebound в OpenDota](https://api.opendota.com/api/teams/9640842/matches) · [Карты китайского отбора](https://dpcmeta.com/teams/5017210-team-resilience) · [Проверенная карта Tidebound](https://www.opendota.com/matches/9048812069) · [Про-карта Yang](https://www.opendota.com/matches/8855342929) · [Про-карта NothingToSay](https://www.opendota.com/matches/8946650558)
+
+Приватный отчёт `s309-dl30-four-roster-review-r1.json` содержит 20 пар аккаунтов, проверенные слоты, основания классификации карт, ссылки и хэши ответов. SHA-256 `be0b295e6e774733b7e0979d25e853f70475f313ef8664ad6b7c466834c8db68`. Для итогового подтверждения состава на основном этапе нужна актуальная заявка турнира.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get-report s309-dl30-four-roster-review-r1.json .tools/dl30-four-roster-copy.json
+```
+
 ## Данные и повтор
 
 Отчёт в общем реестре — `s309-dl30-lineup-readiness-r2.json`, SHA-256 `c7c3c4c6cb79451a7c93b3db6f9ecf6d7864fa885a35a822bd51d655bb9633b5`. Нормализованный ответ PandaScore по заявкам доступен по SHA-256 `0836d22246b529957c9519bb234fe5845afcdfb9512e8552afd78057c37d1491`. Отчёт содержит даты получения и хэши источников, состояние по каждой команде и ссылки на сохранённые записи БД.
