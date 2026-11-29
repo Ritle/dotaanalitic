@@ -6,6 +6,7 @@ import {pinned,sha} from './bo3-premier-details.mjs';
 import {sameIds} from './bo5-map-inventory.mjs';
 import {evidenceMicros} from './bo3-rolling-core.mjs';
 import {buildCatalogue,captureSchedules} from './bo5-first-map-catalogue.mjs';
+import {auditExpectedFives,lineupAudit} from './bo5-lineup-readiness.mjs';
 
 export function auditTiming(pair,clock){
   if(!pair)return {status:'no_observation',marginUs:null};
@@ -45,9 +46,9 @@ export function readObservations(connectionString){
   });
 }
 
-export function readDatabaseTiming(connectionString){
+export function readDatabaseTiming(connectionString,{lineups=false}={}){
   return readSnapshot(connectionString,async client=>{
-    const base={format:'bo5-database-first-map-timing-v1'};
+    const base={format:lineups?'bo5-database-lineups-v1':'bo5-database-first-map-timing-v1'};
     const {rows:[{available}]}=await client.query("SELECT to_regclass('bo5_finalist_timing') IS NOT NULL AS available");
     if(!available)return {...base,availability:'migration_088_missing',counts:null,rows:[]};
     const {rows}=await client.query(`SELECT match_id::text AS "matchId", tournament_id::text AS stage,
@@ -71,6 +72,13 @@ export function readDatabaseTiming(connectionString){
       if(row.teams!==null)counts.recordedPairs++;
       assert(keyByStatus[row.status],'unknown timing status');
       counts[keyByStatus[row.status]]++;
+    }
+    if(lineups){
+      counts.readyLineups=0;
+      for(const row of rows){
+        row.lineups=await lineupAudit(client,row);
+        if(row.lineups.status==='ready')counts.readyLineups++;
+      }
     }
     return {...base,availability:'available',counts,rows};
   });
@@ -103,11 +111,19 @@ export function report(catalogue,observations){
 
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   const [mode,output,input,digest,...rest]=process.argv.slice(2);
-  const databaseOnly=mode==='database-live';
+  const databaseOnly=['database-live','database-lineups'].includes(mode);
   assert(output && !rest.length && (mode==='schedules'||databaseOnly ? !input && !digest : input && /^[0-9a-f]{64}$/.test(digest)));
   let body;
   if(mode==='schedules')body=await captureSchedules();
-  else if(databaseOnly)body=await readDatabaseTiming(process.env.DATABASE_URL);
+  else if(databaseOnly)body=await readDatabaseTiming(process.env.DATABASE_URL,{lineups:mode==='database-lineups'});
+  else if(mode==='archive-lineups'){
+    const clock=await pinned(input,digest);
+    assert(clock.format==='bo5-final-clock-review-v1' && clock.status==='verified' &&
+      clock.match===clock.matchId && clock.teams.length===2 && new Set(clock.teams).size===2,'verified BO5 clock required');
+    body={format:'bo5-archive-lineup-coverage-v1',clockSha:digest,matchId:clock.matchId,stage:clock.stage,
+      firstMapAt:clock.firstMapAt,pairTiming:'not_assessed',lineups:await readSnapshot(process.env.DATABASE_URL,
+        client=>auditExpectedFives(client,clock))};
+  }
   else if(mode==='catalogue')body=await buildCatalogue(input,digest);
   else {
     assert(['archive','database'].includes(mode));

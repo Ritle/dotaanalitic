@@ -88,4 +88,60 @@ it('classifies receipts as soon as each side arrives and preserves archive timin
   const earlier=result.rows.find(r=>r.matchId==='21');
   expect(earlier).toMatchObject({recorded:'2021-04-04T06:49:56.999999Z',clockRecordedAt:'2021-04-04T08:00:00.000000Z'});
   expect(auditTiming(earlier,{...earlier,teams:[...earlier.teams].reverse()})).toEqual({status:earlier.status,marginUs:earlier.marginUs});
+  const audit=async()=> (await readDatabaseTiming(url,{lineups:true})).rows.find(r=>r.matchId==='21').lineups;
+  const status=async()=> (await audit()).teams.map(t=>t.status);
+  expect(await status()).toEqual(['roster_missing','roster_missing']);
+  const source={provider:'pandascore',adapterVersion:'synthetic',endpoint:'/tournaments/4/rosters',
+    fetchedAt:'2021-04-04T06:00:00.000Z',knownAt:null,payloadSha256:sha,attempts:1,rateLimitRemaining:null};
+  const names=['9','8'];
+  const teams=names.map((id,i)=>({providerTeamId:id,name:null,players:Array.from({length:5},(_,j)=>({
+    providerPlayerId:String(1+i*5+j),name:null,
+  }))}));
+  const receipt=async(data:typeof teams,time:string)=>{
+    const body=JSON.stringify({source,data});
+    await sql`INSERT INTO upcoming_source_observations(cache_key,provider,source_endpoint,source_payload_sha256,
+      source_fetched_at,recorded_at,snapshot_sha256,snapshot_text) VALUES ('tournament:4','pandascore',${source.endpoint},
+      ${sha},${source.fetchedAt},${time},${hash(body)},${body})`.execute(db);
+  };
+  await receipt(teams,firstMapAt);
+  expect(await status()).toEqual(['roster_late','roster_late']);
+  await receipt(teams.slice(0,1),'2021-04-04T06:05:00Z');
+  expect(await status()).toEqual(['accounts_incomplete','team_missing']);
+  await receipt(teams,'2021-04-04T06:06:00Z');
+  const owner=(await sql<{id:string}>`INSERT INTO app_users(login,password_hash) VALUES ('fixture-owner',${'x'.repeat(40)}) RETURNING id`.execute(db)).rows[0]!.id;
+  await sql`INSERT INTO teams(id,name) VALUES (8,'Synthetic A'),(9,'Synthetic B')`.execute(db);
+  await sql`INSERT INTO players(id,nickname) SELECT i,'Synthetic '||i FROM generate_series(1,10) i`.execute(db);
+  const time='2021-04-04T06:10:00Z';
+  const binding=(await sql<{id:string}>`INSERT INTO expected_roster_catalogue_bindings(owner_user_id,request_id,provider_team_id,
+    team_id,revision,recorded_at,request,binding) VALUES (${owner},${randomUUID()},9,9,1,${time},'{}','{}') RETURNING id`.execute(db)).rows[0]!.id;
+  const links=async(min:number,max:number,at:string,bindingId:string)=>{
+    await sql`INSERT INTO provider_player_links(owner_user_id,provider,external_player_id,player_id,account_id,binding_id,recorded_at)
+      SELECT ${owner},'pandascore',i,i,(500+i)::text,${bindingId},${at} FROM generate_series(${min}::int,${max}::int) i`.execute(db);
+  };
+  await links(1,9,time,binding);
+  await links(10,10,firstMapAt,binding);
+  const partial=await audit();
+  expect(partial.teams[1]).toMatchObject({status:'accounts_incomplete',firstLinkedAfterCutoff:['10']});
+  const early=(await sql<{id:string}>`INSERT INTO expected_roster_catalogue_bindings(owner_user_id,request_id,provider_team_id,
+    team_id,revision,recorded_at,request,binding) VALUES (${owner},${randomUUID()},8,8,1,${time},'{}','{}') RETURNING id`.execute(db)).rows[0]!.id;
+  await links(10,10,'2021-04-04T06:49:56.999999Z',early);
+  expect((await audit()).status).toBe('ready');
+  const scenario=(await sql<{id:string}>`INSERT INTO scenarios(owner_user_id,team_a_id,team_b_id) VALUES (${owner},8,9) RETURNING id`.execute(db)).rows[0]!.id;
+  const prep={providerTeamAId:'8',providerTeamBId:'9',lineupA:[6,7,8,9,10].map(id=>({playerId:String(id)})),
+    lineupB:[1,2,3,4,5].map(id=>({playerId:String(id)}))};
+  const save=async(at:string)=>sql`INSERT INTO upcoming_forecast_preparations(owner_user_id,request_id,provider_match_id,scenario_id,request,plan,created_at)
+    VALUES (${owner},${randomUUID()},21,${scenario},${JSON.stringify(prep)},'{}',${at})`.execute(db);
+  await save(firstMapAt);
+  expect((await audit()).basis).toBe('tournament_registration');
+  await save(time);
+  expect(await audit()).toMatchObject({status:'ready',basis:'match_preparation',teams:[{teamId:'9',players:expect.arrayContaining([expect.objectContaining({accountId:'501'})])},{teamId:'8'}]});
+  // A global correction to a different local player supersedes a legacy link on the old team.
+  const oldMapping={usable:true,players:[{identityStatus:'verified',providerPlayerId:'12',playerId:'1',accountId:'501'}]};
+  await sql`INSERT INTO expected_roster_catalogue_bindings(owner_user_id,request_id,provider_team_id,team_id,revision,recorded_at,request,binding)
+    VALUES (${owner},${randomUUID()},9,9,2,${time},'{}',${JSON.stringify(oldMapping)})`.execute(db);
+  await sql`INSERT INTO provider_player_links(owner_user_id,provider,external_player_id,player_id,account_id,binding_id,recorded_at)
+    VALUES (${owner},'pandascore',12,6,'506',${early},${time})`.execute(db);
+  expect((await audit()).teams).toMatchObject([{teamId:'9',status:'ready'},{teamId:'8',status:'identity_conflict'}]);
+  await save(time);
+  expect(await audit()).toMatchObject({status:'ambiguous_preparation'});
 },30000);
