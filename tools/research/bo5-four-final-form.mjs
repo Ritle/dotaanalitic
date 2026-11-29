@@ -38,7 +38,7 @@ export function alignForm(target, signals, bracket, stage) {
     bracketPick, upperProbability:probability, minimumPlayerMaps:target.minimum};
 }
 
-async function run() {
+export async function replayFinalForm({includePrevious = false} = {}) {
   const [history,gate,brackets,stages,previous] = await Promise.all(Object.values(pins).map(pin => pinned(...pin)));
   assert([history,brackets,stages,previous].every(r => r.independent === false && r.deployable === false));
   assert(previous.rows.length === 14 && previous.rows.every(r => !ids.includes(r.series)));
@@ -49,9 +49,12 @@ async function run() {
   const {groups,groupResults,reservationSha} = await verifiedHistoryGroups(prepared,gate,history.gateSha,history.inputs.outcomes,shortfall);
   assert.deepEqual(groupResults,history.groupResults);
   assert.equal(reservationSha,history.reservationSha);
-  const targets = ids.map(id => one(prepared.targets.filter(t => t.id === id)));
+  const prior = new Map(previous.rows.map(row => [row.series,row]));
+  assert.equal(prior.size,14);
+  const selected = includePrevious ? [...prior.keys(),...ids] : ids;
+  const targets = selected.map(id => one(prepared.targets.filter(t => t.id === id)));
   const forms = new Map();
-  // Keep the exclusions of the entire corpus when selecting the four targets.
+  // Keep the exclusions of the entire corpus when selecting a subset.
   const replay = reportReconciled({...prepared,targets},groups,target => {
     const observer = recentForm(target);
     forms.set(target.id,observer);
@@ -65,21 +68,31 @@ async function run() {
     const players = [...signals.teamA.players,...signals.teamB.players];
     assert.equal(new Set(players.map(p => p.account)).size,10);
     assert.equal(Math.min(...players.map(p => p.mapIds.length)),Math.min(20,target.minimum));
-    return alignForm(target,signals,one(brackets.rows.filter(r => r.series === target.id)),
+    const old = prior.get(target.id);
+    if (old) {
+      assert.deepEqual(old.localTeams,{A:target.teamAId,B:target.teamBId});
+      assert(old.firstMap === target.firstMap && old.start === target.start);
+    }
+    const external = old ? {...target,teamAId:old.externalTeams.A,teamBId:old.externalTeams.B} : target;
+    const row = alignForm(external,signals,one(brackets.rows.filter(r => r.series === target.id)),
       one(stages.rows.filter(r => r.series === target.id)));
+    if (!includePrevious) return row;
+    if (old) assert(old.winner === row.winner && old.bracketPick === row.bracketPick);
+    const eloPick = target.probability === 0.5 ? null : target.probability > 0.5 ? row.externalTeams.A : row.externalTeams.B;
+    return {...row,eloPick,cohort:old ? 'original14' : 'additional4'};
   });
   const {outcomes:historyOutcomes,...historyInputs} = history.inputs;
   const sources = {...pins,...historyInputs,historyOutcomes,...replay.inputs};
-  return {format:'bo5-four-final-form-v1', registration:'342bfdc', independent:false, deployable:false,
-    sources, inventoryMultipart:'aaa543281cd1d473562bb2d9217fe94920d815a261f924aeef2609e1a24865c9',
-    lineupBasis:history.lineupBasis, availability:history.availability,
-    results:compare(rows), rows};
+  return {sources, inventoryMultipart:'aaa543281cd1d473562bb2d9217fe94920d815a261f924aeef2609e1a24865c9',
+    lineupBasis:history.lineupBasis, availability:history.availability,rows};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [output,...extra] = process.argv.slice(2);
   assert(output && !extra.length,'expected a new output path');
-  const bytes = JSON.stringify(await run(),null,2) + '\n';
+  const {rows,...inputs} = await replayFinalForm();
+  const bytes = JSON.stringify({format:'bo5-four-final-form-v1',registration:'342bfdc',independent:false,
+    deployable:false,...inputs,results:compare(rows),rows},null,2) + '\n';
   await writeFile(output,bytes,{flag:'wx'});
   console.log(sha(bytes));
 }
