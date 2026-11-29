@@ -11,7 +11,7 @@ import { reviewWinterBo3Catalogues, winterBo3SourceUrls } from './review-winter-
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const json = value => JSON.stringify(value, null, 2) + '\n';
 
-async function requestSource(url, fetcher, headers, budget) {
+export async function requestSource(url, fetcher, headers, budget) {
   await budget?.beforeRequest();
   const response = await fetcher(url, { headers, redirect: 'error', signal: AbortSignal.timeout(25000) });
   const remaining = response.headers.get('x-rate-limit-remaining');
