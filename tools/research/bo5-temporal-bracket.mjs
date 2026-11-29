@@ -12,7 +12,7 @@ const inputs = {
   expanded: ['.tools/s3-09-bo5-expanded-brackets.json','4f8dcff38ba47f641f39850946eeef07cfecd75b5f1318b63b8ec264aa7a3112']
 };
 
-function adjusted(elo, offset) {
+export function adjusted(elo, offset) {
   return offset === 0 ? elo : 1 / (1 + Math.exp(-(Math.log(elo) - Math.log1p(-elo) + offset)));
 }
 
