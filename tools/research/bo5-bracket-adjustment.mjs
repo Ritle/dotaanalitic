@@ -47,7 +47,7 @@ function metrics(rows,method) {
     ({probability:row.probabilities[method],teamAWon:row.upperWon})));
   return result;
 }
-const tally=rows=>Object.fromEntries(methods.map(method=>[method,metrics(rows,method)]));
+export const tally=rows=>Object.fromEntries(methods.map(method=>[method,metrics(rows,method)]));
 
 export function switches(rows,method){
   return rows.flatMap(row=>{
