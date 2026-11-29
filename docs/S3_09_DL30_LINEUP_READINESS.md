@@ -113,6 +113,40 @@ node --env-file=.env tools/research/shared-research-artifact.mjs get-report s309
 node --env-file=.env tools/research/shared-research-artifact.mjs get-report s309-dl30-expected-roster-review-r1.json .tools/dl30-expected-roster-copy.json
 ```
 
+## Сверка 15 прежних пятёрок со списком турнира
+
+Сверены 75 аккаунтов из прежних заявок с опубликованным списком игроков DreamLeague 30. У 13 команд совпали все пять игроков. Для PlayTime изменились все пять, для Yellow Submarine — один. Все 75 аккаунтов из ожидаемых пятёрок подтверждены в локальном реестре. На 30 ноября около 00:40 МСК этап PandaScore `22545` вернул ноль заявок и матчей. [Участники ESL](https://pro.eslgaming.com/dreamleague/) · [Опубликованные пятёрки](https://esport.vision/tournament.html?lp=DreamLeague/30) · [Расписание PandaScore](https://api.pandascore.co/tournaments/22545/matches)
+
+| Результат | Команды | Действие для подготовки |
+| --- | --- | --- |
+| Совпало 5 из 5 у каждой из 13 команд | DO KONCA, Natus Vincere, PARIVISION, LEGION, Team Yandex, LGD Gaming, 1w Team, GamerLegion, Team Liquid, Team Spirit, OG, CyberHero, Froglings | Использовать проверенные аккаунты. В отчёте указаны варианты написания ников и расхождения по ролям. |
+| Совпало 4 из 5 | Yellow Submarine | Подготовить историю prblms и сохранить mrls как вариант до подтверждения состава на серии. |
+| Совпало 0 из 5 | PlayTime | Для ожидаемой пятёрки использовать игроков Skyreavers и сверить ID команды по расписанию турнира. |
+
+### PlayTime
+
+ESL перечисляет PlayTime как участника из южноамериканского отбора. Слот выиграла Skyreavers, которая сыграет под тегом PlayTime. Прежний список PandaScore `137885` взят с другого этапа. В отборе Skyreavers имела PandaScore ID `139394`. Родная запись OpenDota на финальных картах называется `The Bot^$` и имеет ID `10115902`. Серия `1155113` сопоставлена по сопернику Amaru Gaming, времени старта, счёту 3:1 и пяти аккаунтам на каждой из четырёх карт. [Объявление тега](https://cyberscore.live/en/news/skyreavers-will-compete-under-the-playtime-tag-at-dreamleague-season-30/) · [Результат отбора](https://liquipedia.net/dota2/DreamLeague/30/South_America) · [Заявка PandaScore](https://api.pandascore.co/tournaments/22178/rosters) · [Первая карта финала](https://www.opendota.com/matches/9046771209)
+
+| Роль | Игрок | PandaScore player ID | Steam account ID |
+| --- | --- | ---: | ---: |
+| Carry | Parker | 32799 | 1171243748 |
+| Mid | SLATEM$ | 45840 | 383867949 |
+| Offlane | Frank | 10747 | 252737052 |
+| Semi Support | Asao | 43514 | 395770377 |
+| Hard Support | MoOz | 10050 | 349310876 |
+
+### Yellow Submarine, CyberHero и GamerLegion
+
+- **Yellow Submarine.** Для DreamLeague 30 указан prblms · `417235485`. С ним совпала пятёрка на двух проверенных картах квалификации. На трёх последних про-картах играл mrls · `333351042`. Оба аккаунта известны. Участие prblms в конкретной серии следует сверить по заявке встречи. [Список на DreamLeague 30](https://stadiro.com/esports/dota2/teams/yellow-submarine/) · [Карта с prblms](https://www.opendota.com/matches/9046321923) · [Карта с mrls](https://www.opendota.com/matches/9089886596)
+- **CyberHero.** Игрок `Wein` из прежней заявки и `sematary` в списке турнира имеют один аккаунт `1682179459`. Он сыграл в составе той же пятёрки на трёх проверенных картах финала второго дивизиона. [Карта финала](https://www.opendota.com/matches/9098485245)
+- **GamerLegion.** Пятёрка совпала. Турнирный список указывает Bignum на четвёртой и Speeed на пятой позиции. В карточке rdy.gg позиции наоборот. Интервью Speeed подтверждает его роль пятой позиции осенью 2026 года. Для подтверждения ролей на серии нужна заявка или проверка владельцем. [Карточка rdy.gg](https://rdy.gg/en/dota2/teams/765) · [Интервью Speeed](https://www.youtube.com/watch?v=6kxxiSa7tWY)
+
+В общем реестре сохранены 15 прежних и ожидаемых пятёрок, аккаунты, роли, расхождения и доказательства по проверенным картам. Имя отчёта `s309-dl30-roster-cross-check-r1.json`, SHA-256 `10bfc20dce34140e95d417a0f729cdeaa99a24e1264fc1853daf7dddba21d05d`.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get-report s309-dl30-roster-cross-check-r1.json .tools/dl30-roster-cross-check-copy.json
+```
+
 ## Данные и повтор
 
 Отчёт в общем реестре — `s309-dl30-lineup-readiness-r2.json`, SHA-256 `c7c3c4c6cb79451a7c93b3db6f9ecf6d7864fa885a35a822bd51d655bb9633b5`. Нормализованный ответ PandaScore по заявкам доступен по SHA-256 `0836d22246b529957c9519bb234fe5845afcdfb9512e8552afd78057c37d1491`. Отчёт содержит даты получения и хэши источников, состояние по каждой команде и ссылки на сохранённые записи БД.
