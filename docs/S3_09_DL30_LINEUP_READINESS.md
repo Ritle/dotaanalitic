@@ -1,5 +1,48 @@
 # Готовность заявок DreamLeague 30
 
+## Сводка 24 участников
+
+На 30 ноября 2026 года в 00:54 МСК для **24 из 24 команд** собраны ожидаемые пятёрки. Все **120 из 120 Steam-аккаунтов** различны и подтверждены в локальном реестре идентичностей, ревизия `1269`. За минуту до этого PandaScore вернул один этап `22545` в редакции `11243` и по нему **0 матчей, 0 заявок**. Проверка состава для конкретной серии потребует пары команд и актуальной информации по встрече. [Участники, формат и даты ESL](https://pro.eslgaming.com/dreamleague/) · [Матчи этапа PandaScore](https://api.pandascore.co/tournaments/22545/matches) · [Заявки этапа PandaScore](https://api.pandascore.co/tournaments/22545/rosters)
+
+Знак «—» означает, что отдельного расхождения в проверенных источниках для команды не выявлено.
+
+| Команда | Carry | Mid | Offlane | Semi Support | Hard Support | Что сверить для серии |
+| --- | --- | --- | --- | --- | --- | --- |
+| Aurora Gaming | skiter | Mikoto | Ws | Mira | kaori | — |
+| DO KONCA | Kiritych~ | kiyotaka | MieRo | Save- | Kataomi\` | — |
+| Natus Vincere | gotthejuice | Niku | pma | daze | Riddys | — |
+| PARIVISION | Satanic | No[o]ne- | Noticed | 9Class | Dukalis | — |
+| LEGION | Darklord,,\` | Copy | Malik | KG_Zayac | Xakoda | — |
+| Team Tidebound | shiro | NothingToSay | Yang | Pyw | y\` | Pyw объявлен вместо planet |
+| Team Yandex | watson | CHIRA_JUNIOR | ATF | Saksa | Malady | — |
+| LGD Gaming | Wits | SumaiL- | Davai | Thiolicor | Sneyking | — |
+| Xtreme Gaming | Ame | Xm | Zeal | XinQ | BoBoKa | — |
+| 1w Team | Pure | bzm | 33 | Ari | Whitemon | — |
+| GamerLegion | Yuma | RCY | Fayde | Bignum | Speeed | Источники расходятся по позициям 4 и 5 |
+| Team Liquid | miCKe | Malr1ne | Wisper | Boxi | tOfu | — |
+| Team Nemesis | JaCkky | Ken | Jabz | Jhocam | NARMAN | — |
+| Team Spirit | Yatoro | Larl | Batyuk | not me | rue | — |
+| OG | Natsumi | Topson | SSS | OneJey | skem | — |
+| Team Lynx | v1olent\` | mellojul | htiviy_vladik | QBFY | kreker | PandaScore относит v1olent к L1ga Team |
+| Yellow Submarine | rincyq | Rain | mangekyou | prblms | aik | В списке турнира prblms, последние карты играл mrls |
+| Team Resilience | Erika | Echozz | niu | TK | zzq | — |
+| RISE | Ghost | MidOne | woMy | Tims | xNova | woMy объявлен вместо Raven |
+| PlayTime | Parker | SLATEM$ | Frank | Asao | MoOz | Связать ID команды на основном этапе с пятёркой Skyreavers |
+| IC x Insanity | yowaai | Ethereal | Norma | Fernans | Hyuga | — |
+| CyberHero | WoE | Ainkrad | bb3px | sematary | Htrd | — |
+| Froglings | V-Tune | Stojkov | SaberLight | xsvampire | KJ | — |
+| HULIGANI | TA2000 | Mirage\` | elmo^^ | queezy | Rein | PandaScore относит Mirage к L1ga Team |
+
+Для Team Lynx и HULIGANI роли взяты из списка турнира и сопоставлены с аккаунтами на профессиональных картах. Для RISE и Tidebound использованы объявления о заменах. Роли остальных команд и исключения задокументированы в проверках ниже. [Список на DreamLeague 30](https://esport.vision/tournament.html?lp=DreamLeague/30) · [Сверка Team Lynx и HULIGANI](#team-lynx-и-huligani) · [Три пятёрки и замены](#ожидаемые-пятёрки-aurora-ic-x-insanity-и-rise) · [Сверка 15 прежних пятёрок](#сверка-15-прежних-пятёрок-со-списком-турнира)
+
+В общем реестре опубликован `s309-dl30-team-readiness-summary-r1.json`, SHA-256 `aea2251993e7cba44ea212d73250f29ec15af0d7fdb31ae9d2a7f2b76f8e1b81`. В нём для каждой роли указан Steam account ID, числовой ID игрока PandaScore, результат проверки локальной привязки, ссылка на исходный отчёт и время проверки. Состояние этапа записано с адресами, временем получения и SHA-256 ответов API. Сводка предназначена для подготовки составов и истории игроков к первому раунду.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get-report s309-dl30-team-readiness-summary-r1.json .tools/dl30-team-readiness-summary.json
+```
+
+## Проверка заявок 29 ноября
+
 На 29 ноября 2026 года в 23:48 МСК ESL перечисляет 24 участника основного турнира. В швейцарском этапе 2–7 декабря играются BO3. В плей-офф 8–13 декабря финал имеет формат BO5. [Турнир и список команд ESL](https://pro.eslgaming.com/dreamleague/)
 
 PandaScore опубликовал основную редакцию `11243` лиги `4125` и одну запись этапа `22545` с названием `Group Stage`. Отдельного этапа плей-офф в этой редакции на момент запроса нет. Запрос `/tournaments/22545/rosters` вернул HTTP 200 и пустой список. Из 77 сохранённых наблюдений расписания ни одно не содержит встречи редакции `11243`. Последнее наблюдение расписания получено 28 ноября в 00:32 МСК. В проверенной БД также отсутствует сохранённая заявка этапа. В каталогах Valve и OpenDota обнаружен ID квалификации `20359`, основной нативный ID пока не подтверждён.
