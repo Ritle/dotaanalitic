@@ -9,11 +9,14 @@ import {pinned, sha} from './bo3-premier-details.mjs';
 
 const positive = id => typeof id === 'string' && /^[1-9]\d*$/.test(id);
 const sorted = ids => [...ids].sort();
+export const editionScopeSources = {
+  candidates: ['docs/evidence/s3-09-bo3-2026-candidates.json','c3ac114260db137598e7af0578acec97080dc5c55961dcf7db4264de7d483904'],
+  prior: ['docs/evidence/s3-09-bo3-2024-screen.json','76dcd42fff716ddc0ea5a42bda7904dda3901615275f1f76349d392cc5131703'],
+  historical: ['tools/research/bo3-historical-v2-policy.json','9a02b94044efb99da922f613c6302bd126f680aed012f186343da597c103c67d'],
+  holds: ['tools/research/series-historical-exposure-holds.json','c6415d9e2848a100dfee713e65b98f3708ce780ee227c9375afca38a4671aabe']
+};
 async function reservedEditions() {
-  const candidates = await pinned('docs/evidence/s3-09-bo3-2026-candidates.json','c3ac114260db137598e7af0578acec97080dc5c55961dcf7db4264de7d483904');
-  const prior = await pinned('docs/evidence/s3-09-bo3-2024-screen.json','76dcd42fff716ddc0ea5a42bda7904dda3901615275f1f76349d392cc5131703');
-  const historical = await pinned('tools/research/bo3-historical-v2-policy.json','9a02b94044efb99da922f613c6302bd126f680aed012f186343da597c103c67d');
-  const holds = await pinned('tools/research/series-historical-exposure-holds.json','c6415d9e2848a100dfee713e65b98f3708ce780ee227c9375afca38a4671aabe');
+  const [candidates,prior,historical,holds] = await Promise.all(Object.values(editionScopeSources).map(pin=>pinned(...pin)));
   return new Set([...candidates.editions,...prior.editions,...holds.holds].map(e=>e.leagueId).concat(historical.primaryEditions));
 }
 
