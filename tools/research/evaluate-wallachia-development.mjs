@@ -33,6 +33,8 @@ assert.equal(eligible.length, 113);
 assert.deepEqual(new Set(results.map(m => m.series_id)), new Set(eligible.map(r => r.seriesId)));
 const policy = JSON.parse(await readFile('tools/research/series-validation-policy.json'));
 const samples = [];
+const rematchTargets = [];
+const rematchMode = process.argv[2] === '--rematch-coverage';
 const editions = [];
 
 function metrics(samples) {
@@ -72,6 +74,15 @@ for (const edition of graph.snapshots) {
     assert.equal(features.status,'ready');
     assert.equal(sha(canonicalContextJson(features.features)),row.eloDigest);
     const difference = first.radiant_team_id === teams.teamAId ? features.features.eloDifference : -features.features.eloDifference;
+    if (rematchMode) {
+      const native=edition.series.find(s=>String(s.series_id)===row.seriesId);
+      assert.equal(native.start_time,first.start_time);
+      assert.equal(String(native.match_ids[0]),first.match_id);
+      const sides=[members.slice(0,5),members.slice(5)];
+      if (first.radiant_team_id!==teams.teamAId) sides.reverse();
+      rematchTargets.push({id:row.seriesId,league:edition.edition,firstMap:first.match_id,
+        cutoff:String(cutoff),sides,difference});
+    }
     const wins = [0,0];
     for (const map of maps) {
       assert.equal(map.leagueid, edition.edition);
@@ -87,7 +98,11 @@ for (const edition of graph.snapshots) {
   samples.push(...subset);
   editions.push({edition:edition.edition,played:bracket.length,scored:subset.length,models:metrics(subset)});
 }
-if (process.argv[2] === '--favourite-calibration') {
+if (rematchMode) {
+  assert(process.argv.length===4,'expected new report path');
+  const {writeCoverage}=await import('./bo3-four-rematch-coverage.mjs');
+  await writeCoverage(rematchTargets,editions,process.argv[3]);
+} else if (process.argv[2] === '--favourite-calibration') {
   const {reviewFavourites} = await import('./review-series-favourites.mjs');
   const evidence = JSON.parse(await readFile(dir + 's3-09-series-development.json'));
   const dreamLeague = JSON.parse(await verifiedFile(evidence.artifact.path, evidence.artifact.sha256)).result;
