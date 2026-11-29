@@ -32,10 +32,24 @@ function index(raw) {
 // Each incoming edge must be corroborated in the opposite direction. A lower
 // final receives the loser of the upper final, and sends its winner to the target.
 export function classify(raw,id) {
-  const {nodes,groups}=index(raw);
+  const graph=index(raw), {nodes}=graph;
   const matches=[...nodes.values()].filter(n=>String(n.series_id)===id);
   if(matches.length!==1) return {kind:'unknown',reason:'target_node_missing_or_ambiguous',feeders:[]};
-  const [t]=matches, g=groups.get(t.node_group_id), stage=g.name;
+  return classifyNode(graph,matches[0]);
+}
+
+// An upcoming final may not have a native series ID until the lobby opens.
+export function upcomingBo5Node(raw) {
+  const graph=index(raw);
+  const targets=[...graph.nodes.values()].filter(n=>n.node_type===3 && !n.winning_node_id && !n.losing_node_id &&
+    !graph.groups.get(n.node_group_id).advancing_node_group_id);
+  if(targets.length!==1) return null;
+  const target=targets[0];
+  return {target,route:classifyNode(graph,target)};
+}
+
+function classifyNode({nodes,groups},t) {
+  const g=groups.get(t.node_group_id), stage=g.name;
   const result=(kind,reason,feeders=[])=>({kind,reason,stage,targetNode:t.node_id,targetGroup:g.node_group_id,feeders});
   if(/quarter.?final|semi.?final/i.test(stage) && g.advancing_node_group_id)
     return result('non_final','named_round_advances_to_later_group');
