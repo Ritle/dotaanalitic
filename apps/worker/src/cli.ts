@@ -1,4 +1,5 @@
 import { parseArgs } from 'node:util';
+import {registerBo5FinalistWorker} from './bo5-finals.js';
 import { createProviderRuntime, IngestionService, registerHistoryWorker,registerPlayerHistoryWorker,livePlayerHistoryProvider } from '@dota/ingestion';
 import { createQueue, enqueue, registerWorker, IMPORT_QUEUE } from './queue.js';
 
@@ -24,6 +25,7 @@ async function main(){
     await registerWorker(boss,runtime.db,(id,signal)=>new IngestionService(runtime.db,runtime.clientForJob(signal)).ingest(id));
     if(command==='work')await registerHistoryWorker(boss,runtime.db,signal=>runtime.clientForJob(signal));
     if(command==='work')await registerPlayerHistoryWorker(boss,runtime.db,signal=>livePlayerHistoryProvider(runtime.db,process.env,signal));
+    if(command==='work')await registerBo5FinalistWorker(boss,runtime.db,process.env.PANDASCORE_API_TOKEN);
     if(command==='once'){
       const deadline=Date.now()+180000;
       while(Date.now()<deadline){

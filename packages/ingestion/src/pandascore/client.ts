@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
 import {z} from 'zod';
+import {BracketPage} from './bracket.js';
 import {retryAfterMilliseconds} from '../opendota/client.js';
 import {PandaIdSchema,PandaUpcomingSchema,PandaRostersSchema,PandaPlayerIdentifierInventorySchema} from './schemas.js';
 
@@ -36,6 +37,10 @@ export class PandaScoreClient{
   getUpcomingMatches(page=1){
     if(!Number.isInteger(page)||page<1||page>50)throw new PandaScoreError('invalid_configuration');
     return this.request(`/dota2/matches/upcoming?sort=scheduled_at,id&page=${page}&per_page=20`,PandaUpcomingSchema);
+  }
+  getTournamentBracket(id:string){
+    const parsed=PandaIdSchema.safeParse(id);if(!parsed.success)throw new PandaScoreError('invalid_id');
+    return this.request(`/tournaments/${parsed.data}/brackets?sort=-id&page=1&per_page=100`,BracketPage);
   }
   getTournamentRosters(id:string){
     const parsed=PandaIdSchema.safeParse(id);if(!parsed.success)throw new PandaScoreError('invalid_id');

@@ -1,21 +1,11 @@
 import {ScheduleCacheRepository,SchedulePageRepository,PandaScoreQuotaRepository,type Db} from '@dota/db';
 import type {LiveScheduleService} from '../live/service.js';
-import {PandaScoreClient,PandaScoreError,type PandaScoreBudget} from '@dota/ingestion';
+import {PandaScoreClient,PandaScoreError,DurablePandaScoreBudget} from '@dota/ingestion';
 import {ScheduleCacheDataSchema,RostersCacheDataSchema,UpcomingScheduleResponseSchema,UpcomingRostersResponseSchema,
   SchedulePageNumberSchema,SchedulePageCacheDataSchema,SchedulePageResponseSchema,schedulePageEndpoint,UpcomingMatchLinkSchema,
   TournamentRosterOptionsSchema,type SchedulePageResponse,type UpcomingScheduleResponse,type UpcomingRostersResponse,type UpcomingMatch} from '@dota/contracts';
 
-export class DurablePandaScoreBudget implements PandaScoreBudget{
-  constructor(private readonly repository:PandaScoreQuotaRepository,private readonly sleep=(ms:number)=>new Promise<void>(r=>setTimeout(r,ms))){}
-  async beforeRequest(){
-    for(let i=0;i<3;i++){
-      const p=await this.repository.claim();if(p.allowed)return;
-      if(i<2&&p.retryAfterMs<=5000){await this.sleep(p.retryAfterMs+1);continue;}
-      throw new PandaScoreError('source_rate_limited',null,null,p.retryAfterMs);
-    }
-  }
-  observe(status:number,retryAfterMs:number|null,remaining:number|null){return this.repository.observe(status,retryAfterMs,remaining);}
-}
+export {DurablePandaScoreBudget};
 type CachedSchedule={page:number|null;snapshot:{source:{fetchedAt:string};data:UpcomingMatch[]}};
 function isUpcoming(match:UpcomingMatch,now:string){
   return match.status==='not_started'&&(match.scheduledAt===null||match.scheduledAt>now);

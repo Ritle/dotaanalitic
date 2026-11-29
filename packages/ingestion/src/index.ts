@@ -21,6 +21,8 @@ export * from './opendota/current-history.js';
 export * from './history-queue.js';
 export * from './valve/league-lineup-evidence.js';
 export * from './pandascore/client.js';
+export * from './pandascore/budget.js';
+export * from './pandascore/bracket.js';
 export * from './pandascore/schemas.js';
 export * from './pandascore/audit.js';
 export * from './valve/patch-diagnostics.js';
