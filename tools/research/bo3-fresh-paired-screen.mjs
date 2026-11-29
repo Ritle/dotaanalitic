@@ -15,7 +15,7 @@ export const editionScopeSources = {
   historical: ['tools/research/bo3-historical-v2-policy.json','9a02b94044efb99da922f613c6302bd126f680aed012f186343da597c103c67d'],
   holds: ['tools/research/series-historical-exposure-holds.json','c6415d9e2848a100dfee713e65b98f3708ce780ee227c9375afca38a4671aabe']
 };
-async function reservedEditions() {
+export async function reservedEditions() {
   const [candidates,prior,historical,holds] = await Promise.all(Object.values(editionScopeSources).map(pin=>pinned(...pin)));
   return new Set([...candidates.editions,...prior.editions,...holds.holds].map(e=>e.leagueId).concat(historical.primaryEditions));
 }
