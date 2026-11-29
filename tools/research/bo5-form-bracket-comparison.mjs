@@ -35,11 +35,12 @@ export function compareFinal(form, stage, bracket, group) {
     winner:bracket.winner, playerFavorite:form.playerFavorite, formPick, bracketPick, upperProbability:stage.byStage};
 }
 
+export function score(items, key) {
+  const picks = items.filter(row => row[key] !== null);
+  return {picks:picks.length, correct:picks.filter(row => row[key] === row.winner).length};
+}
+
 export function summarize(rows) {
-  function score(items, key) {
-    const picks = items.filter(row => row[key] !== null);
-    return {picks:picks.length, correct:picks.filter(row => row[key] === row.winner).length};
-  }
   const both = rows.filter(row => row.formPick !== null && row.bracketPick !== null);
   const disagree = both.filter(row => row.formPick !== row.bracketPick);
   const lower = rows.filter(row => row.formPick === row.lower);

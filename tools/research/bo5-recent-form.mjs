@@ -9,7 +9,7 @@ const later = (a,b) => a.end>b.end ? -1 : a.end<b.end ? 1 : a.id>b.id ? -1 : a.i
 function sample(rows) {
   return {mapIds:rows.map(row=>String(row.id)),score:mean(rows.map(row=>row.residual))};
 }
-function favorite(a,b) {
+export function favorite(a,b) {
   if (a===null || b===null) return null;
   return Math.abs(a-b)<=1e-12 ? 'tie' : a>b ? 'A' : 'B';
 }
