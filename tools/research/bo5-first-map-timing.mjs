@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import pg from 'pg';
+import {CatalogIdSchema} from '../../packages/contracts/dist/index.js';
 import {pinned,sha} from './bo3-premier-details.mjs';
 import {sameIds} from './bo5-map-inventory.mjs';
 import {evidenceMicros} from './bo3-rolling-core.mjs';
@@ -84,6 +85,44 @@ export function readDatabaseTiming(connectionString,{lineups=false}={}){
   });
 }
 
+export function readArchiveLineupCoverage(connectionString, catalogue) {
+  assert.equal(catalogue.format, 'bo5-bound-map-clocks-v1');
+  assert.equal(new Set(catalogue.rows.map(row => row.matchId)).size, catalogue.rows.length, 'duplicate meeting');
+  const hasId = value => CatalogIdSchema.safeParse(value).success;
+  const verified = catalogue.rows.filter(row => row.firstMapAt && hasId(row.firstMap));
+  const scoped = verified.filter(row => hasId(row.matchId) && hasId(row.stage) && row.teams?.length === 2 &&
+    row.teams.every(hasId) && row.teams[0] !== row.teams[1]);
+  return readSnapshot(connectionString, async client => {
+    const rows = [];
+    const counts = {
+      catalogueFinals: catalogue.rows.length,
+      verifiedStarts: verified.length,
+      checkedFinals: scoped.length,
+      bothFivesReady: 0,
+      noStageRosterSaved: 0,
+      stageRosterSavedOnlyAfterCutoff: 0,
+      finalsByTeamStatus: {},
+      teamsByStatus: {},
+    };
+    for (const clock of scoped) {
+      const lineups = await auditExpectedFives(client, clock);
+      if (lineups.status === 'ready') counts.bothFivesReady++;
+      if (lineups.basis === 'tournament_registration') {
+        if (!lineups.roster) counts.noStageRosterSaved++;
+        else if (evidenceMicros(lineups.roster.recorded) >= evidenceMicros(clock.firstMapAt))
+          counts.stageRosterSavedOnlyAfterCutoff++;
+      }
+      const statuses = lineups.teams.map(team => team.status);
+      for (const status of statuses) counts.teamsByStatus[status] = (counts.teamsByStatus[status] ?? 0) + 1;
+      for (const status of new Set(statuses))
+        counts.finalsByTeamStatus[status] = (counts.finalsByTeamStatus[status] ?? 0) + 1;
+      const {matchId, stage, edition, firstMap, firstMapAt} = clock;
+      rows.push({matchId, stage, edition, firstMap, firstMapAt, lineups});
+    }
+    return {format:'bo5-archive-lineup-cohort-v1', pairTiming:'not_assessed', counts, rows};
+  });
+}
+
 export function report(catalogue,observations){
   assert.equal(catalogue.format,'bo5-bound-map-clocks-v1');
   const clocks=new Map(catalogue.rows.map(r=>[r.matchId,r]));
@@ -123,6 +162,10 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
     body={format:'bo5-archive-lineup-coverage-v1',clockSha:digest,matchId:clock.matchId,stage:clock.stage,
       firstMapAt:clock.firstMapAt,pairTiming:'not_assessed',lineups:await readSnapshot(process.env.DATABASE_URL,
         client=>auditExpectedFives(client,clock))};
+  }
+  else if(mode==='archive-lineup-cohort'){
+    const catalogue=await pinned(input,digest);
+    body={...await readArchiveLineupCoverage(process.env.DATABASE_URL,catalogue),catalogueSha:digest};
   }
   else if(mode==='catalogue')body=await buildCatalogue(input,digest);
   else {

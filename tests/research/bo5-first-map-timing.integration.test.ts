@@ -2,7 +2,7 @@ import {afterAll,beforeAll,expect,it} from 'vitest';
 import {testDatabase} from '../helpers/postgres.js';
 import {sql} from '../../packages/db/dist/index.js';
 import {createHash,randomUUID} from 'node:crypto';
-import {auditTiming,readDatabaseTiming,readObservations,report} from '../../tools/research/bo5-first-map-timing.mjs';
+import {auditTiming,readArchiveLineupCoverage,readDatabaseTiming,readObservations,report} from '../../tools/research/bo5-first-map-timing.mjs';
 
 let database:Awaited<ReturnType<typeof testDatabase>>;
 beforeAll(async()=>{database=await testDatabase();},120000);
@@ -126,6 +126,20 @@ it('classifies receipts as soon as each side arrives and preserves archive timin
     team_id,revision,recorded_at,request,binding) VALUES (${owner},${randomUUID()},8,8,1,${time},'{}','{}') RETURNING id`.execute(db)).rows[0]!.id;
   await links(10,10,'2021-04-04T06:49:56.999999Z',early);
   expect((await audit()).status).toBe('ready');
+  const target={matchId:'21',stage:'4',teams:['9','8'],firstMap:'104',firstMapAt};
+  const archive=await readArchiveLineupCoverage(url,{format:'bo5-bound-map-clocks-v1',rows:[
+    {...target,matchId:'28',stage:'7',firstMap:'105'},
+    {...target,matchId:'29',firstMap:'106',firstMapAt:'2021-04-04T06:00:00Z'},
+    target,
+    {...target,matchId:'30',firstMap:'107',teams:[]},
+    {...target,matchId:'31',firstMap:null,firstMapAt:null},
+  ]});
+  expect(archive).toMatchObject({pairTiming:'not_assessed',counts:{
+    catalogueFinals:5,verifiedStarts:4,checkedFinals:3,bothFivesReady:1,noStageRosterSaved:1,
+    stageRosterSavedOnlyAfterCutoff:1,finalsByTeamStatus:{roster_missing:1,roster_late:1,team_missing:1,ready:1},
+    teamsByStatus:{roster_missing:2,roster_late:1,team_missing:1,ready:2},
+  }});
+  expect(archive.rows.map(row=>row.matchId)).toEqual(['28','29','21']);
   const scenario=(await sql<{id:string}>`INSERT INTO scenarios(owner_user_id,team_a_id,team_b_id) VALUES (${owner},8,9) RETURNING id`.execute(db)).rows[0]!.id;
   const prep={providerTeamAId:'8',providerTeamBId:'9',lineupA:[6,7,8,9,10].map(id=>({playerId:String(id)})),
     lineupB:[1,2,3,4,5].map(id=>({playerId:String(id)}))};
