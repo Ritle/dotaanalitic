@@ -20,13 +20,19 @@ export function auditTiming(pair,clock){
   return {status:margin>0n?'before_first_map':'late',marginUs:String(margin)};
 }
 
-// Timestamp strings retain PostgreSQL microseconds. This transaction never writes to the research or product DB.
-export async function readObservations(connectionString){
+async function readSnapshot(connectionString,read){
   assert(connectionString,'DATABASE_URL required');
   const client=new pg.Client({connectionString,options:'-c default_transaction_read_only=on'});
   await client.connect();
   try{
     await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+    return await read(client);
+  }finally{try{await client.query('ROLLBACK');}finally{await client.end();}}
+}
+
+// Timestamp strings retain PostgreSQL microseconds.
+export function readObservations(connectionString){
+  return readSnapshot(connectionString,async client=>{
     const {rows:[{available}]}=await client.query("SELECT to_regclass('bo5_finalist_observations') IS NOT NULL AS available");
     if(!available)return {availability:'migration_086_missing',rows:[]};
     const {rows}=await client.query(`SELECT match_id::text AS "matchId",tournament_id::text AS stage,
@@ -36,7 +42,38 @@ export async function readObservations(connectionString){
       to_char(scheduled_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS scheduled
       FROM bo5_finalist_observations ORDER BY match_id`);
     return {availability:'available',rows};
-  }finally{try{await client.query('ROLLBACK');}finally{await client.end();}}
+  });
+}
+
+export function readDatabaseTiming(connectionString){
+  return readSnapshot(connectionString,async client=>{
+    const base={format:'bo5-database-first-map-timing-v1'};
+    const {rows:[{available}]}=await client.query("SELECT to_regclass('bo5_finalist_timing') IS NOT NULL AS available");
+    if(!available)return {...base,availability:'migration_088_missing',counts:null,rows:[]};
+    const {rows}=await client.query(`SELECT match_id::text AS "matchId", tournament_id::text AS stage,
+      CASE WHEN upper_team_id IS NOT NULL THEN ARRAY[upper_team_id::text,lower_team_id::text] END AS teams,
+      edition_id::text AS edition, first_map_id::text AS "firstMap", native_series_id::text AS "nativeSeries",
+      to_char(scheduled_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS scheduled,
+      to_char(bracket_fetched_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS fetched,
+      to_char(pair_recorded_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS recorded,
+      to_char(first_map_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "firstMapAt",
+      to_char(clock_recorded_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "clockRecordedAt",
+      schedule_sha AS "scheduleSha", bracket_sha AS "bracketSha", scope_sha AS "scopeSha", evidence_sha AS "clockEvidenceSha",
+      status, eligible, margin_us::text AS "marginUs"
+      FROM bo5_finalist_timing ORDER BY match_id`);
+    const counts={meetings:rows.length,verifiedClocks:0,recordedPairs:0,beforeFirstMap:0,late:0,clockUnverified:0,
+      identityUnverified:0,identityConflict:0,noObservation:0,invalidObservationClock:0};
+    const keyByStatus={before_first_map:'beforeFirstMap',late:'late',clock_unverified:'clockUnverified',
+      identity_unverified:'identityUnverified',identity_conflict:'identityConflict',no_observation:'noObservation',
+      invalid_observation_clock:'invalidObservationClock'};
+    for(const row of rows){
+      if(row.firstMap!==null)counts.verifiedClocks++;
+      if(row.teams!==null)counts.recordedPairs++;
+      assert(keyByStatus[row.status],'unknown timing status');
+      counts[keyByStatus[row.status]]++;
+    }
+    return {...base,availability:'available',counts,rows};
+  });
 }
 
 export function report(catalogue,observations){
@@ -66,9 +103,11 @@ export function report(catalogue,observations){
 
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   const [mode,output,input,digest,...rest]=process.argv.slice(2);
-  assert(output && !rest.length && (mode==='schedules'? !input && !digest : input && /^[0-9a-f]{64}$/.test(digest)));
+  const databaseOnly=mode==='database-live';
+  assert(output && !rest.length && (mode==='schedules'||databaseOnly ? !input && !digest : input && /^[0-9a-f]{64}$/.test(digest)));
   let body;
   if(mode==='schedules')body=await captureSchedules();
+  else if(databaseOnly)body=await readDatabaseTiming(process.env.DATABASE_URL);
   else if(mode==='catalogue')body=await buildCatalogue(input,digest);
   else {
     assert(['archive','database'].includes(mode));

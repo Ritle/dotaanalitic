@@ -126,6 +126,21 @@ it.each(cases)('queues the check, waits, records and exports one clock for $name
     const { rows } = await sql`SELECT first_map_id::text,first_map_at,
       recorded_at>first_map_at AS recorded_later FROM bo5_final_clocks WHERE match_id=${target.match}`.execute(database.db);
     expect(rows).toEqual([{ first_map_id: target.first, first_map_at: new Date(target.at), recorded_later: true }]);
+    const timing = () => sql`SELECT status,eligible,margin_us::text FROM bo5_finalist_timing
+      WHERE match_id=${target.match}`.execute(database.db).then(result => result.rows);
+    expect(await timing()).toEqual([{ status: 'no_observation', eligible: false, margin_us: null }]);
+    const start = Date.parse(target.at);
+    const recordedAt = new Date(start - 1000).toISOString();
+    const [firstTeam, secondTeam] = evidence.panda.teams;
+    const scheduleSha = 'a'.repeat(64);
+    // Synthetic observation using the teams in the archived clock receipt.
+    await sql`INSERT INTO bo5_final_watches(match_id,tournament_id,eligible,announced_ids,schedule_sha,schedule_fetched_at)
+      VALUES (${target.match},${configured.fixture.stageId},true,'[]',${scheduleSha},${recordedAt})`.execute(database.db);
+    await sql`INSERT INTO bo5_finalist_observations(match_id,tournament_id,upper_match_id,lower_match_id,upper_team_id,lower_team_id,
+      scheduled_at,schedule_sha,bracket_endpoint,bracket_sha,bracket_evidence,bracket_fetched_at,recorded_at)
+      VALUES (${target.match},${configured.fixture.stageId},2,3,${secondTeam},${firstTeam},${new Date(start + 60000).toISOString()},
+        ${scheduleSha},'/synthetic',${scheduleSha},'{}',${recordedAt},${recordedAt})`.execute(database.db);
+    expect(await timing()).toEqual([{ status: 'before_first_map', eligible: true, margin_us: '1000000' }]);
     await expect(sql`UPDATE bo5_final_clocks SET first_map_at=clock_timestamp() WHERE match_id=${target.match}`.execute(database.db))
       .rejects.toThrow(/Immutable/);
 
