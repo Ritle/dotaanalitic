@@ -1,0 +1,55 @@
+{
+  "format": "bo5-final-clock-scopes-v1",
+  "scopes": [
+    {
+      "editionName": "1win Essence III",
+      "league": "20486",
+      "node": 44,
+      "feeders": [
+        {
+          "route": "upper",
+          "node": 43
+        },
+        {
+          "route": "lower",
+          "node": 50
+        }
+      ],
+      "gridSha": "89c1097ff0271c08a870148dbbded63e623174ef943192f83135c2276a92a90f",
+      "gridFetchedAt": "2026-11-27T20:31:10.994Z",
+      "fixture": {
+        "editionId": "11185",
+        "matchId": "1793347",
+        "stageId": "22402",
+        "scheduledAt": "2026-11-18T16:00:00.000Z",
+        "teamIds": []
+      },
+      "scheduleSha": "9d5708ada9c8f804ab0c14bab1b6fe9a0e7d301cadda282be21345aa15f78ff3"
+    },
+    {
+      "editionName": "BLAST Slam IX",
+      "league": "20208",
+      "node": 32,
+      "feeders": [
+        {
+          "route": "upper",
+          "node": 31
+        },
+        {
+          "route": "lower",
+          "node": 38
+        }
+      ],
+      "gridSha": "23923ae9b184f9fa9c9520362e9bde081d2a2a358f9eb701b6c32e2dae7d8d28",
+      "gridFetchedAt": "2026-11-27T20:04:03.131Z",
+      "fixture": {
+        "editionId": "11187",
+        "matchId": "1816502",
+        "stageId": "22472",
+        "scheduledAt": "2026-11-29T14:00:00.000Z",
+        "teamIds": []
+      },
+      "scheduleSha": "9d5708ada9c8f804ab0c14bab1b6fe9a0e7d301cadda282be21345aa15f78ff3"
+    }
+  ]
+}
