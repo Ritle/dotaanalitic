@@ -65,6 +65,8 @@ node --env-file=.env tools/research/shared-research-artifact.mjs get 73aaa905832
 
 ## Аккаунты Tidebound, Xtreme, Nemesis и Resilience
 
+Для основного этапа Tidebound объявила Pyw вместо planet. Таблица ниже фиксирует исходную сверку каталожных аккаунтов. [Поправка к составу Tidebound](#замена-planet-у-team-tidebound)
+
 На 30 ноября 2026 года в 00:18 МСК для всех 20 игроков найдено подтверждение Steam-аккаунта в локальном реестре идентичностей, ревизия `1269`. Профили игроков PandaScore указывают на те же команды, что и каталожные пятёрки. У каждого аккаунта найдена хотя бы одна карта с положительной классификацией как профессиональная. Роли в таблице взяты из профилей PandaScore. Запрос заявки основного этапа `22545` в 00:15 МСК вернул пустой список. [Участники ESL](https://pro.eslgaming.com/dreamleague/) · [Заявки этапа PandaScore](https://api.pandascore.co/tournaments/22545/rosters)
 
 | Роль | Team Tidebound · 136140 | Xtreme Gaming · 128329 | Team Nemesis · 136650 | Team Resilience · 138494 |
@@ -83,6 +85,32 @@ node --env-file=.env tools/research/shared-research-artifact.mjs get 73aaa905832
 
 ```powershell
 node --env-file=.env tools/research/shared-research-artifact.mjs get-report s309-dl30-four-roster-review-r1.json .tools/dl30-four-roster-copy.json
+```
+
+## Ожидаемые пятёрки Aurora, IC x Insanity и RISE
+
+На 30 ноября 2026 года в 00:27 МСК PandaScore вернул ноль заявок и ноль матчей для основного этапа `22545`. Для подготовки использованы опубликованные составы турнира, подтверждённые локальным реестром Steam-аккаунты и слоты недавних карт. В таблице указан ожидаемый состав по ролям из профилей PandaScore с учётом объявления о замене RISE. [Участники ESL](https://pro.eslgaming.com/dreamleague/) · [Турнирные списки](https://esport.vision/tournament.html?lp=DreamLeague/30) · [Расписание PandaScore](https://api.pandascore.co/tournaments/22545/matches)
+
+| Роль | Aurora Gaming · 133882 | IC x Insanity · 137417 | RISE · 139671 |
+| --- | --- | --- | --- |
+| Carry | skiter · `100058342` | yowaai · `234119750` | Ghost · `206642367` |
+| Mid | Mikoto · `301750126` | Ethereal · `1153798101` | MidOne · `116585378` |
+| Offlane | Ws · `126842529` | Norma · `187123736` | woMy · `292829433` |
+| Semi Support | Mira · `256156323` | Fernans · `1172719712` | Tims · `155494381` |
+| Hard Support | kaori · `320219866` | Hyuga · `343909498` | xNova · `94296097` |
+
+- **Aurora Gaming.** Все пять аккаунтов совпали на трёх проверенных картах BLAST Slam IX против PARIVISION. Каталог PandaScore также перечисляет Nightfall и kiyotaka. Опубликованная пятёрка на DreamLeague 30 совпадает с пятёркой, указанной организатором BLAST. [Пятёрка на DreamLeague 30](https://stadiro.com/esports/dota2/teams/aurora/) · [Заявка на серию BLAST](https://blast.tv/dota/tournaments/blast-slam-ix/series/94cc1031/parivision-aurora) · [Карта BLAST Slam IX](https://www.opendota.com/matches/9107983470)
+- **IC x Insanity.** Тот же состав играл на всех пяти картах финала DreamLeague Division 2 Series 5 и на последней проверенной карте предыдущей серии. PandaScore оставляет в каталоге девять игроков, а ReadyCheck показывает другой набор из пяти. Для ожидаемой пятёрки использованы список турнира и фактические слоты финала. У Ethereal выбран аккаунт из этих слотов, поскольку OpenDota возвращает ещё одного игрока с таким же ником. [Пять карт финала](https://esport.vision/match.html?id=103214) · [Аккаунты на пятой карте](https://www.opendota.com/matches/9098485245) · [Расхождение в профиле команды](https://rdycheck.gg/dota-2/team/inner-circle)
+- **RISE.** Четыре игрока и Raven совпали с заявкой Royal Bear на отборе и с составом на трёх проверенных картах финала. Для основного этапа вместо Raven объявлен woMy. PandaScore ID woMy — `25977`. В OpenDota он обозначен как `wota2`. Его аккаунт `292829433` подтверждён на двух картах за Direborn. У Royal Bear и RISE разные PandaScore ID `139367` и `139671` и разные нативные ID `10292188` и `10348482`. Список карт RISE пуст, поэтому история квалификации привязана к прежнему ID, а ожидаемая турнирная пятёрка включает замену. [Объявление замены](https://cyberscore.live/en/news/royal-bear-will-compete-under-the-rise-tag-at-dreamleague-season-30/) · [Заявка отбора](https://api.pandascore.co/tournaments/22180/rosters) · [Карта Royal Bear](https://www.opendota.com/matches/9049021991) · [Справочник игровых ID](https://liquipedia.net/dota2/Module%3AIngameID/data) · [Карта woMy](https://www.opendota.com/matches/9047220381)
+
+### Замена planet у Team Tidebound
+
+В предыдущей проверке подтверждена каталожная пятёрка Tidebound с planet на картах октября. Клуб 27 ноября объявил, что на DreamLeague 30 в четвёртой позиции сыграет **Pyw**. У него PandaScore ID `10227`, Steam account ID `138543123` и подтверждённая локальная привязка. Присутствие этого аккаунта проверено на двух про-картах китайского отбора The International 2026. Ожидаемая пятёрка Tidebound на DreamLeague 30 — shiro, NothingToSay, Yang, Pyw, y`. [Объявление клуба в пересказе](https://www.hleedu.com/news/web/other/2026-11-27/6b09808d9f896native.htm) · [Профиль Pyw](https://dota2protracker.com/player/138543123) · [Про-карта Pyw](https://www.opendota.com/matches/8855025901)
+
+Отчёт `s309-dl30-expected-roster-review-r1.json` хранится в общем реестре. SHA-256 `edebea36f1a296bcf36e55b11823b344e0fa52c48f18beb9e6d873222a673928`. В нём 15 ожидаемых игроков трёх команд, поправка для Tidebound, карты, статусы локальных аккаунтов и хэши ответов API. Ожидаемые пятёрки пригодны для подготовки к турниру. Подтверждение участия в конкретной серии зависит от заявки или сведений о встрече.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get-report s309-dl30-expected-roster-review-r1.json .tools/dl30-expected-roster-copy.json
 ```
 
 ## Данные и повтор
