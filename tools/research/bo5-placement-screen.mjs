@@ -31,12 +31,11 @@ export function placementSignals(line) {
 
 // Only model-visible tool replies and assistant messages from this project's exact working trees.
 // Skip user messages, prompts, reasoning, environment values and raw report exports.
-export async function priorDisplays(root,project,before) {
+export async function visitPriorDisplays(root,project,before,visit) {
   const directory=p=>path.resolve(p.replace(/^\\\\\?\\/,'')).toLowerCase();
   const allowed=[directory(project),directory(path.dirname(project))];
   const paths=(await readdir(root,{recursive:true})).filter(p=>p.endsWith('.jsonl')).sort();
-  const hits=new Map();
-  let sessions=0,outputs=0,mentions=0,malformed=0;
+  let sessions=0,outputs=0,malformed=0;
   for (const file of paths) {
     const handle=await open(path.join(root,file),'r');
     try {
@@ -62,18 +61,27 @@ export async function priorDisplays(root,project,before) {
           if (!body) continue;
           if (!counted) {sessions++;counted=true;}
           outputs++;
-          if (!editions.some(([,name])=>name.test(body))) continue;
-          mentions++;
-          for (const line of body.replaceAll('\\n','\n').split('\n')) {
-            for (const hit of placementSignals(line)) {
-              const key=fingerprint(line);
-              hits.set(hit.id+key,{...hit,lineSha256:key,recordedAt:row.timestamp});
-            }
-          }
+          visit(body,row.timestamp,item);
         }
       } finally {lines.close();stream.destroy();}
     } finally {await handle.close();}
   }
+  return {before,sessions,outputs,malformed};
+}
+
+export async function priorDisplays(root,project,before) {
+  const hits=new Map();
+  let mentions=0;
+  const {sessions,outputs,malformed}=await visitPriorDisplays(root,project,before,(body,timestamp)=>{
+    if (!editions.some(([,name])=>name.test(body))) return;
+    mentions++;
+    for (const line of body.replaceAll('\\n','\n').split('\n')) {
+      for (const hit of placementSignals(line)) {
+        const key=fingerprint(line);
+        hits.set(hit.id+key,{...hit,lineSha256:key,recordedAt:timestamp});
+      }
+    }
+  });
   return {before,sessions,outputs,outputsMentioningEditions:mentions,malformed,hits:[...hits.values()]};
 }
 
