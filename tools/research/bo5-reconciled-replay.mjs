@@ -124,7 +124,7 @@ export async function prepareReconciled() {
   return {control,inventory,history,targets,extra,excludedIds,excludedSeries,audit};
 }
 
-export function reportReconciled(prepared,groups=[]) {
+export function reportReconciled(prepared,groups=[],observeForTarget) {
   const {control,inventory,history,targets,extra,excludedIds,excludedSeries,audit}=prepared;
   const byOld=new Map(control.finals.map(r=>[r.id,r]));
   const rows=targets.map(t=>{
@@ -142,7 +142,8 @@ export function reportReconciled(prepared,groups=[]) {
     const additional=[...extra.maps.filter(allowed),...additions.flatMap(g=>g.maps)];
     const background=body.maps.filter(m=>used.has(m.matchId));
     assert.equal(background.length,used.size);
-    const replay=replayRolling([...background,...additional],[],{...t,seriesKey:key(t.sourceSeries),cutoffAtUs:String(cutoff)},base.reasons);
+    const target={...t,seriesKey:key(t.sourceSeries),cutoffAtUs:String(cutoff)};
+    const replay=replayRolling([...background,...additional],[],target,base.reasons,'per_map',observeForTarget?.(target));
     const probability=replay.difference===null?null:seriesCandidateProbability(eloLink(replay.difference),5);
     const previous=byOld.get(t.id);
     if(previous) assert.equal(previous.teamAWon,t.teamAWon);

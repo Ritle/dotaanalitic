@@ -119,7 +119,7 @@ export function overlapsByGroup(groups,history) {
   return conflicts;
 }
 
-async function review(gate,digest,outcomesPin,shortfall,baseline) {
+export async function verifiedHistoryGroups(prepared,gate,digest,outcomesPin,shortfall) {
   const outcomeFile=await pinned(...outcomesPin);
   const allowed=gate.groups.filter(canFetch);
   const ids=allowed.flatMap(g=>g.ids).sort();
@@ -129,8 +129,6 @@ async function review(gate,digest,outcomesPin,shortfall,baseline) {
   assert([...source.keys()].every(id=>ids.includes(id)));
   const raw=await pinned(...shortfall.inputs.metadata);
   const metadata=new Map(verifyPage(raw.metadata,raw.metadata.query).map(r=>[r.id,r]));
-  const prepared=await prepareReconciled();
-  assert.deepEqual(reportReconciled(prepared),baseline,'previous replay changed');
   const past=[...prepared.history.maps,...prepared.extra.maps];
   const known={maps:new Map(past.map(m=>[m.matchId,m])),series:Map.groupBy(past,m=>m.seriesKey)};
   assert.equal(known.maps.size,past.length);
@@ -146,10 +144,20 @@ async function review(gate,digest,outcomesPin,shortfall,baseline) {
   const conflicts=overlapsByGroup(results.filter(g=>g.status==='VERIFIED'),past);
   for(const g of results) if(conflicts.has(g.series)) g.status='PLAYER_TIME_OVERLAP';
   const admitted=results.filter(g=>g.status==='VERIFIED');
-  const updated=reportReconciled(prepared,admitted.map(g=>{
+  const groups=admitted.map(g=>{
     // Preserve the whole-group cutoff even if a sibling was already in the baseline.
     return {latestCompletionUs:g.lastCompletionUs,maps:g.maps.filter(m=>!known.maps.has(m.matchId))};
-  }));
+  });
+  const groupResults=results.map(({maps,...g})=>({...g,
+    newMapIds:g.status==='VERIFIED'?maps.filter(m=>!known.maps.has(m.matchId)).map(m=>m.matchId):[]}));
+  return {groups,groupResults,reservationSha:outcomeFile.snapshotSha};
+}
+
+async function review(gate,digest,outcomesPin,shortfall,baseline) {
+  const prepared=await prepareReconciled();
+  assert.deepEqual(reportReconciled(prepared),baseline,'previous replay changed');
+  const {groups,groupResults,reservationSha}=await verifiedHistoryGroups(prepared,gate,digest,outcomesPin,shortfall);
+  const updated=reportReconciled(prepared,groups);
   const beforeById=new Map(baseline.rows.map(row=>[row.id,row]));
   const common=updated.rows.filter(row=>row.probability!==null && beforeById.get(row.id).probability!==null);
   const recovered=updated.rows.filter(row=>row.probability!==null && beforeById.get(row.id).probability===null);
@@ -157,8 +165,7 @@ async function review(gate,digest,outcomesPin,shortfall,baseline) {
   return {format:'bo5-history-replay-v1',registration,purpose:'development_only',independent:false,deployable:false,
     availability:baseline.availability,lineupBasis:baseline.lineupBasis,recipe:baseline.recipe,minimumRequired:baseline.minimumRequired,
     inputs:{shortfall:shortfallPin,baseline:shortfall.inputs.replay,metadata:shortfall.inputs.metadata,outcomes:outcomesPin},
-    gateSha:digest,reservationSha:outcomeFile.snapshotSha,groupResults:results.map(({maps,...g})=>({...g,
-      newMapIds:g.status==='VERIFIED'?maps.filter(m=>!known.maps.has(m.matchId)).map(m=>m.matchId):[]})),
+    gateSha:digest,reservationSha,groupResults,
     before:baseline.summary,after:updated.summary,mainEvents:updated.mainEvents,qualifiers:updated.qualifiers,
     paired:{before:summarize(compare),after:summarize(common)},recovered:recovered.map(row=>row.id),rows:updated.rows};
 }
