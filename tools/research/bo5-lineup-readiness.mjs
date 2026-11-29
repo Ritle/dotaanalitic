@@ -131,22 +131,27 @@ export async function lineupAudit(client,pair) {
   return auditExpectedFives(client,pair);
 }
 
+async function resolveRosterEntrant(client, receipt, teamId, cutoff) {
+  const team=receipt.data?.find(t=>t.providerTeamId===teamId);
+  if (!team) return {teamId,status:receipt.data?'team_missing':receipt.status};
+  if (receipt.status!=='timely') return {teamId,status:receipt.status};
+  const checked=await resolveTeam(client,team,cutoff,receipt.reference);
+  const others=new Set(receipt.data.filter(t=>t.providerTeamId!==teamId).flatMap(t=>t.players.map(p=>p.providerPlayerId)));
+  if (checked.players.some(p=>others.has(p.providerPlayerId))) checked.status='entrant_identity_overlap';
+  return checked;
+}
+
+export async function auditStageEntrant(client,stage,cutoff,teamId) {
+  const receipt=await stageRoster(client,stage,cutoff);
+  return {roster:receipt.reference??null,team:await resolveRosterEntrant(client,receipt,teamId,cutoff)};
+}
+
 // Also usable for a retrospective coverage check when the finalist IDs are supplied from a later receipt.
 export async function auditExpectedFives(client,pair) {
   const prepared=await preparedMatch(client,pair);
   if (prepared) return prepared;
   const receipt=await stageRoster(client,pair.stage,pair.firstMapAt);
   const teams=[];
-  for (const teamId of pair.teams) {
-    const team=receipt.data?.find(t=>t.providerTeamId===teamId);
-    if (!team) teams.push({teamId,status:receipt.data?'team_missing':receipt.status});
-    else if (receipt.status!=='timely') teams.push({teamId,status:receipt.status});
-    else {
-      const checked=await resolveTeam(client,team,pair.firstMapAt,receipt.reference);
-      const others=new Set(receipt.data.filter(t=>t.providerTeamId!==teamId).flatMap(t=>t.players.map(p=>p.providerPlayerId)));
-      if (checked.players.some(p=>others.has(p.providerPlayerId))) checked.status='entrant_identity_overlap';
-      teams.push(checked);
-    }
-  }
+  for (const teamId of pair.teams) teams.push(await resolveRosterEntrant(client,receipt,teamId,pair.firstMapAt));
   return {status:checkOpponents(teams),basis:'tournament_registration',roster:receipt.reference??null,teams};
 }

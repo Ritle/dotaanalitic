@@ -22,7 +22,7 @@ export function auditTiming(pair,clock){
   return {status:margin>0n?'before_first_map':'late',marginUs:String(margin)};
 }
 
-async function readSnapshot(connectionString,read){
+export async function readSnapshot(connectionString,read){
   assert(connectionString,'DATABASE_URL required');
   const client=new pg.Client({connectionString,options:'-c default_transaction_read_only=on'});
   await client.connect();
