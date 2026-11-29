@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict';
 import {lstat,readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import {createDatabase,PandaScoreQuotaRepository} from '../../packages/db/dist/index.js';
+import {createDatabase,PandaScoreQuotaRepository,sql} from '../../packages/db/dist/index.js';
 import {DurablePandaScoreBudget,PostgresProviderBudget} from '../../packages/ingestion/dist/index.js';
 import {pinned,sha} from './bo3-premier-details.mjs';
-import {requestSource} from './capture-winter-bo3-catalogues.mjs';
-import {requestExplorer} from './bo3-fresh-history-source.mjs';
+import {requestSource,requestExplorer} from './clock-source-http.mjs';
 import {upcomingBo5Node} from './bo5-finalist-routes.mjs';
 import {sameIds} from './bo5-map-inventory.mjs';
 
@@ -50,19 +49,19 @@ export function gridCandidate(scope,grid){
   return s;
 }
 
-export async function captureEvidence(scope,cachedGridPath,{skipUnusedGrid=false}={}){
-  assert(process.env.PANDASCORE_API_TOKEN && process.env.DATABASE_URL);
-  const db=createDatabase(process.env.DATABASE_URL);
+export async function captureEvidence(scope,cachedGridPath,{skipUnusedGrid=false,db:workerDb,env=process.env,fetcher=fetch}={}){
+  assert(env.PANDASCORE_API_TOKEN && (workerDb || env.DATABASE_URL));
+  const db=workerDb??createDatabase(env.DATABASE_URL);
   try{
     const pandaUrl='https://api.pandascore.co/matches/'+scope.fixture.matchId;
     const valveUrl='https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id='+scope.league+'&delay_seconds=0';
     const sources={};
     async function source(key,url,headers,budget,project){
-      const raw=await requestSource(url,fetch,headers,budget);
+      const raw=await requestSource(url,fetcher,headers,budget);
       sources[key]={url,fetchedAt:raw.fetchedAt,rawSha:sha(raw.bytes)};
       return project(JSON.parse(raw.bytes));
     }
-    const panda=await source('panda',pandaUrl,{Authorization:'Bearer '+process.env.PANDASCORE_API_TOKEN},
+    const panda=await source('panda',pandaUrl,{Authorization:'Bearer '+env.PANDASCORE_API_TOKEN.trim()},
       new DurablePandaScoreBudget(new PandaScoreQuotaRepository(db)),projectPanda);
     if(skipUnusedGrid && pandaIssue(scope.fixture,panda))return {sources,panda,grid:null,maps:[]};
     let grid;
@@ -75,14 +74,16 @@ export async function captureEvidence(scope,cachedGridPath,{skipUnusedGrid=false
     const candidate=gridCandidate(scope,grid);
     let maps=[];
     if(candidate && !pandaIssue(scope.fixture,panda)){
-      const budget=new PostgresProviderBudget(db,{rpm:Number(process.env.OPENDOTA_RPM_BUDGET??45),
-        daily:Number(process.env.OPENDOTA_DAILY_BUDGET??2000),monthly:Number(process.env.OPENDOTA_MONTHLY_BUDGET??45000)});
-      const receipt=await requestExplorer(seriesQuery(scope.league,candidate.id),budget);
+      const budget=new PostgresProviderBudget(db,{rpm:Number(env.OPENDOTA_RPM_BUDGET??45),
+        daily:Number(env.OPENDOTA_DAILY_BUDGET??2000),monthly:Number(env.OPENDOTA_MONTHLY_BUDGET??45000)});
+      const receipt=await requestExplorer(seriesQuery(scope.league,candidate.id),budget,{env,fetcher});
       sources.openDota={query:receipt.query,fetchedAt:receipt.fetchedAt,rawSha:receipt.sha256};
-      maps=JSON.parse(receipt.body).rows;
+      const response=JSON.parse(receipt.body);
+      assert(response.err==null && Array.isArray(response.rows) && response.rows.length<=6,'invalid series rows');
+      maps=response.rows;
     }
     return {sources,panda,grid,maps};
-  }finally{await db.destroy();}
+  }finally{if(!workerDb)await db.destroy();}
 }
 
 function pandaIssue(fixture,panda){
@@ -157,9 +158,16 @@ export function selectScope(index,edition,match){
     unique(scope.feeders.map(f=>f.node)) && sameIds(scope.feeders.map(f=>f.route),['upper','lower']) &&
     scope.feeders.every(f=>id(f.node) && f.node!==scope.node) && scope.fixture.teamIds.every(id) &&
     unique(scope.fixture.teamIds) && scope.fixture.teamIds.length<=2 &&
-    digestPattern.test(scope.gridSha) && digestPattern.test(scope.scheduleSha) && Number.isFinite(Date.parse(scope.gridFetchedAt)),
+    digestPattern.test(scope.gridSha) && digestPattern.test(scope.scheduleSha) && Number.isFinite(Date.parse(scope.gridFetchedAt)) &&
+    Number.isFinite(Date.parse(scope.fixture.scheduledAt)),
     'invalid registered scope');
   return scope;
+}
+
+export async function loadClockScopes(){
+  const index=JSON.parse(await readFile(new URL('./bo5-clock-scopes.json',import.meta.url),'utf8'));
+  assert(index.format==='bo5-final-clock-scopes-v1' && Array.isArray(index.scopes),'invalid scope registry');
+  return index.scopes.map(({fixture})=>selectScope(index,fixture.editionId,fixture.matchId));
 }
 
 export function mergeClockRows(catalogue,scope,result){
@@ -193,8 +201,42 @@ export function applyClock(catalogue,scope,result,proof){
   return {...catalogue,inputs:{...catalogue.inputs,clockUpdates:[...(catalogue.inputs.clockUpdates??[]),update]},rows};
 }
 
+async function exportCatalogue(connection,file,parentSha,out){
+  assert(connection && digestPattern.test(parentSha),'expected database and parent catalogue SHA-256');
+  const original=await readFile(file);
+  assert.equal(sha(original),parentSha,'parent catalogue integrity mismatch');
+  const parent=JSON.parse(original);
+  assert.equal(parent.format,'bo5-bound-map-clocks-v1');
+  const db=createDatabase(connection);
+  let catalogue=parent;
+  try{
+    const {rows}=await sql`SELECT match_id::text,edition_id::text,first_map_id::text,first_map_at,
+      native_series_id::text,scope_text,scope_sha,evidence_text,evidence_sha
+      FROM bo5_final_clocks ORDER BY match_id`.execute(db);
+    for(const row of rows){
+      const {scope_text,scope_sha,evidence_text,evidence_sha}=row;
+      assert(sha(scope_text)===scope_sha && sha(evidence_text)===evidence_sha,'clock record integrity mismatch');
+      const scope=JSON.parse(scope_text),evidence=JSON.parse(evidence_text);
+      assert(scope.fixture.editionId===row.edition_id && scope.fixture.matchId===row.match_id &&
+        evidence.format==='bo5-final-clock-input-v1' && evidence.scopeSha===scope_sha,'stored scope mismatch');
+      validateSources(scope,evidence);
+      const clock=review(scope,evidence);
+      assert(clock.status==='verified' && clock.firstMap===row.first_map_id &&
+        clock.firstMapAt===row.first_map_at.toISOString() && clock.nativeSeries===row.native_series_id,'stored clock mismatch');
+      catalogue=applyClock(catalogue,scope,clock,{parentSha,scopeSha:scope_sha,evidenceSha:evidence_sha});
+    }
+  }finally{await db.destroy();}
+  const bytes=catalogue===parent?original:JSON.stringify(catalogue,null,2)+'\n';
+  await writeFile(out,bytes,{flag:'wx'});
+  console.log(sha(bytes));
+}
+
 async function main(){
   const [mode,out,edition,match,...args]=process.argv.slice(2);
+  if(mode==='catalogue-db'){
+    assert(out && edition && match && args.length===0,'expected catalogue-db OUTPUT PARENT SHA-256');
+    return exportCatalogue(process.env.DATABASE_URL,edition,match,out);
+  }
   assert(out && ['capture','review','catalogue'].includes(mode),'expected MODE OUTPUT EDITION MATCH');
   const index=JSON.parse(await readFile(new URL('./bo5-clock-scopes.json',import.meta.url),'utf8'));
   const scope=selectScope(index,edition,match),scopeSha=sha(JSON.stringify(scope));

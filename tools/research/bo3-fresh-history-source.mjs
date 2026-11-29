@@ -4,7 +4,9 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {createDatabase} from '../../packages/db/dist/index.js';
-import {PostgresProviderBudget,retryAfterMilliseconds} from '../../packages/ingestion/dist/index.js';
+import {PostgresProviderBudget} from '../../packages/ingestion/dist/index.js';
+import {requestExplorer} from './clock-source-http.mjs';
+export {requestExplorer};
 import {captureWindows,loadTargets} from './bo3-fresh-history-scope.mjs';
 import {sha} from './bo3-premier-details.mjs';
 
@@ -41,28 +43,6 @@ function checkPage(receipt,query,w,after) {
     assert(Array.isArray(row.players) && row.players.some(p=>w.accounts.includes(p[1])));
   }
   return data.rows;
-}
-export async function requestExplorer(query,budget) {
-  await budget.beforeRequest();
-  const url=new URL('https://api.opendota.com/api/explorer');
-  url.searchParams.set('sql',query);
-  const headers={Accept:'application/json'};
-  if(process.env.OPENDOTA_API_KEY) headers.Authorization='Bearer '+process.env.OPENDOTA_API_KEY;
-  const res=await fetch(url,{headers,signal:AbortSignal.timeout(55000),redirect:'error'});
-  const remaining=period=>{
-    const v=res.headers.get('x-rate-limit-remaining-'+period);
-    return v!==null && /^\d+$/.test(v)?Number(v):null;
-  };
-  await budget.observe(res.status,retryAfterMilliseconds(res.headers.get('retry-after'),Date.now()),
-    {minute:remaining('minute'),day:remaining('day'),month:remaining('month')});
-  if(!res.ok) {
-    const message=(await res.text()).slice(0,8192);
-    const detail=['AggregateError','statement timeout','syntax error','read-only','canceling statement'].find(s=>message.includes(s));
-    throw Error('OpenDota HTTP '+res.status+(detail?' '+detail:''));
-  }
-  const body=await res.text();assert(body.length<4*1024*1024);
-  if(process.env.OPENDOTA_API_KEY) assert(!body.includes(process.env.OPENDOTA_API_KEY),'unexpected source response');
-  return {query,fetchedAt:new Date().toISOString(),body,sha256:sha(body)};
 }
 export async function readExplorer(targets,source,budget=null) {
   const windows=captureWindows(targets),excluded=windows.map(w=>w.edition).sort(),pages=[];

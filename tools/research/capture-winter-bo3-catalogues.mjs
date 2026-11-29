@@ -4,44 +4,14 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createDatabase, PandaScoreQuotaRepository } from '../../packages/db/dist/index.js';
-import { OpenDotaClient, PostgresProviderBudget, retryAfterMilliseconds } from '../../packages/ingestion/dist/index.js';
-import { DurablePandaScoreBudget } from '../../apps/api/dist/modules/upcoming/service.js';
+import { OpenDotaClient, PostgresProviderBudget, DurablePandaScoreBudget } from '../../packages/ingestion/dist/index.js';
+import { requestSource } from './clock-source-http.mjs';
+export { requestSource };
 import { reviewWinterBo3Catalogues, winterBo3SourceUrls } from './review-winter-bo3-catalogues.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const json = value => JSON.stringify(value, null, 2) + '\n';
 
-export async function requestSource(url, fetcher, headers, budget) {
-  await budget?.beforeRequest();
-  const response = await fetcher(url, { headers, redirect: 'error', signal: AbortSignal.timeout(25000) });
-  const remaining = response.headers.get('x-rate-limit-remaining');
-  await budget?.observe(response.status, retryAfterMilliseconds(response.headers.get('retry-after'), Date.now()),
-    remaining !== null && /^\d+$/.test(remaining) ? Number(remaining) : null);
-  if (response.status !== 200) {
-    await response.body?.cancel();
-    throw Object.assign(new Error('source HTTP error'), { code: 'HTTP_' + response.status });
-  }
-
-  const reader = response.body?.getReader();
-  assert(reader, 'source body missing');
-  const chunks = [];
-  let size = 0;
-  try {
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      size += value.byteLength;
-      assert(size <= 16 * 1024 * 1024, 'source body too large');
-      chunks.push(value);
-    }
-  } finally {
-    await reader.cancel().catch(() => undefined);
-    reader.releaseLock();
-  }
-  const page = budget ? { number: response.headers.get('x-page'), size: response.headers.get('x-per-page'),
-    total: response.headers.get('x-total'), hasNext: /rel\s*=\s*"?next\b/i.test(response.headers.get('link') ?? '') } : undefined;
-  return { bytes: Buffer.concat(chunks), fetchedAt: new Date().toISOString(), page };
-}
 
 export async function captureWinterBo3Catalogues(directory, { pandaToken, pandaBudget, openDota, fetcher = fetch }) {
   assert(/^\.tools\/[a-zA-Z0-9][a-zA-Z0-9_-]+$/.test(directory), 'expected a new directory under .tools');
