@@ -17,21 +17,28 @@ function metrics(rows) {
   }));
 }
 
-export function compareBracketOnly(frozen,clocks) {
+export function bracketReplay(observations,clocks) {
+  const outcomes=new Map(observations.map(r=>[r.series,r.upperWon]));
   // Neutralise Elo on the entire chronological replay, including the training rows.
-  const neutralReplay=chronological(frozen.map(row=>({...row,elo:0.5})),clocks);
-  const originals=new Map(frozen.map(row=>[row.series,row]));
-  const rows=neutralReplay.map(row=>{
-    const original=originals.get(row.series);
-    assert.deepEqual(row.stageTraining.toSorted(),original.stageTraining.toSorted(),'stage cohort mismatch');
-    const upperWins=row.stageTraining.filter(id=>originals.get(id).upperWon).length;
+  return chronological(observations.map(row=>({...row,elo:0.5})),clocks).map(row=>{
+    const upperWins=row.stageTraining.filter(id=>outcomes.get(id)).length;
     const n=row.stageTraining.length;
     const bracketOnly=upperWins*2===n?0.5:row.probabilities.byStage;
+    return {...row,upperWins,lowerWins:n-upperWins,bracketOnly};
+  });
+}
+
+export function compareBracketOnly(frozen,clocks) {
+  const originals=new Map(frozen.map(row=>[row.series,row]));
+  const rows=bracketReplay(frozen,clocks).map(row=>{
+    const original=originals.get(row.series);
+    assert.deepEqual(row.stageTraining.toSorted(),original.stageTraining.toSorted(),'stage cohort mismatch');
+    const {upperWins,lowerWins,bracketOnly}=row;
     const {neutral,elo,byStage}=original.probabilities;
     assert(neutral===0.5 && elo===original.elo);
     const bracketPick=favorite(bracketOnly), ratingPick=favorite(byStage);
     return {series:row.series,edition:row.edition,group:row.group,stage:row.stage,start:row.start,
-      stageTraining:original.stageTraining,upperWins,lowerWins:n-upperWins,upperWon:row.upperWon,
+      stageTraining:original.stageTraining,upperWins,lowerWins,upperWon:row.upperWon,
       probabilities:{neutral,elo,byStage,bracketOnly},bracketPick,ratingPick};
   });
   const bothPick=rows.filter(r=>r.bracketPick && r.ratingPick);
