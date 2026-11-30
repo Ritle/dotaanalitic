@@ -90,9 +90,10 @@ export function replayRolling(background,updates,target,baselineReasons=[],mode=
   const mean=players=>players.reduce((sum,p)=>sum+state(p.playerId).rating,0)/5;
   for(const {entry,kind} of events){
     if(kind===0){
-      const delta=k*(Number(entry.won)-eloLink(mean(entry.a)-mean(entry.b)));
+      const meanA=mean(entry.a),meanB=mean(entry.b);
+      const delta=k*(Number(entry.won)-eloLink(meanA-meanB));
       deltas.set(entry.id,delta);
-      if(inspectStart) inspectStart(entry,delta,playerId=>state(playerId).n);
+      if(inspectStart) inspectStart(entry,delta,playerId=>state(playerId).n,[meanA,meanB]);
       continue;
     }
     const delta=deltas.get(entry.id);assert(Number.isFinite(delta));
