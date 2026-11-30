@@ -9,7 +9,7 @@ const inputs = {
   form:['.tools/s3-09-bo5-paired-favorites.json','c0718668b783fae20ef49ba20ce04f849e9b0388d55d1ed8cde21dc72f8b37a7'],
   baseline:['.tools/s3-09-bo5-temporal-bracket.json','20fb9d62eb47507d36a473ca189587437ac2fc15bf1dcf61d4d318284c5e7235']
 };
-const penalty = 4;
+export const formPenalty = 4;
 
 export function upperFormDifference(row) {
   const {A,B} = row.externalTeams;
@@ -21,13 +21,17 @@ export function upperFormDifference(row) {
 }
 
 export function fitForm(training) {
+  return fitFormWeight(training.map(({x,baseline,upperWon})=>({x,baseline,won:upperWon})));
+}
+
+export function fitFormWeight(training) {
   // At the unique minimum, |penalty * beta| <= sum |x| because |p-y| <= 1.
-  let high = training.reduce((sum,row) => sum+Math.abs(row.x),0)/penalty;
+  let high = training.reduce((sum,row) => sum+Math.abs(row.x),0)/formPenalty;
   let low = -high;
   for (let i=0; i<60; i++) {
     const beta = (low+high)/2;
     const gradient = training.reduce((sum,row) =>
-      sum+row.x*(adjusted(row.baseline,beta*row.x)-Number(row.upperWon)),penalty*beta);
+      sum+row.x*(adjusted(row.baseline,beta*row.x)-Number(row.won)),formPenalty*beta);
     if (gradient === 0) return beta;
     if (gradient < 0) low=beta;
     else high=beta;
@@ -92,7 +96,7 @@ if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   assert.deepEqual(all.baseline,baseline.metrics.byStage);
   const trained=rows.filter(row => row.stageTraining.length);
   const report={format:'bo5-temporal-form-v1',registration:'2132b72',independent:false,deployable:false,
-    inputs:{...inputs,bracket:form.sources.bracket},penalty,lineupBasis:form.lineupBasis,availability:form.availability,
+    inputs:{...inputs,bracket:form.sources.bracket},penalty:formPenalty,lineupBasis:form.lineupBasis,availability:form.availability,
     all,trained:compare(trained),cold:compare(rows.filter(row => !row.stageTraining.length)),
     byStage:Object.fromEntries(['main','qualifier'].map(stage =>
       [stage,{all:compare(rows.filter(row => row.stage===stage)),trained:compare(trained.filter(row => row.stage===stage))}])),rows};
