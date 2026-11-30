@@ -52,23 +52,28 @@ export function recentForm(target) {
 }
 
 const methods = ['eloFavorite','playerFavorite','fiveFavorite'];
-function scores(rows) {
-  return Object.fromEntries(methods.map(key=>{
+export function pickScores(rows,keys) {
+  return Object.fromEntries(keys.map(key=>{
     const picked = rows.filter(r=>r[key]==='A'||r[key]==='B');
     const correct = picked.filter(r=>r[key]===r.winner).length;
     return [key,{picked:picked.length,correct,accuracy:picked.length?correct/picked.length:null,
       missing:rows.filter(r=>r[key]===null).length,ties:rows.filter(r=>r[key]==='tie').length}];
   }));
 }
+export function comparePicks(rows,before,after) {
+  const paired=rows.filter(r=>['A','B'].includes(r[before]) && ['A','B'].includes(r[after]));
+  const changed=paired.filter(r=>r[before]!==r[after]);
+  return {paired:paired.length,changed:changed.map(r=>r.id),fixed:changed.filter(r=>r[after]===r.winner).length,
+    introduced:changed.filter(r=>r[after]!==r.winner).length};
+}
+
 export function summarize(rows) {
   const shared = rows.filter(r=>methods.every(key=>['A','B'].includes(r[key])));
   const comparisons = {};
   for (const key of methods.slice(1)) {
-    const paired = rows.filter(r=>['A','B'].includes(r.eloFavorite) && ['A','B'].includes(r[key]));
-    const changed = paired.filter(r=>r.eloFavorite!==r[key]);
-    comparisons[key] = {paired:paired.length,eloCorrect:paired.filter(r=>r.eloFavorite===r.winner).length,
-      changed:changed.map(r=>r.id),fixed:changed.filter(r=>r[key]===r.winner).length,
-      introduced:changed.filter(r=>r[key]!==r.winner).length};
+    const {paired,changed,fixed,introduced}=comparePicks(rows,'eloFavorite',key);
+    const eloCorrect=rows.filter(r=>['A','B'].includes(r.eloFavorite) && r.eloFavorite===r.winner && ['A','B'].includes(r[key])).length;
+    comparisons[key]={paired,eloCorrect,changed,fixed,introduced};
   }
-  return {n:rows.length,all:scores(rows),shared:{n:shared.length,scores:scores(shared)},comparisons};
+  return {n:rows.length,all:pickScores(rows,methods),shared:{n:shared.length,scores:pickScores(shared,methods)},comparisons};
 }
