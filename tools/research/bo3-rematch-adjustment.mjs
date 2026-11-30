@@ -25,7 +25,7 @@ export function wonPriorSeries(key,series) {
   return series.teams[side]===series.winner;
 }
 
-function compare(rows) {
+export function compareAdjustment(rows) {
   function metrics(field) {
     const values=rows.map(r=>({probability:r[field],teamAWon:r.winner==='A'}));
     const {brier,logLoss,correct,ties}=forecastMetrics(values);
@@ -61,7 +61,7 @@ export async function evaluate() {
   const paired=rows.filter(r=>r.prior.length>0);
   assert.deepEqual([rows.length,paired.length,excluded.size],[128,46,3]);
   function summarize(group) {
-    return {all:compare(group),covered:compare(group.filter(r=>r.prior.length>0))};
+    return {all:compareAdjustment(group),covered:compareAdjustment(group.filter(r=>r.prior.length>0))};
   }
   const overall=summarize(rows);
   const editions=Object.fromEntries([...Map.groupBy(rows,r=>r.league)].map(([id,group])=>[id,summarize(group)]));
