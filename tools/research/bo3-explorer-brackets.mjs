@@ -42,7 +42,7 @@ export function verifySeries(target,candidates,raw,mapById,second) {
   assert.equal(String(info.series_id),series);
   assert.deepEqual(ids.toSorted(),sorted(candidates.map(m=>m.id)),'missing or extra map in full series');
   const teams=[info.team_id_1,info.team_id_2].map(String);
-  const bestOf=({1:3,2:5,3:2})[info.series_type];
+  const bestOf=({0:1,1:3,2:5,3:2})[info.series_type];
   assert(bestOf);
   const matching=nodesOf(raw.node_groups).filter(n=>String(n.series_id)===series ||
     n.matches.some(m=>ids.includes(String(m.match_id))));
@@ -89,7 +89,7 @@ export function verifySeries(target,candidates,raw,mapById,second) {
     const byTeam=new Map([[String(node.team_id_1),node.team_1_wins],[String(node.team_id_2),node.team_2_wins]]);
     assert.deepEqual(wins,teams.map(team=>byTeam.get(team)));
   }
-  if (bestOf===2) assert.equal(maps.length,2);
+  if (bestOf===2) assert.equal(maps.length,2,'BO2 catalogue is missing a second map');
   const full=bestOf===2?null:completeSeries({id:series,league,teams,maps:ids,start:info.start_time},bestOf,maps);
   if (bestOf!==2) assert(full && full.keys.every(Boolean),'nonterminal score or roster change');
   const winner=full?.winner??(wins[0]===wins[1]?null:teams[wins[0]>wins[1]?0:1]);

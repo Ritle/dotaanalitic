@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {verifySeries} from '../../tools/research/bo3-explorer-brackets.mjs';
+import {reviewBinding} from '../../tools/research/bo3-verify-rematch-queue.mjs';
 
 function fixture(type=1) {
   const accounts=Array.from({length:10},(_,i)=>String(i+1));
@@ -47,4 +48,20 @@ test('requires matching second-source evidence where Valve has only a series lis
   assert.equal(verify(m).evidence,'valve_catalogue_opendota_stratz');
   m.second.m12.didRadiantWin=true;
   assert.throws(()=>verify(m));
+});
+
+test('retains a one-map BO2 as a disputed listing while admitting a bracket BO1',()=>{
+  const m=fixture(3);
+  m.info.match_ids.pop();
+  m.candidates.pop();
+  m.raw.node_groups=[];
+  const held=reviewBinding(m.target,m.candidates,m.raw,m.mapById,m.second);
+  assert.deepEqual([held.status,held.actual,held.expected],['held',1,2]);
+  m.info.series_type=0;
+  m.node.node_type=1;
+  m.node.matches.pop();
+  m.node.team_2_wins=1;
+  m.raw.node_groups=[{nodes:[m.node],node_groups:[]}];
+  const confirmed=reviewBinding(m.target,m.candidates,m.raw,m.mapById,m.second);
+  assert.deepEqual([confirmed.status,confirmed.bestOf,confirmed.winnerTargetSide],['confirmed',1,'A']);
 });
