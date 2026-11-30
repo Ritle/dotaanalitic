@@ -34,7 +34,8 @@ assert.deepEqual(new Set(results.map(m => m.series_id)), new Set(eligible.map(r 
 const policy = JSON.parse(await readFile('tools/research/series-validation-policy.json'));
 const samples = [];
 const rematchTargets = [];
-const rematchMode = process.argv[2] === '--rematch-coverage';
+const comparisonMode = process.argv[2] === '--rematch-comparison';
+const rematchMode = comparisonMode || process.argv[2] === '--rematch-coverage';
 const editions = [];
 
 function metrics(samples) {
@@ -98,23 +99,38 @@ for (const edition of graph.snapshots) {
   samples.push(...subset);
   editions.push({edition:edition.edition,played:bracket.length,scored:subset.length,models:metrics(subset)});
 }
-if (rematchMode) {
+if (process.argv[2] === '--rematch-coverage') {
   assert(process.argv.length===4,'expected new report path');
   const {writeCoverage}=await import('./bo3-four-rematch-coverage.mjs');
   await writeCoverage(rematchTargets,editions,process.argv[3]);
-} else if (process.argv[2] === '--favourite-calibration') {
+} else if (comparisonMode || process.argv[2] === '--favourite-calibration') {
   const {reviewFavourites} = await import('./review-series-favourites.mjs');
   const evidence = JSON.parse(await readFile(dir + 's3-09-series-development.json'));
   const dreamLeague = JSON.parse(await verifiedFile(evidence.artifact.path, evidence.artifact.sha256)).result;
   assert(dreamLeague.purpose === 'development_only' && dreamLeague.independent === false && dreamLeague.syntheticOnly === false);
   const labels = new Map(dreamLeague.labels.map(label => [label.seriesKey, label]));
+  assert.equal(labels.size,dreamLeague.labels.length);
   const observations = dreamLeague.rows.filter(row => row.bestOf === 3 && row.status === 'ready').map(row => {
     const label = labels.get(row.seriesKey);
     assert(row.input.teamAId === label.teamAId && row.input.teamBId === label.teamBId);
-    return {id:row.seriesKey.replace(/^opendota:/,''),edition:'DL25',difference:row.result.features.eloDifference,teamAWon:label.teamAWon};
+    const id=row.seriesKey.replace(/^opendota:/,'');
+    if (comparisonMode) {
+      const t=row.input;
+      assert.deepEqual(t.mapIds.toSorted(),label.mapIds.toSorted());
+      rematchTargets.push({id,league:'17765',firstMap:t.firstMapId,cutoff:t.cutoffAtUs,
+        sides:[t.teamA,t.teamB],difference:row.result.features.eloDifference});
+    }
+    return {id,edition:comparisonMode?'17765':'DL25',difference:row.result.features.eloDifference,teamAWon:label.teamAWon};
   });
   assert.equal(observations.length,28);
-  console.log(JSON.stringify(reviewFavourites([...samples,...observations]),null,2));
+  const scored=[...samples,...observations];
+  if (comparisonMode) {
+    assert(process.argv.length===4,'expected new report path');
+    const {writeComparison}=await import('./bo3-four-rematch-comparison.mjs');
+    await writeComparison(rematchTargets,scored,evidence.artifact,process.argv[3]);
+  } else {
+    console.log(JSON.stringify(reviewFavourites(scored),null,2));
+  }
 } else {
   assert.equal(process.argv.length,2,'Unknown evaluation option');
   console.log(JSON.stringify({format:'wallachia-bo3-development-v1',purpose:'development_only',independent:false,deployable:false,inventory:profile.inventory,
