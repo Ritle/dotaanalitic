@@ -106,6 +106,24 @@ node --max-old-space-size=6144 tools/research/evaluate-wallachia-development.mjs
 node --test tests/node/bo3-four-rematch-coverage.test.mjs tests/node/wallachia-isolated-elo.test.mjs tests/node/series-favourite-calibration.test.mjs
 ```
 
+## Две подтверждённые очные серии перед Wallachia
+
+У двух из 141 целевой BO3 подтверждена более ранняя встреча тех же пятёрок. Списки Valve и завершённые узлы сеток содержат ровно те же две карты, что и локальные квитанции результатов. На обеих картах каждой серии проверены стороны, победитель, длительность и десять аккаунтов. Пятёрки совпадают с восстановленными составами целевой встречи.
+
+| Целевая BO3 | Прошлый турнир и серия | Карты | Итог | Конец серии, UTC | Старт целевой BO3, UTC |
+| --- | --- | --- | --- | --- | --- |
+| Wallachia 4 · `968836` | FISSURE Special · `966055` | `8249212334`, `8249293464` | 2:0, команда `8261500` | 10 апреля 2025, 15:34:52 | 19 апреля 2025, 07:01:53 |
+| Wallachia 5 · `987996` | Западноевропейская квалификация TI 2025 · `985814` | `8335553484`, `8335641604` | 2:0, команда `7554697` | 15 июня 2025, 10:54:39 | 23 июня 2025, 13:53:23 |
+
+В обоих случаях предыдущую серию выиграла пятёрка A в ориентации исходного Elo целевой встречи. Остальные 139 целей сохраняют статус неизвестной очной истории. Двух подтверждений пока недостаточно для сравнения ошибок модели между группами. Правила сверки записаны в общем журнале коммитом `c964b6b`. [Сетка Valve 18046](https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=18046&delay_seconds=0) · [Сетка Valve 18309](https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=18309&delay_seconds=0)
+
+В общем реестре опубликованы результаты `s309-bo3-early-pair-history-r1.json` с SHA-256 `57b338f3c56c28bf34a0c85f0725348e9cfc7fc82bac063d993c603b9ff741c3` и исходные ответы `s309-bo3-early-pair-valve-r1.json` с SHA-256 `21f6c2d3552517e5a276fd37f75fe4d020f588f345f0ddb07da9f17918b97464`. Для повтора используйте три входа из `inputs` отчёта в собранном проекте. Собранный инвентарь Wallachia доступен в общем реестре. [Команда выгрузки инвентаря](S3_09_SERIES_DEVELOPMENT_EVALUATION.md)
+
+```powershell
+node tools/research/bo3-early-pair-history.mjs .tools/bo3-early-pair-history-replay.json
+node --test tests/node/bo3-early-pair-history.test.mjs tests/node/bo3-four-rematch-coverage.test.mjs
+```
+
 ## Воспроизведение
 
 Именованный отчёт в общем реестре — `s309-bo3-exact-rematch-coverage-r1.json`, SHA-256 `8dced5f8f518145b7dd326aea316b09706df05aad3681eb852144e1e97bfc17d`. Он хранит версии входа, покрытие по турнирам и ID всех прошлых очных серий для каждого из 128 BO3.
