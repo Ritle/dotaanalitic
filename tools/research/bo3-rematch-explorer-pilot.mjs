@@ -27,7 +27,8 @@ export function selectPilot(rows,controls) {
   return [...rows.filter(r=>controls.has(r.id)),...sample];
 }
 
-export function queryFor(target,excluded) {
+export function queryFor(target,excluded,after=null) {
+  assert(after===null || id(after));
   assert(target.keys.length===2 && target.keys.every(k=>k.split('/').length===5));
   const accounts=target.keys.flatMap(k=>k.split('/'));
   assert(accounts.every(id) && new Set(accounts).size===10);
@@ -45,18 +46,18 @@ export function queryFor(target,excluded) {
     WHERE a.account_id=${a} AND b.account_id=${b} AND m.lobby_type=1
       AND l.tier IN ('professional','premium') AND m.radiant_win IS NOT NULL
       AND m.start_time>=${since} AND m.duration>0 AND m.start_time+m.duration<${cutoff/1000000n}
-      AND m.leagueid NOT IN (${excluded.join(',')})
+      AND m.leagueid NOT IN (${excluded.join(',')})${after===null?'':` AND m.match_id>${after}`}
     ORDER BY m.match_id LIMIT 400`;
 }
 
-export function checkRows(rows,target,excluded) {
+export function checkRows(rows,target,excluded,total=rows.length) {
   const candidates=[];
   let incompleteSlots=0;
   const anchors=target.keys.map(k=>k.split('/')[0]);
   const expectedKeys=target.keys.toSorted();
   assert(rows.length<=400,'Explorer page exceeds query limit');
   for (const map of rows) {
-    assert.equal(map.total,rows.length,'truncated Explorer page');
+    assert.equal(map.total,total,'truncated Explorer page');
     assert(id(map.id) && id(map.league) && !excluded.includes(map.league));
     assert(['professional','premium'].includes(map.tier) && map.lobby_type===1);
     assert(Number.isSafeInteger(map.start_time) && Number.isSafeInteger(map.duration) &&
