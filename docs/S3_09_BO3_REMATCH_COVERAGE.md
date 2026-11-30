@@ -178,6 +178,32 @@ node tools/research/bo3-rematch-explorer-pilot.mjs replay .tools/s309-bo3-rematc
 node --test tests/node/bo3-rematch-explorer-pilot.test.mjs
 ```
 
+## Подтверждение серий из пилота OpenDota
+
+Сверены девять серий и все 25 карт. В каждой серии обе пятёрки сохранились на всех картах и совпали с целевыми составами по десяти аккаунтам. Восемь серий проходят действующее правило истории BO1, BO3 и BO5. В результате число целей с подтверждённой очной историей выросло с двух до шести из 141, а известных прошлых серий стало десять.
+
+| Целевая серия | Прошлый турнир | ID прошлой серии | Формат и счёт со стороны победителя | Карт |
+| --- | --- | --- | --- | ---: |
+| `951498` | FISSURE PLAYGROUND 1 | `943829` | BO3 · 2:0 | 2 |
+| `954165` | FISSURE PLAYGROUND 1 | `944511` | BO3 · 2:1 | 3 |
+| `954165` | FISSURE PLAYGROUND 1 | `945593` | BO3 · 2:0 | 2 |
+| `958284` | FISSURE PLAYGROUND 1 | `945536` | BO3 · 2:0 | 2 |
+| `958284` | FISSURE PLAYGROUND 1 | `945906` | BO5 · 3:2 | 5 |
+| `971400` | FISSURE Universe Episode 4 | `962054` | BO3 · 2:0 | 2 |
+| `987268` | DreamLeague 26 | `977713` | BO2 · 2:0 | 2 |
+| `987996` | Квалификация EWC 2025 | `984275` | BO3 · 2:1 | 3 |
+| `987996` | Квалификация EWC 2025 | `984509` | BO5 · 3:1 | 4 |
+
+Сетка Valve содержит завершённые узлы для семи серий. Их карты, результаты и длительности совпали с OpenDota. Две серии квалификации EWC есть только в каталоге Valve. Для каждой из семи карт OpenDota и STRATZ дали одинаковые время старта и завершения, победителя, стороны и десять аккаунтов. Последняя карта каждой серии завершилась строго раньше отсечки соответствующей цели. BO2 из DreamLeague 26 оставлена в отчёте как подтверждённая встреча, история по текущему правилу её не учитывает. [Сетка FISSURE PLAYGROUND 1](https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=17588&delay_seconds=0) · [Сетка FISSURE Universe Episode 4](https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=17907&delay_seconds=0) · [Сетка DreamLeague 26](https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=18111&delay_seconds=0) · [Каталог Valve EWC](https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=18210&delay_seconds=0)
+
+Протокол записан в журнале коммитом `b27ff6f`. В реестре опубликован `s309-bo3-explorer-brackets-r1.json` с полными ответами источников и доказательствами по картам. SHA-256 — `3f5ae8c2121b37c033a9b7ae27036607bca142ee2b3d459598365310046de3f7`. Для повтора нужны два родительских отчёта по путям `inputs.pilot` и `inputs.targets`.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get-report s309-bo3-explorer-brackets-r1.json .tools/s309-bo3-explorer-brackets-r1.json
+node tools/research/bo3-explorer-brackets.mjs .tools/bo3-explorer-brackets-replay.json .tools/s309-bo3-explorer-brackets-r1.json
+node --test tests/node/bo3-explorer-brackets.test.mjs tests/node/bo3-early-pair-history.test.mjs
+```
+
 ## Воспроизведение
 
 Именованный отчёт в общем реестре — `s309-bo3-exact-rematch-coverage-r1.json`, SHA-256 `8dced5f8f518145b7dd326aea316b09706df05aad3681eb852144e1e97bfc17d`. Он хранит версии входа, покрытие по турнирам и ID всех прошлых очных серий для каждого из 128 BO3.
