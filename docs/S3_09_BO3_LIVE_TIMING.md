@@ -85,6 +85,8 @@ node tools/research/replay-dl30-map-discovery.mjs .tools/dl30-vps-timing-rehears
 
 Живой запуск проверки получил HTTP 200 по лиге `20635`. Отдельная проверка ранее завершённой карты `9114258253` прошла в обоих источниках. Запуск задачи до окна завершился с кодом 0. На ПК1 таймеры пробуждения системы отключены, поэтому на время окна требуется активный сеанс Windows и работающий локальный PostgreSQL.
 
+Итог автоматически сохраняется 4 декабря в 06:10 МСК в `.tools/dl30-parallel-timing-round2-final.json`. Отдельная задача `DotaAnalytics-DL30-ParallelTiming-Round2-Report` читает локальные квитанции без запросов к поставщикам и может запуститься позднее при доступном сеансе Windows, если назначенный запуск пропущен. При повторном запуске итоговый файл сверяется побайтово. При расхождении уже сохранённый результат остаётся доступен, а команда возвращает ошибку.
+
 ```powershell
 node tools/research/dl30-parallel-timing.mjs report .tools/dl30-parallel-timing-round2 .tools/dl30-parallel-timing-round2-report.json
 ```

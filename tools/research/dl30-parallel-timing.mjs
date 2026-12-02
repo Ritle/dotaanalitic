@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
 import {link,mkdir,readFile,readdir,unlink,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
@@ -11,18 +12,29 @@ import {discoverMaps,dueSources,projectDetail,sha,summarize,timingState} from '.
 const planBytes=await readFile(new URL('./dl30-parallel-timing-plan.json',import.meta.url));
 const plan=JSON.parse(planBytes),planSha=sha(planBytes);
 const [mode,directory,output,...extra]=process.argv.slice(2);
-assert(directory&&!extra.length&&(['poll','probe'].includes(mode)&&!output||mode==='report'&&output),
-  'Usage: dl30-parallel-timing.mjs poll|probe JOURNAL or report JOURNAL NEW_REPORT');
+const reportMode=['report','report-final'].includes(mode);
+assert(directory&&!extra.length&&(['poll','probe'].includes(mode)&&!output||reportMode&&output),
+  'Usage: dl30-parallel-timing.mjs poll|probe JOURNAL or report|report-final JOURNAL OUTPUT');
 const step=plan.intervalMinutes*60_000,start=Date.parse(plan.windowStart),end=Date.parse(plan.windowEnd);
 const graphUrl=leagueRosterOriginal(plan.leagueId);
 const iso=()=>new Date().toISOString();
 await mkdir(directory,{recursive:true});
 
-async function save(name,value) {
-  const path=join(directory,name);
-  const temp=path+'.'+process.pid+'.tmp';
-  await writeFile(temp,JSON.stringify({planSha,...value})+'\n',{flag:'wx',flush:true,mode:0o600});
-  try {await link(temp,path);} finally {await unlink(temp);}
+async function writeAtomic(path,bytes,allowIdentical=false) {
+  const temp=path+'.'+randomUUID()+'.tmp';
+  await writeFile(temp,bytes,{flag:'wx',flush:true,mode:0o600});
+  try{
+    await link(temp,path);
+    return 'saved';
+  }catch(error){
+    if(error.code!=='EEXIST'||!allowIdentical)throw error;
+    assert.equal(await readFile(path,'utf8')===bytes,true,'final report differs from the saved file');
+    return 'already_saved';
+  }finally{await unlink(temp);}
+}
+
+function save(name,value) {
+  return writeAtomic(join(directory,name),JSON.stringify({planSha,...value})+'\n');
 }
 
 function graphMaps(bytes,graph) {
@@ -32,7 +44,7 @@ function graphMaps(bytes,graph) {
 }
 
 async function journal(verify=false) {
-  const names=(await readdir(directory)).filter(n=>/^(slot|graph|probe)-\d+\.json$|^detail-\d+-\d+-(openDota|stratz)\.json$/.test(n));
+  const names=(await readdir(directory)).filter(n=>/^(slot|graph|probe)-\d+\.json$|^detail-\d+-\d+-(openDota|stratz)\.json$/.test(n)).sort();
   const records=await Promise.all(names.map(async name=>{
     const row=JSON.parse(await readFile(join(directory,name)));
     assert.equal(row.planSha,planSha);
@@ -153,15 +165,18 @@ async function poll() {
   }finally{await runtime.close();}
 }
 
-if(mode==='report'){
-  const history=await journal(true);
+async function report(){
   const now=Date.now();
+  if(mode==='report-final'&&now<end)return {status:'not_due'};
+  const history=await journal(true);
   const elapsed=Math.max(0,Math.floor((Math.min(now,end)-start)/step));
   const elapsedSet=new Set(history.slots.filter(s=>s<elapsed));
   const result={format:'dl30-parallel-timing-report-v1',planSha,state:now<start?'not_started':now<end?'collecting':'window_closed',elapsedSlots:elapsed,
     missedSlots:elapsed-elapsedSet.size,graphSuccess:history.graphs.filter(g=>g.bodySha256).length,
     ...summarize(timingState(history.graphs,history.details))};
-  await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx',mode:0o600});
-  console.log(JSON.stringify({state:result.state,maps:result.maps,complete:result.complete,
-    comparison:result.comparison,elapsedSlots:elapsed,missedSlots:result.missedSlots}));
-}else console.log(JSON.stringify(await poll()));
+  const status=await writeAtomic(output,JSON.stringify(result,null,2)+'\n',mode==='report-final');
+  return {status,state:result.state,maps:result.maps,complete:result.complete,
+    comparison:result.comparison,elapsedSlots:elapsed,missedSlots:result.missedSlots};
+}
+
+console.log(JSON.stringify(await (reportMode?report():poll())));

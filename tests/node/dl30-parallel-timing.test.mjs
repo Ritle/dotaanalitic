@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {mkdtemp,readFile,rmdir,unlink,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
 import test from 'node:test';
 import {discoverMaps,dueSources,projectDetail,summarize,timingState} from '../../tools/research/dl30-parallel-timing-core.mjs';
 
@@ -74,4 +78,35 @@ test('paired timing requires matching compositions and evidence from the slower 
     noComplete:0,sameSlot:1,openDotaEarlier:1,stratzEarlier:0,uncertain:1,medianStratzMinusOpenDotaMs:450500});
   assert.equal(report.rows.find(r=>r.target.mapId==='102').timingComparison,'uncertain');
   assert.equal(report.rows.find(r=>r.target.mapId==='103').timingComparison,null);
+});
+
+test('final timing report waits for closure and preserves its first verified bytes',async()=>{
+  const directory=await mkdtemp(join(tmpdir(),'dl30-round2-final-'));
+  const journal=join(directory,'journal'),output=join(directory,'final.json');
+  const run=time=>{
+    const clock='Date.now = () => Date.parse('+JSON.stringify(time)+')';
+    const preload='data:text/javascript;base64,'+Buffer.from(clock).toString('base64');
+    return JSON.parse(execFileSync(process.execPath,['--import',preload,'tools/research/dl30-parallel-timing.mjs',
+      'report-final',journal,output],{encoding:'utf8',stdio:['ignore','pipe','pipe']}));
+  };
+  try{
+    assert.equal(run('2026-12-04T02:59:59.999Z').status,'not_due');
+    await assert.rejects(readFile(output),{code:'ENOENT'});
+    assert.equal(run('2026-12-04T03:00:00.000Z').status,'saved');
+    const saved=await readFile(output,'utf8');
+    const report=JSON.parse(saved);
+    assert.equal(report.state,'window_closed');
+    assert.equal(report.missedSlots,198);
+    assert.equal(report.comparison.medianStratzMinusOpenDotaMs,null);
+    assert.equal(run('2026-12-05T05:10:00.000Z').status,'already_saved');
+    assert.equal(await readFile(output,'utf8'),saved);
+    const different=JSON.stringify({...report,missedSlots:197});
+    await writeFile(output,different);
+    assert.throws(()=>run('2026-12-05T05:10:00.000Z'),/final report differs/);
+    assert.equal(await readFile(output,'utf8'),different);
+  }finally{
+    await unlink(output).catch(error=>{if(error.code!=='ENOENT')throw error;});
+    await rmdir(journal).catch(error=>{if(error.code!=='ENOENT')throw error;});
+    await rmdir(directory);
+  }
 });
