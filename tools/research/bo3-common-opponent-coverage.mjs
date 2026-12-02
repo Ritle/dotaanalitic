@@ -6,11 +6,11 @@ import { pathToFileURL } from 'node:url';
 const inputSha256 = 'd303a3815b8ebdeb9117fb1250196f6b17275ad7e7d69006e6cc7c2bc0828f5f';
 const targetEditions = new Map([['19696', 59], ['19719', 55], ['19785', 14]]);
 
-export function commonOpponents(target, history) {
+export function commonOpponents(target, history, excludedEditions = targetEditions) {
   const cutoff = BigInt(target.cutoff);
   const bySide = target.keys.map(() => new Map());
   for (const series of history) {
-    if (series.id === target.id || targetEditions.has(series.league) || BigInt(series.end) >= cutoff) continue;
+    if (series.id === target.id || excludedEditions.has(series.league) || BigInt(series.end) >= cutoff) continue;
     for (const [side, key] of target.keys.entries()) {
       const index = series.keys.indexOf(key);
       if (index === -1) continue;

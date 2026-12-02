@@ -42,6 +42,11 @@ test('empty history or two direct meetings supply no common third opponent', () 
   assert.deepEqual(commonOpponents(target, []), []);
   assert.deepEqual(commonOpponents(target, [series('ab', [A, B]), series('ba', [B, A])]), []);
 });
+test('a different panel excludes all its own editions from both sides', () => {
+  const subset = [history[0], series('b1', [B, C], { league: 'held-2025' })];
+  assert.deepEqual(commonOpponents(target, subset, new Set(['held-2025'])), []);
+  assert.equal(commonOpponents(target, subset, new Set(['elsewhere'])).length, 1);
+});
 test('counts the same third five only once across covered targets and retains uncovered targets', () => {
   assert.deepEqual(summarize([expected, [], expected].map(commonOpponents => ({ commonOpponents }))), {
     targets: 3, withCommonOpponent: 2, distinctCommonFives: 1
