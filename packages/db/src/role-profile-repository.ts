@@ -16,7 +16,7 @@ export class RoleProfileRepository{
   }
   async saveBinding(owner:string,team:string,input:unknown){
     const request=RoleProfileBindingWriteSchema.parse(input);CatalogIdSchema.parse(team);
-    return this.db.transaction().execute(async tx=>{
+    const write=async(tx:Db)=>{
       await sql`SELECT pg_advisory_xact_lock(hashtextextended(${`role-binding:${owner}:${team}`},0))`.execute(tx);
       const replay=(await sql<{team_id:string;binding:unknown;revision:number;recorded_at:Date}>`SELECT team_id,binding,revision,recorded_at
         FROM role_profile_bindings WHERE owner_user_id=${owner}::uuid AND request_id=${request.requestId}::uuid`.execute(tx)).rows[0];
@@ -31,7 +31,8 @@ export class RoleProfileRepository{
       const row=(await sql<{recorded_at:Date}>`INSERT INTO role_profile_bindings(owner_user_id,request_id,team_id,revision,binding)
         VALUES(${owner}::uuid,${request.requestId}::uuid,${team},${revision},${JSON.stringify(request.binding)}::jsonb) RETURNING recorded_at`.execute(tx)).rows[0]!;
       return RoleProfileBindingSavedSchema.parse({teamId:team,revision,recordedAt:row.recorded_at.toISOString(),binding:request.binding});
-    });
+    };
+    return this.db.isTransaction?write(this.db):this.db.transaction().execute(write);
   }
   async identities(ids:readonly string[]){
     const rows=(await sql<{external_account_id:string}>`SELECT DISTINCT external_account_id FROM player_account_evidence WHERE player_id=ANY(${ids}::bigint[])

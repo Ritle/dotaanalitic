@@ -66,18 +66,24 @@ export class RosterCatalogueRepository{
    return {status:'reset' as const};
   });
  }
- async openDotaTeam(id:string,name:string,tag:string|null,fetchedAt:string){return this.db.transaction().execute(async tx=>{
+ async openDotaTeam(id:string,name:string,tag:string|null,fetchedAt:string){
+  const write=async(tx:Db)=>{
   await sql`SELECT pg_advisory_xact_lock(hashtextextended(${`catalogue-team:opendota:${id}`},0))`.execute(tx);
   const existing=(await sql<{id:string;name:string}>`SELECT id,name FROM teams WHERE opendota_team_id=${id}`.execute(tx)).rows[0];if(existing)return existing;
   return (await sql<{id:string;name:string}>`INSERT INTO teams(opendota_team_id,name,tag,synced_at) VALUES(${id},${name},${tag},${fetchedAt}) ON CONFLICT(opendota_team_id) DO UPDATE SET opendota_team_id=EXCLUDED.opendota_team_id RETURNING id,name`.execute(tx)).rows[0]!;
- });}
- async pandaTeam(id:string,name:string,source:{fetchedAt:string;payloadSha256:string}){return this.db.transaction().execute(async tx=>{
+  };
+  return this.db.isTransaction?write(this.db):this.db.transaction().execute(write);
+ }
+ async pandaTeam(id:string,name:string,source:{fetchedAt:string;payloadSha256:string}){
+  const write=async(tx:Db)=>{
   await sql`SELECT pg_advisory_xact_lock(hashtextextended(${`provider-team:pandascore:${id}`},0))`.execute(tx);
   const existing=(await sql<{id:string;name:string}>`SELECT t.id,t.name FROM provider_team_catalogue p JOIN teams t ON t.id=p.team_id
    WHERE p.provider='pandascore' AND p.external_team_id=${id}`.execute(tx)).rows[0];if(existing)return existing;
   const team=(await sql<{id:string;name:string}>`INSERT INTO teams(name,synced_at) VALUES(${name},${source.fetchedAt}) RETURNING id,name`.execute(tx)).rows[0]!;
   await sql`INSERT INTO provider_team_catalogue(provider,external_team_id,team_id,source) VALUES('pandascore',${id},${team.id},${JSON.stringify(source)}::jsonb)`.execute(tx);return team;
- });}
+  };
+  return this.db.isTransaction?write(this.db):this.db.transaction().execute(write);
+ }
  async prepareLease(owner:string,team:string){const token=randomUUID();return this.db.transaction().execute(async tx=>{
   await sql`INSERT INTO roster_catalogue_operations(owner_user_id,provider_team_id) VALUES(${owner}::uuid,${team}) ON CONFLICT DO NOTHING`.execute(tx);
   const r=await sql`UPDATE roster_catalogue_operations SET lease_token=${token}::uuid,lease_until=clock_timestamp()+interval '3 minutes'
@@ -110,7 +116,8 @@ export class RosterCatalogueRepository{
   WHERE owner_user_id=${owner}::uuid AND request_id=${request.requestId}::uuid`.execute(this.db)).rows[0];
   if(!r)return null;if(canonicalContextJson(r.request)!==canonicalContextJson(request))throw new RosterCatalogueError('conflict');
   return this.decorate(owner,RosterCatalogueBindingSchema.parse(r.binding));}
- async save(owner:string,request:RosterCatalogueApply,binding:RosterCatalogueBinding,aliases:{providerPlayerId:string;name:string|null}[]=[]){return this.db.transaction().execute(async tx=>{
+ async save(owner:string,request:RosterCatalogueApply,binding:RosterCatalogueBinding,aliases:{providerPlayerId:string;name:string|null}[]=[]){
+  const write=async(tx:Db)=>{
   await sql`SELECT pg_advisory_xact_lock(hashtextextended(${`catalogue-binding:${owner}:${request.providerTeamId}`},0))`.execute(tx);
   const repo=new RosterCatalogueRepository(tx),replay=await repo.replay(owner,request);if(replay)return replay;
   if(await repo.revision(owner,request.providerTeamId)!==request.expectedRevision)throw new RosterCatalogueError('conflict');
@@ -127,7 +134,9 @@ export class RosterCatalogueRepository{
   const at=new Date().toISOString();for(const p of value.players){const alias=aliases.find(a=>a.providerPlayerId===p.providerPlayerId)?.name?.trim();
    if(alias)await appendAliasEvidence(tx,{playerId:p.playerId,alias:alias.slice(0,120),source:'owner-reviewed-pandascore-player',evidenceRef:`catalogue-binding:${row.id}:pandascore:${p.providerPlayerId}`,eventAt:null,knownAt:at,fetchedAt:at});}
   return repo.decorate(owner,value);
- });}
+  };
+  return this.db.isTransaction?write(this.db):this.db.transaction().execute(write);
+ }
  private async decorate(owner:string,binding:RosterCatalogueBinding){const ids=binding.players.map(p=>p.playerId),now=new Date().toISOString();
   const counts=(await sql<{player_id:string;n:number}>`SELECT mp.player_id,count(DISTINCT m.id)::int n FROM match_players mp JOIN matches m ON m.id=mp.match_id
    WHERE mp.player_id=ANY(${ids}::bigint[]) AND m.is_pro IS TRUE AND m.ingest_state<>'conflict' AND m.radiant_win IS NOT NULL AND m.duration_seconds>0

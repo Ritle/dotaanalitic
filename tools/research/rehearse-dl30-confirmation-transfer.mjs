@@ -1,14 +1,19 @@
 import assert from 'node:assert/strict';
 import { createHash, randomUUID } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { access, readFile, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import { parseEnv } from 'node:util';
 import { createDatabase, PlayerCatalogueRepository, RoleProfileRepository, RosterCatalogueRepository, sql } from '../../packages/db/dist/index.js';
 import { RosterCatalogueApplySchema, RostersCacheDataSchema } from '../../packages/contracts/dist/index.js';
 import { LineupTemplateRepository } from '../../apps/api/dist/modules/catalog/lineup-templates-repository.js';
 import { LineupTemplateWriteSchema } from '../../apps/api/dist/modules/catalog/lineup-templates-contract.js';
 
-const [identityPath, output, ...extras] = process.argv.slice(2);
-assert(identityPath && output && !extras.length, 'Expected copy identity JSON and a new report path');
+const [identityPath, output, mode, ...extras] = process.argv.slice(2);
+assert(identityPath && output && !extras.length && (!mode || ['--rollback-test','--apply-working'].includes(mode)),
+  'Expected copy identity JSON, new report path and an optional mode');
+await assert.rejects(access(output), { code: 'ENOENT' });
+const working = mode === '--apply-working';
+const rollbackTest = mode === '--rollback-test';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 async function pinned(path, digest) {
   const bytes = await readFile(path);
@@ -21,14 +26,16 @@ const comparison = await pinned('.tools/bo3-readiness-rollout-20261202/pc2-confi
 const evidence = await pinned(intake + '/pc1-dl30-integration-roles-20261202.json', comparison.pc2EvidenceSha256);
 const copy = JSON.parse(await readFile(identityPath, 'utf8'));
 assert.match(copy.name, /^dota_dl30_roster_rehearsal_[a-f0-9]{8}$/);
+if (working) assert.equal(sha(await readFile(join(dirname(identityPath), 'pc1-before.dump'))), copy.dumpSha256);
 const sourceUrl = new URL(parseEnv(await readFile(intake + '/local-db.env', 'utf8')).DATABASE_URL);
 const targetUrl = new URL(process.env.DATABASE_URL);
 assert(sourceUrl.hostname === '127.0.0.1' && sourceUrl.port === '55682' && sourceUrl.pathname === '/dota_pc2_handoff_20261202');
 assert(['localhost', '127.0.0.1'].includes(targetUrl.hostname) && targetUrl.pathname === '/dota_analytics');
 targetUrl.hostname = '127.0.0.1';
-targetUrl.pathname = '/' + copy.name;
+const destination = working ? 'dota_analytics' : copy.name;
+targetUrl.pathname = '/' + destination;
 const source = createDatabase(sourceUrl.href);
-const target = createDatabase(targetUrl.href);
+const targetDb = createDatabase(targetUrl.href);
 const equalMembers = (a, b) => a.length === b.length && a.toSorted().join('|') === b.toSorted().join('|');
 const rosterKeys = rows => rows.map(p => p.accountId + '/' + p.providerPlayerId);
 const rolesKey = rows => rows.toSorted((a, b) => a.rolePos - b.rolePos).map(r => r.playerId + '/' + r.rolePos).join('|');
@@ -38,12 +45,17 @@ async function fingerprint(db, table) {
     FROM (SELECT md5(to_jsonb(t)::text) AS row_hash FROM ${sql.id(table)} t) hashed`.execute(db);
   return result.rows[0];
 }
-async function fingerprints(tables) {
-  return Object.fromEntries(await Promise.all(tables.map(async table => [table, await fingerprint(target, table)])));
+async function fingerprints(db, tables) {
+  return Object.fromEntries(await Promise.all(tables.map(async table => [table, await fingerprint(db, table)])));
 }
 
-try {
-  assert.equal((await sql`SELECT current_database() AS name`.execute(target)).rows[0].name, copy.name);
+const unchangedTables = ['matches', 'prediction_runs', 'app_users', 'bo3_readiness_observations',
+  'upcoming_source_observations', 'upcoming_page_observations'];
+const touched = ['owner_lineup_templates', 'expected_roster_catalogue_bindings', 'provider_player_links', 'role_profile_bindings'];
+const rollback = new Error('test_rollback');
+let report;
+async function run(target) {
+  assert.equal((await sql`SELECT current_database() AS name`.execute(target)).rows[0].name, destination);
   const owner = (await sql`SELECT id FROM app_users WHERE is_active AND account_role='owner'`.execute(target)).rows[0].id;
   const catalogue = new RosterCatalogueRepository(target);
   const players = new PlayerCatalogueRepository(target);
@@ -85,13 +97,19 @@ try {
     }
     plan.push({ row, saved, declared, org, mapped });
   }
-  const unchangedTables = ['matches', 'prediction_runs', 'app_users', 'bo3_readiness_observations',
-    'upcoming_source_observations', 'upcoming_page_observations'];
-  const touched = ['owner_lineup_templates', 'expected_roster_catalogue_bindings', 'provider_player_links', 'role_profile_bindings'];
-  const before = await fingerprints([...unchangedTables, ...touched]);
+  const before = await fingerprints(target, [...unchangedTables, ...touched]);
   const og = comparison.rows.find(r => r.team === 'OG');
   const ogBefore = await catalogue.latest(owner, og.teamId);
   const ogRoles = await roles.current(ogBefore.teamId);
+  const excludedIds = comparison.rows.filter(row => !planned.includes(row)).map(row => row.teamId);
+  async function untouchedTeams() {
+    const r = await sql`SELECT DISTINCT ON (b.provider_team_id) b.provider_team_id,to_jsonb(b) AS binding,
+      (SELECT to_jsonb(t) FROM owner_lineup_templates t WHERE team_id=b.team_id ORDER BY revision DESC LIMIT 1) AS roles
+      FROM expected_roster_catalogue_bindings b WHERE b.provider_team_id=ANY(${excludedIds}::bigint[])
+      ORDER BY b.provider_team_id,b.revision DESC`.execute(target);
+    return r.rows;
+  }
+  const excludedBefore = await untouchedTeams();
 
   async function apply() {
     const changes = [];
@@ -137,8 +155,10 @@ try {
     return changes;
   }
   const changes = await apply();
-  assert.equal(changes.filter(r => r.rosterWritten).length, 8);
-  assert.equal(changes.filter(r => r.rolesWritten).length, 11);
+  if (!working || changes.length) {
+    assert.equal(changes.filter(r => r.rosterWritten).length, 8);
+    assert.equal(changes.filter(r => r.rolesWritten).length, 11);
+  }
   for (const { row, mapped } of plan) {
     const binding = await catalogue.latest(owner, row.teamId);
     assert(binding.usable && equalMembers(rosterKeys(binding.players), rosterKeys(mapped)));
@@ -146,16 +166,30 @@ try {
     assert.equal(rolesKey(confirmed.lineup), rolesKey(mapped));
   }
   assert.deepEqual(await roles.current(ogBefore.teamId), ogRoles);
-  const after = await fingerprints(touched);
+  assert.deepEqual(await untouchedTeams(), excludedBefore);
+  const after = await fingerprints(target, touched);
   assert.deepEqual(await apply(), []);
-  assert.deepEqual(await fingerprints(touched), after);
-  assert.deepEqual(await fingerprints(unchangedTables), Object.fromEntries(unchangedTables.map(t => [t, before[t]])));
-  const report = { format: 'dl30-confirmation-transfer-rehearsal-v1', copy: copy.name, source: comparison.pc2EvidenceSha256,
+  assert.deepEqual(await fingerprints(target, touched), after);
+  assert.deepEqual(await fingerprints(target, unchangedTables), Object.fromEntries(unchangedTables.map(t => [t, before[t]])));
+  report = { format: 'dl30-confirmation-transfer-v2', database: destination,
+    mode: working ? 'working' : rollbackTest ? 'rollback_test' : 'rehearsal', source: comparison.pc2EvidenceSha256,
     backupSha256: copy.dumpSha256, rosterObservationId: rosterRow.id, changes, verifiedRoles: 55, replayChanges: 0,
-    preservedOgRevision: ogRoles.revision, before, after };
+    preservedOgRevision: ogRoles.revision, excludedTeams: excludedIds.length, before, after };
+  if (rollbackTest) throw rollback;
+}
+
+try {
+  try {
+    await targetDb.transaction().setIsolationLevel('serializable').execute(run);
+  } catch (error) {
+    if (error !== rollback) throw error;
+    assert.deepEqual(await fingerprints(targetDb, Object.keys(report.before)), report.before);
+    report.rollbackVerified = true;
+  }
   await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
-  console.log({ teams: changes.length, fives: changes.filter(r => r.rosterWritten).length, roles: report.verifiedRoles,
-    replay: report.replayChanges, ogRevision: report.preservedOgRevision });
+  console.log({ teams: report.changes.length, fives: report.changes.filter(r => r.rosterWritten).length,
+    roles: report.verifiedRoles, replay: report.replayChanges, ogRevision: report.preservedOgRevision,
+    mode: report.mode, rollbackVerified: report.rollbackVerified ?? null });
 } finally {
-  await Promise.allSettled([source.destroy(), target.destroy()]);
+  await Promise.allSettled([source.destroy(), targetDb.destroy()]);
 }

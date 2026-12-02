@@ -15,7 +15,7 @@ export class LineupTemplateRepository{
   return LineupTemplateReportSchema.parse({teamId,current:rows[0]?record(rows[0]):null,history:rows.slice(0,20).map(record),hasMore:rows.length>20});
  }
  async save(actorId:string,teamId:string,input:LineupTemplateWrite){
-  return this.db.transaction().execute(async tx=>{
+  const write=async(tx:Db)=>{
    // Lock the actor as well as the shared team: a concurrent demotion cannot race the write.
    const actor=(await sql<{login:string;account_role:string;is_active:boolean}>`SELECT login,account_role,is_active FROM app_users WHERE id=${actorId}::uuid FOR SHARE`.execute(tx)).rows[0];
    if(!actor?.is_active||actor.account_role!=='owner')throw new LineupTemplateError('forbidden');
@@ -31,6 +31,7 @@ export class LineupTemplateRepository{
    const row=(await sql<Row>`INSERT INTO owner_lineup_templates(team_id,revision,owner_user_id,owner_login,request_id,lineup,request)
     VALUES(${teamId},${input.expectedRevision+1},${actorId}::uuid,${actor.login},${input.requestId}::uuid,${JSON.stringify(input.lineup)}::jsonb,${JSON.stringify(input)}::jsonb) RETURNING *`.execute(tx)).rows[0]!;
    return record(row);
-  });
+  };
+  return this.db.isTransaction?write(this.db):this.db.transaction().execute(write);
  }
 }
