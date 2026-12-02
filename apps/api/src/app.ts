@@ -132,6 +132,7 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   registerPlayerHeroes(app, new PlayerHeroRepository(db));
   registerStrength(app, new StrengthRepository(db));
   registerCompare(app, new CompareRepository(db));
+  registerQualifierStages(app,db);
   registerScenarios(app, new ScenarioRepository(db));
   registerDraftCaptures(app,new DraftCaptureRepository(db),db);
   registerDraftNativeBindings(app,new DraftNativeRepository(db));
@@ -178,3 +179,4 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   app.setNotFoundHandler((request, reply) => reply.code(404).send({ error: { code: 'NOT_FOUND', message: 'Маршрут не найден.', requestId: request.id } }));
   return app;
 }
+import {registerQualifierStages} from './modules/upcoming/qualifier-stage.js';

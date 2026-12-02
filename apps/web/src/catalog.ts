@@ -23,6 +23,8 @@ export async function readCatalog<T>(path: string, schema: {parse(value:unknown)
     const denied=OwnerPermissionErrorSchema.safeParse(await response.clone().json().catch(()=>null));
     if(denied.success){accountAccess.value=null;throw new CatalogRequestError(403,'Изменять составы и роли может только владелец.','OWNER_REQUIRED');}
   }
+  if(!response.ok&&path.includes('/closed-qualifier')&&[400,409].includes(response.status))
+    throw new CatalogRequestError(response.status,response.status===409?'Этап уже подключён или период пересекается с другой настройкой этой лиги.':'Проверьте ID лиги, HTTPS-ссылку и границы периода до 90 дней.');
   if(!response.ok&&/^teams\/\d+\/lineup-template$/.test(path)){
     if(response.status===409)throw new CatalogRequestError(409,'Шаблон владельца уже изменён. Ручные роли сохранены. Перечитайте шаблон и подтвердите выбор заново.','LINEUP_TEMPLATE_CONFLICT');
     if(response.status===400)throw new CatalogRequestError(400,'Выберите пять разных игроков и роли 1–5.');

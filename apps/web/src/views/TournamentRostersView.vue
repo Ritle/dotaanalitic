@@ -10,6 +10,7 @@ import {upcomingParticipants,upcomingTeamLabel} from '../upcoming-participants';
 import {roleName} from '../role-suggestions';
 import {roleSortedRows} from '../role-display';
 import TournamentTeamReview from '../components/TournamentTeamReview.vue';
+import QualifierCollection from '../components/QualifierCollection.vue';
 import TournamentTeamRoles from '../components/TournamentTeamRoles.vue';
 import TournamentHistoryOrganization from '../components/TournamentHistoryOrganization.vue';
 import TournamentHistoryComparison from '../components/TournamentHistoryComparison.vue';
@@ -221,6 +222,7 @@ function historyFinished(id:string){
   <p v-if="optionsError" role="alert">{{optionsError}} <button @click="list">Повторить</button></p>
   <p v-else-if="!options.length&&!loadingOptions&&!tournament">В расписании пока нет турниров. <RouterLink to="/upcoming">Открыть расписание</RouterLink></p>
   <section v-if="tournament" class="panel">
+   <QualifierCollection v-if="owner&&selectedTournament" :key="tournament" :tournament-id="tournament" :label="selectedTournament.label" />
    <button v-if="owner" type="button" :disabled="loading||editing" @click="load(true)">Обновить заявки</button>
    <p v-if="editing" class="hint">Обновить заявки можно после закрытия редакторов.</p>
    <p v-if="source" class="hint">Заявки PandaScore · {{dateLabel(source)}}</p>

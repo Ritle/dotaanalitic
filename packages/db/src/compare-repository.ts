@@ -5,7 +5,7 @@ import {readProMapInventory} from './pro-map-reader.js';
 import {readAccountEvidence} from './identity-repository.js';
 import {readStrengthHistory} from './strength-repository.js';
 import {buildCompareReport} from './compare-report.js';
-import {reviewedQualifierIds} from './compare-qualifiers.js';
+import {reviewedQualifierIds,readCollectedQualifiers} from './compare-qualifiers.js';
 export class CompareQueryError extends Error{}
 export class CompareRepository{
   constructor(private readonly db:Db){}
@@ -46,13 +46,15 @@ export class CompareRepository{
         UNION SELECT external_account_id FROM player_external_accounts WHERE player_id=ANY(${ids}::bigint[])
         UNION SELECT opendota_account_id::text FROM players WHERE id=ANY(${ids}::bigint[]) AND opendota_account_id IS NOT NULL`.execute(trx)).rows.map(r=>r.account);
       const extra=await readAccountEvidence(trx,accounts),evidence=[...new Map([...inventory.evidence,...extra].map(e=>[e.observationId,e])).values()];
+      const teams=names.flatMap(n=>historyOrganizations.get(n.id)?.externalTeamId??n.externalId??[]);
+      const collected=teams.length?await readCollectedQualifiers(trx,teams,fromAt,cutoffAt,snapshotAt):[];
       const leagueFilter=input.leagueId ? (await sql<{external:string|null}>`SELECT opendota_league_id AS external FROM leagues
         WHERE id=${input.leagueId}`.execute(trx)).rows[0]?.external??null : undefined;
       const excluded=(await sql<{id:string}>`SELECT id FROM matches WHERE id=ANY(${reviewedQualifierIds}::bigint[])
         AND (is_pro IS TRUE OR ingest_state='conflict')`.execute(trx)).rows;
       return buildCompareReport(input,snapshotAt,inventory.candidates,evidence,inventory.registry,inventory.identityRevision,new Map(names.map(n=>[n.id,n.name])),
         await readStrengthHistory(trx,cutoffAt,snapshotAt),historyOrganizations,
-        {externalTeams:new Map(names.map(row=>[row.id,row.externalId])),leagueFilter,excludedIds:new Set(excluded.map(row=>row.id))});
+        {externalTeams:new Map(names.map(row=>[row.id,row.externalId])),leagueFilter,excludedIds:new Set(excluded.map(row=>row.id)),collected});
     });
   }
 }

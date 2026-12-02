@@ -44,6 +44,22 @@ async function open(page:Page){
  await page.getByRole('link',{name:'Предстоящие матчи →'}).click();await page.getByRole('button',{name:'Выбрать',exact:true}).click();
 }
 const card=(page:Page,slot:string)=>page.getByRole('article',{name:'Выбранный состав '+slot,exact:true});
+test('owner enables and disconnects automatic qualifier collection from the tournament page',async({page})=>{
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();
+ await page.getByRole('link',{name:'Составы турниров →'}).click();
+ await page.getByText('Автосбор закрытой квалификации',{exact:true}).click();
+ await page.getByLabel('Название этапа и регион').fill('Синтетический закрытый отбор');
+ await page.getByLabel('Игровой ID лиги Dota').fill('12345');
+ await page.getByLabel('Ссылка на сетку').fill('https://example.test/bracket');
+ await page.getByLabel('Начало этапа UTC').fill('2026-10-01T10:00');
+ await page.getByLabel('Конец периода UTC, исключительно').fill('2026-10-02T00:00');
+ const confirm=page.getByRole('button',{name:'Подтвердить этап и включить автосбор'});
+ await expect(confirm).toBeDisabled();await page.getByLabel(/По сетке в этой игровой лиге/).check();await confirm.click();
+ await expect(page.getByText(/Ожидает фоновой проверки · проверено карт 0/)).toBeVisible();
+ await page.reload();await page.getByText('Автосбор закрытой квалификации',{exact:true}).click();
+ await page.getByRole('button',{name:'Отключить этап'}).click();await expect(confirm).toBeVisible();
+});
 test('owner prepares tournament accounts before opening a match and its catalogue reuses the five',async({page})=>{
  await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
  await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();

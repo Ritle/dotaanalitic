@@ -2,7 +2,7 @@ import {sampleEvidence} from '@dota/analytics';
 import {CompareReportSchema,type CompareRequest,type CompareReport,type GameRegistry,type StoredAccountEvidence,type ProMapItem,type StrengthReport} from '@dota/contracts';
 import {collectProMaps,type ProMapCandidate} from './pro-maps.js';
 import {resolveIdentity} from './identity.js';
-import {compareQualifierMaps} from './compare-qualifiers.js';
+import {compareQualifierMaps,type QualifierStage} from './compare-qualifiers.js';
 import {resolvePatchAt} from './game-context.js';
 import {buildRosterReport} from './roster-report.js';
 import {buildStrengthReport,strengthMetadata,type StrengthCandidate} from './strength-report.js';
@@ -12,7 +12,7 @@ const fingerprint=(ids:readonly (string|null)[])=>ids.every((id):id is string=>i
 export function buildCompareReport(input:Input,snapshotAt:string,candidates:readonly ProMapCandidate[],evidence:readonly StoredAccountEvidence[],registry:GameRegistry,
   identityRevision:string,names:ReadonlyMap<string,string>,strengthHistory:StrengthHistory,
   historyOrganizations?:ReadonlyMap<string,NonNullable<CompareReport['teamA']['historyOrganization']>>,
-  qualifiers?:{externalTeams:ReadonlyMap<string,string|null>;leagueFilter?:string|null;excludedIds:ReadonlySet<string>}){
+  qualifiers?:{externalTeams:ReadonlyMap<string,string|null>;leagueFilter?:string|null;excludedIds:ReadonlySet<string>;collected?:QualifierStage[]}){
   const byAccount=new Map<string,StoredAccountEvidence[]>();
   for(const e of evidence)if(e.fetchedAt<=snapshotAt&&(e.knownAt===null||e.knownAt<=snapshotAt)&&(e.eventAt===null||e.eventAt<=snapshotAt)){
     const group=byAccount.get(e.externalAccountId)??[];group.push(e);byAccount.set(e.externalAccountId,group);
@@ -42,7 +42,7 @@ export function buildCompareReport(input:Input,snapshotAt:string,candidates:read
     const opponents=new Map<string|null,ProMapItem[]>();for(const m of maps){const group=opponents.get(m.opponentId)??[];group.push(m);opponents.set(m.opponentId,group);}
     return {id,maps,report:{organizationId:selectedId,name:names.get(selectedId)??selectedId,
       closedQualifierMaps:compareQualifierMaps(historyOrganization?.externalTeamId??qualifiers?.externalTeams.get(selectedId)??null,
-        input.leagueId ? qualifiers?.leagueFilter??null : undefined,input,snapshotAt,lineup,identities,registry.patches,qualifiers?.excludedIds??new Set()),
+        input.leagueId ? qualifiers?.leagueFilter??null : undefined,input,snapshotAt,lineup,identities,registry.patches,qualifiers?.excludedIds??new Set(),qualifiers?.collected),
       ...(historyOrganization?{historyOrganization}:{}),organization:sample(maps),recent:sample(maps.slice(0,20)),
       currentPatch:currentPatch.value===null?null:sample(maps.filter(m=>m.patchId===currentPatch.value)),selectedFiveOrganization:sample(selected,cohesion.actual.fingerprint!==null),
       sides:{radiant:sample(maps.filter(m=>m.side==='radiant')),dire:sample(maps.filter(m=>m.side==='dire'))},
