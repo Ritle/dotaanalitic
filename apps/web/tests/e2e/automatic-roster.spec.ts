@@ -82,6 +82,11 @@ test('ambiguous qualifier suggestions require an explicit league selection',asyn
  await sql`UPDATE tournament_history_organizations SET revoked_at=now() WHERE panda_team_id=401`.execute(database.db);
  await page.getByRole('button',{name:'Сверить по сыгранным встречам'}).click();
  await expect(report).toContainText('Совпали 0 из 1 встреч · карт 0');
+ await report.getByText('Причины расхождений',{exact:true}).click();
+ const details=report.locator('details[open]');
+ await expect(details).toBeVisible();
+ await expect(details).toContainText(/Связь организации отозвана\s*· серии Valve 17\s*· встречи PandaScore 735/);
+ await expect(details).toContainText(/Second\s*· игровой ID 311\s*· требуется уточнение/);
  expect(calls.filter(c=>c.startsWith('qualifier-grid-')).sort()).toEqual(['qualifier-grid-12345','qualifier-grid-67890']);
  await expect(league).toHaveValue('');await choice.check();await expect(league).toHaveValue('67890');
  await expect(page.getByRole('button',{name:'Подтвердить этап и включить автосбор'})).toBeDisabled();

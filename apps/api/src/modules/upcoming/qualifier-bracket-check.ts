@@ -6,6 +6,7 @@ import type {QualifierSuggestions} from './qualifier-suggestions.js';
 
 type Report=z.infer<typeof BracketCheckSchema>;
 type Candidate=Report['candidates'][number];
+type Issue=Candidate['issues'][number];
 type Series=Awaited<ReturnType<ArchiveEvidenceClient['getCurrentLeagueGrid']>>['series'];
 type Meetings=Awaited<ReturnType<PandaScoreClient['getQualifierMeetings']>>['data'];
 type Decision={panda:string;native:string;active:boolean};
@@ -13,7 +14,7 @@ type Grid={id:string;status:Candidate['status'];rows:Series};
 type Evidence={period:Report['period'];checkedAt:string;meetings:Meetings|null;grids:Grid[];names:Map<string,string|null>};
 export type QualifierGridClient=()=>Pick<ArchiveEvidenceClient,'getCurrentLeagueGrid'>;
 function result(id:string,status:Candidate['status']):Candidate{
-  return {id,status,matched:0,maps:0,unresolved:0,unidentified:0,bothConfirmed:0,oneConfirmed:0,ambiguous:[]};
+  return {id,status,matched:0,maps:0,unresolved:0,unidentified:0,bothConfirmed:0,oneConfirmed:0,ambiguous:[],issues:[]};
 }
 function pair(keys:(string|null)[]){
   const [a,b]=keys;
@@ -37,6 +38,12 @@ export function compareQualifierGrid(id:string,meetings:Meetings,rows:Series,nam
   if(new Set(mapIds).size!==mapIds.length||new Set(rows.map(s=>s.series_id)).size!==rows.length)return result(id,'unavailable');
   const grouped=new Map<string,typeof rows>();
   const ambiguous=new Map<string,string>();
+  function addIssue(reason:Issue['reason'],segments:Series,meetingIds:string[]=[],affected:(string|null)[]=[],mapCounts?:Issue['mapCounts']){
+    const nativeIds=[...new Set(segments.flatMap(s=>[s.team_id_1,s.team_id_2]))];
+    out.unresolved+=segments.length;
+    out.issues.push({reason,seriesIds:segments.map(s=>s.series_id),meetingIds,mapCounts,
+      nativeTeams:nativeIds.map(id=>({id,name:names.get(id??'')??null,affected:affected.includes(id)}))});
+  }
   const active=meetings.filter(m=>m.status!=='canceled'&&!m.forfeit);
   const confirmed=new Map<string,string>(),reserved=new Set<string>(),rejected=new Set<string>();
   const shared=new Set<string>();
@@ -61,20 +68,42 @@ export function compareQualifierGrid(id:string,meetings:Meetings,rows:Series,nam
     const ids=[row.team_id_1,row.team_id_2];
     const labels=ids.map(nativeKey);
     const teams=pair(labels);
-    const identityConflict=ids.some(key=>key&&shared.has(key))||labels.some(key=>key&&(pandaConflicts.has(key)||nativeConflicts.has(key)));
+    const sharedIds=ids.filter(id=>id&&shared.has(id));
+    const duplicateNames=ids.filter((_,i)=>{
+      const key=labels[i];
+      return key&&(pandaConflicts.has(key)||nativeConflicts.has(key));
+    });
     const seriesDay=day(row.start_time*1000);
-    const choices=teams?fixtures.filter(f=>{
-      if(f.pair!==teams||(f.match.begin_at&&day(f.match.begin_at)!==seriesDay))return false;
-      // Check revoked pairs after aligning sides. A later explicit confirmation supersedes the revocation.
-      return f.match.opponents.every(({opponent},i)=>{
-        const nativeId=ids[labels.indexOf(f.keys[i]!)];
-        return confirmed.has(opponent.id)||!rejected.has(opponent.id+'/'+nativeId);
-      });
-    }).map(f=>f.match):[];
+    const sameDay=fixtures.filter(f=>!f.match.begin_at||day(f.match.begin_at)===seriesDay);
+    const byPair=teams?sameDay.filter(f=>f.pair===teams):[];
+    // Check revoked pairs after aligning sides. A later confirmation supersedes the revocation.
+    const revokedIds=(f:typeof fixtures[number])=>f.match.opponents.flatMap(({opponent},i)=>{
+      const nativeId=ids[labels.indexOf(f.keys[i]!)];
+      return nativeId&&!confirmed.has(opponent.id)&&rejected.has(opponent.id+'/'+nativeId)?[nativeId]:[];
+    });
+    const choices=byPair.filter(f=>!revokedIds(f).length).map(f=>f.match);
+    const identityConflict=sharedIds.length||duplicateNames.length;
     if(identityConflict||choices.length!==1||choices[0]!.status!=='finished'||!choices[0]!.begin_at){
-      out.unresolved++;
       if(!teams)out.unidentified++;
       if(identityConflict||choices.length>1)for(const m of choices)ambiguous.set(m.id,m.opponents.map(o=>o.opponent.name).join(' — '));
+      if(sharedIds.length)addIssue('shared_organization_id',[row],byPair.map(f=>f.match.id),sharedIds);
+      else if(duplicateNames.length)addIssue('duplicate_name',[row],byPair.map(f=>f.match.id),duplicateNames);
+      else if(!teams)addIssue('missing_team',[row],[],ids.filter((_,i)=>!labels[i]||labels[0]===labels[1]));
+      else if(choices.length>1)addIssue('multiple_meetings',[row],choices.map(m=>m.id));
+      else if(choices.length===1)addIssue('missing_meeting_result',[row],[choices[0]!.id]);
+      else if(byPair.length)addIssue('revoked_link',[row],byPair.map(f=>f.match.id),byPair.flatMap(revokedIds));
+      else {
+        const namesInGrid=ids.map(id=>nameKey(names.get(id??'')));
+        const namePair=pair(namesInGrid);
+        const sameNames=namePair?sameDay.filter(f=>pair(f.match.opponents.map(t=>nameKey(t.opponent.name)))===namePair):[];
+        const mismatched=sameNames.flatMap(f=>f.match.opponents.flatMap(({opponent})=>{
+          const nativeId=ids[namesInGrid.indexOf(nameKey(opponent.name))];
+          return nativeId&&((confirmed.has(opponent.id)&&confirmed.get(opponent.id)!==nativeId)||
+            (reserved.has(nativeId)&&confirmed.get(opponent.id)!==nativeId))?[nativeId]:[];
+        }));
+        if(mismatched.length)addIssue('different_confirmed_id',[row],sameNames.map(f=>f.match.id),mismatched);
+        else addIssue('no_meeting',[row]);
+      }
       continue;
     }
     const matchId=choices[0]!.id;
@@ -93,7 +122,10 @@ export function compareQualifierGrid(id:string,meetings:Meetings,rows:Series,nam
       const byId=m.opponents.filter(t=>confirmed.has(t.opponent.id)).length;
       if(byId===2)out.bothConfirmed++;
       if(byId===1)out.oneConfirmed++;
-    }else out.unresolved+=segments.length;
+    }else{
+      const reason=nativePairs.size!==1?'different_teams':count!==games.length?'map_count':'map_details';
+      addIssue(reason,segments,[m.id],[],{valve:count,pandaScore:games.length});
+    }
   }
   out.ambiguous=Array.from(ambiguous,([id,teams])=>({id,teams}));
   return out;

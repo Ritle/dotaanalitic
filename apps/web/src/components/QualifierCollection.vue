@@ -14,6 +14,19 @@ const suggestion=ref<ReturnType<typeof QualifierSuggestionSchema.parse>|null>(nu
 const suggesting=ref(false),suggestionFailed=ref(false);
 const comparison=ref<ReturnType<typeof BracketCheckSchema.parse>|null>(null);
 const comparing=ref(false),comparisonError=ref('');
+const bracketIssueLabels:Record<NonNullable<typeof comparison.value>['candidates'][number]['issues'][number]['reason'],string>={
+  missing_team:'Сетка не позволяет определить обе команды',
+  shared_organization_id:'Один игровой ID привязан к нескольким организациям PandaScore',
+  duplicate_name:'У разных команд совпадает название',
+  revoked_link:'Связь организации отозвана',
+  different_confirmed_id:'Подтверждённый ID организации отличается от игровой сетки',
+  multiple_meetings:'В PandaScore есть несколько подходящих встреч',
+  no_meeting:'Подходящая встреча в PandaScore не найдена',
+  missing_meeting_result:'У встречи PandaScore пока нет подтверждённого времени или результата',
+  different_teams:'В записях одной встречи разные игровые команды',
+  map_count:'Число сыгранных карт расходится',
+  map_details:'Данные о картах неполные или противоречивые',
+};
 async function checkBrackets(){
   if(comparing.value)return;
   comparing.value=true;comparisonError.value='';comparison.value=null;
@@ -113,7 +126,19 @@ const reasons:Record<string,string>={pending:'Ожидает фоновой пр
        <span v-if="row.unidentified"> · не удалось определить пару команд в {{row.unidentified}} записях</span>
        <span v-if="row.bothConfirmed"> · по подтверждённым ID обеих команд — {{row.bothConfirmed}}</span>
        <span v-if="row.oneConfirmed"> · по ID одной команды и названию другой — {{row.oneConfirmed}}</span>
-       <ul v-if="row.ambiguous.length"><li v-for="m in row.ambiguous" :key="m.id">{{m.teams}} · встреча {{m.id}} · требуется уточнение</li></ul>
+       <details v-if="row.issues.length">
+        <summary>Причины расхождений</summary>
+        <ul><li v-for="issue in row.issues" :key="issue.seriesIds.join(',')">
+         {{bracketIssueLabels[issue.reason]}} · серии Valve {{issue.seriesIds.join(', ')}}
+         <template v-if="issue.meetingIds.length"> · встречи PandaScore {{issue.meetingIds.join(', ')}}</template>
+         <template v-if="issue.mapCounts"> · карт Valve {{issue.mapCounts.valve}}, PandaScore {{issue.mapCounts.pandaScore}}</template>
+         <ul><li v-for="team in issue.nativeTeams" :key="team.id??'missing'">
+          {{team.name||'Команда без названия'}}<template v-if="team.id"> · игровой ID {{team.id}}</template>
+          <strong v-if="team.affected"> · требуется уточнение</strong>
+         </li></ul>
+        </li></ul>
+       </details>
+       <ul v-else-if="row.ambiguous.length"><li v-for="m in row.ambiguous" :key="m.id">{{m.teams}} · встреча {{m.id}} · требуется уточнение</li></ul>
       </li></ul>
      </section>
     </template>

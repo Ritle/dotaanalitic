@@ -1,12 +1,20 @@
 import {z} from 'zod';
 import {CatalogIdSchema} from '@dota/contracts';
 const time=z.iso.datetime({precision:3});
+const BracketIssueSchema=z.object({
+  reason:z.enum(['missing_team','shared_organization_id','duplicate_name','revoked_link','different_confirmed_id','multiple_meetings',
+    'no_meeting','missing_meeting_result','different_teams','map_count','map_details']),
+  seriesIds:z.array(CatalogIdSchema).min(1),
+  nativeTeams:z.array(z.object({id:CatalogIdSchema.nullable(),name:z.string().nullable(),affected:z.boolean()})),
+  meetingIds:z.array(CatalogIdSchema),
+  mapCounts:z.object({valve:z.number().int().nonnegative(),pandaScore:z.number().int().nonnegative()}).optional(),
+});
 export const BracketCheckSchema=z.object({
   checkedAt:time,period:z.object({fromAt:time,untilAt:time}).nullable(),finished:z.number().int().nonnegative().nullable(),
   candidates:z.array(z.object({id:CatalogIdSchema,status:z.enum(['compared','empty','outside','unavailable']),
     matched:z.number().int(),maps:z.number().int(),unresolved:z.number().int(),unidentified:z.number().int(),
     bothConfirmed:z.number().int().default(0),oneConfirmed:z.number().int().default(0),
-    ambiguous:z.array(z.object({id:CatalogIdSchema,teams:z.string()}))}))
+    ambiguous:z.array(z.object({id:CatalogIdSchema,teams:z.string()})),issues:z.array(BracketIssueSchema).default([])}))
 });
 export const QualifierSuggestionSchema=z.object({
   status:z.enum(['closed','not_closed','unavailable']),

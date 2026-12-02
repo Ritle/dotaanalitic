@@ -16,13 +16,15 @@ describe('qualifier meeting coverage',()=>{
   });
   it('lists ambiguous fixtures and withholds unresolved pairs and partial map counts',()=>{
     expect(compareQualifierGrid('3',[fixture,{...fixture,id:'9'}],rows,names)).toMatchObject({
-      matched:0,maps:0,unresolved:2,ambiguous:[{id:'8'},{id:'9'}]});
-    expect(compareQualifierGrid('3',[fixture],rows.slice(0,1),names)).toMatchObject({matched:0,unresolved:1});
-    expect(compareQualifierGrid('3',[fixture],rows,new Map())).toMatchObject({matched:0,unresolved:2,unidentified:2});
+      matched:0,maps:0,unresolved:2,ambiguous:[{id:'8'},{id:'9'}],issues:[{reason:'multiple_meetings'},{reason:'multiple_meetings'}]});
+    expect(compareQualifierGrid('3',[fixture],rows.slice(0,1),names)).toMatchObject({matched:0,unresolved:1,
+      issues:[{reason:'map_count',seriesIds:['4'],meetingIds:['8'],mapCounts:{valve:2,pandaScore:3}}]});
+    expect(compareQualifierGrid('3',[fixture],rows,new Map())).toMatchObject({matched:0,unresolved:2,unidentified:2,
+      issues:[{reason:'missing_team'},{reason:'missing_team'}]});
     expect(compareQualifierGrid('3',[{...fixture,forfeit:true}],rows,names).matched).toBe(0);
     const aliasNames=new Map(names).set('12','Beta');
     expect(compareQualifierGrid('3',[fixture],[rows[0]!,{...rows[1]!,team_id_2:'12'}],aliasNames)).toMatchObject({
-      matched:0,unresolved:2,ambiguous:[{id:'8'}]});
+      matched:0,unresolved:2,ambiguous:[{id:'8'}],issues:[{reason:'duplicate_name'},{reason:'duplicate_name'}]});
   });
   it('withholds partial, duplicated and wrong-stage provider pages',async()=>{
     const read=(body:unknown,total:string,link='')=>new PandaScoreClient({apiToken:'synthetic'},{
@@ -36,11 +38,14 @@ describe('qualifier meeting coverage',()=>{
     const check=(decisions:typeof alpha[],labels=names)=>compareQualifierGrid('3',[fixture],rows,labels,decisions);
     expect(check([alpha,beta],new Map())).toMatchObject({matched:1,bothConfirmed:1,oneConfirmed:0,unidentified:0});
     expect(check([alpha],new Map([['10','Beta'],['11','Old name']]))).toMatchObject({matched:1,oneConfirmed:1});
-    expect(check([{...alpha,native:'12'}])).toMatchObject({matched:0});
+    expect(check([{...alpha,native:'12'}])).toMatchObject({matched:0,
+      issues:[{reason:'different_confirmed_id',nativeTeams:[{id:'10',affected:false},{id:'11',affected:true}]},{reason:'different_confirmed_id'}]});
     expect(check([{...alpha,panda:'9'}])).toMatchObject({matched:0});
-    expect(check([{...alpha,active:false}])).toMatchObject({matched:0});
+    expect(check([{...alpha,active:false}])).toMatchObject({matched:0,
+      issues:[{reason:'revoked_link',meetingIds:['8'],nativeTeams:[{id:'10',affected:false},{id:'11',affected:true}]},{reason:'revoked_link'}]});
     expect(check([{...alpha,active:false},alpha])).toMatchObject({matched:1,oneConfirmed:1});
-    expect(check([alpha,{...alpha,panda:'9'}])).toMatchObject({matched:0,unresolved:2,ambiguous:[{id:'8'}]});
+    expect(check([alpha,{...alpha,panda:'9'}])).toMatchObject({matched:0,unresolved:2,ambiguous:[{id:'8'}],
+      issues:[{reason:'shared_organization_id'},{reason:'shared_organization_id'}]});
     expect(check([beta,{panda:'5',native:'10',active:false}])).toMatchObject({matched:1,oneConfirmed:1});
   });
 });
