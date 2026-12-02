@@ -148,8 +148,10 @@ export class RosterCatalogueService{
   const resolveHistory=async(links:HistoryLink[])=>{
    const overlaps=overlapsOtherEntrant(rosters.snapshot!.data,scope.teamId,links);
    const rejected=organizationId?[]:await this.repository.rejectedHistoryOrganizations(owner,scope.teamId);
-   const history=await local.resolveHistoryTeam(organizationId,team.name,team.players.length===5&&!overlaps?links:[],rejected);
-   const historyOrganization=confirmed??(history?.matchIds?{status:'suggested' as const,externalTeamId:history.externalTeamId,name:history.name,matchIds:history.matchIds}:undefined);
+   const candidate=!organizationId&&team.players.length===5&&!overlaps?
+    await local.tournamentHistoryCandidate(team.name,links,rejected):null;
+   const history=candidate??await local.resolveHistoryTeam(organizationId,team.name,[],rejected);
+   const historyOrganization=confirmed??(candidate?{status:'suggested' as const,externalTeamId:candidate.externalTeamId,name:candidate.name,matchIds:candidate.matchIds}:undefined);
    return {history,historyOrganization,overlaps};
   };
   const compareHistory=async(history:HistoryTeam|null,links:HistoryLink[],alreadyChecked=false):Promise<TournamentHistoryComparison|null|undefined>=>{
@@ -227,7 +229,7 @@ export class RosterCatalogueService{
   const verified=links.filter(p=>cards.some(c=>c.localPlayerId===p.localPlayerId&&c.id===p.accountId));
   if(overlapsOtherEntrant(rosters.snapshot.data,scope.teamId,verified))throw new RosterCatalogueError('conflict');
   const rejected=await this.repository.rejectedHistoryOrganizations(owner,scope.teamId);
-  const current=await local.resolveHistoryTeam(null,team.name,verified,rejected);
+  const current=await local.tournamentHistoryCandidate(team.name,verified,rejected);
   if(current?.externalTeamId!==externalTeamId||!current.matchIds)throw new RosterCatalogueError('conflict');
   return this.repository.confirmHistoryOrganization(owner,scope.teamId,scope.tournamentId,rosterSha,externalTeamId,{matchIds:current.matchIds});
  }

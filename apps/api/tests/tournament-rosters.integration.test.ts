@@ -142,8 +142,11 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   await historyMap(99101,binding.teamId,true);
   expect((await call('74114')).json().recentAccounts).toEqual([]);
   await historyMap(99102,binding.teamId,false);
-  await write([{...newTeam,name:'Different name for the ready five'}]);
-  expect((await call('74113')).json()).toMatchObject({status:'ready',historyOrganization:{status:'suggested',externalTeamId:'71'}});
+  await write([{...newTeam,name:binding.teamName}]);
+  expect((await call('74113')).json().historyOrganization).toBeUndefined();
+  await sql`UPDATE teams SET name='Synthetic separate organization' WHERE opendota_team_id=99001`.execute(database.db);
+  expect((await call('74113')).json()).toMatchObject({status:'ready',
+   historyOrganization:{status:'suggested',externalTeamId:'71',matchIds:expect.arrayContaining(['99101','99102'])}});
   const readyConfirm=await call('74113','confirm-organization',{externalTeamId:'71',rosterSha256:rosterSha,confirmedByOwner:true});
   expect(readyConfirm.statusCode,readyConfirm.body).toBe(200);
   expect((await call('74113','reset-organization',{decisionId:readyConfirm.json().decisionId})).statusCode).toBe(200);
@@ -167,6 +170,10 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   expect((await call('74114')).json().recentAccounts).toEqual([]);
   expect((await call('74114','confirm-organization',confirmOrg)).statusCode).toBe(409);
   await sql`UPDATE matches SET is_pro=false WHERE id=99103`.execute(database.db);
+  await write([{...entrant,name:'Other organization'}]);
+  expect((await call('74114')).json().historyOrganization).toBeUndefined();
+  expect((await call('74114','confirm-organization',confirmOrg)).statusCode).toBe(409);
+  await write([entrant]);
   const previousCalls=fixture.calls.length;
   const parallel=await Promise.all([call('74114','confirm-organization',confirmOrg),call('74114','confirm-organization',confirmOrg)]);
   for(const saved of parallel){

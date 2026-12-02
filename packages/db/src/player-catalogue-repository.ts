@@ -71,10 +71,20 @@ export class PlayerCatalogueRepository{
    FROM sides s JOIN teams t ON t.id=s.team_id GROUP BY t.id LIMIT 2`.execute(this.db)).rows;
   return rows.length===1&&rows[0]!.maps>=2?rows[0]!:null;
  }
+ async tournamentHistoryCandidate(teamName:string|null,links:readonly {accountId:string;localPlayerId:string}[],rejectedIds:readonly string[]){
+  const candidate=await this.sharedRosterMaps(links,rejectedIds);
+  if(!candidate)return null;
+  const named=await this.namedHistoryTeams(teamName,rejectedIds);
+  return named.every(team=>team.id===candidate.id)?candidate:null;
+ }
+ private async namedHistoryTeams(teamName:string|null,rejectedIds:readonly string[]){
+  if(!teamName?.trim())return [];
+  return (await sql<HistoryTeam>`SELECT id,opendota_team_id AS "externalTeamId",name,NULL AS "matchIds" FROM teams
+   WHERE lower(name)=lower(${teamName.trim()}) AND opendota_team_id IS NOT NULL AND opendota_team_id<>ALL(${rejectedIds}::bigint[]) LIMIT 2`.execute(this.db)).rows;
+ }
  async resolveHistoryTeam(openDotaTeamId:string|null,teamName:string|null,links:readonly {accountId:string;localPlayerId:string}[]=[],rejectedIds:readonly string[]=[]):Promise<HistoryTeam|null>{
-  const teamFilter=openDotaTeamId?sql`opendota_team_id=${openDotaTeamId}::bigint`:sql`lower(name)=lower(${teamName?.trim()??''})
-   AND opendota_team_id IS NOT NULL AND opendota_team_id<>ALL(${rejectedIds}::bigint[])`;
-  const named=openDotaTeamId||teamName?.trim()?(await sql<HistoryTeam>`SELECT id,opendota_team_id AS "externalTeamId",name,NULL AS "matchIds" FROM teams WHERE ${teamFilter} LIMIT 2`.execute(this.db)).rows:[];
+  const named=openDotaTeamId?(await sql<HistoryTeam>`SELECT id,opendota_team_id AS "externalTeamId",name,NULL AS "matchIds" FROM teams
+   WHERE opendota_team_id=${openDotaTeamId}::bigint`.execute(this.db)).rows:await this.namedHistoryTeams(teamName,rejectedIds);
   if(named.length===1)return named[0]!;
   return !openDotaTeamId&&!named.length?this.sharedRosterMaps(links,rejectedIds):null;
  }
