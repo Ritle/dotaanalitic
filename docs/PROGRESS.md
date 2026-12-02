@@ -1,5 +1,9 @@
 # Журнал разработки
 
+## 30 ноября 2026 · Очистка рабочей копии
+
+Из рабочего дерева убраны шесть инструкций запуска и обновления стартового комплекта, его исходный манифест и Vue-компонент ручного подтверждения Tier 1, который больше не вызывается. В инструкции Windows обновлена ссылка для входа в проект. Семь локальных файлов передачи и шесть каталогов кеша перенесены в локальный архив на ПК1. Проверены ссылки Markdown и контрольные суммы 88 миграций.
+
 ## 30 ноября 2026 · Перенос предложений в журнал идей
 
 По решению владельца последние предложения вынесены из плана. В журнал добавлена идея проверки пользовательского опыта на всех BO3 одного турнира Tier 1. История исходных обсуждений приведена ниже. [Журнал идей и улучшений](IMPROVEMENT_IDEAS.md)
@@ -1516,7 +1520,7 @@ S3-04. Сохранён снимок 10 168 лиг Valve. Проверены �
 - Tests actually run in preparation: Node fixture tests, migration checksum verifier, Python pytest, synthetic training/evaluation and Python-JS parity.
 - BLOCKED in preparation: npm registry inaccessible => real pnpm-lock.yaml not generated; Docker/PostgreSQL absent => DB integration, Docker production smoke/restore not run; TS/Vue/Playwright deps unavailable => no pnpm typecheck/unit/build/e2e execution.
 - Migration SQL 001–005 unchanged. No auth, real provider collector, production predictions or model promotion implemented.
-- Next Codex task: **S0-00 / DX-00** on networked machine with Docker; follow `CODEX_V7_START_PROMPT.md`.
+- Next Codex task: **S0-00 / DX-00** on networked machine with Docker; follow [CODEX_V7_START_PROMPT.md](https://github.com/Ritle/dotaanalitic/blob/c33ac45bf1f5fbc704140988c6ada786c960c91e/CODEX_V7_START_PROMPT.md).
 
 ## v8 — Prediction Data Feasibility (documentation)
 

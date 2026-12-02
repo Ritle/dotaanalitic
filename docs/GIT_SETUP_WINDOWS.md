@@ -64,6 +64,6 @@ pnpm db:migrate
 pnpm dev
 ```
 
-Затем откройте `AGENTS.md` и `CODEX_V7_START_PROMPT.md`. Codex должен проверить конфигурацию и зафиксировать в `docs/PROGRESS.md` реальный статус выполненных проверок.
+Для продолжения разработки откройте [правила проекта](../AGENTS.md), [состояние проекта](PROJECT_STATE.md) и [порядок работы](CODEX_WORKFLOW.md).
 
 Если используется GitHub через SSH, вместо HTTPS можно указать `git@github.com:Ritle/dotaanalitic.git`, предварительно настроив SSH-ключ.

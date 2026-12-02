@@ -19,4 +19,4 @@
 | Playwright Chromium e2e | **BLOCKED**: нет node_modules/browser runtime |
 | Production Docker build + HTTPS smoke / backup-restore drill | **BLOCKED**: Docker отсутствует; Auth не реализована |
 
-Обязательное действие владельца/ Codex на сетевой машине: `node scripts/bootstrap-lockfile.mjs`, затем `pnpm install --frozen-lockfile`; прогнать весь S0-00 по `CODEX_V7_START_PROMPT.md`. Успех в CI нельзя предполагать до фактического зелёного запуска.
+Обязательное действие владельца/ Codex на сетевой машине: `node scripts/bootstrap-lockfile.mjs`, затем `pnpm install --frozen-lockfile`; прогнать весь S0-00 по [CODEX_V7_START_PROMPT.md](https://github.com/Ritle/dotaanalitic/blob/c33ac45bf1f5fbc704140988c6ada786c960c91e/CODEX_V7_START_PROMPT.md). Успех в CI нельзя предполагать до фактического зелёного запуска.
