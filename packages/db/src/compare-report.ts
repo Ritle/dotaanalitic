@@ -1,7 +1,7 @@
 import {sampleEvidence} from '@dota/analytics';
 import {CompareReportSchema,type CompareRequest,type CompareReport,type GameRegistry,type StoredAccountEvidence,type ProMapItem,type StrengthReport} from '@dota/contracts';
 import {collectProMaps,type ProMapCandidate} from './pro-maps.js';
-import {resolveIdentity} from './identity.js';
+import {descriptiveIdentity} from './descriptive-identity.js';
 import {compareQualifierMaps,type QualifierStage} from './compare-qualifiers.js';
 import {resolvePatchAt} from './game-context.js';
 import {buildRosterReport} from './roster-report.js';
@@ -12,12 +12,13 @@ const fingerprint=(ids:readonly (string|null)[])=>ids.every((id):id is string=>i
 export function buildCompareReport(input:Input,snapshotAt:string,candidates:readonly ProMapCandidate[],evidence:readonly StoredAccountEvidence[],registry:GameRegistry,
   identityRevision:string,names:ReadonlyMap<string,string>,strengthHistory:StrengthHistory,
   historyOrganizations?:ReadonlyMap<string,NonNullable<CompareReport['teamA']['historyOrganization']>>,
-  qualifiers?:{externalTeams:ReadonlyMap<string,string|null>;leagueFilter?:string|null;excludedIds:ReadonlySet<string>;collected?:QualifierStage[]}){
+  qualifiers?:{externalTeams:ReadonlyMap<string,string|null>;leagueFilter?:string|null;excludedIds:ReadonlySet<string>;collected?:QualifierStage[]},
+  representatives?:ReadonlyMap<string,string>, accountLinks?:CompareReport['accountLinks']){
   const byAccount=new Map<string,StoredAccountEvidence[]>();
   for(const e of evidence)if(e.fetchedAt<=snapshotAt&&(e.knownAt===null||e.knownAt<=snapshotAt)&&(e.eventAt===null||e.eventAt<=snapshotAt)){
     const group=byAccount.get(e.externalAccountId)??[];group.push(e);byAccount.set(e.externalAccountId,group);
   }
-  const identities=new Map([...byAccount].map(([account,proofs])=>[account,resolveIdentity(proofs,account,null)]));
+  const identities=new Map([...byAccount].map(([account,proofs])=>[account,descriptiveIdentity(proofs,account,representatives)]));
   const actualFives=new Map(candidates.map(m=>{
     const players=m.players.map(p=>({...p,playerId:p.sourceAccountId===null?null:identities.get(p.sourceAccountId)?.playerId??null}));
     const ids=players.flatMap(p=>p.playerId??[]),duplicate=new Set(ids).size!==ids.length;
@@ -34,7 +35,7 @@ export function buildCompareReport(input:Input,snapshotAt:string,candidates:read
     const scoped=candidates.filter(m=>m.radiantTeamId===id||m.direTeamId===id),query={fromAt:input.fromAt,cutoffAt:input.cutoffAt,patchId:input.patchId,leagueId:input.leagueId,limit:20};
     const collected=collectProMaps('teams',id,query,snapshotAt,scoped,registry,evidence);
     const maps=collected.eligible.map(({targetPlayerSlot:_slot,...m})=>m),cohesion=buildRosterReport(id,{lineup,expectedLineup:null,fromAt:input.fromAt,cutoffAt:input.cutoffAt},
-      input.cutoffAt,snapshotAt,rosterCandidates,evidence,registry,identityRevision);
+      input.cutoffAt,snapshotAt,rosterCandidates,evidence,registry,identityRevision,representatives);
     const selected=maps.filter(m=>cohesion.actual.fingerprint!==null&&fingerprint(actualFives.get(m.matchId)![m.side])===cohesion.actual.fingerprint);
     const strengthQuery={fromAt:input.fromAt,cutoffAt:input.cutoffAt,limit:20},strength=strengthHistory?
       buildStrengthReport(id,strengthQuery,snapshotAt,strengthHistory.candidates,strengthHistory.evidence,strengthHistory.identityRevision):
@@ -61,7 +62,7 @@ export function buildCompareReport(input:Input,snapshotAt:string,candidates:read
     h2hIncompleteFives:h2h.filter(m=>fingerprint(m.teamAPlayerIds)===null||fingerprint(m.teamBPlayerIds)===null).length,lineupHistoryFilterExcluded:candidates.length-rosterCandidates.length};
   return CompareReportSchema.parse({status:a.maps.length||b.maps.length?'ready':'insufficient_data',scope:'retrospective_descriptive',policyVersion:'team-compare-v1',
     input,fromAt:input.fromAt,cutoffAt:input.cutoffAt,snapshotAt,source:'normalized_local_maps',identityRevision,registryRevision:registry.revision,currentPatchId:currentPatch.value,
-    recentLimit:20,model:null,predictionEligibility:'not_assessed',teamAWinProbability:null,teamA:a.report,teamB:b.report,
+    ...(accountLinks?.length?{accountLinks}:{}),recentLimit:20,model:null,predictionEligibility:'not_assessed',teamAWinProbability:null,teamA:a.report,teamB:b.report,
     h2h:{organizations:sample(h2h),selectedFives:sample(h2h.filter(m=>m.matchesSelectedFives===true),knownFives),maps:h2h.slice(0,100),displayedLimit:100,omittedMaps:Math.max(0,h2h.length-100)},coverage,
     warnings:['RETROSPECTIVE_NOT_HISTORICAL_FEATURES','ORGANIZATION_NOT_CURRENT_FIVE','MANUAL_LINEUPS_NOT_CONFIRMED_PARTICIPATION','LOCAL_HISTORY_NOT_EXHAUSTIVE',
       ...(currentPatch.value===null?['CURRENT_PATCH_UNKNOWN']:[]),...(coverage.h2hIncompleteFives?['H2H_LINEUPS_INCOMPLETE']:[]),

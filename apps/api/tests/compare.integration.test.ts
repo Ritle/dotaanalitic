@@ -17,6 +17,37 @@ beforeEach(async()=>{
 },30000);
 afterEach(async()=>{await app?.close();await database?.close();},30000);
 const post=(payload:unknown=compareInput())=>app.inject({method:'POST',url,headers:{cookie,origin:'http://localhost:5173','x-csrf-token':csrf},payload});
+test('owner can group verified local accounts for descriptive lineup history, then revoke the decision',async()=>{
+  const q=compareInput(),primary=q.lineupA[0]!.playerId,additional=String(BigInt(catalogPlayerId)+10n);
+  const endpoint=(id:string)=>`/api/v1/players/${id}/comparison-accounts`;
+  const headers={cookie,origin:'http://localhost:5173','x-csrf-token':csrf};
+  const write=(id:string,payload:unknown)=>app.inject({method:'POST',url:endpoint(id),headers,payload});
+  const sourceUrl='https://example.org/synthetic-account-roster';
+  await sql`UPDATE players SET opendota_account_id=1010 WHERE id=${additional}`.execute(database.db);
+  await sql`UPDATE match_players SET source_account_id=1010 WHERE match_id=8002 AND source_account_id=1000`.execute(database.db);
+  const survey=async()=>CompareReportSchema.parse((await post({...q,cutoffAt:undefined})).json());
+  expect((await survey()).teamA.cohesion.actual.exactFive.nRaw).toBe(1);
+  expect((await write(primary,{accountId:'1001',sourceUrl})).statusCode).toBe(409); // both played map 8001
+  expect((await write(primary,{accountId:'999999',sourceUrl})).statusCode).toBe(409);
+  expect((await write(primary,{accountId:'1010',sourceUrl:'javascript:void(0)'})).statusCode).toBe(400);
+  const add=()=>write(primary,{accountId:'1010',sourceUrl});
+  const decisions=await Promise.all([add(),add()]);
+  for(const response of decisions)expect(response.statusCode).toBe(200);
+  const links=decisions[0]!.json().links;
+  expect(links).toHaveLength(1);expect(decisions[1]!.json().links).toEqual(links);
+  const read=await app.inject({url:endpoint(additional),headers:{cookie}});
+  expect(read.json().primary.id).toBe(primary);
+  const linked=await survey();
+  expect(linked.teamA.cohesion.actual.exactFive.nRaw).toBe(2);expect(linked.h2h.selectedFives.nRaw).toBe(2);
+  expect(linked.accountLinks?.[0]?.sourceUrl).toBe(sourceUrl);
+  const earlier=CompareReportSchema.parse((await post(q)).json());expect(earlier.teamA.cohesion.actual.exactFive.nRaw).toBe(1);
+  q.lineupA[0]!.playerId=additional;expect((await survey()).teamA.cohesion.actual.exactFive.nRaw).toBe(2);
+  const duplicate={...q,cutoffAt:undefined,lineupB:q.lineupB.map((p,i)=>i===0?{...p,playerId:primary}:p)};
+  expect((await post(duplicate)).statusCode).toBe(400);
+  expect((await write(primary,{revokeId:links[0].id})).statusCode).toBe(200);
+  expect((await survey()).teamA.cohesion.actual.exactFive.nRaw).toBe(1);
+  expect(CompareReportSchema.parse((await post({...q,cutoffAt:linked.cutoffAt})).json()).h2h.selectedFives.nRaw).toBe(2);
+},30000);
 test('owner/CSRF/no-store guard read-only comparison; raw H2H and historically rated opponents have separate evidence',async()=>{
   expect((await app.inject({method:'POST',url,payload:compareInput()})).statusCode).toBe(401);
   expect((await app.inject({method:'POST',url,headers:{cookie,origin:'http://localhost:5173'},payload:compareInput()})).statusCode).toBe(403);

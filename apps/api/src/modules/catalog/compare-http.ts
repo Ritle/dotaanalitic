@@ -9,6 +9,10 @@ export function registerCompare(app:FastifyInstance,repository:CompareRepository
     try{const report=await repository.report(parsed.data,request.ownerSession!.owner.id);
       if(report===null)return reply.code(404).send({error:{code:'NOT_FOUND',message:'Одна из организаций не найдена.',requestId:request.id}});
       return CompareResponseSchema.parse(report);
-    }catch(e){if(e instanceof CompareQueryError)return invalid();throw e;}
+    }catch(e){
+      if(e instanceof CompareQueryError&&e.message==='duplicate_comparison_account')
+        return reply.code(400).send({error:{code:'DUPLICATE_COMPARISON_PLAYER',message:'Два выбранных аккаунта принадлежат одному игроку. Проверьте пятёрки.',requestId:request.id}});
+      if(e instanceof CompareQueryError)return invalid();throw e;
+    }
   });
 }

@@ -3,6 +3,7 @@ import {CompareRequestSchema,type CompareRequest,type CompareReport} from '@dota
 import type {Db} from './index.js';
 import {readProMapInventory} from './pro-map-reader.js';
 import {readAccountEvidence} from './identity-repository.js';
+import {comparisonAccountLinks} from './comparison-accounts.js';
 import {readStrengthHistory} from './strength-repository.js';
 import {buildCompareReport} from './compare-report.js';
 import {reviewedQualifierIds,readCollectedQualifiers} from './compare-qualifiers.js';
@@ -40,11 +41,20 @@ export class CompareRepository{
       if(historyIds[0]===historyIds[1])throw new CompareQueryError('same_compare_organization');
       const ids=[...input.lineupA,...input.lineupB].flatMap(p=>p.playerId??[]);
       if((await sql`SELECT id FROM players WHERE id=ANY(${ids}::bigint[])`.execute(trx)).rows.length!==ids.length)throw new CompareQueryError('unknown_compare_player');
+      const links=await comparisonAccountLinks(trx,ids,cutoffAt);
+      const representatives=new Map<string,string>();
+      for(const root of new Set(links.map(l=>l.primaryId))){
+        const group=[root,...links.filter(l=>l.primaryId===root).map(l=>l.additionalId)];
+        const selected=ids.filter(id=>group.includes(id));
+        if(selected.length!==1)throw new CompareQueryError('duplicate_comparison_account');
+        for(const member of group)representatives.set(member,selected[0]!);
+      }
+      const historyPlayers=[...new Set([...ids,...representatives.keys()])];
       const inventory=await readProMapInventory(trx,sql`TRUE`,fromAt,cutoffAt,snapshotAt);
       if(!inventory)return {status:'unavailable' as const,reason:'WINDOW_TOO_LARGE' as const,maxCandidates:5000 as const,message:'В периоде больше 5000 карт. Уточните начало истории.'};
-      const accounts=(await sql<{account:string}>`SELECT external_account_id AS account FROM player_account_evidence WHERE player_id=ANY(${ids}::bigint[])
-        UNION SELECT external_account_id FROM player_external_accounts WHERE player_id=ANY(${ids}::bigint[])
-        UNION SELECT opendota_account_id::text FROM players WHERE id=ANY(${ids}::bigint[]) AND opendota_account_id IS NOT NULL`.execute(trx)).rows.map(r=>r.account);
+      const accounts=(await sql<{account:string}>`SELECT external_account_id AS account FROM player_account_evidence WHERE player_id=ANY(${historyPlayers}::bigint[])
+        UNION SELECT external_account_id FROM player_external_accounts WHERE player_id=ANY(${historyPlayers}::bigint[])
+        UNION SELECT opendota_account_id::text FROM players WHERE id=ANY(${historyPlayers}::bigint[]) AND opendota_account_id IS NOT NULL`.execute(trx)).rows.map(r=>r.account);
       const extra=await readAccountEvidence(trx,accounts),evidence=[...new Map([...inventory.evidence,...extra].map(e=>[e.observationId,e])).values()];
       const teams=names.flatMap(n=>historyOrganizations.get(n.id)?.externalTeamId??n.externalId??[]);
       const collected=teams.length?await readCollectedQualifiers(trx,teams,fromAt,cutoffAt,snapshotAt):[];
@@ -54,7 +64,8 @@ export class CompareRepository{
         AND (is_pro IS TRUE OR ingest_state='conflict')`.execute(trx)).rows;
       return buildCompareReport(input,snapshotAt,inventory.candidates,evidence,inventory.registry,inventory.identityRevision,new Map(names.map(n=>[n.id,n.name])),
         await readStrengthHistory(trx,cutoffAt,snapshotAt),historyOrganizations,
-        {externalTeams:new Map(names.map(row=>[row.id,row.externalId])),leagueFilter,excludedIds:new Set(excluded.map(row=>row.id)),collected});
+        {externalTeams:new Map(names.map(row=>[row.id,row.externalId])),leagueFilter,excludedIds:new Set(excluded.map(row=>row.id)),collected},
+        representatives,links.map(l=>({id:l.id,primaryId:l.primaryId,additionalId:l.additionalId,accountId:l.accountId,sourceUrl:l.sourceUrl,confirmedAt:l.confirmedAt.toISOString()})));
     });
   }
 }

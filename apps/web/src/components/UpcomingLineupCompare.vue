@@ -65,6 +65,7 @@ const rate=(value:number|null)=>value===null?'нет данных':new Intl.Numb
     <div v-if="applied&&query.isError.value" role="alert"><p class="error">{{query.error.value?.message}}</p><button type="button" @click="query.refetch()">Повторить сравнение пятёрок</button></div>
     <p v-if="applied&&!query.isFetching.value&&!query.isError.value&&query.data.value?.status==='unavailable'" class="warning" role="status">{{query.data.value.message}} Уточните начало истории выше и запустите сравнение снова. Окно не расширяется автоматически.</p>
     <section v-if="report" aria-label="Результат сравнения пятёрок">
+      <p v-if="report.accountLinks?.length">Подтверждённые дополнительные Steam32 в истории пятёрок · {{report.accountLinks.map(l=>l.accountId).join(', ')}}</p>
       <p>Период: {{dateLabel(report.fromAt)}} → {{dateLabel(report.cutoffAt)}}.</p>
       <p class="hint">Срез БД: {{dateLabel(report.snapshotAt)}} · источник: нормализованные локальные pro-карты · без весов.</p>
       <div class="hint">Применённые фильтры: патч <ContextFilterLabel kind="patches" :id="report.input.patchId" />, турнир <ContextFilterLabel kind="leagues" :id="report.input.leagueId" />. Период общий для организаций, пятёрок, пар и личной истории.</div>

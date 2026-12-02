@@ -65,6 +65,7 @@ async function submit(){
     <p v-if="applied&&data?.status==='unavailable'" class="warning" role="status">{{data.message}}</p>
   </section>
   <section v-if="report" class="panel" aria-label="Результат сравнения">
+    <p v-if="report.accountLinks?.length">Подтверждённые дополнительные Steam32 в истории пятёрок · {{report.accountLinks.map(l=>l.accountId).join(', ')}}</p>
     <div>Период: {{dateLabel(report.fromAt)}} → {{dateLabel(report.cutoffAt)}}. Патч-фильтр: <ContextFilterLabel kind="patches" :id="report.input.patchId" />; турнир: <ContextFilterLabel kind="leagues" :id="report.input.leagueId" />.</div>
     <div>Срез БД: {{dateLabel(report.snapshotAt)}} · источник: локальные pro-карты. Патч на дату среза: <ContextFilterLabel kind="patches" :id="report.currentPatchId" empty-label="не подтверждён" />.</div>
     <p class="warning">Победы организации не означают силу нынешней пятёрки. Малое N не гарантирует надёжности. Вероятность победы недоступна.</p>

@@ -50,6 +50,7 @@ export * from './patch-history.js';
 export * from './patch-meta-repository.js';
 export * from './patch-weight-evaluation.js';
 export {CompareRepository,CompareQueryError} from './compare-repository.js';
+export {comparisonAccountCard,changeComparisonAccount,ComparisonAccountError} from './comparison-accounts.js';
 export {ScenarioRepository,ScenarioError} from './scenario-repository.js';
 export {assessScenarioDraft} from './scenario-draft.js';
 export {HeroMatchupRepository} from './hero-matchup-repository.js';

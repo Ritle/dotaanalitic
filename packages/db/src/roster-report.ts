@@ -1,18 +1,18 @@
 import {describeRoster,compareRosters,describeChurn,type RosterSide} from '@dota/analytics';
 import {RosterReportSchema,type RosterRequest,type GameRegistry,type StoredAccountEvidence} from '@dota/contracts';
 import type {ProMapCandidate} from './pro-maps.js';
-import {resolveIdentity} from './identity.js';
+import {descriptiveIdentity} from './descriptive-identity.js';
 import {resolvePatchAt} from './game-context.js';
 import {canonicalContextJson} from './temporal.js';
 
 /** Current descriptive evidence, never an as-of feature builder or published lineup assertion. */
 export function buildRosterReport(organizationId:string,input:RosterRequest,cutoffAt:string,snapshotAt:string,candidates:readonly ProMapCandidate[],
-  evidence:readonly StoredAccountEvidence[],registry:GameRegistry,identityRevision:string){
+  evidence:readonly StoredAccountEvidence[],registry:GameRegistry,identityRevision:string,representatives?:ReadonlyMap<string,string>){
   const byAccount=new Map<string,StoredAccountEvidence[]>();
   for(const e of evidence)if(e.fetchedAt<=snapshotAt&&(e.eventAt===null||e.eventAt<=snapshotAt)&&(e.knownAt===null||e.knownAt<=snapshotAt)){
     const group=byAccount.get(e.externalAccountId)??[];group.push(e);byAccount.set(e.externalAccountId,group);
   }
-  const identities=new Map([...byAccount].map(([account,rows])=>[account,resolveIdentity(rows,account,null)]));
+  const identities=new Map([...byAccount].map(([account,rows])=>[account,descriptiveIdentity(rows,account,representatives)]));
   const verifiedIds=new Set([...identities.values()].flatMap(r=>r.playerId??[]));
   const recentFrom=new Date(Math.max(0,Date.parse(cutoffAt)-90*86400000)).toISOString();
   const coverage={candidates:candidates.length,unknownPro:0,nonPro:0,conflict:0,unfinished:0,eligibleMaps:0,incompleteSides:0,duplicateIdentityMaps:0,
@@ -32,7 +32,7 @@ export function buildRosterReport(organizationId:string,input:RosterRequest,cuto
       ['verified_asof','retrospective_fact'].includes(r.availability)&&['accepted','conflict'].includes(r.reviewState));
     const roleConflict=facts.some(r=>r.reviewState==='conflict')||new Set(facts.map(r=>canonicalContextJson(r.fact))).size>1;
     const fact=roleConflict?null:facts[0]?.fact;
-    const confirmed=(fact?.field==='roles'?fact.value??[]:[]).filter(r=>r.playerId!==null&&r.rolePos!==null&&r.basis==='confirmed'&&
+    const confirmed=(fact?.field==='roles'?fact.value??[]:[]).map(r=>({...r,playerId:r.playerId?(representatives?.get(r.playerId)??r.playerId):null})).filter(r=>r.playerId!==null&&r.rolePos!==null&&r.basis==='confirmed'&&
       (r.confidence===null||r.confidence===1)&&players.some(p=>p.playerSlot===r.playerSlot&&p.identity?.playerId===r.playerId));
     const patch=resolvePatchAt(registry.patches.filter(p=>p.fetchedAt<=snapshotAt),m.startedAt,snapshotAt);
     coverage.eligibleMaps++;if(patch.value!==null)coverage.knownPatchMaps++;

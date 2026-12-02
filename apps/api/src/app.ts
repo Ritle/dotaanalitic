@@ -24,6 +24,7 @@ import {registerContextCatalog} from './modules/catalog/context-catalog-http.js'
 import {registerRosterContext} from './modules/catalog/roster-context-http.js';
 import {RosterContextService} from './modules/catalog/roster-context-service.js';
 import {registerTeamActivity} from './modules/catalog/team-activity-http.js';
+import {registerComparisonAccounts} from './modules/catalog/comparison-accounts-http.js';
 import {TeamActivityRepository} from './modules/catalog/team-activity-repository.js';
 import { registerProMaps } from './modules/catalog/pro-maps-http.js';
 import { registerRoster } from './modules/catalog/roster-http.js';
@@ -172,6 +173,7 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   registerRosterContext(app,new RosterContextService(db,()=>rosterCatalogue.refreshRegistry()));
   registerLineupTemplates(app,new LineupTemplateRepository(db),automaticRoles);
   registerTeamActivity(app,new TeamActivityRepository(db));
+  registerComparisonAccounts(app,db);
   registerScheduleTargets(app,freshScheduleTargets);
   registerTier1Scopes(app,new Tier1ScopeRepository(db));
   app.addHook('onClose',async()=>history.close());

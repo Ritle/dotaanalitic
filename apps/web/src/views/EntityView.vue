@@ -13,6 +13,7 @@ import StrengthReport from '../components/StrengthReport.vue';
 import HistoryRefresh from '../components/HistoryRefresh.vue';
 import CurrentRoster from '../components/CurrentRoster.vue';
 import TeamActivity from '../components/TeamActivity.vue';
+import ComparisonAccounts from '../components/ComparisonAccounts.vue';
 const route=useRoute();
 const kind=computed(()=>route.name==='team'?'teams':'players');
 const id=computed(()=>String(route.params.id));
@@ -56,6 +57,7 @@ const {data,isPending,isError,error,isFetching,refetch}=useQuery({
         <p v-else>Нет доступных завершённых профессиональных карт этой организации. N = 0.</p>
       </template>
       <template v-else>
+        <ComparisonAccounts :key="id" :id="id" />
         <p class="hint">Steam32 в записи каталога: {{data.catalogAccountId || 'неизвестно'}}. Подтверждённый аккаунт и состояние его привязки показаны в блоке команды выше.</p>
         <p class="hint">Сведения источника о команде показаны выше. Профессиональная история игрока следует подтверждённой личности через переходы между организациями.</p>
         <p>История карт и показатели по героям ниже используют проверенные связи аккаунтов и показывают покрытие подтверждённых позиций.</p>

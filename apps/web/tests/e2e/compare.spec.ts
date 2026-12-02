@@ -18,6 +18,26 @@ test.beforeAll(async()=>{
 });
 test.afterAll(async()=>{await api?.close();await database?.close();});
 const playerField=(slot:string,role:number)=>`${slot}: игрок ${role}`;
+test('owner adds and removes a comparison account from the player card',async({page})=>{
+  const additional=String(BigInt(catalogPlayerId)+10n);
+  await sql`UPDATE players SET opendota_account_id=1010 WHERE id=${additional}`.execute(database.db);
+  await page.goto('/');
+  await page.getByLabel('Логин').fill('synthetic-compare-browser');
+  await page.getByLabel('Пароль').fill(password);
+  await page.getByRole('button',{name:'Войти',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Выйти',exact:true})).toBeVisible();
+  await page.goto('/players/'+catalogPlayerId);
+  const card=page.getByRole('region',{name:'Аккаунты игрока для сравнения команд'});
+  await card.getByText('Добавить аккаунт игрока').click();
+  await card.getByLabel('Дополнительный Steam32').fill('1010');
+  await card.getByLabel('Ссылка на подтверждение').fill('https://example.org/synthetic-roster');
+  await card.getByRole('button',{name:'Подтвердить связь'}).click();
+  await expect(card.getByRole('listitem')).toContainText('Steam32 1010');
+  await page.reload();
+  await card.getByRole('button',{name:'Снять связь'}).click();
+  await expect(card.getByRole('status')).toHaveText('Связь снята.');
+  await expect(card.getByRole('listitem')).toHaveCount(0);
+});
 async function pick(page:Page,label:string,query:string,id:string){const field=page.getByRole('region',{name:label,exact:true});
  if(await field.getByRole('button',{name:'Заменить',exact:true}).count())await field.getByRole('button',{name:'Заменить',exact:true}).click();
  await field.getByRole('searchbox').fill(query);await field.getByRole('searchbox').press('Enter');await field.locator(`button[data-catalog-id="${id}"]`).click();}

@@ -23,6 +23,7 @@ const Team=z.object({organizationId:CatalogIdSchema,name:z.string(),historyOrgan
   sides:z.object({radiant:Stats,dire:Stats}).strict(),opponents:z.array(z.object({opponentId:CatalogIdSchema.nullable(),stats:Stats}).strict()),
   cohesion:RosterReportSchema,strength:StrengthResponseSchema}).strict();
 export const CompareReportSchema=z.object({status:z.enum(['ready','insufficient_data']),scope:z.literal('retrospective_descriptive'),policyVersion:z.literal('team-compare-v1'),
+  accountLinks:z.array(z.object({id:CatalogIdSchema,primaryId:CatalogIdSchema,additionalId:CatalogIdSchema,accountId:CatalogIdSchema,sourceUrl:z.url(),confirmedAt:Time})).optional(),
   input:CompareRequestSchema,fromAt:Time,cutoffAt:Time,snapshotAt:Time,source:z.literal('normalized_local_maps'),identityRevision:z.string(),registryRevision:z.string(),
   currentPatchId:CatalogIdSchema.nullable(),recentLimit:z.literal(20),model:z.null(),predictionEligibility:z.literal('not_assessed'),teamAWinProbability:z.null(),
   teamA:Team,teamB:Team,h2h:z.object({organizations:Stats,selectedFives:Stats,maps:z.array(ProMapItemSchema.extend({teamASide:z.enum(['radiant','dire']),

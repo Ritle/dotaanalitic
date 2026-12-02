@@ -25,6 +25,14 @@ export async function readCatalog<T>(path: string, schema: {parse(value:unknown)
   }
   if(!response.ok&&path.includes('/closed-qualifier')&&[400,409].includes(response.status))
     throw new CatalogRequestError(response.status,response.status===409?'Этап уже подключён или период пересекается с другой настройкой этой лиги.':'Проверьте ID лиги, HTTPS-ссылку и границы периода до 90 дней.');
+  if(!response.ok&&path.endsWith('/comparison-accounts')&&response.status===409){
+    const body=await response.json().catch(()=>null);
+    throw new CatalogRequestError(409,body?.error?.code==='ACCOUNT_LINK_CONFLICT'?body.error.message:'Не удалось сохранить связь аккаунтов.');
+  }
+  if(response.status===400&&path==='teams/compare'){
+    const body=await response.json().catch(()=>null);
+    if(body?.error?.code==='DUPLICATE_COMPARISON_PLAYER')throw new CatalogRequestError(400,'Два выбранных аккаунта принадлежат одному игроку. Проверьте пятёрки.');
+  }
   if(!response.ok&&/^teams\/\d+\/lineup-template$/.test(path)){
     if(response.status===409)throw new CatalogRequestError(409,'Шаблон владельца уже изменён. Ручные роли сохранены. Перечитайте шаблон и подтвердите выбор заново.','LINEUP_TEMPLATE_CONFLICT');
     if(response.status===400)throw new CatalogRequestError(400,'Выберите пять разных игроков и роли 1–5.');
