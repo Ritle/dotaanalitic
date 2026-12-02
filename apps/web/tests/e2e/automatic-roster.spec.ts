@@ -29,6 +29,8 @@ test.beforeEach(async()=>{
    const rawBody=JSON.stringify(players.map((p,i)=>({...p,name:ambiguous&&(i===0||i===6)?'Synthetic Twin':p.name})));
    return {rawBody,source:{endpoint:'/proPlayers',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
   },pandascoreFetch:async source=>{
+   if(source.pathname==='/tournaments/71001')return Response.json({id:71001,name:'Playoffs',league:{name:'Example League'},
+    serie:{season:'3',full_name:'China Closed Qualifier season 3'},videogame:{slug:'dota-2'},begin_at:'2026-10-01T10:00:13Z',end_at:'2026-10-02T00:00:42Z'});
    if(!source.pathname.endsWith('/rosters')){const s=syntheticSchedule();s[0]!.opponents[1]!.opponent.id+=teamShift;return Response.json(s);}
    const r=syntheticRosters();r.rosters[1]!.id+=teamShift;if(partialTransfer)r.rosters[1]!.players[4]!.id+=1000;
    r.rosters.forEach((t,i)=>t.players.forEach((p,j)=>{const n=i*6+j;p.name=historyAlias&&n===0?'Synthetic disputed history':ambiguous&&(n===0||n===6)?'Synthetic Twin':players[n]!.name;}));return Response.json(r);
@@ -44,16 +46,32 @@ async function open(page:Page){
  await page.getByRole('link',{name:'Предстоящие матчи →'}).click();await page.getByRole('button',{name:'Выбрать',exact:true}).click();
 }
 const card=(page:Page,slot:string)=>page.getByRole('article',{name:'Выбранный состав '+slot,exact:true});
+test('ambiguous qualifier suggestions require an explicit league selection',async({page})=>{
+ await sql`INSERT INTO provider_reference_snapshots(provider,endpoint,adapter_version,payload_sha256,fetched_at,source_payload)
+  VALUES('opendota','/leagues','synthetic',repeat('2',64),now(),
+  '[{"leagueid":"12345","name":"Example League III China Qualifier"},{"leagueid":"67890","name":"Example League III China Qualifier"}]'::jsonb)`.execute(database.db);
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();
+ await page.getByRole('link',{name:'Составы турниров →'}).click();
+ await page.getByText('Автосбор закрытой квалификации',{exact:true}).click();
+ const choice=page.getByRole('radio',{name:/67890/});
+ await expect(choice).toBeVisible();
+ const league=page.getByLabel('Игровой ID лиги Dota');
+ await expect(league).toHaveValue('');await choice.check();await expect(league).toHaveValue('67890');
+ await expect(page.getByRole('button',{name:'Подтвердить этап и включить автосбор'})).toBeDisabled();
+});
 test('owner enables and disconnects automatic qualifier collection from the tournament page',async({page})=>{
+ await sql`INSERT INTO provider_reference_snapshots(provider,endpoint,adapter_version,payload_sha256,fetched_at,source_payload)
+  VALUES('opendota','/leagues','synthetic',repeat('1',64),now(),'[{"leagueid":"12345","name":"Example League Season 3 Qualifiers"}]'::jsonb)`.execute(database.db);
  await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
  await page.getByRole('button',{name:'Войти',exact:true}).click();
  await page.getByRole('link',{name:'Составы турниров →'}).click();
  await page.getByText('Автосбор закрытой квалификации',{exact:true}).click();
  await page.getByLabel('Название этапа и регион').fill('Синтетический закрытый отбор');
- await page.getByLabel('Игровой ID лиги Dota').fill('12345');
+ await expect(page.getByLabel('Игровой ID лиги Dota')).toHaveValue('12345');
  await page.getByLabel('Ссылка на сетку').fill('https://example.test/bracket');
- await page.getByLabel('Начало этапа UTC').fill('2026-10-01T10:00');
- await page.getByLabel('Конец периода UTC, исключительно').fill('2026-10-02T00:00');
+ await expect(page.getByLabel('Начало этапа UTC')).toHaveValue(/^2026-10-01T10:00:13/);
+ await expect(page.getByLabel('Конец периода UTC, исключительно')).toHaveValue(/^2026-10-02T00:00:42/);
  const confirm=page.getByRole('button',{name:'Подтвердить этап и включить автосбор'});
  await expect(confirm).toBeDisabled();await page.getByLabel(/По сетке в этой игровой лиге/).check();await confirm.click();
  await expect(page.getByText(/Ожидает фоновой проверки · проверено карт 0/)).toBeVisible();

@@ -3,9 +3,16 @@ import {sql,type Db} from '@dota/db';
 import {CatalogIdSchema} from '@dota/contracts';
 import {QualifierBindingSchema,QualifierStageStatusSchema} from './qualifier-contract.js';
 import {z} from 'zod';
+import {QualifierSuggestions} from './qualifier-suggestions.js';
 
-export function registerQualifierStages(app:FastifyInstance,db:Db){
+export function registerQualifierStages(app:FastifyInstance,db:Db,token?:string,fetcher?:(url:URL,init:RequestInit)=>Promise<Response>){
   const path='/api/v1/upcoming/tournaments/:id/closed-qualifier';
+  const suggestions=new QualifierSuggestions(db,token,fetcher);
+  app.post<{Params:{id:string}}>(path+'/suggest',async(req,reply)=>{
+    const id=CatalogIdSchema.safeParse(req.params.id);
+    if(!id.success)return reply.code(400).send({error:{message:'Некорректный ID турнира.'}});
+    return suggestions.read(id.data);
+  });
   async function status(id:string){
     const {rows:[stage]}=await sql<{id:string;leagueId:string;label:string;bracketUrl:string;fromAt:Date;untilAt:Date;
       lastScan:Date|null;status:string;verified:number;pending:number}>`SELECT s.id,league_id AS "leagueId",label,bracket_url AS "bracketUrl",

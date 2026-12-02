@@ -42,6 +42,19 @@ export class PandaScoreClient{
     const parsed=PandaIdSchema.safeParse(id);if(!parsed.success)throw new PandaScoreError('invalid_id');
     return this.request(`/tournaments/${parsed.data}/brackets?sort=-id&page=1&per_page=100`,BracketPage);
   }
+  async getTournamentStage(id:string){
+    const parsed=PandaIdSchema.safeParse(id);
+    if(!parsed.success)throw new PandaScoreError('invalid_id');
+    const label=z.string().trim().min(1).max(256);
+    const time=z.iso.datetime({offset:true}).transform(s=>new Date(s).toISOString()).nullable();
+    const result=await this.request('/tournaments/'+parsed.data,z.object({
+      id:PandaIdSchema,name:label.nullable(),videogame:z.object({slug:z.literal('dota-2')}),
+      league:z.object({name:label}),serie:z.object({full_name:label.nullable(),season:label.nullable()}),
+      begin_at:time,end_at:time
+    }));
+    if(result.data.id!==parsed.data)throw new PandaScoreError('source_id_mismatch',result.source.endpoint);
+    return result;
+  }
   getTournamentRosters(id:string){
     const parsed=PandaIdSchema.safeParse(id);if(!parsed.success)throw new PandaScoreError('invalid_id');
     return this.request(`/tournaments/${parsed.data}/rosters`,PandaRostersSchema);

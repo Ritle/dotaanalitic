@@ -132,7 +132,7 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   registerPlayerHeroes(app, new PlayerHeroRepository(db));
   registerStrength(app, new StrengthRepository(db));
   registerCompare(app, new CompareRepository(db));
-  registerQualifierStages(app,db);
+  registerQualifierStages(app,db,config.PANDASCORE_API_TOKEN,options.pandascoreFetch);
   registerScenarios(app, new ScenarioRepository(db));
   registerDraftCaptures(app,new DraftCaptureRepository(db),db);
   registerDraftNativeBindings(app,new DraftNativeRepository(db));

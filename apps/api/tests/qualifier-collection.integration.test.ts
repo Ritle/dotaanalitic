@@ -11,7 +11,13 @@ import {collectQualifiers} from '../../worker/src/qualifier-worker.js';
 
 it('confirms one stage, verifies only agreeing maps, retries conflicts, deduplicates and removes a disabled scope from comparison',async()=>{
   const database=await testDatabase(),db=database.db;
-  const app=await buildApp(readConfig({DATABASE_URL:database.url}),{db,logger:false});
+  let stageCalls=0;
+  const app=await buildApp(readConfig({DATABASE_URL:database.url,PANDASCORE_API_TOKEN:'synthetic-qualifier'}),{db,logger:false,
+    pandascoreFetch:async url=>{
+      stageCalls++;
+      return Response.json({id:url.pathname.split('/').pop(),name:'Closed Qualifier',league:{name:'Example Slam'},
+        serie:{season:'9',full_name:'Season 9'},videogame:{slug:'dota-2'},begin_at:'2024-01-03T00:00:00Z',end_at:'2024-01-02T00:00:00Z'});
+    }});
   try{
     await seedCompare(db);
     const q=compareInput(),password=randomBytes(24).toString('hex');
@@ -22,6 +28,10 @@ it('confirms one stage, verifies only agreeing maps, retries conflicts, deduplic
     const headers={cookie,origin,'x-csrf-token':login.json().csrfToken};
     const post=async(url:string,payload:object)=>app.inject({method:'POST',url,headers,payload});
     const path='/api/v1/upcoming/tournaments/777/closed-qualifier';
+    const [first,second]=await Promise.all([post(path+'/suggest',{}),post(path+'/suggest',{})]);
+    expect(first.json()).toMatchObject({status:'closed',period:null,candidates:[],catalogueFetchedAt:null});
+    expect(second.json()).toEqual(first.json());expect(stageCalls).toBe(1);
+    expect((await app.inject({method:'GET',url:path,headers})).json().stage).toBeNull();
     const binding={leagueId:'99',label:'Synthetic closed qualifier',bracketUrl:'https://example.test/bracket',exclusiveWindow:true,fromAt:q.fromAt,untilAt:q.cutoffAt};
     expect((await app.inject({method:'POST',url:path,payload:binding})).statusCode).toBe(401);
     expect((await post(path,{...binding,exclusiveWindow:false})).statusCode).toBe(400);

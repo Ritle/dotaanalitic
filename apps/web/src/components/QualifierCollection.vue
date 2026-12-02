@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {ref,onBeforeUnmount} from 'vue';
-import {QualifierStageStatusSchema,type QualifierBindingSchema} from '../../../api/src/modules/upcoming/qualifier-contract';
+import {QualifierStageStatusSchema,QualifierSuggestionSchema,type QualifierBindingSchema} from '../../../api/src/modules/upcoming/qualifier-contract';
 import {ownerAuth} from '../auth';
 import {readCatalog,dateLabel} from '../catalog';
 const props=defineProps<{tournamentId:string;label:string}>();
@@ -10,13 +10,33 @@ const busy=ref(false),loaded=ref(false),error=ref('');
 const lifetime=new AbortController();
 onBeforeUnmount(()=>lifetime.abort());
 const path='upcoming/tournaments/'+props.tournamentId+'/closed-qualifier';
+const suggestion=ref<ReturnType<typeof QualifierSuggestionSchema.parse>|null>(null);
+const suggesting=ref(false),suggestionFailed=ref(false);
+async function suggest(){
+  suggesting.value=true;
+  try{
+    const data=await readCatalog(path+'/suggest',QualifierSuggestionSchema,lifetime.signal,{method:'POST',
+      headers:{'Content-Type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:'{}'});
+    suggestion.value=data;
+    if(!exclusive.value){
+      if(!league.value&&data.candidates.length===1)league.value=data.candidates[0]!.id;
+      if(data.period&&!from.value&&!until.value){
+        from.value=data.period.fromAt.slice(0,-1);
+        until.value=data.period.untilAt.slice(0,-1);
+      }
+    }
+  }catch{if(!lifetime.signal.aborted)suggestionFailed.value=true;}
+  finally{suggesting.value=false;}
+}
 async function request(action='',body?:object){
   if(busy.value)return;
   busy.value=true;error.value='';
   try{
     const init=body?{method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(body)}:undefined;
     stage.value=(await readCatalog(path+action,QualifierStageStatusSchema,lifetime.signal,init)).stage;
+    if(action==='/disable')exclusive.value=false;
     loaded.value=true;
+    if(!stage.value&&!suggestion.value&&!suggesting.value&&!suggestionFailed.value)void suggest();
   }catch(e){if(!lifetime.signal.aborted)error.value=e instanceof Error?e.message:'Не удалось получить настройку.';}
   finally{busy.value=false;}
 }
@@ -51,11 +71,26 @@ const reasons:Record<string,string>={pending:'Ожидает фоновой пр
    <button type="button" :disabled="busy" @click="request('/disable',{stageId:stage.id})">Отключить этап</button>
   </template>
   <form v-else-if="loaded" @submit.prevent="confirm">
+   <p v-if="suggesting" role="status">Ищем даты этапа и игровую лигу…</p>
+   <p v-else-if="suggestionFailed||suggestion?.status==='unavailable'">Сведения об этапе недоступны. Можно заполнить форму вручную.</p>
+   <p v-else-if="suggestion?.status==='not_closed'">В PandaScore у выбранного этапа нет обозначения закрытого отбора. Сверьте этап по сетке.</p>
+   <template v-else-if="suggestion?.status==='closed'">
+    <p>PandaScore · {{dateLabel(suggestion.stageFetchedAt)}} · {{suggestion.period?'Границы этапа доступны для сверки.':'Полные даты этапа отсутствуют.'}}</p>
+    <p v-if="suggestion.catalogueFetchedAt">Каталог OpenDota · {{dateLabel(suggestion.catalogueFetchedAt)}}</p>
+    <p v-if="!suggestion.candidates.length">Игровая лига не найдена в локальном каталоге. Введите ID по сетке.</p>
+    <p v-else-if="suggestion.candidates.length===1">В каталоге найдена лига <a :href="'https://www.opendota.com/leagues/'+suggestion.candidates[0]!.id">{{suggestion.candidates[0]!.name}}</a>. Сверьте регион и период с сеткой.</p>
+    <fieldset v-else><legend>Подходят несколько игровых лиг. Сверьте ID по сетке.</legend>
+     <div v-for="candidate in suggestion.candidates" :key="candidate.id">
+      <label><input v-model="league" type="radio" name="qualifier-league" :value="candidate.id" /> {{candidate.name}} · {{candidate.id}}</label>
+      <a :href="'https://www.opendota.com/leagues/'+candidate.id" :aria-label="'Посмотреть лигу '+candidate.id+' в OpenDota'">OpenDota</a>
+     </div>
+    </fieldset>
+   </template>
    <label>Название этапа и регион <input v-model="label" required maxlength="160" /></label>
    <label>Игровой ID лиги Dota <input v-model="league" required pattern="[1-9][0-9]*" inputmode="numeric" /></label>
    <label>Ссылка на сетку <input v-model="url" required type="url" placeholder="https://" /></label>
-   <label>Начало этапа UTC <input v-model="from" required type="datetime-local" /></label>
-   <label>Конец периода UTC, исключительно <input v-model="until" required type="datetime-local" /></label>
+   <label>Начало этапа UTC <input v-model="from" required type="datetime-local" step="0.001" /></label>
+   <label>Конец периода UTC, исключительно <input v-model="until" required type="datetime-local" step="0.001" /></label>
    <label><input v-model="exclusive" type="checkbox" required /> По сетке в этой игровой лиге в указанный период проходят только матчи выбранной закрытой квалификации.</label>
    <button type="submit" :disabled="busy||!exclusive">Подтвердить этап и включить автосбор</button>
   </form>

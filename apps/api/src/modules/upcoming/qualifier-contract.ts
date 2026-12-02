@@ -1,6 +1,12 @@
 import {z} from 'zod';
 import {CatalogIdSchema} from '@dota/contracts';
 const time=z.iso.datetime({precision:3});
+export const QualifierSuggestionSchema=z.object({
+  status:z.enum(['closed','not_closed','unavailable']),
+  period:z.object({fromAt:time,untilAt:time}).nullable(),
+  candidates:z.array(z.object({id:CatalogIdSchema,name:z.string()})),
+  stageFetchedAt:time.nullable(),catalogueFetchedAt:time.nullable(),
+});
 export const QualifierBindingSchema=z.object({
   leagueId:CatalogIdSchema,label:z.string().trim().min(2).max(160),bracketUrl:z.url({protocol:/^https$/}).max(2048),
   fromAt:time,untilAt:time,exclusiveWindow:z.literal(true),
