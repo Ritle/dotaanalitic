@@ -36,10 +36,11 @@ export class ScheduleCacheRepository{
         WHERE cache_key=${key} AND lease_token=${token}::uuid AND lease_until>clock_timestamp() RETURNING cache_key`.execute(tx);
       if(snapshot&&updated.rows.length){
         const digest=createHash('sha256').update(snapshotText!).digest('hex');
-        await sql`INSERT INTO upcoming_source_observations(cache_key,provider,source_endpoint,source_payload_sha256,
+        const inserted=await sql<{id:string}>`INSERT INTO upcoming_source_observations(cache_key,provider,source_endpoint,source_payload_sha256,
           source_fetched_at,snapshot_sha256,snapshot_text)
           VALUES (${key},${snapshot.source.provider},${snapshot.source.endpoint},${snapshot.source.payloadSha256},
-            ${snapshot.source.fetchedAt},${digest},${snapshotText})`.execute(tx);
+            ${snapshot.source.fetchedAt},${digest},${snapshotText}) RETURNING id::text`.execute(tx);
+        if(key==='schedule')await sql`SELECT record_bo3_readiness(${inserted.rows[0]!.id}::bigint,NULL)`.execute(tx);
       }
     });
   }

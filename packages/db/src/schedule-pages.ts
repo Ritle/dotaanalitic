@@ -33,8 +33,11 @@ export class SchedulePageRepository{
    const r=await sql`UPDATE upcoming_page_cache SET payload=${text}::jsonb,expires_at=clock_timestamp()+interval '5 minutes',
     lease_token=NULL,lease_until='-infinity',retry_at='-infinity',failure_code=NULL
     WHERE page=${page} AND lease_token=${token}::uuid AND lease_until>clock_timestamp() RETURNING page`.execute(tx);
-   if(r.rows.length)await sql`INSERT INTO upcoming_page_observations(page,source_endpoint,source_payload_sha256,source_fetched_at,snapshot_sha256,snapshot_text)
-    VALUES (${page},${snapshot.source.endpoint},${snapshot.source.payloadSha256},${snapshot.source.fetchedAt},${sha},${text})`.execute(tx);
+   if(r.rows.length){
+    const inserted=await sql<{id:string}>`INSERT INTO upcoming_page_observations(page,source_endpoint,source_payload_sha256,source_fetched_at,snapshot_sha256,snapshot_text)
+     VALUES (${page},${snapshot.source.endpoint},${snapshot.source.payloadSha256},${snapshot.source.fetchedAt},${sha},${text}) RETURNING id::text`.execute(tx);
+    await sql`SELECT record_bo3_readiness(NULL,${inserted.rows[0]!.id}::bigint)`.execute(tx);
+   }
   });
  }
  async fail(page:number,token:string,retryAfterMs=60000){
