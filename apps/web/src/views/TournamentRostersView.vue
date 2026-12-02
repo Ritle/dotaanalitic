@@ -56,6 +56,16 @@ const historyTeamIds=computed(()=>Object.fromEntries(Object.entries(prepared.val
  return [id,historyTeamId];
 })));
 const source=ref(''),fresh=ref(false),rosterHash=ref('');
+const organizationRequest=ref<{teamId:string;sequence:number}>();
+const organizationEditors=computed(()=>new Set(teams.value.flatMap(({providerTeamId:id})=>{
+ const team=prepared.value[id];
+ return owner.value&&fresh.value&&!errors.value[id]&&team&&
+  (team.historyOrganization||team.binding?.source.team?.provider!=='opendota')?[id]:[];
+})));
+function openOrganization(teamId:string){
+ if(!organizationEditors.value.has(teamId))return;
+ organizationRequest.value={teamId,sequence:(organizationRequest.value?.sequence??0)+1};
+}
 function matchRoleReadiness(opponents:UpcomingMatch['opponents']){
  const sides=opponents.map(opponent=>({opponent,preparation:prepared.value[opponent.providerTeamId]}));
  if(loading.value&&sides.some(({opponent,preparation})=>!preparation&&!errors.value[opponent.providerTeamId])){
@@ -126,6 +136,7 @@ async function load(force=false){
  expanded.value='';teams.value=[];prepared.value={};errors.value={};pageError.value='';source.value='';fresh.value=false;loading.value=!!id;
  editRequest++;editLoading.value='';editError.value='';
  resetTeam.value='';savedTeam.value='';roleEditor.value='';
+ organizationRequest.value=undefined;
  hintsOutdated.value={};
  if(!id)return;
  try{
@@ -222,7 +233,8 @@ function historyFinished(id:string){
   <p v-if="optionsError" role="alert">{{optionsError}} <button @click="list">Повторить</button></p>
   <p v-else-if="!options.length&&!loadingOptions&&!tournament">В расписании пока нет турниров. <RouterLink to="/upcoming">Открыть расписание</RouterLink></p>
   <section v-if="tournament" class="panel">
-   <QualifierCollection v-if="owner&&selectedTournament" :key="tournament" :tournament-id="tournament" :label="selectedTournament.label" />
+   <QualifierCollection v-if="owner&&selectedTournament" :key="tournament" :tournament-id="tournament" :label="selectedTournament.label"
+    :organization-editors="organizationEditors" @edit-organization="openOrganization" />
    <button v-if="owner" type="button" :disabled="loading||editing" @click="load(true)">Обновить заявки</button>
    <p v-if="editing" class="hint">Обновить заявки можно после закрытия редакторов.</p>
    <p v-if="source" class="hint">Заявки PandaScore · {{dateLabel(source)}}</p>
@@ -288,8 +300,9 @@ function historyFinished(id:string){
     <p v-if="prepared[team.providerTeamId]?.historyQueueUnavailable" class="warning" role="status">Автоматическое обновление истории пока недоступно.</p>
     <HistoryRefresh v-if="owner&&historyTeamIds[team.providerTeamId]" :key="historyTeamIds[team.providerTeamId]"
      :team-id="historyTeamIds[team.providerTeamId]!" compact @finished="historyFinished(team.providerTeamId)"/>
-    <TournamentHistoryOrganization v-if="owner&&fresh&&!errors[team.providerTeamId]&&prepared[team.providerTeamId]&&(prepared[team.providerTeamId]?.historyOrganization||prepared[team.providerTeamId]?.binding?.source.team?.provider!=='opendota')"
+    <TournamentHistoryOrganization v-if="organizationEditors.has(team.providerTeamId)"
      :organization="prepared[team.providerTeamId]?.historyOrganization" :path="teamPath(team.providerTeamId)" :roster-sha256="rosterHash" :team-name="team.name??''"
+     :open-request="organizationRequest?.teamId===team.providerTeamId?organizationRequest.sequence:0"
      @confirmed="confirmedHistory(team.providerTeamId,$event)" @reset="resetHistory(team.providerTeamId)"/>
     <section v-if="matchesByTeam.has(team.providerTeamId)" class="team-matches">
      <h3>Ближайшие матчи в расписании</h3>

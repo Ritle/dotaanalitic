@@ -5,7 +5,8 @@ const BracketIssueSchema=z.object({
   reason:z.enum(['missing_team','shared_organization_id','duplicate_name','revoked_link','different_confirmed_id','multiple_meetings',
     'no_meeting','missing_meeting_result','different_teams','map_count','map_details']),
   seriesIds:z.array(CatalogIdSchema).min(1),
-  nativeTeams:z.array(z.object({id:CatalogIdSchema.nullable(),name:z.string().nullable(),affected:z.boolean()})),
+  nativeTeams:z.array(z.object({id:CatalogIdSchema.nullable(),name:z.string().nullable(),affected:z.boolean(),
+    pandaTeamId:CatalogIdSchema.optional()})),
   meetingIds:z.array(CatalogIdSchema),
   mapCounts:z.object({valve:z.number().int().nonnegative(),pandaScore:z.number().int().nonnegative()}).optional(),
 });

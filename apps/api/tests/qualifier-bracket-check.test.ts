@@ -39,13 +39,21 @@ describe('qualifier meeting coverage',()=>{
     expect(check([alpha,beta],new Map())).toMatchObject({matched:1,bothConfirmed:1,oneConfirmed:0,unidentified:0});
     expect(check([alpha],new Map([['10','Beta'],['11','Old name']]))).toMatchObject({matched:1,oneConfirmed:1});
     expect(check([{...alpha,native:'12'}])).toMatchObject({matched:0,
-      issues:[{reason:'different_confirmed_id',nativeTeams:[{id:'10',affected:false},{id:'11',affected:true}]},{reason:'different_confirmed_id'}]});
+      issues:[{reason:'different_confirmed_id',nativeTeams:[{id:'10',affected:false},{id:'11',affected:true,pandaTeamId:'5'}]},{reason:'different_confirmed_id'}]});
     expect(check([{...alpha,panda:'9'}])).toMatchObject({matched:0});
     expect(check([{...alpha,active:false}])).toMatchObject({matched:0,
-      issues:[{reason:'revoked_link',meetingIds:['8'],nativeTeams:[{id:'10',affected:false},{id:'11',affected:true}]},{reason:'revoked_link'}]});
+      issues:[{reason:'revoked_link',meetingIds:['8'],nativeTeams:[{id:'10',affected:false},{id:'11',affected:true,pandaTeamId:'5'}]},{reason:'revoked_link'}]});
     expect(check([{...alpha,active:false},alpha])).toMatchObject({matched:1,oneConfirmed:1});
     expect(check([alpha,{...alpha,panda:'9'}])).toMatchObject({matched:0,unresolved:2,ambiguous:[{id:'8'}],
       issues:[{reason:'shared_organization_id'},{reason:'shared_organization_id'}]});
+    expect(check([alpha,{...alpha,panda:'9'}]).issues.flatMap(issue=>issue.nativeTeams).every(team=>!team.pandaTeamId)).toBe(true);
     expect(check([beta,{panda:'5',native:'10',active:false}])).toMatchObject({matched:1,oneConfirmed:1});
+  });
+  it('omits the editor target when provider names point to different teams',()=>{
+    const sameName={...fixture,id:'9',opponents:[{type:'Team' as const,opponent:{id:'7',name:'Alpha'}},fixture.opponents[1]!]};
+    const decisions=[{panda:'5',native:'12',active:true},{panda:'7',native:'13',active:true}];
+    const result=compareQualifierGrid('3',[fixture,sameName],rows,names,decisions);
+    expect(result.issues).toMatchObject([{reason:'different_confirmed_id',meetingIds:['8','9']},{reason:'different_confirmed_id'}]);
+    expect(result.issues.flatMap(issue=>issue.nativeTeams).every(team=>!team.pandaTeamId)).toBe(true);
   });
 });

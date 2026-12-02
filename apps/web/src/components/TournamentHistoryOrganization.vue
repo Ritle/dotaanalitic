@@ -7,9 +7,16 @@ import {dateLabel,readCatalog} from '../catalog';
 import RosterCataloguePicker from './RosterCataloguePicker.vue';
 
 type Organization=NonNullable<TournamentTeamPreparation['historyOrganization']>;
-const props=defineProps<{organization:Organization|undefined;path:string;rosterSha256:string;teamName:string}>();
+const props=defineProps<{organization:Organization|undefined;path:string;rosterSha256:string;teamName:string;openRequest:number}>();
 const emit=defineEmits<{confirmed:[organization:Organization];reset:[]}>();
 const saving=ref(false),error=ref('');
+const details=ref<HTMLDetailsElement|null>(null);
+watch(()=>props.openRequest,request=>{
+ if(!request||!details.value)return;
+ details.value.open=true;
+ details.value.querySelector('summary')?.focus({preventScroll:true});
+ details.value.scrollIntoView({block:'center'});
+},{flush:'post'});
 const mode=ref<'team'|'map'>('team');
 const selected=ref<RosterCatalogueCandidate|null>(null);
 const mapId=ref(''),mapResult=ref<TournamentMapOrganizations|null>(null);
@@ -72,13 +79,13 @@ async function save(action:'suggested'|'manual'|'reset'){
   </template>
   <template v-if="organization?.status==='confirmed'">
    <p>{{'basis' in organization?'Выбрано вручную по профилю OpenDota.':'Организация подтверждена для следующих турниров.'}}</p>
-   <details>
+   <details ref="details">
     <summary>Неверная организация?</summary>
     <p>Связь будет снята для всех турниров этой команды. Сервис заново проверит источники истории.</p>
     <button type="button" :disabled="saving" @click="save('reset')">Отменить привязку</button>
    </details>
   </template>
-  <details v-else>
+  <details v-else ref="details">
    <summary>Выбрать организацию вручную</summary>
    <fieldset :disabled="saving||mapBusy">
     <legend>Источник истории</legend>

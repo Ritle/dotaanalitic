@@ -10,6 +10,7 @@ type Issue=Candidate['issues'][number];
 type Series=Awaited<ReturnType<ArchiveEvidenceClient['getCurrentLeagueGrid']>>['series'];
 type Meetings=Awaited<ReturnType<PandaScoreClient['getQualifierMeetings']>>['data'];
 type Decision={panda:string;native:string;active:boolean};
+type TeamLink=Pick<Decision,'panda'|'native'>;
 type Grid={id:string;status:Candidate['status'];rows:Series};
 type Evidence={period:Report['period'];checkedAt:string;meetings:Meetings|null;grids:Grid[];names:Map<string,string|null>};
 export type QualifierGridClient=()=>Pick<ArchiveEvidenceClient,'getCurrentLeagueGrid'>;
@@ -38,11 +39,17 @@ export function compareQualifierGrid(id:string,meetings:Meetings,rows:Series,nam
   if(new Set(mapIds).size!==mapIds.length||new Set(rows.map(s=>s.series_id)).size!==rows.length)return result(id,'unavailable');
   const grouped=new Map<string,typeof rows>();
   const ambiguous=new Map<string,string>();
-  function addIssue(reason:Issue['reason'],segments:Series,meetingIds:string[]=[],affected:(string|null)[]=[],mapCounts?:Issue['mapCounts']){
+  function addIssue(reason:Issue['reason'],segments:Series,meetingIds:string[]=[],options:{
+    affected?:(string|null)[];links?:TeamLink[];mapCounts?:Issue['mapCounts'];
+  }={}){
     const nativeIds=[...new Set(segments.flatMap(s=>[s.team_id_1,s.team_id_2]))];
     out.unresolved+=segments.length;
-    out.issues.push({reason,seriesIds:segments.map(s=>s.series_id),meetingIds,mapCounts,
-      nativeTeams:nativeIds.map(id=>({id,name:names.get(id??'')??null,affected:affected.includes(id)}))});
+    const nativeTeams=nativeIds.map(id=>{
+      const candidates=new Set(options.links?.filter(link=>link.native===id).map(link=>link.panda));
+      const pandaTeamId=candidates.size===1?[...candidates][0]:undefined;
+      return {id,name:names.get(id??'')??null,affected:!!options.affected?.includes(id)||candidates.size>0,pandaTeamId};
+    });
+    out.issues.push({reason,seriesIds:segments.map(s=>s.series_id),meetingIds,mapCounts:options.mapCounts,nativeTeams});
   }
   const active=meetings.filter(m=>m.status!=='canceled'&&!m.forfeit);
   const confirmed=new Map<string,string>(),reserved=new Set<string>(),rejected=new Set<string>();
@@ -58,8 +65,10 @@ export function compareQualifierGrid(id:string,meetings:Meetings,rows:Series,nam
   const pandaKey=(team:{id:string;name:string|null})=>confirmed.has(team.id)?'id:'+confirmed.get(team.id):nameKey(team.name);
   const nativeKey=(key:string|null)=>key&&reserved.has(key)?'id:'+key:nameKey(names.get(key??''));
   const pandaConflicts=conflictingKeys(active.flatMap(m=>m.opponents.map(t=>[t.opponent.id,pandaKey(t.opponent)] as [string,string|null])));
+  const pandaNameConflicts=conflictingKeys(active.flatMap(m=>m.opponents.map(t=>[t.opponent.id,nameKey(t.opponent.name)] as [string,string|null])));
   const nativeIds=new Set(rows.flatMap(s=>[s.team_id_1,s.team_id_2]));
   const nativeConflicts=conflictingKeys([...nativeIds].flatMap(key=>key?[[key,nativeKey(key)] as [string,string|null]]:[]));
+  const nativeNameConflicts=conflictingKeys([...nativeIds].flatMap(key=>key?[[key,nameKey(names.get(key))] as [string,string|null]]:[]));
   const fixtures=active.map(match=>{
     const keys=match.opponents.map(t=>pandaKey(t.opponent));
     return {match,keys,pair:pair(keys)};
@@ -77,31 +86,35 @@ export function compareQualifierGrid(id:string,meetings:Meetings,rows:Series,nam
     const sameDay=fixtures.filter(f=>!f.match.begin_at||day(f.match.begin_at)===seriesDay);
     const byPair=teams?sameDay.filter(f=>f.pair===teams):[];
     // Check revoked pairs after aligning sides. A later confirmation supersedes the revocation.
-    const revokedIds=(f:typeof fixtures[number])=>f.match.opponents.flatMap(({opponent},i)=>{
+    const revokedLinks=(f:typeof fixtures[number]):TeamLink[]=>f.match.opponents.flatMap(({opponent},i)=>{
       const nativeId=ids[labels.indexOf(f.keys[i]!)];
-      return nativeId&&!confirmed.has(opponent.id)&&rejected.has(opponent.id+'/'+nativeId)?[nativeId]:[];
+      return nativeId&&!confirmed.has(opponent.id)&&rejected.has(opponent.id+'/'+nativeId)?[{native:nativeId,panda:opponent.id}]:[];
     });
-    const choices=byPair.filter(f=>!revokedIds(f).length).map(f=>f.match);
+    const choices=byPair.filter(f=>!revokedLinks(f).length).map(f=>f.match);
     const identityConflict=sharedIds.length||duplicateNames.length;
     if(identityConflict||choices.length!==1||choices[0]!.status!=='finished'||!choices[0]!.begin_at){
       if(!teams)out.unidentified++;
       if(identityConflict||choices.length>1)for(const m of choices)ambiguous.set(m.id,m.opponents.map(o=>o.opponent.name).join(' — '));
-      if(sharedIds.length)addIssue('shared_organization_id',[row],byPair.map(f=>f.match.id),sharedIds);
-      else if(duplicateNames.length)addIssue('duplicate_name',[row],byPair.map(f=>f.match.id),duplicateNames);
-      else if(!teams)addIssue('missing_team',[row],[],ids.filter((_,i)=>!labels[i]||labels[0]===labels[1]));
+      if(sharedIds.length)addIssue('shared_organization_id',[row],byPair.map(f=>f.match.id),{affected:sharedIds});
+      else if(duplicateNames.length)addIssue('duplicate_name',[row],byPair.map(f=>f.match.id),{affected:duplicateNames});
+      else if(!teams)addIssue('missing_team',[row],[],{affected:ids.filter((_,i)=>!labels[i]||labels[0]===labels[1])});
       else if(choices.length>1)addIssue('multiple_meetings',[row],choices.map(m=>m.id));
       else if(choices.length===1)addIssue('missing_meeting_result',[row],[choices[0]!.id]);
-      else if(byPair.length)addIssue('revoked_link',[row],byPair.map(f=>f.match.id),byPair.flatMap(revokedIds));
+      else if(byPair.length)addIssue('revoked_link',[row],byPair.map(f=>f.match.id),{links:byPair.flatMap(revokedLinks)});
       else {
         const namesInGrid=ids.map(id=>nameKey(names.get(id??'')));
         const namePair=pair(namesInGrid);
         const sameNames=namePair?sameDay.filter(f=>pair(f.match.opponents.map(t=>nameKey(t.opponent.name)))===namePair):[];
         const mismatched=sameNames.flatMap(f=>f.match.opponents.flatMap(({opponent})=>{
-          const nativeId=ids[namesInGrid.indexOf(nameKey(opponent.name))];
+          const key=nameKey(opponent.name);
+          const nativeId=ids[namesInGrid.indexOf(key)];
           return nativeId&&((confirmed.has(opponent.id)&&confirmed.get(opponent.id)!==nativeId)||
-            (reserved.has(nativeId)&&confirmed.get(opponent.id)!==nativeId))?[nativeId]:[];
+            (reserved.has(nativeId)&&confirmed.get(opponent.id)!==nativeId))
+            ?[{native:nativeId,panda:opponent.id,unambiguous:!!key&&!pandaNameConflicts.has(key)&&!nativeNameConflicts.has(key)}]:[];
         }));
-        if(mismatched.length)addIssue('different_confirmed_id',[row],sameNames.map(f=>f.match.id),mismatched);
+        if(mismatched.length)addIssue('different_confirmed_id',[row],sameNames.map(f=>f.match.id),{
+          affected:mismatched.map(link=>link.native),links:mismatched.filter(link=>link.unambiguous)
+        });
         else addIssue('no_meeting',[row]);
       }
       continue;
@@ -124,7 +137,7 @@ export function compareQualifierGrid(id:string,meetings:Meetings,rows:Series,nam
       if(byId===1)out.oneConfirmed++;
     }else{
       const reason=nativePairs.size!==1?'different_teams':count!==games.length?'map_count':'map_details';
-      addIssue(reason,segments,[m.id],[],{valve:count,pandaScore:games.length});
+      addIssue(reason,segments,[m.id],{mapCounts:{valve:count,pandaScore:games.length}});
     }
   }
   out.ambiguous=Array.from(ambiguous,([id,teams])=>({id,teams}));

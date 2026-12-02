@@ -3,7 +3,8 @@ import {ref,onBeforeUnmount} from 'vue';
 import {BracketCheckSchema,QualifierStageStatusSchema,QualifierSuggestionSchema,type QualifierBindingSchema} from '../../../api/src/modules/upcoming/qualifier-contract';
 import {ownerAuth} from '../auth';
 import {readCatalog,dateLabel} from '../catalog';
-const props=defineProps<{tournamentId:string;label:string}>();
+const props=defineProps<{tournamentId:string;label:string;organizationEditors:ReadonlySet<string>}>();
+const emit=defineEmits<{editOrganization:[pandaTeamId:string]}>();
 const stage=ref<ReturnType<typeof QualifierStageStatusSchema.parse>['stage']>(null);
 const league=ref(''),label=ref(props.label),url=ref(''),from=ref(''),until=ref(''),exclusive=ref(false);
 const busy=ref(false),loaded=ref(false),error=ref('');
@@ -135,6 +136,9 @@ const reasons:Record<string,string>={pending:'Ожидает фоновой пр
          <ul><li v-for="team in issue.nativeTeams" :key="team.id??'missing'">
           {{team.name||'Команда без названия'}}<template v-if="team.id"> · игровой ID {{team.id}}</template>
           <strong v-if="team.affected"> · требуется уточнение</strong>
+          <button v-if="team.pandaTeamId&&organizationEditors.has(team.pandaTeamId)" type="button"
+           :aria-label="'Редактировать организацию'+(team.name?' — '+team.name:' PandaScore '+team.pandaTeamId)"
+           @click="emit('editOrganization',team.pandaTeamId)">Редактировать организацию</button>
          </li></ul>
         </li></ul>
        </details>

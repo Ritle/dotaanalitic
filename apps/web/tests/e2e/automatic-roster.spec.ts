@@ -35,7 +35,7 @@ test.beforeEach(async()=>{
     series_id:17,team_id_1:310,team_id_2:311,start_time:Date.parse('2026-10-01T11:00:00Z')/1000,match_ids:[107,108]}]:[]}))};
   }}),pandascoreFetch:async source=>{
    if(source.pathname==='/tournaments/71001/matches')return Response.json([{id:735,tournament_id:71001,status:'finished',
-    begin_at:'2026-10-01T11:00:01Z',opponents:['First','Second'].map((name,i)=>({type:'Team',opponent:{id:400+i,name}})),
+    begin_at:'2026-10-01T11:00:01Z',opponents:['First','Second'].map((name,i)=>({type:'Team',opponent:{id:74001+i,name}})),
     games:[1,2].map(position=>({position,id:710+position,status:'finished',forfeit:false}))}],{headers:{'x-total':'1'}});
    if(source.pathname==='/tournaments/71001')return Response.json({id:71001,name:'Playoffs',league:{name:'Example League'},
     serie:{season:'3',full_name:'China Closed Qualifier season 3'},videogame:{slug:'dota-2'},begin_at:'2026-10-01T10:00:13Z',end_at:'2026-10-02T00:00:42Z'});
@@ -59,7 +59,7 @@ test('ambiguous qualifier suggestions require an explicit league selection',asyn
  const decision=async(panda:number,native:number)=>sql`INSERT INTO tournament_history_organizations
   (owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids)
   SELECT id,${panda},${native},70000,repeat('1',64),ARRAY[1001,1002]::bigint[] FROM app_users WHERE login='synthetic-auto-roster'`.execute(database.db);
- await decision(400,310);
+ await decision(74001,310);
  await sql`INSERT INTO provider_reference_snapshots(provider,endpoint,adapter_version,payload_sha256,fetched_at,source_payload)
   VALUES('opendota','/leagues','synthetic',repeat('2',64),now(),
   '[{"leagueid":"12345","name":"Example League III China Qualifier"},{"leagueid":"67890","name":"Example League III China Qualifier"}]'::jsonb)`.execute(database.db);
@@ -76,10 +76,10 @@ test('ambiguous qualifier suggestions require an explicit league selection',asyn
  await expect(report).toContainText('сетка Valve пуста',{timeout:15000});
  await expect(report).toContainText('Совпали 1 из 1 встреч · карт 2');
  await expect(report).toContainText('по ID одной команды и названию другой — 1');
- await decision(401,311);
+ await decision(74002,311);
  await page.getByRole('button',{name:'Сверить по сыгранным встречам'}).click();
  await expect(report).toContainText('по подтверждённым ID обеих команд — 1');
- await sql`UPDATE tournament_history_organizations SET revoked_at=now() WHERE panda_team_id=401`.execute(database.db);
+ await sql`UPDATE tournament_history_organizations SET revoked_at=now() WHERE panda_team_id=74002`.execute(database.db);
  await page.getByRole('button',{name:'Сверить по сыгранным встречам'}).click();
  await expect(report).toContainText('Совпали 0 из 1 встреч · карт 0');
  await report.getByText('Причины расхождений',{exact:true}).click();
@@ -87,6 +87,15 @@ test('ambiguous qualifier suggestions require an explicit league selection',asyn
  await expect(details).toBeVisible();
  await expect(details).toContainText(/Связь организации отозвана\s*· серии Valve 17\s*· встречи PandaScore 735/);
  await expect(details).toContainText(/Second\s*· игровой ID 311\s*· требуется уточнение/);
+ const edit=details.getByRole('button',{name:'Редактировать организацию — Second'});
+ await expect(details.getByRole('button',{name:/Редактировать организацию/})).toHaveCount(1);
+ await edit.click();
+ const beta=page.locator('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta',exact:true})});
+ const editor=beta.getByText('Выбрать организацию вручную',{exact:true});
+ await expect(editor).toBeFocused();
+ await expect(beta.getByRole('searchbox',{name:'Название или ID OpenDota'})).toBeVisible();
+ const alpha=page.locator('article').filter({has:page.getByRole('heading',{name:'Синтетическая Alpha',exact:true})});
+ await expect(alpha.getByRole('button',{name:'Отменить привязку'})).toBeHidden();
  expect(calls.filter(c=>c.startsWith('qualifier-grid-')).sort()).toEqual(['qualifier-grid-12345','qualifier-grid-67890']);
  await expect(league).toHaveValue('');await choice.check();await expect(league).toHaveValue('67890');
  await expect(page.getByRole('button',{name:'Подтвердить этап и включить автосбор'})).toBeDisabled();
