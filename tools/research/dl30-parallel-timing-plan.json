@@ -1,0 +1,13 @@
+{
+  "format": "dl30-parallel-timing-plan-v1",
+  "edition": "DreamLeague Season 30",
+  "leagueId": "20635",
+  "scope": "round_two",
+  "windowStart": "2026-12-03T10:30:00.000Z",
+  "windowEnd": "2026-12-04T03:00:00.000Z",
+  "intervalMinutes": 5,
+  "minRetryMinutes": 10,
+  "maxAttemptsPerSource": 3,
+  "maxMapsPerSlot": 5,
+  "maxMaps": 36
+}
