@@ -1,0 +1,14 @@
+{
+  "078_dl30_swiss_schedule_archive.sql": "017caec1d66b4632a2827b5200c8292a6168079b29192ba662d4a2d9e0361bab",
+  "078_tournament_history_organizations.sql": "d6460f41c5d3d81884a106a0826b7dff67ef46410158f6a4b318f3d71025287c",
+  "079_dl31_registration.sql": "fcde70dc83048a8be5940467be4b013bb16359c8776b1a062989378ab99ed281",
+  "079_tournament_history_organization_reset.sql": "51acd6fb2ee910662bb1950a3835052be9b4d1e06d7331b548e1405e374d957d",
+  "080_index_professional_league_evidence.sql": "d3b84731656fa334cffcdc7a9eeaa99313c40d7dec6d20e57a2572f7e647ab59",
+  "080_tournament_history_organization_profile.sql": "1e857d92dedacf592b245a4f633fbf41174a17d76cd7d3a32496cdfce86817bf",
+  "081_dl31_first_collection.sql": "ee7188ccdff0f81fdd0a0ecf8a95e415645acdf2f58509fb40d8d99e3c2efefa",
+  "081_tournament_history_map_lookup.sql": "b5b8a65ec87782cf8b73ca45fa192a7b994172cdcda267f103d672650ee50a44",
+  "082_automatic_lineup_roles.sql": "a4896a12df82f0ab62cee44fffc75e51e76d5d581b21bc135309c358bf5e8af3",
+  "082_dl31_assessment_reservation.sql": "d17361da9a19e423cf95aee33ae31832d01e5a0ed6094e2801265f7d22b243e7",
+  "083_dl31_assessment_execution.sql": "240f4e1bcb25ebd5ad412b7689a5fbdd14bde6d1e16c0c5ec925948dfbecc685",
+  "083_series_journal.sql": "12ecc9344df0b00921f07178f6a11778850c94c52f55b3c50d8357398ba97738"
+}

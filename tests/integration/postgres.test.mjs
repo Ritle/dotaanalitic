@@ -1,6 +1,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import pg from 'pg';
+import { verifyMigrationOrder } from '../../scripts/lib/migration-order.mjs';
 import { createHash, randomBytes } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -63,9 +64,10 @@ test('all current migrations applied with authoritative checksums and idempotent
   const migrationsDir = new URL('../../packages/db/migrations/', import.meta.url);
   const files = (await readdir(migrationsDir)).filter(name => /^\d{3}_.+\.sql$/.test(name)).sort();
   assert.ok(files.length >= 5);
-  assert.deepEqual(files.map(name => Number(name.slice(0, 3))), files.map((_, index) => index + 1));
+  // Compare exact filenames below; the two branches share six historical ordinals.
   const {rows}=await client.query('SELECT filename, checksum, applied_at FROM schema_migrations ORDER BY filename');
   assert.deepEqual(rows.map(x=>x.filename),files);
+  verifyMigrationOrder(rows);
   const golden = JSON.parse(await readFile(new URL('../golden/migrations-v6.sha256.json', import.meta.url), 'utf8'));
   for (const [filename, checksum] of Object.entries(golden)) {
    assert.equal(rows.find(row => row.filename === filename)?.checksum, checksum, filename);
