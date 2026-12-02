@@ -42,6 +42,8 @@ test('compare shows the confirmed OpenDota organization for a PandaScore catalog
   await expect(table.getByRole('columnheader').nth(1)).toContainText('Synthetic Tournament Aurora');
   await expect(table.getByRole('row').filter({hasText:'Организация · весь период'})).toContainText('N = 2');
   await expect(table.getByText('История организации взята из OpenDota · Synthetic Aurora #6201',{exact:true})).toBeVisible();
+  await expect(table.getByRole('row').filter({hasText:'Закрытые квалификации'}).getByRole('cell').first())
+    .toContainText('Проверенных карт за выбранный период с этими фильтрами нет.');
   await expect(table.getByRole('row').filter({hasText:'Выбранная пятёрка · эта организация'})).toContainText('N = неизвестно');
 });
 

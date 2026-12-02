@@ -14,7 +14,11 @@ export type CompareRequest=z.infer<typeof CompareRequestSchema>;
 const Stats=z.object({nRaw:Count.nullable(),wins:Count.nullable(),winRate:z.number().min(0).max(1).nullable(),dataUpdatedAt:Time.nullable(),sampleEvidence:SampleEvidenceSchema}).strict();
 const HistoryOrganization=z.object({teamId:CatalogIdSchema,name:z.string(),provider:z.literal('opendota'),
   externalTeamId:CatalogIdSchema,decisionId:z.uuid(),confirmedAt:Time}).strict();
+const QualifierMap=z.object({matchId:CatalogIdSchema,stage:z.string(),stageUrl:z.url(),revision:z.hash('sha256'),
+  source:z.literal('OpenDota + STRATZ'),fetchedAt:Time,startedAt:Time,won:z.boolean(),
+  matchingPlayers:z.number().int().min(0).max(5).nullable()}).strict();
 const Team=z.object({organizationId:CatalogIdSchema,name:z.string(),historyOrganization:HistoryOrganization.optional(),
+  closedQualifierMaps:z.array(QualifierMap).nullable().optional(),
   organization:Stats,recent:Stats,currentPatch:Stats.nullable(),selectedFiveOrganization:Stats,
   sides:z.object({radiant:Stats,dire:Stats}).strict(),opponents:z.array(z.object({opponentId:CatalogIdSchema.nullable(),stats:Stats}).strict()),
   cohesion:RosterReportSchema,strength:StrengthResponseSchema}).strict();

@@ -5,6 +5,7 @@ import {readProMapInventory} from './pro-map-reader.js';
 import {readAccountEvidence} from './identity-repository.js';
 import {readStrengthHistory} from './strength-repository.js';
 import {buildCompareReport} from './compare-report.js';
+import {reviewedQualifierIds} from './compare-qualifiers.js';
 export class CompareQueryError extends Error{}
 export class CompareRepository{
   constructor(private readonly db:Db){}
@@ -14,7 +15,7 @@ export class CompareRepository{
     if(cutoffAt>snapshotAt||fromAt>=cutoffAt)throw new CompareQueryError('invalid_compare_window');
     return this.db.transaction().setIsolationLevel('repeatable read').execute(async trx=>{
       const selectedIds=[input.teamAId,input.teamBId];
-      const names=(await sql<{id:string;name:string}>`SELECT id,name FROM teams WHERE id=ANY(${selectedIds}::bigint[])`.execute(trx)).rows;
+      const names=(await sql<{id:string;name:string;externalId:string|null}>`SELECT id,name,opendota_team_id AS "externalId" FROM teams WHERE id=ANY(${selectedIds}::bigint[])`.execute(trx)).rows;
       if(names.length!==2)return null;
       const historyOrganizations=new Map<string,NonNullable<CompareReport['teamA']['historyOrganization']>>();
       if(ownerId){
@@ -45,8 +46,13 @@ export class CompareRepository{
         UNION SELECT external_account_id FROM player_external_accounts WHERE player_id=ANY(${ids}::bigint[])
         UNION SELECT opendota_account_id::text FROM players WHERE id=ANY(${ids}::bigint[]) AND opendota_account_id IS NOT NULL`.execute(trx)).rows.map(r=>r.account);
       const extra=await readAccountEvidence(trx,accounts),evidence=[...new Map([...inventory.evidence,...extra].map(e=>[e.observationId,e])).values()];
+      const leagueFilter=input.leagueId ? (await sql<{external:string|null}>`SELECT opendota_league_id AS external FROM leagues
+        WHERE id=${input.leagueId}`.execute(trx)).rows[0]?.external??null : undefined;
+      const excluded=(await sql<{id:string}>`SELECT id FROM matches WHERE id=ANY(${reviewedQualifierIds}::bigint[])
+        AND (is_pro IS TRUE OR ingest_state='conflict')`.execute(trx)).rows;
       return buildCompareReport(input,snapshotAt,inventory.candidates,evidence,inventory.registry,inventory.identityRevision,new Map(names.map(n=>[n.id,n.name])),
-        await readStrengthHistory(trx,cutoffAt,snapshotAt),historyOrganizations);
+        await readStrengthHistory(trx,cutoffAt,snapshotAt),historyOrganizations,
+        {externalTeams:new Map(names.map(row=>[row.id,row.externalId])),leagueFilter,excludedIds:new Set(excluded.map(row=>row.id))});
     });
   }
 }

@@ -64,7 +64,8 @@ test('explicit confirmed comparison separates organization and exact-five histor
   expect(requests).toHaveLength(0);await compare(page).click();await expect(result(page)).toBeVisible();
   const q=scenarioInput();expect(requests[0]).toEqual({teamAId:q.teamAId,teamBId:q.teamBId,lineupA:q.lineupA,lineupB:q.lineupB});
   const a=result(page).getByRole('article',{name:'Пятёрка A',exact:true});
-  await expect(a.getByRole('heading')).toHaveText('A · Synthetic Aurora');
+  await expect(a.getByRole('heading',{level:4})).toHaveText('A · Synthetic Aurora');
+  await expect(a.getByRole('heading',{name:'Закрытые квалификации'})).toBeVisible();
   const personal=a.getByRole('table',{name:'Личная статистика A',exact:true});
   await expect(personal.getByRole('link',{name:'Synthetic Twin',exact:true})).toHaveCount(2);
   await expect(personal.getByText('Внутренний ID: '+q.lineupA[0]!.playerId,{exact:true})).not.toBeVisible();

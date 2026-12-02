@@ -6,6 +6,7 @@ import {CompareRequestSchema,CompareResponseSchema,type CompareRequest} from '@d
 import {readCatalog,dateLabel} from '../catalog';
 import {ownerAuth} from '../auth';
 import CompareStat from '../components/CompareStat.vue';
+import CompareQualifierMaps from '../components/CompareQualifierMaps.vue';
 import CatalogPicker from '../components/CatalogPicker.vue';
 import RoleSelect from '../components/RoleSelect.vue';
 import ReportEntityLabel from '../components/ReportEntityLabel.vue';
@@ -73,6 +74,7 @@ async function submit(){
         <CompareStat :stats="col.team.organization" />
         <p v-if="col.team.historyOrganization" class="hint">История организации взята из OpenDota · {{col.team.historyOrganization.name}} #{{col.team.historyOrganization.externalTeamId}}</p>
       </td></tr>
+      <tr><th>Закрытые квалификации</th><td v-for="col in columns" :key="col.slot"><CompareQualifierMaps :maps="col.team.closedQualifierMaps" /></td></tr>
       <tr><th>Организация · последние 20 карт периода</th><td v-for="col in columns" :key="col.slot"><CompareStat :stats="col.team.recent" /></td></tr>
       <tr><th>Организация · патч на дату среза</th><td v-for="col in columns" :key="col.slot"><CompareStat :stats="col.team.currentPatch" /></td></tr>
       <tr><th>Организация · Radiant</th><td v-for="col in columns" :key="col.slot"><CompareStat :stats="col.team.sides.radiant" /></td></tr>

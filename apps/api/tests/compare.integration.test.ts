@@ -56,6 +56,7 @@ test('uses confirmed organization history at the cutoff while keeping lineup sam
   const input={...q,teamAId:aliasId};
   const read=async(request=input)=>CompareReportSchema.parse((await post(request)).json());
   const unlinked=await read();
+  expect(unlinked.teamA.closedQualifierMaps).toBeNull();
   expect(unlinked.teamA.organization.nRaw).toBe(0);
   expect(unlinked.teamA.historyOrganization).toBeUndefined();
   const decision=(await sql<{decision_id:string}>`INSERT INTO tournament_history_organizations
@@ -65,6 +66,7 @@ test('uses confirmed organization history at the cutoff while keeping lineup sam
   const early=await read({...input,cutoffAt:'2024-01-02T22:59:59.999Z'});
   expect(early.teamA.organization.nRaw).toBe(0);
   const linked=await read();
+  expect(linked.teamA.closedQualifierMaps).toEqual([]);
   expect(linked.input.teamAId).toBe(aliasId);
   expect(linked.teamA.organizationId).toBe(aliasId);
   expect(linked.teamA.historyOrganization).toMatchObject({

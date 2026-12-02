@@ -6,6 +6,7 @@ import {ownerAuth} from '../auth';
 import {readCatalog,dateLabel} from '../catalog';
 import ComparisonHistory from './ComparisonHistory.vue';
 import CompareStat from './CompareStat.vue';
+import CompareQualifierMaps from './CompareQualifierMaps.vue';
 import SampleNote from './SampleNote.vue';
 import ReportEntityLabel from './ReportEntityLabel.vue';
 import ContextPicker from './ContextPicker.vue';
@@ -72,6 +73,7 @@ const rate=(value:number|null)=>value===null?'нет данных':new Intl.Numb
         <h4>{{col.slot}} · {{col.team.name.trim()||'Команда без названия'}}</h4>
         <p v-if="col.team.historyOrganization" class="hint">История организации взята из OpenDota · {{col.team.historyOrganization.name}} #{{col.team.historyOrganization.externalTeamId}}</p>
         <details><summary>Данные организации</summary><p>Внутренний ID: {{col.team.organizationId}}</p></details>
+        <div><h5>Закрытые квалификации</h5><CompareQualifierMaps :maps="col.team.closedQualifierMaps" /></div>
         <p><strong>Личная история игроков</strong> · все организации, только pro-карты</p>
         <div class="table-scroll"><table class="player-overview" :aria-label="`Личная статистика ${col.slot}`"><thead><tr><th>Игрок</th><th>Карт</th><th>Побед</th><th>Доля побед</th></tr></thead><tbody>
           <tr v-for="p in col.team.cohesion.actual.players" :key="p.playerId??p.rolePos"><td><ReportEntityLabel kind="players" :id="p.playerId" :name="playerLabels?.['player:'+p.playerId]" /><br /><span class="hint">{{roleName(p.rolePos)}}</span></td><td>{{p.nRaw??'—'}}</td><td>{{p.wins??'—'}}</td><td>{{rate(p.winRate)}}</td></tr>
