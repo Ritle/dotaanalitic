@@ -4,7 +4,13 @@
 
 ## Активные задачи
 
-**2026-12-02 · ПК1 · В работе S1-08.** База 85f9877, форма и API сверки игровых лиг по сыгранным встречам, адаптеры PandaScore/Valve, тесты и документы.
+**2026-12-02 · ПК1 · S1-08 · Готово к интеграции.** Коммит ecc24a0 поверх 85f9877. В форме автосбора кнопка сверяет встречи и карты по каждой предложенной лиге. Проверены реальные данные BLAST (6/6, 14 карт для 20389; пустая сетка 20250), повтор на пакете из реестра, API с отдельной БД и Chromium. Следом ПК1 проверяет ранее подтверждённые ID организаций для случаев разных названий у поставщиков.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get a1faff69e30d3d457859ca603348267bcaf0771cc1c95e4f7c52fbb875b46d1c .tools/qualifier-bracket-check-ecc24a0.bundle
+git bundle verify .tools/qualifier-bracket-check-ecc24a0.bundle
+git fetch .tools/qualifier-bracket-check-ecc24a0.bundle refs/heads/series/bo3-1win-archive-replay:refs/remotes/pc1/qualifier-bracket-check
+```
 
 **2026-12-02 · ПК1 · S1-08 · Готово к интеграции.** Коммит 85f9877 поверх 570f802. Сверены обе сетки Valve. Для PandaScore 22217 в Valve 20389 совпали пары и число карт всех шести сыгранных встреч; семь сегментов, 14 карт. В 20250 нет опубликованных серий. Воспроизведение на обратной копии побайтово совпало с docs/evidence/blast-ix-china-qualifier-brackets.json. Следующий шаг — сверка кандидатов для владельца в форме по запросу.
 
