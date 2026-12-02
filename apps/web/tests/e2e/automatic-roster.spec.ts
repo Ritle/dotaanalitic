@@ -121,6 +121,20 @@ test('qualifier report refreshes after saving and revoking a team link',async({p
  await expect(league).toHaveValue('67890');
  await expect(page.getByRole('button',{name:'Подтвердить этап и включить автосбор'})).toBeDisabled();
 });
+test('owner connects archived regional qualifiers independently of the current schedule',async({page})=>{
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();
+ await page.getByRole('link',{name:'Составы турниров →'}).click();
+ await page.getByText('Завершённые квалификации',{exact:true}).click();
+ const selector=page.getByRole('combobox',{name:'Закрытый отбор',exact:true});
+ await selector.selectOption('22193');
+ await expect(page.getByText(/карт в проверенном списке: 17/)).toBeVisible();
+ const enable=page.getByRole('button',{name:'Подключить проверенные карты'});
+ await enable.click();await expect(page.getByText(/в очереди 17/)).toBeVisible();
+ await selector.selectOption('22179');await enable.click();await expect(page.getByText(/в очереди 26/)).toBeVisible();
+ await selector.selectOption('22193');await expect(page.getByText(/в очереди 17/)).toBeVisible();
+ await page.getByRole('button',{name:'Отключить этап'}).click();await expect(enable).toBeVisible();
+});
 test('owner enables and disconnects automatic qualifier collection from the tournament page',async({page})=>{
  await sql`INSERT INTO provider_reference_snapshots(provider,endpoint,adapter_version,payload_sha256,fetched_at,source_payload)
   VALUES('opendota','/leagues','synthetic',repeat('1',64),now(),'[{"leagueid":"12345","name":"Example League Season 3 Qualifiers"}]'::jsonb)`.execute(database.db);

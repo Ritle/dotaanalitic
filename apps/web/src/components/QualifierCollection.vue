@@ -3,9 +3,10 @@ import {ref,onBeforeUnmount,watch} from 'vue';
 import {BracketCheckSchema,QualifierStageStatusSchema,QualifierSuggestionSchema,type QualifierBindingSchema} from '../../../api/src/modules/upcoming/qualifier-contract';
 import {ownerAuth} from '../auth';
 import {readCatalog,dateLabel} from '../catalog';
-const props=defineProps<{tournamentId:string;label:string;organizationEditors:ReadonlySet<string>;organizationRevision:number}>();
+const props=defineProps<{tournamentId:string;label:string;organizationEditors:ReadonlySet<string>;organizationRevision:number;initialOpen?:boolean}>();
 const emit=defineEmits<{editOrganization:[pandaTeamId:string]}>();
 const stage=ref<ReturnType<typeof QualifierStageStatusSchema.parse>['stage']>(null);
+const selection=ref<ReturnType<typeof QualifierStageStatusSchema.parse>['selection']>(null);
 const league=ref(''),label=ref(props.label),url=ref(''),from=ref(''),until=ref(''),exclusive=ref(false);
 const busy=ref(false),loaded=ref(false),error=ref('');
 const lifetime=new AbortController();
@@ -73,10 +74,11 @@ async function request(action='',body?:object){
   busy.value=true;error.value='';
   try{
     const init=body?{method:'POST',headers:{'Content-Type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(body)}:undefined;
-    stage.value=(await readCatalog(path+action,QualifierStageStatusSchema,lifetime.signal,init)).stage;
+    const status=await readCatalog(path+action,QualifierStageStatusSchema,lifetime.signal,init);
+    stage.value=status.stage;selection.value=status.selection;
     if(action==='/disable')exclusive.value=false;
     loaded.value=true;
-    if(!stage.value&&!suggestion.value&&!suggesting.value&&!suggestionFailed.value)void suggest();
+    if(!stage.value&&!selection.value&&!suggestion.value&&!suggesting.value&&!suggestionFailed.value)void suggest();
   }catch(e){if(!lifetime.signal.aborted)error.value=e instanceof Error?e.message:'Не удалось получить настройку.';}
   finally{busy.value=false;}
 }
@@ -85,13 +87,13 @@ function confirm(){
     fromAt:new Date(from.value+'Z').toISOString(),untilAt:new Date(until.value+'Z').toISOString(),exclusiveWindow:true};
   if(exclusive.value)void request('',data);
 }
-const reasons:Record<string,string>={pending:'Ожидает фоновой проверки',scanned:'Сетка проверена',empty:'В сетке пока нет карт периода',
+const reasons:Record<string,string>={pending:'Ожидает фоновой проверки',scanned:'Сетка проверена',reviewed_list:'Сбор по проверенным ID карт',empty:'В сетке пока нет карт периода',
   source_conflict:'Есть расхождение источников',league_conflict:'ID лиги расходится',source_error:'Источник временно недоступен',
   missing_source:'Ожидаем полные сведения карты',token_missing:'Для сверки нужен токен STRATZ у worker',
   rate_limited:'Ожидаем восстановления квоты',not_completed:'Ожидаем завершения карты',dismissed:'Исключено владельцем'};
 </script>
 <template>
- <details @toggle="!loaded && ($event.target as HTMLDetailsElement).open && request()">
+ <details :open="initialOpen" @toggle="!loaded && ($event.target as HTMLDetailsElement).open && request()">
   <summary>Автосбор закрытой квалификации</summary>
   <p v-if="busy" role="status">Загружаем…</p>
   <p v-if="error" role="alert">{{error}} <button type="button" :disabled="busy" @click="request()">Перечитать</button></p>
@@ -109,6 +111,11 @@ const reasons:Record<string,string>={pending:'Ожидает фоновой пр
    </li></ul>
    <button type="button" :disabled="busy" @click="request()">Обновить статус</button>
    <button type="button" :disabled="busy" @click="request('/disable',{stageId:stage.id})">Отключить этап</button>
+  </template>
+  <template v-else-if="loaded && selection">
+   <p>{{selection.label}} · карт в проверенном списке: {{selection.mapCount}}</p>
+   <p>После сверки результата и команд карты появятся в сравнении.</p>
+   <button type="button" :disabled="busy" @click="request('/reviewed',{revision:selection.revision})">Подключить проверенные карты</button>
   </template>
   <form v-else-if="loaded" @submit.prevent="confirm">
    <p v-if="suggesting" role="status">Ищем даты этапа и игровую лигу…</p>

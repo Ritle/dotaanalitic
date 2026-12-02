@@ -1,6 +1,7 @@
 import {z} from 'zod';
 import {CatalogIdSchema} from '@dota/contracts';
 const time=z.iso.datetime({precision:3});
+export const ReviewedQualifierOptionsSchema=z.array(z.object({id:CatalogIdSchema,label:z.string()}));
 const BracketIssueSchema=z.object({
   reason:z.enum(['missing_team','shared_organization_id','duplicate_name','revoked_link','different_confirmed_id','multiple_meetings',
     'no_meeting','missing_meeting_result','different_teams','map_count','map_details']),
@@ -28,6 +29,8 @@ export const QualifierBindingSchema=z.object({
   fromAt:time,untilAt:time,exclusiveWindow:z.literal(true),
 }).strict().refine(b=>b.fromAt<b.untilAt && Date.parse(b.untilAt)-Date.parse(b.fromAt)<=90*86400000);
 export const QualifierStageStatusSchema=z.object({
+  selection:z.object({label:z.string(),leagueId:CatalogIdSchema,fromAt:time,untilAt:time,
+    mapCount:z.number().int().positive(),revision:z.string().regex(/^[a-f0-9]{64}$/)}).nullish(),
   stage:z.object({id:z.uuid(),leagueId:CatalogIdSchema,label:z.string(),bracketUrl:z.string(),fromAt:time,untilAt:time,
     lastScan:time.nullable(),status:z.string(),verified:z.number().int(),pending:z.number().int(),
     issues:z.array(z.object({matchId:CatalogIdSchema,reason:z.string()}))}).nullable(),

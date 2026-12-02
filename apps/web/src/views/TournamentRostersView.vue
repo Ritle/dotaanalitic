@@ -11,6 +11,7 @@ import {roleName} from '../role-suggestions';
 import {roleSortedRows} from '../role-display';
 import TournamentTeamReview from '../components/TournamentTeamReview.vue';
 import QualifierCollection from '../components/QualifierCollection.vue';
+import {ReviewedQualifierOptionsSchema} from '../../../api/src/modules/upcoming/qualifier-contract';
 import TournamentTeamRoles from '../components/TournamentTeamRoles.vue';
 import TournamentHistoryOrganization from '../components/TournamentHistoryOrganization.vue';
 import TournamentHistoryComparison from '../components/TournamentHistoryComparison.vue';
@@ -94,6 +95,15 @@ function matchRoleReadiness(opponents:UpcomingMatch['opponents']){
  return unresolved.length?{tone:'warning',messages:[...unresolved,...automatic]}:{tone:'success',messages:automatic.length?automatic:['Роли обеих команд подтверждены']};
 }
 const lifetime=new AbortController();
+const qualifierOptions=ref<ReturnType<typeof ReviewedQualifierOptionsSchema.parse>>(),qualifierId=ref('');
+const qualifierLoading=ref(false),qualifierError=ref('');
+async function loadQualifiers(){
+ if(qualifierOptions.value||qualifierLoading.value)return;
+ qualifierLoading.value=true;qualifierError.value='';
+ try{qualifierOptions.value=await readCatalog('upcoming/closed-qualifier-selections',ReviewedQualifierOptionsSchema,lifetime.signal);}
+ catch{if(!lifetime.signal.aborted)qualifierError.value='Не удалось загрузить список квалификаций.';}
+ finally{qualifierLoading.value=false;}
+}
 let controller=new AbortController();
 onBeforeUnmount(()=>{lifetime.abort();controller.abort();});
 const write=(body:object={})=>({method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(body)});
@@ -232,6 +242,17 @@ function historyFinished(id:string){
  <main class="shell"><RouterLink to="/">← Личный кабинет</RouterLink>
   <h1>Составы турниров</h1>
   <p>Выберите турнир. Сервис проверит заявки всех участников и подставит сохранённые аккаунты в предстоящие встречи.</p>
+  <details v-if="owner" @toggle="($event.target as HTMLDetailsElement).open && loadQualifiers()">
+   <summary>Завершённые квалификации</summary>
+   <p v-if="qualifierLoading" role="status">Загружаем этапы…</p>
+   <p v-if="qualifierError" role="alert">{{qualifierError}} <button @click="loadQualifiers">Повторить</button></p>
+   <label v-if="qualifierOptions?.length">Закрытый отбор
+    <select v-model="qualifierId"><option value="">Выберите этап</option><option v-for="o in qualifierOptions" :key="o.id" :value="o.id">{{o.label}}</option></select>
+   </label>
+   <p v-else-if="qualifierOptions">Проверенных списков пока нет.</p>
+   <QualifierCollection v-if="qualifierId" :key="qualifierId" :tournament-id="qualifierId" label=""
+    :organization-editors="new Set<string>()" :organization-revision="0" initial-open />
+  </details>
   <label v-if="options.length">Турнир <select :value="tournament" @change="select"><option v-for="o in options" :key="o.id" :value="o.id">{{o.label}}</option></select></label>
   <p v-if="optionsError" role="alert">{{optionsError}} <button @click="list">Повторить</button></p>
   <p v-else-if="!options.length&&!loadingOptions&&!tournament">В расписании пока нет турниров. <RouterLink to="/upcoming">Открыть расписание</RouterLink></p>
