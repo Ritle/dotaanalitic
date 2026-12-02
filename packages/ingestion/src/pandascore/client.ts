@@ -42,6 +42,17 @@ export class PandaScoreClient{
     const parsed=PandaIdSchema.safeParse(id);if(!parsed.success)throw new PandaScoreError('invalid_id');
     return this.request(`/tournaments/${parsed.data}/brackets?sort=-id&page=1&per_page=100`,BracketPage);
   }
+  async getQualifierMeetings(id:string){
+    const tournament=PandaIdSchema.parse(id);
+    const game=z.object({id:PandaIdSchema,position:z.number().int().positive(),status:z.string(),forfeit:z.boolean().nullish()});
+    const meeting=z.object({id:PandaIdSchema,tournament_id:PandaIdSchema,status:z.string(),forfeit:z.boolean().nullish(),
+      begin_at:z.iso.datetime({offset:true}).nullable(),
+      opponents:z.array(z.object({type:z.literal('Team'),opponent:z.object({id:PandaIdSchema,name:z.string().nullable()})})).max(2),
+      games:z.array(game).max(20)}).refine(m=>new Set(m.opponents.map(t=>t.opponent.id)).size===m.opponents.length);
+    const page=z.array(meeting).max(100).refine(rows=>rows.every(m=>m.tournament_id===tournament)
+      &&new Set(rows.map(m=>m.id)).size===rows.length);
+    return this.request('/tournaments/'+tournament+'/matches?sort=id&per_page=100&page=1',page,true);
+  }
   async getTournamentStage(id:string){
     const parsed=PandaIdSchema.safeParse(id);
     if(!parsed.success)throw new PandaScoreError('invalid_id');
@@ -65,10 +76,10 @@ export class PandaScoreClient{
     if(result.data.providerPlayerId!==parsed.data)throw new PandaScoreError('source_id_mismatch',`/players/${parsed.data}`);
     return result;
   }
-  private request<T>(endpoint:string,schema:z.ZodType<T>):Promise<PandaObservation<T>>{
-    const task=this.tail.then(()=>this.perform(endpoint,schema));this.tail=task.then(()=>undefined,()=>undefined);return task;
+  private request<T>(endpoint:string,schema:z.ZodType<T>,completePage=false):Promise<PandaObservation<T>>{
+    const task=this.tail.then(()=>this.perform(endpoint,schema,completePage));this.tail=task.then(()=>undefined,()=>undefined);return task;
   }
-  private async perform<T>(endpoint:string,schema:z.ZodType<T>):Promise<PandaObservation<T>>{
+  private async perform<T>(endpoint:string,schema:z.ZodType<T>,completePage:boolean):Promise<PandaObservation<T>>{
     for(let attempt=1;attempt<=2;attempt++){
       if(this.used>=this.options.maxRequests)throw new PandaScoreError('request_budget_exhausted',endpoint);
       const wait=Math.max(0,this.nextAt-this.now(),this.retryAt-this.now());
@@ -98,6 +109,8 @@ export class PandaScoreClient{
           const bytes=Buffer.concat(chunks);let payload:unknown;
           try{payload=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(bytes));}catch{throw new PandaScoreError('source_invalid_json',endpoint);}
           const parsed=schema.safeParse(payload);if(!parsed.success)throw new PandaScoreError('source_schema_invalid',endpoint);
+          if(completePage&&(!Array.isArray(parsed.data)||response.headers.get('x-total')!==String(parsed.data.length)||
+            /rel="?next\b/i.test(response.headers.get('link')??'')))throw new PandaScoreError('source_schema_invalid',endpoint);
           return {data:parsed.data,source:{provider:'pandascore',adapterVersion:'pandascore-schedule-audit-v1',endpoint,
             fetchedAt:new Date(this.now()).toISOString(),knownAt:null,payloadSha256:createHash('sha256').update(bytes).digest('hex'),attempts:attempt,rateLimitRemaining:remaining}};
         }

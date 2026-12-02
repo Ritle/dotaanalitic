@@ -7,7 +7,7 @@ import {testDatabase} from '../../../../tests/helpers/postgres';
 import {syntheticSchedule,syntheticRosters,scheduleToken} from '../../../../tests/helpers/upcoming';
 import {syntheticCatalogue} from '../../../../tests/helpers/roster-catalogue';
 import {sql,IdentityRepository} from '../../../../packages/db/src/index';
-import {createHistoryQueue,registerHistoryWorker,HISTORY_QUEUE} from '../../../../packages/ingestion/dist/index.js';
+import {ArchiveEvidenceClient,createHistoryQueue,registerHistoryWorker,HISTORY_QUEUE} from '../../../../packages/ingestion/dist/index.js';
 import {buildApp} from '../../../api/src/app';
 import {readConfig} from '../../../api/src/config';
 import {AuthService} from '../../../api/src/modules/auth/service';
@@ -28,7 +28,15 @@ test.beforeEach(async()=>{
    calls.push(key);if(key!=='registry')throw Error('Unexpected external search in automatic preparation');
    const rawBody=JSON.stringify(players.map((p,i)=>({...p,name:ambiguous&&(i===0||i===6)?'Synthetic Twin':p.name})));
    return {rawBody,source:{endpoint:'/proPlayers',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
-  },pandascoreFetch:async source=>{
+  },qualifierGrids:()=>new ArchiveEvidenceClient({raw:async url=>{
+   const id=url.searchParams.get('league_id');
+   calls.push('qualifier-grid-'+id);
+   return {status:200,headers:{},bytes:Buffer.from(JSON.stringify({info:{league_id:id},series_infos:id==='67890'?[{
+    series_id:17,team_id_1:310,team_id_2:311,start_time:Date.parse('2026-10-01T11:00:00Z')/1000,match_ids:[107,108]}]:[]}))};
+  }}),pandascoreFetch:async source=>{
+   if(source.pathname==='/tournaments/71001/matches')return Response.json([{id:735,tournament_id:71001,status:'finished',
+    begin_at:'2026-10-01T11:00:01Z',opponents:['First','Second'].map((name,i)=>({type:'Team',opponent:{id:400+i,name}})),
+    games:[1,2].map(position=>({position,id:710+position,status:'finished',forfeit:false}))}],{headers:{'x-total':'1'}});
    if(source.pathname==='/tournaments/71001')return Response.json({id:71001,name:'Playoffs',league:{name:'Example League'},
     serie:{season:'3',full_name:'China Closed Qualifier season 3'},videogame:{slug:'dota-2'},begin_at:'2026-10-01T10:00:13Z',end_at:'2026-10-02T00:00:42Z'});
    if(!source.pathname.endsWith('/rosters')){const s=syntheticSchedule();s[0]!.opponents[1]!.opponent.id+=teamShift;return Response.json(s);}
@@ -47,6 +55,7 @@ async function open(page:Page){
 }
 const card=(page:Page,slot:string)=>page.getByRole('article',{name:'Выбранный состав '+slot,exact:true});
 test('ambiguous qualifier suggestions require an explicit league selection',async({page})=>{
+ await sql`INSERT INTO teams(opendota_team_id,name) VALUES(310,'First'),(311,'Second')`.execute(database.db);
  await sql`INSERT INTO provider_reference_snapshots(provider,endpoint,adapter_version,payload_sha256,fetched_at,source_payload)
   VALUES('opendota','/leagues','synthetic',repeat('2',64),now(),
   '[{"leagueid":"12345","name":"Example League III China Qualifier"},{"leagueid":"67890","name":"Example League III China Qualifier"}]'::jsonb)`.execute(database.db);
@@ -57,6 +66,14 @@ test('ambiguous qualifier suggestions require an explicit league selection',asyn
  const choice=page.getByRole('radio',{name:/67890/});
  await expect(choice).toBeVisible();
  const league=page.getByLabel('Игровой ID лиги Dota');
+ expect(calls.filter(c=>c.startsWith('qualifier-grid-'))).toEqual([]);
+ await page.getByRole('button',{name:'Сверить по сыгранным встречам'}).click();
+ const report=page.getByRole('region',{name:'Сверка игровых лиг'});
+ await expect(report).toContainText('сетка Valve пуста',{timeout:15000});
+ await expect(report).toContainText('Совпали 1 из 1 встреч · карт 2');
+ await page.getByRole('button',{name:'Сверить по сыгранным встречам'}).click();
+ await expect(report).toContainText('Совпали 1 из 1 встреч · карт 2');
+ expect(calls.filter(c=>c.startsWith('qualifier-grid-')).sort()).toEqual(['qualifier-grid-12345','qualifier-grid-67890']);
  await expect(league).toHaveValue('');await choice.check();await expect(league).toHaveValue('67890');
  await expect(page.getByRole('button',{name:'Подтвердить этап и включить автосбор'})).toBeDisabled();
 });

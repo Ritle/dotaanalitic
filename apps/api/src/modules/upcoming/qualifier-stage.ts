@@ -4,10 +4,17 @@ import {CatalogIdSchema} from '@dota/contracts';
 import {QualifierBindingSchema,QualifierStageStatusSchema} from './qualifier-contract.js';
 import {z} from 'zod';
 import {QualifierSuggestions} from './qualifier-suggestions.js';
+import {QualifierBracketChecks,type QualifierGridClient} from './qualifier-bracket-check.js';
 
-export function registerQualifierStages(app:FastifyInstance,db:Db,token?:string,fetcher?:(url:URL,init:RequestInit)=>Promise<Response>){
+export function registerQualifierStages(app:FastifyInstance,db:Db,token?:string,fetcher?:(url:URL,init:RequestInit)=>Promise<Response>,grids?:QualifierGridClient){
   const path='/api/v1/upcoming/tournaments/:id/closed-qualifier';
   const suggestions=new QualifierSuggestions(db,token,fetcher);
+  const checks=new QualifierBracketChecks(db,suggestions,token,fetcher,grids);
+  app.post<{Params:{id:string}}>(path+'/check-brackets',async(req,reply)=>{
+    const id=CatalogIdSchema.safeParse(req.params.id);
+    if(!id.success)return reply.code(400).send({error:{message:'Некорректный ID турнира.'}});
+    return checks.read(id.data);
+  });
   app.post<{Params:{id:string}}>(path+'/suggest',async(req,reply)=>{
     const id=CatalogIdSchema.safeParse(req.params.id);
     if(!id.success)return reply.code(400).send({error:{message:'Некорректный ID турнира.'}});

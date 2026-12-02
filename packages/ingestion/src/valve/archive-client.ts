@@ -5,6 +5,7 @@ import {z} from 'zod';
 import {ValvePatchError} from './patch-client.js';
 import {parseArchiveIndex,archiveStampAt} from './archive-evidence.js';
 import {retryAfterMilliseconds} from '../opendota/client.js';
+import {ProviderIdSchema} from '../opendota/schemas.js';
 import {teamAccountOriginal} from './team-account-evidence.js';
 import {parseSteamProfileArchiveIndex,steamProfileLocation} from './steam-profile-evidence.js';
 import {PRO_REGISTRY_ORIGINAL,parseProRegistryArchiveIndex,validateProRegistryOriginal} from '../opendota/registry-evidence.js';
@@ -64,6 +65,17 @@ export class ArchiveEvidenceClient{
   async getCurrentLeagueMap(leagueId:string,matchId:string){
     const r=await this.request(new URL(leagueMapOriginal(leagueId,matchId)));
     return {bytes:r.bytes,encoding:r.headers['content-encoding']??'identity',source:r.source};
+  }
+  async getCurrentLeagueGrid(leagueId:string){
+    const r=await this.request(new URL(leagueRosterOriginal(leagueId)));
+    const bytes=r.headers['content-encoding']==='gzip'?gunzipSync(r.bytes,{maxOutputLength:4*1024*1024}):r.bytes;
+    const id=ProviderIdSchema;
+    const grid=z.object({info:z.object({league_id:id}),series_infos:z.array(z.object({series_id:id,
+      team_id_1:z.unknown(),team_id_2:z.unknown(),start_time:z.number().int().nonnegative().max(253402300799),
+      match_ids:z.array(id).max(20).nullish()})).max(10000)}).parse(JSON.parse(bytes.toString('utf8')));
+    if(grid.info.league_id!==leagueId)throw new Error('league_id_mismatch');
+    return {source:r.source,series:grid.series_infos.map(s=>({...s,team_id_1:id.safeParse(s.team_id_1).data??null,
+      team_id_2:id.safeParse(s.team_id_2).data??null}))};
   }
   private async findOriginalBefore(original:string,beforeAt:string,fromAt?:string,parseIndex= parseArchiveIndex){
     z.iso.datetime({precision:3}).parse(beforeAt);const url=new URL('https://web.archive.org/cdx/search/cdx');

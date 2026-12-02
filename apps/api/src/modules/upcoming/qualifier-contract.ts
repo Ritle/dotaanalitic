@@ -1,6 +1,12 @@
 import {z} from 'zod';
 import {CatalogIdSchema} from '@dota/contracts';
 const time=z.iso.datetime({precision:3});
+export const BracketCheckSchema=z.object({
+  checkedAt:time,period:z.object({fromAt:time,untilAt:time}).nullable(),finished:z.number().int().nonnegative().nullable(),
+  candidates:z.array(z.object({id:CatalogIdSchema,status:z.enum(['compared','empty','outside','unavailable']),
+    matched:z.number().int(),maps:z.number().int(),unresolved:z.number().int(),unidentified:z.number().int(),
+    ambiguous:z.array(z.object({id:CatalogIdSchema,teams:z.string()}))}))
+});
 export const QualifierSuggestionSchema=z.object({
   status:z.enum(['closed','not_closed','unavailable']),
   period:z.object({fromAt:time,untilAt:time}).nullable(),

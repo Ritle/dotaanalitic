@@ -71,7 +71,8 @@ import {RankedPracticeService,registerRankedPractice} from './modules/catalog/ra
 import {registerRosterCatalogue} from './modules/upcoming/catalogue-http.js';
 import {RosterCatalogueService,liveCatalogueProvider,type CatalogueProvider} from './modules/upcoming/catalogue-service.js';
 
-export async function buildApp(config = readConfig(), options: { db?: Db; logger?: FastifyServerOptions['logger'];pandascoreFetch?:(url:URL,init:RequestInit)=>Promise<Response>;roleProfileFetch?:typeof fetch;rankedPracticeFetch?:typeof fetch;catalogueProvider?:CatalogueProvider;playerHistoryProvider?:(signal:AbortSignal)=>PlayerHistoryProvider } = {}) {
+import type {QualifierGridClient} from './modules/upcoming/qualifier-bracket-check.js';
+export async function buildApp(config = readConfig(), options: { db?: Db; logger?: FastifyServerOptions['logger'];pandascoreFetch?:(url:URL,init:RequestInit)=>Promise<Response>;qualifierGrids?:QualifierGridClient;roleProfileFetch?:typeof fetch;rankedPracticeFetch?:typeof fetch;catalogueProvider?:CatalogueProvider;playerHistoryProvider?:(signal:AbortSignal)=>PlayerHistoryProvider } = {}) {
   const app = Fastify({ bodyLimit: 8192, trustProxy: false, logger: options.logger === false ? false : {
     ...(typeof options.logger === 'object' ? options.logger : {}),
     redact: ['req.headers.cookie', 'req.headers.authorization', 'req.headers["x-csrf-token"]', 'res.headers["set-cookie"]'],
@@ -132,7 +133,7 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   registerPlayerHeroes(app, new PlayerHeroRepository(db));
   registerStrength(app, new StrengthRepository(db));
   registerCompare(app, new CompareRepository(db));
-  registerQualifierStages(app,db,config.PANDASCORE_API_TOKEN,options.pandascoreFetch);
+  registerQualifierStages(app,db,config.PANDASCORE_API_TOKEN,options.pandascoreFetch,options.qualifierGrids);
   registerScenarios(app, new ScenarioRepository(db));
   registerDraftCaptures(app,new DraftCaptureRepository(db),db);
   registerDraftNativeBindings(app,new DraftNativeRepository(db));

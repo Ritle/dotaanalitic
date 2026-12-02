@@ -28,9 +28,12 @@ it('confirms one stage, verifies only agreeing maps, retries conflicts, deduplic
     const headers={cookie,origin,'x-csrf-token':login.json().csrfToken};
     const post=async(url:string,payload:object)=>app.inject({method:'POST',url,headers,payload});
     const path='/api/v1/upcoming/tournaments/777/closed-qualifier';
+    expect((await app.inject({method:'POST',url:path+'/check-brackets',payload:{}})).statusCode).toBe(401);
     const [first,second]=await Promise.all([post(path+'/suggest',{}),post(path+'/suggest',{})]);
     expect(first.json()).toMatchObject({status:'closed',period:null,candidates:[],catalogueFetchedAt:null});
     expect(second.json()).toEqual(first.json());expect(stageCalls).toBe(1);
+    expect((await post(path+'/check-brackets',{})).json()).toMatchObject({finished:null,period:null,candidates:[]});
+    expect(stageCalls).toBe(1);
     expect((await app.inject({method:'GET',url:path,headers})).json().stage).toBeNull();
     const binding={leagueId:'99',label:'Synthetic closed qualifier',bracketUrl:'https://example.test/bracket',exclusiveWindow:true,fromAt:q.fromAt,untilAt:q.cutoffAt};
     expect((await app.inject({method:'POST',url:path,payload:binding})).statusCode).toBe(401);

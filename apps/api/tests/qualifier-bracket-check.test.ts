@@ -1,0 +1,34 @@
+import {describe,expect,it} from 'vitest';
+import {PandaScoreClient} from '@dota/ingestion';
+import {compareQualifierGrid} from '../src/modules/upcoming/qualifier-bracket-check.js';
+
+const begin='2026-10-17T07:18:00Z',start=Date.parse(begin)/1000;
+const fixture={id:'8',tournament_id:'3',begin_at:begin,status:'finished',
+  opponents:['Alpha','Beta'].map((name,i)=>({type:'Team' as const,opponent:{id:String(i+5),name}})),
+  games:[1,2,3].map(position=>({position,id:String(position),status:'finished'}))};
+const names=new Map([['10','beta'],['11','Alpha']]);
+const rows=[{series_id:'4',start_time:start-40,team_id_1:'10',team_id_2:'11',match_ids:['44','45']},
+  {series_id:'5',start_time:start+3600,team_id_2:'10',team_id_1:'11',match_ids:['48']}];
+describe('qualifier meeting coverage',()=>{
+  it('combines segments irrespective of side, ignores canceled rematches and rejects conflicting map IDs',()=>{
+    expect(compareQualifierGrid('3',[fixture,{...fixture,id:'9',status:'canceled'}],rows,names)).toMatchObject({matched:1,maps:3,unresolved:0});
+    expect(compareQualifierGrid('3',[fixture],[rows[0]!,{...rows[1]!,match_ids:['45']}],names).status).toBe('unavailable');
+  });
+  it('lists ambiguous fixtures and withholds unresolved pairs and partial map counts',()=>{
+    expect(compareQualifierGrid('3',[fixture,{...fixture,id:'9'}],rows,names)).toMatchObject({
+      matched:0,maps:0,unresolved:2,ambiguous:[{id:'8'},{id:'9'}]});
+    expect(compareQualifierGrid('3',[fixture],rows.slice(0,1),names)).toMatchObject({matched:0,unresolved:1});
+    expect(compareQualifierGrid('3',[fixture],rows,new Map())).toMatchObject({matched:0,unresolved:2,unidentified:2});
+    expect(compareQualifierGrid('3',[{...fixture,forfeit:true}],rows,names).matched).toBe(0);
+    const aliasNames=new Map(names).set('12','Beta');
+    expect(compareQualifierGrid('3',[fixture],[rows[0]!,{...rows[1]!,team_id_2:'12'}],aliasNames)).toMatchObject({
+      matched:0,unresolved:2,ambiguous:[{id:'8'}]});
+  });
+  it('withholds partial, duplicated and wrong-stage provider pages',async()=>{
+    const read=(body:unknown,total:string,link='')=>new PandaScoreClient({apiToken:'synthetic'},{
+      fetch:async()=>Response.json(body,{headers:{'x-total':total,link}})}).getQualifierMeetings('3');
+    expect((await read([fixture],'1')).data).toHaveLength(1);
+    await Promise.all([read([fixture],'2'),read([fixture],'1','<next>; rel="next"'),read([{...fixture,tournament_id:'4'}],'1'),read([fixture,fixture],'2')]
+      .map(run=>expect(run).rejects.toMatchObject({code:'source_schema_invalid'})));
+  });
+});

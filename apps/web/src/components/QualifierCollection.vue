@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {ref,onBeforeUnmount} from 'vue';
-import {QualifierStageStatusSchema,QualifierSuggestionSchema,type QualifierBindingSchema} from '../../../api/src/modules/upcoming/qualifier-contract';
+import {BracketCheckSchema,QualifierStageStatusSchema,QualifierSuggestionSchema,type QualifierBindingSchema} from '../../../api/src/modules/upcoming/qualifier-contract';
 import {ownerAuth} from '../auth';
 import {readCatalog,dateLabel} from '../catalog';
 const props=defineProps<{tournamentId:string;label:string}>();
@@ -12,6 +12,17 @@ onBeforeUnmount(()=>lifetime.abort());
 const path='upcoming/tournaments/'+props.tournamentId+'/closed-qualifier';
 const suggestion=ref<ReturnType<typeof QualifierSuggestionSchema.parse>|null>(null);
 const suggesting=ref(false),suggestionFailed=ref(false);
+const comparison=ref<ReturnType<typeof BracketCheckSchema.parse>|null>(null);
+const comparing=ref(false),comparisonError=ref('');
+async function checkBrackets(){
+  if(comparing.value)return;
+  comparing.value=true;comparisonError.value='';comparison.value=null;
+  try{
+    comparison.value=await readCatalog(path+'/check-brackets',BracketCheckSchema,lifetime.signal,{method:'POST',
+      headers:{'Content-Type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:'{}'});
+  }catch{if(!lifetime.signal.aborted)comparisonError.value='Не удалось сверить сетки. Можно повторить запрос.';}
+  finally{comparing.value=false;}
+}
 async function suggest(){
   suggesting.value=true;
   try{
@@ -85,6 +96,25 @@ const reasons:Record<string,string>={pending:'Ожидает фоновой пр
       <a :href="'https://www.opendota.com/leagues/'+candidate.id" :aria-label="'Посмотреть лигу '+candidate.id+' в OpenDota'">OpenDota</a>
      </div>
     </fieldset>
+    <template v-if="suggestion.candidates.length && suggestion.period">
+     <button type="button" :disabled="comparing" @click="checkBrackets">Сверить по сыгранным встречам</button>
+     <p v-if="comparing" role="status">Сверяем встречи PandaScore с игровыми сетками Valve…</p>
+     <p v-if="comparisonError" role="alert">{{comparisonError}}</p>
+     <section v-if="comparison" aria-label="Сверка игровых лиг" aria-live="polite">
+      <p v-if="comparison.period">Период PandaScore · {{dateLabel(comparison.period.fromAt)}} — {{dateLabel(comparison.period.untilAt)}} · проверено {{dateLabel(comparison.checkedAt)}}</p>
+      <p v-if="comparison.finished===null">Полный список встреч для сверки недоступен.</p>
+      <p v-else-if="!comparison.finished">В PandaScore пока нет сыгранных встреч для сверки.</p>
+      <ul v-else><li v-for="row in comparison.candidates" :key="row.id">
+       <strong>Лига {{row.id}}</strong> ·
+       <span v-if="row.status==='empty'">сетка Valve пуста</span>
+       <span v-else-if="row.status==='outside'">в сетке нет серий за этот период</span>
+       <span v-else-if="row.status==='unavailable'">данные сетки недоступны для сверки</span>
+       <span v-else>Совпали {{row.matched}} из {{comparison.finished}} встреч · карт {{row.maps}}<template v-if="row.unresolved"> · записи Valve без однозначного соответствия: {{row.unresolved}}</template></span>
+       <span v-if="row.unidentified"> · не удалось определить пару команд в {{row.unidentified}} записях</span>
+       <ul v-if="row.ambiguous.length"><li v-for="m in row.ambiguous" :key="m.id">{{m.teams}} · встреча {{m.id}} · требуется уточнение</li></ul>
+      </li></ul>
+     </section>
+    </template>
    </template>
    <label>Название этапа и регион <input v-model="label" required maxlength="160" /></label>
    <label>Игровой ID лиги Dota <input v-model="league" required pattern="[1-9][0-9]*" inputmode="numeric" /></label>
