@@ -13,7 +13,7 @@ export function registerQualifierStages(app:FastifyInstance,db:Db,token?:string,
   app.post<{Params:{id:string}}>(path+'/check-brackets',async(req,reply)=>{
     const id=CatalogIdSchema.safeParse(req.params.id);
     if(!id.success)return reply.code(400).send({error:{message:'Некорректный ID турнира.'}});
-    return checks.read(id.data);
+    return checks.read(id.data,req.ownerSession!.owner.id);
   });
   app.post<{Params:{id:string}}>(path+'/suggest',async(req,reply)=>{
     const id=CatalogIdSchema.safeParse(req.params.id);

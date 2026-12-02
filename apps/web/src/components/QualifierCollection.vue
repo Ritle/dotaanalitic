@@ -101,7 +101,7 @@ const reasons:Record<string,string>={pending:'Ожидает фоновой пр
      <p v-if="comparing" role="status">Сверяем встречи PandaScore с игровыми сетками Valve…</p>
      <p v-if="comparisonError" role="alert">{{comparisonError}}</p>
      <section v-if="comparison" aria-label="Сверка игровых лиг" aria-live="polite">
-      <p v-if="comparison.period">Период PandaScore · {{dateLabel(comparison.period.fromAt)}} — {{dateLabel(comparison.period.untilAt)}} · проверено {{dateLabel(comparison.checkedAt)}}</p>
+      <p v-if="comparison.period">Период PandaScore · {{dateLabel(comparison.period.fromAt)}} — {{dateLabel(comparison.period.untilAt)}} · источники запрошены {{dateLabel(comparison.checkedAt)}}</p>
       <p v-if="comparison.finished===null">Полный список встреч для сверки недоступен.</p>
       <p v-else-if="!comparison.finished">В PandaScore пока нет сыгранных встреч для сверки.</p>
       <ul v-else><li v-for="row in comparison.candidates" :key="row.id">
@@ -111,6 +111,8 @@ const reasons:Record<string,string>={pending:'Ожидает фоновой пр
        <span v-else-if="row.status==='unavailable'">данные сетки недоступны для сверки</span>
        <span v-else>Совпали {{row.matched}} из {{comparison.finished}} встреч · карт {{row.maps}}<template v-if="row.unresolved"> · записи Valve без однозначного соответствия: {{row.unresolved}}</template></span>
        <span v-if="row.unidentified"> · не удалось определить пару команд в {{row.unidentified}} записях</span>
+       <span v-if="row.bothConfirmed"> · по подтверждённым ID обеих команд — {{row.bothConfirmed}}</span>
+       <span v-if="row.oneConfirmed"> · по ID одной команды и названию другой — {{row.oneConfirmed}}</span>
        <ul v-if="row.ambiguous.length"><li v-for="m in row.ambiguous" :key="m.id">{{m.teams}} · встреча {{m.id}} · требуется уточнение</li></ul>
       </li></ul>
      </section>

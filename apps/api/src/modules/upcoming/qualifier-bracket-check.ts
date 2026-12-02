@@ -8,43 +8,69 @@ type Report=z.infer<typeof BracketCheckSchema>;
 type Candidate=Report['candidates'][number];
 type Series=Awaited<ReturnType<ArchiveEvidenceClient['getCurrentLeagueGrid']>>['series'];
 type Meetings=Awaited<ReturnType<PandaScoreClient['getQualifierMeetings']>>['data'];
+type Decision={panda:string;native:string;active:boolean};
+type Grid={id:string;status:Candidate['status'];rows:Series};
+type Evidence={period:Report['period'];checkedAt:string;meetings:Meetings|null;grids:Grid[];names:Map<string,string|null>};
 export type QualifierGridClient=()=>Pick<ArchiveEvidenceClient,'getCurrentLeagueGrid'>;
 function result(id:string,status:Candidate['status']):Candidate{
-  return {id,status,matched:0,maps:0,unresolved:0,unidentified:0,ambiguous:[]};
+  return {id,status,matched:0,maps:0,unresolved:0,unidentified:0,bothConfirmed:0,oneConfirmed:0,ambiguous:[]};
 }
-function pair(names:(string|null|undefined)[]){
-  const [a,b]=names.map(n=>n?.trim().toLowerCase()).sort();
-  return names.length===2&&a&&b&&a!==b?JSON.stringify([a,b]):null;
+function pair(keys:(string|null)[]){
+  const [a,b]=keys;
+  return keys.length===2&&a&&b&&a!==b?JSON.stringify([a,b].sort()):null;
 }
 const day=(time:string|number)=>new Date(time).toISOString().slice(0,10);
-function conflictingNames(entries:[string,string|null|undefined][]){
+function conflictingKeys(entries:[string,string|null][]){
   const first=new Map<string,string>(),conflicts=new Set<string>();
-  for(const [id,label] of entries){
-    const name=label?.trim().toLowerCase();
-    if(!name)continue;
-    if(first.has(name)&&first.get(name)!==id)conflicts.add(name);
-    else first.set(name,id);
+  for(const [id,key] of entries){
+    if(!key)continue;
+    if(first.has(key)&&first.get(key)!==id)conflicts.add(key);
+    else first.set(key,id);
   }
   return conflicts;
 }
 
 // Day and pair identify a tentative fixture, while distinct played maps verify its coverage.
-export function compareQualifierGrid(id:string,meetings:Meetings,rows:Series,names:Map<string,string|null>):Candidate{
+export function compareQualifierGrid(id:string,meetings:Meetings,rows:Series,names:Map<string,string|null>,decisions:Decision[]=[]):Candidate{
   const out=result(id,'compared');
   const mapIds=rows.flatMap(s=>s.match_ids??[]);
   if(new Set(mapIds).size!==mapIds.length||new Set(rows.map(s=>s.series_id)).size!==rows.length)return result(id,'unavailable');
   const grouped=new Map<string,typeof rows>();
   const ambiguous=new Map<string,string>();
   const active=meetings.filter(m=>m.status!=='canceled'&&!m.forfeit);
-  const pandaConflicts=conflictingNames(active.flatMap(m=>m.opponents.map(t=>[t.opponent.id,t.opponent.name] as [string,string|null])));
+  const confirmed=new Map<string,string>(),reserved=new Set<string>(),rejected=new Set<string>();
+  const shared=new Set<string>();
+  for(const d of decisions){
+    if(d.active){
+      confirmed.set(d.panda,d.native);
+      if(reserved.has(d.native))shared.add(d.native);
+      reserved.add(d.native);
+    }else rejected.add(d.panda+'/'+d.native);
+  }
+  const nameKey=(name:string|null|undefined)=>name?.trim()?'name:'+name.trim().toLowerCase():null;
+  const pandaKey=(team:{id:string;name:string|null})=>confirmed.has(team.id)?'id:'+confirmed.get(team.id):nameKey(team.name);
+  const nativeKey=(key:string|null)=>key&&reserved.has(key)?'id:'+key:nameKey(names.get(key??''));
+  const pandaConflicts=conflictingKeys(active.flatMap(m=>m.opponents.map(t=>[t.opponent.id,pandaKey(t.opponent)] as [string,string|null])));
   const nativeIds=new Set(rows.flatMap(s=>[s.team_id_1,s.team_id_2]));
-  const nativeConflicts=conflictingNames([...names].filter(([key])=>nativeIds.has(key)));
+  const nativeConflicts=conflictingKeys([...nativeIds].flatMap(key=>key?[[key,nativeKey(key)] as [string,string|null]]:[]));
+  const fixtures=active.map(match=>{
+    const keys=match.opponents.map(t=>pandaKey(t.opponent));
+    return {match,keys,pair:pair(keys)};
+  });
   for(const row of rows){
-    const labels=[names.get(row.team_id_1??''),names.get(row.team_id_2??'')];
+    const ids=[row.team_id_1,row.team_id_2];
+    const labels=ids.map(nativeKey);
     const teams=pair(labels);
-    const identityConflict=labels.some(label=>label && (pandaConflicts.has(label.trim().toLowerCase())||nativeConflicts.has(label.trim().toLowerCase())));
-    const choices=teams?active.filter(m=>pair(m.opponents.map(t=>t.opponent.name))===teams &&
-      (!m.begin_at||day(m.begin_at)===day(row.start_time*1000))):[];
+    const identityConflict=ids.some(key=>key&&shared.has(key))||labels.some(key=>key&&(pandaConflicts.has(key)||nativeConflicts.has(key)));
+    const seriesDay=day(row.start_time*1000);
+    const choices=teams?fixtures.filter(f=>{
+      if(f.pair!==teams||(f.match.begin_at&&day(f.match.begin_at)!==seriesDay))return false;
+      // Check revoked pairs after aligning sides. A later explicit confirmation supersedes the revocation.
+      return f.match.opponents.every(({opponent},i)=>{
+        const nativeId=ids[labels.indexOf(f.keys[i]!)];
+        return confirmed.has(opponent.id)||!rejected.has(opponent.id+'/'+nativeId);
+      });
+    }).map(f=>f.match):[];
     if(identityConflict||choices.length!==1||choices[0]!.status!=='finished'||!choices[0]!.begin_at){
       out.unresolved++;
       if(!teams)out.unidentified++;
@@ -64,6 +90,9 @@ export function compareQualifierGrid(id:string,meetings:Meetings,rows:Series,nam
     if(nativePairs.size===1&&count>0&&segments.every(s=>s.match_ids?.length)&&count===games.length&&
       new Set(games.map(g=>g.id)).size===count&&new Set(games.map(g=>g.position)).size===count){
       out.matched++;out.maps+=count;
+      const byId=m.opponents.filter(t=>confirmed.has(t.opponent.id)).length;
+      if(byId===2)out.bothConfirmed++;
+      if(byId===1)out.oneConfirmed++;
     }else out.unresolved+=segments.length;
   }
   out.ambiguous=Array.from(ambiguous,([id,teams])=>({id,teams}));
@@ -71,39 +100,53 @@ export function compareQualifierGrid(id:string,meetings:Meetings,rows:Series,nam
 }
 
 export class QualifierBracketChecks{
-  private readonly cache=new Map<string,{until:number;pending:Promise<Report>}>();
+  private readonly cache=new Map<string,{until:number;pending:Promise<Evidence>}>();
   constructor(private readonly db:Db,private readonly suggestions:QualifierSuggestions,private readonly token?:string,
     private readonly fetcher?:(url:URL,init:RequestInit)=>Promise<Response>,
     private readonly grids:QualifierGridClient=()=>new ArchiveEvidenceClient({maxRequests:8})){}
-  read(id:string){
+  private evidence(id:string){
     const now=Date.now(),entry=this.cache.get(id);
     if(entry&&entry.until>now)return entry.pending;
     if(this.cache.size>=128)this.cache.delete(this.cache.keys().next().value!);
     const pending=this.load(id).catch(error=>{this.cache.delete(id);throw error;});
     this.cache.set(id,{until:now+5*60_000,pending});return pending;
   }
-  private async load(id:string):Promise<Report>{
+  async read(id:string,owner:string):Promise<Report>{
+    const {period,checkedAt,meetings,names,grids}=await this.evidence(id);
+    const finished=meetings?.filter(m=>m.status==='finished'&&!m.forfeit).length??null;
+    const nativeIds=[...new Set(grids.flatMap(g=>g.rows.flatMap(s=>[s.team_id_1,s.team_id_2])).filter(id=>id!==null))];
+    let decisions:Decision[]=[];
+    if(nativeIds.length&&meetings){
+      const pandaIds=[...new Set(meetings.flatMap(m=>m.opponents.map(t=>t.opponent.id)))];
+      decisions=(await sql<Decision>`SELECT DISTINCT panda_team_id::text AS panda,opendota_team_id::text AS native,
+        revoked_at IS NULL AS active FROM tournament_history_organizations WHERE owner_user_id=${owner}::uuid
+        AND (panda_team_id=ANY(${pandaIds}::bigint[]) OR (revoked_at IS NULL AND opendota_team_id=ANY(${nativeIds}::bigint[])))`.execute(this.db)).rows;
+    }
+    return {period,checkedAt,finished,candidates:grids.map(g=>g.status==='compared'&&meetings?
+      compareQualifierGrid(g.id,meetings,g.rows,names,decisions):result(g.id,g.status))};
+  }
+  private async load(id:string):Promise<Evidence>{
     const suggestion=await this.suggestions.read(id),period=suggestion.period;
-    const report:Report={period,checkedAt:new Date().toISOString(),finished:null,candidates:[]};
-    if(!this.token||suggestion.status!=='closed'||!period||!suggestion.candidates.length)return report;
+    const evidence:Evidence={period,checkedAt:new Date().toISOString(),meetings:null,grids:[],names:new Map()};
+    if(!this.token||suggestion.status!=='closed'||!period||!suggestion.candidates.length)return evidence;
     const panda=new PandaScoreClient({apiToken:this.token,maxRequests:1},{fetch:this.fetcher,
       budget:new DurablePandaScoreBudget(new PandaScoreQuotaRepository(this.db))});
     let meetings:Meetings;
-    try{meetings=(await panda.getQualifierMeetings(id)).data;}catch{return report;}
-    report.finished=meetings.filter(m=>m.status==='finished'&&!m.forfeit).length;
-    if(!report.finished)return report;
+    try{meetings=(await panda.getQualifierMeetings(id)).data;}catch{return evidence;}
+    evidence.meetings=meetings;
+    if(!meetings.some(m=>m.status==='finished'&&!m.forfeit))return evidence;
     const valve=this.grids();
     const rpm=Number(process.env.OPENDOTA_RPM_BUDGET??45);
     const od=new OpenDotaClient({apiKey:process.env.OPENDOTA_API_KEY,maxRequests:16,requestsPerMinute:rpm,attempts:1,maxWaitMs:4000},{
       signal:AbortSignal.timeout(30000),budget:new PostgresProviderBudget(this.db,{rpm,daily:Number(process.env.OPENDOTA_DAILY_BUDGET??2000),
         monthly:Number(process.env.OPENDOTA_MONTHLY_BUDGET??45000)})});
-    const names=new Map<string,string|null>();
+    const {names,grids}=evidence;
     for(const candidate of suggestion.candidates){
       try{
         const grid=await valve.getCurrentLeagueGrid(candidate.id);
         const rows=grid.series.filter(s=>s.start_time*1000>=Date.parse(period.fromAt)&&s.start_time*1000<Date.parse(period.untilAt));
         if(!rows.length){
-          report.candidates.push(result(candidate.id,grid.series.length?'outside':'empty'));continue;
+          grids.push({id:candidate.id,status:grid.series.length?'outside':'empty',rows});continue;
         }
         const needed=[...new Set(rows.flatMap(s=>[s.team_id_1,s.team_id_2]))].filter((key):key is string=>key!==null&&!names.has(key));
         if(needed.length){
@@ -116,9 +159,9 @@ export class QualifierBracketChecks{
             catch{names.set(key,null);}
           }
         }
-        report.candidates.push(compareQualifierGrid(candidate.id,meetings,rows,names));
-      }catch{report.candidates.push(result(candidate.id,'unavailable'));}
+        grids.push({id:candidate.id,status:'compared',rows});
+      }catch{grids.push({id:candidate.id,status:'unavailable',rows:[]});}
     }
-    return report;
+    return evidence;
   }
 }

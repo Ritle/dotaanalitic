@@ -31,4 +31,16 @@ describe('qualifier meeting coverage',()=>{
     await Promise.all([read([fixture],'2'),read([fixture],'1','<next>; rel="next"'),read([{...fixture,tournament_id:'4'}],'1'),read([fixture,fixture],'2')]
       .map(run=>expect(run).rejects.toMatchObject({code:'source_schema_invalid'})));
   });
+  it('uses confirmed organization IDs despite renames, swapped sides or missing names',()=>{
+    const alpha={panda:'5',native:'11',active:true},beta={panda:'6',native:'10',active:true};
+    const check=(decisions:typeof alpha[],labels=names)=>compareQualifierGrid('3',[fixture],rows,labels,decisions);
+    expect(check([alpha,beta],new Map())).toMatchObject({matched:1,bothConfirmed:1,oneConfirmed:0,unidentified:0});
+    expect(check([alpha],new Map([['10','Beta'],['11','Old name']]))).toMatchObject({matched:1,oneConfirmed:1});
+    expect(check([{...alpha,native:'12'}])).toMatchObject({matched:0});
+    expect(check([{...alpha,panda:'9'}])).toMatchObject({matched:0});
+    expect(check([{...alpha,active:false}])).toMatchObject({matched:0});
+    expect(check([{...alpha,active:false},alpha])).toMatchObject({matched:1,oneConfirmed:1});
+    expect(check([alpha,{...alpha,panda:'9'}])).toMatchObject({matched:0,unresolved:2,ambiguous:[{id:'8'}]});
+    expect(check([beta,{panda:'5',native:'10',active:false}])).toMatchObject({matched:1,oneConfirmed:1});
+  });
 });

@@ -5,6 +5,7 @@ export const BracketCheckSchema=z.object({
   checkedAt:time,period:z.object({fromAt:time,untilAt:time}).nullable(),finished:z.number().int().nonnegative().nullable(),
   candidates:z.array(z.object({id:CatalogIdSchema,status:z.enum(['compared','empty','outside','unavailable']),
     matched:z.number().int(),maps:z.number().int(),unresolved:z.number().int(),unidentified:z.number().int(),
+    bothConfirmed:z.number().int().default(0),oneConfirmed:z.number().int().default(0),
     ambiguous:z.array(z.object({id:CatalogIdSchema,teams:z.string()}))}))
 });
 export const QualifierSuggestionSchema=z.object({

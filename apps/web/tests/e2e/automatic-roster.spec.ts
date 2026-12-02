@@ -55,7 +55,11 @@ async function open(page:Page){
 }
 const card=(page:Page,slot:string)=>page.getByRole('article',{name:'Выбранный состав '+slot,exact:true});
 test('ambiguous qualifier suggestions require an explicit league selection',async({page})=>{
- await sql`INSERT INTO teams(opendota_team_id,name) VALUES(310,'First'),(311,'Second')`.execute(database.db);
+ await sql`INSERT INTO teams(opendota_team_id,name) VALUES(310,'Previous name'),(311,'Second')`.execute(database.db);
+ const decision=async(panda:number,native:number)=>sql`INSERT INTO tournament_history_organizations
+  (owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids)
+  SELECT id,${panda},${native},70000,repeat('1',64),ARRAY[1001,1002]::bigint[] FROM app_users WHERE login='synthetic-auto-roster'`.execute(database.db);
+ await decision(400,310);
  await sql`INSERT INTO provider_reference_snapshots(provider,endpoint,adapter_version,payload_sha256,fetched_at,source_payload)
   VALUES('opendota','/leagues','synthetic',repeat('2',64),now(),
   '[{"leagueid":"12345","name":"Example League III China Qualifier"},{"leagueid":"67890","name":"Example League III China Qualifier"}]'::jsonb)`.execute(database.db);
@@ -71,8 +75,13 @@ test('ambiguous qualifier suggestions require an explicit league selection',asyn
  const report=page.getByRole('region',{name:'Сверка игровых лиг'});
  await expect(report).toContainText('сетка Valve пуста',{timeout:15000});
  await expect(report).toContainText('Совпали 1 из 1 встреч · карт 2');
+ await expect(report).toContainText('по ID одной команды и названию другой — 1');
+ await decision(401,311);
  await page.getByRole('button',{name:'Сверить по сыгранным встречам'}).click();
- await expect(report).toContainText('Совпали 1 из 1 встреч · карт 2');
+ await expect(report).toContainText('по подтверждённым ID обеих команд — 1');
+ await sql`UPDATE tournament_history_organizations SET revoked_at=now() WHERE panda_team_id=401`.execute(database.db);
+ await page.getByRole('button',{name:'Сверить по сыгранным встречам'}).click();
+ await expect(report).toContainText('Совпали 0 из 1 встреч · карт 0');
  expect(calls.filter(c=>c.startsWith('qualifier-grid-')).sort()).toEqual(['qualifier-grid-12345','qualifier-grid-67890']);
  await expect(league).toHaveValue('');await choice.check();await expect(league).toHaveValue('67890');
  await expect(page.getByRole('button',{name:'Подтвердить этап и включить автосбор'})).toBeDisabled();
