@@ -4,7 +4,15 @@
 
 ## Активные задачи
 
-**2026-12-02 · ПК1 · В работе S1-08.** Подсказка лиги OpenDota и периода PandaScore в форме закрытого этапа. База 268ff44, ветка series/bo3-1win-archive-replay. Область: API upcoming, адаптер PandaScore, QualifierCollection, тесты, документы. Готовность: неоднозначность видна, сохранение только владельцем.
+**2026-12-02 · ПК1 · S1-08 · Готово к интеграции.** Коммит 570f802 поверх 268ff44. Форма предлагает период закрытого этапа по PandaScore и варианты игровой лиги из локального каталога OpenDota. Сверка на источниках: DreamLeague 30 China — 20359, BLAST Slam IX China — 20250 и 20389. Проверены API и сохранение в тестовой БД, оба сценария выбора в Chromium, типы и сборка. Следом ПК1 проверяет, как различить две лиги BLAST по сеткам Valve.
+
+Проверенный пакет для ПК2:
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get 71a450f66cef962b4c215c4743d0f1c7c5d463641bfc39dd421076b7d932a7ab .tools/qualifier-suggestions-570f802.bundle
+git bundle verify .tools/qualifier-suggestions-570f802.bundle
+git fetch .tools/qualifier-suggestions-570f802.bundle refs/heads/series/bo3-1win-archive-replay:refs/remotes/pc1/qualifier-suggestions
+```
 
 **2026-12-02 · ПК1 · S1-08 · Автосбор закрытых квалификаций готов.** Коммит `268ff44` поверх `302b17a`. Подключение на странице турнира, миграция 089, сбор Valve → STRATZ/OpenDota, очередь конфликтов и отображение в сравнении. Проверены три новые карты BLAST, автономный запуск pg-boss, 1 104 пакетных теста, 9 интеграционных и браузерный сценарий. Следующий шаг — предлагать лигу и период по выбранному турниру.
 
