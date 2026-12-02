@@ -132,11 +132,15 @@ export class RosterCatalogueService{
  }
  async prepareTournamentTeam(owner:string,scope:TournamentTeam,editSaved=false){
   const {rosters}=await this.context(scope);
-  if(rosters?.status!=='ready'||!rosters.snapshot)throw new RosterCatalogueError('source_changed');
+  if(!rosters?.snapshot || (editSaved && rosters.status!=='ready'))throw new RosterCatalogueError('source_changed');
   const team=rosters.snapshot.data.find(t=>t.providerTeamId===scope.teamId)!;
   const state={...team,binding:await this.currentBinding(owner,scope.teamId,team.players)};
   const rosterSha256=rosters.snapshot.source.payloadSha256;
   const base={providerTeamId:scope.teamId,rosterSha256,revision:state.binding?.revision??0,registrySha256:null,players:[],binding:state.binding};
+  if(rosters.status!=='ready'){
+   const status=state.binding?.usable?'ready':team.players.length<5?'incomplete':'review';
+   return TournamentTeamRolesPreparationSchema.parse({...base,status,...await this.savedRoles(owner,state.binding,false)});
+  }
   const local=new PlayerCatalogueRepository(this.db);
   const confirmed=await this.repository.historyOrganization(owner,scope.teamId);
   const explicit=state.binding?.source.team;

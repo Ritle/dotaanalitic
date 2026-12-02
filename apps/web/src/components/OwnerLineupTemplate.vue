@@ -12,7 +12,8 @@ const emit=defineEmits<{apply:[lineup:RoleMember[]]}>(),cache=useQueryClient();
 const ids=computed(()=>props.lineup.map(p=>p.playerId).sort());
 const valid=computed(()=>CatalogIdSchema.safeParse(props.teamId).success&&FivePlayerIdsSchema.safeParse(ids.value).success);
 const key=computed(()=>['owner-lineup-template',props.teamId,ids.value.join(',')]);
-const query=useQuery({queryKey:key,enabled:valid,staleTime:60_000,queryFn:({signal})=>readCatalog(`teams/${props.teamId}/lineup-template?playerIds=${ids.value.join(',')}`,LineupTemplateReportSchema,signal)});
+const query=useQuery({queryKey:key,enabled:valid,staleTime:60_000,refetchOnWindowFocus:false,refetchOnReconnect:false,
+ queryFn:({signal})=>readCatalog(`teams/${props.teamId}/lineup-template?playerIds=${ids.value.join(',')}`,LineupTemplateReportSchema,signal)});
 const current=computed(()=>query.data.value?.current),saving=ref(false),needsReview=ref(false),failure=ref('');
 const ready=computed(()=>valid.value&&!query.isPending.value&&!query.isFetching.value&&!query.isError.value&&!needsReview.value&&!saving.value);
 const matching=computed(()=>!!applyOwnerTemplate(props.teamId,props.lineup,current.value));

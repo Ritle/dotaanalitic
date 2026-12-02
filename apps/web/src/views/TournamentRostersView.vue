@@ -44,6 +44,7 @@ const matchesByTeam=computed(()=>{
 });
 const errors=ref<Record<string,string>>({}),expanded=ref(''),pageError=ref(''),optionsError=ref(''),loadingOptions=ref(true),loading=ref(false);
 const resetTeam=ref(''),savedTeam=ref(''),roleEditor=ref('');
+const editing=computed(()=>!!(expanded.value||roleEditor.value));
 const editLoading=ref(''),editError=ref('');
 let editRequest=0;
 const hintsOutdated=ref<Record<string,boolean>>({});
@@ -68,7 +69,7 @@ function matchRoleReadiness(opponents:UpcomingMatch['opponents']){
  }
  const unresolved=sides.flatMap(({opponent,preparation})=>{
   const name=upcomingTeamLabel(opponent);
-  if(!fresh.value||errors.value[opponent.providerTeamId])return ['Проверка недоступна · '+name];
+  if(errors.value[opponent.providerTeamId])return ['Проверка недоступна · '+name];
   if(preparation?.status!=='ready'||!preparation.binding?.usable)return ['Проверьте состав · '+name];
   switch(preparation.roleReadiness){
    case 'confirmed':case 'automatic':return [];
@@ -103,7 +104,8 @@ async function loadOptions(){
 }
 onMounted(list);
 async function readPreparation(id:string,signal:AbortSignal,editSaved=false){
- const value=await readCatalog(teamPath(id)+'/prepare',TournamentTeamRolesPreparationSchema,signal,write(editSaved?{editSaved:true}:{prepareHistory:true}));
+ const payload=editSaved?{editSaved:true}:fresh.value?{prepareHistory:true}:{};
+ const value=await readCatalog(teamPath(id)+'/prepare',TournamentTeamRolesPreparationSchema,signal,write(payload));
  if(value.rosterSha256!==rosterHash.value)throw Error('Заявка изменилась. Обновите составы турнира.');
  return value;
 }
@@ -128,12 +130,12 @@ async function load(force=false){
  try{
   const path='upcoming/tournaments/'+id;
   let roster=await readCatalog(path,UpcomingRostersResponseSchema,signal);
-  if(owner.value&&roster.configured&&(force||roster.status!=='ready')&&!roster.refreshing&&!roster.retryAt)
+  if(owner.value&&roster.configured&&(force||!roster.snapshot)&&!roster.refreshing&&!roster.retryAt)
    roster=await readCatalog(path+'/refresh',UpcomingRostersResponseSchema,signal,write());
   if(signal.aborted)return;
   if(!roster.snapshot){pageError.value=roster.configured?'Заявки пока недоступны. Повторите загрузку позже.':'Источник расписания не настроен.';return;}
   source.value=roster.snapshot.source.fetchedAt;teams.value=roster.snapshot.data;rosterHash.value=roster.snapshot.source.payloadSha256;fresh.value=roster.status==='ready';
-  if(fresh.value&&owner.value){
+  if(owner.value){
    if(loadingOptions.value)await list();
    const firstMatch=new Map<string,number>();
    for(const match of selectedTournament.value?.matches??[])for(const team of match.opponents){
@@ -219,12 +221,13 @@ function historyFinished(id:string){
   <p v-if="optionsError" role="alert">{{optionsError}} <button @click="list">Повторить</button></p>
   <p v-else-if="!options.length&&!loadingOptions&&!tournament">В расписании пока нет турниров. <RouterLink to="/upcoming">Открыть расписание</RouterLink></p>
   <section v-if="tournament" class="panel">
-   <button v-if="owner" type="button" :disabled="loading" @click="load(true)">Обновить заявки</button>
+   <button v-if="owner" type="button" :disabled="loading||editing" @click="load(true)">Обновить заявки</button>
+   <p v-if="editing" class="hint">Обновить заявки можно после закрытия редакторов.</p>
    <p v-if="source" class="hint">Заявки PandaScore · {{dateLabel(source)}}</p>
    <p v-if="pageError" role="alert">{{pageError}}</p>
-   <p v-else-if="source&&!fresh" class="warning">Заявки устарели. Для проверки аккаунтов нужны свежие составы.</p>
+   <p v-else-if="source&&!fresh" class="hint">Показаны сохранённые заявки и роли. Для изменения пятёрок и ролей обновите заявки.</p>
    <p v-else-if="source&&!teams.length">Источник пока не опубликовал участников.</p>
-   <p v-if="teams.length&&owner&&fresh" role="status">Пятёрки готовы {{ready}} из {{teams.length+missing.length}} · требуют подтверждения {{review}}<span v-if="loading"> · проверяем заявки…</span></p>
+   <p v-if="teams.length&&owner" role="status">Пятёрки готовы {{ready}} из {{teams.length+missing.length}} · требуют подтверждения {{review}}<span v-if="loading"> · проверяем заявки…</span></p>
    <p v-else-if="loading" role="status">Загружаем заявки…</p>
    <p v-if="!owner" class="hint">Подтверждать аккаунты может владелец.</p>
    <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||prepared[team.providerTeamId]?.status==='ready'&&!savedRoleRows[team.providerTeamId]||errors[team.providerTeamId]||prepared[team.providerTeamId]?.historyComparison?.registration.some(p=>p.status==='absent')}">
@@ -241,18 +244,18 @@ function historyFinished(id:string){
      <p v-if="prepared[team.providerTeamId]?.roleReadiness==='automatic'&&prepared[team.providerTeamId]?.automaticRoles" class="hint">{{prepared[team.providerTeamId]?.automaticRoles?.mapCount}} pro-карт этой пятёрки · {{dateLabel(prepared[team.providerTeamId]!.automaticRoles!.recordedAt)}}</p>
      <p v-else-if="!savedRoleRows[team.providerTeamId]" class="warning">{{prepared[team.providerTeamId]?.roleReadiness==='unavailable'?'Проверка ролей пока недоступна.':'Роли требуют проверки. Однозначной расстановки пока нет.'}}</p>
      <dl v-if="savedRoleRows[team.providerTeamId]" class="confirmed-roles" :aria-label="prepared[team.providerTeamId]?.confirmedRoles?'Подтверждённые роли':'Автоматически сохранённые роли'">
-      <div v-for="player in savedRoleRows[team.providerTeamId]" :key="player.playerId">
+      <div v-for="player in savedRoleRows[team.providerTeamId]" :key="player.playerId" :data-role-player-id="player.playerId" :data-role-pos="player.rolePos">
        <dt>{{roleName(player.rolePos)}}</dt>
        <dd>{{player.name}}</dd>
       </div>
      </dl>
      <p v-else>{{prepared[team.providerTeamId]?.binding?.players.map(p=>p.name).join(' · ')}}</p>
      <span v-if="prepared[team.providerTeamId]?.binding?.source.selectionBasis" class="hint">Подготовлено автоматически по подтверждённым аккаунтам.</span>
-     <button v-if="!prepared[team.providerTeamId]?.historyComparison" type="button" :aria-expanded="expanded===team.providerTeamId"
+     <button v-if="fresh&&!prepared[team.providerTeamId]?.historyComparison" type="button" :aria-expanded="expanded===team.providerTeamId"
       :disabled="editLoading===team.providerTeamId" @click="toggleReview(team.providerTeamId)">
       {{editLoading===team.providerTeamId?'Загружаем пятёрку…':expanded===team.providerTeamId?'Свернуть редактор':'Изменить пятёрку'}}
      </button>
-     <button v-if="owner&&prepared[team.providerTeamId]?.binding?.usable" type="button" :aria-expanded="roleEditor===team.providerTeamId"
+     <button v-if="owner&&fresh&&prepared[team.providerTeamId]?.binding?.usable" type="button" :aria-expanded="roleEditor===team.providerTeamId"
       @click="roleEditor=roleEditor===team.providerTeamId?'':team.providerTeamId">{{roleEditor===team.providerTeamId?'Закрыть редактор ролей':savedRoleRows[team.providerTeamId]?'Изменить роли':'Назначить роли'}}</button>
      <TournamentTeamRoles v-if="roleEditor===team.providerTeamId&&prepared[team.providerTeamId]?.binding?.usable" :key="prepared[team.providerTeamId]!.revision"
       :binding="prepared[team.providerTeamId]!.binding!" @saved="roleEditor='';prepare(team.providerTeamId,controller.signal)" />
@@ -262,7 +265,7 @@ function historyFinished(id:string){
      <template v-if="prepared[team.providerTeamId]?.status==='review'">
       <strong>Требуется подтверждение</strong>
       <p>{{reviewMessage(prepared[team.providerTeamId]!)}}</p>
-      <button :aria-expanded="expanded===team.providerTeamId" @click="toggleReview(team.providerTeamId)">{{expanded===team.providerTeamId?'Свернуть':'Проверить пятёрку'}}</button>
+      <button v-if="fresh" :aria-expanded="expanded===team.providerTeamId" @click="toggleReview(team.providerTeamId)">{{expanded===team.providerTeamId?'Свернуть':'Проверить пятёрку'}}</button>
      </template>
      <strong v-else-if="team.players.length<5">Неполная заявка · {{team.players.length}} / 5</strong>
     </template>
@@ -283,7 +286,7 @@ function historyFinished(id:string){
     <p v-if="prepared[team.providerTeamId]?.historyQueueUnavailable" class="warning" role="status">Автоматическое обновление истории пока недоступно.</p>
     <HistoryRefresh v-if="owner&&historyTeamIds[team.providerTeamId]" :key="historyTeamIds[team.providerTeamId]"
      :team-id="historyTeamIds[team.providerTeamId]!" compact @finished="historyFinished(team.providerTeamId)"/>
-    <TournamentHistoryOrganization v-if="owner&&!errors[team.providerTeamId]&&prepared[team.providerTeamId]&&(prepared[team.providerTeamId]?.historyOrganization||prepared[team.providerTeamId]?.binding?.source.team?.provider!=='opendota')"
+    <TournamentHistoryOrganization v-if="owner&&fresh&&!errors[team.providerTeamId]&&prepared[team.providerTeamId]&&(prepared[team.providerTeamId]?.historyOrganization||prepared[team.providerTeamId]?.binding?.source.team?.provider!=='opendota')"
      :organization="prepared[team.providerTeamId]?.historyOrganization" :path="teamPath(team.providerTeamId)" :roster-sha256="rosterHash" :team-name="team.name??''"
      @confirmed="confirmedHistory(team.providerTeamId,$event)" @reset="resetHistory(team.providerTeamId)"/>
     <section v-if="matchesByTeam.has(team.providerTeamId)" class="team-matches">

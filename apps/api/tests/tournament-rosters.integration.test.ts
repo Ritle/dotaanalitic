@@ -375,4 +375,14 @@ test('saves stable same-side pro roles once and prefers later owner edits',async
  expect(reviewed.automaticRoles).toBeUndefined();
  expect((await read(ids)).json().automatic).toBeUndefined();
  expect(await count()).toBe(1);
+
+ const expire=await sql`UPDATE upcoming_source_cache SET expires_at=now()-interval '1 minute'
+  WHERE cache_key='tournament:71001' RETURNING payload`.execute(database.db);
+ const stale=await prepare();
+ expect(stale.statusCode,stale.body).toBe(200);
+ expect(stale.json()).toMatchObject({status:'ready',binding:{usable:true},roleReadiness:'confirmed',confirmedRoles:lineup});
+ expect((await prepare({editSaved:true})).statusCode).toBe(409);
+ const cached=await sql`SELECT payload FROM upcoming_source_cache WHERE cache_key='tournament:71001'`.execute(database.db);
+ expect(cached.rows).toEqual(expire.rows);
+ expect(await count()).toBe(1);
 });

@@ -216,7 +216,7 @@ async function create(){
         <RoleSuggestions v-if="stageLineup(slot).length===5&&stageLineup(slot).every(p=>p.playerId)" :lineup="stageLineup(slot)" :slot="slot" :player-labels="stageLabels(slot)" auto-apply :disabled="busy||!canManageLineups" confirmation-action="Подтвердить пятёрки и роли" :preserve-manual="busy||confirmed||stages[slot].manual" @apply="(rows,automatic)=>applyStageRoles(slot,rows,automatic)" />
         <button v-if="!proposed(slot)!.view?.canUse" type="button" :disabled="!canManageLineups||busy||proposed(slot)!.busy" @click="catalogue?.openPreparation()">Уточнить аккаунты {{slot}}</button>
       </template>
-      <div v-else class="selected-player-cards"><div v-for="{p,index} in selectedRows(slot)" :key="index" class="selected-player-card" :data-review-role="p.rolePos" :data-player-card="`${slot}:${index+1}`">
+      <div v-else class="selected-player-cards"><div v-for="{p,index} in selectedRows(slot)" :key="index" class="selected-player-card" :data-review-role="p.rolePos" :data-player-id="p.playerId" :data-player-card="`${slot}:${index+1}`">
         <strong>{{preparedLabels['player:'+p.playerId]??(p.playerId?`Игрок ${p.playerId}`:'Игрок не выбран')}}</strong><span v-if="p.isStandin"> · замена</span>
         <RoleSelect :model-value="p.rolePos" :disabled="!canManageLineups||busy" :label="`${slot}: роль игрока ${index+1}`" @update:model-value="role=>changeRole(slot,p.rolePos,role)" />
       </div></div>
@@ -247,14 +247,14 @@ async function create(){
         <legend>Команда {{slot}} · {{participants.complete?upcomingTeamLabel(match.opponents[slot==='A'?0:1]!):'выберите вручную'}}</legend>
         <CatalogPicker v-if="slot==='A'" v-model="form.teamAId" kind="teams" label="Команда A в локальной базе" :selected-label="preparedLabels['team:'+form.teamAId]" :excluded-ids="[form.teamBId]" @selected="p=>preparedLabels['team:'+p.id]=p.name??p.id" />
         <CatalogPicker v-else v-model="form.teamBId" kind="teams" label="Команда B в локальной базе" :selected-label="preparedLabels['team:'+form.teamBId]" :excluded-ids="[form.teamAId]" @selected="p=>preparedLabels['team:'+p.id]=p.name??p.id" />
-        <UpcomingTeamSummary v-if="slot==='A'?form.teamAId:form.teamBId" :key="slot+':'+(slot==='A'?form.teamAId:form.teamBId)"
+        <UpcomingTeamSummary v-if="manualOpen&&(slot==='A'?form.teamAId:form.teamBId)" :key="slot+':'+(slot==='A'?form.teamAId:form.teamBId)"
           :team-id="slot==='A'?form.teamAId:form.teamBId" :side-label="slot" />
         <div v-for="(p,index) in slot==='A'?form.lineupA:form.lineupB" :key="index">
           <CatalogPicker v-model="p.playerId" kind="players" compact :label="`${slot}: игрок ${index+1}`" :selected-label="preparedLabels['player:'+p.playerId]" :excluded-ids="usedPlayers(p)" @selected="item=>preparedLabels['player:'+item.id]=item.name??item.id" />
           <label class="check-row"><input v-model="p.isStandin" type="checkbox" @change="confirmed=false" />{{slot}}: замена игрока {{index+1}}</label>
         </div>
-        <PlayerHistory :slot="slot" :player-ids="(slot==='A'?form.lineupA:form.lineupB).map(p=>p.playerId)" />
-        <component :is="(slot==='A'?form.teamAId:form.teamBId)?RoleProfiles:RoleSuggestions" :key="slot+':roles:'+(slot==='A'?form.teamAId:form.teamBId)"
+        <PlayerHistory v-if="manualOpen" :slot="slot" :player-ids="(slot==='A'?form.lineupA:form.lineupB).map(p=>p.playerId)" />
+        <component v-if="manualOpen" :is="(slot==='A'?form.teamAId:form.teamBId)?RoleProfiles:RoleSuggestions" :key="slot+':roles:'+(slot==='A'?form.teamAId:form.teamBId)"
           :team-id="slot==='A'?form.teamAId:form.teamBId" :panda-tournament-id="match.tournament.providerTournamentId" :panda-team-id="upcomingProviderForSlot(match,slot)"
           :lineup="slot==='A'?form.lineupA:form.lineupB" :slot="slot" :disabled="busy||!canManageLineups" confirmation-action="Подтвердить пятёрки и роли" :preserve-manual="confirmed||busy||manualRoles[slot]" :player-labels="preparedLabels"
           @apply="(rows:RoleMember[],automatic?:boolean)=>{if(busy)return;if(automatic===false)manualRoles[slot]=true;if(slot==='A')form.lineupA=rows.map(p=>({...p,playerId:p.playerId??''}));else form.lineupB=rows.map(p=>({...p,playerId:p.playerId??''}));}" />
