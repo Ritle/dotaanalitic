@@ -201,6 +201,19 @@ node tools/research/review-dl30-qualifier-gaps.mjs .tools/dl30-regional-evidence
 node --env-file=.env apps/api/node_modules/tsx/dist/cli.mjs tools/research/audit-dl30-qualifier-coverage.mts .tools/dl30-qualifier-coverage-new.json
 ```
 
+#### Проверка рабочего сервиса на ПК1
+
+2 декабря локальная база `dota_analytics` обновлена с миграции 082 до 091. Резервный снимок восстановили в отдельной базе и применили на ней девять миграций перед обновлением. В рабочей базе остались 2326 исходных карт и одна учётная запись владельца. Справочник содержит 161 карту пяти регионов. Повторный запуск мигратора пропустил уже применённые файлы. Локальный снимок до обновления лежит в `.tools/qualifier-rollout-20261202/before.dump`.
+
+В рабочем интерфейсе подключили Западную Европу с 28 картами. Сборщик запущен. В 20:49 МСК подтверждены две карты с правильной меткой региона и исходом для каждой команды. Остальные карты Западной Европы оставались в фоновой очереди, остальные четыре региона доступны для подключения.
+
+| Сравнение | Карта | Победитель |
+|---|---:|---|
+| Dawn Bulls — Team Lynx | 9045856041 | Team Lynx |
+| LEGION — PuckChamp | 9045856713 | LEGION |
+
+Обе карты видны у обеих команд в строке **Закрытые квалификации → Карты и источники** в периоде 15–17 октября. Проверены обычные страницы Chromium и ответы API. Интерфейс работает на `http://localhost:5173`, Vite слушает IPv4. На первый запрос сравнения вторая карта ещё стояла в очереди, поэтому проверку повторили после обработки задания.
+
 ## Проверки
 
 `pnpm test:compare`: реальный PostgreSQL + Fastify/owner/CSRF, synthetic isolated data. Unit compare tests входят в pnpm test. Regression existing strength API обязателен после extraction reader. Chromium compare spec проверяет реальный auth/API/tempDB, замену/unknown/empty/error и360px; fixtures не попадают в working DB. Конкретные результаты — [PROGRESS](PROGRESS.md).
