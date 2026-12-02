@@ -14,6 +14,13 @@ const historical = {
 };
 const sha = text => createHash('sha256').update(text).digest('hex');
 
+export function canonicalMigrationSql(filename, sql) {
+  const entry = Object.hasOwn(historical, filename) ? historical[filename] : null;
+  if (!entry || !sql.includes('\r\n') || sha(sql) !== entry.crlf) return sql;
+  const canonical = sql.replaceAll('\r\n', '\n');
+  return sha(canonical) === entry.lf ? canonical : sql;
+}
+
 export function isHistoricalCrlfChecksum(filename, sql, ledgerChecksum) {
   const entry = Object.hasOwn(historical, filename) ? historical[filename] : null;
   return !!entry && ledgerChecksum === entry.crlf && sha(sql) === entry.lf &&

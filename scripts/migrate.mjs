@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import pg from 'pg';
-import { isHistoricalCrlfChecksum } from './lib/historical-migration-checksum.mjs';
+import { canonicalMigrationSql, isHistoricalCrlfChecksum } from './lib/historical-migration-checksum.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -19,7 +19,7 @@ try {
   )`);
   const files = (await fs.readdir(migrationsDir)).filter((s) => /^\d+_.*\.sql$/.test(s)).sort();
   for (const filename of files) {
-    const sql = await fs.readFile(path.join(migrationsDir, filename), 'utf8');
+    const sql = canonicalMigrationSql(filename, await fs.readFile(path.join(migrationsDir, filename), 'utf8'));
     const checksum = crypto.createHash('sha256').update(sql).digest('hex');
     const { rows } = await client.query('SELECT checksum FROM schema_migrations WHERE filename = $1', [filename]);
     if (rows.length > 0) {

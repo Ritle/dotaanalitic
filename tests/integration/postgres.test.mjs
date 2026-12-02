@@ -6,6 +6,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+const archivedWindowsFilenames = ['053_owner_lineup_templates.sql', '054_upcoming_forecast_preparations.sql'];
 const adminUrl = process.env.DATABASE_URL;
 if (!adminUrl) throw new Error('DATABASE_URL must be set; refusing to silently skip PostgreSQL integration tests');
 const testName = 'codex_bootstrap_' + randomBytes(6).toString('hex');
@@ -24,12 +25,12 @@ function migrate() {
 test('historical CRLF migration checksums stay unchanged and unknown checksums fail closed', async () => {
  const client = new pg.Client({connectionString});
  await client.connect();
- const filenames = ['053_owner_lineup_templates.sql', '054_upcoming_forecast_preparations.sql'];
+ const filenames = archivedWindowsFilenames;
  const originals = (await client.query('SELECT filename,checksum FROM schema_migrations WHERE filename=ANY($1::text[])', [filenames])).rows;
  try {
   for (const {filename} of originals) {
    const sql = await readFile(new URL('../../packages/db/migrations/' + filename, import.meta.url), 'utf8');
-   const checksum = createHash('sha256').update(sql.replaceAll('\n', '\r\n')).digest('hex');
+   const checksum = createHash('sha256').update(sql.replaceAll('\r\n', '\n').replaceAll('\n', '\r\n')).digest('hex');
    await client.query('UPDATE schema_migrations SET checksum=$1 WHERE filename=$2', [checksum,filename]);
   }
   const historical = (await client.query('SELECT filename,checksum FROM schema_migrations WHERE filename=ANY($1::text[]) ORDER BY filename', [filenames])).rows;
@@ -71,7 +72,8 @@ test('all current migrations applied with authoritative checksums and idempotent
   }
   for(const {filename,checksum} of rows) {
     const sql=await readFile(new globalThis.URL(`../../packages/db/migrations/${filename}`,import.meta.url));
-    assert.equal(checksum,createHash('sha256').update(sql).digest('hex'),filename);
+    const expected = archivedWindowsFilenames.includes(filename) ? sql.toString('utf8').replaceAll('\r\n', '\n') : sql;
+    assert.equal(checksum,createHash('sha256').update(expected).digest('hex'),filename);
   }
   migrate();
   assert.deepEqual((await client.query('SELECT filename, checksum, applied_at FROM schema_migrations ORDER BY filename')).rows, rows);
