@@ -81,6 +81,30 @@ node tools/research/replay-tidebound-qualifier.mjs .tools/pc1-tidebound-sources/
 
 [Сверка трёх карт и SHA-256](PC1_DL30_ROSTER_INTEGRATION.md#сверка-свежих-карт-team-tidebound-между-источниками) · [Источник ID DreamLeague](S3_04_CONDITIONAL_COLLECTION_LIVE_PREFLIGHT.md)
 
+#### Как различить две одноимённые лиги BLAST Slam IX China Qualifier
+
+Для закрытого китайского отбора PandaScore `22217` сетки различимы по фактически сыгранным встречам. В Valve у `20250` пустой список серий. В лиге `20389` всего 22 записи серий, из них семь попали в период этапа с 15 октября 02:00 до 17 октября 14:48 UTC. Это 14 разных игровых карт. У всех шести завершённых встреч совпали день, оба названия команд по игровым ID из OpenDota и число сыгранных карт. Седьмую встречу PandaScore отменил. Поимённая сверка, игровые ID и время получения каждого источника сохранены в [отчёте](evidence/blast-ix-china-qualifier-brackets.json).
+
+| Встреча по PandaScore | Карты | ID серий Valve |
+|---|---:|---|
+| Team Resilience — Zenith | 2 | 1155197 |
+| Xtreme Gaming — Cloud Dawning | 2 | 1155218 |
+| Yakult Brothers — Novus Gaming | 2 | 1155167 |
+| Team Tidebound — Team Resilience | 3 | 1155632, 1155683 |
+| Xtreme Gaming — Yakult Brothers | 2 | 1155611 |
+| Team Resilience — Xtreme Gaming | 3 | 1155759 |
+
+У Tidebound — Resilience в первой записи две карты, во второй одна. Время начала первой записи Valve по отношению к началу встречи PandaScore различалось от −8:44 до +8:06. Финал сыгран 17 октября, после указанной в карточке лиги Valve даты окончания 16 октября. Для подсказки подходят фактические серии, игровые команды и покрытие карт. Наблюдавшийся диапазон расхождений времени относится к этому турниру. При повторном матче той же пары в тот же день требуется дополнительное основание для привязки. Совпадение названий здесь служит сверке сетки, без изменения постоянных идентификаторов команд.
+
+В текущей форме владелец может выбрать `20389`. Следующая доработка формы — по запросу сравнивать сетки предложенных лиг и показывать количество сопоставленных встреч и карт до сохранения. Если данных пока мало, у владельца остаётся выбор по сетке.
+
+Проверка из общего реестра выполняется без новых обращений к поставщикам данных после скачивания пакета.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get e793d42d8e30b298cde48de43e386a0b779379db5fce042d06c734dbdf846460 .tools/blast-qualifier-grids.json
+node tools/research/replay-blast-qualifier-grids.mjs .tools/blast-qualifier-grids.json
+```
+
 ## Проверки
 
 `pnpm test:compare`: реальный PostgreSQL + Fastify/owner/CSRF, synthetic isolated data. Unit compare tests входят в pnpm test. Regression existing strength API обязателен после extraction reader. Chromium compare spec проверяет реальный auth/API/tempDB, замену/unknown/empty/error и360px; fixtures не попадают в working DB. Конкретные результаты — [PROGRESS](PROGRESS.md).

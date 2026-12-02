@@ -1,0 +1,324 @@
+{
+  "format": "blast-qualifier-bracket-review-v1",
+  "revision": "e793d42d8e30b298cde48de43e386a0b779379db5fce042d06c734dbdf846460",
+  "sources": [
+    {
+      "url": "https://api.pandascore.co/tournaments/22217",
+      "fetchedAt": "2026-12-02T15:05:21.219Z",
+      "sha256": "6459d2336889cc6deb09ccb679650e475f5dccb9c51e0aab9ee34f3a05144048"
+    },
+    {
+      "url": "https://api.pandascore.co/tournaments/22217/matches?sort=id&per_page=100&page=1",
+      "fetchedAt": "2026-12-02T15:05:25.370Z",
+      "sha256": "5752ef6646ad85a4bb1246ab2f77977254e1cacfab9d8b4a3a30b7fda7bf72da"
+    },
+    {
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20250&delay_seconds=0",
+      "fetchedAt": "2026-12-02T15:05:25.982Z",
+      "sha256": "91c5f8bc8febe255f54537c63fae3f7f581274d1de32000afeb9d7bc57a46050"
+    },
+    {
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20389&delay_seconds=0",
+      "fetchedAt": "2026-12-02T15:05:26.309Z",
+      "sha256": "db482013b81713c55cf056d52f4af8eb2f49b246c5f76e1fe6abc22120bc77cf"
+    }
+  ],
+  "stage": {
+    "id": 22217,
+    "name": "China Closed Qualifier season 9 2026",
+    "from": "2026-10-15T02:00:00Z",
+    "until": "2026-10-17T14:48:00Z"
+  },
+  "teamSources": [
+    {
+      "id": "8261500",
+      "name": "Xtreme Gaming",
+      "fetchedAt": "2026-12-02T15:06:22.367Z",
+      "sha256": "81b3b5247783ceeb33073160a205835e167fc9173875061170ebaa23e9b83ac5"
+    },
+    {
+      "id": "5017210",
+      "name": "Team Resilience",
+      "fetchedAt": "2026-12-02T15:06:23.266Z",
+      "sha256": "dcbb46668256a6d5eb1c14771ff841ff1f3baec4d109cbf7d2db904aef43cfbf"
+    },
+    {
+      "id": "9640842",
+      "name": "Team Tidebound",
+      "fetchedAt": "2026-12-02T15:06:24.632Z",
+      "sha256": "1a7211fd1cfeaafde41a50e965be93eb7418f36aa8cc8096b5514e82a4b5cc41"
+    },
+    {
+      "id": "9351740",
+      "name": "Yakult Brothers",
+      "fetchedAt": "2026-12-02T15:06:25.946Z",
+      "sha256": "84841d0ff20fe905ac68be702eaa39042563633d5aa7b424cae2a15bb2eb1169"
+    },
+    {
+      "id": "9894442",
+      "name": "Cloud Dawning",
+      "fetchedAt": "2026-12-02T15:06:27.439Z",
+      "sha256": "1c6d0d5ed4e47ee150d82b25226c84ff8f3c508dfeb12a51b059297597007c6b"
+    },
+    {
+      "id": "10252232",
+      "name": "ZENITH",
+      "fetchedAt": "2026-12-02T15:06:28.635Z",
+      "sha256": "2da3a11281f76afffe04f7fb9d4125857dba9260619c622ed82f3956668a5c90"
+    },
+    {
+      "id": "10233176",
+      "name": "Novus Gaming",
+      "fetchedAt": "2026-12-02T15:06:29.982Z",
+      "sha256": "a7512353ba876f344f03b331e0de30be7c172272aecb200c4f8ce7e6ab5a3d78"
+    }
+  ],
+  "canceled": [
+    1749261
+  ],
+  "leagues": [
+    {
+      "leagueId": 20250,
+      "catalogueName": "BLAST Slam IX China Qualifier",
+      "nativeDeclaredEnd": "2026-09-20T00:00:00.000Z",
+      "totalNativeSeries": 0,
+      "inWindowSeries": 0,
+      "inWindowMaps": 0,
+      "unresolved": [],
+      "coveredMeetings": 0,
+      "meetings": [
+        {
+          "matchId": 1749262,
+          "teams": [
+            "Team Resilience",
+            "Zenith"
+          ],
+          "beginAt": "2026-10-16T04:55:59Z",
+          "played": 2,
+          "nativeSegments": [],
+          "nativeMaps": [],
+          "nativeTeams": [],
+          "startDeltaSeconds": null,
+          "sameMapCount": false
+        },
+        {
+          "matchId": 1749263,
+          "teams": [
+            "Xtreme Gaming",
+            "Cloud Dawning"
+          ],
+          "beginAt": "2026-10-16T08:37:35Z",
+          "played": 2,
+          "nativeSegments": [],
+          "nativeMaps": [],
+          "nativeTeams": [],
+          "startDeltaSeconds": null,
+          "sameMapCount": false
+        },
+        {
+          "matchId": 1749264,
+          "teams": [
+            "Yakult Brothers",
+            "Novus Gaming"
+          ],
+          "beginAt": "2026-10-16T02:18:01Z",
+          "played": 2,
+          "nativeSegments": [],
+          "nativeMaps": [],
+          "nativeTeams": [],
+          "startDeltaSeconds": null,
+          "sameMapCount": false
+        },
+        {
+          "matchId": 1749265,
+          "teams": [
+            "Team Tidebound",
+            "Team Resilience"
+          ],
+          "beginAt": "2026-10-17T07:18:07Z",
+          "played": 3,
+          "nativeSegments": [],
+          "nativeMaps": [],
+          "nativeTeams": [],
+          "startDeltaSeconds": null,
+          "sameMapCount": false
+        },
+        {
+          "matchId": 1749266,
+          "teams": [
+            "Xtreme Gaming",
+            "Yakult Brothers"
+          ],
+          "beginAt": "2026-10-17T05:05:07Z",
+          "played": 2,
+          "nativeSegments": [],
+          "nativeMaps": [],
+          "nativeTeams": [],
+          "startDeltaSeconds": null,
+          "sameMapCount": false
+        },
+        {
+          "matchId": 1749267,
+          "teams": [
+            "Team Resilience",
+            "Xtreme Gaming"
+          ],
+          "beginAt": "2026-10-17T11:39:00Z",
+          "played": 3,
+          "nativeSegments": [],
+          "nativeMaps": [],
+          "nativeTeams": [],
+          "startDeltaSeconds": null,
+          "sameMapCount": false
+        }
+      ]
+    },
+    {
+      "leagueId": 20389,
+      "catalogueName": "BLAST Slam IX China Qualifier",
+      "nativeDeclaredEnd": "2026-10-16T16:00:00.000Z",
+      "totalNativeSeries": 22,
+      "inWindowSeries": 7,
+      "inWindowMaps": 14,
+      "unresolved": [],
+      "coveredMeetings": 6,
+      "meetings": [
+        {
+          "matchId": 1749262,
+          "teams": [
+            "Team Resilience",
+            "Zenith"
+          ],
+          "beginAt": "2026-10-16T04:55:59Z",
+          "played": 2,
+          "nativeSegments": [
+            1155197
+          ],
+          "nativeMaps": [
+            "9047054038",
+            "9047084261"
+          ],
+          "nativeTeams": [
+            5017210,
+            10252232
+          ],
+          "startDeltaSeconds": -58,
+          "sameMapCount": true
+        },
+        {
+          "matchId": 1749263,
+          "teams": [
+            "Xtreme Gaming",
+            "Cloud Dawning"
+          ],
+          "beginAt": "2026-10-16T08:37:35Z",
+          "played": 2,
+          "nativeSegments": [
+            1155218
+          ],
+          "nativeMaps": [
+            "9047186191",
+            "9047250021"
+          ],
+          "nativeTeams": [
+            8261500,
+            9894442
+          ],
+          "startDeltaSeconds": -524,
+          "sameMapCount": true
+        },
+        {
+          "matchId": 1749264,
+          "teams": [
+            "Yakult Brothers",
+            "Novus Gaming"
+          ],
+          "beginAt": "2026-10-16T02:18:01Z",
+          "played": 2,
+          "nativeSegments": [
+            1155167
+          ],
+          "nativeMaps": [
+            "9046963442",
+            "9047006372"
+          ],
+          "nativeTeams": [
+            9351740,
+            10233176
+          ],
+          "startDeltaSeconds": -398,
+          "sameMapCount": true
+        },
+        {
+          "matchId": 1749265,
+          "teams": [
+            "Team Tidebound",
+            "Team Resilience"
+          ],
+          "beginAt": "2026-10-17T07:18:07Z",
+          "played": 3,
+          "nativeSegments": [
+            1155632,
+            1155683
+          ],
+          "nativeMaps": [
+            "9048685760",
+            "9048758065",
+            "9048812069"
+          ],
+          "nativeTeams": [
+            5017210,
+            9640842
+          ],
+          "startDeltaSeconds": -47,
+          "sameMapCount": true
+        },
+        {
+          "matchId": 1749266,
+          "teams": [
+            "Xtreme Gaming",
+            "Yakult Brothers"
+          ],
+          "beginAt": "2026-10-17T05:05:07Z",
+          "played": 2,
+          "nativeSegments": [
+            1155611
+          ],
+          "nativeMaps": [
+            "9048581209",
+            "9048619481"
+          ],
+          "nativeTeams": [
+            8261500,
+            9351740
+          ],
+          "startDeltaSeconds": -33,
+          "sameMapCount": true
+        },
+        {
+          "matchId": 1749267,
+          "teams": [
+            "Team Resilience",
+            "Xtreme Gaming"
+          ],
+          "beginAt": "2026-10-17T11:39:00Z",
+          "played": 3,
+          "nativeSegments": [
+            1155759
+          ],
+          "nativeMaps": [
+            "9049014116",
+            "9049118014",
+            "9049211969"
+          ],
+          "nativeTeams": [
+            8261500,
+            5017210
+          ],
+          "startDeltaSeconds": 486,
+          "sameMapCount": true
+        }
+      ]
+    }
+  ]
+}
