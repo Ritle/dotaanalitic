@@ -53,3 +53,25 @@ test('conflicting graph updates withhold the prior detail from timing coverage',
   assert.deepEqual(summarize([row]).complete,{openDota:0,stratz:0});
   assert.throws(()=>timingState([a],[{...attempts[0],fetchedAt:plan.windowStart}]),/Invalid detail receipt/);
 });
+
+test('paired timing requires matching compositions and evidence from the slower source',()=>{
+  const graph={fetchedAt:discoveryAt,maps:[100,101,102,103,104].map(id=>({...target,mapId:String(id)}))};
+  const last='2026-12-03T11:46:03.000Z';
+  const a=projectDetail('openDota',open,target,'20635',fetchedAt);
+  const b=projectDetail('stratz',native,target,'20635',fetchedAt);
+  const receipt=(mapId,source,slot,at,detail)=>({mapId:String(mapId),source,slot,fetchedAt:at,detail});
+  const attempts=[
+    receipt(100,'openDota',12,fetchedAt,a),receipt(100,'stratz',12,'2026-12-03T11:31:04.000Z',b),
+    receipt(101,'openDota',12,fetchedAt,a),receipt(101,'stratz',12,fetchedAt,{...b,complete:false,fullLineups:false}),
+    receipt(101,'stratz',15,last,b),
+    receipt(102,'openDota',12,fetchedAt,a),receipt(102,'stratz',15,last,b),
+    {mapId:'102',source:'stratz',slot:12,fetchedAt,error:'rate_limited'},
+    receipt(103,'openDota',12,fetchedAt,a),receipt(103,'stratz',12,fetchedAt,{...b,lineupSha256:'different'}),
+    receipt(104,'openDota',12,fetchedAt,a),
+  ];
+  const report=summarize(timingState([graph],attempts));
+  assert.deepEqual(report.comparison,{paired:4,agreeing:3,disagreeing:1,openDotaOnly:1,stratzOnly:0,
+    noComplete:0,sameSlot:1,openDotaEarlier:1,stratzEarlier:0,uncertain:1,medianStratzMinusOpenDotaMs:450500});
+  assert.equal(report.rows.find(r=>r.target.mapId==='102').timingComparison,'uncertain');
+  assert.equal(report.rows.find(r=>r.target.mapId==='103').timingComparison,null);
+});

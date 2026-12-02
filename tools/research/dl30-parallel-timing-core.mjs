@@ -74,16 +74,42 @@ export function dueSources(row,plan,now) {
 }
 
 export function summarize(rows) {
-  const full=source=>rows.filter(r=>!r.conflict&&r.attempts.some(a=>a.source===source&&a.detail?.complete)).length;
-  return {maps:rows.length,conflicts:rows.filter(r=>r.conflict).length,complete:Object.fromEntries(sources.map(s=>[s,full(s)])),
-    rows:rows.map(row=>{
-      const first=Object.fromEntries(sources.map(source=>{
-        const receipt=row.conflict?null:row.attempts.find(a=>a.source===source&&a.detail?.complete);
-        return [source,receipt?{...receipt,afterDiscoveryMs:Date.parse(receipt.fetchedAt)-Date.parse(row.discoveredAt),
-          afterEndMs:Date.parse(receipt.fetchedAt)-Date.parse(receipt.detail.endedAt)}:null];
-      }));
-      const a=first.openDota?.detail,b=first.stratz?.detail;
-      return {...row,first,detailsAgree:a&&b?a.lineupSha256===b.lineupSha256&&a.startedAt===b.startedAt&&
-        a.radiantTeamId===b.radiantTeamId&&a.direTeamId===b.direTeamId:null};
-    })};
+  const compared=rows.map(row=>{
+    const first=Object.fromEntries(sources.map(source=>{
+      const receipt=row.conflict?null:row.attempts.find(a=>a.source===source&&a.detail?.complete);
+      return [source,receipt?{...receipt,afterDiscoveryMs:Date.parse(receipt.fetchedAt)-Date.parse(row.discoveredAt),
+        afterEndMs:Date.parse(receipt.fetchedAt)-Date.parse(receipt.detail.endedAt)}:null];
+    }));
+    const a=first.openDota?.detail,b=first.stratz?.detail;
+    const detailsAgree=a&&b?a.lineupSha256===b.lineupSha256&&a.startedAt===b.startedAt&&
+      a.radiantTeamId===b.radiantTeamId&&a.direTeamId===b.direTeamId:null;
+    return {...row,first,detailsAgree,timingComparison:detailsAgree?compareSlots(first,row.attempts):null};
+  });
+  const accepted=compared.filter(r=>!r.conflict);
+  const paired=accepted.filter(r=>r.first.openDota&&r.first.stratz);
+  const agreeing=paired.filter(r=>r.detailsAgree);
+  const classified=agreeing.filter(r=>r.timingComparison!=='uncertain');
+  const differences=classified.map(r=>Date.parse(r.first.stratz.fetchedAt)-Date.parse(r.first.openDota.fetchedAt)).sort((a,b)=>a-b);
+  const middle=Math.floor(differences.length/2);
+  const median=differences.length?(differences[Math.floor((differences.length-1)/2)]+differences[middle])/2:null;
+  const count=group=>agreeing.filter(r=>r.timingComparison===group).length;
+  return {maps:rows.length,conflicts:rows.length-accepted.length,
+    complete:Object.fromEntries(sources.map(s=>[s,accepted.filter(r=>r.first[s]).length])),
+    comparison:{paired:paired.length,agreeing:agreeing.length,disagreeing:paired.length-agreeing.length,
+      openDotaOnly:accepted.filter(r=>r.first.openDota&&!r.first.stratz).length,
+      stratzOnly:accepted.filter(r=>r.first.stratz&&!r.first.openDota).length,
+      noComplete:accepted.filter(r=>!r.first.openDota&&!r.first.stratz).length,
+      sameSlot:count('same_slot'),openDotaEarlier:count('openDota_earlier'),stratzEarlier:count('stratz_earlier'),
+      uncertain:count('uncertain'),medianStratzMinusOpenDotaMs:median},
+    rows:compared};
+}
+
+function compareSlots(first,attempts) {
+  const {openDota,stratz}=first;
+  if(openDota.slot===stratz.slot)return 'same_slot';
+  const [earlier,later]=openDota.slot<stratz.slot?[openDota,stratz]:[stratz,openDota];
+  // An absent or failed request in the earlier slot cannot document a lead.
+  const partial=attempts.some(a=>a.source===later.source&&a.slot===earlier.slot&&
+    a.detail?.resultMatches&&a.detail.durationMatches&&!a.detail.fullLineups);
+  return partial?earlier.source+'_earlier':'uncertain';
 }

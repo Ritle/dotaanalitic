@@ -155,11 +155,13 @@ async function poll() {
 
 if(mode==='report'){
   const history=await journal(true);
-  const elapsed=Math.max(0,Math.floor((Math.min(Date.now(),end)-start)/step));
+  const now=Date.now();
+  const elapsed=Math.max(0,Math.floor((Math.min(now,end)-start)/step));
   const elapsedSet=new Set(history.slots.filter(s=>s<elapsed));
-  const result={format:'dl30-parallel-timing-report-v1',planSha,elapsedSlots:elapsed,
+  const result={format:'dl30-parallel-timing-report-v1',planSha,state:now<start?'not_started':now<end?'collecting':'window_closed',elapsedSlots:elapsed,
     missedSlots:elapsed-elapsedSet.size,graphSuccess:history.graphs.filter(g=>g.bodySha256).length,
     ...summarize(timingState(history.graphs,history.details))};
   await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx',mode:0o600});
-  console.log(JSON.stringify({maps:result.maps,complete:result.complete,elapsedSlots:elapsed,missedSlots:result.missedSlots}));
+  console.log(JSON.stringify({state:result.state,maps:result.maps,complete:result.complete,
+    comparison:result.comparison,elapsedSlots:elapsed,missedSlots:result.missedSlots}));
 }else console.log(JSON.stringify(await poll()));
