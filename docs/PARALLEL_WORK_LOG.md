@@ -4,7 +4,15 @@
 
 ## Активные задачи
 
-**2026-12-02 · ПК1 · В работе S1-08.** База 570f802. Сверка сеток Valve 20250/20389 с завершёнными сериями PandaScore 22217 по участникам и времени. Область: tools/research, docs/evidence, документы сравнения и передачи.
+**2026-12-02 · ПК1 · S1-08 · Готово к интеграции.** Коммит 85f9877 поверх 570f802. Сверены обе сетки Valve. Для PandaScore 22217 в Valve 20389 совпали пары и число карт всех шести сыгранных встреч; семь сегментов, 14 карт. В 20250 нет опубликованных серий. Воспроизведение на обратной копии побайтово совпало с docs/evidence/blast-ix-china-qualifier-brackets.json. Следующий шаг — сверка кандидатов для владельца в форме по запросу.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get 4fb299007dac4c9e5408f10ba530cba750220a9a6a97cbefee2b332ac2d6b82b .tools/blast-qualifier-grids-85f9877.bundle
+git bundle verify .tools/blast-qualifier-grids-85f9877.bundle
+git fetch .tools/blast-qualifier-grids-85f9877.bundle refs/heads/series/bo3-1win-archive-replay:refs/remotes/pc1/blast-qualifier-grids
+```
+
+Исходный пакет SHA-256 `e793d42d8e30b298cde48de43e386a0b779379db5fce042d06c734dbdf846460`. После интеграции команды получения и воспроизведения приведены в docs/S1_08_TEAM_COMPARE.md.
 
 **2026-12-02 · ПК1 · S1-08 · Готово к интеграции.** Коммит 570f802 поверх 268ff44. Форма предлагает период закрытого этапа по PandaScore и варианты игровой лиги из локального каталога OpenDota. Сверка на источниках: DreamLeague 30 China — 20359, BLAST Slam IX China — 20250 и 20389. Проверены API и сохранение в тестовой БД, оба сценария выбора в Chromium, типы и сборка. Следом ПК1 проверяет, как различить две лиги BLAST по сеткам Valve.
 
