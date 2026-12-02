@@ -4,7 +4,13 @@
 
 ## Активные задачи
 
-**2026-12-02 · ПК1 · В работе S1-08.** База d18a9b6. Пояснения причин в отчёте сверки лиг, API и QualifierCollection, регрессионные проверки.
+**2026-12-02 · ПК1 · S1-08 · Готово к интеграции.** Коммит f11e5a0 поверх d18a9b6. Под итогом лиги видны причина, серии Valve, игровая команда и ID встречи PandaScore, когда установлена. Проверены модульные сценарии, API с PostgreSQL, Chromium и повтор архива BLAST (6 встреч и 14 карт). Следом ПК1 добавит переход к редактированию организации при однозначном ID PandaScore.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get 233065558b0c7b5bbac94c01f8c1e6b6c8d24725e17a333fa9769f9494728117 .tools/qualifier-diagnostics-f11e5a0.bundle
+git bundle verify .tools/qualifier-diagnostics-f11e5a0.bundle
+git fetch .tools/qualifier-diagnostics-f11e5a0.bundle refs/heads/series/bo3-1win-archive-replay:refs/remotes/pc1/qualifier-diagnostics
+```
 
 **2026-12-02 · ПК1 · S1-08 · Готово к интеграции.** Коммит d18a9b6 поверх ecc24a0. Сверка сеток перечитывает решения владельца на каждый запрос. Проверены переименование, две подтверждённые стороны и отзыв без повторной загрузки сеток. В архиве BLAST с текущими решениями — 6/6 встреч, 14 карт, одна встреча со связью одной стороны. Следом ПК1 выводит причину и команду при неоднозначной привязке.
 
