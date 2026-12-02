@@ -4,7 +4,13 @@
 
 ## Активные задачи
 
-**2026-12-02 · ПК1 · В работе S1-08.** База f11e5a0. Переход из отчёта лиг к существующему редактору организации, API, страница турнира и регрессионные проверки.
+**2026-12-02 · ПК1 · S1-08 · Готово к интеграции.** Коммит 4e2244b поверх f11e5a0. Из расхождения можно открыть редактор организации при однозначном ID PandaScore и готовой форме команды. Проверены фокус и правильная команда в Chromium, неоднозначное название в API и повтор BLAST (6 встреч и 14 карт). Следом ПК1 добавит обновление открытого отчёта после сохранения.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get ce1581f5684e6f0f6bb07260125c225d33dbb89409f1ec70b6c876590991e1a6 .tools/qualifier-editor-4e2244b.bundle
+git bundle verify .tools/qualifier-editor-4e2244b.bundle
+git fetch .tools/qualifier-editor-4e2244b.bundle refs/heads/series/bo3-1win-archive-replay:refs/remotes/pc1/qualifier-editor
+```
 
 **2026-12-02 · ПК1 · S1-08 · Готово к интеграции.** Коммит f11e5a0 поверх d18a9b6. Под итогом лиги видны причина, серии Valve, игровая команда и ID встречи PandaScore, когда установлена. Проверены модульные сценарии, API с PostgreSQL, Chromium и повтор архива BLAST (6 встреч и 14 карт). Следом ПК1 добавит переход к редактированию организации при однозначном ID PandaScore.
 
