@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import {ref,onBeforeUnmount} from 'vue';
+import {ref,onBeforeUnmount,watch} from 'vue';
 import {BracketCheckSchema,QualifierStageStatusSchema,QualifierSuggestionSchema,type QualifierBindingSchema} from '../../../api/src/modules/upcoming/qualifier-contract';
 import {ownerAuth} from '../auth';
 import {readCatalog,dateLabel} from '../catalog';
-const props=defineProps<{tournamentId:string;label:string;organizationEditors:ReadonlySet<string>}>();
+const props=defineProps<{tournamentId:string;label:string;organizationEditors:ReadonlySet<string>;organizationRevision:number}>();
 const emit=defineEmits<{editOrganization:[pandaTeamId:string]}>();
 const stage=ref<ReturnType<typeof QualifierStageStatusSchema.parse>['stage']>(null);
 const league=ref(''),label=ref(props.label),url=ref(''),from=ref(''),until=ref(''),exclusive=ref(false);
@@ -15,6 +15,8 @@ const suggestion=ref<ReturnType<typeof QualifierSuggestionSchema.parse>|null>(nu
 const suggesting=ref(false),suggestionFailed=ref(false);
 const comparison=ref<ReturnType<typeof BracketCheckSchema.parse>|null>(null);
 const comparing=ref(false),comparisonError=ref('');
+const refreshedAfterEdit=ref(false);
+let checkVersion=0;
 const bracketIssueLabels:Record<NonNullable<typeof comparison.value>['candidates'][number]['issues'][number]['reason'],string>={
   missing_team:'Сетка не позволяет определить обе команды',
   shared_organization_id:'Один игровой ID привязан к нескольким организациям PandaScore',
@@ -28,15 +30,28 @@ const bracketIssueLabels:Record<NonNullable<typeof comparison.value>['candidates
   map_count:'Число сыгранных карт расходится',
   map_details:'Данные о картах неполные или противоречивые',
 };
-async function checkBrackets(){
-  if(comparing.value)return;
-  comparing.value=true;comparisonError.value='';comparison.value=null;
+async function checkBrackets(afterEdit=false){
+  if(comparing.value&&!afterEdit)return;
+  const version=++checkVersion;
+  comparing.value=true;comparisonError.value='';refreshedAfterEdit.value=false;
   try{
-    comparison.value=await readCatalog(path+'/check-brackets',BracketCheckSchema,lifetime.signal,{method:'POST',
+    const report=await readCatalog(path+'/check-brackets',BracketCheckSchema,lifetime.signal,{method:'POST',
       headers:{'Content-Type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:'{}'});
-  }catch{if(!lifetime.signal.aborted)comparisonError.value='Не удалось сверить сетки. Можно повторить запрос.';}
-  finally{comparing.value=false;}
+    if(version!==checkVersion||lifetime.signal.aborted)return;
+    if(report.finished===null&&comparison.value?.finished!=null)throw new Error('Qualifier report unavailable');
+    comparison.value=report;
+    refreshedAfterEdit.value=afterEdit&&report.finished!==null;
+  }catch{
+    if(version===checkVersion&&!lifetime.signal.aborted){
+      comparisonError.value=comparison.value
+        ?'Не удалось обновить сверку. Показан предыдущий отчёт. Повторите запрос.'
+        :'Не удалось сверить сетки. Можно повторить запрос.';
+    }
+  }finally{if(version===checkVersion)comparing.value=false;}
 }
+watch(()=>props.organizationRevision,()=>{
+  if(!stage.value&&(comparison.value||comparing.value))void checkBrackets(true);
+});
 async function suggest(){
   suggesting.value=true;
   try{
@@ -111,10 +126,11 @@ const reasons:Record<string,string>={pending:'Ожидает фоновой пр
      </div>
     </fieldset>
     <template v-if="suggestion.candidates.length && suggestion.period">
-     <button type="button" :disabled="comparing" @click="checkBrackets">Сверить по сыгранным встречам</button>
-     <p v-if="comparing" role="status">Сверяем встречи PandaScore с игровыми сетками Valve…</p>
+     <button type="button" :disabled="comparing" @click="checkBrackets()">Сверить по сыгранным встречам</button>
+     <p v-if="comparing" role="status">{{comparison?'Обновляем отчёт сверки…':'Сверяем встречи PandaScore с игровыми сетками Valve…'}}</p>
      <p v-if="comparisonError" role="alert">{{comparisonError}}</p>
-     <section v-if="comparison" aria-label="Сверка игровых лиг" aria-live="polite">
+     <section v-if="comparison" aria-label="Сверка игровых лиг" aria-live="polite" :aria-busy="comparing">
+      <p v-if="refreshedAfterEdit" role="status">Сверка обновлена после изменения привязки.</p>
       <p v-if="comparison.period">Период PandaScore · {{dateLabel(comparison.period.fromAt)}} — {{dateLabel(comparison.period.untilAt)}} · источники запрошены {{dateLabel(comparison.checkedAt)}}</p>
       <p v-if="comparison.finished===null">Полный список встреч для сверки недоступен.</p>
       <p v-else-if="!comparison.finished">В PandaScore пока нет сыгранных встреч для сверки.</p>

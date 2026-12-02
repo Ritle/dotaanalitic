@@ -57,6 +57,7 @@ const historyTeamIds=computed(()=>Object.fromEntries(Object.entries(prepared.val
 })));
 const source=ref(''),fresh=ref(false),rosterHash=ref('');
 const organizationRequest=ref<{teamId:string;sequence:number}>();
+const organizationRevision=ref(0);
 const organizationEditors=computed(()=>new Set(teams.value.flatMap(({providerTeamId:id})=>{
  const team=prepared.value[id];
  return owner.value&&fresh.value&&!errors.value[id]&&team&&
@@ -195,6 +196,7 @@ async function saved(id:string){
  savedTeam.value=id;expanded.value='';await prepare(id,controller.signal);await invalidateMatchCatalogues();
 }
 async function resetHistory(id:string){
+ organizationRevision.value++;
  if(expanded.value===id)expanded.value='';
  delete prepared.value[id];
  resetTeam.value=id;
@@ -202,6 +204,7 @@ async function resetHistory(id:string){
  await prepare(id,controller.signal);
 }
 async function confirmedHistory(id:string,organization:NonNullable<TournamentTeamRolesPreparation['historyOrganization']>){
+ organizationRevision.value++;
  const team=prepared.value[id];
  if(!team)return;
  team.historyOrganization=organization;
@@ -234,7 +237,7 @@ function historyFinished(id:string){
   <p v-else-if="!options.length&&!loadingOptions&&!tournament">В расписании пока нет турниров. <RouterLink to="/upcoming">Открыть расписание</RouterLink></p>
   <section v-if="tournament" class="panel">
    <QualifierCollection v-if="owner&&selectedTournament" :key="tournament" :tournament-id="tournament" :label="selectedTournament.label"
-    :organization-editors="organizationEditors" @edit-organization="openOrganization" />
+    :organization-editors="organizationEditors" :organization-revision="organizationRevision" @edit-organization="openOrganization" />
    <button v-if="owner" type="button" :disabled="loading||editing" @click="load(true)">Обновить заявки</button>
    <p v-if="editing" class="hint">Обновить заявки можно после закрытия редакторов.</p>
    <p v-if="source" class="hint">Заявки PandaScore · {{dateLabel(source)}}</p>

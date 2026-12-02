@@ -25,7 +25,12 @@ test.beforeEach(async()=>{
  const fixture=syntheticCatalogue(),players=fixture.players.map((p,i)=>({...p,name:`Synthetic Player ${String(i+1).padStart(2,'0')}`}));
  api=await buildApp(readConfig({DATABASE_URL:database.url,WEB_ORIGIN:'http://127.0.0.1:5179',PANDASCORE_API_TOKEN:scheduleToken}),{
   db:database.db,logger:false,playerHistoryProvider:()=>syntheticPlayerHistory({mode:'empty'}),catalogueProvider:async key=>{
-   calls.push(key);if(key!=='registry')throw Error('Unexpected external search in automatic preparation');
+   calls.push(key);
+   if(key==='team:311'){
+    const rawBody=JSON.stringify({team_id:311,name:'Second'});
+    return {rawBody,source:{endpoint:'/teams/311',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
+   }
+   if(key!=='registry')throw Error('Unexpected external search in automatic preparation');
    const rawBody=JSON.stringify(players.map((p,i)=>({...p,name:ambiguous&&(i===0||i===6)?'Synthetic Twin':p.name})));
    return {rawBody,source:{endpoint:'/proPlayers',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
   },qualifierGrids:()=>new ArchiveEvidenceClient({raw:async url=>{
@@ -54,12 +59,14 @@ async function open(page:Page){
  await page.getByRole('link',{name:'Предстоящие матчи →'}).click();await page.getByRole('button',{name:'Выбрать',exact:true}).click();
 }
 const card=(page:Page,slot:string)=>page.getByRole('article',{name:'Выбранный состав '+slot,exact:true});
-test('ambiguous qualifier suggestions require an explicit league selection',async({page})=>{
+test('qualifier report refreshes after saving and revoking a team link',async({page})=>{
+ test.setTimeout(60_000);
  await sql`INSERT INTO teams(opendota_team_id,name) VALUES(310,'Previous name'),(311,'Second')`.execute(database.db);
  const decision=async(panda:number,native:number)=>sql`INSERT INTO tournament_history_organizations
   (owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids)
   SELECT id,${panda},${native},70000,repeat('1',64),ARRAY[1001,1002]::bigint[] FROM app_users WHERE login='synthetic-auto-roster'`.execute(database.db);
  await decision(74001,310);
+ await decision(74002,311);
  await sql`INSERT INTO provider_reference_snapshots(provider,endpoint,adapter_version,payload_sha256,fetched_at,source_payload)
   VALUES('opendota','/leagues','synthetic',repeat('2',64),now(),
   '[{"leagueid":"12345","name":"Example League III China Qualifier"},{"leagueid":"67890","name":"Example League III China Qualifier"}]'::jsonb)`.execute(database.db);
@@ -75,13 +82,14 @@ test('ambiguous qualifier suggestions require an explicit league selection',asyn
  const report=page.getByRole('region',{name:'Сверка игровых лиг'});
  await expect(report).toContainText('сетка Valve пуста',{timeout:15000});
  await expect(report).toContainText('Совпали 1 из 1 встреч · карт 2');
- await expect(report).toContainText('по ID одной команды и названию другой — 1');
- await decision(74002,311);
- await page.getByRole('button',{name:'Сверить по сыгранным встречам'}).click();
  await expect(report).toContainText('по подтверждённым ID обеих команд — 1');
- await sql`UPDATE tournament_history_organizations SET revoked_at=now() WHERE panda_team_id=74002`.execute(database.db);
- await page.getByRole('button',{name:'Сверить по сыгранным встречам'}).click();
+ await expect(league).toHaveValue('');
+ await choice.check();
+ const beta=page.locator('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta',exact:true})});
+ await beta.getByText('Неверная организация?',{exact:true}).click();
+ await beta.getByRole('button',{name:'Отменить привязку'}).click();
  await expect(report).toContainText('Совпали 0 из 1 встреч · карт 0');
+ await expect(report).toContainText('Сверка обновлена после изменения привязки.');
  await report.getByText('Причины расхождений',{exact:true}).click();
  const details=report.locator('details[open]');
  await expect(details).toBeVisible();
@@ -90,14 +98,27 @@ test('ambiguous qualifier suggestions require an explicit league selection',asyn
  const edit=details.getByRole('button',{name:'Редактировать организацию — Second'});
  await expect(details.getByRole('button',{name:/Редактировать организацию/})).toHaveCount(1);
  await edit.click();
- const beta=page.locator('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta',exact:true})});
  const editor=beta.getByText('Выбрать организацию вручную',{exact:true});
  await expect(editor).toBeFocused();
- await expect(beta.getByRole('searchbox',{name:'Название или ID OpenDota'})).toBeVisible();
+ const search=beta.getByRole('searchbox',{name:'Название или ID OpenDota'});
+ await search.fill('311');
+ await beta.getByRole('button',{name:'Найти в OpenDota',exact:true}).click();
+ await beta.getByRole('button',{name:'Second · ID 311'}).click();
+ await beta.getByRole('button',{name:'Сохранить источник истории'}).click();
+ await expect(report).toContainText('Совпали 1 из 1 встреч · карт 2');
+ await expect(report).toContainText('Сверка обновлена после изменения привязки.');
+ await expect(report.getByText('Причины расхождений',{exact:true})).toHaveCount(0);
+ await page.route('**/closed-qualifier/check-brackets',route=>route.fulfill({status:503}),{times:1});
+ await page.getByRole('button',{name:'Сверить по сыгранным встречам'}).click();
+ await expect(page.getByText(/Показан предыдущий отчёт/)).toBeVisible();
+ await expect(report).toContainText('Совпали 1 из 1 встреч · карт 2');
+ await page.getByRole('button',{name:'Сверить по сыгранным встречам'}).click();
+ await expect(page.getByText(/Показан предыдущий отчёт/)).toHaveCount(0);
+ await expect(report).toHaveAttribute('aria-busy','false');
  const alpha=page.locator('article').filter({has:page.getByRole('heading',{name:'Синтетическая Alpha',exact:true})});
  await expect(alpha.getByRole('button',{name:'Отменить привязку'})).toBeHidden();
  expect(calls.filter(c=>c.startsWith('qualifier-grid-')).sort()).toEqual(['qualifier-grid-12345','qualifier-grid-67890']);
- await expect(league).toHaveValue('');await choice.check();await expect(league).toHaveValue('67890');
+ await expect(league).toHaveValue('67890');
  await expect(page.getByRole('button',{name:'Подтвердить этап и включить автосбор'})).toBeDisabled();
 });
 test('owner enables and disconnects automatic qualifier collection from the tournament page',async({page})=>{
