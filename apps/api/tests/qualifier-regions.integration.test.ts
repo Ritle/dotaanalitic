@@ -26,14 +26,18 @@ it('collects only reviewed regional maps across overlapping periods and preserve
     expect((await get('/api/v1/upcoming/closed-qualifier-selections')).map((r:{id:string})=>r.id))
       .toEqual(expect.arrayContaining(['22193','22177','22178','22179','22180']));
     // Independent digest of the 86 stage/map/series/side tuples in the source packet.
-    const tuples=await sql<{ids:string[]}>`SELECT ARRAY[m.tournament_id,m.match_id,m.series_id,m.radiant_team_id,m.dire_team_id]::text[] AS ids
-      FROM closed_qualifier_selection_maps m JOIN closed_qualifier_selections r USING(tournament_id)
-      WHERE r.source_sha='6fee12bb140951153d2f36ee9a3ecde432ae52dc481b294ff36d48a29ba66bc3' ORDER BY match_id`.execute(db);
-    expect(createHash('sha256').update(JSON.stringify(tuples.rows.map(row=>row.ids))).digest('hex'))
-      .toBe('b6e6cfc874c243b9e5eb8806caf482e691459f4cbe82260f15e1029d6d2c94ad');
+    const original='6fee12bb140951153d2f36ee9a3ecde432ae52dc481b294ff36d48a29ba66bc3',expanded='6d881e7ba09e05ac9a437c3ca5056b251f904c317f3ef86b0f79089429417787';
+    const membershipDigest=async(sha:string)=>{
+      const tuples=await sql<{ids:string[]}>`SELECT ARRAY[tournament_id,match_id,series_id,radiant_team_id,dire_team_id]::text[] AS ids
+        FROM closed_qualifier_selection_maps WHERE membership_sha=${sha} ORDER BY match_id`.execute(db);
+      return createHash('sha256').update(JSON.stringify(tuples.rows.map(row=>row.ids))).digest('hex');
+    };
+    expect(await membershipDigest(original)).toBe('b6e6cfc874c243b9e5eb8806caf482e691459f4cbe82260f15e1029d6d2c94ad');
+    expect(await membershipDigest(expanded)).toBe('b223731fa6a81eb08e75dde533eecf03ccb9fc2440638d263a3f67700d5e5718');
     const china=path('22193'),west=path('22179'),mapId='9045856713';
     const {selection}=await get(west);
-    expect(selection.mapCount).toBe(26);
+    expect(selection).toMatchObject({mapCount:28,revision:expanded});
+    expect((await post(west+'/reviewed',{revision:original})).statusCode).toBe(409);
     expect((await post(west+'/reviewed',{revision:'0'.repeat(64)})).statusCode).toBe(409);
     expect((await post(china+'/reviewed',{revision:selection.revision,ids:[mapId]})).statusCode).toBe(400);
     const wide={leagueId:'20359',label:'Synthetic wide period',bracketUrl:'https://example.test/bracket',
@@ -43,7 +47,7 @@ it('collects only reviewed regional maps across overlapping periods and preserve
     const bound=await Promise.all([enable(china),enable(west),enable(west)]);
     expect(bound.map(r=>r.statusCode)).toEqual([200,200,200]);
     const [cn,we,repeat]=bound.map(r=>r.json().stage);
-    expect(repeat.id).toBe(we.id);expect([cn.pending,we.pending]).toEqual([17,26]);
+    expect(repeat.id).toBe(we.id);expect([cn.pending,we.pending]).toEqual([32,28]);
     const membership=await sql<{stage:string}>`SELECT stage_id AS stage FROM closed_qualifier_candidates WHERE match_id=${mapId}`.execute(db);
     expect(membership.rows).toEqual([{stage:we.id}]);
     // Run only the example map with synthetic detail replies; any window discovery is an error.
@@ -61,6 +65,9 @@ it('collects only reviewed regional maps across overlapping periods and preserve
     expect(await tick()).toBe('source_conflict');
     await post(west+'/review',{stageId:we.id,matchId:mapId,action:'retry'});series='1154892';
     expect(await tick()).toBe('verified');expect(await tick()).toBe('idle');expect(discoveries).toBe(0);
+    const receipt=await sql<{source:string}>`SELECT evidence#>>'{sources,membership,sourceSha}' AS source
+      FROM closed_qualifier_candidates WHERE stage_id=${we.id} AND match_id=${mapId}`.execute(db);
+    expect(receipt.rows[0]?.source).toBe(original);
     expect((await get(china)).stage.verified).toBe(0);
     const q={...compareInput(),fromAt:selection.fromAt,cutoffAt:selection.untilAt};
     await sql`UPDATE teams SET opendota_team_id=10291652 WHERE id=${q.teamAId}`.execute(db);

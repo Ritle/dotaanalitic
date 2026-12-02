@@ -128,11 +128,11 @@ test('owner connects archived regional qualifiers independently of the current s
  await page.getByText('Завершённые квалификации',{exact:true}).click();
  const selector=page.getByRole('combobox',{name:'Закрытый отбор',exact:true});
  await selector.selectOption('22193');
- await expect(page.getByText(/карт в проверенном списке: 17/)).toBeVisible();
+ await expect(page.getByText(/карт в проверенном списке: 32/)).toBeVisible();
  const enable=page.getByRole('button',{name:'Подключить проверенные карты'});
- await enable.click();await expect(page.getByText(/в очереди 17/)).toBeVisible();
- await selector.selectOption('22179');await enable.click();await expect(page.getByText(/в очереди 26/)).toBeVisible();
- await selector.selectOption('22193');await expect(page.getByText(/в очереди 17/)).toBeVisible();
+ await enable.click();await expect(page.getByText(/в очереди 32/)).toBeVisible();
+ await selector.selectOption('22179');await enable.click();await expect(page.getByText(/в очереди 28/)).toBeVisible();
+ await selector.selectOption('22193');await expect(page.getByText(/в очереди 32/)).toBeVisible();
  await page.getByRole('button',{name:'Отключить этап'}).click();await expect(enable).toBeVisible();
 });
 test('owner enables and disconnects automatic qualifier collection from the tournament page',async({page})=>{

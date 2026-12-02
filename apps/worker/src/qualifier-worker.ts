@@ -35,9 +35,8 @@ export async function collectQualifiers(db:Db,od:()=>Pick<OpenDotaClient,'getMat
   }
   const {rows:[row]}=await sql<Stage & {matchId:string;discovery:string;discoveredAt:Date;selection:string|null;
     revision:string|null;series:string|null;radiant:string|null;dire:string|null}>`WITH due AS (
-    SELECT c.stage_id,c.match_id,s.selection_id,r.source_sha,m.series_id,m.radiant_team_id,m.dire_team_id
+    SELECT c.stage_id,c.match_id,s.selection_id,m.membership_sha,m.series_id,m.radiant_team_id,m.dire_team_id
     FROM closed_qualifier_candidates c JOIN closed_qualifier_stages s ON s.id=c.stage_id
-    LEFT JOIN closed_qualifier_selections r ON r.tournament_id=s.selection_id
     LEFT JOIN closed_qualifier_selection_maps m ON m.tournament_id=s.selection_id AND m.match_id=c.match_id
     WHERE s.enabled AND c.evidence IS NULL AND c.status NOT IN ('outside_window','dismissed') AND c.next_check<=now()
       AND (s.selection_id IS NULL OR m.match_id IS NOT NULL)
@@ -46,7 +45,7 @@ export async function collectQualifiers(db:Db,od:()=>Pick<OpenDotaClient,'getMat
     FROM due,closed_qualifier_stages s WHERE c.stage_id=due.stage_id AND c.match_id=due.match_id AND s.id=c.stage_id
     RETURNING s.id,s.league_id AS league,s.starts_at AS "from",s.ends_at AS until,c.next_check::text AS lease,
       c.match_id AS "matchId",c.discovery_sha AS discovery,c.discovered_at AS "discoveredAt",due.selection_id AS selection,
-      due.source_sha AS revision,due.series_id AS series,due.radiant_team_id AS radiant,due.dire_team_id AS dire`.execute(db);
+      due.membership_sha AS revision,due.series_id AS series,due.radiant_team_id AS radiant,due.dire_team_id AS dire`.execute(db);
   if(!row)return 'idle';
   const current=sql`stage_id=${row.id} AND match_id=${row.matchId} AND next_check=${row.lease}
     AND EXISTS(SELECT 1 FROM closed_qualifier_stages WHERE id=${row.id} AND enabled)`;
