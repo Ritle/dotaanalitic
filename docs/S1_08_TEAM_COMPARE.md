@@ -10,13 +10,21 @@ Default:90 дней до серверного snapshotAt. Future cutoff/from>=cu
 
 POST выбран для двух manual lineups в body; GET compare, ранее описанный как planned пример, не реализован параллельным вторым контрактом. Все endpoints остаются под session guard; POST также требует same-origin/CSRF, response no-store. Контроллер валидирует Zod, отвечает400 на некорректные IDs/пересечения/время и404 на неизвестную организацию. Никакого network provider request при сравнении.
 
+## Подтверждённая история организации OpenDota
+
+Если выбрана запись из каталога PandaScore, сервер ищет действующее подтверждение владельца для этого внешнего ID. Учитываются записи каталога и подтверждения с временем не позже среза отчёта. Сервер читает только локальную базу. Совпадение имени служит подсказкой при подготовке турнира и не используется как подтверждение в сравнении.
+
+При наличии связи отчёт использует локальный ID организации OpenDota для статистики организации, её точной пятёрки, хронологической силы и очных встреч. Поля `input.teamAId`, `input.teamBId` и `organizationId` сохраняют выбранные записи. Поле `historyOrganization` возвращает ID источника, имя, решение владельца и время подтверждения. Интерфейс показывает источник рядом с цифрами организации. Если обе записи указывают на одну организацию, API возвращает 400. После отзыва подтверждения отчёт снова использует выбранную запись.
+
+История текущей пятёрки по всем организациям по-прежнему определяется по пяти аккаунтам. Историю организации можно увидеть и при нуле совместных карт у этой пятёрки. Отчёт является описательным.
+
 ## Выборки
 
 - Организация: все eligible карты выбранного периода/patch/league; отдельно последние20, native Radiant/Dire и opponent ID breakdown. История организации не называется текущей пятёркой. WR — raw observed wins/N, N0→null, без decay/smoothing/50-50.
 - Точная выбранная пятёрка в этой организации: только5 подтверждённых source-account identities на native slots, совпавшие с выбранным fingerprint. Старые победы другой пятёрки не наследуются. Неизвестный/непроверенный input→N=null; известная пятёрка без наблюдений→N0/WRnull.
 - Пятёрка/co-play через любые организации: existing roster builder, exact-five/10 unordered pairs/personal/confirmed-role counts/churn. from/cutoff/patch/league применяются к загруженному корпусу;90-day freshness — пересечение с выбранным периодом. Role slots пользователя не объявляются историческими ролями.
 - Патч на дату cutoff: resolvePatchAt по reviewed registry на текущий snapshot (retrospective display), без provider-code/catalog fallback. Нет verified patch→currentPatch=null и warning, raw period работает. При explicit patch filter current-patch row — его пересечение с этим фильтром.
-- H2H организаций: только фактические карты между двумя выбранными team IDs, единица=map, startedAt<cutoff и completed<=cutoff. Счёт серии не используется. Raw итог считает всё окно; UI показывает последние100 строк и omittedMaps.
+- H2H организаций — фактические карты между ID истории обеих сторон. Один результат соответствует одной карте. В выборку входят карты со `startedAt < cutoff` и `completedAt <= cutoff`. Итог охватывает всё окно, UI показывает последние 100 строк и число скрытых карт.
 - H2H двух выбранных пятёрок: тот же tag-scoped cohort плюс два точных fingerprint. Неполная historical пятёрка даёт matchesSelectedFives=null и coverage warning, не guessed match. Unknown manual input→итог N=null. Actual participants в строке следуют native slots0–4/128–132; A/B не фиксированы за Radiant/Dire, outcome переводится относительно A.
 
 Pro=true/non-conflict/completion и identity/patch/role/series boundaries переиспользуются. Cached player_id не является identity authority. Nick/current-team flag не склеивают людей. Cross-org player history не становится H2H этих организаций. Pro/unfinished/conflict/global missingness counters ортогональны, не обязаны складываться в denominator одного отчёта.

@@ -59,7 +59,8 @@ test('explicit confirmed comparison separates organization and exact-five histor
   for(let role=1;role<=5;role++)await expect(page.getByLabel(`A: роль игрока ${role}`,{exact:true})).toHaveValue(String(role===1?5:role===5?1:role));
   await expect(confirm(page)).toHaveAttribute('aria-pressed','false');await expect(compare(page)).toBeDisabled();
   await expect(page.getByRole('region',{name:'A: игрок 1',exact:true}).getByRole('status')).toHaveAttribute('data-selected-id',scenarioInput().lineupA[0]!.playerId!);
-  await page.getByLabel('A: роль игрока 1',{exact:true}).selectOption('1');await confirm(page).click();
+  await page.getByLabel('A: роль игрока 1',{exact:true}).selectOption('1');
+  await expect(confirm(page)).toHaveAttribute('aria-pressed','true');
   expect(requests).toHaveLength(0);await compare(page).click();await expect(result(page)).toBeVisible();
   const q=scenarioInput();expect(requests[0]).toEqual({teamAId:q.teamAId,teamBId:q.teamBId,lineupA:q.lineupA,lineupB:q.lineupB});
   const a=result(page).getByRole('article',{name:'Пятёрка A',exact:true});
@@ -98,8 +99,12 @@ test('edits and unconfirmation discard pending results; retry and unavailable re
   await compare(page).click();await expect(page.getByText('Сравниваем подтверждённые пятёрки…',{exact:true})).toBeVisible();
   await page.getByLabel('A: замена игрока 1',{exact:false}).check();await expect(confirm(page)).toHaveAttribute('aria-pressed','false');release();
   await expect(result(page)).toHaveCount(0);await page.unroute('**/api/v1/teams/compare');await confirm(page).click();await compare(page).click();await expect(result(page)).toBeVisible();
-  await confirm(page).click();await expect(result(page)).toHaveCount(0);await expect(compare(page)).toBeDisabled();
-  await confirm(page).click();await page.route('**/api/v1/teams/compare',route=>route.fulfill({status:503,json:{error:{code:'SYNTHETIC_COMPARE_FAILURE'}}}));
+  const role=page.getByLabel('A: роль игрока 1',{exact:true});
+  await role.selectOption('5');
+  await expect(result(page)).toHaveCount(0);await expect(compare(page)).toBeDisabled();
+  await role.selectOption('1');
+  await expect(confirm(page)).toHaveAttribute('aria-pressed','true');
+  await page.route('**/api/v1/teams/compare',route=>route.fulfill({status:503,json:{error:{code:'SYNTHETIC_COMPARE_FAILURE'}}}));
   await compare(page).click();const section=page.getByRole('region',{name:'Сравнение подтверждённых пятёрок',exact:true});await expect(section.getByRole('alert')).toBeVisible();await expect(result(page)).toHaveCount(0);
   await page.unroute('**/api/v1/teams/compare');await section.getByRole('button',{name:'Повторить сравнение пятёрок',exact:true}).click();await expect(result(page)).toBeVisible();
   await page.route('**/api/v1/teams/compare',route=>route.fulfill({json:{status:'unavailable',reason:'WINDOW_TOO_LARGE',maxCandidates:5000,message:'В окне больше 5000 карт. Уточните начальную дату.'}}));

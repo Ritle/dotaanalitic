@@ -155,6 +155,8 @@ S4-01 implemented: ранний router malformed URL →400 VALIDATION_ERROR, ov
 
 S1-08: `POST /teams/compare` — stateless read-only comparison с teamAId/teamBId, manual lineupA/lineupB и optional UTC fromAt/cutoffAt/patchId/leagueId. Требует owner/session/CSRF/no-store. `CompareRequestSchema`/`CompareResponseSchema`: raw organization/recent/current-patch/native-side/opponents, exact-five/cohesion, real H2H и отдельно scoped chronological strength. GET compare из planned API не является вторым реализованным endpoint. [Контракт, denominators и границы](S1_08_TEAM_COMPARE.md).
 
+При действующем подтверждении владельца для выбранной записи PandaScore поле `historyOrganization` указывает на использованную запись OpenDota. Дополнительные параметры запроса для подстановки этого ID не нужны. [Правило применения связи](S1_08_TEAM_COMPARE.md#подтверждённая-история-организации-opendota)
+
 | HTTP | Путь | Смысл |
 |---|---|---|
 | POST | `/auth/login` | Login по паролю |

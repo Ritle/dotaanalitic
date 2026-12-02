@@ -88,7 +88,7 @@ test('explicit candidate weights freeze separately from raw WR and SQL microseco
   for(const hero of [1,2,6,7])await draftRule(database.db,hero,true);
   const weights={version:policy.version,validation:policy.validation,draft:policy.draft};
   const r=ScenarioReportSchema.parse((await create({weights})).json()).report;expect(r.pairs).toMatchObject({allies:[{winRate:0.5,weighted:{status:'computed_candidate'}},{}]});
-  await sql`UPDATE matches SET started_at='2024-01-03'::timestamptz WHERE id=8002`.execute(database.db);
+  await sql`UPDATE matches SET started_at='2024-01-03T00:00:00Z'::timestamptz WHERE id=8002`.execute(database.db);
   await sql`UPDATE matches SET started_at='2024-01-02T23:30:00.000001Z',duration_seconds=1800 WHERE id=8001`.execute(database.db);
   const zero=ScenarioReportSchema.parse((await create()).json()).report;expect(zero.comparison.teamA.organization).toMatchObject({nRaw:0,winRate:null});expect(zero.pairs).toMatchObject({status:'insufficient_data'});
 });

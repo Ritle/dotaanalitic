@@ -1,5 +1,5 @@
 import {sampleEvidence} from '@dota/analytics';
-import {CompareReportSchema,type CompareRequest,type GameRegistry,type StoredAccountEvidence,type ProMapItem,type StrengthReport} from '@dota/contracts';
+import {CompareReportSchema,type CompareRequest,type CompareReport,type GameRegistry,type StoredAccountEvidence,type ProMapItem,type StrengthReport} from '@dota/contracts';
 import {collectProMaps,type ProMapCandidate} from './pro-maps.js';
 import {resolveIdentity} from './identity.js';
 import {resolvePatchAt} from './game-context.js';
@@ -9,7 +9,8 @@ export type StrengthHistory={candidates:StrengthCandidate[];evidence:StoredAccou
 type Input=CompareRequest&{fromAt:string;cutoffAt:string};
 const fingerprint=(ids:readonly (string|null)[])=>ids.every((id):id is string=>id!==null)?[...ids].sort((a,b)=>BigInt(a)<BigInt(b)?-1:1).join(':'):null;
 export function buildCompareReport(input:Input,snapshotAt:string,candidates:readonly ProMapCandidate[],evidence:readonly StoredAccountEvidence[],registry:GameRegistry,
-  identityRevision:string,names:ReadonlyMap<string,string>,strengthHistory:StrengthHistory){
+  identityRevision:string,names:ReadonlyMap<string,string>,strengthHistory:StrengthHistory,
+  historyOrganizations?:ReadonlyMap<string,NonNullable<CompareReport['teamA']['historyOrganization']>>){
   const byAccount=new Map<string,StoredAccountEvidence[]>();
   for(const e of evidence)if(e.fetchedAt<=snapshotAt&&(e.knownAt===null||e.knownAt<=snapshotAt)&&(e.eventAt===null||e.eventAt<=snapshotAt)){
     const group=byAccount.get(e.externalAccountId)??[];group.push(e);byAccount.set(e.externalAccountId,group);
@@ -26,7 +27,8 @@ export function buildCompareReport(input:Input,snapshotAt:string,candidates:read
     resolvePatchAt(registry.patches.filter(p=>p.fetchedAt<=snapshotAt),m.startedAt,snapshotAt).value===input.patchId));
   const sample=(maps:readonly ProMapItem[],known=true)=>({nRaw:known?maps.length:null,wins:known?maps.filter(m=>m.won).length:null,
     winRate:known&&maps.length?maps.filter(m=>m.won).length/maps.length:null,dataUpdatedAt:known?maps.map(m=>m.syncedAt).sort().at(-1)??null:null,sampleEvidence:sampleEvidence(known?maps.length:null)});
-  function team(id:string,lineup:CompareRequest['lineupA']){
+  function team(selectedId:string,lineup:CompareRequest['lineupA']){
+    const historyOrganization=historyOrganizations?.get(selectedId),id=historyOrganization?.teamId??selectedId;
     const scoped=candidates.filter(m=>m.radiantTeamId===id||m.direTeamId===id),query={fromAt:input.fromAt,cutoffAt:input.cutoffAt,patchId:input.patchId,leagueId:input.leagueId,limit:20};
     const collected=collectProMaps('teams',id,query,snapshotAt,scoped,registry,evidence);
     const maps=collected.eligible.map(({targetPlayerSlot:_slot,...m})=>m),cohesion=buildRosterReport(id,{lineup,expectedLineup:null,fromAt:input.fromAt,cutoffAt:input.cutoffAt},
@@ -36,13 +38,14 @@ export function buildCompareReport(input:Input,snapshotAt:string,candidates:read
       buildStrengthReport(id,strengthQuery,snapshotAt,strengthHistory.candidates,strengthHistory.evidence,strengthHistory.identityRevision):
       {...strengthMetadata(id,strengthQuery,snapshotAt),status:'unavailable' as const,reason:'GLOBAL_HISTORY_TOO_LARGE' as const,message:'Глобальная история Elo превышает 5000 карт; raw выборки доступны.'};
     const opponents=new Map<string|null,ProMapItem[]>();for(const m of maps){const group=opponents.get(m.opponentId)??[];group.push(m);opponents.set(m.opponentId,group);}
-    return {maps,report:{organizationId:id,name:names.get(id)??id,organization:sample(maps),recent:sample(maps.slice(0,20)),
+    return {id,maps,report:{organizationId:selectedId,name:names.get(selectedId)??selectedId,
+      ...(historyOrganization?{historyOrganization}:{}),organization:sample(maps),recent:sample(maps.slice(0,20)),
       currentPatch:currentPatch.value===null?null:sample(maps.filter(m=>m.patchId===currentPatch.value)),selectedFiveOrganization:sample(selected,cohesion.actual.fingerprint!==null),
       sides:{radiant:sample(maps.filter(m=>m.side==='radiant')),dire:sample(maps.filter(m=>m.side==='dire'))},
       opponents:[...opponents].map(([opponentId,rows])=>({opponentId,stats:sample(rows)})).sort((a,b)=>(b.stats.nRaw??0)-(a.stats.nRaw??0)),cohesion,strength}};
   }
   const a=team(input.teamAId,input.lineupA),b=team(input.teamBId,input.lineupB),knownFives=a.report.cohesion.actual.fingerprint!==null&&b.report.cohesion.actual.fingerprint!==null;
-  const h2h=a.maps.filter(m=>m.opponentId===input.teamBId).map(m=>{
+  const h2h=a.maps.filter(m=>m.opponentId===b.id).map(m=>{
     const fives=actualFives.get(m.matchId)!,teamAPlayerIds=fives[m.side],teamBPlayerIds=fives[m.side==='radiant'?'dire':'radiant'];
     const af=fingerprint(teamAPlayerIds),bf=fingerprint(teamBPlayerIds);
     return {...m,teamASide:m.side,teamAPlayerIds,teamBPlayerIds,matchesSelectedFives:!knownFives||af===null||bf===null?null:

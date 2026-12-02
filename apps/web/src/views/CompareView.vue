@@ -69,7 +69,10 @@ async function submit(){
     <p class="warning">Победы организации не означают силу нынешней пятёрки. Малое N не гарантирует надёжности. Вероятность победы недоступна.</p>
     <p class="hint">Проценты ниже — наблюдаемый win rate, рядом указан N. Таблицы можно прокручивать вбок.</p>
     <div class="table-scroll"><table aria-label="Показатели двух команд" class="compare-table"><thead><tr><th>Выборка</th><th v-for="col in columns" :key="col.slot">{{col.slot}} · <ReportEntityLabel kind="teams" :id="col.team.organizationId" :name="col.team.name" /></th></tr></thead><tbody>
-      <tr><th>Организация · весь период</th><td v-for="col in columns" :key="col.slot"><CompareStat :stats="col.team.organization" /></td></tr>
+      <tr><th>Организация · весь период</th><td v-for="col in columns" :key="col.slot">
+        <CompareStat :stats="col.team.organization" />
+        <p v-if="col.team.historyOrganization" class="hint">История организации взята из OpenDota · {{col.team.historyOrganization.name}} #{{col.team.historyOrganization.externalTeamId}}</p>
+      </td></tr>
       <tr><th>Организация · последние 20 карт периода</th><td v-for="col in columns" :key="col.slot"><CompareStat :stats="col.team.recent" /></td></tr>
       <tr><th>Организация · патч на дату среза</th><td v-for="col in columns" :key="col.slot"><CompareStat :stats="col.team.currentPatch" /></td></tr>
       <tr><th>Организация · Radiant</th><td v-for="col in columns" :key="col.slot"><CompareStat :stats="col.team.sides.radiant" /></td></tr>

@@ -21,6 +21,30 @@ const playerField=(slot:string,role:number)=>`${slot}: игрок ${role}`;
 async function pick(page:Page,label:string,query:string,id:string){const field=page.getByRole('region',{name:label,exact:true});
  if(await field.getByRole('button',{name:'Заменить',exact:true}).count())await field.getByRole('button',{name:'Заменить',exact:true}).click();
  await field.getByRole('searchbox').fill(query);await field.getByRole('searchbox').press('Enter');await field.locator(`button[data-catalog-id="${id}"]`).click();}
+test('compare shows the confirmed OpenDota organization for a PandaScore catalogue team',async({page})=>{
+  await sql`UPDATE teams SET opendota_team_id=6201 WHERE id=${catalogTeamId}`.execute(database.db);
+  await sql`INSERT INTO teams(id,name) VALUES(9201,'Synthetic Tournament Aurora')`.execute(database.db);
+  await sql`INSERT INTO provider_team_catalogue(provider,external_team_id,team_id,source,recorded_at)
+    VALUES('pandascore',7201,9201,'{}','2023-12-30')`.execute(database.db);
+  await sql`INSERT INTO tournament_history_organizations
+      (owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids,confirmed_at)
+    SELECT id,7201,6201,1,${'a'.repeat(64)},ARRAY[8001,8002]::bigint[],'2024-01-02T23:00:00Z' FROM app_users`.execute(database.db);
+  await page.goto('/login');
+  await page.getByLabel('Логин').fill('synthetic-compare-browser');
+  await page.getByLabel('Пароль').fill(password);
+  await page.getByRole('button',{name:'Войти',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Справочники',exact:true})).toBeVisible();
+  await page.goto('/compare?teamA=9201&teamB=9007199254740994');
+  await page.getByLabel('Сравнение: начало UTC',{exact:true}).fill('2024-01-01T00:00');
+  await page.getByLabel('Сравнение: срез UTC',{exact:true}).fill('2024-01-03T00:00');
+  await page.getByRole('button',{name:'Сравнить команды',exact:true}).click();
+  const table=page.getByRole('table',{name:'Показатели двух команд',exact:true});
+  await expect(table.getByRole('columnheader').nth(1)).toContainText('Synthetic Tournament Aurora');
+  await expect(table.getByRole('row').filter({hasText:'Организация · весь период'})).toContainText('N = 2');
+  await expect(table.getByText('История организации взята из OpenDota · Synthetic Aurora #6201',{exact:true})).toBeVisible();
+  await expect(table.getByRole('row').filter({hasText:'Выбранная пятёрка · эта организация'})).toContainText('N = неизвестно');
+});
+
 test('compare keeps organization, actual H2H and selected fives separate with replacement, missing IDs and mobile layout',async({page})=>{
   const reads:string[]=[];page.on('request',r=>{if(/\/api\/v1\/players\/\d+$/.test(r.url()))reads.push(r.url());});
   await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-compare-browser');await page.getByLabel('Пароль').fill(password);

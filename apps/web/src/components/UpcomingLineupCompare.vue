@@ -70,6 +70,7 @@ const rate=(value:number|null)=>value===null?'нет данных':new Intl.Numb
       <p class="warning">Малое N не гарантирует надёжности. Наблюдаемый win rate — частота прошлых побед. Прогноз недоступен.</p>
       <div class="lineup-columns"><article v-for="col in columns" :key="col.slot" :aria-label="`Пятёрка ${col.slot}`">
         <h4>{{col.slot}} · {{col.team.name.trim()||'Команда без названия'}}</h4>
+        <p v-if="col.team.historyOrganization" class="hint">История организации взята из OpenDota · {{col.team.historyOrganization.name}} #{{col.team.historyOrganization.externalTeamId}}</p>
         <details><summary>Данные организации</summary><p>Внутренний ID: {{col.team.organizationId}}</p></details>
         <p><strong>Личная история игроков</strong> · все организации, только pro-карты</p>
         <div class="table-scroll"><table class="player-overview" :aria-label="`Личная статистика ${col.slot}`"><thead><tr><th>Игрок</th><th>Карт</th><th>Побед</th><th>Доля побед</th></tr></thead><tbody>

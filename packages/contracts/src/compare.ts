@@ -12,7 +12,10 @@ export const CompareRequestSchema=z.object({teamAId:CatalogIdSchema,teamBId:Cata
 });
 export type CompareRequest=z.infer<typeof CompareRequestSchema>;
 const Stats=z.object({nRaw:Count.nullable(),wins:Count.nullable(),winRate:z.number().min(0).max(1).nullable(),dataUpdatedAt:Time.nullable(),sampleEvidence:SampleEvidenceSchema}).strict();
-const Team=z.object({organizationId:CatalogIdSchema,name:z.string(),organization:Stats,recent:Stats,currentPatch:Stats.nullable(),selectedFiveOrganization:Stats,
+const HistoryOrganization=z.object({teamId:CatalogIdSchema,name:z.string(),provider:z.literal('opendota'),
+  externalTeamId:CatalogIdSchema,decisionId:z.uuid(),confirmedAt:Time}).strict();
+const Team=z.object({organizationId:CatalogIdSchema,name:z.string(),historyOrganization:HistoryOrganization.optional(),
+  organization:Stats,recent:Stats,currentPatch:Stats.nullable(),selectedFiveOrganization:Stats,
   sides:z.object({radiant:Stats,dire:Stats}).strict(),opponents:z.array(z.object({opponentId:CatalogIdSchema.nullable(),stats:Stats}).strict()),
   cohesion:RosterReportSchema,strength:StrengthResponseSchema}).strict();
 export const CompareReportSchema=z.object({status:z.enum(['ready','insufficient_data']),scope:z.literal('retrospective_descriptive'),policyVersion:z.literal('team-compare-v1'),

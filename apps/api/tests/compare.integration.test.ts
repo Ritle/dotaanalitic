@@ -47,11 +47,60 @@ test('SQL strict start/completion preserves microsecond cutoff; unknown target p
   const r=CompareReportSchema.parse((await post({...q,cutoffAt:at})).json());expect(r.h2h.organizations.nRaw).toBe(1);
   const unknown=CompareReportSchema.parse((await post({...q,cutoffAt:'2025-01-01T00:00:00.000Z'})).json());expect(unknown.currentPatchId).toBeNull();expect(unknown.teamA.currentPatch).toBeNull();expect(unknown.teamA.organization.nRaw).toBe(2);
 });
+test('uses confirmed organization history at the cutoff while keeping lineup samples separate',async()=>{
+  const q=compareInput(),aliasId='9201',pandaId='7201';
+  await sql`UPDATE teams SET opendota_team_id=6201 WHERE id=${q.teamAId}`.execute(database.db);
+  await sql`INSERT INTO teams(id,name) VALUES(${aliasId},(SELECT name FROM teams WHERE id=${q.teamAId}))`.execute(database.db);
+  await sql`INSERT INTO provider_team_catalogue(provider,external_team_id,team_id,source,recorded_at)
+    VALUES('pandascore',${pandaId},${aliasId},'{}','2023-12-30')`.execute(database.db);
+  const input={...q,teamAId:aliasId};
+  const read=async(request=input)=>CompareReportSchema.parse((await post(request)).json());
+  const unlinked=await read();
+  expect(unlinked.teamA.organization.nRaw).toBe(0);
+  expect(unlinked.teamA.historyOrganization).toBeUndefined();
+  const decision=(await sql<{decision_id:string}>`INSERT INTO tournament_history_organizations
+      (owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids,confirmed_at)
+    SELECT id,${pandaId},6201,1,${'a'.repeat(64)},ARRAY[8001,8002]::bigint[],'2024-01-02T23:00:00Z' FROM app_users
+    RETURNING decision_id`.execute(database.db)).rows[0]!;
+  const early=await read({...input,cutoffAt:'2024-01-02T22:59:59.999Z'});
+  expect(early.teamA.organization.nRaw).toBe(0);
+  const linked=await read();
+  expect(linked.input.teamAId).toBe(aliasId);
+  expect(linked.teamA.organizationId).toBe(aliasId);
+  expect(linked.teamA.historyOrganization).toMatchObject({
+    teamId:q.teamAId,externalTeamId:'6201',decisionId:decision.decision_id,confirmedAt:'2024-01-02T23:00:00.000Z'
+  });
+  expect(linked.teamA.organization).toMatchObject({nRaw:2,wins:1});
+  expect(linked.h2h.organizations.nRaw).toBe(2);
+  expect(linked.h2h.maps.map(map=>map.teamASide)).toEqual(['dire','radiant']);
+  expect(linked.teamA.cohesion.actual.exactFive).toEqual(unlinked.teamA.cohesion.actual.exactFive);
+
+  await sql`UPDATE teams SET opendota_team_id=6202 WHERE id=${q.teamBId}`.execute(database.db);
+  await sql`INSERT INTO teams(id,name) VALUES(9202,'Synthetic second alias')`.execute(database.db);
+  await sql`INSERT INTO provider_team_catalogue(provider,external_team_id,team_id,source,recorded_at)
+    VALUES('pandascore',7202,9202,'{}','2023-12-30')`.execute(database.db);
+  await sql`INSERT INTO tournament_history_organizations
+      (owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids,confirmed_at)
+    SELECT id,7202,6202,1,${'b'.repeat(64)},ARRAY[8001,8002]::bigint[],'2024-01-02T23:00:00Z' FROM app_users`.execute(database.db);
+  const both=await read({...input,teamBId:'9202'});
+  expect(both.teamB.historyOrganization?.teamId).toBe(q.teamBId);
+  expect(both.h2h).toEqual(linked.h2h);
+
+  const changed=await read({...input,lineupA:input.lineupA.map((p,i)=>i===4?{...p,playerId:String(BigInt(catalogPlayerId)+10n),isStandin:true}:p)});
+  expect(changed.teamA.organization.nRaw).toBe(2);
+  expect(changed.teamA.selectedFiveOrganization).toMatchObject({nRaw:0,winRate:null});
+  expect(changed.teamA.cohesion.actual.exactFive.nRaw).toBe(0);
+  expect((await post({...input,teamBId:q.teamAId})).statusCode).toBe(400);
+  await sql`UPDATE tournament_history_organizations SET revoked_at=now() WHERE decision_id=${decision.decision_id}`.execute(database.db);
+  expect((await read()).teamA).toMatchObject({organization:{nRaw:0}});
+  expect((await read()).teamA.historyOrganization).toBeUndefined();
+});
+
 test('global warmup overflow withholds strength independently of bounded raw display cohort',async()=>{
   await sql`INSERT INTO matches(id,started_at,is_pro) SELECT 100000+x,'2023-01-01'::timestamptz,false FROM generate_series(1,5001) x`.execute(database.db);
   const r=CompareReportSchema.parse((await post()).json());expect(r.teamA.organization.nRaw).toBe(2);expect(r.teamA.strength.status).toBe('unavailable');expect(r.teamB.strength.status).toBe('unavailable');
 });
 test('display window over 5000 candidates never returns truncated plausible statistics',async()=>{
-  await sql`INSERT INTO matches(id,started_at,is_pro,radiant_team_id) SELECT 100000+x,'2024-01-01'::timestamptz,false,${catalogTeamId} FROM generate_series(1,5001) x`.execute(database.db);
+  await sql`INSERT INTO matches(id,started_at,is_pro,radiant_team_id) SELECT 100000+x,'2024-01-01T00:00:00Z'::timestamptz,false,${catalogTeamId} FROM generate_series(1,5001) x`.execute(database.db);
   expect((await post()).json()).toMatchObject({status:'unavailable',reason:'WINDOW_TOO_LARGE'});
 });

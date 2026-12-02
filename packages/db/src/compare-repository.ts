@@ -1,5 +1,5 @@
 import {sql} from 'kysely';
-import {CompareRequestSchema,type CompareRequest} from '@dota/contracts';
+import {CompareRequestSchema,type CompareRequest,type CompareReport} from '@dota/contracts';
 import type {Db} from './index.js';
 import {readProMapInventory} from './pro-map-reader.js';
 import {readAccountEvidence} from './identity-repository.js';
@@ -8,13 +8,35 @@ import {buildCompareReport} from './compare-report.js';
 export class CompareQueryError extends Error{}
 export class CompareRepository{
   constructor(private readonly db:Db){}
-  async report(request:CompareRequest){
+  async report(request:CompareRequest,ownerId?:string){
     request=CompareRequestSchema.parse(request);const snapshotAt=new Date().toISOString(),cutoffAt=request.cutoffAt??snapshotAt,
       fromAt=request.fromAt??new Date(Math.max(0,Date.parse(cutoffAt)-90*86400000)).toISOString(),input={...request,fromAt,cutoffAt};
     if(cutoffAt>snapshotAt||fromAt>=cutoffAt)throw new CompareQueryError('invalid_compare_window');
     return this.db.transaction().setIsolationLevel('repeatable read').execute(async trx=>{
-      const names=(await sql<{id:string;name:string}>`SELECT id,name FROM teams WHERE id=ANY(${[input.teamAId,input.teamBId]}::bigint[])`.execute(trx)).rows;
+      const selectedIds=[input.teamAId,input.teamBId];
+      const names=(await sql<{id:string;name:string}>`SELECT id,name FROM teams WHERE id=ANY(${selectedIds}::bigint[])`.execute(trx)).rows;
       if(names.length!==2)return null;
+      const historyOrganizations=new Map<string,NonNullable<CompareReport['teamA']['historyOrganization']>>();
+      if(ownerId){
+        const {rows}=await sql<{
+          selectedId:string;teamId:string;name:string;externalTeamId:string;decisionId:string;confirmedAt:Date
+        }>`
+          SELECT catalogue.team_id AS "selectedId", history.id AS "teamId", history.name,
+            decision.opendota_team_id AS "externalTeamId", decision.decision_id AS "decisionId",
+            decision.confirmed_at AS "confirmedAt"
+          FROM provider_team_catalogue catalogue
+          JOIN tournament_history_organizations decision ON decision.panda_team_id=catalogue.external_team_id
+          JOIN teams history ON history.opendota_team_id=decision.opendota_team_id
+          WHERE catalogue.provider='pandascore' AND catalogue.team_id=ANY(${selectedIds}::bigint[])
+            AND catalogue.recorded_at<=${cutoffAt}::timestamptz AND decision.confirmed_at<=${cutoffAt}::timestamptz
+            AND decision.owner_user_id=${ownerId}::uuid AND decision.revoked_at IS NULL
+        `.execute(trx);
+        for(const {selectedId,confirmedAt,...history} of rows){
+          historyOrganizations.set(selectedId,{...history,provider:'opendota',confirmedAt:confirmedAt.toISOString()});
+        }
+      }
+      const historyIds=selectedIds.map(id=>historyOrganizations.get(id)?.teamId??id);
+      if(historyIds[0]===historyIds[1])throw new CompareQueryError('same_compare_organization');
       const ids=[...input.lineupA,...input.lineupB].flatMap(p=>p.playerId??[]);
       if((await sql`SELECT id FROM players WHERE id=ANY(${ids}::bigint[])`.execute(trx)).rows.length!==ids.length)throw new CompareQueryError('unknown_compare_player');
       const inventory=await readProMapInventory(trx,sql`TRUE`,fromAt,cutoffAt,snapshotAt);
@@ -24,7 +46,7 @@ export class CompareRepository{
         UNION SELECT opendota_account_id::text FROM players WHERE id=ANY(${ids}::bigint[]) AND opendota_account_id IS NOT NULL`.execute(trx)).rows.map(r=>r.account);
       const extra=await readAccountEvidence(trx,accounts),evidence=[...new Map([...inventory.evidence,...extra].map(e=>[e.observationId,e])).values()];
       return buildCompareReport(input,snapshotAt,inventory.candidates,evidence,inventory.registry,inventory.identityRevision,new Map(names.map(n=>[n.id,n.name])),
-        await readStrengthHistory(trx,cutoffAt,snapshotAt));
+        await readStrengthHistory(trx,cutoffAt,snapshotAt),historyOrganizations);
     });
   }
 }
