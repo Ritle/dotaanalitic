@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import pg from 'pg';
-import {sha} from './bo3-premier-details.mjs';
+import {sha} from './research-inputs.mjs';
 import {evidenceMicros} from './bo3-rolling-core.mjs';
 
 const format = 'shared-confirmed-lineups-v1';

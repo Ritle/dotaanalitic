@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
-import {basename,join} from 'node:path';
+import {join} from 'node:path';
+import {readFirstPairBundle} from './dl30-receipt-bundle.mjs';
 import {decodeHistory,historyRevision,readRegistryBlob} from './dl30-shared-history.mjs';
 import {attachHistory,readScheduleInputs} from './prepare-dl30-upcoming-bo3.mjs';
 import {readSnapshot} from './bo5-first-map-timing.mjs';
@@ -42,13 +43,7 @@ async function verify(name,bytes) {
   rows.push({name,status:replay.status,preparedBeforeScheduledStart,fingerprint:replay.feature.fingerprint});
 }
 if (mode==='--bundle') {
-  const bundle=JSON.parse(await readRegistryBlob(url,target,1024*1024));
-  assert(bundle.format==='shared-research-bundle-v1' && Array.isArray(bundle.files) && bundle.files.length<=1000);
-  for (const f of bundle.files) {
-    const name=basename(f.path);
-    assert(pattern.test(name) && f.path==='.tools/dl30-first-pairs/'+name && f.kind==='direct' && f.sha256===f.storedSha256);
-    await verify(name,await readRegistryBlob(url,f.sha256,1024*1024));
-  }
+  for await (const {name,bytes} of readFirstPairBundle(url,target)) await verify(name,bytes);
 } else {
   for (const name of (await readdir(target)).filter(n=>pattern.test(n)).sort()) await verify(name,await readFile(join(target,name)));
 }

@@ -1,14 +1,11 @@
 import assert from 'node:assert/strict';
-import {createHash} from 'node:crypto';
+import {sha,pinned} from './research-inputs.mjs';
+export {sha,pinned} from './research-inputs.mjs';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {setTimeout as wait} from 'node:timers/promises';
 import {pathToFileURL} from 'node:url';
 import {createProviderRuntime,parseSource} from '../../packages/ingestion/dist/index.js';
 
-export const sha = value => createHash('sha256').update(value).digest('hex');
-export async function pinned(path,digest){
-  const bytes=await readFile(path); assert.equal(sha(bytes),digest,path); return JSON.parse(bytes);
-}
 export async function premierScope(){
   const source=await pinned('docs/evidence/s3-09-bo3-shortfall-source.json','bec7c63e30807fc168b678247aafc4255bdb591a2908a3adedde93991da21f62');
   assert.equal(sha(source.body),source.sha256);

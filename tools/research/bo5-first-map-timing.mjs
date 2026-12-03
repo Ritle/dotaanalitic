@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import pg from 'pg';
+import {readSnapshot} from './research-inputs.mjs';
+export {readSnapshot} from './research-inputs.mjs';
 import {CatalogIdSchema} from '../../packages/contracts/dist/index.js';
 import {pinned,sha} from './bo3-premier-details.mjs';
 import {sameIds} from './bo5-map-inventory.mjs';
@@ -22,15 +23,6 @@ export function auditTiming(pair,clock){
   return {status:margin>0n?'before_first_map':'late',marginUs:String(margin)};
 }
 
-export async function readSnapshot(connectionString,read){
-  assert(connectionString,'DATABASE_URL required');
-  const client=new pg.Client({connectionString,options:'-c default_transaction_read_only=on'});
-  await client.connect();
-  try{
-    await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
-    return await read(client);
-  }finally{try{await client.query('ROLLBACK');}finally{await client.end();}}
-}
 
 // Timestamp strings retain PostgreSQL microseconds.
 export function readObservations(connectionString){

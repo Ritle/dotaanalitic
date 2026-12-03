@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {pinned} from './bo3-premier-details.mjs';
+import {pinned} from './research-inputs.mjs';
 
 const sources = {
   previous:['.tools/dl30-round2-input-audit-r1.json','eddfce3210c08de52ddebba2608d798c6ee8413f0421dbe12c2a63794ff168ed'],
