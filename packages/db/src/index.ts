@@ -19,6 +19,7 @@ export function createDatabase(connectionString: string) {
 }
 export type Db = ReturnType<typeof createDatabase>;
 export type Executor = Db | import('kysely').Transaction<Database>;
+export * from './shared-catalogue-artifact.js';
 export * from './temporal.js';
 export * from './context-repository.js';
 export * from './identity.js';
