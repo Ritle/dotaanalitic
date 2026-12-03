@@ -94,5 +94,87 @@
         ]
       }
     }
+  },
+  "22402": {
+    "label": "1win Essence · Season 3 2026 · Playoffs",
+    "leagueId": "20486",
+    "reviewedAt": "2026-12-03T00:24:05.922Z",
+    "evidenceSha256": "53da9461c179d10d7782c29b083bccc77c0afaa3f87fda3ef8cc2ee5699cb63e",
+    "teams": {
+      "1657": {
+        "externalTeamId": "15",
+        "name": "LGD Gaming",
+        "matchIds": [
+          "9094562824",
+          "9094055565",
+          "9092843858",
+          "9092063120"
+        ]
+      },
+      "1669": {
+        "externalTeamId": "7119388",
+        "name": "Team Spirit",
+        "matchIds": [
+          "9094461999",
+          "9094375739",
+          "9093259247",
+          "9092063120"
+        ]
+      },
+      "133882": {
+        "externalTeamId": "9467224",
+        "name": "Aurora",
+        "matchIds": [
+          "9095253294",
+          "9094461999",
+          "9094375739",
+          "9093340128",
+          "9091792655"
+        ]
+      },
+      "135712": {
+        "externalTeamId": "9824702",
+        "name": "PARIVISION",
+        "matchIds": [
+          "9095253294",
+          "9094562824",
+          "9093871938",
+          "9093259247"
+        ]
+      },
+      "137588": {
+        "externalTeamId": "9964962",
+        "name": "GamerLegion",
+        "matchIds": [
+          "9092843858"
+        ]
+      },
+      "139340": {
+        "externalTeamId": "10291652",
+        "name": "LEGION",
+        "matchIds": [
+          "9094055565",
+          "9093340128",
+          "9091523157"
+        ]
+      },
+      "139517": {
+        "externalTeamId": "10331884",
+        "name": "Froglings",
+        "matchIds": [
+          "9093871938",
+          "9092574111",
+          "9091523157"
+        ]
+      },
+      "139547": {
+        "externalTeamId": "10331139",
+        "name": "DO KONCA",
+        "matchIds": [
+          "9092574111",
+          "9091792655"
+        ]
+      }
+    }
   }
 }

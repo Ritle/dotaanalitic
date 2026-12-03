@@ -31,6 +31,16 @@ test('projects only stage-specific sides using both lineups and reviewed map IDs
  assert.equal(r.proposal.teams['32'].externalTeamId,'52');
  assert.deepEqual(r.unresolved,[]);
 });
+test('accepts a saved five from a larger registration and checks reserved accounts for duplicates',()=>{
+ const f=fixture(),[team,other]=f.evidence.teams;
+ team.registeredAccounts=[...team.accounts,'11'];
+ team.bindingRevision=1;
+ assert.equal(project(f).proposal.teams['31'].externalTeamId,'51');
+ other.accounts[4]='11';
+ assert.deepEqual(project(f).missingTeams,['31','32']);
+ team.accounts[4]='12';
+ assert.throws(()=>project(f),/Invalid saved lineup subset/);
+});
 test('withholds partial, inconsistent, reused and ambiguously oriented evidence',()=>{
  for(const change of [
   d=>d.maps.splice(0),

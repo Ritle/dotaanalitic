@@ -53,9 +53,15 @@ export function projectStage(evidence,annual,annualSha,evidenceSha){
  assert(meetings.every(m=>id(m.id)&&time(m.startedAt)&&pair(m.teams)&&m.teams.every(t=>stage.teams.includes(t))&&Number.isInteger(m.gameCount)&&m.gameCount>0));
  assert(maps.every(m=>gridMaps.has(m.id)&&time(m.startedAt)&&Date.parse(m.startedAt)<=Date.parse(reviewedAt)));
  assert(unique(evidence.teams.map(t=>t.id))&&evidence.teams.every(t=>stage.teams.includes(t.id)&&t.accounts.every(account)));
+ for(const t of evidence.teams){
+  if(t.registeredAccounts===undefined)continue;
+  assert(t.registeredAccounts.length>5&&t.registeredAccounts.every(account)&&unique(t.registeredAccounts)&&
+   t.accounts.length===5&&unique(t.accounts)&&t.accounts.every(a=>t.registeredAccounts.includes(a))&&
+   Number.isInteger(t.bindingRevision)&&t.bindingRevision>0,'Invalid saved lineup subset');
+ }
  const entrants=new Map(evidence.teams.map(t=>[t.id,t]));
  // A conflicting account assignment cannot identify either entrant.
- const all=evidence.teams.flatMap(t=>t.accounts);
+ const all=evidence.teams.flatMap(t=>t.registeredAccounts??t.accounts);
  for(const [key,t] of entrants)if(t.accounts.some(a=>all.indexOf(a)!==all.lastIndexOf(a)))entrants.delete(key);
  const byMap=new Map(maps.map(m=>[m.id,m]));
  const matches=[],unresolved=[],possibleUses=new Map();

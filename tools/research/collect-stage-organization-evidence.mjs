@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {access,readFile,writeFile} from 'node:fs/promises';
-import {createDatabase,PandaScoreQuotaRepository,PlayerCatalogueRepository,RoleProfileRepository,sql} from '../../packages/db/dist/index.js';
+import {createDatabase,PandaScoreQuotaRepository,PlayerCatalogueRepository,RoleProfileRepository,RosterCatalogueRepository,sql} from '../../packages/db/dist/index.js';
 import {ArchiveEvidenceClient,DurablePandaScoreBudget,OpenDotaClient,OpenDotaError,PandaScoreClient,PostgresProviderBudget} from '../../packages/ingestion/dist/index.js';
 
 const [annualPath,stageId,leagueId,output,...extra]=process.argv.slice(2);
@@ -51,10 +51,25 @@ try{
   const ids=[...new Set([...links.values()].map(l=>l.playerId))];
   const identities=await new RoleProfileRepository(tx).identities(ids);
   const verified=new Map(identities.filter(i=>i.identityStatus==='verified').map(i=>[i.playerId,i.accountIds[0]]));
-  const teams=entrants.map(t=>({id:t.providerTeamId,name:t.name,accounts:t.players.flatMap(p=>{
-   const link=links.get(p.providerPlayerId);
-   return link&&verified.get(link.playerId)===link.accountId?[link.accountId]:[];
-  })}));
+  const teams=[];
+  const bindings=new RosterCatalogueRepository(tx);
+  for(const t of entrants){
+   const registered=new Map(t.players.flatMap(p=>{
+    const link=links.get(p.providerPlayerId);
+    return link&&verified.get(link.playerId)===link.accountId?[[p.providerPlayerId,link.accountId]]:[];
+   }));
+   const row={id:t.providerTeamId,name:t.name,accounts:[...registered.values()]};
+   // A registered reserve can be omitted only using the owner's verified five.
+   if(row.accounts.length>5&&new Set(row.accounts).size===row.accounts.length){
+    const saved=await bindings.latest(owners[0].id,t.providerTeamId);
+    if(saved?.usable&&saved.players.every(p=>p.identityStatus==='verified'&&registered.get(p.providerPlayerId)===p.accountId)&&
+      new Set(saved.players.map(p=>p.accountId)).size===5){
+     teams.push({...row,accounts:saved.players.map(p=>p.accountId),registeredAccounts:row.accounts,bindingRevision:saved.revision});
+     continue;
+    }
+   }
+   teams.push(row);
+  }
   const {rows:maps}=await sql`SELECT m.id,m.started_at AS "startedAt",r.opendota_team_id AS radiant,d.opendota_team_id AS dire,
     ARRAY(SELECT p.source_account_id::text FROM match_players p WHERE p.match_id=m.id AND p.side='radiant' AND p.player_slot BETWEEN 0 AND 4 ORDER BY p.player_slot) AS "radiantAccounts",
     ARRAY(SELECT p.source_account_id::text FROM match_players p WHERE p.match_id=m.id AND p.side='dire' AND p.player_slot BETWEEN 128 AND 132 ORDER BY p.player_slot) AS "direAccounts"

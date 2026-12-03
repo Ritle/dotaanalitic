@@ -23,3 +23,10 @@ test('publishes the six BLAST playoffs entrants with the same evidence in both t
   expect(reviewedStageOrganization(stage.id,providerTeamId)).toMatchObject({...team,leagueId:'20208',reviewedAt:stage.reviewedAt});
  }
 });
+test('lists all eight 1win Essence III playoffs entrants and keeps PARIVISION scoped to the stage',()=>{
+ const stage=ReviewedOrganizationStagesSchema.parse(reviewedOrganizationStages()).find(s=>s.id==='22402')!;
+ expect(stage.teams).toHaveLength(8);
+ expect(new Set(stage.teams.flatMap(t=>t.matchIds)).size).toBe(13);
+ expect(reviewedStageOrganization(stage.id,'135712')).toMatchObject({externalTeamId:'9824702',leagueId:'20486'});
+ expect(reviewedStageOrganization('22398','135712')).toBeUndefined();
+});
