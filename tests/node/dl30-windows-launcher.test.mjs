@@ -10,7 +10,8 @@ test('Windows timing launcher waits, preserves the task arguments and returns th
   {skip:process.platform!=='win32'}, async()=>{
     const root = await mkdtemp(join(tmpdir(),'dl30 launcher '));
     const launcher = fileURLToPath(new URL('../../tools/research/run-dl30-timing.vbs',import.meta.url));
-    const run = mode=>spawnSync('wscript.exe',['//B','//Nologo',launcher,process.execPath,mode],
+    // Keep host initialization errors in the test output, including in restricted Windows sessions.
+    const run = mode=>spawnSync('cscript.exe',['//B','//Nologo',launcher,process.execPath,mode],
       {cwd:root,windowsHide:true,timeout:15000});
     try {
       await mkdir(join(root,'tools','research'),{recursive:true});
@@ -23,7 +24,7 @@ test('Windows timing launcher waits, preserves the task arguments and returns th
       for (const mode of ['poll','report-final']) {
         const result = run(mode);
         assert.ifError(result.error);
-        assert.equal(result.status,37);
+        assert.equal(result.status,37,Buffer.concat([result.stdout,result.stderr]).toString().trim() || undefined);
         const args = JSON.parse(await readFile(join(root,'receipt.json'),'utf8'));
         const journal = '.tools/dl30-parallel-timing-round2';
         assert.deepEqual(args,mode==='poll'?['loaded',mode,journal]:[null,mode,journal,journal+'-final.json']);
