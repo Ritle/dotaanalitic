@@ -70,6 +70,7 @@ import {RoleProfileService} from './modules/catalog/role-profile-service.js';
 import {registerRoleProfiles} from './modules/catalog/role-profiles-http.js';
 import {RankedPracticeService,registerRankedPractice} from './modules/catalog/ranked-practice.js';
 import {registerRosterCatalogue} from './modules/upcoming/catalogue-http.js';
+import {SharedCatalogueSearch,readSharedCatalogue} from './modules/upcoming/shared-catalogue.js';
 import {RosterCatalogueService,liveCatalogueProvider,type CatalogueProvider} from './modules/upcoming/catalogue-service.js';
 
 import type {QualifierGridClient} from './modules/upcoming/qualifier-bracket-check.js';
@@ -167,7 +168,10 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   registerQuickForecast(app,new QuickForecastService(db,upcomingService,pagePredictions,undefined,optionalTier));
   registerSeriesReadiness(app,new SeriesReadinessService(db));
   const automaticRoles=new AutomaticLineupRoles(db,roleProfiles);
-  const rosterCatalogue=new RosterCatalogueService(db,upcomingService,options.catalogueProvider??liveCatalogueProvider(config.DATABASE_URL),automaticRoles);
+  const researchDb=config.RESEARCH_DATABASE_URL?createDatabase(config.RESEARCH_DATABASE_URL):null;
+  if(researchDb)app.addHook('onClose',()=>researchDb.destroy());
+  const sharedCatalogue=researchDb?new SharedCatalogueSearch(()=>readSharedCatalogue(researchDb)):undefined;
+  const rosterCatalogue=new RosterCatalogueService(db,upcomingService,options.catalogueProvider??liveCatalogueProvider(config.DATABASE_URL),automaticRoles,sharedCatalogue);
   const history=new HistoryRefreshService(db,config.DATABASE_URL);
   registerRosterCatalogue(app,rosterCatalogue,history);
   registerRosterContext(app,new RosterContextService(db,()=>rosterCatalogue.refreshRegistry()));

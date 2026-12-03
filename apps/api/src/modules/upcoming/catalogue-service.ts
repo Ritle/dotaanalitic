@@ -4,6 +4,7 @@ import {catalogueCandidates,catalogueDirectoryCandidates,catalogueTeamCandidate,
  OpenDotaTeamDirectoryClient,OpenDotaPlayerSearchClient,discoveryKey,discoveryQuery,discoveryCandidates,rankPlayerCandidatesByHistory,PostgresProviderBudget,type CatalogueObservation} from '@dota/ingestion';
 import {CatalogIdSchema,RosterCatalogueStateSchema,RosterCatalogueSearchResultSchema,RosterCataloguePreparedSchema,type ExpectedTeam,type RosterCatalogueApply,type RosterCataloguePrepared,type RosterCatalogueState,type TournamentHistoryComparison} from '@dota/contracts';
 import {UpcomingService} from './service.js';
+import type {SharedCatalogueSearch} from './shared-catalogue.js';
 import {reviewedStageOrganization} from './reviewed-stage-organizations.js';
 import {recentMapNameCandidates,rosterNameCandidates} from './roster-name-candidates.js';
 import {readRosterRegistry} from '../catalog/roster-context-source.js';
@@ -28,7 +29,7 @@ export class RosterCatalogueService{
  readonly repository:RosterCatalogueRepository;
  private readonly pending=new Map<string,Promise<CatalogueObservation>>();
  constructor(private readonly db:Db,private readonly upcoming:UpcomingService,private readonly provider:CatalogueProvider,
-  private readonly automaticRoles=new AutomaticLineupRoles(db)){this.repository=new RosterCatalogueRepository(db);}
+  private readonly automaticRoles=new AutomaticLineupRoles(db),private readonly shared?:SharedCatalogueSearch){this.repository=new RosterCatalogueRepository(db);}
  /** Shared cached registry refresh for descriptive cards; no match or identity writes. */
  async refreshRegistry(){return this.source('registry');}
  private async context(scope:Scope){
@@ -88,6 +89,10 @@ export class RosterCatalogueService{
    return RosterCatalogueSearchResultSchema.parse({items:[catalogueProfileCandidate(profile,account)],source:'opendota',sourceEndpoint:profile.source.endpoint,
     fetchedAt:profile.source.fetchedAt,payloadSha256:profile.source.payloadSha256,registrySha256:registry?.source.payloadSha256??null});}
   let observation=registry,results=found;
+  if(!account&&!results.length){
+   const shared=await this.shared?.search('players',query);
+   if(shared)return RosterCatalogueSearchResultSchema.parse(shared);
+  }
   if(!results.length&&!account&&external&&query.trim().length>=2&&!query.includes('://'))try{
    observation=await this.source(discoveryKey(query),discoveryQuery(query));const found=discoveryCandidates(observation,query);
    results=rankPlayerCandidatesByHistory(exactFirst?rosterNameCandidates(found,query):found,query);
@@ -268,9 +273,19 @@ export class RosterCatalogueService{
  }
  async search(matchId:Scope,kind:'teams'|'players',query:string){await this.context(matchId);
   if(kind==='players')return this.players(query);
-  const numeric=CatalogIdSchema.safeParse(query),key=numeric.success?'team:'+numeric.data:'directory',observation=await this.source(key);
-  const candidate=kind==='teams'&&numeric.success?catalogueTeamCandidate(observation,numeric.data):null;
+  const numeric=CatalogIdSchema.safeParse(query),key=numeric.success?'team:'+numeric.data:'directory';
+  let observation:CatalogueObservation;
+  try{observation=await this.source(key);}catch(error){
+   const shared=await this.shared?.search('teams',query);
+   if(shared)return RosterCatalogueSearchResultSchema.parse(shared);
+   throw error;
+  }
+  const candidate=numeric.success?catalogueTeamCandidate(observation,numeric.data):null;
   const items=numeric.success?(candidate?[candidate]:[]):catalogueDirectoryCandidates(observation,query);
+  if(!items.length){
+   const shared=await this.shared?.search('teams',query);
+   if(shared)return RosterCatalogueSearchResultSchema.parse(shared);
+  }
   return RosterCatalogueSearchResultSchema.parse({items,source:'opendota',sourceEndpoint:observation.source.endpoint,fetchedAt:observation.source.fetchedAt,payloadSha256:observation.source.payloadSha256});}
  async apply(owner:string,matchId:Scope,request:RosterCatalogueApply,selectionBasis?:'previously_verified_player_links'){
   const {opponents}=await this.context(matchId);if(!opponents.some(t=>t.providerTeamId===request.providerTeamId))throw new RosterCatalogueError('invalid');

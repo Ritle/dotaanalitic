@@ -50,7 +50,7 @@ async function sourcePick(page:Page,label:string,id:string,query=id){const field
  if(label.startsWith('Команда OpenDota ')){const switcher=page.getByRole('button',{name:'Выбрать команду OpenDota '+label.slice(-1),exact:true});if(await switcher.isVisible())await switcher.click();}
  await field.getByRole('searchbox').fill(query);
  const search=page.waitForResponse(r=>r.url().endsWith('/catalogue/search')&&r.request().method()==='POST'&&r.request().postDataJSON()?.query===query);
- await field.getByRole('button',{name:'Найти в OpenDota',exact:true}).click();
+ await field.getByRole('button',{name:'Найти в каталогах',exact:true}).click();
  const response=await search;expect(response.status(),await response.text()).toBe(200);
  expect(await response.json()).toMatchObject({items:expect.arrayContaining([expect.objectContaining({id})])});
  await field.getByRole('button',{name:new RegExp(' · ID '+id+'$')}).click();
@@ -174,7 +174,7 @@ test('STRATZ profile absent from registry can join four catalogue accounts witho
  const b=page.getByRole('region',{name:'Соединение B',exact:true});await b.getByText('Выбрать или исправить аккаунты B',{exact:true}).click();await b.getByRole('button',{name:'Использовать команду из заявки B',exact:true}).click();
  for(let i=1;i<5;i++)await sourcePick(page,`Аккаунт Синтетический игрок 2-${i+1} (B)`,String(1007+i));
  const label='Аккаунт Синтетический игрок 2-1 (B)',profile=page.getByRole('region',{name:label,exact:true});
- await profile.getByRole('button',{name:'Найти в OpenDota',exact:true}).click();await expect(profile.getByRole('button',{name:/ · ID 1007$/})).toBeVisible();
+ await profile.getByRole('button',{name:'Найти в каталогах',exact:true}).click();await expect(profile.getByRole('button',{name:/ · ID 1007$/})).toBeVisible();
  await sourcePick(page,label,'199','https://stratz.com/players/199?utm_source=twitch');
  await expect(b.getByText(/^Выбрано:/)).toHaveCount(5);await expect(profile).toContainText('отдельному профилю OpenDota');
  await b.getByLabel('Подтверждаю соответствие команды и пяти аккаунтов B',{exact:true}).check();

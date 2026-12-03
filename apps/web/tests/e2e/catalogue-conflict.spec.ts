@@ -36,7 +36,7 @@ test('real stale link conflict preserves manual five and reread permits an expli
  const a=page.getByRole('region',{name:'Соединение A',exact:true});await a.getByText('Выбрать или исправить аккаунты A',{exact:true}).click();
  await a.getByLabel('Показать подтверждённые аккаунты A',{exact:true}).check();
  const player=page.getByRole('region',{name:'Аккаунт Синтетический игрок 1-1 (A)',exact:true});
- await player.getByRole('searchbox').fill('1006');await player.getByRole('button',{name:'Найти в OpenDota',exact:true}).click();
+ await player.getByRole('searchbox').fill('1006');await player.getByRole('button',{name:'Найти в каталогах',exact:true}).click();
  await player.getByRole('button',{name:/ · ID 1006$/}).click();
  const current=await(await page.request.get(route)).json();
  const concurrent=await post(route+'/apply',{...base,requestId:randomUUID(),expectedRevision:first.revision,

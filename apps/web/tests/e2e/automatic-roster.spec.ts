@@ -102,7 +102,7 @@ test('qualifier report refreshes after saving and revoking a team link',async({p
  await expect(editor).toBeFocused();
  const search=beta.getByRole('searchbox',{name:'Название или ID OpenDota'});
  await search.fill('311');
- await beta.getByRole('button',{name:'Найти в OpenDota',exact:true}).click();
+ await beta.getByRole('button',{name:'Найти в каталогах',exact:true}).click();
  await beta.getByRole('button',{name:'Second · ID 311'}).click();
  await beta.getByRole('button',{name:'Сохранить источник истории'}).click();
  await expect(report).toContainText('Совпали 1 из 1 встреч · карт 2');

@@ -8,7 +8,7 @@ export const RosterCataloguePrepareSchema=z.object({externalSearch:z.boolean().o
 export const TournamentTeamPrepareRequestSchema=RosterCataloguePrepareSchema.extend({editSaved:z.literal(true).optional()});
 export const RosterCatalogueCandidateSchema=z.object({id:Id,name:z.string().max(256),teamId:Id.nullable(),teamName:z.string().max(256).nullable(),provider:z.enum(['opendota','pandascore']).optional(),profileSha256:Sha.optional(),
  localPlayerId:Id.optional(),discovery:z.boolean().optional(),reason:z.string().max(256).optional(),aliases:z.array(z.string().max(256)).max(30).optional(),proMaps:z.number().int().nonnegative().optional(),observedAt:Time.optional()}).strict();
-export const RosterCatalogueSearchResultSchema=z.object({items:z.array(RosterCatalogueCandidateSchema).max(25),source:z.enum(['opendota','local']),fetchedAt:Time,payloadSha256:Sha,
+export const RosterCatalogueSearchResultSchema=z.object({items:z.array(RosterCatalogueCandidateSchema).max(25),source:z.enum(['opendota','local','shared_registry']),fetchedAt:Time,payloadSha256:Sha,
  sourceEndpoint:z.string().max(1000).optional(),registrySha256:Sha.nullable().optional(),warning:z.enum(['source_unavailable','external_search_deferred']).optional()}).strict();
 const Pair=z.object({providerPlayerId:Id,accountId:Steam32Schema,profileSha256:Sha.optional(),localPlayerId:Id.optional(),linkToken:Sha.optional()}).strict();
 export const RosterCatalogueApplySchema=z.object({requestId:z.uuid(),providerTeamId:Id,teamId:Id,teamProvider:z.enum(['opendota','pandascore']).optional(),expectedRevision:z.number().int().nonnegative(),

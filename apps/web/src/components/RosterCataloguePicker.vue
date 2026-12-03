@@ -26,7 +26,7 @@ async function search(){busy.value=true;error.value='';items.value=null;
  <section class="source-picker" :aria-label="label">
   <label>{{label}}<input v-model="query" type="search" maxlength="200" @keydown.enter.prevent="search" /></label>
   <p v-if="kind==='players'" class="hint">Поиск по нику, ID аккаунта или ссылке STRATZ, OpenDota, Dotabuff, Steam. Если игрока нет в каталоге, вставьте ссылку на его профиль.</p>
-  <button type="button" :disabled="busy||!query.trim()" @click="search">{{busy?'Поиск…':'Найти в OpenDota'}}</button>
+  <button type="button" :disabled="busy||!query.trim()" @click="search">{{busy?'Поиск…':'Найти в каталогах'}}</button>
   <p v-if="model" class="selected">Выбрано: {{model.name}} · ID {{model.id}}</p>
   <p v-if="model?.localPlayerId" class="hint">Локальный игрок {{model.localPlayerId}} · pro-карт: {{model.proMaps??0}} · известные ники: {{model.aliases?.join(', ')||'нет'}}. {{model.observedAt?`Проверка аккаунта: ${dateLabel(model.observedAt)}`:''}}</p>
   <p v-if="fetchedAt" class="hint">Поиск: {{dateLabel(fetchedAt)}}. До 25 результатов.</p>

@@ -1,4 +1,4 @@
-import {randomBytes,randomUUID} from 'node:crypto';
+import {createHash,randomBytes,randomUUID} from 'node:crypto';
 import {beforeAll,afterAll,test,expect} from 'vitest';
 import type {FastifyInstance} from 'fastify';
 import {IdentityRepository,RosterCatalogueRepository,PlayerCatalogueRepository,sql} from '@dota/db';
@@ -17,7 +17,19 @@ const input=()=>({requestId:randomUUID(),providerTeamId:'74001',teamId:'71',expe
  registrySha256:fixture.registry.source.payloadSha256,players:Array.from({length:5},(_,i)=>({providerPlayerId:String(75001+i),accountId:String(1001+i)})),confirmedByOwner:true});
 beforeAll(async()=>{
  database=await testDatabase();const password=randomBytes(24).toString('base64url');await new AuthService(database.db).provision('synthetic-bridge',password);
- app=await buildApp(readConfig({DATABASE_URL:database.url,PANDASCORE_API_TOKEN:scheduleToken}),{db:database.db,logger:false,catalogueProvider:async (key,query)=>{if(failSource){failCalls++;throw new Error('synthetic-source-failure');}return fixture.provider(key,query);},
+ const recordedAt=new Date().toISOString(),origin='pc2';
+ const player={nickname:'Synthetic PC2',aliases:['PC2 alias'],identityStatus:'verified',origin,recordedAt};
+ const team={name:'PC2 organisation',tag:'PC2',origin,recordedAt};
+ const report={format:'shared-team-player-catalogue-v1',
+  players:[{accountId:'6001',observations:[player]},{accountId:'6002',observations:[player,{...player,origin:'pc1',identityStatus:'conflict'}]}],
+  teams:['opendota','pandascore'].map(provider=>({provider,teamId:'7102',observations:[team]}))};
+ async function store(value:unknown){
+  const body=Buffer.from(JSON.stringify(value)),sha=createHash('sha256').update(body).digest('hex');
+  await sql`INSERT INTO research_artifacts(sha256,body) VALUES(${sha},${body})`.execute(database.db);
+  return sha;
+ }
+ await store({format:'shared-research-report-v1',name:'dota-team-player-catalogue-test.json',reportFormat:report.format,sha256:await store(report)});
+ app=await buildApp(readConfig({DATABASE_URL:database.url,RESEARCH_DATABASE_URL:database.url,PANDASCORE_API_TOKEN:scheduleToken}),{db:database.db,logger:false,catalogueProvider:async (key,query)=>{if(failSource){failCalls++;throw new Error('synthetic-source-failure');}return fixture.provider(key,query);},
   pandascoreFetch:async url=>{if(!url.pathname.endsWith('/rosters'))return Response.json(syntheticSchedule());rosterRequests++;const r=syntheticRosters();r.rosters.forEach((t,i)=>t.players.forEach((p,j)=>{p.name=fixture.players[i*6+j]!.name;}));if(changedRoster)r.rosters[0]!.players.pop();return Response.json(r);}});
  const login=await app.inject({method:'POST',url:'/api/v1/auth/login',headers:{origin:'http://localhost:5173'},payload:{login:'synthetic-bridge',password}});
  const cookies=login.headers['set-cookie'];cookie=(Array.isArray(cookies)?cookies:[cookies??'']).map(c=>c.split(';')[0]).join('; ');csrf=login.json().csrfToken;
@@ -179,6 +191,18 @@ test('changing membership disables reuse and conflicting numeric evidence is nev
  expect((await app.inject({url:route,headers:{cookie}})).json().teams[0].binding.usable).toBe(false);
  await new IdentityRepository(database.db).appendAccountEvidence({playerId:saved.players[1]!.playerId,provider:'opendota',externalAccountId:'1001',status:'verified',eventAt:null,knownAt:null,fetchedAt:new Date().toISOString(),source:'synthetic',evidenceRef:'synthetic conflicting account'});
  const state=(await app.inject({url:route,headers:{cookie}})).json();expect(state.teams[0].binding.players.some((p:{identityStatus:string})=>p.identityStatus==='conflict')).toBe(true);
+});
+test('shared aliases require numeric profile verification and team IDs keep their provider',async()=>{
+ const previousSearches=fixture.calls.filter(k=>k.startsWith('search:')).length;
+ const names=await post('search',{kind:'players',query:'pc2 ALIAS'});
+ expect(names.statusCode,names.body).toBe(200);
+ expect(names.json()).toMatchObject({source:'shared_registry',registrySha256:null,items:[{id:'6001',discovery:true}]});
+ expect(fixture.calls.filter(k=>k.startsWith('search:'))).toHaveLength(previousSearches);
+ const profile=await post('search',{kind:'players',query:'6001'});
+ expect(profile.json()).toMatchObject({source:'opendota',items:[{id:'6001',profileSha256:expect.any(String)}]});
+ const org=await post('search',{kind:'teams',query:'PC2 organisation'});
+ expect(org.json()).toMatchObject({source:'shared_registry',items:[{id:'7102',provider:'opendota'}]});
+ expect((await sql`SELECT id FROM players WHERE opendota_account_id=6001`.execute(database.db)).rows).toEqual([]);
 });
 test('failed refresh has a durable cooldown and cannot leak provider error details',async()=>{
  await sql`UPDATE roster_catalogue_cache SET expires_at=clock_timestamp()-interval '1 second' WHERE source_key='registry'`.execute(database.db);failSource=true;
