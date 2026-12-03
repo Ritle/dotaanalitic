@@ -1,0 +1,10 @@
+{
+  "format": "dl30-bo3-history-manifest-v1",
+  "artifactSha256": "8b3fb64b909ea08839af83ea0c66b73760dc4dfa4ee1035184d39093571055cb",
+  "jsonSha256": "daa095e8857a89de4c9d6e01137b0c65f189b5c337c62b369044be3a3300f247",
+  "bytes": 13093400,
+  "compressedBytes": 775614,
+  "maps": 1327,
+  "identityEvidence": 575,
+  "originAuditSha256": "934f17e507ca0bc1d3f5ee857b46729ac633f65bc89c78922a69153e1d8b1ec1"
+}

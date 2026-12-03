@@ -1,5 +1,7 @@
 # AGENTS.md — Dota 2 Pro Analytics
 
+Owner decision 2026-12-04. Move operational data and scheduled collection to the service on the private VPS in verifiable stages. PC1 and PC2 are operator workstations. Authoritative roster changes belong to the authenticated owner and a shared revision. During migration preserve the previously chosen PC1 confirmations on conflicts. Verify restored inputs and concurrent updates before switching writers. See `docs/SHARED_RESEARCH_REGISTRY.md` for current ownership and remaining local dependencies.
+
 ## Owner decision 2026-11-16 — series forecast scope
 
 The owner selected S3-09: the primary five-player-lineup forecast targets the whole BO1/BO3/BO5 meeting; Draft Lab remains one map. This supersedes the older single-map-only scope for this new mode, not its validation/security/provenance gates. Preserve all old map snapshots and evaluations. Series probabilities require independent whole-series temporal evaluation and separate activation/storage; do not relabel map probabilities or reuse their quality pass. No BO2/draw or between-map/Live series scope yet. Read `docs/S3_09_SERIES_DEVELOPMENT_EVALUATION.md`. Independent registration, evaluation and activation remain open.

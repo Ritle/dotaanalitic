@@ -10,8 +10,9 @@ import {pinned, sha} from './bo3-premier-details.mjs';
 import {evidenceMicros} from './bo3-rolling-core.mjs';
 import {previouslyExposedMaps, reviewAdditionalHistory} from './dl30-round2-history-review.mjs';
 import {localRoster, needsReserve, readPc2Publication, selectReserve} from './dl30-pc2-lineups.mjs';
+import {historyRevision,loadSharedHistory} from './dl30-shared-history.mjs';
 
-const historyAudit = ['.tools/dl30-round2-input-audit-r2.json','934f17e507ca0bc1d3f5ee857b46729ac633f65bc89c78922a69153e1d8b1ec1'];
+const historyAudit = ['.tools/dl30-round2-input-audit-r2.json',historyRevision.originAuditSha256];
 const stage = '22545', edition = '11243';
 const byId = (a,b) => a.length-b.length || a.localeCompare(b);
 
@@ -107,7 +108,7 @@ export async function readScheduleInputs(db, pageId, requested, readReserve=read
   return {...report,...selectedSides(meeting,observed.opponents,bindings,page.cutoff,reserves)};
 }
 
-export async function loadPreparationHistory() {
+export async function rebuildPreparationHistory() {
   const audit = await pinned(...historyAudit);
   const [inventory,exposed,reserved] = await Promise.all(['inventory','exposed','reserved'].map(k=>pinned(...audit.inputs[k])));
   const {history} = prepareReleaseHistory(inventory);
@@ -116,23 +117,28 @@ export async function loadPreparationHistory() {
   const {maps} = await reviewAdditionalHistory({history,inventory,baseMaps,exposed,reserved});
   assert.equal(maps.length,audit.historyMaps);
   const sourceFingerprint = sha(JSON.stringify([inventory.fingerprint,maps.map(m=>m.matchId)]));
-  return {audit,inventory,history,maps,sourceFingerprint};
+  return {format:'dl30-bo3-preparation-history-v1',candidate:audit.candidate,frozenAt:inventory.source.request.snapshotAt,
+    history:{...history,maps,sourceFingerprint}};
+}
+
+export function loadPreparationHistory() {
+  return loadSharedHistory({url:process.env.RESEARCH_DATABASE_URL,rebuild:rebuildPreparationHistory});
 }
 
 export async function attachHistory(report, load=loadPreparationHistory) {
   if (!report.sides) return {...report,status:report.status??'unavailable'};
-  const {audit,inventory,history,maps,sourceFingerprint} = await load();
+  const {candidate,frozenAt,history} = await load();
   const cutoff = evidenceMicros(report.page.cutoff);
   assert(BigInt(history.snapshotAtUs)<cutoff);
   const [a,b] = report.sides;
   const hasReserve = report.sides.some(side=>side.publicationSha256);
   const revision = report.sides.map(side=>side.bindingId ?? [side.publicationSha256,side.providerTeamId,side.bindingRevision].join(':')).join('/');
-  const feature = buildV1Features({...history,maps,sourceFingerprint,snapshotAtUs:String(cutoff)},{
+  const feature = buildV1Features({...history,snapshotAtUs:String(cutoff)},{
     schemaVersion:1,targetMatchId:null,cutoffAtUs:String(cutoff),teamA:a.players,teamB:b.players,
     lineup:{basis:'expected',source:hasReserve?'pc1_bindings_with_pc2_reserve':'expected_roster_catalogue_bindings',revision,
       selectedAtUs:String([a,b].map(s=>evidenceMicros(s.selectedAt)).reduce((x,y)=>x>y?x:y))}});
-  return {...report,status:feature.status,reasons:feature.reasons,historyAudit,historyFrozenAt:inventory.source.request.snapshotAt,
-    candidate:audit.candidate,feature};
+  return {...report,status:feature.status,reasons:feature.reasons,historyAudit,historyFrozenAt:frozenAt,
+    historyArtifactSha256:historyRevision.artifactSha256,candidate,feature};
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
