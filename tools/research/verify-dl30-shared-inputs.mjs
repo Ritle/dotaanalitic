@@ -3,6 +3,7 @@ import {readFile,readdir} from 'node:fs/promises';
 import {basename,join} from 'node:path';
 import {decodeHistory,historyRevision,readRegistryBlob} from './dl30-shared-history.mjs';
 import {attachHistory} from './prepare-dl30-upcoming-bo3.mjs';
+import {evidenceMicros} from './bo3-rolling-core.mjs';
 
 const [mode,target,...rest]=process.argv.slice(2);
 assert(!rest.length && target && (mode==='--directory' || (mode==='--bundle' && /^[a-f0-9]{64}$/.test(target))),
@@ -14,8 +15,10 @@ const history=decodeHistory(await readRegistryBlob(url,revision.artifactSha256,r
 const pattern=/^[1-9]\d*-[1-9]\d*-[1-9]\d*\.json$/;
 const rows=[];
 async function verify(name,bytes) {
-  const {input,format,mode:origin}=JSON.parse(bytes);
+  const {input,format,mode:origin,preparedAt,preparedBeforeScheduledStart}=JSON.parse(bytes);
   assert(format==='dl30-first-pair-input-v1' && origin==='automatic' && input.forecastIssued===false);
+  assert(evidenceMicros(input.page.cutoff)<=evidenceMicros(preparedAt));
+  assert.equal(preparedBeforeScheduledStart,evidenceMicros(preparedAt)<evidenceMicros(input.meeting.scheduledAt));
   assert(input.meeting.tournament.providerTournamentId==='22545' && input.meeting.eventSeries.providerEventSeriesId==='11243');
   const ids=input.meeting.opponents.map(t=>t.providerTeamId).sort((a,b)=>a.length-b.length || a.localeCompare(b));
   assert.equal(name,[input.meeting.providerMatchId,...ids].join('-')+'.json');
@@ -25,7 +28,7 @@ async function verify(name,bytes) {
   assert.equal(replay.status,input.status);
   assert.equal(replay.historyFrozenAt,input.historyFrozenAt);
   assert.equal(replay.candidate,input.candidate);
-  rows.push({name,status:replay.status,fingerprint:replay.feature.fingerprint});
+  rows.push({name,status:replay.status,preparedBeforeScheduledStart,fingerprint:replay.feature.fingerprint});
 }
 if (mode==='--bundle') {
   const bundle=JSON.parse(await readRegistryBlob(url,target,1024*1024));
@@ -40,4 +43,5 @@ if (mode==='--bundle') {
 }
 assert(rows.length>0,'empty batch');
 console.log(JSON.stringify({verified:rows.length,ready:rows.filter(r=>r.status==='ready').length,
+  beforeStart:rows.filter(r=>r.preparedBeforeScheduledStart).length,
   historySha256:revision.artifactSha256,rows}));
