@@ -9,6 +9,7 @@ import {readSnapshot} from './bo5-first-map-timing.mjs';
 import {pinned, sha} from './bo3-premier-details.mjs';
 import {evidenceMicros} from './bo3-rolling-core.mjs';
 import {previouslyExposedMaps, reviewAdditionalHistory} from './dl30-round2-history-review.mjs';
+import {localRoster, needsReserve, readPc2Publication, selectReserve} from './dl30-pc2-lineups.mjs';
 
 const historyAudit = ['.tools/dl30-round2-input-audit-r2.json','934f17e507ca0bc1d3f5ee857b46729ac633f65bc89c78922a69153e1d8b1ec1'];
 const stage = '22545', edition = '11243';
@@ -25,7 +26,7 @@ export function selectMeeting(matches, at, requested) {
   return {futureCount:future.length, pairedCount:paired.length, meeting:meeting??null};
 }
 
-export function selectedSides(meeting, observed, bindings, cutoff) {
+export function selectedSides(meeting, observed, bindings, cutoff, reserves=new Map()) {
   const ids = meeting.opponents.map(t=>t.providerTeamId);
   if (new Set(ids).size!==2) return {reason:'SCHEDULE_OPPONENTS_INCOMPLETE'};
   if (!observed) return {reason:'READINESS_OBSERVATION_MISSING'};
@@ -34,7 +35,12 @@ export function selectedSides(meeting, observed, bindings, cutoff) {
   for (const opponent of meeting.opponents) {
     const side = observed.find(s=>s.providerTeamId===opponent.providerTeamId);
     if (!side.rosterAvailable) return {reason:'TOURNAMENT_ROSTER_MISSING',providerTeamId:opponent.providerTeamId};
-    if (!side.lineupReady) return {reason:'LINEUP_UNCONFIRMED',providerTeamId:opponent.providerTeamId};
+    if (!side.lineupReady) {
+      const reserve = needsReserve(side) && reserves.get(side.providerTeamId);
+      if (!reserve) return {reason:'LINEUP_UNCONFIRMED',providerTeamId:opponent.providerTeamId};
+      sides.push({...opponent,...reserve});
+      continue;
+    }
     const b = bindings.find(b=>b.id===side.bindingId);
     assert(b?.usable && b.providerTeamId===side.providerTeamId && evidenceMicros(b.recordedAt)<evidenceMicros(cutoff),
       'invalid binding at schedule observation');
@@ -49,7 +55,7 @@ export function selectedSides(meeting, observed, bindings, cutoff) {
   return {sides:sides.sort((a,b)=>byId(a.teamId,b.teamId))};
 }
 
-export async function readScheduleInputs(db, pageId, requested) {
+export async function readScheduleInputs(db, pageId, requested, readReserve=readPc2Publication) {
   const {rows:[page]} = await db.query(`SELECT id,snapshot_text,snapshot_sha256,
     to_char(recorded_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS cutoff,
     to_char(transaction_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS now
@@ -75,7 +81,30 @@ export async function readScheduleInputs(db, pageId, requested) {
   const {rows:bindings} = await db.query(`SELECT id,provider_team_id AS "providerTeamId",team_id AS "teamId",
     to_char(recorded_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "recordedAt",
     binding->'usable' AS usable,binding->'players' AS players FROM expected_roster_catalogue_bindings WHERE id=ANY($1::bigint[])`,[ids]);
-  return {...report,...selectedSides(meeting,observed?.opponents,bindings,page.cutoff)};
+  const local = selectedSides(meeting,observed?.opponents,bindings,page.cutoff);
+  if (local.reason!=='LINEUP_UNCONFIRMED' || !observed.opponents.every(s=>s.lineupReady || needsReserve(s)))
+    return {...report,...local};
+  let publication;
+  try {
+    publication = await readReserve(page.cutoff);
+  } catch {
+    return {...report,...local,reserveStatus:'registry_read_failed'};
+  }
+  if (!publication) return {...report,...local,reserveStatus:'no_eligible_publication'};
+  const reserves = new Map();
+  for (const side of observed.opponents.filter(needsReserve)) {
+    const roster = await localRoster(db,side,stage,publication,page.cutoff);
+    const reserve = selectReserve(side,publication,roster);
+    if (!reserve) {
+      let reserveStatus = 'five_not_verified';
+      if (roster.some(p=>p.conflict)) reserveStatus = 'pc1_account_conflict';
+      else if (roster.some(p=>!p.teamId)) reserveStatus = 'pc1_team_link_missing';
+      return {...report,reason:'LINEUP_UNCONFIRMED',providerTeamId:side.providerTeamId,
+        reserveStatus,publicationSha256:publication.sha256};
+    }
+    reserves.set(side.providerTeamId,reserve);
+  }
+  return {...report,...selectedSides(meeting,observed.opponents,bindings,page.cutoff,reserves)};
 }
 
 async function attachHistory(report) {
@@ -90,9 +119,11 @@ async function attachHistory(report) {
   assert.equal(maps.length,audit.historyMaps);
   const sourceFingerprint = sha(JSON.stringify([inventory.fingerprint,maps.map(m=>m.matchId)]));
   const [a,b] = report.sides;
+  const hasReserve = report.sides.some(side=>side.publicationSha256);
+  const revision = report.sides.map(side=>side.bindingId ?? [side.publicationSha256,side.providerTeamId,side.bindingRevision].join(':')).join('/');
   const feature = buildV1Features({...history,maps,sourceFingerprint,snapshotAtUs:String(cutoff)},{
     schemaVersion:1,targetMatchId:null,cutoffAtUs:String(cutoff),teamA:a.players,teamB:b.players,
-    lineup:{basis:'expected',source:'expected_roster_catalogue_bindings',revision:a.bindingId+'/'+b.bindingId,
+    lineup:{basis:'expected',source:hasReserve?'pc1_bindings_with_pc2_reserve':'expected_roster_catalogue_bindings',revision,
       selectedAtUs:String([a,b].map(s=>evidenceMicros(s.selectedAt)).reduce((x,y)=>x>y?x:y))}});
   return {...report,status:feature.status,reasons:feature.reasons,historyAudit,historyFrozenAt:inventory.source.request.snapshotAt,
     candidate:audit.candidate,feature};
