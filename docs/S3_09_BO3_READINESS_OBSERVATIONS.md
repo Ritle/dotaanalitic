@@ -199,3 +199,15 @@ node --env-file=.env tools/research/export-bo3-readiness.mjs <PandaScoreEditionI
 ```powershell
 node --env-file=.env tools/research/review-dl30-round2-pairing.mjs 184
 ```
+
+### Турнирная история Frank и Parker по призовым местам
+
+3 декабря на ПК1 сверены три результата из разделов Achievements с завершёнными локальными pro-картами. Для каждого турнира проверены игровой аккаунт, сторона команды и соперник в серии вылета.
+
+| Игрок | Турнир и результат по Liquipedia | Steam32 на стороне команды | Карт в локальной базе | Пример карты |
+|---|---|---:|---:|---|
+| Frank | DreamLeague 29, PlayTime, 5–6-е место | 252737052 | 27 | [Против Falcons](https://www.opendota.com/matches/8822088303) |
+| Frank | PGL Wallachia 8, South America Rejects, 5–6-е место | 252737052 | 22 | [Против Liquid](https://www.opendota.com/matches/8785463098) |
+| Parker | PGL Wallachia 7, Tundra, 5–6-е место | 1171243748 | 22 | [Против Spirit](https://www.opendota.com/matches/8728298716) |
+
+На второй карте против Falcons таблица указывает Frank на Viper с 19 убийствами, 3 смертями и 12 ассистами. В локальном протоколе той же карты эти герой и показатели принадлежат аккаунту `252737052`. В профиле Frank перечислены также псевдоним Devil и аккаунт `407321629`. У Parker числовой ID `1171243748` указан в Dota2ProTracker. Привязка `1805510664` к Parker по этим результатам не установлена. [Профиль Frank](https://liquipedia.net/dota2/Frank) · [Таблица второй карты](https://bo3.gg/dota2/matches/team-falcons-dota2-vs-playtime-23-05-2026/map-2) · [Профиль Parker](https://liquipedia.net/dota2/Parker) · [Dota2ProTracker](https://dota2protracker.com/player/Parker)
