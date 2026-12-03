@@ -20,6 +20,19 @@ const grids = {
   '20486':['.tools/bo3-valve-20486.json','89c1097ff0271c08a870148dbbded63e623174ef943192f83135c2276a92a90f']
 };
 
+export function previouslyExposedMaps(history,exposed,reserved) {
+  const reservedMaps = new Set(reserved.excludedIds);
+  const reservedSeries = new Set(reserved.excludedSeries);
+  const usable = new Map();
+  for (const row of exposed.audit.rows) {
+    const key = 'opendota:' + row.providerSeriesId;
+    if (!row.previouslyExposed || row.independence !== 'exposed' || reservedSeries.has(key) ||
+        row.mapIds.some(id=>reservedMaps.has(id))) continue;
+    for (const id of row.mapIds) usable.set(id,key);
+  }
+  return history.maps.filter(m=>usable.get(m.matchId)===m.seriesKey);
+}
+
 export function exclusion(map,league,siblings,guard) {
   if (guard.leagues.has(league)) return 'protected_edition';
   if (guard.series.has(map.seriesKey)) return 'protected_series';

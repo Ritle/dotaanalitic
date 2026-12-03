@@ -4,7 +4,7 @@ import {prepareReleaseHistory} from '../../packages/db/dist/v1-release-inventory
 import {createV1FeatureBuilder, V1_FEATURE_POLICY} from '../../packages/prediction/dist/v1-features.js';
 import {pinned, sha} from './bo3-premier-details.mjs';
 import {evidenceMicros} from './bo3-rolling-core.mjs';
-import {reviewAdditionalHistory} from './dl30-round2-history-review.mjs';
+import {previouslyExposedMaps,reviewAdditionalHistory} from './dl30-round2-history-review.mjs';
 
 const inputs = {
   pairs:['.tools/dl30-round2-first-pairing-review-r1.json','f4f6f9fa26931fffbe86cf3bc1e88517515751fa1efdebba1762bed4d7275bb0'],
@@ -26,16 +26,7 @@ assert.equal(minimum,V1_FEATURE_POLICY.minCompletedProMapsPerPlayer);
 const firstAt = pairs.firstPaired.recordedAt;
 const {history} = prepareReleaseHistory(inventory);
 assert(!history.syntheticOnly && evidenceMicros(firstAt) > BigInt(history.snapshotAtUs));
-const reservedMaps = new Set(reserved.excludedIds);
-const reservedSeries = new Set(reserved.excludedSeries);
-const usable = new Map();
-for (const row of exposed.audit.rows) {
-  const seriesKey = 'opendota:'+row.providerSeriesId;
-  if (!row.previouslyExposed || row.independence !== 'exposed' || reservedSeries.has(seriesKey) ||
-      row.mapIds.some(id => reservedMaps.has(id))) continue;
-  for (const id of row.mapIds) usable.set(id,seriesKey);
-}
-const baseMaps = history.maps.filter(m => usable.get(m.matchId) === m.seriesKey);
+const baseMaps = previouslyExposedMaps(history,exposed,reserved);
 const extension = mode ? await reviewAdditionalHistory({history,inventory,baseMaps,exposed,reserved}) : null;
 const maps = extension?.maps??baseMaps;
 assert(maps.length > 0 && maps.every(m => BigInt(m.completedAtUs) < BigInt(history.snapshotAtUs)));
