@@ -55,14 +55,17 @@ async function observe() {
       const latest = observed.at(-1);
       return { matchId: initial.providerMatchId, scheduledAt: latest.scheduledAt, latestAt: latest.observedAt,
         firstPairAt: first(() => true), firstConfirmedAt: first(sides => sides.every(side => side.lineupReady)),
-        firstFullHistoryAt: first(sides => sides.every(side => side.playersWithHistory === 5)), opponents: latest.opponents };
+        firstFullHistoryAt: first(sides => sides.every(side => side.playersWithHistory === 5)),
+        firstFullConfirmedAccountHistoryAt: first(sides => sides.every(side => side.playersWithConfirmedAccountHistory === 5)),
+        opponents: latest.opponents };
     });
     const summary = { format: 'dl30-round2-readiness-comparison-v2',
       status: fresh ? 'cache_fresh' : schedule.status, reason: schedule.reason,
       sourceFetchedAt: schedule.snapshot?.source.fetchedAt ?? null, observations: source.rows.length,
       paired: evidence.filter(row => row.firstPairAt).length,
       confirmed: evidence.filter(row => row.firstConfirmedAt).length,
-      fullHistory: evidence.filter(row => row.firstFullHistoryAt).length };
+      fullHistory: evidence.filter(row => row.firstFullHistoryAt).length,
+      fullConfirmedAccountHistory: evidence.filter(row => row.firstFullConfirmedAccountHistoryAt).length };
     await writeFile(join(runDir, 'round2-readiness-' + tag + '.json'),
       JSON.stringify({ ...summary, evidence }, null, 2) + '\n', { flag: 'wx' });
     return { ...summary, tag };
