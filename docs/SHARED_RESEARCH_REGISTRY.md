@@ -248,6 +248,37 @@ Get-Content -LiteralPath '.tools/research-vps-backup.last.log' -Tail 3
 
 Выполненная проверка восстановления подтвердила две ревизии и точные байты пакета r1. Старые архивы до миграции 076 могут содержать только список исключений. [Задача резервного копирования](../tools/research/backup-shared-registry.ps1)
 
+## Общий каталог команд и игроков
+
+3 декабря на VPS опубликован `dota-team-player-catalogue-20261203-r1.json`. Снимок объединяет текущий каталог ПК1 и переданную копию БД ПК2 от 2 декабря, 13:19 МСК. Обратная загрузка подтвердила SHA-256 `0741aab64f818f0942151c45718dc79c9bb6829caa152f88dbc02da962a145ea`.
+
+| Данные | В каталоге |
+|---|---:|
+| Организации по ID OpenDota | 212 |
+| Организации по ID PandaScore | 25 |
+| Подтверждённые Steam32 | 581 |
+| Подтверждённые связи организаций между провайдерами | 1 |
+| Подтверждённые связи дополнительных аккаунтов игроков | 1 |
+
+Организация определяется парой «источник и внешний ID», игрок — по Steam32. Для совпавших ID сохранены отдельные наблюдения обоих ПК, включая имена и ники, даты и отпечатки доказательств. Четыре аккаунта присутствовали только в копии ПК2. Связь PandaScore 1w Team с историей OpenDota и связь двух аккаунтов Frank доступны как отдельные записи. Локальные ключи баз, учётные записи приложения и настройки составов не входят в пакет.
+
+Каталог доступен обоим ПК как отдельный отчёт. Команда `inspect` показывает объём снимка или карточку по числовому ключу. Для работы интерфейса приложения подключение чтения этого каталога выделено в следующий срез.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get-report dota-team-player-catalogue-20261203-r1.json .tools/team-player-catalogue-download.json
+node tools/research/shared-entity-catalogue.mjs inspect .tools/team-player-catalogue-download.json
+node tools/research/shared-entity-catalogue.mjs inspect .tools/team-player-catalogue-download.json player 252737052
+node tools/research/shared-entity-catalogue.mjs inspect .tools/team-player-catalogue-download.json team opendota 10182357
+```
+
+Для нового снимка с ПК1 используйте транзакции только для чтения. Последние два аргумента можно опустить, если есть только своя БД. Для публикации укажите новое имя файла, чтобы сохранить доступ к прежнему снимку.
+
+```powershell
+node --env-file=.env tools/research/shared-entity-catalogue.mjs collect .tools/dota-team-player-catalogue-new.json .tools/pc2-intake-20261202/local-db.env .tools/pc2-intake-20261202/snapshot/database-inventory.json
+$catalogueSha = (Get-FileHash -LiteralPath .tools/dota-team-player-catalogue-new.json -Algorithm SHA256).Hash.ToLowerInvariant()
+node --env-file=.env tools/research/shared-research-artifact.mjs publish-report $catalogueSha .tools/dota-team-player-catalogue-new.json
+```
+
 ## История pro-карт игроков
 
 ### Автоматическая загрузка истории пятёрки
