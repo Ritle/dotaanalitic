@@ -1,7 +1,7 @@
 import {expect,test} from 'vitest';
-import {StageHistoryOrganizationSchema} from '@dota/contracts';
+import {ReviewedOrganizationStagesSchema,StageHistoryOrganizationSchema} from '@dota/contracts';
 import registry from '../src/modules/upcoming/reviewed-stage-organizations.json';
-import {reviewedStageOrganization} from '../src/modules/upcoming/reviewed-stage-organizations.js';
+import {reviewedOrganizationStages,reviewedStageOrganization} from '../src/modules/upcoming/reviewed-stage-organizations.js';
 
 test('all reviewed DL30 entrants resolve to distinct team IDs with the audited map coverage',()=>{
  const stage='22545';
@@ -13,4 +13,13 @@ test('all reviewed DL30 entrants resolve to distinct team IDs with the audited m
  expect(reviewedStageOrganization(stage,'139547')).toMatchObject({externalTeamId:'10331139',matchIds:['9114258253','9114319200']});
  expect(reviewedStageOrganization('11243','139547')).toBeUndefined();
  expect(reviewedStageOrganization(stage,'1')).toBeUndefined();
+});
+test('publishes the six BLAST playoffs entrants with the same evidence in both tournament views',()=>{
+ const stages=ReviewedOrganizationStagesSchema.parse(reviewedOrganizationStages());
+ const stage=stages.find(s=>s.id==='22472')!;
+ expect(stage.teams).toHaveLength(6);
+ expect(new Set(stage.teams.flatMap(t=>t.matchIds)).size).toBe(10);
+ for(const {providerTeamId,...team} of stage.teams){
+  expect(reviewedStageOrganization(stage.id,providerTeamId)).toMatchObject({...team,leagueId:'20208',reviewedAt:stage.reviewedAt});
+ }
 });

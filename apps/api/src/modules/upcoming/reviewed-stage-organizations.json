@@ -1,5 +1,6 @@
 {
   "22545": {
+    "label": "DreamLeague · Season 30 · Group Stage",
     "leagueId": "20635",
     "reviewedAt": "2026-12-02T23:48:42.228Z",
     "evidenceSha256": "62e9a722cc948cb3ad5a9232f9deaa8ca7e4b8b47ab50f39f90f9216e1f96a81",
@@ -28,6 +29,70 @@
       "139339": {"externalTeamId":"10282069","name":"CyberHero","matchIds":["9114793790","9114865220"]},
       "133882": {"externalTeamId":"9467224","name":"Aurora","matchIds":["9114908780","9115001785"]},
       "137885": {"externalTeamId":"10020555","name":"PlayTime","matchIds":["9114908780","9115001785"]}
+    }
+  },
+  "22472": {
+    "label": "BLAST Slam · Season 9 2026 · Playoffs",
+    "leagueId": "20208",
+    "reviewedAt": "2026-12-03T00:07:11.636Z",
+    "evidenceSha256": "68d949850f34bdd1dd58dc5fd847fbd472b489515f62c81ccafad854cba60b4c",
+    "teams": {
+      "1647": {
+        "externalTeamId": "2163",
+        "name": "Team Liquid",
+        "matchIds": [
+          "9110755125",
+          "9108830554",
+          "9107297741",
+          "9106185090"
+        ]
+      },
+      "133882": {
+        "externalTeamId": "9467224",
+        "name": "Aurora",
+        "matchIds": [
+          "9107740595",
+          "9106031971"
+        ]
+      },
+      "134536": {
+        "externalTeamId": "10182357",
+        "name": "1w Team",
+        "matchIds": [
+          "9110288553",
+          "9109229252",
+          "9109105100",
+          "9106185090"
+        ]
+      },
+      "135712": {
+        "externalTeamId": "9824702",
+        "name": "PARIVISION",
+        "matchIds": [
+          "9109229252",
+          "9109105100",
+          "9107740595",
+          "9107297741"
+        ]
+      },
+      "137073": {
+        "externalTeamId": "9823272",
+        "name": "Team Yandex",
+        "matchIds": [
+          "9110755125",
+          "9110288553",
+          "9108830554",
+          "9106419982"
+        ]
+      },
+      "137588": {
+        "externalTeamId": "9964962",
+        "name": "GamerLegion",
+        "matchIds": [
+          "9106419982",
+          "9106031971"
+        ]
+      }
     }
   }
 }

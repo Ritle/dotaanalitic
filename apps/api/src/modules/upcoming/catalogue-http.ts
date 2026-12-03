@@ -4,9 +4,11 @@ import {ApplyStageOrganizationSchema} from '@dota/contracts';
 import {CatalogIdSchema,ConfirmTournamentOrganizationSchema,SelectTournamentOrganizationSchema,ResetTournamentOrganizationSchema,RosterCatalogueSearchSchema,RosterCatalogueApplySchema,RosterCataloguePrepareSchema,TournamentMapOrganizationLookupSchema,TournamentTeamPrepareRequestSchema} from '@dota/contracts';
 import {RosterCatalogueError,RoleProfileQueryError} from '@dota/db';
 import {RosterCatalogueService} from './catalogue-service.js';
+import {reviewedOrganizationStages} from './reviewed-stage-organizations.js';
 import type {HistoryRefreshService} from '../history/service.js';
 const TournamentPreparationRequestSchema=TournamentTeamPrepareRequestSchema.extend({prepareHistory:z.literal(true).optional()});
 export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalogueService,history:HistoryRefreshService){
+ app.get('/api/v1/upcoming/reviewed-organization-stages',async()=>reviewedOrganizationStages());
  const common=['search','apply','prepare'] as const;
  for(const tournament of [false,true])for(const action of tournament?[...common,'confirm-organization','select-organization','reset-organization','map-organizations','apply-stage-organization','reset-stage-organization'] as const:['state',...common] as const){
   const base=tournament?'/api/v1/upcoming/tournaments/:id/teams/:teamId/catalogue':'/api/v1/upcoming/:id/catalogue';

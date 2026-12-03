@@ -15,6 +15,7 @@ import {ReviewedQualifierOptionsSchema} from '../../../api/src/modules/upcoming/
 import TournamentTeamRoles from '../components/TournamentTeamRoles.vue';
 import TournamentHistoryOrganization from '../components/TournamentHistoryOrganization.vue';
 import TournamentStageOrganization from '../components/TournamentStageOrganization.vue';
+import ReviewedOrganizationStages from '../components/ReviewedOrganizationStages.vue';
 import TournamentHistoryComparison from '../components/TournamentHistoryComparison.vue';
 import HistoryRefresh from '../components/HistoryRefresh.vue';
 
@@ -250,6 +251,7 @@ function historyFinished(id:string){
  <main class="shell"><RouterLink to="/">← Личный кабинет</RouterLink>
   <h1>Составы турниров</h1>
   <p>Выберите турнир. Сервис проверит заявки всех участников и подставит сохранённые аккаунты в предстоящие встречи.</p>
+  <ReviewedOrganizationStages/>
   <details v-if="owner" @toggle="($event.target as HTMLDetailsElement).open && loadQualifiers()">
    <summary>Завершённые квалификации</summary>
    <p v-if="qualifierLoading" role="status">Загружаем этапы…</p>

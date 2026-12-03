@@ -99,6 +99,20 @@ test('cache refresh retains a missing event filter instead of silently showing a
  await expect(page.getByText('На этой странице нет предстоящих встреч выбранного турнира.',{exact:false})).toBeVisible();
  await filter(page).selectOption('');await expect(page.getByRole('row').filter({hasText:'Synthetic B1'})).toBeVisible();await unchanged();
 });
+test('shows reviewed BLAST team IDs even when the stage is absent from the schedule',async({page})=>{
+ await page.goto('/tournament-rosters/'+eventA);
+ await page.getByText('Проверенные игровые ID по турнирам',{exact:true}).click();
+ const select=page.getByLabel('Этап со сверенными картами');
+ await select.selectOption('22472');
+ const table=page.getByRole('table').filter({has:page.getByRole('rowheader',{name:'Team Liquid',exact:true})});
+ await expect(table.getByRole('rowheader')).toHaveCount(6);
+ const row=table.getByRole('row').filter({has:page.getByRole('rowheader',{name:'Team Liquid',exact:true})});
+ await expect(row.getByRole('link',{name:'2163',exact:true})).toHaveAttribute('href','https://www.opendota.com/teams/2163');
+ await expect(row.getByRole('link',{name:'9110755125'})).toHaveAttribute('href','https://www.opendota.com/matches/9110755125');
+ await select.selectOption('22545');
+ await expect(table.getByRole('rowheader')).toHaveCount(24);
+ await unchanged();
+});
 test('reviews map links and applies or removes an organization for one stage',async({page})=>{
  const path=`**/api/v1/upcoming/tournaments/${eventA}/teams/74/catalogue/`;
  const proof={name:'Synthetic stage team',externalTeamId:'73003',leagueId:'500',matchIds:['990123','990124'],

@@ -48,6 +48,10 @@ export const StageHistoryOrganizationSchema=HistoryOrganization.extend({
  decision:z.object({decisionId:z.uuid(),localTeamId:Id}).strict().nullable()
 });
 export type StageHistoryOrganization=z.infer<typeof StageHistoryOrganizationSchema>;
+export const ReviewedOrganizationStagesSchema=z.array(z.object({
+ id:Id,label:z.string(),reviewedAt:Time,leagueId:Id,
+ teams:z.array(HistoryOrganization.extend({providerTeamId:Id,matchIds:z.array(Id).min(1).max(10)}))
+}).strict());
 export const ApplyStageOrganizationSchema=SelectTournamentOrganizationSchema.extend({evidenceSha256:Sha});
 export const TournamentMapOrganizationLookupSchema=z.object({mapId:Id}).strict();
 const MapOrganizationSide=z.object({externalTeamId:Id.nullable(),name:z.string().max(256).nullable()}).strict();
