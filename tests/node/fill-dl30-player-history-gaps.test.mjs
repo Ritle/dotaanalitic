@@ -35,3 +35,15 @@ test('limits each run to six accounts and three maps per account',()=>{
   assert.equal(new Set(result.flatMap(row=>row.targets.map(target=>target.account))).size,6);
   assert(!result.some(row=>row.targets.some(target=>target.account==='7')));
 });
+
+test('a full reviewed batch retains all exposed gaps and both accounts on shared maps',()=>{
+  const players=[
+    {name:'Frank',account:'22',playerId:'2',localMaps:12,missing:['11','12','13','14','15','16']},
+    {name:'Parker',account:'33',playerId:'3',localMaps:10,missing:['13','14','17']}
+  ];
+  const missing=new Set(['11','12','13','14','15','17']);
+  const exposed=new Set(['11','12','13','14','16','17']);
+  const result=selectBatch(players,missing,exposed,120);
+  assert.deepEqual(result.map(row=>[row.id,row.targets.map(target=>target.account)]),
+    [['17',['33']],['14',['33','22']],['13',['33','22']],['12',['22']],['11',['22']]]);
+});

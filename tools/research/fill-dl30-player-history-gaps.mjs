@@ -9,6 +9,7 @@ import {exposedIds,readScope} from './backfill-shared-player-history.mjs';
 import {sha} from './exposure-ledger-core.mjs';
 
 const limitPlayers=6,limitPerPlayer=3;
+const reviewedMapLimit=120;
 const fromAt='2026-01-01T00:00:00.000Z',cutoffAt='2026-12-01T00:00:00.000Z';
 const auditSha='63008ddfe05adc1a5d724e75673ff4d3f9c98f18bb5c0d76d1f2e09e4338c769';
 const reviewSha='a53b6bc7a30d0742211381d2139ea088438adf3ee4a096c871df8620979553a2';
@@ -16,13 +17,13 @@ const write=(file,value)=>writeFile(file,JSON.stringify(value,null,2)+'\n',{flag
 const load=async file=>JSON.parse(await readFile(file));
 const numeric=(a,b)=>a.length-b.length || a.localeCompare(b);
 
-export function selectBatch(players,missing,exposed){
+export function selectBatch(players,missing,exposed,perPlayer=limitPerPlayer){
   const counted=players.map(p=>({...p,available:p.missing.filter(id=>missing.has(id)&&exposed.has(id))}));
   const selected=counted.filter(p=>p.playerId && p.available.length)
     .sort((a,b)=>a.localMaps-b.localMaps || numeric(a.account,b.account)).slice(0,limitPlayers);
   const ids=new Map();
   for(const p of selected){
-    for(const id of [...p.available].sort((a,b)=>numeric(b,a)).slice(0,limitPerPlayer)){
+    for(const id of [...p.available].sort((a,b)=>numeric(b,a)).slice(0,perPlayer)){
       if(!ids.has(id))ids.set(id,[]);
       ids.get(id).push({name:p.name,account:p.account,playerId:p.playerId,localMaps:p.localMaps});
     }
@@ -43,7 +44,7 @@ export function reviewedTargets(audit,review,binding){
   return targets;
 }
 
-async function plan(db,rows,scope){
+async function plan(db,rows,scope,allReviewed){
   const accounts=rows.map(p=>p.selected.account);
   return db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
     await sql`SET TRANSACTION READ ONLY`.execute(tx);
@@ -59,7 +60,9 @@ async function plan(db,rows,scope){
       AND m.ingest_state='accepted' AND m.detail_status='complete' AND m.started_at>=${fromAt} AND m.started_at<${cutoffAt}
       GROUP BY p.source_account_id,p.player_id`.execute(tx)).rows;
     for(const player of players)player.localMaps=counts.find(p=>p.account===player.account && p.player===player.playerId)?.maps??0;
-    return {checkedAt:new Date().toISOString(),reviewSha:scope.reviewSha,missingBefore:missing.size,exposedMissing:exposure.size,maps:selectBatch(players,missing,exposure)};
+    return {checkedAt:new Date().toISOString(),reviewSha:scope.reviewSha,
+      ...(allReviewed?{allReviewed:true}:{}),missingBefore:missing.size,exposedMissing:exposure.size,
+      maps:selectBatch(players,missing,exposure,allReviewed?reviewedMapLimit:limitPerPlayer)};
   });
 }
 
@@ -78,24 +81,32 @@ async function run(auditPath,scopePath,dir,mode){
   const appUrl=new URL(process.env.DATABASE_URL);
   assert(['localhost','127.0.0.1'].includes(appUrl.hostname) && appUrl.pathname==='/dota_analytics');
   await mkdir(dir,{recursive:true});
-  const runtime=createProviderRuntime(process.env,limitPlayers*limitPerPlayer+6);
+  const allReviewed=mode==='--reviewed-all';
+  const mapLimit=allReviewed?reviewedMapLimit:limitPlayers*limitPerPlayer;
+  const runtime=createProviderRuntime(process.env,mapLimit+6);
   const db=runtime.db,registry=new SharedPlayerMapRegistry(createDatabase(process.env.RESEARCH_DATABASE_URL));
   try{
     let rows=audit.players,scope;
-    if(mode==='--reviewed'){
+    if(mode){
       const bytes=await readFile(scopePath);assert.equal(sha(bytes),reviewSha);
       const review=JSON.parse(bytes);
       const {rows:[current]}=await sql`SELECT binding FROM expected_roster_catalogue_bindings
         WHERE provider_team_id=${review.team} ORDER BY recorded_at DESC,id DESC LIMIT 1`.execute(db);
       rows=reviewedTargets(audit,review,current?.binding);
       const gaps=[...new Set(rows.flatMap(p=>p.selected.absentMapIds))];
+      assert(gaps.length<=reviewedMapLimit,'reviewed_scope_too_large');
       scope={mapIds:gaps,originallyMissing:gaps,reviewSha};
     }else scope=await readScope(scopePath);
     const cohort=new Set(scope.originallyMissing),approved=new Map(rows.map(p=>[p.selected.account,p]));
-    const batch=await cached(dir,'plan.json',()=>plan(db,rows,scope));
-    assert.equal(batch.reviewSha,scope.reviewSha,'output_directory_belongs_to_another_scope');
+    const batch=await cached(dir,'plan.json',()=>plan(db,rows,scope,allReviewed));
+    assert(batch.reviewSha===scope.reviewSha && Boolean(batch.allReviewed)===allReviewed,'output_directory_belongs_to_another_scope');
     const ids=batch.maps.map(m=>m.id),exposed=await exposedIds(ids);
-    assert(ids.length && ids.length<=limitPlayers*limitPerPlayer && new Set(ids).size===ids.length);
+    if(allReviewed && batch.exposedMissing===0 && ids.length===0){
+      console.log(JSON.stringify({status:'no_exposed_gaps',remaining:batch.missingBefore}));
+      return;
+    }
+    assert(ids.length && ids.length<=mapLimit && new Set(ids).size===ids.length);
+    if(allReviewed)assert.equal(ids.length,batch.exposedMissing,'reviewed_accounts_do_not_cover_all_exposed_gaps');
     const targets=[...new Map(batch.maps.flatMap(m=>m.targets).map(p=>[p.account,p])).values()];
     assert(targets.length && targets.length<=limitPlayers);
     for(const row of batch.maps){
@@ -145,7 +156,7 @@ async function run(auditPath,scopePath,dir,mode){
           origin:fromRegistry.has(id)?'registry':'opendota'});
       }catch(error){
         const code=error.code&&error.code!=='ERR_ASSERTION'?error.code:error.message.split('\n')[0];
-        outcomes.push({id,status:'failed',code});
+        outcomes.push({id,status:'failed',code,...(Number.isFinite(error.retryAfterMs)?{retryAfterMs:error.retryAfterMs}:{})});
         if(['source_rate_limited','request_budget_exhausted'].includes(code))break;
       }
     }
@@ -161,7 +172,8 @@ async function run(auditPath,scopePath,dir,mode){
     const {rows:[{remaining}]}=await sql`SELECT count(*)::int AS remaining FROM unnest(${scope.mapIds}::bigint[]) AS ids(id)
       WHERE NOT EXISTS(SELECT 1 FROM matches m WHERE m.id=ids.id AND m.is_pro IS TRUE AND m.ingest_state='accepted'
         AND m.detail_status='complete')`.execute(db);
-    const report={format:'dl30-player-history-live-backfill-v1',checkedAt:new Date().toISOString(),auditSha,reviewSha:scope.reviewSha,scope:scope.mapIds.length,
+    const report={format:'dl30-player-history-live-backfill-v1',checkedAt:new Date().toISOString(),auditSha,reviewSha:scope.reviewSha,
+      ...(allReviewed?{allReviewed:true,exposedMissingBefore:batch.exposedMissing}:{}),scope:scope.mapIds.length,
       planSha256:sha(await readFile(join(dir,'plan.json'))),selected:ids.length,requestStats:runtime.client.requestStats,
       missingBefore:batch.missingBefore,remaining,verifiedInRegistry:after.size,product,outcomes};
     await write(join(dir,'report-'+Date.now()+'.json'),report);
@@ -170,7 +182,7 @@ async function run(auditPath,scopePath,dir,mode){
 }
 
 if(process.argv[1] && import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
-  assert(process.argv.length===5 || (process.argv.length===6 && process.argv[5]==='--reviewed'),
-    'expected AUDIT.json SCOPE_OR_OWNER_REVIEW.json .tools/OUTPUT [--reviewed]');
+  assert(process.argv.length===5 || (process.argv.length===6 && ['--reviewed','--reviewed-all'].includes(process.argv[5])),
+    'expected AUDIT.json SCOPE_OR_OWNER_REVIEW.json .tools/OUTPUT [--reviewed|--reviewed-all]');
   await run(...process.argv.slice(2));
 }
