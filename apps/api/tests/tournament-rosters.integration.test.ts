@@ -1,5 +1,6 @@
 import {createHash,randomBytes,randomUUID} from 'node:crypto';
-import {beforeAll,afterAll,test,expect} from 'vitest';
+import {beforeAll,afterAll,test,expect,vi} from 'vitest';
+import * as reviewedStages from '../src/modules/upcoming/reviewed-stage-organizations';
 import {RosterCatalogueBindingSchema} from '@dota/contracts';
 import type {FastifyInstance} from 'fastify';
 import {PlayerCatalogueRepository,sql} from '@dota/db';
@@ -45,6 +46,34 @@ beforeAll(async()=>{
  rosterSha=(await app.inject({url:route,headers:{cookie}})).json().rosterSha256;
 },30000);
 afterAll(async()=>{await app?.close();await database?.close();},30000);
+test('stage evidence requires an owner decision and stays inside its stage',async()=>{
+ const proof={name:'Synthetic stage team',externalTeamId:'73003',matchIds:['990123'],leagueId:'500',
+  reviewedAt:'2024-01-02T00:00:00.000Z',evidenceSha256:'c'.repeat(64)};
+ const lookup=vi.spyOn(reviewedStages,'reviewedStageOrganization').mockImplementation((stage,id)=>
+  stage==='71001'&&id==='74002'?proof:undefined);
+ const call=(action:string,payload:unknown,stage='71001',reqHeaders=headers())=>app.inject({method:'POST',
+  url:`/api/v1/upcoming/tournaments/${stage}/teams/74002/catalogue/${action}`,headers:reqHeaders,payload});
+ try{
+  const body={externalTeamId:proof.externalTeamId,evidenceSha256:proof.evidenceSha256,rosterSha256:rosterSha,requestId:randomUUID(),confirmedByOwner:true};
+  expect((await call('prepare',{})).json().stageOrganization).toEqual({...proof,decision:null});
+  expect((await call('apply-stage-organization',body,'71001',{...headers(),'x-csrf-token':''})).statusCode).toBe(403);
+  for(const changed of [{evidenceSha256:'b'.repeat(64)},{externalTeamId:'71'},{rosterSha256:'0'.repeat(64)}]){
+   expect((await call('apply-stage-organization',{...body,...changed})).statusCode).toBe(409);
+  }
+  const saves=await Promise.all([call('apply-stage-organization',body),call('apply-stage-organization',body)]);
+  expect(saves[0]!.statusCode,saves[0]!.body).toBe(200);
+  expect(saves[1]!.json()).toEqual(saves[0]!.json());
+  const {stageOrganization,historyOrganization,history}= (await call('prepare',{prepareHistory:true})).json();
+  expect(stageOrganization).toEqual(saves[0]!.json());
+  expect(historyOrganization).toBeUndefined();
+  expect(history.teamId).toBe(stageOrganization.decision.localTeamId);
+  const reset={decisionId:body.requestId};
+  expect((await call('reset-stage-organization',reset,'71002')).statusCode).toBe(409);
+  expect((await call('reset-stage-organization',reset)).statusCode).toBe(200);
+  expect((await call('apply-stage-organization',body)).statusCode).toBe(409);
+  expect((await call('prepare',{})).json().stageOrganization.decision).toBeNull();
+ }finally{lookup.mockRestore();}
+});
 test('looks up both map sides for a tournament entrant and only saves an explicitly selected profile',async()=>{
  const base='/api/v1/upcoming/tournaments/71001/teams/74002/catalogue';
  const request=(path:string,payload:unknown,requestHeaders:Record<string,string>=headers())=>

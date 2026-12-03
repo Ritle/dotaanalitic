@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {sql,type Db} from './index.js';
-import {RosterCatalogueBindingSchema,type RosterCatalogueApply,type RosterCatalogueBinding} from '@dota/contracts';
+import {RosterCatalogueBindingSchema,type RosterCatalogueApply,type RosterCatalogueBinding,type StageHistoryOrganization} from '@dota/contracts';
 import {canonicalContextJson} from './temporal.js';
 import {RoleProfileRepository} from './role-profile-repository.js';
 import {PlayerCatalogueRepository} from './player-catalogue-repository.js';
@@ -9,6 +9,46 @@ export class RosterCatalogueError extends Error{constructor(readonly code:'inval
 type HistoryEvidence={matchIds:string[]}|{profile:{name:string;fetchedAt:string;payloadSha256:string};requestId:string};
 export class RosterCatalogueRepository{
  constructor(private readonly db:Db){}
+ async stageHistoryOrganization(owner:string,tournamentId:string,pandaTeamId:string):Promise<StageHistoryOrganization|null>{
+  const {rows}=await sql<{
+   externalTeamId:string;name:string;leagueId:string;matchIds:string[];reviewedAt:Date;evidenceSha256:string;decisionId:string;localTeamId:string
+  }>`SELECT h.opendota_team_id AS "externalTeamId", t.name, h.league_id AS "leagueId", h.match_ids AS "matchIds",
+   h.reviewed_at AS "reviewedAt", h.evidence_sha256 AS "evidenceSha256", h.decision_id AS "decisionId", t.id AS "localTeamId"
+   FROM stage_history_organizations h JOIN teams t USING(opendota_team_id)
+   WHERE h.owner_user_id=${owner}::uuid AND h.tournament_id=${tournamentId} AND h.panda_team_id=${pandaTeamId} AND h.revoked_at IS NULL`.execute(this.db);
+  if(!rows[0])return null;
+  const {decisionId,localTeamId,reviewedAt,...proof}=rows[0];
+  return {...proof,reviewedAt:reviewedAt.toISOString(),decision:{decisionId,localTeamId}};
+ }
+ async applyStageOrganization(owner:string,tournamentId:string,teamId:string,rosterSha:string,requestId:string,proof:Omit<StageHistoryOrganization,'decision'>){
+  return this.db.transaction().execute(async tx=>{
+   await sql`SELECT pg_advisory_xact_lock(hashtextextended(${`stage-history:${owner}:${tournamentId}:${teamId}`},0))`.execute(tx);
+   const roster=await sql`SELECT cache_key FROM upcoming_source_cache WHERE cache_key=${'tournament:'+tournamentId}
+    AND payload#>>'{source,payloadSha256}'=${rosterSha} AND expires_at>clock_timestamp() FOR SHARE`.execute(tx);
+   if(!roster.rows.length)throw new RosterCatalogueError('source_changed');
+   const repo=new RosterCatalogueRepository(tx);
+   const active=await repo.stageHistoryOrganization(owner,tournamentId,teamId);
+   if(active){
+    if(active.decision?.decisionId===requestId&&active.externalTeamId===proof.externalTeamId&&active.evidenceSha256===proof.evidenceSha256)return active;
+    throw new RosterCatalogueError('conflict');
+   }
+   await repo.openDotaTeam(proof.externalTeamId,proof.name,null,proof.reviewedAt);
+   const saved=await sql`INSERT INTO stage_history_organizations
+    (decision_id,owner_user_id,tournament_id,panda_team_id,opendota_team_id,league_id,match_ids,evidence_sha256,reviewed_at,roster_sha256)
+    VALUES(${requestId}::uuid,${owner}::uuid,${tournamentId},${teamId},${proof.externalTeamId},${proof.leagueId},
+     ${proof.matchIds}::bigint[],${proof.evidenceSha256},${proof.reviewedAt},${rosterSha})
+    ON CONFLICT DO NOTHING RETURNING decision_id`.execute(tx);
+   if(!saved.rows.length)throw new RosterCatalogueError('conflict');
+   return repo.stageHistoryOrganization(owner,tournamentId,teamId);
+  });
+ }
+ async resetStageOrganization(owner:string,tournamentId:string,teamId:string,decisionId:string){
+  const result=await sql`UPDATE stage_history_organizations SET revoked_at=COALESCE(revoked_at,clock_timestamp())
+   WHERE owner_user_id=${owner}::uuid AND tournament_id=${tournamentId} AND panda_team_id=${teamId}
+    AND decision_id=${decisionId}::uuid RETURNING decision_id`.execute(this.db);
+  if(!result.rows.length)throw new RosterCatalogueError('conflict');
+  return {status:'reset' as const};
+ }
  async historyOrganization(owner:string,pandaTeamId:string){
   const result=await sql<{externalTeamId:string;localTeamId:string;name:string;matchIds:string[];decisionId:string;manual:boolean}>`
    SELECT h.opendota_team_id AS "externalTeamId",t.id AS "localTeamId",t.name,h.match_ids AS "matchIds",h.decision_id AS "decisionId",

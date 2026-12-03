@@ -6,6 +6,8 @@ import {ProMapItemSchema} from './pro-maps.js';
 import {StrengthResponseSchema} from './strength.js';
 const Time=z.iso.datetime({precision:3}),Count=z.number().int().nonnegative();
 export const CompareRequestSchema=z.object({teamAId:CatalogIdSchema,teamBId:CatalogIdSchema,lineupA:RosterLineupSchema,lineupB:RosterLineupSchema,
+  stage:z.object({tournamentId:CatalogIdSchema,providerTeamAId:CatalogIdSchema,providerTeamBId:CatalogIdSchema}).strict()
+    .refine(s=>s.providerTeamAId!==s.providerTeamBId).optional(),
   fromAt:Time.optional(),cutoffAt:Time.optional(),patchId:CatalogIdSchema.optional(),leagueId:CatalogIdSchema.optional()}).strict().superRefine((r,c)=>{
   const ids=[...r.lineupA,...r.lineupB].flatMap(p=>p.playerId??[]);
   if(r.teamAId===r.teamBId||new Set(ids).size!==ids.length||r.fromAt&&r.cutoffAt&&r.fromAt>=r.cutoffAt)c.addIssue({code:'custom',message:'Invalid teams, lineups or dates'});

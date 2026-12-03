@@ -43,6 +43,12 @@ export const TournamentHistoryOrganizationSchema=z.union([
 ]);
 export const ConfirmTournamentOrganizationSchema=z.object({externalTeamId:Id,rosterSha256:Sha,confirmedByOwner:z.literal(true)}).strict();
 export const SelectTournamentOrganizationSchema=ConfirmTournamentOrganizationSchema.extend({requestId:z.uuid()});
+export const StageHistoryOrganizationSchema=HistoryOrganization.extend({
+ leagueId:Id, matchIds:z.array(Id).min(1).max(10), reviewedAt:Time, evidenceSha256:Sha,
+ decision:z.object({decisionId:z.uuid(),localTeamId:Id}).strict().nullable()
+});
+export type StageHistoryOrganization=z.infer<typeof StageHistoryOrganizationSchema>;
+export const ApplyStageOrganizationSchema=SelectTournamentOrganizationSchema.extend({evidenceSha256:Sha});
 export const TournamentMapOrganizationLookupSchema=z.object({mapId:Id}).strict();
 const MapOrganizationSide=z.object({externalTeamId:Id.nullable(),name:z.string().max(256).nullable()}).strict();
 export const TournamentMapOrganizationsSchema=z.object({
@@ -71,6 +77,7 @@ export const TournamentTeamPreparationSchema=z.object({
  providerTeamId:Id, rosterSha256:Sha, registrySha256:Sha.nullable(), revision:z.number().int().nonnegative(),
  status:z.enum(['ready','review','incomplete']), players:z.array(RosterCataloguePreparedPlayerSchema).max(30),
  historyOrganization:TournamentHistoryOrganizationSchema.optional(),
+ stageOrganization:StageHistoryOrganizationSchema.optional(),
  historyComparison:TournamentHistoryComparisonSchema.nullable().optional(),
  roleReadiness:TournamentRoleReadinessSchema.optional(),
  recentAccounts:z.array(z.object({

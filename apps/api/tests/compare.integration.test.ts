@@ -108,6 +108,20 @@ test('uses confirmed organization history at the cutoff while keeping lineup sam
   expect(linked.h2h.maps.map(map=>map.teamASide)).toEqual(['dire','radiant']);
   expect(linked.teamA.cohesion.actual.exactFive).toEqual(unlinked.teamA.cohesion.actual.exactFive);
 
+  await sql`INSERT INTO teams(opendota_team_id,name) VALUES(6301,'Synthetic stage organization')`.execute(database.db);
+  await sql`INSERT INTO stage_history_organizations(decision_id,owner_user_id,tournament_id,panda_team_id,opendota_team_id,
+   league_id,match_ids,evidence_sha256,reviewed_at,roster_sha256,confirmed_at,revoked_at)
+   SELECT gen_random_uuid(),id,12,${pandaId},6301,14,ARRAY[8001],${'d'.repeat(64)},'2024-01-02',
+    ${'e'.repeat(64)},'2024-01-02 23:30Z','2024-01-05' FROM app_users`.execute(database.db);
+  const stage={tournamentId:'12',providerTeamAId:String(pandaId),providerTeamBId:'7202'};
+  const organizationAt=async(context:typeof stage,cutoffAt:string)=>
+    CompareReportSchema.parse((await post({...input,stage:context,cutoffAt})).json()).teamA.historyOrganization?.externalTeamId;
+  expect(await organizationAt(stage,'2024-01-03T00:00:00.000Z')).toBe('6301');
+  expect(await organizationAt({...stage,tournamentId:'13'},'2024-01-03T00:00:00.000Z')).toBe('6201');
+  expect(await organizationAt({...stage,providerTeamAId:'123'},'2024-01-03T00:00:00.000Z')).toBe('6201');
+  expect(await organizationAt(stage,'2024-01-02T23:29:59.999Z')).toBe('6201');
+  expect(await organizationAt(stage,'2024-01-05T00:00:00.000Z')).toBe('6201');
+
   await sql`UPDATE teams SET opendota_team_id=6202 WHERE id=${q.teamBId}`.execute(database.db);
   await sql`INSERT INTO teams(id,name) VALUES(9202,'Synthetic second alias')`.execute(database.db);
   await sql`INSERT INTO provider_team_catalogue(provider,external_team_id,team_id,source,recorded_at)

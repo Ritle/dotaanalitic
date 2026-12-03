@@ -99,6 +99,38 @@ test('cache refresh retains a missing event filter instead of silently showing a
  await expect(page.getByText('На этой странице нет предстоящих встреч выбранного турнира.',{exact:false})).toBeVisible();
  await filter(page).selectOption('');await expect(page.getByRole('row').filter({hasText:'Synthetic B1'})).toBeVisible();await unchanged();
 });
+test('reviews map links and applies or removes an organization for one stage',async({page})=>{
+ const path=`**/api/v1/upcoming/tournaments/${eventA}/teams/74/catalogue/`;
+ const proof={name:'Synthetic stage team',externalTeamId:'73003',leagueId:'500',matchIds:['990123','990124'],
+  evidenceSha256:'c'.repeat(64),reviewedAt:'2024-01-02T00:00:00.000Z'};
+ let decision:{decisionId:string;localTeamId:string}|null=null;
+ await page.route(path+'prepare',async route=>{
+  const response=await route.fetch();
+  await route.fulfill({response,json:{...await response.json(),stageOrganization:{...proof,decision}}});
+ });
+ await page.route(path+'apply-stage-organization',async route=>{
+  const body=route.request().postDataJSON();
+  expect(body).toMatchObject({confirmedByOwner:true,externalTeamId:proof.externalTeamId,evidenceSha256:proof.evidenceSha256});
+  decision={decisionId:body.requestId,localTeamId:'31'};
+  await route.fulfill({json:{...proof,decision}});
+ });
+ await page.route(path+'reset-stage-organization',async route=>{
+  expect(route.request().postDataJSON()).toEqual({decisionId:decision?.decisionId});
+  decision=null;await route.fulfill({json:{status:'reset'}});
+ });
+ await page.goto('/tournament-rosters/'+eventA);
+ const stage=page.getByRole('region',{name:'Игровая организация этапа'});
+ for(const id of proof.matchIds)await expect(stage.getByRole('link',{name:'Карта '+id})).toHaveAttribute('href','https://www.opendota.com/matches/'+id);
+ await stage.getByRole('button',{name:'Применить только к этому этапу'}).click();
+ await expect(stage.getByRole('button',{name:'Отменить привязку этапа'})).toBeEnabled();
+ await page.reload();
+ await expect(stage.getByRole('status')).toContainText('используют этот ID');
+ await stage.getByRole('button',{name:'Отменить привязку этапа'}).click();
+ await expect(stage.getByRole('button',{name:'Применить только к этому этапу'})).toBeEnabled();
+ await page.goto('/tournament-rosters/'+eventB);
+ await expect(page.getByRole('heading',{name:'Synthetic team'})).toBeVisible();
+ await expect(stage).toHaveCount(0);
+});
 test('opens a dated tournament match at role review and handles a link to a running match',async({page})=>{
  await page.goto('/tournament-rosters/'+eventA);
  const card=page.locator('article').filter({has:page.getByRole('heading',{name:'Synthetic team',exact:true})});

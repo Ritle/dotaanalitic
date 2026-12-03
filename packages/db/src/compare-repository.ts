@@ -36,6 +36,26 @@ export class CompareRepository{
         for(const {selectedId,confirmedAt,...history} of rows){
           historyOrganizations.set(selectedId,{...history,provider:'opendota',confirmedAt:confirmedAt.toISOString()});
         }
+        if(input.stage){
+          const {tournamentId,providerTeamAId,providerTeamBId}=input.stage;
+          const stageRows=await sql<{selectedId:string;teamId:string;name:string;externalTeamId:string;decisionId:string;confirmedAt:Date}>`
+            SELECT side.local_id AS "selectedId", t.id AS "teamId", t.name, h.opendota_team_id AS "externalTeamId",
+              h.decision_id AS "decisionId", h.confirmed_at AS "confirmedAt"
+            FROM (VALUES (${input.teamAId}::bigint,${providerTeamAId}::bigint),
+                         (${input.teamBId}::bigint,${providerTeamBId}::bigint)) side(local_id,panda_id)
+            JOIN stage_history_organizations h ON h.panda_team_id=side.panda_id AND h.tournament_id=${tournamentId}
+            JOIN teams t ON t.opendota_team_id=h.opendota_team_id
+            WHERE h.owner_user_id=${ownerId}::uuid AND h.confirmed_at<=${cutoffAt}::timestamptz
+              AND (h.revoked_at IS NULL OR h.revoked_at>${cutoffAt}::timestamptz)
+              AND (EXISTS (SELECT 1 FROM provider_team_catalogue c WHERE c.provider='pandascore'
+                    AND c.external_team_id=side.panda_id AND c.team_id=side.local_id AND c.recorded_at<=${cutoffAt}::timestamptz)
+                OR side.local_id=(SELECT b.team_id FROM expected_roster_catalogue_bindings b
+                    WHERE b.owner_user_id=h.owner_user_id AND b.provider_team_id=side.panda_id AND b.recorded_at<=${cutoffAt}::timestamptz
+                    ORDER BY b.revision DESC LIMIT 1))`.execute(trx);
+          for(const {selectedId,confirmedAt,...history} of stageRows.rows){
+            historyOrganizations.set(selectedId,{...history,provider:'opendota',confirmedAt:confirmedAt.toISOString()});
+          }
+        }
       }
       const historyIds=selectedIds.map(id=>historyOrganizations.get(id)?.teamId??id);
       if(historyIds[0]===historyIds[1])throw new CompareQueryError('same_compare_organization');

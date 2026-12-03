@@ -1,5 +1,6 @@
 import type {FastifyInstance} from 'fastify';
 import {z} from 'zod';
+import {ApplyStageOrganizationSchema} from '@dota/contracts';
 import {CatalogIdSchema,ConfirmTournamentOrganizationSchema,SelectTournamentOrganizationSchema,ResetTournamentOrganizationSchema,RosterCatalogueSearchSchema,RosterCatalogueApplySchema,RosterCataloguePrepareSchema,TournamentMapOrganizationLookupSchema,TournamentTeamPrepareRequestSchema} from '@dota/contracts';
 import {RosterCatalogueError,RoleProfileQueryError} from '@dota/db';
 import {RosterCatalogueService} from './catalogue-service.js';
@@ -7,7 +8,7 @@ import type {HistoryRefreshService} from '../history/service.js';
 const TournamentPreparationRequestSchema=TournamentTeamPrepareRequestSchema.extend({prepareHistory:z.literal(true).optional()});
 export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalogueService,history:HistoryRefreshService){
  const common=['search','apply','prepare'] as const;
- for(const tournament of [false,true])for(const action of tournament?[...common,'confirm-organization','select-organization','reset-organization','map-organizations'] as const:['state',...common] as const){
+ for(const tournament of [false,true])for(const action of tournament?[...common,'confirm-organization','select-organization','reset-organization','map-organizations','apply-stage-organization','reset-stage-organization'] as const:['state',...common] as const){
   const base=tournament?'/api/v1/upcoming/tournaments/:id/teams/:teamId/catalogue':'/api/v1/upcoming/:id/catalogue';
   app.route<{Params:{id:string;teamId?:string}}>({method:action==='state'?'GET':'POST',
   url:base+(action==='state'?'':'/'+action),config:{rateLimit:{max:action==='prepare'&&tournament?120:60,timeWindow:'1 minute'}},handler:async(req,reply)=>{
@@ -15,6 +16,13 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
     const scope=tournament?{tournamentId:id,teamId:CatalogIdSchema.parse(req.params.teamId)}:id;
     const owner=req.ownerSession!.owner.id;
     if(action==='state')return await service.state(owner,id);
+    if(action==='apply-stage-organization'&&typeof scope!=='string'){
+     return await service.applyStageOrganization(owner,scope,ApplyStageOrganizationSchema.parse(req.body));
+    }
+    if(action==='reset-stage-organization'&&typeof scope!=='string'){
+     const {decisionId}=ResetTournamentOrganizationSchema.parse(req.body);
+     return await service.repository.resetStageOrganization(owner,scope.tournamentId,scope.teamId,decisionId);
+    }
     if(action==='confirm-organization'&&typeof scope!=='string'){
      const body=ConfirmTournamentOrganizationSchema.parse(req.body);
      return await service.confirmTournamentOrganization(owner,scope,body.externalTeamId,body.rosterSha256);
@@ -39,8 +47,8 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
      const {editSaved,prepareHistory}=TournamentPreparationRequestSchema.parse(req.body);
      const preparationStartedAt=new Date().toISOString();
      const result=await service.prepareTournamentTeam(owner,scope,editSaved);
-     const historyTeamId=result.historyOrganization?.status==='confirmed'?result.historyOrganization.localTeamId:
-      result.binding?.usable&&result.binding.source.team?.provider==='opendota'?result.binding.teamId:undefined;
+     const historyTeamId=result.stageOrganization?.decision?.localTeamId??(result.historyOrganization?.status==='confirmed'?result.historyOrganization.localTeamId:
+      result.binding?.usable&&result.binding.source.team?.provider==='opendota'?result.binding.teamId:undefined);
      if(editSaved||!prepareHistory||!historyTeamId)return result;
      const needsEvidence=result.historyComparison===null||result.roleReadiness==='not_confirmed'||result.roleReadiness==='lineup_changed';
      let current:Awaited<ReturnType<HistoryRefreshService['prepareTournament']>>;

@@ -4,6 +4,7 @@ import {catalogueCandidates,catalogueDirectoryCandidates,catalogueTeamCandidate,
  OpenDotaTeamDirectoryClient,OpenDotaPlayerSearchClient,discoveryKey,discoveryQuery,discoveryCandidates,rankPlayerCandidatesByHistory,PostgresProviderBudget,type CatalogueObservation} from '@dota/ingestion';
 import {CatalogIdSchema,RosterCatalogueStateSchema,RosterCatalogueSearchResultSchema,RosterCataloguePreparedSchema,type ExpectedTeam,type RosterCatalogueApply,type RosterCataloguePrepared,type RosterCatalogueState,type TournamentHistoryComparison} from '@dota/contracts';
 import {UpcomingService} from './service.js';
+import {reviewedStageOrganization} from './reviewed-stage-organizations.js';
 import {recentMapNameCandidates,rosterNameCandidates} from './roster-name-candidates.js';
 import {readRosterRegistry} from '../catalog/roster-context-source.js';
 import {LineupTemplateRepository} from '../catalog/lineup-templates-repository.js';
@@ -136,7 +137,10 @@ export class RosterCatalogueService{
   const team=rosters.snapshot.data.find(t=>t.providerTeamId===scope.teamId)!;
   const state={...team,binding:await this.currentBinding(owner,scope.teamId,team.players)};
   const rosterSha256=rosters.snapshot.source.payloadSha256;
-  const base={providerTeamId:scope.teamId,rosterSha256,revision:state.binding?.revision??0,registrySha256:null,players:[],binding:state.binding};
+  const savedStage=await this.repository.stageHistoryOrganization(owner,scope.tournamentId,scope.teamId);
+  const proof=reviewedStageOrganization(scope.tournamentId,scope.teamId);
+  const stageOrganization=savedStage??(proof?{...proof,decision:null}:undefined);
+  const base={providerTeamId:scope.teamId,rosterSha256,revision:state.binding?.revision??0,registrySha256:null,players:[],binding:state.binding,stageOrganization};
   if(rosters.status!=='ready'){
    const status=state.binding?.usable?'ready':team.players.length<5?'incomplete':'review';
    return TournamentTeamRolesPreparationSchema.parse({...base,status,...await this.savedRoles(owner,state.binding,false)});
@@ -144,7 +148,7 @@ export class RosterCatalogueService{
   const local=new PlayerCatalogueRepository(this.db);
   const confirmed=await this.repository.historyOrganization(owner,scope.teamId);
   const explicit=state.binding?.source.team;
-  const organizationId=confirmed?.externalTeamId??(explicit?.provider==='opendota'?explicit.externalTeamId:null);
+  const organizationId=savedStage?.externalTeamId??confirmed?.externalTeamId??(explicit?.provider==='opendota'?explicit.externalTeamId:null);
   const resolveHistory=async(links:HistoryLink[])=>{
    const overlaps=overlapsOtherEntrant(rosters.snapshot!.data,scope.teamId,links);
    const rejected=organizationId?[]:await this.repository.rejectedHistoryOrganizations(owner,scope.teamId);
@@ -232,6 +236,13 @@ export class RosterCatalogueService{
   const current=await local.tournamentHistoryCandidate(team.name,verified,rejected);
   if(current?.externalTeamId!==externalTeamId||!current.matchIds)throw new RosterCatalogueError('conflict');
   return this.repository.confirmHistoryOrganization(owner,scope.teamId,scope.tournamentId,rosterSha,externalTeamId,{matchIds:current.matchIds});
+ }
+ async applyStageOrganization(owner:string,scope:TournamentTeam,body:{externalTeamId:string;evidenceSha256:string;rosterSha256:string;requestId:string}){
+  const {rosters}=await this.context(scope);
+  if(rosters?.status!=='ready'||rosters.snapshot?.source.payloadSha256!==body.rosterSha256)throw new RosterCatalogueError('source_changed');
+  const proof=reviewedStageOrganization(scope.tournamentId,scope.teamId);
+  if(!proof||proof.externalTeamId!==body.externalTeamId||proof.evidenceSha256!==body.evidenceSha256)throw new RosterCatalogueError('conflict');
+  return this.repository.applyStageOrganization(owner,scope.tournamentId,scope.teamId,body.rosterSha256,body.requestId,proof);
  }
  async selectTournamentOrganization(owner:string,scope:TournamentTeam,externalTeamId:string,rosterSha:string,requestId:string){
   const {rosters}=await this.context(scope);

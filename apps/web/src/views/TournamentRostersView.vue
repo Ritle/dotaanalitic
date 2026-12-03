@@ -2,7 +2,7 @@
 import {computed,ref,watch,onMounted,onBeforeUnmount} from 'vue';
 import {useRoute,useRouter} from 'vue-router';
 import {useQueryClient} from '@tanstack/vue-query';
-import {TournamentRosterOptionsSchema,UpcomingRostersResponseSchema,SchedulePageResponseSchema,type ExpectedTeam,type HistoryRefreshResponse,type UpcomingMatch} from '@dota/contracts';
+import {TournamentRosterOptionsSchema,UpcomingRostersResponseSchema,SchedulePageResponseSchema,type ExpectedTeam,type HistoryRefreshResponse,type UpcomingMatch,type StageHistoryOrganization} from '@dota/contracts';
 import {TournamentTeamRolesPreparationSchema,type TournamentTeamRolesPreparation} from '../../../api/src/modules/catalog/lineup-templates-contract';
 import {ownerAuth,accountAccess} from '../auth';
 import {readCatalog,dateLabel,moscowDateLabel} from '../catalog';
@@ -14,6 +14,7 @@ import QualifierCollection from '../components/QualifierCollection.vue';
 import {ReviewedQualifierOptionsSchema} from '../../../api/src/modules/upcoming/qualifier-contract';
 import TournamentTeamRoles from '../components/TournamentTeamRoles.vue';
 import TournamentHistoryOrganization from '../components/TournamentHistoryOrganization.vue';
+import TournamentStageOrganization from '../components/TournamentStageOrganization.vue';
 import TournamentHistoryComparison from '../components/TournamentHistoryComparison.vue';
 import HistoryRefresh from '../components/HistoryRefresh.vue';
 
@@ -52,8 +53,8 @@ let editRequest=0;
 const hintsOutdated=ref<Record<string,boolean>>({});
 const historyTeamIds=computed(()=>Object.fromEntries(Object.entries(prepared.value).map(([id,team])=>{
  const organization=team.historyOrganization;
- const historyTeamId=organization?.status==='confirmed'?organization.localTeamId:
-  team.binding?.usable&&team.binding.source.team?.provider==='opendota'?team.binding.teamId:undefined;
+ const historyTeamId=team.stageOrganization?.decision?.localTeamId??(organization?.status==='confirmed'?organization.localTeamId:
+  team.binding?.usable&&team.binding.source.team?.provider==='opendota'?team.binding.teamId:undefined);
  return [id,historyTeamId];
 })));
 const source=ref(''),fresh=ref(false),rosterHash=ref('');
@@ -213,6 +214,13 @@ async function resetHistory(id:string){
  delete hintsOutdated.value[id];
  await prepare(id,controller.signal);
 }
+async function stageHistoryChanged(id:string,organization:StageHistoryOrganization){
+ const team=prepared.value[id];
+ if(!team)return;
+ team.stageOrganization=organization;
+ delete team.historyComparison;
+ await Promise.all([prepare(id,controller.signal),cache.invalidateQueries({queryKey:['compare','upcoming']})]);
+}
 async function confirmedHistory(id:string,organization:NonNullable<TournamentTeamRolesPreparation['historyOrganization']>){
  organizationRevision.value++;
  const team=prepared.value[id];
@@ -324,6 +332,9 @@ function historyFinished(id:string){
     <p v-if="prepared[team.providerTeamId]?.historyQueueUnavailable" class="warning" role="status">Автоматическое обновление истории пока недоступно.</p>
     <HistoryRefresh v-if="owner&&historyTeamIds[team.providerTeamId]" :key="historyTeamIds[team.providerTeamId]"
      :team-id="historyTeamIds[team.providerTeamId]!" compact @finished="historyFinished(team.providerTeamId)"/>
+    <TournamentStageOrganization v-if="prepared[team.providerTeamId]?.stageOrganization" :key="teamPath(team.providerTeamId)"
+     :organization="prepared[team.providerTeamId]!.stageOrganization!" :path="teamPath(team.providerTeamId)" :roster-sha256="rosterHash"
+     :editable="owner&&fresh" @changed="stageHistoryChanged(team.providerTeamId,$event)"/>
     <TournamentHistoryOrganization v-if="organizationEditors.has(team.providerTeamId)"
      :organization="prepared[team.providerTeamId]?.historyOrganization" :path="teamPath(team.providerTeamId)" :roster-sha256="rosterHash" :team-name="team.name??''"
      :open-request="organizationRequest?.teamId===team.providerTeamId?organizationRequest.sequence:0"

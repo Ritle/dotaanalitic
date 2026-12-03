@@ -152,6 +152,8 @@ const input=computed(()=>ScenarioInputSchema.safeParse({...form,lineupA:lineupFo
   context:{seriesId:null,leagueId:null,mapNumber:null,teamASeriesWinsBefore:null,teamBSeriesWinsBefore:null,radiantSlot:null,
     firstPickSlot:null,venueKind:null,tournamentStage:null}}));
 const comparisonInput=computed(()=>{const q=input.value;return q.success?{
+  stage:upcomingParticipants(props.match).complete?{tournamentId:props.match.tournament.providerTournamentId,
+    providerTeamAId:props.match.opponents[0]!.providerTeamId,providerTeamBId:props.match.opponents[1]!.providerTeamId}:undefined,
   teamAId:q.data.teamAId,teamBId:q.data.teamBId,lineupA:q.data.lineupA,lineupB:q.data.lineupB}:null;});
 async function create(){
   error.value='';

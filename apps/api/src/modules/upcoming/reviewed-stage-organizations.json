@@ -1,0 +1,33 @@
+{
+  "22545": {
+    "leagueId": "20635",
+    "reviewedAt": "2026-12-02T23:48:42.228Z",
+    "evidenceSha256": "62e9a722cc948cb3ad5a9232f9deaa8ca7e4b8b47ab50f39f90f9216e1f96a81",
+    "teams": {
+      "128329": {"externalTeamId":"8261500","name":"Xtreme Gaming","matchIds":["9114258304"]},
+      "136650": {"externalTeamId":"9691969","name":"Team Nemesis","matchIds":["9114258304"]},
+      "139547": {"externalTeamId":"10331139","name":"DO KONCA","matchIds":["9114258253","9114319200"]},
+      "139340": {"externalTeamId":"10291652","name":"LEGION","matchIds":["9114258253","9114319200"]},
+      "1657": {"externalTeamId":"15","name":"LGD Gaming","matchIds":["9114263988","9114323887"]},
+      "138494": {"externalTeamId":"5017210","name":"Team Resilience","matchIds":["9114263988","9114323887"]},
+      "137073": {"externalTeamId":"9823272","name":"Team Yandex","matchIds":["9114258502"]},
+      "138842": {"externalTeamId":"10149530","name":"HULIGANI","matchIds":["9114258502"]},
+      "1654": {"externalTeamId":"2586976","name":"OG","matchIds":["9114566513"]},
+      "136140": {"externalTeamId":"9640842","name":"Team Tidebound","matchIds":["9114566513"]},
+      "137588": {"externalTeamId":"9964962","name":"GamerLegion","matchIds":["9114505863"]},
+      "139671": {"externalTeamId":"10348482","name":"RISE","matchIds":["9114505863"]},
+      "1669": {"externalTeamId":"7119388","name":"Team Spirit","matchIds":["9114529527"]},
+      "137417": {"externalTeamId":"10251974","name":"Inner Circle x Insanity","matchIds":["9114529527"]},
+      "134536": {"externalTeamId":"10182357","name":"1win","matchIds":["9114506950"]},
+      "139517": {"externalTeamId":"10331884","name":"Froglings","matchIds":["9114506950"]},
+      "1699": {"externalTeamId":"36","name":"Natus Vincere","matchIds":["9114793831"]},
+      "1931": {"externalTeamId":"2576071","name":"Yellow Submarine","matchIds":["9114793831"]},
+      "135712": {"externalTeamId":"9824702","name":"PARIVISION","matchIds":["9114829277","9114926818"]},
+      "136531": {"externalTeamId":"9928636","name":"Team Lynx","matchIds":["9114829277","9114926818"]},
+      "1647": {"externalTeamId":"2163","name":"Team Liquid","matchIds":["9114793790","9114865220"]},
+      "139339": {"externalTeamId":"10282069","name":"CyberHero","matchIds":["9114793790","9114865220"]},
+      "133882": {"externalTeamId":"9467224","name":"Aurora","matchIds":["9114908780","9115001785"]},
+      "137885": {"externalTeamId":"10020555","name":"PlayTime","matchIds":["9114908780","9115001785"]}
+    }
+  }
+}
