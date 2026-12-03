@@ -106,3 +106,23 @@ node tools/research/project-stage-organizations.mjs .tools/team-links-2026-r2.js
 | GamerLegion | 9964962 | 7 |
 
 В карточке команды показываются до десяти карт, начиная с последних. Снимок ПК1 для повторной сверки `.tools/stage-links-wallachia-22010-r1.json`, SHA-256 `c9390dff9f92bd38f746d63a86104ab41174bb9743c86e9f12c2d3d44a5be23b`.
+
+### Групповой этап PGL Wallachia Season 9
+
+На этапе PandaScore `21967`, лига Valve `20279`, подтверждены игровые ID девяти из 16 участников. Сопоставлены 12 из 33 завершённых встреч и 28 карт. Для сверки прочитаны 78 локальных протоколов из 34 серий Valve, попавших в интервалы поиска. [Каталог для интерфейса](../apps/api/src/modules/upcoming/reviewed-stage-organizations.json)
+
+| Команда | Игровой ID | Карт в предложении |
+|---|---:|---:|
+| LGD Gaming | 15 | 6 |
+| Natus Vincere | 36 | 6 |
+| Xtreme Gaming | 8261500 | 2 |
+| Aurora | 9467224 | 7 |
+| 1w Team | 10182357 | 7 |
+| Team Nemesis | 9691969 | 8 |
+| Team Yandex | 9823272 | 4 |
+| Pipsqueak+4 | 10150633 | 8 |
+| GamerLegion | 9964962 | 8 |
+
+Во всех 21 несопоставленных встречах участвовала команда с менее чем четырьмя проверенными аккаунтами в заявке. У PlayTime, Team Cobra и MOUZ проверены по два аккаунта. У Conventus Stellarum и Hokori по одному. У Pibbles Corp и Yakult Brothers таких привязок в локальном каталоге нет.
+
+Снимок ПК1 `.tools/stage-links-wallachia-21967-r1.json`, SHA-256 `ec7993b08aae4f2808296eef499eba03cfeb30d0f9336218e6181741c1b6060e`.

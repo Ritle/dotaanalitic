@@ -35,5 +35,12 @@ test('lists all eight PGL Wallachia playoffs entrants with evidence distinct fro
  expect(stage.teams).toHaveLength(8);
  expect(new Set(stage.teams.flatMap(t=>t.matchIds)).size).toBe(34);
  expect(reviewedStageOrganization(stage.id,'136650')).toMatchObject({externalTeamId:'9691969',leagueId:'20279'});
- expect(reviewedStageOrganization('21967','136650')).toBeUndefined();
+ expect(reviewedStageOrganization('21967','136650')?.matchIds).not.toEqual(reviewedStageOrganization(stage.id,'136650')?.matchIds);
+});
+test('lists verified Wallachia group-stage teams and excludes entrants with insufficient evidence',()=>{
+ const stage=ReviewedOrganizationStagesSchema.parse(reviewedOrganizationStages()).find(s=>s.id==='21967')!;
+ expect(stage.teams).toHaveLength(9);
+ expect(new Set(stage.teams.flatMap(t=>t.matchIds)).size).toBe(28);
+ expect(stage.teams.find(t=>t.externalTeamId==='10150633')?.name).toBe('Pipsqueak+4');
+ expect(reviewedStageOrganization(stage.id,'137885')).toBeUndefined();
 });
