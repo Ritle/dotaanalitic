@@ -37,6 +37,7 @@ export * from './opendota/team-directory.js';
 export * from './player-discovery.js';
 export * from './opendota/player-search.js';
 export * from './player-history.js';
+export * from './shared-player-maps.js';
 export * from './history-enrichment.js';
 export * from './opendota/player-history.js';
 export * from './player-history-queue.js';

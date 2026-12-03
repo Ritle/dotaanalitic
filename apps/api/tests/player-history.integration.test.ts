@@ -1,7 +1,7 @@
 import {randomBytes,randomUUID} from 'node:crypto';
 import {beforeAll,afterAll,it,expect,vi} from 'vitest';
-import {sql,IdentityRepository,PlayerHistoryRepository,playerHistoryKey} from '@dota/db';
-import {createPlayerHistoryQueue,enqueuePlayerHistory,registerPlayerHistoryWorker,executePlayerHistory,PLAYER_HISTORY_QUEUE} from '@dota/ingestion';
+import {sql,createDatabase,IdentityRepository,PlayerHistoryRepository,playerHistoryKey} from '@dota/db';
+import {createPlayerHistoryQueue,enqueuePlayerHistory,registerPlayerHistoryWorker,executePlayerHistory,PLAYER_HISTORY_QUEUE,SharedPlayerMapRegistry} from '@dota/ingestion';
 import {PlayerHistoryResponseSchema} from '@dota/contracts';
 import {testDatabase} from '../../../tests/helpers/postgres.js';
 import {syntheticPlayerHistory} from '../../../tests/helpers/player-history.js';
@@ -81,6 +81,21 @@ it('keeps period/depth caches distinct, blocks overlapping options, imports thre
  expect(r.run?.report?.players.every(p=>p.discovered===25&&p.sourceLimitReached===true)).toBe(true);
  expect((await post(ids,options)).json().run.id).toBe(id);expect((await sql`SELECT id FROM matches`.execute(database.db)).rows).toHaveLength(25);
  expect((await new PlayerHistoryRepository(database.db).get(id))?.source_audit).toMatchObject({options});
+});
+it('publishes accepted details and reads both by ID on the next job without match HTTP',async()=>{
+ const repo=new PlayerHistoryRepository(database.db);
+ for(const pass of [1,2]){
+  await sql`UPDATE player_history_runs SET next_allowed_at=clock_timestamp()-interval '1 second'`.execute(database.db);
+  const id=(await post()).json().run.id,requests:string[]=[];
+  const provider={...syntheticPlayerHistory({onCall:n=>requests.push(n)}),
+   openMapRegistry:()=>new SharedPlayerMapRegistry(createDatabase(database.url),database.db)};
+  await executePlayerHistory(database.db,id,1,provider);await boss.cancel(PLAYER_HISTORY_QUEUE,id);
+  expect(requests.filter(r=>r.includes('/matches/'))).toHaveLength(pass===1?2:0);
+  const run=await repo.get(id);
+  expect(run?.report).toMatchObject({accepted:2,failed:0,conflicts:0});
+  expect(run?.source_audit).toMatchObject({registry:{enabled:true,readFailed:false,writeFailed:[],
+   published:pass===1?['99000002','99000001']:[],hits:pass===1?[]:[{matchId:'99000002'},{matchId:'99000001'}]}});
+ }
 });
 it('rechecks current numeric identity before source calls when queued bindings change',async()=>{
  await sql`UPDATE player_history_runs SET next_allowed_at=clock_timestamp()-interval '1 second'`.execute(database.db);const id=(await post()).json().run.id;

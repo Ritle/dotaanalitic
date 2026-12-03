@@ -3,6 +3,7 @@ import {z} from 'zod';
 import {PlayerHistoryOptionsSchema,type PlayerHistoryOptions} from '@dota/contracts';
 import {ProviderIdSchema,MatchSourceSchema,type OpenDotaMatch} from './opendota/schemas.js';
 import {parseSource,completedObservation,classifyLeague} from './quality.js';
+import {replaySharedPlayerMap,type PlayerMapRegistry,type SharedPlayerMap} from './shared-player-maps.js';
 import type {ProviderObservation,OpenDotaClient} from './opendota/client.js';
 export const HistoryAccountsSchema=z.array(ProviderIdSchema.refine(v=>BigInt(v)<=4294967295n)).min(1).max(5).refine(a=>new Set(a).size===a.length);
 const Time=z.iso.datetime({precision:3}),N=z.number().int().safe().nonnegative();
@@ -43,15 +44,15 @@ export function selectPlayerHistory(input:readonly PlayerHistoryRow[],accounts:r
  }
  return chosen;
 }
-export function validatePlayerHistoryMap(candidate:PlayerHistoryCandidate,observation:ProviderObservation<unknown>,leagues:readonly {leagueid:string;tier?:string|null}[],cutoffAt:string){
+export function validatePlayerHistoryMap(candidate:PlayerHistoryCandidate,observation:ProviderObservation<unknown>,leagues:readonly {leagueid:string;tier?:string|null}[],cutoffAt:string,origin:'live'|'registry'='live'){
  if(observation.source.endpoint!==`/matches/${candidate.matchId}`||createHash('sha256').update(observation.rawBody).digest('hex')!==observation.source.payloadSha256||
-  observation.source.knownAt!==null||observation.source.fetchedAt<cutoffAt)throw new Error('player_history_source_binding');
+  observation.source.knownAt!==null||(origin==='live' && observation.source.fetchedAt<cutoffAt))throw new Error('player_history_source_binding');
  const raw:unknown=JSON.parse(observation.rawBody);if(raw&&typeof raw==='object'&&('synthetic' in raw||'_fixture' in raw))throw new Error('player_history_synthetic_source');
  const parsed=parseSource({...observation,data:MatchSourceSchema.parse(raw)},candidate.matchId),m=parsed.match,reasons:string[]=[];
  if(!m)reasons.push('SOURCE_SCHEMA_INVALID');else{
   const league=leagues.filter(l=>l.leagueid===m.leagueid);
   if(league.length!==1||classifyLeague(league[0]?.tier)!==true)reasons.push('PRO_LEAGUE_REQUIRED');
-  if(!completedObservation(m,cutoffAt)||typeof m.radiant_win!=='boolean')reasons.push('COMPLETED_OUTCOME_REQUIRED');
+  if(!completedObservation(m,cutoffAt)||!completedObservation(m,observation.source.fetchedAt)||typeof m.radiant_win!=='boolean')reasons.push('COMPLETED_OUTCOME_REQUIRED');
   if(m.lobby_type!==1)reasons.push('TOURNAMENT_LOBBY_REQUIRED');
   if(candidate.players.some(p=>p.leagueid!==m.leagueid||p.start_time!==m.start_time||p.duration!==m.duration||p.radiant_win!==m.radiant_win))reasons.push('DISCOVERY_DETAIL_CONFLICT');
   if(candidate.players.some(p=>{const same=m.players?.filter(slot=>slot.account_id===p.account_id)??[];return same.length!==1||same[0]?.player_slot!==p.player_slot;}))reasons.push('PLAYER_PARTICIPATION_REQUIRED');
@@ -59,6 +60,7 @@ export function validatePlayerHistoryMap(candidate:PlayerHistoryCandidate,observ
  return {candidate,observation,match:m as OpenDotaMatch|null,eligible:reasons.length===0,reasons};
 }
 export type PlayerHistoryProvider=Pick<OpenDotaClient,'getHeroes'|'getLeagues'|'getMatchSource'>&{
+ openMapRegistry?:()=>PlayerMapRegistry;
  getProPlayers?:OpenDotaClient['getProPlayers'];getPlayer?:OpenDotaClient['getPlayer'];
  discover(accounts:readonly string[],cutoffAt:string,options?:PlayerHistoryOptions,page?:HistoryPage):Promise<ProviderObservation<{rows:PlayerHistoryRow[];err:null}>>;
 };
@@ -83,11 +85,26 @@ export async function readPlayerHistoryDiscovery(provider:Pick<PlayerHistoryProv
  }
  return {rows,observations,limitReached};
 }
-export async function capturePlayerHistory(provider:PlayerHistoryProvider,accounts:readonly string[],cutoffAt=new Date().toISOString(),options:PlayerHistoryOptions=defaults){
+export async function capturePlayerHistory(provider:PlayerHistoryProvider,accounts:readonly string[],cutoffAt=new Date().toISOString(),options:PlayerHistoryOptions=defaults,registry?:PlayerMapRegistry){
  const discovery=await readPlayerHistoryDiscovery(provider,accounts,cutoffAt,options),candidates=selectPlayerHistory(discovery.rows,accounts,cutoffAt,options);
  const leagues=await provider.getLeagues(),heroes=await provider.getHeroes();
  const maps:ReturnType<typeof validatePlayerHistoryMap>[]=[],errors:{matchId:string;code:string}[]=[];
- for(const c of candidates)try{maps.push(validatePlayerHistoryMap(c,await provider.getMatchSource(c.matchId),leagues.data,cutoffAt));}
+ let shared=new Map<string,SharedPlayerMap>();
+ const registryAudit={enabled:!!registry,readFailed:false,hits:[] as {matchId:string;originalSha256:string}[],
+  refreshed:[] as string[],published:[] as string[],writeFailed:[] as string[]};
+ if(registry)try{shared=await registry.find(candidates.map(c=>c.matchId));}
+ catch{registryAudit.readFailed=true;}
+ for(const c of candidates)try{
+  const cached=shared.get(c.matchId);
+  if(cached){
+   const checked=validatePlayerHistoryMap(c,replaySharedPlayerMap(cached,c.matchId),leagues.data,cutoffAt,'registry');
+   if(checked.eligible){
+    maps.push(checked);registryAudit.hits.push({matchId:c.matchId,originalSha256:cached.originalSha256});continue;
+   }
+   registryAudit.refreshed.push(c.matchId);
+  }
+  maps.push(validatePlayerHistoryMap(c,await provider.getMatchSource(c.matchId),leagues.data,cutoffAt));
+ }
  catch(e){errors.push({matchId:c.matchId,code:e instanceof Error&&'code' in e&&typeof e.code==='string'?e.code:'source_invalid'});}
- return {cutoffAt,discovery,candidates,leagues,heroes,maps,errors};
+ return {cutoffAt,discovery,candidates,leagues,heroes,maps,errors,registryAudit};
 }
