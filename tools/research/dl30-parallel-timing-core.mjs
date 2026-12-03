@@ -42,11 +42,12 @@ export function projectDetail(source,map,target,league,fetchedAt) {
   const valid=players.filter(p=>slots.includes(p.slot)&&p.account&&Number(p.account)<4294967295&&p.sideCorrect);
   const full=players.length===10&&valid.length===10&&new Set(valid.map(p=>p.slot)).size===10&&new Set(valid.map(p=>p.account)).size===10;
   const complete=resultMatches&&endValid&&duration===target.duration&&full;
-  const lineupSha256=complete?sha(JSON.stringify(valid.sort((a,b)=>a.slot-b.slot).map(p=>[p.slot,p.account]))):null;
+  const lineup=complete?valid.sort((a,b)=>a.slot-b.slot).map(p=>[p.slot,p.account]):null;
+  const lineupSha256=lineup?sha(JSON.stringify(lineup)):null;
   return {complete,resultMatches,fullLineups:full,durationMatches:duration===target.duration,
     startedAt:endValid?new Date(started*1000).toISOString():null,
     endedAt:endValid?new Date(ended).toISOString():null,lineupSha256,
-    radiantTeamId:radiant,direTeamId:dire};
+    radiantTeamId:radiant,direTeamId:dire,...(lineup?{lineup}:{})};
 }
 
 export function timingState(graphs,attempts) {

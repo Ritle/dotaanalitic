@@ -29,11 +29,15 @@ test('details require native membership, matching result and ten distinct slots/
   const b=projectDetail('stratz',native,target,'20635',fetchedAt);
   assert(a.complete&&b.complete);
   assert.equal(a.lineupSha256,b.lineupSha256);
+  assert.deepEqual(a.lineup,open.players.map(({player_slot,account_id})=>[player_slot,account_id]));
+  assert.deepEqual(b.lineup,a.lineup);
   assert(!projectDetail('openDota',{...open,match_id:'101'},target,'20635',fetchedAt).complete);
   assert(!projectDetail('openDota',{...open,radiant_win:false},target,'20635',fetchedAt).complete);
   assert(!projectDetail('stratz',{...native,endDateTime:start+1810},target,'20635',fetchedAt).complete);
   assert(!projectDetail('stratz',{...native,players:native.players.map(p=>({...p,steamAccountId:1}))},target,'20635',fetchedAt).complete);
-  assert.equal(projectDetail('openDota',{...open,players:open.players.slice(1)},target,'20635',fetchedAt).lineupSha256,null);
+  const incomplete=projectDetail('openDota',{...open,players:open.players.slice(1)},target,'20635',fetchedAt);
+  assert.equal(incomplete.lineupSha256,null);
+  assert.equal(incomplete.lineup,undefined);
 });
 test('an available provider stops independently and retries honor the later applicable wait',()=>{
   const graphs=[{fetchedAt:discoveryAt,maps:[target]}];
