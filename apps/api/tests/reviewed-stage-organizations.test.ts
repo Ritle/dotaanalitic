@@ -1,4 +1,6 @@
 import {expect,test} from 'vitest';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {ReviewedOrganizationStagesSchema,StageHistoryOrganizationSchema} from '@dota/contracts';
 import registry from '../src/modules/upcoming/reviewed-stage-organizations.json';
 import {reviewedOrganizationStages,reviewedStageOrganization} from '../src/modules/upcoming/reviewed-stage-organizations.js';
@@ -37,10 +39,24 @@ test('lists all eight PGL Wallachia playoffs entrants with evidence distinct fro
  expect(reviewedStageOrganization(stage.id,'136650')).toMatchObject({externalTeamId:'9691969',leagueId:'20279'});
  expect(reviewedStageOrganization('21967','136650')?.matchIds).not.toEqual(reviewedStageOrganization(stage.id,'136650')?.matchIds);
 });
-test('lists verified Wallachia group-stage teams and excludes entrants with insufficient evidence',()=>{
+test('preserves the first nine proofs and adds exactly the seven teams from the clock review',()=>{
  const stage=ReviewedOrganizationStagesSchema.parse(reviewedOrganizationStages()).find(s=>s.id==='21967')!;
- expect(stage.teams).toHaveLength(9);
- expect(new Set(stage.teams.flatMap(t=>t.matchIds)).size).toBe(28);
- expect(stage.teams.find(t=>t.externalTeamId==='10150633')?.name).toBe('Pipsqueak+4');
- expect(reviewedStageOrganization(stage.id,'137885')).toBeUndefined();
+ const original=registry['21967'];
+ const bytes=readFileSync(new URL('../../../docs/evidence/wallachia-21967-team-clocks.json',import.meta.url),'utf8').replace(/\r\n/g,'\n');
+ const report=JSON.parse(bytes) as {repeated:{panda:string;native:string;maps:string[]}[]};
+ const digest=createHash('sha256').update(bytes).digest('hex');
+ expect(stage.teams).toHaveLength(16);
+ expect(new Set(stage.teams.flatMap(t=>t.matchIds)).size).toBe(73);
+ for(const [id,team] of Object.entries(original.teams)){
+  expect(reviewedStageOrganization(stage.id,id)).toEqual({...team,reviewedAt:original.reviewedAt,leagueId:original.leagueId,evidenceSha256:original.evidenceSha256});
+ }
+ for(const t of stage.teams.filter(t=>!Object.hasOwn(original.teams,t.providerTeamId))){
+  const expected=report.repeated.find(r=>r.panda===t.providerTeamId)!;
+  expect(t.externalTeamId).toBe(expected.native);
+  expect(t.archive).toEqual({evidenceSha256:digest,decisionId:null});
+  expect(new Set(t.matchIds).size).toBe(Math.min(10,expected.maps.length));
+  expect(t.matchIds.every(id=>expected.maps.includes(id))).toBe(true);
+  expect(reviewedStageOrganization(stage.id,t.providerTeamId)?.evidenceSha256).toBe(digest);
+ }
+ expect(reviewedStageOrganization('22010','137885')).toBeUndefined();
 });

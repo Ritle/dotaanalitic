@@ -113,6 +113,24 @@ test('shows reviewed BLAST team IDs even when the stage is absent from the sched
  await expect(table.getByRole('rowheader')).toHaveCount(24);
  await unchanged();
 });
+test('owner can use the archived Wallachia roster after the event leaves the schedule',async({page})=>{
+ await page.goto('/tournament-rosters/'+eventA);
+ const open=async()=>{
+  await page.getByText('Проверенные игровые ID по турнирам',{exact:true}).click();
+  await page.getByLabel('Этап со сверенными картами').selectOption('21967');
+ };
+ await open();
+ const row=page.getByRole('row').filter({has:page.getByRole('rowheader',{name:'PlayTime',exact:true})});
+ await expect(row.getByRole('link',{name:'9009747865'})).toHaveAttribute('href','https://www.opendota.com/matches/9009747865');
+ await row.getByRole('button',{name:'Применить только к этому этапу'}).click();
+ await expect(row.getByText('Применено',{exact:true})).toBeVisible();
+ const saved=await sql<{roster_sha256:string}>`SELECT roster_sha256 FROM stage_history_organizations WHERE tournament_id=21967 AND panda_team_id=137885 AND revoked_at IS NULL`.execute(database.db);
+ expect(saved.rows).toEqual([{roster_sha256:'608f95ce994d9725afa70de575f51493869b9a8051252bf043b328c5b2a21a4b'}]);
+ await page.reload();await open();
+ await row.getByRole('button',{name:'Отменить привязку этапа'}).click();
+ await expect(row.getByRole('button',{name:'Применить только к этому этапу'})).toBeEnabled();
+ await unchanged();
+});
 test('reviews map links and applies or removes an organization for one stage',async({page})=>{
  const path=`**/api/v1/upcoming/tournaments/${eventA}/teams/74/catalogue/`;
  const proof={name:'Synthetic stage team',externalTeamId:'73003',leagueId:'500',matchIds:['990123','990124'],

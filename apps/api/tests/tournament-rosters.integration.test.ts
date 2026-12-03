@@ -46,6 +46,31 @@ beforeAll(async()=>{
  rosterSha=(await app.inject({url:route,headers:{cookie}})).json().rosterSha256;
 },30000);
 afterAll(async()=>{await app?.close();await database?.close();},30000);
+test('only a pinned historical roster can apply an archived proof and an existing owner decision survives',async()=>{
+ const stage='21967',team='136650',proof=reviewedStages.reviewedStageOrganization(stage,team)!;
+ const body={externalTeamId:proof.externalTeamId,evidenceSha256:proof.evidenceSha256,requestId:randomUUID(),confirmedByOwner:true};
+ const url=(id:string)=>'/api/v1/upcoming/tournaments/'+id+'/teams/'+team+'/catalogue/apply-archived-organization';
+ const apply=(payload:unknown,id=stage)=>app.inject({method:'POST',url:url(id),headers:headers(),payload});
+ for(const [payload,id,code] of [
+  [{...body,evidenceSha256:'0'.repeat(64)},stage,409],[{...body,externalTeamId:'1'},stage,409],
+  [body,'22010',409],[{...body,rosterSha256:'a'.repeat(64)},stage,400]
+ ] as const)expect((await apply(payload,id)).statusCode).toBe(code);
+ const saved=await apply(body);expect(saved.statusCode,saved.body).toBe(200);
+ try{
+  expect(saved.json()).toMatchObject({evidenceSha256:proof.evidenceSha256,matchIds:proof.matchIds,decision:{decisionId:body.requestId}});
+  expect((await apply(body)).json()).toEqual(saved.json());
+  expect((await apply({...body,requestId:randomUUID()})).statusCode).toBe(409);
+  const stages=await app.inject({url:'/api/v1/upcoming/reviewed-organization-stages',headers:{cookie}});
+  expect(stages.json()).toContainEqual(expect.objectContaining({id:stage,teams:expect.arrayContaining([
+   expect.objectContaining({providerTeamId:team,archive:{evidenceSha256:proof.evidenceSha256,decisionId:body.requestId}}),
+   expect.objectContaining({providerTeamId:'137885',archive:expect.objectContaining({decisionId:null})})
+  ])}));
+ }finally{
+  const reset=await app.inject({method:'POST',url:url(stage).replace('apply-archived-organization','reset-stage-organization'),
+   headers:headers(),payload:{decisionId:body.requestId}});
+  expect(reset.statusCode).toBe(200);
+ }
+});
 test('stage evidence requires an owner decision and stays inside its stage',async()=>{
  const proof={name:'Synthetic stage team',externalTeamId:'73003',matchIds:['990123'],leagueId:'500',
   reviewedAt:'2024-01-02T00:00:00.000Z',evidenceSha256:'c'.repeat(64)};

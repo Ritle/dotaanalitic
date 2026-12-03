@@ -4,13 +4,14 @@ import {ApplyStageOrganizationSchema} from '@dota/contracts';
 import {CatalogIdSchema,ConfirmTournamentOrganizationSchema,SelectTournamentOrganizationSchema,ResetTournamentOrganizationSchema,RosterCatalogueSearchSchema,RosterCatalogueApplySchema,RosterCataloguePrepareSchema,TournamentMapOrganizationLookupSchema,TournamentTeamPrepareRequestSchema} from '@dota/contracts';
 import {RosterCatalogueError,RoleProfileQueryError} from '@dota/db';
 import {RosterCatalogueService} from './catalogue-service.js';
-import {reviewedOrganizationStages} from './reviewed-stage-organizations.js';
+import {archiveRosterSha,reviewedOrganizationStages,reviewedStageOrganization} from './reviewed-stage-organizations.js';
 import type {HistoryRefreshService} from '../history/service.js';
 const TournamentPreparationRequestSchema=TournamentTeamPrepareRequestSchema.extend({prepareHistory:z.literal(true).optional()});
 export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalogueService,history:HistoryRefreshService){
- app.get('/api/v1/upcoming/reviewed-organization-stages',async()=>reviewedOrganizationStages());
+ app.get('/api/v1/upcoming/reviewed-organization-stages',async req=>reviewedOrganizationStages(
+  req.ownerSession!.role==='owner'?await service.repository.activeStageDecisions(req.ownerSession!.owner.id):[]));
  const common=['search','apply','prepare'] as const;
- for(const tournament of [false,true])for(const action of tournament?[...common,'confirm-organization','select-organization','reset-organization','map-organizations','apply-stage-organization','reset-stage-organization'] as const:['state',...common] as const){
+ for(const tournament of [false,true])for(const action of tournament?[...common,'confirm-organization','select-organization','reset-organization','map-organizations','apply-stage-organization','apply-archived-organization','reset-stage-organization'] as const:['state',...common] as const){
   const base=tournament?'/api/v1/upcoming/tournaments/:id/teams/:teamId/catalogue':'/api/v1/upcoming/:id/catalogue';
   app.route<{Params:{id:string;teamId?:string}}>({method:action==='state'?'GET':'POST',
   url:base+(action==='state'?'':'/'+action),config:{rateLimit:{max:action==='prepare'&&tournament?120:60,timeWindow:'1 minute'}},handler:async(req,reply)=>{
@@ -18,6 +19,12 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
     const scope=tournament?{tournamentId:id,teamId:CatalogIdSchema.parse(req.params.teamId)}:id;
     const owner=req.ownerSession!.owner.id;
     if(action==='state')return await service.state(owner,id);
+    if(action==='apply-archived-organization'&&typeof scope!=='string'){
+     const body=ApplyStageOrganizationSchema.omit({rosterSha256:true}).parse(req.body);
+     const rosterSha=archiveRosterSha(scope.tournamentId),proof=reviewedStageOrganization(scope.tournamentId,scope.teamId);
+     if(!rosterSha||!proof||body.externalTeamId!==proof.externalTeamId||body.evidenceSha256!==proof.evidenceSha256)throw new RosterCatalogueError('conflict');
+     return await service.repository.applyStageOrganization(owner,scope.tournamentId,scope.teamId,{archivedRosterSha256:rosterSha},body.requestId,proof);
+    }
     if(action==='apply-stage-organization'&&typeof scope!=='string'){
      return await service.applyStageOrganization(owner,scope,ApplyStageOrganizationSchema.parse(req.body));
     }

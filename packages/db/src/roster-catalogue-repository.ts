@@ -20,12 +20,19 @@ export class RosterCatalogueRepository{
   const {decisionId,localTeamId,reviewedAt,...proof}=rows[0];
   return {...proof,reviewedAt:reviewedAt.toISOString(),decision:{decisionId,localTeamId}};
  }
- async applyStageOrganization(owner:string,tournamentId:string,teamId:string,rosterSha:string,requestId:string,proof:Omit<StageHistoryOrganization,'decision'>){
+ async activeStageDecisions(owner:string){
+  return (await sql<{stageId:string;providerTeamId:string;decisionId:string}>`SELECT tournament_id AS "stageId", panda_team_id AS "providerTeamId", decision_id AS "decisionId"
+   FROM stage_history_organizations WHERE owner_user_id=${owner}::uuid AND revoked_at IS NULL`.execute(this.db)).rows;
+ }
+ async applyStageOrganization(owner:string,tournamentId:string,teamId:string,roster:string|{archivedRosterSha256:string},requestId:string,proof:Omit<StageHistoryOrganization,'decision'>){
   return this.db.transaction().execute(async tx=>{
    await sql`SELECT pg_advisory_xact_lock(hashtextextended(${`stage-history:${owner}:${tournamentId}:${teamId}`},0))`.execute(tx);
-   const roster=await sql`SELECT cache_key FROM upcoming_source_cache WHERE cache_key=${'tournament:'+tournamentId}
-    AND payload#>>'{source,payloadSha256}'=${rosterSha} AND expires_at>clock_timestamp() FOR SHARE`.execute(tx);
-   if(!roster.rows.length)throw new RosterCatalogueError('source_changed');
+   const rosterSha=typeof roster==='string'?roster:roster.archivedRosterSha256;
+   if(typeof roster==='string'){
+    const snapshot=await sql`SELECT cache_key FROM upcoming_source_cache WHERE cache_key=${'tournament:'+tournamentId}
+     AND payload#>>'{source,payloadSha256}'=${rosterSha} AND expires_at>clock_timestamp() FOR SHARE`.execute(tx);
+    if(!snapshot.rows.length)throw new RosterCatalogueError('source_changed');
+   }
    const repo=new RosterCatalogueRepository(tx);
    const active=await repo.stageHistoryOrganization(owner,tournamentId,teamId);
    if(active){
