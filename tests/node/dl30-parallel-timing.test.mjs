@@ -91,7 +91,7 @@ test('final timing report waits for closure and preserves its first verified byt
     const clock='Date.now = () => Date.parse('+JSON.stringify(time)+')';
     const preload='data:text/javascript;base64,'+Buffer.from(clock).toString('base64');
     return JSON.parse(execFileSync(process.execPath,['--import',preload,'tools/research/dl30-parallel-timing.mjs',
-      'report-final',journal,output],{encoding:'utf8',stdio:['ignore','pipe','pipe']}));
+      'report-final',journal,output],{encoding:'utf8',stdio:['ignore','pipe','pipe'],windowsHide:true}));
   };
   try{
     assert.equal(run('2026-12-04T02:59:59.999Z').status,'not_due');
