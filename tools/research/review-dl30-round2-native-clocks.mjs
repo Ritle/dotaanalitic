@@ -13,6 +13,27 @@ const pair=ids=>ids.map(String).sort().join('/');
 const leafNodes=groups=>groups.flatMap(g=>[...(g.nodes??[]),...leafNodes(g.node_groups??[])]);
 const nativeSlots=[0,1,2,3,4,128,129,130,131,132];
 
+export function selectNativeSeries(candidates,nodes) {
+  if(nodes.length>1)return {state:'native_series_ambiguous'};
+  const [node]=nodes;
+  if(!node) {
+    if(candidates.length===1)return {series:candidates[0]};
+    return {state:candidates.length?'native_series_ambiguous':'native_series_pending'};
+  }
+  if(!node.series_id)return {state:'native_series_pending'};
+  const nativeSeriesId=String(node.series_id);
+  const matching=candidates.filter(series=>String(series.series_id)===nativeSeriesId);
+  const nodeFirstMap=node.matches?.[0]?.match_id;
+  if(!matching.length)return nodeFirstMap
+    ?{state:'native_series_pending',nativeSeriesId,firstMap:String(nodeFirstMap)}
+    :{state:'first_map_id_pending',nativeSeriesId};
+  if(matching.length>1)return {state:'native_series_ambiguous',nativeSeriesId};
+  const [series]=matching;
+  if(nodeFirstMap && String(nodeFirstMap)!==String(series.match_ids[0]))
+    return {state:'native_first_map_conflict',nativeSeriesId,firstMapByNode:String(nodeFirstMap),firstMapBySeries:String(series.match_ids[0])};
+  return {series};
+}
+
 export function corroborateNativeClock(teams,series,details,graphAt) {
   const firstMap=String(series.match_ids[0]);
   const firstAt=new Date(series.start_time*1000).toISOString();
@@ -90,9 +111,9 @@ async function run(directory,slot,pandaPath,bindingsPath,output,withLineups) {
   const seriesByPair=Map.groupBy(grid.series_infos.filter(s=>s.series_type===1 && s.match_ids?.length>0 &&
     Date.parse(plan.windowStart)<=s.start_time*1000 && s.start_time*1000<Date.parse(plan.windowEnd)),
   s=>pair([s.team_id_1,s.team_id_2]));
-  const startedNodes=withLineups?Map.groupBy(leafNodes(grid.node_groups).filter(n=>n.has_started && n.node_type===2 &&
+  const startedNodes=Map.groupBy(leafNodes(grid.node_groups??[]).filter(n=>n.has_started && n.node_type===2 &&
     Date.parse(plan.windowStart)<=n.actual_time*1000 && n.actual_time*1000<Date.parse(plan.windowEnd)),
-  n=>pair([n.team_id_1,n.team_id_2])):new Map();
+  n=>pair([n.team_id_1,n.team_id_2]));
   const mapping=new Map();
   for(const {id,native} of [
     ...links.matched.flatMap(m=>m.teams.map(t=>({id:t.panda,native:t.native}))),...links.playtimeReview.teams
@@ -116,22 +137,24 @@ async function run(directory,slot,pandaPath,bindingsPath,output,withLineups) {
     assert(teams.every(Boolean));
     const known=meeting.first.bindings.map(id=>bindings.record.find(b=>b.id===id)?.providerTeamId);
     assert.equal(pair(clock.teams),pair(known),'pair and saved bindings differ');
-    const series=seriesByPair.get(pair(teams))??[];
+    const candidates=seriesByPair.get(pair(teams))??[];
+    const selection=selectNativeSeries(candidates,startedNodes.get(pair(teams))??[]);
     const base={meeting:meeting.meeting,teams:meeting.teams,pandaFirstAt:clock.firstMapAt};
-    if(series.length!==1) {
-      const nodes=startedNodes.get(pair(teams))??[];
-      if(!series.length && nodes.length===1 && nodes[0].series_id && !(nodes[0].matches??[]).length)
-        return {...base,state:'first_map_id_pending',nativeSeriesId:String(nodes[0].series_id)};
-      return {...base,state:series.length || nodes.length>1?'native_series_ambiguous':'native_series_pending'};
+    if(!selection.series){
+      if(!withLineups && selection.state==='first_map_id_pending')return {...base,state:'native_series_pending'};
+      return {...base,...selection};
     }
-    const joined=corroborateNativeClock(teams,series[0],details,graph.record.fetchedAt);
-    if(joined.state!=='corroborated') return {...base,nativeSeriesId:String(series[0].series_id),...joined};
+    const {series}=selection;
+    const nativeSeriesId=String(series.series_id);
+    const joined=corroborateNativeClock(teams,series,details,graph.record.fetchedAt);
+    if(joined.state!=='corroborated')return {...base,nativeSeriesId,...joined,
+      ...(withLineups?{firstMap:String(series.match_ids[0])}:{})};
     const delta=clock.firstMapAt===null?null:Date.parse(clock.firstMapAt)-Date.parse(joined.firstAt);
     const cutoff=delta!==null && delta<0?clock.firstMapAt:joined.firstAt;
     assert(evidenceMicros(cutoff)<evidenceMicros(graph.record.fetchedAt));
     const coverage=assessClock({meeting,clock:{...clock,firstMapAt:cutoff},prior:[],bindings:bindings.record,
       fetchedAt:graph.record.fetchedAt});
-    if(!withLineups)return {...base,nativeSeriesId:String(series[0].series_id),...joined,pandaMinusNativeMs:delta,cutoff,coverage};
+    if(!withLineups)return {...base,nativeSeriesId,...joined,pandaMinusNativeMs:delta,cutoff,coverage};
     const namesByTeam=new Map(known.map((id,i)=>[id,meeting.teams[i]]));
     const expected=coverage.bindingIds?.map((id,i)=>{
       const binding=bindings.record.find(b=>b.id===id);
@@ -141,7 +164,7 @@ async function run(directory,slot,pandaPath,bindingsPath,output,withLineups) {
     });
     const lineup=expected?.length===2 && expected.every(Boolean)?compareNativeLineup(expected,details
       .filter(r=>r.record.mapId===joined.firstMap).map(r=>r.record)):{status:'saved_lineup_unavailable'};
-    return {...base,nativeSeriesId:String(series[0].series_id),...joined,pandaMinusNativeMs:delta,cutoff,coverage,lineup};
+    return {...base,nativeSeriesId,...joined,pandaMinusNativeMs:delta,cutoff,coverage,lineup};
   });
   const report={format:withLineups?'dl30-round2-native-lineups-v1':'dl30-round2-native-clocks-v1',graphFetchedAt:graph.record.fetchedAt,
     inputs:{links:linksPin,features:featuresPin,plan:planPin,graph:[graph.path,graph.digest],

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {createHash} from 'node:crypto';
-import {compareNativeLineup,corroborateNativeClock} from './review-dl30-round2-native-clocks.mjs';
+import {compareNativeLineup,corroborateNativeClock,selectNativeSeries} from './review-dl30-round2-native-clocks.mjs';
 
 const firstAt='2026-12-03T18:00:00.000Z';
 const after='2026-12-03T19:00:00.000Z';
@@ -9,6 +9,20 @@ const series={match_ids:['12','13'],start_time:Date.parse(firstAt)/1000};
 const detail={complete:true,startedAt:firstAt,radiantTeamId:'4',direTeamId:'3'};
 const receipt=(mapId,fields={})=>({path:'test.json',digest:'test',
   record:{mapId,detail:{...detail,...fields},fetchedAt:after,source:'openDota'}});
+
+test('uses the bracket series ID when the same pair appears under another series',()=>{
+  const intended={series_id:1175675,match_ids:['9116948542']};
+  const other={series_id:1175650,match_ids:['9116824444']};
+  const node={series_id:1175675,matches:[]};
+  assert.deepEqual(selectNativeSeries([other],[node]),
+    {state:'first_map_id_pending',nativeSeriesId:'1175675'});
+  assert.deepEqual(selectNativeSeries([other],[{...node,matches:[{match_id:9116948542}]}]),
+    {state:'native_series_pending',nativeSeriesId:'1175675',firstMap:'9116948542'});
+  assert.deepEqual(selectNativeSeries([other,intended],[node]),{series:intended});
+  assert.deepEqual(selectNativeSeries([intended],[node,{series_id:1175650}]),{state:'native_series_ambiguous'});
+  assert.deepEqual(selectNativeSeries([intended],[{...node,matches:[{match_id:9116824444}]}]),
+    {state:'native_first_map_conflict',nativeSeriesId:'1175675',firstMapByNode:'9116824444',firstMapBySeries:'9116948542'});
+});
 
 test('requires a complete protocol for the first native map',()=>{
   assert.equal(corroborateNativeClock(['3','4'],series,[receipt('13'),receipt('12',{complete:false})],after).state,
