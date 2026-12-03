@@ -27,6 +27,8 @@ Push-Location -LiteralPath $root
 $tunnel = $null
 $exitCode = 1
 $logPath = Join-Path $root ".tools/entity-catalogue-$Origin.last.json"
+$syncEnabled = $Origin -eq 'pc1' -and (Test-Path -LiteralPath '.tools/operations-sync.env' -PathType Leaf)
+$operations = $null
 try {
     $hostEntry = (Get-Content -Raw -LiteralPath '.tools/research-vps-known-hosts').Trim()
     if ($hostEntry -cnotmatch '^([a-zA-Z0-9][a-zA-Z0-9.-]*) ssh-ed25519 [a-zA-Z0-9+/]+={0,2}$') { throw 'invalid_pinned_host' }
@@ -48,10 +50,22 @@ try {
     }
     if (!$ready) { throw 'tunnel_unavailable' }
     $env:CATALOGUE_TUNNEL_PORT = '55435'
+    $operationsFailed = $false
+    if ($syncEnabled) {
+        try {
+            $sync = & node.exe --env-file=.env --env-file=.tools/operations-sync.env tools/research/sync-operational-copy.mjs
+            if ($LASTEXITCODE -ne 0) { throw 'operational_sync_failed' }
+            $operations = $sync | ConvertFrom-Json
+            $operations | Add-Member -NotePropertyName status -NotePropertyValue 'ok'
+        } catch {
+            $operationsFailed = $true
+            $operations = [pscustomobject]@{status='failed';code='operational_sync_failed'}
+        }
+    }
     $result = & node.exe --env-file=.env tools/research/shared-entity-catalogue.mjs sync $Origin
     if ($LASTEXITCODE -ne 0) { throw 'catalogue_sync_failed' }
     $report = $result | ConvertFrom-Json
-    $exitCode = 0
+    $exitCode = if ($operationsFailed) { 1 } else { 0 }
 } catch {
     $code = if ($_.Exception.Message -in @('invalid_pinned_host','tunnel_unavailable')) { $_.Exception.Message } else { 'catalogue_sync_failed' }
     $report = [pscustomobject]@{status='failed';origin=$Origin;code=$code}
@@ -61,6 +75,11 @@ try {
         $tunnel.Dispose()
     }
     Pop-Location
+}
+if ($syncEnabled) {
+    if (!$operations) { $operations = [pscustomobject]@{status='failed';code=$report.code} }
+    $operations | Add-Member -NotePropertyName checkedAt -NotePropertyValue ([DateTime]::UtcNow.ToString('o'))
+    $operations | ConvertTo-Json -Depth 5 -Compress | Set-Content -Encoding UTF8 -LiteralPath (Join-Path $root '.tools/operational-copy-pc1.last.json')
 }
 $report | Add-Member -NotePropertyName checkedAt -NotePropertyValue ([DateTime]::UtcNow.ToString('o'))
 $report | ConvertTo-Json -Compress | Set-Content -Encoding UTF8 -LiteralPath $logPath
