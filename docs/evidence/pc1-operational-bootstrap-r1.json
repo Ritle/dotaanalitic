@@ -1,0 +1,67 @@
+{
+  "format": "pc1-operational-bootstrap-v1",
+  "database": "dota_operations_stage",
+  "latestFirstPageRecordedAt": "2026-12-03T22:42:38.795285Z",
+  "tables": {
+    "app_users": {
+      "count": 1,
+      "sha256": "8f2329b9bf3e85846dd9492ad4c040ea96aa0001a53c54c3aa0f520f70b1ad7d"
+    },
+    "teams": {
+      "count": 238,
+      "sha256": "81785ba8a9975d5e5aae3b19a2d94e8605a34624d38ce530568dd4cbadaa34cb"
+    },
+    "players": {
+      "count": 578,
+      "sha256": "810c44aa6b9d3e21ba02aee7e9de647f911aa38db8d694271e1861b6be0a7cce"
+    },
+    "provider_team_catalogue": {
+      "count": 25,
+      "sha256": "15e0d95779dd43a56b4b3fe7fd34be5e8163b5c2c4e27bdfa61ef95c6c0a112c"
+    },
+    "expected_roster_catalogue_bindings": {
+      "count": 36,
+      "sha256": "f3b5463785b0d4d372c78f946a2cc4e82fbfc8e9717fc28fab44b8060c3cce93"
+    },
+    "provider_player_links": {
+      "count": 170,
+      "sha256": "d8e5c6be016a15d3d3f47d241c050875d7f4d616d422872f1cfbb9a63f796c11"
+    },
+    "role_profile_bindings": {
+      "count": 36,
+      "sha256": "8b869e8c710b2da17dc8f192decefafca68f3b3991a3943ef507c14be22914a6"
+    },
+    "owner_lineup_templates": {
+      "count": 33,
+      "sha256": "dee4fe98926105845c86c3a0cffd133e85a5570ec0a96ff12c6dc1ede18ad5da"
+    },
+    "automatic_lineup_roles": {
+      "count": 3,
+      "sha256": "05d8ae48ca452c190c160a633b77185936ac4ac305e9cb8fb13bac7762e91b89"
+    },
+    "player_comparison_accounts": {
+      "count": 1,
+      "sha256": "b7573f5f82e7f06309f73b4fdd9bc0a108b0fa505bc5c504d2e9e9e89c7f996f"
+    },
+    "tournament_history_organizations": {
+      "count": 1,
+      "sha256": "393eed241593a6654746425b5a3015fa28b6e2e53491e97612407c2c7a9dbd9b"
+    },
+    "stage_history_organizations": {
+      "count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "upcoming_source_observations": {
+      "count": 203,
+      "sha256": "0687297cb0c6c343a81ae663b94be553fb0ba325b9f92cc7e9d8d24e3e4cfc74"
+    },
+    "upcoming_page_observations": {
+      "count": 10,
+      "sha256": "adef75dba8052702c8f7ea6d612f784fa4283bedd3b4668fbb7645ad06d53553"
+    },
+    "bo3_readiness_observations": {
+      "count": 780,
+      "sha256": "1c47260d80477902a7b5ad5eca4b2516204178333958c7c1bbdd379b331c9d5a"
+    }
+  }
+}

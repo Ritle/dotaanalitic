@@ -2,14 +2,18 @@ import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {basename,join} from 'node:path';
 import {decodeHistory,historyRevision,readRegistryBlob} from './dl30-shared-history.mjs';
-import {attachHistory} from './prepare-dl30-upcoming-bo3.mjs';
+import {attachHistory,readScheduleInputs} from './prepare-dl30-upcoming-bo3.mjs';
+import {readSnapshot} from './bo5-first-map-timing.mjs';
 import {evidenceMicros} from './bo3-rolling-core.mjs';
 
-const [mode,target,...rest]=process.argv.slice(2);
-assert(!rest.length && target && (mode==='--directory' || (mode==='--bundle' && /^[a-f0-9]{64}$/.test(target))),
-  'Usage: verify-dl30-shared-inputs --directory DIRECTORY | --bundle SHA256');
+const [mode,target,source,...rest]=process.argv.slice(2);
+assert(!rest.length && (!source || source==='--operational-copy') && target &&
+  (mode==='--directory' || (mode==='--bundle' && /^[a-f0-9]{64}$/.test(target))),
+  'Usage: verify-dl30-shared-inputs (--directory DIRECTORY | --bundle SHA256) [--operational-copy]');
 const url=process.env.RESEARCH_DATABASE_URL;
 assert(url,'RESEARCH_DATABASE_URL required');
+const operationsUrl=new URL(url);
+operationsUrl.pathname='/dota_operations_stage';
 const revision=historyRevision;
 const history=decodeHistory(await readRegistryBlob(url,revision.artifactSha256,revision.compressedBytes));
 const pattern=/^[1-9]\d*-[1-9]\d*-[1-9]\d*\.json$/;
@@ -23,7 +27,14 @@ async function verify(name,bytes) {
   const ids=input.meeting.opponents.map(t=>t.providerTeamId).sort((a,b)=>a.length-b.length || a.localeCompare(b));
   assert.equal(name,[input.meeting.providerMatchId,...ids].join('-')+'.json');
   assert(input.feature && input.sides?.length===2 && !rows.some(r=>r.name===name),'missing feature inputs or duplicate receipt');
-  const replay=await attachHistory(input,async()=>history);
+  let actual=input;
+  if (source) {
+    actual=await readSnapshot(operationsUrl.href,db=>readScheduleInputs(db,input.page.id,input.meeting.providerMatchId));
+    assert.deepEqual(actual.page,input.page);
+    assert.deepEqual(actual.meeting,input.meeting);
+    assert.deepEqual(actual.sides,input.sides);
+  }
+  const replay=await attachHistory(actual,async()=>history);
   assert.deepEqual(replay.feature,input.feature);
   assert.equal(replay.status,input.status);
   assert.equal(replay.historyFrozenAt,input.historyFrozenAt);
@@ -42,6 +53,6 @@ if (mode==='--bundle') {
   for (const name of (await readdir(target)).filter(n=>pattern.test(n)).sort()) await verify(name,await readFile(join(target,name)));
 }
 assert(rows.length>0,'empty batch');
-console.log(JSON.stringify({verified:rows.length,ready:rows.filter(r=>r.status==='ready').length,
+console.log(JSON.stringify({inputSource:source?'operational_database':'saved_receipts',verified:rows.length,ready:rows.filter(r=>r.status==='ready').length,
   beforeStart:rows.filter(r=>r.preparedBeforeScheduledStart).length,
   historySha256:revision.artifactSha256,rows}));
