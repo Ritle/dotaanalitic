@@ -89,3 +89,20 @@ node tools/research/project-stage-organizations.mjs .tools/team-links-2026-r2.js
 В пределах лимита сбора для PARIVISION — GamerLegion (`1793334`) не получен протокол карты. В финале Team Spirit — PARIVISION (`1793347`) PandaScore указал четыре завершённые карты, Valve перечислил три. Подтверждения обеих команд получены в других встречах этапа.
 
 Снимок ПК1 `.tools/stage-links-1win-22402-r2.json`, SHA-256 `53da9461c179d10d7782c29b083bccc77c0afaa3f87fda3ef8cc2ee5699cb63e`. Для повтора передайте его вместе с `.tools/team-links-2026-r2.json` в команду `project-stage-organizations.mjs`.
+
+### Плей-офф PGL Wallachia Season 9
+
+3 декабря на этапе PandaScore `22010`, лига Valve `20279`, подтверждены игровые ID всех восьми команд. Сопоставлены все 14 завершённых встреч и 34 карты. Все протоколы уже были в локальной базе. Для GamerLegion и Team Nemesis к заявкам привязаны по четыре проверенных аккаунта, у остальных команд по пять. [Каталог для интерфейса](../apps/api/src/modules/upcoming/reviewed-stage-organizations.json)
+
+| Команда | Игровой ID | Карт в предложении |
+|---|---:|---:|
+| LGD Gaming | 15 | 10 |
+| Natus Vincere | 36 | 10 |
+| Xtreme Gaming | 8261500 | 8 |
+| Aurora | 9467224 | 7 |
+| 1w Team | 10182357 | 5 |
+| Team Nemesis | 9691969 | 5 |
+| Team Yandex | 9823272 | 10 |
+| GamerLegion | 9964962 | 7 |
+
+В карточке команды показываются до десяти карт, начиная с последних. Снимок ПК1 для повторной сверки `.tools/stage-links-wallachia-22010-r1.json`, SHA-256 `c9390dff9f92bd38f746d63a86104ab41174bb9743c86e9f12c2d3d44a5be23b`.

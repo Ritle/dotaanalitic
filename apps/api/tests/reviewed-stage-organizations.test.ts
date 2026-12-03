@@ -30,3 +30,10 @@ test('lists all eight 1win Essence III playoffs entrants and keeps PARIVISION sc
  expect(reviewedStageOrganization(stage.id,'135712')).toMatchObject({externalTeamId:'9824702',leagueId:'20486'});
  expect(reviewedStageOrganization('22398','135712')).toBeUndefined();
 });
+test('lists all eight PGL Wallachia playoffs entrants with evidence distinct from the group stage',()=>{
+ const stage=ReviewedOrganizationStagesSchema.parse(reviewedOrganizationStages()).find(s=>s.id==='22010')!;
+ expect(stage.teams).toHaveLength(8);
+ expect(new Set(stage.teams.flatMap(t=>t.matchIds)).size).toBe(34);
+ expect(reviewedStageOrganization(stage.id,'136650')).toMatchObject({externalTeamId:'9691969',leagueId:'20279'});
+ expect(reviewedStageOrganization('21967','136650')).toBeUndefined();
+});
