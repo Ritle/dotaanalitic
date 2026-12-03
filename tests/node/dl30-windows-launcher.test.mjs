@@ -29,6 +29,9 @@ test('Windows timing launcher waits, preserves the task arguments and returns th
         const journal = '.tools/dl30-parallel-timing-round2';
         assert.deepEqual(args,mode==='poll'?['loaded',mode,journal]:[null,mode,journal,journal+'-final.json']);
       }
+      await writeFile(join(root,'tools','research','collect-dl30-first-pairs.mjs'),
+        "process.exitCode = process.env.DL30_TEST_LAUNCHER === 'loaded' && process.argv.length === 2 ? 31 : 1;");
+      assert.equal(run('prepare-pairs').status,31);
       assert.equal(run('invalid').status,2);
     } finally { await rm(root,{force:true,recursive:true}); }
   });

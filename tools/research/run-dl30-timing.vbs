@@ -7,6 +7,8 @@ node = args.Item(0)
 If LCase(CreateObject("Scripting.FileSystemObject").GetFileName(node)) <> "node.exe" Then WScript.Quit 2
 command = Chr(34) & node & Chr(34)
 Select Case args.Item(1)
+  Case "prepare-pairs"
+    command = command & " --env-file=.env tools/research/collect-dl30-first-pairs.mjs"
   Case "poll"
     command = command & " --env-file=.env tools/research/dl30-parallel-timing.mjs poll .tools/dl30-parallel-timing-round2"
   Case "report-final"

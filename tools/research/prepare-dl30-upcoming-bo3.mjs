@@ -107,17 +107,23 @@ export async function readScheduleInputs(db, pageId, requested, readReserve=read
   return {...report,...selectedSides(meeting,observed.opponents,bindings,page.cutoff,reserves)};
 }
 
-async function attachHistory(report) {
-  if (!report.sides) return {...report,status:report.status??'unavailable'};
+export async function loadPreparationHistory() {
   const audit = await pinned(...historyAudit);
   const [inventory,exposed,reserved] = await Promise.all(['inventory','exposed','reserved'].map(k=>pinned(...audit.inputs[k])));
   const {history} = prepareReleaseHistory(inventory);
-  const cutoff = evidenceMicros(report.page.cutoff);
-  assert(!history.syntheticOnly && BigInt(history.snapshotAtUs)<cutoff);
+  assert(!history.syntheticOnly);
   const baseMaps = previouslyExposedMaps(history,exposed,reserved);
   const {maps} = await reviewAdditionalHistory({history,inventory,baseMaps,exposed,reserved});
   assert.equal(maps.length,audit.historyMaps);
   const sourceFingerprint = sha(JSON.stringify([inventory.fingerprint,maps.map(m=>m.matchId)]));
+  return {audit,inventory,history,maps,sourceFingerprint};
+}
+
+export async function attachHistory(report, load=loadPreparationHistory) {
+  if (!report.sides) return {...report,status:report.status??'unavailable'};
+  const {audit,inventory,history,maps,sourceFingerprint} = await load();
+  const cutoff = evidenceMicros(report.page.cutoff);
+  assert(BigInt(history.snapshotAtUs)<cutoff);
   const [a,b] = report.sides;
   const hasReserve = report.sides.some(side=>side.publicationSha256);
   const revision = report.sides.map(side=>side.bindingId ?? [side.publicationSha256,side.providerTeamId,side.bindingRevision].join(':')).join('/');
