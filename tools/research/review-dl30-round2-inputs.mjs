@@ -4,6 +4,7 @@ import {prepareReleaseHistory} from '../../packages/db/dist/v1-release-inventory
 import {createV1FeatureBuilder, V1_FEATURE_POLICY} from '../../packages/prediction/dist/v1-features.js';
 import {pinned, sha} from './bo3-premier-details.mjs';
 import {evidenceMicros} from './bo3-rolling-core.mjs';
+import {reviewAdditionalHistory} from './dl30-round2-history-review.mjs';
 
 const inputs = {
   pairs:['.tools/dl30-round2-first-pairing-review-r1.json','f4f6f9fa26931fffbe86cf3bc1e88517515751fa1efdebba1762bed4d7275bb0'],
@@ -16,8 +17,8 @@ const inputs = {
   dpc:['.tools/bo3-v2-inventory.json','669d2f7b43bdfa24ef62ff6631ca34a964b38b624167a0b3e1f4bb6cbe26c7de'],
   spec:['docs/evidence/s3-09-direct-elo-bo3-spec.json','2c52583456d8c90ee369eef83b7aab7f91dee91203a56e74fc87fce62cfced2f']
 };
-const [output] = process.argv.slice(2);
-assert(output,'expected a new report path');
+const [output,mode,...extra] = process.argv.slice(2);
+assert(output && !extra.length && (mode===undefined || mode==='--review-extra-history'),'expected a new report path and optional --review-extra-history');
 const [pairs,observations,clocks,bindings,inventory,exposed,reserved,dpc,spec] =
   await Promise.all(Object.values(inputs).map(pin => pinned(...pin)));
 const minimum = spec.candidate.minCompletedProMapsPerPlayer;
@@ -34,7 +35,9 @@ for (const row of exposed.audit.rows) {
       row.mapIds.some(id => reservedMaps.has(id))) continue;
   for (const id of row.mapIds) usable.set(id,seriesKey);
 }
-const maps = history.maps.filter(m => usable.get(m.matchId) === m.seriesKey);
+const baseMaps = history.maps.filter(m => usable.get(m.matchId) === m.seriesKey);
+const extension = mode ? await reviewAdditionalHistory({history,inventory,baseMaps,exposed,reserved}) : null;
+const maps = extension?.maps??baseMaps;
 assert(maps.length > 0 && maps.every(m => BigInt(m.completedAtUs) < BigInt(history.snapshotAtUs)));
 // Freeze history and identities at their original date. A later selection may
 // reference those existing identities, but cannot add a historical observation.
@@ -97,9 +100,9 @@ const rows = pairs.meetings.map(m=>{
     firstMapAt:clock.firstMapAt,providerGameId:clock.gameId,lastPairedPageAt:pages.at(-1).observedAt,
     first:assess(m,initial,firstAt),revised:latest.some((b,i)=>b.id!==initial[i].id)?assess(m,latest,end):null};
 });
-const report = {format:'dl30-round2-input-audit-v1',candidate:spec.candidateId,purpose:'input_availability_only',
+const report = {format:extension?'dl30-round2-input-audit-v2':'dl30-round2-input-audit-v1',candidate:spec.candidateId,purpose:'input_availability_only',
   clocksFetchedAt:clocks.fetchedAt,inputs,historyFrozenAt:inventory.source.request.snapshotAt,
-  historyMaps:maps.length,minimumMaps:minimum,dpcHistoryMaps:dpc.historyMaps.length,rows};
+  historyMaps:maps.length,minimumMaps:minimum,dpcHistoryMaps:dpc.historyMaps.length,...(extension?{historyReview:extension.review}:{}),rows};
 const body = JSON.stringify(report,null,2)+'\n';
 await writeFile(output,body,{flag:'wx'});
 console.log(sha(body),maps.length,'history maps');
