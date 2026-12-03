@@ -1,6 +1,19 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {selectBatch} from '../../tools/research/fill-dl30-player-history-gaps.mjs';
+import {reviewedTargets,selectBatch} from '../../tools/research/fill-dl30-player-history-gaps.mjs';
+
+test('a reviewed selection uses gaps of the adopted account and requires the current verified roster',()=>{
+  const documentedAccount={account:'22',absentMapIds:['102']};
+  const audit={players:[{name:'A',selected:{account:'11',absentMapIds:['101']},documentedAccount}]};
+  const review={team:'7',revision:3,players:[{providerPlayer:'9',priorSelection:'11',account:'22'},{providerPlayer:'8',account:'33'}]};
+  const member={providerPlayerId:'9',accountId:'22',identityStatus:'verified'};
+  const binding={providerTeamId:'7',revision:3,usable:true,players:[member]};
+  assert.deepEqual(reviewedTargets(audit,review,binding),[{name:'A',selected:documentedAccount}]);
+  for(const changed of [{revision:4},{usable:false},{players:[{...member,accountId:'11'}]},{players:[{...member,identityStatus:'conflict'}]}]){
+    assert.throws(()=>reviewedTargets(audit,review,{...binding,...changed}));
+  }
+  assert.throws(()=>reviewedTargets({players:[]},review,binding),/missing_audited_account/);
+});
 
 test('selects confirmed accounts with the lowest local coverage and only exposed missing maps',()=>{
   const players=[
