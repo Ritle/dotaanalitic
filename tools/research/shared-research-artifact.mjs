@@ -156,6 +156,17 @@ try {
     assert(validName(name) && validFormat(reportFormat) && reportFormat !== 'shared-research-report-v1','Invalid named JSON report');
     const entry = Buffer.from(JSON.stringify({format:'shared-research-report-v1',name,reportFormat,sha256:digest}));
     await db.query('BEGIN');
+    if(name.startsWith('dota-team-player-catalogue-')){
+      const {catalogueWriterLock,catalogueFormat}=await import('../../packages/db/dist/index.js');
+      assert.equal(reportFormat,catalogueFormat,'Reserved catalogue name');
+      await db.query('SELECT pg_advisory_xact_lock($1::bigint)',[catalogueWriterLock]);
+      const prefix=Buffer.from('{"format":"shared-research-report-v1","name":"dota-team-player-catalogue-');
+      const prior=await db.query('SELECT 1 FROM public.research_artifacts WHERE CASE WHEN octet_length(body)<=4096 THEN substring(body FROM 1 FOR $1) END=$2 LIMIT 1',[prefix.length,prefix]);
+      if(prior.rowCount){
+        const replay=await db.query('SELECT 1 FROM public.research_artifacts WHERE sha256=$1',[sha(entry)]);
+        assert(replay.rowCount===1,'Existing catalogue: publish local changes with shared-entity-catalogue.mjs sync pc1|pc2');
+      }
+    }
     await store(digest,bytes);
     const result = await store(sha(entry),entry);
     await db.query('COMMIT');

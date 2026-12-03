@@ -1,17 +1,12 @@
-import {createHash} from 'node:crypto';
 import {z} from 'zod';
 import {CatalogIdSchema, IdentityTimeSchema, Steam32Schema, type RosterCatalogueCandidate} from '@dota/contracts';
-import {sql, type Db} from '@dota/db';
+import {catalogueFormat,latestCatalogueEntry,readCatalogueBody,sql, type Db} from '@dota/db';
 import {discoveryQuery} from '@dota/ingestion';
 
-const format='shared-team-player-catalogue-v1';
-const prefix=Buffer.from('{"format":"shared-research-report-v1","name":"dota-team-player-catalogue-');
-const index=z.object({format:z.literal('shared-research-report-v1'), reportFormat:z.literal(format),
-  name:z.string().regex(/^dota-team-player-catalogue-[a-zA-Z0-9._-]+\.json$/), sha256:z.string().regex(/^[a-f0-9]{64}$/)});
 const name=z.string().max(256);
 const origin=z.enum(['pc1','pc2']);
 const snapshot=z.object({
-  format:z.literal(format),
+  format:z.literal(catalogueFormat),
   teams:z.array(z.object({provider:z.enum(['opendota','pandascore']),teamId:CatalogIdSchema,
     observations:z.array(z.object({origin,name,tag:name.nullable(),recordedAt:IdentityTimeSchema})).min(1).max(2)})),
   players:z.array(z.object({accountId:Steam32Schema,
@@ -19,23 +14,13 @@ const snapshot=z.object({
       identityStatus:z.enum(['verified','unknown','conflict'])})).min(1).max(2)}))
 }).refine(data=>new Set(data.players.map(p=>p.accountId)).size===data.players.length&&
   new Set(data.teams.map(t=>t.provider+':'+t.teamId)).size===data.teams.length,'Duplicate catalogue identity');
-const digest=(bytes:Buffer)=>createHash('sha256').update(bytes).digest('hex');
 
 export async function readSharedCatalogue(db:Db){
   return db.transaction().execute(async tx=>{
     await sql`SET LOCAL statement_timeout = '2s'`.execute(tx);
-    const {rows:[row]}=await sql<{body:Buffer;sha256:string;stored_at:Date}>`
-      SELECT body,sha256,stored_at FROM public.research_artifacts
-      WHERE CASE WHEN octet_length(body)<=4096 THEN substring(body FROM 1 FOR ${prefix.length}) END = ${prefix}
-      ORDER BY stored_at DESC,sha256 LIMIT 1`.execute(tx);
-    if(!row)return null;
-    if(digest(row.body)!==row.sha256)throw Error('catalogue_index_digest');
-    const entry=index.parse(JSON.parse(row.body.toString('utf8')));
-    const {rows:[artifact]}=await sql<{body:Buffer}>`
-      SELECT body FROM public.research_artifacts WHERE sha256=${entry.sha256}`.execute(tx);
-    if(!artifact||digest(artifact.body)!==entry.sha256)throw Error('catalogue_payload_digest');
-    return {data:snapshot.parse(JSON.parse(artifact.body.toString('utf8'))),sha256:entry.sha256,
-      publishedAt:row.stored_at.toISOString(),name:entry.name};
+    const entry=await latestCatalogueEntry(tx);
+    if(!entry)return null;
+    return {name:entry.name,sha256:entry.sha256,publishedAt:entry.publishedAt,data:snapshot.parse(await readCatalogueBody(tx,entry.sha256))};
   });
 }
 
