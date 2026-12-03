@@ -229,3 +229,9 @@ node --env-file=.env tools/research/review-bo3-account-history.mjs 178 11243
 При пороге пять карт на игрока предварительный результат тот же: 11 из 12 пар проходят эту проверку по всем десяти игрокам. Нижняя граница у прошедших пар — пять карт у одного игрока в LEGION — Team Tidebound. У остальных восьми игроков встречи Team Yandex — PlayTime по 16 карт или больше. Следующая проверка должна воспроизвести отбор карт и остальные требования конкретной версии модели на том же срезе.
 
 В 04:50 МСК штатное обновление на ПК1 создало снимок 187. Для Team Yandex оба сохранённых счётчика равны пяти, для PlayTime — трём. Наблюдатель нашёл 11 встреч с историей у всех десяти по каждому из двух способов подсчёта.
+
+### Steam32 Frank в Lava Esports
+
+STRATZ указывает для `407321629` имя Frank Arias Ayala, команду Lava Esports и позицию Off Lane. Liquipedia перечисляет этот Steam32 в карточке Frank и фиксирует его участие в составе Lava. [Профиль STRATZ](https://stratz.com/players/407321629-frank) · [Профиль Liquipedia](https://liquipedia.net/dota2/Frank) · [История состава Lava](https://liquipedia.net/dota2/Lava_Esports)
+
+26 марта 2024 года на карте `7656485800` закрытой южноамериканской квалификации PGL Wallachia Season 1 аккаунт `407321629` играл за Lava против Infinity. В протоколе OpenDota указаны сторона Radiant, слот 2, имя Devil и Beastmaster с 13 убийствами, 6 смертями и 15 ассистами. Это подтверждает использование аккаунта в турнирной игре за Lava. На ранее сверенной карте PlayTime против Falcons Frank играл с `252737052`. Совокупность свидетельств обосновывает привязку обоих аккаунтов к игроку для описательной статистики. [Протокол Lava — Infinity](https://api.opendota.com/api/matches/7656485800) · [Карта PlayTime — Falcons](https://www.opendota.com/matches/8822088303) · [Таблица игроков PlayTime — Falcons](https://bo3.gg/dota2/matches/team-falcons-dota2-vs-playtime-23-05-2026/map-2)
