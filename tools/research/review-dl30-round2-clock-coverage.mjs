@@ -1,0 +1,105 @@
+import assert from 'node:assert/strict';
+import {execFile} from 'node:child_process';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {promisify} from 'node:util';
+import {pinned,sha} from './bo3-premier-details.mjs';
+import {evidenceMicros} from './bo3-rolling-core.mjs';
+
+const firstPin=['.tools/dl30-round2-starts-audit-r1.json','e442dc4f6e3623cea13d67e0dac7ac369d7c441e111d34ee6f280e3a3af7a80c'];
+const secondPin=['.tools/dl30-round2-starts-audit-r2.json','e2e3bda5976838950ccc5919892349ec95dbae387d9492ac5dd9a06d4327db95'];
+const inputsPin=['.tools/dl30-round2-input-audit-r2.json','934f17e507ca0bc1d3f5ee857b46729ac633f65bc89c78922a69153e1d8b1ec1'];
+function sameIds(a,b) {
+  if(a.length!==b.length) return false;
+  const sorted=b.toSorted();
+  return a.toSorted().every((id,i)=>id===sorted[i]);
+}
+
+export function assessClock({meeting,clock,prior,bindings,fetchedAt}) {
+  const priorTimes=new Set(prior.flatMap(r=>r.firstMapAt?[evidenceMicros(r.firstMapAt)]:[]));
+  const firstAt=clock.firstMapAt===null?null:evidenceMicros(clock.firstMapAt);
+  if(priorTimes.size && (priorTimes.size>1 || !priorTimes.has(firstAt))) return {status:'clock_changed'};
+  if(firstAt!==null) assert(firstAt<=evidenceMicros(fetchedAt),'first map after receipt');
+  const bound=firstAt??evidenceMicros(fetchedAt);
+  const selected=clock.teams.map(team=>bindings.filter(r=>r.providerTeamId===team && evidenceMicros(r.recordedAt)<bound)
+    .sort((a,b)=>b.revision-a.revision)[0]);
+  const roster=selected.map(r=>r?.id??null);
+  const evaluated=[meeting.first,meeting.revised].filter(Boolean).find(r=>sameIds(r.bindings,roster));
+  const coverage={bindingIds:roster,bindingRecordedAt:selected.map(r=>r?.recordedAt??null),
+    playersMeetingMinimum:evaluated?.playersMeetingMinimum??null,minimumMaps:evaluated?.minimumMaps??null,
+    reasons:evaluated?.reasons??[]};
+  if(firstAt===null) return {...coverage,status:'clock_pending'};
+  if(evidenceMicros(meeting.first.at)>=firstAt || selected.some(r=>!r))
+    return {...coverage,status:'lineup_not_recorded_before_start'};
+  if(!evaluated || selected.some(r=>!r.usable)) return {...coverage,status:'lineup_requires_review'};
+  const margin=selected.reduce((min,r)=>{
+    const gap=firstAt-evidenceMicros(r.recordedAt);
+    return gap<min?gap:min;
+  },firstAt-evidenceMicros(meeting.first.at));
+  return {...coverage,minimumLeadMs:Number(margin/1000n),
+    status:evaluated.status==='ready'?'inputs_ready_before_start':'history_unavailable'};
+}
+
+async function load(path) {
+  const bytes=await readFile(path);
+  return {pin:[path,sha(bytes)],value:JSON.parse(bytes)};
+}
+
+async function review(clockPath,bindingPath,output) {
+  const [first,second,input,recent,bindingFile]=await Promise.all([
+    pinned(...firstPin),pinned(...secondPin),pinned(...inputsPin),load(clockPath),load(bindingPath)]);
+  const latest=recent.value, bindings=bindingFile.value;
+  assert.equal(latest.format,'dl30-round2-starts-v1');
+  assert(evidenceMicros(latest.fetchedAt)>=evidenceMicros(second.fetchedAt));
+  assert.equal(new Set(bindings.map(r=>r.id)).size,bindings.length);
+  const byMeeting=receipt=>{
+    assert.equal(receipt.rows.length,12);
+    const map=new Map(receipt.rows.map(r=>[r.id,r]));
+    assert.equal(map.size,12);
+    return map;
+  };
+  const clocks=[first,second,latest].map(byMeeting);
+  const rows=input.rows.map(meeting=>{
+    const [a,b,clock]=clocks.map(m=>m.get(meeting.meeting));
+    assert(a && b && clock);
+    assert(sameIds(a.teams,clock.teams) && sameIds(b.teams,clock.teams));
+    assert(a.gameId===clock.gameId && b.gameId===clock.gameId);
+    const original=meeting.first.bindings.map(id=>bindings.find(r=>r.id===id));
+    assert(original.every(Boolean) && sameIds(original.map(r=>r.providerTeamId),clock.teams));
+    const result=assessClock({meeting,clock,prior:[a,b],bindings,fetchedAt:latest.fetchedAt});
+    return {meeting:meeting.meeting,teams:meeting.teams,scheduledAt:clock.scheduledAt,
+      firstMapAt:clock.firstMapAt,gameId:clock.gameId,providerStatus:clock.status,...result};
+  });
+  const summary=Object.fromEntries([...Map.groupBy(rows,r=>r.status)].map(([key,values])=>[key,values.length]));
+  const report={format:'dl30-round2-clock-coverage-v1',fetchedAt:latest.fetchedAt,
+    inputs:{first:firstPin,second:secondPin,features:inputsPin,clock:recent.pin,bindings:bindingFile.pin},summary,rows};
+  const body=JSON.stringify(report,null,2)+'\n';
+  await writeFile(output,body,{flag:'wx'});
+  console.log(sha(body),JSON.stringify(summary));
+  return report;
+}
+
+async function capture(directory) {
+  await mkdir(directory,{recursive:true});
+  const completion=join(directory,'complete.json');
+  const complete=await readFile(completion).catch(error=>{if(error.code!=='ENOENT')throw error;});
+  if(complete) return;
+  const stamp=new Date().toISOString().replaceAll(':','-');
+  const [clock,bindings,report]=['clocks','bindings','report'].map(name=>join(directory,stamp+'-'+name+'.json'));
+  const run=promisify(execFile);
+  const node=script=>['--env-file=.env','tools/research/'+script];
+  await run(process.execPath,[...node('capture-dl30-round2-starts.mjs'),clock],{windowsHide:true,timeout:60000});
+  await run(process.execPath,[...node('export-dl30-round2-bindings.mjs'),bindings,clock,sha(await readFile(clock))],
+    {windowsHide:true,timeout:60000});
+  const data=await review(clock,bindings,report);
+  if(!data.summary.clock_pending && !data.summary.clock_changed)
+    await writeFile(completion,JSON.stringify({report,sha256:sha(await readFile(report))})+'\n',{flag:'wx'});
+}
+
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
+  const [mode,...args]=process.argv.slice(2);
+  if(mode==='review' && args.length===3) await review(...args);
+  else if(mode==='capture' && args.length===1 && /^\.tools[/\\][a-z0-9-]+$/.test(args[0])) await capture(args[0]);
+  else throw Error('expected review CLOCKS BINDINGS NEW_REPORT or capture .tools/DIRECTORY');
+}
