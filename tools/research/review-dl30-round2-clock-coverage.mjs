@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {execFile} from 'node:child_process';
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {promisify} from 'node:util';
@@ -46,38 +46,55 @@ async function load(path) {
   return {pin:[path,sha(bytes)],value:JSON.parse(bytes)};
 }
 
-async function review(clockPath,bindingPath,output) {
-  const [first,second,input,recent,bindingFile]=await Promise.all([
-    pinned(...firstPin),pinned(...secondPin),pinned(...inputsPin),load(clockPath),load(bindingPath)]);
+function meetingIndex(receipt) {
+  assert.equal(receipt.format,'dl30-round2-starts-v1');
+  assert.equal(receipt.rows.length,12);
+  const map=new Map(receipt.rows.map(r=>[r.id,r]));
+  assert.equal(map.size,12);
+  return map;
+}
+
+async function buildReport(clockPath,bindingPath,earlierPaths=[]) {
+  const [first,second,input,recent,bindingFile,...earlier]=await Promise.all([
+    pinned(...firstPin),pinned(...secondPin),pinned(...inputsPin),load(clockPath),load(bindingPath),...earlierPaths.map(load)]);
   const latest=recent.value, bindings=bindingFile.value;
-  assert.equal(latest.format,'dl30-round2-starts-v1');
-  assert(evidenceMicros(latest.fetchedAt)>=evidenceMicros(second.fetchedAt));
+  const currentClock=evidenceMicros(latest.fetchedAt);
+  assert(currentClock>=evidenceMicros(second.fetchedAt));
+  assert(earlier.every(r=>evidenceMicros(r.value.fetchedAt)<currentClock),'prior receipt must precede the current capture');
   assert.equal(new Set(bindings.map(r=>r.id)).size,bindings.length);
-  const byMeeting=receipt=>{
-    assert.equal(receipt.rows.length,12);
-    const map=new Map(receipt.rows.map(r=>[r.id,r]));
-    assert.equal(map.size,12);
-    return map;
-  };
-  const clocks=[first,second,latest].map(byMeeting);
+  const prior=[first,second,...earlier.map(r=>r.value)].map(meetingIndex);
+  const clocks=meetingIndex(latest);
   const rows=input.rows.map(meeting=>{
-    const [a,b,clock]=clocks.map(m=>m.get(meeting.meeting));
-    assert(a && b && clock);
-    assert(sameIds(a.teams,clock.teams) && sameIds(b.teams,clock.teams));
-    assert(a.gameId===clock.gameId && b.gameId===clock.gameId);
+    const clock=clocks.get(meeting.meeting);
+    const previous=prior.map(m=>m.get(meeting.meeting));
+    assert(clock && previous.every(Boolean));
+    assert(previous.every(r=>sameIds(r.teams,clock.teams) && r.gameId===clock.gameId));
     const original=meeting.first.bindings.map(id=>bindings.find(r=>r.id===id));
     assert(original.every(Boolean) && sameIds(original.map(r=>r.providerTeamId),clock.teams));
-    const result=assessClock({meeting,clock,prior:[a,b],bindings,fetchedAt:latest.fetchedAt});
+    const result=assessClock({meeting,clock,prior:previous,bindings,fetchedAt:latest.fetchedAt});
     return {meeting:meeting.meeting,teams:meeting.teams,scheduledAt:clock.scheduledAt,
       firstMapAt:clock.firstMapAt,gameId:clock.gameId,providerStatus:clock.status,...result};
   });
   const summary=Object.fromEntries([...Map.groupBy(rows,r=>r.status)].map(([key,values])=>[key,values.length]));
-  const report={format:'dl30-round2-clock-coverage-v1',fetchedAt:latest.fetchedAt,
-    inputs:{first:firstPin,second:secondPin,features:inputsPin,clock:recent.pin,bindings:bindingFile.pin},summary,rows};
+  return {format:'dl30-round2-clock-coverage-v1',fetchedAt:latest.fetchedAt,
+    inputs:{first:firstPin,second:secondPin,features:inputsPin,clock:recent.pin,bindings:bindingFile.pin,
+      ...(earlier.length?{earlier:earlier.map(r=>r.pin)}:{})},summary,rows};
+}
+
+async function review(clockPath,bindingPath,output,earlierPaths) {
+  const report=await buildReport(clockPath,bindingPath,earlierPaths);
   const body=JSON.stringify(report,null,2)+'\n';
   await writeFile(output,body,{flag:'wx'});
-  console.log(sha(body),JSON.stringify(summary));
+  console.log(sha(body),JSON.stringify(report.summary));
   return report;
+}
+
+async function verify(path) {
+  const saved=await load(path);
+  const {clock,bindings,earlier=[]}=saved.value.inputs;
+  const rebuilt=await buildReport(clock[0],bindings[0],earlier.map(pin=>pin[0]));
+  assert.deepEqual(rebuilt,saved.value,'clock report does not match the saved inputs');
+  console.log(saved.pin[1],JSON.stringify(rebuilt.summary));
 }
 
 async function capture(directory) {
@@ -85,6 +102,8 @@ async function capture(directory) {
   const completion=join(directory,'complete.json');
   const complete=await readFile(completion).catch(error=>{if(error.code!=='ENOENT')throw error;});
   if(complete) return;
+  const earlier=(await readdir(directory)).filter(name=>/^\d{4}-\d{2}-\d{2}T[\d.-]+Z-clocks\.json$/.test(name))
+    .sort().map(name=>join(directory,name));
   const stamp=new Date().toISOString().replaceAll(':','-');
   const [clock,bindings,report]=['clocks','bindings','report'].map(name=>join(directory,stamp+'-'+name+'.json'));
   const run=promisify(execFile);
@@ -92,7 +111,7 @@ async function capture(directory) {
   await run(process.execPath,[...node('capture-dl30-round2-starts.mjs'),clock],{windowsHide:true,timeout:60000});
   await run(process.execPath,[...node('export-dl30-round2-bindings.mjs'),bindings,clock,sha(await readFile(clock))],
     {windowsHide:true,timeout:60000});
-  const data=await review(clock,bindings,report);
+  const data=await review(clock,bindings,report,earlier);
   if(!data.summary.clock_pending && !data.summary.clock_changed)
     await writeFile(completion,JSON.stringify({report,sha256:sha(await readFile(report))})+'\n',{flag:'wx'});
 }
@@ -100,6 +119,7 @@ async function capture(directory) {
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [mode,...args]=process.argv.slice(2);
   if(mode==='review' && args.length===3) await review(...args);
+  else if(mode==='verify' && args.length===1) await verify(args[0]);
   else if(mode==='capture' && args.length===1 && /^\.tools[/\\][a-z0-9-]+$/.test(args[0])) await capture(args[0]);
-  else throw Error('expected review CLOCKS BINDINGS NEW_REPORT or capture .tools/DIRECTORY');
+  else throw Error('expected review CLOCKS BINDINGS NEW_REPORT, verify REPORT or capture .tools/DIRECTORY');
 }

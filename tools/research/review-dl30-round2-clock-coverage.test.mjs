@@ -26,6 +26,7 @@ test('requires a real first-map clock and flags conflicts with a prior receipt',
   assert.equal(assessClock({...input,clock:{...clock,firstMapAt:null}}).status,'clock_pending');
   assert.equal(assessClock({...input,prior:[{...clock,firstMapAt:'2026-12-03T18:00:01Z'}]}).status,'clock_changed');
   assert.equal(assessClock({...input,prior:[{...clock,firstMapAt:'2026-12-03T18:00:00.000Z'}]}).status,'inputs_ready_before_start');
+  assert.equal(assessClock({...input,prior:[{...clock,firstMapAt:'2026-12-03T18:00:01Z'},{...clock}]}).status,'clock_changed');
 });
 
 test('retains the latest pre-start binding even when its coverage has not been evaluated',()=>{
