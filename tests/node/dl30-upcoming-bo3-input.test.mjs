@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {selectMeeting,selectedSides} from '../../tools/research/prepare-dl30-upcoming-bo3.mjs';
+import {readScheduleInputs,selectMeeting,selectedSides} from '../../tools/research/prepare-dl30-upcoming-bo3.mjs';
+import {createHash} from 'node:crypto';
 
 const cutoff = '2026-12-03T11:00:00.000001Z';
 const match = (id,teams) => ({providerMatchId:id,status:'not_started',seriesBestOf:3,
@@ -35,4 +36,31 @@ test('reports incomplete opponents, missing evidence, pending lineup and overlap
   const conflict = structuredClone(bindings);
   conflict[0].players[1].accountId = conflict[1].players[2].accountId;
   assert.equal(selectedSides(pair,sides,conflict,cutoff).reason,'LINEUP_IDENTITY_CONFLICT');
+});
+
+test('only a fresh Swiss placeholder waits for pairing and skips lineup queries',async()=>{
+  const fetchedAt = '2026-12-03T11:00:00.000Z';
+  for (const teams of [[],['7'],['7','7']]) {
+    const meeting = match('10',teams);
+    meeting.name = 'Round 3';
+    meeting.league = {providerLeagueId:'4125',name:'DreamLeague'};
+    meeting.tournament.name = 'Group Stage';
+    meeting.eventSeries.name = 'Season 30';
+    meeting.opponents.forEach(team=>{team.name=null;});
+    const snapshot_text = JSON.stringify({source:{provider:'pandascore',adapterVersion:'fixture',
+      endpoint:'/dota2/matches/upcoming?sort=scheduled_at,id&page=1&per_page=20',fetchedAt,knownAt:null,
+      payloadSha256:'0'.repeat(64),attempts:1,rateLimitRemaining:null},data:[meeting]});
+    const snapshot_sha256 = createHash('sha256').update(snapshot_text).digest('hex');
+    let queries = 0;
+    const db = {query:async()=>{assert.equal(++queries,1);return {rows:[{id:'1',snapshot_text,snapshot_sha256,cutoff,now:cutoff}]};}};
+    const report = await readScheduleInputs(db,null);
+    assert.equal(report.status,teams.length<2?'awaiting_pairing':'unavailable');
+    assert.equal(report.reason,teams.length<2?'SWISS_PAIRING_PENDING':'SCHEDULE_OPPONENTS_INCOMPLETE');
+    assert.equal(report.forecastIssued,false);
+    assert.equal(report.feature,undefined);
+    const stale = await readScheduleInputs({query:async()=>({rows:[{id:'1',snapshot_text,snapshot_sha256,cutoff,
+      now:'2026-12-03T11:10:00.000000Z'}]})},null);
+    assert.equal(stale.status,'unavailable');
+    assert.equal(stale.reason,'SCHEDULE_SOURCE_STALE');
+  }
 });

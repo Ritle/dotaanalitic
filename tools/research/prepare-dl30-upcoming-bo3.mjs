@@ -49,7 +49,7 @@ export function selectedSides(meeting, observed, bindings, cutoff) {
   return {sides:sides.sort((a,b)=>byId(a.teamId,b.teamId))};
 }
 
-async function readInputs(db, pageId, requested) {
+export async function readScheduleInputs(db, pageId, requested) {
   const {rows:[page]} = await db.query(`SELECT id,snapshot_text,snapshot_sha256,
     to_char(recorded_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS cutoff,
     to_char(transaction_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS now
@@ -60,11 +60,14 @@ async function readInputs(db, pageId, requested) {
   assert(snapshot.source.endpoint.startsWith('/dota2/matches/upcoming?') && evidenceMicros(snapshot.source.fetchedAt)<=evidenceMicros(page.cutoff));
   const at = pageId ? page.cutoff : page.now;
   const {futureCount,pairedCount,meeting} = selectMeeting(snapshot.data,at,requested);
-  const report = {format:'dl30-upcoming-bo3-input-v1',mode:pageId?'archived_page_replay':'latest_saved_page',
+  const report = {format:'dl30-upcoming-bo3-input-v2',mode:pageId?'archived_page_replay':'latest_saved_page',
     forecastIssued:false,page:{id:page.id,sha256:page.snapshot_sha256,fetchedAt:snapshot.source.fetchedAt,cutoff:page.cutoff},
     checkedAt:at,futureCount,pairedCount,meeting};
   const stale = scheduleFreshnessReason(snapshot.source.fetchedAt,at);
-  if (stale || !meeting) return {...report,reason:stale??'NO_MATCH_ON_PAGE'};
+  if (stale || !meeting) return {...report,status:'unavailable',reason:stale??'NO_MATCH_ON_PAGE'};
+  if (meeting.opponents.length<2) return {...report,status:'awaiting_pairing',reason:'SWISS_PAIRING_PENDING'};
+  if (meeting.opponents[0].providerTeamId===meeting.opponents[1].providerTeamId)
+    return {...report,status:'unavailable',reason:'SCHEDULE_OPPONENTS_INCOMPLETE'};
   const {rows:[observed]} = await db.query(`SELECT opponents FROM bo3_readiness_observations
     WHERE schedule_observation_id=$1 AND provider_match_id=$2 AND observed_at=$3::timestamptz`,
     [page.id,meeting.providerMatchId,page.cutoff]);
@@ -76,7 +79,7 @@ async function readInputs(db, pageId, requested) {
 }
 
 async function attachHistory(report) {
-  if (!report.sides) return {...report,status:'unavailable'};
+  if (!report.sides) return {...report,status:report.status??'unavailable'};
   const audit = await pinned(...historyAudit);
   const [inventory,exposed,reserved] = await Promise.all(['inventory','exposed','reserved'].map(k=>pinned(...audit.inputs[k])));
   const {history} = prepareReleaseHistory(inventory);
@@ -100,7 +103,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.met
   assert(output && !rest.length && [pageId,requested].every(x=>x===undefined || /^[1-9]\d*$/.test(x)),
     'usage: prepare-dl30-upcoming-bo3.mjs NEW_OUTPUT [SAVED_PAGE_ID [MEETING_ID]]');
   assert(['localhost','127.0.0.1'].includes(new URL(process.env.DATABASE_URL).hostname),'local database required');
-  const inputs = await readSnapshot(process.env.DATABASE_URL,db=>readInputs(db,pageId??null,requested));
+  const inputs = await readSnapshot(process.env.DATABASE_URL,db=>readScheduleInputs(db,pageId??null,requested));
   const report = await attachHistory(inputs);
   const bytes = JSON.stringify(report,null,2)+'\n';
   await writeFile(output,bytes,{flag:'wx'});
