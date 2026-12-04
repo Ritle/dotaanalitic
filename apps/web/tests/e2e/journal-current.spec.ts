@@ -3,8 +3,8 @@ import {journalViewFixture} from '../../../../tests/helpers/journal-view';
 import {V1JournalFeedSchema} from '../../../../packages/contracts/dist/journal/feed.js';
 test('current feed shows a new probability without report creation and keeps archive explicit',async({page})=>{
  const archive=journalViewFixture(),row=archive.rows[0]!;let calculated=false,writes=0,readResearch=0;
- const totals={series:2,correct:1,incorrect:0,pending:1,skipped:0,excluded:0,evaluated:1,accuracy:1};
- const empty={series:0,correct:0,incorrect:0,pending:0,skipped:0,excluded:0,evaluated:0,accuracy:null};
+ const totals={series:2,correct:1,incorrect:0,pending:1,skipped:0,excluded:0,evaluated:1,accuracy:1,brierScore:0.16,brierBaseline:0.25};
+ const empty={series:0,correct:0,incorrect:0,pending:0,skipped:0,excluded:0,evaluated:0,accuracy:null,brierScore:null,brierBaseline:null};
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  const response=()=>V1JournalFeedSchema.parse({readAt:'2026-11-16T12:00:00.000Z',items:calculated?[{
   predictionId:row.predictionId,requestId:row.requestId,createdAt:row.createdAt,scenario:{...row.scenario,title:'Новый синтетический прогноз'},target:row.target,
@@ -39,6 +39,8 @@ test('current feed shows a new probability without report creation and keeps arc
  await expect(feed).toContainText('Расчётов пока нет');await expect(page).not.toHaveURL(/report=/);
  const research=page.getByRole('region',{name:'Исследовательские BO3 · DreamLeague',exact:true});
  await expect(research).toContainText('проверено 1');
+ await expect(research).toContainText('Brier score модели 0,16');
+ await expect(research).toContainText('при прогнозе 50/50 — 0,25 · серий в сравнении 1');
  const researchRow=research.getByRole('row').filter({hasText:'Synthetic A — Synthetic B'});
  await expect(researchRow).toContainText('Ожидается протокол карты 1');
  await expect(researchRow).toContainText('Интервалы OpenDota');

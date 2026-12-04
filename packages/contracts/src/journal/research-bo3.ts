@@ -3,7 +3,8 @@ import {z} from 'zod';
 const Count=z.number().int().nonnegative();
 const Totals=z.object({
   series:Count,correct:Count,incorrect:Count,pending:Count,skipped:Count,excluded:Count,evaluated:Count,
-  accuracy:z.number().min(0).max(1).nullable()
+  accuracy:z.number().min(0).max(1).nullable(),
+  brierScore:z.number().min(0).max(1).nullable(),brierBaseline:z.literal(0.25).nullable()
 }).strict();
 
 export const ResearchBO3SummarySchema=z.object({

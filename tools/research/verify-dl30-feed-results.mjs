@@ -84,8 +84,11 @@ if(showSummary){
   const groups=[['Все серии',summary.total],['Обе пятёрки совпали',summary.byLineup.matched],
     ['Есть расхождение аккаунтов',summary.byLineup.account_difference],['Пятёрки не сверены',summary.byLineup.unconfirmed]];
   const percent=new Intl.NumberFormat('ru-RU',{style:'percent',maximumFractionDigits:1});
+  const metric=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:4});
   console.table(groups.map(([name,r])=>({'Составы на карте 1':name,'Серий':r.series,'Оценено':r.evaluated,
     'Верно':r.correct,'Ошибок':r.incorrect,'Точность':r.accuracy===null?'—':percent.format(r.accuracy),
+    'Brier модели':r.brierScore===null?'—':metric.format(r.brierScore),
+    'Brier ориентира 50%':r.brierBaseline===null?'—':metric.format(r.brierBaseline),
     'Ожидают проверки':r.pending,'Без прогноза':r.skipped,'Исключено':r.excluded})));
   if(summary.matches.length){
     console.table(summary.matches.map(match=>({'Серия':match.meetingId,'Команды':match.teams,

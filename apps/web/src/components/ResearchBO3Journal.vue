@@ -36,10 +36,15 @@ const visibleMatches=computed(()=>(summary.value?.matches??[]).filter(match=>
         <p><strong>Точность {{metricLabel(summary.total.accuracy,true)}}</strong>
           · проверено {{summary.total.evaluated}} · верно {{summary.total.correct}} · ошибок {{summary.total.incorrect}}
           · ожидают {{summary.total.pending}} · пропущено {{summary.total.skipped}} · исключено {{summary.total.excluded}}</p>
+        <p v-if="summary.total.evaluated"><strong>Brier score модели {{metricLabel(summary.total.brierScore)}}</strong>
+          · при прогнозе 50/50 — {{metricLabel(summary.total.brierBaseline)}} · серий в сравнении {{summary.total.evaluated}}.
+          Чем меньше значение, тем ближе вероятности к фактическим исходам.</p>
+        <p v-else>Brier score появится после первого проверенного прогноза с выбранным фаворитом.</p>
         <ul class="lineup-summary">
           <li v-for="(label,status) in lineupLabels" :key="status">{{label}} ·
             {{summary.byLineup[status].correct}} из {{summary.byLineup[status].evaluated}} верных
-            · точность {{metricLabel(summary.byLineup[status].accuracy,true)}}</li>
+            · точность {{metricLabel(summary.byLineup[status].accuracy,true)}}
+            <template v-if="summary.byLineup[status].evaluated"> · Brier {{metricLabel(summary.byLineup[status].brierScore)}}</template></li>
         </ul>
         <div class="filters">
           <div class="filter-field">

@@ -15,7 +15,14 @@ function forecastStatus(entry){
 }
 
 function counts(){
-  return {series:0,correct:0,incorrect:0,pending:0,skipped:0,excluded:0,evaluated:0,accuracy:null};
+  return {series:0,correct:0,incorrect:0,pending:0,skipped:0,excluded:0,evaluated:0,accuracy:null,
+    brierScore:null,brierBaseline:null};
+}
+
+function squaredForecastError({teamAProbability:p,winnerTeamId,teamA,teamB}){
+  assert(Number.isFinite(p) && p>=0 && p<=1,'Invalid frozen BO3 probability');
+  assert(teamA && teamB && teamA!==teamB && [teamA,teamB].includes(winnerTeamId),'Invalid BO3 winner');
+  return (p-Number(winnerTeamId===teamA))**2;
 }
 
 function seriesDetail(entries,status,lineup){
@@ -72,14 +79,20 @@ export function summarizeBO3(entries,candidateId,specSha256){
     const lineup=rows.length===1?entry.lineups?.status:null;
     const group=lineup==='matched' || lineup==='account_difference'?lineup:'unconfirmed';
     matches.push(seriesDetail(rows,status,group));
+    const error=status==='correct' || status==='incorrect'?squaredForecastError(entry):null;
     for(const row of [total,byLineup[group]]){
       row.series++;
       row[status]++;
+      if(error!==null)row.brierScore=(row.brierScore??0)+error;
     }
   }
   for(const row of [total,...Object.values(byLineup)]){
     row.evaluated=row.correct+row.incorrect;
     row.accuracy=row.evaluated?row.correct/row.evaluated:null;
+    if(row.evaluated){
+      row.brierScore/=row.evaluated;
+      row.brierBaseline=0.25;
+    }
   }
   return {candidateId,specSha256,latestEvidenceAt,total,byLineup,matches};
 }
