@@ -98,14 +98,18 @@ for(const row of rows){
   }
   const entry={meetingId:score.meetingId,teamA:score.teamA,teamB:score.teamB,scoreStatus:score.status,
     candidateId:score.candidateId,specSha256:score.specSha256,sourceFetchedAt,...link};
-  if(showLineups){
-    const {meeting}=JSON.parse(row.input_body);
-    entry.names=Object.fromEntries(meeting.opponents.map(t=>[t.providerTeamId,t.name]));
-  }
-  latest.set(row.score_id,entry);
+  latest.set(row.score_id,{entry,score,inputBody:row.input_body});
 }
-const entries=[...latest.values()];
-const summary=summarizeBO3(entries,candidateId,candidateSpecSha);
+const records=[...latest.values()];
+for(const {entry,score,inputBody} of records){
+  assert.equal(sha(inputBody),score.inputSha256);
+  const {meeting}=JSON.parse(inputBody);
+  assert.equal(meeting.providerMatchId,score.meetingId);
+  entry.names=Object.fromEntries(meeting.opponents.map(t=>[t.providerTeamId,t.name]));
+}
+const entries=records.map(({entry})=>entry);
+const summary=summarizeBO3(records.map(({entry,score})=>({...entry,
+  teamAProbability:score.researchTeamAWinProbability,scoreReasons:score.reasons})),candidateId,candidateSpecSha);
 if(showSummary){
   console.log('DreamLeague · исследовательские предматчевые оценки BO3 · '+summary.candidateId);
   console.log('Последнее наблюдение с сохранённой ревизией · '+(summary.latestEvidenceAt??'ещё нет'));
@@ -115,6 +119,27 @@ if(showSummary){
   console.table(groups.map(([name,r])=>({'Составы на карте 1':name,'Серий':r.series,'Оценено':r.evaluated,
     'Верно':r.correct,'Ошибок':r.incorrect,'Точность':r.accuracy===null?'—':percent.format(r.accuracy),
     'Ожидают проверки':r.pending,'Без прогноза':r.skipped,'Исключено':r.excluded})));
+  if(summary.matches.length){
+    const statuses={correct:'Верно',incorrect:'Ошибка',pending:'Ожидает проверки',skipped:'Без прогноза',excluded:'Исключён'};
+    const reasons={not_started:'Серия ещё не началась',running:'Серия идёт',postponed:'Серия перенесена',
+      canceled:'Серия отменена',cancelled:'Серия отменена',AWAITING_OBSERVATION:'Журнал ещё не получил наблюдение',
+      MEETING_MISSING:'Встреча отсутствует в источнике',INSUFFICIENT_PLAYER_HISTORY:'Не хватило истории игроков',
+      native_result_pending:'Ожидается результат Valve',graph_pending:'Ожидается сетка Valve',
+      graph_before_provider_completion:'Ожидается снимок Valve после завершения серии',
+      team_binding_missing:'Нет привязки команд к Valve',pair_ambiguous:'Источники не дают однозначной пары',
+      binding_conflict:'Расхождение при сопоставлении серии',map_results_conflict:'Расхождение результатов карт',
+      map_order_unconfirmed:'Источники ещё не подтвердили порядок карт',
+      native_clock_conflict:'Расхождение времени карты в Valve',fallback_detail_conflict:'Расхождение в резервном протоколе карты',
+      first_map_detail_pending:'Ожидается протокол карты 1',VALVE_CHECK_PENDING:'Ожидается сверка с Valve',
+      SERIES_SCOPE_CHANGED:'Изменился формат или этап',SERIES_TECHNICAL_OR_ADVANTAGE:'Технический итог или фора',
+      WITNESS_MISSING:'Время фиксации прогноза неизвестно',NOT_BEFORE_FIRST_MAP:'Прогноз зафиксирован после начала карты 1 или в момент старта',
+      NOT_BEFORE_SCHEDULE:'Прогноз зафиксирован после времени в расписании или в момент старта',
+      NO_FAVORITE:'Вероятности равны',VERDICT_UNAVAILABLE:'Не удалось определить вердикт',
+      MULTIPLE_PAIRINGS:'Один ID относится к разным парам',SCORE_SKIPPED:'Модель пропустила расчёт'};
+    console.table(summary.matches.map(match=>({'Серия':match.meetingId,'Команды':match.teams,
+      'Фаворит модели':match.favorite??'—','Победитель BO3':match.winner??'—','Прогноз':statuses[match.status],
+      'Причина':match.reasons.map(reason=>Object.hasOwn(reasons,reason)?reasons[reason]:reason).join(', ')||'—'})));
+  }
 }else if(showLineups){
   const labels={expected_unavailable:'Нет сохранённой пятёрки',awaiting_first_map_evidence:'Ожидается подтверждение карты',
     actual_unavailable:'Нет полного протокола',conflicting_receipts:'Расхождение протоколов'};
@@ -133,5 +158,5 @@ if(showSummary){
   })));
 }else{
   console.log(JSON.stringify({series:entries.length,revisions,providerVerified:entries.filter(r=>r.status==='verified_provider_result').length,
-    corroborated:entries.filter(r=>r.valveState==='corroborated').length,summary,entries}));
+    corroborated:entries.filter(r=>r.valveState==='corroborated').length,summary,entries:entries.map(({names,...entry})=>entry)}));
 }
