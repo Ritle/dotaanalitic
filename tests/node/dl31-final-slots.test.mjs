@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {spawnSync} from 'node:child_process';
+import {mkdtemp,readFile,rm,unlink,writeFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {captureSyntheticDetails} from '../fixtures/dl31-detail-capture.mjs';
+import {draftDl31SeriesRegister} from '../../tools/research/prepare-dl31-series-register-draft.mjs';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
 import {reconcileDl31FinalSlots} from '../../tools/research/reconcile-dl31-final-slots.mjs';
 import {prepareDl31EvaluationScope} from '../../tools/research/prepare-dl31-evaluation-scope.mjs';
@@ -86,6 +91,110 @@ test('binds a registered BO2 and includes an administrative final with explicit 
   assert.deepEqual(result.slots[0].pandaMapTimes.map(row=>[row.mapId,row.completedAt]),[
     ['500','2027-01-20T09:30:00.000Z'],['501','2027-01-20T10:30:00.000Z']]);
   assert(!JSON.stringify(result).includes('winner'));
+});
+
+async function registerSources() {
+  const source=fixture();
+  source.registration.inventory.mapIds.push('501');
+  source.registration.evidence.exclusionUnionSha256=sha(JSON.stringify(source.registration.inventory));
+  const report={...await run(source),firstArchiveSha256:sha('first'),
+    valveManifestSha256:sha('valve'),scheduleSha256:sha('schedule'),finalManifestSha256:sha('final')};
+  const scope=prepareDl31EvaluationScope(report,sha(JSON.stringify(report)));
+  const details=new Map(report.slots[0].pandaMapTimes.map(({mapId,startedAt,completedAt})=>
+    [mapId,{detailSeriesId:'800',startedAt,completedAt,openDotaFetchedAt:observedAt,detailReceiptSha256:sha(mapId)}]));
+  return {report,scope,details};
+}
+
+test('draft distinguishes missing clocks, conflicting IDs, overlapping maps and IDs reused between slots',async()=>{
+  const {scope,details}=await registerSources();
+  const draft=()=>draftDl31SeriesRegister(scope,details,sha('manifest'),true);
+  assert.deepEqual(draft().slots[0].reasons,[]);
+  delete scope.series[0].pandaMapTimes; // An earlier pinned report.
+  details.get('501').detailSeriesId=null;
+  assert.deepEqual(draft().slots[0].reasons,['PANDASCORE_TIMES_UNAVAILABLE','DETAIL_SERIES_ID_MISSING']);
+  assert.equal(draft().slots[0].nativeSeriesId,null);
+  details.get('501').detailSeriesId='801';
+  details.get('501').startedAt=details.get('500').startedAt;
+  scope.series.push({...scope.series[0],slot:'additional',pandaScoreMeetingId:'43',valveNodeId:'556',seriesKey:null,mapIds:['502']});
+  details.set('502',{...details.get('500'),detailSeriesId:'801'});
+  const rows=draft().slots;
+  assert(rows[0].reasons.includes('SERIES_ID_CONFLICT'));
+  assert(rows[0].reasons.includes('DETAIL_MAP_ORDER_CONFLICT'));
+  assert.equal(rows[0].completedAt,null);
+  for (const index of [0,2]) {
+    assert(rows[index].reasons.includes('SERIES_ID_USED_IN_MULTIPLE_SLOTS'));
+    assert.equal(rows[index].nativeSeriesId,null);
+  }
+});
+
+test('rejects duplicated or transposed clocks from a slot report before they can be assigned to maps',async()=>{
+  const {report,scope}=await registerSources();
+  const times=report.slots[0].pandaMapTimes;
+  times[1].mapId=times[0].mapId;
+  assert.throws(()=>prepareDl31EvaluationScope(report,scope.reportSha256),/panda_clock_map_mismatch/);
+  times[1].mapId=report.slots[0].mapIds[1];
+  times[1].startedAt=times[0].startedAt;
+  assert.throws(()=>prepareDl31EvaluationScope(report,scope.reportSha256),/panda_clock_order_invalid/);
+});
+
+test('owner decision binds the draft bytes, review time and exactly the maps using OpenDota clocks',async()=>{
+  const {reviewDl31Register}=await import('../../tools/research/review-dl31-series-register.mjs');
+  const {scope,details}=await registerSources();
+  details.get('501').completedAt='2027-01-20T10:30:30.000Z';
+  const draft=draftDl31SeriesRegister(scope,details,sha('manifest'),true);
+  const pin=sha(JSON.stringify(draft,null,2)+'\n');
+  const decision={format:'dl31-series-register-owner-decision-v1',decision:'approve_for_enrollment',
+    syntheticOnly:true,draftSha256:pin,reviewedAt:observedAt,useOpenDotaTimesForMapIds:['501']};
+  const run=(change={},data=draft)=>reviewDl31Register(data,observedAt,{...decision,...change},sha('decision'));
+  const register=run(),native=JSON.parse(register.rawBody);
+  assert.deepEqual(native.series,[{nativeSeriesId:'800',state:'finished',mapIds:['500','501'],completedAt:details.get('501').completedAt}]);
+  assert(register.evidenceRef.includes(pin));
+  assert.throws(()=>run({decision:'pending'}));
+  assert.throws(()=>run({syntheticOnly:false}),/review_scope_mismatch/);
+  assert.throws(()=>run({draftSha256:sha('changed')}),/draft_replay_mismatch/);
+  assert.throws(()=>run({reviewedAt:'2027-02-02T03:00:00.000Z'}),/review_before_sources/);
+  for (const ids of [[],['500'],['501','501']]) assert.throws(()=>run({useOpenDotaTimesForMapIds:ids}),/clock_decision_mismatch/);
+  details.get('501').detailSeriesId='801';
+  const conflict=draftDl31SeriesRegister(scope,details,sha('manifest'),true);
+  assert.throws(()=>run({draftSha256:sha(JSON.stringify(conflict,null,2)+'\n')},conflict),/unresolved_slot/);
+});
+
+test('register CLI replays pinned tournament sources, reports a clock difference and names missing receipts',async t=>{
+  const {report,scope,details}=await registerSources();
+  const root=resolve(import.meta.dirname,'../..');
+  const dir=await mkdtemp(join(root,'.tools','dl31-register-test-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const rawDetails=[...details].map(([matchId,m],index)=>({matchId,rawBody:JSON.stringify({match_id:matchId,leagueid:900,
+    series_id:800,start_time:Date.parse(m.startedAt)/1000,duration:1800+index*30,radiant_win:true})}));
+  const file=join(dir,'report.json'),detailDir=join(dir,'details');
+  await writeFile(file,JSON.stringify(report));
+  const archive=await captureSyntheticDetails(scope,detailDir,report,rawDetails,observedAt);
+  const make=(pin=archive.manifestSha256)=>spawnSync(process.execPath,['tools/research/prepare-dl31-series-register-draft.mjs',
+    file,scope.reportSha256,detailDir,pin,'--synthetic'],{cwd:root,encoding:'utf8',timeout:30000});
+  const result=make();
+  assert.equal(result.status,0,result.stderr);
+  const summary=JSON.parse(result.stdout),bytes=await readFile(summary.path);
+  assert.equal(summary.sha256,sha(bytes));
+  assert.equal(summary.slotsWithIssues,1);
+  assert.equal(make().stdout,result.stdout);
+  const draft=JSON.parse(bytes),[group,technical]=draft.slots;
+  assert.equal(draft.status,'awaiting_owner_review');
+  assert.equal(draft.syntheticOnly,true);
+  assert.equal(draft.playedMapCount,2);
+  assert.equal(group.excludedWholeSeries,true);
+  assert.deepEqual(group.mapIds,['500','501']);
+  assert.deepEqual(group.reasons,['PROVIDER_TIMES_DIFFER']);
+  assert.equal(group.maps[1].completionDifferenceMs,30000);
+  assert.equal(group.completedAt,'2027-01-20T10:30:30.000Z');
+  assert.equal(group.nativeSeriesId,'800');
+  assert(technical.technicalNoMaps);
+  assert.deepEqual(technical.mapIds,[]);
+  assert.equal(technical.nativeSeriesId,null);
+  assert.equal(technical.completedAt,null);
+  assert(!bytes.toString().includes('radiant_win'));
+  assert.equal(JSON.parse(make(sha('wrong')).stderr).reason,'discovery_file_sha_mismatch');
+  await unlink(join(detailDir,'map-501.json'));
+  assert.deepEqual(JSON.parse(make().stderr).missingMapIds,['501']);
 });
 
 test('applies frozen and current exclusions in all namespaces and preserves the played-map denominator',async ()=>{
