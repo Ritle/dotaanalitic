@@ -7,10 +7,12 @@ import {compareFirstMapLineups,frozenAccounts,lineupPolicy} from './dl30-first-m
 import {checkRunningFirstMap} from './dl30-running-first-map.mjs';
 import {candidateId,candidateSpecSha} from './dl30-feed-scores.mjs';
 import {summarizeBO3} from './dl30-results-summary.mjs';
+import {measureResultLatency} from './dl30-result-latency.mjs';
 
 const showLineups=process.argv.length===3 && process.argv[2]==='--lineups';
 const showSummary=process.argv.length===3 && process.argv[2]==='--summary';
-if(process.argv.length>2 && !showLineups && !showSummary){
+const showLatency=process.argv.length===3 && process.argv[2]==='--latency';
+if(process.argv.length>2 && !showLineups && !showSummary && !showLatency){
   const [mode,path,digest,...options]=process.argv.slice(2);
   const fallbackPath=options.at(-2)==='--round1-fallback'?options.pop():null;
   if(fallbackPath)options.pop();
@@ -18,7 +20,7 @@ if(process.argv.length>2 && !showLineups && !showSummary){
   assert(mode==='--replay-page' && path && /^[a-f0-9]{64}$/.test(digest) &&
     (options.length===0 || flag==='--valve-receipts' && options.length===2 ||
       flag==='--valve-index' && options.length===3 && /^[a-f0-9]{64}$/.test(indexDigest)),
-    'Usage: verify-dl30-feed-results.mjs [--summary | --lineups | --replay-page PAGE SHA256 [--valve-receipts DIR | --valve-index FILE SHA256] [--round1-fallback AUDIT]]');
+    'Usage: verify-dl30-feed-results.mjs [--summary | --lineups | --latency | --replay-page PAGE SHA256 [--valve-receipts DIR | --valve-index FILE SHA256] [--round1-fallback AUDIT]]');
   const {format,page}=JSON.parse(await readFile(path,'utf8'));
   assert.equal(format,'dl30-round1-panda-timing-v1');
   assert.equal(page.path,'/tournaments/'+tournamentId+'/matches?sort=id&per_page=100&page=1');
@@ -69,6 +71,7 @@ const {rows}=await readSnapshot(operations.href,db=>db.query(`SELECT s.id::text 
   JOIN schedule_feed.bo3_inputs i USING(meeting_id,team_low,team_high)
   LEFT JOIN schedule_feed.bo3_result_revisions r ON r.score_id=s.id ORDER BY s.id,r.id`));
 const latest=new Map();
+const histories=new Map();
 let revisions=0;
 for(const row of rows){
   assert.equal(sha(row.body),row.sha256);
@@ -98,6 +101,10 @@ for(const row of rows){
   }
   const entry={meetingId:score.meetingId,teamA:score.teamA,teamB:score.teamB,scoreStatus:score.status,
     candidateId:score.candidateId,specSha256:score.specSha256,sourceFetchedAt,...link};
+  if(showLatency){
+    if(!histories.has(row.score_id))histories.set(row.score_id,[]);
+    histories.get(row.score_id).push(entry);
+  }
   latest.set(row.score_id,{entry,score,inputBody:row.input_body});
 }
 const records=[...latest.values()];
@@ -108,6 +115,19 @@ for(const {entry,score,inputBody} of records){
   entry.names=Object.fromEntries(meeting.opponents.map(t=>[t.providerTeamId,t.name]));
 }
 const entries=records.map(({entry})=>entry);
+if(showLatency){
+  const selected=[...latest].filter(([, {entry}])=>entry.candidateId===candidateId && entry.specSha256===candidateSpecSha);
+  const meetings=Map.groupBy(selected,([, {entry}])=>entry.meetingId);
+  const matches=[...meetings].map(([meetingId,records])=>{
+    if(records.length!==1)return {meetingId,status:'ambiguous_pairing'};
+    const [[scoreId,{entry}]]=records;
+    const {teamA,teamB,names}=entry;
+    return {meetingId,teams:[names[teamA]||teamA,names[teamB]||teamB],
+      ...measureResultLatency(histories.get(scoreId))};
+  });
+  console.log(JSON.stringify({candidateId,revisions,matches}));
+  process.exit(0);
+}
 const summary=summarizeBO3(records.map(({entry,score})=>({...entry,
   teamAProbability:score.researchTeamAWinProbability,scoreReasons:score.reasons})),candidateId,candidateSpecSha);
 if(showSummary){
