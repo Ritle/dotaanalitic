@@ -35,7 +35,7 @@ async function retry(){
   <section aria-label="Исследовательский расчёт драфта" :aria-busy="busy||query.isFetching.value">
     <p v-if="query.isFetching.value||busy" role="status">Проверяем сохранение исследовательского расчёта…</p>
     <template v-else-if="query.data.value">
-      <p v-if="query.data.value.status==='computed_shadow_only'" role="status">Исследовательский расчёт сохранён. Модель ещё проходит проверку; вероятность не публикуется.</p>
+      <p v-if="query.data.value.status==='computed_shadow_only'" role="status">Исследовательский расчёт сохранён. Это не прогноз.</p>
       <template v-else-if="query.data.value.status==='unavailable'">
         <p role="status">Попытка расчёта сохранена. Исследовательский расчёт недоступен.</p>
         <ul v-if="reasonMessages.length"><li v-for="message in reasonMessages" :key="message">{{message}}</li></ul>

@@ -18,6 +18,9 @@ test('Draft Lab partial/complete picks, bans, swap, unknown vs source deny, immu
   await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-draft-browser');await page.getByLabel('Пароль').fill(password);await page.getByRole('button',{name:'Войти',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Справочники',exact:true})).toBeVisible();await page.setViewportSize({width:1440,height:900});await page.goto(`/scenarios/${id}/draft`);
   const hero=(slot:string,role:number)=>page.getByRole('combobox',{name:`${slot}: герой роли ${role}`,exact:true}),save=page.getByRole('button',{name:'Сохранить карту',exact:true});
+  const forecastStatus=page.getByRole('region',{name:'Статус прогноза после драфта',exact:true});
+  const gate='Модель ещё не прошла независимую проверку. Вероятность победы после драфта не публикуется.';
+  await expect(forecastStatus).toContainText(gate);
   await expect(hero('A',1)).toHaveValue('');
   const board=await page.locator('#draftlab').boundingBox();expect(board!.width).toBeGreaterThan(900);expect(board!.y).toBeLessThan(400);
   for(const side of ['A','B']){const last=await hero(side,5).boundingBox();expect(last!.y+last!.height).toBeLessThan(900);}
@@ -44,7 +47,9 @@ test('Draft Lab partial/complete picks, bans, swap, unknown vs source deny, immu
   await save.click();const response=await savedResponse;expect(response.status(),await response.text()).toBe(200);
   expect(response.request().postDataJSON().input.draft.assignments).toHaveLength(10);expect((await response.json()).draftAssessment.assignedHeroes).toBe(10);
   await expect(page.getByRole('heading',{name:'Сценарий · редакция 3',exact:true})).toBeVisible();
-  await expect(page.getByRole('region',{name:'Сохранённая проверка драфта',exact:true}).first()).toContainText('Назначено 10 / 10');await expect(page.getByRole('region',{name:'Сохранённая проверка драфта',exact:true}).first()).toContainText('Прогноз после драфта недоступен');
+  const savedCheck=page.getByRole('region',{name:'Сохранённая проверка драфта',exact:true}).first();
+  await expect(savedCheck).toContainText('Назначено 10 / 10');await expect(savedCheck).not.toContainText('Прогноз после драфта недоступен');
+  await expect(forecastStatus).toContainText(gate);
   await page.getByText('История карты',{exact:true}).click();
   const history=page.getByRole('region',{name:'История сценария'});await history.locator('summary').filter({hasText:'Редакция 1 ·'}).click();await expect(history).toContainText('Драфт не входил в эту редакцию');
   await page.locator('#draftlab').screenshot({path:'test-results/draft-desktop.png'});await page.setViewportSize({width:360,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

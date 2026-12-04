@@ -69,7 +69,7 @@ test('requires confirmed templates then prepares a map without a second lineup c
   await expect(page.getByRole('region',{name:'Прогноз назначенной карты'})).toContainText('выберите карту 1');
   await page.getByRole('link',{name:'Подготовить новый сценарий для этой встречи →',exact:true}).click();
   await expect(page.getByLabel('Название',{exact:true})).toHaveValue(f.match.name!);
-  await expect(page.getByRole('button',{name:'Сохранить карту',exact:true})).toBeDisabled();
+  await expect(page.getByRole('button',{name:'Сохранить карту',exact:true})).toHaveCount(0);
   await expect(page.getByRole('link',{name:'Подготовить составы встречи →',exact:true})).toBeVisible();
   await expect(page.getByLabel('A: игрок 1',{exact:true})).toHaveCount(0);
   const templates=new LineupTemplateRepository(database.db);
@@ -86,7 +86,7 @@ test('requires confirmed templates then prepares a map without a second lineup c
   await page.getByRole('link',{name:'Открыть Draft Lab →',exact:true}).click();
   expect(new URL(page.url()).searchParams.get('scheduleTarget')).toBe(f.target.record.request.requestId);
   await expect(page.getByRole('link',{name:'Открыть расчёт одной карты',exact:true})).toHaveCount(0);
-  await expect(page.getByText('Прогноз после драфта',{exact:true})).toBeVisible();
+  await expect(page.getByRole('region',{name:'Статус прогноза после драфта',exact:true})).toContainText('Модель ещё не прошла независимую проверку.');
   await page.getByRole('link',{name:'← Вернуться к назначению карты',exact:true}).click();
   await expect(page.getByRole('region',{name:'Прогноз назначенной карты'})).toContainText('Команды, турнир, время и карта 1 совпадают');
   await page.getByRole('button',{name:'Рассчитать назначенную карту',exact:true}).click();

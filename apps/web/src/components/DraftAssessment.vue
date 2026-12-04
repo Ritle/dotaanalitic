@@ -4,7 +4,7 @@ import DraftDisplayLabels from './DraftDisplayLabels.vue';
 import ReportEntityLabel from './ReportEntityLabel.vue';
 import ContextFilterLabel from './ContextFilterLabel.vue';
 import {dateLabel} from '../catalog';
-defineProps<{assessment:DraftAssessment;saved?:boolean;heroLabels?:Record<string,string>;compact?:boolean}>();
+defineProps<{assessment:DraftAssessment;saved?:boolean;heroLabels?:Record<string,string>;compact?:boolean;forecastStatusShown?:boolean}>();
 const reason=(value:string|null)=>value==='CONFLICT'?'Источники противоречат друг другу':value==='MAP_TIME_UNKNOWN'?'Не задано начало карты':value==='HERO_ELIGIBILITY_UNKNOWN'?'Нет достаточных подтверждений':value??'';
 </script>
 <template>
@@ -14,7 +14,7 @@ const reason=(value:string|null)=>value==='CONFLICT'?'Источники про�
 
     <p v-if="compact&&assessment.patch.value===null" class="hint">Для даты карты не подтверждён патч. Это не ошибка заполнения драфта.</p>
     <component :is="compact?'details':'div'" class="assessment-details"><summary v-if="compact">Герои, патч и источники проверки</summary>
-    <p>Назначено {{assessment.assignedHeroes}} / 10. {{assessment.fullDraft?'Полный набор героев.':'Драфт неполный.'}} Прогноз после драфта недоступен. Порядок пиков и банов не проверялся.</p>
+    <p>Назначено {{assessment.assignedHeroes}} / 10. {{assessment.fullDraft?'Полный набор героев.':'Драфт неполный.'}} <span v-if="!forecastStatusShown">Прогноз после драфта недоступен. </span>Порядок пиков и банов не проверялся.</p>
     <DraftDisplayLabels :provided-labels="heroLabels" :hero-ids="assessment.heroes.map(h=>String(h.heroId))" v-slot="{labels}">
     <p class="hint">{{dateLabel(assessment.checkedAt)}} · знания до {{dateLabel(assessment.knowledgeAt)}} · revision реестра {{assessment.registryRevision}}. Патч: <ContextFilterLabel kind="patches" :id="assessment.patch.value" empty-label="не подтверждён" />; лига: <ContextFilterLabel kind="leagues" :id="assessment.leagueId" empty-label="неизвестна" />; начало карты: {{dateLabel(assessment.mapTime)}}.</p>
     <p v-if="assessment.patch.value===null" class="warning">Патч не установлен по подтверждённым временным границам.</p>

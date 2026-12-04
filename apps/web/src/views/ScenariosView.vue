@@ -256,6 +256,10 @@ async function save(){
           <aside v-if="draftReady" class="map-controls" aria-label="Действия карты">
           <h3 v-if="mapMode">Состояние карты</h3>
           <p v-if="mapMode" role="status" :class="draftConflict?'error':'draft-count'">{{draftSummary}}</p>
+          <section v-if="draftMode" class="prediction-stage" aria-label="Статус прогноза после драфта">
+            <strong>Прогноз после драфта</strong>
+            <p class="hint">Модель ещё не прошла независимую проверку. Вероятность победы после драфта не публикуется.</p>
+          </section>
           <p v-if="mapMode" class="hint">{{dirty?'Сохраните изменения перед расчётом.':saved?'Редакция '+saved.revision+' сохранена.':'Сохраните подготовленную карту.'}}</p>
           <button type="button" @click="checkDraft">Проверить доступность героев</button>
 
@@ -265,10 +269,9 @@ async function save(){
           <button type="submit" :disabled="!mapReady">{{busy?'Сохранение…':(mapMode?'Сохранить карту':'Сохранить сценарий')}}</button>
           <p v-if="error" role="alert" class="error">{{error}}</p><button v-if="conflict" type="button" :disabled="busy" @click="reload">Загрузить сохранённую редакцию · заменить мои правки</button>
           <DraftCapture v-if="saved&&hasCompleteDraft(saved)&&accountAccess?.role==='owner'" :key="saved.id+':'+saved.revision" :scenario="saved" :target-id="originTargetId" :requested="captureRequested===saved.id+':'+saved.revision" :dirty="dirty" @reload="reload" />
-          <div v-if="draftMode" class="prediction-stage"><strong>Прогноз после драфта</strong><p class="hint">Модель пока недоступна.</p></div>
-          <p v-else-if="saved && !dirty"><RouterLink :to="`/scenarios/${saved.id}/prediction`">Открыть расчёт одной карты</RouterLink></p>
-          <p v-else-if="saved" class="hint">Сохраните изменения, чтобы перейти к расчёту карты.</p>
-          <DraftAssessment v-if="currentAssessment" :assessment="currentAssessment" :saved="!preview" :compact="mapMode" />
+          <p v-if="!draftMode && saved && !dirty"><RouterLink :to="`/scenarios/${saved.id}/prediction`">Открыть расчёт одной карты</RouterLink></p>
+          <p v-else-if="!draftMode && saved" class="hint">Сохраните изменения, чтобы перейти к расчёту карты.</p>
+          <DraftAssessment v-if="currentAssessment" :assessment="currentAssessment" :saved="!preview" :compact="mapMode" :forecast-status-shown="draftMode" />
           <Dl31Journal v-if="draftMode && accountAccess?.role === 'owner'" />
           </aside>
         </fieldset>
