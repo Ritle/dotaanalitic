@@ -5,9 +5,12 @@ import {linkSeriesResult,resolveSeriesClocks,tournamentId} from './dl30-feed-res
 import {applyValveEvidence,buildValveIndex,selectValveEvidence} from './dl30-valve-results.mjs';
 import {compareFirstMapLineups,frozenAccounts,lineupPolicy} from './dl30-first-map-lineups.mjs';
 import {checkRunningFirstMap} from './dl30-running-first-map.mjs';
+import {candidateId,candidateSpecSha} from './dl30-feed-scores.mjs';
+import {summarizeBO3} from './dl30-results-summary.mjs';
 
 const showLineups=process.argv.length===3 && process.argv[2]==='--lineups';
-if(process.argv.length>2 && !showLineups){
+const showSummary=process.argv.length===3 && process.argv[2]==='--summary';
+if(process.argv.length>2 && !showLineups && !showSummary){
   const [mode,path,digest,...options]=process.argv.slice(2);
   const fallbackPath=options.at(-2)==='--round1-fallback'?options.pop():null;
   if(fallbackPath)options.pop();
@@ -15,7 +18,7 @@ if(process.argv.length>2 && !showLineups){
   assert(mode==='--replay-page' && path && /^[a-f0-9]{64}$/.test(digest) &&
     (options.length===0 || flag==='--valve-receipts' && options.length===2 ||
       flag==='--valve-index' && options.length===3 && /^[a-f0-9]{64}$/.test(indexDigest)),
-    'Usage: verify-dl30-feed-results.mjs [--replay-page PAGE SHA256 [--valve-receipts DIR | --valve-index FILE SHA256] [--round1-fallback AUDIT]]');
+    'Usage: verify-dl30-feed-results.mjs [--summary | --lineups | --replay-page PAGE SHA256 [--valve-receipts DIR | --valve-index FILE SHA256] [--round1-fallback AUDIT]]');
   const {format,page}=JSON.parse(await readFile(path,'utf8'));
   assert.equal(format,'dl30-round1-panda-timing-v1');
   assert.equal(page.path,'/tournaments/'+tournamentId+'/matches?sort=id&per_page=100&page=1');
@@ -70,6 +73,7 @@ let revisions=0;
 for(const row of rows){
   assert.equal(sha(row.body),row.sha256);
   const score=JSON.parse(row.body);
+  let sourceFetchedAt=null;
   let link={status:'awaiting_observation'};
   if(row.evidence_text!==null){
     revisions++;
@@ -77,6 +81,7 @@ for(const row of rows){
     const {source,match,witness,deadline,scoreSha256,valve,lineupPolicy:policy,runningFirstMapPolicy}=JSON.parse(row.evidence_text);
     assert.equal(scoreSha256,row.sha256);
     assert.equal(source.provider,'pandascore');
+    sourceFetchedAt=source.fetchedAt;
     assert.equal(source.endpoint,'/tournaments/'+tournamentId+'/matches?sort=id&per_page=100&page=1');
     link=linkSeriesResult({score,witness,deadline},match,source.fetchedAt);
     if(valve!==undefined)link=applyValveEvidence(link,{score,witness},match,valve);
@@ -91,7 +96,8 @@ for(const row of rows){
     }
     assert.deepEqual(link,JSON.parse(row.link_text));
   }
-  const entry={meetingId:score.meetingId,teamA:score.teamA,teamB:score.teamB,...link};
+  const entry={meetingId:score.meetingId,teamA:score.teamA,teamB:score.teamB,scoreStatus:score.status,
+    candidateId:score.candidateId,specSha256:score.specSha256,sourceFetchedAt,...link};
   if(showLineups){
     const {meeting}=JSON.parse(row.input_body);
     entry.names=Object.fromEntries(meeting.opponents.map(t=>[t.providerTeamId,t.name]));
@@ -99,7 +105,17 @@ for(const row of rows){
   latest.set(row.score_id,entry);
 }
 const entries=[...latest.values()];
-if(showLineups){
+const summary=summarizeBO3(entries,candidateId,candidateSpecSha);
+if(showSummary){
+  console.log('DreamLeague · исследовательские предматчевые оценки BO3 · '+summary.candidateId);
+  console.log('Последнее наблюдение с сохранённой ревизией · '+(summary.latestEvidenceAt??'ещё нет'));
+  const groups=[['Все серии',summary.total],['Обе пятёрки совпали',summary.byLineup.matched],
+    ['Есть расхождение аккаунтов',summary.byLineup.account_difference],['Пятёрки не сверены',summary.byLineup.unconfirmed]];
+  const percent=new Intl.NumberFormat('ru-RU',{style:'percent',maximumFractionDigits:1});
+  console.table(groups.map(([name,r])=>({'Составы на карте 1':name,'Серий':r.series,'Оценено':r.evaluated,
+    'Верно':r.correct,'Ошибок':r.incorrect,'Точность':r.accuracy===null?'—':percent.format(r.accuracy),
+    'Ожидают проверки':r.pending,'Без прогноза':r.skipped,'Исключено':r.excluded})));
+}else if(showLineups){
   const labels={expected_unavailable:'Нет сохранённой пятёрки',awaiting_first_map_evidence:'Ожидается подтверждение карты',
     actual_unavailable:'Нет полного протокола',conflicting_receipts:'Расхождение протоколов'};
   const earlyLabels={provider_first_map_pending:'PandaScore ещё не подтвердил карту 1',
@@ -117,5 +133,5 @@ if(showLineups){
   })));
 }else{
   console.log(JSON.stringify({series:entries.length,revisions,providerVerified:entries.filter(r=>r.status==='verified_provider_result').length,
-    corroborated:entries.filter(r=>r.valveState==='corroborated').length,entries}));
+    corroborated:entries.filter(r=>r.valveState==='corroborated').length,summary,entries}));
 }
