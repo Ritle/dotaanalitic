@@ -41,6 +41,9 @@ for(const row of rows){
     for(const key of ['status','reasons','historyArtifactSha256','candidate','feature'])assert.deepEqual(input[key],rebuilt[key]);
   }else assert(input.status==='unavailable' && input.reason && !input.feature);
   findings.push({meetingId:row.meeting_id,pageId:row.page_id,revision:row.revision,
-    teams:input.meeting.opponents.map(o=>o.name),preparedAt:row.prepared,status:input.status,reasons:input.reasons??[input.reason]});
+    teams:input.meeting.opponents.map(o=>o.name),preparedAt:row.prepared,scheduledAt:input.meeting.scheduledAt,
+    historyArtifactSha256:input.historyArtifactSha256??null,status:input.status,reasons:input.reasons??[input.reason]});
 }
-console.log(JSON.stringify({verified:findings.length,findings}));
+const historyRevisions=Object.fromEntries([...Map.groupBy(findings,row=>row.historyArtifactSha256)]
+  .filter(([digest])=>digest!==null).map(([digest,group])=>[digest,group.length]));
+console.log(JSON.stringify({verified:findings.length,historyRevisions,findings}));
