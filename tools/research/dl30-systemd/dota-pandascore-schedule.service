@@ -1,0 +1,16 @@
+[Unit]
+Description=Record PandaScore upcoming matches in the operations database
+After=postgresql.service network-online.target
+
+[Service]
+Type=oneshot
+User=dota-schedule
+Group=dota-schedule
+LoadCredentialEncrypted=pandascore.token:/etc/credstore.encrypted/pandascore.token
+ExecStart=/opt/dota-dl30-runtime/bin/node /opt/dota-dl30/controls/schedule/run-schedule-feed.mjs collect
+TimeoutStartSec=90
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

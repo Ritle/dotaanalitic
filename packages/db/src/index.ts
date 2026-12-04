@@ -12,14 +12,19 @@ export interface Database {
 
 // SQL migrations remain the authority. SQL-first repositories use typed result
 // rows via sql<T>, with the query builder for supported table projections.
+const configuredApplicationConnections=new WeakSet<object>();
 export function createDatabase(connectionString: string) {
-  return new Kysely<Database>({ dialect: new PostgresDialect({ pool: new pg.Pool({
+  const db=new Kysely<Database>({ dialect: new PostgresDialect({ pool: new pg.Pool({
     connectionString, max: 5, connectionTimeoutMillis: 5000, idleTimeoutMillis: 10000
   }) }) });
+  if(connectionString===process.env.DATABASE_URL)configuredApplicationConnections.add(db);
+  return db;
 }
 export type Db = ReturnType<typeof createDatabase>;
+export const isApplicationConnection=(db:Db)=>configuredApplicationConnections.has(db);
 export type Executor = Db | import('kysely').Transaction<Database>;
 export * from './shared-catalogue-artifact.js';
+export * from './shared-schedule.js';
 export * from './temporal.js';
 export * from './context-repository.js';
 export * from './identity.js';

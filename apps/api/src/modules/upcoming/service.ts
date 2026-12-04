@@ -1,4 +1,4 @@
-import {ScheduleCacheRepository,SchedulePageRepository,PandaScoreQuotaRepository,type Db} from '@dota/db';
+import {ScheduleCacheRepository,SchedulePageRepository,PandaScoreQuotaRepository,configuredScheduleAuthority,withScheduleAuthority,readSharedSchedulePage,type Db} from '@dota/db';
 import type {LiveScheduleService} from '../live/service.js';
 import {PandaScoreClient,PandaScoreError,DurablePandaScoreBudget} from '@dota/ingestion';
 import {ScheduleCacheDataSchema,RostersCacheDataSchema,UpcomingScheduleResponseSchema,UpcomingRostersResponseSchema,
@@ -13,8 +13,9 @@ function isUpcoming(match:UpcomingMatch,now:string){
 
 export class UpcomingService{
   private readonly cache:ScheduleCacheRepository;private readonly quota:PandaScoreQuotaRepository;private readonly pages:SchedulePageRepository;
-  constructor(db:Db,private readonly token?:string,private readonly fetcher?:(url:URL,init:RequestInit)=>Promise<Response>,private readonly live?:Pick<LiveScheduleService,'read'>){
-    this.cache=new ScheduleCacheRepository(db);this.quota=new PandaScoreQuotaRepository(db);this.pages=new SchedulePageRepository(db);
+  constructor(db:Db,private readonly token?:string,private readonly fetcher?:(url:URL,init:RequestInit)=>Promise<Response>,private readonly live?:Pick<LiveScheduleService,'read'>,
+    private readonly authorityUrl=configuredScheduleAuthority(db)){
+    this.cache=new ScheduleCacheRepository(db);this.quota=new PandaScoreQuotaRepository(db,authorityUrl);this.pages=new SchedulePageRepository(db);
   }
   schedule(refresh=false,page=1):Promise<SchedulePageResponse>{
     SchedulePageNumberSchema.parse(page);
@@ -92,19 +93,25 @@ export class UpcomingService{
   }
   private async load(key:string,refresh:boolean){
     const schema=key==='schedule'?ScheduleCacheDataSchema:RostersCacheDataSchema;
-    if(refresh&&this.token){
+    const sharedUrl=key==='schedule'?this.authorityUrl:undefined;
+    const configured=Boolean(sharedUrl||this.token);
+    if(refresh&&configured){
       const lease=await this.cache.claim(key);
       if(lease){
         try{
-          const client=new PandaScoreClient({apiToken:this.token,maxRequests:2},{fetch:this.fetcher,budget:new DurablePandaScoreBudget(this.quota)});
-          const observation=key==='schedule'?await client.getUpcomingMatches():await client.getTournamentRosters(key.slice('tournament:'.length));
+          let observation;
+          if(sharedUrl)observation=await withScheduleAuthority(sharedUrl,readSharedSchedulePage);
+          else {
+            const client=new PandaScoreClient({apiToken:this.token,maxRequests:2},{fetch:this.fetcher,budget:new DurablePandaScoreBudget(this.quota)});
+            observation=key==='schedule'?await client.getUpcomingMatches():await client.getTournamentRosters(key.slice('tournament:'.length));
+          }
           const data=schema.parse(observation);
-          if(JSON.stringify(data).includes(this.token.trim()))throw new Error('credential_echo');
-          await this.cache.publish(key,lease,data,true);
+          if(this.token&&JSON.stringify(data).includes(this.token.trim()))throw new Error('credential_echo');
+          await this.cache.publish(key,lease,data,true,Boolean(sharedUrl));
         }catch(e){await this.cache.fail(key,lease,e instanceof PandaScoreError?e.retryAfterMs??60000:60000);}
       }
     }
-    const row=await this.cache.read(key),parsed=schema.safeParse(row.payload),configured=Boolean(this.token);
+    const row=await this.cache.read(key),parsed=schema.safeParse(row.payload);
     const endpoint=key==='schedule'?'/dota2/matches/upcoming?sort=scheduled_at,id&page=1&per_page=20':`/tournaments/${key.slice('tournament:'.length)}/rosters`;
     const valid=parsed.success&&parsed.data.source.endpoint===endpoint&&parsed.data.source.fetchedAt<=row.now.toISOString()&&
       (!this.token||!JSON.stringify(parsed.data).includes(this.token.trim()));
