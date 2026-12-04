@@ -18,9 +18,12 @@ const exposurePath = '.tools/s304-series-reconciliation-r1.json';
 export function prepareRows(cohort, details, prior, exposure) {
   const byId = new Map(details.collected.map(map => [map.id, map]));
   const missing = new Map(details.missing.map(map => [map.id, map.reason]));
-  assert.equal(byId.size + missing.size, cohort.rows.length, 'cohort_denominator_changed');
+  const cohortIds = new Set(cohort.rows.map(row => row.match_id));
+  assert(cohortIds.size === cohort.rows.length && details.collected.length + details.missing.length === cohortIds.size
+    && cohort.rows.every(row => byId.has(row.match_id) !== missing.has(row.match_id)), 'invalid_capture_ledger');
   const usedMaps = new Set(exposure.mapIds);
   const usedSeries = new Set(exposure.canonicalSeriesKeys);
+  for (const row of cohort.rows) if (row.series_id && usedMaps.has(row.match_id)) usedSeries.add(seriesKey(row.series_id));
   for (const map of details.collected) if (map.seriesId && usedMaps.has(map.id)) usedSeries.add(seriesKey(map.seriesId));
   return cohort.rows.map(row => {
     const id = row.match_id, detail = byId.get(id);
@@ -65,8 +68,15 @@ export function prepareRows(cohort, details, prior, exposure) {
 }
 
 export function scoreRows(features, labels, model) {
-  const byId = new Map(labels.map(label => [label.id, label.radiantWon]));
+  const featureIds = new Set(features.map(row => row.id));
+  assert.equal(featureIds.size, features.length, 'duplicate_map');
+  const byId = new Map();
+  for (const {id, radiantWon} of labels) {
+    assert(featureIds.has(id) && !byId.has(id) && typeof radiantWon === 'boolean', 'invalid_label');
+    byId.set(id, radiantWon);
+  }
   const rows = features.filter(row => row.inputs && byId.has(row.id));
+  assert(rows.every(row => typeof row.radiantIsTeamA === 'boolean'), 'invalid_scored_side');
   const results = {};
   for (const name of ['H0','H1','H2']) {
     const observations = rows.map(row => ({teamAWon: row.radiantIsTeamA === byId.get(row.id),

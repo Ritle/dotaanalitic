@@ -41,6 +41,37 @@ test('refuses to score an exposed series or unknown series', () => {
   assert(rows[2].reasons.includes('TARGET_SERIES_UNKNOWN'));
 });
 
+test('a known series on an exposed missing capture also excludes its collected peer', () => {
+  const rows = prepareRows({rows:[{match_id:'1',series_id:'9'},{match_id:'2',series_id:'9'}]},
+    {collected:[{id:'2',seriesId:'9',players:[]}],missing:[{id:'1',reason:'source_timeout'}]},
+    {}, {mapIds:['1'],canonicalSeriesKeys:[]});
+  assert(rows[1].reasons.includes('KNOWN_PRIOR_EXPOSURE'));
+});
+
+test('requires a one-to-one capture ledger for the entire cohort', () => {
+  const row = {id:'1',seriesId:null,players:[]};
+  const miss = {id:'2',reason:'source_timeout'};
+  for (const [ids, collected, missing] of [
+    [['1','2'], [row,row], [miss]], [['1','2'], [row], [miss,miss]],
+    [['1','1'], [row], [miss]], [['1','2'], [row], [{...miss,id:'1'}]],
+  ]) {
+    assert.throws(() => prepareRows({rows:ids.map(match_id => ({match_id}))},
+      {collected,missing}, {}, {mapIds:[],canonicalSeriesKeys:[]}), /capture_ledger/);
+  }
+});
+
+test('rejects duplicate maps, conflicting or foreign results and unknown winner or side', () => {
+  const row = {...base,id:'1',radiantIsTeamA:true};
+  const label = {id:'1',radiantWon:true};
+  for (const [rows, labels] of [
+    [[row,row], [label]], [[row], [label,label]], [[row], [label,{...label,radiantWon:false}]],
+    [[row], [{...label,id:'2'}]], [[row], [{...label,radiantWon:null}]],
+    [[{...row,radiantIsTeamA:null}], [label]],
+  ]) {
+    assert.throws(() => scoreRows(rows, labels, models), /duplicate_map|invalid_label|invalid_scored_side/);
+  }
+});
+
 function valveFixture() {
   return {details:{collected:[{id:'1',seriesId:null,radiantTeamId:'45',direTeamId:'32'},
     {id:'2',seriesId:'10',radiantTeamId:'32',direTeamId:'45'}]},
