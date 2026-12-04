@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
 import {reconcileDl31FinalSlots} from '../../tools/research/reconcile-dl31-final-slots.mjs';
+import {prepareDl31EvaluationScope} from '../../tools/research/prepare-dl31-evaluation-scope.mjs';
 import {swissFinalPageUrl} from '../../tools/research/review-dl30-swiss-played-maps.mjs';
 
 const firstScheduledAt = '2027-01-20T09:00:00.000Z';
@@ -74,6 +75,11 @@ test('binds a registered BO2 and includes an administrative final with explicit 
   const result = await run(fixture());
   assert.equal(result.denominatorVerified,true);
   assert.equal(result.playedMapCount,2);
+  const pinnedReport = {...result,firstArchiveSha256:sha('first'),
+    valveManifestSha256:sha('valve'),scheduleSha256:sha('schedule'),finalManifestSha256:sha('final')};
+  const scope = prepareDl31EvaluationScope(pinnedReport,sha(JSON.stringify(pinnedReport)));
+  assert.deepEqual(scope.playedMapIds,['500','501']);
+  assert.equal(scope.series[1].technicalNoMaps,true);
   assert.equal(result.evaluationAllowed,false);
   assert.deepEqual(result.slots.map(slot=>slot.status),['bound_native_series','technical_no_maps']);
   assert.deepEqual(result.slots[0].mapIds,['500','501']);
