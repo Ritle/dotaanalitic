@@ -8,7 +8,16 @@ export function measureResultLatency(revisions){
   let pandaObservedAt=null;
   let confirmedAt=null;
   let firstWaitReason=null;
+  const transitions=[];
   for(const revision of revisions){
+    const state=revision.valveState??revision.status;
+    const meetingStatus=revision.meetingStatus??null;
+    const reason=revision.reason??null;
+    const previous=transitions.at(-1);
+    if(!previous || previous.state!==state || previous.meetingStatus!==meetingStatus || previous.reason!==reason){
+      transitions.push({state,meetingStatus,reason,sourceFetchedAt:revision.sourceFetchedAt??null,
+        recordedAt:revision.recordedAt??null});
+    }
     if(revision.status!=='verified_provider_result'){
       resultKey=endedAt=pandaObservedAt=confirmedAt=firstWaitReason=null;
       continue;
@@ -33,7 +42,7 @@ export function measureResultLatency(revisions){
   };
   return {
     endedAt,
-    pandaObservedAt,confirmedAt,firstWaitReason,
+    pandaObservedAt,confirmedAt,firstWaitReason,transitions,
     latestState:latest?.valveState??latest?.status??'awaiting_observation',
     endToPandaMs:pandaObservedAt?elapsed(endedAt,pandaObservedAt):null,
     pandaToConfirmationMs:confirmedAt?elapsed(pandaObservedAt,confirmedAt):null

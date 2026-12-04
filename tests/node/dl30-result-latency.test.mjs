@@ -10,10 +10,16 @@ const confirmed={...first,valveState:'corroborated',sourceFetchedAt:time(23)};
 test('measures first observations and keeps waiting distinct from confirmation in one cycle',()=>{
   assert.equal(measureResultLatency([]).endToPandaMs,null);
   assert.equal(measureResultLatency([first]).pandaToConfirmationMs,null);
-  const timing=measureResultLatency([first,confirmed,{...confirmed,sourceFetchedAt:time(43)}]);
+  const running={status:'unresolved',meetingStatus:'running',reason:'SERIES_NOT_FINISHED',sourceFetchedAt:time(-3)};
+  const timing=measureResultLatency([running,first,{...confirmed,recordedAt:time(24)},{...confirmed,sourceFetchedAt:time(43)}]);
   assert.equal(timing.endToPandaMs,180_000);
   assert.equal(timing.pandaToConfirmationMs,1_200_000);
   assert.equal(timing.firstWaitReason,'graph_before_provider_completion');
+  assert.deepEqual(timing.transitions,[
+    {state:'unresolved',meetingStatus:'running',reason:'SERIES_NOT_FINISHED',sourceFetchedAt:time(-3),recordedAt:null},
+    {state:'graph_before_provider_completion',meetingStatus:null,reason:null,sourceFetchedAt:time(3),recordedAt:null},
+    {state:'corroborated',meetingStatus:null,reason:null,sourceFetchedAt:time(23),recordedAt:time(24)}
+  ]);
   assert.equal(measureResultLatency([confirmed]).pandaToConfirmationMs,0);
   assert.equal(measureResultLatency([first,{...confirmed,orderEvidenceAt:time(24)}]).confirmedAt,time(24));
 });
