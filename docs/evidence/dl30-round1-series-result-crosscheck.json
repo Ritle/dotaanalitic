@@ -1,0 +1,230 @@
+{
+  "format": "dl30-round1-series-result-crosscheck-v1",
+  "pandaFetchedAt": "2026-12-02T18:23:16.785Z",
+  "graphFetchedAt": "2026-12-03T20:15:05.262Z",
+  "graphSha256": "1cde2d551abf4265a11a7e06ca171a21de464ee20e1b288a682375c6f2463403",
+  "sources": {
+    "panda": [
+      "dl30-panda-timing-round1-20261202.json",
+      "180a1e0f2ad3fbd94db0322b6d9b7a538dc087e6df18366cead6f1d20d167532"
+    ],
+    "bindings": [
+      "dl30-stage-team-links-20261203-r2.json",
+      "62e9a722cc948cb3ad5a9232f9deaa8ca7e4b8b47ab50f39f90f9216e1f96a81"
+    ],
+    "checkpoint": [
+      "dl30-round1-timing-checkpoint-20261202.json",
+      "fe615bd475d73fde08e7c10e3c7754beba88a4a2df1db04763563dfe5e3a4829"
+    ],
+    "fallback": [
+      "dl30-round1-fallback-20261202.json",
+      "131715a6560fa6bdbccfb351e9d1eef81418c245dfffb14af4e2bce207015049"
+    ],
+    "receipt": [
+      "dl30-parallel-timing-round2/graph-117.json",
+      "be9bd2dc3cb500cb31c0202cb5a00c7b24bf9657e9785ba4f992b5f323143eca"
+    ]
+  },
+  "rows": [
+    {
+      "meetingId": "1847840",
+      "teams": [
+        "Xtreme Gaming",
+        "Team Nemesis"
+      ],
+      "seriesId": "1175152",
+      "firstMapId": "9114258304",
+      "pandaScore": [
+        1,
+        2
+      ],
+      "valveScore": [
+        1,
+        2
+      ],
+      "sameWinner": true,
+      "sameScore": true,
+      "sameMaps": true,
+      "clockSources": [
+        "openDota",
+        "stratz"
+      ],
+      "clockStatus": "corroborated",
+      "pandaAt": "2026-12-02T10:56:45Z",
+      "valveAt": "2026-12-02T10:55:13.000Z",
+      "deltaSeconds": 92,
+      "cutoff": "2026-12-02T10:55:13.000Z"
+    },
+    {
+      "meetingId": "1847841",
+      "teams": [
+        "DO KONCA",
+        "LEGION"
+      ],
+      "seriesId": "1175151",
+      "firstMapId": "9114258253",
+      "pandaScore": [
+        2,
+        0
+      ],
+      "valveScore": [
+        2,
+        0
+      ],
+      "sameWinner": true,
+      "sameScore": true,
+      "sameMaps": true,
+      "clockSources": [
+        "Valve"
+      ],
+      "clockStatus": "corroborated",
+      "pandaAt": "2026-12-02T10:56:17Z",
+      "valveAt": "2026-12-02T10:55:01.000Z",
+      "deltaSeconds": 76,
+      "cutoff": "2026-12-02T10:55:01.000Z"
+    },
+    {
+      "meetingId": "1847842",
+      "teams": [
+        "LGD Gaming",
+        "Team Resilience"
+      ],
+      "seriesId": "1175150",
+      "firstMapId": "9114263988",
+      "pandaScore": [
+        2,
+        1
+      ],
+      "valveScore": [
+        2,
+        1
+      ],
+      "sameWinner": true,
+      "sameScore": true,
+      "sameMaps": true,
+      "clockSources": [
+        "Valve"
+      ],
+      "clockStatus": "corroborated",
+      "pandaAt": "2026-12-02T10:56:30Z",
+      "valveAt": "2026-12-02T10:56:19.000Z",
+      "deltaSeconds": 11,
+      "cutoff": "2026-12-02T10:56:19.000Z"
+    },
+    {
+      "meetingId": "1847843",
+      "teams": [
+        "Team Yandex",
+        "HULIGANI"
+      ],
+      "seriesId": "1175153",
+      "firstMapId": "9114258502",
+      "pandaScore": [
+        2,
+        0
+      ],
+      "valveScore": [
+        2,
+        0
+      ],
+      "sameWinner": true,
+      "sameScore": true,
+      "sameMaps": true,
+      "clockSources": [
+        "openDota",
+        "stratz"
+      ],
+      "clockStatus": "corroborated",
+      "pandaAt": "2026-12-02T10:57:15Z",
+      "valveAt": "2026-12-02T10:55:00.000Z",
+      "deltaSeconds": 135,
+      "cutoff": "2026-12-02T10:55:00.000Z"
+    },
+    {
+      "meetingId": "1847844",
+      "teams": [
+        "OG",
+        "Team Tidebound"
+      ],
+      "seriesId": "1175276",
+      "firstMapId": "9114566513",
+      "pandaScore": [
+        2,
+        0
+      ],
+      "valveScore": [
+        2,
+        0
+      ],
+      "sameWinner": true,
+      "sameScore": true,
+      "sameMaps": true,
+      "clockSources": [
+        "openDota",
+        "stratz"
+      ],
+      "clockStatus": "corroborated",
+      "pandaAt": "2026-12-02T15:08:49Z",
+      "valveAt": "2026-12-02T15:08:00.000Z",
+      "deltaSeconds": 49,
+      "cutoff": "2026-12-02T15:08:00.000Z"
+    },
+    {
+      "meetingId": "1847845",
+      "teams": [
+        "GamerLegion",
+        "RISE"
+      ],
+      "seriesId": "1175253",
+      "firstMapId": "9114505863",
+      "pandaScore": [
+        1,
+        2
+      ],
+      "valveScore": [
+        1,
+        2
+      ],
+      "sameWinner": true,
+      "sameScore": true,
+      "sameMaps": true,
+      "clockSources": [
+        "openDota",
+        "stratz"
+      ],
+      "clockStatus": "corroborated",
+      "pandaAt": "2026-12-02T14:28:09Z",
+      "valveAt": "2026-12-02T14:25:02.000Z",
+      "deltaSeconds": 187,
+      "cutoff": "2026-12-02T14:25:02.000Z"
+    },
+    {
+      "meetingId": "1847846",
+      "teams": [
+        "Team Spirit",
+        "Inner Circle x Insanity"
+      ],
+      "seriesId": "1175269",
+      "firstMapId": "9114529527",
+      "pandaScore": [
+        2,
+        0
+      ],
+      "valveScore": [
+        2,
+        0
+      ],
+      "sameWinner": true,
+      "sameScore": true,
+      "sameMaps": true,
+      "clockSources": [
+        "Valve"
+      ],
+      "clockStatus": "corroborated",
+      "pandaAt": "2026-12-02T14:47:02Z",
+      "valveAt": "2026-12-02T14:46:25.000Z",
+      "deltaSeconds": 37,
+      "cutoff": "2026-12-02T14:46:25.000Z"
+    }
+  ]
+}
