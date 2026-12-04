@@ -34,6 +34,7 @@ test('only missing native details request a backup and the recorded receipt repl
   const evidence=missing();
   const link=await check(evidence);
   assert.equal(link.clockDetailSource,'opendota');
+  assert.deepEqual(evidence.fallback.lineup,data.players.map(p=>[p.player_slot,String(p.account_id)]));
   assert.equal(link.correct,true);
   assert.deepEqual(applyValveEvidence(provider,target,match,evidence),link);
   assert.deepEqual(await check(missing(),evidence.fallback),link);

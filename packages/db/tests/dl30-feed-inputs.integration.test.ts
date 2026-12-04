@@ -149,5 +149,10 @@ test('only fresh paired BO3s get a single pre-start receipt for the exact oppone
     await collectSeriesResults(db,page([]),loadIndex,clock);
     expect(await restore()).toMatchObject({corroborated:1,revisions:1});
     expect(requests).toBe(1);
+    const saved=await db.query(`SELECT r.link_text::jsonb AS link,r.evidence_text::jsonb AS evidence
+      FROM schedule_feed.bo3_result_revisions r JOIN schedule_feed.bo3_research_scores s ON s.id=r.score_id
+      WHERE s.meeting_id=42 ORDER BY r.id DESC LIMIT 1`);
+    expect(saved.rows[0]).toMatchObject({link:{valveState:'corroborated',correct:null,lineups:{status:'expected_unavailable'}},
+      evidence:{lineupPolicy:'first-map-accounts-v1'}});
   }finally{await db.end();await tmp.close();}
 },60000);

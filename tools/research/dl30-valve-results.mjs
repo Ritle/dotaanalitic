@@ -55,7 +55,7 @@ export async function buildValveIndex(dir=directory){
       const duration=JSON.parse(body).duration;
       assert(Date.parse(r.fetchedAt)<=Date.parse(createdAt));
       node.details.push({id:m.matchId,teams:[m.radiantTeamId,m.direTeamId],start:m.startedAt,duration,
-        sha256:r.bodySha256,fetchedAt:r.fetchedAt});
+        sha256:r.bodySha256,fetchedAt:r.fetchedAt,lineup:m.players.map(p=>[p.playerSlot,p.accountId])});
     }
   }
   return index;

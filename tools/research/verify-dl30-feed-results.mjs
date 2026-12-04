@@ -3,8 +3,10 @@ import {readFile} from 'node:fs/promises';
 import {pinned,readSnapshot,sha} from './research-inputs.mjs';
 import {linkSeriesResult,resolveSeriesClocks,tournamentId} from './dl30-feed-results.mjs';
 import {applyValveEvidence,buildValveIndex,selectValveEvidence} from './dl30-valve-results.mjs';
+import {compareFirstMapLineups,frozenAccounts,lineupPolicy} from './dl30-first-map-lineups.mjs';
 
-if(process.argv.length>2){
+const showLineups=process.argv.length===3 && process.argv[2]==='--lineups';
+if(process.argv.length>2 && !showLineups){
   const [mode,path,digest,...options]=process.argv.slice(2);
   const fallbackPath=options.at(-2)==='--round1-fallback'?options.pop():null;
   if(fallbackPath)options.pop();
@@ -59,7 +61,8 @@ const operations=new URL(process.env.RESEARCH_DATABASE_URL);
 assert.equal(operations.pathname,'/dota_registry');
 operations.pathname='/dota_operations_stage';
 const {rows}=await readSnapshot(operations.href,db=>db.query(`SELECT s.id::text AS score_id,s.body,s.sha256,
-  r.link_text,r.evidence_text,r.evidence_sha256 FROM schedule_feed.bo3_research_scores s
+  r.link_text,r.evidence_text,r.evidence_sha256,i.body AS input_body FROM schedule_feed.bo3_research_scores s
+  JOIN schedule_feed.bo3_inputs i USING(meeting_id,team_low,team_high)
   LEFT JOIN schedule_feed.bo3_result_revisions r ON r.score_id=s.id ORDER BY s.id,r.id`));
 const latest=new Map();
 let revisions=0;
@@ -70,16 +73,37 @@ for(const row of rows){
   if(row.evidence_text!==null){
     revisions++;
     assert.equal(sha(row.evidence_text),row.evidence_sha256);
-    const {source,match,witness,deadline,scoreSha256,valve}=JSON.parse(row.evidence_text);
+    const {source,match,witness,deadline,scoreSha256,valve,lineupPolicy:policy}=JSON.parse(row.evidence_text);
     assert.equal(scoreSha256,row.sha256);
     assert.equal(source.provider,'pandascore');
     assert.equal(source.endpoint,'/tournaments/'+tournamentId+'/matches?sort=id&per_page=100&page=1');
     link=linkSeriesResult({score,witness,deadline},match,source.fetchedAt);
     if(valve!==undefined)link=applyValveEvidence(link,{score,witness},match,valve);
+    if(policy!==undefined){
+      assert.equal(policy,lineupPolicy);
+      link.lineups=compareFirstMapLineups(score,frozenAccounts(score,row.input_body),link,valve);
+    }
     assert.deepEqual(link,JSON.parse(row.link_text));
   }
-  latest.set(row.score_id,{meetingId:score.meetingId,teamA:score.teamA,teamB:score.teamB,...link});
+  const entry={meetingId:score.meetingId,teamA:score.teamA,teamB:score.teamB,...link};
+  if(showLineups){
+    const {meeting}=JSON.parse(row.input_body);
+    entry.names=Object.fromEntries(meeting.opponents.map(t=>[t.providerTeamId,t.name]));
+  }
+  latest.set(row.score_id,entry);
 }
 const entries=[...latest.values()];
-console.log(JSON.stringify({series:entries.length,revisions,providerVerified:entries.filter(r=>r.status==='verified_provider_result').length,
-  corroborated:entries.filter(r=>r.valveState==='corroborated').length,entries}));
+if(showLineups){
+  const labels={expected_unavailable:'Нет сохранённой пятёрки',awaiting_first_map_evidence:'Ожидается сверка серии и карты',
+    actual_unavailable:'Нет полного протокола',conflicting_receipts:'Расхождение протоколов'};
+  console.table(entries.flatMap(e=>[e.teamA,e.teamB].map(teamId=>{
+    const team=e.lineups?.teams?.find(t=>t.teamId===teamId);
+    return {'Серия':e.meetingId,'Команда':e.names[teamId]??teamId,
+      'Состав карты 1':team?(team.actualOnly.length?'Отличаются аккаунты':'Совпали все 5'):
+        labels[e.lineups?.status]??'Сверка ещё не записана',
+      'Только в ожидаемой пятёрке':team?.expectedOnly.join(', ')??'','Только на карте':team?.actualOnly.join(', ')??''};
+  })));
+}else{
+  console.log(JSON.stringify({series:entries.length,revisions,providerVerified:entries.filter(r=>r.status==='verified_provider_result').length,
+    corroborated:entries.filter(r=>r.valveState==='corroborated').length,entries}));
+}

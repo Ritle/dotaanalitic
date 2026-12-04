@@ -3,6 +3,7 @@ import {checkPandaSeriesResult} from '../../apps/api/dist/modules/upcoming/serie
 import {evidenceMicros} from './bo3-rolling-core.mjs';
 import {sha} from './research-inputs.mjs';
 import {applyValveEvidence,selectValveEvidence} from './dl30-valve-results.mjs';
+import {compareFirstMapLineups,frozenAccounts,lineupPolicy} from './dl30-first-map-lineups.mjs';
 
 export const tournamentId='22545';
 const endpoint='/tournaments/'+tournamentId+'/matches?sort=id&per_page=100&page=1';
@@ -58,7 +59,8 @@ export async function collectSeriesResults(db,fetchPage,loadIndex=async()=>null,
     let summary={status:'busy'};
     if(locked){
       const {rows}=await db.query(`SELECT s.id::text,s.body,s.sha256,${utc('w.observed_at')} AS witness,
-        ${utc('s.start_deadline')} AS deadline,r.link_text,c.previous_clock FROM schedule_feed.bo3_research_scores s
+        ${utc('s.start_deadline')} AS deadline,r.link_text,c.previous_clock,i.body AS input_body FROM schedule_feed.bo3_research_scores s
+        JOIN schedule_feed.bo3_inputs i USING(meeting_id,team_low,team_high)
         LEFT JOIN schedule_feed.bo3_score_witnesses w ON w.score_id=s.id
         LEFT JOIN LATERAL (SELECT link_text FROM schedule_feed.bo3_result_revisions WHERE score_id=s.id
           ORDER BY id DESC LIMIT 1) r ON true
@@ -82,11 +84,17 @@ export async function collectSeriesResults(db,fetchPage,loadIndex=async()=>null,
           const provider=linkSeriesResult(target,match,source.fetchedAt);
           const valve=provider.status==='verified_provider_result'?selectValveEvidence(index,data,score):null;
           const link=await resolveSeriesClocks(provider,target,match,valve,row.previous_clock,fetchClock);
+          if(link.valveState==='corroborated' && valve.node.details.length && row.previous_clock?.lineup){
+            const backup={...valve,node:{...valve.node,details:[]},fallback:row.previous_clock};
+            if(applyValveEvidence(provider,target,match,backup).valveState==='corroborated')
+              valve.comparisonFallback=row.previous_clock;
+          }
+          link.lineups=compareFirstMapLineups(score,frozenAccounts(score,row.input_body),link,valve);
           if(link.status==='verified_provider_result')summary.verified++;
           if(link.valveState==='corroborated')summary.corroborated++;
           const body=JSON.stringify(link);
           if(body===row.link_text)continue;
-          const evidence=JSON.stringify({source,match,witness:row.witness,deadline:row.deadline,scoreSha256:row.sha256,valve});
+          const evidence=JSON.stringify({source,match,witness:row.witness,deadline:row.deadline,scoreSha256:row.sha256,valve,lineupPolicy});
           await db.query(`INSERT INTO schedule_feed.bo3_result_revisions(score_id,fetched_at,link_text,evidence_text,evidence_sha256)
             VALUES($1,$2,$3,$4,$5)`,[row.id,source.fetchedAt,body,evidence,sha(evidence)]);
           summary.revisions++;
