@@ -43,11 +43,14 @@ export async function buildValveIndex(dir=directory){
   for(const row of rows)for(const id of row.mapIds)mapOwners.set(id,(mapOwners.get(id)??0)+1);
   for(const row of rows.filter(r=>r.bestOf===3 && !r.teams.includes('0'))){
     const {nodeId,providerSeriesId:seriesId,teams,matches,reportedSeriesStartAt:start}=row;
-    const complete=!row.reasons.length && same(row.mapIds,series.get(seriesId)??[]) &&
+    const orderedUnique=same(row.mapIds,series.get(seriesId)??[]) &&
       row.mapIds.every(id=>mapOwners.get(id)===1);
-    const node={nodeId,seriesId,teams,matches,start,complete,details:[]};
+    const complete=orderedUnique && !row.reasons.length;
+    const firstMapBound=orderedUnique && Boolean(seriesId && start) && matches.length>0 && matches.length<=3 &&
+      row.reasons.every(reason=>reason==='SOURCE_NODE_NOT_COMPLETED');
+    const node={nodeId,seriesId,teams,matches,start,complete,firstMapBound,details:[]};
     index.nodes.push(node);
-    if(!complete || !matches.length)continue;
+    if((!complete && !firstMapBound) || !matches.length)continue;
     const first=matches[0].id,url=leagueMapOriginal(ids.league,first);
     for(const r of details.get(url)??[]){
       const body=await verifiedBody(dir,r);
@@ -77,7 +80,7 @@ export async function loadValveIndex(){
   return null;
 }
 
-export function selectValveEvidence(index,page,score){
+export function selectValveEvidence(index,page,score,scope='series'){
   const binding=[ids.teams[score.teamA],ids.teams[score.teamB]];
   if(binding.some(t=>!t))return {state:'team_binding_missing'};
   if(!index?.graph)return {state:'graph_pending'};
@@ -85,8 +88,13 @@ export function selectValveEvidence(index,page,score){
     && Array.isArray(m.opponents) && pair(m.opponents.map(o=>String(o?.opponent?.id)))===pair([score.teamA,score.teamB]));
   const nodes=index.nodes.filter(n=>pair(n.teams)===pair(binding));
   if(meetings.length!==1 || String(meetings[0].id)!==score.meetingId || nodes.length>1)return {state:'pair_ambiguous'};
-  if(!nodes.length || !nodes[0].complete)return {state:'native_result_pending'};
-  return {state:'bound',graph:index.graph,node:nodes[0],bindingSource:ids.sourceSha256};
+  const node=nodes[0];
+  if(scope==='first_map'){
+    if(!node?.firstMapBound)return {state:'native_first_map_pending'};
+    return {state:'first_map_bound',graph:index.graph,node,bindingSource:ids.sourceSha256};
+  }
+  if(!node?.complete)return {state:'native_result_pending'};
+  return {state:'bound',graph:index.graph,node,bindingSource:ids.sourceSha256};
 }
 
 // Keep the v1 provider projection replayable. Only a corroborated, strictly pre-start

@@ -138,11 +138,23 @@ test('only fresh paired BO3s get a single pre-start receipt for the exact oppone
         length:2400,begin_at:position===1?start:'2020-01-01T11:00:00Z',end_at:position===1?'2020-01-01T10:40:00Z':end,
         winner:{id:1647,type:'Team'}}))};
     const teams=['2163','2586976'];
-    const loadIndex=async()=>({graph:{fetchedAt:end},nodes:[{seriesId:'9',complete:true,teams,start,
+    const loadIndex=async()=>({graph:{fetchedAt:end},nodes:[{seriesId:'9',complete:true,firstMapBound:true,teams,start,
       matches:['51','52'].map(id=>({id,winner:'2163',duration:2400})),details:[]}]});
     let requests=0;
     const clock=async()=>{requests++;return {provider:'opendota',league:'20635',id:'51',teams,winner:'2163',
-      start,duration:2400,fetchedAt:end,sha256:'c'.repeat(64)};};
+      start,duration:2400,fetchedAt:end,sha256:'c'.repeat(64),
+      lineup:[0,1,2,3,4,128,129,130,131,132].map(slot=>[slot,String(slot+100)])};};
+    const running={...finished,status:'running',end_at:null,winner_id:null,winner_type:null,games:finished.games.slice(0,1)};
+    const partialIndex=async()=>{const index=await loadIndex();index.nodes[0]!.complete=false;index.nodes[0]!.matches.pop();return index;};
+    const during=()=>collectSeriesResults(db,page([running]),partialIndex,clock);
+    expect(await during()).toMatchObject({corroborated:0,verified:0,revisions:1});
+    expect(await during()).toMatchObject({revisions:0});
+    const early=await db.query(`SELECT link_text::jsonb AS link FROM schedule_feed.bo3_result_revisions
+      WHERE score_id=(SELECT id FROM schedule_feed.bo3_research_scores WHERE meeting_id=42) ORDER BY id DESC LIMIT 1`);
+    expect(early.rows[0].link).toMatchObject({status:'unresolved',runningFirstMap:{state:'first_map_detail_pending'},
+      lineups:{status:'expected_unavailable'}});
+    expect(requests).toBe(0);
+    expect(early.rows[0].link).not.toHaveProperty('correct');
     const restore=()=>collectSeriesResults(db,page([finished]),loadIndex,clock);
     expect(await restore()).toMatchObject({corroborated:1});
     expect(await restore()).toMatchObject({revisions:0});

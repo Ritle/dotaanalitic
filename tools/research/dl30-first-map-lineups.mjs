@@ -4,7 +4,7 @@ import {sha} from './research-inputs.mjs';
 
 export const lineupPolicy='first-map-accounts-v1';
 const validAccount=id=>typeof id==='string' && /^[1-9]\d{0,9}$/.test(id) && Number(id)<4294967295;
-const fiveEach=teams=>teams.length===2 && teams.every(ids=>ids.length===5 && ids.every(validAccount)) &&
+export const hasBothFives=teams=>teams.length===2 && teams.every(ids=>ids.length===5 && ids.every(validAccount)) &&
   new Set(teams.flat()).size===10;
 const ordered=ids=>ids.toSorted((a,b)=>Number(a)-Number(b));
 
@@ -26,13 +26,14 @@ function actualAccounts(detail,nativeTeams){
     const side=detail.teams.indexOf(id);
     return detail.lineup.filter(([slot])=>(slot<128?0:1)===side).map(([,account])=>account);
   });
-  return fiveEach(teams)?teams.map(ordered):null;
+  return hasBothFives(teams)?teams.map(ordered):null;
 }
 
 export function compareFirstMapLineups(score,expected,link,valve){
-  if(!fiveEach(expected))return {status:'expected_unavailable'};
-  if(link.valveState!=='corroborated')return {status:'awaiting_first_map_evidence'};
-  const mapId=link.firstMapId;
+  if(!hasBothFives(expected))return {status:'expected_unavailable'};
+  const mapId=link.valveState==='corroborated'?link.firstMapId:
+    link.runningFirstMap?.state==='corroborated'?link.runningFirstMap.mapId:null;
+  if(!mapId)return {status:'awaiting_first_map_evidence'};
   const providerIds=[score.teamA,score.teamB];
   const nativeTeams=providerIds.map(id=>stage.teams[id]);
   const receipts=valve.node.details.length?[...valve.node.details,valve.comparisonFallback]:[valve.fallback];

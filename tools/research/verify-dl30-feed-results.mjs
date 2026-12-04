@@ -4,6 +4,7 @@ import {pinned,readSnapshot,sha} from './research-inputs.mjs';
 import {linkSeriesResult,resolveSeriesClocks,tournamentId} from './dl30-feed-results.mjs';
 import {applyValveEvidence,buildValveIndex,selectValveEvidence} from './dl30-valve-results.mjs';
 import {compareFirstMapLineups,frozenAccounts,lineupPolicy} from './dl30-first-map-lineups.mjs';
+import {checkRunningFirstMap} from './dl30-running-first-map.mjs';
 
 const showLineups=process.argv.length===3 && process.argv[2]==='--lineups';
 if(process.argv.length>2 && !showLineups){
@@ -73,12 +74,17 @@ for(const row of rows){
   if(row.evidence_text!==null){
     revisions++;
     assert.equal(sha(row.evidence_text),row.evidence_sha256);
-    const {source,match,witness,deadline,scoreSha256,valve,lineupPolicy:policy}=JSON.parse(row.evidence_text);
+    const {source,match,witness,deadline,scoreSha256,valve,lineupPolicy:policy,runningFirstMapPolicy}=JSON.parse(row.evidence_text);
     assert.equal(scoreSha256,row.sha256);
     assert.equal(source.provider,'pandascore');
     assert.equal(source.endpoint,'/tournaments/'+tournamentId+'/matches?sort=id&per_page=100&page=1');
     link=linkSeriesResult({score,witness,deadline},match,source.fetchedAt);
     if(valve!==undefined)link=applyValveEvidence(link,{score,witness},match,valve);
+    if(runningFirstMapPolicy!==undefined){
+      assert.equal(runningFirstMapPolicy,'completed-first-map-v1');
+      assert.equal(link.meetingStatus,'running');
+      link.runningFirstMap=checkRunningFirstMap(score,match,source,valve);
+    }
     if(policy!==undefined){
       assert.equal(policy,lineupPolicy);
       link.lineups=compareFirstMapLineups(score,frozenAccounts(score,row.input_body),link,valve);
@@ -94,12 +100,18 @@ for(const row of rows){
 }
 const entries=[...latest.values()];
 if(showLineups){
-  const labels={expected_unavailable:'Нет сохранённой пятёрки',awaiting_first_map_evidence:'Ожидается сверка серии и карты',
+  const labels={expected_unavailable:'Нет сохранённой пятёрки',awaiting_first_map_evidence:'Ожидается подтверждение карты',
     actual_unavailable:'Нет полного протокола',conflicting_receipts:'Расхождение протоколов'};
+  const earlyLabels={provider_first_map_pending:'PandaScore ещё не подтвердил карту 1',
+    native_first_map_pending:'Ожидается карта 1 в сетке Valve',graph_pending:'Ожидается сетка Valve',
+    pair_ambiguous:'Неоднозначная пара команд',team_binding_missing:'Нет привязки команд',
+    first_map_detail_pending:'Ожидается протокол карты 1',first_map_clock_conflict:'Расхождение времени карты',
+    first_map_binding_conflict:'Расхождение сведений о карте',first_map_detail_conflict:'Расхождение протоколов'};
   console.table(entries.flatMap(e=>[e.teamA,e.teamB].map(teamId=>{
     const team=e.lineups?.teams?.find(t=>t.teamId===teamId);
-    return {'Серия':e.meetingId,'Команда':e.names[teamId]??teamId,
+    return {'Серия':e.meetingId,'Команда':e.names[teamId]??teamId,'Карта 1':e.lineups?.mapId??'',
       'Состав карты 1':team?(team.actualOnly.length?'Отличаются аккаунты':'Совпали все 5'):
+        (e.lineups?.status==='awaiting_first_map_evidence'?earlyLabels[e.runningFirstMap?.state]:null) ??
         labels[e.lineups?.status]??'Сверка ещё не записана',
       'Только в ожидаемой пятёрке':team?.expectedOnly.join(', ')??'','Только на карте':team?.actualOnly.join(', ')??''};
   })));

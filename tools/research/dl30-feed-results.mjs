@@ -3,7 +3,8 @@ import {checkPandaSeriesResult} from '../../apps/api/dist/modules/upcoming/serie
 import {evidenceMicros} from './bo3-rolling-core.mjs';
 import {sha} from './research-inputs.mjs';
 import {applyValveEvidence,selectValveEvidence} from './dl30-valve-results.mjs';
-import {compareFirstMapLineups,frozenAccounts,lineupPolicy} from './dl30-first-map-lineups.mjs';
+import {compareFirstMapLineups,frozenAccounts,hasBothFives,lineupPolicy} from './dl30-first-map-lineups.mjs';
+import {resolveRunningFirstMap} from './dl30-running-first-map.mjs';
 
 export const tournamentId='22545';
 const endpoint='/tournaments/'+tournamentId+'/matches?sort=id&per_page=100&page=1';
@@ -65,7 +66,8 @@ export async function collectSeriesResults(db,fetchPage,loadIndex=async()=>null,
         LEFT JOIN LATERAL (SELECT link_text FROM schedule_feed.bo3_result_revisions WHERE score_id=s.id
           ORDER BY id DESC LIMIT 1) r ON true
         LEFT JOIN LATERAL (SELECT evidence_text::jsonb->'valve'->'fallback' AS previous_clock
-          FROM schedule_feed.bo3_result_revisions WHERE score_id=s.id AND link_text::jsonb->>'clockDetailSource'='opendota'
+          FROM schedule_feed.bo3_result_revisions WHERE score_id=s.id AND (link_text::jsonb->>'clockDetailSource'='opendota'
+            OR link_text::jsonb->'runningFirstMap'->>'source'='opendota')
           ORDER BY id DESC LIMIT 1) c ON true ORDER BY s.id`);
       summary={status:'no_scores',scores:rows.length,revisions:0,verified:0};
       if(rows.length){
@@ -82,19 +84,25 @@ export async function collectSeriesResults(db,fetchPage,loadIndex=async()=>null,
           const match=matches.get(score.meetingId)??null;
           const target={score,witness:row.witness,deadline:row.deadline};
           const provider=linkSeriesResult(target,match,source.fetchedAt);
-          const valve=provider.status==='verified_provider_result'?selectValveEvidence(index,data,score):null;
+          const running=provider.meetingStatus==='running';
+          const valve=running || provider.status==='verified_provider_result'?
+            selectValveEvidence(index,data,score,running?'first_map':'series'):null;
           const link=await resolveSeriesClocks(provider,target,match,valve,row.previous_clock,fetchClock);
+          const expected=frozenAccounts(score,row.input_body);
+          if(running)link.runningFirstMap=await resolveRunningFirstMap(score,match,source,valve,row.previous_clock,
+            hasBothFives(expected)?fetchClock:null);
           if(link.valveState==='corroborated' && valve.node.details.length && row.previous_clock?.lineup){
             const backup={...valve,node:{...valve.node,details:[]},fallback:row.previous_clock};
             if(applyValveEvidence(provider,target,match,backup).valveState==='corroborated')
               valve.comparisonFallback=row.previous_clock;
           }
-          link.lineups=compareFirstMapLineups(score,frozenAccounts(score,row.input_body),link,valve);
+          link.lineups=compareFirstMapLineups(score,expected,link,valve);
           if(link.status==='verified_provider_result')summary.verified++;
           if(link.valveState==='corroborated')summary.corroborated++;
           const body=JSON.stringify(link);
           if(body===row.link_text)continue;
-          const evidence=JSON.stringify({source,match,witness:row.witness,deadline:row.deadline,scoreSha256:row.sha256,valve,lineupPolicy});
+          const evidence=JSON.stringify({source,match,witness:row.witness,deadline:row.deadline,scoreSha256:row.sha256,valve,lineupPolicy,
+            ...(link.runningFirstMap?{runningFirstMapPolicy:'completed-first-map-v1'}:{})});
           await db.query(`INSERT INTO schedule_feed.bo3_result_revisions(score_id,fetched_at,link_text,evidence_text,evidence_sha256)
             VALUES($1,$2,$3,$4,$5)`,[row.id,source.fetchedAt,body,evidence,sha(evidence)]);
           summary.revisions++;
