@@ -12,7 +12,7 @@ export async function readDl30Revisions(registryUrl, includeHistory=false){
   assert.equal(operations.pathname,'/dota_registry');
   operations.pathname='/dota_operations_stage';
   const {rows}=await readSnapshot(operations.href,db=>db.query(`SELECT s.id::text AS score_id,s.body,s.sha256,
-    r.link_text,r.evidence_text,r.evidence_sha256,i.body AS input_body FROM schedule_feed.bo3_research_scores s
+    r.link_text,r.evidence_text,r.evidence_sha256,r.recorded_at,i.body AS input_body FROM schedule_feed.bo3_research_scores s
     JOIN schedule_feed.bo3_inputs i USING(meeting_id,team_low,team_high)
     LEFT JOIN schedule_feed.bo3_result_revisions r ON r.score_id=s.id ORDER BY s.id,r.id`),{connectionTimeoutMillis:5000,statement_timeout:5000});
   const latest=new Map();
@@ -45,7 +45,8 @@ export async function readDl30Revisions(registryUrl, includeHistory=false){
       assert.deepEqual(link,JSON.parse(row.link_text));
     }
     const entry={meetingId:score.meetingId,teamA:score.teamA,teamB:score.teamB,scoreStatus:score.status,
-      candidateId:score.candidateId,specSha256:score.specSha256,sourceFetchedAt,...link};
+      candidateId:score.candidateId,specSha256:score.specSha256,sourceFetchedAt,
+      recordedAt:row.recorded_at?.toISOString()??null,...link};
     if(includeHistory){
       if(!histories.has(row.score_id))histories.set(row.score_id,[]);
       histories.get(row.score_id).push(entry);

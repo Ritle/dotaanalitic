@@ -17,6 +17,9 @@ export const ResearchBO3SummarySchema=z.object({
     status:z.enum(['correct','incorrect','pending','skipped','excluded']),
     lineup:z.enum(['matched','account_difference','unconfirmed']),
     favorite:z.string().nullable(),winner:z.string().nullable(),reasons:z.array(z.string()),
+    score:z.object({teamA:Count.max(2),teamB:Count.max(2)}).strict()
+      .refine(s=>(s.teamA===2)!==(s.teamB===2)).nullable(),
+    verifiedAt:z.iso.datetime().nullable(),
     orderMethod:z.enum(['map_durations','opendota_intervals']).nullable(),
     receiptProgress:z.object({received:Count,required:z.number().int().min(2).max(3)}).strict()
       .refine(p=>p.received<=p.required).nullable()

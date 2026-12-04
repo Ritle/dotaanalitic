@@ -40,12 +40,18 @@ const groups=[
         <div class="table-scroll" role="region" aria-label="Результаты исследования BO3" tabindex="0">
           <table>
             <thead>
-              <tr><th scope="col">Встреча</th><th scope="col">Фаворит модели</th><th scope="col">Победитель BO3</th>
+              <tr><th scope="col">Встреча</th><th scope="col">Фаворит модели</th><th scope="col">Итог BO3</th>
                 <th scope="col">Оценка</th><th scope="col">Сверка порядка</th><th scope="col">Протоколы</th></tr>
             </thead>
             <tbody>
               <tr v-for="match in summary.matches" :key="match.meetingId">
-                <th scope="row">{{match.teams}}</th><td>{{match.favorite??'—'}}</td><td>{{match.winner??'—'}}</td>
+                <th scope="row">{{match.teams}}</th><td>{{match.favorite??'—'}}</td>
+                <td>
+                  <strong v-if="match.score">{{match.score.teamA}}:{{match.score.teamB}}</strong>
+                  <span v-else>—</span>
+                  <small v-if="match.winner">Победитель {{match.winner}}</small>
+                  <small v-if="match.verifiedAt">Сверено {{dateLabel(match.verifiedAt)}}</small>
+                </td>
                 <td><strong :class="match.status">{{researchBO3Statuses[match.status]}}</strong>
                   <small v-for="reason in match.reasons" :key="reason">{{researchBO3Reason(reason)}}</small></td>
                 <td>{{match.orderMethod?researchBO3Methods[match.orderMethod]:'—'}}</td>

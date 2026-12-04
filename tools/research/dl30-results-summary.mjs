@@ -23,7 +23,7 @@ function seriesDetail(entries,status,lineup){
   const name=(row,id)=>row.names?.[id] || id;
   const pairings=entries.map(row=>[name(row,row.teamA),name(row,row.teamB)].join(' — '));
   const detail={meetingId:entry.meetingId,teams:pairings.join(' / '),status,lineup,
-    favorite:null,winner:null,reasons:[],orderMethod:null,receiptProgress:null};
+    favorite:null,winner:null,score:null,verifiedAt:null,reasons:[],orderMethod:null,receiptProgress:null};
   if(entries.length!==1)return {...detail,reasons:['MULTIPLE_PAIRINGS']};
 
   if(entry.status==='verified_provider_result'){
@@ -40,8 +40,11 @@ function seriesDetail(entries,status,lineup){
   if(entry.scoreStatus==='scored' && Number.isFinite(probability) && probability!==0.5)
     detail.favorite=name(entry,probability>0.5?entry.teamA:entry.teamB);
   if(entry.status==='verified_provider_result' && entry.valveState==='corroborated' &&
-    [entry.teamA,entry.teamB].includes(entry.winnerTeamId) && entry.winnerTeamId)
+    [entry.teamA,entry.teamB].includes(entry.winnerTeamId) && entry.winnerTeamId){
     detail.winner=name(entry,entry.winnerTeamId);
+    detail.score={teamA:entry.scoreA,teamB:entry.scoreB};
+    detail.verifiedAt=entry.recordedAt??null;
+  }
 
   if(status==='skipped')detail.reasons=entry.scoreReasons?.length?entry.scoreReasons:['SCORE_SKIPPED'];
   else if(status==='pending')detail.reasons=[entry.status==='verified_provider_result'?

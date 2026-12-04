@@ -37,7 +37,8 @@ test('empty samples have no rate and changed opponents cannot count a meeting tw
 });
 
 test('meeting rows use frozen team identities and distinguish unconfirmed results, misses and skips',()=>{
-  const teams={teamA:'1',teamB:'2',names:{'2':'Second','1':'First'},winnerTeamId:'1',teamAProbability:0.3};
+  const teams={teamA:'1',teamB:'2',names:{'2':'Second','1':'First'},winnerTeamId:'1',teamAProbability:0.3,
+    scoreA:2,scoreB:1,recordedAt:'2026-12-04T10:00:04Z'};
   const {matches}=summarize([
     row('1',{...teams,correct:false}),
     row('2',{...teams,valveState:'first_map_detail_pending'}),
@@ -47,7 +48,11 @@ test('meeting rows use frozen team identities and distinguish unconfirmed result
     row('6',teams),row('6',{...teams,teamB:'3'})
   ]);
   assert.deepEqual(matches[0],{meetingId:'1',teams:'First — Second',status:'incorrect',lineup:'matched',
-    favorite:'Second',winner:'First',reasons:[],orderMethod:'map_durations',receiptProgress:null});
+    favorite:'Second',winner:'First',score:{teamA:2,teamB:1},verifiedAt:teams.recordedAt,
+    reasons:[],orderMethod:'map_durations',receiptProgress:null});
+  assert.equal(matches[1].score,null);
+  assert.equal(matches[1].verifiedAt,null);
+  assert.deepEqual(matches[2].score,{teamA:2,teamB:1});
   assert.deepEqual(matches.slice(1).map(({status,favorite,winner,reasons})=>[status,favorite,winner,reasons]),[
     ['pending','Second',null,['first_map_detail_pending']],
     ['skipped',null,'First',['INSUFFICIENT_PLAYER_HISTORY']],
