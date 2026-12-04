@@ -6,6 +6,7 @@ import {ScheduleCacheRepository,sql} from '../dist/index.js';
 import {syntheticTargetMatch} from '../../../tests/helpers/schedule-target.js';
 import {collectFeedInputs} from '../../../tools/research/dl30-feed-inputs.mjs';
 import {collectFeedScores} from '../../../tools/research/dl30-feed-scores.mjs';
+import {collectSeriesResults} from '../../../tools/research/dl30-feed-results.mjs';
 import {sha} from '../../../tools/research/research-inputs.mjs';
 
 test('only fresh paired BO3s get a single pre-start receipt for the exact opponents',async()=>{
@@ -18,6 +19,7 @@ test('only fresh paired BO3s get a single pre-start receipt for the exact oppone
       revision bigint PRIMARY KEY,recorded_at timestamptz NOT NULL DEFAULT clock_timestamp()); INSERT INTO operations_sync.receipts(revision) VALUES(1)`);
     await db.query(await ddl('feed-bo3-table.sql'));
     await db.query(await ddl('feed-bo3-scores.sql'));
+    await db.query(await ddl('feed-bo3-results.sql'));
     const match=syntheticTargetMatch({eventSeries:{providerEventSeriesId:'11243',name:null},tournament:{providerTournamentId:'22545',name:null}});
     const publish=async(data:typeof match[],age:number)=>{
       const fetchedAt=new Date(Date.now()-age).toISOString();
@@ -106,5 +108,18 @@ test('only fresh paired BO3s get a single pre-start receipt for the exact oppone
     expect((await db.query('SELECT 1 FROM schedule_feed.bo3_inputs WHERE meeting_id=6')).rowCount).toBe(0);
     await expect(db.query('UPDATE schedule_feed.bo3_inputs SET body=body')).rejects.toThrow();
     await expect(db.query('TRUNCATE schedule_feed.bo3_inputs')).rejects.toThrow();
+    const source={provider:'pandascore',endpoint:'/tournaments/22545/matches?sort=id&per_page=100&page=1',
+      fetchedAt:new Date().toISOString(),payloadSha256:'0'.repeat(64)};
+    const page=(data:unknown[])=>async()=>({data,source});
+    expect(await collectSeriesResults(db,page([]))).toMatchObject({revisions:1,verified:0});
+    expect(await collectSeriesResults(db,page([]))).toMatchObject({revisions:0});
+    const changed=[{id:journal.score.meetingId,number_of_games:5}];
+    expect(await collectSeriesResults(db,page(changed))).toMatchObject({revisions:1});
+    expect(await collectSeriesResults(db,page([]))).toMatchObject({revisions:1});
+    await expect(collectSeriesResults(db,async()=>{throw Error('offline');})).rejects.toThrow('offline');
+    const receipts=await db.query('SELECT evidence_text,evidence_sha256 FROM schedule_feed.bo3_result_revisions ORDER BY id');
+    expect(receipts.rowCount).toBe(3);
+    for(const receipt of receipts.rows)expect(sha(receipt.evidence_text)).toBe(receipt.evidence_sha256);
+    await expect(db.query('DELETE FROM schedule_feed.bo3_result_revisions')).rejects.toThrow();
   }finally{await db.end();await tmp.close();}
 },60000);

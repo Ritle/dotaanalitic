@@ -1,0 +1,9 @@
+[Unit]
+Description=Check DreamLeague Swiss results every twenty minutes through the day after play
+
+[Timer]
+OnCalendar=2026-12-04..08 *:07,27,47:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target

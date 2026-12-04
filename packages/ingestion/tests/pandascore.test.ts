@@ -17,6 +17,17 @@ function harness(responses:(Response|Error)[],options:{maxRequests?:number;maxWa
     calls.push({url:url.href,init});const next=responses.shift();if(next instanceof Error)throw next;if(!next)throw new Error('unexpected synthetic request');return next;
   }});return {client,calls,waits,now:()=>time};
 }
+it('archives only a complete result page for the requested stage',async()=>{
+  const row={id:123,tournament_id:22545,videogame:{slug:'dota-2'},games:[],streams_list:['unused']};
+  const ok=harness([json([row],200,{'x-total':'1'})]);
+  const page=await ok.client.getTournamentResultPage('22545');
+  expect(page.data[0]).toMatchObject({id:'123',games:[]});
+  expect(page.data[0]).not.toHaveProperty('streams_list');
+  for(const rows of [[row,row],[{...row,tournament_id:8}],[row]]){
+    const invalid=harness([json(rows,200,{'x-total':rows.length===1 && rows[0]===row?'2':String(rows.length)})]);
+    await expect(invalid.client.getTournamentResultPage('22545')).rejects.toMatchObject({code:'source_schema_invalid'});
+  }
+});
 it('keeps provider bigint IDs and strips biography/assets; series size is not a map result',()=>{
   const m=PandaUpcomingSchema.parse([match('9007199254740993')])[0]!;
   expect(m.providerMatchId).toBe('9007199254740993');expect(m.seriesBestOf).toBe(3);

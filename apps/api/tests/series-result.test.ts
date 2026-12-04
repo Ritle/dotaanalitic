@@ -1,6 +1,7 @@
 import {test,expect} from 'vitest';
 import {checkPandaSeriesResult} from '../src/modules/upcoming/series-result';
 import {checkCanonicalMaps} from '../src/modules/scenarios/series-journal-result';
+import {linkSeriesResult} from '../../../tools/research/dl30-feed-results.mjs';
 const expected={id:'1',teamA:'10',teamB:'20'},fetchedAt='2026-01-03T00:00:00Z';
 const game=(position:number,winner:number)=>({id:100+position,position,match_id:1,status:'finished',finished:true,forfeit:false,
  begin_at:`2026-01-02T${9+position}:00:00Z`,end_at:`2026-01-02T${9+position}:45:00Z`,winner:{id:winner,type:'Team'}});
@@ -12,6 +13,25 @@ test('series winner differs from first map; swapped source order and expected A/
  expect(checkPandaSeriesResult(match(),{...expected,teamA:'20',teamB:'10'},fetchedAt)).toMatchObject({teamAWon:false,scoreA:1,scoreB:2});
  expect(checkPandaSeriesResult({...match(),end_at:'2026-01-02T12:44:59Z'},expected,fetchedAt)).toMatchObject({status:'verified_provider_result',
   endedAt:'2026-01-02T12:45:00.000Z',reportedEndedAt:'2026-01-02T12:44:59.000Z',warnings:['SERIES_END_BEFORE_LAST_MAP_END']});
+});
+test('research journal compares the commit witness strictly against the first map and the frozen deadline',()=>{
+ const m={...match(),tournament_id:22545,serie_id:11243};
+ const first=m.games.find(g=>g.position===1)!;
+ first.begin_at='2026-01-02T13:05:00.000123+03:00';
+ const row={score:{meetingId:'1',teamA:'20',teamB:'10',status:'scored',researchTeamAWinProbability:.3},
+   witness:'2026-01-02T10:05:00.000122Z',deadline:'2026-01-02T10:30:00Z'};
+ expect(linkSeriesResult(row,m,fetchedAt)).toMatchObject({reason:'TIMELY_PROVIDER_RESULT',firstMapAt:'2026-01-02T10:05:00.000123Z',
+   correct:true,scoreA:1,scoreB:2,winnerTeamId:'10'});
+ for(const [witness,reason] of [[null,'WITNESS_MISSING'],['2026-01-02T10:05:00.000123Z','NOT_BEFORE_FIRST_MAP']]){
+   expect(linkSeriesResult({...row,witness},m,fetchedAt)).toMatchObject({reason,correct:null});
+ }
+ expect(linkSeriesResult({...row,deadline:row.witness},m,fetchedAt)).toMatchObject({reason:'NOT_BEFORE_SCHEDULE',correct:null});
+ expect(linkSeriesResult({...row,score:{...row.score,researchTeamAWinProbability:.5}},m,fetchedAt).correct).toBeNull();
+ expect(linkSeriesResult({...row,score:{...row.score,status:'skipped',researchTeamAWinProbability:null}},m,fetchedAt))
+   .toMatchObject({reason:'SCORE_SKIPPED',correct:null,winnerTeamId:'10'});
+ expect(linkSeriesResult(row,null,fetchedAt)).toEqual({status:'unresolved',reason:'MEETING_MISSING'});
+ expect(linkSeriesResult(row,{...m,status:'postponed'},fetchedAt)).toMatchObject({status:'unresolved',meetingStatus:'postponed'});
+ expect(linkSeriesResult(row,{...m,winner_id:20},fetchedAt)).toMatchObject({status:'unresolved',reason:'SERIES_SCORE_CONFLICT'});
 });
 test('missing decisive map, conflicting result, changed teams, unknown format and technical results are rejected',()=>{
  const m=match();for(const patch of [{games:[game(1,20),game(2,10)]},{winner_id:20},{results:[{team_id:10,score:1},{team_id:20,score:2}]},

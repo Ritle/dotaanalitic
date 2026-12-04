@@ -42,6 +42,19 @@ export class PandaScoreClient{
     const parsed=PandaIdSchema.safeParse(id);if(!parsed.success)throw new PandaScoreError('invalid_id');
     return this.request(`/tournaments/${parsed.data}/brackets?sort=-id&page=1&per_page=100`,BracketPage);
   }
+  getTournamentResultPage(id:string){
+    const tournament=PandaIdSchema.parse(id);
+    // Keep result evidence, including incomplete rows. The result checker validates each
+    // meeting separately; unrelated media and streaming fields are not archived.
+    const meeting=z.object({serie_id:z.unknown(),name:z.unknown(),
+      videogame:z.object({slug:z.string()}),number_of_games:z.unknown(),match_type:z.unknown(),status:z.unknown(),
+      forfeit:z.unknown(),draw:z.unknown(),game_advantage:z.unknown(),begin_at:z.unknown(),end_at:z.unknown(),
+      opponents:z.unknown(),results:z.unknown(),games:z.unknown(),winner_id:z.unknown(),winner_type:z.unknown()})
+      .partial().extend({id:PandaIdSchema,tournament_id:PandaIdSchema});
+    const page=z.array(meeting).max(100).refine(rows=>rows.every(m=>m.tournament_id===tournament)
+      &&new Set(rows.map(m=>m.id)).size===rows.length);
+    return this.request('/tournaments/'+tournament+'/matches?sort=id&per_page=100&page=1',page,true);
+  }
   async getQualifierMeetings(id:string){
     const tournament=PandaIdSchema.parse(id);
     const game=z.object({id:PandaIdSchema,position:z.number().int().positive(),status:z.string(),forfeit:z.boolean().nullish()});
