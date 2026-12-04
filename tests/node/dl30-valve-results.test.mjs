@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {applyValveEvidence,selectValveEvidence} from '../../tools/research/dl30-valve-results.mjs';
+import {resolveSeriesClocks} from '../../tools/research/dl30-feed-results.mjs';
+import {readOpenDotaClock} from '../../tools/research/dl30-opendota-clock.mjs';
+import {OpenDotaError} from '../../packages/ingestion/dist/opendota/client.js';
 
 // Synthetic BO3. The provider positions and the native side order are deliberately different.
 const score={meetingId:'1',teamA:'1647',teamB:'1654',status:'scored',researchTeamAWinProbability:.7};
@@ -14,6 +17,41 @@ const node={seriesId:'9',complete:true,teams:['2586976','2163'],start,
   details:[{id:'51',teams:['2163','2586976'],start,duration:2400,fetchedAt:'2026-12-02T11:00:00Z'}]};
 const graph={fetchedAt:'2026-12-02T13:00:00Z'};
 const proof=selectValveEvidence({graph,nodes:[node]},[match],score);
+
+test('only missing native details request a backup and the recorded receipt replays offline',async()=>{
+  const target={score,witness:'2026-12-02T09:00:00Z'};
+  const missing=()=>({...proof,node:{...node,details:[]}});
+  const sha256='d'.repeat(64), fetchedAt='2026-12-02T13:00:00.000Z';
+  const data={match_id:'51',leagueid:'20635',radiant_team_id:'2163',dire_team_id:'2586976',
+    radiant_win:true,start_time:Date.parse(start)/1000,duration:2400,
+    players:[0,1,2,3,4,128,129,130,131,132].map(slot=>({player_slot:slot,account_id:slot+100}))};
+  let calls=0;
+  const client={getMatch:async id=>{
+    calls++;assert.equal(id,'51');return {data,source:{payloadSha256:sha256,fetchedAt}};
+  }};
+  const fetchClock=n=>readOpenDotaClock(client,n);
+  const check=(v,previous=null,t=target)=>resolveSeriesClocks(provider,t,match,v,previous,fetchClock);
+  const evidence=missing();
+  const link=await check(evidence);
+  assert.equal(link.clockDetailSource,'opendota');
+  assert.equal(link.correct,true);
+  assert.deepEqual(applyValveEvidence(provider,target,match,evidence),link);
+  assert.deepEqual(await check(missing(),evidence.fallback),link);
+  assert.equal((await check(missing(),evidence.fallback,{score,witness:start})).correct,null);
+  await check(proof);
+  await check({state:'pair_ambiguous'});
+  await check({...proof,node:{...node,details:[{...node.details[0],start:provider.firstMapAt}]}});
+  assert.equal(calls,1);
+  data.start_time+=1;
+  const conflict=await check(missing());
+  assert.equal(conflict.valveState,'fallback_detail_conflict');assert.equal(conflict.correct,null);
+  data.radiant_win=false;
+  assert.equal((await check(missing())).fallbackReason,'map_evidence_incomplete_or_conflicting');
+  const limited=await resolveSeriesClocks(provider,target,match,missing(),null,n=>readOpenDotaClock({
+    async getMatch(){throw new OpenDotaError('source_rate_limited');}
+  },n));
+  assert.equal(limited.fallbackReason,'source_rate_limited');assert.equal(limited.correct,null);
+});
 
 test('pre-start credit requires the witness to precede both clocks strictly',()=>{
   const check=(witness,p=provider,s=score)=>applyValveEvidence(p,{score:s,witness},match,proof);

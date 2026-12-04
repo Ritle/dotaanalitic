@@ -121,5 +121,33 @@ test('only fresh paired BO3s get a single pre-start receipt for the exact oppone
     expect(receipts.rowCount).toBe(3);
     for(const receipt of receipts.rows)expect(sha(receipt.evidence_text)).toBe(receipt.evidence_sha256);
     await expect(db.query('DELETE FROM schedule_feed.bo3_result_revisions')).rejects.toThrow();
+
+    // A missing schedule page creates another revision. Restoring it should reuse the accepted receipt.
+    const later={...match,providerMatchId:'42',opponents:[
+      {providerTeamId:'1647',name:'Synthetic A'},{providerTeamId:'1654',name:'Synthetic B'}]};
+    await publish([later],0);
+    expect(await collectFeedInputs(db,()=>{throw Error('unexpected history read');},async()=>null)).toMatchObject({saved:1});
+    expect(await collectFeedScores(db)).toMatchObject({skipped:1});
+    const start='2020-01-01T10:00:00.000Z',end='2020-01-01T12:00:00.000Z';
+    const finished={id:42,tournament_id:22545,serie_id:11243,videogame:{slug:'dota-2'},name:'Synthetic',
+      status:'finished',forfeit:false,number_of_games:3,match_type:'best_of',draw:false,game_advantage:null,
+      begin_at:start,end_at:end,winner_id:1647,winner_type:'Team',
+      results:[{team_id:1647,score:2},{team_id:1654,score:0}],
+      opponents:later.opponents.map(t=>({type:'Team',opponent:{id:t.providerTeamId,name:t.name}})),
+      games:[1,2].map(position=>({id:40+position,match_id:42,position,status:'finished',finished:true,forfeit:false,
+        length:2400,begin_at:position===1?start:'2020-01-01T11:00:00Z',end_at:position===1?'2020-01-01T10:40:00Z':end,
+        winner:{id:1647,type:'Team'}}))};
+    const teams=['2163','2586976'];
+    const loadIndex=async()=>({graph:{fetchedAt:end},nodes:[{seriesId:'9',complete:true,teams,start,
+      matches:['51','52'].map(id=>({id,winner:'2163',duration:2400})),details:[]}]});
+    let requests=0;
+    const clock=async()=>{requests++;return {provider:'opendota',league:'20635',id:'51',teams,winner:'2163',
+      start,duration:2400,fetchedAt:end,sha256:'c'.repeat(64)};};
+    const restore=()=>collectSeriesResults(db,page([finished]),loadIndex,clock);
+    expect(await restore()).toMatchObject({corroborated:1});
+    expect(await restore()).toMatchObject({revisions:0});
+    await collectSeriesResults(db,page([]),loadIndex,clock);
+    expect(await restore()).toMatchObject({corroborated:1,revisions:1});
+    expect(requests).toBe(1);
   }finally{await db.end();await tmp.close();}
 },60000);

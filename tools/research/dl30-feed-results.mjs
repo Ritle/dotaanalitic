@@ -36,7 +36,21 @@ export function linkSeriesResult({score,witness,deadline},match,fetchedAt){
 
 const utc=field=>`to_char(${field} AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`;
 
-export async function collectSeriesResults(db,fetchPage,loadIndex=async()=>null){
+export async function resolveSeriesClocks(provider,target,match,valve,previous,fetchClock){
+  const initial=applyValveEvidence(provider,target,match,valve);
+  if(initial.valveState!=='first_map_detail_pending' || !fetchClock)return initial;
+  if(previous && !previous.error){
+    const cached=applyValveEvidence(provider,target,match,{...valve,fallback:previous});
+    if(cached.valveState==='corroborated'){
+      valve.fallback=previous;
+      return cached;
+    }
+  }
+  valve.fallback=await fetchClock(valve.node);
+  return applyValveEvidence(provider,target,match,valve);
+}
+
+export async function collectSeriesResults(db,fetchPage,loadIndex=async()=>null,fetchClock=null){
   // Separate client for the provider budget. The lock serializes observations and their revisions.
   await db.query('BEGIN');
   try{
@@ -44,10 +58,13 @@ export async function collectSeriesResults(db,fetchPage,loadIndex=async()=>null)
     let summary={status:'busy'};
     if(locked){
       const {rows}=await db.query(`SELECT s.id::text,s.body,s.sha256,${utc('w.observed_at')} AS witness,
-        ${utc('s.start_deadline')} AS deadline,r.link_text FROM schedule_feed.bo3_research_scores s
+        ${utc('s.start_deadline')} AS deadline,r.link_text,c.previous_clock FROM schedule_feed.bo3_research_scores s
         LEFT JOIN schedule_feed.bo3_score_witnesses w ON w.score_id=s.id
         LEFT JOIN LATERAL (SELECT link_text FROM schedule_feed.bo3_result_revisions WHERE score_id=s.id
-          ORDER BY id DESC LIMIT 1) r ON true ORDER BY s.id`);
+          ORDER BY id DESC LIMIT 1) r ON true
+        LEFT JOIN LATERAL (SELECT evidence_text::jsonb->'valve'->'fallback' AS previous_clock
+          FROM schedule_feed.bo3_result_revisions WHERE score_id=s.id AND link_text::jsonb->>'clockDetailSource'='opendota'
+          ORDER BY id DESC LIMIT 1) c ON true ORDER BY s.id`);
       summary={status:'no_scores',scores:rows.length,revisions:0,verified:0};
       if(rows.length){
         const {data,source}=await fetchPage();
@@ -64,7 +81,7 @@ export async function collectSeriesResults(db,fetchPage,loadIndex=async()=>null)
           const target={score,witness:row.witness,deadline:row.deadline};
           const provider=linkSeriesResult(target,match,source.fetchedAt);
           const valve=provider.status==='verified_provider_result'?selectValveEvidence(index,data,score):null;
-          const link=applyValveEvidence(provider,target,match,valve);
+          const link=await resolveSeriesClocks(provider,target,match,valve,row.previous_clock,fetchClock);
           if(link.status==='verified_provider_result')summary.verified++;
           if(link.valveState==='corroborated')summary.corroborated++;
           const body=JSON.stringify(link);

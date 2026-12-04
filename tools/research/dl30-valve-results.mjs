@@ -107,15 +107,23 @@ export function applyValveEvidence(provider,{score,witness},match,evidence){
   if(games.filter((g,i)=>Number.isSafeInteger(g.length) && g.length>0 && g.length===node.matches[i].duration).length<2)
     return pending('map_order_unconfirmed');
   const [first]=node.matches;
-  if(!node.details.length)return pending('first_map_detail_pending');
+  const fallback=node.details.length===0?evidence.fallback:null;
+  if(!node.details.length && !fallback)return pending('first_map_detail_pending');
+  if(fallback?.error)return {...pending('first_map_detail_pending'),fallbackReason:fallback.error};
+  if(fallback && (fallback.provider!=='opendota' || fallback.league!==ids.league || fallback.winner!==first.winner ||
+    !/^[a-f0-9]{64}$/.test(fallback.sha256) || !Number.isFinite(Date.parse(fallback.fetchedAt))))
+    return pending('fallback_detail_conflict');
+  const details=fallback?[fallback]:node.details;
   if(!node.start || !Number.isSafeInteger(first.duration) || first.duration<=0 ||
-      node.details.some(d=>d.id!==first.id || pair(d.teams)!==pair(teams) || d.start!==node.start ||
+      details.some(d=>d.id!==first.id || pair(d.teams)!==pair(teams) || d.start!==node.start ||
         d.duration!==first.duration || Date.parse(d.start)+1000*d.duration>Date.parse(d.fetchedAt)) ||
-      Date.parse(node.start)+1000*first.duration>Date.parse(graph.fetchedAt))return pending('native_clock_conflict');
+      Date.parse(node.start)+1000*first.duration>Date.parse(graph.fetchedAt))
+    return pending(fallback?'fallback_detail_conflict':'native_clock_conflict');
   const cutoff=evidenceMicros(node.start)<evidenceMicros(provider.firstMapAt)?node.start:provider.firstMapAt;
   const beforeFirstMap=witness===null?null:evidenceMicros(witness)<evidenceMicros(cutoff);
   const reason=score.status==='skipped'?'SCORE_SKIPPED':witness===null?'WITNESS_MISSING':
     !beforeFirstMap?'NOT_BEFORE_FIRST_MAP':!provider.beforeSchedule?'NOT_BEFORE_SCHEDULE':'TIMELY_CROSSCHECKED_RESULT';
   return {...common,valveState:'corroborated',valveSeriesId:node.seriesId,firstMapId:first.id,valveFirstMapAt:node.start,
+    ...(fallback?{clockDetailSource:fallback.provider}:{}),
     firstMapAt:cutoff,beforeFirstMap,reason,correct:reason==='TIMELY_CROSSCHECKED_RESULT'?provider.correct:null};
 }

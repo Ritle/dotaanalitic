@@ -1,16 +1,18 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {readSnapshot,sha} from './research-inputs.mjs';
-import {linkSeriesResult,tournamentId} from './dl30-feed-results.mjs';
+import {pinned,readSnapshot,sha} from './research-inputs.mjs';
+import {linkSeriesResult,resolveSeriesClocks,tournamentId} from './dl30-feed-results.mjs';
 import {applyValveEvidence,buildValveIndex,selectValveEvidence} from './dl30-valve-results.mjs';
 
 if(process.argv.length>2){
   const [mode,path,digest,...options]=process.argv.slice(2);
+  const fallbackPath=options.at(-2)==='--round1-fallback'?options.pop():null;
+  if(fallbackPath)options.pop();
   const [flag,source,indexDigest]=options;
   assert(mode==='--replay-page' && path && /^[a-f0-9]{64}$/.test(digest) &&
     (options.length===0 || flag==='--valve-receipts' && options.length===2 ||
       flag==='--valve-index' && options.length===3 && /^[a-f0-9]{64}$/.test(indexDigest)),
-    'Usage: verify-dl30-feed-results.mjs [--replay-page PAGE SHA256 [--valve-receipts DIR | --valve-index FILE SHA256]]');
+    'Usage: verify-dl30-feed-results.mjs [--replay-page PAGE SHA256 [--valve-receipts DIR | --valve-index FILE SHA256] [--round1-fallback AUDIT]]');
   const {format,page}=JSON.parse(await readFile(path,'utf8'));
   assert.equal(format,'dl30-round1-panda-timing-v1');
   assert.equal(page.path,'/tournaments/'+tournamentId+'/matches?sort=id&per_page=100&page=1');
@@ -29,14 +31,27 @@ if(process.argv.length>2){
     assert.equal(index.format,'dl30-valve-results-index-v1');
     assert(Array.isArray(index.nodes));
   }
-  const results=finished.map(match=>{
+  const audit=fallbackPath?await pinned(fallbackPath,'131715a6560fa6bdbccfb351e9d1eef81418c245dfffb14af4e2bce207015049'):null;
+  if(audit)assert(index && audit.league==='20635' && audit.format==='dl30-round1-fallback-audit-v1');
+  const results=await Promise.all(finished.map(async match=>{
     const [teamA,teamB]=match.opponents.map(t=>String(t.opponent.id));
     const score={meetingId:String(match.id),teamA,teamB,status:'skipped',researchTeamAWinProbability:null};
     const target={score,witness:null,deadline:null};
     const provider=linkSeriesResult(target,match,page.fetchedAt);
-    const link=index?applyValveEvidence(provider,target,match,selectValveEvidence(index,data,score)):provider;
-    return {meetingId:score.meetingId,status:link.status,valveState:link.valveState,firstMapAt:link.firstMapAt,winnerTeamId:link.winnerTeamId,correct:link.correct};
-  });
+    const archivedClock=audit?node=>{
+      const first=node.matches[0];
+      const row=audit.rows.find(r=>r.mapId===first.id && r.meetingId===score.meetingId);
+      if(!row)return null;
+      const {openDota:d,valve}=row;
+      assert(d.complete && d.matchingResult && d.durationMatches && valve.nodeId===node.nodeId);
+      return {id:row.mapId,provider:'opendota',league:audit.league,teams:valve.teamIds,winner:valve.winnerTeamId,
+        start:new Date(Date.parse(d.endedAt)-1000*valve.duration).toISOString(),
+        duration:valve.duration,fetchedAt:d.fetchedAt,sha256:d.sha};
+    }:null;
+    const link=index?await resolveSeriesClocks(provider,target,match,selectValveEvidence(index,data,score),null,archivedClock):provider;
+    return {meetingId:score.meetingId,status:link.status,valveState:link.valveState,clockDetailSource:link.clockDetailSource,
+      firstMapAt:link.firstMapAt,winnerTeamId:link.winnerTeamId,correct:link.correct};
+  }));
   console.log(JSON.stringify({mode:'archive',fetchedAt:page.fetchedAt,total:data.length,finished:finished.length,results}));
   process.exit(0);
 }
