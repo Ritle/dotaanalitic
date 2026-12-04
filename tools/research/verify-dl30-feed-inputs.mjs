@@ -3,7 +3,7 @@ import {readSnapshot,sha} from './research-inputs.mjs';
 import {evidenceMicros} from './bo3-rolling-core.mjs';
 import {attachHistory} from './prepare-dl30-upcoming-bo3.mjs';
 import {eligibleFeedMeetings} from './dl30-feed-inputs.mjs';
-import {decodeHistory,historyRevision,readRegistryBlob} from './dl30-shared-history.mjs';
+import {resolveHistoryRevision,readPinnedHistory} from './dl30-shared-history.mjs';
 
 const registry=process.env.RESEARCH_DATABASE_URL,operations=new URL(registry);
 assert.equal(operations.pathname,'/dota_registry');
@@ -14,7 +14,7 @@ const rows=await readSnapshot(operations.href,async db=>(await db.query(`SELECT 
   ${utc('i.scheduled_at')} AS scheduled,${utc('p.recorded_at')} AS "recordedAt",${utc('r.recorded_at')} AS "revisionAt",
   p.snapshot_text,p.snapshot_sha256 FROM schedule_feed.bo3_inputs i JOIN schedule_feed.pages p ON p.id=i.page_id
   JOIN operations_sync.receipts r ON r.revision=i.revision ORDER BY i.meeting_id,i.team_low,i.team_high`)).rows);
-let history;
+const histories=new Map();
 const findings=[];
 for(const row of rows){
   assert.equal(sha(row.body),row.sha256);
@@ -34,8 +34,10 @@ for(const row of rows){
     && evidenceMicros(row.prepared)<evidenceMicros(row.scheduled));
   if(input.sides){
     for(const side of input.sides)assert(evidenceMicros(side.selectedAt)<evidenceMicros(row.cutoff));
-    const rebuilt=await attachHistory({sides:input.sides,page:input.page,inputCutoff:input.inputCutoff},()=>
-      history??=readRegistryBlob(registry,historyRevision.artifactSha256,historyRevision.compressedBytes).then(decodeHistory));
+    const revision=resolveHistoryRevision(input.historyArtifactSha256);
+    if(!histories.has(revision))histories.set(revision,await readPinnedHistory(registry,revision));
+    const rebuilt=await attachHistory({sides:input.sides,page:input.page,inputCutoff:input.inputCutoff},
+      ()=>histories.get(revision),revision);
     for(const key of ['status','reasons','historyArtifactSha256','candidate','feature'])assert.deepEqual(input[key],rebuilt[key]);
   }else assert(input.status==='unavailable' && input.reason && !input.feature);
   findings.push({meetingId:row.meeting_id,pageId:row.page_id,revision:row.revision,

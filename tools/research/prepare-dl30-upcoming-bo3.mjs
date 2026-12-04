@@ -130,7 +130,7 @@ export function loadPreparationHistory() {
   return loadSharedHistory({url:process.env.RESEARCH_DATABASE_URL,rebuild:rebuildPreparationHistory});
 }
 
-export async function attachHistory(report, load=loadPreparationHistory) {
+export async function attachHistory(report, load=loadPreparationHistory, revisionManifest=historyRevision) {
   if (!report.sides) return {...report,status:report.status??'unavailable'};
   const {candidate,frozenAt,history} = await load();
   const cutoff = evidenceMicros(report.inputCutoff??report.page.cutoff);
@@ -143,7 +143,7 @@ export async function attachHistory(report, load=loadPreparationHistory) {
     lineup:{basis:'expected',source:hasReserve?'pc1_bindings_with_pc2_reserve':'expected_roster_catalogue_bindings',revision,
       selectedAtUs:String([a,b].map(s=>evidenceMicros(s.selectedAt)).reduce((x,y)=>x>y?x:y))}});
   return {...report,status:feature.status,reasons:feature.reasons,historyAudit,historyFrozenAt:frozenAt,
-    historyArtifactSha256:historyRevision.artifactSha256,candidate,feature};
+    historyArtifactSha256:revisionManifest.artifactSha256,candidate,feature};
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {

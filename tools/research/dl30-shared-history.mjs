@@ -4,9 +4,20 @@ import {readFile} from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
 import pg from 'pg';
 import manifest from '../../docs/evidence/dl30-bo3-history-r1.json' with {type:'json'};
+import feedManifest from '../../docs/evidence/dl30-bo3-history-r2.json' with {type:'json'};
 
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 export const historyRevision=manifest;
+export const feedHistoryRevision=feedManifest;
+export function resolveHistoryRevision(digest){
+  const revision=[manifest,feedManifest].find(item=>item.artifactSha256===digest);
+  assert(revision,'unregistered BO3 history digest');
+  return revision;
+}
+
+export async function readPinnedHistory(url,revision){
+  return decodeHistory(await readRegistryBlob(url,revision.artifactSha256,revision.compressedBytes),revision);
+}
 export const historyCache='.tools/dl30-preparation-history-r1.json.gz';
 
 export async function readRegistryBlob(url,digest,maxBytes) {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import pg from 'pg';
-import {decodeHistory,historyRevision,readRegistryBlob} from './dl30-shared-history.mjs';
+import {feedHistoryRevision,readPinnedHistory} from './dl30-shared-history.mjs';
 import {ScheduleCacheDataSchema,scheduleFreshnessReason,schedulePageEndpoint} from '../../packages/contracts/dist/index.js';
 import {sha} from './research-inputs.mjs';
 import {evidenceMicros} from './bo3-rolling-core.mjs';
@@ -78,7 +78,7 @@ export async function collectFeedInputs(db,loadHistory,readReserve){
         const sides=await currentSides(db,meeting,state.cutoff);
         const resolved=await resolveScheduleLineups(db,report,sides,state.cutoff,readReserve);
         assert.notEqual(resolved.reserveStatus,'registry_read_failed','reserve unavailable');
-        const input=await attachHistory(resolved,()=>history??=loadHistory());
+        const input=await attachHistory(resolved,()=>history??=loadHistory(),feedHistoryRevision);
         const body=JSON.stringify(input);
         const inserted=await db.query(`WITH stamp AS MATERIALIZED (SELECT clock_timestamp() AS t)
           INSERT INTO schedule_feed.bo3_inputs(meeting_id,team_low,team_high,page_id,revision,cutoff,scheduled_at,prepared_at,body,sha256)
@@ -98,6 +98,11 @@ export async function collectFeedInputs(db,loadHistory,readReserve){
   return result;
 }
 
+export async function checkFeedHistory(registryUrl){
+  const {history,frozenAt}=await readPinnedHistory(registryUrl,feedHistoryRevision);
+  return {artifactSha256:feedHistoryRevision.artifactSha256,maps:history.maps.length,frozenAt};
+}
+
 export async function runFeedInputs(registryUrl){
   const url=new URL(registryUrl);
   assert.equal(url.pathname,'/dota_registry');
@@ -107,8 +112,7 @@ export async function runFeedInputs(registryUrl){
     await db.connect();
     const {rows:[lock]}=await db.query('SELECT pg_try_advisory_lock(304091,2) AS held');
     if(!lock.held)return {reason:'already_running'};
-    const inputs=await collectFeedInputs(db,async()=>decodeHistory(await readRegistryBlob(registryUrl,
-      historyRevision.artifactSha256,historyRevision.compressedBytes)));
+    const inputs=await collectFeedInputs(db,()=>readPinnedHistory(registryUrl,feedHistoryRevision));
     return {...inputs,researchScores:await collectFeedScores(db)};
   }finally{await db.end();}
 }

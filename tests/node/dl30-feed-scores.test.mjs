@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {candidateId,candidateSpecSha,scoreFrozenInput} from '../../tools/research/dl30-feed-scores.mjs';
 import {frozenSpec,specSha256} from '../../tools/research/direct-elo-bo3-assessment.mjs';
-import {historyRevision} from '../../tools/research/dl30-shared-history.mjs';
+import {feedHistoryRevision,historyRevision} from '../../tools/research/dl30-shared-history.mjs';
 import {sha} from '../../tools/research/research-inputs.mjs';
 
 test('direct whole-series score follows the feature side even with reversed provider order',async()=>{
@@ -22,6 +22,10 @@ test('direct whole-series score follows the feature side even with reversed prov
   assert.equal(score.teamB,'23');
   assert.equal(score.researchTeamAWinProbability,1/(1+0.1));
   assert.equal(score.deployable,false);
+  input.historyArtifactSha256='0'.repeat(64);
+  assert.throws(calculate,/unregistered BO3 history/);
+  input.historyArtifactSha256=feedHistoryRevision.artifactSha256;
+  assert.equal(calculate().researchTeamAWinProbability,score.researchTeamAWinProbability);
   assert.throws(()=>scoreFrozenInput(JSON.stringify(input),'0'.repeat(64)),/digest/);
   input.feature.syntheticOnly=true;
   assert.throws(calculate);

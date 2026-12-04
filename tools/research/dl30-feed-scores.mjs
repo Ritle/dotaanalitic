@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import spec from '../../docs/evidence/s3-09-direct-elo-bo3-spec.json' with {type:'json'};
 import {scoreDirectEloBO3} from './direct-elo-bo3-spec.mjs';
 import {sha} from './research-inputs.mjs';
-import {historyRevision} from './dl30-shared-history.mjs';
+import {resolveHistoryRevision} from './dl30-shared-history.mjs';
 
 export const candidateId=spec.candidateId;
 export const candidateSpecSha=sha(JSON.stringify(spec,null,2)+'\n');
@@ -19,7 +19,7 @@ export function scoreFrozenInput(body,digest){
   let probability=null;
   if(feature){
     assert.equal(input.candidate,candidateId);
-    assert.equal(input.historyArtifactSha256,historyRevision.artifactSha256);
+    resolveHistoryRevision(input.historyArtifactSha256);
     assert(feature.syntheticOnly===false && feature.featureSchemaVersion===spec.candidate.featureProfile);
     assert.equal(feature.status,input.status);
     assert.deepEqual(feature.reasons,input.reasons);
