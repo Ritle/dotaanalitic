@@ -1,3 +1,4 @@
+import {executeDl31Assessment} from '../../../tools/research/dl31-assessment-execution.mjs';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {reserveVerifiedAssessment} from '../../../tools/research/check-dl31-assessment.mjs';
@@ -256,6 +257,7 @@ it('reads DL31 admission from the database clock and committed owner receipt in 
   const run = (...args: string[])=>assessment('status',...args);
   const due = '2027-02-09T00:00:00.000Z', early = '2027-02-08T23:59:59.999Z';
   const closed = {evaluationAllowed:false,scoringPerformed:false};
+  expect(assessment('execution-status',randomUUID())).toMatchObject({code:2,body:{status:'assessment_reservation_missing'}});
   expect(assessment('reserve','unread-report',sha('report'),'unread-bundle',sha('bundle')))
     .toMatchObject({code:2,body:{...closed,status:'registration_required'}});
   expect(run()).toMatchObject({code:2,body:{...closed,status:'registration_required',registrationSha256:null,checkedAt:beforeStart}});
@@ -325,3 +327,133 @@ it('verifies package pins only after the database deadline and rejects rehearsal
     }
   } finally { await rm(dir,{recursive:true,force:true}); }
 },60000);
+
+it.skipIf(!process.env.DL31_TEST_BUNDLE_DIR)('stores the H2 numerical report byte-for-byte from a complete synthetic registered package',async()=>{
+  const dir=process.env.DL31_TEST_BUNDLE_DIR!;
+  const {registration}=JSON.parse(await readFile(join(dir,'synthetic-receipt.json'),'utf8'));
+  const reportPath=join(dir,'report.json'),bundleDir=join(dir,'bundle');
+  const reportSha=sha(await readFile(reportPath)),bundleSha=sha(await readFile(join(bundleDir,'manifest.json')));
+  const evidence=registration.evidence;
+  expect(registration.inventory,'Generate the test bundle with DL31_TEST_SQL_SLOTS=1').toBeDefined();
+  expect(Date.parse(registration.registeredAt)).toBeGreaterThanOrEqual(Date.parse(evidence.scheduleCheckedAt));
+  expect(Date.parse(registration.registeredAt)).toBeLessThan(Date.parse(evidence.firstScheduledAt));
+  await clock(registration.registeredAt);
+  await registerDl31(database.db,owner,registration.receiptSha256,()=>({status:'awaiting_owner_review',
+    digest:registration.receiptSha256,evidence,inventoryText:JSON.stringify(registration.inventory)}));
+  const deadline='2027-02-09T00:00:00.000Z';
+  await clock(deadline);
+  // Seed the reservation only in this disposable database. Production reserve rejects synthetic packages.
+  const {rows:[reservation]}=await sql<{run_id:string}>`INSERT INTO dl31_assessment_reservations
+    (registration_sha256,report_sha256,bundle_sha256,candidate_sha256,environment_sha256,checked_at)
+    VALUES(${registration.receiptSha256},${reportSha},${bundleSha},${evidence.manifest.candidateSha256},
+      ${evidence.manifest.environmentSha256},${deadline}) RETURNING run_id`.execute(database.db);
+  const runId=reservation!.run_id, startedAt='2027-02-09T00:02:00.000Z';
+  await clock('2027-02-08T23:59:59.999Z');
+  expect(assessment('execute-run',runId,'absent-report',reportSha,'absent-bundle',bundleSha))
+    .toMatchObject({code:2,body:{status:'assessment_not_due'}});
+  await clock(startedAt);
+  expect(assessment('execute-run',runId,reportPath,reportSha,bundleDir,bundleSha))
+    .toMatchObject({code:1,body:{reason:'dl31_real_bundle_required'}});
+  expect(assessment('execute-run',runId,reportPath,reportSha,bundleDir,bundleSha,startedAt))
+    .toMatchObject({code:1,body:{reason:'dl31_run_arguments_required'}});
+  expect(assessment('rehearse-run',runId,reportPath,reportSha,bundleDir,sha('changed bundle')))
+    .toMatchObject({code:1,body:{reason:'dl31_execution_inputs_changed'}});
+  expect(assessment('execution-status',runId).body.status).toBe('assessment_reserved');
+  const archivePath=join(dir,'standalone-'+runId+'.json');
+  const baseline=spawnSync(process.execPath,['tools/research/rehearse-dl31-score.mjs',reportPath,reportSha,bundleDir,bundleSha,archivePath],
+    {encoding:'utf8',timeout:180000});
+  expect(baseline.status,baseline.stderr).toBe(0);
+  const reference=JSON.parse(await readFile(archivePath,'utf8'));
+  expect(reference.h2Parity).toMatchObject({maps:2,comparisons:4});
+  const expected=JSON.stringify(reference.report,null,2)+'\n';
+  const saved=assessment('rehearse-run',runId,reportPath,reportSha,bundleDir,bundleSha);
+  expect(saved.code,JSON.stringify(saved.body)).toBe(0);
+  expect(assessment('execute-run',runId,reportPath,reportSha,bundleDir,bundleSha))
+    .toMatchObject({code:1,body:{reason:'dl31_execution_mode_changed'}});
+  expect(saved.body).toMatchObject({runId,status:'assessment_result_saved',syntheticOnly:true,startedAt,resultSha256:sha(expected)});
+  expect(assessment('rehearse-run',runId,'absent-report',reportSha,'absent-bundle',bundleSha)).toEqual(saved);
+  const stored=assessment('execution-result',runId);
+  expect(stored.body.reportText).toBe(expected);
+  expect(reference.report).toMatchObject({status:'insufficient',counts:{pairedMaps:2,verifiedProDenominator:3}});
+  if (process.env.DL31_KEEP_SYNTHETIC_BUNDLE==='1') {
+    const reportFile=join(dir,'journal-'+runId+'.json');
+    await writeFile(reportFile,stored.body.reportText,{flag:'wx'});
+    await writeFile(join(dir,'comparison-'+runId+'.json'),JSON.stringify({runId,registeredAt:registration.registeredAt,startedAt,
+      bundleSha,reportSha,reportFile,standalone:archivePath,resultSha256:saved.body.resultSha256,identical:true,
+      h2Parity:reference.h2Parity,counts:reference.report.counts},null,2)+'\n',{flag:'wx'});
+    console.log('H2 journal result:',reportFile,saved.body.resultSha256);
+  }
+},360000);
+
+async function executionFixture() {
+  const verification=await reservationFixture();
+  const {runId}=await reserveVerifiedAssessment(database.db,verification);
+  const verified={...verification,status:'synthetic_inputs_verified',syntheticOnly:true};
+  const score=()=>JSON.stringify({format:'conditional-future-evaluation-report-v1',status:'insufficient',syntheticOnly:true,
+    deployable:false,activationAllowed:false,metrics:{brier:(1-0.75)**2}},null,2)+'\n';
+  return {runId,verified,score};
+}
+
+it('commits the start before computing, then returns one immutable numerical report on retry',async()=>{
+  const {runId,verified,score}=await executionFixture();
+  expect(assessment('execution-result',runId)).toMatchObject({code:2,body:{status:'assessment_reserved',resultSha256:null}});
+  const entered=Promise.withResolvers<void>(), finish=Promise.withResolvers<void>();
+  let calls=0;
+  const compute=async()=>{ calls++; entered.resolve(); await finish.promise; return score(); };
+  await expect(executeDl31Assessment(database.db,runId,{...verified,bundleSha256:sha('other')},compute))
+    .rejects.toThrow('dl31_execution_inputs_changed');
+  const first=executeDl31Assessment(database.db,runId,verified,compute);
+  try {
+    await Promise.race([entered.promise,first]);
+    const contenders=await Promise.all([1,2].map(()=>executeDl31Assessment(database.db,runId,verified,compute)));
+    expect(contenders.map(row=>row.status)).toEqual(['assessment_started_result_unknown','assessment_started_result_unknown']);
+  } finally { finish.resolve(); }
+  const saved=await first;
+  const report=score();
+  expect(saved).toMatchObject({runId,status:'assessment_result_saved',syntheticOnly:true,resultSha256:sha(report)});
+  expect(await executeDl31Assessment(database.db,runId,verified,compute)).toEqual(saved);
+  expect(calls).toBe(1);
+  const fetched=assessment('execution-result',runId);
+  expect(fetched).toMatchObject({code:0,body:{...saved,reportText:report}});
+  if (process.env.DL31_KEEP_SYNTHETIC_BUNDLE==='1') {
+    const path=new URL('../../../.tools/dl31-execution-'+runId+'.json',import.meta.url);
+    await writeFile(path,fetched.body.reportText,{flag:'wx'});
+    expect(sha(await readFile(path))).toBe(saved.resultSha256);
+    console.log('Synthetic result saved:',fileURLToPath(path),saved.resultSha256);
+  }
+  expect(assessment('execution-status',runId).body).not.toHaveProperty('reportText');
+  await expect(sql`INSERT INTO dl31_assessment_results(run_id,report_text) VALUES(${runId},${report})`
+    .execute(database.db)).rejects.toThrow(/duplicate key/);
+  for (const name of ['dl31_assessment_results','dl31_assessment_starts']) {
+    await expect(sql`DELETE FROM ${sql.id(name)}`.execute(database.db)).rejects.toThrow('dl31_execution_immutable');
+    await expect(sql`UPDATE ${sql.id(name)} SET run_id=run_id`.execute(database.db)).rejects.toThrow('dl31_execution_immutable');
+    await expect(sql`TRUNCATE ${sql.id(name)} CASCADE`.execute(database.db)).rejects.toThrow('dl31_execution_immutable');
+  }
+});
+
+it('keeps the start after a result write fails and never invokes the scorer again',async()=>{
+  const {runId,verified,score}=await executionFixture();
+  await sql`CREATE FUNCTION interrupt_dl31_result() RETURNS trigger LANGUAGE plpgsql
+    AS $$ BEGIN RAISE EXCEPTION 'fixture_result_interrupted'; END $$`.execute(database.db);
+  await sql`CREATE TRIGGER interrupt_fixture AFTER INSERT ON dl31_assessment_results
+    FOR EACH ROW EXECUTE FUNCTION interrupt_dl31_result()`.execute(database.db);
+  let calls=0;
+  const compute=async()=>{ calls++; return score(); };
+  await expect(executeDl31Assessment(database.db,runId,verified,compute)).rejects.toThrow('fixture_result_interrupted');
+  await sql`DROP TRIGGER interrupt_fixture ON dl31_assessment_results`.execute(database.db);
+  expect(await executeDl31Assessment(database.db,runId,verified,compute)).toMatchObject({status:'assessment_started_result_unknown',resultSha256:null});
+  expect(assessment('execution-result',runId)).toMatchObject({code:2,body:{status:'assessment_started_result_unknown',savedAt:null}});
+  expect(calls).toBe(1);
+});
+
+it('allows retry before a start commits and rejects a report with the wrong source mode',async()=>{
+  const {runId,verified,score}=await executionFixture();
+  await expect(database.db.transaction().execute(async tx=>{
+    await sql`INSERT INTO dl31_assessment_starts(run_id,synthetic_only) VALUES(${runId},true)`.execute(tx);
+    await sql`INSERT INTO dl31_assessment_results(run_id,report_text) VALUES(${runId},${score()})`.execute(tx);
+  })).rejects.toThrow('dl31_execution_start_unconfirmed');
+  expect(assessment('execution-status',runId)).toMatchObject({code:0,body:{status:'assessment_reserved',startedAt:null}});
+  await expect(executeDl31Assessment(database.db,runId,verified,()=>JSON.stringify({...JSON.parse(score()),syntheticOnly:false})))
+    .rejects.toThrow('dl31_execution_report_invalid');
+  expect(assessment('execution-result',runId)).toMatchObject({code:2,body:{status:'assessment_started_result_unknown',resultSha256:null}});
+});

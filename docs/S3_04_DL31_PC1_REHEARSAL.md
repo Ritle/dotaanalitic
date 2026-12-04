@@ -203,4 +203,27 @@ node --env-file=.env tools/research/check-dl31-assessment.mjs reserve SLOT_REPOR
 
 `reserve` создаёт одну неизменяемую запись на квитанцию. Повтор с теми же SHA возвращает исходный UUID запуска. Изменённый пакет вызывает конфликт. Если транзакция откатилась до сохранения, следующий запуск может создать резервацию. Синтетический пакет доступен только для репетиции проверки и не может пройти боевую резервацию. На этом этапе выполняются проверка и запись резервации, вычисление метрик ещё не запускается.
 
-**Следующая задача S3-04** — перенести журнал выполнения оценки и провести синтетическую репетицию записи результата с проверкой однократного вычисления.
+## Журнал выполнения оценки
+
+После резервации используйте UUID запуска и те же SHA отчёта и пакета. Для расчёта требуется закреплённая среда Python и TypeScript из регистрации. Команды чтения статуса и отчёта используют только UUID и подключение к PostgreSQL.
+
+```powershell
+node --env-file=.env tools/research/check-dl31-assessment.mjs execution-status RUN_UUID
+node --env-file=.env tools/research/check-dl31-assessment.mjs execute-run RUN_UUID SLOT_REPORT REPORT_SHA BUNDLE_DIR BUNDLE_SHA
+node --env-file=.env tools/research/check-dl31-assessment.mjs execution-result RUN_UUID
+```
+
+Старт сохраняется до расчёта, а результат сохраняется отдельно вместе с SHA-256. После сбоя между этими записями состояние `assessment_started_result_unknown` сохраняется, и повтор не запускает расчёт. После успешной записи повтор возвращает исходный результат. Для синтетической проверки доступна команда `rehearse-run` с теми же аргументами в отдельной тестовой PostgreSQL.
+
+Чтобы воспроизвести сквозной тест журнала, настройте `DL31_PARITY_PYTHON` и `DL31_PARITY_RUNTIME` и используйте закреплённую версию Node. Следующая команда формирует пакет с числом слотов, которое проверяет SQL-регистрация. Из вывода возьмите каталог, содержащий `report.json`, и используйте его в `DL31_TEST_BUNDLE_DIR`.
+
+```powershell
+$env:DL31_REHEARSE_ADMISSION = '1'
+$env:DL31_TEST_SQL_SLOTS = '1'
+$env:DL31_KEEP_SYNTHETIC_BUNDLE = '1'
+node --test --test-name-pattern 'CLI replays a pinned' tests/node/dl31-source-archive.test.mjs
+$env:DL31_TEST_BUNDLE_DIR = 'ПУТЬ_К_ТЕСТОВОМУ_ПАКЕТУ'
+node --env-file=.env node_modules/vitest/vitest.mjs run packages/db/tests/dl31-registration.integration.test.ts -t 'stores the H2 numerical report'
+```
+
+**Следующая задача S3-04** — проверить, как сохранённый результат читается через журнал владельца и отображается в интерфейсе Draft Lab. Реальная оценка ожидает утверждённого пакета и наступления срока.

@@ -8,6 +8,8 @@ import {dl31MeasuredManifest} from './prepare-dl31-registration.mjs';
 import {checkDl31DetailRegistration,readDl31DetailScope} from './capture-dl31-map-details.mjs';
 import {verifyDl31EvaluationBundle} from './verify-dl31-evaluation-bundle.mjs';
 import {readDl31Registration} from './reconcile-dl31-final-slots.mjs';
+import {executeDl31Assessment,readDl31Execution} from './dl31-assessment-execution.mjs';
+import {prepareDl31JournalScorer} from './rehearse-dl31-score.mjs';
 import {sha} from './exposure-ledger-core.mjs';
 import proposal from './player-hero-dl31-main-event-proposal.json' with {type:'json'};
 import policy from './player-hero-conditional-future-policy.json' with {type:'json'};
@@ -108,13 +110,45 @@ export async function reserveVerifiedAssessment(db,verified) {
 }
 
 async function databaseCommand(mode,args) {
-  if (mode==='status') assert(!args.length,'dl31_status_takes_no_arguments');
+  const readRun=mode==='execution-status' || mode==='execution-result';
+  const rehearseRun=mode==='rehearse-run';
+  const run=rehearseRun || mode==='execute-run';
+  if (readRun || run) assert(args.length===(run?5:1) && z.uuid().safeParse(args[0]).success,'dl31_run_arguments_required');
+  else if (mode==='status') assert(!args.length,'dl31_status_takes_no_arguments');
   else assert(args.length===4,'dl31_package_arguments_required');
   assert(process.env.DATABASE_URL,'dl31_database_url_required');
   const db=createDatabase(process.env.DATABASE_URL);
   try {
+    if (readRun) return await readDl31Execution(db,args[0],mode==='execution-result');
     const {registration,result}=await databaseSnapshot(db);
     if (mode==='status' || result.status!=='assessment_due') return result;
+    if (run) {
+      if (rehearseRun) {
+        const {rows:[database]}=await sql`SELECT current_database() AS name`.execute(db);
+        assert(/^codex_ingest_[a-f0-9]{12}$/.test(database.name),'dl31_fixture_database_required');
+      }
+      const [runId,...files]=args;
+      const state=await readDl31Execution(db,runId);
+      if (state.status==='assessment_reservation_missing') return state;
+      assert(state.registrationSha256===result.registrationSha256 && state.reportSha256===files[1] &&
+        state.bundleSha256===files[3],'dl31_execution_inputs_changed');
+      if (state.startedAt) {
+        assert(state.syntheticOnly===rehearseRun,'dl31_execution_mode_changed');
+        return state;
+      }
+      const verified=await verifyPackage(registration,{...result,syntheticOnly:rehearseRun},files);
+      const scorer=await prepareDl31JournalScorer(files[2],files[3],verified);
+      assert(scorer.candidateSha256===verified.candidateSha256 && scorer.environmentSha256===verified.environmentSha256,
+        'dl31_execution_manifest_changed');
+      return await executeDl31Assessment(db,runId,verified,({startedAt})=>{
+        assert(checkAssessmentClock(registration,startedAt)==='assessment_due' && startedAt>=verified.checkedAt,
+          'dl31_execution_clock_invalid');
+        const report=scorer.journalReport();
+        if (!rehearseRun) report.registration={runId,registrationSha256:verified.registrationSha256,
+          registeredAt:registration.registeredAt,firstScheduledAt:registration.evidence.firstScheduledAt,assessedAt:startedAt};
+        return JSON.stringify(report,null,2)+'\n';
+      });
+    }
     if (mode==='reserve') {
       const saved=await readReservation(db,result.registrationSha256);
       if (saved) return reservationReceipt(saved,args[1],args[3],false);
@@ -126,7 +160,7 @@ async function databaseCommand(mode,args) {
 
 async function main() {
   const [mode,...args]=process.argv.slice(2);
-  if (['status','verify','reserve'].includes(mode)) return databaseCommand(mode,args);
+  if (['status','verify','reserve','execution-status','execution-result','rehearse-run','execute-run'].includes(mode)) return databaseCommand(mode,args);
   assert(mode==='rehearse' && args.length===7,'dl31_assessment_arguments_required');
   const [receiptFile,receiptPin,checkedAt,...files]=args;
   const envelope=await pinned(receiptFile,receiptPin);
@@ -175,7 +209,8 @@ async function verifyPackage(registration,result,[report,reportSha,directory,bun
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
   main().then(result=>{
     console.log(JSON.stringify(result,null,2));
-    if (['assessment_not_due','registration_required'].includes(result.status)) process.exitCode=2;
+    if(['assessment_not_due','registration_required','assessment_reservation_missing','assessment_started_result_unknown'].includes(result.status)
+      || (process.argv[2]==='execution-result' && result.status!=='assessment_result_saved')) process.exitCode=2;
   }).catch(error=>{
     console.error(JSON.stringify({status:'assessment_blocked',reason:/^[a-zA-Z0-9_]+$/.test(error.message)?error.message:'invalid_assessment_inputs'}));
     process.exitCode=1;
