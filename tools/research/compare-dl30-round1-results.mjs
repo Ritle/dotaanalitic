@@ -5,6 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {checkPandaSeriesResult} from '../../apps/api/dist/modules/upcoming/series-result.js';
 import {pinned,sha} from './research-inputs.mjs';
 import {valveMembershipSource} from './series-membership-core.mjs';
+import {auditMapOrder} from './dl30-map-order-audit.mjs';
 
 const sources={
   panda:['dl30-panda-timing-round1-20261202.json','180a1e0f2ad3fbd94db0322b6d9b7a538dc087e6df18366cead6f1d20d167532'],
@@ -82,7 +83,7 @@ export function compareRoundOneMeeting(match,fetchedAt,binding,node,series,check
     ...compareFirstClock(games[0].begin_at,node.reportedSeriesStartAt,first.duration,observations.map(o=>o.endedAt))};
 }
 
-async function replay(directory){
+async function replay(directory,auditOrder=false){
   const [panda,links,checkpoint,fallback,receipt]=await Promise.all(Object.values(sources).map(([file,hash])=>pinned(join(directory,file),hash)));
   assert.equal(sha(panda.page.raw),panda.page.sha256);
   assert.equal(fallback.checkpointSha,sources.checkpoint[1]);
@@ -107,12 +108,38 @@ async function replay(directory){
     const node=one(graph.rows,r=>r.providerSeriesId===binding.series);
     const detail=fallback.rows.filter(r=>r.mapId===node.mapIds[0]);
     assert(detail.length<=1);
-    return compareRoundOneMeeting(match,panda.page.fetchedAt,binding,node,one(grid.series_infos,s=>String(s.series_id)===binding.series),
-      one(checkpoint.matches,m=>m.meetingId===id),detail[0]);
+    const snapshot=one(checkpoint.matches,m=>m.meetingId===id);
+    const result=compareRoundOneMeeting(match,panda.page.fetchedAt,binding,node,one(grid.series_infos,s=>String(s.series_id)===binding.series),
+      snapshot,detail[0]);
+    if(!auditOrder)return result;
+    const games=match.games.filter(g=>g.finished===true).sort((a,b)=>a.position-b.position).map(g=>({...g,
+      winnerId:one(binding.teams,t=>t.panda===String(g.winner.id)).native}));
+    const maps=node.matches.map((m,i)=>{
+      const saved=snapshot.maps[i];
+      assert.equal(saved.mapId,m.id);
+      if(saved.endedAt)return {...m,end:saved.endedAt,observedAt:saved.detailsObservedAt,source:'Valve'};
+      const row=one(fallback.rows,r=>r.mapId===m.id && r.meetingId===id);
+      assert.equal(row.valve.nodeId,node.nodeId);
+      assert(same(row.valve.teamIds.toSorted(),node.teams.toSorted()));
+      assert(row.valve.duration===m.duration && row.valve.winnerTeamId===m.winner);
+      const protocol=row.openDota;
+      if(!protocol?.complete || !protocol.matchingResult || !protocol.durationMatches)return m;
+      return {...m,end:protocol.endedAt,observedAt:protocol.fetchedAt,source:'OpenDota'};
+    });
+    const status=auditMapOrder(games,maps);
+    const swaps=[];
+    for(let i=0;i<maps.length;i++)for(let j=i+1;j<maps.length;j++){
+      const permuted=[...maps];
+      [permuted[i],permuted[j]]=[permuted[j],permuted[i]];
+      swaps.push(auditMapOrder(games,permuted));
+    }
+    return {...result,mapOrder:{status,swaps,maps:maps.map(({id,source},i)=>({
+      id,source:source??null,durationMatches:games[i].length===maps[i].duration
+    }))}};
   });
   assert.equal(new Set(rows.map(r=>r.seriesId)).size,rows.length);
-  return {format:'dl30-round1-series-result-crosscheck-v1',pandaFetchedAt:panda.page.fetchedAt,
+  return {format:auditOrder?'dl30-round1-map-order-audit-v1':'dl30-round1-series-result-crosscheck-v1',pandaFetchedAt:panda.page.fetchedAt,
     graphFetchedAt:receipt.fetchedAt,graphSha256:receipt.bodySha256,sources,rows};
 }
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href)
-  console.log(JSON.stringify(await replay(process.argv[2]??'.tools'),null,2));
+  console.log(JSON.stringify(await replay(process.argv[2]??'.tools',process.argv[3]==='--map-order'),null,2));
