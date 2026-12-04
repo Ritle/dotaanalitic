@@ -5,6 +5,7 @@ import {ScheduleCacheDataSchema,scheduleFreshnessReason,schedulePageEndpoint} fr
 import {sha} from './research-inputs.mjs';
 import {evidenceMicros} from './bo3-rolling-core.mjs';
 import {attachHistory,resolveScheduleLineups,selectMeeting} from './prepare-dl30-upcoming-bo3.mjs';
+import {collectFeedScores} from './dl30-feed-scores.mjs';
 
 const utc=expression=>`to_char(${expression} AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`;
 const lastPage='SELECT id FROM schedule_feed.pages ORDER BY fetched_at DESC LIMIT 1';
@@ -106,7 +107,8 @@ export async function runFeedInputs(registryUrl){
     await db.connect();
     const {rows:[lock]}=await db.query('SELECT pg_try_advisory_lock(304091,2) AS held');
     if(!lock.held)return {reason:'already_running'};
-    return await collectFeedInputs(db,async()=>decodeHistory(await readRegistryBlob(registryUrl,
+    const inputs=await collectFeedInputs(db,async()=>decodeHistory(await readRegistryBlob(registryUrl,
       historyRevision.artifactSha256,historyRevision.compressedBytes)));
+    return {...inputs,researchScores:await collectFeedScores(db)};
   }finally{await db.end();}
 }

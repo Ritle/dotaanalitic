@@ -14,8 +14,13 @@ END $$;
 GRANT "dota-bo3-reader" TO "dota-bo3-prepare";
 SET LOCAL ROLE dota_operations_loader;
 \ir feed-bo3-table.sql
+\ir feed-bo3-scores.sql
 GRANT USAGE ON SCHEMA schedule_feed TO "dota-bo3-prepare";
 GRANT SELECT ON schedule_feed.pages TO "dota-bo3-prepare";
 GRANT SELECT,INSERT ON schedule_feed.bo3_inputs TO "dota-bo3-prepare";
 GRANT SELECT ON schedule_feed.bo3_inputs TO dota_registry_pc1,dota_registry_pc2,dota_operations_sync;
+GRANT SELECT ON schedule_feed.pair_observations TO "dota-bo3-prepare";
+GRANT SELECT,INSERT ON schedule_feed.bo3_research_scores TO "dota-bo3-prepare";
+GRANT SELECT,INSERT(score_id) ON schedule_feed.bo3_score_witnesses TO "dota-bo3-prepare";
+GRANT SELECT ON schedule_feed.bo3_research_scores,schedule_feed.bo3_score_witnesses TO dota_registry_pc1,dota_registry_pc2,dota_operations_sync;
 COMMIT;

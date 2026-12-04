@@ -5,6 +5,7 @@ import {testDatabase} from '../../../tests/helpers/postgres.js';
 import {ScheduleCacheRepository,sql} from '../dist/index.js';
 import {syntheticTargetMatch} from '../../../tests/helpers/schedule-target.js';
 import {collectFeedInputs} from '../../../tools/research/dl30-feed-inputs.mjs';
+import {collectFeedScores} from '../../../tools/research/dl30-feed-scores.mjs';
 import {sha} from '../../../tools/research/research-inputs.mjs';
 
 test('only fresh paired BO3s get a single pre-start receipt for the exact opponents',async()=>{
@@ -16,6 +17,7 @@ test('only fresh paired BO3s get a single pre-start receipt for the exact oppone
     await db.query(`CREATE SCHEMA operations_sync; CREATE TABLE operations_sync.receipts(
       revision bigint PRIMARY KEY,recorded_at timestamptz NOT NULL DEFAULT clock_timestamp()); INSERT INTO operations_sync.receipts(revision) VALUES(1)`);
     await db.query(await ddl('feed-bo3-table.sql'));
+    await db.query(await ddl('feed-bo3-scores.sql'));
     const match=syntheticTargetMatch({eventSeries:{providerEventSeriesId:'11243',name:null},tournament:{providerTournamentId:'22545',name:null}});
     const publish=async(data:typeof match[],age:number)=>{
       const fetchedAt=new Date(Date.now()-age).toISOString();
@@ -43,12 +45,39 @@ test('only fresh paired BO3s get a single pre-start receipt for the exact oppone
     expect(first.timely).toBe(true);
     expect(sha(first.body)).toBe(first.sha256);
     expect(JSON.parse(first.body)).toMatchObject({reason:'TOURNAMENT_ROSTER_MISSING',status:'unavailable',forecastIssued:false,operationalRevision:'2'});
+    const earlierStart=new Date(Date.now()+2000).toISOString();
+    await publish([{...match,scheduledAt:earlierStart}],0);
+    const interrupted={query:(statement:string,params?:unknown[])=>{
+      if(statement.startsWith('INSERT INTO schedule_feed.bo3_score_witnesses'))throw Error('interrupted after score commit');
+      return db.query(statement,params);
+    }};
+    await expect(collectFeedScores(interrupted)).rejects.toThrow('interrupted after score commit');
+    await db.query('SELECT pg_sleep(greatest(0,extract(epoch FROM $1::timestamptz-clock_timestamp()))+0.02)',[earlierStart]);
+    expect(await collectFeedScores(db)).toEqual({scored:0,skipped:0,witnessed:1,failed:[]});
+    const {rows:[journal]}=await db.query(`SELECT s.body::jsonb AS score,w.observed_at>=s.written_at AS witnessed,
+      w.observed_at<s.start_deadline AS timely,s.written_at<s.start_deadline AS written_before_start
+      FROM schedule_feed.bo3_research_scores s JOIN schedule_feed.bo3_score_witnesses w ON w.score_id=s.id`);
+    expect(journal).toMatchObject({witnessed:true,timely:false,written_before_start:true,score:{inputSha256:first.sha256,reasons:['TOURNAMENT_ROSTER_MISSING'],
+      status:'skipped',researchTeamAWinProbability:null}});
     await publish([{...match,opponents:[...match.opponents].reverse()}],500);
     expect(await collect()).toMatchObject({saved:0,existing:1});
     expect((await db.query(query)).rows).toEqual([first]);
+    expect(await collectFeedScores(db)).toEqual({scored:0,skipped:0,witnessed:0,failed:[]});
     await publish([{...match,opponents:[match.opponents[0]!,{providerTeamId:'76',name:null}]}],0);
     expect(await collect()).toMatchObject({saved:1,existing:0});
     expect((await db.query(query)).rows).toHaveLength(2);
+    // Replace the opponent after the pending input is read but before its score is inserted.
+    const redrawn={query:async(statement:string,params?:unknown[])=>{
+      const result=await db.query(statement,params);
+      if(statement.startsWith('SELECT i.meeting_id')){
+        expect(result.rowCount).toBe(1);
+        await publish([{...match,opponents:[match.opponents[0]!,{providerTeamId:'77',name:null}]}],0);
+      }
+      return result;
+    }};
+    expect(await collectFeedScores(redrawn)).toEqual({scored:0,skipped:0,witnessed:0,failed:[]});
+    await expect(db.query('UPDATE schedule_feed.bo3_research_scores SET body=body')).rejects.toThrow();
+    await expect(db.query('TRUNCATE schedule_feed.bo3_score_witnesses')).rejects.toThrow();
     // Both rosters exist. A future owner decision must not shadow the missing binding.
     const roster=new ScheduleCacheRepository(tmp.db),sourceKey='tournament:22545';
     await roster.publish(sourceKey,(await roster.claim(sourceKey))!,{
