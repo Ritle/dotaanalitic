@@ -6,7 +6,7 @@ import {PostgresProviderBudget} from '../../packages/ingestion/dist/quota.js';
 import {archiveLimits} from './conditional-blob-archive.mjs';
 import {inspectDl30Collection} from './inspect-dl30-collection.mjs';
 
-const Request = z.object({
+export const FirstLeagueRequest = z.object({
   registrationSha256: z.string().regex(/^[0-9a-f]{64}$/),
   operationId: z.string().uuid().transform(value => value.toLowerCase())
 }).strict();
@@ -27,17 +27,22 @@ async function retained(db, registrationSha256, operationId) {
   };
 }
 
-async function captureLeague(db, {operationId, endpoint, leagueId}, fetchProvider, signal) {
-  const budget = new PostgresProviderBudget(db);
-  let httpStatus = null, body = null, failure = null;
-  const client = new OpenDotaClient({attempts: 1, maxRequests: 1, maxWaitMs: 0, maxResponseBytes: archiveLimits.bodyBytes}, {
+export async function captureFirstLeague(db, {endpoint, leagueId}, fetchProvider, signal, canDispatch) {
+  return captureLeagueResponse({endpoint,leagueId},fetchProvider,signal,canDispatch,new PostgresProviderBudget(db));
+}
+
+export async function captureLeagueResponse({endpoint,leagueId},fetchProvider,signal,canDispatch,budget,apiKey) {
+  let httpStatus = null, body = null, failure = null, retryAfterMs = null;
+  const client = new OpenDotaClient({attempts: 1, maxRequests: 1, maxWaitMs: 0, maxResponseBytes: archiveLimits.bodyBytes,apiKey}, {
     signal,
     budget: {
       async beforeRequest() {
         const permit = await budget.claim();
-        if (!permit.allowed) throw new OpenDotaError('source_rate_limited', null, null, permit.retryAfterMs);
-        const {rows: [row]} = await sql`SELECT dl30_first_request_in_window(${operationId}::uuid) AS allowed`.execute(db);
-        if (!row.allowed) {
+        if (!permit.allowed) {
+          retryAfterMs = permit.retryAfterMs;
+          throw new OpenDotaError('source_rate_limited', null, null, retryAfterMs);
+        }
+        if (!await canDispatch()) {
           failure = 'collection_window_or_reservation_closed';
           throw Error(failure);
         }
@@ -82,11 +87,11 @@ async function captureLeague(db, {operationId, endpoint, leagueId}, fetchProvide
   } catch (error) {
     failure ??= signal.aborted ? 'transport_cancelled' : error instanceof OpenDotaError ? error.code : 'transport_guard_failed';
   }
-  return {httpStatus, body, failure};
+  return {httpStatus, body, failure,...(retryAfterMs===null?{}:{retryAfterMs})};
 }
 
 export async function collectDl30FirstLeague(db, raw, {fetchProvider = globalThis.fetch, signal: callerSignal} = {}) {
-  const {registrationSha256, operationId} = Request.parse(raw);
+  const {registrationSha256, operationId} = FirstLeagueRequest.parse(raw);
   const preview = await inspectDl30Collection(db);
   if (preview.registrationSha256 !== registrationSha256 || !preview.registeredAt) return {status: 'registration_receipt_required'};
   const prior = await retained(db, registrationSha256, operationId);
@@ -106,7 +111,10 @@ export async function collectDl30FirstLeague(db, raw, {fetchProvider = globalThi
   });
   if (!reserved.rows.length) return retained(db, registrationSha256, operationId);
 
-  const {httpStatus, body, failure} = await captureLeague(db, {operationId, endpoint, leagueId: preview.leagueId}, fetchProvider, signal);
+  const {httpStatus, body, failure} = await captureFirstLeague(db, {endpoint, leagueId: preview.leagueId}, fetchProvider, signal, async () => {
+    const {rows: [row]} = await sql`SELECT dl30_first_request_in_window(${operationId}::uuid) AS allowed`.execute(db);
+    return row.allowed;
+  });
   await db.transaction().execute(async tx => {
     await sql`SET LOCAL synchronous_commit='on'`.execute(tx);
     await sql`INSERT INTO dl30_first_responses(operation_id,http_status,result_code,body)

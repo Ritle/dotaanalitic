@@ -1,3 +1,5 @@
+import {randomUUID} from 'node:crypto';
+import {collectDl31FirstLeague} from '../../../tools/research/dl31-first-collection.mjs';
 import {readFile} from 'node:fs/promises';
 import {afterEach,beforeEach,expect,it} from 'vitest';
 import {testDatabase} from '../../../tests/helpers/postgres.js';
@@ -108,4 +110,61 @@ it('rechecks new local history after the plan was committed',async () => {
     return r;
   })).rejects.toThrow('dl31_inventory_changed');
   expect(await dl31ReceiptStatus(database.db)).toMatchObject({status:'not_registered'});
+});
+
+it('archives one exact response only for a committed receipt and the registered league',async () => {
+  const plan = await fixture(), operationId = randomUUID();
+  const request = {registrationSha256:plan.digest!,operationId};
+  const start = Date.parse(firstStart)/1000;
+  const bytes = JSON.stringify([
+    {match_id:'9007199254740993',start_time:start,series_id:17,leagueid:200,radiant_win:true,duration:1900},
+    {match_id:71,leagueid:201},
+    {match_id:72,start_time:start+1,series_id:0},
+  ],null,2)+'\n';
+  let calls = 0;
+  const run = (input = request) => collectDl31FirstLeague(database.db,input,{fetchProvider:async (url:URL) => {
+    calls++;
+    expect(url.href).toBe('https://api.opendota.com/api/leagues/200/matches');
+    expect(await run()).toMatchObject({status:'inflight_outcome_unknown',operationId});
+    return new Response(bytes);
+  }});
+  expect(await run()).toEqual({status:'registration_receipt_required'});
+  await registerDl31(database.db,owner,plan.digest,()=>plan);
+  expect(await run()).toEqual({status:'collection_window_closed'});
+  await clock(firstStart);
+  expect(await run({...request,registrationSha256:sha('incorrect')})).toEqual({status:'registration_receipt_required'});
+  await expect(sql`INSERT INTO dl31_first_requests(registration_sha256,operation_id,endpoint)
+    VALUES(${plan.digest},${operationId}::uuid,'/leagues/300/matches')`.execute(database.db))
+    .rejects.toThrow('dl31_collection_receipt_required');
+  const [a,b] = await Promise.all([run(),run()]);
+  const saved = [a,b].find(item => item.status === 'archived');
+  expect(saved).toMatchObject({status:'archived',operationId,httpStatus:200,validationCode:null,bodySha256:sha(bytes)});
+  expect((await sql<{body:Buffer}>`SELECT body FROM dl31_first_responses`.execute(database.db)).rows[0]!.body.toString()).toBe(bytes);
+  await clock('2027-02-02T00:00:00.000Z');
+  expect(await run()).toEqual(saved);
+  expect(await run({...request,operationId:randomUUID()})).toMatchObject({status:'operation_already_reserved',operationId});
+  expect(calls).toBe(1);
+  await expect(sql`DELETE FROM dl31_first_responses`.execute(database.db)).rejects.toThrow('dl31_collection_immutable');
+});
+
+it('retains the reservation after an interrupted response write and refuses a duplicate network request',async () => {
+  const plan = await fixture();
+  await registerDl31(database.db,owner,plan.digest,()=>plan);
+  await clock('2027-02-02T00:00:00.000Z');
+  const request = {registrationSha256:plan.digest!,operationId:randomUUID()};
+  let calls = 0;
+  const run = () => collectDl31FirstLeague(database.db,request,{fetchProvider:async () => {
+    calls++;
+    return new Response('[]');
+  }});
+  expect(await run()).toEqual({status:'collection_window_closed'});
+  await clock(firstStart);
+  await sql`CREATE FUNCTION reject_fixture_response() RETURNS trigger LANGUAGE plpgsql
+    AS $$ BEGIN RAISE EXCEPTION 'fixture_response_write_failed'; END; $$`.execute(database.db);
+  await sql`CREATE TRIGGER reject_fixture_response BEFORE INSERT ON dl31_first_responses
+    FOR EACH ROW EXECUTE FUNCTION reject_fixture_response()`.execute(database.db);
+  await expect(run()).rejects.toThrow('fixture_response_write_failed');
+  await sql`DROP TRIGGER reject_fixture_response ON dl31_first_responses`.execute(database.db);
+  expect(await run()).toMatchObject({status:'inflight_outcome_unknown',operationId:request.operationId});
+  expect(calls).toBe(1);
 });
