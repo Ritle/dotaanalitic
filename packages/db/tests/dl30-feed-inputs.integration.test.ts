@@ -1,0 +1,81 @@
+import {readFile} from 'node:fs/promises';
+import pg from 'pg';
+import {expect,test} from 'vitest';
+import {testDatabase} from '../../../tests/helpers/postgres.js';
+import {ScheduleCacheRepository,sql} from '../dist/index.js';
+import {syntheticTargetMatch} from '../../../tests/helpers/schedule-target.js';
+import {collectFeedInputs} from '../../../tools/research/dl30-feed-inputs.mjs';
+import {sha} from '../../../tools/research/research-inputs.mjs';
+
+test('only fresh paired BO3s get a single pre-start receipt for the exact opponents',async()=>{
+  const tmp=await testDatabase(),db=new pg.Client({connectionString:tmp.url});
+  try{
+    await db.connect();
+    const ddl=(name:string)=>readFile(new URL('../../../tools/research/'+name,import.meta.url),'utf8');
+    await db.query(await ddl('schedule-feed.sql'));
+    await db.query(`CREATE SCHEMA operations_sync; CREATE TABLE operations_sync.receipts(
+      revision bigint PRIMARY KEY,recorded_at timestamptz NOT NULL DEFAULT clock_timestamp()); INSERT INTO operations_sync.receipts(revision) VALUES(1)`);
+    await db.query(await ddl('feed-bo3-table.sql'));
+    const match=syntheticTargetMatch({eventSeries:{providerEventSeriesId:'11243',name:null},tournament:{providerTournamentId:'22545',name:null}});
+    const publish=async(data:typeof match[],age:number)=>{
+      const fetchedAt=new Date(Date.now()-age).toISOString();
+      const body=JSON.stringify({data,source:{provider:'pandascore',adapterVersion:'synthetic',attempts:1,rateLimitRemaining:null,
+        endpoint:'/dota2/matches/upcoming?sort=scheduled_at,id&page=1&per_page=20',knownAt:null,fetchedAt,payloadSha256:'0'.repeat(64)}});
+      await db.query('INSERT INTO schedule_feed.pages(fetched_at,snapshot_text,snapshot_sha256) VALUES($1,$2,$3)',[fetchedAt,body,sha(body)]);
+    };
+    const collect=()=>collectFeedInputs(db,()=>{throw Error('unexpected history read');},()=>{throw Error('unexpected registry read');});
+    expect(await collect()).toMatchObject({reason:'SCHEDULE_MISSING',saved:0});
+    await publish([match],310000);
+    expect(await collect()).toMatchObject({reason:'SCHEDULE_SOURCE_STALE',saved:0});
+    await publish([match,{...match,providerMatchId:'2',opponents:match.opponents.slice(0,1)},
+      {...match,providerMatchId:'3',scheduledAt:new Date(Date.now()-10000).toISOString()},{...match,providerMatchId:'4',seriesBestOf:5}],1000);
+    // A revision committed after BEGIN but before the first SELECT is visible in PostgreSQL.
+    const racingSync={query:async(statement:string,params?:unknown[])=>{
+      const result=await db.query(statement,params);
+      if(statement.startsWith('BEGIN'))await sql`INSERT INTO operations_sync.receipts(revision) VALUES(2)`.execute(tmp.db);
+      return result;
+    }};
+    expect(await collectFeedInputs(racingSync,()=>{throw Error('unexpected history read');})).toMatchObject({pairs:1,saved:1,failed:[]});
+    expect((await db.query(`SELECT i.cutoff>=r.recorded_at AS available FROM schedule_feed.bo3_inputs i
+      JOIN operations_sync.receipts r ON r.revision=i.revision`)).rows).toEqual([{available:true}]);
+    const query='SELECT body,sha256,prepared_at<scheduled_at AS timely FROM schedule_feed.bo3_inputs ORDER BY team_high';
+    const {rows:[first]}=await db.query(query);
+    expect(first.timely).toBe(true);
+    expect(sha(first.body)).toBe(first.sha256);
+    expect(JSON.parse(first.body)).toMatchObject({reason:'TOURNAMENT_ROSTER_MISSING',status:'unavailable',forecastIssued:false,operationalRevision:'2'});
+    await publish([{...match,opponents:[...match.opponents].reverse()}],500);
+    expect(await collect()).toMatchObject({saved:0,existing:1});
+    expect((await db.query(query)).rows).toEqual([first]);
+    await publish([{...match,opponents:[match.opponents[0]!,{providerTeamId:'76',name:null}]}],0);
+    expect(await collect()).toMatchObject({saved:1,existing:0});
+    expect((await db.query(query)).rows).toHaveLength(2);
+    // Both rosters exist. A future owner decision must not shadow the missing binding.
+    const roster=new ScheduleCacheRepository(tmp.db),sourceKey='tournament:22545';
+    await roster.publish(sourceKey,(await roster.claim(sourceKey))!,{
+      source:{provider:'pandascore',adapterVersion:'synthetic',attempts:1,rateLimitRemaining:null,
+        endpoint:'/tournaments/22545/rosters',knownAt:null,fetchedAt:new Date().toISOString(),payloadSha256:'0'.repeat(64)},
+      data:match.opponents.map(team=>({...team,players:[{providerPlayerId:team.providerTeamId,name:null}]}))
+    },true);
+    await db.query("INSERT INTO teams(id,name) VALUES(1,'Synthetic')");
+    const owner=await db.query("INSERT INTO app_users(login,password_hash) VALUES('synthetic-feed',repeat('x',40)) RETURNING id");
+    await db.query(`INSERT INTO expected_roster_catalogue_bindings(owner_user_id,request_id,provider_team_id,team_id,revision,
+      recorded_at,request,binding) VALUES($1,gen_random_uuid(),74,1,1,clock_timestamp()+interval '1 hour','{}','{"usable":false}')`,[owner.rows[0].id]);
+    await publish([{...match,providerMatchId:'5'}],0);
+    expect(await collect()).toMatchObject({saved:0,failed:[{meetingId:'5'}]});
+    expect((await db.query(query)).rows).toHaveLength(2);
+    const retry=await collectFeedInputs(db,()=>{throw Error('unexpected history read');},async()=>null);
+    expect(retry).toMatchObject({saved:1,failed:[]});
+    const {rows:[missing]}=await db.query('SELECT body::jsonb AS input FROM schedule_feed.bo3_inputs WHERE meeting_id=5');
+    expect(missing.input).toMatchObject({reason:'LINEUP_UNCONFIRMED',reserveStatus:'no_eligible_publication'});
+    const imminent={...match,providerMatchId:'6',scheduledAt:new Date(Date.now()+3000).toISOString()};
+    await publish([imminent],0);
+    const tooLate=await collectFeedInputs(db,()=>{throw Error('unexpected history read');},async()=>{
+      await db.query('SELECT pg_sleep(greatest(0,extract(epoch FROM $1::timestamptz-clock_timestamp()))+0.02)',[imminent.scheduledAt]);
+      return null;
+    });
+    expect(tooLate).toMatchObject({pairs:1,saved:0,expired:1,failed:[]});
+    expect((await db.query('SELECT 1 FROM schedule_feed.bo3_inputs WHERE meeting_id=6')).rowCount).toBe(0);
+    await expect(db.query('UPDATE schedule_feed.bo3_inputs SET body=body')).rejects.toThrow();
+    await expect(db.query('TRUNCATE schedule_feed.bo3_inputs')).rejects.toThrow();
+  }finally{await db.end();await tmp.close();}
+},60000);

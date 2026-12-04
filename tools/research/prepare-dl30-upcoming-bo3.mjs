@@ -78,23 +78,28 @@ export async function readScheduleInputs(db, pageId, requested, readReserve=read
   const {rows:[observed]} = await db.query(`SELECT opponents FROM bo3_readiness_observations
     WHERE schedule_observation_id=$1 AND provider_match_id=$2 AND observed_at=$3::timestamptz`,
     [page.id,meeting.providerMatchId,page.cutoff]);
-  const ids = observed?.opponents.map(s=>s.bindingId).filter(Boolean)??[];
+  return resolveScheduleLineups(db,report,observed?.opponents,page.cutoff,readReserve);
+}
+
+export async function resolveScheduleLineups(db,report,opponents,cutoff,readReserve=readPc2Publication) {
+  const {meeting}=report;
+  const ids = opponents?.map(s=>s.bindingId).filter(Boolean)??[];
   const {rows:bindings} = await db.query(`SELECT id,provider_team_id AS "providerTeamId",team_id AS "teamId",
     to_char(recorded_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS "recordedAt",
     binding->'usable' AS usable,binding->'players' AS players FROM expected_roster_catalogue_bindings WHERE id=ANY($1::bigint[])`,[ids]);
-  const local = selectedSides(meeting,observed?.opponents,bindings,page.cutoff);
-  if (local.reason!=='LINEUP_UNCONFIRMED' || !observed.opponents.every(s=>s.lineupReady || needsReserve(s)))
+  const local = selectedSides(meeting,opponents,bindings,cutoff);
+  if (local.reason!=='LINEUP_UNCONFIRMED' || !opponents.every(s=>s.lineupReady || needsReserve(s)))
     return {...report,...local};
   let publication;
   try {
-    publication = await readReserve(page.cutoff);
+    publication = await readReserve(cutoff);
   } catch {
     return {...report,...local,reserveStatus:'registry_read_failed'};
   }
   if (!publication) return {...report,...local,reserveStatus:'no_eligible_publication'};
   const reserves = new Map();
-  for (const side of observed.opponents.filter(needsReserve)) {
-    const roster = await localRoster(db,side,stage,publication,page.cutoff);
+  for (const side of opponents.filter(needsReserve)) {
+    const roster = await localRoster(db,side,stage,publication,cutoff);
     const reserve = selectReserve(side,publication,roster);
     if (!reserve) {
       let reserveStatus = 'five_not_verified';
@@ -105,7 +110,7 @@ export async function readScheduleInputs(db, pageId, requested, readReserve=read
     }
     reserves.set(side.providerTeamId,reserve);
   }
-  return {...report,...selectedSides(meeting,observed.opponents,bindings,page.cutoff,reserves)};
+  return {...report,...selectedSides(meeting,opponents,bindings,cutoff,reserves)};
 }
 
 export async function rebuildPreparationHistory() {
@@ -128,7 +133,7 @@ export function loadPreparationHistory() {
 export async function attachHistory(report, load=loadPreparationHistory) {
   if (!report.sides) return {...report,status:report.status??'unavailable'};
   const {candidate,frozenAt,history} = await load();
-  const cutoff = evidenceMicros(report.page.cutoff);
+  const cutoff = evidenceMicros(report.inputCutoff??report.page.cutoff);
   assert(BigInt(history.snapshotAtUs)<cutoff);
   const [a,b] = report.sides;
   const hasReserve = report.sides.some(side=>side.publicationSha256);

@@ -1,0 +1,17 @@
+[Unit]
+Description=Prepare a pre-start input for DreamLeague BO3 pairs from the VPS schedule
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=dota-bo3-prepare
+Group=dota-bo3-prepare
+Environment="RESEARCH_DATABASE_URL=postgresql://dota-bo3-prepare@localhost/dota_registry?host=/var/run/postgresql"
+ExecStart=/opt/dota-dl30-runtime/bin/node /opt/dota-dl30/controls/feed-inputs/run-dl30-feed-inputs.mjs
+TimeoutStartSec=120
+UMask=0077
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_UNIX
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
