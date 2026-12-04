@@ -156,8 +156,11 @@ if(showSummary){
       NOT_BEFORE_SCHEDULE:'Прогноз зафиксирован после времени в расписании или в момент старта',
       NO_FAVORITE:'Вероятности равны',VERDICT_UNAVAILABLE:'Не удалось определить вердикт',
       MULTIPLE_PAIRINGS:'Один ID относится к разным парам',SCORE_SKIPPED:'Модель пропустила расчёт'};
+    const methods={opendota_intervals:'Интервалы OpenDota',map_durations:'Длительности карт'};
     console.table(summary.matches.map(match=>({'Серия':match.meetingId,'Команды':match.teams,
       'Фаворит модели':match.favorite??'—','Победитель BO3':match.winner??'—','Прогноз':statuses[match.status],
+      'Сверка порядка':methods[match.orderMethod]??'—',
+      'Протоколы':match.receiptProgress?match.receiptProgress.received+'/'+match.receiptProgress.required:'—',
       'Причина':match.reasons.map(reason=>Object.hasOwn(reasons,reason)?reasons[reason]:reason).join(', ')||'—'})));
   }
 }else if(showLineups){

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {receiptOrderPolicy} from './dl30-receipt-order.mjs';
 
 function forecastStatus(entry){
   if(entry.scoreStatus==='skipped')return 'skipped';
@@ -22,8 +23,18 @@ function seriesDetail(entries,status,lineup){
   const name=(row,id)=>row.names?.[id] || id;
   const pairings=entries.map(row=>[name(row,row.teamA),name(row,row.teamB)].join(' — '));
   const detail={meetingId:entry.meetingId,teams:pairings.join(' / '),status,lineup,
-    favorite:null,winner:null,reasons:[]};
+    favorite:null,winner:null,reasons:[],orderMethod:null,receiptProgress:null};
   if(entries.length!==1)return {...detail,reasons:['MULTIPLE_PAIRINGS']};
+
+  if(entry.status==='verified_provider_result'){
+    if(entry.mapOrderPolicy===receiptOrderPolicy){
+      detail.orderMethod='opendota_intervals';
+      const required=entry.providerGameIds.length;
+      assert(required>=2 && required<=3 && Number.isInteger(entry.mapReceipts) &&
+        entry.mapReceipts>=0 && entry.mapReceipts<=required);
+      detail.receiptProgress={received:entry.mapReceipts,required};
+    }else if(entry.valveState==='corroborated' && !entry.mapOrderPolicy)detail.orderMethod='map_durations';
+  }
 
   const probability=entry.teamAProbability;
   if(entry.scoreStatus==='scored' && Number.isFinite(probability) && probability!==0.5)

@@ -47,7 +47,7 @@ test('meeting rows use frozen team identities and distinguish unconfirmed result
     row('6',teams),row('6',{...teams,teamB:'3'})
   ]);
   assert.deepEqual(matches[0],{meetingId:'1',teams:'First — Second',status:'incorrect',lineup:'matched',
-    favorite:'Second',winner:'First',reasons:[]});
+    favorite:'Second',winner:'First',reasons:[],orderMethod:'map_durations',receiptProgress:null});
   assert.deepEqual(matches.slice(1).map(({status,favorite,winner,reasons})=>[status,favorite,winner,reasons]),[
     ['pending','Second',null,['first_map_detail_pending']],
     ['skipped',null,'First',['INSUFFICIENT_PLAYER_HISTORY']],
@@ -55,4 +55,14 @@ test('meeting rows use frozen team identities and distinguish unconfirmed result
     ['pending','Second',null,['running']],
     ['excluded',null,null,['MULTIPLE_PAIRINGS']]
   ]);
+});
+
+test('reserve progress counts played maps and distinguishes zero receipts from an unused policy',()=>{
+  const reserve={mapOrderPolicy:'opendota-map-intervals-v1',providerGameIds:['10','11'],mapReceipts:2};
+  const {matches}=summarize([row('1',reserve),row('2',{...reserve,valveState:'map_order_unconfirmed',mapReceipts:0}),
+    row('3',{...reserve,providerGameIds:['1','2','3'],valveState:'map_order_unconfirmed',mapReceipts:2}),
+    row('4',{valveState:'map_order_unconfirmed'})]);
+  assert.deepEqual(matches.map(m=>[m.orderMethod,m.receiptProgress]),[
+    ['opendota_intervals',{received:2,required:2}],['opendota_intervals',{received:0,required:2}],
+    ['opendota_intervals',{received:2,required:3}],[null,null]]);
 });
