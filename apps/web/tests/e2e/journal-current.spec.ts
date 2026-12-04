@@ -95,6 +95,43 @@ test('current feed shows a new probability without report creation and keeps arc
  await expect(card).toContainText('Результат не проверен');expect(writes).toBe(0);expect(errors).toEqual([]);
 });
 
+test('research BO3 explains a first-map conflict until it is corroborated',async({page})=>{
+ const empty={series:0,correct:0,incorrect:0,pending:0,skipped:0,excluded:0,evaluated:0,accuracy:null,brierScore:null,brierBaseline:null};
+ const pending={...empty,series:1,pending:1};
+ let corroborated=false;
+ await page.route('**/health',r=>r.fulfill({json:{status:'ok'}}));
+ await page.route('**/api/v1/**',r=>{
+  const path=new URL(r.request().url()).pathname;
+  if(path.endsWith('/auth/me'))return r.fulfill({json:{owner:{id:journalViewFixture().requestId,login:'synthetic'},
+    expiresAt:'2099-01-01T00:00:00.000Z',csrfToken:'synthetic'}});
+  if(path.endsWith('/auth/access'))return r.fulfill({json:{role:'owner',canManageLineups:true}});
+  if(path.endsWith('/research-bo3')){
+   const lineup=corroborated?'matched':'unconfirmed';
+   return r.fulfill({json:{status:'available',summary:{candidateId:'synthetic-bo3',specSha256:'c'.repeat(64),
+    latestEvidenceAt:null,total:pending,byLineup:{matched:empty,account_difference:empty,unconfirmed:empty,[lineup]:pending},
+    matches:[{meetingId:'1000',teams:'Synthetic A — Synthetic B',status:'pending',lineup,
+     favorite:null,favoriteProbability:null,winner:null,score:null,verifiedAt:null,orderMethod:null,receiptProgress:null,
+     reasons:[corroborated?'running':'first_map_binding_conflict']}]}}});
+  }
+  if(path.endsWith('/current'))return r.fulfill({json:{readAt:'2026-12-04T19:00:00.000Z',items:[],nextCursor:null}});
+  if(path.endsWith('/series'))return r.fulfill({json:{items:[],nextCursor:null}});
+  return r.fulfill({json:{items:[],nextBeforeRevision:null}});
+ });
+ await page.goto('/forecast-journal');
+ const research=page.getByRole('region',{name:'Исследовательские BO3 · DreamLeague',exact:true});
+ const row=research.getByRole('row').filter({hasText:'Synthetic A — Synthetic B'});
+ const explanation='Источники расходятся по первой карте';
+ await expect(row).toContainText(explanation);
+ await expect(row).toContainText('Пятёрки не сверены');
+ corroborated=true;
+ await research.getByRole('button',{name:'Обновить исследование'}).click();
+ await expect(row).toContainText('Обе пятёрки совпали');
+ await expect(row).not.toContainText(explanation);
+ await expect(row).toContainText('Серия идёт');
+ await expect(row).toContainText('Ожидает проверки');
+ await expect(row).not.toContainText(/Победитель|Сверено|до старта/);
+});
+
 test('BO3 shows an empty state, then one row with lazily loaded versions',async({page})=>{
  const checkedAt='2026-11-27T09:00:00.000Z',matchId='9007199254742999';
  const team=(providerTeamId:string,name:string|null)=>({providerTeamId,name,catalogueBindingId:null,roleTemplateId:null});

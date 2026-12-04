@@ -84,3 +84,21 @@ test('reserve progress counts played maps and distinguishes zero receipts from a
     ['opendota_intervals',{received:2,required:2}],['opendota_intervals',{received:0,required:2}],
     ['opendota_intervals',{received:2,required:3}],[null,null]]);
 });
+
+test('a running first-map conflict is visible until corroboration without changing the series verdict',()=>{
+  const running={status:'unresolved',meetingStatus:'running',reason:'SERIES_NOT_FINISHED',lineups:undefined};
+  const project=(state,changes={})=>summarize([row('1',{...running,runningFirstMap:{state},...changes})]);
+  const conflict=project('first_map_binding_conflict');
+  const resolved=project('corroborated',{lineups:{status:'matched'}});
+  assert.deepEqual(conflict.total,resolved.total);
+  assert.deepEqual(conflict.matches[0].reasons,['first_map_binding_conflict']);
+  assert.deepEqual(resolved.matches[0].reasons,['running']);
+  assert.equal(conflict.matches[0].lineup,'unconfirmed');
+  assert.equal(resolved.matches[0].lineup,'matched');
+  for(const {matches:[match]} of [conflict,resolved]){
+    assert.equal(match.status,'pending');
+    assert.equal(match.score,null);
+    assert.equal(match.favoriteProbability,null);
+  }
+  assert.deepEqual(project('first_map_binding_conflict',{scoreStatus:'skipped'}).matches[0].reasons,['SCORE_SKIPPED']);
+});

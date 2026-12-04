@@ -58,8 +58,11 @@ function seriesDetail(entries,status,lineup){
   }
 
   if(status==='skipped')detail.reasons=entry.scoreReasons?.length?entry.scoreReasons:['SCORE_SKIPPED'];
-  else if(status==='pending')detail.reasons=[entry.status==='verified_provider_result'?
-    entry.valveState??'VALVE_CHECK_PENDING':entry.meetingStatus??entry.reason??'AWAITING_OBSERVATION'];
+  else if(status==='pending'){
+    const firstMapConflict=entry.meetingStatus==='running' && entry.runningFirstMap?.state==='first_map_binding_conflict';
+    detail.reasons=[entry.status==='verified_provider_result'?entry.valveState??'VALVE_CHECK_PENDING':
+      firstMapConflict?'first_map_binding_conflict':entry.meetingStatus??entry.reason??'AWAITING_OBSERVATION'];
+  }
   else if(status==='excluded')detail.reasons=[entry.reason==='TIMELY_CROSSCHECKED_RESULT'?
     (probability===0.5?'NO_FAVORITE':'VERDICT_UNAVAILABLE'):entry.meetingStatus??entry.reason??'VERDICT_UNAVAILABLE'];
   return detail;
