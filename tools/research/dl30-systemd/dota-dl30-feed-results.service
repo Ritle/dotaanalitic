@@ -1,6 +1,7 @@
 [Unit]
 Description=Link DreamLeague BO3 research journal entries to PandaScore series results
-After=postgresql.service network-online.target
+Wants=dota-dl30-valve-index.service
+After=postgresql.service network-online.target dota-dl30-valve-index.service
 
 [Service]
 Type=oneshot

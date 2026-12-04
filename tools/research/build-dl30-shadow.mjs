@@ -23,7 +23,7 @@ const files=[[library,result.outputFiles[0].contents]];
 if(mode==='inputs'||mode==='shadow')files.push([launcher,await readFile(join(root,'tools/research',launcher))]);
 if(mode!=='shadow'){
   const support=mode==='results'?['feed-bo3-results.sql','install-dl30-feed-results.sql','install-dl30-feed-results.sh',
-    'dl30-systemd/dota-dl30-feed-results.service','dl30-systemd/dota-dl30-feed-results.timer']:
+    'dl30-systemd/dota-dl30-valve-index.service','dl30-systemd/dota-dl30-feed-results.service','dl30-systemd/dota-dl30-feed-results.timer']:
     mode==='inputs'?['dl30-feed-inputs.sql','feed-bo3-table.sql','feed-bo3-scores.sql','install-dl30-feed-inputs.sh','dl30-systemd/dota-dl30-feed-inputs.service',
     'dl30-systemd/prepare-on-schedule.conf']:['schedule-feed.sql','schedule-feed-role.sql','install-schedule-feed.sql','install-schedule-feed.sh',
     'dl30-systemd/dota-pandascore-schedule.service','dl30-systemd/dota-pandascore-schedule.timer'];

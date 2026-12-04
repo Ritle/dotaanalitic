@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {checkPandaSeriesResult} from '../../apps/api/dist/modules/upcoming/series-result.js';
 import {evidenceMicros} from './bo3-rolling-core.mjs';
 import {sha} from './research-inputs.mjs';
+import {applyValveEvidence,selectValveEvidence} from './dl30-valve-results.mjs';
 
 export const tournamentId='22545';
 const endpoint='/tournaments/'+tournamentId+'/matches?sort=id&per_page=100&page=1';
@@ -35,7 +36,7 @@ export function linkSeriesResult({score,witness,deadline},match,fetchedAt){
 
 const utc=field=>`to_char(${field} AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`;
 
-export async function collectSeriesResults(db,fetchPage){
+export async function collectSeriesResults(db,fetchPage,loadIndex=async()=>null){
   // Separate client for the provider budget. The lock serializes observations and their revisions.
   await db.query('BEGIN');
   try{
@@ -54,15 +55,21 @@ export async function collectSeriesResults(db,fetchPage){
         const matches=new Map(data.map(m=>[String(m.id),m]));
         assert.equal(matches.size,data.length);
         summary.status='checked';
+        summary.corroborated=0;
+        const index=await loadIndex();
         for(const row of rows){
           assert.equal(sha(row.body),row.sha256);
           const score=JSON.parse(row.body);
           const match=matches.get(score.meetingId)??null;
-          const link=linkSeriesResult({score,witness:row.witness,deadline:row.deadline},match,source.fetchedAt);
+          const target={score,witness:row.witness,deadline:row.deadline};
+          const provider=linkSeriesResult(target,match,source.fetchedAt);
+          const valve=provider.status==='verified_provider_result'?selectValveEvidence(index,data,score):null;
+          const link=applyValveEvidence(provider,target,match,valve);
           if(link.status==='verified_provider_result')summary.verified++;
+          if(link.valveState==='corroborated')summary.corroborated++;
           const body=JSON.stringify(link);
           if(body===row.link_text)continue;
-          const evidence=JSON.stringify({source,match,witness:row.witness,deadline:row.deadline,scoreSha256:row.sha256});
+          const evidence=JSON.stringify({source,match,witness:row.witness,deadline:row.deadline,scoreSha256:row.sha256,valve});
           await db.query(`INSERT INTO schedule_feed.bo3_result_revisions(score_id,fetched_at,link_text,evidence_text,evidence_sha256)
             VALUES($1,$2,$3,$4,$5)`,[row.id,source.fetchedAt,body,evidence,sha(evidence)]);
           summary.revisions++;

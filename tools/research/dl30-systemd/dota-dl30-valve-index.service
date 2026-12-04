@@ -1,0 +1,18 @@
+[Unit]
+Description=Project DreamLeague series and first-map clocks from archived Valve receipts
+
+[Service]
+Type=oneshot
+User=dota-dl30
+Group=dota-schedule
+RuntimeDirectory=dota-dl30-valve-index
+RuntimeDirectoryPreserve=yes
+RuntimeDirectoryMode=0750
+ExecStart=/opt/dota-dl30-runtime/bin/node /opt/dota-dl30/controls/feed-results/run-dl30-feed-results.mjs --project-valve
+TimeoutStartSec=90
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateNetwork=true
