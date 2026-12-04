@@ -72,7 +72,10 @@ const visibleMatches=computed(()=>(summary.value?.matches??[]).filter(match=>
             </thead>
             <tbody>
               <tr v-for="match in visibleMatches" :key="match.meetingId">
-                <th scope="row">{{match.teams}}<small>{{lineupLabels[match.lineup]}}</small></th><td>{{match.favorite??'—'}}</td>
+                <th scope="row">{{match.teams}}<small>{{lineupLabels[match.lineup]}}</small></th>
+                <td>{{match.favorite??'—'}}
+                  <small v-if="match.favoriteProbability!==null">{{metricLabel(match.favoriteProbability,true)}} до старта</small>
+                </td>
                 <td>
                   <strong v-if="match.score">{{match.score.teamA}}:{{match.score.teamB}}</strong>
                   <span v-else>—</span>

@@ -23,9 +23,9 @@ test('current feed shows a new probability without report creation and keeps arc
     latestEvidenceAt:'2026-12-04T12:15:00Z',total:totals,
     byLineup:{matched:{...totals,series:1,pending:0},account_difference:{...empty,series:1,pending:1},unconfirmed:empty},
     matches:[{meetingId:'1000',teams:'Synthetic A — Synthetic B',status:'pending',lineup:'account_difference',
-     favorite:'Synthetic A',winner:null,reasons:['first_map_detail_pending'],orderMethod:'opendota_intervals',
+     favorite:'Synthetic A',favoriteProbability:null,winner:null,reasons:['first_map_detail_pending'],orderMethod:'opendota_intervals',
      receiptProgress:{received:1,required:2},score:null,verifiedAt:null},
-    {meetingId:'1001',teams:'Synthetic C — Synthetic D',status:'correct',lineup:'matched',favorite:'Synthetic D',
+    {meetingId:'1001',teams:'Synthetic C — Synthetic D',status:'correct',lineup:'matched',favorite:'Synthetic D',favoriteProbability:0.6,
      winner:'Synthetic D',reasons:[],orderMethod:'map_durations',receiptProgress:null,score:{teamA:1,teamB:2},
      verifiedAt:'2026-12-04T12:15:00Z'}]}}});
   }
@@ -46,10 +46,12 @@ test('current feed shows a new probability without report creation and keeps arc
  await expect(researchRow).toContainText('Интервалы OpenDota');
  await expect(researchRow).toContainText('1/2');
  await expect(researchRow).not.toContainText('Сверено');
+ await expect(researchRow).not.toContainText('до старта');
  const completed=research.getByRole('row').filter({hasText:'Synthetic C — Synthetic D'});
  await expect(completed).toContainText('1:2');
  await expect(completed).toContainText('Победитель Synthetic D');
  await expect(completed).toContainText('Сверено');
+ await expect(completed.getByRole('cell',{name:/Synthetic D.*до старта/})).toContainText(/60\s*% до старта/);
  const verdict=research.getByLabel('Вердикт',{exact:true});
  await verdict.selectOption('pending');
  await expect(researchRow).toBeVisible();

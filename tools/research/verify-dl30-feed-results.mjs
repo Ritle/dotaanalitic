@@ -92,7 +92,9 @@ if(showSummary){
     'Ожидают проверки':r.pending,'Без прогноза':r.skipped,'Исключено':r.excluded})));
   if(summary.matches.length){
     console.table(summary.matches.map(match=>({'Серия':match.meetingId,'Команды':match.teams,
-      'Фаворит модели':match.favorite??'—','Победитель BO3':match.winner??'—','Прогноз':researchBO3Statuses[match.status],
+      'Фаворит модели':match.favorite??'—',
+      'Шанс фаворита':match.favoriteProbability===null?'—':percent.format(match.favoriteProbability),
+      'Победитель BO3':match.winner??'—','Прогноз':researchBO3Statuses[match.status],
       'Сверка порядка':researchBO3Methods[match.orderMethod]??'—',
       'Протоколы':match.receiptProgress?match.receiptProgress.received+'/'+match.receiptProgress.required:'—',
       'Причина':match.reasons.map(researchBO3Reason).join(', ')||'—'})));

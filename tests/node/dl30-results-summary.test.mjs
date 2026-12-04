@@ -10,7 +10,7 @@ const row=(meetingId,changes={})=>({...confirmed,meetingId,...changes});
 const summarize=rows=>summarizeBO3(rows,candidate,spec);
 
 test('accuracy counts one timely series verdict and retains all lineup groups in the denominator',()=>{
-  const {total,byLineup,latestEvidenceAt}=summarize([
+  const {total,byLineup,latestEvidenceAt,matches}=summarize([
     row('1'),row('2',{correct:false,winnerTeamId:'200',lineups:{status:'account_difference'}}),
     row('3',{lineups:undefined}),row('4',{status:'unresolved',meetingStatus:'running'}),
     row('5',{valveState:undefined,reason:'TIMELY_PROVIDER_RESULT'}),row('6',{scoreStatus:'skipped'}),
@@ -26,6 +26,7 @@ test('accuracy counts one timely series verdict and retains all lineup groups in
   assert.equal(byLineup.account_difference.accuracy,0);
   assert.equal(byLineup.unconfirmed.accuracy,1);
   assert.equal(latestEvidenceAt,at);
+  assert.deepEqual(matches.map(match=>match.favoriteProbability),[0.75,0.75,0.75,null,null,null,null,null,null,null]);
 });
 
 test('empty samples have no rate and changed opponents cannot count a meeting twice',()=>{
@@ -59,11 +60,12 @@ test('meeting rows use frozen team identities and distinguish unconfirmed result
     row('6',teams),row('6',{...teams,teamB:'3'})
   ]);
   assert.deepEqual(matches[0],{meetingId:'1',teams:'First — Second',status:'incorrect',lineup:'matched',
-    favorite:'Second',winner:'First',score:{teamA:2,teamB:1},verifiedAt:teams.recordedAt,
+    favorite:'Second',favoriteProbability:0.7,winner:'First',score:{teamA:2,teamB:1},verifiedAt:teams.recordedAt,
     reasons:[],orderMethod:'map_durations',receiptProgress:null});
   assert.equal(matches[1].score,null);
   assert.equal(matches[1].verifiedAt,null);
   assert.deepEqual(matches[2].score,{teamA:2,teamB:1});
+  assert(matches.slice(1).every(match=>match.favoriteProbability===null));
   assert.deepEqual(matches.slice(1).map(({status,favorite,winner,reasons})=>[status,favorite,winner,reasons]),[
     ['pending','Second',null,['first_map_detail_pending']],
     ['skipped',null,'First',['INSUFFICIENT_PLAYER_HISTORY']],

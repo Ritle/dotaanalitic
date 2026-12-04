@@ -30,7 +30,7 @@ function seriesDetail(entries,status,lineup){
   const name=(row,id)=>row.names?.[id] || id;
   const pairings=entries.map(row=>[name(row,row.teamA),name(row,row.teamB)].join(' — '));
   const detail={meetingId:entry.meetingId,teams:pairings.join(' / '),status,lineup,
-    favorite:null,winner:null,score:null,verifiedAt:null,reasons:[],orderMethod:null,receiptProgress:null};
+    favorite:null,favoriteProbability:null,winner:null,score:null,verifiedAt:null,reasons:[],orderMethod:null,receiptProgress:null};
   if(entries.length!==1)return {...detail,reasons:['MULTIPLE_PAIRINGS']};
 
   if(entry.status==='verified_provider_result'){
@@ -44,8 +44,12 @@ function seriesDetail(entries,status,lineup){
   }
 
   const probability=entry.teamAProbability;
-  if(entry.scoreStatus==='scored' && Number.isFinite(probability) && probability!==0.5)
-    detail.favorite=name(entry,probability>0.5?entry.teamA:entry.teamB);
+  if(entry.scoreStatus==='scored' && Number.isFinite(probability) && probability!==0.5){
+    const teamAIsFavorite=probability>0.5;
+    detail.favorite=name(entry,teamAIsFavorite?entry.teamA:entry.teamB);
+    if(status==='correct' || status==='incorrect')
+      detail.favoriteProbability=teamAIsFavorite?probability:1-probability;
+  }
   if(entry.status==='verified_provider_result' && entry.valveState==='corroborated' &&
     [entry.teamA,entry.teamB].includes(entry.winnerTeamId) && entry.winnerTeamId){
     detail.winner=name(entry,entry.winnerTeamId);
