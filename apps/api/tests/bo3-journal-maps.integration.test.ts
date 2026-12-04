@@ -22,6 +22,11 @@ test.each([2, 3])('refresh and reread a %i-map BO3 without a first-map target or
     const cookies = login.headers['set-cookie'];
     const cookie = (Array.isArray(cookies) ? cookies : [cookies!]).map(c => c.split(';')[0]).join('; ');
     const headers = {cookie, origin:'http://localhost:5173', 'x-csrf-token':login.json().csrfToken};
+    const researchUrl='/api/v1/forecast-journal/research-bo3';
+    expect((await app.inject({url:researchUrl})).statusCode).toBe(401);
+    const unconfigured=await app.inject({url:researchUrl,headers:{cookie}});
+    expect(unconfigured.json()).toEqual({status:'unavailable',reason:'not_configured'});
+    expect(unconfigured.headers['cache-control']).toBe('no-store');
     await seedPredictionScenario(db);
     await sql`UPDATE teams SET opendota_team_id=CASE id WHEN 11 THEN 111 ELSE 222 END WHERE id IN (11,22)`.execute(db);
     const meeting = syntheticTargetMatch({eventSeries:{providerEventSeriesId:'73', name:'Synthetic edition'}});

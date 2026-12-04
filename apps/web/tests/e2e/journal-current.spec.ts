@@ -2,7 +2,8 @@ import {test,expect} from '@playwright/test';
 import {journalViewFixture} from '../../../../tests/helpers/journal-view';
 import {V1JournalFeedSchema} from '../../../../packages/contracts/dist/journal/feed.js';
 test('current feed shows a new probability without report creation and keeps archive explicit',async({page})=>{
- const archive=journalViewFixture(),row=archive.rows[0]!;let calculated=false,writes=0;
+ const archive=journalViewFixture(),row=archive.rows[0]!;let calculated=false,writes=0,readResearch=0;
+ const totals={series:1,correct:0,incorrect:0,pending:1,skipped:0,excluded:0,evaluated:0,accuracy:null};
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  const response=()=>V1JournalFeedSchema.parse({readAt:'2026-11-16T12:00:00.000Z',items:calculated?[{
   predictionId:row.predictionId,requestId:row.requestId,createdAt:row.createdAt,scenario:{...row.scenario,title:'Новый синтетический прогноз'},target:row.target,
@@ -14,6 +15,16 @@ test('current feed shows a new probability without report creation and keeps arc
   if(url.pathname==='/api/v1/auth/me')return route.fulfill({json:{owner:{id:archive.requestId,login:'synthetic-current'},expiresAt:'2099-01-01T00:00:00.000Z',csrfToken:'synthetic'}});
   if(url.pathname==='/api/v1/auth/access')return route.fulfill({json:{role:'owner',canManageLineups:true}});
   if(url.pathname==='/api/v1/forecast-journal/current')return route.fulfill({json:response()});
+  if(url.pathname==='/api/v1/forecast-journal/research-bo3'){
+   readResearch++;
+   if(readResearch>1)return route.fulfill({json:{status:'unavailable',reason:'source_unavailable'}});
+   return route.fulfill({json:{status:'available',summary:{candidateId:'synthetic-bo3',specSha256:'a'.repeat(64),
+    latestEvidenceAt:'2026-12-04T12:15:00Z',total:totals,
+    byLineup:{matched:totals,account_difference:{...totals,series:0,pending:0},unconfirmed:{...totals,series:0,pending:0}},
+    matches:[{meetingId:'1000',teams:'Synthetic A — Synthetic B',status:'pending',lineup:'matched',
+     favorite:'Synthetic A',winner:null,reasons:['first_map_detail_pending'],orderMethod:'opendota_intervals',
+     receiptProgress:{received:1,required:2}}]}}});
+  }
   if(url.pathname==='/api/v1/forecast-journal/series')return route.fulfill({json:{items:[],nextCursor:null}});
   if(url.pathname==='/api/v1/forecast-journal')return route.fulfill({json:{items:[{requestId:archive.requestId,revision:archive.revision,sha256:archive.sha256,capturedAt:archive.capturedAt,filters:archive.summary.filters,n:1,accuracy:1}],nextBeforeRevision:null}});
   if(url.pathname==='/api/v1/forecast-journal/'+archive.requestId)return route.fulfill({json:archive});
@@ -22,6 +33,17 @@ test('current feed shows a new probability without report creation and keeps arc
  });
  await page.goto('/forecast-journal');const feed=page.getByRole('region',{name:'Текущие прогнозы',exact:true});
  await expect(feed).toContainText('Расчётов пока нет');await expect(page).not.toHaveURL(/report=/);
+ const research=page.getByRole('region',{name:'Исследовательские BO3 · DreamLeague',exact:true});
+ await expect(research).toContainText('проверено 0');
+ const researchRow=research.getByRole('row').filter({hasText:'Synthetic A — Synthetic B'});
+ await expect(researchRow).toContainText('Ожидается протокол карты 1');
+ await expect(researchRow).toContainText('Интервалы OpenDota');
+ await expect(researchRow).toContainText('1/2');
+ await page.setViewportSize({width:360,height:800});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await research.getByRole('button',{name:'Обновить исследование'}).click();
+ await expect(research).toContainText('Общий журнал временно недоступен');
+ await page.setViewportSize({width:1280,height:720});
  calculated=true;await page.reload();
  const card=feed.getByRole('row',{name:'Прогноз: Новый синтетический прогноз',exact:true});
  await expect(card).toContainText('Результат не проверен');await expect(card).toContainText('61');await expect(card).toContainText('Synthetic A');

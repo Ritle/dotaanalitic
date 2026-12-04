@@ -8,6 +8,8 @@ import ForecastLineups from '../components/ForecastLineups.vue';
 import ForecastJournalRow from '../components/ForecastJournalRow.vue';
 import CurrentForecastJournal from '../components/CurrentForecastJournal.vue';
 import SeriesForecastJournal from '../components/SeriesForecastJournal.vue';
+import ResearchBO3Journal from '../components/ResearchBO3Journal.vue';
+import {accountAccess} from '../auth';
 import {dateLabel} from '../catalog';
 const route=useRoute(),router=useRouter(),cache=useQueryClient();
 const selectedId=computed(()=>typeof route.query.report==='string'?route.query.report:'');
@@ -49,6 +51,7 @@ async function refresh(){error.value='';await history.refetch();if(selectedId.va
     <RouterLink v-if="selectedId" :to="{path:'/forecast-journal'}">← Все текущие прогнозы</RouterLink>
     <template v-else>
       <SeriesForecastJournal />
+      <ResearchBO3Journal v-if="accountAccess?.role==='owner'" />
       <CurrentForecastJournal />
     </template>
     <p v-if="selectedId&&saved.isFetching.value&&!busy" role="status">Загрузка сохранённого отчёта…</p>

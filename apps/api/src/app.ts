@@ -44,6 +44,7 @@ import {registerPredictions} from './modules/scenarios/predictions-http.js';
 import {V1JournalService} from '@dota/db';
 import {registerJournal} from './modules/scenarios/journal-http.js';
 import {registerJournalFeed} from './modules/scenarios/journal-feed-http.js';
+import {registerResearchBO3} from './modules/scenarios/research-bo3-http.js';
 import {registerSeriesJournal} from './modules/scenarios/series-journal-http.js';
 import {registerJournalResults} from './modules/scenarios/journal-result-http.js';
 import {JournalResultService} from './modules/scenarios/journal-result-service.js';
@@ -157,6 +158,7 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   registerScheduledLifecycle(app,new V1ScheduledLifecycleService(db));
   registerJournal(app,await V1JournalService.open(db));
   registerJournalFeed(app,db);
+  registerResearchBO3(app,config.RESEARCH_DATABASE_URL);
   const journalResultSource=new JournalResultService(db,config.PANDASCORE_API_TOKEN,options.pandascoreFetch);
   registerSeriesJournal(app,db,journalResultSource);
   registerJournalResults(app,journalResultSource);

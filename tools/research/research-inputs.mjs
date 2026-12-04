@@ -8,9 +8,9 @@ export async function pinned(path,digest){
   const bytes=await readFile(path); assert.equal(sha(bytes),digest,path); return JSON.parse(bytes);
 }
 
-export async function readSnapshot(connectionString,read){
+export async function readSnapshot(connectionString,read,timeouts={}){
   assert(connectionString,'DATABASE_URL required');
-  const client=new pg.Client({connectionString,options:'-c default_transaction_read_only=on'});
+  const client=new pg.Client({...timeouts,connectionString,options:'-c default_transaction_read_only=on'});
   await client.connect();
   try{
     await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
