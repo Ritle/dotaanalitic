@@ -21,8 +21,8 @@ test('current feed shows a new probability without report creation and keeps arc
    if(readResearch>1)return route.fulfill({json:{status:'unavailable',reason:'source_unavailable'}});
    return route.fulfill({json:{status:'available',summary:{candidateId:'synthetic-bo3',specSha256:'a'.repeat(64),
     latestEvidenceAt:'2026-12-04T12:15:00Z',total:totals,
-    byLineup:{matched:totals,account_difference:empty,unconfirmed:empty},
-    matches:[{meetingId:'1000',teams:'Synthetic A — Synthetic B',status:'pending',lineup:'matched',
+    byLineup:{matched:{...totals,series:1,pending:0},account_difference:{...empty,series:1,pending:1},unconfirmed:empty},
+    matches:[{meetingId:'1000',teams:'Synthetic A — Synthetic B',status:'pending',lineup:'account_difference',
      favorite:'Synthetic A',winner:null,reasons:['first_map_detail_pending'],orderMethod:'opendota_intervals',
      receiptProgress:{received:1,required:2},score:null,verifiedAt:null},
     {meetingId:'1001',teams:'Synthetic C — Synthetic D',status:'correct',lineup:'matched',favorite:'Synthetic D',
@@ -55,11 +55,24 @@ test('current feed shows a new probability without report creation and keeps arc
  await expect(research).toContainText('Показано 1 из 2');
  await expect(research).toContainText('проверено 1');
  await verdict.selectOption('skipped');
- await expect(research).toContainText('Серий с выбранным вердиктом пока нет.');
+ await expect(research).toContainText('По выбранным фильтрам серий нет.');
  await expect(research).toContainText('Показано 0 из 2');
  await verdict.selectOption('');
  await expect(completed).toBeVisible();
  await expect(research).toContainText('Показано 2 из 2');
+ const lineup=research.getByLabel('Пятёрки первой карты',{exact:true});
+ await lineup.selectOption('account_difference');
+ await expect(researchRow).toContainText('Есть расхождение аккаунтов');
+ await expect(completed).toHaveCount(0);
+ await verdict.selectOption('correct');
+ await expect(research).toContainText('Показано 0 из 2');
+ await lineup.selectOption('matched');
+ await expect(completed).toContainText('Обе пятёрки совпали');
+ await expect(research).toContainText('Показано 1 из 2');
+ await lineup.selectOption('unconfirmed');
+ await expect(research).toContainText('По выбранным фильтрам серий нет.');
+ await lineup.selectOption('');
+ await verdict.selectOption('');
  expect(readResearch).toBe(1);
  await page.setViewportSize({width:360,height:800});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);

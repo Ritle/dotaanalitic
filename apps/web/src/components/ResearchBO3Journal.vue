@@ -11,15 +11,14 @@ const journal=useQuery({queryKey:['forecast-journal-research-bo3'],
 const summary=computed(()=>journal.data.value?.status==='available'?journal.data.value.summary:null);
 const unavailable=computed(()=>journal.data.value?.status==='unavailable'?journal.data.value.reason:null);
 const verdict=ref<keyof typeof researchBO3Statuses|''>('');
-const visibleMatches=computed(()=>{
-  const matches=summary.value?.matches??[];
-  return verdict.value?matches.filter(match=>match.status===verdict.value):matches;
-});
-const groups=[
-  {key:'matched',label:'Обе пятёрки совпали'},
-  {key:'account_difference',label:'Есть расхождение аккаунтов'},
-  {key:'unconfirmed',label:'Пятёрки не сверены'}
-] as const;
+const lineupLabels={
+  matched:'Обе пятёрки совпали',
+  account_difference:'Есть расхождение аккаунтов',
+  unconfirmed:'Пятёрки не сверены'
+} as const;
+const lineup=ref<keyof typeof lineupLabels|''>('');
+const visibleMatches=computed(()=>(summary.value?.matches??[]).filter(match=>
+  (!verdict.value || match.status===verdict.value) && (!lineup.value || match.lineup===lineup.value)));
 </script>
 
 <template>
@@ -38,19 +37,28 @@ const groups=[
           · проверено {{summary.total.evaluated}} · верно {{summary.total.correct}} · ошибок {{summary.total.incorrect}}
           · ожидают {{summary.total.pending}} · пропущено {{summary.total.skipped}} · исключено {{summary.total.excluded}}</p>
         <ul class="lineup-summary">
-          <li v-for="group in groups" :key="group.key">{{group.label}} ·
-            {{summary.byLineup[group.key].correct}} из {{summary.byLineup[group.key].evaluated}} верных
-            · точность {{metricLabel(summary.byLineup[group.key].accuracy,true)}}</li>
+          <li v-for="(label,status) in lineupLabels" :key="status">{{label}} ·
+            {{summary.byLineup[status].correct}} из {{summary.byLineup[status].evaluated}} верных
+            · точность {{metricLabel(summary.byLineup[status].accuracy,true)}}</li>
         </ul>
-        <div class="verdict-filter">
-          <label for="research-bo3-verdict">Вердикт</label>
-          <select id="research-bo3-verdict" v-model="verdict">
-            <option value="">Все вердикты</option>
-            <option v-for="(label,status) in researchBO3Statuses" :key="status" :value="status">{{label}}</option>
-          </select>
+        <div class="filters">
+          <div class="filter-field">
+            <label for="research-bo3-verdict">Вердикт</label>
+            <select id="research-bo3-verdict" v-model="verdict">
+              <option value="">Все вердикты</option>
+              <option v-for="(label,status) in researchBO3Statuses" :key="status" :value="status">{{label}}</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="research-bo3-lineup">Пятёрки первой карты</label>
+            <select id="research-bo3-lineup" v-model="lineup">
+              <option value="">Все статусы составов</option>
+              <option v-for="(label,status) in lineupLabels" :key="status" :value="status">{{label}}</option>
+            </select>
+          </div>
           <span role="status">Показано {{visibleMatches.length}} из {{summary.matches.length}}</span>
         </div>
-        <p v-if="!visibleMatches.length">Серий с выбранным вердиктом пока нет.</p>
+        <p v-if="!visibleMatches.length">По выбранным фильтрам серий нет.</p>
         <div v-else class="table-scroll" role="region" aria-label="Результаты исследования BO3" tabindex="0">
           <table>
             <thead>
@@ -59,7 +67,7 @@ const groups=[
             </thead>
             <tbody>
               <tr v-for="match in visibleMatches" :key="match.meetingId">
-                <th scope="row">{{match.teams}}</th><td>{{match.favorite??'—'}}</td>
+                <th scope="row">{{match.teams}}<small>{{lineupLabels[match.lineup]}}</small></th><td>{{match.favorite??'—'}}</td>
                 <td>
                   <strong v-if="match.score">{{match.score.teamA}}:{{match.score.teamB}}</strong>
                   <span v-else>—</span>
@@ -87,5 +95,7 @@ small{display:block;color:var(--color-muted);margin-top:var(--space-2)}
 .correct{color:var(--color-success)}
 .incorrect{color:var(--color-danger)}
 .lineup-summary{padding-inline-start:var(--space-5)}
-.verdict-filter{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);margin-block:var(--space-4)}
+.filters{display:flex;flex-wrap:wrap;align-items:end;gap:var(--space-3);margin-block:var(--space-4)}
+.filter-field{display:grid;gap:var(--space-2);min-width:0}
+.filters select{max-width:100%}
 </style>
