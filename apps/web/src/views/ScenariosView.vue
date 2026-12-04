@@ -4,7 +4,7 @@ import {useRoute,useRouter} from 'vue-router';
 import {useQuery,useQueryClient} from '@tanstack/vue-query';
 import {ScenarioInputSchema,ScenarioSnapshotSchema,ScenarioListSchema,ScenarioHistorySchema,DraftAssessmentSchema,V1ScheduleTargetSavedSchema,type ScenarioInput,type ScenarioSnapshot,type DraftInput,type DraftAssessment as Assessment} from '@dota/contracts';
 import {LineupTemplateReportSchema} from '../../../api/src/modules/catalog/lineup-templates-contract';
-import {confirmedMapLineups} from '../confirmed-map-lineups';
+import {confirmedMapLineups,confirmedTeamLineup} from '../confirmed-map-lineups';
 import ForecastLineups from '../components/ForecastLineups.vue';
 import DraftEditor from '../components/DraftEditor.vue';
 import DraftAssessment from '../components/DraftAssessment.vue';
@@ -12,7 +12,6 @@ import DraftCapture from '../components/DraftCapture.vue';
 import Dl31Journal from '../components/Dl31Journal.vue';
 import {hasCompleteDraft} from '../draft-capture';
 import HeroMatchups from '../components/HeroMatchups.vue';
-import RoleSuggestions from '../components/RoleSuggestions.vue';
 import RoleProfiles from '../components/RoleProfiles.vue';
 import {moveRoleDraft,swapLineupRole,swapDraftRoles,lineupForRequest,preservePlayerCardOrder,type RoleMember} from '../role-suggestions';
 import RoleSelect from '../components/RoleSelect.vue';
@@ -28,14 +27,18 @@ const blank=():ScenarioInput=>({title:'',teamAId:'',teamBId:'',cutoffAt:new Date
   lineupA:five(),lineupB:five(),expectedLineupA:null,expectedLineupB:null,confirmedByOwner:true,
   context:{seriesId:null,mapNumber:null,teamASeriesWinsBefore:null,teamBSeriesWinsBefore:null,radiantSlot:null,firstPickSlot:null,venueKind:null,tournamentStage:null}});
 const form=reactive(blank()),expectedA=ref(five()),expectedB=ref(five()),baselineA=ref(false),baselineB=ref(false),confirmed=ref(false);
+const selectedTeamSlots=computed(()=>(['A','B'] as const).filter(slot=>slot==='A'?form.teamAId:form.teamBId));
+const teamsSelected=computed(()=>selectedTeamSlots.value.length===2&&form.teamAId!==form.teamBId);
+const selectedPlayerCount=computed(()=>new Set([...form.lineupA,...form.lineupB].map(p=>p.playerId).filter(Boolean)).size);
 // Display metadata is keyed by exact identity and stays outside immutable scenario input.
 const labels=reactive<Record<string,string>>({});
 const excludedPlayers=(current:{playerId:string|null})=>[...form.lineupA,...form.lineupB].filter(p=>p!==current&&p.playerId).map(p=>p.playerId!);
 const excludedExpected=(current:{playerId:string|null})=>[...(baselineA.value?expectedA.value:[]),...(baselineB.value?expectedB.value:[])].filter(p=>p!==current&&p.playerId).map(p=>p.playerId!);
 const manualRoles=reactive({A:false,B:false});
+const editedLineup=reactive({A:false,B:false});
 function changeRole(slot:'A'|'B',from:number,to:number){
  const rows=swapLineupRole(slot==='A'?form.lineupA:form.lineupB,from,to);if(!rows)return;
- manualRoles[slot]=true;draft.value=swapDraftRoles(draft.value,slot,from,to);
+ editedLineup[slot]=true;manualRoles[slot]=true;draft.value=swapDraftRoles(draft.value,slot,from,to);
  if(slot==='A')form.lineupA=rows;else form.lineupB=rows;
 }
 const settingsOpen=ref(false);
@@ -56,26 +59,42 @@ const fromLive=computed(()=>route.query.from==='live'&&!isNew.value&&route.path.
 const mapMode=computed(()=>fromLive.value||!!originTargetId.value||(!isNew.value&&!!saved.value?.input.scheduledAt));
 const draftMode=computed(()=>mapMode.value||route.path.endsWith('/draft'));
 const initializedTarget=ref(''),importedTarget=ref(''),importedConfirmedAt=ref<number|null>(null);
-const manualTemplateChoice=computed(()=>isNew.value&&!originTargetId.value&&!!form.teamAId&&!!form.teamBId&&
-  !draft.value.assignments.length&&!manualRoles.A&&!manualRoles.B&&
-  [form.lineupA,form.lineupB].every(rows=>rows.every((p,i)=>!p.playerId&&!p.isStandin&&p.rolePos===i+1)));
+const manualScenario=computed(()=>isNew.value&&!originTargetId.value);
 const templateQuery=(slot:'A'|'B')=>useQuery({
  queryKey:computed(()=>['owner-lineup-template',slot==='A'?form.teamAId:form.teamBId]),
- enabled:computed(()=>manualTemplateChoice.value||(isNew.value&&!!originTargetId.value&&importedTarget.value!==originTargetId.value&&!!(slot==='A'?form.teamAId:form.teamBId))),
+ enabled:computed(()=>isNew.value&&!!(slot==='A'?form.teamAId:form.teamBId)&&
+  (manualScenario.value?!editedLineup[slot]:importedTarget.value!==originTargetId.value)),
  staleTime:0,
  queryFn:({signal,queryKey})=>readCatalog(`teams/${queryKey[1]}/lineup-template`,LineupTemplateReportSchema,signal)
 });
 const templateA=templateQuery('A'),templateB=templateQuery('B');
 const mapReady=computed(()=>!mapMode.value||(!isNew.value?!!saved.value:importedTarget.value===originTargetId.value&&!!importedTarget.value&&importedConfirmedAt.value!==null&&importedConfirmedAt.value<=Date.parse(form.cutoffAt)));
+const draftReady=computed(()=>teamsSelected.value&&selectedPlayerCount.value===10&&mapReady.value);
 const templateBusy=computed(()=>templateA.isFetching.value||templateB.isFetching.value);
 const templateError=computed(()=>templateA.error.value?.message??templateB.error.value?.message);
 const selectedTemplates=computed(()=>confirmedMapLineups(form.teamAId,form.teamBId,form.cutoffAt,templateA.data.value,templateB.data.value));
-function fillManualLineups(){
- const lines=selectedTemplates.value;
- if(!manualTemplateChoice.value||!lines||templateBusy.value||templateError.value)return;
- manualRoles.A=true;manualRoles.B=true;
- Object.assign(form,lines);
+function useLineupAutofill(slot:'A'|'B',query:typeof templateA){
+ const team=slot==='A'?'teamAId':'teamBId',line=slot==='A'?'lineupA':'lineupB',opponent=slot==='A'?'lineupB':'lineupA';
+ const template=computed(()=>confirmedTeamLineup(form[team],form.cutoffAt,query.data.value));
+ const applied=ref<{teamId:string;confirmedAt:string}|null>(null);
+ const overlap=computed(()=>template.value?.lineup.some(p=>form[opponent].some(other=>other.playerId===p.playerId)));
+ watch([manualScenario,()=>form[team],()=>form.cutoffAt,template,overlap,query.isFetching,query.isError,()=>editedLineup[slot]],()=>{
+   if(!manualScenario.value||editedLineup[slot]){applied.value=null;return;}
+   if(applied.value){
+     if(applied.value.teamId===form[team]&&Date.parse(applied.value.confirmedAt)<=Date.parse(form.cutoffAt))return;
+     form[line]=five();
+     draft.value={...draft.value,assignments:draft.value.assignments.filter(p=>p.teamSlot!==slot)};
+     manualRoles[slot]=false;applied.value=null;
+   }
+   const next=template.value;
+   if(!next||overlap.value||query.isFetching.value||query.isError.value)return;
+   manualRoles[slot]=true;
+   form[line]=next.lineup;
+   applied.value={teamId:next.teamId,confirmedAt:next.confirmedAt};
+ });
+ return reactive({applied,overlap,loading:query.isFetching,error:query.error,report:query.data,retry:()=>query.refetch()});
 }
+const autofill={A:useLineupAutofill('A',templateA),B:useLineupAutofill('B',templateB)};
 watch([()=>templateA.data.value,()=>templateB.data.value,()=>form.teamAId,()=>form.teamBId,originTargetId,templateBusy,()=>form.cutoffAt],()=>{
  if(!isNew.value||!originTargetId.value||importedTarget.value===originTargetId.value||templateBusy.value||templateError.value)return;
  const lines=selectedTemplates.value;
@@ -100,7 +119,7 @@ function hydrate(s:ScenarioSnapshot,orderA=form.lineupA,orderB=form.lineupB){
 watch(()=>current.data.value,s=>{if(s&&loadedId.value!==s.id)hydrate(s);},{immediate:true});
 watch([id,originTargetId],()=>{settingsOpen.value=false;initializedTarget.value='';importedTarget.value='';importedConfirmedAt.value=null;error.value='';conflict.value=false;revision.value=null;loadedId.value='';saved.value=null;historyOffset.value=0;
   captureRequested.value='';
-  manualRoles.A=false;manualRoles.B=false;
+  manualRoles.A=false;manualRoles.B=false;editedLineup.A=false;editedLineup.B=false;
   Object.assign(form,blank());expectedA.value=five();expectedB.value=five();baselineA.value=false;baselineB.value=false;confirmed.value=false;dirty.value=false;
   draft.value={assignments:[],bans:[]};dirty.value=false;
   if(current.data.value)hydrate(current.data.value);
@@ -117,6 +136,7 @@ async function reload(){
   error.value='';const r=await current.refetch();if(r.data){hydrate(r.data);conflict.value=false;}else error.value='Не удалось загрузить редакцию.';
 }
 function applyRoles(slot:'A'|'B',rows:RoleMember[]){
+  editedLineup[slot]=true;
   const before=slot==='A'?form.lineupA:form.lineupB;
   draft.value=moveRoleDraft(draft.value,slot,before,rows);
   if(slot==='A')form.lineupA=rows;else form.lineupB=rows;
@@ -139,6 +159,7 @@ async function checkDraft(){
   }catch(e){error.value=e instanceof Error?e.message:'Не удалось проверить доступность.';}finally{busy.value=false;}
 }
 async function save(){
+  if(busy.value||!draftReady.value)return;
   error.value='';conflict.value=false;const input=collect();if(!input)return;
   busy.value=true;const orderA=[...form.lineupA],orderB=[...form.lineupB];
   try{
@@ -186,31 +207,33 @@ async function save(){
           <summary v-if="mapMode">Параметры карты и составы</summary>
           <ForecastLineups v-if="mapMode&&mapReady" :input="form" show-roles lazy label-prefix="Подтверждённый состав" />
           <p v-if="mapMode&&mapReady" class="hint">Состав выбран для этой карты. При замене игрока подготовьте новый сценарий из обновлённых составов встречи.</p>
-          <label>Название<input v-model="form.title" maxlength="120" required /></label>
-          <div class="scenario-grid">
-            <CatalogPicker v-if="!mapMode" v-model="form.teamAId" kind="teams" label="Команда A: поиск по названию" :selected-label="labels['team:'+form.teamAId]" :excluded-ids="[form.teamBId]" @selected="item=>labels['team:'+item.id]=item.name" />
-            <CatalogPicker v-if="!mapMode" v-model="form.teamBId" kind="teams" label="Команда B: поиск по названию" :selected-label="labels['team:'+form.teamBId]" :excluded-ids="[form.teamAId]" @selected="item=>labels['team:'+item.id]=item.name" />
+          <div v-if="!mapMode" class="scenario-grid">
+            <CatalogPicker v-model="form.teamAId" kind="teams" label="Команда A: поиск по названию" :selected-label="labels['team:'+form.teamAId]" :excluded-ids="[form.teamBId]" @selected="item=>labels['team:'+item.id]=item.name" />
+            <CatalogPicker v-model="form.teamBId" kind="teams" label="Команда B: поиск по названию" :selected-label="labels['team:'+form.teamBId]" :excluded-ids="[form.teamAId]" @selected="item=>labels['team:'+item.id]=item.name" />
+          </div>
+          <p v-if="!mapMode&&!teamsSelected" class="hint">{{selectedTeamSlots.length?'Выберите соперника.':'Найдите две команды и выберите каждую из списка.'}}</p>
+          <label v-if="teamsSelected">Название<input v-model="form.title" maxlength="120" required /></label>
+          <div v-if="teamsSelected" class="scenario-grid">
             <label>Срез данных UTC<input v-model="cutoff" type="datetime-local" step="0.001" required /></label>
             <label>Плановое начало UTC · неизвестно, если пусто<input v-model="scheduled" :readonly="mapMode" type="datetime-local" step="0.001" /></label>
           </div>
-          <template v-if="!mapMode"><p class="hint">Найдите команды и игроков по названию или нику и выберите запись из списка. Выберите роль в списке у игрока: если она занята, назначения ролей поменяются у двух игроков. Карточки остаются на месте; герой и отметка замены сохраняются за игроком. После правки подтвердите состав заново.</p>
-          <template v-if="manualTemplateChoice">
-            <p v-if="templateBusy" role="status">Загрузка подтверждённых пятёрок…</p>
-            <p v-else-if="templateError" role="alert">{{templateError}} <button type="button" @click="templateA.refetch();templateB.refetch()">Повторить загрузку пятёрок</button></p>
-            <div v-else-if="selectedTemplates">
-              <p class="hint">Подтверждено владельцем: A — {{dateLabel(templateA.data.value?.current?.confirmedAt??null)}}, B — {{dateLabel(templateB.data.value?.current?.confirmedAt??null)}}.</p>
-              <button type="button" @click="fillManualLineups">Подставить подтверждённые пятёрки</button>
-            </div>
-            <p v-else class="hint">Для этих команд на выбранный срез нет двух подтверждённых пятёрок с десятью разными игроками. Можно выбрать игроков вручную.</p>
-          </template>
-          <div class="scenario-grid">
-            <fieldset v-for="slot in (['A','B'] as const)" :key="slot"><legend>Выбранный состав {{slot}}</legend>
+          <template v-if="!mapMode">
+          <p v-if="teamsSelected&&!draftReady" class="hint" role="status">Выбрано игроков: {{selectedPlayerCount}} из 10. Укажите по пять разных игроков у каждой команды, чтобы открыть драфт.</p>
+          <div v-if="selectedTeamSlots.length" class="scenario-grid">
+            <fieldset v-for="slot in selectedTeamSlots" :key="slot"><legend>Выбранный состав {{slot}}</legend>
+              <template v-if="manualScenario&&!editedLineup[slot]">
+                <p v-if="autofill[slot].applied" class="hint">Пятёрка подставлена автоматически. Подтверждена {{dateLabel(autofill[slot].applied!.confirmedAt)}}.</p>
+                <p v-else-if="autofill[slot].loading" role="status">Загрузка пятёрки…</p>
+                <p v-else-if="autofill[slot].error" role="alert">{{autofill[slot].error?.message}} <button type="button" @click="autofill[slot].retry()">Повторить загрузку пятёрки</button></p>
+                <p v-else-if="autofill[slot].overlap" class="hint">Игрок из сохранённой пятёрки уже выбран у соперника. Уточните состав.</p>
+                <p v-else-if="autofill[slot].report" class="hint">На выбранный срез нет подтверждённой пятёрки. Можно выбрать игроков вручную.</p>
+              </template>
               <div v-for="(p,index) in (slot==='A'?form.lineupA:form.lineupB)" :key="index" class="scenario-player" :data-player-card="`${slot}:${index+1}`">
-                <CatalogPicker :model-value="p.playerId??''" @update:model-value="value=>p.playerId=value||null" kind="players" compact :label="`${slot}: игрок ${index+1}`" :selected-label="labels['player:'+p.playerId]" :excluded-ids="excludedPlayers(p)" @selected="item=>labels['player:'+item.id]=item.name" />
+                <CatalogPicker :model-value="p.playerId??''" @update:model-value="value=>{editedLineup[slot]=true;p.playerId=value||null}" kind="players" compact :label="`${slot}: игрок ${index+1}`" :selected-label="labels['player:'+p.playerId]" :excluded-ids="excludedPlayers(p)" @selected="item=>labels['player:'+item.id]=item.name" />
                 <RoleSelect :model-value="p.rolePos" :label="`${slot}: роль игрока ${index+1}`" @update:model-value="role=>changeRole(slot,p.rolePos,role)" />
-                <label class="check-row"><input v-model="p.isStandin" type="checkbox" />{{slot}}: замена игрока {{index+1}}</label>
+                <label class="check-row"><input v-model="p.isStandin" type="checkbox" @change="editedLineup[slot]=true" />{{slot}}: замена игрока {{index+1}}</label>
               </div>
-              <component :is="(slot==='A'?form.teamAId:form.teamBId)?RoleProfiles:RoleSuggestions" :key="id+':'+slot+':roles:'+(slot==='A'?form.teamAId:form.teamBId)"
+              <RoleProfiles :key="id+':'+slot+':roles:'+(slot==='A'?form.teamAId:form.teamBId)"
                 :team-id="slot==='A'?form.teamAId:form.teamBId" :preserve-manual="!isNew||manualRoles[slot]" :lineup="slot==='A'?form.lineupA:form.lineupB" :slot="slot" :cutoff-at="form.cutoffAt" :player-labels="labels" @apply="(rows:RoleMember[])=>applyRoles(slot,rows)" />
               <label class="check-row"><input v-if="slot==='A'" v-model="baselineA" type="checkbox" /><input v-else v-model="baselineB" type="checkbox" />Ожидаемый состав {{slot}}</label>
               <div v-if="slot==='A'?baselineA:baselineB"><p class="hint">Необязательная ручная база сравнения. Фиксированного штрафа за замену нет.</p>
@@ -219,7 +242,7 @@ async function save(){
             </fieldset>
           </div>
           </template>
-          <fieldset><legend>Контекст одной карты · пустое поле означает «неизвестно»</legend><div class="scenario-grid">
+          <fieldset v-if="draftReady"><legend>Контекст одной карты · пустое поле означает «неизвестно»</legend><div class="scenario-grid">
             <label>ID серии · если известен<input v-model="form.context.seriesId" /></label><ContextPicker :model-value="form.context.leagueId??''" @update:model-value="value=>form.context.leagueId=value||null" kind="leagues" label="Турнир карты" id-label="ID лиги · если известен" selection-label="Турнир" empty-label="Не указан" /><label>Номер карты<input v-model.number="form.context.mapNumber" type="number" min="1" max="5" /></label>
             <label>Победы A до карты<input v-model.number="form.context.teamASeriesWinsBefore" type="number" min="0" max="4" /></label>
             <label>Победы B до карты<input v-model.number="form.context.teamBSeriesWinsBefore" type="number" min="0" max="4" /></label>
@@ -229,8 +252,8 @@ async function save(){
             <label>Стадия турнира<input v-model="form.context.tournamentStage" maxlength="120" /></label>
           </div></fieldset>
           </component>
-          <div class="draft-workbench"><DraftEditor v-model="draft" :lineup-a="form.lineupA" :lineup-b="form.lineupB" :player-labels="labels" :team-a-id="mapMode?form.teamAId:undefined" :team-b-id="mapMode?form.teamBId:undefined" /></div>
-          <aside class="map-controls" aria-label="Действия карты">
+          <div v-if="draftReady" class="draft-workbench"><DraftEditor v-model="draft" :lineup-a="form.lineupA" :lineup-b="form.lineupB" :player-labels="labels" :team-a-id="mapMode?form.teamAId:undefined" :team-b-id="mapMode?form.teamBId:undefined" /></div>
+          <aside v-if="draftReady" class="map-controls" aria-label="Действия карты">
           <h3 v-if="mapMode">Состояние карты</h3>
           <p v-if="mapMode" role="status" :class="draftConflict?'error':'draft-count'">{{draftSummary}}</p>
           <p v-if="mapMode" class="hint">{{dirty?'Сохраните изменения перед расчётом.':saved?'Редакция '+saved.revision+' сохранена.':'Сохраните подготовленную карту.'}}</p>

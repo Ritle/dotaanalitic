@@ -26,11 +26,14 @@ async function prepare(page:Page,manualSwapBeforePlayers=false){
  await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-editor-roles');await page.getByLabel('Пароль').fill(password);
  await Promise.all([page.waitForResponse(r=>r.url().endsWith('/auth/login')),page.getByRole('button',{name:'Войти',exact:true}).click()]);
  await page.getByRole('heading',{name:'Справочники',exact:true}).waitFor();await page.goto('/scenarios/new');const q=scenarioInput();
- await page.getByLabel('Название',{exact:true}).fill('Синтетический приоритет ролей');await pickScenario(page,'Команда A: поиск по названию',q.teamAId);
+ await pickScenario(page,'Команда A: поиск по названию',q.teamAId);
  await pickScenario(page,'Команда B: поиск по названию',q.teamBId);await page.getByLabel('Срез данных UTC',{exact:true}).fill('2024-01-03T00:00');
- if(manualSwapBeforePlayers){await page.getByLabel('A: герой роли 1',{exact:true}).selectOption('1');await page.getByLabel('A: роль игрока 1',{exact:true}).selectOption('5');}
+ await page.getByLabel('Название',{exact:true}).fill('Синтетический приоритет ролей');
+ if(manualSwapBeforePlayers)await page.getByLabel('A: роль игрока 1',{exact:true}).selectOption('5');
  for(const p of q.lineupA)await pickScenario(page,`A: игрок ${p.rolePos}`,p.playerId!);
- for(const p of q.lineupB)await pickScenario(page,`B: игрок ${p.rolePos}`,p.playerId!);return q;
+ for(const p of q.lineupB)await pickScenario(page,`B: игрок ${p.rolePos}`,p.playerId!);
+ if(manualSwapBeforePlayers)await page.getByLabel('A: герой роли 5',{exact:true}).selectOption('1');
+ return q;
 }
 test('history assigns roles without moving the selected player cards or provider HTTP',async({page})=>{
  const q=await prepare(page);

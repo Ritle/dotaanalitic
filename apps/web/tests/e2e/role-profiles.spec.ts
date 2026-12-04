@@ -33,8 +33,9 @@ test.beforeEach(async()=>{if(startedCases++>0){await api.close();await startApi(
 async function prepare(page:Page){
  await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-profile-browser');await page.getByLabel('Пароль').fill(password);
  await page.getByRole('button',{name:'Войти',exact:true}).click();await expect(page.getByRole('heading',{name:'Справочники',exact:true})).toBeVisible();await page.goto('/scenarios/new');
- const q=scenarioInput();await page.getByLabel('Название',{exact:true}).fill('Синтетические роли API');
+ const q=scenarioInput();
  await pickScenario(page,'Команда A: поиск по названию',q.teamAId);await pickScenario(page,'Команда B: поиск по названию',q.teamBId);
+ await page.getByLabel('Название',{exact:true}).fill('Синтетические роли API');
  await page.getByLabel('Автоподстановка ролей A',{exact:true}).uncheck();
  await page.getByLabel('Срез данных UTC',{exact:true}).fill('2024-01-03T00:00');
  for(const p of q.lineupA)await pickScenario(page,`A: игрок ${6-p.rolePos}`,p.playerId!);
