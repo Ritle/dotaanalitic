@@ -1,0 +1,53 @@
+<script setup lang="ts">
+import { ref } from 'vue';
+import { useQuery } from '@tanstack/vue-query';
+import { Dl31JournalStatusSchema } from '../../../api/src/modules/scenarios/dl31-journal-contract';
+import { readCatalog } from '../catalog';
+
+const open = ref(false);
+const path = 'draft-lab/h2-assessment';
+const { data, isFetching, isError, refetch } = useQuery({
+  queryKey: ['draft-lab', 'dl31-journal'],
+  queryFn: ({ signal }) => readCatalog(path, Dl31JournalStatusSchema, signal),
+  enabled: open,
+  retry: false,
+});
+const messages = {
+  schema_required: 'Для журнала нужно обновить базу сервиса.',
+  registration_required: 'Турнир ещё не зарегистрирован для независимой проверки.',
+  assessment_not_due: 'Турнир зарегистрирован. Ожидается срок оценки.',
+  assessment_due: 'Срок оценки наступил. Расчёт ещё не зарезервирован.',
+  assessment_reserved: 'Расчёт зарезервирован.',
+  assessment_started_result_unknown: 'Старт расчёта записан. Отчёт пока отсутствует.',
+  assessment_result_saved: 'Отчёт сохранён.',
+};
+const formatMoscow = new Intl.DateTimeFormat('ru-RU', {
+  dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Moscow',
+});
+const moscow = (date: string) => formatMoscow.format(new Date(date)) + ' МСК';
+</script>
+
+<template>
+  <details class="dl31-journal" @toggle="open = ($event.currentTarget as HTMLDetailsElement).open">
+    <summary>Проверка модели H2 · DreamLeague 31</summary>
+    <p v-if="isError" role="alert">Не удалось прочитать журнал H2.</p>
+    <template v-else-if="data">
+      <p role="status">{{ messages[data.status] }}</p>
+      <p v-if="data.status === 'assessment_not_due'" class="hint">Оценка доступна с {{ moscow(data.assessmentAt) }}</p>
+      <template v-if="data.result">
+        <p class="hint">
+          {{ data.result.syntheticOnly ? 'Тестовый отчёт' : 'Исследовательский отчёт' }} · {{ moscow(data.result.savedAt) }}
+        </p>
+        <a :href="`/api/v1/${path}/${data.result.runId}/report`" download>Скачать отчёт JSON</a>
+        <p class="hint hash">SHA-256 {{ data.result.sha256 }}</p>
+      </template>
+    </template>
+    <p v-if="isFetching" role="status">Читаем журнал…</p>
+    <button v-else type="button" @click="refetch()">Обновить статус</button>
+  </details>
+</template>
+
+<style scoped>
+.dl31-journal { margin-block: 16px; }
+.hash { overflow-wrap: anywhere; }
+</style>

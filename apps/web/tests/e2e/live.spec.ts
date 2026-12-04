@@ -41,6 +41,20 @@ test('partial Live matchup opens manual roles without assigning the sole team to
  await expect(lab.getByRole('group',{name:'Герои B',exact:true})).toBeVisible();
  await expect(lab.getByRole('button',{name:'Сохранить карту'})).toBeDisabled();
 });
+test('Draft Lab reads the H2 journal after its owner opens the section', async ({page}) => {
+  const requests: string[] = [];
+  page.on('request', request => {
+    if (new URL(request.url()).pathname === '/api/v1/draft-lab/h2-assessment') requests.push(request.method());
+  });
+  await page.locator('.live-card').last().getByRole('link', {name:'Открыть Draft Lab'}).click();
+  const summary = page.getByText('Проверка модели H2 · DreamLeague 31', {exact:true});
+  await expect(summary).toBeVisible();
+  expect(requests).toEqual([]);
+  await summary.click();
+  await expect(page.getByText('Турнир ещё не зарегистрирован для независимой проверки.')).toBeVisible();
+  expect(requests).toEqual(['GET']);
+  await expect(page.getByRole('link', {name:'Скачать отчёт JSON'})).toHaveCount(0);
+});
 test('automatic refresh respects cooldown, retains stale cards on failure, then replaces completed series with empty list',async({page})=>{
  await expire();mode='failed';await page.clock.fastForward(61000);await expect.poll(()=>calls).toBe(2);await expect(page.getByText('Не удалось обновить источник. Сохранённые данные могут быть устаревшими.')).toBeVisible();await expect(page.locator('.live-card')).toHaveCount(2);
  await page.clock.fastForward(30000);expect(calls).toBe(2);await expire();mode='empty';await page.clock.fastForward(61000);await expect.poll(()=>calls).toBe(3);await expect(page.locator('.live-card')).toHaveCount(0);await expect(page.getByText('Источник не сообщил о текущих матчах.')).toBeVisible();

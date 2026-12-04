@@ -5,6 +5,7 @@ import {useQuery,useQueryClient} from '@tanstack/vue-query';
 import {LiveResponseSchema,LiveMatchSchema,type LiveMatch} from '../../../api/src/modules/live/contract';
 import {UpcomingRostersResponseSchema} from '@dota/contracts';
 import UpcomingScenario from '../components/UpcomingScenario.vue';
+import Dl31Journal from '../components/Dl31Journal.vue';
 import {readCatalog} from '../catalog';
 import {ownerAuth,accountAccess} from '../auth';
 import {liveRefreshAction} from '../live-refresh';
@@ -78,6 +79,7 @@ onBeforeUnmount(()=>{disposed=true;controller?.abort();rosterRequest?.abort();if
   <p v-else-if="query.isPending.value||busy" role="status">Загрузка Live-матча…</p>
   <p v-else-if="query.error.value" role="alert">{{query.error.value.message}} <button @click="query.refetch()">Повторить</button></p>
   <p v-else role="status">{{reason||'Этой встречи уже нет в списке Live.'}}</p>
+  <Dl31Journal v-if="owner" />
  </section>
  <section v-else class="shell live-page">
   <nav class="live-nav" aria-label="Разделы матчей"><RouterLink to="/">← Личный кабинет</RouterLink><RouterLink to="/upcoming">Предстоящие матчи</RouterLink><RouterLink to="/forecast-journal">Журнал прогнозов</RouterLink></nav>

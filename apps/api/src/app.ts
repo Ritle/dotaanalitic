@@ -33,6 +33,7 @@ import { registerStrength } from './modules/catalog/strength-http.js';
 import { registerCompare } from './modules/catalog/compare-http.js';
 import { registerScenarios } from './modules/scenarios/http.js';
 import {registerDraftCaptures} from './modules/scenarios/draft-capture-http.js';
+import {registerDl31Journal} from './modules/scenarios/dl31-journal-http.js';
 import {DraftCaptureRepository} from './modules/scenarios/draft-capture-repository.js';
 import {registerDraftNativeBindings} from './modules/scenarios/draft-native-http.js';
 import {DraftNativeRepository} from './modules/scenarios/draft-native-repository.js';
@@ -139,6 +140,7 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   registerQualifierStages(app,db,config.PANDASCORE_API_TOKEN,options.pandascoreFetch,options.qualifierGrids);
   registerScenarios(app, new ScenarioRepository(db));
   registerDraftCaptures(app,new DraftCaptureRepository(db),db);
+  registerDl31Journal(app,db);
   registerDraftNativeBindings(app,new DraftNativeRepository(db));
   registerHeroMatchups(app, new HeroMatchupRepository(db));
   registerReports(app,new ScenarioReportRepository(db));

@@ -9,6 +9,7 @@ import ForecastLineups from '../components/ForecastLineups.vue';
 import DraftEditor from '../components/DraftEditor.vue';
 import DraftAssessment from '../components/DraftAssessment.vue';
 import DraftCapture from '../components/DraftCapture.vue';
+import Dl31Journal from '../components/Dl31Journal.vue';
 import {hasCompleteDraft} from '../draft-capture';
 import HeroMatchups from '../components/HeroMatchups.vue';
 import RoleSuggestions from '../components/RoleSuggestions.vue';
@@ -245,6 +246,7 @@ async function save(){
           <p v-else-if="saved && !dirty"><RouterLink :to="`/scenarios/${saved.id}/prediction`">Открыть расчёт одной карты</RouterLink></p>
           <p v-else-if="saved" class="hint">Сохраните изменения, чтобы перейти к расчёту карты.</p>
           <DraftAssessment v-if="currentAssessment" :assessment="currentAssessment" :saved="!preview" :compact="mapMode" />
+          <Dl31Journal v-if="draftMode && accountAccess?.role === 'owner'" />
           </aside>
         </fieldset>
       </form>
