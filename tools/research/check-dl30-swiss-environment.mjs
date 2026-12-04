@@ -9,8 +9,8 @@ import {pathToFileURL} from 'node:url';
 import {checkEvaluatorEnvironment} from './prepare-dl30-registration.mjs';
 import {checkPlayerHeroParity} from './player-hero-fit.mjs';
 
-const [python, ...extra] = process.argv.slice(2);
-assert(python && extra.length === 0, 'usage: node tools/research/check-dl30-swiss-environment.mjs PATH_TO_PYTHON');
+const [python, candidatePath, runtimePath = '.tools/s304-conditional-score-runtime/player-hero-inference.mjs', ...extra] = process.argv.slice(2);
+assert(python && extra.length === 0, 'usage: check-dl30-swiss-environment.mjs PYTHON [CANDIDATE [RUNTIME]]');
 const reference = JSON.parse(await readFile('docs/evidence/s3-04-dl30-registration-inputs.json', 'utf8')).inputPackage;
 const threads = {OMP_NUM_THREADS: '1', OPENBLAS_NUM_THREADS: '1', MKL_NUM_THREADS: '1', NUMEXPR_NUM_THREADS: '1', PYTHONHASHSEED: '42'};
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -25,10 +25,9 @@ const environment = {node: process.version, pythonEnvironment: evaluate('environ
 checkEvaluatorEnvironment(environment, await readFile('tools/ml/requirements-ci.txt', 'utf8'));
 assert.equal(environment.pythonEnvironment.python, reference.python, 'Python patch version mismatch');
 assert.equal(environment.node, reference.node, 'Node version mismatch');
-const artifactBytes = await readFile('.tools/s304-hero-fit-r1/artifact.json');
+const artifactBytes = await readFile(candidatePath ?? '.tools/s304-hero-fit-r1/artifact.json');
 assert.equal(sha(artifactBytes), reference.candidateSha256, 'candidate digest mismatch');
 const artifact = JSON.parse(artifactBytes);
-const runtimePath = '.tools/s304-conditional-score-runtime/player-hero-inference.mjs';
 const runtimeSha = sha(await readFile(runtimePath));
 assert.equal(runtimeSha, '050f1c04a260d2932cbffbe562620924d70e755fe18f3ff3b990d64f67767522', 'runtime digest mismatch');
 const ts = checkPlayerHeroParity(artifact, await import(pathToFileURL(resolve(runtimePath)).href));

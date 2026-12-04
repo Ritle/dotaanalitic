@@ -7,6 +7,7 @@ import {bindingV2Sha as sha} from '../../tools/research/conditional-tournament-b
 import {catalogStatus,catalogUrls,readDl31SchedulePolicy} from '../../tools/research/check-dl31-catalogs.mjs';
 import {prepareDl31Schedule,reviewDl31Schedule} from '../../tools/research/review-dl31-schedule.mjs';
 import {verifyDl31Report} from '../../tools/research/verify-dl31-report.mjs';
+import {prepareDl31OwnerReview} from '../../tools/research/prepare-dl31-registration.mjs';
 
 async function capture(t) {
   const directory = await mkdtemp(join(tmpdir(),'dl31-replay-'));
@@ -70,6 +71,17 @@ test('replays a relocated schedule report and accepts existing snapshots without
   assert.equal((await verify(await save())).scheduleStatus,'schedule_fixtures_match');
   delete report.schedule;
   assert.equal((await verify(await save())).scheduleStatus,null);
+});
+
+test('preparation stops at verified schedule blockers before opening candidate or exclusion files', async t => {
+  const {directory,save}=await capture(t);
+  const digest=await save();
+  const args=[directory,digest,'absent-model','absent-local','pin','absent-peer','pin','absent-private','pin'];
+  const result=await prepareDl31OwnerReview(args,'2027-01-20T11:00:00.000Z');
+  assert.deepEqual(result,{
+    status:'unavailable',reasons:['SAMPLE_SIZE_UNVERIFIED','REGISTRATION_WINDOW_CLOSED'],
+    digest:null,registrationPerformed:false,
+  });
 });
 
 test('rejects altered report bytes, raw files and a forged derived count', async t => {

@@ -1,0 +1,143 @@
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {readFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {readDl31SchedulePolicy} from './check-dl31-catalogs.mjs';
+import {requiredRegistrationCode} from './conditional-registration.mjs';
+import {sha} from './exposure-ledger-core.mjs';
+import {readPcInventories} from './reconcile-dl30-pc-inventories.mjs';
+import {privateSwissInventory} from './register-dl30-swiss.mjs';
+import {readVerifiedDl31Report} from './verify-dl31-report.mjs';
+
+const projectRoot = fileURLToPath(new URL('../../',import.meta.url));
+
+export async function dl31ExecutableManifest(candidatePath, executionRoot = projectRoot) {
+  const {policy,policySha256,proposalSha256} = await readDl31SchedulePolicy();
+  const candidateSha256 = sha(await readFile(candidatePath));
+  assert.equal(candidateSha256,policy.candidate.artifactSha256,'candidate_digest_mismatch');
+  const paths = [...requiredRegistrationCode,'tools/research/check-dl31-catalogs.mjs',
+    'tools/research/review-dl31-schedule.mjs','tools/research/verify-dl31-report.mjs',
+    'tools/research/prepare-dl31-registration.mjs','tools/research/register-dl31.mjs',
+    'tools/research/check-dl30-swiss-environment.mjs','packages/db/migrations/079_dl31_registration.sql',
+    'tools/research/check-dl31-assessment.mjs','tools/research/verify-dl31-evaluation-bundle.mjs',
+    'packages/db/migrations/082_dl31_assessment_reservation.sql',
+    'packages/db/migrations/083_dl31_assessment_execution.sql','tools/research/dl31-assessment-execution.mjs',
+    'tools/research/rehearse-dl31-score.mjs','tools/research/dl31_synthetic_score.py','tools/research/dl31_assessment_metrics.py',
+    'tools/research/capture-dl31-map-details.mjs','tools/research/reconcile-dl31-final-slots.mjs',
+    'tools/research/conditional-tournament-binding-v2.mjs','tools/research/exposure-ledger-core.mjs',
+    'scripts/lib/evaluation-discovery-files.mjs',
+    'tools/research/prepare-dl31-evaluation-scope.mjs','tools/research/player-hero-feature.mts',
+    'tools/research/conditional-evaluation-files.mjs','tools/research/conditional-enrollment-files.mjs',
+    'tools/research/conditional-future-source-files.mjs','tools/research/prepare-dl31-feature-input.mjs',
+    'tools/research/build-dl31-source-archive.mjs','tools/research/review-dl31-series-register.mjs',
+    'tools/research/prepare-dl31-series-register-draft.mjs','tools/research/prepare-dl31-enrollment-input.mjs',
+    'tools/research/player_hero_fit.py','tools/research/player_hero_evaluate.py','tools/research/post_draft_fit.py',
+    'tools/research/post_draft_evaluate.py','tools/research/post_draft_independent_evaluate.py',
+    'tools/research/player-hero-experiment-policy.json','tools/research/post-draft-policy.json'];
+  const [executionPolicy,executionProposal] = await Promise.all([
+    readFile(join(executionRoot,'tools/research/player-hero-conditional-future-policy.json')),
+    readFile(join(executionRoot,'tools/research/player-hero-dl31-main-event-proposal.json')),
+  ]);
+  assert.equal(sha(executionPolicy),policySha256,'execution_policy_digest_mismatch');
+  assert.equal(sha(executionProposal),proposalSha256,'execution_proposal_digest_mismatch');
+  const code = Object.fromEntries(await Promise.all(paths.sort().map(async path => {
+    try { return [path,sha(await readFile(join(executionRoot,path)))]; }
+    catch (error) {
+      if (error.code === 'ENOENT') throw new Error('dl31_execution_file_missing: '+path);
+      throw error;
+    }
+  })));
+  return {proposalSha256,policySha256,candidateSha256,code};
+}
+
+export async function dl31MeasuredManifest(candidate, executionRoot = resolve(process.env.DL31_EXECUTION_ROOT ?? projectRoot)) {
+  const manifest=await dl31ExecutableManifest(candidate,executionRoot);
+  assert(process.env.DL31_PARITY_PYTHON && process.env.DL31_PARITY_RUNTIME,'dl31_parity_paths_required');
+  const parity=JSON.parse(execFileSync(process.execPath,[join(executionRoot,'tools/research/check-dl30-swiss-environment.mjs'),
+    resolve(process.env.DL31_PARITY_PYTHON),resolve(candidate),resolve(process.env.DL31_PARITY_RUNTIME)],
+  {cwd:executionRoot,encoding:'utf8',timeout:180000}));
+  assert.equal(parity.candidateSha256,manifest.candidateSha256,'dl31_parity_candidate_mismatch');
+  const parityText=JSON.stringify(parity);
+  return {...manifest,parityText,paritySha256:sha(parityText),environmentSha256:parity.environmentSha256};
+}
+
+function slotBindings(schedule) {
+  if (!['schedule_fixtures_match','schedule_fixtures_pending'].includes(schedule?.status)) return null;
+  const slots = schedule.fixtureComparison?.slots;
+  if (!Array.isArray(slots) || !Array.isArray(schedule.series)) return null;
+  if (schedule.fixtureComparison.unreferencedProviderSeries?.length ||
+      slots.some(slot => !['matched','organizer_teams_pending','provider_teams_pending'].includes(slot.status) ||
+        !Array.isArray(slot.candidateIds) || slot.candidateIds.length !== 1)) return null;
+  const providerIds = new Set(schedule.series.map(row => row.matchId));
+  const bound = slots.map(slot => ({
+    slot:slot.slot,matchId:slot.candidateIds[0],teamsPending:slot.status !== 'matched',
+  }));
+  const mappedIds = new Set(bound.map(slot => slot.matchId));
+  return slots.length > 0 && slots.length === schedule.plannedSeries && schedule.series.length === slots.length &&
+    new Set(slots.map(slot => slot.slot)).size === slots.length && mappedIds.size === slots.length &&
+    providerIds.size === slots.length && bound.every(slot => providerIds.has(slot.matchId)) ? bound : null;
+}
+
+function scheduleBlockers(report, slots, { proposalSha256, policySha256 }, now) {
+  assert(typeof now === 'string' && Number.isFinite(Date.parse(now)) &&
+    new Date(now).toISOString() === now,'invalid_review_clock');
+  const {schedule} = report;
+  const reasons = [];
+  if (!slots) reasons.push('SCHEDULE_SLOTS_UNVERIFIED');
+  if (schedule?.sampleSizePossible !== true) reasons.push('SAMPLE_SIZE_UNVERIFIED');
+  if (slots && !schedule.firstScheduledAt) reasons.push('SCHEDULE_FIRST_START_UNVERIFIED');
+  else if (schedule?.firstScheduledAt && now >= schedule.firstScheduledAt) reasons.push('REGISTRATION_WINDOW_CLOSED');
+  if (report.checkedAt > now) reasons.push('SCHEDULE_AFTER_REVIEW');
+  if (schedule && (schedule.proposalSha256 !== proposalSha256 || schedule.policySha256 !== policySha256)) {
+    reasons.push('SCHEDULE_POLICY_UNVERIFIED');
+  }
+  return reasons;
+}
+
+// Consumes a replayed report and inventories from the two-PC reconciliation.
+export function reviewDl31Registration(report, scheduleSha256, {report:exclusions,inventory}, manifest, now) {
+  const schedule = report.schedule;
+  const slots = slotBindings(schedule);
+  const reasons = scheduleBlockers(report,slots,manifest,now);
+  const {local,peer} = exclusions.reviews;
+  if (!local || !peer || local.sha256 === peer.sha256 ||
+      local.capturedAt > now || peer.capturedAt > now) reasons.push('TWO_PC_REVIEWS_REQUIRED');
+  if (!exclusions.sharedRegistry?.revisions?.length) reasons.push('SHARED_REVISIONS_REQUIRED');
+  assert.equal(sha(JSON.stringify(inventory)),exclusions.unionSha256,'exclusions_digest_mismatch');
+  const excluded = new Set(inventory.pandaScoreMeetingIds);
+  const excludedSeries = (schedule?.series ?? []).map(row => row.matchId).filter(id => excluded.has(id));
+  if (excludedSeries.length) reasons.push('TARGET_SERIES_ALREADY_EXPOSED');
+  if (reasons.length) return {status:'unavailable',reasons,excludedSeries,digest:null,registrationPerformed:false};
+
+  const evidence = {format:'dl31-owner-review-v2',scheduleSha256,scheduleCheckedAt:report.checkedAt,manifest,
+    firstScheduledAt:schedule.firstScheduledAt,pandaScoreEditionId:report.sources.editions.ids[0],
+    openDotaLeagueId:report.sources.opendota.ids[0],plannedSeries:schedule.plannedSeries,plannedMaps:schedule.plannedMaps,
+    slots,exclusionUnionSha256:exclusions.unionSha256,pcReviews:exclusions.reviews,
+    registryRevisions:exclusions.sharedRegistry.revisions};
+  return {status:'awaiting_owner_review',reasons,digest:sha(JSON.stringify(evidence)),evidence,registrationPerformed:false};
+}
+
+export async function prepareDl31OwnerReview(args, now) {
+  const [capture,reportSha,candidate,local,localSha,peer,peerSha,privatePath,privateSha,...extra] = args;
+  assert(privateSha && !extra.length,
+    'usage: prepare-dl31-registration.mjs CAPTURE REPORT_SHA CANDIDATE LOCAL LOCAL_SHA PEER PEER_SHA PRIVATE PRIVATE_SHA');
+  const report = await readVerifiedDl31Report(capture,reportSha);
+  const policy = await readDl31SchedulePolicy();
+  const reasons = scheduleBlockers(report,slotBindings(report.schedule),policy,now);
+  if (reasons.length) {
+    return {status:'unavailable',reasons,digest:null,registrationPerformed:false};
+  }
+  assert(process.env.RESEARCH_DATABASE_URL,'RESEARCH_DATABASE_URL required');
+  const privateInventory = privateSwissInventory(await readFile(privatePath,'utf8'),privateSha);
+  const manifest = await dl31MeasuredManifest(candidate);
+  const exclusions = await readPcInventories(local,localSha,peer,peerSha,{connectionString:process.env.RESEARCH_DATABASE_URL,
+    publish:false,privateInventory});
+  const review = reviewDl31Registration(report,reportSha,exclusions,{...manifest,privateSha},now);
+  return review.evidence ? {...review,inventoryText:JSON.stringify(exclusions.inventory)} : review;
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const {inventoryText,...summary} = await prepareDl31OwnerReview(process.argv.slice(2),new Date().toISOString());
+  console.log(JSON.stringify(summary,null,2));
+}
