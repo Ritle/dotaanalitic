@@ -1,6 +1,10 @@
 import {randomUUID} from 'node:crypto';
 import {collectDl31FirstLeague} from '../../../tools/research/dl31-first-collection.mjs';
-import {readFile} from 'node:fs/promises';
+import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {exportDl31FirstArchive} from '../../../tools/research/export-dl31-first-archive.mjs';
+import {readDl31FirstArchive} from '../../../tools/research/verify-dl31-first-archive.mjs';
 import {afterEach,beforeEach,expect,it} from 'vitest';
 import {testDatabase} from '../../../tests/helpers/postgres.js';
 import {requiredRegistrationCode} from '../../../tools/research/conditional-registration.mjs';
@@ -144,6 +148,26 @@ it('archives one exact response only for a committed receipt and the registered 
   expect(await run()).toEqual(saved);
   expect(await run({...request,operationId:randomUUID()})).toMatchObject({status:'operation_already_reserved',operationId});
   expect(calls).toBe(1);
+  const directory = await mkdtemp(join(tmpdir(),'dl31-first-archive-test-'));
+  try {
+    const exported = await exportDl31FirstArchive(database.db,request,directory);
+    expect(await readFile(join(exported.directory,'response.json'),'utf8')).toBe(bytes);
+    const verified = await readDl31FirstArchive(exported.directory,exported.archiveSha256);
+    expect(verified).toMatchObject({candidateCount:1,completeSeriesVerified:false,evaluationAllowed:false,maps:[
+      {matchId:'71',status:'requires_scope_review',reasons:['LEAGUE_ENDPOINT_CONFLICT','START_UNKNOWN']},
+      {matchId:'72',status:'requires_scope_review',reasons:['START_AFTER_OBSERVATION']},
+      {matchId:'9007199254740993',status:'candidate',startedAt:firstStart,seriesId:'17'},
+    ]});
+    expect(JSON.stringify(verified)).not.toMatch(/radiant_win|duration/);
+    await expect(readDl31FirstArchive(exported.directory,sha('wrong manifest'))).rejects.toThrow('discovery_file_sha_mismatch');
+    const manifestPath = join(exported.directory,'archive.json');
+    const originalManifest = await readFile(manifestPath,'utf8');
+    await writeFile(manifestPath,originalManifest+' ');
+    await expect(readDl31FirstArchive(exported.directory,exported.archiveSha256)).rejects.toThrow('discovery_file_sha_mismatch');
+    await writeFile(manifestPath,originalManifest);
+    await writeFile(join(exported.directory,'response.json'),bytes+' ');
+    await expect(readDl31FirstArchive(exported.directory,exported.archiveSha256)).rejects.toThrow('discovery_file_sha_mismatch');
+  } finally { await rm(directory,{recursive:true,force:true}); }
   await expect(sql`DELETE FROM dl31_first_responses`.execute(database.db)).rejects.toThrow('dl31_collection_immutable');
 });
 
