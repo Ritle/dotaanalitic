@@ -1,3 +1,6 @@
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {reserveVerifiedAssessment} from '../../../tools/research/check-dl31-assessment.mjs';
 import {randomUUID} from 'node:crypto';
 import {collectDl31FirstLeague} from '../../../tools/research/dl31-first-collection.mjs';
 import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
@@ -192,3 +195,133 @@ it('retains the reservation after an interrupted response write and refuses a du
   expect(await run()).toMatchObject({status:'inflight_outcome_unknown',operationId:request.operationId});
   expect(calls).toBe(1);
 });
+
+function assessment(...args: string[]) {
+  const command = fileURLToPath(new URL('../../../tools/research/check-dl31-assessment.mjs',import.meta.url));
+  const result = spawnSync(process.execPath,[command,...args],{
+    env:{...process.env,DATABASE_URL:database.url},encoding:'utf8',timeout:180000,maxBuffer:40*1024*1024
+  });
+  expect(result.error).toBeUndefined();
+  return {code:result.status,body:JSON.parse(result.stdout || result.stderr)};
+}
+
+async function reservationFixture() {
+  const r=await fixture();
+  await registerDl31(database.db,owner,r.digest,()=>r);
+  const checkedAt='2027-02-09T00:00:00.000Z';
+  await clock(checkedAt);
+  const {candidateSha256,environmentSha256}=r.evidence!.manifest;
+  // Synthetic stand-in for the in-process verifier result, used only to exercise the journal in the disposable DB.
+  return {status:'registered_inputs_verified',syntheticOnly:false,checkedAt,registrationSha256:r.digest,
+    reportSha256:sha('fixture report'),bundleSha256:sha('fixture bundle'),candidateSha256,environmentSha256};
+}
+
+it('reserves once under contention and recovers the committed receipt after losing the reply',async()=>{
+  const input=await reservationFixture();
+  const reserve=()=>reserveVerifiedAssessment(database.db,input);
+  await expect(reserveVerifiedAssessment(database.db,{...input,syntheticOnly:true})).rejects.toThrow('dl31_verified_package_required');
+  await expect(reserveVerifiedAssessment(database.db,{...input,checkedAt:beforeStart})).rejects.toThrow('reservation_clock_mismatch');
+  await expect(reserveVerifiedAssessment(database.db,{...input,candidateSha256:sha('other')})).rejects.toThrow('reservation_manifest_mismatch');
+  const receipts=await Promise.all([reserve(),reserve(),reserve()]);
+  expect(receipts.filter(x=>x.status==='assessment_reserved')).toHaveLength(1);
+  expect(receipts.filter(x=>x.status==='assessment_already_reserved')).toHaveLength(2);
+  expect(new Set(receipts.map(x=>x.runId)).size).toBe(1);
+  const retry=(report:string,bundle:string)=>assessment('reserve','removed-report',report,'removed-directory',bundle);
+  expect(retry(input.reportSha256,input.bundleSha256)).toMatchObject({code:0,body:{...receipts[0],status:'assessment_already_reserved'}});
+  for (const [report,bundle] of [[input.reportSha256,sha('changed bundle')],[sha('changed report'),input.bundleSha256]]) {
+    expect(retry(report!,bundle!)).toMatchObject({code:1,body:{reason:'dl31_assessment_reservation_conflict'}});
+  }
+  await expect(sql`DELETE FROM dl31_assessment_reservations`.execute(database.db)).rejects.toThrow('reservation_immutable');
+  await expect(sql`UPDATE dl31_assessment_reservations SET bundle_sha256=${sha('changed')}`.execute(database.db)).rejects.toThrow('reservation_immutable');
+  await expect(sql`TRUNCATE dl31_assessment_reservations CASCADE`.execute(database.db)).rejects.toThrow(/_immutable/);
+  expect((await sql`SELECT run_id FROM dl31_assessment_reservations`.execute(database.db)).rows).toHaveLength(1);
+});
+
+it('retries a rolled-back reservation and prevents concurrent competing packages from sharing a run',async()=>{
+  const input=await reservationFixture();
+  await sql`CREATE FUNCTION interrupt_dl31_fixture() RETURNS trigger LANGUAGE plpgsql
+    AS $$ BEGIN RAISE EXCEPTION 'fixture_interrupted'; END $$`.execute(database.db);
+  await sql`CREATE TRIGGER interrupt_fixture AFTER INSERT ON dl31_assessment_reservations
+    FOR EACH ROW EXECUTE FUNCTION interrupt_dl31_fixture()`.execute(database.db);
+  await expect(reserveVerifiedAssessment(database.db,input)).rejects.toThrow('fixture_interrupted');
+  expect((await sql`SELECT run_id FROM dl31_assessment_reservations`.execute(database.db)).rows).toHaveLength(0);
+  await sql`DROP TRIGGER interrupt_fixture ON dl31_assessment_reservations`.execute(database.db);
+  const results=await Promise.allSettled([input,{...input,bundleSha256:sha('second fixture')}]
+    .map(candidate=>reserveVerifiedAssessment(database.db,candidate)));
+  expect(results.filter(x=>x.status==='fulfilled')).toHaveLength(1);
+  expect(results.find(x=>x.status==='rejected')?.reason.message).toBe('dl31_assessment_reservation_conflict');
+});
+
+it('reads DL31 admission from the database clock and committed owner receipt in a read-only transaction',async () => {
+  const run = (...args: string[])=>assessment('status',...args);
+  const due = '2027-02-09T00:00:00.000Z', early = '2027-02-08T23:59:59.999Z';
+  const closed = {evaluationAllowed:false,scoringPerformed:false};
+  expect(assessment('reserve','unread-report',sha('report'),'unread-bundle',sha('bundle')))
+    .toMatchObject({code:2,body:{...closed,status:'registration_required'}});
+  expect(run()).toMatchObject({code:2,body:{...closed,status:'registration_required',registrationSha256:null,checkedAt:beforeStart}});
+  const r = await fixture();
+  await sql`INSERT INTO dl31_registration_plans(digest,owner_id,evidence,inventory_text)
+    VALUES(${r.digest},${owner}::uuid,${JSON.stringify(r.evidence)},${r.inventoryText})`.execute(database.db);
+  expect(run()).toMatchObject({code:2,body:{status:'registration_required',registrationSha256:null}});
+  await registerDl31(database.db,owner,r.digest,()=>r);
+  await sql`CREATE OR REPLACE FUNCTION conditional_real_registration_clock() RETURNS timestamptz LANGUAGE plpgsql VOLATILE
+    AS $$ BEGIN
+      IF current_setting('transaction_read_only') <> 'on' THEN RAISE EXCEPTION 'expected_read_only'; END IF;
+      IF current_setting('transaction_isolation') <> 'repeatable read' THEN RAISE EXCEPTION 'expected_stable_snapshot'; END IF;
+      RETURN '2027-02-08T23:59:59.999Z'::timestamptz;
+    END $$`.execute(database.db);
+  expect(run(due)).toMatchObject({code:1,body:{status:'assessment_blocked'}});
+  expect(run()).toMatchObject({code:2,body:{...closed,status:'assessment_not_due',checkedAt:early,registrationSha256:r.digest}});
+  await clock(due);
+  expect(run()).toMatchObject({code:0,body:{...closed,status:'assessment_due',checkedAt:due,registrationSha256:r.digest}});
+  await sql`UPDATE app_users SET is_active=false WHERE id=${owner}::uuid`.execute(database.db);
+  expect(run()).toMatchObject({code:1,body:{status:'assessment_blocked'}});
+});
+
+it('verifies package pins only after the database deadline and rejects rehearsal data or another registration',async () => {
+  const dir=await mkdtemp(join(tmpdir(),'dl31-package-'));
+  try {
+    const report=join(dir,'report.json'), manifest=join(dir,'manifest.json');
+    const check=(reportSha: string,bundleSha: string)=>assessment('verify',report,reportSha,dir,bundleSha);
+    const r=await fixture();
+    expect(check(sha('missing'),sha('missing'))).toMatchObject({code:2,body:{status:'registration_required'}});
+    await registerDl31(database.db,owner,r.digest,()=>r);
+    await clock('2027-02-08T23:59:59.999Z');
+    expect(check(sha('missing'),sha('missing'))).toMatchObject({code:2,body:{status:'assessment_not_due'}});
+    await clock('2027-02-09T00:00:00.000Z');
+    const evidence=r.evidence!;
+    const reportText=JSON.stringify({format:'dl31-final-slot-reconciliation-v1',receiptSha256:r.digest,
+      leagueId:evidence.openDotaLeagueId,denominatorVerified:true,playedMapCount:0,missingStages:[],
+      unregisteredPandaScoreMeetings:[],unboundValveNodes:[],unmatchedFirstArchiveMapIds:[],
+      slots:evidence.slots.map((slot:{slot:string;matchId:string})=>({slot:slot.slot,pandaScoreMeetingId:slot.matchId,
+        bestOf:3,mapIds:[],valveNodeId:null,openDotaSeriesId:null,membershipConfirmed:false,technicalNoMaps:true,status:'technical_no_maps',reasons:[]})),
+      firstArchiveSha256:sha('first'),valveManifestSha256:sha('valve'),scheduleSha256:evidence.scheduleSha256,
+      finalManifestSha256:sha('final'),exposure:{registeredSha256:evidence.exclusionUnionSha256,
+        shared:{inventorySha256:sha('inventory'),revisions:[sha('revision')],observedAt:'2027-02-03T00:00:00.000Z'}},evaluationAllowed:false});
+    const bundle={format:'conditional-evaluation-files-v1',syntheticOnly:true,
+      candidate:{sha256:evidence.manifest.candidateSha256},policySha256:evidence.manifest.policySha256};
+    await writeFile(report,reportText);
+    await writeFile(manifest,JSON.stringify(bundle));
+    const reject=(actual:ReturnType<typeof check>,reason:string)=>
+      expect(actual).toMatchObject({code:1,body:{status:'assessment_blocked',reason}});
+    reject(check(sha(reportText),sha('other bundle')),'discovery_file_sha_mismatch');
+    reject(check(sha(reportText),sha(JSON.stringify(bundle))),'dl31_real_bundle_required');
+    reject(assessment('reserve',report,sha(reportText),dir,sha(JSON.stringify(bundle))),'dl31_real_bundle_required');
+    expect((await sql`SELECT run_id FROM dl31_assessment_reservations`.execute(database.db)).rows).toHaveLength(0);
+    const manifestText=JSON.stringify({...bundle,syntheticOnly:false});
+    await writeFile(manifest,manifestText);
+    reject(check(sha(reportText+' '),sha(manifestText)),'discovery_file_sha_mismatch');
+    const other=JSON.stringify({...JSON.parse(reportText),receiptSha256:sha('other receipt')});
+    await writeFile(report,other);
+    reject(check(sha(other),sha(manifestText)),'dl31_detail_registration_scope_mismatch');
+    await writeFile(report,reportText);
+    const changed=JSON.stringify({...bundle,syntheticOnly:false,candidate:{sha256:sha('other candidate')}});
+    await writeFile(manifest,changed);
+    reject(check(sha(reportText),sha(changed)),'dl31_assessment_bundle_model_mismatch');
+    if (process.env.DL31_REHEARSE_ADMISSION==='1') {
+      await writeFile(manifest,manifestText);
+      expect(check(sha(reportText),sha(manifestText))).toMatchObject({code:1,body:{status:'assessment_blocked',
+        reason:expect.stringMatching(/^dl31_assessment_(environmentSha256|code)_mismatch$/)}});
+    }
+  } finally { await rm(dir,{recursive:true,force:true}); }
+},60000);
