@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
-import {randomBytes} from 'node:crypto';
+import {createHash,randomBytes} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
 import type {FastifyInstance} from 'fastify';
 import {testDatabase} from '../../../../tests/helpers/postgres';
 import {syntheticSchedule,scheduleToken} from '../../../../tests/helpers/upcoming';
@@ -55,6 +56,75 @@ test('Draft Lab reads the H2 journal after its owner opens the section', async (
   expect(requests).toEqual(['GET']);
   await expect(page.getByRole('link', {name:'Скачать отчёт JSON'})).toHaveCount(0);
 });
+
+test('Draft Lab shows and downloads the unchanged saved H2 report', async ({page}) => {
+  const sha256 = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
+  const {rows: [owner]} = await sql<{id: string}>`
+    SELECT id FROM app_users WHERE login='synthetic-live-ui'
+  `.execute(database.db);
+  const registeredAt = '2027-01-20T01:00:00.000Z';
+  const assessmentAt = '2027-02-09T00:00:00.000Z';
+  const inventory = '{"mapIds":[],"openDotaSeriesIds":[],"pandaScoreMeetingIds":[]}';
+  const {rows: migrations} = await sql<{filename: string; checksum: string}>`
+    SELECT filename,checksum FROM schema_migrations
+    WHERE filename IN ('082_dl31_assessment_reservation.sql','083_dl31_assessment_execution.sql')
+  `.execute(database.db);
+  const candidateSha256 = sha256('synthetic candidate');
+  const environmentSha256 = sha256('synthetic environment');
+  const evidence = JSON.stringify({
+    format:'dl31-owner-review-v2',scheduleCheckedAt:registeredAt,firstScheduledAt:'2027-01-21T00:00:00.000Z',
+    exclusionUnionSha256:sha256(inventory),
+    manifest:{candidateSha256,environmentSha256,
+      code:Object.fromEntries(migrations.map(({filename,checksum}) => ['packages/db/migrations/'+filename,checksum]))}
+  });
+  const registrationSha256 = sha256(evidence);
+  // Only the approved registration is seeded in this disposable database. Later writes use the normal guards.
+  await database.db.transaction().execute(async tx => {
+    await sql`CREATE OR REPLACE FUNCTION conditional_real_registration_clock() RETURNS timestamptz LANGUAGE sql VOLATILE
+      AS ${sql.lit(`SELECT '${assessmentAt}'::timestamptz`)}`.execute(tx);
+    await sql`ALTER TABLE dl31_registration_plans DISABLE TRIGGER dl31_plan_write`.execute(tx);
+    await sql`ALTER TABLE dl31_registration_receipts DISABLE TRIGGER dl31_receipt_write`.execute(tx);
+    await sql`INSERT INTO dl31_registration_plans VALUES (${registrationSha256},${owner!.id}::uuid,
+      ${evidence},${inventory},${registeredAt}::timestamptz,pg_current_xact_id())`.execute(tx);
+    await sql`INSERT INTO dl31_registration_receipts (digest,observed_at)
+      VALUES (${registrationSha256},${registeredAt}::timestamptz)`.execute(tx);
+    await sql`ALTER TABLE dl31_registration_plans ENABLE TRIGGER dl31_plan_write`.execute(tx);
+    await sql`ALTER TABLE dl31_registration_receipts ENABLE TRIGGER dl31_receipt_write`.execute(tx);
+  });
+  const {rows: [reservation]} = await sql<{run_id: string}>`
+    INSERT INTO dl31_assessment_reservations
+      (registration_sha256,report_sha256,bundle_sha256,candidate_sha256,environment_sha256,checked_at)
+    VALUES (${registrationSha256},${sha256('source report')},${sha256('bundle')},${candidateSha256},
+      ${environmentSha256},${assessmentAt}::timestamptz) RETURNING run_id
+  `.execute(database.db);
+  const runId = reservation!.run_id;
+
+  await page.setViewportSize({width:360,height:800});
+  await page.locator('.live-card').last().getByRole('link',{name:'Открыть Draft Lab'}).click();
+  const journal = page.locator('details.dl31-journal');
+  await journal.locator('summary').click();
+  await expect(journal.getByText('Расчёт зарезервирован.',{exact:true})).toBeVisible();
+  const downloadLink = journal.getByRole('link',{name:'Скачать отчёт JSON'});
+  await expect(downloadLink).toHaveCount(0);
+
+  await sql`INSERT INTO dl31_assessment_starts (run_id,synthetic_only) VALUES (${runId}::uuid,true)`.execute(database.db);
+  const report = JSON.stringify({format:'conditional-future-evaluation-report-v1',status:'insufficient',
+    syntheticOnly:true,deployable:false,activationAllowed:false,note:'Тестовый отчёт'},null,2)+'\n';
+  await sql`INSERT INTO dl31_assessment_results (run_id,report_text) VALUES (${runId}::uuid,${report})`.execute(database.db);
+  await journal.getByRole('button',{name:'Обновить статус'}).click();
+  await expect(journal.getByText('Отчёт сохранён.',{exact:true})).toBeVisible();
+  await expect(journal.getByText(/Тестовый отчёт/)).toBeVisible();
+  const digest = sha256(report);
+  await expect(journal.getByText('SHA-256 '+digest,{exact:true})).toBeVisible();
+  await expect(downloadLink).toHaveAttribute('href','/api/v1/draft-lab/h2-assessment/'+runId+'/report');
+  const [download] = await Promise.all([page.waitForEvent('download'),downloadLink.click()]);
+  expect(download.suggestedFilename()).toBe('draft-lab-h2-dl31.json');
+  const downloaded = await readFile(await download.path());
+  expect(downloaded.equals(Buffer.from(report,'utf8'))).toBe(true);
+  expect(sha256(downloaded)).toBe(digest);
+  expect(await journal.evaluate(element => element.scrollWidth<=element.clientWidth)).toBe(true);
+});
+
 test('automatic refresh respects cooldown, retains stale cards on failure, then replaces completed series with empty list',async({page})=>{
  await expire();mode='failed';await page.clock.fastForward(61000);await expect.poll(()=>calls).toBe(2);await expect(page.getByText('Не удалось обновить источник. Сохранённые данные могут быть устаревшими.')).toBeVisible();await expect(page.locator('.live-card')).toHaveCount(2);
  await page.clock.fastForward(30000);expect(calls).toBe(2);await expire();mode='empty';await page.clock.fastForward(61000);await expect.poll(()=>calls).toBe(3);await expect(page.locator('.live-card')).toHaveCount(0);await expect(page.getByText('Источник не сообщил о текущих матчах.')).toBeVisible();
