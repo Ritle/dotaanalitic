@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {z} from '../../packages/contracts/node_modules/zod/index.js';
 import {parseSource} from '../../packages/ingestion/dist/quality.js';
 import {EnrollmentInputSchema,verifyConditionalEnrollment} from './conditional-enrollment.mjs';
-import {ConditionalSourceArchiveSchema,bindConditionalFutureSources} from './conditional-future-source-binding.mjs';
+import {ConditionalSourceArchiveSchema,bindConditionalFutureSources,expandConditionalInput} from './conditional-future-source-binding.mjs';
 import {ConditionalHoldoutInputSchema,conditionalDigest} from '../../.tools/s304-future-runtime/conditional-future-holdout.mjs';
 const Id=z.string().regex(/^[1-9]\d{0,18}$/).refine(v=>BigInt(v)<=9223372036854775807n);
 const Series=z.string().refine(v=>{try{const p=JSON.parse(v);return p.length===2&&p[0]==='opendota'&&Id.safeParse(p[1]).success&&JSON.stringify(p)===v;}catch{return false;}});
@@ -16,7 +16,7 @@ const us=t=>String(BigInt(Date.parse(t))*1000n);
 const freeze=v=>{if(v&&typeof v==='object'){for(const x of Object.values(v))freeze(x);Object.freeze(v);}return v;};
 
 export function buildConditionalEvaluationBundle(raw){
- const {enrollmentInput:e,featureInput:f,archive,requiredExposure:exposure}=Input.parse(raw);
+ const {enrollmentInput:e,featureInput:f,archive,requiredExposure:exposure}=Input.parse({...raw,featureInput:expandConditionalInput(raw?.featureInput)});
  assert.equal(e.syntheticOnly,f.syntheticOnly,'synthetic_input_mismatch');
  assert.equal(e.syntheticOnly,archive.syntheticOnly,'synthetic_archive_mismatch');
  assert.deepEqual(f.window,{fromAtUs:us(e.window.fromAt),untilAtUs:us(e.window.until)},'window_mismatch');

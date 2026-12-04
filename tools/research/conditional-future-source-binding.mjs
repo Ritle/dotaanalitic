@@ -38,6 +38,15 @@ export function inspectConditionalSources(raw){
  const leagues=z.array(League).max(30000).parse(JSON.parse(a.leagues.rawBody));
  unique(leagues.map(l=>l.leagueid),'ambiguous_league_reference');
  const teams=new Map(a.teams.map(t=>[t.nativeId,t.canonicalId]));
+ const evidenceByAccount=new Map(), accountsByPlayer=new Map();
+ for(const observation of a.identities){
+  const evidence=evidenceByAccount.get(observation.externalAccountId)??[];
+  evidence.push(observation);evidenceByAccount.set(observation.externalAccountId,evidence);
+  if(observation.status==='verified'){
+   const accounts=accountsByPlayer.get(observation.playerId)??new Set();
+   accounts.add(observation.externalAccountId);accountsByPlayer.set(observation.playerId,accounts);
+  }
+ }
  const rows=a.receipts.map(r=>{
   assert.equal(sourceSha(r.rawBody),r.bodySha256,'source_bytes_changed');
   if(r.kind==='raw_http')assert.equal(r.originalPayloadSha256,r.bodySha256,'raw_original_hash_mismatch');
@@ -52,9 +61,8 @@ export function inspectConditionalSources(raw){
   const radiantTeamId=teams.get(m.radiant_team_id),direTeamId=teams.get(m.dire_team_id);
   if(!radiantTeamId||!direTeamId||radiantTeamId===direTeamId)reasons.push('CANONICAL_TEAM_LINK_MISSING');
   const players=(m.players??[]).map(p=>{
-   const identity=p.account_id?resolveIdentity(a.identities,p.account_id,null):null;
-   const accounts=new Set(a.identities.filter(i=>i.playerId===identity?.playerId&&i.status==='verified').map(i=>i.externalAccountId));
-   if(identity?.status!=='verified'||accounts.size!==1||p.account_id==='4294967295')reasons.push('PLAYER_IDENTITY_UNVERIFIED');
+   const identity=p.account_id?resolveIdentity(evidenceByAccount.get(p.account_id)??[],p.account_id,null):null;
+   if(identity?.status!=='verified'||accountsByPlayer.get(identity.playerId)?.size!==1||p.account_id==='4294967295')reasons.push('PLAYER_IDENTITY_UNVERIFIED');
    return {slot:p.player_slot,accountId:p.account_id,playerId:identity?.playerId??null,heroId:p.hero_id&&p.hero_id>0?p.hero_id:null};
   });
   if(players.length!==10||new Set(players.map(p=>p.slot)).size!==10||players.some(p=>sideOf(p.slot)===null)||
@@ -80,9 +88,21 @@ export function inspectConditionalSources(raw){
  return {archive:a,rows};
 }
 
+/** Decode one shared history before using the existing per-target contract. */
+export function expandConditionalInput(raw){
+ if(raw?.format!=='conditional-shared-history-input-v1')return raw;
+ const item=ConditionalHoldoutInputSchema.shape.cases.element;
+ const compact=ConditionalHoldoutInputSchema.omit({cases:true}).extend({
+  format:z.literal('conditional-shared-history-input-v1'),targets:z.array(item.shape.target).max(300),
+  history:item.shape.history.unwrap(),heroHistory:item.shape.heroHistory.unwrap()
+ }).parse(raw);
+ const {targets,history,heroHistory,...fields}=compact;
+ return {...fields,format:'conditional-future-holdout-input-v1',cases:targets.map(target=>({target,history,heroHistory}))};
+}
+
 /** Compare every consumed value with independently pinned sources; labels returned separately. */
 export function bindConditionalFutureSources(rawInput,rawArchive){
- const input=ConditionalHoldoutInputSchema.parse(rawInput),{archive,rows:sourceRows}=inspectConditionalSources(rawArchive);
+ const input=ConditionalHoldoutInputSchema.parse(expandConditionalInput(rawInput)),{archive,rows:sourceRows}=inspectConditionalSources(rawArchive);
  for(const c of input.cases)if(c.history?.maps.some(m=>m.matchId===c.target.matchId)||c.heroHistory?.maps.some(m=>m.matchId===c.target.matchId))
   throw Error('target_outcome_forbidden');
  assert.equal(input.syntheticOnly,archive.syntheticOnly,'synthetic_input_mismatch');
