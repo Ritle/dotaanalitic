@@ -23,7 +23,7 @@ async function collect(probeMapId){
     };
     const openDota=new OpenDotaClient({attempts:1,maxRequests:12,timeoutMs:3500,maxWaitMs:2000},
       {budget:new PostgresProviderBudget(quota)});
-    const readClock=node=>readOpenDotaClock(openDota,node);
+    const readClock=(node,map)=>readOpenDotaClock(openDota,node,map);
     if(probeMapId){
       const index=await loadValveIndex();
       const nodes=index?.nodes.filter(n=>n.complete && n.matches[0]?.id===probeMapId)??[];

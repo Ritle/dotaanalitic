@@ -18,6 +18,32 @@ const node={seriesId:'9',complete:true,teams:['2586976','2163'],start,
 const graph={fetchedAt:'2026-12-02T13:00:00Z'};
 const proof=selectValveEvidence({graph,nodes:[node]},[match],score);
 
+test('new revisions corroborate a duration discrepancy only with all clocks, cache partial receipts and replay offline',async()=>{
+  const games=[{...match.games[0],length:4000,begin_at:'2026-12-02T11:01:00Z',end_at:'2026-12-02T11:59:00Z'},
+    {...match.games[1],begin_at:provider.firstMapAt,end_at:'2026-12-02T10:52:00Z'}];
+  const m={...match,games},target={score,witness:'2026-12-02T09:00:00Z'};
+  const receipts=node.matches.map((map,i)=>({...map,teams:node.teams,provider:'opendota',league:'20635',
+    sha256:'f'.repeat(64),start:i?'2026-12-02T11:00:00.000Z':start,fetchedAt:graph.fetchedAt}));
+  const current=()=>({...proof,node:{...node,details:[]}});
+  const partial=current();
+  const pending=await resolveSeriesClocks(provider,target,m,partial,receipts[0],async()=>({error:'source_rate_limited'}),null);
+  assert.equal(pending.mapOrderStatus,'protocol_missing');
+  assert.equal(pending.correct,null);
+  const completed=current(),requested=[];
+  const result=await resolveSeriesClocks(provider,target,m,completed,null,async(n,map)=>{
+    requested.push(map.id);return receipts[1];
+  },partial.orderProof.receipts);
+  assert.deepEqual(requested,['52']);
+  assert.equal(result.correct,true);
+  assert.equal(result.mapOrderStatus,'matched');
+  assert.equal(result.orderEvidenceAt,new Date(graph.fetchedAt).toISOString());
+  assert.deepEqual(applyValveEvidence(provider,target,m,JSON.parse(JSON.stringify(completed))),result);
+  assert.equal(applyValveEvidence(provider,target,m,current()).valveState,'map_order_unconfirmed');
+  assert.equal(applyValveEvidence(provider,{score,witness:start},m,completed).correct,null);
+  completed.orderProof.receipts.reverse();
+  assert.equal(applyValveEvidence(provider,target,m,completed).correct,null);
+});
+
 test('only missing native details request a backup and the recorded receipt replays offline',async()=>{
   const target={score,witness:'2026-12-02T09:00:00Z'};
   const missing=()=>({...proof,node:{...node,details:[]}});

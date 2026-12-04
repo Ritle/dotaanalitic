@@ -21,7 +21,8 @@ export function measureResultLatency(revisions){
       confirmedAt=null;
       firstWaitReason=null;
     }
-    if(revision.valveState==='corroborated')confirmedAt??=revision.sourceFetchedAt;
+    if(revision.valveState==='corroborated')confirmedAt??=revision.orderEvidenceAt &&
+      Date.parse(revision.orderEvidenceAt)>Date.parse(revision.sourceFetchedAt)?revision.orderEvidenceAt:revision.sourceFetchedAt;
     else if(confirmedAt===null)firstWaitReason??=revision.valveState??'unchecked';
   }
   const latest=revisions.at(-1);

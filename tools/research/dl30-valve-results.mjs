@@ -5,6 +5,7 @@ import {valveMembershipSource} from './series-membership-core.mjs';
 import {leagueRosterOriginal,leagueMapOriginal,verifyValveMapParticipants} from '../../packages/ingestion/dist/valve/league-lineup-evidence.js';
 import {evidenceMicros} from './bo3-rolling-core.mjs';
 import {sha} from './research-inputs.mjs';
+import {verifyOrderReceipts} from './dl30-receipt-order.mjs';
 import ids from '../../docs/evidence/dl30-stage-team-ids.json' with {type:'json'};
 
 const directory='/var/lib/dota-dl30/receipts';
@@ -112,8 +113,15 @@ export function applyValveEvidence(provider,{score,witness},match,evidence){
   if(games.length!==node.matches.length || games.some((g,i)=>ids.teams[String(g.winner.id)]!==node.matches[i].winner))
     return pending('map_results_conflict');
   // Two independently reported map lengths corroborate the cross-provider game ordering.
-  if(games.filter((g,i)=>Number.isSafeInteger(g.length) && g.length>0 && g.length===node.matches[i].duration).length<2)
-    return pending('map_order_unconfirmed');
+  let orderFields={};
+  if(games.filter((g,i)=>Number.isSafeInteger(g.length) && g.length>0 && g.length===node.matches[i].duration).length<2){
+    if(!evidence.orderProof)return pending('map_order_unconfirmed');
+    const proof=evidence.orderProof;
+    const status=verifyOrderReceipts(node,games,proof);
+    orderFields={mapOrderPolicy:proof.policy,mapOrderStatus:status,mapReceipts:proof.receipts.length};
+    if(status!=='matched')return {...pending('map_order_unconfirmed'),...orderFields};
+    orderFields.orderEvidenceAt=new Date(Math.max(...proof.receipts.map(r=>Date.parse(r.fetchedAt)))).toISOString();
+  }
   const [first]=node.matches;
   const fallback=node.details.length===0?evidence.fallback:null;
   if(!node.details.length && !fallback)return pending('first_map_detail_pending');
@@ -131,7 +139,7 @@ export function applyValveEvidence(provider,{score,witness},match,evidence){
   const beforeFirstMap=witness===null?null:evidenceMicros(witness)<evidenceMicros(cutoff);
   const reason=score.status==='skipped'?'SCORE_SKIPPED':witness===null?'WITNESS_MISSING':
     !beforeFirstMap?'NOT_BEFORE_FIRST_MAP':!provider.beforeSchedule?'NOT_BEFORE_SCHEDULE':'TIMELY_CROSSCHECKED_RESULT';
-  return {...common,valveState:'corroborated',valveSeriesId:node.seriesId,firstMapId:first.id,valveFirstMapAt:node.start,
+  return {...common,...orderFields,valveState:'corroborated',valveSeriesId:node.seriesId,firstMapId:first.id,valveFirstMapAt:node.start,
     ...(fallback?{clockDetailSource:fallback.provider}:{}),
     firstMapAt:cutoff,beforeFirstMap,reason,correct:reason==='TIMELY_CROSSCHECKED_RESULT'?provider.correct:null};
 }

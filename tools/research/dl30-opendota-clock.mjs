@@ -3,8 +3,7 @@ import {OpenDotaError} from '../../packages/ingestion/dist/opendota/client.js';
 import stage from '../../docs/evidence/dl30-stage-team-ids.json' with {type:'json'};
 
 // The same receipt provides the start time and actual first-map participants.
-export async function readOpenDotaClock(client,node){
-  const first=node.matches[0];
+export async function readOpenDotaClock(client,node,first=node.matches[0]){
   let response;
   try{
     response=await client.getMatch(first.id);

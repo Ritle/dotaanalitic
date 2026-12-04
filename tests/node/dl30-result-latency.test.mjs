@@ -15,6 +15,7 @@ test('measures first observations and keeps waiting distinct from confirmation i
   assert.equal(timing.pandaToConfirmationMs,1_200_000);
   assert.equal(timing.firstWaitReason,'graph_before_provider_completion');
   assert.equal(measureResultLatency([confirmed]).pandaToConfirmationMs,0);
+  assert.equal(measureResultLatency([first,{...confirmed,orderEvidenceAt:time(24)}]).confirmedAt,time(24));
 });
 
 test('withdrawn or changed results cannot reuse their previous observation',()=>{
