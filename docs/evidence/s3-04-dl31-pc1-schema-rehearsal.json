@@ -1,0 +1,36 @@
+{
+  "dumpSha256": "13a16d5e8babc6f7300d613186f79065fb68c6cfee3e3f604efd500967b36221",
+  "originalLedger": 95,
+  "finalLedger": 99,
+  "applied": [
+    "079_dl31_registration.sql",
+    "081_dl31_first_collection.sql",
+    "082_dl31_assessment_reservation.sql",
+    "083_dl31_assessment_execution.sql"
+  ],
+  "newTables": [
+    "public.dl31_assessment_reservations",
+    "public.dl31_assessment_results",
+    "public.dl31_assessment_starts",
+    "public.dl31_first_requests",
+    "public.dl31_first_responses",
+    "public.dl31_registration_plans",
+    "public.dl31_registration_receipts"
+  ],
+  "retryApplied": 0,
+  "preExisting": {
+    "revisions": 0,
+    "requests": 0
+  },
+  "syntheticSeriesRevisionsAdded": 1,
+  "syntheticSeriesRequestsAdded": 1,
+  "verifiedTables": 152,
+  "verifiedRowsIncludingFixtures": 161582,
+  "verifiedSequences": 34,
+  "originalDataDigest": "dabba8e56dff8c7c3020635f5f8f7350f0eec30cf37b1f4ef6cc23accd6e0bc1",
+  "readinessObservations": 580,
+  "syntheticH2Status": "assessment_result_saved",
+  "resultBytes": 140607,
+  "resultSha256": "39167fb462ce49eb0f648af3228239aadf96345f667f29d1b8c209658e499c77",
+  "recalculated": false
+}

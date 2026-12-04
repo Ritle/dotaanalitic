@@ -91,7 +91,12 @@ test('all current migrations applied with authoritative checksums and idempotent
      to_regclass('public.history_refresh_runs')::text AS history_refresh,
      to_regclass('public.ranked_context_receipts')::text AS ranked_receipts,
      to_regclass('public.ranked_context_map_cache')::text AS ranked_cache,
-     to_regclass('public.ranked_context_leases')::text AS ranked_leases`);
+     to_regclass('public.ranked_context_leases')::text AS ranked_leases,
+     to_regclass('public.series_journal_revisions')::text AS series_journal,
+     to_regclass('public.dl31_registration_receipts')::text AS dl31_registration,
+     to_regclass('public.dl31_first_responses')::text AS dl31_collection,
+     to_regclass('public.dl31_assessment_reservations')::text AS dl31_reservations,
+     to_regclass('public.dl31_assessment_results')::text AS dl31_results`);
   assert.ok(Object.values(objects[0]).every(Boolean), 'Critical tables missing');
  }finally{await client.end()}
 });
