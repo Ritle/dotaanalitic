@@ -1,0 +1,99 @@
+import assert from 'node:assert/strict';
+import {mkdtemp,readdir,rmdir,unlink,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import test from 'node:test';
+import {bindingV2Sha as sha} from '../../tools/research/conditional-tournament-binding-v2.mjs';
+import {catalogStatus,catalogUrls,readDl31SchedulePolicy} from '../../tools/research/check-dl31-catalogs.mjs';
+import {prepareDl31Schedule,reviewDl31Schedule} from '../../tools/research/review-dl31-schedule.mjs';
+import {verifyDl31Report} from '../../tools/research/verify-dl31-report.mjs';
+
+async function capture(t) {
+  const directory = await mkdtemp(join(tmpdir(),'dl31-replay-'));
+  t.after(async () => {
+    for (const file of await readdir(directory)) await unlink(join(directory,file));
+    await rmdir(directory);
+  });
+  const put = async (file,value) => {
+    const bytes = Buffer.from(typeof value === 'string' ? value : JSON.stringify(value));
+    await writeFile(join(directory,file),bytes);
+    return sha(bytes);
+  };
+
+  const checkedAt = '2027-01-19T13:05:00.000Z';
+  const fetchedAt = '2027-01-19T13:04:00.000Z';
+  const page = {number:'1',size:'100',total:'2',hasNext:false};
+  const edition = {id:700,league_id:4125,league:{id:4125},videogame:{slug:'dota-2'},
+    season:31,year:2027,slug:'dreamleague-31-2027',name:null,tournaments:[
+      {id:701,name:'Group Stage',league_id:4125,serie_id:700},
+      {id:702,name:'Playoffs',league_id:4125,serie_id:700},
+    ]};
+  const sources = {
+    valve:{url:catalogUrls.valve,fetchedAt,
+      sha256:await put('valve',{infos:[{league_id:123,name:'DreamLeague Season 31'}]}),ids:['123']},
+    opendota:{url:catalogUrls.opendota,fetchedAt,
+      sha256:await put('opendota',[{leagueid:123,name:'DreamLeague Season 31',tier:'professional'}]),ids:['123']},
+    editions:{url:catalogUrls.editions,fetchedAt,sha256:await put('editions',[edition]),ids:['700'],page:{...page,total:'1'}},
+  };
+  const report = {format:'dl31-catalog-precheck-v1',status:catalogStatus(sources),registrationPerformed:false,
+    directory:'.tools/original-location',checkedAt,sources};
+
+  const {proposal,policy,proposalSha256,policySha256} = await readDl31SchedulePolicy();
+  const organizerSha256 = await put('organizer','Synthetic organizer schedule');
+  const organizer = {format:'dl31-organizer-schedule-review-v2',sourceUrl:'https://pro.eslgaming.com/dreamleague/',
+    sourceSha256:organizerSha256,editionId:'700',
+    stages:[{id:'701',role:'main_group_stage'},{id:'702',role:'main_playoffs'}],
+    fixtures:[
+      {slot:'Group A / 1',stageId:'701',scheduledAt:'2027-01-20T14:00:00+03:00',bestOf:2,teamIds:['11','12']},
+      {slot:'Final',stageId:'702',scheduledAt:'2027-01-31T12:00:00Z',bestOf:5,teamIds:['13','14']},
+    ]};
+  const reviewSha256 = await put('organizer-review.json',organizer);
+  const review = prepareDl31Schedule(proposal.scope,organizer,edition,organizerSha256);
+  const body = organizer.fixtures.map((row,index) => ({id:index+1,league_id:4125,serie_id:700,tournament_id:row.stageId,
+    videogame:{slug:'dota-2'},number_of_games:row.bestOf,status:'not_started',scheduled_at:row.scheduledAt,
+    opponents:row.teamIds.map(id => ({type:'Team',opponent:{id}}))}));
+  const schedulePages = [];
+  const computed = await reviewDl31Schedule(review,proposal.window,policy,async url => {
+    schedulePages.push({url:url.href,file:'schedule-1',fetchedAt,sha256:await put('schedule-1',body),page});
+    return {body,page,fetchedAt};
+  });
+  report.schedule = {...computed,proposalSha256,policySha256,organizerSha256,reviewSha256,schedulePages};
+  return {directory,report,put,save:() => put('report.json',report),verify:digest => verifyDl31Report(directory,digest)};
+}
+
+test('replays a relocated schedule report and accepts existing snapshots without policy fields', async t => {
+  const {report,save,verify} = await capture(t);
+  const original = await save();
+  assert.equal((await verify(original)).scheduleStatus,'schedule_fixtures_match');
+  delete report.schedule.proposalSha256;
+  delete report.schedule.policySha256;
+  assert.equal((await verify(await save())).scheduleStatus,'schedule_fixtures_match');
+  delete report.schedule;
+  assert.equal((await verify(await save())).scheduleStatus,null);
+});
+
+test('rejects altered report bytes, raw files and a forged derived count', async t => {
+  const {report,put,save,verify} = await capture(t);
+  const original = await save();
+  report.schedule.plannedSeries = 3;
+  const changed = await save();
+  await assert.rejects(verify(original),/digest_mismatch_report/);
+  await assert.rejects(verify(changed),/schedule_summary_differs/);
+  await put('schedule-1',[]);
+  await assert.rejects(verify(changed),/digest_mismatch_schedule-1/);
+});
+
+test('rejects altered source clocks, page URLs and a changed proposal', async t => {
+  const {report,save,verify} = await capture(t);
+  const [page] = report.schedule.schedulePages;
+  const fetchedAt = page.fetchedAt;
+  page.fetchedAt = '2027-01-19T13:06:00.000Z';
+  await assert.rejects(verify(await save()),/schedule_clock_out_of_order/);
+  page.fetchedAt = fetchedAt;
+  const url = page.url;
+  page.url = 'https://api.pandascore.co/series/999/matches/upcoming?page=1';
+  await assert.rejects(verify(await save()),/unexpected_schedule_page/);
+  page.url = url;
+  report.schedule.proposalSha256 = 'a'.repeat(64);
+  await assert.rejects(verify(await save()),/proposal_digest_mismatch/);
+});

@@ -15,17 +15,17 @@ const maxResponseBytes = 2 * 1024 * 1024;
 const timestamp = ms => new Date(ms).toISOString();
 const providerTime = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/u;
 
-async function readScheduleBody(response) {
+export async function readScheduleBody(response,{label='PandaScore schedule',limit=maxResponseBytes}={}) {
   const chunks = [];
   let length = 0;
   const reader = response.body?.getReader();
-  assert(reader, 'PandaScore schedule response body is missing');
+  assert(reader, label+' response body is missing');
   try {
     for (;;) {
       const {done, value} = await reader.read();
       if (done) break;
       length += value.byteLength;
-      assert(length <= maxResponseBytes, 'PandaScore schedule response is too large');
+      assert(length <= limit, label+' response is too large');
       chunks.push(value);
     }
   } finally {
@@ -35,7 +35,7 @@ async function readScheduleBody(response) {
   return Buffer.concat(chunks, length);
 }
 
-function projectSchedule(payload, scope, stageId, fetchedAt) {
+export function projectSchedule(payload, scope, stageId, fetchedAt) {
   assert(Array.isArray(payload), 'invalid PandaScore schedule response');
   const allowedStages = new Set(scope.stages.map(stage => stage.id));
   const rows = payload.map(row => {

@@ -1,0 +1,48 @@
+{
+  "format": "player-hero-dl31-main-event-proposal-v1",
+  "status": "proposed_not_registered",
+  "parent": {
+    "path": "tools/research/player-hero-conditional-future-policy.json",
+    "sha256": "77fa352544f4938e8b1cd69a2772894cff6b34df4b954e97677d36ea10ce388f",
+    "overrides": [
+      "proposedRegistration",
+      "evaluation.durationDays"
+    ]
+  },
+  "scope": {
+    "edition": "DreamLeague Season 31",
+    "organizer": "ESL",
+    "calendar": "https://pro.eslgaming.com/tour/2026/09/introducing-dotas-ept-season-26-27/",
+    "fromDate": "2027-01-20",
+    "throughDate": "2027-01-31",
+    "stages": [
+      "main_group_stage",
+      "main_playoffs"
+    ],
+    "include": "all_played_maps_of_whole_official_main_event_series_including_official_tiebreaks",
+    "exclude": [
+      "open_qualifiers",
+      "closed_qualifiers",
+      "division_2",
+      "exhibitions",
+      "administrative_wins_without_played_maps"
+    ],
+    "plannedTeams": 16,
+    "confirmedSeriesFormats": null,
+    "plannedSeriesCount": null,
+    "confirmedOpenDotaLeagueId": null,
+    "confirmedPandaScoreEditionId": null,
+    "confirmedPandaScoreStageIds": null,
+    "firstSeriesStartLowerBound": null
+  },
+  "window": {
+    "decisionDeadlineRule": "before_verified_earliest_start_of_first_target_series_and_before_any_target_results",
+    "fromInclusive": "2027-01-19T00:00:00.000Z",
+    "untilExclusive": "2027-02-02T00:00:00.000Z",
+    "assessmentAt": "2027-02-09T00:00:00.000Z"
+  },
+  "registeredAt": null,
+  "collectionAllowed": false,
+  "evaluationAllowed": false,
+  "activationAllowed": false
+}
