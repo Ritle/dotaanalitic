@@ -1,0 +1,193 @@
+{
+  "checkedAt": "2026-12-05T14:26:41.878760+00:00",
+  "maps": [
+    {
+      "matchId": "9107528607",
+      "openDotaSha256": "2c2c68a4c94e66beaca7fe45841e794a277e20c347043b85c064db92240973f9",
+      "openDotaPatch": 61,
+      "status": "header_read",
+      "url": "http://replay378.valve.net/570/9107528607_580972506.dem.bz2",
+      "prefixSha256": "6adbd2d6b2bd95b3135601d50e6294fa811bcee55cf1e204a32fc42a47ff8655",
+      "headerSha256": "01c3603921acc585ecd89bdfaca9153a43661e639e6361422c3aa0e7ef3d8d69",
+      "patchVersionField": 48,
+      "buildNumField": 10982,
+      "gameDirectory": "/opt/srcds/dota/dota_v6997/dota",
+      "directoryVersion": "6997"
+    },
+    {
+      "matchId": "9107641265",
+      "openDotaSha256": "558c32f0dcef6e45638d8001caf2c9bce0b72214f28fcd176e2ba4757d896947",
+      "openDotaPatch": 61,
+      "status": "header_read",
+      "url": "http://replay442.valve.net/570/9107641265_1744193615.dem.bz2",
+      "prefixSha256": "89e8073f62a8c271ba900b5811fe2eb164690af6d8353dd6d3f3b524f1fa53db",
+      "headerSha256": "00f50511446027152c88719e4f0a90c638d348b32021059d2ee7daf47100c7cb",
+      "patchVersionField": 48,
+      "buildNumField": 10982,
+      "gameDirectory": "/opt/srcds/dota/dota_v6997/dota",
+      "directoryVersion": "6997"
+    },
+    {
+      "matchId": "9107740595",
+      "openDotaSha256": "e80925356ca49b9e4e3e3fb6f559817e0597af389c6248e228b417669a793b57",
+      "openDotaPatch": 61,
+      "status": "header_read",
+      "url": "http://replay443.valve.net/570/9107740595_1092960864.dem.bz2",
+      "prefixSha256": "82fb92d316852723a6b4c596a36385ba22f963c6decf33b8af8ce82240ab9b8c",
+      "headerSha256": "be62625c92342694ce1bba3e86c32f5af4b42f5ac0cb2c58bc71c185c7c5d7b5",
+      "patchVersionField": 48,
+      "buildNumField": 10982,
+      "gameDirectory": "/opt/srcds/dota/dota_v6997/dota",
+      "directoryVersion": "6997"
+    },
+    {
+      "matchId": "9107847360",
+      "openDotaSha256": "ca4b1e360a75dfb9c191713cd9fd9844fe021ce9d62bf6c3928d7ad406974d30",
+      "openDotaPatch": 61,
+      "status": "header_read",
+      "url": "http://replay273.valve.net/570/9107847360_396042366.dem.bz2",
+      "prefixSha256": "f4cd49684888681d14add34b72a3ae87cda47570a68444f0823a27a366402352",
+      "headerSha256": "79aa41106827ec992521214fba31a19bf8ae89602e09be662cdb346af73bb013",
+      "patchVersionField": 48,
+      "buildNumField": 10982,
+      "gameDirectory": "/opt/srcds/dota/dota_v6997/dota",
+      "directoryVersion": "6997"
+    },
+    {
+      "matchId": "9107983470",
+      "openDotaSha256": "b20f3eeaf8c83044f33837546e603a2ed20503857147b3d017746b8245d57aa5",
+      "openDotaPatch": 61,
+      "status": "header_read",
+      "url": "http://replay271.valve.net/570/9107983470_1250619569.dem.bz2",
+      "prefixSha256": "e85a21639a22bfc95424d424544e7669edf300f56c6758e61fbb673a5a42c960",
+      "headerSha256": "bce5ce204e31fa69475fb65148eb3f68d17a1b483e1a3c789437ee08c6eb92fd",
+      "patchVersionField": 48,
+      "buildNumField": 10982,
+      "gameDirectory": "/opt/srcds/dota/dota_v6997/dota",
+      "directoryVersion": "6997"
+    },
+    {
+      "matchId": "9109105100",
+      "openDotaSha256": "5927c7d91a0b6bf61e790fe90b24d08f6aec5a77f1660b05357280556d5e1a5a",
+      "openDotaPatch": 61,
+      "status": "header_read",
+      "url": "http://replay441.valve.net/570/9109105100_7133712.dem.bz2",
+      "prefixSha256": "78a1d358d7c7c927f0e20be9d944994e9e4027a612f435f75e6d4d239483027d",
+      "headerSha256": "de99aacf1e05ed45aca35da90e13d97727a9a9c940f772595bc1fea967fdfbaa",
+      "patchVersionField": 48,
+      "buildNumField": 10982,
+      "gameDirectory": "/opt/srcds/dota/dota_v6997/dota",
+      "directoryVersion": "6997"
+    },
+    {
+      "matchId": "9109229252",
+      "openDotaSha256": "be2a956230ee4436ba8e69756b26de649fcc8925ee7c9d11d9cedce9aeba152d",
+      "openDotaPatch": 61,
+      "status": "header_read",
+      "url": "http://replay442.valve.net/570/9109229252_874625617.dem.bz2",
+      "prefixSha256": "18f9a000c6c3f20e433d25f62f93ec5c78ce42a6adef890ae0d71708a97284c5",
+      "headerSha256": "50fd120f4df3d3dda30fe118b3b400a2cf459b9c69f419f02f3ea5851ddb6d91",
+      "patchVersionField": 48,
+      "buildNumField": 10982,
+      "gameDirectory": "/opt/srcds/dota/dota_v6997/dota",
+      "directoryVersion": "6997"
+    },
+    {
+      "matchId": "9110288553",
+      "openDotaSha256": "b0a292d6414916058cd668d77ef2281b0aa016f644494386d69323d16067ada9",
+      "openDotaPatch": 61,
+      "status": "header_read",
+      "url": "http://replay441.valve.net/570/9110288553_2074421429.dem.bz2",
+      "prefixSha256": "8d5200689806bab4def6290e38b02d08ef5fe1d84fc14e036e3d259457b13f7f",
+      "headerSha256": "9452a7676cb9da78422bf19b385b08dea2593aa5792da77603dd24930eb3f21e",
+      "patchVersionField": 48,
+      "buildNumField": 10982,
+      "gameDirectory": "/opt/srcds/dota/dota_v6997/dota",
+      "directoryVersion": "6997"
+    },
+    {
+      "matchId": "9114258304",
+      "openDotaSha256": "b84289482046b12e496424092146a23492e2c105f1cbb61c680fd829723f7278",
+      "openDotaPatch": 61,
+      "status": "header_read",
+      "url": "http://replay441.valve.net/570/9114258304_2138419577.dem.bz2",
+      "prefixSha256": "4a6b83df271f2a7cb190038c061133351dce1b90d844b48ffe426fa3ef45f4ea",
+      "headerSha256": "bf130810633ec45d86b47492b19dd3ea2d69600cd87f4bf4b901c72606c6d329",
+      "patchVersionField": 48,
+      "buildNumField": 10982,
+      "gameDirectory": "/opt/srcds/dota/dota_v6999/dota",
+      "directoryVersion": "6999"
+    },
+    {
+      "matchId": "9114349973",
+      "openDotaSha256": "0f720a5b01d6439cef9331be0c4293a2eea3f567064b98ab5e83403bcb9933d6",
+      "openDotaPatch": 61,
+      "status": "header_read",
+      "url": "http://replay442.valve.net/570/9114349973_492144711.dem.bz2",
+      "prefixSha256": "530db7d2e15782bf7a2050fdace4daac2d17bee652e7418e4bc66fb11b12da4d",
+      "headerSha256": "a387f4194f862ff01350ff7896f370a880a3cf28dd04750fb28253376fc7b52b",
+      "patchVersionField": 48,
+      "buildNumField": 10982,
+      "gameDirectory": "/opt/srcds/dota/dota_v6999/dota",
+      "directoryVersion": "6999"
+    },
+    {
+      "matchId": "9114444607",
+      "openDotaSha256": "df7ed5fab515b66a811306221393edc45b797c03b31ccc12ebdf9882a893fecb",
+      "openDotaPatch": 61,
+      "status": "header_read",
+      "url": "http://replay441.valve.net/570/9114444607_1201536386.dem.bz2",
+      "prefixSha256": "b3326397ef2e9d2e81052eae46b971a35010a976abaed91fbc36117f83f5ac41",
+      "headerSha256": "35cd096382e7b0a5c028f9ef18ec6646091a2cf1243173c5189166649e5e0548",
+      "patchVersionField": 48,
+      "buildNumField": 10982,
+      "gameDirectory": "/opt/srcds/dota/dota_v6999/dota",
+      "directoryVersion": "6999"
+    },
+    {
+      "matchId": "9114697091",
+      "openDotaSha256": "8a1d228e8506c3a0a043a03a33b566b38bc4640d4134e8264402196813f057f2",
+      "openDotaPatch": 61,
+      "status": "header_read",
+      "url": "http://replay441.valve.net/570/9114697091_1375057723.dem.bz2",
+      "prefixSha256": "b0962527256a4c99f8b084c016729d3ea03d7828f1ca1d70ffd21ead8ffa30e1",
+      "headerSha256": "e1764220e32eba1453b7300e019c1af35b3e4af38772af2c4032524ccbe09ef0",
+      "patchVersionField": 48,
+      "buildNumField": 10982,
+      "gameDirectory": "/opt/srcds/dota/dota_v6999/dota",
+      "directoryVersion": "6999"
+    },
+    {
+      "matchId": "9114810645",
+      "openDotaSha256": "de49238a2cd1b11c88a142b68c374a4f43e1cd9c72e91133f38e3a5b7fd1c8e0",
+      "openDotaPatch": 61,
+      "status": "header_read",
+      "url": "http://replay272.valve.net/570/9114810645_917538097.dem.bz2",
+      "prefixSha256": "95d63540f7d4e47d3b5d65497a884b181c0325181d62328747e040486e7aef29",
+      "headerSha256": "a88fe31f3e62550a31a9c57af6dbe0f8cbe7c1e07719d4e0a1ce09a246343e35",
+      "patchVersionField": 48,
+      "buildNumField": 10982,
+      "gameDirectory": "/opt/srcds/dota/dota_v6999/dota",
+      "directoryVersion": "6999"
+    }
+  ],
+  "format": "bo3-replay-server-version-review-v1",
+  "serverVersions": {
+    "6997": {
+      "revision": "779b862944daee39901a2a656867668eab44dc43",
+      "steamBuildId": "26936712",
+      "appId": 570,
+      "latestPackagedPatchNotes": "7.42a",
+      "steamInfSha256": "c814ae6ef9aa2f1f931a988b8445657d7f8dbfa8b2f89c8a0e22070923c14fe1",
+      "patchNotesSha256": "7b4242ea8ed1cf865bbfe1c5d6207e8512ce9c07b6d86deda6c63d5f5d42a915"
+    },
+    "6999": {
+      "revision": "894488b02beb5c67f694c1530befc4ff1722ed75",
+      "steamBuildId": "27041011",
+      "appId": 570,
+      "latestPackagedPatchNotes": "7.42a",
+      "steamInfSha256": "0dd6eaabf93656bf06a4c9e807726318bedb4e079f789b96ee79d0f5377c8798",
+      "patchNotesSha256": "7b4242ea8ed1cf865bbfe1c5d6207e8512ce9c07b6d86deda6c63d5f5d42a915"
+    }
+  }
+}
