@@ -1,0 +1,1509 @@
+{
+  "checkedAt": "2026-12-05T16:40:31.999Z",
+  "proofSha256": "a3533bf03af3253f393f74b79cfcc2b4d92c823d32d5101e65d91a59d26dd08e",
+  "regions": [
+    {
+      "name": "China Closed Qualifier season 30 2026",
+      "known": 32,
+      "before": 4,
+      "workingAdded": 0,
+      "isolatedAdded": 28,
+      "failures": []
+    },
+    {
+      "name": "Southeast Asia Closed Qualifier season 30 2026",
+      "known": 33,
+      "before": 9,
+      "workingAdded": 1,
+      "isolatedAdded": 23,
+      "failures": []
+    },
+    {
+      "name": "Western Europe Closed Qualifier season 30 2026",
+      "known": 28,
+      "before": 2,
+      "workingAdded": 0,
+      "isolatedAdded": 26,
+      "failures": []
+    },
+    {
+      "name": "South America Closed Qualifier season 30 2026",
+      "known": 35,
+      "before": 16,
+      "workingAdded": 0,
+      "isolatedAdded": 19,
+      "failures": []
+    },
+    {
+      "name": "Eastern Europe Closed Qualifier season 30 2026",
+      "known": 33,
+      "before": 13,
+      "workingAdded": 13,
+      "isolatedAdded": 7,
+      "failures": []
+    }
+  ],
+  "players": [
+    {
+      "playerId": "208",
+      "before": 6,
+      "after": 13,
+      "added": 7,
+      "name": "Ankou ♡"
+    },
+    {
+      "playerId": "243",
+      "before": 6,
+      "after": 13,
+      "added": 7,
+      "name": "yowaai"
+    },
+    {
+      "playerId": "261",
+      "before": 6,
+      "after": 13,
+      "added": 7,
+      "name": "ani-san"
+    },
+    {
+      "playerId": "268",
+      "before": 6,
+      "after": 13,
+      "added": 7,
+      "name": "Ethereal"
+    },
+    {
+      "playerId": "269",
+      "before": 6,
+      "after": 13,
+      "added": 7,
+      "name": "Fernans"
+    },
+    {
+      "playerId": "236",
+      "before": 0,
+      "after": 6,
+      "added": 6,
+      "name": "tv/otakerdota"
+    },
+    {
+      "playerId": "245",
+      "before": 0,
+      "after": 6,
+      "added": 6,
+      "name": "Nicky`Cool"
+    },
+    {
+      "playerId": "246",
+      "before": 0,
+      "after": 6,
+      "added": 6,
+      "name": "Immersion"
+    },
+    {
+      "playerId": "254",
+      "before": 0,
+      "after": 6,
+      "added": 6,
+      "name": "alberkaaa"
+    },
+    {
+      "playerId": "271",
+      "before": 0,
+      "after": 6,
+      "added": 6,
+      "name": "asdekor_r"
+    },
+    {
+      "playerId": "23",
+      "before": 1,
+      "after": 6,
+      "added": 5,
+      "name": "bb3px"
+    },
+    {
+      "playerId": "28",
+      "before": 1,
+      "after": 6,
+      "added": 5,
+      "name": "darkniA"
+    },
+    {
+      "playerId": "29",
+      "before": 1,
+      "after": 6,
+      "added": 5,
+      "name": "Htrd"
+    },
+    {
+      "playerId": "30",
+      "before": 1,
+      "after": 6,
+      "added": 5,
+      "name": "WoE"
+    },
+    {
+      "playerId": "31",
+      "before": 1,
+      "after": 6,
+      "added": 5,
+      "name": "sematary"
+    },
+    {
+      "playerId": "179",
+      "before": 2,
+      "after": 5,
+      "added": 3,
+      "name": "Smiling Knight"
+    },
+    {
+      "playerId": "237",
+      "before": 3,
+      "after": 6,
+      "added": 3,
+      "name": "not yet"
+    },
+    {
+      "playerId": "256",
+      "before": 3,
+      "after": 6,
+      "added": 3,
+      "name": "влитый(не брать)"
+    },
+    {
+      "playerId": "263",
+      "before": 0,
+      "after": 3,
+      "added": 3,
+      "name": "tv/krinzhik1"
+    },
+    {
+      "playerId": "265",
+      "before": 3,
+      "after": 6,
+      "added": 3,
+      "name": "kyford"
+    },
+    {
+      "playerId": "266",
+      "before": 0,
+      "after": 3,
+      "added": 3,
+      "name": "armageddon"
+    },
+    {
+      "playerId": "296",
+      "before": 3,
+      "after": 6,
+      "added": 3,
+      "name": "0000."
+    },
+    {
+      "playerId": "425",
+      "before": 0,
+      "after": 3,
+      "added": 3,
+      "name": "dream`"
+    },
+    {
+      "playerId": "120",
+      "before": 5,
+      "after": 6,
+      "added": 1,
+      "name": "Q"
+    },
+    {
+      "playerId": "136",
+      "before": 5,
+      "after": 6,
+      "added": 1,
+      "name": "23savage"
+    },
+    {
+      "playerId": "180",
+      "before": 5,
+      "after": 6,
+      "added": 1,
+      "name": "TIMS"
+    },
+    {
+      "playerId": "181",
+      "before": 5,
+      "after": 6,
+      "added": 1,
+      "name": "Fbz"
+    },
+    {
+      "playerId": "217",
+      "before": 2,
+      "after": 3,
+      "added": 1,
+      "name": "ariel"
+    },
+    {
+      "playerId": "219",
+      "before": 2,
+      "after": 3,
+      "added": 1,
+      "name": "VaniLLl"
+    },
+    {
+      "playerId": "223",
+      "before": 2,
+      "after": 3,
+      "added": 1,
+      "name": "young G"
+    },
+    {
+      "playerId": "248",
+      "before": 2,
+      "after": 3,
+      "added": 1,
+      "name": "takizawa"
+    },
+    {
+      "playerId": "270",
+      "before": 2,
+      "after": 3,
+      "added": 1,
+      "name": "byun"
+    },
+    {
+      "playerId": "330",
+      "before": 5,
+      "after": 6,
+      "added": 1,
+      "name": "xNova"
+    },
+    {
+      "playerId": "343",
+      "before": 5,
+      "after": 6,
+      "added": 1,
+      "name": "MidOne"
+    },
+    {
+      "playerId": "397",
+      "before": 5,
+      "after": 6,
+      "added": 1,
+      "name": "inYourdreaM"
+    },
+    {
+      "playerId": "415",
+      "before": 5,
+      "after": 6,
+      "added": 1,
+      "name": "Ghost"
+    },
+    {
+      "playerId": "51",
+      "before": 6,
+      "after": 7,
+      "added": 1,
+      "name": "prblms"
+    },
+    {
+      "playerId": "52",
+      "before": 6,
+      "after": 7,
+      "added": 1,
+      "name": "rincyq"
+    },
+    {
+      "playerId": "54",
+      "before": 6,
+      "after": 7,
+      "added": 1,
+      "name": "Rain"
+    },
+    {
+      "playerId": "57",
+      "before": 6,
+      "after": 7,
+      "added": 1,
+      "name": "aik"
+    },
+    {
+      "playerId": "59",
+      "before": 6,
+      "after": 7,
+      "added": 1,
+      "name": "⃤⃟⃝⃤⃟⃝⃤⃟⃝⃤"
+    },
+    {
+      "playerId": "74",
+      "before": 5,
+      "after": 6,
+      "added": 1,
+      "name": "Oli~"
+    },
+    {
+      "playerId": "94",
+      "before": 5,
+      "after": 6,
+      "added": 1,
+      "name": "Raven"
+    }
+  ],
+  "workingPlayerMapGain": 134,
+  "isolatedPlayerCounts": [
+    {
+      "playerId": "32",
+      "name": "yamich",
+      "maps": 12
+    },
+    {
+      "playerId": "34",
+      "name": "Xibbe",
+      "maps": 12
+    },
+    {
+      "playerId": "359",
+      "name": "LOyd",
+      "maps": 12
+    },
+    {
+      "playerId": "384",
+      "name": "clove",
+      "maps": 12
+    },
+    {
+      "playerId": "41",
+      "name": "Shad",
+      "maps": 12
+    },
+    {
+      "playerId": "46",
+      "name": "Se",
+      "maps": 12
+    },
+    {
+      "playerId": "484",
+      "name": "项羽",
+      "maps": 12
+    },
+    {
+      "playerId": "49",
+      "name": "sanctity",
+      "maps": 12
+    },
+    {
+      "playerId": "354",
+      "name": "v1olent–",
+      "maps": 10
+    },
+    {
+      "playerId": "373",
+      "name": "htiviy_vladik",
+      "maps": 10
+    },
+    {
+      "playerId": "432",
+      "name": "QBFY",
+      "maps": 10
+    },
+    {
+      "playerId": "494",
+      "name": "kreker",
+      "maps": 10
+    },
+    {
+      "playerId": "503",
+      "name": "mellojul",
+      "maps": 10
+    },
+    {
+      "playerId": "523",
+      "name": "Bob",
+      "maps": 10
+    },
+    {
+      "playerId": "538",
+      "name": "Tino",
+      "maps": 10
+    },
+    {
+      "playerId": "542",
+      "name": "Palos",
+      "maps": 10
+    },
+    {
+      "playerId": "544",
+      "name": "Shanks",
+      "maps": 10
+    },
+    {
+      "playerId": "101",
+      "name": "Beyond",
+      "maps": 9
+    },
+    {
+      "playerId": "120",
+      "name": "Q",
+      "maps": 9
+    },
+    {
+      "playerId": "136",
+      "name": "23savage",
+      "maps": 9
+    },
+    {
+      "playerId": "181",
+      "name": "Fbz",
+      "maps": 9
+    },
+    {
+      "playerId": "182",
+      "name": "天命",
+      "maps": 9
+    },
+    {
+      "playerId": "184",
+      "name": "Lou",
+      "maps": 9
+    },
+    {
+      "playerId": "186",
+      "name": "Emo",
+      "maps": 9
+    },
+    {
+      "playerId": "364",
+      "name": "kaka",
+      "maps": 9
+    },
+    {
+      "playerId": "371",
+      "name": "Nikko",
+      "maps": 9
+    },
+    {
+      "playerId": "397",
+      "name": "inYourdreaM",
+      "maps": 9
+    },
+    {
+      "playerId": "506",
+      "name": "mavis",
+      "maps": 9
+    },
+    {
+      "playerId": "537",
+      "name": "Akashi",
+      "maps": 9
+    },
+    {
+      "playerId": "74",
+      "name": "Oli~",
+      "maps": 9
+    },
+    {
+      "playerId": "142",
+      "name": "Elmisho",
+      "maps": 8
+    },
+    {
+      "playerId": "178",
+      "name": "Abed",
+      "maps": 8
+    },
+    {
+      "playerId": "185",
+      "name": "Q",
+      "maps": 8
+    },
+    {
+      "playerId": "227",
+      "name": "bottega",
+      "maps": 8
+    },
+    {
+      "playerId": "324",
+      "name": "n1ght",
+      "maps": 8
+    },
+    {
+      "playerId": "440",
+      "name": "Q7",
+      "maps": 8
+    },
+    {
+      "playerId": "455",
+      "name": "頑張って",
+      "maps": 8
+    },
+    {
+      "playerId": "460",
+      "name": "Yumeyume-",
+      "maps": 8
+    },
+    {
+      "playerId": "469",
+      "name": "PiPi",
+      "maps": 8
+    },
+    {
+      "playerId": "62",
+      "name": "KingJungles",
+      "maps": 8
+    },
+    {
+      "playerId": "66",
+      "name": "Costabile",
+      "maps": 8
+    },
+    {
+      "playerId": "78",
+      "name": "fcr",
+      "maps": 8
+    },
+    {
+      "playerId": "85",
+      "name": "Panda",
+      "maps": 8
+    },
+    {
+      "playerId": "114",
+      "name": "YSR-04E",
+      "maps": 7
+    },
+    {
+      "playerId": "127",
+      "name": "zzq",
+      "maps": 7
+    },
+    {
+      "playerId": "169",
+      "name": "naive-",
+      "maps": 7
+    },
+    {
+      "playerId": "175",
+      "name": "niu",
+      "maps": 7
+    },
+    {
+      "playerId": "306",
+      "name": "Jeezy",
+      "maps": 7
+    },
+    {
+      "playerId": "312",
+      "name": "Ji Hoon",
+      "maps": 7
+    },
+    {
+      "playerId": "318",
+      "name": "Bengan",
+      "maps": 7
+    },
+    {
+      "playerId": "360",
+      "name": "ButterflyEffect",
+      "maps": 7
+    },
+    {
+      "playerId": "386",
+      "name": "ss",
+      "maps": 7
+    },
+    {
+      "playerId": "443",
+      "name": "Echozz",
+      "maps": 7
+    },
+    {
+      "playerId": "464",
+      "name": "TK",
+      "maps": 7
+    },
+    {
+      "playerId": "496",
+      "name": "Kismet",
+      "maps": 7
+    },
+    {
+      "playerId": "505",
+      "name": "Juju",
+      "maps": 7
+    },
+    {
+      "playerId": "548",
+      "name": "MOMO",
+      "maps": 7
+    },
+    {
+      "playerId": "118",
+      "name": "Lumière",
+      "maps": 6
+    },
+    {
+      "playerId": "131",
+      "name": "Danial",
+      "maps": 6
+    },
+    {
+      "playerId": "201",
+      "name": "Stojkov",
+      "maps": 6
+    },
+    {
+      "playerId": "3",
+      "name": "Topson",
+      "maps": 6
+    },
+    {
+      "playerId": "37",
+      "name": "skem",
+      "maps": 6
+    },
+    {
+      "playerId": "43",
+      "name": "OneJey",
+      "maps": 6
+    },
+    {
+      "playerId": "48",
+      "name": "Natsumi",
+      "maps": 6
+    },
+    {
+      "playerId": "5",
+      "name": "Timado",
+      "maps": 6
+    },
+    {
+      "playerId": "50",
+      "name": "SSS",
+      "maps": 6
+    },
+    {
+      "playerId": "540",
+      "name": "Chola",
+      "maps": 6
+    },
+    {
+      "playerId": "546",
+      "name": "Han",
+      "maps": 6
+    },
+    {
+      "playerId": "553",
+      "name": "Kidaro",
+      "maps": 6
+    },
+    {
+      "playerId": "88",
+      "name": "Gardιck 鬼",
+      "maps": 6
+    },
+    {
+      "playerId": "89",
+      "name": "Saberlight",
+      "maps": 6
+    },
+    {
+      "playerId": "99",
+      "name": "Vitaly 誇り",
+      "maps": 6
+    },
+    {
+      "playerId": "236",
+      "name": "tv/otakerdota",
+      "maps": 5
+    },
+    {
+      "playerId": "245",
+      "name": "Nicky`Cool",
+      "maps": 5
+    },
+    {
+      "playerId": "246",
+      "name": "Immersion",
+      "maps": 5
+    },
+    {
+      "playerId": "254",
+      "name": "alberkaaa",
+      "maps": 5
+    },
+    {
+      "playerId": "271",
+      "name": "asdekor_r",
+      "maps": 5
+    },
+    {
+      "playerId": "305",
+      "name": "Prada",
+      "maps": 5
+    },
+    {
+      "playerId": "375",
+      "name": "葬送的芙莉莲",
+      "maps": 5
+    },
+    {
+      "playerId": "399",
+      "name": "Benjimon ^^",
+      "maps": 5
+    },
+    {
+      "playerId": "402",
+      "name": "Kotarō Hayama",
+      "maps": 5
+    },
+    {
+      "playerId": "403",
+      "name": "Wu",
+      "maps": 5
+    },
+    {
+      "playerId": "422",
+      "name": "Summer",
+      "maps": 5
+    },
+    {
+      "playerId": "423",
+      "name": "Night",
+      "maps": 5
+    },
+    {
+      "playerId": "475",
+      "name": "Rio estilo",
+      "maps": 5
+    },
+    {
+      "playerId": "486",
+      "name": "lalatroni",
+      "maps": 5
+    },
+    {
+      "playerId": "488",
+      "name": "krol9ash)",
+      "maps": 5
+    },
+    {
+      "playerId": "502",
+      "name": "Gothic-",
+      "maps": 5
+    },
+    {
+      "playerId": "550",
+      "name": "gbc",
+      "maps": 5
+    },
+    {
+      "playerId": "551",
+      "name": "onLiTaL",
+      "maps": 5
+    },
+    {
+      "playerId": "180",
+      "name": "TIMS",
+      "maps": 4
+    },
+    {
+      "playerId": "330",
+      "name": "xNova",
+      "maps": 4
+    },
+    {
+      "playerId": "343",
+      "name": "MidOne",
+      "maps": 4
+    },
+    {
+      "playerId": "357",
+      "name": "Kr1sSt娇小",
+      "maps": 4
+    },
+    {
+      "playerId": "361",
+      "name": "Arkano",
+      "maps": 4
+    },
+    {
+      "playerId": "410",
+      "name": "YiSuS",
+      "maps": 4
+    },
+    {
+      "playerId": "415",
+      "name": "Ghost",
+      "maps": 4
+    },
+    {
+      "playerId": "417",
+      "name": "destroy",
+      "maps": 4
+    },
+    {
+      "playerId": "438",
+      "name": "CHIKITO",
+      "maps": 4
+    },
+    {
+      "playerId": "446",
+      "name": "17Pokorn-",
+      "maps": 4
+    },
+    {
+      "playerId": "448",
+      "name": "Kiri^^",
+      "maps": 4
+    },
+    {
+      "playerId": "449",
+      "name": "tib",
+      "maps": 4
+    },
+    {
+      "playerId": "456",
+      "name": "Bastian",
+      "maps": 4
+    },
+    {
+      "playerId": "495",
+      "name": "August",
+      "maps": 4
+    },
+    {
+      "playerId": "499",
+      "name": "Flokk1n",
+      "maps": 4
+    },
+    {
+      "playerId": "94",
+      "name": "Raven",
+      "maps": 4
+    },
+    {
+      "playerId": "138",
+      "name": "payk",
+      "maps": 3
+    },
+    {
+      "playerId": "244",
+      "name": "Katsura",
+      "maps": 3
+    },
+    {
+      "playerId": "263",
+      "name": "tv/krinzhik1",
+      "maps": 3
+    },
+    {
+      "playerId": "400",
+      "name": "CoYoTão",
+      "maps": 3
+    },
+    {
+      "playerId": "425",
+      "name": "dream`",
+      "maps": 3
+    },
+    {
+      "playerId": "427",
+      "name": "Michael~",
+      "maps": 3
+    },
+    {
+      "playerId": "435",
+      "name": "JANTER",
+      "maps": 3
+    },
+    {
+      "playerId": "478",
+      "name": "bsK-",
+      "maps": 3
+    },
+    {
+      "playerId": "500",
+      "name": "wonderkid",
+      "maps": 3
+    },
+    {
+      "playerId": "508",
+      "name": "Teehee",
+      "maps": 3
+    },
+    {
+      "playerId": "515",
+      "name": "Rupido",
+      "maps": 3
+    },
+    {
+      "playerId": "520",
+      "name": "Dric~",
+      "maps": 3
+    },
+    {
+      "playerId": "533",
+      "name": "Cije",
+      "maps": 3
+    },
+    {
+      "playerId": "208",
+      "name": "Ankou ♡",
+      "maps": 2
+    },
+    {
+      "playerId": "217",
+      "name": "ariel",
+      "maps": 2
+    },
+    {
+      "playerId": "219",
+      "name": "VaniLLl",
+      "maps": 2
+    },
+    {
+      "playerId": "223",
+      "name": "young G",
+      "maps": 2
+    },
+    {
+      "playerId": "243",
+      "name": "yowaai",
+      "maps": 2
+    },
+    {
+      "playerId": "248",
+      "name": "takizawa",
+      "maps": 2
+    },
+    {
+      "playerId": "261",
+      "name": "ani-san",
+      "maps": 2
+    },
+    {
+      "playerId": "268",
+      "name": "Ethereal",
+      "maps": 2
+    },
+    {
+      "playerId": "269",
+      "name": "Fernans",
+      "maps": 2
+    },
+    {
+      "playerId": "270",
+      "name": "byun",
+      "maps": 2
+    },
+    {
+      "playerId": "405",
+      "name": "Ice Coke.",
+      "maps": 2
+    },
+    {
+      "playerId": "407",
+      "name": "sheep",
+      "maps": 2
+    },
+    {
+      "playerId": "51",
+      "name": "prblms",
+      "maps": 2
+    },
+    {
+      "playerId": "52",
+      "name": "rincyq",
+      "maps": 2
+    },
+    {
+      "playerId": "54",
+      "name": "Rain",
+      "maps": 2
+    },
+    {
+      "playerId": "57",
+      "name": "aik",
+      "maps": 2
+    },
+    {
+      "playerId": "59",
+      "name": "⃤⃟⃝⃤⃟⃝⃤⃟⃝⃤",
+      "maps": 2
+    },
+    {
+      "playerId": "409",
+      "name": "Luffy",
+      "maps": 1
+    }
+  ],
+  "uniqueAccountsInRecoveredMaps": 188,
+  "reviewedSlotMatches": 117,
+  "maps": [
+    {
+      "id": "9042613258",
+      "target": "isolated"
+    },
+    {
+      "id": "9042629988",
+      "target": "isolated"
+    },
+    {
+      "id": "9042638644",
+      "target": "isolated"
+    },
+    {
+      "id": "9042668580",
+      "target": "isolated"
+    },
+    {
+      "id": "9042709331",
+      "target": "isolated"
+    },
+    {
+      "id": "9042767751",
+      "target": "isolated"
+    },
+    {
+      "id": "9042774151",
+      "target": "isolated"
+    },
+    {
+      "id": "9042820303",
+      "target": "isolated"
+    },
+    {
+      "id": "9042842399",
+      "target": "isolated"
+    },
+    {
+      "id": "9042843667",
+      "target": "isolated"
+    },
+    {
+      "id": "9042906782",
+      "target": "isolated"
+    },
+    {
+      "id": "9042976322",
+      "target": "isolated"
+    },
+    {
+      "id": "9043126774",
+      "target": "isolated"
+    },
+    {
+      "id": "9043167637",
+      "target": "isolated"
+    },
+    {
+      "id": "9043257029",
+      "target": "isolated"
+    },
+    {
+      "id": "9044142502",
+      "target": "isolated"
+    },
+    {
+      "id": "9044179832",
+      "target": "isolated"
+    },
+    {
+      "id": "9044297450",
+      "target": "isolated"
+    },
+    {
+      "id": "9044310790",
+      "target": "isolated"
+    },
+    {
+      "id": "9044362412",
+      "target": "isolated"
+    },
+    {
+      "id": "9044377282",
+      "target": "isolated"
+    },
+    {
+      "id": "9044410709",
+      "target": "isolated"
+    },
+    {
+      "id": "9044535417",
+      "target": "isolated"
+    },
+    {
+      "id": "9044658446",
+      "target": "isolated"
+    },
+    {
+      "id": "9044744629",
+      "target": "isolated"
+    },
+    {
+      "id": "9044918819",
+      "target": "isolated"
+    },
+    {
+      "id": "9045614575",
+      "target": "isolated"
+    },
+    {
+      "id": "9045657439",
+      "target": "isolated"
+    },
+    {
+      "id": "9045622182",
+      "target": "isolated"
+    },
+    {
+      "id": "9045650571",
+      "target": "isolated"
+    },
+    {
+      "id": "9045759194",
+      "target": "isolated"
+    },
+    {
+      "id": "9045762361",
+      "target": "isolated"
+    },
+    {
+      "id": "9045816971",
+      "target": "isolated"
+    },
+    {
+      "id": "9045823391",
+      "target": "isolated"
+    },
+    {
+      "id": "9045977964",
+      "target": "isolated"
+    },
+    {
+      "id": "9046063457",
+      "target": "isolated"
+    },
+    {
+      "id": "9046224100",
+      "target": "isolated"
+    },
+    {
+      "id": "9047023606",
+      "target": "isolated"
+    },
+    {
+      "id": "9047031273",
+      "target": "isolated"
+    },
+    {
+      "id": "9047066644",
+      "target": "isolated"
+    },
+    {
+      "id": "9047073684",
+      "target": "isolated"
+    },
+    {
+      "id": "9047104877",
+      "target": "isolated"
+    },
+    {
+      "id": "9047167446",
+      "target": "isolated"
+    },
+    {
+      "id": "9047247493",
+      "target": "isolated"
+    },
+    {
+      "id": "9047376255",
+      "target": "isolated"
+    },
+    {
+      "id": "9047381889",
+      "target": "isolated"
+    },
+    {
+      "id": "9047499867",
+      "target": "isolated"
+    },
+    {
+      "id": "9047502158",
+      "target": "isolated"
+    },
+    {
+      "id": "9047626471",
+      "target": "isolated"
+    },
+    {
+      "id": "9048543611",
+      "target": "isolated"
+    },
+    {
+      "id": "9048596388",
+      "target": "isolated"
+    },
+    {
+      "id": "9048737633",
+      "target": "working"
+    },
+    {
+      "id": "9045856041",
+      "target": "isolated"
+    },
+    {
+      "id": "9045856713",
+      "target": "isolated"
+    },
+    {
+      "id": "9045919163",
+      "target": "isolated"
+    },
+    {
+      "id": "9045952586",
+      "target": "isolated"
+    },
+    {
+      "id": "9046039966",
+      "target": "isolated"
+    },
+    {
+      "id": "9046164850",
+      "target": "isolated"
+    },
+    {
+      "id": "9046246965",
+      "target": "isolated"
+    },
+    {
+      "id": "9046274635",
+      "target": "isolated"
+    },
+    {
+      "id": "9046346019",
+      "target": "isolated"
+    },
+    {
+      "id": "9046546234",
+      "target": "isolated"
+    },
+    {
+      "id": "9046548181",
+      "target": "isolated"
+    },
+    {
+      "id": "9046647438",
+      "target": "isolated"
+    },
+    {
+      "id": "9046654198",
+      "target": "isolated"
+    },
+    {
+      "id": "9047262938",
+      "target": "isolated"
+    },
+    {
+      "id": "9047324044",
+      "target": "isolated"
+    },
+    {
+      "id": "9047433930",
+      "target": "isolated"
+    },
+    {
+      "id": "9047564967",
+      "target": "isolated"
+    },
+    {
+      "id": "9047565942",
+      "target": "isolated"
+    },
+    {
+      "id": "9047684117",
+      "target": "isolated"
+    },
+    {
+      "id": "9047688683",
+      "target": "isolated"
+    },
+    {
+      "id": "9047821557",
+      "target": "isolated"
+    },
+    {
+      "id": "9047976467",
+      "target": "isolated"
+    },
+    {
+      "id": "9048094693",
+      "target": "isolated"
+    },
+    {
+      "id": "9048874387",
+      "target": "isolated"
+    },
+    {
+      "id": "9048996951",
+      "target": "isolated"
+    },
+    {
+      "id": "9049138260",
+      "target": "isolated"
+    },
+    {
+      "id": "9043505756",
+      "target": "isolated"
+    },
+    {
+      "id": "9043514337",
+      "target": "isolated"
+    },
+    {
+      "id": "9043629189",
+      "target": "isolated"
+    },
+    {
+      "id": "9043689027",
+      "target": "isolated"
+    },
+    {
+      "id": "9043853604",
+      "target": "isolated"
+    },
+    {
+      "id": "9043918889",
+      "target": "isolated"
+    },
+    {
+      "id": "9043981409",
+      "target": "isolated"
+    },
+    {
+      "id": "9044026620",
+      "target": "isolated"
+    },
+    {
+      "id": "9044029713",
+      "target": "isolated"
+    },
+    {
+      "id": "9044069909",
+      "target": "isolated"
+    },
+    {
+      "id": "9044079652",
+      "target": "isolated"
+    },
+    {
+      "id": "9044120955",
+      "target": "isolated"
+    },
+    {
+      "id": "9045033331",
+      "target": "isolated"
+    },
+    {
+      "id": "9045155539",
+      "target": "isolated"
+    },
+    {
+      "id": "9045360397",
+      "target": "isolated"
+    },
+    {
+      "id": "9045447446",
+      "target": "isolated"
+    },
+    {
+      "id": "9045519815",
+      "target": "isolated"
+    },
+    {
+      "id": "9045576832",
+      "target": "isolated"
+    },
+    {
+      "id": "9045621751",
+      "target": "isolated"
+    },
+    {
+      "id": "9043083889",
+      "target": "isolated"
+    },
+    {
+      "id": "9043225127",
+      "target": "isolated"
+    },
+    {
+      "id": "9043333722",
+      "target": "isolated"
+    },
+    {
+      "id": "9043491206",
+      "target": "working"
+    },
+    {
+      "id": "9043626445",
+      "target": "working"
+    },
+    {
+      "id": "9043770170",
+      "target": "working"
+    },
+    {
+      "id": "9044348833",
+      "target": "isolated"
+    },
+    {
+      "id": "9044382163",
+      "target": "working"
+    },
+    {
+      "id": "9044415770",
+      "target": "isolated"
+    },
+    {
+      "id": "9044455481",
+      "target": "working"
+    },
+    {
+      "id": "9044485567",
+      "target": "working"
+    },
+    {
+      "id": "9044540095",
+      "target": "working"
+    },
+    {
+      "id": "9044628872",
+      "target": "working"
+    },
+    {
+      "id": "9044721289",
+      "target": "working"
+    },
+    {
+      "id": "9045025616",
+      "target": "isolated"
+    },
+    {
+      "id": "9045148475",
+      "target": "isolated"
+    },
+    {
+      "id": "9045805305",
+      "target": "working"
+    },
+    {
+      "id": "9045884552",
+      "target": "working"
+    },
+    {
+      "id": "9045969189",
+      "target": "working"
+    },
+    {
+      "id": "9046093181",
+      "target": "working"
+    }
+  ]
+}
