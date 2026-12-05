@@ -58,8 +58,20 @@ it('confirms one stage, verifies only agreeing maps, retries conflicts, deduplic
     const compared=async()=>(await post('/api/v1/teams/compare',q)).json().teamA;
     expect((await compared()).closedQualifierMaps).toMatchObject([{matchId:'99001',won:true,matchingPlayers:5}]);
     expect((await compared()).organization.nRaw).toBe(2);
+    const playerHistory='/api/v1/players/'+q.lineupA[0]!.playerId+'/qualifier-history';
+    expect((await app.inject({url:playerHistory})).statusCode).toBe(401);
+    const history=()=>app.inject({url:playerHistory,headers});
+    const response=await history();
+    expect(response.statusCode).toBe(200);
+    expect(response.json().stages).toMatchObject([{tournamentId:'777',leagueId:'99',maps:1,
+      firstAt:'2024-01-02T10:00:00.000Z',lastAt:'2024-01-02T10:00:00.000Z'}]);
     expect((await post(path+'/review',{stageId,matchId:'99002',action:'dismiss'})).json().stage.issues[0].reason).toBe('dismissed');
     await post(path+'/review',{stageId,matchId:'99002',action:'retry'});expect(await tick()).toBe('source_conflict');
+    await sql`INSERT INTO matches(id,started_at,duration_seconds,radiant_win,is_pro)
+      VALUES(99001,'2024-01-02T10:00:00Z',1200,true,true)`.execute(db);
+    expect((await history()).json().stages).toEqual([]);
+    await sql`DELETE FROM matches WHERE id=99001`.execute(db);
     await post(path+'/disable',{stageId});expect((await compared()).closedQualifierMaps).toEqual([]);
+    expect((await history()).json().stages).toEqual([]);
   }finally{await app.close();await database.close();}
 },90000);

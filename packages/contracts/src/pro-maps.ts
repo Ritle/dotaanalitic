@@ -36,3 +36,9 @@ export const ProMapResponseSchema=z.union([ProMapReportSchema,z.object({status:z
   message:z.string(),maxCandidates:z.literal(5000)}).strict()]);
 export type ProMapReport=z.infer<typeof ProMapReportSchema>;
 export type ProMapItem=z.infer<typeof ProMapItemSchema>;
+
+export const PlayerQualifierHistorySchema=z.object({
+  snapshotAt:Time,
+  stages:z.array(z.object({tournamentId:CatalogIdSchema,leagueId:CatalogIdSchema,stage:z.string(),maps:z.number().int().positive(),
+    firstAt:Time,lastAt:Time,reviewedAt:Time}).strict()),
+}).strict();

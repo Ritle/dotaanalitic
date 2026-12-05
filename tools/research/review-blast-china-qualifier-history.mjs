@@ -9,8 +9,8 @@ import {exposedIds} from './backfill-shared-player-history.mjs';
 import bracket from '../../docs/evidence/blast-ix-china-qualifier-brackets.json' with {type:'json'};
 import staticStages from '../../packages/db/src/reviewed-qualifiers.json' with {type:'json'};
 
-const [output]=process.argv.slice(2);
-assert(output && process.argv.length===3,'expected new report path');
+const [output,reviewedOutput]=process.argv.slice(2);
+assert(output && process.argv.length<=4,'expected new report path and optional reviewed stage output');
 const directory='.tools/blast-ix-china-qualifier-protocols';
 const digest=value=>createHash('sha256').update(value).digest('hex');
 async function cached(name,read){
@@ -35,7 +35,7 @@ assert.equal(new Set(ids).size,14);
 const exposed=await exposedIds(ids);
 const registry=new SharedPlayerMapRegistry(createDatabase(process.env.RESEARCH_DATABASE_URL));
 const runtime=createProviderRuntime(process.env,45);
-const maps=[],counts=new Map();
+const maps=[],verifiedMaps=[],counts=new Map();
 try{
   await mkdir(directory,{recursive:true});
   const shared=await registry.find(ids);
@@ -72,6 +72,8 @@ try{
       assert(!od.series_id||od.series_id===String(series.series_id));
       assert.deepEqual([od.radiant_team_id,od.dire_team_id].sort(),meeting.nativeTeams.map(String).sort());
       const map=verifyQualifierMap(od,stratz.map,league,id,new Date(stage.from),new Date(stage.until),open.fetchedAt);
+      assert(map.radiant.accounts && map.dire.accounts,'incomplete qualifier lineup');
+      verifiedMaps.push(map);
       const previous=staticStages.filter(s=>s.externalLeagueId===league).flatMap(s=>s.maps).find(m=>m.matchId===id);
       if(previous){
         assert.deepEqual([map.startedAt,map.endedAt,map.radiantWon],[previous.startedAt,previous.endedAt,previous.radiantWon]);
@@ -105,6 +107,16 @@ try{
   const report={stage:String(stage.id),league,checkedAt:new Date().toISOString(),tier:catalogue.entry.tier,
     leagueSourceSha256:catalogue.source.payloadSha256,valveSha256:valve.sha256,sharedProtocols:shared.size,maps,...data};
   await writeFile(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+  if(reviewedOutput){
+    const previous=staticStages.find(s=>s.externalLeagueId===league);
+    assert(previous);
+    const reviewedAt=new Date().toISOString();
+    const revision=digest(JSON.stringify([bracket.revision,maps]));
+    const stageEvidence={tournamentId:String(stage.id),externalLeagueId:league,stage:previous.stage,reviewedAt,revision,
+      maps:verifiedMaps.map(({matchId,startedAt,endedAt,radiant,dire})=>({matchId,startedAt,endedAt,
+        accounts:[...radiant.accounts,...dire.accounts]}))};
+    await writeFile(reviewedOutput,JSON.stringify([stageEvidence],null,2)+'\n',{flag:'wx'});
+  }
   console.log({maps:maps.length,complete:maps.filter(m=>m.completeSides===2).length,accounts:counts.size,
     verified:data.players.filter(p=>p.status==='verified').length,openDotaCalls:runtime.client.requestsUsed,tier:report.tier});
 }finally{await registry.close();await runtime.close();}

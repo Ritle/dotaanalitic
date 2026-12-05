@@ -3,10 +3,19 @@ import {CatalogIdSchema,ProMapQuerySchema,type ProMapQuery} from '@dota/contract
 import type {Db} from './index.js';
 import {readProMapInventory} from './pro-map-reader.js';
 import {selectProMaps} from './pro-maps.js';
+import {readPlayerQualifiers} from './compare-qualifiers.js';
 
 export class ProMapQueryError extends Error {}
 export class ProMapRepository {
   constructor(private readonly db:Db){}
+  async playerQualifiers(id:string){
+    CatalogIdSchema.parse(id);
+    return this.db.transaction().setIsolationLevel('repeatable read').execute(async trx=>{
+      if(!(await sql`SELECT id FROM players WHERE id=${id}`.execute(trx)).rows.length)return null;
+      const snapshotAt=new Date().toISOString();
+      return {snapshotAt,stages:await readPlayerQualifiers(trx,id,snapshotAt)};
+    });
+  }
   async report(kind:'teams'|'players',id:string,input:ProMapQuery) {
     CatalogIdSchema.parse(id);
     const parsed=ProMapQuerySchema.parse(input),snapshotAt=new Date().toISOString();
