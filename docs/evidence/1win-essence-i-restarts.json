@@ -1,0 +1,55 @@
+{
+  "parser": "gem-dota==0.15.0",
+  "leagueId": "19656",
+  "maps": [
+    {
+      "matchId": "8794774527",
+      "seriesId": "1093315",
+      "accountId": "145065875",
+      "playerResourceIndex": 6,
+      "gameTeam": 3,
+      "connectionStates": [
+        2,
+        3,
+        4
+      ],
+      "observedSelectedHeroIds": [
+        0
+      ],
+      "postGameTick": 124310,
+      "laterMatchId": "8794796825",
+      "laterStartOffsetSeconds": 1196,
+      "laterSlot": 129,
+      "laterScore": [
+        20,
+        24
+      ],
+      "laterHeroId": 131
+    },
+    {
+      "matchId": "8796201169",
+      "seriesId": "1093748",
+      "accountId": "252737052",
+      "playerResourceIndex": 3,
+      "gameTeam": 2,
+      "connectionStates": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "observedSelectedHeroIds": [
+        0
+      ],
+      "postGameTick": 111521,
+      "laterMatchId": "8796216709",
+      "laterStartOffsetSeconds": 877,
+      "laterSlot": 4,
+      "laterScore": [
+        30,
+        10
+      ],
+      "laterHeroId": 155
+    }
+  ]
+}
