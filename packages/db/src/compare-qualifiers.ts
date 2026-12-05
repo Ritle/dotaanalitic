@@ -3,6 +3,7 @@ import stages from './reviewed-qualifiers.json' with {type:'json'};
 import playerStages from './reviewed-player-qualifiers.json' with {type:'json'};
 import essenceStages from './reviewed-essence-i-stages.json' with {type:'json'};
 import predatorStages from './reviewed-predator-league-stages.json' with {type:'json'};
+import fissureStages from './reviewed-fissure-ep8-stages.json' with {type:'json'};
 import {resolvePatchAt} from './game-context.js';
 import {sql} from 'kysely';
 import type {Db} from './index.js';
@@ -46,7 +47,7 @@ export async function readPlayerQualifiers(db:Db,playerId:string,snapshotAt:stri
         OR (c.evidence#>'{map,dire,accounts}') ?| ${accounts}::text[])
     ORDER BY c.verified_at DESC,s.tournament_id,c.match_id`.execute(db);
   const observations=[
-    ...[...playerStages,...essenceStages,...predatorStages].flatMap(({maps,...stage})=>maps.map(map=>({...stage,map}))),
+    ...[...playerStages,...essenceStages,...predatorStages,...fissureStages].flatMap(({maps,...stage})=>maps.map(map=>({...stage,map}))),
     ...collected.rows.map(({reviewed,map,...row})=>({...row,reviewedAt:reviewed.toISOString(),
       map:{matchId:map.matchId,startedAt:map.startedAt,endedAt:map.endedAt,
         accounts:[...(map.radiant.accounts??[]),...(map.dire.accounts??[])]}})),

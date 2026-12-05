@@ -1,0 +1,352 @@
+{
+  "editionId": "10121",
+  "leagueId": "19239",
+  "reviewedAt": "2026-12-05T20:53:11.366Z",
+  "sourceInventorySha256": "1df7928108e82eb3099bb5522daf99f74b446d4beba40247062b8e94c3a4671b",
+  "openDotaSha256": "e27c91d31ebce5a1e71d778493119f9903b09e14a5c3d4b18a92a8360d294da5",
+  "maps": [
+    {
+      "matchId": "8658295824",
+      "stageId": "19895",
+      "stratzSha256": "d7d5ecf404273c508563e7097f9f2f20f9dcb2e35e7b1bcb32c0be1d6da83492",
+      "stratzFetchedAt": "2026-12-05T20:49:17.119Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8658438075",
+      "stageId": "19895",
+      "stratzSha256": "0c565361933da360a0517f0ca623fff7515ee2f831157f6ff669bcba0214387f",
+      "stratzFetchedAt": "2026-12-05T20:49:20.385Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8658516073",
+      "stageId": "19895",
+      "stratzSha256": "74cee24dabce95a02dbae05d007b1cb4e2e5d3914cfb8ac7d64faacee9150edf",
+      "stratzFetchedAt": "2026-12-05T20:49:26.613Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8659318017",
+      "stageId": "19895",
+      "stratzSha256": "9f6fdd00faa5c0d8791b1b2cc36ed771468af3aaddc1d06acfdc53d34bced6b8",
+      "stratzFetchedAt": "2026-12-05T20:49:30.375Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8659365499",
+      "stageId": "19895",
+      "stratzSha256": "2dc3695b28f48ab0ba60be77412c513c39756021525fee5b37185adfe5baf9aa",
+      "stratzFetchedAt": "2026-12-05T20:49:33.882Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8660759083",
+      "stageId": "19895",
+      "stratzSha256": "b7e4422141973f0abbe967854f09174a2d8c280da3dd5ca374338c34c98feb0b",
+      "stratzFetchedAt": "2026-12-05T20:49:40.055Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8658625735",
+      "stageId": "19896",
+      "stratzSha256": "bbf1e90e73b0cf261f6166d0457f959631f9b2558762dbdfde654ce5e7a6f8ab",
+      "stratzFetchedAt": "2026-12-05T20:49:44.204Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8658706039",
+      "stageId": "19896",
+      "stratzSha256": "637c11e607c6afccb9e10a2a8c227eb4148e212b276532c470cd2c8297f1cf6c",
+      "stratzFetchedAt": "2026-12-05T20:49:47.641Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8658901866",
+      "stageId": "19896",
+      "stratzSha256": "2a5a1dac5a7e2d6c242842ed5a6c2734580f7ca644c6325922ad6c90c90d8cf9",
+      "stratzFetchedAt": "2026-12-05T20:49:50.956Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8659815119",
+      "stageId": "19896",
+      "stratzSha256": "bd03ad25fcc94f9ffc6944f7cf2c46c38d846cf312568aed9f50e0aaf20bd829",
+      "stratzFetchedAt": "2026-12-05T20:49:53.784Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8659901193",
+      "stageId": "19896",
+      "stratzSha256": "8b2ceffb2f30f339d321df447a2bb0a57c7bddd1609df2e44e439c2c273abe38",
+      "stratzFetchedAt": "2026-12-05T20:49:56.803Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8660048910",
+      "stageId": "19896",
+      "stratzSha256": "3ad947b8fcfeb57eb1962a8d216648de94e173b99a095347457de63d5983279c",
+      "stratzFetchedAt": "2026-12-05T20:49:58.909Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8660138752",
+      "stageId": "19896",
+      "stratzSha256": "295b1fbea89519458d7fa39574f7bb0eeda0229de77360479655c0dd0720753f",
+      "stratzFetchedAt": "2026-12-05T20:50:00.690Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8660564089",
+      "stageId": "19896",
+      "stratzSha256": "b0383be65d857d9f05f012814ed12e727ec57468f8021dad80d1e7cd6a65200c",
+      "stratzFetchedAt": "2026-12-05T20:50:06.986Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8660611286",
+      "stageId": "19896",
+      "stratzSha256": "a93fda0a29e2fb003298364780f3ba0c720ab80aed7757dc15d9227eeded1bf0",
+      "stratzFetchedAt": "2026-12-05T20:50:10.796Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8662003678",
+      "stageId": "19897",
+      "stratzSha256": "b2342f2220e1ffccaa45f2fbbe49b0eedbf87b1df828c34adfb0e0cb6dadd498",
+      "stratzFetchedAt": "2026-12-05T20:50:14.174Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8662083526",
+      "stageId": "19897",
+      "stratzSha256": "3681e703678f00ec2007da159c2c7afa10a8dbbc92ccf965192e9abfa27b6033",
+      "stratzFetchedAt": "2026-12-05T20:50:20.322Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8662178160",
+      "stageId": "19897",
+      "stratzSha256": "3c9074e3d87d6d87615d27c2edb3355aa2e62f5fc3806fa149895a90882cafd0",
+      "stratzFetchedAt": "2026-12-05T20:50:23.760Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8662289349",
+      "stageId": "19897",
+      "stratzSha256": null,
+      "stratzFetchedAt": "2026-12-05T20:50:30.185Z",
+      "status": "missing_source"
+    },
+    {
+      "matchId": "8662505344",
+      "stageId": "19897",
+      "stratzSha256": "6c7dfe0feddfa3c7407184bc774773e9d27c5357db28f0f95da6906f1eabbfec",
+      "stratzFetchedAt": "2026-12-05T20:50:34.185Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8663855270",
+      "stageId": "19897",
+      "stratzSha256": "192e9fb86b5e8b87b8f9a88d00f16b3bde9ba9e0df56daaf591acbcd347da116",
+      "stratzFetchedAt": "2026-12-05T20:50:38.234Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8663978647",
+      "stageId": "19897",
+      "stratzSha256": "d4fbe9034fb08f91d9d0cadf75381bc7266d634fe1f9cf8aea9e6dfb8f9680df",
+      "stratzFetchedAt": "2026-12-05T20:50:44.497Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8663591584",
+      "stageId": "19897",
+      "stratzSha256": "f0224131394e253e6a64d1ef48c86dde9a67354a12823f39e76cc25a8f44fea7",
+      "stratzFetchedAt": "2026-12-05T20:50:49.037Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8663652607",
+      "stageId": "19897",
+      "stratzSha256": "bf66db2b82f15ec91f6cf35785f79e2d205b8858de5b506204528e9b7227126a",
+      "stratzFetchedAt": "2026-12-05T20:50:53.888Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8662591470",
+      "stageId": "19898",
+      "stratzSha256": "c4e875f9f5909a929826bbdd333c0f513d045053618268ecadf44c99dc06bf24",
+      "stratzFetchedAt": "2026-12-05T20:51:00.032Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8662686457",
+      "stageId": "19898",
+      "stratzSha256": "85db0a1a20341b3d218755daec6943e813b536087e504488ff87436b2be31d8e",
+      "stratzFetchedAt": "2026-12-05T20:51:05.404Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8664224032",
+      "stageId": "19898",
+      "stratzSha256": "f9e729536fed75f33324a70cc302a4235d6fe405e9b86d5ade5849456dc3bf72",
+      "stratzFetchedAt": "2026-12-05T20:51:11.713Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8664304818",
+      "stageId": "19898",
+      "stratzSha256": "98fed10e3485745900bcdfd122fa4322948b4a82772a3efedc5504a1df30580f",
+      "stratzFetchedAt": "2026-12-05T20:51:17.780Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8664494173",
+      "stageId": "19898",
+      "stratzSha256": null,
+      "stratzFetchedAt": "2026-12-05T20:51:24.838Z",
+      "status": "missing_source"
+    },
+    {
+      "matchId": "8664584706",
+      "stageId": "19898",
+      "stratzSha256": "b149ae3ebd19178a9ee3d41a1e96ac649310f0a48f995d4e22494c42530d0b22",
+      "stratzFetchedAt": "2026-12-05T20:51:31.003Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8664638346",
+      "stageId": "19898",
+      "stratzSha256": "317056cf98092b432f3796a4da3459e71d5134f98c4bbef896133153d1da161b",
+      "stratzFetchedAt": "2026-12-05T20:51:36.716Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8665556101",
+      "stageId": "19898",
+      "stratzSha256": "2a074ae83c2973fb4ff31fe90b03d4506aee9368882807b3078977b93f0e9952",
+      "stratzFetchedAt": "2026-12-05T20:51:42.967Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8665651179",
+      "stageId": "19898",
+      "stratzSha256": "d12a1c64a3c0fb5df7d3d5c8ae306971818c91a8b70760b1524841626f3d87e4",
+      "stratzFetchedAt": "2026-12-05T20:51:48.675Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8662899095",
+      "stageId": "19898",
+      "stratzSha256": "d6ec4230da4132d2c8e5b61009cbefa23c49de1294109c016f56a2f8eb9bfadc",
+      "stratzFetchedAt": "2026-12-05T20:51:54.648Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8662967766",
+      "stageId": "19898",
+      "stratzSha256": "40bef07097ad13bd26fba48995caf8299dc9a3d04cf4e65aab8a6231df8e9390",
+      "stratzFetchedAt": "2026-12-05T20:52:00.178Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8665736200",
+      "stageId": "19899",
+      "stratzSha256": "ea7cd52f9dbd08abc0115dba73b02a005a06ca80a1593f953536f715c38b6a81",
+      "stratzFetchedAt": "2026-12-05T20:52:06.270Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8665815368",
+      "stageId": "19899",
+      "stratzSha256": "dad20bbb0815e7ccac8d2b8cd22b2d15a62499692f8674aa97d3713baccaa97d",
+      "stratzFetchedAt": "2026-12-05T20:52:11.371Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8665871992",
+      "stageId": "19899",
+      "stratzSha256": "a455d6f0b02c320e277188edbe34df9d21b7e144fe621df0459e74b32c4857c8",
+      "stratzFetchedAt": "2026-12-05T20:52:16.809Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8666618224",
+      "stageId": "19899",
+      "stratzSha256": "2e613c09e5155e81713a07908d78eeccefd743f9d2444639cd747184a810ab30",
+      "stratzFetchedAt": "2026-12-05T20:52:22.429Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8667537332",
+      "stageId": "19899",
+      "stratzSha256": "1f442827c5f6b1d7e5b2854580b54360a603eec4510d85679bf7525f0f6eaba3",
+      "stratzFetchedAt": "2026-12-05T20:52:27.199Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8667583783",
+      "stageId": "19899",
+      "stratzSha256": "7250d41ba57629e5e6ee51fc69fd47d6b93b6c9068eb400a4147ded0d72f5e43",
+      "stratzFetchedAt": "2026-12-05T20:52:33.258Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8667643671",
+      "stageId": "19899",
+      "stratzSha256": "1d534a8200a05631ccdacc9c08568995c4a533d4e7f64c3faa68c83a8b772ecf",
+      "stratzFetchedAt": "2026-12-05T20:52:37.681Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8673681713",
+      "stageId": "19900",
+      "stratzSha256": null,
+      "stratzFetchedAt": "2026-12-05T20:52:43.968Z",
+      "status": "missing_source"
+    },
+    {
+      "matchId": "8673786567",
+      "stageId": "19900",
+      "stratzSha256": "39eb175a4ff2bd49b8e52085a04fe0a03484b359b2d047a632f047dce13bb388",
+      "stratzFetchedAt": "2026-12-05T20:52:48.867Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8673894578",
+      "stageId": "19900",
+      "stratzSha256": "0c9b42577551354cfdbac091c28efdd5d5fe15783e0defe0bc2c16cb0df60f0b",
+      "stratzFetchedAt": "2026-12-05T20:52:52.423Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8673984827",
+      "stageId": "19900",
+      "stratzSha256": "43d12273069f23702565e141ddd12fb53eafbf67113cadfe8cf873d73fec4ddf",
+      "stratzFetchedAt": "2026-12-05T20:52:58.515Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8674069110",
+      "stageId": "19900",
+      "stratzSha256": "1b9615f7807201397ee21d34c3f2c413e6bcad5a510c9c0453ad0c5939300c2a",
+      "stratzFetchedAt": "2026-12-05T20:53:02.085Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8673256630",
+      "stageId": "19900",
+      "stratzSha256": "f9c0a766a0beb2012d31c638a2753246faf0986a1dda1980d608e110e7189a08",
+      "stratzFetchedAt": "2026-12-05T20:53:06.012Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8673330227",
+      "stageId": "19900",
+      "stratzSha256": "546a9b12684bd602311e8ebf57a74dd77c5f59f619ed21592fed975bbdb85c13",
+      "stratzFetchedAt": "2026-12-05T20:53:11.366Z",
+      "status": "verified"
+    }
+  ]
+}
