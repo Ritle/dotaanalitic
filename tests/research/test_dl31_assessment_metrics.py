@@ -5,7 +5,52 @@ from conditional_future_evaluate import evaluate
 from dl31_assessment_metrics import reduce_bundle
 
 
+def coverage_fixture(denominator):
+    """Keep predictions and labels fixed, changing only excluded whole series."""
+    data = fixture(denominator)
+    bundle = data['bundle']
+    cohort = bundle['cohort']
+    paired = 80
+    for row in cohort['rows'][paired:]:
+        row['pairedEligible'] = False
+        row['reasons'] = ['SERIES_EXCLUDED_BY_EXPOSURE']
+    if denominator % 2:
+        # A three-map excluded series supplies the odd denominator without splitting a series.
+        cohort['rows'][-1]['seriesKey'] = cohort['rows'][-2]['seriesKey']
+    cohort['pairedMapIds'] = [row['matchId'] for row in cohort['rows'][:paired]]
+    cohort['counts'].update(pairedMaps=paired, pairedSeries=paired // 2)
+    for name in ('features', 'labels'):
+        bundle[name]['rows'] = bundle[name]['rows'][:paired]
+    return data
+
+
 class DreamLeague31MetricTests(unittest.TestCase):
+    def test_paired_coverage_blocks_a_positive_signal_even_when_all_metrics_pass(self):
+        baseline = None
+        for denominator, expected in ((160, 'insufficient'), (101, 'insufficient'),
+                                      (100, 'criteria_met'), (98, 'criteria_met')):
+            with self.subTest(denominator=denominator):
+                data = coverage_fixture(denominator)
+                result = reduce_bundle(data['bundle'], data['artifact'])
+                self.assertEqual(result['counts']['verifiedProDenominator'], denominator)
+                self.assertEqual(result['counts']['pairedMaps'], 80)
+                self.assertEqual(result['counts']['pairedSeries'], 40)
+                self.assertEqual(result['coverage'], 80 / denominator)
+                self.assertEqual(result['status'], expected)
+                self.assertEqual(result['dataReasons'],
+                                 ['COVERAGE_BELOW_0_80'] if denominator > 100 else [])
+                self.assertEqual(result['metricReasons'], [])
+                metrics = (result['metrics'], result['bootstrap'])
+                if baseline is None:
+                    baseline = metrics
+                else:
+                    self.assertEqual(metrics, baseline)
+        control = evaluate(coverage_fixture(100))
+        self.assertEqual(control['status'], 'positive_synthetic_only')
+        self.assertFalse(control['releaseGatePassed'])
+        self.assertFalse(control['activationAllowed'])
+        self.assertFalse(control['deployable'])
+
     def test_complete_reduction_matches_frozen_synthetic_reference(self):
         for case in ('positive', 'negative', 'empty', 'incomplete', 'missing_calibrator'):
             with self.subTest(case=case):

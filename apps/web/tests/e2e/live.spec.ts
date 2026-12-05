@@ -108,8 +108,17 @@ test('Draft Lab shows and downloads the unchanged saved H2 report', async ({page
   await expect(downloadLink).toHaveCount(0);
 
   await sql`INSERT INTO dl31_assessment_starts (run_id,synthetic_only) VALUES (${runId}::uuid,true)`.execute(database.db);
-  const report = JSON.stringify({format:'conditional-future-evaluation-report-v1',status:'insufficient',
-    syntheticOnly:true,deployable:false,activationAllowed:false,note:'Тестовый отчёт'},null,2)+'\n';
+  const reportFile=process.env.DL31_TEST_JOURNAL_REPORT;
+  const reportSha=process.env.DL31_TEST_JOURNAL_SHA;
+  expect(Boolean(reportFile)).toBe(Boolean(reportSha));
+  const report=reportFile ? await readFile(reportFile,'utf8') : JSON.stringify({
+    format:'conditional-future-evaluation-report-v1',status:'insufficient',syntheticOnly:true,
+    deployable:false,activationAllowed:false,note:'Тестовый отчёт'},null,2)+'\n';
+  if(reportFile){
+    expect(sha256(report)).toBe(reportSha);
+    expect(JSON.parse(report)).toMatchObject({format:'conditional-future-evaluation-report-v1',
+      syntheticOnly:true,deployable:false,activationAllowed:false});
+  }
   await sql`INSERT INTO dl31_assessment_results (run_id,report_text) VALUES (${runId}::uuid,${report})`.execute(database.db);
   await journal.getByRole('button',{name:'Обновить статус'}).click();
   await expect(journal.getByText('Отчёт сохранён.',{exact:true})).toBeVisible();
