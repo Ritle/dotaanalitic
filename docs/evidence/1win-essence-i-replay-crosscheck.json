@@ -1,0 +1,78 @@
+{
+  "leagueId": "19656",
+  "method": "Join demo player_info to OpenDota by Steam32, hero and side. Metadata enumerates slots without an account join. hero_id 0 means unknown. No slot inferred from list order.",
+  "maps": [
+    {
+      "matchId": "8794774527",
+      "matchedAccountHeroSide": [
+        "349310876",
+        "72393079",
+        "241519559",
+        "115464954",
+        "116249155",
+        "140251702",
+        "123787715",
+        "320017600",
+        "92487440"
+      ],
+      "unverified": [
+        {
+          "openDotaSlot": 129,
+          "accountId": "145065875",
+          "openDotaHeroId": 0
+        }
+      ],
+      "valveMetadataSlots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        128,
+        129,
+        130,
+        131,
+        132
+      ],
+      "demoSha256": "1c6ae4ac636426ec0ed9d69ea46d53d9cbb86b3b6a695f904d0fce7c297d2461",
+      "metadataSha256": "2c03024f5b03d0a87e893ee709305f98888df02ab3796d1222e1c65f6c763b3a",
+      "openDotaReceiptSha256": "4eab677b8653e6413023aae2e86f72175ec880248a1d0606cf4a743718a6daa3"
+    },
+    {
+      "matchId": "8796201169",
+      "matchedAccountHeroSide": [
+        "363758022",
+        "157989498",
+        "352545711",
+        "1031547092",
+        "1041276674",
+        "127530803",
+        "158072796",
+        "114162163",
+        "120840516"
+      ],
+      "unverified": [
+        {
+          "openDotaSlot": 3,
+          "accountId": "252737052",
+          "openDotaHeroId": 0
+        }
+      ],
+      "valveMetadataSlots": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        128,
+        129,
+        130,
+        131,
+        132
+      ],
+      "demoSha256": "230281247891f93f65ded5aacad776967e32eb2451c839cbecd8230ab0bad579",
+      "metadataSha256": "0527c2351821c694b681e197601f28d04ddca2549184a4797ddcc2efe29f323d",
+      "openDotaReceiptSha256": "a2bdc38b13ae4bb0492e6ea456ebf80887a5d6d8f3e795ef9ef7049ade45ce44"
+    }
+  ]
+}
