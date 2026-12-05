@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-12-05T17:20:11.714Z",
+  "valveUrl": "https://www.dota2.com/webapi/IDOTA2Fantasy/GetProPlayerInfo/v001",
+  "valveSha256": "33fbcd9229229d1916495d484d840f8baea2a3abf94b8d305b467f2620724629",
+  "openDotaSource": {
+    "reportSha256": "73293938152d9d1855117ceea892fe2469df8cdb119aace13602244480c32500",
+    "payloadSha256": "d7d75fae5443ce360d75746564dd8c30433888b1b06d0211ddbeb36a964f7b0d",
+    "url": "https://api.opendota.com/api/proPlayers",
+    "knownAt": "2026-12-05T17:19:28.470Z",
+    "fetchedAt": "2026-12-05T17:19:28.470Z"
+  },
+  "players": [
+    {
+      "accountId": "194979527",
+      "steam64": "76561198155245255",
+      "alias": "shigetsu",
+      "playerId": "579",
+      "maps": 18,
+      "stages": [
+        {
+          "tournamentId": "20913",
+          "leagueId": "19656",
+          "stage": "1win Essence I · Плей-офф",
+          "maps": 7,
+          "firstAt": "2026-05-08T09:03:31.000Z",
+          "lastAt": "2026-05-10T14:40:15.000Z",
+          "reviewedAt": "2026-12-05T17:08:09.956Z"
+        },
+        {
+          "tournamentId": "20908",
+          "leagueId": "19656",
+          "stage": "1win Essence I · Группа A",
+          "maps": 11,
+          "firstAt": "2026-05-02T15:09:57.000Z",
+          "lastAt": "2026-05-06T10:39:21.000Z",
+          "reviewedAt": "2026-12-05T17:08:09.956Z"
+        }
+      ]
+    },
+    {
+      "accountId": "1041276674",
+      "steam64": "76561199001542402",
+      "alias": "selfhate",
+      "playerId": "580",
+      "maps": 9,
+      "stages": [
+        {
+          "tournamentId": "20908",
+          "leagueId": "19656",
+          "stage": "1win Essence I · Группа A",
+          "maps": 9,
+          "firstAt": "2026-05-02T12:01:19.000Z",
+          "lastAt": "2026-05-05T11:33:12.000Z",
+          "reviewedAt": "2026-12-05T17:08:09.956Z"
+        }
+      ]
+    }
+  ]
+}
