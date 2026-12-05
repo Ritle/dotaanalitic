@@ -1,0 +1,379 @@
+{
+  "leagueId": "18999",
+  "stageId": "19733",
+  "sourceSha256": {
+    "docs/evidence/2026-tournament-history-coverage-audit.json": "1cc6ca92049e46fc523bce9a9cd84c3b0edf140fa9b14d89f99b10b4affa8ba9",
+    ".tools/bo3-historical-map-metadata-20261123-r3.json": "f0c19525362732fcf170e786543eb0ad88ed17d4f2d3e80d87711d94276f7d5a",
+    ".tools/predator-18999-slots.json": "7fa609d37f3be0f62b70b9be62c83abbffb3ee17c3e5027ef4e16613ca2d4c4f",
+    ".tools/predator-8644456887.json": "870b8178136f623e1b87b0a172d7efcccb34547363ad2f7e0a875b61bf3383b1",
+    ".tools/predator-18999-valve.json": "0d794e0b4856c835faf9841251a1d2232b181e5e4c36958628bb97ae5c076e9b",
+    ".tools/predator-19733-meetings.json": "b06eac2845caf6f52fde785fafd44075babdd1cb08e0e26ed0a4b4c637ff28a4"
+  },
+  "pandaToValveTeams": {
+    "137292": "9865903",
+    "131349": "9538207",
+    "137841": "7587797",
+    "129891": "7917893",
+    "137156": "9828897",
+    "137842": "8040483",
+    "137840": "10020201",
+    "137846": "9878581",
+    "137843": "10020213",
+    "137844": "10020214",
+    "137845": "9917833"
+  },
+  "maps": [
+    {
+      "matchId": "8637708524",
+      "seriesId": "1052937",
+      "duration": 485,
+      "missingInPriorAudit": true,
+      "pandaGameId": null
+    },
+    {
+      "matchId": "8638799999",
+      "seriesId": "1053118",
+      "duration": 2025,
+      "missingInPriorAudit": false,
+      "pandaGameId": "731656",
+      "meetingId": "1311274",
+      "startDeltaSeconds": -866,
+      "pandaTeams": [
+        "137292",
+        "131349"
+      ]
+    },
+    {
+      "matchId": "8638801476",
+      "seriesId": "1053119",
+      "duration": 1789,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731657",
+      "meetingId": "1311275",
+      "startDeltaSeconds": -952,
+      "pandaTeams": [
+        "137841",
+        "129891"
+      ]
+    },
+    {
+      "matchId": "8638852470",
+      "seriesId": "1053123",
+      "duration": 1553,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731658",
+      "meetingId": "1311276",
+      "startDeltaSeconds": -2010,
+      "pandaTeams": [
+        "137156",
+        "137842"
+      ]
+    },
+    {
+      "matchId": "8638864749",
+      "seriesId": "1053128",
+      "duration": 1745,
+      "missingInPriorAudit": false,
+      "pandaGameId": "731659",
+      "meetingId": "1311277",
+      "startDeltaSeconds": -3001,
+      "pandaTeams": [
+        "137840",
+        "131349"
+      ]
+    },
+    {
+      "matchId": "8638906838",
+      "seriesId": "1053131",
+      "duration": 2027,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731661",
+      "meetingId": "1311279",
+      "startDeltaSeconds": 51,
+      "pandaTeams": [
+        "137846",
+        "129891"
+      ]
+    },
+    {
+      "matchId": "8638910018",
+      "seriesId": "1053132",
+      "duration": 2204,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731660",
+      "meetingId": "1311278",
+      "startDeltaSeconds": -12,
+      "pandaTeams": [
+        "137843",
+        "137844"
+      ]
+    },
+    {
+      "matchId": "8638978637",
+      "seriesId": "1053141",
+      "duration": 1465,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731662",
+      "meetingId": "1311280",
+      "startDeltaSeconds": -896,
+      "pandaTeams": [
+        "137845",
+        "137156"
+      ]
+    },
+    {
+      "matchId": "8638976230",
+      "seriesId": "1053140",
+      "duration": 3086,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731680",
+      "meetingId": "1311292",
+      "startDeltaSeconds": -1042,
+      "pandaTeams": [
+        "137843",
+        "137841"
+      ]
+    },
+    {
+      "matchId": "8639047012",
+      "seriesId": "1053148",
+      "duration": 1785,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731681",
+      "meetingId": "1311293",
+      "startDeltaSeconds": -331,
+      "pandaTeams": [
+        "137840",
+        "137842"
+      ]
+    },
+    {
+      "matchId": "8639071343",
+      "seriesId": "1053155",
+      "duration": 2423,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731679",
+      "meetingId": "1311291",
+      "startDeltaSeconds": 1871,
+      "pandaTeams": [
+        "137845",
+        "137292"
+      ]
+    },
+    {
+      "matchId": "8639144458",
+      "seriesId": "1053175",
+      "duration": 2510,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731678",
+      "meetingId": "1311290",
+      "startDeltaSeconds": 198,
+      "pandaTeams": [
+        "137841",
+        "137840"
+      ]
+    },
+    {
+      "matchId": "8639163368",
+      "seriesId": "1053180",
+      "duration": 2161,
+      "missingInPriorAudit": false,
+      "pandaGameId": "731663",
+      "meetingId": "1311281",
+      "startDeltaSeconds": 148,
+      "pandaTeams": [
+        "131349",
+        "137844"
+      ]
+    },
+    {
+      "matchId": "8639210291",
+      "seriesId": "1053190",
+      "duration": 1687,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731677",
+      "meetingId": "1311289",
+      "startDeltaSeconds": 216,
+      "pandaTeams": [
+        "137846",
+        "137845"
+      ]
+    },
+    {
+      "matchId": "8639333513",
+      "seriesId": "1053214",
+      "duration": 2307,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731675",
+      "meetingId": "1311287",
+      "startDeltaSeconds": 95,
+      "pandaTeams": [
+        "137845",
+        "137844"
+      ]
+    },
+    {
+      "matchId": "8639335363",
+      "seriesId": "1053215",
+      "duration": 1812,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731664",
+      "meetingId": "1311282",
+      "startDeltaSeconds": 52,
+      "pandaTeams": [
+        "129891",
+        "137156"
+      ]
+    },
+    {
+      "matchId": "8639451354",
+      "seriesId": "1053227",
+      "duration": 1802,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731676",
+      "meetingId": "1311288",
+      "startDeltaSeconds": 60,
+      "pandaTeams": [
+        "129891",
+        "137841"
+      ]
+    },
+    {
+      "matchId": "8639582373",
+      "seriesId": "1053248",
+      "duration": 1960,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731674",
+      "meetingId": "1311286",
+      "startDeltaSeconds": 63,
+      "pandaTeams": [
+        "137845",
+        "129891"
+      ]
+    },
+    {
+      "matchId": "8644462585",
+      "seriesId": "1054229",
+      "duration": 1801,
+      "missingInPriorAudit": false,
+      "pandaGameId": "731665",
+      "meetingId": "1311283",
+      "startDeltaSeconds": -254,
+      "pandaTeams": [
+        "131349",
+        "137156"
+      ]
+    },
+    {
+      "matchId": "8644505437",
+      "seriesId": "1054229",
+      "duration": 2016,
+      "missingInPriorAudit": false,
+      "pandaGameId": "731666",
+      "meetingId": "1311283",
+      "startDeltaSeconds": 257,
+      "pandaTeams": [
+        "131349",
+        "137156"
+      ]
+    },
+    {
+      "matchId": "8644560003",
+      "seriesId": "1054229",
+      "duration": 2342,
+      "missingInPriorAudit": false,
+      "pandaGameId": "731667",
+      "meetingId": "1311283",
+      "startDeltaSeconds": 136,
+      "pandaTeams": [
+        "131349",
+        "137156"
+      ]
+    },
+    {
+      "matchId": "8644644546",
+      "seriesId": "1054248",
+      "duration": 1929,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731671",
+      "meetingId": "1311285",
+      "startDeltaSeconds": 48,
+      "pandaTeams": [
+        "129891",
+        "137156"
+      ]
+    },
+    {
+      "matchId": "8644709499",
+      "seriesId": "1054261",
+      "duration": 1576,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731672",
+      "meetingId": "1311285",
+      "startDeltaSeconds": 154,
+      "pandaTeams": [
+        "129891",
+        "137156"
+      ]
+    },
+    {
+      "matchId": "8644767245",
+      "seriesId": "1054261",
+      "duration": 1944,
+      "missingInPriorAudit": true,
+      "pandaGameId": "731673",
+      "meetingId": "1311285",
+      "startDeltaSeconds": 102,
+      "pandaTeams": [
+        "129891",
+        "137156"
+      ]
+    },
+    {
+      "matchId": "8644924152",
+      "seriesId": "1054296",
+      "duration": 1520,
+      "missingInPriorAudit": false,
+      "pandaGameId": "731668",
+      "meetingId": "1311284",
+      "startDeltaSeconds": 162,
+      "pandaTeams": [
+        "131349",
+        "137156"
+      ]
+    },
+    {
+      "matchId": "8644999911",
+      "seriesId": "1054319",
+      "duration": 3531,
+      "missingInPriorAudit": false,
+      "pandaGameId": "731669",
+      "meetingId": "1311284",
+      "startDeltaSeconds": 56,
+      "pandaTeams": [
+        "131349",
+        "137156"
+      ]
+    },
+    {
+      "matchId": "8645145403",
+      "seriesId": "1054351",
+      "duration": 2461,
+      "missingInPriorAudit": false,
+      "pandaGameId": "731670",
+      "meetingId": "1311284",
+      "startDeltaSeconds": 113,
+      "pandaTeams": [
+        "131349",
+        "137156"
+      ]
+    },
+    {
+      "matchId": "8644456887",
+      "seriesId": "1054227",
+      "duration": 3150,
+      "missingInPriorAudit": false,
+      "pandaGameId": null
+    }
+  ]
+}
