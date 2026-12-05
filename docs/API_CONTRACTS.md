@@ -174,7 +174,7 @@ S1-08: `POST /teams/compare` — stateless read-only comparison с teamAId/teamB
 | GET | `/players/:id/matches` | Описательные pro-карты игрока (S1-02) |
 | GET | `/players/:id/heroes` | Pro-only hero×confirmed role + per-metric coverage (S1-04) |
 | GET | `/scenarios?offset=0` | Список владельца,20 записей + hasMore (S2-01) |
-| POST | `/scenarios` | Подтверждённый ручной сценарий5+5 с optional baseline/context (S2-01) |
+| POST | `/scenarios` | Подтверждённый сценарий 5+5 с optional baseline/context (S2-01). Принимает `ScenarioInput` или `{requestId,input}` для безопасного повтора |
 | GET | `/scenarios/:id` | Данные сценария |
 | PUT | `/scenarios/:id` | `{expectedRevision,input}`, атомарно составы/baseline/context (S2-01) |
 | GET | `/scenarios/:id/history?offset=0` | Неизменяемые снимки редакций,20 записей + hasMore (S2-01) |
@@ -281,6 +281,8 @@ Startup fingerprint service/repository проверяется до нового 
 Выше **пример отсутствия модели**, не mock реального результата. `done` разрешён только после наличия опубликованной модели и пройденного quality gate. Для частичного драфта ответ `422 VALIDATION_ERROR` или `unavailable` с `INCOMPLETE_DRAFT` по зафиксированному контракту; выбрать и закрепить один вариант в коде и тестах (предпочтение: 422 для неполной заявки, unavailable — для валидной заявки без модели).
 
 ## Идемпотентность и редакции
+
+При создании с `{requestId,input}` ключ UUIDv4 становится ID сценария. Повтор с тем же ключом и тем же нормализованным вводом возвращает `201` с текущей редакцией исходного сценария. Повтор без совпадения исходного ввода или владельца возвращает `409` без записи. Старый запрос без ключа сохраняет прежнее поведение.
 
 S2-01 реализует `ScenarioInputSchema`, `UpdateScenarioSchema`, `ScenarioSnapshotSchema`. Не принимает knownAt/recordedAt от пользователя. Snapshot имеет server recordedAt/owner-assertion knownAt, manual source, SHA-256, nullable planned eventAt и `predictionEligibility='not_assessed'`; это не подтверждённый исторический lineup fact. PUT409 сохраняет локальные правки до явного reload; старые snapshots не меняются. Неполные 5+5, неизвестный catalog ID/некорректный series context —400; отсутствующий/чужой сценарий —404. [Полный контракт и границы](S2_01_SCENARIOS.md).
 

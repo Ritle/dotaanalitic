@@ -18,6 +18,28 @@ beforeEach(async()=>{
 afterEach(async()=>{await app?.close();await database?.close();},30000);
 const send=(method:'POST'|'PUT',path=url,payload:unknown=scenarioInput())=>app.inject({method,url:path,headers:{cookie,origin:'http://localhost:5173','x-csrf-token':csrf},payload});
 const get=(path:string)=>app.inject({method:'GET',url:path,headers:{cookie}});
+test('creation keys deduplicate concurrent requests and reject reuse with a different input or owner',async()=>{
+  const id=randomUUID(),input=scenarioInput();
+  const create=(key:string,payload=input)=>app.inject({method:'POST',url,
+    headers:{cookie,origin:'http://localhost:5173','x-csrf-token':csrf},payload:{requestId:key,input:payload}});
+  expect((await create('invalid-key')).statusCode).toBe(400);
+  expect((await create(id,{...input,teamAId:'9223372036854775807'})).statusCode).toBe(400);
+  const pair=await Promise.all([create(id),create(id,{...input,lineupA:[...input.lineupA].reverse()})]);
+  expect(pair.map(result=>result.statusCode)).toEqual([201,201]);
+  const first=ScenarioSnapshotSchema.parse(pair[0]!.json());
+  expect(first).toMatchObject({id,revision:1});
+  expect(pair[1]!.json()).toEqual(first);
+  expect((await get(url)).json().items).toEqual([first]);
+  expect((await create(id,{...input,title:'Different input'})).statusCode).toBe(409);
+  const repo=new ScenarioRepository(database.db);
+  await expect(repo.save(randomUUID(),input,{creationId:id})).rejects.toMatchObject({code:'CONFLICT'});
+  const update=await send('PUT',`${url}/${id}`,{expectedRevision:1,input:{...input,title:'Later revision'}});
+  expect(update.statusCode).toBe(200);
+  expect((await create(id)).json()).toEqual(update.json());
+  expect((await get(`${url}/${id}/history`)).json().items).toEqual([update.json(),first]);
+  expect((await create(randomUUID())).statusCode).toBe(201);
+  expect((await get(url)).json().items).toHaveLength(2);
+});
 test('protected creation/read/history/list, exact confirmed ten, server clock and unknown context',async()=>{
   expect((await app.inject({method:'GET',url})).statusCode).toBe(401);
   expect((await app.inject({method:'POST',url,headers:{cookie,origin:'http://localhost:5173'},payload:scenarioInput()})).statusCode).toBe(403);

@@ -3,8 +3,9 @@ import {computed,reactive,ref,watch,nextTick,onBeforeUnmount,shallowReactive} fr
 import {useRouter} from 'vue-router';
 import {useQueryClient} from '@tanstack/vue-query';
 import {ScenarioInputSchema,ScenarioSnapshotSchema,type DraftInput,type UpcomingMatch} from '@dota/contracts';
-import {readCatalog,dateLabel} from '../catalog';
+import {CatalogRequestError,readCatalog,dateLabel} from '../catalog';
 import {ownerAuth,accountAccess} from '../auth';
+import {createScenario,unknownSaveOutcome} from '../scenario-creation';
 import CatalogPicker from './CatalogPicker.vue';
 import OwnerLineupTemplate from './OwnerLineupTemplate.vue';
 import UpcomingTeamSummary from './UpcomingTeamSummary.vue';
@@ -49,6 +50,8 @@ const hydratedSlots=new Set<'A'|'B'>();
 const five=()=>Array.from({length:5},(_,i)=>({rolePos:i+1,playerId:'',isStandin:false}));
 const form=reactive({title:(props.match.name??'Сценарий встречи').slice(0,120),teamAId:'',teamBId:'',lineupA:five(),lineupB:five()});
 const draft=ref<DraftInput>({assignments:[],bans:[]});
+const liveCreation=ref<{id:string;cutoffAt:string}|null>(null);
+const liveCreationConflict=ref(false);
 const mapNumber=ref<number|null>(null);
 const mapNumbers=computed(()=>Array.from({length:Math.min(props.match.seriesBestOf??5,5)},(_,i)=>i+1));
 const draftLineup=(rows:typeof form.lineupA)=>lineupForRequest(rows).map(p=>({...p,playerId:p.playerId||null}));
@@ -158,11 +161,12 @@ const comparisonInput=computed(()=>{const q=input.value;return q.success?{
 async function create(){
   error.value='';
   if(busy.value||!canManageLineups.value||props.live&&!props.liveDraft)return;
+  liveCreationConflict.value=false;
   if(!props.live&&props.match.scheduledAt&&props.match.scheduledAt<=new Date().toISOString()){
     error.value='Плановое начало уже наступило. Обновите расписание и уточните контекст карты.';return;
   }
   if(!input.value.success){error.value='Выберите две разные организации, десять разных игроков и подтвердите роли.';return;}
-  let scenario={...input.value.data,cutoffAt:new Date().toISOString()};
+  let scenario={...input.value.data,cutoffAt:liveCreation.value?.cutoffAt??new Date().toISOString()};
   if(props.liveDraft){
     if(!confirmed.value||!complete.value)return;
     const teamNames=participants.value.complete?participants.value.label:[form.teamAId,form.teamBId].map(id=>preparedLabels['team:'+id]??('Команда #'+id)).join(' — ');
@@ -170,16 +174,22 @@ async function create(){
     const parsed=ScenarioInputSchema.safeParse({...scenario,title,draft:draft.value,context:{...scenario.context,mapNumber:mapNumber.value}});
     if(!parsed.success){error.value='Проверьте драфт: герой может быть выбран или забанен только один раз.';return;}
     scenario=parsed.data;
+    liveCreation.value??={id:crypto.randomUUID(),cutoffAt:scenario.cutoffAt};
   }
   busy.value=true;
   try{
-    const s=await readCatalog('scenarios',ScenarioSnapshotSchema,new AbortController().signal,{method:'POST',
-      headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},
-      body:JSON.stringify(scenario)});
+    const csrf=ownerAuth.value?.csrfToken??'';
+    const s=liveCreation.value?await createScenario(liveCreation.value.id,scenario,csrf):
+      await readCatalog('scenarios',ScenarioSnapshotSchema,new AbortController().signal,{method:'POST',
+        headers:{'content-type':'application/json','x-csrf-token':csrf},body:JSON.stringify(scenario)});
     cache.setQueryData(['scenario',s.id],s);await cache.invalidateQueries({queryKey:['scenarios']});
     if(disposed)return;
     await router.push(props.liveDraft?{path:`/scenarios/${s.id}/draft`,query:{from:'live'}}:`/scenarios/${s.id}`);
-  }catch(e){error.value=e instanceof Error?e.message:'Не удалось создать сценарий.';}finally{busy.value=false;}
+  }catch(e){
+    liveCreationConflict.value=!!liveCreation.value&&e instanceof CatalogRequestError&&e.status===409;
+    error.value=liveCreation.value&&unknownSaveOutcome(e)?'Не удалось подтвердить создание карты. Повторите сохранение.':
+      e instanceof Error?e.message:'Не удалось создать сценарий.';
+  }finally{busy.value=false;}
 }
 </script>
 <template>
@@ -190,6 +200,7 @@ async function create(){
     <template v-if="canManageLineups"><button type="button" :disabled="busy||!confirmed||!complete" @click="create">Сохранить карту</button>
       <p v-if="!confirmed" class="hint">Героев уже можно выбирать. Для сохранения проверьте обе пятёрки и роли ниже.</p>
       <p v-if="error" role="alert" class="error">{{error}}</p>
+      <RouterLink v-if="liveCreationConflict&&liveCreation" :to="{path:`/scenarios/${liveCreation.id}/draft`,query:{from:'live'}}">Открыть созданный сценарий</RouterLink>
     </template>
     <p v-else class="hint">Сохранение карты доступно владельцу.</p>
   </section>

@@ -20,6 +20,7 @@ import CatalogPicker from '../components/CatalogPicker.vue';
 import ScenarioHistoryEntry from '../components/ScenarioHistoryEntry.vue';
 import {readCatalog,dateLabel,CatalogRequestError} from '../catalog';
 import {ownerAuth,accountAccess} from '../auth';
+import {createScenario,unknownSaveOutcome} from '../scenario-creation';
 const route=useRoute(),router=useRouter(),cache=useQueryClient();
 const id=computed(()=>String(route.params.id??'')),isNew=computed(()=>id.value==='new'),offset=ref(0),historyOffset=ref(0);
 const five=()=>Array.from({length:5},(_,i)=>({rolePos:i+1,playerId:null as string|null,isStandin:false}));
@@ -46,6 +47,7 @@ function toggleSettings(event:Event){if(event.target===event.currentTarget&&even
 const draft=ref<DraftInput>({assignments:[],bans:[]}),preview=ref<Assessment|null>(null);let editGeneration=0;
 const error=ref(''),busy=ref(false),conflict=ref(false),revision=ref<number|null>(null),loadedId=ref(''),saved=ref<ScenarioSnapshot|null>(null),dirty=ref(false);
 const captureRequested=ref('');
+const createRequestId=ref<string|null>(null);
 const draftConflict=computed(()=>{const ids=[...draft.value.assignments,...draft.value.bans].map(h=>h.heroId);return new Set(ids).size!==ids.length;});
 const draftSummary=computed(()=>draftConflict.value?'Есть повторяющиеся герои':draft.value.assignments.length===10?'Драфт заполнен: 10 разных героев':`Выбрано героев: ${draft.value.assignments.length} / 10`);
 const currentAssessment=computed(()=>preview.value??(!dirty.value?saved.value?.draftAssessment:null));
@@ -118,7 +120,7 @@ function hydrate(s:ScenarioSnapshot,orderA=form.lineupA,orderB=form.lineupB){
 }
 watch(()=>current.data.value,s=>{if(s&&loadedId.value!==s.id)hydrate(s);},{immediate:true});
 watch([id,originTargetId],()=>{settingsOpen.value=false;initializedTarget.value='';importedTarget.value='';importedConfirmedAt.value=null;error.value='';conflict.value=false;revision.value=null;loadedId.value='';saved.value=null;historyOffset.value=0;
-  captureRequested.value='';
+  captureRequested.value='';createRequestId.value=null;
   manualRoles.A=false;manualRoles.B=false;editedLineup.A=false;editedLineup.B=false;
   Object.assign(form,blank());expectedA.value=five();expectedB.value=five();baselineA.value=false;baselineB.value=false;confirmed.value=false;dirty.value=false;
   draft.value={assignments:[],bans:[]};dirty.value=false;
@@ -162,14 +164,16 @@ async function save(){
   if(busy.value||!draftReady.value)return;
   error.value='';conflict.value=false;const input=collect();if(!input)return;
   busy.value=true;const orderA=[...form.lineupA],orderB=[...form.lineupB];
+  const creating=isNew.value,csrf=ownerAuth.value?.csrfToken??'';
   try{
-    const s=await readCatalog(isNew.value?'scenarios':`scenarios/${id.value}`,ScenarioSnapshotSchema,new AbortController().signal,
-      {method:isNew.value?'POST':'PUT',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},
-        body:JSON.stringify(isNew.value?input:{expectedRevision:revision.value,input})});
+    const s=creating?await createScenario(createRequestId.value??=crypto.randomUUID(),input,csrf):
+      await readCatalog(`scenarios/${id.value}`,ScenarioSnapshotSchema,new AbortController().signal,
+        {method:'PUT',headers:{'content-type':'application/json','x-csrf-token':csrf},
+          body:JSON.stringify({expectedRevision:revision.value,input})});
     cache.setQueryData(['scenario',s.id],s);await cache.invalidateQueries({queryKey:['scenarios']});
     if(isNew.value)await router.replace({path:`/scenarios/${s.id}`,query:originTargetId.value?{scheduleTarget:originTargetId.value}:{}});
     hydrate(s,orderA,orderB);captureRequested.value=`${s.id}:${s.revision}`;await cache.invalidateQueries({queryKey:['scenario-history',s.id]});
-  }catch(e){error.value=e instanceof Error?e.message:'Не удалось сохранить сценарий.';conflict.value=e instanceof CatalogRequestError&&e.status===409;}
+  }catch(e){error.value=creating&&unknownSaveOutcome(e)?'Не удалось подтвердить создание карты. Правки остались в форме. Повторите сохранение.':e instanceof Error?e.message:'Не удалось сохранить сценарий.';conflict.value=e instanceof CatalogRequestError&&e.status===409;}
   finally{busy.value=false;}
 }
 </script>
@@ -267,7 +271,9 @@ async function save(){
           <p v-if="!mapMode" class="hint">Время записи ставит сервер. Сохранение сегодня не доказывает доступность состава до исторического среза.</p>
           <p v-if="dirty" role="status">Есть несохранённые изменения.</p>
           <button type="submit" :disabled="!mapReady">{{busy?'Сохранение…':(mapMode?'Сохранить карту':'Сохранить сценарий')}}</button>
-          <p v-if="error" role="alert" class="error">{{error}}</p><button v-if="conflict" type="button" :disabled="busy" @click="reload">Загрузить сохранённую редакцию · заменить мои правки</button>
+          <p v-if="error" role="alert" class="error">{{error}}</p>
+          <RouterLink v-if="conflict&&isNew&&createRequestId" :to="{path:`/scenarios/${createRequestId}`,query:originTargetId?{scheduleTarget:originTargetId}:{}}">Открыть созданный сценарий</RouterLink>
+          <button v-else-if="conflict" type="button" :disabled="busy" @click="reload">Загрузить сохранённую редакцию · заменить мои правки</button>
           <DraftCapture v-if="saved&&hasCompleteDraft(saved)&&accountAccess?.role==='owner'" :key="saved.id+':'+saved.revision" :scenario="saved" :target-id="originTargetId" :requested="captureRequested===saved.id+':'+saved.revision" :dirty="dirty" @reload="reload" />
           <p v-if="!draftMode && saved && !dirty"><RouterLink :to="`/scenarios/${saved.id}/prediction`">Открыть расчёт одной карты</RouterLink></p>
           <p v-else-if="!draftMode && saved" class="hint">Сохраните изменения, чтобы перейти к расчёту карты.</p>

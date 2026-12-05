@@ -4,6 +4,7 @@ import {ScenarioInputSchema,UpdateScenarioSchema,ScenarioSnapshotSchema,Scenario
 import {ScenarioRepository,ScenarioError} from '@dota/db';
 const Params=z.object({id:z.uuid()}).strict();
 const Paging=z.object({offset:z.coerce.number().int().min(0).max(10000).default(0)}).strict();
+const Create=z.union([ScenarioInputSchema,z.object({requestId:z.uuidv4(),input:ScenarioInputSchema}).strict()]);
 export function registerScenarios(app:FastifyInstance,repository:ScenarioRepository){
   const failure=(code:string,requestId:string)=>({error:{code,requestId,message:code==='CONFLICT'?
     'Сценарий уже изменён. Загрузите сохранённую редакцию и повторите правки.':code==='DRAFT_UNAVAILABLE'?'Выбранный герой недоступен по подтверждённому источнику. Проверьте доступность и измените выбор.':code==='NOT_FOUND'?'Сценарий не найден.':
@@ -13,8 +14,11 @@ export function registerScenarios(app:FastifyInstance,repository:ScenarioReposit
     return ScenarioListSchema.parse(await repository.list(req.ownerSession!.owner.id,q.data.offset));
   });
   app.post('/api/v1/scenarios',async(req,reply)=>{
-    const input=ScenarioInputSchema.safeParse(req.body);if(!input.success)return reply.code(400).send(failure('VALIDATION_ERROR',req.id));
-    try{return reply.code(201).send(ScenarioSnapshotSchema.parse(await repository.save(req.ownerSession!.owner.id,input.data)));}
+    const parsed=Create.safeParse(req.body);
+    if(!parsed.success)return reply.code(400).send(failure('VALIDATION_ERROR',req.id));
+    const body=parsed.data,keyed='requestId' in body;
+    try{return reply.code(201).send(ScenarioSnapshotSchema.parse(await repository.save(
+      req.ownerSession!.owner.id,keyed?body.input:body,keyed?{creationId:body.requestId}:undefined)));}
     catch(e){if(e instanceof ScenarioError)return reply.code(e.code==='DRAFT_UNAVAILABLE'?422:e.code==='VALIDATION_ERROR'?400:409).send(failure(e.code,req.id));throw e;}
   });
   app.post('/api/v1/scenarios/draft-check',async(req,reply)=>{

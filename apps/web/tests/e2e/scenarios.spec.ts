@@ -121,9 +121,25 @@ test('prepare an unscheduled map from two owner-confirmed fives and save a manua
   await expect(page.getByLabel('A: роль игрока 2',{exact:true})).toHaveValue('1');
   await page.getByLabel('A: замена игрока 1',{exact:true}).check();
   await confirm.check();
-  await page.getByRole('button',{name:'Сохранить сценарий',exact:true}).click();
+  const saves:Array<{requestId:string;scenarioId:string;body:unknown}>=[];
+  await page.route('**/api/v1/scenarios',async route=>{
+    if(route.request().method()!=='POST')return route.continue();
+    const body=route.request().postDataJSON();
+    const response=await route.fetch({maxRetries:0});
+    expect(response.status()).toBe(201);
+    saves.push({requestId:body.requestId,scenarioId:(await response.json()).id,body});
+    if(saves.length<=2)return route.abort('failed');
+    return route.fulfill({response});
+  });
+  const saveButton=page.getByRole('button',{name:'Сохранить сценарий',exact:true});
+  await saveButton.click();
+  await expect(page.getByRole('alert').filter({hasText:'Не удалось подтвердить создание карты'})).toBeVisible();
+  expect(saves).toHaveLength(2);
+  await saveButton.click();
   await expect(page.getByRole('heading',{name:'Сценарий · редакция 1',exact:true})).toBeVisible();
   const id=new URL(page.url()).pathname.split('/').at(-1);
+  expect(saves).toHaveLength(3);
+  expect(saves).toEqual(Array(3).fill({requestId:id,scenarioId:id,body:saves[0]!.body}));
   const saved=await (await page.request.get('/api/v1/scenarios/'+id)).json();
   expect(saved.input.scheduledAt).toBeNull();
   expect(saved.input.lineupB.map((p:{playerId:string;rolePos:number})=>[p.playerId,p.rolePos])).toEqual(q.lineupB.map(p=>[p.playerId,p.rolePos]));

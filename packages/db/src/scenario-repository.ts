@@ -34,7 +34,9 @@ export class ScenarioRepository {
       ORDER BY p.revision DESC LIMIT 21 OFFSET ${offset}`.execute(this.db);
     return {items:r.rows.slice(0,20).map(snapshot),hasMore:r.rows.length>20};
   }
-  async save(owner:string,raw:ScenarioInput,edit?:{id:string;expectedRevision:number}){
+  async save(owner:string,raw:ScenarioInput,operation?:{id:string;expectedRevision:number}|{creationId:string}){
+    const edit=operation&&'expectedRevision' in operation?operation:undefined;
+    const creationId=operation&&'creationId' in operation?operation.creationId.toLowerCase():null;
     const parsed=ScenarioInputSchema.parse(raw);
     // Canonical role ordering makes input hashes independent of transport array order.
     const sort=(rows:ScenarioInput['lineupA'])=>[...rows].sort((a,b)=>a.rolePos-b.rolePos);
@@ -42,6 +44,7 @@ export class ScenarioRepository {
       expectedLineupA:parsed.expectedLineupA?sort(parsed.expectedLineupA):null,expectedLineupB:parsed.expectedLineupB?sort(parsed.expectedLineupB):null,
       ...(parsed.draft?{draft:{assignments:[...parsed.draft.assignments].sort((a,b)=>a.teamSlot.localeCompare(b.teamSlot)||a.rolePos-b.rolePos),
         bans:[...parsed.draft.bans].sort((a,b)=>a.teamSlot.localeCompare(b.teamSlot)||a.heroId-b.heroId)}}:{})};
+    const body=JSON.stringify(input),hash=createHash('sha256').update(body).digest('hex');
     return this.db.transaction().execute(async trx=>{
       if(edit){
         const old=await sql<{revision:number}>`SELECT revision FROM scenarios WHERE id=${edit.id}::uuid AND owner_user_id=${owner}::uuid FOR UPDATE`.execute(trx);
@@ -53,6 +56,18 @@ export class ScenarioRepository {
           UNION ALL SELECT 1 FROM scenario_bans WHERE scenario_id=${edit.id}::uuid AND ${input.draft===undefined} LIMIT 1`.execute(trx);
         if(draft.rows.length)throw new ScenarioError('CONFLICT');
       }
+      if(creationId){
+        // A creation key is also the scenario ID. Serialize writers even before a row exists.
+        await sql`SELECT pg_advisory_xact_lock(hashtextextended(${'scenario-create:'+creationId},0))`.execute(trx);
+        const {rows:[existing]}=await sql<{input_hash:string|null}>`
+          SELECT CASE WHEN s.owner_user_id=${owner}::uuid THEN p.input_hash END AS input_hash
+          FROM scenarios s LEFT JOIN scenario_input_snapshots p ON p.scenario_id=s.id AND p.revision=1
+          WHERE s.id=${creationId}::uuid`.execute(trx);
+        if(existing){
+          if(existing.input_hash!==hash)throw new ScenarioError('CONFLICT');
+          return this.get(owner,creationId,trx);
+        }
+      }
       await this.validateReferences(trx,input);
       const assessment=input.draft?await this.assess(trx,input):null;
       if(assessment?.status==='blocked')throw new ScenarioError('DRAFT_UNAVAILABLE',assessment);
@@ -62,9 +77,9 @@ export class ScenarioRepository {
         series_id=${c.seriesId}::uuid,map_number=${c.mapNumber},team_a_series_wins_before=${c.teamASeriesWinsBefore},team_b_series_wins_before=${c.teamBSeriesWinsBefore},
         radiant_slot=${c.radiantSlot},first_pick_slot=${c.firstPickSlot},venue_kind=${c.venueKind},tournament_stage=${c.tournamentStage},league_id=${c.leagueId??null}::bigint,updated_at=clock_timestamp()
         WHERE id=${edit.id}::uuid AND owner_user_id=${owner}::uuid AND revision=${edit.expectedRevision} RETURNING id,revision`.execute(trx):
-        await sql<{id:string;revision:number}>`INSERT INTO scenarios(owner_user_id,title,team_a_id,team_b_id,cutoff_at,scheduled_at,series_id,map_number,
+        await sql<{id:string;revision:number}>`INSERT INTO scenarios(id,owner_user_id,title,team_a_id,team_b_id,cutoff_at,scheduled_at,series_id,map_number,
           team_a_series_wins_before,team_b_series_wins_before,radiant_slot,first_pick_slot,venue_kind,tournament_stage,league_id)
-          VALUES (${owner}::uuid,${input.title},${input.teamAId}::bigint,${input.teamBId}::bigint,${input.cutoffAt}::timestamptz,${input.scheduledAt}::timestamptz,
+          VALUES (coalesce(${creationId}::uuid,gen_random_uuid()),${owner}::uuid,${input.title},${input.teamAId}::bigint,${input.teamBId}::bigint,${input.cutoffAt}::timestamptz,${input.scheduledAt}::timestamptz,
           ${c.seriesId}::uuid,${c.mapNumber},${c.teamASeriesWinsBefore},${c.teamBSeriesWinsBefore},${c.radiantSlot},${c.firstPickSlot},${c.venueKind},${c.tournamentStage},${c.leagueId??null}::bigint) RETURNING id,revision`.execute(trx);
       const saved=row.rows[0];if(!saved)throw new ScenarioError('CONFLICT');
       await sql`DELETE FROM scenario_lineup WHERE scenario_id=${saved.id}::uuid`.execute(trx);
@@ -78,7 +93,6 @@ export class ScenarioRepository {
       }
       for(const ban of input.draft?.bans??[])await sql`INSERT INTO scenario_bans(scenario_id,team_slot,hero_id)
         VALUES (${saved.id}::uuid,${ban.teamSlot},${ban.heroId})`.execute(trx);
-      const body=JSON.stringify(input),hash=createHash('sha256').update(body).digest('hex');
       await sql`INSERT INTO scenario_input_snapshots(scenario_id,revision,input_snapshot,input_hash,draft_assessment)
         VALUES (${saved.id}::uuid,${saved.revision},${body}::jsonb,${hash},${assessment?JSON.stringify(assessment):null}::jsonb)`.execute(trx);
       return this.get(owner,saved.id,trx);
