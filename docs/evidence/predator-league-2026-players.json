@@ -1,0 +1,144 @@
+{
+  "tournamentId": "19733",
+  "leagueId": "18999",
+  "reviewedAt": "2026-12-05T19:46:01.984Z",
+  "sourceInventorySha256": "f099ad692294244a98a2a3eaa5ae0a79803b9dd76e054d733fe6dc0619c61223",
+  "maps": [
+    {
+      "matchId": "8638801476",
+      "openDotaSha256": "94f7c8e4722be147796910cc19908224ca61d03a59a1a6b1e6d13a97c1fb16b9",
+      "stratzSha256": "492f414e8db0b113ab06d6902a3107e82539d1a3e41e6062cc78aa28699138ac",
+      "openDotaFetchedAt": "2026-12-05T19:45:31.262Z",
+      "stratzFetchedAt": "2026-12-05T19:45:31.878Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8638852470",
+      "openDotaSha256": "b7dc85d313dc7f3f4904dd3acd15c3d0e329da85a376e9e1b39c4a7fb7b3d651",
+      "stratzSha256": "f91cb3f5a5c6a7bc00c06d3227403149dc3178c303bb3e92feb4d6cc726187c7",
+      "openDotaFetchedAt": "2026-12-05T19:45:32.361Z",
+      "stratzFetchedAt": "2026-12-05T19:45:33.773Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8638906838",
+      "openDotaSha256": "34089a8119918435868866aeec01426cf67eb843ad97fb99b6f2fe4dbea3f1a7",
+      "stratzSha256": "6bc9d0a50dbf850030cc34161d46a9fb4719f13f1ba8101a0dc8dbad947ff038",
+      "openDotaFetchedAt": "2026-12-05T19:45:34.509Z",
+      "stratzFetchedAt": "2026-12-05T19:45:36.063Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8638910018",
+      "openDotaSha256": "430958b720c4200cbebf021e5c2ea10f2f3caaa2719d624288e2fc25f2db3836",
+      "stratzSha256": "e5f04030e50bdde5c50d601c83cbd71b40471d19e175931b485905e6c8123d4d",
+      "openDotaFetchedAt": "2026-12-05T19:45:37.421Z",
+      "stratzFetchedAt": "2026-12-05T19:45:37.890Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8638978637",
+      "openDotaSha256": "aeab22d9745e21455ce51f70742abca08a7994b4eec465ac41f178aa87f9d83b",
+      "stratzSha256": "bd06be08e79bceea0329b7db25d863746b026691197dca11f86d05dc031ec06f",
+      "openDotaFetchedAt": "2026-12-05T19:45:38.508Z",
+      "stratzFetchedAt": "2026-12-05T19:45:39.811Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8638976230",
+      "openDotaSha256": "6a80d1480fa829abd9452a49c3ea8e4c465c9c6f13a7fc8dcae318169fa50006",
+      "stratzSha256": "4577a9db699fbd86c51ab18ea6120ae710edd5b2099437f511102d60e26e5a1c",
+      "openDotaFetchedAt": "2026-12-05T19:45:40.566Z",
+      "stratzFetchedAt": "2026-12-05T19:45:42.023Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8639047012",
+      "openDotaSha256": "a19b912e2fcf953ff2b71ecb073b268c1889f824e14d24446a9d99778a1146c2",
+      "stratzSha256": "31fb45c2318700d72b346d58e5075d4157be9c94a653448b969ba988e2829a9e",
+      "openDotaFetchedAt": "2026-12-05T19:45:43.161Z",
+      "stratzFetchedAt": "2026-12-05T19:45:43.527Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8639071343",
+      "openDotaSha256": "f30cd2767b5c59319b1231c9f19a2b723b5ad70cbc7886d2ec453a4afcb49ae8",
+      "stratzSha256": "4b141bbb25d9f3feb18b2fcda18e09e17dcab1a3d3b991c891a5824c3b498bbf",
+      "openDotaFetchedAt": "2026-12-05T19:45:44.762Z",
+      "stratzFetchedAt": "2026-12-05T19:45:45.112Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8639144458",
+      "openDotaSha256": "c46664de82f050afc7d5e24d77a47c1d4c5a58f9ee25b10aec161b4a116eda7a",
+      "stratzSha256": "1d06e4549598a449af90d70eb0c7be3c9dae51f018e9b484b6f97495a5d8e602",
+      "openDotaFetchedAt": "2026-12-05T19:45:46.114Z",
+      "stratzFetchedAt": "2026-12-05T19:45:46.393Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8639210291",
+      "openDotaSha256": "e928b46630ea9b9e1691a048657c09bbf4c537b151173fe87803d70268b647d4",
+      "stratzSha256": "a214748522ff72c7066ec5b74a3af01e77df824636bdae78e21346480ce6edaa",
+      "openDotaFetchedAt": "2026-12-05T19:45:47.100Z",
+      "stratzFetchedAt": "2026-12-05T19:45:48.361Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8639333513",
+      "openDotaSha256": "47e0a2abc18582b6f2921ea3b748ab2678d0b58c80aa0a4f9376453e5d97e0f4",
+      "stratzSha256": "0106337343b4254c92b4bdb4c9a245baa3f911434e74383595307b5e2611c80c",
+      "openDotaFetchedAt": "2026-12-05T19:45:49.035Z",
+      "stratzFetchedAt": "2026-12-05T19:45:50.307Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8639335363",
+      "openDotaSha256": "5fe5b6f9a256b9f947cdb240045b69b56ba62085579e4ec68cc700d7b0eafcd6",
+      "stratzSha256": "8c382275ea890676742e76059438f29c106691ffbe3037f71052bce03ba79a4b",
+      "openDotaFetchedAt": "2026-12-05T19:45:51.157Z",
+      "stratzFetchedAt": "2026-12-05T19:45:52.428Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8639451354",
+      "openDotaSha256": "c6efed2427d802a149a1f0b4ab5246bfea0b7ddaf0034d337684407a8625a094",
+      "stratzSha256": "fa55a525790119a14c58df1b04f438f1360dc14314aa3ebd665038e49b83dcea",
+      "openDotaFetchedAt": "2026-12-05T19:45:53.308Z",
+      "stratzFetchedAt": "2026-12-05T19:45:54.656Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8639582373",
+      "openDotaSha256": "314b44a2859ca8c79f3beddb1cc7876907f70ea192a33684a7f39d0860244c79",
+      "stratzSha256": "74f519b7fc30644d716f3800f9b60b26f9b12718108f16333b1055f6f5867ebc",
+      "openDotaFetchedAt": "2026-12-05T19:45:56.669Z",
+      "stratzFetchedAt": "2026-12-05T19:45:56.957Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8644644546",
+      "openDotaSha256": "84bc805bec70956d458da0accd069f9b220faaa75d8cc665393a86560f4e5ffe",
+      "stratzSha256": "335469b2c91c36977793b2bad6351cad2f6128dddadb8b304a50135f783a15a3",
+      "openDotaFetchedAt": "2026-12-05T19:45:58.579Z",
+      "stratzFetchedAt": "2026-12-05T19:45:58.861Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8644709499",
+      "openDotaSha256": "4f85f48514fdfae97ca95b350649dfd38eb0a9f6add9964bda1a274f3e29c507",
+      "stratzSha256": "5bc07def64b613db7055ef07dd4e75ccc3b3f43089133c56778a01b037c00e83",
+      "openDotaFetchedAt": "2026-12-05T19:45:59.459Z",
+      "stratzFetchedAt": "2026-12-05T19:46:00.725Z",
+      "status": "verified"
+    },
+    {
+      "matchId": "8644767245",
+      "openDotaSha256": "38da8cf94492136b16614d75a75f0baefed0225c3124e7a7d8d9b0acc696551f",
+      "stratzSha256": "983c1885aec478f5b9b6468dfdc4610da54fb7b0680dc0d8c72d6901b3cdbc2c",
+      "openDotaFetchedAt": "2026-12-05T19:46:01.729Z",
+      "stratzFetchedAt": "2026-12-05T19:46:01.984Z",
+      "status": "verified"
+    }
+  ]
+}
