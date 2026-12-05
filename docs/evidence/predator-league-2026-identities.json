@@ -1,0 +1,405 @@
+{
+  "checkedAt": "2026-12-05T19:59:07.905Z",
+  "tournamentId": "19733",
+  "leagueId": "18999",
+  "valveCatalogue": {
+    "url": "https://www.dota2.com/webapi/IDOTA2Fantasy/GetProPlayerInfo/v001",
+    "sha256": "33fbcd9229229d1916495d484d840f8baea2a3abf94b8d305b467f2620724629"
+  },
+  "before": 48,
+  "nowVisible": 116,
+  "added": [
+    {
+      "accountId": "100598959",
+      "steam64": "76561198060864687",
+      "playerId": "581",
+      "name": "Erice",
+      "maps": 8,
+      "source": {
+        "reportSha256": "73293938152d9d1855117ceea892fe2469df8cdb119aace13602244480c32500",
+        "payloadSha256": "d7d75fae5443ce360d75746564dd8c30433888b1b06d0211ddbeb36a964f7b0d",
+        "url": "https://api.opendota.com/api/proPlayers",
+        "knownAt": "2026-12-05T17:19:28.470Z",
+        "fetchedAt": "2026-12-05T17:19:28.470Z"
+      },
+      "stratz": null,
+      "applicationSha256": "c0c59fff112bcc12d8b4d7afbecbd59d79a6ba671fbf12a5af3f9d7017419ffc"
+    },
+    {
+      "accountId": "146076829",
+      "steam64": "76561198106342557",
+      "playerId": "582",
+      "name": "mangorose",
+      "maps": 5,
+      "source": {
+        "reportSha256": "73293938152d9d1855117ceea892fe2469df8cdb119aace13602244480c32500",
+        "payloadSha256": "d7d75fae5443ce360d75746564dd8c30433888b1b06d0211ddbeb36a964f7b0d",
+        "url": "https://api.opendota.com/api/proPlayers",
+        "knownAt": "2026-12-05T17:19:28.470Z",
+        "fetchedAt": "2026-12-05T17:19:28.470Z"
+      },
+      "stratz": null,
+      "applicationSha256": "c0c59fff112bcc12d8b4d7afbecbd59d79a6ba671fbf12a5af3f9d7017419ffc"
+    },
+    {
+      "accountId": "158425391",
+      "steam64": "76561198118691119",
+      "playerId": "583",
+      "name": "jedd",
+      "maps": 8,
+      "source": {
+        "reportSha256": "73293938152d9d1855117ceea892fe2469df8cdb119aace13602244480c32500",
+        "payloadSha256": "d7d75fae5443ce360d75746564dd8c30433888b1b06d0211ddbeb36a964f7b0d",
+        "url": "https://api.opendota.com/api/proPlayers",
+        "knownAt": "2026-12-05T17:19:28.470Z",
+        "fetchedAt": "2026-12-05T17:19:28.470Z"
+      },
+      "stratz": null,
+      "applicationSha256": "c0c59fff112bcc12d8b4d7afbecbd59d79a6ba671fbf12a5af3f9d7017419ffc"
+    },
+    {
+      "accountId": "176372519",
+      "steam64": "76561198136638247",
+      "playerId": "584",
+      "name": "Nine Nz",
+      "maps": 2,
+      "source": {
+        "reportSha256": "73293938152d9d1855117ceea892fe2469df8cdb119aace13602244480c32500",
+        "payloadSha256": "d7d75fae5443ce360d75746564dd8c30433888b1b06d0211ddbeb36a964f7b0d",
+        "url": "https://api.opendota.com/api/proPlayers",
+        "knownAt": "2026-12-05T17:19:28.470Z",
+        "fetchedAt": "2026-12-05T17:19:28.470Z"
+      },
+      "stratz": null,
+      "applicationSha256": "c0c59fff112bcc12d8b4d7afbecbd59d79a6ba671fbf12a5af3f9d7017419ffc"
+    },
+    {
+      "accountId": "176616331",
+      "steam64": "76561198136882059",
+      "playerId": "585",
+      "name": "Yona",
+      "maps": 8,
+      "source": {
+        "reportSha256": "73293938152d9d1855117ceea892fe2469df8cdb119aace13602244480c32500",
+        "payloadSha256": "d7d75fae5443ce360d75746564dd8c30433888b1b06d0211ddbeb36a964f7b0d",
+        "url": "https://api.opendota.com/api/proPlayers",
+        "knownAt": "2026-12-05T17:19:28.470Z",
+        "fetchedAt": "2026-12-05T17:19:28.470Z"
+      },
+      "stratz": null,
+      "applicationSha256": "c0c59fff112bcc12d8b4d7afbecbd59d79a6ba671fbf12a5af3f9d7017419ffc"
+    },
+    {
+      "accountId": "293904640",
+      "steam64": "76561198254170368",
+      "playerId": "586",
+      "name": "ponyo",
+      "maps": 5,
+      "source": {
+        "reportSha256": "73293938152d9d1855117ceea892fe2469df8cdb119aace13602244480c32500",
+        "payloadSha256": "d7d75fae5443ce360d75746564dd8c30433888b1b06d0211ddbeb36a964f7b0d",
+        "url": "https://api.opendota.com/api/proPlayers",
+        "knownAt": "2026-12-05T17:19:28.470Z",
+        "fetchedAt": "2026-12-05T17:19:28.470Z"
+      },
+      "stratz": null,
+      "applicationSha256": "c0c59fff112bcc12d8b4d7afbecbd59d79a6ba671fbf12a5af3f9d7017419ffc"
+    },
+    {
+      "accountId": "322925642",
+      "steam64": "76561198283191370",
+      "playerId": "587",
+      "name": "Wonder’boy",
+      "maps": 5,
+      "source": {
+        "reportSha256": "73293938152d9d1855117ceea892fe2469df8cdb119aace13602244480c32500",
+        "payloadSha256": "d7d75fae5443ce360d75746564dd8c30433888b1b06d0211ddbeb36a964f7b0d",
+        "url": "https://api.opendota.com/api/proPlayers",
+        "knownAt": "2026-12-05T17:19:28.470Z",
+        "fetchedAt": "2026-12-05T17:19:28.470Z"
+      },
+      "stratz": null,
+      "applicationSha256": "c0c59fff112bcc12d8b4d7afbecbd59d79a6ba671fbf12a5af3f9d7017419ffc"
+    },
+    {
+      "accountId": "401653350",
+      "steam64": "76561198361919078",
+      "playerId": "588",
+      "name": "Ackerman",
+      "maps": 5,
+      "source": {
+        "reportSha256": "73293938152d9d1855117ceea892fe2469df8cdb119aace13602244480c32500",
+        "payloadSha256": "d7d75fae5443ce360d75746564dd8c30433888b1b06d0211ddbeb36a964f7b0d",
+        "url": "https://api.opendota.com/api/proPlayers",
+        "knownAt": "2026-12-05T17:19:28.470Z",
+        "fetchedAt": "2026-12-05T17:19:28.470Z"
+      },
+      "stratz": null,
+      "applicationSha256": "c0c59fff112bcc12d8b4d7afbecbd59d79a6ba671fbf12a5af3f9d7017419ffc"
+    },
+    {
+      "accountId": "899495504",
+      "steam64": "76561198859761232",
+      "playerId": "589",
+      "name": "V",
+      "maps": 8,
+      "source": {
+        "reportSha256": "73293938152d9d1855117ceea892fe2469df8cdb119aace13602244480c32500",
+        "payloadSha256": "d7d75fae5443ce360d75746564dd8c30433888b1b06d0211ddbeb36a964f7b0d",
+        "url": "https://api.opendota.com/api/proPlayers",
+        "knownAt": "2026-12-05T17:19:28.470Z",
+        "fetchedAt": "2026-12-05T17:19:28.470Z"
+      },
+      "stratz": null,
+      "applicationSha256": "c0c59fff112bcc12d8b4d7afbecbd59d79a6ba671fbf12a5af3f9d7017419ffc"
+    },
+    {
+      "accountId": "1006875730",
+      "steam64": "76561198967141458",
+      "playerId": "590",
+      "name": "blacklocked",
+      "maps": 4,
+      "source": {
+        "reportSha256": "73293938152d9d1855117ceea892fe2469df8cdb119aace13602244480c32500",
+        "payloadSha256": "d7d75fae5443ce360d75746564dd8c30433888b1b06d0211ddbeb36a964f7b0d",
+        "url": "https://api.opendota.com/api/proPlayers",
+        "knownAt": "2026-12-05T17:19:28.470Z",
+        "fetchedAt": "2026-12-05T17:19:28.470Z"
+      },
+      "stratz": null,
+      "applicationSha256": "c0c59fff112bcc12d8b4d7afbecbd59d79a6ba671fbf12a5af3f9d7017419ffc"
+    },
+    {
+      "accountId": "107227595",
+      "steam64": "76561198067493323",
+      "playerId": "591",
+      "name": "NO_Chanc3",
+      "maps": 2,
+      "source": {
+        "reportSha256": "e51db4760498cef577727aa3842b9f551f5768b31e9e8d0804f5cd3d0777075b",
+        "payloadSha256": "08a3883cd8629b4af386083b81fb90ec6c555d887ce2228c93836895e8da8c65",
+        "url": "https://api.opendota.com/api/players/107227595",
+        "knownAt": "2026-12-05T19:57:32.518Z",
+        "fetchedAt": "2026-12-05T19:57:32.518Z"
+      },
+      "stratz": {
+        "payloadSha256": "a8ac52c54b4cee420a5103904dbbd2d9bb47c47705c09f1c936f8ca1b943e055",
+        "fetchedAt": "2026-12-05T19:56:48.139Z",
+        "verifiedName": "NO_Chanc3"
+      },
+      "applicationSha256": "8df486bd86a9e590720c10027684a24b743603307cb4f1963d0d4c41d4ec804d"
+    },
+    {
+      "accountId": "156029808",
+      "steam64": "76561198116295536",
+      "playerId": "592",
+      "name": "Carlo",
+      "maps": 8,
+      "source": {
+        "reportSha256": "202495c5c8d6017b3b1ed876b15ed7b52a54a5daf679dea6240e077ced3fb118",
+        "payloadSha256": "26dc38b971134f06aa668840dda5285b038584947067f9db3ae6d5f73993e214",
+        "url": "https://api.opendota.com/api/players/156029808",
+        "knownAt": "2026-12-05T19:57:34.922Z",
+        "fetchedAt": "2026-12-05T19:57:34.922Z"
+      },
+      "stratz": {
+        "payloadSha256": "6a50445a79e8426a6222c0eb4e8cabf6e533fcb0977c2d36aa08c902ee0a5fb3",
+        "fetchedAt": "2026-12-05T19:56:54.898Z",
+        "verifiedName": "BDz"
+      },
+      "applicationSha256": "038ddebfc494229aaf073e6ea7850d9041e3473d554f5555e546e98f66d6b82a"
+    }
+  ],
+  "pending": [
+    {
+      "accountId": "86894490",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "4724e459ea4d55b7e2a7692c3d3a2ab889ee45143023f90746cb168dedf9a703",
+      "stratzFetchedAt": "2026-12-05T19:56:44.371Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "104758571",
+      "maps": 2,
+      "stratzName": "Fearless",
+      "stratzPayloadSha256": "1f73bd818fa462f9a4c4546db7cc689c12dcfe87e63849a1c565dd15dc954432",
+      "stratzFetchedAt": "2026-12-05T19:56:45.345Z",
+      "status": "professional_alias_requires_catalogue_support"
+    },
+    {
+      "accountId": "107048911",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "5bed0c38130c9e5e78c5a2fe88b35c22f6f4f35cb61789ee3a41f450e5277663",
+      "stratzFetchedAt": "2026-12-05T19:56:46.672Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "113216131",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "6a3adaf1c27570d896c47cecb7c79220b08b6f679abf149bfeb6db33afe5f9b4",
+      "stratzFetchedAt": "2026-12-05T19:56:49.456Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "125510841",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "bb73f15dbef009f6b0985eed6341c34deccceb6ed9c71ce8091f90a8d21ae0cf",
+      "stratzFetchedAt": "2026-12-05T19:56:50.756Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "137530209",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "22dd0a35d8ee0f4051e5d8d0b903768251fb71d7c48e3811d2e24eaf945b6666",
+      "stratzFetchedAt": "2026-12-05T19:56:52.114Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "146023859",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "6e87da3d1f8cc78eb007d0037631c88e8fb2e93f931ca88fdb6d0fac2a38bd34",
+      "stratzFetchedAt": "2026-12-05T19:56:53.466Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "179168918",
+      "maps": 4,
+      "stratzName": null,
+      "stratzPayloadSha256": "a169d0632e79de3563969aaff0444ced7459c6b213eb2b9d6088454bdd032576",
+      "stratzFetchedAt": "2026-12-05T19:56:56.208Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "180302127",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "371a7d6fe87b012c1a0e181ec29f46f00006513ed6dfe330f16acfb3c5ef16db",
+      "stratzFetchedAt": "2026-12-05T19:56:57.568Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "185499232",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "980f1892513b752269a14dc8929d178e44647fdcae54c397878696ea6d3a329b",
+      "stratzFetchedAt": "2026-12-05T19:56:58.941Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "188972713",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "084af822dac7137538062c7c493d5c826078f67cfb38047eb2b5a8d4093f1427",
+      "stratzFetchedAt": "2026-12-05T19:57:00.291Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "190800902",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "2d28a1cee2d7f62ac65c903a6720a574f52c51820e6ca18f23c15adac8e5e674",
+      "stratzFetchedAt": "2026-12-05T19:57:01.698Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "201864720",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "64a6df1b9fe9b9316ede1b868d026085555759b5f97fc6b634a2711631d65735",
+      "stratzFetchedAt": "2026-12-05T19:57:03.026Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "207098798",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "68146c4e414c1e8ce0b0bf73cb6176fff31b4404e8bf4bfaa10b8886e3a49adb",
+      "stratzFetchedAt": "2026-12-05T19:57:04.377Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "218755597",
+      "maps": 4,
+      "stratzName": null,
+      "stratzPayloadSha256": "5275ac52a17da431bffe6f3dbc5419b322fa719a5ebff7a61800d4c6b7460895",
+      "stratzFetchedAt": "2026-12-05T19:57:05.750Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "238988125",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "88933f6e4dcb6f40f20d072ac4be82fb0a2193965ebfcaa1eacc458a584cda28",
+      "stratzFetchedAt": "2026-12-05T19:57:07.117Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "262585480",
+      "maps": 4,
+      "stratzName": null,
+      "stratzPayloadSha256": "f6ead8362249a1e1679ea9af186377b290cf09ad5fbf25e6ac00f28f73580591",
+      "stratzFetchedAt": "2026-12-05T19:57:08.532Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "294265040",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "d6e2b9fcef36b7ebf6c6cbe9871d5ce77d11d5a9651c87754469fcf47c145356",
+      "stratzFetchedAt": "2026-12-05T19:57:09.846Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "356124184",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "4c0213d6c0765919cf7e1175bde5aaebf1fa705684f73922f99609cd91762c03",
+      "stratzFetchedAt": "2026-12-05T19:57:11.201Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "375538331",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "c106462dc7e61f224b65d6c21f14f2725e55ac3a2c2bc3e478e6afa21e8300b0",
+      "stratzFetchedAt": "2026-12-05T19:57:12.588Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "433802502",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "fc211a5338b1b4e078962ab5843044bdfb9173fdc5e19d19545ce2479b69c78d",
+      "stratzFetchedAt": "2026-12-05T19:57:13.992Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "451261772",
+      "maps": 2,
+      "stratzName": null,
+      "stratzPayloadSha256": "571331fefd278bc1cb239814fc5b68f3a2fc2d8de2385c2127717c77cd812f9a",
+      "stratzFetchedAt": "2026-12-05T19:57:15.301Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    },
+    {
+      "accountId": "868905372",
+      "maps": 4,
+      "stratzName": null,
+      "stratzPayloadSha256": "8912e4e7e77522d8a38ea83b234f3980f94f149858d0664155e1cc645b45e034",
+      "stratzFetchedAt": "2026-12-05T19:57:16.684Z",
+      "status": "no_named_pro_profile_in_checked_catalogues"
+    }
+  ],
+  "referenceProfiles": [
+    "https://www.dotabuff.com/players/107227595",
+    "https://liquipedia.net/dota2/Carlo",
+    "https://dota2protracker.com/player/156029808",
+    "https://liquipedia.net/dota2/Module%3AIngameID/data"
+  ]
+}
