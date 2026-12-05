@@ -1,0 +1,1172 @@
+{
+  "format": "bo3-738-stratz-map-versions-v1",
+  "publicationUtc": "2025-02-19T00:51:57.000Z",
+  "catalogSha256": "9dfba7c206d928f2768d2b24e30d2a554cd6aebb46bedbc1347fae67c7ed5f41",
+  "evidence": [
+    {
+      "file": "5148bdd5e42ce6d950c6e56914bff9de378be757684ef57c3d033d55819b29c4.json",
+      "sha256": "3bfe27bd2cf9c3af32d2b24d8a168918459daccc4f099f8ed6bdffd60980c03e",
+      "fetchedAt": "2026-12-05T12:21:30.662Z"
+    },
+    {
+      "file": "77f01bb08cb770ed97614a4bad0a2098e971414d82c7aa3295a0d5e402ce25b4.json",
+      "sha256": "629882e34de909b6e0df5d5f258f2c8421ac42441b5025442c55a7d780e7077b",
+      "fetchedAt": "2026-12-05T12:21:32.220Z"
+    },
+    {
+      "file": "bd4e81b3eced2a3b43203bfe0d9a306e3fa7b6b18258e683a1f93741d8696da6.json",
+      "sha256": "fb7ddab4e40f6fd1e9d7a8e3267f166cba9da15f06fb60b31045ec1034c959fe",
+      "fetchedAt": "2026-12-05T12:21:33.686Z"
+    },
+    {
+      "file": "fc9fe15e7014bc03ae8b8440072e9ce3c2309ebf0c8c8a0421cabf9625d6fb15.json",
+      "sha256": "a2bccf355d91e44ae0db44382a66ea32bcb5d3b94862a9db6922bd1b9c6231ca",
+      "fetchedAt": "2026-12-05T12:21:35.231Z"
+    },
+    {
+      "file": "9e2490cfa810eb869c551cbd9818eeaf6acc222f537aac2b24bd8c0c556bbd9f.json",
+      "sha256": "6b93190ecab62de77aad168408c6c3f0efa17ea51f0ad5e93789588cee336f18",
+      "fetchedAt": "2026-12-05T12:21:36.684Z"
+    },
+    {
+      "file": "44dad6a4a88dc5bdd3bed3431d7b5bb09e169aa307b4fd32fc619161345b0e24.json",
+      "sha256": "ae87eab337ab1ce6dd6fbed37993e50e7bd87c73e1c89cd14a3434e3771092c2",
+      "fetchedAt": "2026-12-05T12:21:38.134Z"
+    },
+    {
+      "file": "90ad72954156c6c7d02cb6214f11c5b13f3b9ea2aaae0a96e75898b6081ea50c.json",
+      "sha256": "98339310decac11893880f9ea2a535eb01e62dcf06e2b6dfab025149ce6d2c06",
+      "fetchedAt": "2026-12-05T12:21:39.569Z"
+    },
+    {
+      "file": "30bf098d9085e17fb29cd466f2d429f6a3858c3290ab7f0a086368ddba593013.json",
+      "sha256": "8bd5f0e337eaab9677b82e5c63f5d328643b54f7f9ee99aa13635773488ed7bf",
+      "fetchedAt": "2026-12-05T12:21:41.047Z"
+    },
+    {
+      "file": "56fa5ef4fd36ba9f6ca9d3444dc034583c64c69e991ebcab07058a66dc9af20f.json",
+      "sha256": "c882b7eba8e4661951b1137a6889461900612b2b309f670c75d2430a27b734e4",
+      "fetchedAt": "2026-12-05T12:21:42.467Z"
+    },
+    {
+      "file": "9e3087692986f5bca25fa0d83c8fbd86b48fed0a0d1731aa6bc4fc346a6f4ebc.json",
+      "sha256": "a8224bbdd4352858b48ec0a857a0c3f8231496299fad21aec1e6b6aecd6dcab7",
+      "fetchedAt": "2026-12-05T12:21:43.914Z"
+    },
+    {
+      "file": "16e7ea2cbe0b0925072f06e12b5889ea128b0fd6d733158e0b89bc94a3d01a51.json",
+      "sha256": "7c1c1140198112467d1ce18858062c55bd481c62c77cfff67dfad4b557f606d6",
+      "fetchedAt": "2026-12-05T12:21:45.456Z"
+    },
+    {
+      "file": "0b2c27850f143321c2b165ed826cdde88db26b62b042ee4447c2a3ecc56d1b41.json",
+      "sha256": "6574f5e0ff7b3da1119b37651ae2e12abee00ceab29be05142216bc9b01da7a3",
+      "fetchedAt": "2026-12-05T12:21:46.918Z"
+    },
+    {
+      "file": "73146b672b8dd2c3532f4d4135cbb64f55ff6d53f468b0597e1fa160bbd502ba.json",
+      "sha256": "6eb1d07bb32242d6689162bf8dd53f058611ad27c09a2cc59923b5c7b0cd4560",
+      "fetchedAt": "2026-12-05T12:21:48.376Z"
+    },
+    {
+      "file": "9b70627d955c3a33b86beacaf2b71d99dacb4423fd313ef7ff820a712aaebfbf.json",
+      "sha256": "05683c2cd33f7e0add0f738bf4ee240a8ffd7b369f6703ca5f5cf88facf66d84",
+      "fetchedAt": "2026-12-05T12:21:49.833Z"
+    },
+    {
+      "file": "1800d710b5206d64e1e9f8dde547d50ebdf135b5d14a477edf59bdc25cec00b1.json",
+      "sha256": "c7750198a5e76da556e689cf9a5f6a714fdc23fb20cb29b08302e35c32aca727",
+      "fetchedAt": "2026-12-05T12:21:51.290Z"
+    },
+    {
+      "file": "8b98ad3d38ea4beb37193e9b8c3eddb2228b59598fa3e5b3e08368cbe513bfe6.json",
+      "sha256": "63900541d1fbdadad67ee806056db15df2cccace338bec647f25a894589e072c",
+      "fetchedAt": "2026-12-05T12:21:52.714Z"
+    },
+    {
+      "file": "1f9e9cb363296a5a094909a3c3a96b4312b4f3309df8532fcefdb91d13b1dae9.json",
+      "sha256": "4703bc76fcc2787416c8483ffa53755f4194c33faccae49064f4a2ac6c68a966",
+      "fetchedAt": "2026-12-05T12:21:54.146Z"
+    },
+    {
+      "file": "71c90be90647a53b63b671c8d152f7155af6ca5b52b0b1072d12256270b4ff1d.json",
+      "sha256": "fe108bf4744f18fe4d0d5509b59f5a0166e9d6d0614408c1feaf06c436c2dd74",
+      "fetchedAt": "2026-12-05T12:21:55.564Z"
+    },
+    {
+      "file": "834024f799de0b0fa18473404bbec8e0cd6b0f8116de7501157cc2ba5550f5c6.json",
+      "sha256": "2aee3cef8a48a88555f170ecc6b4d4dcadea77f8d1e7f030ffa194ddbc9c37a7",
+      "fetchedAt": "2026-12-05T12:21:56.995Z"
+    },
+    {
+      "file": "cb69748770233ab9d3e0698b7a5e7fbfc2d1bcea09a1749b87596547396f58d5.json",
+      "sha256": "095a318c22f42f2734633df53f836e6b2f9ba95737741aeea3b83c4df9c545ba",
+      "fetchedAt": "2026-12-05T12:21:58.433Z"
+    },
+    {
+      "file": "4c0a1f93f773d71fd84451b14f602bb2b8e3862e16d5682d1536fc1700c98a9f.json",
+      "sha256": "43abd492b295b58681002a9ce8554533840b4370218fa1e0910853aaac15786f",
+      "fetchedAt": "2026-12-05T12:21:59.871Z"
+    },
+    {
+      "file": "1ff9813adf22977aca21c54339a19c48517ac94f8c619525bec2ecec9ddbeeab.json",
+      "sha256": "92b18ac6c6c4b7197367bba447033c978f9d2a0a375c601ff10129a72d859478",
+      "fetchedAt": "2026-12-05T12:22:01.296Z"
+    },
+    {
+      "file": "cfeea7530e8a0f1a0db1aa82cafa65dcfd324d53f6fe7115d20a4a4340b42ccd.json",
+      "sha256": "975dc31d1b24af32f49745f81c8533b001c72b9b443d10b184157e16b2e0f8d0",
+      "fetchedAt": "2026-12-05T12:22:02.732Z"
+    },
+    {
+      "file": "59926720163e3190f9edf5ec8bd730cf6a88473f703bc9b221efa6142faaeea9.json",
+      "sha256": "86850448e784982d0782037dc52bbe499efd8c41b4525a14e9a0bf26fbe05118",
+      "fetchedAt": "2026-12-05T12:22:04.182Z"
+    }
+  ],
+  "summary": {
+    "before": {
+      "series": 11,
+      "maps": 27,
+      "counts": {
+        "7.37e": 27
+      },
+      "mixedSeries": []
+    },
+    "after": {
+      "series": 28,
+      "maps": 67,
+      "counts": {
+        "7.38": 67
+      },
+      "mixedSeries": []
+    }
+  },
+  "rows": [
+    {
+      "period": "before",
+      "id": "946734",
+      "league": "17417",
+      "maps": [
+        {
+          "id": "8160957815",
+          "start": 1738776592,
+          "duration": 2463,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "3bfe27bd2cf9c3af32d2b24d8a168918459daccc4f099f8ed6bdffd60980c03e"
+        },
+        {
+          "id": "8161073030",
+          "start": 1738781482,
+          "duration": 1744,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "3bfe27bd2cf9c3af32d2b24d8a168918459daccc4f099f8ed6bdffd60980c03e"
+        }
+      ]
+    },
+    {
+      "period": "before",
+      "id": "947009",
+      "league": "17417",
+      "maps": [
+        {
+          "id": "8162405860",
+          "start": 1738866169,
+          "duration": 3310,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "3bfe27bd2cf9c3af32d2b24d8a168918459daccc4f099f8ed6bdffd60980c03e"
+        },
+        {
+          "id": "8162545060",
+          "start": 1738872686,
+          "duration": 2686,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "3bfe27bd2cf9c3af32d2b24d8a168918459daccc4f099f8ed6bdffd60980c03e"
+        },
+        {
+          "id": "8162617010",
+          "start": 1738877235,
+          "duration": 2583,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "629882e34de909b6e0df5d5f258f2c8421ac42441b5025442c55a7d780e7077b"
+        }
+      ]
+    },
+    {
+      "period": "before",
+      "id": "947761",
+      "league": "17770",
+      "maps": [
+        {
+          "id": "8165485402",
+          "start": 1739043084,
+          "duration": 2967,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "629882e34de909b6e0df5d5f258f2c8421ac42441b5025442c55a7d780e7077b"
+        },
+        {
+          "id": "8165599040",
+          "start": 1739048079,
+          "duration": 4058,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "629882e34de909b6e0df5d5f258f2c8421ac42441b5025442c55a7d780e7077b"
+        },
+        {
+          "id": "8165700524",
+          "start": 1739053900,
+          "duration": 3111,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "629882e34de909b6e0df5d5f258f2c8421ac42441b5025442c55a7d780e7077b"
+        }
+      ]
+    },
+    {
+      "period": "before",
+      "id": "948154",
+      "league": "17770",
+      "maps": [
+        {
+          "id": "8167401993",
+          "start": 1739143811,
+          "duration": 2709,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "fb7ddab4e40f6fd1e9d7a8e3267f166cba9da15f06fb60b31045ec1034c959fe"
+        },
+        {
+          "id": "8167443870",
+          "start": 1739148530,
+          "duration": 2797,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "fb7ddab4e40f6fd1e9d7a8e3267f166cba9da15f06fb60b31045ec1034c959fe"
+        }
+      ]
+    },
+    {
+      "period": "before",
+      "id": "948756",
+      "league": "17775",
+      "maps": [
+        {
+          "id": "8170565094",
+          "start": 1739359917,
+          "duration": 1970,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "fb7ddab4e40f6fd1e9d7a8e3267f166cba9da15f06fb60b31045ec1034c959fe"
+        },
+        {
+          "id": "8170638048",
+          "start": 1739363480,
+          "duration": 3313,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "fb7ddab4e40f6fd1e9d7a8e3267f166cba9da15f06fb60b31045ec1034c959fe"
+        },
+        {
+          "id": "8170757557",
+          "start": 1739368517,
+          "duration": 2015,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "a2bccf355d91e44ae0db44382a66ea32bcb5d3b94862a9db6922bd1b9c6231ca"
+        }
+      ]
+    },
+    {
+      "period": "before",
+      "id": "948921",
+      "league": "17778",
+      "maps": [
+        {
+          "id": "8171453902",
+          "start": 1739406814,
+          "duration": 2226,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "a2bccf355d91e44ae0db44382a66ea32bcb5d3b94862a9db6922bd1b9c6231ca"
+        },
+        {
+          "id": "8171498115",
+          "start": 1739411917,
+          "duration": 2054,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "a2bccf355d91e44ae0db44382a66ea32bcb5d3b94862a9db6922bd1b9c6231ca"
+        },
+        {
+          "id": "8171532827",
+          "start": 1739415776,
+          "duration": 2633,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "a2bccf355d91e44ae0db44382a66ea32bcb5d3b94862a9db6922bd1b9c6231ca"
+        }
+      ]
+    },
+    {
+      "period": "before",
+      "id": "949122",
+      "league": "17768",
+      "maps": [
+        {
+          "id": "8172544928",
+          "start": 1739475127,
+          "duration": 1875,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "6b93190ecab62de77aad168408c6c3f0efa17ea51f0ad5e93789588cee336f18"
+        },
+        {
+          "id": "8172612267",
+          "start": 1739478784,
+          "duration": 2994,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "6b93190ecab62de77aad168408c6c3f0efa17ea51f0ad5e93789588cee336f18"
+        }
+      ]
+    },
+    {
+      "period": "before",
+      "id": "949139",
+      "league": "17778",
+      "maps": [
+        {
+          "id": "8172611838",
+          "start": 1739479095,
+          "duration": 1506,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "6b93190ecab62de77aad168408c6c3f0efa17ea51f0ad5e93789588cee336f18"
+        },
+        {
+          "id": "8172668232",
+          "start": 1739482275,
+          "duration": 1998,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "6b93190ecab62de77aad168408c6c3f0efa17ea51f0ad5e93789588cee336f18"
+        }
+      ]
+    },
+    {
+      "period": "before",
+      "id": "949229",
+      "league": "17778",
+      "maps": [
+        {
+          "id": "8172841220",
+          "start": 1739500520,
+          "duration": 3126,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "ae87eab337ab1ce6dd6fbed37993e50e7bd87c73e1c89cd14a3434e3771092c2"
+        },
+        {
+          "id": "8172888481",
+          "start": 1739505615,
+          "duration": 3092,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "ae87eab337ab1ce6dd6fbed37993e50e7bd87c73e1c89cd14a3434e3771092c2"
+        },
+        {
+          "id": "8172933608",
+          "start": 1739510605,
+          "duration": 1964,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "ae87eab337ab1ce6dd6fbed37993e50e7bd87c73e1c89cd14a3434e3771092c2"
+        }
+      ]
+    },
+    {
+      "period": "before",
+      "id": "949290",
+      "league": "17768",
+      "maps": [
+        {
+          "id": "8173077616",
+          "start": 1739523708,
+          "duration": 2174,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "ae87eab337ab1ce6dd6fbed37993e50e7bd87c73e1c89cd14a3434e3771092c2"
+        },
+        {
+          "id": "8173127948",
+          "start": 1739527382,
+          "duration": 3519,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "98339310decac11893880f9ea2a535eb01e62dcf06e2b6dfab025149ce6d2c06"
+        }
+      ]
+    },
+    {
+      "period": "before",
+      "id": "949465",
+      "league": "17778",
+      "maps": [
+        {
+          "id": "8173987109",
+          "start": 1739566951,
+          "duration": 3049,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "98339310decac11893880f9ea2a535eb01e62dcf06e2b6dfab025149ce6d2c06"
+        },
+        {
+          "id": "8174059005",
+          "start": 1739571891,
+          "duration": 2415,
+          "versionId": 178,
+          "version": "7.37e",
+          "sourceSha256": "98339310decac11893880f9ea2a535eb01e62dcf06e2b6dfab025149ce6d2c06"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "951498",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8183642521",
+          "start": 1740131721,
+          "duration": 2601,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "98339310decac11893880f9ea2a535eb01e62dcf06e2b6dfab025149ce6d2c06"
+        },
+        {
+          "id": "8183722972",
+          "start": 1740136266,
+          "duration": 3355,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "8bd5f0e337eaab9677b82e5c63f5d328643b54f7f9ee99aa13635773488ed7bf"
+        },
+        {
+          "id": "8183837907",
+          "start": 1740141486,
+          "duration": 2523,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "8bd5f0e337eaab9677b82e5c63f5d328643b54f7f9ee99aa13635773488ed7bf"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "951597",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8184273990",
+          "start": 1740156900,
+          "duration": 2494,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "8bd5f0e337eaab9677b82e5c63f5d328643b54f7f9ee99aa13635773488ed7bf"
+        },
+        {
+          "id": "8184390264",
+          "start": 1740161340,
+          "duration": 1606,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "8bd5f0e337eaab9677b82e5c63f5d328643b54f7f9ee99aa13635773488ed7bf"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "951663",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8184590344",
+          "start": 1740169500,
+          "duration": 2160,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "c882b7eba8e4661951b1137a6889461900612b2b309f670c75d2430a27b734e4"
+        },
+        {
+          "id": "8184670170",
+          "start": 1740173640,
+          "duration": 2359,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "c882b7eba8e4661951b1137a6889461900612b2b309f670c75d2430a27b734e4"
+        },
+        {
+          "id": "8184734925",
+          "start": 1740177840,
+          "duration": 2190,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "c882b7eba8e4661951b1137a6889461900612b2b309f670c75d2430a27b734e4"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "951800",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8185278759",
+          "start": 1740218105,
+          "duration": 2407,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "c882b7eba8e4661951b1137a6889461900612b2b309f670c75d2430a27b734e4"
+        },
+        {
+          "id": "8185374108",
+          "start": 1740222427,
+          "duration": 2110,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "a8224bbdd4352858b48ec0a857a0c3f8231496299fad21aec1e6b6aecd6dcab7"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "951866",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8185600616",
+          "start": 1740230710,
+          "duration": 2752,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "a8224bbdd4352858b48ec0a857a0c3f8231496299fad21aec1e6b6aecd6dcab7"
+        },
+        {
+          "id": "8185744704",
+          "start": 1740235626,
+          "duration": 1731,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "a8224bbdd4352858b48ec0a857a0c3f8231496299fad21aec1e6b6aecd6dcab7"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "952017",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8186332629",
+          "start": 1740257471,
+          "duration": 3777,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "a8224bbdd4352858b48ec0a857a0c3f8231496299fad21aec1e6b6aecd6dcab7"
+        },
+        {
+          "id": "8186454260",
+          "start": 1740263400,
+          "duration": 3351,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "7c1c1140198112467d1ce18858062c55bd481c62c77cfff67dfad4b557f606d6"
+        },
+        {
+          "id": "8186524440",
+          "start": 1740268863,
+          "duration": 2113,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "7c1c1140198112467d1ce18858062c55bd481c62c77cfff67dfad4b557f606d6"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "952161",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8187313774",
+          "start": 1740317106,
+          "duration": 2406,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "7c1c1140198112467d1ce18858062c55bd481c62c77cfff67dfad4b557f606d6"
+        },
+        {
+          "id": "8187522475",
+          "start": 1740321668,
+          "duration": 2984,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "7c1c1140198112467d1ce18858062c55bd481c62c77cfff67dfad4b557f606d6"
+        },
+        {
+          "id": "8187668360",
+          "start": 1740326648,
+          "duration": 1975,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "6574f5e0ff7b3da1119b37651ae2e12abee00ceab29be05142216bc9b01da7a3"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "952273",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8187804922",
+          "start": 1740331803,
+          "duration": 2880,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "6574f5e0ff7b3da1119b37651ae2e12abee00ceab29be05142216bc9b01da7a3"
+        },
+        {
+          "id": "8187923027",
+          "start": 1740336600,
+          "duration": 885,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "6574f5e0ff7b3da1119b37651ae2e12abee00ceab29be05142216bc9b01da7a3"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "952377",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8188051616",
+          "start": 1740342495,
+          "duration": 2150,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "6574f5e0ff7b3da1119b37651ae2e12abee00ceab29be05142216bc9b01da7a3"
+        },
+        {
+          "id": "8188122665",
+          "start": 1740346560,
+          "duration": 1746,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "6eb1d07bb32242d6689162bf8dd53f058611ad27c09a2cc59923b5c7b0cd4560"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "952506",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8188590279",
+          "start": 1740390900,
+          "duration": 2188,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "6eb1d07bb32242d6689162bf8dd53f058611ad27c09a2cc59923b5c7b0cd4560"
+        },
+        {
+          "id": "8188655840",
+          "start": 1740394920,
+          "duration": 2425,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "6eb1d07bb32242d6689162bf8dd53f058611ad27c09a2cc59923b5c7b0cd4560"
+        },
+        {
+          "id": "8188734692",
+          "start": 1740399180,
+          "duration": 4399,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "6eb1d07bb32242d6689162bf8dd53f058611ad27c09a2cc59923b5c7b0cd4560"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "952554",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8188913379",
+          "start": 1740406380,
+          "duration": 1757,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "05683c2cd33f7e0add0f738bf4ee240a8ffd7b369f6703ca5f5cf88facf66d84"
+        },
+        {
+          "id": "8189005792",
+          "start": 1740410160,
+          "duration": 2116,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "05683c2cd33f7e0add0f738bf4ee240a8ffd7b369f6703ca5f5cf88facf66d84"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "952582",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8189149640",
+          "start": 1740416099,
+          "duration": 1490,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "05683c2cd33f7e0add0f738bf4ee240a8ffd7b369f6703ca5f5cf88facf66d84"
+        },
+        {
+          "id": "8189233392",
+          "start": 1740419519,
+          "duration": 2631,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "05683c2cd33f7e0add0f738bf4ee240a8ffd7b369f6703ca5f5cf88facf66d84"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "952663",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8189432866",
+          "start": 1740428700,
+          "duration": 2056,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "c7750198a5e76da556e689cf9a5f6a714fdc23fb20cb29b08302e35c32aca727"
+        },
+        {
+          "id": "8189491576",
+          "start": 1740432784,
+          "duration": 3287,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "c7750198a5e76da556e689cf9a5f6a714fdc23fb20cb29b08302e35c32aca727"
+        },
+        {
+          "id": "8189554620",
+          "start": 1740437882,
+          "duration": 2989,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "c7750198a5e76da556e689cf9a5f6a714fdc23fb20cb29b08302e35c32aca727"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "952776",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8189952576",
+          "start": 1740477334,
+          "duration": 2018,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "c7750198a5e76da556e689cf9a5f6a714fdc23fb20cb29b08302e35c32aca727"
+        },
+        {
+          "id": "8190011384",
+          "start": 1740481440,
+          "duration": 2713,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "63900541d1fbdadad67ee806056db15df2cccace338bec647f25a894589e072c"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "952804",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8190194573",
+          "start": 1740489901,
+          "duration": 1950,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "63900541d1fbdadad67ee806056db15df2cccace338bec647f25a894589e072c"
+        },
+        {
+          "id": "8190294076",
+          "start": 1740493800,
+          "duration": 3440,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "63900541d1fbdadad67ee806056db15df2cccace338bec647f25a894589e072c"
+        },
+        {
+          "id": "8190432750",
+          "start": 1740499080,
+          "duration": 1635,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "63900541d1fbdadad67ee806056db15df2cccace338bec647f25a894589e072c"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "952856",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8190531017",
+          "start": 1740503700,
+          "duration": 2142,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "4703bc76fcc2787416c8483ffa53755f4194c33faccae49064f4a2ac6c68a966"
+        },
+        {
+          "id": "8190630231",
+          "start": 1740507780,
+          "duration": 2847,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "4703bc76fcc2787416c8483ffa53755f4194c33faccae49064f4a2ac6c68a966"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "952910",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8190784614",
+          "start": 1740515100,
+          "duration": 1953,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "4703bc76fcc2787416c8483ffa53755f4194c33faccae49064f4a2ac6c68a966"
+        },
+        {
+          "id": "8190845902",
+          "start": 1740518940,
+          "duration": 1965,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "4703bc76fcc2787416c8483ffa53755f4194c33faccae49064f4a2ac6c68a966"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "953019",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8191296542",
+          "start": 1740563700,
+          "duration": 1742,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "fe108bf4744f18fe4d0d5509b59f5a0166e9d6d0614408c1feaf06c436c2dd74"
+        },
+        {
+          "id": "8191350491",
+          "start": 1740567480,
+          "duration": 2131,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "fe108bf4744f18fe4d0d5509b59f5a0166e9d6d0614408c1feaf06c436c2dd74"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "953044",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8191531686",
+          "start": 1740576300,
+          "duration": 2899,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "fe108bf4744f18fe4d0d5509b59f5a0166e9d6d0614408c1feaf06c436c2dd74"
+        },
+        {
+          "id": "8191660167",
+          "start": 1740581220,
+          "duration": 1978,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "fe108bf4744f18fe4d0d5509b59f5a0166e9d6d0614408c1feaf06c436c2dd74"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "953101",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8191838350",
+          "start": 1740588900,
+          "duration": 2336,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "2aee3cef8a48a88555f170ecc6b4d4dcadea77f8d1e7f030ffa194ddbc9c37a7"
+        },
+        {
+          "id": "8191952054",
+          "start": 1740593340,
+          "duration": 2583,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "2aee3cef8a48a88555f170ecc6b4d4dcadea77f8d1e7f030ffa194ddbc9c37a7"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "953172",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8192113171",
+          "start": 1740601501,
+          "duration": 2402,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "2aee3cef8a48a88555f170ecc6b4d4dcadea77f8d1e7f030ffa194ddbc9c37a7"
+        },
+        {
+          "id": "8192174540",
+          "start": 1740605821,
+          "duration": 2373,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "2aee3cef8a48a88555f170ecc6b4d4dcadea77f8d1e7f030ffa194ddbc9c37a7"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "953266",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8192617618",
+          "start": 1740650110,
+          "duration": 1853,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "095a318c22f42f2734633df53f836e6b2f9ba95737741aeea3b83c4df9c545ba"
+        },
+        {
+          "id": "8192678156",
+          "start": 1740653885,
+          "duration": 3362,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "095a318c22f42f2734633df53f836e6b2f9ba95737741aeea3b83c4df9c545ba"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "953308",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8192853077",
+          "start": 1740662708,
+          "duration": 1789,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "095a318c22f42f2734633df53f836e6b2f9ba95737741aeea3b83c4df9c545ba"
+        },
+        {
+          "id": "8192947707",
+          "start": 1740666428,
+          "duration": 3520,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "095a318c22f42f2734633df53f836e6b2f9ba95737741aeea3b83c4df9c545ba"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "953368",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8193165788",
+          "start": 1740675300,
+          "duration": 2648,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "43abd492b295b58681002a9ce8554533840b4370218fa1e0910853aaac15786f"
+        },
+        {
+          "id": "8193280233",
+          "start": 1740679860,
+          "duration": 2458,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "43abd492b295b58681002a9ce8554533840b4370218fa1e0910853aaac15786f"
+        },
+        {
+          "id": "8193365045",
+          "start": 1740684240,
+          "duration": 2133,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "43abd492b295b58681002a9ce8554533840b4370218fa1e0910853aaac15786f"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "953436",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8193463396",
+          "start": 1740688920,
+          "duration": 2144,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "43abd492b295b58681002a9ce8554533840b4370218fa1e0910853aaac15786f"
+        },
+        {
+          "id": "8193515068",
+          "start": 1740692940,
+          "duration": 1634,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "92b18ac6c6c4b7197367bba447033c978f9d2a0a375c601ff10129a72d859478"
+        },
+        {
+          "id": "8193562371",
+          "start": 1740696481,
+          "duration": 1550,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "92b18ac6c6c4b7197367bba447033c978f9d2a0a375c601ff10129a72d859478"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "953894",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8195843134",
+          "start": 1740837370,
+          "duration": 4295,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "92b18ac6c6c4b7197367bba447033c978f9d2a0a375c601ff10129a72d859478"
+        },
+        {
+          "id": "8196015197",
+          "start": 1740843608,
+          "duration": 1508,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "92b18ac6c6c4b7197367bba447033c978f9d2a0a375c601ff10129a72d859478"
+        },
+        {
+          "id": "8196103081",
+          "start": 1740847207,
+          "duration": 4937,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "975dc31d1b24af32f49745f81c8533b001c72b9b443d10b184157e16b2e0f8d0"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "953997",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8196288391",
+          "start": 1740854760,
+          "duration": 1771,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "975dc31d1b24af32f49745f81c8533b001c72b9b443d10b184157e16b2e0f8d0"
+        },
+        {
+          "id": "8196380751",
+          "start": 1740858480,
+          "duration": 3125,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "975dc31d1b24af32f49745f81c8533b001c72b9b443d10b184157e16b2e0f8d0"
+        },
+        {
+          "id": "8196485303",
+          "start": 1740863340,
+          "duration": 1669,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "975dc31d1b24af32f49745f81c8533b001c72b9b443d10b184157e16b2e0f8d0"
+        }
+      ]
+    },
+    {
+      "period": "after",
+      "id": "954165",
+      "league": "17765",
+      "maps": [
+        {
+          "id": "8197311299",
+          "start": 1740916506,
+          "duration": 2967,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "86850448e784982d0782037dc52bbe499efd8c41b4525a14e9a0bf26fbe05118"
+        },
+        {
+          "id": "8197456312",
+          "start": 1740921606,
+          "duration": 3866,
+          "versionId": 179,
+          "version": "7.38",
+          "sourceSha256": "86850448e784982d0782037dc52bbe499efd8c41b4525a14e9a0bf26fbe05118"
+        }
+      ]
+    }
+  ]
+}
