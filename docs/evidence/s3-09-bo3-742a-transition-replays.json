@@ -1,0 +1,143 @@
+{
+  "format": "bo3-transition-replay-review-v1",
+  "reviewedAt": "2026-12-05T15:37:58.454Z",
+  "fromAt": "2026-11-24T08:00:00Z",
+  "toExclusive": "2026-11-24T23:39:04Z",
+  "maps": [
+    {
+      "id": "9103792288",
+      "startedAt": "2026-11-24T13:57:34.000Z",
+      "openDota": {
+        "url": "https://api.opendota.com/api/matches/9103792288",
+        "fetchedAt": "2026-12-05T15:37:42.852Z",
+        "rawSha256": "5027f77be4a1a82f29808b42a18f5b145fe4eb5482407fafcfe130e4752bdc6a"
+      },
+      "replayUrl": "http://replay444.valve.net/570/9103792288_2083262239.dem.bz2",
+      "status": "header_read",
+      "serverVersion": 6993,
+      "headerSha256": "66872ab30580866edc84533c78b69828feba75a8f4ffafe7d0cba5aaf633f0bc",
+      "headerFetchedAt": "2026-12-05T15:37:43.653Z"
+    },
+    {
+      "id": "9103887230",
+      "startedAt": "2026-11-24T15:06:31.000Z",
+      "openDota": {
+        "url": "https://api.opendota.com/api/matches/9103887230",
+        "fetchedAt": "2026-12-05T15:37:47.517Z",
+        "rawSha256": "a0b91bfc1a125d9d196523485f371aaa36a1ff87c611659eedf98f61b1bf7882"
+      },
+      "replayUrl": "http://replay441.valve.net/570/9103887230_1337076589.dem.bz2",
+      "status": "header_read",
+      "serverVersion": 6993,
+      "headerSha256": "786ac341dbe8a3f1537fdec64d20812ba25d481e4d0c9036b03ddb96065d314b",
+      "headerFetchedAt": "2026-12-05T15:37:48.342Z"
+    },
+    {
+      "id": "9103988169",
+      "startedAt": "2026-11-24T16:16:54.000Z",
+      "openDota": {
+        "url": "https://api.opendota.com/api/matches/9103988169",
+        "fetchedAt": "2026-12-05T15:37:49.443Z",
+        "rawSha256": "a22b1f82d9ba89e8cb435adc8e25a8646717c1962498af94be698b2e759490b8"
+      },
+      "replayUrl": "http://replay378.valve.net/570/9103988169_19965102.dem.bz2",
+      "status": "header_read",
+      "serverVersion": 6993,
+      "headerSha256": "08078b14f7bf272ed74639be786769626cd008d77e7bd1ed7e11b2a12fbb7972",
+      "headerFetchedAt": "2026-12-05T15:37:50.282Z"
+    },
+    {
+      "id": "9104002501",
+      "startedAt": "2026-11-24T16:27:01.000Z",
+      "openDota": {
+        "url": "https://api.opendota.com/api/matches/9104002501",
+        "fetchedAt": "2026-11-29T21:15:35.756Z",
+        "rawSha256": "4134348c7ea98bfd2d392f59bb1af0cd774a89a20466b233e62c8fab85dcb0e8"
+      },
+      "replayUrl": "http://replay444.valve.net/570/9104002501_1783757670.dem.bz2",
+      "status": "header_read",
+      "serverVersion": 6993,
+      "headerSha256": "66a139d82e4b312284b097ba167fcc6b4e6d6323e02f57b6b3e2bf06fc3863ab",
+      "headerFetchedAt": "2026-12-05T15:37:51.590Z"
+    },
+    {
+      "id": "9104081844",
+      "startedAt": "2026-11-24T17:25:46.000Z",
+      "openDota": {
+        "url": "https://api.opendota.com/api/matches/9104081844",
+        "fetchedAt": "2026-12-05T15:37:52.630Z",
+        "rawSha256": "76385d15f04e57fb0f30aed7495d1c99445bf66af53a157de0c2a95d53a63638"
+      },
+      "replayUrl": "http://replay444.valve.net/570/9104081844_998160494.dem.bz2",
+      "status": "header_read",
+      "serverVersion": 6993,
+      "headerSha256": "4b0f4abf6b4145123af2657984faeef22b526a42ec4692abdc824b3b1be39f43",
+      "headerFetchedAt": "2026-12-05T15:37:53.080Z"
+    },
+    {
+      "id": "9104082306",
+      "startedAt": "2026-11-24T17:36:01.000Z",
+      "openDota": {
+        "url": "https://api.opendota.com/api/matches/9104082306",
+        "fetchedAt": "2026-11-29T21:15:34.568Z",
+        "rawSha256": "8ca196395214ce1db91ddffdc9349df21749ca940eaf9caab7811f1a898738be"
+      },
+      "replayUrl": "http://replay378.valve.net/570/9104082306_647426838.dem.bz2",
+      "status": "header_read",
+      "serverVersion": 6993,
+      "headerSha256": "da49bf0e2b890704c92ad0e4569204bfb899bcd0dff0d016c6c4f47bc0e2acfe",
+      "headerFetchedAt": "2026-12-05T15:37:53.765Z"
+    },
+    {
+      "id": "9104185540",
+      "startedAt": "2026-11-24T18:49:48.000Z",
+      "openDota": {
+        "url": "https://api.opendota.com/api/matches/9104185540",
+        "fetchedAt": "2026-12-05T15:37:55.037Z",
+        "rawSha256": "8791a4e0f1673486c0d984a1a6eb31ecccba3855c12b0e6cd6537468b10a74ab"
+      },
+      "replayUrl": "http://replay442.valve.net/570/9104185540_404556395.dem.bz2",
+      "status": "header_read",
+      "serverVersion": 6993,
+      "headerSha256": "bf2e3c34b668c43b3722a2c1b24a9e2335df9c79a20849eac28ee0ba689d660b",
+      "headerFetchedAt": "2026-12-05T15:37:55.807Z"
+    },
+    {
+      "id": "9104215841",
+      "startedAt": "2026-11-24T19:12:01.000Z",
+      "openDota": {
+        "url": "https://api.opendota.com/api/matches/9104215841",
+        "fetchedAt": "2026-11-29T21:15:33.038Z",
+        "rawSha256": "82ea97a7119a36f9151fdc483e1c5ac5131599c4246e32ec68b07daf22d0bee9"
+      },
+      "replayUrl": "http://replay378.valve.net/570/9104215841_173488523.dem.bz2",
+      "status": "header_read",
+      "serverVersion": 6993,
+      "headerSha256": "713b24540575e2e4f20afc9ea1f1fb103eaa978fa49e566e5918016c04f1797d",
+      "headerFetchedAt": "2026-12-05T15:37:56.315Z"
+    },
+    {
+      "id": "9104260611",
+      "startedAt": "2026-11-24T19:48:33.000Z",
+      "openDota": {
+        "url": "https://api.opendota.com/api/matches/9104260611",
+        "fetchedAt": "2026-12-05T15:37:57.721Z",
+        "rawSha256": "e1c8f16f4d037b251b8e07ef48727a0106e6a7924b3271261ad2c84274de52a5"
+      },
+      "replayUrl": "http://replay274.valve.net/570/9104260611_2056233187.dem.bz2",
+      "status": "header_read",
+      "serverVersion": 6993,
+      "headerSha256": "a6a93b8c1a7c93e3eeeb68fffe370cd612be24eca6527117e03dd259d5f97fac",
+      "headerFetchedAt": "2026-12-05T15:37:58.453Z"
+    }
+  ],
+  "versions": {
+    "6993": {
+      "patchLabel": "7.42",
+      "revision": "bf272ddd7c8d5df981183a273101476672ff4cc5",
+      "steamBuildId": "26880867",
+      "steamInfSha256": "ecdbe4bef60cd33e6d8bdb31f47e95a307be94ff0b71029cbadbfeed167beca3",
+      "patchNotesSha256": "38173be4398cc698473aa8e947728dd0165358702f49b9213ff431e4346c9d61"
+    }
+  }
+}
