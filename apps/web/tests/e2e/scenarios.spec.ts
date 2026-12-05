@@ -147,3 +147,73 @@ test('prepare an unscheduled map from two owner-confirmed fives and save a manua
     q.lineupA.map((p,i)=>[q.lineupA[i<2?1-i:i]!.playerId,p.rolePos]));
   expect(saved.input.lineupA[1].isStandin).toBe(true);
 });
+
+test.describe('saved Draft Lab on a narrow touchscreen',()=>{
+  test.use({viewport:{width:360,height:800},isMobile:true,hasTouch:true});
+
+  test('keeps all picks and forecast controls visible after reload without another save',async({page})=>{
+    const q=scenarioInput();
+    const assignments=(['A','B'] as const).flatMap((teamSlot,side)=>
+      Array.from({length:5},(_,i)=>({teamSlot,rolePos:i+1,heroId:820+side*5+i})));
+    await sql`INSERT INTO heroes(id,internal_name,localized_name) VALUES ${sql.join(assignments.map(({heroId})=>
+      sql`(${heroId},${'synthetic_mobile_'+heroId},${'Synthetic Mobile Hero '+heroId})`))}`.execute(database.db);
+    const repo=new ScenarioRepository(database.db);
+    const scheduledAt=new Date(Date.parse(q.cutoffAt)+3600000).toISOString();
+    const saved=await repo.save(ownerId,{...q,scheduledAt,title:'Синтетический мобильный драфт',draft:{assignments,bans:[]}});
+    const history=await repo.history(ownerId,saved.id,0);
+    const unexpectedWrites:string[]=[],pageErrors:string[]=[];
+    page.on('pageerror',error=>pageErrors.push(error.message));
+    await page.goto('/login');
+    await page.getByLabel('Логин').fill('synthetic-scenario-browser');
+    await page.getByLabel('Пароль').fill(password);
+    await page.getByRole('button',{name:'Войти',exact:true}).tap();
+    await expect(page.getByRole('heading',{name:'Справочники',exact:true})).toBeVisible();
+    await page.route('**/api/**',route=>{
+      const request=route.request();
+      if(['GET','HEAD','OPTIONS'].includes(request.method()))return route.continue();
+      unexpectedWrites.push(request.method()+' '+new URL(request.url()).pathname);
+      return route.abort('blockedbyclient');
+    });
+    await page.goto('/scenarios/'+saved.id);
+    await page.getByRole('link',{name:'Открыть Draft Lab →',exact:true}).tap();
+
+    const actions=page.getByRole('complementary',{name:'Действия карты'});
+    const forecast=actions.getByRole('region',{name:'Статус прогноза после драфта'});
+    async function checkLayout(){
+      await expect(forecast).toContainText('Модель ещё не прошла независимую проверку.');
+      await expect(actions).toContainText('Редакция 1 сохранена.');
+      await expect(page.getByText('Есть несохранённые изменения.',{exact:true})).toHaveCount(0);
+      for(const {teamSlot,rolePos,heroId} of assignments){
+        const select=page.getByLabel(`${teamSlot}: герой роли ${rolePos}`,{exact:true});
+        await expect(select).toHaveValue(String(heroId));
+        const bounds=await select.boundingBox();
+        expect(bounds).not.toBeNull();
+        expect(bounds!.x).toBeGreaterThanOrEqual(0);
+        expect(bounds!.x+bounds!.width).toBeLessThanOrEqual(360);
+        expect(bounds!.height).toBeGreaterThanOrEqual(44);
+      }
+      const teams=page.locator('.draft-grid > fieldset');
+      await expect(teams).toHaveCount(2);
+      const [a,b]=await Promise.all([teams.nth(0).boundingBox(),teams.nth(1).boundingBox()]);
+      expect(a).not.toBeNull();
+      expect(b).not.toBeNull();
+      expect(b!.x).toBeCloseTo(a!.x,0);
+      expect(b!.y).toBeGreaterThanOrEqual(a!.y+a!.height);
+      expect(await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.body.scrollWidth])).toEqual([360,360,360]);
+      for(const control of [
+        forecast,
+        actions.getByRole('button',{name:'Проверить доступность героев',exact:true}),
+        actions.getByRole('button',{name:'Сохранить карту',exact:true}),
+      ]){
+        await control.scrollIntoViewIfNeeded();
+        await expect(control).toBeInViewport({ratio:0.99});
+      }
+    }
+    await checkLayout();
+    await page.reload();
+    await checkLayout();
+    expect(await repo.history(ownerId,saved.id,0)).toEqual(history);
+    expect(unexpectedWrites).toEqual([]);
+    expect(pageErrors).toEqual([]);
+  });
+});
