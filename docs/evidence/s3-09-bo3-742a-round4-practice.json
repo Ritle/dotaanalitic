@@ -1,0 +1,375 @@
+{
+  "checkedAt": "2026-12-05T15:51:43.852Z",
+  "schedule": {
+    "provider": "pandascore",
+    "adapterVersion": "pandascore-schedule-audit-v1",
+    "endpoint": "/dota2/matches/upcoming?sort=scheduled_at,id&page=1&per_page=20",
+    "fetchedAt": "2026-12-05T15:49:00.863Z",
+    "knownAt": null,
+    "payloadSha256": "5d8b5d937fde66a0a9dd931b187a188613fd5deb1ac99a189b8495406115f7fc",
+    "attempts": 1,
+    "rateLimitRemaining": 977
+  },
+  "matches": [
+    {
+      "id": "1847908",
+      "scheduledAt": "2026-12-05T18:00:00.000Z",
+      "teams": [
+        {
+          "providerTeamId": "135712",
+          "name": "PARIVISION",
+          "revision": 1,
+          "usable": true,
+          "players": [
+            {
+              "name": "No[o]ne-",
+              "playerId": "38",
+              "knownPatchMaps": 5,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Dukalis",
+              "playerId": "35",
+              "knownPatchMaps": 5,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Noticed",
+              "playerId": "45",
+              "knownPatchMaps": 5,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "9Class",
+              "playerId": "40",
+              "knownPatchMaps": 5,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Satanic",
+              "playerId": "56",
+              "knownPatchMaps": 5,
+              "unknownPatchMaps": 0
+            }
+          ],
+          "patchLabel": "7.42a",
+          "fromAt": "2026-11-27T13:37:23.000Z",
+          "observedAt": "2026-12-02T18:07:59.000Z",
+          "templateRevision": 1
+        },
+        {
+          "providerTeamId": "134536",
+          "name": "1w Team",
+          "revision": 2,
+          "usable": true,
+          "players": [
+            {
+              "name": "33",
+              "playerId": "2",
+              "knownPatchMaps": 7,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Whitemon",
+              "playerId": "7",
+              "knownPatchMaps": 7,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "bzm",
+              "playerId": "168",
+              "knownPatchMaps": 7,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Pure",
+              "playerId": "132",
+              "knownPatchMaps": 7,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Ari",
+              "playerId": "10",
+              "knownPatchMaps": 7,
+              "unknownPatchMaps": 0
+            }
+          ],
+          "patchLabel": "7.42a",
+          "fromAt": "2026-11-27T13:37:23.000Z",
+          "observedAt": "2026-12-02T18:07:59.000Z",
+          "templateRevision": 2
+        }
+      ]
+    },
+    {
+      "id": "1847909",
+      "scheduledAt": "2026-12-05T18:00:00.000Z",
+      "teams": [
+        {
+          "providerTeamId": "139547",
+          "name": "DO KONCA",
+          "revision": 1,
+          "usable": true,
+          "players": [
+            {
+              "name": "Save-",
+              "playerId": "190",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Kataomi`",
+              "playerId": "122",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "MieRo",
+              "playerId": "113",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "kiyotaka",
+              "playerId": "140",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Kiritych~",
+              "playerId": "390",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            }
+          ],
+          "patchLabel": "7.42a",
+          "fromAt": "2026-11-27T13:37:23.000Z",
+          "observedAt": "2026-12-02T18:07:59.000Z",
+          "templateRevision": 1
+        },
+        {
+          "providerTeamId": "137417",
+          "name": "Inner Circle x Insanity",
+          "revision": 1,
+          "usable": true,
+          "players": [
+            {
+              "name": "Ethereal",
+              "playerId": "268",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Norma",
+              "playerId": "234",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Fernans",
+              "playerId": "269",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "yowaai",
+              "playerId": "243",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Hyuga",
+              "playerId": "253",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            }
+          ],
+          "patchLabel": "7.42a",
+          "fromAt": "2026-11-27T13:37:23.000Z",
+          "observedAt": "2026-12-02T18:07:59.000Z",
+          "templateRevision": 1
+        }
+      ]
+    },
+    {
+      "id": "1847910",
+      "scheduledAt": "2026-12-05T18:00:00.000Z",
+      "teams": [
+        {
+          "providerTeamId": "1931",
+          "name": "Yellow Submarine",
+          "revision": 4,
+          "usable": true,
+          "players": [
+            {
+              "name": "Corrupted",
+              "playerId": "277",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "aik",
+              "playerId": "57",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Rain",
+              "playerId": "54",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "rincyq",
+              "playerId": "52",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "mrls",
+              "playerId": "251",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            }
+          ],
+          "patchLabel": "7.42a",
+          "fromAt": "2026-11-27T13:37:23.000Z",
+          "observedAt": "2026-12-02T18:07:59.000Z",
+          "templateRevision": 2
+        },
+        {
+          "providerTeamId": "139339",
+          "name": "CyberHero",
+          "revision": 1,
+          "usable": true,
+          "players": [
+            {
+              "name": "darkniA",
+              "playerId": "28",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "bb3px",
+              "playerId": "23",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "WoE",
+              "playerId": "30",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "sematary",
+              "playerId": "31",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Htrd",
+              "playerId": "29",
+              "knownPatchMaps": 0,
+              "unknownPatchMaps": 0
+            }
+          ],
+          "patchLabel": "7.42a",
+          "fromAt": "2026-11-27T13:37:23.000Z",
+          "observedAt": "2026-12-02T18:07:59.000Z",
+          "templateRevision": 1
+        }
+      ]
+    },
+    {
+      "id": "1847911",
+      "scheduledAt": "2026-12-05T18:00:00.000Z",
+      "teams": [
+        {
+          "providerTeamId": "137588",
+          "name": "GamerLegion",
+          "revision": 1,
+          "usable": true,
+          "players": [
+            {
+              "name": "Bignum",
+              "playerId": "22",
+              "knownPatchMaps": 2,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Speeed",
+              "playerId": "27",
+              "knownPatchMaps": 2,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Fayde",
+              "playerId": "25",
+              "knownPatchMaps": 2,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Yuma",
+              "playerId": "26",
+              "knownPatchMaps": 2,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "RCY",
+              "playerId": "24",
+              "knownPatchMaps": 2,
+              "unknownPatchMaps": 0
+            }
+          ],
+          "patchLabel": "7.42a",
+          "fromAt": "2026-11-27T13:37:23.000Z",
+          "observedAt": "2026-12-02T18:07:59.000Z",
+          "templateRevision": 1
+        },
+        {
+          "providerTeamId": "139517",
+          "name": "Froglings",
+          "revision": 2,
+          "usable": true,
+          "players": [
+            {
+              "name": "GH",
+              "playerId": "334",
+              "knownPatchMaps": 2,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Danial",
+              "playerId": "131",
+              "knownPatchMaps": 2,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Saberlight",
+              "playerId": "89",
+              "knownPatchMaps": 2,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "jikroy",
+              "playerId": "367",
+              "knownPatchMaps": 2,
+              "unknownPatchMaps": 0
+            },
+            {
+              "name": "Stojkov",
+              "playerId": "201",
+              "knownPatchMaps": 2,
+              "unknownPatchMaps": 0
+            }
+          ],
+          "patchLabel": "7.42a",
+          "fromAt": "2026-11-27T13:37:23.000Z",
+          "observedAt": "2026-12-02T18:07:59.000Z",
+          "templateRevision": 3
+        }
+      ]
+    }
+  ]
+}
