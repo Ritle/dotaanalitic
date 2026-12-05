@@ -6,9 +6,10 @@ import {prepareReleaseHistory,resolveIdentity} from '../../packages/db/dist/inde
 import {createV1FeatureBuilder} from '../../packages/prediction/dist/v1-features.js';
 import {verifyValveMapParticipants,leagueMapOriginal} from '../../packages/ingestion/dist/valve/league-lineup-evidence.js';
 import {pinned,sha} from './research-inputs.mjs';
+import {buildPatchPanel} from './score-bo3-738-panel.mjs';
 
 const [root,mode]=process.argv.slice(2);
-assert(['write','verify'].includes(mode));
+assert(['write','verify','panel','panel-verify'].includes(mode));
 const capture=join(root,'capture'), source=join(capture,'.tools');
 const read=async path=>JSON.parse(await readFile(path));
 const gaps=await pinned(join(root,'bo3-738-pc1-history-gap-20261205.json'),'4d5521accec9d3e9677cf95311bfcf4e026e3f7b321093e67568166594a227c3');
@@ -117,6 +118,11 @@ for(const [pc,file] of [['pc1','research-history-pc1-copy-pc2/files/.tools/resea
       labelVerifiedAtUs:micros(Date.parse(m.verifiedAt)),factClocks:[]};
   });
   const allMaps=[...history.maps,...additions];
+  if(mode.startsWith('panel')){
+    await buildPatchPanel(root,pc,mode,{...history,maps:allMaps,identities,snapshotAtUs:micros(Date.parse(snapshot)),
+      sourceFingerprint:sha(JSON.stringify([ref.sourceFingerprint,additions,identities,snapshot]))},inventory,gaps);
+    continue;
+  }
   const blocked=new Set(gaps.series.map(s=>'opendota:'+s.seriesId));
   const historyMaps=allMaps.filter(m=>!blocked.has(m.seriesKey));
   const fingerprint=sha(JSON.stringify([ref.sourceFingerprint,historyMaps.map(m=>[m.matchId,m.payloadSha256]),identities,snapshot]));
@@ -130,6 +136,7 @@ for(const [pc,file] of [['pc1','research-history-pc1-copy-pc2/files/.tools/resea
       members:[...out.teamA,...out.teamB].map(p=>({accountId:p.accountId,maps:p.maps,rating:p.rating})),fingerprint:out.fingerprint};
   });
 }
+if(mode.startsWith('panel')) process.exit(0);
 const bytes=JSON.stringify(report,null,2)+'\n',path=join(root,'bo3-738-elo-replay-r2.json');
 if(mode==='write') await writeFile(path,bytes,{flag:'wx'});
 else {

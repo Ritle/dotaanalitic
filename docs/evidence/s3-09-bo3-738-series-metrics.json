@@ -1,0 +1,897 @@
+{
+  "scope": "retrospective_development_reconstructed_first_fives",
+  "teamA": "first_map_radiant_team",
+  "forecastSha256": "922e09c5614536e1691d327beb6adbfc6a89b595c00379c7d58460a1a8311f21",
+  "earlyLabelsSha256": "08cf0e3218247abeb9202cf9c3e5f9ee4d66401fbb6f95cebb18da751ed9d8e4",
+  "overall": {
+    "seriesModel": {
+      "n": 39,
+      "accuracyN": 39,
+      "correct": 24,
+      "ties": 0,
+      "accuracy": 0.6153846153846154,
+      "brier": 0.2239148854981851,
+      "logLoss": 0.645070828612046
+    },
+    "mapBaseline": {
+      "n": 39,
+      "accuracyN": 39,
+      "correct": 24,
+      "ties": 0,
+      "accuracy": 0.6153846153846154,
+      "brier": 0.2270956181315112,
+      "logLoss": 0.6478961492205201
+    },
+    "evenBaseline": {
+      "n": 39,
+      "accuracyN": 0,
+      "correct": 0,
+      "ties": 39,
+      "accuracy": null,
+      "brier": 0.25,
+      "logLoss": 0.6931471805599446
+    }
+  },
+  "byPatch": {
+    "7.37e": {
+      "seriesModel": {
+        "n": 11,
+        "accuracyN": 11,
+        "correct": 6,
+        "ties": 0,
+        "accuracy": 0.5454545454545454,
+        "brier": 0.23750544573884333,
+        "logLoss": 0.6674147999786864
+      },
+      "mapBaseline": {
+        "n": 11,
+        "accuracyN": 11,
+        "correct": 6,
+        "ties": 0,
+        "accuracy": 0.5454545454545454,
+        "brier": 0.2382591738768575,
+        "logLoss": 0.6693009738595447
+      },
+      "evenBaseline": {
+        "n": 11,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 11,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599453
+      }
+    },
+    "7.38": {
+      "seriesModel": {
+        "n": 28,
+        "accuracyN": 28,
+        "correct": 18,
+        "ties": 0,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.21857573683221235,
+        "logLoss": 0.6362928398608657
+      },
+      "mapBaseline": {
+        "n": 28,
+        "accuracyN": 28,
+        "correct": 18,
+        "ties": 0,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.22270993551726806,
+        "logLoss": 0.6394871109694744
+      },
+      "evenBaseline": {
+        "n": 28,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 28,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599451
+      }
+    }
+  },
+  "byLeague": {
+    "17417": {
+      "seriesModel": {
+        "n": 2,
+        "accuracyN": 2,
+        "correct": 1,
+        "ties": 0,
+        "accuracy": 0.5,
+        "brier": 0.21762895367795554,
+        "logLoss": 0.6271313992020381
+      },
+      "mapBaseline": {
+        "n": 2,
+        "accuracyN": 2,
+        "correct": 1,
+        "ties": 0,
+        "accuracy": 0.5,
+        "brier": 0.22693765252881654,
+        "logLoss": 0.6466192891960714
+      },
+      "evenBaseline": {
+        "n": 2,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 2,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599453
+      }
+    },
+    "17765": {
+      "seriesModel": {
+        "n": 28,
+        "accuracyN": 28,
+        "correct": 18,
+        "ties": 0,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.21857573683221235,
+        "logLoss": 0.6362928398608657
+      },
+      "mapBaseline": {
+        "n": 28,
+        "accuracyN": 28,
+        "correct": 18,
+        "ties": 0,
+        "accuracy": 0.6428571428571429,
+        "brier": 0.22270993551726806,
+        "logLoss": 0.6394871109694744
+      },
+      "evenBaseline": {
+        "n": 28,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 28,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599451
+      }
+    },
+    "17768": {
+      "seriesModel": {
+        "n": 2,
+        "accuracyN": 2,
+        "correct": 1,
+        "ties": 0,
+        "accuracy": 0.5,
+        "brier": 0.30092558154445576,
+        "logLoss": 0.8013728729171277
+      },
+      "mapBaseline": {
+        "n": 2,
+        "accuracyN": 2,
+        "correct": 1,
+        "ties": 0,
+        "accuracy": 0.5,
+        "brier": 0.28101904811543665,
+        "logLoss": 0.7569442777885551
+      },
+      "evenBaseline": {
+        "n": 2,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 2,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599453
+      }
+    },
+    "17770": {
+      "seriesModel": {
+        "n": 2,
+        "accuracyN": 2,
+        "correct": 1,
+        "ties": 0,
+        "accuracy": 0.5,
+        "brier": 0.24930046175095416,
+        "logLoss": 0.688204896118927
+      },
+      "mapBaseline": {
+        "n": 2,
+        "accuracyN": 2,
+        "correct": 1,
+        "ties": 0,
+        "accuracy": 0.5,
+        "brier": 0.24248350713198794,
+        "logLoss": 0.6766227811661736
+      },
+      "evenBaseline": {
+        "n": 2,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 2,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599453
+      }
+    },
+    "17775": {
+      "seriesModel": {
+        "n": 1,
+        "accuracyN": 1,
+        "correct": 0,
+        "ties": 0,
+        "accuracy": 0,
+        "brier": 0.34424460138197327,
+        "logLoss": 0.8836386987968708
+      },
+      "mapBaseline": {
+        "n": 1,
+        "accuracyN": 1,
+        "correct": 0,
+        "ties": 0,
+        "accuracy": 0,
+        "brier": 0.3114498595368941,
+        "logLoss": 0.8166194612968045
+      },
+      "evenBaseline": {
+        "n": 1,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 1,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599453
+      }
+    },
+    "17778": {
+      "seriesModel": {
+        "n": 4,
+        "accuracyN": 4,
+        "correct": 3,
+        "ties": 0,
+        "accuracy": 0.75,
+        "brier": 0.1831513269496432,
+        "logLoss": 0.5561264411231234
+      },
+      "mapBaseline": {
+        "n": 4,
+        "accuracyN": 4,
+        "correct": 3,
+        "ties": 0,
+        "accuracy": 0.75,
+        "brier": 0.20213015938901407,
+        "logLoss": 0.5963296387141466
+      },
+      "evenBaseline": {
+        "n": 4,
+        "accuracyN": 0,
+        "correct": 0,
+        "ties": 4,
+        "accuracy": null,
+        "brier": 0.25,
+        "logLoss": 0.6931471805599453
+      }
+    }
+  },
+  "rows": [
+    {
+      "series": "946734",
+      "league": "17417",
+      "patch": "7.37e",
+      "firstMap": "8160957815",
+      "teamA": "8255888",
+      "teamB": "8261500",
+      "score": [
+        2,
+        0
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.4814790441208519,
+      "probability": 0.47223127251293967,
+      "favoriteCorrect": false
+    },
+    {
+      "series": "947009",
+      "league": "17417",
+      "patch": "7.37e",
+      "firstMap": "8162405860",
+      "teamA": "8255888",
+      "teamB": "9247354",
+      "score": [
+        1,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.43012942630306933,
+      "probability": 0.39587634135244826,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "947761",
+      "league": "17770",
+      "patch": "7.37e",
+      "firstMap": "8165485402",
+      "teamA": "9652269",
+      "teamB": "9652147",
+      "score": [
+        1,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.3646880013598574,
+      "probability": 0.30198694799978026,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "948154",
+      "league": "17770",
+      "patch": "7.37e",
+      "firstMap": "8167401993",
+      "teamA": "9652147",
+      "teamB": "9635124",
+      "score": [
+        0,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.5932703228108823,
+      "probability": 0.6382827012693406,
+      "favoriteCorrect": false
+    },
+    {
+      "series": "948756",
+      "league": "17775",
+      "patch": "7.37e",
+      "firstMap": "8170565094",
+      "teamA": "9373270",
+      "teamB": "2586976",
+      "score": [
+        2,
+        1
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.44192307023413513,
+      "probability": 0.41327638416203727,
+      "favoriteCorrect": false
+    },
+    {
+      "series": "948921",
+      "league": "17778",
+      "patch": "7.37e",
+      "firstMap": "8171453902",
+      "teamA": "9652147",
+      "teamB": "9635124",
+      "score": [
+        2,
+        1
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.5932703228108823,
+      "probability": 0.6382827012693406,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "949122",
+      "league": "17768",
+      "patch": "7.37e",
+      "firstMap": "8172544928",
+      "teamA": "2586976",
+      "teamB": "7554697",
+      "score": [
+        0,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.43750315192910966,
+      "probability": 0.40674293527405136,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "949139",
+      "league": "17778",
+      "patch": "7.37e",
+      "firstMap": "8172611838",
+      "teamA": "1798457",
+      "teamB": "9651185",
+      "score": [
+        0,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.4356260875788049,
+      "probability": 0.40397266243165586,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "949229",
+      "league": "17778",
+      "patch": "7.37e",
+      "firstMap": "8172841220",
+      "teamA": "9635124",
+      "teamB": "9651185",
+      "score": [
+        2,
+        1
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.46344386242993,
+      "probability": 0.4452634973210777,
+      "favoriteCorrect": false
+    },
+    {
+      "series": "949290",
+      "league": "17768",
+      "patch": "7.37e",
+      "firstMap": "8173077616",
+      "teamA": "9351740",
+      "teamB": "7554697",
+      "score": [
+        2,
+        0
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.39120685920177484,
+      "probability": 0.33938562860503824,
+      "favoriteCorrect": false
+    },
+    {
+      "series": "949465",
+      "league": "17778",
+      "patch": "7.37e",
+      "firstMap": "8173987109",
+      "teamA": "9652147",
+      "teamB": "9635124",
+      "score": [
+        2,
+        0
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.5932703228108823,
+      "probability": 0.6382827012693406,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "951498",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8183642521",
+      "teamA": "2163",
+      "teamB": "8255888",
+      "score": [
+        1,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.3945744827727287,
+      "probability": 0.3442052363486633,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "951597",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8184273990",
+      "teamA": "7119388",
+      "teamB": "8291895",
+      "score": [
+        0,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.41137457946350403,
+      "probability": 0.36845407975197886,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "951663",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8184590344",
+      "teamA": "9303484",
+      "teamB": "9634742",
+      "score": [
+        1,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.47561315107295027,
+      "probability": 0.46344873322500413,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "951800",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8185278759",
+      "teamA": "7119388",
+      "teamB": "8255888",
+      "score": [
+        2,
+        0
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.4568924762212733,
+      "probability": 0.43549892418602903,
+      "favoriteCorrect": false
+    },
+    {
+      "series": "951866",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8185600616",
+      "teamA": "2163",
+      "teamB": "9634742",
+      "score": [
+        0,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.4182209945551518,
+      "probability": 0.3784253360353965,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "952017",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8186332629",
+      "teamA": "9572001",
+      "teamB": "8291895",
+      "score": [
+        2,
+        1
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.3153288523364264,
+      "probability": 0.23558911864591137,
+      "favoriteCorrect": false
+    },
+    {
+      "series": "952161",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8187313774",
+      "teamA": "7119388",
+      "teamB": "9634742",
+      "score": [
+        1,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.5153986472670521,
+      "probability": 0.523090668297294,
+      "favoriteCorrect": false
+    },
+    {
+      "series": "952273",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8187804922",
+      "teamA": "8255888",
+      "teamB": "8291895",
+      "score": [
+        0,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.38382108570792206,
+      "probability": 0.32886788767680797,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "952377",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8188051616",
+      "teamA": "9303484",
+      "teamB": "9572001",
+      "score": [
+        0,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.4007249726132724,
+      "probability": 0.3530442751522163,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "952506",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8188590279",
+      "teamA": "8255888",
+      "teamB": "9634742",
+      "score": [
+        1,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.40367478065775164,
+      "probability": 0.3572996873063212,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "952554",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8188913379",
+      "teamA": "7119388",
+      "teamB": "9247354",
+      "score": [
+        2,
+        0
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.503639131727667,
+      "probability": 0.5054586012034217,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "952582",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8189149640",
+      "teamA": "9572001",
+      "teamB": "2163",
+      "score": [
+        2,
+        0
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.6839222330611407,
+      "probability": 0.7634401321808866,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "952663",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8189432866",
+      "teamA": "8291895",
+      "teamB": "9303484",
+      "score": [
+        2,
+        1
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.7443721918838245,
+      "probability": 0.8373715640234146,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "952776",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8189952576",
+      "teamA": "9634742",
+      "teamB": "9247354",
+      "score": [
+        0,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.5971242256712999,
+      "probability": 0.643853970485634,
+      "favoriteCorrect": false
+    },
+    {
+      "series": "952804",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8190194573",
+      "teamA": "8255888",
+      "teamB": "9572001",
+      "score": [
+        1,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.3721308468785638,
+      "probability": 0.31237772469067043,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "952856",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8190531017",
+      "teamA": "8291895",
+      "teamB": "2163",
+      "score": [
+        0,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.773536546579626,
+      "probability": 0.8693715843292207,
+      "favoriteCorrect": false
+    },
+    {
+      "series": "952910",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8190784614",
+      "teamA": "7119388",
+      "teamB": "9303484",
+      "score": [
+        2,
+        0
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.6674468720902011,
+      "probability": 0.7417804049684297,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "953019",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8191296542",
+      "teamA": "9634742",
+      "teamB": "8291895",
+      "score": [
+        0,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.45054227280665177,
+      "probability": 0.42605536301689567,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "953044",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8191531686",
+      "teamA": "8255888",
+      "teamB": "9247354",
+      "score": [
+        2,
+        0
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.4149035011223392,
+      "probability": 0.3735876896607896,
+      "favoriteCorrect": false
+    },
+    {
+      "series": "953101",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8191838350",
+      "teamA": "7119388",
+      "teamB": "9572001",
+      "score": [
+        0,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.5054950807099063,
+      "probability": 0.5082422892069123,
+      "favoriteCorrect": false
+    },
+    {
+      "series": "953172",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8192113171",
+      "teamA": "9303484",
+      "teamB": "2163",
+      "score": [
+        2,
+        0
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.46146413738426334,
+      "probability": 0.44231065856775564,
+      "favoriteCorrect": false
+    },
+    {
+      "series": "953266",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8192617618",
+      "teamA": "9572001",
+      "teamB": "9634742",
+      "score": [
+        2,
+        0
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.6483688791805652,
+      "probability": 0.7160211342612304,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "953308",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8192853077",
+      "teamA": "8291895",
+      "teamB": "9247354",
+      "score": [
+        2,
+        0
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.6309076833961906,
+      "probability": 0.6918748418687161,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "953368",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8193165788",
+      "teamA": "7119388",
+      "teamB": "2163",
+      "score": [
+        2,
+        1
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.6876270732544777,
+      "probability": 0.7682301934469328,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "953436",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8193463396",
+      "teamA": "8255888",
+      "teamB": "9303484",
+      "score": [
+        2,
+        1
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.5826355113255276,
+      "probability": 0.6228246926997152,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "953894",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8195843134",
+      "teamA": "7119388",
+      "teamB": "9634742",
+      "score": [
+        2,
+        1
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.5969254073754509,
+      "probability": 0.6435669728777499,
+      "favoriteCorrect": true
+    },
+    {
+      "series": "953997",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8196288391",
+      "teamA": "9572001",
+      "teamB": "8291895",
+      "score": [
+        1,
+        2
+      ],
+      "teamAWon": false,
+      "mapProbability": 0.5225758645314228,
+      "probability": 0.533840784330764,
+      "favoriteCorrect": false
+    },
+    {
+      "series": "954165",
+      "league": "17765",
+      "patch": "7.38",
+      "firstMap": "8197311299",
+      "teamA": "7119388",
+      "teamB": "9572001",
+      "score": [
+        2,
+        0
+      ],
+      "teamAWon": true,
+      "mapProbability": 0.4204050227131681,
+      "probability": 0.381616059805515,
+      "favoriteCorrect": false
+    }
+  ]
+}
