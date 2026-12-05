@@ -2,12 +2,12 @@
 import {computed,onBeforeUnmount,ref} from 'vue';
 import {useQuery,useQueryClient} from '@tanstack/vue-query';
 import type {UpcomingMatch} from '@dota/contracts';
-import {SeriesForecastReadinessSchema} from '../../../../packages/contracts/dist/series/forecast.js';
+import {SeriesForecastReadinessSchema,SeriesPatchPracticeSchema,type SeriesPatchPracticeLineups} from '../../../../packages/contracts/dist/series/forecast.js';
 import {SeriesJournalEntrySchema,SeriesJournalHistorySchema} from '../../../../packages/contracts/dist/series/journal.js';
 import {readCatalog,dateLabel,CatalogRequestError} from '../catalog';
 import {accountAccess,ownerAuth} from '../auth';
 import {readJournal} from '../journal';
-const props=defineProps<{match:UpcomingMatch}>();
+const props=defineProps<{match:UpcomingMatch;lineups:SeriesPatchPracticeLineups|null;labels:Record<string,string>;teamNames:[string,string]}>();
 const cache=useQueryClient();
 const pending=ref<{requestId:string;baseRevision:number}|null>(null);
 const busy=ref(false),savedRevision=ref<number|null>(null),saveError=ref('');
@@ -18,6 +18,16 @@ const readiness=useQuery({queryKey:computed(()=>['series-forecast-readiness',pro
 const format=computed(()=>readiness.data.value?.bestOf??props.match.seriesBestOf);
 const modelAwaitingValidation=computed(()=>readiness.data.value?.reasons.includes('SERIES_MODEL_NOT_VALIDATED'));
 const scheduleReasons=computed(()=>readiness.data.value?.reasons.filter(code=>code!=='SERIES_MODEL_NOT_VALIDATED')??[]);
+const practiceQuery=computed(()=>props.lineups?new URLSearchParams({
+ teamA:props.lineups.teamA.join(','),teamB:props.lineups.teamB.join(','),
+}).toString():'');
+const practice=useQuery({
+ queryKey:computed(()=>['series-patch-practice',props.match.providerMatchId,practiceQuery.value] as const),
+ enabled:computed(()=>!!practiceQuery.value&&readiness.data.value?.bestOf===3&&scheduleReasons.value.length===0),
+ staleTime:60000,retry:false,
+ queryFn:({signal,queryKey:[,id,query]})=>readCatalog(`upcoming/${id}/series-forecast/patch-practice?${query}`,SeriesPatchPracticeSchema,signal),
+});
+const practiceData=computed(()=>practice.data.value?.status==='ready'?practice.data.value:null);
 const canSave=computed(()=>accountAccess.value?.role==='owner' && (pending.value!==null ||
  (readiness.data.value?.bestOf===3 && modelAwaitingValidation.value && scheduleReasons.value.length===0 && !!props.match.eventSeries)));
 async function saveAttempt(){
@@ -66,6 +76,31 @@ const reason=(code:string)=>({SERIES_FORMAT_UNKNOWN:'Формат встречи
   <p v-for="code in scheduleReasons" :key="code" class="hint">{{reason(code)}}</p>
   <small v-if="readiness.data.value.sourceFetchedAt">Расписание получено: {{dateLabel(readiness.data.value.sourceFetchedAt)}}</small>
  </template>
+ <div v-if="format===3 && readiness.data.value && scheduleReasons.length===0" class="patch-practice">
+  <h4>Практика на последней подтверждённой версии игры</h4>
+  <p v-if="!lineups">Подтвердите обе пятёрки, чтобы увидеть историю игроков.</p>
+  <p v-else-if="practice.isPending.value && !practice.error.value" role="status">Загружаем профессиональные карты…</p>
+  <p v-else-if="practice.error.value" role="alert">Не удалось загрузить историю. <button type="button" @click="practice.refetch()">Повторить</button></p>
+  <template v-else-if="practiceData">
+   <p>{{practiceData.patchLabel}} · подтверждена на {{dateLabel(practiceData.observedAt)}}.</p>
+   <p class="hint">Локальная история с {{dateLabel(practiceData.fromAt)}} по {{dateLabel(practiceData.checkedAt)}}. Ноль означает, что в ней карт на этой версии не найдено.</p>
+   <div class="practice-teams">
+    <table v-for="(side,index) in [practiceData.teamA,practiceData.teamB]" :key="index">
+     <caption>{{teamNames[index]}}</caption>
+     <thead><tr><th scope="col">Игрок</th><th scope="col">На версии</th><th scope="col">Версия неизвестна</th></tr></thead>
+     <tbody><tr v-for="p in side" :key="p.playerId">
+      <th scope="row">{{labels['player:'+p.playerId]??`Игрок ${p.playerId}`}}</th><td>{{p.knownPatchMaps}}</td><td>{{p.unknownPatchMaps}}</td>
+     </tr></tbody>
+    </table>
+   </div>
+  </template>
+  <p v-else-if="practice.data.value?.status==='unavailable'">{{{
+   PATCH_UNKNOWN:'В локальном реестре пока нет подтверждённой версии игры.',
+   LINEUP_UNKNOWN:'Часть игроков отсутствует в локальном каталоге.',
+   WINDOW_TOO_LARGE:'В локальном архиве слишком много карт для этого среза.',
+   SCHEDULE_UNAVAILABLE:'Обновите расписание и проверьте время встречи.',
+  }[practice.data.value.reason]}}</p>
+ </div>
  <div v-if="canSave||savedRevision!==null||saveError" class="attempt-action">
   <button v-if="canSave" type="button" :disabled="busy" @click="saveAttempt">
    {{busy?'Сохраняем…':pending?'Повторить сохранение':'Сохранить попытку BO3'}}
@@ -78,4 +113,8 @@ const reason=(code:string)=>({SERIES_FORMAT_UNKNOWN:'Формат встречи
 <style scoped>
 .series-forecast{margin-block:var(--space-4);padding:var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-sm);overflow-wrap:anywhere}
 .attempt-action{margin-block-start:var(--space-3)}
+.patch-practice{margin-block-start:var(--space-4)}
+.practice-teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:var(--space-4)}
+.practice-teams th,.practice-teams td{padding:var(--space-2);text-align:left}
+.practice-teams caption{text-align:left;font-weight:bold}
 </style>

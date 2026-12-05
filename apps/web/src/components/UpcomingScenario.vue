@@ -244,7 +244,9 @@ async function create(){
     <p v-if="error&&!liveDraft" role="alert" class="error">{{error}}</p>
     <template v-if="participants.complete&&!liveDraft">
       <LiveEstimate v-if="live" :key="match.providerMatchId" :match="match" :input="input.success?input.data:null" :confirmed="confirmed" :disabled="busy" @busy="busy=$event" />
-      <SeriesForecastReadiness v-else :match="match" />
+      <SeriesForecastReadiness v-else :match="match"
+        :lineups="confirmed && complete ? {teamA:form.lineupA.map(p=>p.playerId),teamB:form.lineupB.map(p=>p.playerId)} : null"
+        :labels="preparedLabels" :team-names="[preparedLabels['team:'+form.teamAId] || 'Команда A',preparedLabels['team:'+form.teamBId] || 'Команда B']" />
     </template>
     <UpcomingLineupCompare v-if="!liveDraft" :input="busy?null:comparisonInput" :player-labels="preparedLabels" />
   </section>

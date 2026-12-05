@@ -13,6 +13,21 @@ export const SeriesForecastReadinessSchema=z.object({
 }).strict();
 export type SeriesForecastReadiness=z.infer<typeof SeriesForecastReadinessSchema>;
 
+const PatchPracticeFiveSchema=z.array(CatalogIdSchema).length(5);
+export const SeriesPatchPracticeLineupsSchema=z.object({
+ teamA:PatchPracticeFiveSchema,teamB:PatchPracticeFiveSchema,
+}).strict().refine(lineups=>new Set([...lineups.teamA,...lineups.teamB]).size===10);
+export type SeriesPatchPracticeLineups=z.infer<typeof SeriesPatchPracticeLineupsSchema>;
+const PlayerPatchPracticeSchema=z.object({
+ playerId:CatalogIdSchema,knownPatchMaps:z.number().int().nonnegative(),unknownPatchMaps:z.number().int().nonnegative(),
+}).strict();
+export const SeriesPatchPracticeSchema=z.discriminatedUnion('status',[
+ z.object({status:z.literal('ready'),checkedAt:z.iso.datetime(),fromAt:z.iso.datetime(),observedAt:z.iso.datetime(),
+  patchLabel:z.string().min(1),teamA:z.array(PlayerPatchPracticeSchema).length(5),
+  teamB:z.array(PlayerPatchPracticeSchema).length(5)}).strict(),
+ z.object({status:z.literal('unavailable'),reason:z.enum(['SCHEDULE_UNAVAILABLE','PATCH_UNKNOWN','LINEUP_UNKNOWN','WINDOW_TOO_LARGE'])}).strict(),
+]);
+
 export function scheduledSeriesReadiness(observation:{match:UpcomingMatch;fetchedAt:string;snapshotSha256:string},
  checkedAt:string,reasons:readonly string[]):SeriesForecastReadiness {
  const m=observation.match;

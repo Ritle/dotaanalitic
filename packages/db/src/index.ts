@@ -49,6 +49,7 @@ export * from './readiness-repository.js';
 export * from './catalog-repository.js';
 export * from './pro-maps.js';
 export * from './pro-map-repository.js';
+export * from './series-patch-practice.js';
 export {RosterRepository,RosterQueryError} from './roster-repository.js';
 export {PlayerHeroRepository,PlayerHeroQueryError} from './player-hero-repository.js';
 export {StrengthRepository,StrengthQueryError} from './strength-repository.js';

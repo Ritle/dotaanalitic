@@ -1,7 +1,7 @@
 import {beforeAll,afterAll,test,expect} from 'vitest';
 import {randomBytes} from 'node:crypto';
 import type {FastifyInstance} from 'fastify';
-import {sql} from '@dota/db';
+import {GameRegistryRepository,IdentityRepository,sql} from '@dota/db';
 import {SeriesForecastReadinessSchema} from '../../../packages/contracts/dist/series/forecast.js';
 import {testDatabase} from '../../../tests/helpers/postgres';
 import {publishTargetSchedule,syntheticTargetMatch} from '../../../tests/helpers/schedule-target';
@@ -30,5 +30,35 @@ test('unknown format, BO2 and missing schedule never silently become BO3',async(
  for(const [id,reason] of [['902','SERIES_FORMAT_UNSUPPORTED'],['903','SERIES_FORMAT_UNKNOWN'],['999','SERIES_SCHEDULE_UNAVAILABLE']]){
   const result=await app.inject({url:path(id!),headers:{cookie}});expect(result.statusCode).toBe(200);expect(result.json().reasons).toContain(reason);expect(result.json().teamAWinProbability).toBeNull();
  }
+ expect(fetches).toBe(0);
+});
+
+test('patch practice counts completed local pro maps for each canonical player',async()=>{
+ const params='?teamA=1,2,3,4,5&teamB=6,7,8,9,10';
+ const url=path('901').replace('/readiness','/patch-practice')+params;
+ expect((await app.inject({url})).statusCode).toBe(401);
+ expect((await app.inject({url:url.replace('9,10','9,1'),headers:{cookie}})).statusCode).toBe(400);
+ expect((await app.inject({url,headers:{cookie}})).json()).toEqual({status:'unavailable',reason:'PATCH_UNKNOWN'});
+ const now=Date.now(),releasedAt=new Date(now-86400000).toISOString();
+ await sql`INSERT INTO patches(id,label,released_at) VALUES (710,'Synthetic practice',${releasedAt})`.execute(database.db);
+ await new GameRegistryRepository(database.db).appendPatch({patchId:'710',releasedAt,
+  coverageUntil:new Date(now-60000).toISOString(),eventAt:releasedAt,knownAt:releasedAt,fetchedAt:new Date(now).toISOString(),
+  source:'synthetic',evidenceRef:'synthetic:practice-release',reviewState:'accepted'});
+ await sql`INSERT INTO players(id,nickname) SELECT id,'Synthetic practice' FROM generate_series(1,10) AS id`.execute(database.db);
+ await new IdentityRepository(database.db).appendAccountEvidence({playerId:'1',externalAccountId:'101',
+  provider:'opendota',status:'verified',eventAt:releasedAt,knownAt:releasedAt,fetchedAt:releasedAt,
+  source:'synthetic',evidenceRef:'synthetic:practice-player'});
+ await sql`INSERT INTO heroes(id,internal_name,localized_name) VALUES (710,'practice','Synthetic practice')`.execute(database.db);
+ await sql`INSERT INTO matches(id,started_at,duration_seconds,radiant_win,is_pro)
+  VALUES (710,now()-interval '2 hours',60,true,true),(711,now()-interval '1 hour',60,true,false),
+  (712,now()-interval '10 seconds',3600,true,true),(713,now()-interval '40 seconds',10,true,true)`.execute(database.db);
+ await sql`INSERT INTO match_players(match_id,player_slot,side,player_id,source_account_id,hero_id)
+  VALUES (710,0,'radiant',1,101,710),(711,0,'radiant',1,101,710),(712,0,'radiant',1,101,710),(713,0,'radiant',1,101,710)`.execute(database.db);
+ const response=await app.inject({url,headers:{cookie}});
+ expect(response.statusCode).toBe(200);
+ const result=response.json();
+ expect(result).toMatchObject({status:'ready',patchLabel:'Synthetic practice',fromAt:releasedAt});
+ expect(result.teamA[0]).toEqual({playerId:'1',knownPatchMaps:1,unknownPatchMaps:1});
+ expect(result.teamB[4]).toEqual({playerId:'10',knownPatchMaps:0,unknownPatchMaps:0});
  expect(fetches).toBe(0);
 });

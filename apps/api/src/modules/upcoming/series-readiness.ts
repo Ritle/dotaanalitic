@@ -1,13 +1,21 @@
 import {z} from 'zod';
 import {CatalogIdSchema} from '@dota/contracts';
-import {SeriesForecastReadinessSchema,scheduledSeriesReadiness} from '../../../../../packages/contracts/dist/series/forecast.js';
-import {FreshPageScheduleTargetRepository,type Db} from '@dota/db';
+import {SeriesForecastReadinessSchema,scheduledSeriesReadiness,
+ SeriesPatchPracticeLineupsSchema,SeriesPatchPracticeSchema,type SeriesPatchPracticeLineups} from '../../../../../packages/contracts/dist/series/forecast.js';
+import {FreshPageScheduleTargetRepository,readSeriesPatchPractice,type Db} from '@dota/db';
 import type {FastifyInstance} from 'fastify';
 
 /** Separate target and gate: a map-model activation never authorizes series probabilities. */
 export class SeriesReadinessService{
  private readonly targets:FreshPageScheduleTargetRepository;
- constructor(db:Db){this.targets=new FreshPageScheduleTargetRepository(db);}
+ constructor(private readonly db:Db){this.targets=new FreshPageScheduleTargetRepository(db);}
+ async patchPractice(id:string,lineups:SeriesPatchPracticeLineups){
+  const readiness=await this.read(id);
+  if(readiness.bestOf!==3 || readiness.reasons.some(reason=>reason!=='SERIES_MODEL_NOT_VALIDATED') ||
+    !readiness.scheduledAt || Date.parse(readiness.scheduledAt)<=Date.parse(readiness.checkedAt))
+   return {status:'unavailable',reason:'SCHEDULE_UNAVAILABLE'} as const;
+  return SeriesPatchPracticeSchema.parse(await readSeriesPatchPractice(this.db,lineups,readiness.checkedAt));
+ }
  async read(id:string){
   const base={targetUnit:'series' as const,provider:'pandascore' as const,providerMatchId:CatalogIdSchema.parse(id),
    status:'unavailable' as const,teamAWinProbability:null,teamBWinProbability:null,modelVersion:null};
@@ -22,6 +30,16 @@ export class SeriesReadinessService{
  }
 }
 export function registerSeriesReadiness(app:FastifyInstance,service:SeriesReadinessService){
+ app.get('/api/v1/upcoming/:id/series-forecast/patch-practice',async(req,reply)=>{
+  const params=z.object({id:CatalogIdSchema}).strict().safeParse(req.params);
+  const query=z.object({teamA:z.string().max(99),teamB:z.string().max(99)}).strict().safeParse(req.query);
+  const lineups=query.success?SeriesPatchPracticeLineupsSchema.safeParse({
+   teamA:query.data.teamA.split(','),teamB:query.data.teamB.split(','),
+  }):null;
+  if(!params.success||!lineups?.success)return reply.code(400).send({error:{code:'VALIDATION_ERROR',message:'Укажите две пятёрки разных игроков.'}});
+  try{return await service.patchPractice(params.data.id,lineups.data);}
+  catch{return reply.code(503).send({error:{code:'SERIES_PATCH_PRACTICE_UNAVAILABLE',message:'Не удалось загрузить историю на патче.'}});}
+ });
  app.get('/api/v1/upcoming/:id/series-forecast/readiness',async(req,reply)=>{
   const params=z.object({id:CatalogIdSchema}).strict().safeParse(req.params);
   if(!params.success||!z.object({}).strict().safeParse(req.query).success)return reply.code(400).send({error:{code:'VALIDATION_ERROR',message:'Некорректный запрос прогноза встречи.'}});
