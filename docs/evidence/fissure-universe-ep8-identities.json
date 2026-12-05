@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "leagueId": "19239",
+  "scope": "pc1_descriptive_player_history",
+  "checkedAt": "2026-12-05T21:27:12.935Z",
+  "referenceInventory": "fissure-universe-ep8-stage-review.json",
+  "references": {
+    "publishedRosters": "https://liquipedia.net/dota2/FISSURE/Universe/8/Play-In",
+    "nigmaMapDetails": "https://dltv.org/matches/424702/nigma-vs-1000-reasons-fissure-universe-episode-8-play-in",
+    "nagatoMapProfile": "https://stats.ru.spectral.gg/lrg2/?league=betboom_universe_ep8_quali&mod=heroes-profiles-heroid87",
+    "thousandReasonsMatchAccounts": "https://dotadata.org/teams/1000-reasons",
+    "velheorSteam32": "https://liquipedia.net/dota2/Module%3AIngameID/data",
+    "valinorReplayReview": "fissure-universe-ep8-replay-accounts.json"
+  },
+  "policy": {
+    "currentIdentityOnly": true,
+    "historicalLineupVerification": false,
+    "trainingReady": false
+  },
+  "cardVerification": {
+    "maps": 49,
+    "additionalParticipations": 33,
+    "participations": 490,
+    "visiblePlayers": 87,
+    "replayParticipations": 30,
+    "excludedMapIds": []
+  },
+  "nagatoReplay": {
+    "matchId": "8658625735",
+    "demoSha256": "04c6caf5fd24a025b6bf40343cf796b409b55e59a61db33729db2cb6cbe9d9c3",
+    "metadataSha256": "f2ced471729a2d9ad51f646753977c187870beccea2978443497ba22e2059522",
+    "replayUrl": "http://replay272.valve.net/570/8658625735_784954003.dem.bz2",
+    "accountId": "1010173059",
+    "heroId": 87,
+    "teamId": "10019997"
+  },
+  "tournamentReviewSha256": "67d7f89a594ccee38e9d77b8a5d884bb165e2ed656a3dc7299b36c03c8aa61ed",
+  "tournamentReview": {
+    "checkedAt": "2026-12-05T21:27:02.946Z",
+    "verifiedAt": "2026-12-05T21:27:02.946Z",
+    "records": [
+      {
+        "accountId": "1010173059",
+        "observedName": "Nagato",
+        "name": "Nagato",
+        "matchId": "8658625735",
+        "sourceUrl": "https://ggscore.com/en/dota-2/fissure-universe-episode-8/play-in/nigma-vs-1000-reasons-634740",
+        "steam64": "76561198970438787",
+        "maps": 4,
+        "slot": {
+          "matchId": "8658625735",
+          "heroId": 87,
+          "teamId": "10019997",
+          "slot": 131
+        },
+        "openDotaSource": {
+          "provider": "opendota",
+          "adapterVersion": "opendota-provider-v2",
+          "endpoint": "/players/1010173059",
+          "fetchedAt": "2026-12-05T21:22:32.743Z",
+          "knownAt": null,
+          "payloadSha256": "450d60601a433fe57bcf8542aef7296c130c0ab95815a9947d606bc31502b8f6",
+          "attempts": 1,
+          "rateLimitRemaining": {
+            "minute": 56,
+            "day": 2630,
+            "month": null
+          }
+        },
+        "aliasSource": "tournament",
+        "replaySha256": "04c6caf5fd24a025b6bf40343cf796b409b55e59a61db33729db2cb6cbe9d9c3",
+        "replayUrl": "http://replay272.valve.net/570/8658625735_784954003.dem.bz2"
+      },
+      {
+        "accountId": "995397364",
+        "observedName": "Coblack",
+        "name": "Coblack",
+        "matchId": "8662289349",
+        "sourceUrl": "https://cyberscore.live/en/matches/valinor-vs-virtus-pro-162054/",
+        "steam64": "76561198955663092",
+        "maps": 4,
+        "slot": {
+          "matchId": "8662289349",
+          "heroId": 49,
+          "teamId": "10028038",
+          "slot": 3
+        },
+        "openDotaSource": {
+          "provider": "opendota",
+          "adapterVersion": "opendota-provider-v2",
+          "endpoint": "/players/995397364",
+          "fetchedAt": "2026-12-05T21:22:42.560Z",
+          "knownAt": null,
+          "payloadSha256": "ee696caeb6d535e65d96fc45d486e7ceb8fd4e3cd5c95246913625930e19ffe2",
+          "attempts": 1,
+          "rateLimitRemaining": {
+            "minute": 53,
+            "day": 2627,
+            "month": null
+          }
+        },
+        "aliasSource": "tournament",
+        "replaySha256": "289c0e2f0b81ff83e1886735bb2df70aa8705f4fb75e4f27080aeac4b1149a10",
+        "replayUrl": "http://replay274.valve.net/570/8662289349_409268671.dem.bz2"
+      }
+    ]
+  },
+  "records": [
+    {
+      "accountId": "1052101649",
+      "observedName": "icq",
+      "name": "icq`",
+      "matchId": "8658625735",
+      "sourceUrl": "https://ggscore.com/en/dota-2/fissure-universe-episode-8/play-in/nigma-vs-1000-reasons-634740",
+      "steam64": "76561199012367377",
+      "maps": 4,
+      "slot": {
+        "matchId": "8658625735",
+        "heroId": 10,
+        "teamId": "10019997",
+        "slot": 128
+      },
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/1052101649",
+        "fetchedAt": "2026-12-05T21:22:22.278Z",
+        "knownAt": null,
+        "payloadSha256": "12d47e898680fe8c9426027807625ea21c0bc27af2c181d30c18fd894300eb7c",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 59,
+          "day": 2633,
+          "month": null
+        }
+      },
+      "stratzProfile": {
+        "url": "https://stratz.com/players/1052101649",
+        "name": "icq`",
+        "payloadSha256": "4ff519eeec6ba3645b9be81d1bdb8ff31e432ed194bcf0fe979a1ff103483686",
+        "fetchedAt": "2026-12-05T21:22:22.784Z"
+      },
+      "aliasSource": "stratz",
+      "application": {
+        "playerId": "616",
+        "resultSha256": "13001e60d6c54fe89122371ba10e1a986aa848832dd988e21b211e6b8fcc4927",
+        "created": 1,
+        "verifiedMaps": 4,
+        "checkedAt": "2026-12-05T21:26:19.658Z"
+      }
+    },
+    {
+      "accountId": "112426916",
+      "observedName": "MTD",
+      "name": "MTD",
+      "matchId": "8658625735",
+      "sourceUrl": "https://ggscore.com/en/dota-2/fissure-universe-episode-8/play-in/nigma-vs-1000-reasons-634740",
+      "steam64": "76561198072692644",
+      "maps": 4,
+      "slot": {
+        "matchId": "8658625735",
+        "heroId": 23,
+        "teamId": "10019997",
+        "slot": 129
+      },
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/112426916",
+        "fetchedAt": "2026-12-05T21:22:26.277Z",
+        "knownAt": null,
+        "payloadSha256": "28d3fabf0494374031d2e71fdb45f8ec8a0f184dc142f75a4d3f80d5606c04e4",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 58,
+          "day": 2632,
+          "month": null
+        }
+      },
+      "stratzProfile": {
+        "url": "https://stratz.com/players/112426916",
+        "name": "MTD",
+        "payloadSha256": "caea1d7885c3dee6b22b115eed634a6d62c01a5cc1880c0ee6bac34cb168d6c9",
+        "fetchedAt": "2026-12-05T21:22:26.800Z"
+      },
+      "aliasSource": "stratz",
+      "application": {
+        "playerId": "617",
+        "resultSha256": "60f603c69ee332bafb065db10c7439d97b79d5953aac70e08e734b02ea8b0bf8",
+        "created": 1,
+        "verifiedMaps": 4,
+        "checkedAt": "2026-12-05T21:26:26.556Z"
+      }
+    },
+    {
+      "accountId": "103162342",
+      "observedName": "Isla",
+      "name": "islA",
+      "matchId": "8658625735",
+      "sourceUrl": "https://ggscore.com/en/dota-2/fissure-universe-episode-8/play-in/nigma-vs-1000-reasons-634740",
+      "steam64": "76561198063428070",
+      "maps": 4,
+      "slot": {
+        "matchId": "8658625735",
+        "heroId": 79,
+        "teamId": "10019997",
+        "slot": 130
+      },
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/103162342",
+        "fetchedAt": "2026-12-05T21:22:29.791Z",
+        "knownAt": null,
+        "payloadSha256": "7ac7d17f071c83919681b55969bd293caf10a9548c46c774b146243587c06456",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 57,
+          "day": 2631,
+          "month": null
+        }
+      },
+      "stratzProfile": {
+        "url": "https://stratz.com/players/103162342",
+        "name": "islA",
+        "payloadSha256": "5872036a5e98d6289adbf831a60b367703dae8811fab9665e3a7d253ffd04740",
+        "fetchedAt": "2026-12-05T21:22:30.235Z"
+      },
+      "aliasSource": "stratz",
+      "application": {
+        "playerId": "618",
+        "resultSha256": "7570a2179208ea16439df227f19839ca177d1239fea566d22d4ed96a5b4d9397",
+        "created": 1,
+        "verifiedMaps": 4,
+        "checkedAt": "2026-12-05T21:26:34.113Z"
+      }
+    },
+    {
+      "accountId": "34505203",
+      "observedName": "MinD_ContRoL",
+      "name": "mc",
+      "matchId": "8658625735",
+      "sourceUrl": "https://ggscore.com/en/dota-2/fissure-universe-episode-8/play-in/nigma-vs-1000-reasons-634740",
+      "steam64": "76561197994770931",
+      "maps": 4,
+      "slot": {
+        "matchId": "8658625735",
+        "heroId": 98,
+        "teamId": "10019997",
+        "slot": 132
+      },
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/34505203",
+        "fetchedAt": "2026-12-05T21:22:35.885Z",
+        "knownAt": null,
+        "payloadSha256": "556ffed10f45d6500f6a9bc94f5f49e1d4d8b531e9d36fb345906162400b9535",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 55,
+          "day": 2629,
+          "month": null
+        }
+      },
+      "stratzProfile": {
+        "url": "https://stratz.com/players/34505203",
+        "name": "MinD_ContRoL",
+        "payloadSha256": "fa53389b8730cc310b93a6db1fb036d1c9b5051697bfaefca97bc29ba4f57bc4",
+        "fetchedAt": "2026-12-05T21:22:36.325Z"
+      },
+      "aliasSource": "opendota",
+      "application": {
+        "playerId": "619",
+        "resultSha256": "16dabf888c0eee0f4996914c6e30fbaad864daf33388a0dfd3b19aa32a2d2091",
+        "created": 1,
+        "verifiedMaps": 4,
+        "checkedAt": "2026-12-05T21:26:42.782Z"
+      }
+    },
+    {
+      "accountId": "93845249",
+      "observedName": "Wuiter",
+      "name": "Wuiter",
+      "matchId": "8662289349",
+      "sourceUrl": "https://cyberscore.live/en/matches/valinor-vs-virtus-pro-162054/",
+      "steam64": "76561198054110977",
+      "maps": 4,
+      "slot": {
+        "matchId": "8662289349",
+        "heroId": 96,
+        "teamId": "10028038",
+        "slot": 1
+      },
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/93845249",
+        "fetchedAt": "2026-12-05T21:22:39.458Z",
+        "knownAt": null,
+        "payloadSha256": "627dcc8c7793eeb81160c733eb77de2f309e04e4aa6e3c484b9186ac71bedba7",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 54,
+          "day": 2628,
+          "month": null
+        }
+      },
+      "stratzProfile": {
+        "url": "https://stratz.com/players/93845249",
+        "name": "Wuiter",
+        "payloadSha256": "f03519cb956f5a8108709933ab57cf2699ca8268b6151ce9a4e29538117f1da7",
+        "fetchedAt": "2026-12-05T21:22:39.998Z"
+      },
+      "aliasSource": "stratz",
+      "application": {
+        "playerId": "620",
+        "resultSha256": "5cef59df96cdc107d823ffc308ea6e43d64bbe43b5fda7a211b60fad936720fb",
+        "created": 1,
+        "verifiedMaps": 4,
+        "checkedAt": "2026-12-05T21:26:49.651Z"
+      }
+    },
+    {
+      "accountId": "82305765",
+      "observedName": "velheor",
+      "name": "velheor",
+      "matchId": "8664494173",
+      "sourceUrl": "https://ggscore.com/en/dota-2/fissure-universe-episode-8/play-in/strongboys-vs-nemiga-634753",
+      "steam64": "76561198042571493",
+      "maps": 5,
+      "slot": {
+        "matchId": "8664494173",
+        "heroId": 19,
+        "teamId": "5014799",
+        "slot": 4
+      },
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/82305765",
+        "fetchedAt": "2026-12-05T21:22:45.595Z",
+        "knownAt": null,
+        "payloadSha256": "8d498bfd2ec889f621dc592a06bbdda256b82fb0686eee409661e1c880b52b0a",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 52,
+          "day": 2626,
+          "month": null
+        }
+      },
+      "stratzProfile": {
+        "url": "https://stratz.com/players/82305765",
+        "name": "velheor",
+        "payloadSha256": "957427be61a80a30dc433b66911109e9ff75ea5022e20d267d6155067dcbb719",
+        "fetchedAt": "2026-12-05T21:22:46.048Z"
+      },
+      "aliasSource": "stratz",
+      "application": {
+        "playerId": "621",
+        "resultSha256": "ec2e0267758576f331654ef82ad447a93c3e84e2dca8b9310f341f6c14b30b99",
+        "created": 1,
+        "verifiedMaps": 5,
+        "checkedAt": "2026-12-05T21:27:01.130Z"
+      }
+    },
+    {
+      "accountId": "1010173059",
+      "observedName": "Nagato",
+      "name": "Nagato",
+      "matchId": "8658625735",
+      "sourceUrl": "https://ggscore.com/en/dota-2/fissure-universe-episode-8/play-in/nigma-vs-1000-reasons-634740",
+      "steam64": "76561198970438787",
+      "maps": 4,
+      "slot": {
+        "matchId": "8658625735",
+        "heroId": 87,
+        "teamId": "10019997",
+        "slot": 131
+      },
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/1010173059",
+        "fetchedAt": "2026-12-05T21:22:32.743Z",
+        "knownAt": null,
+        "payloadSha256": "450d60601a433fe57bcf8542aef7296c130c0ab95815a9947d606bc31502b8f6",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 56,
+          "day": 2630,
+          "month": null
+        }
+      },
+      "aliasSource": "tournament",
+      "replaySha256": "04c6caf5fd24a025b6bf40343cf796b409b55e59a61db33729db2cb6cbe9d9c3",
+      "replayUrl": "http://replay272.valve.net/570/8658625735_784954003.dem.bz2",
+      "application": {
+        "playerId": "622",
+        "resultSha256": "5a47a4605c4948cf8e537532c3be1ec7526b159d0d1de64ca8f1cb5475b93c83",
+        "created": 1,
+        "verifiedMaps": 4,
+        "checkedAt": "2026-12-05T21:27:07.322Z",
+        "tournamentReviewSha256": "67d7f89a594ccee38e9d77b8a5d884bb165e2ed656a3dc7299b36c03c8aa61ed"
+      }
+    },
+    {
+      "accountId": "995397364",
+      "observedName": "Coblack",
+      "name": "Coblack",
+      "matchId": "8662289349",
+      "sourceUrl": "https://cyberscore.live/en/matches/valinor-vs-virtus-pro-162054/",
+      "steam64": "76561198955663092",
+      "maps": 4,
+      "slot": {
+        "matchId": "8662289349",
+        "heroId": 49,
+        "teamId": "10028038",
+        "slot": 3
+      },
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/995397364",
+        "fetchedAt": "2026-12-05T21:22:42.560Z",
+        "knownAt": null,
+        "payloadSha256": "ee696caeb6d535e65d96fc45d486e7ceb8fd4e3cd5c95246913625930e19ffe2",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 53,
+          "day": 2627,
+          "month": null
+        }
+      },
+      "aliasSource": "tournament",
+      "replaySha256": "289c0e2f0b81ff83e1886735bb2df70aa8705f4fb75e4f27080aeac4b1149a10",
+      "replayUrl": "http://replay274.valve.net/570/8662289349_409268671.dem.bz2",
+      "application": {
+        "playerId": "623",
+        "resultSha256": "e2b0befdfd7ab5010a99059df6a5d21109deb50b98f25ae6935029d0753b8d9d",
+        "created": 1,
+        "verifiedMaps": 4,
+        "checkedAt": "2026-12-05T21:27:12.935Z",
+        "tournamentReviewSha256": "67d7f89a594ccee38e9d77b8a5d884bb165e2ed656a3dc7299b36c03c8aa61ed"
+      }
+    }
+  ]
+}
