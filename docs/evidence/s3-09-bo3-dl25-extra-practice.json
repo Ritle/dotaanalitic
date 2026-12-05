@@ -1,0 +1,2276 @@
+{
+  "scope": "observed practice expanded, unchanged fixed development scores",
+  "archiveWindowStartUtc": "2025-02-19T00:51:57.000Z",
+  "addedMaps": [
+    {
+      "id": "8181154673",
+      "series": "951010",
+      "league": "17765",
+      "start": 1739980500,
+      "end": 1739982524,
+      "versionId": 179,
+      "accounts": [
+        "10366616",
+        "100058342",
+        "898455820",
+        "183719386",
+        "25907144",
+        "134556694",
+        "152455523",
+        "399804216",
+        "117514269",
+        "223342537"
+      ],
+      "sourceSha256": "4d7f679f769cb8f890fad12a976559cb0e54b486c7dfff15ae843b02ba13581d"
+    },
+    {
+      "id": "8181166277",
+      "series": "951011",
+      "league": "17765",
+      "start": 1739980502,
+      "end": 1739982443,
+      "versionId": 179,
+      "accounts": [
+        "100471531",
+        "154715080",
+        "101259972",
+        "138857296",
+        "458287006",
+        "86698277",
+        "116934015",
+        "136829091",
+        "93618577",
+        "103735745"
+      ],
+      "sourceSha256": "4d7f679f769cb8f890fad12a976559cb0e54b486c7dfff15ae843b02ba13581d"
+    },
+    {
+      "id": "8181171260",
+      "series": "951012",
+      "league": "17765",
+      "start": 1739980500,
+      "end": 1739983014,
+      "versionId": 179,
+      "accounts": [
+        "185908355",
+        "137129583",
+        "145957968",
+        "76904792",
+        "191597529",
+        "177203952",
+        "131303632",
+        "292921272",
+        "157989498",
+        "81306398"
+      ],
+      "sourceSha256": "4d7f679f769cb8f890fad12a976559cb0e54b486c7dfff15ae843b02ba13581d"
+    },
+    {
+      "id": "8181185346",
+      "series": "951013",
+      "league": "17765",
+      "start": 1739980589,
+      "end": 1739982599,
+      "versionId": 179,
+      "accounts": [
+        "339235645",
+        "97658618",
+        "324277900",
+        "241884166",
+        "100594231",
+        "331855530",
+        "480412663",
+        "165564598",
+        "317880638",
+        "196878136"
+      ],
+      "sourceSha256": "4d7f679f769cb8f890fad12a976559cb0e54b486c7dfff15ae843b02ba13581d"
+    },
+    {
+      "id": "8181273873",
+      "series": "951013",
+      "league": "17765",
+      "start": 1739984340,
+      "end": 1739986617,
+      "versionId": 179,
+      "accounts": [
+        "331855530",
+        "480412663",
+        "165564598",
+        "317880638",
+        "196878136",
+        "339235645",
+        "324277900",
+        "97658618",
+        "241884166",
+        "100594231"
+      ],
+      "sourceSha256": "0e124d00d018ba83f40001af9f1e32601faea8ea4a361f12485a508be358385a"
+    },
+    {
+      "id": "8181275866",
+      "series": "951010",
+      "league": "17765",
+      "start": 1739984461,
+      "end": 1739986318,
+      "versionId": 179,
+      "accounts": [
+        "10366616",
+        "100058342",
+        "898455820",
+        "183719386",
+        "25907144",
+        "134556694",
+        "223342537",
+        "152455523",
+        "117514269",
+        "399804216"
+      ],
+      "sourceSha256": "0e124d00d018ba83f40001af9f1e32601faea8ea4a361f12485a508be358385a"
+    },
+    {
+      "id": "8181284015",
+      "series": "951011",
+      "league": "17765",
+      "start": 1739984403,
+      "end": 1739986188,
+      "versionId": 179,
+      "accounts": [
+        "86698277",
+        "116934015",
+        "136829091",
+        "93618577",
+        "103735745",
+        "100471531",
+        "154715080",
+        "101259972",
+        "458287006",
+        "138857296"
+      ],
+      "sourceSha256": "0e124d00d018ba83f40001af9f1e32601faea8ea4a361f12485a508be358385a"
+    },
+    {
+      "id": "8181307882",
+      "series": "951012",
+      "league": "17765",
+      "start": 1739985360,
+      "end": 1739987893,
+      "versionId": 179,
+      "accounts": [
+        "177203952",
+        "131303632",
+        "292921272",
+        "157989498",
+        "81306398",
+        "185908355",
+        "137129583",
+        "145957968",
+        "76904792",
+        "191597529"
+      ],
+      "sourceSha256": "0e124d00d018ba83f40001af9f1e32601faea8ea4a361f12485a508be358385a"
+    },
+    {
+      "id": "8181400323",
+      "series": "951038",
+      "league": "17765",
+      "start": 1739989500,
+      "end": 1739991561,
+      "versionId": 179,
+      "accounts": [
+        "898754153",
+        "202217968",
+        "147767183",
+        "207829314",
+        "158847773",
+        "321580662",
+        "113331514",
+        "106305042",
+        "847565596",
+        "302214028"
+      ],
+      "sourceSha256": "4f8e24a8d198c225a411e8d075c40dafa65aa7c0e5774e5c40cadda40b147d54"
+    },
+    {
+      "id": "8181406947",
+      "series": "951040",
+      "league": "17765",
+      "start": 1739989501,
+      "end": 1739991927,
+      "versionId": 179,
+      "accounts": [
+        "1044002267",
+        "56351509",
+        "106573901",
+        "164199202",
+        "73401082",
+        "108958769",
+        "181267255",
+        "96183976",
+        "210053851",
+        "177411785"
+      ],
+      "sourceSha256": "4f8e24a8d198c225a411e8d075c40dafa65aa7c0e5774e5c40cadda40b147d54"
+    },
+    {
+      "id": "8181445296",
+      "series": "951051",
+      "league": "17765",
+      "start": 1739990400,
+      "end": 1739992227,
+      "versionId": 179,
+      "accounts": [
+        "54580962",
+        "126212866",
+        "201358612",
+        "77490514",
+        "152962063",
+        "392565237",
+        "155494381",
+        "156328257",
+        "104512126",
+        "148526973"
+      ],
+      "sourceSha256": "4f8e24a8d198c225a411e8d075c40dafa65aa7c0e5774e5c40cadda40b147d54"
+    },
+    {
+      "id": "8181522405",
+      "series": "951038",
+      "league": "17765",
+      "start": 1739993404,
+      "end": 1739995353,
+      "versionId": 179,
+      "accounts": [
+        "898754153",
+        "202217968",
+        "147767183",
+        "207829314",
+        "158847773",
+        "321580662",
+        "113331514",
+        "106305042",
+        "847565596",
+        "302214028"
+      ],
+      "sourceSha256": "4f8e24a8d198c225a411e8d075c40dafa65aa7c0e5774e5c40cadda40b147d54"
+    },
+    {
+      "id": "8181539594",
+      "series": "951040",
+      "league": "17765",
+      "start": 1739994001,
+      "end": 1739995487,
+      "versionId": 179,
+      "accounts": [
+        "108958769",
+        "181267255",
+        "96183976",
+        "210053851",
+        "177411785",
+        "1044002267",
+        "56351509",
+        "106573901",
+        "164199202",
+        "73401082"
+      ],
+      "sourceSha256": "6f2c1cfc857eec8e7750a3f6a75d4c7bedeb46f09414357916b3508391b384b8"
+    },
+    {
+      "id": "8181545391",
+      "series": "951051",
+      "league": "17765",
+      "start": 1739994180,
+      "end": 1739997356,
+      "versionId": 179,
+      "accounts": [
+        "392565237",
+        "155494381",
+        "156328257",
+        "104512126",
+        "148526973",
+        "54580962",
+        "126212866",
+        "201358612",
+        "77490514",
+        "152962063"
+      ],
+      "sourceSha256": "6f2c1cfc857eec8e7750a3f6a75d4c7bedeb46f09414357916b3508391b384b8"
+    },
+    {
+      "id": "8182423670",
+      "series": "951232",
+      "league": "17765",
+      "start": 1740057900,
+      "end": 1740059700,
+      "versionId": 179,
+      "accounts": [
+        "898754153",
+        "202217968",
+        "147767183",
+        "207829314",
+        "158847773",
+        "54580962",
+        "126212866",
+        "201358612",
+        "77490514",
+        "152962063"
+      ],
+      "sourceSha256": "6f2c1cfc857eec8e7750a3f6a75d4c7bedeb46f09414357916b3508391b384b8"
+    },
+    {
+      "id": "8182654920",
+      "series": "951258",
+      "league": "17765",
+      "start": 1740065461,
+      "end": 1740068135,
+      "versionId": 179,
+      "accounts": [
+        "54580962",
+        "126212866",
+        "201358612",
+        "77490514",
+        "152962063",
+        "171262902",
+        "93817671",
+        "97590558",
+        "16497807",
+        "221666230"
+      ],
+      "sourceSha256": "6f2c1cfc857eec8e7750a3f6a75d4c7bedeb46f09414357916b3508391b384b8"
+    },
+    {
+      "id": "8182791788",
+      "series": "951274",
+      "league": "17765",
+      "start": 1740070681,
+      "end": 1740073578,
+      "versionId": 179,
+      "accounts": [
+        "898754153",
+        "202217968",
+        "147767183",
+        "207829314",
+        "158847773",
+        "54580962",
+        "126212866",
+        "201358612",
+        "77490514",
+        "152962063"
+      ],
+      "sourceSha256": "a5914fbeb7a07e7b7e95bb3958d7cfb0d03b822a2bdf95f535e350c2d731f507"
+    },
+    {
+      "id": "8182907583",
+      "series": "951288",
+      "league": "17765",
+      "start": 1740075240,
+      "end": 1740077906,
+      "versionId": 179,
+      "accounts": [
+        "171262902",
+        "93817671",
+        "97590558",
+        "16497807",
+        "221666230",
+        "54580962",
+        "126212866",
+        "201358612",
+        "77490514",
+        "152962063"
+      ],
+      "sourceSha256": "a5914fbeb7a07e7b7e95bb3958d7cfb0d03b822a2bdf95f535e350c2d731f507"
+    },
+    {
+      "id": "8183945792",
+      "series": "951544",
+      "league": "17765",
+      "start": 1740146405,
+      "end": 1740148865,
+      "versionId": 179,
+      "accounts": [
+        "1044002267",
+        "56351509",
+        "106573901",
+        "164199202",
+        "73401082",
+        "10366616",
+        "100058342",
+        "111620041",
+        "183719386",
+        "25907144"
+      ],
+      "sourceSha256": "a5914fbeb7a07e7b7e95bb3958d7cfb0d03b822a2bdf95f535e350c2d731f507"
+    },
+    {
+      "id": "8184093905",
+      "series": "951544",
+      "league": "17765",
+      "start": 1740150788,
+      "end": 1740153185,
+      "versionId": 179,
+      "accounts": [
+        "1044002267",
+        "56351509",
+        "106573901",
+        "164199202",
+        "73401082",
+        "10366616",
+        "100058342",
+        "111620041",
+        "183719386",
+        "25907144"
+      ],
+      "sourceSha256": "a5914fbeb7a07e7b7e95bb3958d7cfb0d03b822a2bdf95f535e350c2d731f507"
+    },
+    {
+      "id": "8185983891",
+      "series": "951935",
+      "league": "17765",
+      "start": 1740243303,
+      "end": 1740245663,
+      "versionId": 179,
+      "accounts": [
+        "177203952",
+        "131303632",
+        "292921272",
+        "157989498",
+        "81306398",
+        "10366616",
+        "100058342",
+        "111620041",
+        "183719386",
+        "25907144"
+      ],
+      "sourceSha256": "65d3f7b9f3c4451a0b55ef336e29c5a53225f052d91b49434e95496ed414a939"
+    },
+    {
+      "id": "8186101644",
+      "series": "951935",
+      "league": "17765",
+      "start": 1740247623,
+      "end": 1740249670,
+      "versionId": 179,
+      "accounts": [
+        "10366616",
+        "100058342",
+        "111620041",
+        "183719386",
+        "25907144",
+        "177203952",
+        "131303632",
+        "292921272",
+        "157989498",
+        "81306398"
+      ],
+      "sourceSha256": "65d3f7b9f3c4451a0b55ef336e29c5a53225f052d91b49434e95496ed414a939"
+    },
+    {
+      "id": "8186212116",
+      "series": "951935",
+      "league": "17765",
+      "start": 1740251639,
+      "end": 1740254838,
+      "versionId": 179,
+      "accounts": [
+        "177203952",
+        "131303632",
+        "292921272",
+        "157989498",
+        "81306398",
+        "10366616",
+        "100058342",
+        "111620041",
+        "183719386",
+        "25907144"
+      ],
+      "sourceSha256": "65d3f7b9f3c4451a0b55ef336e29c5a53225f052d91b49434e95496ed414a939"
+    },
+    {
+      "id": "8187040217",
+      "series": "952116",
+      "league": "17765",
+      "start": 1740307564,
+      "end": 1740309788,
+      "versionId": 179,
+      "accounts": [
+        "10366616",
+        "100058342",
+        "111620041",
+        "183719386",
+        "25907144",
+        "54580962",
+        "126212866",
+        "201358612",
+        "77490514",
+        "152962063"
+      ],
+      "sourceSha256": "65d3f7b9f3c4451a0b55ef336e29c5a53225f052d91b49434e95496ed414a939"
+    }
+  ],
+  "rows": [
+    {
+      "series": "951498",
+      "firstMap": "8183642521",
+      "cutoffUtc": "2025-02-21T09:55:21.000Z",
+      "previousMinimum": 0,
+      "minimum": 2,
+      "teamA": [
+        {
+          "accountId": "54580962",
+          "previous": 0,
+          "maps": 6
+        },
+        {
+          "accountId": "126212866",
+          "previous": 0,
+          "maps": 6
+        },
+        {
+          "accountId": "201358612",
+          "previous": 0,
+          "maps": 6
+        },
+        {
+          "accountId": "77490514",
+          "previous": 0,
+          "maps": 6
+        },
+        {
+          "accountId": "152962063",
+          "previous": 0,
+          "maps": 6
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "331855530",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "480412663",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "165564598",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "317880638",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "196878136",
+          "previous": 0,
+          "maps": 2
+        }
+      ],
+      "probability": 0.3442052363486633,
+      "teamAWon": false
+    },
+    {
+      "series": "951597",
+      "firstMap": "8184273990",
+      "cutoffUtc": "2025-02-21T16:55:00.000Z",
+      "previousMinimum": 0,
+      "minimum": 2,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "113331514",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "106305042",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "847565596",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "302214028",
+          "previous": 0,
+          "maps": 2
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "86698277",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "116934015",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "136829091",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "93618577",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "103735745",
+          "previous": 0,
+          "maps": 2
+        }
+      ],
+      "probability": 0.36845407975197886,
+      "teamAWon": false
+    },
+    {
+      "series": "951663",
+      "firstMap": "8184590344",
+      "cutoffUtc": "2025-02-21T20:25:00.000Z",
+      "previousMinimum": 0,
+      "minimum": 2,
+      "teamA": [
+        {
+          "accountId": "177203952",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "131303632",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "292921272",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "157989498",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "81306398",
+          "previous": 0,
+          "maps": 2
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "108958769",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "181267255",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "96183976",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "210053851",
+          "previous": 0,
+          "maps": 2
+        },
+        {
+          "accountId": "177411785",
+          "previous": 0,
+          "maps": 2
+        }
+      ],
+      "probability": 0.46344873322500413,
+      "teamAWon": false
+    },
+    {
+      "series": "951800",
+      "firstMap": "8185278759",
+      "cutoffUtc": "2025-02-22T09:55:05.000Z",
+      "previousMinimum": 2,
+      "minimum": 4,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "previous": 2,
+          "maps": 4
+        },
+        {
+          "accountId": "113331514",
+          "previous": 2,
+          "maps": 4
+        },
+        {
+          "accountId": "106305042",
+          "previous": 2,
+          "maps": 4
+        },
+        {
+          "accountId": "847565596",
+          "previous": 2,
+          "maps": 4
+        },
+        {
+          "accountId": "302214028",
+          "previous": 2,
+          "maps": 4
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "331855530",
+          "previous": 3,
+          "maps": 5
+        },
+        {
+          "accountId": "480412663",
+          "previous": 3,
+          "maps": 5
+        },
+        {
+          "accountId": "165564598",
+          "previous": 3,
+          "maps": 5
+        },
+        {
+          "accountId": "317880638",
+          "previous": 3,
+          "maps": 5
+        },
+        {
+          "accountId": "196878136",
+          "previous": 3,
+          "maps": 5
+        }
+      ],
+      "probability": 0.43549892418602903,
+      "teamAWon": true
+    },
+    {
+      "series": "951866",
+      "firstMap": "8185600616",
+      "cutoffUtc": "2025-02-22T13:25:10.000Z",
+      "previousMinimum": 3,
+      "minimum": 5,
+      "teamA": [
+        {
+          "accountId": "54580962",
+          "previous": 3,
+          "maps": 9
+        },
+        {
+          "accountId": "126212866",
+          "previous": 3,
+          "maps": 9
+        },
+        {
+          "accountId": "201358612",
+          "previous": 3,
+          "maps": 9
+        },
+        {
+          "accountId": "77490514",
+          "previous": 3,
+          "maps": 9
+        },
+        {
+          "accountId": "152962063",
+          "previous": 3,
+          "maps": 9
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "108958769",
+          "previous": 3,
+          "maps": 5
+        },
+        {
+          "accountId": "181267255",
+          "previous": 3,
+          "maps": 5
+        },
+        {
+          "accountId": "96183976",
+          "previous": 3,
+          "maps": 5
+        },
+        {
+          "accountId": "210053851",
+          "previous": 3,
+          "maps": 5
+        },
+        {
+          "accountId": "177411785",
+          "previous": 3,
+          "maps": 5
+        }
+      ],
+      "probability": 0.3784253360353965,
+      "teamAWon": false
+    },
+    {
+      "series": "952017",
+      "firstMap": "8186332629",
+      "cutoffUtc": "2025-02-22T20:51:11.000Z",
+      "previousMinimum": 0,
+      "minimum": 4,
+      "teamA": [
+        {
+          "accountId": "1044002267",
+          "previous": 0,
+          "maps": 4
+        },
+        {
+          "accountId": "56351509",
+          "previous": 0,
+          "maps": 4
+        },
+        {
+          "accountId": "106573901",
+          "previous": 0,
+          "maps": 4
+        },
+        {
+          "accountId": "164199202",
+          "previous": 0,
+          "maps": 4
+        },
+        {
+          "accountId": "73401082",
+          "previous": 0,
+          "maps": 4
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "86698277",
+          "previous": 2,
+          "maps": 4
+        },
+        {
+          "accountId": "116934015",
+          "previous": 2,
+          "maps": 4
+        },
+        {
+          "accountId": "136829091",
+          "previous": 2,
+          "maps": 4
+        },
+        {
+          "accountId": "93618577",
+          "previous": 2,
+          "maps": 4
+        },
+        {
+          "accountId": "103735745",
+          "previous": 2,
+          "maps": 4
+        }
+      ],
+      "probability": 0.23558911864591137,
+      "teamAWon": true
+    },
+    {
+      "series": "952161",
+      "firstMap": "8187313774",
+      "cutoffUtc": "2025-02-23T13:25:06.000Z",
+      "previousMinimum": 4,
+      "minimum": 6,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "previous": 4,
+          "maps": 6
+        },
+        {
+          "accountId": "113331514",
+          "previous": 4,
+          "maps": 6
+        },
+        {
+          "accountId": "106305042",
+          "previous": 4,
+          "maps": 6
+        },
+        {
+          "accountId": "847565596",
+          "previous": 4,
+          "maps": 6
+        },
+        {
+          "accountId": "302214028",
+          "previous": 4,
+          "maps": 6
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "108958769",
+          "previous": 5,
+          "maps": 7
+        },
+        {
+          "accountId": "181267255",
+          "previous": 5,
+          "maps": 7
+        },
+        {
+          "accountId": "96183976",
+          "previous": 5,
+          "maps": 7
+        },
+        {
+          "accountId": "210053851",
+          "previous": 5,
+          "maps": 7
+        },
+        {
+          "accountId": "177411785",
+          "previous": 5,
+          "maps": 7
+        }
+      ],
+      "probability": 0.523090668297294,
+      "teamAWon": false
+    },
+    {
+      "series": "952273",
+      "firstMap": "8187804922",
+      "cutoffUtc": "2025-02-23T17:30:03.000Z",
+      "previousMinimum": 5,
+      "minimum": 7,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "previous": 5,
+          "maps": 7
+        },
+        {
+          "accountId": "480412663",
+          "previous": 5,
+          "maps": 7
+        },
+        {
+          "accountId": "165564598",
+          "previous": 5,
+          "maps": 7
+        },
+        {
+          "accountId": "317880638",
+          "previous": 5,
+          "maps": 7
+        },
+        {
+          "accountId": "196878136",
+          "previous": 5,
+          "maps": 7
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "86698277",
+          "previous": 5,
+          "maps": 7
+        },
+        {
+          "accountId": "116934015",
+          "previous": 5,
+          "maps": 7
+        },
+        {
+          "accountId": "136829091",
+          "previous": 5,
+          "maps": 7
+        },
+        {
+          "accountId": "93618577",
+          "previous": 5,
+          "maps": 7
+        },
+        {
+          "accountId": "103735745",
+          "previous": 5,
+          "maps": 7
+        }
+      ],
+      "probability": 0.32886788767680797,
+      "teamAWon": false
+    },
+    {
+      "series": "952377",
+      "firstMap": "8188051616",
+      "cutoffUtc": "2025-02-23T20:28:15.000Z",
+      "previousMinimum": 3,
+      "minimum": 7,
+      "teamA": [
+        {
+          "accountId": "177203952",
+          "previous": 3,
+          "maps": 8
+        },
+        {
+          "accountId": "131303632",
+          "previous": 3,
+          "maps": 8
+        },
+        {
+          "accountId": "292921272",
+          "previous": 3,
+          "maps": 8
+        },
+        {
+          "accountId": "157989498",
+          "previous": 3,
+          "maps": 8
+        },
+        {
+          "accountId": "81306398",
+          "previous": 3,
+          "maps": 8
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "1044002267",
+          "previous": 3,
+          "maps": 7
+        },
+        {
+          "accountId": "56351509",
+          "previous": 3,
+          "maps": 7
+        },
+        {
+          "accountId": "106573901",
+          "previous": 3,
+          "maps": 7
+        },
+        {
+          "accountId": "164199202",
+          "previous": 3,
+          "maps": 7
+        },
+        {
+          "accountId": "73401082",
+          "previous": 3,
+          "maps": 7
+        }
+      ],
+      "probability": 0.3530442751522163,
+      "teamAWon": false
+    },
+    {
+      "series": "952506",
+      "firstMap": "8188590279",
+      "cutoffUtc": "2025-02-24T09:55:00.000Z",
+      "previousMinimum": 7,
+      "minimum": 9,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "previous": 7,
+          "maps": 9
+        },
+        {
+          "accountId": "480412663",
+          "previous": 7,
+          "maps": 9
+        },
+        {
+          "accountId": "165564598",
+          "previous": 7,
+          "maps": 9
+        },
+        {
+          "accountId": "317880638",
+          "previous": 7,
+          "maps": 9
+        },
+        {
+          "accountId": "196878136",
+          "previous": 7,
+          "maps": 9
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "108958769",
+          "previous": 8,
+          "maps": 10
+        },
+        {
+          "accountId": "181267255",
+          "previous": 8,
+          "maps": 10
+        },
+        {
+          "accountId": "96183976",
+          "previous": 8,
+          "maps": 10
+        },
+        {
+          "accountId": "210053851",
+          "previous": 8,
+          "maps": 10
+        },
+        {
+          "accountId": "177411785",
+          "previous": 8,
+          "maps": 10
+        }
+      ],
+      "probability": 0.3572996873063212,
+      "teamAWon": false
+    },
+    {
+      "series": "952554",
+      "firstMap": "8188913379",
+      "cutoffUtc": "2025-02-24T14:13:00.000Z",
+      "previousMinimum": 0,
+      "minimum": 6,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "previous": 7,
+          "maps": 9
+        },
+        {
+          "accountId": "113331514",
+          "previous": 7,
+          "maps": 9
+        },
+        {
+          "accountId": "106305042",
+          "previous": 7,
+          "maps": 9
+        },
+        {
+          "accountId": "847565596",
+          "previous": 7,
+          "maps": 9
+        },
+        {
+          "accountId": "302214028",
+          "previous": 7,
+          "maps": 9
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "10366616",
+          "previous": 0,
+          "maps": 8
+        },
+        {
+          "accountId": "100058342",
+          "previous": 0,
+          "maps": 8
+        },
+        {
+          "accountId": "111620041",
+          "previous": 0,
+          "maps": 6
+        },
+        {
+          "accountId": "183719386",
+          "previous": 0,
+          "maps": 8
+        },
+        {
+          "accountId": "25907144",
+          "previous": 0,
+          "maps": 8
+        }
+      ],
+      "probability": 0.5054586012034217,
+      "teamAWon": true
+    },
+    {
+      "series": "952582",
+      "firstMap": "8189149640",
+      "cutoffUtc": "2025-02-24T16:54:59.000Z",
+      "previousMinimum": 5,
+      "minimum": 9,
+      "teamA": [
+        {
+          "accountId": "1044002267",
+          "previous": 5,
+          "maps": 9
+        },
+        {
+          "accountId": "56351509",
+          "previous": 5,
+          "maps": 9
+        },
+        {
+          "accountId": "106573901",
+          "previous": 5,
+          "maps": 9
+        },
+        {
+          "accountId": "164199202",
+          "previous": 5,
+          "maps": 9
+        },
+        {
+          "accountId": "73401082",
+          "previous": 5,
+          "maps": 9
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "54580962",
+          "previous": 5,
+          "maps": 12
+        },
+        {
+          "accountId": "126212866",
+          "previous": 5,
+          "maps": 12
+        },
+        {
+          "accountId": "201358612",
+          "previous": 5,
+          "maps": 12
+        },
+        {
+          "accountId": "77490514",
+          "previous": 5,
+          "maps": 12
+        },
+        {
+          "accountId": "152962063",
+          "previous": 5,
+          "maps": 12
+        }
+      ],
+      "probability": 0.7634401321808866,
+      "teamAWon": true
+    },
+    {
+      "series": "952663",
+      "firstMap": "8189432866",
+      "cutoffUtc": "2025-02-24T20:25:00.000Z",
+      "previousMinimum": 5,
+      "minimum": 9,
+      "teamA": [
+        {
+          "accountId": "86698277",
+          "previous": 7,
+          "maps": 9
+        },
+        {
+          "accountId": "116934015",
+          "previous": 7,
+          "maps": 9
+        },
+        {
+          "accountId": "136829091",
+          "previous": 7,
+          "maps": 9
+        },
+        {
+          "accountId": "93618577",
+          "previous": 7,
+          "maps": 9
+        },
+        {
+          "accountId": "103735745",
+          "previous": 7,
+          "maps": 9
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "177203952",
+          "previous": 5,
+          "maps": 10
+        },
+        {
+          "accountId": "131303632",
+          "previous": 5,
+          "maps": 10
+        },
+        {
+          "accountId": "292921272",
+          "previous": 5,
+          "maps": 10
+        },
+        {
+          "accountId": "157989498",
+          "previous": 5,
+          "maps": 10
+        },
+        {
+          "accountId": "81306398",
+          "previous": 5,
+          "maps": 10
+        }
+      ],
+      "probability": 0.8373715640234146,
+      "teamAWon": true
+    },
+    {
+      "series": "952776",
+      "firstMap": "8189952576",
+      "cutoffUtc": "2025-02-25T09:55:34.000Z",
+      "previousMinimum": 2,
+      "minimum": 8,
+      "teamA": [
+        {
+          "accountId": "108958769",
+          "previous": 11,
+          "maps": 13
+        },
+        {
+          "accountId": "181267255",
+          "previous": 11,
+          "maps": 13
+        },
+        {
+          "accountId": "96183976",
+          "previous": 11,
+          "maps": 13
+        },
+        {
+          "accountId": "210053851",
+          "previous": 11,
+          "maps": 13
+        },
+        {
+          "accountId": "177411785",
+          "previous": 11,
+          "maps": 13
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "10366616",
+          "previous": 2,
+          "maps": 10
+        },
+        {
+          "accountId": "100058342",
+          "previous": 2,
+          "maps": 10
+        },
+        {
+          "accountId": "111620041",
+          "previous": 2,
+          "maps": 8
+        },
+        {
+          "accountId": "183719386",
+          "previous": 2,
+          "maps": 10
+        },
+        {
+          "accountId": "25907144",
+          "previous": 2,
+          "maps": 10
+        }
+      ],
+      "probability": 0.643853970485634,
+      "teamAWon": false
+    },
+    {
+      "series": "952804",
+      "firstMap": "8190194573",
+      "cutoffUtc": "2025-02-25T13:25:01.000Z",
+      "previousMinimum": 7,
+      "minimum": 11,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "previous": 10,
+          "maps": 12
+        },
+        {
+          "accountId": "480412663",
+          "previous": 10,
+          "maps": 12
+        },
+        {
+          "accountId": "165564598",
+          "previous": 10,
+          "maps": 12
+        },
+        {
+          "accountId": "317880638",
+          "previous": 10,
+          "maps": 12
+        },
+        {
+          "accountId": "196878136",
+          "previous": 10,
+          "maps": 12
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "1044002267",
+          "previous": 7,
+          "maps": 11
+        },
+        {
+          "accountId": "56351509",
+          "previous": 7,
+          "maps": 11
+        },
+        {
+          "accountId": "106573901",
+          "previous": 7,
+          "maps": 11
+        },
+        {
+          "accountId": "164199202",
+          "previous": 7,
+          "maps": 11
+        },
+        {
+          "accountId": "73401082",
+          "previous": 7,
+          "maps": 11
+        }
+      ],
+      "probability": 0.31237772469067043,
+      "teamAWon": false
+    },
+    {
+      "series": "952856",
+      "firstMap": "8190531017",
+      "cutoffUtc": "2025-02-25T17:15:00.000Z",
+      "previousMinimum": 7,
+      "minimum": 12,
+      "teamA": [
+        {
+          "accountId": "86698277",
+          "previous": 10,
+          "maps": 12
+        },
+        {
+          "accountId": "116934015",
+          "previous": 10,
+          "maps": 12
+        },
+        {
+          "accountId": "136829091",
+          "previous": 10,
+          "maps": 12
+        },
+        {
+          "accountId": "93618577",
+          "previous": 10,
+          "maps": 12
+        },
+        {
+          "accountId": "103735745",
+          "previous": 10,
+          "maps": 12
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "54580962",
+          "previous": 7,
+          "maps": 14
+        },
+        {
+          "accountId": "126212866",
+          "previous": 7,
+          "maps": 14
+        },
+        {
+          "accountId": "201358612",
+          "previous": 7,
+          "maps": 14
+        },
+        {
+          "accountId": "77490514",
+          "previous": 7,
+          "maps": 14
+        },
+        {
+          "accountId": "152962063",
+          "previous": 7,
+          "maps": 14
+        }
+      ],
+      "probability": 0.8693715843292207,
+      "teamAWon": false
+    },
+    {
+      "series": "952910",
+      "firstMap": "8190784614",
+      "cutoffUtc": "2025-02-25T20:25:00.000Z",
+      "previousMinimum": 8,
+      "minimum": 11,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "previous": 9,
+          "maps": 11
+        },
+        {
+          "accountId": "113331514",
+          "previous": 9,
+          "maps": 11
+        },
+        {
+          "accountId": "106305042",
+          "previous": 9,
+          "maps": 11
+        },
+        {
+          "accountId": "847565596",
+          "previous": 9,
+          "maps": 11
+        },
+        {
+          "accountId": "302214028",
+          "previous": 9,
+          "maps": 11
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "177203952",
+          "previous": 8,
+          "maps": 13
+        },
+        {
+          "accountId": "131303632",
+          "previous": 8,
+          "maps": 13
+        },
+        {
+          "accountId": "292921272",
+          "previous": 8,
+          "maps": 13
+        },
+        {
+          "accountId": "157989498",
+          "previous": 8,
+          "maps": 13
+        },
+        {
+          "accountId": "81306398",
+          "previous": 8,
+          "maps": 13
+        }
+      ],
+      "probability": 0.7417804049684297,
+      "teamAWon": true
+    },
+    {
+      "series": "953019",
+      "firstMap": "8191296542",
+      "cutoffUtc": "2025-02-26T09:55:00.000Z",
+      "previousMinimum": 12,
+      "minimum": 14,
+      "teamA": [
+        {
+          "accountId": "108958769",
+          "previous": 13,
+          "maps": 15
+        },
+        {
+          "accountId": "181267255",
+          "previous": 13,
+          "maps": 15
+        },
+        {
+          "accountId": "96183976",
+          "previous": 13,
+          "maps": 15
+        },
+        {
+          "accountId": "210053851",
+          "previous": 13,
+          "maps": 15
+        },
+        {
+          "accountId": "177411785",
+          "previous": 13,
+          "maps": 15
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "86698277",
+          "previous": 12,
+          "maps": 14
+        },
+        {
+          "accountId": "116934015",
+          "previous": 12,
+          "maps": 14
+        },
+        {
+          "accountId": "136829091",
+          "previous": 12,
+          "maps": 14
+        },
+        {
+          "accountId": "93618577",
+          "previous": 12,
+          "maps": 14
+        },
+        {
+          "accountId": "103735745",
+          "previous": 12,
+          "maps": 14
+        }
+      ],
+      "probability": 0.42605536301689567,
+      "teamAWon": false
+    },
+    {
+      "series": "953044",
+      "firstMap": "8191531686",
+      "cutoffUtc": "2025-02-26T13:25:00.000Z",
+      "previousMinimum": 4,
+      "minimum": 10,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "previous": 13,
+          "maps": 15
+        },
+        {
+          "accountId": "480412663",
+          "previous": 13,
+          "maps": 15
+        },
+        {
+          "accountId": "165564598",
+          "previous": 13,
+          "maps": 15
+        },
+        {
+          "accountId": "317880638",
+          "previous": 13,
+          "maps": 15
+        },
+        {
+          "accountId": "196878136",
+          "previous": 13,
+          "maps": 15
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "10366616",
+          "previous": 4,
+          "maps": 12
+        },
+        {
+          "accountId": "100058342",
+          "previous": 4,
+          "maps": 12
+        },
+        {
+          "accountId": "111620041",
+          "previous": 4,
+          "maps": 10
+        },
+        {
+          "accountId": "183719386",
+          "previous": 4,
+          "maps": 12
+        },
+        {
+          "accountId": "25907144",
+          "previous": 4,
+          "maps": 12
+        }
+      ],
+      "probability": 0.3735876896607896,
+      "teamAWon": true
+    },
+    {
+      "series": "953101",
+      "firstMap": "8191838350",
+      "cutoffUtc": "2025-02-26T16:55:00.000Z",
+      "previousMinimum": 10,
+      "minimum": 13,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "previous": 11,
+          "maps": 13
+        },
+        {
+          "accountId": "113331514",
+          "previous": 11,
+          "maps": 13
+        },
+        {
+          "accountId": "106305042",
+          "previous": 11,
+          "maps": 13
+        },
+        {
+          "accountId": "847565596",
+          "previous": 11,
+          "maps": 13
+        },
+        {
+          "accountId": "302214028",
+          "previous": 11,
+          "maps": 13
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "1044002267",
+          "previous": 10,
+          "maps": 14
+        },
+        {
+          "accountId": "56351509",
+          "previous": 10,
+          "maps": 14
+        },
+        {
+          "accountId": "106573901",
+          "previous": 10,
+          "maps": 14
+        },
+        {
+          "accountId": "164199202",
+          "previous": 10,
+          "maps": 14
+        },
+        {
+          "accountId": "73401082",
+          "previous": 10,
+          "maps": 14
+        }
+      ],
+      "probability": 0.5082422892069123,
+      "teamAWon": false
+    },
+    {
+      "series": "953172",
+      "firstMap": "8192113171",
+      "cutoffUtc": "2025-02-26T20:25:01.000Z",
+      "previousMinimum": 9,
+      "minimum": 15,
+      "teamA": [
+        {
+          "accountId": "177203952",
+          "previous": 10,
+          "maps": 15
+        },
+        {
+          "accountId": "131303632",
+          "previous": 10,
+          "maps": 15
+        },
+        {
+          "accountId": "292921272",
+          "previous": 10,
+          "maps": 15
+        },
+        {
+          "accountId": "157989498",
+          "previous": 10,
+          "maps": 15
+        },
+        {
+          "accountId": "81306398",
+          "previous": 10,
+          "maps": 15
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "54580962",
+          "previous": 9,
+          "maps": 16
+        },
+        {
+          "accountId": "126212866",
+          "previous": 9,
+          "maps": 16
+        },
+        {
+          "accountId": "201358612",
+          "previous": 9,
+          "maps": 16
+        },
+        {
+          "accountId": "77490514",
+          "previous": 9,
+          "maps": 16
+        },
+        {
+          "accountId": "152962063",
+          "previous": 9,
+          "maps": 16
+        }
+      ],
+      "probability": 0.44231065856775564,
+      "teamAWon": true
+    },
+    {
+      "series": "953266",
+      "firstMap": "8192617618",
+      "cutoffUtc": "2025-02-27T09:55:10.000Z",
+      "previousMinimum": 12,
+      "minimum": 16,
+      "teamA": [
+        {
+          "accountId": "1044002267",
+          "previous": 12,
+          "maps": 16
+        },
+        {
+          "accountId": "56351509",
+          "previous": 12,
+          "maps": 16
+        },
+        {
+          "accountId": "106573901",
+          "previous": 12,
+          "maps": 16
+        },
+        {
+          "accountId": "164199202",
+          "previous": 12,
+          "maps": 16
+        },
+        {
+          "accountId": "73401082",
+          "previous": 12,
+          "maps": 16
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "108958769",
+          "previous": 15,
+          "maps": 17
+        },
+        {
+          "accountId": "181267255",
+          "previous": 15,
+          "maps": 17
+        },
+        {
+          "accountId": "96183976",
+          "previous": 15,
+          "maps": 17
+        },
+        {
+          "accountId": "210053851",
+          "previous": 15,
+          "maps": 17
+        },
+        {
+          "accountId": "177411785",
+          "previous": 15,
+          "maps": 17
+        }
+      ],
+      "probability": 0.7160211342612304,
+      "teamAWon": true
+    },
+    {
+      "series": "953308",
+      "firstMap": "8192853077",
+      "cutoffUtc": "2025-02-27T13:25:08.000Z",
+      "previousMinimum": 6,
+      "minimum": 12,
+      "teamA": [
+        {
+          "accountId": "86698277",
+          "previous": 14,
+          "maps": 16
+        },
+        {
+          "accountId": "116934015",
+          "previous": 14,
+          "maps": 16
+        },
+        {
+          "accountId": "136829091",
+          "previous": 14,
+          "maps": 16
+        },
+        {
+          "accountId": "93618577",
+          "previous": 14,
+          "maps": 16
+        },
+        {
+          "accountId": "103735745",
+          "previous": 14,
+          "maps": 16
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "10366616",
+          "previous": 6,
+          "maps": 14
+        },
+        {
+          "accountId": "100058342",
+          "previous": 6,
+          "maps": 14
+        },
+        {
+          "accountId": "111620041",
+          "previous": 6,
+          "maps": 12
+        },
+        {
+          "accountId": "183719386",
+          "previous": 6,
+          "maps": 14
+        },
+        {
+          "accountId": "25907144",
+          "previous": 6,
+          "maps": 14
+        }
+      ],
+      "probability": 0.6918748418687161,
+      "teamAWon": true
+    },
+    {
+      "series": "953368",
+      "firstMap": "8193165788",
+      "cutoffUtc": "2025-02-27T16:55:00.000Z",
+      "previousMinimum": 11,
+      "minimum": 15,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "previous": 13,
+          "maps": 15
+        },
+        {
+          "accountId": "113331514",
+          "previous": 13,
+          "maps": 15
+        },
+        {
+          "accountId": "106305042",
+          "previous": 13,
+          "maps": 15
+        },
+        {
+          "accountId": "847565596",
+          "previous": 13,
+          "maps": 15
+        },
+        {
+          "accountId": "302214028",
+          "previous": 13,
+          "maps": 15
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "54580962",
+          "previous": 11,
+          "maps": 18
+        },
+        {
+          "accountId": "126212866",
+          "previous": 11,
+          "maps": 18
+        },
+        {
+          "accountId": "201358612",
+          "previous": 11,
+          "maps": 18
+        },
+        {
+          "accountId": "77490514",
+          "previous": 11,
+          "maps": 18
+        },
+        {
+          "accountId": "152962063",
+          "previous": 11,
+          "maps": 18
+        }
+      ],
+      "probability": 0.7682301934469328,
+      "teamAWon": true
+    },
+    {
+      "series": "953436",
+      "firstMap": "8193463396",
+      "cutoffUtc": "2025-02-27T20:42:00.000Z",
+      "previousMinimum": 12,
+      "minimum": 17,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "previous": 15,
+          "maps": 17
+        },
+        {
+          "accountId": "480412663",
+          "previous": 15,
+          "maps": 17
+        },
+        {
+          "accountId": "165564598",
+          "previous": 15,
+          "maps": 17
+        },
+        {
+          "accountId": "317880638",
+          "previous": 15,
+          "maps": 17
+        },
+        {
+          "accountId": "196878136",
+          "previous": 15,
+          "maps": 17
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "177203952",
+          "previous": 12,
+          "maps": 17
+        },
+        {
+          "accountId": "131303632",
+          "previous": 12,
+          "maps": 17
+        },
+        {
+          "accountId": "292921272",
+          "previous": 12,
+          "maps": 17
+        },
+        {
+          "accountId": "157989498",
+          "previous": 12,
+          "maps": 17
+        },
+        {
+          "accountId": "81306398",
+          "previous": 12,
+          "maps": 17
+        }
+      ],
+      "probability": 0.6228246926997152,
+      "teamAWon": true
+    },
+    {
+      "series": "953894",
+      "firstMap": "8195843134",
+      "cutoffUtc": "2025-03-01T13:56:10.000Z",
+      "previousMinimum": 16,
+      "minimum": 18,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "previous": 16,
+          "maps": 18
+        },
+        {
+          "accountId": "113331514",
+          "previous": 16,
+          "maps": 18
+        },
+        {
+          "accountId": "106305042",
+          "previous": 16,
+          "maps": 18
+        },
+        {
+          "accountId": "847565596",
+          "previous": 16,
+          "maps": 18
+        },
+        {
+          "accountId": "302214028",
+          "previous": 16,
+          "maps": 18
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "108958769",
+          "previous": 17,
+          "maps": 19
+        },
+        {
+          "accountId": "181267255",
+          "previous": 17,
+          "maps": 19
+        },
+        {
+          "accountId": "96183976",
+          "previous": 17,
+          "maps": 19
+        },
+        {
+          "accountId": "210053851",
+          "previous": 17,
+          "maps": 19
+        },
+        {
+          "accountId": "177411785",
+          "previous": 17,
+          "maps": 19
+        }
+      ],
+      "probability": 0.6435669728777499,
+      "teamAWon": true
+    },
+    {
+      "series": "953997",
+      "firstMap": "8196288391",
+      "cutoffUtc": "2025-03-01T18:46:00.000Z",
+      "previousMinimum": 14,
+      "minimum": 18,
+      "teamA": [
+        {
+          "accountId": "1044002267",
+          "previous": 14,
+          "maps": 18
+        },
+        {
+          "accountId": "56351509",
+          "previous": 14,
+          "maps": 18
+        },
+        {
+          "accountId": "106573901",
+          "previous": 14,
+          "maps": 18
+        },
+        {
+          "accountId": "164199202",
+          "previous": 14,
+          "maps": 18
+        },
+        {
+          "accountId": "73401082",
+          "previous": 14,
+          "maps": 18
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "86698277",
+          "previous": 16,
+          "maps": 18
+        },
+        {
+          "accountId": "116934015",
+          "previous": 16,
+          "maps": 18
+        },
+        {
+          "accountId": "136829091",
+          "previous": 16,
+          "maps": 18
+        },
+        {
+          "accountId": "93618577",
+          "previous": 16,
+          "maps": 18
+        },
+        {
+          "accountId": "103735745",
+          "previous": 16,
+          "maps": 18
+        }
+      ],
+      "probability": 0.533840784330764,
+      "teamAWon": false
+    },
+    {
+      "series": "954165",
+      "firstMap": "8197311299",
+      "cutoffUtc": "2025-03-02T11:55:06.000Z",
+      "previousMinimum": 17,
+      "minimum": 21,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "previous": 19,
+          "maps": 21
+        },
+        {
+          "accountId": "113331514",
+          "previous": 19,
+          "maps": 21
+        },
+        {
+          "accountId": "106305042",
+          "previous": 19,
+          "maps": 21
+        },
+        {
+          "accountId": "847565596",
+          "previous": 19,
+          "maps": 21
+        },
+        {
+          "accountId": "302214028",
+          "previous": 19,
+          "maps": 21
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "1044002267",
+          "previous": 17,
+          "maps": 21
+        },
+        {
+          "accountId": "56351509",
+          "previous": 17,
+          "maps": 21
+        },
+        {
+          "accountId": "106573901",
+          "previous": 17,
+          "maps": 21
+        },
+        {
+          "accountId": "164199202",
+          "previous": 17,
+          "maps": 21
+        },
+        {
+          "accountId": "73401082",
+          "previous": 17,
+          "maps": 21
+        }
+      ],
+      "probability": 0.381616059805515,
+      "teamAWon": true
+    }
+  ]
+}

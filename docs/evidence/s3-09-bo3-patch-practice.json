@@ -1,0 +1,5625 @@
+{
+  "scope": "retrospective_development",
+  "unit": "series",
+  "coverage": "observed_lower_bound_selected_187_pro_maps",
+  "patchSource": "STRATZ gameVersionId; 179 and 180 lack letter subversions in the pinned catalogue",
+  "strataByMinimumPlayerMaps": "0, 1..4, >=5",
+  "summary": {
+    "zero": {
+      "n": 22,
+      "correct": 11,
+      "ties": 0,
+      "brier": 0.2960274340768978,
+      "logLoss": 0.8005258277425977
+    },
+    "oneToFour": {
+      "n": 20,
+      "correct": 12,
+      "ties": 0,
+      "brier": 0.2237234325782576,
+      "logLoss": 0.6346378327935742
+    },
+    "fivePlus": {
+      "n": 35,
+      "correct": 23,
+      "ties": 0,
+      "brier": 0.22330135021524408,
+      "logLoss": 0.6538060148829716
+    }
+  },
+  "byPatch": {
+    "7.37e": {
+      "zero": {
+        "n": 8,
+        "correct": 4,
+        "ties": 0,
+        "brier": 0.2553935634151031,
+        "logLoss": 0.7043157224798131
+      },
+      "oneToFour": {
+        "n": 2,
+        "correct": 1,
+        "ties": 0,
+        "brier": 0.21928599580272357,
+        "logLoss": 0.6290315157926558
+      },
+      "fivePlus": {
+        "n": 1,
+        "correct": 1,
+        "ties": 0,
+        "brier": 0.1308394042010051,
+        "logLoss": 0.44897398834173324
+      }
+    },
+    "7.38": {
+      "zero": {
+        "n": 5,
+        "correct": 4,
+        "ties": 0,
+        "brier": 0.25958311451995775,
+        "logLoss": 0.7264080682400957
+      },
+      "oneToFour": {
+        "n": 6,
+        "correct": 2,
+        "ties": 0,
+        "brier": 0.2778452708134533,
+        "logLoss": 0.7499475764322153
+      },
+      "fivePlus": {
+        "n": 17,
+        "correct": 12,
+        "ties": 0,
+        "brier": 0.1855960843424374,
+        "logLoss": 0.5696749244888515
+      }
+    },
+    "7.39": {
+      "zero": {
+        "n": 9,
+        "correct": 3,
+        "ties": 0,
+        "brier": 0.35239327441901536,
+        "logLoss": 0.9272224543664631
+      },
+      "oneToFour": {
+        "n": 12,
+        "correct": 9,
+        "ties": 0,
+        "brier": 0.19740208625658207,
+        "logLoss": 0.5779173471410731
+      },
+      "fivePlus": {
+        "n": 17,
+        "correct": 10,
+        "ties": 0,
+        "brier": 0.26644555408888837,
+        "logLoss": 0.7499860480148122
+      }
+    }
+  },
+  "byLeague": {
+    "17417": {
+      "zero": {
+        "n": 2,
+        "correct": 1,
+        "ties": 0,
+        "brier": 0.21762895367795554,
+        "logLoss": 0.6271313992020381
+      },
+      "oneToFour": {
+        "n": 0,
+        "correct": 0,
+        "ties": 0,
+        "brier": null,
+        "logLoss": null
+      },
+      "fivePlus": {
+        "n": 0,
+        "correct": 0,
+        "ties": 0,
+        "brier": null,
+        "logLoss": null
+      }
+    },
+    "17765": {
+      "zero": {
+        "n": 5,
+        "correct": 4,
+        "ties": 0,
+        "brier": 0.25958311451995775,
+        "logLoss": 0.7264080682400957
+      },
+      "oneToFour": {
+        "n": 6,
+        "correct": 2,
+        "ties": 0,
+        "brier": 0.2778452708134533,
+        "logLoss": 0.7499475764322153
+      },
+      "fivePlus": {
+        "n": 17,
+        "correct": 12,
+        "ties": 0,
+        "brier": 0.1855960843424374,
+        "logLoss": 0.5696749244888515
+      }
+    },
+    "17768": {
+      "zero": {
+        "n": 2,
+        "correct": 1,
+        "ties": 0,
+        "brier": 0.30092558154445576,
+        "logLoss": 0.8013728729171277
+      },
+      "oneToFour": {
+        "n": 0,
+        "correct": 0,
+        "ties": 0,
+        "brier": null,
+        "logLoss": null
+      },
+      "fivePlus": {
+        "n": 0,
+        "correct": 0,
+        "ties": 0,
+        "brier": null,
+        "logLoss": null
+      }
+    },
+    "17770": {
+      "zero": {
+        "n": 2,
+        "correct": 1,
+        "ties": 0,
+        "brier": 0.24930046175095416,
+        "logLoss": 0.688204896118927
+      },
+      "oneToFour": {
+        "n": 0,
+        "correct": 0,
+        "ties": 0,
+        "brier": null,
+        "logLoss": null
+      },
+      "fivePlus": {
+        "n": 0,
+        "correct": 0,
+        "ties": 0,
+        "brier": null,
+        "logLoss": null
+      }
+    },
+    "17775": {
+      "zero": {
+        "n": 1,
+        "correct": 0,
+        "ties": 0,
+        "brier": 0.34424460138197327,
+        "logLoss": 0.8836386987968708
+      },
+      "oneToFour": {
+        "n": 0,
+        "correct": 0,
+        "ties": 0,
+        "brier": null,
+        "logLoss": null
+      },
+      "fivePlus": {
+        "n": 0,
+        "correct": 0,
+        "ties": 0,
+        "brier": null,
+        "logLoss": null
+      }
+    },
+    "17778": {
+      "zero": {
+        "n": 1,
+        "correct": 1,
+        "ties": 0,
+        "brier": 0.16319391199212058,
+        "logLoss": 0.5174687445654483
+      },
+      "oneToFour": {
+        "n": 2,
+        "correct": 1,
+        "ties": 0,
+        "brier": 0.21928599580272357,
+        "logLoss": 0.6290315157926558
+      },
+      "fivePlus": {
+        "n": 1,
+        "correct": 1,
+        "ties": 0,
+        "brier": 0.1308394042010051,
+        "logLoss": 0.44897398834173324
+      }
+    },
+    "18358": {
+      "zero": {
+        "n": 9,
+        "correct": 3,
+        "ties": 0,
+        "brier": 0.35239327441901536,
+        "logLoss": 0.9272224543664631
+      },
+      "oneToFour": {
+        "n": 12,
+        "correct": 9,
+        "ties": 0,
+        "brier": 0.19740208625658207,
+        "logLoss": 0.5779173471410731
+      },
+      "fivePlus": {
+        "n": 17,
+        "correct": 10,
+        "ties": 0,
+        "brier": 0.26644555408888837,
+        "logLoss": 0.7499860480148122
+      }
+    }
+  },
+  "maps": [
+    {
+      "id": "8160957815",
+      "series": "946734",
+      "versionId": 178,
+      "sourceSha256": "3bfe27bd2cf9c3af32d2b24d8a168918459daccc4f099f8ed6bdffd60980c03e"
+    },
+    {
+      "id": "8161073030",
+      "series": "946734",
+      "versionId": 178,
+      "sourceSha256": "3bfe27bd2cf9c3af32d2b24d8a168918459daccc4f099f8ed6bdffd60980c03e"
+    },
+    {
+      "id": "8162405860",
+      "series": "947009",
+      "versionId": 178,
+      "sourceSha256": "3bfe27bd2cf9c3af32d2b24d8a168918459daccc4f099f8ed6bdffd60980c03e"
+    },
+    {
+      "id": "8162545060",
+      "series": "947009",
+      "versionId": 178,
+      "sourceSha256": "3bfe27bd2cf9c3af32d2b24d8a168918459daccc4f099f8ed6bdffd60980c03e"
+    },
+    {
+      "id": "8162617010",
+      "series": "947009",
+      "versionId": 178,
+      "sourceSha256": "629882e34de909b6e0df5d5f258f2c8421ac42441b5025442c55a7d780e7077b"
+    },
+    {
+      "id": "8165485402",
+      "series": "947761",
+      "versionId": 178,
+      "sourceSha256": "629882e34de909b6e0df5d5f258f2c8421ac42441b5025442c55a7d780e7077b"
+    },
+    {
+      "id": "8165599040",
+      "series": "947761",
+      "versionId": 178,
+      "sourceSha256": "629882e34de909b6e0df5d5f258f2c8421ac42441b5025442c55a7d780e7077b"
+    },
+    {
+      "id": "8165700524",
+      "series": "947761",
+      "versionId": 178,
+      "sourceSha256": "629882e34de909b6e0df5d5f258f2c8421ac42441b5025442c55a7d780e7077b"
+    },
+    {
+      "id": "8167401993",
+      "series": "948154",
+      "versionId": 178,
+      "sourceSha256": "fb7ddab4e40f6fd1e9d7a8e3267f166cba9da15f06fb60b31045ec1034c959fe"
+    },
+    {
+      "id": "8167443870",
+      "series": "948154",
+      "versionId": 178,
+      "sourceSha256": "fb7ddab4e40f6fd1e9d7a8e3267f166cba9da15f06fb60b31045ec1034c959fe"
+    },
+    {
+      "id": "8170565094",
+      "series": "948756",
+      "versionId": 178,
+      "sourceSha256": "fb7ddab4e40f6fd1e9d7a8e3267f166cba9da15f06fb60b31045ec1034c959fe"
+    },
+    {
+      "id": "8170638048",
+      "series": "948756",
+      "versionId": 178,
+      "sourceSha256": "fb7ddab4e40f6fd1e9d7a8e3267f166cba9da15f06fb60b31045ec1034c959fe"
+    },
+    {
+      "id": "8170757557",
+      "series": "948756",
+      "versionId": 178,
+      "sourceSha256": "a2bccf355d91e44ae0db44382a66ea32bcb5d3b94862a9db6922bd1b9c6231ca"
+    },
+    {
+      "id": "8171453902",
+      "series": "948921",
+      "versionId": 178,
+      "sourceSha256": "a2bccf355d91e44ae0db44382a66ea32bcb5d3b94862a9db6922bd1b9c6231ca"
+    },
+    {
+      "id": "8171498115",
+      "series": "948921",
+      "versionId": 178,
+      "sourceSha256": "a2bccf355d91e44ae0db44382a66ea32bcb5d3b94862a9db6922bd1b9c6231ca"
+    },
+    {
+      "id": "8171532827",
+      "series": "948921",
+      "versionId": 178,
+      "sourceSha256": "a2bccf355d91e44ae0db44382a66ea32bcb5d3b94862a9db6922bd1b9c6231ca"
+    },
+    {
+      "id": "8172544928",
+      "series": "949122",
+      "versionId": 178,
+      "sourceSha256": "6b93190ecab62de77aad168408c6c3f0efa17ea51f0ad5e93789588cee336f18"
+    },
+    {
+      "id": "8172612267",
+      "series": "949122",
+      "versionId": 178,
+      "sourceSha256": "6b93190ecab62de77aad168408c6c3f0efa17ea51f0ad5e93789588cee336f18"
+    },
+    {
+      "id": "8172611838",
+      "series": "949139",
+      "versionId": 178,
+      "sourceSha256": "6b93190ecab62de77aad168408c6c3f0efa17ea51f0ad5e93789588cee336f18"
+    },
+    {
+      "id": "8172668232",
+      "series": "949139",
+      "versionId": 178,
+      "sourceSha256": "6b93190ecab62de77aad168408c6c3f0efa17ea51f0ad5e93789588cee336f18"
+    },
+    {
+      "id": "8172841220",
+      "series": "949229",
+      "versionId": 178,
+      "sourceSha256": "ae87eab337ab1ce6dd6fbed37993e50e7bd87c73e1c89cd14a3434e3771092c2"
+    },
+    {
+      "id": "8172888481",
+      "series": "949229",
+      "versionId": 178,
+      "sourceSha256": "ae87eab337ab1ce6dd6fbed37993e50e7bd87c73e1c89cd14a3434e3771092c2"
+    },
+    {
+      "id": "8172933608",
+      "series": "949229",
+      "versionId": 178,
+      "sourceSha256": "ae87eab337ab1ce6dd6fbed37993e50e7bd87c73e1c89cd14a3434e3771092c2"
+    },
+    {
+      "id": "8173077616",
+      "series": "949290",
+      "versionId": 178,
+      "sourceSha256": "ae87eab337ab1ce6dd6fbed37993e50e7bd87c73e1c89cd14a3434e3771092c2"
+    },
+    {
+      "id": "8173127948",
+      "series": "949290",
+      "versionId": 178,
+      "sourceSha256": "98339310decac11893880f9ea2a535eb01e62dcf06e2b6dfab025149ce6d2c06"
+    },
+    {
+      "id": "8173987109",
+      "series": "949465",
+      "versionId": 178,
+      "sourceSha256": "98339310decac11893880f9ea2a535eb01e62dcf06e2b6dfab025149ce6d2c06"
+    },
+    {
+      "id": "8174059005",
+      "series": "949465",
+      "versionId": 178,
+      "sourceSha256": "98339310decac11893880f9ea2a535eb01e62dcf06e2b6dfab025149ce6d2c06"
+    },
+    {
+      "id": "8183642521",
+      "series": "951498",
+      "versionId": 179,
+      "sourceSha256": "98339310decac11893880f9ea2a535eb01e62dcf06e2b6dfab025149ce6d2c06"
+    },
+    {
+      "id": "8183722972",
+      "series": "951498",
+      "versionId": 179,
+      "sourceSha256": "8bd5f0e337eaab9677b82e5c63f5d328643b54f7f9ee99aa13635773488ed7bf"
+    },
+    {
+      "id": "8183837907",
+      "series": "951498",
+      "versionId": 179,
+      "sourceSha256": "8bd5f0e337eaab9677b82e5c63f5d328643b54f7f9ee99aa13635773488ed7bf"
+    },
+    {
+      "id": "8184273990",
+      "series": "951597",
+      "versionId": 179,
+      "sourceSha256": "8bd5f0e337eaab9677b82e5c63f5d328643b54f7f9ee99aa13635773488ed7bf"
+    },
+    {
+      "id": "8184390264",
+      "series": "951597",
+      "versionId": 179,
+      "sourceSha256": "8bd5f0e337eaab9677b82e5c63f5d328643b54f7f9ee99aa13635773488ed7bf"
+    },
+    {
+      "id": "8184590344",
+      "series": "951663",
+      "versionId": 179,
+      "sourceSha256": "c882b7eba8e4661951b1137a6889461900612b2b309f670c75d2430a27b734e4"
+    },
+    {
+      "id": "8184670170",
+      "series": "951663",
+      "versionId": 179,
+      "sourceSha256": "c882b7eba8e4661951b1137a6889461900612b2b309f670c75d2430a27b734e4"
+    },
+    {
+      "id": "8184734925",
+      "series": "951663",
+      "versionId": 179,
+      "sourceSha256": "c882b7eba8e4661951b1137a6889461900612b2b309f670c75d2430a27b734e4"
+    },
+    {
+      "id": "8185278759",
+      "series": "951800",
+      "versionId": 179,
+      "sourceSha256": "c882b7eba8e4661951b1137a6889461900612b2b309f670c75d2430a27b734e4"
+    },
+    {
+      "id": "8185374108",
+      "series": "951800",
+      "versionId": 179,
+      "sourceSha256": "a8224bbdd4352858b48ec0a857a0c3f8231496299fad21aec1e6b6aecd6dcab7"
+    },
+    {
+      "id": "8185600616",
+      "series": "951866",
+      "versionId": 179,
+      "sourceSha256": "a8224bbdd4352858b48ec0a857a0c3f8231496299fad21aec1e6b6aecd6dcab7"
+    },
+    {
+      "id": "8185744704",
+      "series": "951866",
+      "versionId": 179,
+      "sourceSha256": "a8224bbdd4352858b48ec0a857a0c3f8231496299fad21aec1e6b6aecd6dcab7"
+    },
+    {
+      "id": "8186332629",
+      "series": "952017",
+      "versionId": 179,
+      "sourceSha256": "a8224bbdd4352858b48ec0a857a0c3f8231496299fad21aec1e6b6aecd6dcab7"
+    },
+    {
+      "id": "8186454260",
+      "series": "952017",
+      "versionId": 179,
+      "sourceSha256": "7c1c1140198112467d1ce18858062c55bd481c62c77cfff67dfad4b557f606d6"
+    },
+    {
+      "id": "8186524440",
+      "series": "952017",
+      "versionId": 179,
+      "sourceSha256": "7c1c1140198112467d1ce18858062c55bd481c62c77cfff67dfad4b557f606d6"
+    },
+    {
+      "id": "8187313774",
+      "series": "952161",
+      "versionId": 179,
+      "sourceSha256": "7c1c1140198112467d1ce18858062c55bd481c62c77cfff67dfad4b557f606d6"
+    },
+    {
+      "id": "8187522475",
+      "series": "952161",
+      "versionId": 179,
+      "sourceSha256": "7c1c1140198112467d1ce18858062c55bd481c62c77cfff67dfad4b557f606d6"
+    },
+    {
+      "id": "8187668360",
+      "series": "952161",
+      "versionId": 179,
+      "sourceSha256": "6574f5e0ff7b3da1119b37651ae2e12abee00ceab29be05142216bc9b01da7a3"
+    },
+    {
+      "id": "8187804922",
+      "series": "952273",
+      "versionId": 179,
+      "sourceSha256": "6574f5e0ff7b3da1119b37651ae2e12abee00ceab29be05142216bc9b01da7a3"
+    },
+    {
+      "id": "8187923027",
+      "series": "952273",
+      "versionId": 179,
+      "sourceSha256": "6574f5e0ff7b3da1119b37651ae2e12abee00ceab29be05142216bc9b01da7a3"
+    },
+    {
+      "id": "8188051616",
+      "series": "952377",
+      "versionId": 179,
+      "sourceSha256": "6574f5e0ff7b3da1119b37651ae2e12abee00ceab29be05142216bc9b01da7a3"
+    },
+    {
+      "id": "8188122665",
+      "series": "952377",
+      "versionId": 179,
+      "sourceSha256": "6eb1d07bb32242d6689162bf8dd53f058611ad27c09a2cc59923b5c7b0cd4560"
+    },
+    {
+      "id": "8188590279",
+      "series": "952506",
+      "versionId": 179,
+      "sourceSha256": "6eb1d07bb32242d6689162bf8dd53f058611ad27c09a2cc59923b5c7b0cd4560"
+    },
+    {
+      "id": "8188655840",
+      "series": "952506",
+      "versionId": 179,
+      "sourceSha256": "6eb1d07bb32242d6689162bf8dd53f058611ad27c09a2cc59923b5c7b0cd4560"
+    },
+    {
+      "id": "8188734692",
+      "series": "952506",
+      "versionId": 179,
+      "sourceSha256": "6eb1d07bb32242d6689162bf8dd53f058611ad27c09a2cc59923b5c7b0cd4560"
+    },
+    {
+      "id": "8188913379",
+      "series": "952554",
+      "versionId": 179,
+      "sourceSha256": "05683c2cd33f7e0add0f738bf4ee240a8ffd7b369f6703ca5f5cf88facf66d84"
+    },
+    {
+      "id": "8189005792",
+      "series": "952554",
+      "versionId": 179,
+      "sourceSha256": "05683c2cd33f7e0add0f738bf4ee240a8ffd7b369f6703ca5f5cf88facf66d84"
+    },
+    {
+      "id": "8189149640",
+      "series": "952582",
+      "versionId": 179,
+      "sourceSha256": "05683c2cd33f7e0add0f738bf4ee240a8ffd7b369f6703ca5f5cf88facf66d84"
+    },
+    {
+      "id": "8189233392",
+      "series": "952582",
+      "versionId": 179,
+      "sourceSha256": "05683c2cd33f7e0add0f738bf4ee240a8ffd7b369f6703ca5f5cf88facf66d84"
+    },
+    {
+      "id": "8189432866",
+      "series": "952663",
+      "versionId": 179,
+      "sourceSha256": "c7750198a5e76da556e689cf9a5f6a714fdc23fb20cb29b08302e35c32aca727"
+    },
+    {
+      "id": "8189491576",
+      "series": "952663",
+      "versionId": 179,
+      "sourceSha256": "c7750198a5e76da556e689cf9a5f6a714fdc23fb20cb29b08302e35c32aca727"
+    },
+    {
+      "id": "8189554620",
+      "series": "952663",
+      "versionId": 179,
+      "sourceSha256": "c7750198a5e76da556e689cf9a5f6a714fdc23fb20cb29b08302e35c32aca727"
+    },
+    {
+      "id": "8189952576",
+      "series": "952776",
+      "versionId": 179,
+      "sourceSha256": "c7750198a5e76da556e689cf9a5f6a714fdc23fb20cb29b08302e35c32aca727"
+    },
+    {
+      "id": "8190011384",
+      "series": "952776",
+      "versionId": 179,
+      "sourceSha256": "63900541d1fbdadad67ee806056db15df2cccace338bec647f25a894589e072c"
+    },
+    {
+      "id": "8190194573",
+      "series": "952804",
+      "versionId": 179,
+      "sourceSha256": "63900541d1fbdadad67ee806056db15df2cccace338bec647f25a894589e072c"
+    },
+    {
+      "id": "8190294076",
+      "series": "952804",
+      "versionId": 179,
+      "sourceSha256": "63900541d1fbdadad67ee806056db15df2cccace338bec647f25a894589e072c"
+    },
+    {
+      "id": "8190432750",
+      "series": "952804",
+      "versionId": 179,
+      "sourceSha256": "63900541d1fbdadad67ee806056db15df2cccace338bec647f25a894589e072c"
+    },
+    {
+      "id": "8190531017",
+      "series": "952856",
+      "versionId": 179,
+      "sourceSha256": "4703bc76fcc2787416c8483ffa53755f4194c33faccae49064f4a2ac6c68a966"
+    },
+    {
+      "id": "8190630231",
+      "series": "952856",
+      "versionId": 179,
+      "sourceSha256": "4703bc76fcc2787416c8483ffa53755f4194c33faccae49064f4a2ac6c68a966"
+    },
+    {
+      "id": "8190784614",
+      "series": "952910",
+      "versionId": 179,
+      "sourceSha256": "4703bc76fcc2787416c8483ffa53755f4194c33faccae49064f4a2ac6c68a966"
+    },
+    {
+      "id": "8190845902",
+      "series": "952910",
+      "versionId": 179,
+      "sourceSha256": "4703bc76fcc2787416c8483ffa53755f4194c33faccae49064f4a2ac6c68a966"
+    },
+    {
+      "id": "8191296542",
+      "series": "953019",
+      "versionId": 179,
+      "sourceSha256": "fe108bf4744f18fe4d0d5509b59f5a0166e9d6d0614408c1feaf06c436c2dd74"
+    },
+    {
+      "id": "8191350491",
+      "series": "953019",
+      "versionId": 179,
+      "sourceSha256": "fe108bf4744f18fe4d0d5509b59f5a0166e9d6d0614408c1feaf06c436c2dd74"
+    },
+    {
+      "id": "8191531686",
+      "series": "953044",
+      "versionId": 179,
+      "sourceSha256": "fe108bf4744f18fe4d0d5509b59f5a0166e9d6d0614408c1feaf06c436c2dd74"
+    },
+    {
+      "id": "8191660167",
+      "series": "953044",
+      "versionId": 179,
+      "sourceSha256": "fe108bf4744f18fe4d0d5509b59f5a0166e9d6d0614408c1feaf06c436c2dd74"
+    },
+    {
+      "id": "8191838350",
+      "series": "953101",
+      "versionId": 179,
+      "sourceSha256": "2aee3cef8a48a88555f170ecc6b4d4dcadea77f8d1e7f030ffa194ddbc9c37a7"
+    },
+    {
+      "id": "8191952054",
+      "series": "953101",
+      "versionId": 179,
+      "sourceSha256": "2aee3cef8a48a88555f170ecc6b4d4dcadea77f8d1e7f030ffa194ddbc9c37a7"
+    },
+    {
+      "id": "8192113171",
+      "series": "953172",
+      "versionId": 179,
+      "sourceSha256": "2aee3cef8a48a88555f170ecc6b4d4dcadea77f8d1e7f030ffa194ddbc9c37a7"
+    },
+    {
+      "id": "8192174540",
+      "series": "953172",
+      "versionId": 179,
+      "sourceSha256": "2aee3cef8a48a88555f170ecc6b4d4dcadea77f8d1e7f030ffa194ddbc9c37a7"
+    },
+    {
+      "id": "8192617618",
+      "series": "953266",
+      "versionId": 179,
+      "sourceSha256": "095a318c22f42f2734633df53f836e6b2f9ba95737741aeea3b83c4df9c545ba"
+    },
+    {
+      "id": "8192678156",
+      "series": "953266",
+      "versionId": 179,
+      "sourceSha256": "095a318c22f42f2734633df53f836e6b2f9ba95737741aeea3b83c4df9c545ba"
+    },
+    {
+      "id": "8192853077",
+      "series": "953308",
+      "versionId": 179,
+      "sourceSha256": "095a318c22f42f2734633df53f836e6b2f9ba95737741aeea3b83c4df9c545ba"
+    },
+    {
+      "id": "8192947707",
+      "series": "953308",
+      "versionId": 179,
+      "sourceSha256": "095a318c22f42f2734633df53f836e6b2f9ba95737741aeea3b83c4df9c545ba"
+    },
+    {
+      "id": "8193165788",
+      "series": "953368",
+      "versionId": 179,
+      "sourceSha256": "43abd492b295b58681002a9ce8554533840b4370218fa1e0910853aaac15786f"
+    },
+    {
+      "id": "8193280233",
+      "series": "953368",
+      "versionId": 179,
+      "sourceSha256": "43abd492b295b58681002a9ce8554533840b4370218fa1e0910853aaac15786f"
+    },
+    {
+      "id": "8193365045",
+      "series": "953368",
+      "versionId": 179,
+      "sourceSha256": "43abd492b295b58681002a9ce8554533840b4370218fa1e0910853aaac15786f"
+    },
+    {
+      "id": "8193463396",
+      "series": "953436",
+      "versionId": 179,
+      "sourceSha256": "43abd492b295b58681002a9ce8554533840b4370218fa1e0910853aaac15786f"
+    },
+    {
+      "id": "8193515068",
+      "series": "953436",
+      "versionId": 179,
+      "sourceSha256": "92b18ac6c6c4b7197367bba447033c978f9d2a0a375c601ff10129a72d859478"
+    },
+    {
+      "id": "8193562371",
+      "series": "953436",
+      "versionId": 179,
+      "sourceSha256": "92b18ac6c6c4b7197367bba447033c978f9d2a0a375c601ff10129a72d859478"
+    },
+    {
+      "id": "8195843134",
+      "series": "953894",
+      "versionId": 179,
+      "sourceSha256": "92b18ac6c6c4b7197367bba447033c978f9d2a0a375c601ff10129a72d859478"
+    },
+    {
+      "id": "8196015197",
+      "series": "953894",
+      "versionId": 179,
+      "sourceSha256": "92b18ac6c6c4b7197367bba447033c978f9d2a0a375c601ff10129a72d859478"
+    },
+    {
+      "id": "8196103081",
+      "series": "953894",
+      "versionId": 179,
+      "sourceSha256": "975dc31d1b24af32f49745f81c8533b001c72b9b443d10b184157e16b2e0f8d0"
+    },
+    {
+      "id": "8196288391",
+      "series": "953997",
+      "versionId": 179,
+      "sourceSha256": "975dc31d1b24af32f49745f81c8533b001c72b9b443d10b184157e16b2e0f8d0"
+    },
+    {
+      "id": "8196380751",
+      "series": "953997",
+      "versionId": 179,
+      "sourceSha256": "975dc31d1b24af32f49745f81c8533b001c72b9b443d10b184157e16b2e0f8d0"
+    },
+    {
+      "id": "8196485303",
+      "series": "953997",
+      "versionId": 179,
+      "sourceSha256": "975dc31d1b24af32f49745f81c8533b001c72b9b443d10b184157e16b2e0f8d0"
+    },
+    {
+      "id": "8197311299",
+      "series": "954165",
+      "versionId": 179,
+      "sourceSha256": "86850448e784982d0782037dc52bbe499efd8c41b4525a14e9a0bf26fbe05118"
+    },
+    {
+      "id": "8197456312",
+      "series": "954165",
+      "versionId": 179,
+      "sourceSha256": "86850448e784982d0782037dc52bbe499efd8c41b4525a14e9a0bf26fbe05118"
+    },
+    {
+      "id": "8343373163",
+      "series": "987267",
+      "versionId": 180,
+      "sourceSha256": "09318b2af8652d90f0a07624bb352d12251b1bc60c18f619ed30f707cba763ac"
+    },
+    {
+      "id": "8343426799",
+      "series": "987267",
+      "versionId": 180,
+      "sourceSha256": "09318b2af8652d90f0a07624bb352d12251b1bc60c18f619ed30f707cba763ac"
+    },
+    {
+      "id": "8343373252",
+      "series": "987268",
+      "versionId": 180,
+      "sourceSha256": "09318b2af8652d90f0a07624bb352d12251b1bc60c18f619ed30f707cba763ac"
+    },
+    {
+      "id": "8343435301",
+      "series": "987268",
+      "versionId": 180,
+      "sourceSha256": "09318b2af8652d90f0a07624bb352d12251b1bc60c18f619ed30f707cba763ac"
+    },
+    {
+      "id": "8343485696",
+      "series": "987279",
+      "versionId": 180,
+      "sourceSha256": "fc0ff3fcd1083669173ed0a942821c8b3d7855e18ad44f45430f55ec68125943"
+    },
+    {
+      "id": "8343556598",
+      "series": "987279",
+      "versionId": 180,
+      "sourceSha256": "fc0ff3fcd1083669173ed0a942821c8b3d7855e18ad44f45430f55ec68125943"
+    },
+    {
+      "id": "8343631881",
+      "series": "987279",
+      "versionId": 180,
+      "sourceSha256": "fc0ff3fcd1083669173ed0a942821c8b3d7855e18ad44f45430f55ec68125943"
+    },
+    {
+      "id": "8343509938",
+      "series": "987281",
+      "versionId": 180,
+      "sourceSha256": "fc0ff3fcd1083669173ed0a942821c8b3d7855e18ad44f45430f55ec68125943"
+    },
+    {
+      "id": "8343581768",
+      "series": "987281",
+      "versionId": 180,
+      "sourceSha256": "5821565676cb49363e83ae06d5a20f4870536515fa06d1e7ae889c39a022ee88"
+    },
+    {
+      "id": "8343640986",
+      "series": "987281",
+      "versionId": 180,
+      "sourceSha256": "5821565676cb49363e83ae06d5a20f4870536515fa06d1e7ae889c39a022ee88"
+    },
+    {
+      "id": "8343705315",
+      "series": "987320",
+      "versionId": 180,
+      "sourceSha256": "5821565676cb49363e83ae06d5a20f4870536515fa06d1e7ae889c39a022ee88"
+    },
+    {
+      "id": "8343820821",
+      "series": "987320",
+      "versionId": 180,
+      "sourceSha256": "5821565676cb49363e83ae06d5a20f4870536515fa06d1e7ae889c39a022ee88"
+    },
+    {
+      "id": "8343936640",
+      "series": "987320",
+      "versionId": 180,
+      "sourceSha256": "2b2ebe4cef83da6ce41ec89942481894f0eaf21bc8ababf962e3f3c3f652ab20"
+    },
+    {
+      "id": "8343717060",
+      "series": "987323",
+      "versionId": 180,
+      "sourceSha256": "2b2ebe4cef83da6ce41ec89942481894f0eaf21bc8ababf962e3f3c3f652ab20"
+    },
+    {
+      "id": "8343813326",
+      "series": "987323",
+      "versionId": 180,
+      "sourceSha256": "2b2ebe4cef83da6ce41ec89942481894f0eaf21bc8ababf962e3f3c3f652ab20"
+    },
+    {
+      "id": "8343915886",
+      "series": "987323",
+      "versionId": 180,
+      "sourceSha256": "2b2ebe4cef83da6ce41ec89942481894f0eaf21bc8ababf962e3f3c3f652ab20"
+    },
+    {
+      "id": "8344009421",
+      "series": "987391",
+      "versionId": 180,
+      "sourceSha256": "c70ffc1bb4cd79de17bd638c1a3156c15607901d92b00803bcc0cf6d0ae83a33"
+    },
+    {
+      "id": "8344105841",
+      "series": "987391",
+      "versionId": 180,
+      "sourceSha256": "c70ffc1bb4cd79de17bd638c1a3156c15607901d92b00803bcc0cf6d0ae83a33"
+    },
+    {
+      "id": "8344181922",
+      "series": "987391",
+      "versionId": 180,
+      "sourceSha256": "c70ffc1bb4cd79de17bd638c1a3156c15607901d92b00803bcc0cf6d0ae83a33"
+    },
+    {
+      "id": "8344851788",
+      "series": "987578",
+      "versionId": 180,
+      "sourceSha256": "c70ffc1bb4cd79de17bd638c1a3156c15607901d92b00803bcc0cf6d0ae83a33"
+    },
+    {
+      "id": "8344929486",
+      "series": "987578",
+      "versionId": 180,
+      "sourceSha256": "4d1edc74e58294151023b5daf7d83428c3214ae51cbe64de41f1f1f8a0382a57"
+    },
+    {
+      "id": "8344851804",
+      "series": "987579",
+      "versionId": 180,
+      "sourceSha256": "4d1edc74e58294151023b5daf7d83428c3214ae51cbe64de41f1f1f8a0382a57"
+    },
+    {
+      "id": "8344921523",
+      "series": "987579",
+      "versionId": 180,
+      "sourceSha256": "4d1edc74e58294151023b5daf7d83428c3214ae51cbe64de41f1f1f8a0382a57"
+    },
+    {
+      "id": "8344986665",
+      "series": "987609",
+      "versionId": 180,
+      "sourceSha256": "4d1edc74e58294151023b5daf7d83428c3214ae51cbe64de41f1f1f8a0382a57"
+    },
+    {
+      "id": "8345062950",
+      "series": "987609",
+      "versionId": 180,
+      "sourceSha256": "4d5e03acbb1ed85215a3ee0b4f81cd6a39f2866506ef298f06355b84495067cb"
+    },
+    {
+      "id": "8345152574",
+      "series": "987609",
+      "versionId": 180,
+      "sourceSha256": "4d5e03acbb1ed85215a3ee0b4f81cd6a39f2866506ef298f06355b84495067cb"
+    },
+    {
+      "id": "8345002924",
+      "series": "987620",
+      "versionId": 180,
+      "sourceSha256": "4d5e03acbb1ed85215a3ee0b4f81cd6a39f2866506ef298f06355b84495067cb"
+    },
+    {
+      "id": "8345073843",
+      "series": "987620",
+      "versionId": 180,
+      "sourceSha256": "4d5e03acbb1ed85215a3ee0b4f81cd6a39f2866506ef298f06355b84495067cb"
+    },
+    {
+      "id": "8345140225",
+      "series": "987648",
+      "versionId": 180,
+      "sourceSha256": "99b4c572df542cc199a6d674fa01251849fcfba371814385aa64c001f200a421"
+    },
+    {
+      "id": "8345245687",
+      "series": "987648",
+      "versionId": 180,
+      "sourceSha256": "99b4c572df542cc199a6d674fa01251849fcfba371814385aa64c001f200a421"
+    },
+    {
+      "id": "8345336921",
+      "series": "987648",
+      "versionId": 180,
+      "sourceSha256": "99b4c572df542cc199a6d674fa01251849fcfba371814385aa64c001f200a421"
+    },
+    {
+      "id": "8345242715",
+      "series": "987678",
+      "versionId": 180,
+      "sourceSha256": "99b4c572df542cc199a6d674fa01251849fcfba371814385aa64c001f200a421"
+    },
+    {
+      "id": "8345339046",
+      "series": "987678",
+      "versionId": 180,
+      "sourceSha256": "3e07ecca27441048887a45f21fd3e8b00d0a483b4c0e0bb94c77b9a9a732ddce"
+    },
+    {
+      "id": "8346288771",
+      "series": "987931",
+      "versionId": 180,
+      "sourceSha256": "3e07ecca27441048887a45f21fd3e8b00d0a483b4c0e0bb94c77b9a9a732ddce"
+    },
+    {
+      "id": "8346321736",
+      "series": "987931",
+      "versionId": 180,
+      "sourceSha256": "3e07ecca27441048887a45f21fd3e8b00d0a483b4c0e0bb94c77b9a9a732ddce"
+    },
+    {
+      "id": "8346288794",
+      "series": "987932",
+      "versionId": 180,
+      "sourceSha256": "3e07ecca27441048887a45f21fd3e8b00d0a483b4c0e0bb94c77b9a9a732ddce"
+    },
+    {
+      "id": "8346334592",
+      "series": "987932",
+      "versionId": 180,
+      "sourceSha256": "4e48eb195e90958f68982649bb9218eb4936548bbe60c299ed0f8264b0775bfe"
+    },
+    {
+      "id": "8346376080",
+      "series": "987941",
+      "versionId": 180,
+      "sourceSha256": "4e48eb195e90958f68982649bb9218eb4936548bbe60c299ed0f8264b0775bfe"
+    },
+    {
+      "id": "8346422039",
+      "series": "987941",
+      "versionId": 180,
+      "sourceSha256": "4e48eb195e90958f68982649bb9218eb4936548bbe60c299ed0f8264b0775bfe"
+    },
+    {
+      "id": "8346379709",
+      "series": "987942",
+      "versionId": 180,
+      "sourceSha256": "4e48eb195e90958f68982649bb9218eb4936548bbe60c299ed0f8264b0775bfe"
+    },
+    {
+      "id": "8346430978",
+      "series": "987942",
+      "versionId": 180,
+      "sourceSha256": "69e6c8117dabb111224ec7e80aa8a1f1cbff8a85d479bd368463de3648923c11"
+    },
+    {
+      "id": "8346490774",
+      "series": "987956",
+      "versionId": 180,
+      "sourceSha256": "69e6c8117dabb111224ec7e80aa8a1f1cbff8a85d479bd368463de3648923c11"
+    },
+    {
+      "id": "8346579796",
+      "series": "987956",
+      "versionId": 180,
+      "sourceSha256": "69e6c8117dabb111224ec7e80aa8a1f1cbff8a85d479bd368463de3648923c11"
+    },
+    {
+      "id": "8346502952",
+      "series": "987957",
+      "versionId": 180,
+      "sourceSha256": "69e6c8117dabb111224ec7e80aa8a1f1cbff8a85d479bd368463de3648923c11"
+    },
+    {
+      "id": "8346565970",
+      "series": "987957",
+      "versionId": 180,
+      "sourceSha256": "20a76f638d1ea1c34fb10485f95b275804f8fc246a36a01edae5e151f4758780"
+    },
+    {
+      "id": "8346681807",
+      "series": "987996",
+      "versionId": 180,
+      "sourceSha256": "20a76f638d1ea1c34fb10485f95b275804f8fc246a36a01edae5e151f4758780"
+    },
+    {
+      "id": "8346775035",
+      "series": "987996",
+      "versionId": 180,
+      "sourceSha256": "20a76f638d1ea1c34fb10485f95b275804f8fc246a36a01edae5e151f4758780"
+    },
+    {
+      "id": "8346893969",
+      "series": "987996",
+      "versionId": 180,
+      "sourceSha256": "20a76f638d1ea1c34fb10485f95b275804f8fc246a36a01edae5e151f4758780"
+    },
+    {
+      "id": "8347555793",
+      "series": "988164",
+      "versionId": 180,
+      "sourceSha256": "6f1846c6fbf2643a35c803c4f1192a6c9ada8ad4cc25705e54774088e6c2f945"
+    },
+    {
+      "id": "8347598015",
+      "series": "988164",
+      "versionId": 180,
+      "sourceSha256": "6f1846c6fbf2643a35c803c4f1192a6c9ada8ad4cc25705e54774088e6c2f945"
+    },
+    {
+      "id": "8347555803",
+      "series": "988165",
+      "versionId": 180,
+      "sourceSha256": "6f1846c6fbf2643a35c803c4f1192a6c9ada8ad4cc25705e54774088e6c2f945"
+    },
+    {
+      "id": "8347599405",
+      "series": "988165",
+      "versionId": 180,
+      "sourceSha256": "6f1846c6fbf2643a35c803c4f1192a6c9ada8ad4cc25705e54774088e6c2f945"
+    },
+    {
+      "id": "8347641930",
+      "series": "988169",
+      "versionId": 180,
+      "sourceSha256": "f3bac93f412f6c6a90cd969d7c1ce1955302557fc34254d9e50f7f0368836ada"
+    },
+    {
+      "id": "8347720251",
+      "series": "988169",
+      "versionId": 180,
+      "sourceSha256": "f3bac93f412f6c6a90cd969d7c1ce1955302557fc34254d9e50f7f0368836ada"
+    },
+    {
+      "id": "8347662424",
+      "series": "988173",
+      "versionId": 180,
+      "sourceSha256": "f3bac93f412f6c6a90cd969d7c1ce1955302557fc34254d9e50f7f0368836ada"
+    },
+    {
+      "id": "8347728041",
+      "series": "988173",
+      "versionId": 180,
+      "sourceSha256": "f3bac93f412f6c6a90cd969d7c1ce1955302557fc34254d9e50f7f0368836ada"
+    },
+    {
+      "id": "8347812621",
+      "series": "988173",
+      "versionId": 180,
+      "sourceSha256": "9d09d65469d1c7b1a311d083980da548c3573351a191ab34dc8551fbd2102042"
+    },
+    {
+      "id": "8347800900",
+      "series": "988193",
+      "versionId": 180,
+      "sourceSha256": "9d09d65469d1c7b1a311d083980da548c3573351a191ab34dc8551fbd2102042"
+    },
+    {
+      "id": "8347888740",
+      "series": "988193",
+      "versionId": 180,
+      "sourceSha256": "9d09d65469d1c7b1a311d083980da548c3573351a191ab34dc8551fbd2102042"
+    },
+    {
+      "id": "8347988030",
+      "series": "988193",
+      "versionId": 180,
+      "sourceSha256": "9d09d65469d1c7b1a311d083980da548c3573351a191ab34dc8551fbd2102042"
+    },
+    {
+      "id": "8347930251",
+      "series": "988228",
+      "versionId": 180,
+      "sourceSha256": "1a031eb3091765e51f2fcb32a6cfd02823bc4be7991217252e57207d687b4a0d"
+    },
+    {
+      "id": "8348061758",
+      "series": "988228",
+      "versionId": 180,
+      "sourceSha256": "1a031eb3091765e51f2fcb32a6cfd02823bc4be7991217252e57207d687b4a0d"
+    },
+    {
+      "id": "8348169109",
+      "series": "988228",
+      "versionId": 180,
+      "sourceSha256": "1a031eb3091765e51f2fcb32a6cfd02823bc4be7991217252e57207d687b4a0d"
+    },
+    {
+      "id": "8348814462",
+      "series": "988399",
+      "versionId": 180,
+      "sourceSha256": "1a031eb3091765e51f2fcb32a6cfd02823bc4be7991217252e57207d687b4a0d"
+    },
+    {
+      "id": "8348856467",
+      "series": "988399",
+      "versionId": 180,
+      "sourceSha256": "a3962472830ea19a22429d78df9eddd8f2839bd55cf0308e5c61894104e557e0"
+    },
+    {
+      "id": "8348928549",
+      "series": "988399",
+      "versionId": 180,
+      "sourceSha256": "a3962472830ea19a22429d78df9eddd8f2839bd55cf0308e5c61894104e557e0"
+    },
+    {
+      "id": "8348987197",
+      "series": "988413",
+      "versionId": 180,
+      "sourceSha256": "a3962472830ea19a22429d78df9eddd8f2839bd55cf0308e5c61894104e557e0"
+    },
+    {
+      "id": "8349062942",
+      "series": "988413",
+      "versionId": 180,
+      "sourceSha256": "a3962472830ea19a22429d78df9eddd8f2839bd55cf0308e5c61894104e557e0"
+    },
+    {
+      "id": "8349178884",
+      "series": "988439",
+      "versionId": 180,
+      "sourceSha256": "4d5bc34f51487443bb89a6cb1fde50a02ff70152c7530ac76dfa07f8cf84436d"
+    },
+    {
+      "id": "8349274933",
+      "series": "988439",
+      "versionId": 180,
+      "sourceSha256": "4d5bc34f51487443bb89a6cb1fde50a02ff70152c7530ac76dfa07f8cf84436d"
+    },
+    {
+      "id": "8349374547",
+      "series": "988439",
+      "versionId": 180,
+      "sourceSha256": "4d5bc34f51487443bb89a6cb1fde50a02ff70152c7530ac76dfa07f8cf84436d"
+    },
+    {
+      "id": "8350065447",
+      "series": "988592",
+      "versionId": 180,
+      "sourceSha256": "4d5bc34f51487443bb89a6cb1fde50a02ff70152c7530ac76dfa07f8cf84436d"
+    },
+    {
+      "id": "8350133577",
+      "series": "988592",
+      "versionId": 180,
+      "sourceSha256": "a0d2e5f1b16c7af5ca750c7566ae7936661ee150023277a41ef13cacd0c7fb70"
+    },
+    {
+      "id": "8350191116",
+      "series": "988592",
+      "versionId": 180,
+      "sourceSha256": "a0d2e5f1b16c7af5ca750c7566ae7936661ee150023277a41ef13cacd0c7fb70"
+    },
+    {
+      "id": "8350256686",
+      "series": "988606",
+      "versionId": 180,
+      "sourceSha256": "a0d2e5f1b16c7af5ca750c7566ae7936661ee150023277a41ef13cacd0c7fb70"
+    },
+    {
+      "id": "8350324469",
+      "series": "988606",
+      "versionId": 180,
+      "sourceSha256": "a0d2e5f1b16c7af5ca750c7566ae7936661ee150023277a41ef13cacd0c7fb70"
+    },
+    {
+      "id": "8350406925",
+      "series": "988606",
+      "versionId": 180,
+      "sourceSha256": "f42038a500b213cd777935ea5453d85129ff3c1b80ce20e0278a348b7b336ef0"
+    },
+    {
+      "id": "8350525703",
+      "series": "988675",
+      "versionId": 180,
+      "sourceSha256": "f42038a500b213cd777935ea5453d85129ff3c1b80ce20e0278a348b7b336ef0"
+    },
+    {
+      "id": "8350615853",
+      "series": "988675",
+      "versionId": 180,
+      "sourceSha256": "f42038a500b213cd777935ea5453d85129ff3c1b80ce20e0278a348b7b336ef0"
+    },
+    {
+      "id": "8350698344",
+      "series": "988675",
+      "versionId": 180,
+      "sourceSha256": "f42038a500b213cd777935ea5453d85129ff3c1b80ce20e0278a348b7b336ef0"
+    },
+    {
+      "id": "8351333765",
+      "series": "988891",
+      "versionId": 180,
+      "sourceSha256": "70b29088fd4bf10cb1c2562af040f8cba8d468e0641819645b9716bb48525bbf"
+    },
+    {
+      "id": "8351376797",
+      "series": "988891",
+      "versionId": 180,
+      "sourceSha256": "70b29088fd4bf10cb1c2562af040f8cba8d468e0641819645b9716bb48525bbf"
+    },
+    {
+      "id": "8351581412",
+      "series": "988911",
+      "versionId": 180,
+      "sourceSha256": "70b29088fd4bf10cb1c2562af040f8cba8d468e0641819645b9716bb48525bbf"
+    },
+    {
+      "id": "8351671662",
+      "series": "988911",
+      "versionId": 180,
+      "sourceSha256": "70b29088fd4bf10cb1c2562af040f8cba8d468e0641819645b9716bb48525bbf"
+    },
+    {
+      "id": "8351766645",
+      "series": "988960",
+      "versionId": 180,
+      "sourceSha256": "1d840622109440d6dfe69b2df80a5df508f264bb475d98f03657a926448f9e99"
+    },
+    {
+      "id": "8351873273",
+      "series": "988960",
+      "versionId": 180,
+      "sourceSha256": "1d840622109440d6dfe69b2df80a5df508f264bb475d98f03657a926448f9e99"
+    },
+    {
+      "id": "8351977685",
+      "series": "988960",
+      "versionId": 180,
+      "sourceSha256": "1d840622109440d6dfe69b2df80a5df508f264bb475d98f03657a926448f9e99"
+    },
+    {
+      "id": "8352813519",
+      "series": "989150",
+      "versionId": 180,
+      "sourceSha256": "1d840622109440d6dfe69b2df80a5df508f264bb475d98f03657a926448f9e99"
+    },
+    {
+      "id": "8352883265",
+      "series": "989150",
+      "versionId": 180,
+      "sourceSha256": "2fc19161761fc9eca3134abda81d32afc08188df4498eec9c044b539f8ad70e1"
+    },
+    {
+      "id": "8352960592",
+      "series": "989168",
+      "versionId": 180,
+      "sourceSha256": "2fc19161761fc9eca3134abda81d32afc08188df4498eec9c044b539f8ad70e1"
+    },
+    {
+      "id": "8353058756",
+      "series": "989168",
+      "versionId": 180,
+      "sourceSha256": "2fc19161761fc9eca3134abda81d32afc08188df4498eec9c044b539f8ad70e1"
+    },
+    {
+      "id": "8354175878",
+      "series": "989471",
+      "versionId": 180,
+      "sourceSha256": "2fc19161761fc9eca3134abda81d32afc08188df4498eec9c044b539f8ad70e1"
+    },
+    {
+      "id": "8354257768",
+      "series": "989471",
+      "versionId": 180,
+      "sourceSha256": "82f5e10759c3836b31e7cb583c9094b36306b6542601b7bd4691bc54a6970e7d"
+    }
+  ],
+  "rows": [
+    {
+      "series": "946734",
+      "league": "17417",
+      "firstMap": "8160957815",
+      "cutoffUtc": "2025-02-05T17:29:52.000Z",
+      "patch": "7.37e",
+      "versionId": 178,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "maps": 0
+        },
+        {
+          "accountId": "480412663",
+          "maps": 0
+        },
+        {
+          "accountId": "165564598",
+          "maps": 0
+        },
+        {
+          "accountId": "317880638",
+          "maps": 0
+        },
+        {
+          "accountId": "431770905",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "185908355",
+          "maps": 0
+        },
+        {
+          "accountId": "137129583",
+          "maps": 0
+        },
+        {
+          "accountId": "145957968",
+          "maps": 0
+        },
+        {
+          "accountId": "138543123",
+          "maps": 0
+        },
+        {
+          "accountId": "76904792",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.47223127251293967,
+      "teamAWon": true
+    },
+    {
+      "series": "947009",
+      "league": "17417",
+      "firstMap": "8162405860",
+      "cutoffUtc": "2025-02-06T18:22:49.000Z",
+      "patch": "7.37e",
+      "versionId": 178,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "maps": 2
+        },
+        {
+          "accountId": "480412663",
+          "maps": 2
+        },
+        {
+          "accountId": "165564598",
+          "maps": 2
+        },
+        {
+          "accountId": "317880638",
+          "maps": 2
+        },
+        {
+          "accountId": "431770905",
+          "maps": 2
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "10366616",
+          "maps": 0
+        },
+        {
+          "accountId": "100058342",
+          "maps": 0
+        },
+        {
+          "accountId": "898455820",
+          "maps": 0
+        },
+        {
+          "accountId": "183719386",
+          "maps": 0
+        },
+        {
+          "accountId": "25907144",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.39587634135244826,
+      "teamAWon": false
+    },
+    {
+      "series": "947761",
+      "league": "17770",
+      "firstMap": "8165485402",
+      "cutoffUtc": "2025-02-08T19:31:24.000Z",
+      "patch": "7.37e",
+      "versionId": 178,
+      "teamA": [
+        {
+          "accountId": "363758022",
+          "maps": 0
+        },
+        {
+          "accountId": "383867949",
+          "maps": 0
+        },
+        {
+          "accountId": "352623024",
+          "maps": 0
+        },
+        {
+          "accountId": "85696663",
+          "maps": 0
+        },
+        {
+          "accountId": "186837494",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "177953305",
+          "maps": 0
+        },
+        {
+          "accountId": "399920568",
+          "maps": 0
+        },
+        {
+          "accountId": "155332459",
+          "maps": 0
+        },
+        {
+          "accountId": "138177198",
+          "maps": 0
+        },
+        {
+          "accountId": "425588742",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.30198694799978026,
+      "teamAWon": false
+    },
+    {
+      "series": "948154",
+      "league": "17770",
+      "firstMap": "8167401993",
+      "cutoffUtc": "2025-02-09T23:30:11.000Z",
+      "patch": "7.37e",
+      "versionId": 178,
+      "teamA": [
+        {
+          "accountId": "155332459",
+          "maps": 3
+        },
+        {
+          "accountId": "399920568",
+          "maps": 3
+        },
+        {
+          "accountId": "177953305",
+          "maps": 3
+        },
+        {
+          "accountId": "425588742",
+          "maps": 3
+        },
+        {
+          "accountId": "138177198",
+          "maps": 3
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "349310876",
+          "maps": 0
+        },
+        {
+          "accountId": "1031547092",
+          "maps": 0
+        },
+        {
+          "accountId": "352545711",
+          "maps": 0
+        },
+        {
+          "accountId": "164685175",
+          "maps": 0
+        },
+        {
+          "accountId": "308163407",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.6382827012693406,
+      "teamAWon": false
+    },
+    {
+      "series": "948756",
+      "league": "17775",
+      "firstMap": "8170565094",
+      "cutoffUtc": "2025-02-12T11:31:57.000Z",
+      "patch": "7.37e",
+      "versionId": 178,
+      "teamA": [
+        {
+          "accountId": "104334048",
+          "maps": 0
+        },
+        {
+          "accountId": "72393079",
+          "maps": 0
+        },
+        {
+          "accountId": "138880576",
+          "maps": 0
+        },
+        {
+          "accountId": "115464954",
+          "maps": 0
+        },
+        {
+          "accountId": "241519559",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "94786276",
+          "maps": 0
+        },
+        {
+          "accountId": "375507918",
+          "maps": 0
+        },
+        {
+          "accountId": "919735867",
+          "maps": 0
+        },
+        {
+          "accountId": "88271237",
+          "maps": 0
+        },
+        {
+          "accountId": "94296097",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.41327638416203727,
+      "teamAWon": true
+    },
+    {
+      "series": "948921",
+      "league": "17778",
+      "firstMap": "8171453902",
+      "cutoffUtc": "2025-02-13T00:33:34.000Z",
+      "patch": "7.37e",
+      "versionId": 178,
+      "teamA": [
+        {
+          "accountId": "138177198",
+          "maps": 5
+        },
+        {
+          "accountId": "399920568",
+          "maps": 5
+        },
+        {
+          "accountId": "177953305",
+          "maps": 5
+        },
+        {
+          "accountId": "155332459",
+          "maps": 5
+        },
+        {
+          "accountId": "425588742",
+          "maps": 5
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "349310876",
+          "maps": 2
+        },
+        {
+          "accountId": "352545711",
+          "maps": 2
+        },
+        {
+          "accountId": "164685175",
+          "maps": 2
+        },
+        {
+          "accountId": "1031547092",
+          "maps": 2
+        },
+        {
+          "accountId": "308163407",
+          "maps": 2
+        }
+      ],
+      "minimum": 2,
+      "probability": 0.6382827012693406,
+      "teamAWon": true
+    },
+    {
+      "series": "949122",
+      "league": "17768",
+      "firstMap": "8172544928",
+      "cutoffUtc": "2025-02-13T19:32:07.000Z",
+      "patch": "7.37e",
+      "versionId": 178,
+      "teamA": [
+        {
+          "accountId": "94786276",
+          "maps": 3
+        },
+        {
+          "accountId": "88271237",
+          "maps": 3
+        },
+        {
+          "accountId": "375507918",
+          "maps": 3
+        },
+        {
+          "accountId": "919735867",
+          "maps": 3
+        },
+        {
+          "accountId": "94296097",
+          "maps": 3
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "206642367",
+          "maps": 0
+        },
+        {
+          "accountId": "111620041",
+          "maps": 0
+        },
+        {
+          "accountId": "140297552",
+          "maps": 0
+        },
+        {
+          "accountId": "101356886",
+          "maps": 0
+        },
+        {
+          "accountId": "152168157",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.40674293527405136,
+      "teamAWon": false
+    },
+    {
+      "series": "949139",
+      "league": "17778",
+      "firstMap": "8172611838",
+      "cutoffUtc": "2025-02-13T20:38:15.000Z",
+      "patch": "7.37e",
+      "versionId": 178,
+      "teamA": [
+        {
+          "accountId": "125995177",
+          "maps": 0
+        },
+        {
+          "accountId": "180775030",
+          "maps": 0
+        },
+        {
+          "accountId": "86822085",
+          "maps": 0
+        },
+        {
+          "accountId": "250199344",
+          "maps": 0
+        },
+        {
+          "accountId": "107579895",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "81475303",
+          "maps": 0
+        },
+        {
+          "accountId": "154974246",
+          "maps": 0
+        },
+        {
+          "accountId": "90423751",
+          "maps": 0
+        },
+        {
+          "accountId": "191362875",
+          "maps": 0
+        },
+        {
+          "accountId": "160119017",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.40397266243165586,
+      "teamAWon": false
+    },
+    {
+      "series": "949229",
+      "league": "17778",
+      "firstMap": "8172841220",
+      "cutoffUtc": "2025-02-14T02:35:20.000Z",
+      "patch": "7.37e",
+      "versionId": 178,
+      "teamA": [
+        {
+          "accountId": "349310876",
+          "maps": 5
+        },
+        {
+          "accountId": "352545711",
+          "maps": 5
+        },
+        {
+          "accountId": "1031547092",
+          "maps": 5
+        },
+        {
+          "accountId": "308163407",
+          "maps": 5
+        },
+        {
+          "accountId": "164685175",
+          "maps": 5
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "81475303",
+          "maps": 2
+        },
+        {
+          "accountId": "154974246",
+          "maps": 2
+        },
+        {
+          "accountId": "90423751",
+          "maps": 2
+        },
+        {
+          "accountId": "191362875",
+          "maps": 2
+        },
+        {
+          "accountId": "160119017",
+          "maps": 2
+        }
+      ],
+      "minimum": 2,
+      "probability": 0.4452634973210777,
+      "teamAWon": true
+    },
+    {
+      "series": "949290",
+      "league": "17768",
+      "firstMap": "8173077616",
+      "cutoffUtc": "2025-02-14T09:01:48.000Z",
+      "patch": "7.37e",
+      "versionId": 178,
+      "teamA": [
+        {
+          "accountId": "898754153",
+          "maps": 0
+        },
+        {
+          "accountId": "202217968",
+          "maps": 0
+        },
+        {
+          "accountId": "147767183",
+          "maps": 0
+        },
+        {
+          "accountId": "207829314",
+          "maps": 0
+        },
+        {
+          "accountId": "158847773",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "140297552",
+          "maps": 2
+        },
+        {
+          "accountId": "111620041",
+          "maps": 2
+        },
+        {
+          "accountId": "206642367",
+          "maps": 2
+        },
+        {
+          "accountId": "101356886",
+          "maps": 2
+        },
+        {
+          "accountId": "152168157",
+          "maps": 2
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.33938562860503824,
+      "teamAWon": true
+    },
+    {
+      "series": "949465",
+      "league": "17778",
+      "firstMap": "8173987109",
+      "cutoffUtc": "2025-02-14T21:02:31.000Z",
+      "patch": "7.37e",
+      "versionId": 178,
+      "teamA": [
+        {
+          "accountId": "155332459",
+          "maps": 8
+        },
+        {
+          "accountId": "399920568",
+          "maps": 8
+        },
+        {
+          "accountId": "177953305",
+          "maps": 8
+        },
+        {
+          "accountId": "425588742",
+          "maps": 8
+        },
+        {
+          "accountId": "138177198",
+          "maps": 8
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "349310876",
+          "maps": 8
+        },
+        {
+          "accountId": "1031547092",
+          "maps": 8
+        },
+        {
+          "accountId": "352545711",
+          "maps": 8
+        },
+        {
+          "accountId": "164685175",
+          "maps": 8
+        },
+        {
+          "accountId": "308163407",
+          "maps": 8
+        }
+      ],
+      "minimum": 8,
+      "probability": 0.6382827012693406,
+      "teamAWon": true
+    },
+    {
+      "series": "951498",
+      "league": "17765",
+      "firstMap": "8183642521",
+      "cutoffUtc": "2025-02-21T09:55:21.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "54580962",
+          "maps": 0
+        },
+        {
+          "accountId": "126212866",
+          "maps": 0
+        },
+        {
+          "accountId": "201358612",
+          "maps": 0
+        },
+        {
+          "accountId": "77490514",
+          "maps": 0
+        },
+        {
+          "accountId": "152962063",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "331855530",
+          "maps": 0
+        },
+        {
+          "accountId": "480412663",
+          "maps": 0
+        },
+        {
+          "accountId": "165564598",
+          "maps": 0
+        },
+        {
+          "accountId": "317880638",
+          "maps": 0
+        },
+        {
+          "accountId": "196878136",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.3442052363486633,
+      "teamAWon": false
+    },
+    {
+      "series": "951597",
+      "league": "17765",
+      "firstMap": "8184273990",
+      "cutoffUtc": "2025-02-21T16:55:00.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "maps": 0
+        },
+        {
+          "accountId": "113331514",
+          "maps": 0
+        },
+        {
+          "accountId": "106305042",
+          "maps": 0
+        },
+        {
+          "accountId": "847565596",
+          "maps": 0
+        },
+        {
+          "accountId": "302214028",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "86698277",
+          "maps": 0
+        },
+        {
+          "accountId": "116934015",
+          "maps": 0
+        },
+        {
+          "accountId": "136829091",
+          "maps": 0
+        },
+        {
+          "accountId": "93618577",
+          "maps": 0
+        },
+        {
+          "accountId": "103735745",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.36845407975197886,
+      "teamAWon": false
+    },
+    {
+      "series": "951663",
+      "league": "17765",
+      "firstMap": "8184590344",
+      "cutoffUtc": "2025-02-21T20:25:00.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "177203952",
+          "maps": 0
+        },
+        {
+          "accountId": "131303632",
+          "maps": 0
+        },
+        {
+          "accountId": "292921272",
+          "maps": 0
+        },
+        {
+          "accountId": "157989498",
+          "maps": 0
+        },
+        {
+          "accountId": "81306398",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "108958769",
+          "maps": 0
+        },
+        {
+          "accountId": "181267255",
+          "maps": 0
+        },
+        {
+          "accountId": "96183976",
+          "maps": 0
+        },
+        {
+          "accountId": "210053851",
+          "maps": 0
+        },
+        {
+          "accountId": "177411785",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.46344873322500413,
+      "teamAWon": false
+    },
+    {
+      "series": "951800",
+      "league": "17765",
+      "firstMap": "8185278759",
+      "cutoffUtc": "2025-02-22T09:55:05.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "maps": 2
+        },
+        {
+          "accountId": "113331514",
+          "maps": 2
+        },
+        {
+          "accountId": "106305042",
+          "maps": 2
+        },
+        {
+          "accountId": "847565596",
+          "maps": 2
+        },
+        {
+          "accountId": "302214028",
+          "maps": 2
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "331855530",
+          "maps": 3
+        },
+        {
+          "accountId": "480412663",
+          "maps": 3
+        },
+        {
+          "accountId": "165564598",
+          "maps": 3
+        },
+        {
+          "accountId": "317880638",
+          "maps": 3
+        },
+        {
+          "accountId": "196878136",
+          "maps": 3
+        }
+      ],
+      "minimum": 2,
+      "probability": 0.43549892418602903,
+      "teamAWon": true
+    },
+    {
+      "series": "951866",
+      "league": "17765",
+      "firstMap": "8185600616",
+      "cutoffUtc": "2025-02-22T13:25:10.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "54580962",
+          "maps": 3
+        },
+        {
+          "accountId": "126212866",
+          "maps": 3
+        },
+        {
+          "accountId": "201358612",
+          "maps": 3
+        },
+        {
+          "accountId": "77490514",
+          "maps": 3
+        },
+        {
+          "accountId": "152962063",
+          "maps": 3
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "108958769",
+          "maps": 3
+        },
+        {
+          "accountId": "181267255",
+          "maps": 3
+        },
+        {
+          "accountId": "96183976",
+          "maps": 3
+        },
+        {
+          "accountId": "210053851",
+          "maps": 3
+        },
+        {
+          "accountId": "177411785",
+          "maps": 3
+        }
+      ],
+      "minimum": 3,
+      "probability": 0.3784253360353965,
+      "teamAWon": false
+    },
+    {
+      "series": "952017",
+      "league": "17765",
+      "firstMap": "8186332629",
+      "cutoffUtc": "2025-02-22T20:51:11.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "1044002267",
+          "maps": 0
+        },
+        {
+          "accountId": "56351509",
+          "maps": 0
+        },
+        {
+          "accountId": "106573901",
+          "maps": 0
+        },
+        {
+          "accountId": "164199202",
+          "maps": 0
+        },
+        {
+          "accountId": "73401082",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "86698277",
+          "maps": 2
+        },
+        {
+          "accountId": "116934015",
+          "maps": 2
+        },
+        {
+          "accountId": "136829091",
+          "maps": 2
+        },
+        {
+          "accountId": "93618577",
+          "maps": 2
+        },
+        {
+          "accountId": "103735745",
+          "maps": 2
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.23558911864591137,
+      "teamAWon": true
+    },
+    {
+      "series": "952161",
+      "league": "17765",
+      "firstMap": "8187313774",
+      "cutoffUtc": "2025-02-23T13:25:06.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "maps": 4
+        },
+        {
+          "accountId": "113331514",
+          "maps": 4
+        },
+        {
+          "accountId": "106305042",
+          "maps": 4
+        },
+        {
+          "accountId": "847565596",
+          "maps": 4
+        },
+        {
+          "accountId": "302214028",
+          "maps": 4
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "108958769",
+          "maps": 5
+        },
+        {
+          "accountId": "181267255",
+          "maps": 5
+        },
+        {
+          "accountId": "96183976",
+          "maps": 5
+        },
+        {
+          "accountId": "210053851",
+          "maps": 5
+        },
+        {
+          "accountId": "177411785",
+          "maps": 5
+        }
+      ],
+      "minimum": 4,
+      "probability": 0.523090668297294,
+      "teamAWon": false
+    },
+    {
+      "series": "952273",
+      "league": "17765",
+      "firstMap": "8187804922",
+      "cutoffUtc": "2025-02-23T17:30:03.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "maps": 5
+        },
+        {
+          "accountId": "480412663",
+          "maps": 5
+        },
+        {
+          "accountId": "165564598",
+          "maps": 5
+        },
+        {
+          "accountId": "317880638",
+          "maps": 5
+        },
+        {
+          "accountId": "196878136",
+          "maps": 5
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "86698277",
+          "maps": 5
+        },
+        {
+          "accountId": "116934015",
+          "maps": 5
+        },
+        {
+          "accountId": "136829091",
+          "maps": 5
+        },
+        {
+          "accountId": "93618577",
+          "maps": 5
+        },
+        {
+          "accountId": "103735745",
+          "maps": 5
+        }
+      ],
+      "minimum": 5,
+      "probability": 0.32886788767680797,
+      "teamAWon": false
+    },
+    {
+      "series": "952377",
+      "league": "17765",
+      "firstMap": "8188051616",
+      "cutoffUtc": "2025-02-23T20:28:15.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "177203952",
+          "maps": 3
+        },
+        {
+          "accountId": "131303632",
+          "maps": 3
+        },
+        {
+          "accountId": "292921272",
+          "maps": 3
+        },
+        {
+          "accountId": "157989498",
+          "maps": 3
+        },
+        {
+          "accountId": "81306398",
+          "maps": 3
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "1044002267",
+          "maps": 3
+        },
+        {
+          "accountId": "56351509",
+          "maps": 3
+        },
+        {
+          "accountId": "106573901",
+          "maps": 3
+        },
+        {
+          "accountId": "164199202",
+          "maps": 3
+        },
+        {
+          "accountId": "73401082",
+          "maps": 3
+        }
+      ],
+      "minimum": 3,
+      "probability": 0.3530442751522163,
+      "teamAWon": false
+    },
+    {
+      "series": "952506",
+      "league": "17765",
+      "firstMap": "8188590279",
+      "cutoffUtc": "2025-02-24T09:55:00.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "maps": 7
+        },
+        {
+          "accountId": "480412663",
+          "maps": 7
+        },
+        {
+          "accountId": "165564598",
+          "maps": 7
+        },
+        {
+          "accountId": "317880638",
+          "maps": 7
+        },
+        {
+          "accountId": "196878136",
+          "maps": 7
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "108958769",
+          "maps": 8
+        },
+        {
+          "accountId": "181267255",
+          "maps": 8
+        },
+        {
+          "accountId": "96183976",
+          "maps": 8
+        },
+        {
+          "accountId": "210053851",
+          "maps": 8
+        },
+        {
+          "accountId": "177411785",
+          "maps": 8
+        }
+      ],
+      "minimum": 7,
+      "probability": 0.3572996873063212,
+      "teamAWon": false
+    },
+    {
+      "series": "952554",
+      "league": "17765",
+      "firstMap": "8188913379",
+      "cutoffUtc": "2025-02-24T14:13:00.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "maps": 7
+        },
+        {
+          "accountId": "113331514",
+          "maps": 7
+        },
+        {
+          "accountId": "106305042",
+          "maps": 7
+        },
+        {
+          "accountId": "847565596",
+          "maps": 7
+        },
+        {
+          "accountId": "302214028",
+          "maps": 7
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "10366616",
+          "maps": 0
+        },
+        {
+          "accountId": "100058342",
+          "maps": 0
+        },
+        {
+          "accountId": "111620041",
+          "maps": 0
+        },
+        {
+          "accountId": "183719386",
+          "maps": 0
+        },
+        {
+          "accountId": "25907144",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.5054586012034217,
+      "teamAWon": true
+    },
+    {
+      "series": "952582",
+      "league": "17765",
+      "firstMap": "8189149640",
+      "cutoffUtc": "2025-02-24T16:54:59.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "1044002267",
+          "maps": 5
+        },
+        {
+          "accountId": "56351509",
+          "maps": 5
+        },
+        {
+          "accountId": "106573901",
+          "maps": 5
+        },
+        {
+          "accountId": "164199202",
+          "maps": 5
+        },
+        {
+          "accountId": "73401082",
+          "maps": 5
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "54580962",
+          "maps": 5
+        },
+        {
+          "accountId": "126212866",
+          "maps": 5
+        },
+        {
+          "accountId": "201358612",
+          "maps": 5
+        },
+        {
+          "accountId": "77490514",
+          "maps": 5
+        },
+        {
+          "accountId": "152962063",
+          "maps": 5
+        }
+      ],
+      "minimum": 5,
+      "probability": 0.7634401321808866,
+      "teamAWon": true
+    },
+    {
+      "series": "952663",
+      "league": "17765",
+      "firstMap": "8189432866",
+      "cutoffUtc": "2025-02-24T20:25:00.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "86698277",
+          "maps": 7
+        },
+        {
+          "accountId": "116934015",
+          "maps": 7
+        },
+        {
+          "accountId": "136829091",
+          "maps": 7
+        },
+        {
+          "accountId": "93618577",
+          "maps": 7
+        },
+        {
+          "accountId": "103735745",
+          "maps": 7
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "177203952",
+          "maps": 5
+        },
+        {
+          "accountId": "131303632",
+          "maps": 5
+        },
+        {
+          "accountId": "292921272",
+          "maps": 5
+        },
+        {
+          "accountId": "157989498",
+          "maps": 5
+        },
+        {
+          "accountId": "81306398",
+          "maps": 5
+        }
+      ],
+      "minimum": 5,
+      "probability": 0.8373715640234146,
+      "teamAWon": true
+    },
+    {
+      "series": "952776",
+      "league": "17765",
+      "firstMap": "8189952576",
+      "cutoffUtc": "2025-02-25T09:55:34.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "108958769",
+          "maps": 11
+        },
+        {
+          "accountId": "181267255",
+          "maps": 11
+        },
+        {
+          "accountId": "96183976",
+          "maps": 11
+        },
+        {
+          "accountId": "210053851",
+          "maps": 11
+        },
+        {
+          "accountId": "177411785",
+          "maps": 11
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "10366616",
+          "maps": 2
+        },
+        {
+          "accountId": "100058342",
+          "maps": 2
+        },
+        {
+          "accountId": "111620041",
+          "maps": 2
+        },
+        {
+          "accountId": "183719386",
+          "maps": 2
+        },
+        {
+          "accountId": "25907144",
+          "maps": 2
+        }
+      ],
+      "minimum": 2,
+      "probability": 0.643853970485634,
+      "teamAWon": false
+    },
+    {
+      "series": "952804",
+      "league": "17765",
+      "firstMap": "8190194573",
+      "cutoffUtc": "2025-02-25T13:25:01.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "maps": 10
+        },
+        {
+          "accountId": "480412663",
+          "maps": 10
+        },
+        {
+          "accountId": "165564598",
+          "maps": 10
+        },
+        {
+          "accountId": "317880638",
+          "maps": 10
+        },
+        {
+          "accountId": "196878136",
+          "maps": 10
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "1044002267",
+          "maps": 7
+        },
+        {
+          "accountId": "56351509",
+          "maps": 7
+        },
+        {
+          "accountId": "106573901",
+          "maps": 7
+        },
+        {
+          "accountId": "164199202",
+          "maps": 7
+        },
+        {
+          "accountId": "73401082",
+          "maps": 7
+        }
+      ],
+      "minimum": 7,
+      "probability": 0.31237772469067043,
+      "teamAWon": false
+    },
+    {
+      "series": "952856",
+      "league": "17765",
+      "firstMap": "8190531017",
+      "cutoffUtc": "2025-02-25T17:15:00.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "86698277",
+          "maps": 10
+        },
+        {
+          "accountId": "116934015",
+          "maps": 10
+        },
+        {
+          "accountId": "136829091",
+          "maps": 10
+        },
+        {
+          "accountId": "93618577",
+          "maps": 10
+        },
+        {
+          "accountId": "103735745",
+          "maps": 10
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "54580962",
+          "maps": 7
+        },
+        {
+          "accountId": "126212866",
+          "maps": 7
+        },
+        {
+          "accountId": "201358612",
+          "maps": 7
+        },
+        {
+          "accountId": "77490514",
+          "maps": 7
+        },
+        {
+          "accountId": "152962063",
+          "maps": 7
+        }
+      ],
+      "minimum": 7,
+      "probability": 0.8693715843292207,
+      "teamAWon": false
+    },
+    {
+      "series": "952910",
+      "league": "17765",
+      "firstMap": "8190784614",
+      "cutoffUtc": "2025-02-25T20:25:00.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "maps": 9
+        },
+        {
+          "accountId": "113331514",
+          "maps": 9
+        },
+        {
+          "accountId": "106305042",
+          "maps": 9
+        },
+        {
+          "accountId": "847565596",
+          "maps": 9
+        },
+        {
+          "accountId": "302214028",
+          "maps": 9
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "177203952",
+          "maps": 8
+        },
+        {
+          "accountId": "131303632",
+          "maps": 8
+        },
+        {
+          "accountId": "292921272",
+          "maps": 8
+        },
+        {
+          "accountId": "157989498",
+          "maps": 8
+        },
+        {
+          "accountId": "81306398",
+          "maps": 8
+        }
+      ],
+      "minimum": 8,
+      "probability": 0.7417804049684297,
+      "teamAWon": true
+    },
+    {
+      "series": "953019",
+      "league": "17765",
+      "firstMap": "8191296542",
+      "cutoffUtc": "2025-02-26T09:55:00.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "108958769",
+          "maps": 13
+        },
+        {
+          "accountId": "181267255",
+          "maps": 13
+        },
+        {
+          "accountId": "96183976",
+          "maps": 13
+        },
+        {
+          "accountId": "210053851",
+          "maps": 13
+        },
+        {
+          "accountId": "177411785",
+          "maps": 13
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "86698277",
+          "maps": 12
+        },
+        {
+          "accountId": "116934015",
+          "maps": 12
+        },
+        {
+          "accountId": "136829091",
+          "maps": 12
+        },
+        {
+          "accountId": "93618577",
+          "maps": 12
+        },
+        {
+          "accountId": "103735745",
+          "maps": 12
+        }
+      ],
+      "minimum": 12,
+      "probability": 0.42605536301689567,
+      "teamAWon": false
+    },
+    {
+      "series": "953044",
+      "league": "17765",
+      "firstMap": "8191531686",
+      "cutoffUtc": "2025-02-26T13:25:00.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "maps": 13
+        },
+        {
+          "accountId": "480412663",
+          "maps": 13
+        },
+        {
+          "accountId": "165564598",
+          "maps": 13
+        },
+        {
+          "accountId": "317880638",
+          "maps": 13
+        },
+        {
+          "accountId": "196878136",
+          "maps": 13
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "10366616",
+          "maps": 4
+        },
+        {
+          "accountId": "100058342",
+          "maps": 4
+        },
+        {
+          "accountId": "111620041",
+          "maps": 4
+        },
+        {
+          "accountId": "183719386",
+          "maps": 4
+        },
+        {
+          "accountId": "25907144",
+          "maps": 4
+        }
+      ],
+      "minimum": 4,
+      "probability": 0.3735876896607896,
+      "teamAWon": true
+    },
+    {
+      "series": "953101",
+      "league": "17765",
+      "firstMap": "8191838350",
+      "cutoffUtc": "2025-02-26T16:55:00.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "maps": 11
+        },
+        {
+          "accountId": "113331514",
+          "maps": 11
+        },
+        {
+          "accountId": "106305042",
+          "maps": 11
+        },
+        {
+          "accountId": "847565596",
+          "maps": 11
+        },
+        {
+          "accountId": "302214028",
+          "maps": 11
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "1044002267",
+          "maps": 10
+        },
+        {
+          "accountId": "56351509",
+          "maps": 10
+        },
+        {
+          "accountId": "106573901",
+          "maps": 10
+        },
+        {
+          "accountId": "164199202",
+          "maps": 10
+        },
+        {
+          "accountId": "73401082",
+          "maps": 10
+        }
+      ],
+      "minimum": 10,
+      "probability": 0.5082422892069123,
+      "teamAWon": false
+    },
+    {
+      "series": "953172",
+      "league": "17765",
+      "firstMap": "8192113171",
+      "cutoffUtc": "2025-02-26T20:25:01.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "177203952",
+          "maps": 10
+        },
+        {
+          "accountId": "131303632",
+          "maps": 10
+        },
+        {
+          "accountId": "292921272",
+          "maps": 10
+        },
+        {
+          "accountId": "157989498",
+          "maps": 10
+        },
+        {
+          "accountId": "81306398",
+          "maps": 10
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "54580962",
+          "maps": 9
+        },
+        {
+          "accountId": "126212866",
+          "maps": 9
+        },
+        {
+          "accountId": "201358612",
+          "maps": 9
+        },
+        {
+          "accountId": "77490514",
+          "maps": 9
+        },
+        {
+          "accountId": "152962063",
+          "maps": 9
+        }
+      ],
+      "minimum": 9,
+      "probability": 0.44231065856775564,
+      "teamAWon": true
+    },
+    {
+      "series": "953266",
+      "league": "17765",
+      "firstMap": "8192617618",
+      "cutoffUtc": "2025-02-27T09:55:10.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "1044002267",
+          "maps": 12
+        },
+        {
+          "accountId": "56351509",
+          "maps": 12
+        },
+        {
+          "accountId": "106573901",
+          "maps": 12
+        },
+        {
+          "accountId": "164199202",
+          "maps": 12
+        },
+        {
+          "accountId": "73401082",
+          "maps": 12
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "108958769",
+          "maps": 15
+        },
+        {
+          "accountId": "181267255",
+          "maps": 15
+        },
+        {
+          "accountId": "96183976",
+          "maps": 15
+        },
+        {
+          "accountId": "210053851",
+          "maps": 15
+        },
+        {
+          "accountId": "177411785",
+          "maps": 15
+        }
+      ],
+      "minimum": 12,
+      "probability": 0.7160211342612304,
+      "teamAWon": true
+    },
+    {
+      "series": "953308",
+      "league": "17765",
+      "firstMap": "8192853077",
+      "cutoffUtc": "2025-02-27T13:25:08.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "86698277",
+          "maps": 14
+        },
+        {
+          "accountId": "116934015",
+          "maps": 14
+        },
+        {
+          "accountId": "136829091",
+          "maps": 14
+        },
+        {
+          "accountId": "93618577",
+          "maps": 14
+        },
+        {
+          "accountId": "103735745",
+          "maps": 14
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "10366616",
+          "maps": 6
+        },
+        {
+          "accountId": "100058342",
+          "maps": 6
+        },
+        {
+          "accountId": "111620041",
+          "maps": 6
+        },
+        {
+          "accountId": "183719386",
+          "maps": 6
+        },
+        {
+          "accountId": "25907144",
+          "maps": 6
+        }
+      ],
+      "minimum": 6,
+      "probability": 0.6918748418687161,
+      "teamAWon": true
+    },
+    {
+      "series": "953368",
+      "league": "17765",
+      "firstMap": "8193165788",
+      "cutoffUtc": "2025-02-27T16:55:00.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "maps": 13
+        },
+        {
+          "accountId": "113331514",
+          "maps": 13
+        },
+        {
+          "accountId": "106305042",
+          "maps": 13
+        },
+        {
+          "accountId": "847565596",
+          "maps": 13
+        },
+        {
+          "accountId": "302214028",
+          "maps": 13
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "54580962",
+          "maps": 11
+        },
+        {
+          "accountId": "126212866",
+          "maps": 11
+        },
+        {
+          "accountId": "201358612",
+          "maps": 11
+        },
+        {
+          "accountId": "77490514",
+          "maps": 11
+        },
+        {
+          "accountId": "152962063",
+          "maps": 11
+        }
+      ],
+      "minimum": 11,
+      "probability": 0.7682301934469328,
+      "teamAWon": true
+    },
+    {
+      "series": "953436",
+      "league": "17765",
+      "firstMap": "8193463396",
+      "cutoffUtc": "2025-02-27T20:42:00.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "maps": 15
+        },
+        {
+          "accountId": "480412663",
+          "maps": 15
+        },
+        {
+          "accountId": "165564598",
+          "maps": 15
+        },
+        {
+          "accountId": "317880638",
+          "maps": 15
+        },
+        {
+          "accountId": "196878136",
+          "maps": 15
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "177203952",
+          "maps": 12
+        },
+        {
+          "accountId": "131303632",
+          "maps": 12
+        },
+        {
+          "accountId": "292921272",
+          "maps": 12
+        },
+        {
+          "accountId": "157989498",
+          "maps": 12
+        },
+        {
+          "accountId": "81306398",
+          "maps": 12
+        }
+      ],
+      "minimum": 12,
+      "probability": 0.6228246926997152,
+      "teamAWon": true
+    },
+    {
+      "series": "953894",
+      "league": "17765",
+      "firstMap": "8195843134",
+      "cutoffUtc": "2025-03-01T13:56:10.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "maps": 16
+        },
+        {
+          "accountId": "113331514",
+          "maps": 16
+        },
+        {
+          "accountId": "106305042",
+          "maps": 16
+        },
+        {
+          "accountId": "847565596",
+          "maps": 16
+        },
+        {
+          "accountId": "302214028",
+          "maps": 16
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "108958769",
+          "maps": 17
+        },
+        {
+          "accountId": "181267255",
+          "maps": 17
+        },
+        {
+          "accountId": "96183976",
+          "maps": 17
+        },
+        {
+          "accountId": "210053851",
+          "maps": 17
+        },
+        {
+          "accountId": "177411785",
+          "maps": 17
+        }
+      ],
+      "minimum": 16,
+      "probability": 0.6435669728777499,
+      "teamAWon": true
+    },
+    {
+      "series": "953997",
+      "league": "17765",
+      "firstMap": "8196288391",
+      "cutoffUtc": "2025-03-01T18:46:00.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "1044002267",
+          "maps": 14
+        },
+        {
+          "accountId": "56351509",
+          "maps": 14
+        },
+        {
+          "accountId": "106573901",
+          "maps": 14
+        },
+        {
+          "accountId": "164199202",
+          "maps": 14
+        },
+        {
+          "accountId": "73401082",
+          "maps": 14
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "86698277",
+          "maps": 16
+        },
+        {
+          "accountId": "116934015",
+          "maps": 16
+        },
+        {
+          "accountId": "136829091",
+          "maps": 16
+        },
+        {
+          "accountId": "93618577",
+          "maps": 16
+        },
+        {
+          "accountId": "103735745",
+          "maps": 16
+        }
+      ],
+      "minimum": 14,
+      "probability": 0.533840784330764,
+      "teamAWon": false
+    },
+    {
+      "series": "954165",
+      "league": "17765",
+      "firstMap": "8197311299",
+      "cutoffUtc": "2025-03-02T11:55:06.000Z",
+      "patch": "7.38",
+      "versionId": 179,
+      "teamA": [
+        {
+          "accountId": "321580662",
+          "maps": 19
+        },
+        {
+          "accountId": "113331514",
+          "maps": 19
+        },
+        {
+          "accountId": "106305042",
+          "maps": 19
+        },
+        {
+          "accountId": "847565596",
+          "maps": 19
+        },
+        {
+          "accountId": "302214028",
+          "maps": 19
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "1044002267",
+          "maps": 17
+        },
+        {
+          "accountId": "56351509",
+          "maps": 17
+        },
+        {
+          "accountId": "106573901",
+          "maps": 17
+        },
+        {
+          "accountId": "164199202",
+          "maps": 17
+        },
+        {
+          "accountId": "73401082",
+          "maps": 17
+        }
+      ],
+      "minimum": 17,
+      "probability": 0.381616059805515,
+      "teamAWon": true
+    },
+    {
+      "series": "987267",
+      "league": "18358",
+      "firstMap": "8343373163",
+      "cutoffUtc": "2025-06-21T07:00:59.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "320252024",
+          "maps": 0
+        },
+        {
+          "accountId": "173978074",
+          "maps": 0
+        },
+        {
+          "accountId": "118134220",
+          "maps": 0
+        },
+        {
+          "accountId": "150961567",
+          "maps": 0
+        },
+        {
+          "accountId": "111114687",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "122817493",
+          "maps": 0
+        },
+        {
+          "accountId": "152455523",
+          "maps": 0
+        },
+        {
+          "accountId": "161839895",
+          "maps": 0
+        },
+        {
+          "accountId": "210053851",
+          "maps": 0
+        },
+        {
+          "accountId": "177411785",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.5204481389223619,
+      "teamAWon": true
+    },
+    {
+      "series": "987268",
+      "league": "18358",
+      "firstMap": "8343373252",
+      "cutoffUtc": "2025-06-21T07:00:49.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "171262902",
+          "maps": 0
+        },
+        {
+          "accountId": "93817671",
+          "maps": 0
+        },
+        {
+          "accountId": "97590558",
+          "maps": 0
+        },
+        {
+          "accountId": "16497807",
+          "maps": 0
+        },
+        {
+          "accountId": "221666230",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "94155156",
+          "maps": 0
+        },
+        {
+          "accountId": "50580004",
+          "maps": 0
+        },
+        {
+          "accountId": "155162307",
+          "maps": 0
+        },
+        {
+          "accountId": "115464954",
+          "maps": 0
+        },
+        {
+          "accountId": "106755427",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.6311907737448443,
+      "teamAWon": true
+    },
+    {
+      "series": "987279",
+      "league": "18358",
+      "firstMap": "8343485696",
+      "cutoffUtc": "2025-06-21T09:02:19.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "898754153",
+          "maps": 0
+        },
+        {
+          "accountId": "137129583",
+          "maps": 0
+        },
+        {
+          "accountId": "129958758",
+          "maps": 0
+        },
+        {
+          "accountId": "157475523",
+          "maps": 0
+        },
+        {
+          "accountId": "76904792",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "86698277",
+          "maps": 0
+        },
+        {
+          "accountId": "136829091",
+          "maps": 0
+        },
+        {
+          "accountId": "127617979",
+          "maps": 0
+        },
+        {
+          "accountId": "93618577",
+          "maps": 0
+        },
+        {
+          "accountId": "103735745",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.2307877211557842,
+      "teamAWon": true
+    },
+    {
+      "series": "987281",
+      "league": "18358",
+      "firstMap": "8343509938",
+      "cutoffUtc": "2025-06-21T09:27:52.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "96803083",
+          "maps": 0
+        },
+        {
+          "accountId": "164962869",
+          "maps": 0
+        },
+        {
+          "accountId": "374875067",
+          "maps": 0
+        },
+        {
+          "accountId": "104334048",
+          "maps": 0
+        },
+        {
+          "accountId": "919735867",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "124801257",
+          "maps": 0
+        },
+        {
+          "accountId": "858106446",
+          "maps": 0
+        },
+        {
+          "accountId": "431770905",
+          "maps": 0
+        },
+        {
+          "accountId": "256156323",
+          "maps": 0
+        },
+        {
+          "accountId": "108958769",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.25647910761895765,
+      "teamAWon": false
+    },
+    {
+      "series": "987320",
+      "league": "18358",
+      "firstMap": "8343705315",
+      "cutoffUtc": "2025-06-21T12:27:31.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "140288368",
+          "maps": 0
+        },
+        {
+          "accountId": "126212866",
+          "maps": 0
+        },
+        {
+          "accountId": "201358612",
+          "maps": 0
+        },
+        {
+          "accountId": "77490514",
+          "maps": 0
+        },
+        {
+          "accountId": "152962063",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "177203952",
+          "maps": 0
+        },
+        {
+          "accountId": "131303632",
+          "maps": 0
+        },
+        {
+          "accountId": "292921272",
+          "maps": 0
+        },
+        {
+          "accountId": "157989498",
+          "maps": 0
+        },
+        {
+          "accountId": "81306398",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.4981628050432934,
+      "teamAWon": true
+    },
+    {
+      "series": "987323",
+      "league": "18358",
+      "firstMap": "8343717060",
+      "cutoffUtc": "2025-06-21T12:33:33.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "maps": 0
+        },
+        {
+          "accountId": "480412663",
+          "maps": 0
+        },
+        {
+          "accountId": "165564598",
+          "maps": 0
+        },
+        {
+          "accountId": "317880638",
+          "maps": 0
+        },
+        {
+          "accountId": "196878136",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "1171243748",
+          "maps": 0
+        },
+        {
+          "accountId": "399920568",
+          "maps": 0
+        },
+        {
+          "accountId": "138177198",
+          "maps": 0
+        },
+        {
+          "accountId": "248180032",
+          "maps": 0
+        },
+        {
+          "accountId": "87278757",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.7933501093683993,
+      "teamAWon": false
+    },
+    {
+      "series": "987391",
+      "league": "18358",
+      "firstMap": "8344009421",
+      "cutoffUtc": "2025-06-21T15:48:10.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "320219866",
+          "maps": 0
+        },
+        {
+          "accountId": "190826739",
+          "maps": 0
+        },
+        {
+          "accountId": "115651292",
+          "maps": 0
+        },
+        {
+          "accountId": "346412363",
+          "maps": 0
+        },
+        {
+          "accountId": "167976729",
+          "maps": 0
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "206642367",
+          "maps": 0
+        },
+        {
+          "accountId": "111620041",
+          "maps": 0
+        },
+        {
+          "accountId": "140297552",
+          "maps": 0
+        },
+        {
+          "accountId": "152168157",
+          "maps": 0
+        },
+        {
+          "accountId": "101356886",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.24032801591209074,
+      "teamAWon": true
+    },
+    {
+      "series": "987578",
+      "league": "18358",
+      "firstMap": "8344851788",
+      "cutoffUtc": "2025-06-22T07:02:11.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "86698277",
+          "maps": 3
+        },
+        {
+          "accountId": "136829091",
+          "maps": 3
+        },
+        {
+          "accountId": "127617979",
+          "maps": 3
+        },
+        {
+          "accountId": "93618577",
+          "maps": 3
+        },
+        {
+          "accountId": "103735745",
+          "maps": 3
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "94155156",
+          "maps": 2
+        },
+        {
+          "accountId": "50580004",
+          "maps": 2
+        },
+        {
+          "accountId": "155162307",
+          "maps": 2
+        },
+        {
+          "accountId": "115464954",
+          "maps": 2
+        },
+        {
+          "accountId": "106755427",
+          "maps": 2
+        }
+      ],
+      "minimum": 2,
+      "probability": 0.8326379817026166,
+      "teamAWon": true
+    },
+    {
+      "series": "987579",
+      "league": "18358",
+      "firstMap": "8344851804",
+      "cutoffUtc": "2025-06-22T07:00:16.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "171262902",
+          "maps": 2
+        },
+        {
+          "accountId": "93817671",
+          "maps": 2
+        },
+        {
+          "accountId": "97590558",
+          "maps": 2
+        },
+        {
+          "accountId": "16497807",
+          "maps": 2
+        },
+        {
+          "accountId": "221666230",
+          "maps": 2
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "320252024",
+          "maps": 2
+        },
+        {
+          "accountId": "173978074",
+          "maps": 2
+        },
+        {
+          "accountId": "118134220",
+          "maps": 2
+        },
+        {
+          "accountId": "150961567",
+          "maps": 2
+        },
+        {
+          "accountId": "111114687",
+          "maps": 2
+        }
+      ],
+      "minimum": 2,
+      "probability": 0.5677422582036491,
+      "teamAWon": true
+    },
+    {
+      "series": "987609",
+      "league": "18358",
+      "firstMap": "8344986665",
+      "cutoffUtc": "2025-06-22T09:11:46.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "346412363",
+          "maps": 3
+        },
+        {
+          "accountId": "190826739",
+          "maps": 3
+        },
+        {
+          "accountId": "115651292",
+          "maps": 3
+        },
+        {
+          "accountId": "167976729",
+          "maps": 3
+        },
+        {
+          "accountId": "320219866",
+          "maps": 3
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "140288368",
+          "maps": 3
+        },
+        {
+          "accountId": "126212866",
+          "maps": 3
+        },
+        {
+          "accountId": "201358612",
+          "maps": 3
+        },
+        {
+          "accountId": "77490514",
+          "maps": 3
+        },
+        {
+          "accountId": "152962063",
+          "maps": 3
+        }
+      ],
+      "minimum": 3,
+      "probability": 0.33392868185082375,
+      "teamAWon": true
+    },
+    {
+      "series": "987620",
+      "league": "18358",
+      "firstMap": "8345002924",
+      "cutoffUtc": "2025-06-22T09:24:47.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "maps": 3
+        },
+        {
+          "accountId": "480412663",
+          "maps": 3
+        },
+        {
+          "accountId": "165564598",
+          "maps": 3
+        },
+        {
+          "accountId": "317880638",
+          "maps": 3
+        },
+        {
+          "accountId": "196878136",
+          "maps": 3
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "122817493",
+          "maps": 2
+        },
+        {
+          "accountId": "210053851",
+          "maps": 2
+        },
+        {
+          "accountId": "152455523",
+          "maps": 2
+        },
+        {
+          "accountId": "161839895",
+          "maps": 2
+        },
+        {
+          "accountId": "177411785",
+          "maps": 2
+        }
+      ],
+      "minimum": 2,
+      "probability": 0.8092698143820776,
+      "teamAWon": true
+    },
+    {
+      "series": "987648",
+      "league": "18358",
+      "firstMap": "8345140225",
+      "cutoffUtc": "2025-06-22T11:23:57.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "177203952",
+          "maps": 3
+        },
+        {
+          "accountId": "131303632",
+          "maps": 3
+        },
+        {
+          "accountId": "292921272",
+          "maps": 3
+        },
+        {
+          "accountId": "157989498",
+          "maps": 3
+        },
+        {
+          "accountId": "81306398",
+          "maps": 3
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "81475303",
+          "maps": 0
+        },
+        {
+          "accountId": "160119017",
+          "maps": 0
+        },
+        {
+          "accountId": "90423751",
+          "maps": 0
+        },
+        {
+          "accountId": "154974246",
+          "maps": 0
+        },
+        {
+          "accountId": "191362875",
+          "maps": 0
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.5836623651441287,
+      "teamAWon": false
+    },
+    {
+      "series": "987678",
+      "league": "18358",
+      "firstMap": "8345242715",
+      "cutoffUtc": "2025-06-22T12:40:19.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "898754153",
+          "maps": 3
+        },
+        {
+          "accountId": "137129583",
+          "maps": 3
+        },
+        {
+          "accountId": "129958758",
+          "maps": 3
+        },
+        {
+          "accountId": "157475523",
+          "maps": 3
+        },
+        {
+          "accountId": "76904792",
+          "maps": 3
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "124801257",
+          "maps": 3
+        },
+        {
+          "accountId": "858106446",
+          "maps": 3
+        },
+        {
+          "accountId": "431770905",
+          "maps": 3
+        },
+        {
+          "accountId": "256156323",
+          "maps": 3
+        },
+        {
+          "accountId": "108958769",
+          "maps": 3
+        }
+      ],
+      "minimum": 3,
+      "probability": 0.3612551666937299,
+      "teamAWon": false
+    },
+    {
+      "series": "987931",
+      "league": "18358",
+      "firstMap": "8346288771",
+      "cutoffUtc": "2025-06-23T07:00:12.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "maps": 5
+        },
+        {
+          "accountId": "480412663",
+          "maps": 5
+        },
+        {
+          "accountId": "165564598",
+          "maps": 5
+        },
+        {
+          "accountId": "317880638",
+          "maps": 5
+        },
+        {
+          "accountId": "196878136",
+          "maps": 5
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "898754153",
+          "maps": 5
+        },
+        {
+          "accountId": "137129583",
+          "maps": 5
+        },
+        {
+          "accountId": "129958758",
+          "maps": 5
+        },
+        {
+          "accountId": "157475523",
+          "maps": 5
+        },
+        {
+          "accountId": "76904792",
+          "maps": 5
+        }
+      ],
+      "minimum": 5,
+      "probability": 0.774857928160539,
+      "teamAWon": true
+    },
+    {
+      "series": "987932",
+      "league": "18358",
+      "firstMap": "8346288794",
+      "cutoffUtc": "2025-06-23T07:00:24.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "320252024",
+          "maps": 4
+        },
+        {
+          "accountId": "173978074",
+          "maps": 4
+        },
+        {
+          "accountId": "118134220",
+          "maps": 4
+        },
+        {
+          "accountId": "150961567",
+          "maps": 4
+        },
+        {
+          "accountId": "111114687",
+          "maps": 4
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "81475303",
+          "maps": 3
+        },
+        {
+          "accountId": "154974246",
+          "maps": 3
+        },
+        {
+          "accountId": "191362875",
+          "maps": 3
+        },
+        {
+          "accountId": "90423751",
+          "maps": 3
+        },
+        {
+          "accountId": "160119017",
+          "maps": 3
+        }
+      ],
+      "minimum": 3,
+      "probability": 0.5240576489566546,
+      "teamAWon": true
+    },
+    {
+      "series": "987941",
+      "league": "18358",
+      "firstMap": "8346376080",
+      "cutoffUtc": "2025-06-23T09:04:46.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "140288368",
+          "maps": 6
+        },
+        {
+          "accountId": "126212866",
+          "maps": 6
+        },
+        {
+          "accountId": "201358612",
+          "maps": 6
+        },
+        {
+          "accountId": "77490514",
+          "maps": 6
+        },
+        {
+          "accountId": "152962063",
+          "maps": 6
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "96803083",
+          "maps": 3
+        },
+        {
+          "accountId": "164962869",
+          "maps": 3
+        },
+        {
+          "accountId": "374875067",
+          "maps": 3
+        },
+        {
+          "accountId": "104334048",
+          "maps": 3
+        },
+        {
+          "accountId": "919735867",
+          "maps": 3
+        }
+      ],
+      "minimum": 3,
+      "probability": 0.6463173401316819,
+      "teamAWon": true
+    },
+    {
+      "series": "987942",
+      "league": "18358",
+      "firstMap": "8346379709",
+      "cutoffUtc": "2025-06-23T09:09:14.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "86698277",
+          "maps": 5
+        },
+        {
+          "accountId": "136829091",
+          "maps": 5
+        },
+        {
+          "accountId": "127617979",
+          "maps": 5
+        },
+        {
+          "accountId": "93618577",
+          "maps": 5
+        },
+        {
+          "accountId": "103735745",
+          "maps": 5
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "1171243748",
+          "maps": 3
+        },
+        {
+          "accountId": "399920568",
+          "maps": 3
+        },
+        {
+          "accountId": "138177198",
+          "maps": 3
+        },
+        {
+          "accountId": "248180032",
+          "maps": 3
+        },
+        {
+          "accountId": "87278757",
+          "maps": 3
+        }
+      ],
+      "minimum": 3,
+      "probability": 0.7880086708321103,
+      "teamAWon": true
+    },
+    {
+      "series": "987956",
+      "league": "18358",
+      "firstMap": "8346490774",
+      "cutoffUtc": "2025-06-23T11:19:52.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "177203952",
+          "maps": 6
+        },
+        {
+          "accountId": "131303632",
+          "maps": 6
+        },
+        {
+          "accountId": "292921272",
+          "maps": 6
+        },
+        {
+          "accountId": "157989498",
+          "maps": 6
+        },
+        {
+          "accountId": "81306398",
+          "maps": 6
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "94155156",
+          "maps": 4
+        },
+        {
+          "accountId": "50580004",
+          "maps": 4
+        },
+        {
+          "accountId": "155162307",
+          "maps": 4
+        },
+        {
+          "accountId": "115464954",
+          "maps": 4
+        },
+        {
+          "accountId": "106755427",
+          "maps": 4
+        }
+      ],
+      "minimum": 4,
+      "probability": 0.6238242776975482,
+      "teamAWon": true
+    },
+    {
+      "series": "987957",
+      "league": "18358",
+      "firstMap": "8346502952",
+      "cutoffUtc": "2025-06-23T11:34:28.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "171262902",
+          "maps": 4
+        },
+        {
+          "accountId": "93817671",
+          "maps": 4
+        },
+        {
+          "accountId": "97590558",
+          "maps": 4
+        },
+        {
+          "accountId": "16497807",
+          "maps": 4
+        },
+        {
+          "accountId": "221666230",
+          "maps": 4
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "124801257",
+          "maps": 5
+        },
+        {
+          "accountId": "858106446",
+          "maps": 5
+        },
+        {
+          "accountId": "431770905",
+          "maps": 5
+        },
+        {
+          "accountId": "256156323",
+          "maps": 5
+        },
+        {
+          "accountId": "108958769",
+          "maps": 5
+        }
+      ],
+      "minimum": 4,
+      "probability": 0.3977232248988767,
+      "teamAWon": true
+    },
+    {
+      "series": "987996",
+      "league": "18358",
+      "firstMap": "8346681807",
+      "cutoffUtc": "2025-06-23T13:53:23.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "206642367",
+          "maps": 3
+        },
+        {
+          "accountId": "111620041",
+          "maps": 3
+        },
+        {
+          "accountId": "140297552",
+          "maps": 3
+        },
+        {
+          "accountId": "101356886",
+          "maps": 3
+        },
+        {
+          "accountId": "152168157",
+          "maps": 3
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "122817493",
+          "maps": 4
+        },
+        {
+          "accountId": "152455523",
+          "maps": 4
+        },
+        {
+          "accountId": "161839895",
+          "maps": 4
+        },
+        {
+          "accountId": "210053851",
+          "maps": 4
+        },
+        {
+          "accountId": "177411785",
+          "maps": 4
+        }
+      ],
+      "minimum": 3,
+      "probability": 0.6835156191788082,
+      "teamAWon": true
+    },
+    {
+      "series": "988164",
+      "league": "18358",
+      "firstMap": "8347555793",
+      "cutoffUtc": "2025-06-24T07:00:16.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "86698277",
+          "maps": 7
+        },
+        {
+          "accountId": "136829091",
+          "maps": 7
+        },
+        {
+          "accountId": "127617979",
+          "maps": 7
+        },
+        {
+          "accountId": "93618577",
+          "maps": 7
+        },
+        {
+          "accountId": "103735745",
+          "maps": 7
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "124801257",
+          "maps": 7
+        },
+        {
+          "accountId": "858106446",
+          "maps": 7
+        },
+        {
+          "accountId": "431770905",
+          "maps": 7
+        },
+        {
+          "accountId": "256156323",
+          "maps": 7
+        },
+        {
+          "accountId": "108958769",
+          "maps": 7
+        }
+      ],
+      "minimum": 7,
+      "probability": 0.6508677228412372,
+      "teamAWon": false
+    },
+    {
+      "series": "988165",
+      "league": "18358",
+      "firstMap": "8347555803",
+      "cutoffUtc": "2025-06-24T07:00:05.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "96803083",
+          "maps": 5
+        },
+        {
+          "accountId": "164962869",
+          "maps": 5
+        },
+        {
+          "accountId": "374875067",
+          "maps": 5
+        },
+        {
+          "accountId": "104334048",
+          "maps": 5
+        },
+        {
+          "accountId": "919735867",
+          "maps": 5
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "81475303",
+          "maps": 5
+        },
+        {
+          "accountId": "154974246",
+          "maps": 5
+        },
+        {
+          "accountId": "191362875",
+          "maps": 5
+        },
+        {
+          "accountId": "160119017",
+          "maps": 5
+        },
+        {
+          "accountId": "90423751",
+          "maps": 5
+        }
+      ],
+      "minimum": 5,
+      "probability": 0.43267083861972705,
+      "teamAWon": false
+    },
+    {
+      "series": "988169",
+      "league": "18358",
+      "firstMap": "8347641930",
+      "cutoffUtc": "2025-06-24T09:04:14.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "206642367",
+          "maps": 6
+        },
+        {
+          "accountId": "111620041",
+          "maps": 6
+        },
+        {
+          "accountId": "140297552",
+          "maps": 6
+        },
+        {
+          "accountId": "101356886",
+          "maps": 6
+        },
+        {
+          "accountId": "152168157",
+          "maps": 6
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "898754153",
+          "maps": 7
+        },
+        {
+          "accountId": "137129583",
+          "maps": 7
+        },
+        {
+          "accountId": "129958758",
+          "maps": 7
+        },
+        {
+          "accountId": "157475523",
+          "maps": 7
+        },
+        {
+          "accountId": "76904792",
+          "maps": 7
+        }
+      ],
+      "minimum": 6,
+      "probability": 0.638112765269035,
+      "teamAWon": false
+    },
+    {
+      "series": "988173",
+      "league": "18358",
+      "firstMap": "8347662424",
+      "cutoffUtc": "2025-06-24T09:30:34.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "140288368",
+          "maps": 8
+        },
+        {
+          "accountId": "126212866",
+          "maps": 8
+        },
+        {
+          "accountId": "201358612",
+          "maps": 8
+        },
+        {
+          "accountId": "77490514",
+          "maps": 8
+        },
+        {
+          "accountId": "152962063",
+          "maps": 8
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "320252024",
+          "maps": 6
+        },
+        {
+          "accountId": "173978074",
+          "maps": 6
+        },
+        {
+          "accountId": "118134220",
+          "maps": 6
+        },
+        {
+          "accountId": "150961567",
+          "maps": 6
+        },
+        {
+          "accountId": "111114687",
+          "maps": 6
+        }
+      ],
+      "minimum": 6,
+      "probability": 0.5582207247222357,
+      "teamAWon": true
+    },
+    {
+      "series": "988193",
+      "league": "18358",
+      "firstMap": "8347800900",
+      "cutoffUtc": "2025-06-24T12:02:12.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "177203952",
+          "maps": 8
+        },
+        {
+          "accountId": "131303632",
+          "maps": 8
+        },
+        {
+          "accountId": "292921272",
+          "maps": 8
+        },
+        {
+          "accountId": "157989498",
+          "maps": 8
+        },
+        {
+          "accountId": "81306398",
+          "maps": 8
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "1171243748",
+          "maps": 5
+        },
+        {
+          "accountId": "399920568",
+          "maps": 5
+        },
+        {
+          "accountId": "138177198",
+          "maps": 5
+        },
+        {
+          "accountId": "248180032",
+          "maps": 5
+        },
+        {
+          "accountId": "87278757",
+          "maps": 5
+        }
+      ],
+      "minimum": 5,
+      "probability": 0.5566718409393447,
+      "teamAWon": true
+    },
+    {
+      "series": "988228",
+      "league": "18358",
+      "firstMap": "8347930251",
+      "cutoffUtc": "2025-06-24T13:45:37.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "167976729",
+          "maps": 6
+        },
+        {
+          "accountId": "190826739",
+          "maps": 6
+        },
+        {
+          "accountId": "115651292",
+          "maps": 6
+        },
+        {
+          "accountId": "320219866",
+          "maps": 6
+        },
+        {
+          "accountId": "346412363",
+          "maps": 6
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "331855530",
+          "maps": 7
+        },
+        {
+          "accountId": "480412663",
+          "maps": 7
+        },
+        {
+          "accountId": "165564598",
+          "maps": 7
+        },
+        {
+          "accountId": "317880638",
+          "maps": 7
+        },
+        {
+          "accountId": "196878136",
+          "maps": 7
+        }
+      ],
+      "minimum": 6,
+      "probability": 0.13695050457217167,
+      "teamAWon": true
+    },
+    {
+      "series": "988399",
+      "league": "18358",
+      "firstMap": "8348814462",
+      "cutoffUtc": "2025-06-25T07:01:15.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "86698277",
+          "maps": 9
+        },
+        {
+          "accountId": "136829091",
+          "maps": 9
+        },
+        {
+          "accountId": "127617979",
+          "maps": 9
+        },
+        {
+          "accountId": "93618577",
+          "maps": 9
+        },
+        {
+          "accountId": "103735745",
+          "maps": 9
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "81475303",
+          "maps": 7
+        },
+        {
+          "accountId": "191362875",
+          "maps": 7
+        },
+        {
+          "accountId": "160119017",
+          "maps": 7
+        },
+        {
+          "accountId": "90423751",
+          "maps": 7
+        },
+        {
+          "accountId": "154974246",
+          "maps": 7
+        }
+      ],
+      "minimum": 7,
+      "probability": 0.80658802011116,
+      "teamAWon": true
+    },
+    {
+      "series": "988413",
+      "league": "18358",
+      "firstMap": "8348987197",
+      "cutoffUtc": "2025-06-25T10:51:41.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "898754153",
+          "maps": 9
+        },
+        {
+          "accountId": "137129583",
+          "maps": 9
+        },
+        {
+          "accountId": "129958758",
+          "maps": 9
+        },
+        {
+          "accountId": "157475523",
+          "maps": 9
+        },
+        {
+          "accountId": "76904792",
+          "maps": 9
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "177203952",
+          "maps": 11
+        },
+        {
+          "accountId": "131303632",
+          "maps": 11
+        },
+        {
+          "accountId": "292921272",
+          "maps": 11
+        },
+        {
+          "accountId": "157989498",
+          "maps": 11
+        },
+        {
+          "accountId": "81306398",
+          "maps": 11
+        }
+      ],
+      "minimum": 9,
+      "probability": 0.4693722703535926,
+      "teamAWon": true
+    },
+    {
+      "series": "988439",
+      "league": "18358",
+      "firstMap": "8349178884",
+      "cutoffUtc": "2025-06-25T13:38:44.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "331855530",
+          "maps": 10
+        },
+        {
+          "accountId": "480412663",
+          "maps": 10
+        },
+        {
+          "accountId": "165564598",
+          "maps": 10
+        },
+        {
+          "accountId": "317880638",
+          "maps": 10
+        },
+        {
+          "accountId": "196878136",
+          "maps": 10
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "320252024",
+          "maps": 9
+        },
+        {
+          "accountId": "173978074",
+          "maps": 9
+        },
+        {
+          "accountId": "118134220",
+          "maps": 9
+        },
+        {
+          "accountId": "150961567",
+          "maps": 9
+        },
+        {
+          "accountId": "111114687",
+          "maps": 9
+        }
+      ],
+      "minimum": 9,
+      "probability": 0.795674352941654,
+      "teamAWon": true
+    },
+    {
+      "series": "988592",
+      "league": "18358",
+      "firstMap": "8350065447",
+      "cutoffUtc": "2025-06-26T07:01:38.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "86698277",
+          "maps": 12
+        },
+        {
+          "accountId": "136829091",
+          "maps": 12
+        },
+        {
+          "accountId": "127617979",
+          "maps": 12
+        },
+        {
+          "accountId": "93618577",
+          "maps": 12
+        },
+        {
+          "accountId": "103735745",
+          "maps": 12
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "171262902",
+          "maps": 6
+        },
+        {
+          "accountId": "93817671",
+          "maps": 6
+        },
+        {
+          "accountId": "97590558",
+          "maps": 6
+        },
+        {
+          "accountId": "16497807",
+          "maps": 6
+        },
+        {
+          "accountId": "221666230",
+          "maps": 6
+        }
+      ],
+      "minimum": 6,
+      "probability": 0.7398014498976632,
+      "teamAWon": false
+    },
+    {
+      "series": "988606",
+      "league": "18358",
+      "firstMap": "8350256686",
+      "cutoffUtc": "2025-06-26T11:05:22.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "320219866",
+          "maps": 9
+        },
+        {
+          "accountId": "190826739",
+          "maps": 9
+        },
+        {
+          "accountId": "115651292",
+          "maps": 9
+        },
+        {
+          "accountId": "346412363",
+          "maps": 9
+        },
+        {
+          "accountId": "167976729",
+          "maps": 9
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "898754153",
+          "maps": 11
+        },
+        {
+          "accountId": "137129583",
+          "maps": 11
+        },
+        {
+          "accountId": "129958758",
+          "maps": 11
+        },
+        {
+          "accountId": "157475523",
+          "maps": 11
+        },
+        {
+          "accountId": "76904792",
+          "maps": 11
+        }
+      ],
+      "minimum": 9,
+      "probability": 0.36033278948214226,
+      "teamAWon": false
+    },
+    {
+      "series": "988675",
+      "league": "18358",
+      "firstMap": "8350525703",
+      "cutoffUtc": "2025-06-26T14:46:24.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "54580962",
+          "maps": 0
+        },
+        {
+          "accountId": "126212866",
+          "maps": 11
+        },
+        {
+          "accountId": "201358612",
+          "maps": 11
+        },
+        {
+          "accountId": "77490514",
+          "maps": 11
+        },
+        {
+          "accountId": "152962063",
+          "maps": 11
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "124801257",
+          "maps": 9
+        },
+        {
+          "accountId": "858106446",
+          "maps": 9
+        },
+        {
+          "accountId": "431770905",
+          "maps": 9
+        },
+        {
+          "accountId": "256156323",
+          "maps": 9
+        },
+        {
+          "accountId": "108958769",
+          "maps": 9
+        }
+      ],
+      "minimum": 0,
+      "probability": 0.4091769061750457,
+      "teamAWon": true
+    },
+    {
+      "series": "988891",
+      "league": "18358",
+      "firstMap": "8351333765",
+      "cutoffUtc": "2025-06-27T07:01:44.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "320219866",
+          "maps": 12
+        },
+        {
+          "accountId": "190826739",
+          "maps": 12
+        },
+        {
+          "accountId": "115651292",
+          "maps": 12
+        },
+        {
+          "accountId": "346412363",
+          "maps": 12
+        },
+        {
+          "accountId": "167976729",
+          "maps": 12
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "86698277",
+          "maps": 15
+        },
+        {
+          "accountId": "136829091",
+          "maps": 15
+        },
+        {
+          "accountId": "127617979",
+          "maps": 15
+        },
+        {
+          "accountId": "93618577",
+          "maps": 15
+        },
+        {
+          "accountId": "103735745",
+          "maps": 15
+        }
+      ],
+      "minimum": 12,
+      "probability": 0.14092969932050584,
+      "teamAWon": true
+    },
+    {
+      "series": "988911",
+      "league": "18358",
+      "firstMap": "8351581412",
+      "cutoffUtc": "2025-06-27T12:01:16.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "898754153",
+          "maps": 14
+        },
+        {
+          "accountId": "137129583",
+          "maps": 14
+        },
+        {
+          "accountId": "129958758",
+          "maps": 14
+        },
+        {
+          "accountId": "157475523",
+          "maps": 14
+        },
+        {
+          "accountId": "76904792",
+          "maps": 14
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "171262902",
+          "maps": 9
+        },
+        {
+          "accountId": "93817671",
+          "maps": 9
+        },
+        {
+          "accountId": "97590558",
+          "maps": 9
+        },
+        {
+          "accountId": "16497807",
+          "maps": 9
+        },
+        {
+          "accountId": "221666230",
+          "maps": 9
+        }
+      ],
+      "minimum": 9,
+      "probability": 0.46158458062134294,
+      "teamAWon": false
+    },
+    {
+      "series": "988960",
+      "league": "18358",
+      "firstMap": "8351766645",
+      "cutoffUtc": "2025-06-27T14:22:20.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "54580962",
+          "maps": 3
+        },
+        {
+          "accountId": "126212866",
+          "maps": 14
+        },
+        {
+          "accountId": "201358612",
+          "maps": 14
+        },
+        {
+          "accountId": "77490514",
+          "maps": 14
+        },
+        {
+          "accountId": "152962063",
+          "maps": 14
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "331855530",
+          "maps": 13
+        },
+        {
+          "accountId": "480412663",
+          "maps": 13
+        },
+        {
+          "accountId": "165564598",
+          "maps": 13
+        },
+        {
+          "accountId": "317880638",
+          "maps": 13
+        },
+        {
+          "accountId": "196878136",
+          "maps": 13
+        }
+      ],
+      "minimum": 3,
+      "probability": 0.2634721904045506,
+      "teamAWon": true
+    },
+    {
+      "series": "989150",
+      "league": "18358",
+      "firstMap": "8352813519",
+      "cutoffUtc": "2025-06-28T09:30:42.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "320219866",
+          "maps": 14
+        },
+        {
+          "accountId": "190826739",
+          "maps": 14
+        },
+        {
+          "accountId": "115651292",
+          "maps": 14
+        },
+        {
+          "accountId": "167976729",
+          "maps": 14
+        },
+        {
+          "accountId": "346412363",
+          "maps": 14
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "331855530",
+          "maps": 16
+        },
+        {
+          "accountId": "480412663",
+          "maps": 16
+        },
+        {
+          "accountId": "165564598",
+          "maps": 16
+        },
+        {
+          "accountId": "317880638",
+          "maps": 16
+        },
+        {
+          "accountId": "196878136",
+          "maps": 16
+        }
+      ],
+      "minimum": 14,
+      "probability": 0.13695050457217167,
+      "teamAWon": false
+    },
+    {
+      "series": "989168",
+      "league": "18358",
+      "firstMap": "8352960592",
+      "cutoffUtc": "2025-06-28T11:49:49.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "54580962",
+          "maps": 6
+        },
+        {
+          "accountId": "126212866",
+          "maps": 17
+        },
+        {
+          "accountId": "201358612",
+          "maps": 17
+        },
+        {
+          "accountId": "77490514",
+          "maps": 17
+        },
+        {
+          "accountId": "152962063",
+          "maps": 17
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "171262902",
+          "maps": 11
+        },
+        {
+          "accountId": "93817671",
+          "maps": 11
+        },
+        {
+          "accountId": "97590558",
+          "maps": 11
+        },
+        {
+          "accountId": "16497807",
+          "maps": 11
+        },
+        {
+          "accountId": "221666230",
+          "maps": 11
+        }
+      ],
+      "minimum": 6,
+      "probability": 0.5118460357911648,
+      "teamAWon": false
+    },
+    {
+      "series": "989471",
+      "league": "18358",
+      "firstMap": "8354175878",
+      "cutoffUtc": "2025-06-29T08:06:19.000Z",
+      "patch": "7.39",
+      "versionId": 180,
+      "teamA": [
+        {
+          "accountId": "346412363",
+          "maps": 16
+        },
+        {
+          "accountId": "126212866",
+          "maps": 19
+        },
+        {
+          "accountId": "201358612",
+          "maps": 19
+        },
+        {
+          "accountId": "77490514",
+          "maps": 19
+        },
+        {
+          "accountId": "152962063",
+          "maps": 19
+        }
+      ],
+      "teamB": [
+        {
+          "accountId": "331855530",
+          "maps": 18
+        },
+        {
+          "accountId": "480412663",
+          "maps": 18
+        },
+        {
+          "accountId": "165564598",
+          "maps": 18
+        },
+        {
+          "accountId": "317880638",
+          "maps": 18
+        },
+        {
+          "accountId": "196878136",
+          "maps": 18
+        }
+      ],
+      "minimum": 16,
+      "probability": 0.23372790755615958,
+      "teamAWon": false
+    }
+  ]
+}
