@@ -7,12 +7,22 @@ $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../..')).Path
 $taskName = 'DotaAnalytics-EntityCatalogue'
 if ($Install) {
-    $argsText = '-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File "' + $PSCommandPath + '" -Origin ' + $Origin
+    $launcher = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'run-entity-catalogue.vbs')).Path
+    $hostPath = (Get-Command wscript.exe -CommandType Application).Source
+    $argsText = '//B //Nologo "' + $launcher + '" ' + $Origin
+    $action = New-ScheduledTaskAction -Execute $hostPath -Argument $argsText -WorkingDirectory $root
     $existing = Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue
     if ($existing) {
-        if ($existing.Actions.Arguments -cne $argsText) { throw 'Another origin or checkout already owns this task.' }
+        $previous = @($existing.Actions)
+        if ($previous.Count -ne 1 -or $previous[0].WorkingDirectory -ine $root) { throw 'Another origin or checkout already owns this task.' }
+        $previous = $previous[0]
+        $legacy = '-NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy RemoteSigned -File "' + $PSCommandPath + '" -Origin ' + $Origin
+        if ($previous.Execute -ieq (Join-Path $PSHOME 'powershell.exe') -and $previous.Arguments -ceq $legacy) {
+            Set-ScheduledTask -TaskName $taskName -TaskPath $existing.TaskPath -Action $action | Out-Null
+        } elseif ($previous.Execute -ine $hostPath -or $previous.Arguments -cne $argsText) {
+            throw 'Another origin or checkout already owns this task.'
+        }
     } else {
-        $action = New-ScheduledTaskAction -Execute (Join-Path $PSHOME 'powershell.exe') -Argument $argsText -WorkingDirectory $root
         $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(15) -RepetitionInterval (New-TimeSpan -Minutes 15)
         $settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 4) -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
         $principal = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType Interactive -RunLevel Limited
@@ -53,10 +63,28 @@ try {
     $operationsFailed = $false
     if ($syncEnabled) {
         try {
-            $sync = & node.exe --env-file=.env --env-file=.tools/operations-sync.env tools/research/sync-operational-copy.mjs
-            if ($LASTEXITCODE -ne 0) { throw 'operational_sync_failed' }
-            $operations = $sync | ConvertFrom-Json
-            $operations | Add-Member -NotePropertyName status -NotePropertyValue 'ok'
+            try {
+                # Windows PowerShell treats redirected native stderr as an error record.
+                $ErrorActionPreference = 'Continue'
+                $sync = & node.exe --env-file=.env --env-file=.tools/operations-sync.env tools/research/sync-operational-copy.mjs 2>&1
+                $syncExitCode = $LASTEXITCODE
+            } finally {
+                $ErrorActionPreference = 'Stop'
+            }
+            if ($syncExitCode -eq 0) {
+                $operations = $sync | ConvertFrom-Json
+                $operations | Add-Member -NotePropertyName status -NotePropertyValue 'ok'
+            } else {
+                $operationsFailed = $true
+                $operations = [pscustomobject]@{status='failed';code='operational_sync_failed';exitCode=$syncExitCode}
+                foreach ($line in $sync) {
+                    if ($line.ToString() -cmatch '^operational_sync_failed ERR_ASSERTION destination diverged in ([a-z0-9_]+)$') {
+                        $operations | Add-Member -NotePropertyName reason -NotePropertyValue 'destination_diverged'
+                        $operations | Add-Member -NotePropertyName table -NotePropertyValue $Matches[1]
+                        break
+                    }
+                }
+            }
         } catch {
             $operationsFailed = $true
             $operations = [pscustomobject]@{status='failed';code='operational_sync_failed'}
