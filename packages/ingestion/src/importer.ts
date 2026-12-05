@@ -36,7 +36,7 @@ async function reference(db:Db,observation:Awaited<ReturnType<Provider['getHeroe
 export class IngestionService {
   constructor(private readonly db:Db,private readonly provider:Provider) {}
 
-  async ingest(matchId:string):Promise<ImportResult> {
+  async ingest(matchId:string,options:{queueReplayPatch?:boolean}={}):Promise<ImportResult> {
     const observation=await this.provider.getMatchSource(matchId);
     const input=parseSource(observation,matchId);
     const eventAt=matchEventAt(input.match);
@@ -214,6 +214,19 @@ export class IngestionService {
       return {matchId,receiptId:receipt.id,status,duplicate:false,dataRevision:final.data_revision};
     };
     // An offline batch can provide its own transaction for the receipts and all maps.
-    return this.db.isTransaction?applyMap(this.db):this.db.transaction().execute(applyMap);
+    const apply=async(tx:Executor)=>{
+      const result=await applyMap(tx);
+      if(options.queueReplayPatch && input.replay && pro===true && observedWinner!==null && (result.status==='accepted'||result.status==='partial')){
+        await sql`INSERT INTO replay_patch_lookup(match_id,cluster,salt)
+          SELECT ${matchId}::bigint,${input.replay.cluster},${input.replay.salt}
+          WHERE NOT EXISTS (SELECT 1 FROM reviewed_map_patch WHERE match_id=${matchId})
+          ON CONFLICT (match_id) DO UPDATE SET cluster=EXCLUDED.cluster,salt=EXCLUDED.salt,
+            attempts=0,status='pending',next_check_at=clock_timestamp(),provider_blocked_until=NULL
+          WHERE replay_patch_lookup.status<>'header_read' AND
+            (replay_patch_lookup.cluster,replay_patch_lookup.salt) IS DISTINCT FROM (EXCLUDED.cluster,EXCLUDED.salt)`.execute(tx);
+      }
+      return result;
+    };
+    return this.db.isTransaction?apply(this.db):this.db.transaction().execute(apply);
   }
 }

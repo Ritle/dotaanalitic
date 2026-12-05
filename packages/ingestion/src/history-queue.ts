@@ -60,7 +60,7 @@ export async function registerHistoryWorker(boss:PgBoss,db:Db,provider:(signal:A
       const progress={processed:0,accepted:0,duplicates:0,conflicts:0};
       for(const m of eligible){
         if(job.signal.aborted||!await repo.progress(id,token,progress))throw new Error('stale_history_attempt');
-        const result=await importer.ingest(m.matchId);progress.processed++;
+        const result=await importer.ingest(m.matchId,{queueReplayPatch:true});progress.processed++;
         if(result.status==='accepted'||result.status==='partial')progress.accepted++;
         if(result.duplicate)progress.duplicates++;if(result.status==='conflict')progress.conflicts++;
         if(!await repo.progress(id,token,progress))throw new Error('stale_history_attempt');

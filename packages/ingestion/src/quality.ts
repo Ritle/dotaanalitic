@@ -27,7 +27,11 @@ export function parseSource(observation:ProviderObservation<unknown>,expectedId:
   const issues=parsed.success?[]:['SOURCE_SCHEMA_INVALID',...parsed.error.issues.slice(0,10).map(issue=>`FIELD:${issue.path.join('.')}`)];
   if(top.synthetic===true || '_fixture' in top)issues.push('SYNTHETIC_SOURCE_REJECTED');
   if(parsed.success && parsed.data.match_id!==expectedId)throw new Error('source_id_mismatch');
-  return {source,projection,match:parsed.success && !issues.length?parsed.data:null,issues};
+  const {cluster,replay_salt:salt,replay_url:url}=top;
+  const replay=typeof cluster==='number' && Number.isInteger(cluster) && cluster>0 && cluster<=9999 &&
+    typeof salt==='number' && Number.isInteger(salt) && salt>0 && salt<=4294967295 &&
+    url===`http://replay${cluster}.valve.net/570/${expectedId}_${salt}.dem.bz2` ? {cluster,salt}:null;
+  return {source,projection,match:parsed.success && !issues.length?parsed.data:null,issues,replay};
 }
 
 export function matchEventAt(match:OpenDotaMatch|null):string|null {

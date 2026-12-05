@@ -80,7 +80,7 @@ export async function executePlayerHistory(db:Db,runId:string,attempt:number,pro
    const m=maps.find(m=>m.candidate.matchId===id&&m.eligible);if(!m)throw Error('outside_player_history');return {...m.observation,data:MatchSourceSchema.parse(JSON.parse(m.observation.rawBody))};}});
   for(const m of maps.filter(m=>m.eligible)){
    if(!await current()){await repo.finish(runId,token,'partial',report,audit,'identity_changed');return;}
-   const result=await importer.ingest(m.candidate.matchId),accepted=result.status==='accepted'||result.status==='partial';
+   const result=await importer.ingest(m.candidate.matchId,{queueReplayPatch:true}),accepted=result.status==='accepted'||result.status==='partial';
    if(result.status==='accepted' && registry && !capture.registryAudit.readFailed && !capture.registryAudit.writeFailed.length){
     const record=prepareSharedPlayerMap(m.candidate.matchId,m.observation);
     if(record)try{await registry.publish(record);capture.registryAudit.published.push(record.matchId);}
