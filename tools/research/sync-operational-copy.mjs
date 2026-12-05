@@ -21,7 +21,7 @@ function layout(table) {
   return {columns,key,projection:`(SELECT ${columns} FROM public.${table}) r`};
 }
 
-async function index(db,table) {
+export async function operationalIndex(db,table) {
   const {key,projection}=layout(table);
   const changes=editable[table];
   const synced=changes?.includes('synced_at')?epoch('synced_at'):'NULL::text';
@@ -31,9 +31,14 @@ async function index(db,table) {
     FROM ${projection} ORDER BY (${key}) COLLATE "C"`);
   const entries=new Map(rows.map(row=>[row.key,row]));
   assert.equal(entries.size,rows.length,'nonunique key in '+table);
+  return {entries,summary:summarizeEntries(rows)};
+}
+
+// Keep the PostgreSQL C-collation order of the index when verifying a receipt.
+export function summarizeEntries(rows) {
   const hash=createHash('sha256');
   for (const row of rows) hash.update(JSON.stringify([row.key,row.hash])+'\n');
-  return {entries,summary:{count:rows.length,sha256:hash.digest('hex')}};
+  return {count:rows.length,sha256:hash.digest('hex')};
 }
 
 export function changesFor(table,source,target) {
@@ -91,7 +96,7 @@ async function checkTarget(db) {
 
 export async function syncTable(source,target,table,expected,beforeFirstChange) {
   assert(Object.hasOwn(fields,table));
-  const from=await index(source,table), to=await index(target,table);
+  const from=await operationalIndex(source,table), to=await operationalIndex(target,table);
   if (expected) assert.deepEqual(to.summary,expected,'destination diverged in '+table);
   const {update,insert}=changesFor(table,from.entries,to.entries);
   if (update.length || insert.length) {
@@ -99,7 +104,7 @@ export async function syncTable(source,target,table,expected,beforeFirstChange) 
     // A revocation can release a unique active slot needed by the next decision.
     await copyRows(source,target,table,update,true);
     await copyRows(source,target,table,insert,false);
-    assert.deepEqual((await index(target,table)).summary,from.summary,'delivery mismatch in '+table);
+    assert.deepEqual((await operationalIndex(target,table)).summary,from.summary,'delivery mismatch in '+table);
   }
   return {summary:from.summary,inserted:insert.length,updated:update.length};
 }
@@ -112,7 +117,7 @@ export async function auditCurrent(target) {
     const installed=(await target.query("SELECT to_regclass('operations_sync.receipts') AS receipts")).rows[0].receipts;
     const head=installed && (await target.query(latest)).rows[0];
     if (!head) return await checkBootstrapContents(target);
-    for (const table of Object.keys(fields)) assert.deepEqual((await index(target,table)).summary,head.tables[table],'server revision mismatch in '+table);
+    for (const table of Object.keys(fields)) assert.deepEqual((await operationalIndex(target,table)).summary,head.tables[table],'server revision mismatch in '+table);
     return {snapshot:'pc1-operational-sync-v1',revision:head.revision,verifiedTables:Object.keys(fields).length};
   } finally { await target.query('ROLLBACK'); }
 }
