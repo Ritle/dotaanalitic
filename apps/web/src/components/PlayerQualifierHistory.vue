@@ -15,10 +15,10 @@ const {data,isPending,isError,refetch}=useQuery({
 
 <template>
   <section class="panel" aria-labelledby="qualifier-history-title">
-    <h2 id="qualifier-history-title">Подтверждённые карты квалификаций</h2>
-    <p v-if="isPending" role="status">Загружаем квалификации…</p>
+    <h2 id="qualifier-history-title">Дополнительные карты турниров и квалификаций</h2>
+    <p v-if="isPending" role="status">Загружаем турнирную историю…</p>
     <p v-else-if="isError" role="alert">
-      Не удалось загрузить квалификации. <button type="button" @click="refetch()">Повторить</button>
+      Не удалось загрузить турнирную историю. <button type="button" @click="refetch()">Повторить</button>
     </p>
     <template v-else-if="data">
       <p v-if="!data.stages.length">В доступных данных нет подтверждённых дополнительных карт.</p>
@@ -26,7 +26,7 @@ const {data,isPending,isError,refetch}=useQuery({
         <p class="hint">Дополнение к профессиональной истории · OpenDota и STRATZ · Сведения на {{dateLabel(data.snapshotAt)}}</p>
         <div class="table-scroll">
           <table>
-            <thead><tr><th scope="col">Квалификация</th><th scope="col">Карт</th><th scope="col">Период игр</th><th scope="col">Проверено</th></tr></thead>
+            <thead><tr><th scope="col">Турнир и этап</th><th scope="col">Карт</th><th scope="col">Период игр</th><th scope="col">Проверено</th></tr></thead>
             <tbody>
               <tr v-for="stage in data.stages" :key="stage.tournamentId+':'+stage.leagueId">
                 <th scope="row">{{stage.stage}}</th>
