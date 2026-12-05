@@ -63,6 +63,9 @@ export const ReviewedCurrentProfileSchema=z.object({
     knownAt:IdentityTimeSchema,fetchedAt:IdentityTimeSchema}).strict(),
   professionalAlias:z.object({accountId:Steam32Schema,sourceKey:z.string(),
     name:z.string().trim().min(1).max(120),payloadSha256:Sha,fetchedAt:IdentityTimeSchema}).strict().optional(),
+  tournamentAlias:z.object({accountId:Steam32Schema,matchId:CanonicalPlayerIdSchema,
+    name:z.string().trim().min(1).max(120),sourceUrl:z.url({protocol:/^https$/}).max(512),
+    reportSha256:Sha,replaySha256:Sha,reviewedAt:IdentityTimeSchema}).strict().optional(),
   accounts:ReviewedCurrentAccountsSchema.shape.accounts.length(1)
 }).strict().superRefine((b,ctx)=>{
   const a=b.accounts[0];
@@ -74,6 +77,10 @@ export const ReviewedCurrentProfileSchema=z.object({
   if(alias && (!a || alias.accountId!==a.accountId || alias.sourceKey!==`stratz:player:${a.accountId}` ||
     alias.name!==a.alias || alias.fetchedAt>b.reviewedAt))
     ctx.addIssue({code:'custom',message:'Inconsistent professional alias evidence'});
+  const tournament=b.tournamentAlias;
+  if(tournament && (alias || !a || tournament.accountId!==a.accountId || tournament.name!==a.alias ||
+    tournament.reviewedAt<b.source.fetchedAt || tournament.reviewedAt>b.reviewedAt))
+    ctx.addIssue({code:'custom',message:'Inconsistent tournament alias evidence'});
 });
 export type ReviewedCurrentProfile=z.infer<typeof ReviewedCurrentProfileSchema>;
 export const ProvisionBatchSchema=z.union([ReviewedAccountBatchSchema,ReviewedCurrentCatalogueSchema,ReviewedCurrentAccountsSchema,ReviewedCurrentProfileSchema]);

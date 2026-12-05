@@ -50,3 +50,28 @@ it('rejects wrong or ambiguous STRATZ profiles, future evidence and conflicting 
  ])expect(()=>prepareCurrentProfile({...capture(),stratzProfile:observation},'a'.repeat(64),selection)).toThrow();
  expect(()=>prepareCurrentProfile({...capture({...profile,name:'Different pro name'}),stratzProfile},'a'.repeat(64),selection)).toThrow();
 });
+
+it('imports the name from a verified tournament report bound to the current numeric profile',()=>{
+ const snapshot=capture();
+ const row={accountId:'101',steam64:profile.steamid,matchId:'9001',name:'Tournament alias',
+  sourceUrl:'https://example.test/matches/9001',replaySha256:'c'.repeat(64),openDotaSource:snapshot.observation.source};
+ const report={checkedAt:'2026-01-01T10:00:00.000Z',verifiedAt:'2026-01-01T12:00:00.000Z',records:[row]};
+ const packet=(value:unknown)=>{
+  const rawBody=JSON.stringify(value);
+  return {rawBody,sha256:createHash('sha256').update(rawBody).digest('hex')};
+ };
+ const evidence=packet(report);
+ const {review}=prepareCurrentProfile(snapshot,'a'.repeat(64),selection,evidence);
+ expect(review.accounts[0]?.alias).toBe(row.name);
+ expect(review.tournamentAlias).toEqual({accountId:'101',matchId:'9001',name:row.name,sourceUrl:row.sourceUrl,
+  reportSha256:evidence.sha256,replaySha256:row.replaySha256,reviewedAt:report.verifiedAt});
+ for(const bad of [
+  {...evidence,rawBody:evidence.rawBody+' '},
+  packet({...report,records:[row,row]}),
+  packet({...report,records:[{...row,accountId:'102'}]}),
+  packet({...report,records:[{...row,steam64:'76561197960265830'}]}),
+  packet({...report,records:[{...row,openDotaSource:{...row.openDotaSource,payloadSha256:'d'.repeat(64)}}]}),
+  packet({...report,verifiedAt:'2026-01-03T00:00:00.000Z'}),
+ ])expect(()=>prepareCurrentProfile(snapshot,'a'.repeat(64),selection,bad)).toThrow();
+ expect(()=>prepareCurrentProfile({...snapshot,stratzProfile},'a'.repeat(64),selection,evidence)).toThrow();
+});

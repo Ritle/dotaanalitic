@@ -1,0 +1,113 @@
+{
+  "checkedAt": "2026-12-05T20:30:03.637Z",
+  "tournamentId": "19733",
+  "leagueId": "18999",
+  "review": {
+    "file": "docs/evidence/predator-league-2026-roster-review.json",
+    "sha256": "e948e7afbbfcecd2f5531681b1c5aee0663242093c5d63c77989951b30bbf557"
+  },
+  "verifiedAdditionalMaps": 17,
+  "visiblePlayers": 50,
+  "visibleParticipations": 170,
+  "newParticipations": 34,
+  "players": [
+    {
+      "accountId": "179168918",
+      "playerId": "602",
+      "name": "Blitz_Kaizer",
+      "maps": 4,
+      "resultSha256": "205b618fa46d9a8e5951411427c5b152e7923b9b2b6e00b20b3389d6fb243c7c"
+    },
+    {
+      "accountId": "868905372",
+      "playerId": "603",
+      "name": "Xand3r",
+      "maps": 4,
+      "resultSha256": "7e5e83dcab0f7f01d52a9e51ff4119f03cef0b11da84ce738e4fd443cbf71f04"
+    },
+    {
+      "accountId": "262585480",
+      "playerId": "604",
+      "name": "Swiftblad3",
+      "maps": 4,
+      "resultSha256": "8fdab20de454d0ece1dad389dd1b8f7932fe46e3622bb96e4d28e674f33e4fd2"
+    },
+    {
+      "accountId": "375538331",
+      "playerId": "605",
+      "name": "Rjx",
+      "maps": 2,
+      "resultSha256": "5ba5a005517e19fee2a3e858ac5f9c65b340df17f1b226f6f7956aeb35a68cd0"
+    },
+    {
+      "accountId": "125510841",
+      "playerId": "606",
+      "name": "SESSON",
+      "maps": 2,
+      "resultSha256": "a5c9f79866cf8ea43433dde31c0ce17d98114f5ad06a7c3ef25d3f150dd49684"
+    },
+    {
+      "accountId": "451261772",
+      "playerId": "607",
+      "name": "Lu_ris",
+      "maps": 2,
+      "resultSha256": "367b447c8ec7a05cf188943565e0dc52419922f9aa0bc4ec6d3d6ea36e52895e"
+    },
+    {
+      "accountId": "201864720",
+      "playerId": "608",
+      "name": "doin_sushi",
+      "maps": 2,
+      "resultSha256": "d0dcf0e554167631811137297c6d06485d41774ab5d1e87110f35d30223920d8"
+    },
+    {
+      "accountId": "185499232",
+      "playerId": "609",
+      "name": "yommau",
+      "maps": 2,
+      "resultSha256": "de61042b4147cdba1c47b65f5e779a59b2444cd921b64599867fbd5097eadb0c"
+    },
+    {
+      "accountId": "107048911",
+      "playerId": "610",
+      "name": "GoOd",
+      "maps": 2,
+      "resultSha256": "028fdc3dcfd8eae8a07031d5b1da7781924c2be24d4cbd194cd184778855fb18"
+    },
+    {
+      "accountId": "188972713",
+      "playerId": "611",
+      "name": "PinkMaN-",
+      "maps": 2,
+      "resultSha256": "1cfe7e3f31a01aff1e39bb1ee06fca9f91a421d8ba1f14d8822b0a95d5d4cb1c"
+    },
+    {
+      "accountId": "356124184",
+      "playerId": "612",
+      "name": "Abhi-",
+      "maps": 2,
+      "resultSha256": "ae22d0f8c924673f29ab27496e24be70fcb7383df9b3b2df682a1b8cab42889b"
+    },
+    {
+      "accountId": "207098798",
+      "playerId": "613",
+      "name": "Mnz",
+      "maps": 2,
+      "resultSha256": "452f13a29f00ccd4ef4789b1c5e6d54c5667e499eb73c020229e505ca85fd259"
+    },
+    {
+      "accountId": "433802502",
+      "playerId": "614",
+      "name": "Todoroki-",
+      "maps": 2,
+      "resultSha256": "62ed732f72030a88dd37430780d97d4371006937474becc638019f92156b2548"
+    },
+    {
+      "accountId": "113216131",
+      "playerId": "615",
+      "name": "Zapheto",
+      "maps": 2,
+      "resultSha256": "d930e59777b69d4dc3c940b3836c80b0b0faab8ab7388bdebfe9df5215c4d599"
+    }
+  ]
+}

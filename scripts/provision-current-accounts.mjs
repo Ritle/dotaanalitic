@@ -3,16 +3,25 @@ import {createHash} from 'node:crypto';
 import {createDatabase,IdentityProvisioner,canonicalContextJson} from '../packages/db/dist/index.js';
 import {prepareCurrentAccounts,prepareCurrentProfile} from '../packages/ingestion/dist/index.js';
 import {CurrentAccountSelectionSchema} from '../packages/contracts/dist/index.js';
-const [mode,sourceFile,selectionFile,...args]=process.argv.slice(2),sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-if(!['preview','apply'].includes(mode)||!sourceFile||!selectionFile||args.length!==(mode==='apply'?3:1)){
- console.error('Использование: provision-current-accounts.mjs preview source.json selection.json new-plan.json | apply source.json selection.json plan.json plan-file-sha256 new-result.json');process.exit(2);
+const [mode,sourceFile,selectionFile,...options]=process.argv.slice(2),sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const positionalCount=mode==='apply'?3:1;
+const args=options.slice(0,positionalCount);
+const [flag,tournamentFile,tournamentSha]=options.slice(positionalCount);
+const hasTournament=options.length===positionalCount+3&&flag==='--tournament-review'&&tournamentFile&&/^[a-f0-9]{64}$/.test(tournamentSha??'');
+if(!['preview','apply'].includes(mode)||!sourceFile||!selectionFile||(options.length!==positionalCount&&!hasTournament)){
+ console.error('Использование: provision-current-accounts.mjs preview source.json selection.json new-plan.json | apply source.json selection.json plan.json plan-file-sha256 new-result.json [--tournament-review report.json report-sha256]');process.exit(2);
 }
 let db,output,committed=false;
 try{
  const read=async(file,limit)=>{if((await stat(file)).size>limit)throw new Error('input_size');return readFile(file);};
  const source=await read(sourceFile,16*1024*1024),selection=CurrentAccountSelectionSchema.parse(JSON.parse(await read(selectionFile,65536)));
  const capture=JSON.parse(source);
- const prepared=capture?.mode==='current_profile_capture'?prepareCurrentProfile(capture,sha(source),selection):prepareCurrentAccounts(capture,sha(source),selection);
+ if(hasTournament&&capture?.mode!=='current_profile_capture')throw new Error('tournament_alias_profile_required');
+ const tournament=hasTournament?{
+  rawBody:new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await read(tournamentFile,1024*1024)),
+  sha256:tournamentSha,
+ }:undefined;
+ const prepared=capture?.mode==='current_profile_capture'?prepareCurrentProfile(capture,sha(source),selection,tournament):prepareCurrentAccounts(capture,sha(source),selection);
  let plan;
  if(mode==='apply'){
   const bytes=await read(args[0],1024*1024);if(sha(bytes)!==args[1])throw new Error('plan_hash');plan=JSON.parse(bytes);

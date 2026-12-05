@@ -63,6 +63,22 @@ it('persists the professional alias separately from the OpenDota account proof',
     fetchedAt:review.source.fetchedAt});
   expect(await provisioner.apply(review,plan.fingerprint)).toMatchObject({status:'already_applied'});
 });
+it('records the reviewed tournament alias with its source and without backdating it to the match',async()=>{
+  const {teams,...base}=current('2303');
+  const alias={accountId:'2303',matchId:'9001',name:'Synthetic tournament alias',
+    sourceUrl:'https://example.test/matches/9001',reportSha256:'e'.repeat(64),replaySha256:'f'.repeat(64),
+    reviewedAt:'2026-10-30T12:00:00.000Z'};
+  const review=ReviewedCurrentProfileSchema.parse({...base,policyVersion:'reviewed-current-profile-v1',
+    source:{...base.source,url:'https://api.opendota.com/api/players/2303'},tournamentAlias:alias,
+    accounts:base.accounts.map(account=>({...account,alias:alias.name}))});
+  const plan=await provisioner.preview(review),result=await provisioner.apply(review,plan.fingerprint);
+  const [player]=result.planAfter.rows;
+  expect(result).toMatchObject({playersCreated:1,accountProofsAdded:1,aliasesAdded:1});
+  const aliases=await sql`SELECT alias,source,evidence_ref,event_at,known_at FROM player_alias_history WHERE player_id=${player?.playerId}`.execute(database.db);
+  expect(aliases.rows).toMatchObject([{alias:alias.name,source:alias.sourceUrl,event_at:null,
+    known_at:new Date(alias.reviewedAt),evidence_ref:expect.stringContaining(alias.replaySha256)}]);
+  expect(await provisioner.apply(review,plan.fingerprint)).toMatchObject({status:'already_applied'});
+});
 it('current account selection cannot bypass a conflicting existing claim or create the rest of the batch',async()=>{
   const {teams,...base}=current('2203');
   const b=ReviewedCurrentAccountsSchema.parse({...base,policyVersion:'reviewed-current-accounts-v1',accounts:batch(['2203','2204']).accounts});
