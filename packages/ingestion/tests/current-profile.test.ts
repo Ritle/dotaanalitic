@@ -25,3 +25,28 @@ it('rejects altered raw bytes, a registry masquerading as a profile and backdate
  expect(()=>prepareCurrentProfile({...capture(),mode:'current_catalogue_capture'},'a'.repeat(64),selection)).toThrow();
  expect(()=>prepareCurrentProfile(capture(),'a'.repeat(64),{...selection,reviewedAt:'2025-01-01T00:00:00.000Z'})).toThrow();
 });
+
+const stratzProfile={
+ provider:'stratz',sourceKey:'stratz:player:101',eventAt:null,knownAt:null,
+ fetchedAt:'2026-01-01T01:00:00.000Z',payloadSha256:'b'.repeat(64),
+ players:[{accountId:'101',providerPlayerId:'101',providerTeamId:null,name:'Synthetic pro alias',roles:[]}],
+};
+it('uses a matching professional alias with independent observation provenance',()=>{
+ const {review}=prepareCurrentProfile({...capture(),stratzProfile},'a'.repeat(64),selection);
+ expect(review.accounts[0]?.alias).toBe('Synthetic pro alias');
+ expect(review.professionalAlias).toEqual({accountId:'101',sourceKey:stratzProfile.sourceKey,
+  name:'Synthetic pro alias',payloadSha256:stratzProfile.payloadSha256,fetchedAt:stratzProfile.fetchedAt});
+ expect(review.source.fetchedAt).toBe(time);
+});
+it('rejects wrong or ambiguous STRATZ profiles, future evidence and conflicting professional names',()=>{
+ for(const observation of [
+  {...stratzProfile,provider:'pandascore'},
+  {...stratzProfile,sourceKey:'stratz:player:102'},
+  {...stratzProfile,players:[{...stratzProfile.players[0],accountId:'102'}]},
+  {...stratzProfile,players:[{...stratzProfile.players[0],providerPlayerId:'102'}]},
+  {...stratzProfile,players:[...stratzProfile.players,...stratzProfile.players]},
+  {...stratzProfile,players:[]},
+  {...stratzProfile,fetchedAt:'2026-01-03T00:00:00.000Z'},
+ ])expect(()=>prepareCurrentProfile({...capture(),stratzProfile:observation},'a'.repeat(64),selection)).toThrow();
+ expect(()=>prepareCurrentProfile({...capture({...profile,name:'Different pro name'}),stratzProfile},'a'.repeat(64),selection)).toThrow();
+});

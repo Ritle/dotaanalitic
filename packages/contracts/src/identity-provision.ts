@@ -61,6 +61,8 @@ export const ReviewedCurrentProfileSchema=z.object({
   source:z.object({reportSha256:Sha,payloadSha256:Sha,
     url:z.string().regex(/^https:\/\/api\.opendota\.com\/api\/players\/[1-9]\d*$/),
     knownAt:IdentityTimeSchema,fetchedAt:IdentityTimeSchema}).strict(),
+  professionalAlias:z.object({accountId:Steam32Schema,sourceKey:z.string(),
+    name:z.string().trim().min(1).max(120),payloadSha256:Sha,fetchedAt:IdentityTimeSchema}).strict().optional(),
   accounts:ReviewedCurrentAccountsSchema.shape.accounts.length(1)
 }).strict().superRefine((b,ctx)=>{
   const a=b.accounts[0];
@@ -68,6 +70,10 @@ export const ReviewedCurrentProfileSchema=z.object({
     ctx.addIssue({code:'custom',message:'Current profile clocks invalid'});
   if(!a||b.source.url!==`https://api.opendota.com/api/players/${a.accountId}`||BigInt(a.steam64)!==76561197960265728n+BigInt(a.accountId))
     ctx.addIssue({code:'custom',message:'Inconsistent profile account binding'});
+  const alias=b.professionalAlias;
+  if(alias && (!a || alias.accountId!==a.accountId || alias.sourceKey!==`stratz:player:${a.accountId}` ||
+    alias.name!==a.alias || alias.fetchedAt>b.reviewedAt))
+    ctx.addIssue({code:'custom',message:'Inconsistent professional alias evidence'});
 });
 export type ReviewedCurrentProfile=z.infer<typeof ReviewedCurrentProfileSchema>;
 export const ProvisionBatchSchema=z.union([ReviewedAccountBatchSchema,ReviewedCurrentCatalogueSchema,ReviewedCurrentAccountsSchema,ReviewedCurrentProfileSchema]);

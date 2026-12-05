@@ -17,7 +17,12 @@ export function reviewedIdentityEvidence(batch:ProvisionBatch,account:ProvisionB
     source:batch.policyVersion+':'+('url' in batch.source?batch.source.url:batch.source.archiveUrl),
     evidenceRef:`review-sha256:${reviewSha256};payload-sha256:${batch.source.payloadSha256};account:${account.accountId}`};
   const claim:AccountEvidence={playerId,provider:'opendota',externalAccountId:account.accountId,status:'verified',...clocks};
-  const alias:AliasEvidence={playerId,alias:account.alias,...clocks};
+  const professionalAlias=batch.policyVersion==='reviewed-current-profile-v1'?batch.professionalAlias:undefined;
+  const alias:AliasEvidence=professionalAlias?{playerId,alias:account.alias,eventAt:null,
+    knownAt:professionalAlias.fetchedAt,fetchedAt:professionalAlias.fetchedAt,
+    source:batch.policyVersion+':'+professionalAlias.sourceKey,
+    evidenceRef:`review-sha256:${reviewSha256};payload-sha256:${professionalAlias.payloadSha256};account:${account.accountId}`
+  }:{playerId,alias:account.alias,...clocks};
   return {claim,alias,claimSha256:hash(claim),aliasSha256:hash(alias),reviewSha256};
 }
 export class IdentityProvisionError extends Error {

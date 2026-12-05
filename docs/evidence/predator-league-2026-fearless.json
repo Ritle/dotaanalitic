@@ -1,0 +1,34 @@
+{
+  "checkedAt": "2026-12-05T20:03:19.683Z",
+  "playerId": "593",
+  "accountId": "104758571",
+  "name": "Fearless",
+  "mapIds": [
+    "8638910018",
+    "8638976230"
+  ],
+  "stage": {
+    "tournamentId": "19733",
+    "leagueId": "18999",
+    "stage": "Asia Pacific Predator League 2026 · Плей-офф",
+    "maps": 2,
+    "firstAt": "2026-01-07T09:30:12.000Z",
+    "lastAt": "2026-01-07T10:47:22.000Z",
+    "reviewedAt": "2026-12-05T19:46:01.984Z"
+  },
+  "accountSource": {
+    "reportSha256": "054b5eb57e4bb19c43e480408f426f2720b734fe8cad4da44d96b301e4ca7de0",
+    "payloadSha256": "cb163bd55eb2f05db8f145fb4726363cdda01b2a15e7de21c6d5ea6cb9f2eaab",
+    "url": "https://api.opendota.com/api/players/104758571",
+    "knownAt": "2026-12-05T20:02:05.686Z",
+    "fetchedAt": "2026-12-05T20:02:05.686Z"
+  },
+  "professionalAlias": {
+    "accountId": "104758571",
+    "sourceKey": "stratz:player:104758571",
+    "name": "Fearless",
+    "payloadSha256": "1f73bd818fa462f9a4c4546db7cc689c12dcfe87e63849a1c565dd15dc954432",
+    "fetchedAt": "2026-12-05T20:02:06.281Z"
+  },
+  "applicationSha256": "f0408f14e26598174b0056ce330c53e2244fe1fc89adfe013fbe8dd92254b33f"
+}

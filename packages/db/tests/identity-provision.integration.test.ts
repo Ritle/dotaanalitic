@@ -43,6 +43,26 @@ it('selected current accounts add no organizations, keep namesakes distinct and 
   expect(proof[0]).toMatchObject({eventAt:null,knownAt:b.source.fetchedAt});
   expect(ReviewedCurrentAccountsSchema.safeParse({...b,source:{...b.source,knownAt:'2023-01-01T00:00:00.000Z'}}).success).toBe(false);
 });
+it('persists the professional alias separately from the OpenDota account proof',async()=>{
+  const {teams,...base}=current('2302');
+  const alias={accountId:'2302',sourceKey:'stratz:player:2302',name:'Synthetic professional alias',
+    payloadSha256:'e'.repeat(64),fetchedAt:'2026-10-30T12:00:00.000Z'};
+  const review=ReviewedCurrentProfileSchema.parse({...base,policyVersion:'reviewed-current-profile-v1',
+    source:{...base.source,url:'https://api.opendota.com/api/players/2302'},professionalAlias:alias,
+    accounts:base.accounts.map(account=>({...account,alias:alias.name}))});
+  const plan=await provisioner.preview(review), result=await provisioner.apply(review,plan.fingerprint);
+  const playerId=result.planAfter.rows[0]!.playerId;
+  expect(result).toMatchObject({playersCreated:1,accountProofsAdded:1,aliasesAdded:1});
+  const player=await sql`SELECT nickname FROM players WHERE id=${playerId}`.execute(database.db);
+  expect(player.rows).toEqual([{nickname:alias.name}]);
+  const aliases=await sql`SELECT alias,source,evidence_ref,observed_at FROM player_alias_history WHERE player_id=${playerId}`.execute(database.db);
+  expect(aliases.rows).toMatchObject([{alias:alias.name,source:'reviewed-current-profile-v1:stratz:player:2302',
+    evidence_ref:expect.stringContaining(alias.payloadSha256),observed_at:new Date(alias.fetchedAt)}]);
+  const [proof]=await readAccountEvidence(database.db,['2302']);
+  expect(proof).toMatchObject({source:'reviewed-current-profile-v1:https://api.opendota.com/api/players/2302',
+    fetchedAt:review.source.fetchedAt});
+  expect(await provisioner.apply(review,plan.fingerprint)).toMatchObject({status:'already_applied'});
+});
 it('current account selection cannot bypass a conflicting existing claim or create the rest of the batch',async()=>{
   const {teams,...base}=current('2203');
   const b=ReviewedCurrentAccountsSchema.parse({...base,policyVersion:'reviewed-current-accounts-v1',accounts:batch(['2203','2204']).accounts});
