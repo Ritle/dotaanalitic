@@ -82,7 +82,8 @@ const reason=(code:string)=>({SERIES_FORMAT_UNKNOWN:'Формат встречи
   <p v-else-if="practice.isPending.value && !practice.error.value" role="status">Загружаем профессиональные карты…</p>
   <p v-else-if="practice.error.value" role="alert">Не удалось загрузить историю. <button type="button" @click="practice.refetch()">Повторить</button></p>
   <template v-else-if="practiceData">
-   <p>{{practiceData.patchLabel}} · подтверждена на {{dateLabel(practiceData.observedAt)}}.</p>
+   <p v-if="practiceData.basis==='replay'">{{practiceData.patchLabel}} · версия по реплею профессиональной карты от {{dateLabel(practiceData.observedAt)}}.</p>
+   <p v-else>{{practiceData.patchLabel}} · подтверждена на {{dateLabel(practiceData.observedAt)}}.</p>
    <p class="hint">Локальная история с {{dateLabel(practiceData.fromAt)}} по {{dateLabel(practiceData.checkedAt)}}. Ноль означает, что в ней карт на этой версии не найдено.</p>
    <div class="practice-teams">
     <table v-for="(side,index) in [practiceData.teamA,practiceData.teamB]" :key="index">

@@ -41,9 +41,6 @@ test('patch practice counts completed local pro maps for each canonical player',
  expect((await app.inject({url,headers:{cookie}})).json()).toEqual({status:'unavailable',reason:'PATCH_UNKNOWN'});
  const now=Date.now(),releasedAt=new Date(now-86400000).toISOString();
  await sql`INSERT INTO patches(id,label,released_at) VALUES (710,'Synthetic practice',${releasedAt})`.execute(database.db);
- await new GameRegistryRepository(database.db).appendPatch({patchId:'710',releasedAt,
-  coverageUntil:new Date(now-60000).toISOString(),eventAt:releasedAt,knownAt:releasedAt,fetchedAt:new Date(now).toISOString(),
-  source:'synthetic',evidenceRef:'synthetic:practice-release',reviewState:'accepted'});
  await sql`INSERT INTO players(id,nickname) SELECT id,'Synthetic practice' FROM generate_series(1,10) AS id`.execute(database.db);
  await new IdentityRepository(database.db).appendAccountEvidence({playerId:'1',externalAccountId:'101',
   provider:'opendota',status:'verified',eventAt:releasedAt,knownAt:releasedAt,fetchedAt:releasedAt,
@@ -54,11 +51,23 @@ test('patch practice counts completed local pro maps for each canonical player',
   (712,now()-interval '10 seconds',3600,true,true),(713,now()-interval '40 seconds',10,true,true)`.execute(database.db);
  await sql`INSERT INTO match_players(match_id,player_slot,side,player_id,source_account_id,hero_id)
   VALUES (710,0,'radiant',1,101,710),(711,0,'radiant',1,101,710),(712,0,'radiant',1,101,710),(713,0,'radiant',1,101,710)`.execute(database.db);
+ await sql`INSERT INTO reviewed_map_patch VALUES
+  (710,'Synthetic practice',1,repeat('a',64),now(),'test'),
+  (713,'Future review',2,repeat('b',64),now()+interval '1 day','test')`.execute(database.db);
+ const replay=(await app.inject({url,headers:{cookie}})).json();
+ expect(replay).toMatchObject({status:'ready',basis:'replay',patchLabel:'Synthetic practice'});
+ expect(replay.teamA[0]).toEqual({playerId:'1',knownPatchMaps:1,unknownPatchMaps:1});
+ await new GameRegistryRepository(database.db).appendPatch({patchId:'710',releasedAt,
+  coverageUntil:new Date(now-60000).toISOString(),eventAt:releasedAt,knownAt:releasedAt,fetchedAt:new Date(now).toISOString(),
+  source:'synthetic',evidenceRef:'synthetic:practice-release',reviewState:'accepted'});
  const response=await app.inject({url,headers:{cookie}});
  expect(response.statusCode).toBe(200);
  const result=response.json();
  expect(result).toMatchObject({status:'ready',patchLabel:'Synthetic practice',fromAt:releasedAt});
  expect(result.teamA[0]).toEqual({playerId:'1',knownPatchMaps:1,unknownPatchMaps:1});
  expect(result.teamB[4]).toEqual({playerId:'10',knownPatchMaps:0,unknownPatchMaps:0});
+ await sql`UPDATE reviewed_map_patch SET patch_label='Different synthetic version' WHERE match_id=710`.execute(database.db);
+ const conflict=(await app.inject({url,headers:{cookie}})).json();
+ expect(conflict.teamA[0]).toEqual({playerId:'1',knownPatchMaps:0,unknownPatchMaps:2});
  expect(fetches).toBe(0);
 });

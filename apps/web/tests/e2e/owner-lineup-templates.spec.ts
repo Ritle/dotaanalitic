@@ -61,6 +61,13 @@ test('owner confirms once, reuses roles after reload and records only changed as
  const forecast=page.getByRole('region',{name:'Прогноз всей встречи'});
  await expect(forecast).toContainText('Победитель встречи · BO3');
  await expect(forecast).toContainText('В локальном реестре пока нет подтверждённой версии игры.');
+ await sql`INSERT INTO matches(id,started_at,duration_seconds,radiant_win,is_pro)
+  VALUES (88001,now()-interval '2 hours',60,true,true)`.execute(database.db);
+ await sql`INSERT INTO reviewed_map_patch VALUES (88001,'Synthetic replay',1,repeat('c',64),now(),'test')`.execute(database.db);
+ await reopen(page);
+ await expect(forecast).toContainText('Synthetic replay · версия по реплею');
+ await expect(forecast.getByRole('table')).toHaveCount(2);
+ await expect(forecast.locator('tbody tr')).toHaveCount(10);
  expect(writes).toHaveLength(2);
  await role(page,'A').selectOption('2');await confirm(page).click();await expect(confirm(page)).toHaveAttribute('aria-pressed','true');expect(writes).toHaveLength(3);await expect(template(page,'A')).toContainText('редакция 2');
  expect((await sql`SELECT id FROM owner_lineup_templates`.execute(database.db)).rows).toHaveLength(3);
