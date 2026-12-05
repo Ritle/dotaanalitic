@@ -1,0 +1,418 @@
+{
+  "stage": "22217",
+  "league": "20389",
+  "checkedAt": "2026-12-05T16:45:13.391Z",
+  "tier": "excluded",
+  "leagueSourceSha256": "00a7a5c333b86f21d4703a5f26cd564218050c34289f757d8037215a8d334c8d",
+  "valveSha256": "db482013b81713c55cf056d52f4af8eb2f49b246c5f76e1fe6abc22120bc77cf",
+  "sharedProtocols": 0,
+  "maps": [
+    {
+      "id": "9047054038",
+      "series": "1155197",
+      "meeting": "1749262",
+      "exposed": false,
+      "completeSides": 2,
+      "openDotaSha256": "cfbfab699c61465c913335adf8755a7e50ef2ca41f49e8efaea25a25d8b09bf2",
+      "openDotaFetchedAt": "2026-12-05T16:44:07.359Z",
+      "stratzSha256": "899c222dd3f54e54c2fb621ff80b2b4ad5ce68735d2c330072c69fe5d4d1aa93",
+      "stratzFetchedAt": "2026-12-05T16:44:07.862Z"
+    },
+    {
+      "id": "9047084261",
+      "series": "1155197",
+      "meeting": "1749262",
+      "exposed": false,
+      "completeSides": 2,
+      "openDotaSha256": "e5be1670faf6c5978ea3766ac8ebb82fd17fe01771e1fc245d448a343c7d7765",
+      "openDotaFetchedAt": "2026-12-05T16:44:08.670Z",
+      "stratzSha256": "793e3305b5f5d42f9112f8e070cc7538a4172ac001c550c2d87b71659af025e1",
+      "stratzFetchedAt": "2026-12-05T16:44:09.020Z"
+    },
+    {
+      "id": "9047186191",
+      "series": "1155218",
+      "meeting": "1749263",
+      "exposed": false,
+      "completeSides": 2,
+      "openDotaSha256": "2b2542fb9f9b68576dadab1306810f97abc812cdf0eae069206a858d3917cd2a",
+      "openDotaFetchedAt": "2026-12-05T16:44:09.900Z",
+      "stratzSha256": "469c10fd00467940347556595288315b54378cea90a68e228846257b44b5ee44",
+      "stratzFetchedAt": "2026-12-05T16:44:10.183Z"
+    },
+    {
+      "id": "9047250021",
+      "series": "1155218",
+      "meeting": "1749263",
+      "exposed": false,
+      "completeSides": 2,
+      "openDotaSha256": "03c0d8c26547f9dade12f59e30803ec6a105224d90ebb369a07d409c135b919c",
+      "openDotaFetchedAt": "2026-12-05T16:44:11.361Z",
+      "stratzSha256": "007af5b110b8ea9b05ed2f1c96da6553a520a93887b1934298ab199d97de276e",
+      "stratzFetchedAt": "2026-12-05T16:44:11.639Z"
+    },
+    {
+      "id": "9046963442",
+      "series": "1155167",
+      "meeting": "1749264",
+      "exposed": false,
+      "completeSides": 2,
+      "openDotaSha256": "03e3644b737db78b7a9b1fef3831cc95a79c754179c0546db9ce5b88cdc7b1f3",
+      "openDotaFetchedAt": "2026-12-05T16:44:12.774Z",
+      "stratzSha256": "3815b51dd77cc7fbbac2b3679f86391a928cdbd15ef126f81454a2cc8b31ad04",
+      "stratzFetchedAt": "2026-12-05T16:44:13.037Z"
+    },
+    {
+      "id": "9047006372",
+      "series": "1155167",
+      "meeting": "1749264",
+      "exposed": false,
+      "completeSides": 2,
+      "openDotaSha256": "430cfd56d74cb0eace113d58cf8f5bf93e56065d6309e5775203d14c6c2c339f",
+      "openDotaFetchedAt": "2026-12-05T16:44:13.936Z",
+      "stratzSha256": "e19a6cb505191d2e6496771860cd7619d6979a25ade82e7e594c2723c1104774",
+      "stratzFetchedAt": "2026-12-05T16:44:35.515Z"
+    },
+    {
+      "id": "9048685760",
+      "series": "1155632",
+      "meeting": "1749265",
+      "exposed": true,
+      "completeSides": 2,
+      "openDotaSha256": "5c20ae9f830667b1d4fc6c888cae0ca2a82557afb12ae70b366cc377d1029aa2",
+      "openDotaFetchedAt": "2026-12-05T16:44:36.464Z",
+      "stratzSha256": "66f57c35fe6fdd58d1d75db6d2a90ee9ea745afc0f325f1c3be87fb358d50230",
+      "stratzFetchedAt": "2026-12-05T16:44:36.736Z"
+    },
+    {
+      "id": "9048758065",
+      "series": "1155632",
+      "meeting": "1749265",
+      "exposed": true,
+      "completeSides": 2,
+      "openDotaSha256": "77ddaf6e659ab101d216e38b0acd6911f4642b4a4de1ca6a43ebeb6e92a003bd",
+      "openDotaFetchedAt": "2026-12-05T16:44:37.574Z",
+      "stratzSha256": "7e333c2cc6173d4260bfed5d01a91ddd81bf4667b1e973989aa464158fbcae8e",
+      "stratzFetchedAt": "2026-12-05T16:44:38.069Z"
+    },
+    {
+      "id": "9048812069",
+      "series": "1155683",
+      "meeting": "1749265",
+      "exposed": true,
+      "completeSides": 2,
+      "openDotaSha256": "31dff6e3b123593750a9efbd631b269d570efc0f4fc11f62d8e8efb482d9ecf1",
+      "openDotaFetchedAt": "2026-12-05T16:44:39.023Z",
+      "stratzSha256": "f7dcb63fbfa650b7bea2f90fb7d14ac447056484b9eb930a24c753e026355f0f",
+      "stratzFetchedAt": "2026-12-05T16:44:39.308Z"
+    },
+    {
+      "id": "9048581209",
+      "series": "1155611",
+      "meeting": "1749266",
+      "exposed": false,
+      "completeSides": 2,
+      "openDotaSha256": "0cce4b66597b0c7958b68aeef8967d655f3eacb4e1773fc42baf8ccffdce05c7",
+      "openDotaFetchedAt": "2026-12-05T16:44:40.322Z",
+      "stratzSha256": "f8eeea438d2488a39ff3522f5484e9296114aa6a8dc8dd586df71394b5fe83c0",
+      "stratzFetchedAt": "2026-12-05T16:44:40.571Z"
+    },
+    {
+      "id": "9048619481",
+      "series": "1155611",
+      "meeting": "1749266",
+      "exposed": false,
+      "completeSides": 2,
+      "openDotaSha256": "85a2f55830eecdffd51ef1672ad9db1ad60ccc36836a750a785738261b8f2734",
+      "openDotaFetchedAt": "2026-12-05T16:44:41.672Z",
+      "stratzSha256": "5e0ae264f821d8fde6e9350855529b8138cb9c33cd5ee90b185f0a3b66259f7d",
+      "stratzFetchedAt": "2026-12-05T16:44:42.068Z"
+    },
+    {
+      "id": "9049014116",
+      "series": "1155759",
+      "meeting": "1749267",
+      "exposed": false,
+      "completeSides": 2,
+      "openDotaSha256": "df7d8773605e92b23df0925d7d00549ae778c3067c126048ebd031e4921c6438",
+      "openDotaFetchedAt": "2026-12-05T16:44:43.312Z",
+      "stratzSha256": "e357b0ddf1d1ba0fc3bd24557b764de854bfb9a3fa880cfdf7b526b8ca7b87e6",
+      "stratzFetchedAt": "2026-12-05T16:44:43.601Z"
+    },
+    {
+      "id": "9049118014",
+      "series": "1155759",
+      "meeting": "1749267",
+      "exposed": false,
+      "completeSides": 2,
+      "openDotaSha256": "5e696a1001d40ca97bbcd84957fc2b215e16675fb9bb9891dd7b4b3855b117f5",
+      "openDotaFetchedAt": "2026-12-05T16:44:44.421Z",
+      "stratzSha256": "9a88348ac46712e5533662c9bb21146716b8d1aa3608edef366fa9347b0c1bb5",
+      "stratzFetchedAt": "2026-12-05T16:44:44.887Z"
+    },
+    {
+      "id": "9049211969",
+      "series": "1155759",
+      "meeting": "1749267",
+      "exposed": false,
+      "completeSides": 2,
+      "openDotaSha256": "e1bd0ee0efcb0018fc91ced52695a00fa46add72f9565d7fb6272bc5fa82627d",
+      "openDotaFetchedAt": "2026-12-05T16:44:46.125Z",
+      "stratzSha256": "8710efd66fc4c0de9cf72a667036a18cc48a5786ade802d71091582821ce9f19",
+      "stratzFetchedAt": "2026-12-05T16:44:46.391Z"
+    }
+  ],
+  "workingProMaps": [],
+  "existingComparisonMaps": [
+    "9048685760",
+    "9048758065",
+    "9048812069"
+  ],
+  "players": [
+    {
+      "account": "145957968",
+      "maps": 8,
+      "status": "verified",
+      "playerId": "175",
+      "name": "niu"
+    },
+    {
+      "account": "170896543",
+      "maps": 8,
+      "status": "verified",
+      "playerId": "114",
+      "name": "YSR-04E"
+    },
+    {
+      "account": "249835593",
+      "maps": 8,
+      "status": "verified",
+      "playerId": "127",
+      "name": "zzq"
+    },
+    {
+      "account": "315272623",
+      "maps": 8,
+      "status": "verified",
+      "playerId": "443",
+      "name": "Echozz"
+    },
+    {
+      "account": "391423488",
+      "maps": 8,
+      "status": "verified",
+      "playerId": "464",
+      "name": "TK"
+    },
+    {
+      "account": "137129583",
+      "maps": 7,
+      "status": "verified",
+      "playerId": "97",
+      "name": "Xm"
+    },
+    {
+      "account": "147767183",
+      "maps": 7,
+      "status": "verified",
+      "playerId": "176",
+      "name": "zeal"
+    },
+    {
+      "account": "157475523",
+      "maps": 7,
+      "status": "verified",
+      "playerId": "108",
+      "name": "XinQ"
+    },
+    {
+      "account": "207829314",
+      "maps": 7,
+      "status": "verified",
+      "playerId": "187",
+      "name": "BoBoKa"
+    },
+    {
+      "account": "898754153",
+      "maps": 7,
+      "status": "verified",
+      "playerId": "141",
+      "name": "Ame"
+    },
+    {
+      "account": "139031324",
+      "maps": 4,
+      "status": "verified",
+      "playerId": "101",
+      "name": "Beyond"
+    },
+    {
+      "account": "139876032",
+      "maps": 4,
+      "status": "verified",
+      "playerId": "364",
+      "name": "kaka"
+    },
+    {
+      "account": "158847773",
+      "maps": 4,
+      "status": "verified",
+      "playerId": "182",
+      "name": "天命"
+    },
+    {
+      "account": "185908355",
+      "maps": 4,
+      "status": "verified",
+      "playerId": "184",
+      "name": "Lou"
+    },
+    {
+      "account": "202217968",
+      "maps": 4,
+      "status": "verified",
+      "playerId": "186",
+      "name": "Emo"
+    },
+    {
+      "account": "111114687",
+      "maps": 3,
+      "status": "verified",
+      "playerId": "81",
+      "name": "y`"
+    },
+    {
+      "account": "139937922",
+      "maps": 3,
+      "status": "verified",
+      "playerId": "102",
+      "name": "Yang"
+    },
+    {
+      "account": "150961567",
+      "maps": 3,
+      "status": "verified",
+      "playerId": "374",
+      "name": "planet"
+    },
+    {
+      "account": "173978074",
+      "maps": 3,
+      "status": "verified",
+      "playerId": "115",
+      "name": "NothingToSay"
+    },
+    {
+      "account": "320252024",
+      "maps": 3,
+      "status": "verified",
+      "playerId": "444",
+      "name": "shiro"
+    },
+    {
+      "account": "1061229178",
+      "maps": 2,
+      "status": "unknown",
+      "playerId": null,
+      "name": null
+    },
+    {
+      "account": "128660724",
+      "maps": 2,
+      "status": "verified",
+      "playerId": "355",
+      "name": "Ricobaby"
+    },
+    {
+      "account": "135607261",
+      "maps": 2,
+      "status": "verified",
+      "playerId": "359",
+      "name": "LOyd"
+    },
+    {
+      "account": "136570420",
+      "maps": 2,
+      "status": "unknown",
+      "playerId": null,
+      "name": null
+    },
+    {
+      "account": "138857296",
+      "maps": 2,
+      "status": "verified",
+      "playerId": "174",
+      "name": "JT-"
+    },
+    {
+      "account": "148215639",
+      "maps": 2,
+      "status": "verified",
+      "playerId": "372",
+      "name": "Monet"
+    },
+    {
+      "account": "164530809",
+      "maps": 2,
+      "status": "verified",
+      "playerId": "384",
+      "name": "clove"
+    },
+    {
+      "account": "205515858",
+      "maps": 2,
+      "status": "unknown",
+      "playerId": null,
+      "name": null
+    },
+    {
+      "account": "248388120",
+      "maps": 2,
+      "status": "unknown",
+      "playerId": null,
+      "name": null
+    },
+    {
+      "account": "250547284",
+      "maps": 2,
+      "status": "unknown",
+      "playerId": null,
+      "name": null
+    },
+    {
+      "account": "361748943",
+      "maps": 2,
+      "status": "verified",
+      "playerId": "540",
+      "name": "Chola"
+    },
+    {
+      "account": "489696354",
+      "maps": 2,
+      "status": "verified",
+      "playerId": "546",
+      "name": "Han"
+    },
+    {
+      "account": "859505832",
+      "maps": 2,
+      "status": "unknown",
+      "playerId": null,
+      "name": null
+    },
+    {
+      "account": "863282361",
+      "maps": 2,
+      "status": "unknown",
+      "playerId": null,
+      "name": null
+    },
+    {
+      "account": "903184860",
+      "maps": 2,
+      "status": "verified",
+      "playerId": "484",
+      "name": "项羽"
+    }
+  ]
+}
