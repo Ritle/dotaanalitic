@@ -64,7 +64,7 @@ it('confirms one stage, verifies only agreeing maps, retries conflicts, deduplic
     const response=await history();
     expect(response.statusCode).toBe(200);
     expect(response.json().stages).toMatchObject([{tournamentId:'777',leagueId:'99',maps:1,
-      firstAt:'2024-01-02T10:00:00.000Z',lastAt:'2024-01-02T10:00:00.000Z'}]);
+      firstAt:'2024-01-02T10:00:00.000Z',lastAt:'2024-01-02T10:00:00.000Z',verificationSources:['stratz']}]);
     expect((await post(path+'/review',{stageId,matchId:'99002',action:'dismiss'})).json().stage.issues[0].reason).toBe('dismissed');
     await post(path+'/review',{stageId,matchId:'99002',action:'retry'});expect(await tick()).toBe('source_conflict');
     await sql`INSERT INTO matches(id,started_at,duration_seconds,radiant_win,is_pro)

@@ -1,9 +1,10 @@
-import type {CompareRequest, GameRegistry} from '@dota/contracts';
+import type {CompareRequest, GameRegistry, PlayerQualifierVerification} from '@dota/contracts';
 import stages from './reviewed-qualifiers.json' with {type:'json'};
 import playerStages from './reviewed-player-qualifiers.json' with {type:'json'};
 import essenceStages from './reviewed-essence-i-stages.json' with {type:'json'};
 import predatorStages from './reviewed-predator-league-stages.json' with {type:'json'};
 import fissureStages from './reviewed-fissure-ep8-stages.json' with {type:'json'};
+import fissureReplayStages from './reviewed-fissure-ep8-replay-stages.json' with {type:'json'};
 import {resolvePatchAt} from './game-context.js';
 import {sql} from 'kysely';
 import type {Db} from './index.js';
@@ -47,8 +48,10 @@ export async function readPlayerQualifiers(db:Db,playerId:string,snapshotAt:stri
         OR (c.evidence#>'{map,dire,accounts}') ?| ${accounts}::text[])
     ORDER BY c.verified_at DESC,s.tournament_id,c.match_id`.execute(db);
   const observations=[
-    ...[...playerStages,...essenceStages,...predatorStages,...fissureStages].flatMap(({maps,...stage})=>maps.map(map=>({...stage,map}))),
-    ...collected.rows.map(({reviewed,map,...row})=>({...row,reviewedAt:reviewed.toISOString(),
+    ...[...playerStages,...essenceStages,...predatorStages,...fissureStages]
+      .flatMap(({maps,...stage})=>maps.map(map=>({...stage,map,verification:'stratz' as const}))),
+    ...fissureReplayStages.flatMap(({maps,...stage})=>maps.map(map=>({...stage,map,verification:'valve_replay' as const}))),
+    ...collected.rows.map(({reviewed,map,...row})=>({...row,reviewedAt:reviewed.toISOString(),verification:'stratz' as const,
       map:{matchId:map.matchId,startedAt:map.startedAt,endedAt:map.endedAt,
         accounts:[...(map.radiant.accounts??[]),...(map.dire.accounts??[])]}})),
   ].filter(({reviewedAt,map})=>reviewedAt<=snapshotAt && map.endedAt<snapshotAt &&
@@ -58,14 +61,16 @@ export async function readPlayerQualifiers(db:Db,playerId:string,snapshotAt:stri
     WHERE id=ANY(${observations.map(row=>row.map.matchId)}::bigint[])
       AND (is_pro IS TRUE OR ingest_state='conflict')`.execute(db);
   const seen=new Set(excluded.rows.map(row=>row.id));
-  const groups=new Map<string,{tournamentId:string;leagueId:string;stage:string;maps:number;firstAt:string;lastAt:string;reviewedAt:string}>();
-  for(const {externalLeagueId,tournamentId,stage,reviewedAt,map} of observations){
+  const groups=new Map<string,{tournamentId:string;leagueId:string;stage:string;maps:number;firstAt:string;lastAt:string;
+    reviewedAt:string;verificationSources:PlayerQualifierVerification[]}>();
+  for(const {externalLeagueId,tournamentId,stage,reviewedAt,map,verification} of observations){
     if(seen.has(map.matchId))continue;
     seen.add(map.matchId);
     const key=tournamentId+':'+externalLeagueId;
     const current=groups.get(key)??{tournamentId,leagueId:externalLeagueId,stage,maps:0,
-      firstAt:map.startedAt,lastAt:map.startedAt,reviewedAt};
+      firstAt:map.startedAt,lastAt:map.startedAt,reviewedAt,verificationSources:[]};
     current.maps++;
+    if(!current.verificationSources.includes(verification))current.verificationSources.push(verification);
     if(map.startedAt<current.firstAt)current.firstAt=map.startedAt;
     if(map.startedAt>current.lastAt)current.lastAt=map.startedAt;
     if(reviewedAt>current.reviewedAt)current.reviewedAt=reviewedAt;

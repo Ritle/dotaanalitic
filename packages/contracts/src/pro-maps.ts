@@ -37,8 +37,10 @@ export const ProMapResponseSchema=z.union([ProMapReportSchema,z.object({status:z
 export type ProMapReport=z.infer<typeof ProMapReportSchema>;
 export type ProMapItem=z.infer<typeof ProMapItemSchema>;
 
+export const PlayerQualifierVerificationSchema=z.enum(['stratz','valve_replay']);
+export type PlayerQualifierVerification=z.infer<typeof PlayerQualifierVerificationSchema>;
 export const PlayerQualifierHistorySchema=z.object({
   snapshotAt:Time,
   stages:z.array(z.object({tournamentId:CatalogIdSchema,leagueId:CatalogIdSchema,stage:z.string(),maps:z.number().int().positive(),
-    firstAt:Time,lastAt:Time,reviewedAt:Time}).strict()),
+    firstAt:Time,lastAt:Time,reviewedAt:Time,verificationSources:z.array(PlayerQualifierVerificationSchema).optional()}).strict()),
 }).strict();

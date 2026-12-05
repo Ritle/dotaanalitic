@@ -1,0 +1,80 @@
+[
+  {
+    "tournamentId": "19897",
+    "externalLeagueId": "19239",
+    "stage": "FISSURE Universe Episode 8 · Play-In Group C",
+    "reviewedAt": "2026-12-05T21:06:09.409Z",
+    "revision": "438b232a4f0fda3db89c3c6a4023227f6f3f80f70df348bc62bc3611006d7950",
+    "maps": [
+      {
+        "matchId": "8662289349",
+        "startedAt": "2026-01-24T13:02:32.000Z",
+        "endedAt": "2026-01-24T13:44:56.000Z",
+        "accounts": [
+          "163061132",
+          "93845249",
+          "123717676",
+          "995397364",
+          "163152486",
+          "399804216",
+          "97658618",
+          "126212866",
+          "241884166",
+          "94155156"
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": "19898",
+    "externalLeagueId": "19239",
+    "stage": "FISSURE Universe Episode 8 · Play-In Group D",
+    "reviewedAt": "2026-12-05T21:06:09.409Z",
+    "revision": "87a29c831c66815b410a3b0fb3b4a1bedfa2dea286a044b9d2f9caf4b7acab6e",
+    "maps": [
+      {
+        "matchId": "8664494173",
+        "startedAt": "2026-01-25T19:35:42.000Z",
+        "endedAt": "2026-01-25T20:25:06.000Z",
+        "accounts": [
+          "1041276674",
+          "127530803",
+          "158072796",
+          "120840516",
+          "82305765",
+          "98885811",
+          "193884241",
+          "332342615",
+          "140288368",
+          "262476000"
+        ]
+      }
+    ]
+  },
+  {
+    "tournamentId": "19900",
+    "externalLeagueId": "19239",
+    "stage": "FISSURE Universe Episode 8 · Playoffs",
+    "reviewedAt": "2026-12-05T21:06:09.409Z",
+    "revision": "7601019a0020cb90f361347a9537c920c5225a1a57810811d302673d9fd835da",
+    "maps": [
+      {
+        "matchId": "8673681713",
+        "startedAt": "2026-02-01T16:30:01.000Z",
+        "endedAt": "2026-02-01T17:00:27.000Z",
+        "accounts": [
+          "124801257",
+          "320219866",
+          "126842529",
+          "256156323",
+          "210053851",
+          "321580662",
+          "116865891",
+          "108958769",
+          "847565596",
+          "302214028"
+        ]
+      }
+    ]
+  }
+]

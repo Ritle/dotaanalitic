@@ -1,0 +1,202 @@
+{
+  "editionId": "10121",
+  "leagueId": "19239",
+  "reviewedAt": "2026-12-05T21:06:09.409Z",
+  "maps": [
+    {
+      "matchId": "8662289349",
+      "stageId": "19897",
+      "reviewedAt": "2026-12-05T21:06:09.409Z",
+      "postGameTick": 103375,
+      "startedAt": "2026-01-24T13:02:32.000Z",
+      "endedAt": "2026-01-24T13:44:56.000Z",
+      "openDotaSha256": "580fc7fd3babfbea75a9bf360a49209bf6a8c19593d620faec172ad8eb3ec36c",
+      "inventorySha256": "1df7928108e82eb3099bb5522daf99f74b446d4beba40247062b8e94c3a4671b",
+      "demoSha256": "289c0e2f0b81ff83e1886735bb2df70aa8705f4fb75e4f27080aeac4b1149a10",
+      "metadataSha256": "b21085a5883849604a3c33f40868e4d01776cd88c3c46c989df083a5ea740e58",
+      "replayUrl": "http://replay274.valve.net/570/8662289349_409268671.dem.bz2",
+      "slots": [
+        {
+          "slot": 0,
+          "accountId": "163061132",
+          "heroId": 64
+        },
+        {
+          "slot": 1,
+          "accountId": "93845249",
+          "heroId": 96
+        },
+        {
+          "slot": 2,
+          "accountId": "123717676",
+          "heroId": 131
+        },
+        {
+          "slot": 3,
+          "accountId": "995397364",
+          "heroId": 49
+        },
+        {
+          "slot": 4,
+          "accountId": "163152486",
+          "heroId": 19
+        },
+        {
+          "slot": 128,
+          "accountId": "399804216",
+          "heroId": 39
+        },
+        {
+          "slot": 129,
+          "accountId": "97658618",
+          "heroId": 138
+        },
+        {
+          "slot": 130,
+          "accountId": "126212866",
+          "heroId": 129
+        },
+        {
+          "slot": 131,
+          "accountId": "241884166",
+          "heroId": 101
+        },
+        {
+          "slot": 132,
+          "accountId": "94155156",
+          "heroId": 155
+        }
+      ]
+    },
+    {
+      "matchId": "8664494173",
+      "stageId": "19898",
+      "reviewedAt": "2026-12-05T21:05:53.070Z",
+      "postGameTick": 114477,
+      "startedAt": "2026-01-25T19:35:42.000Z",
+      "endedAt": "2026-01-25T20:25:06.000Z",
+      "openDotaSha256": "3cd23fda242675c44a528fb404bff0bc4fad4aea614b5c90a3099c353bf12077",
+      "inventorySha256": "1df7928108e82eb3099bb5522daf99f74b446d4beba40247062b8e94c3a4671b",
+      "demoSha256": "ab70379d0c2deae5f400f6353c0391508ac1cd3f353150ee1ebcf046affee122",
+      "metadataSha256": "152b121220ed45fc818f04faacb04fcc9659476e78eced17cfc25a2d35016ffd",
+      "replayUrl": "http://replay271.valve.net/570/8664494173_1809119032.dem.bz2",
+      "slots": [
+        {
+          "slot": 0,
+          "accountId": "1041276674",
+          "heroId": 8
+        },
+        {
+          "slot": 1,
+          "accountId": "127530803",
+          "heroId": 74
+        },
+        {
+          "slot": 2,
+          "accountId": "158072796",
+          "heroId": 29
+        },
+        {
+          "slot": 3,
+          "accountId": "120840516",
+          "heroId": 58
+        },
+        {
+          "slot": 4,
+          "accountId": "82305765",
+          "heroId": 19
+        },
+        {
+          "slot": 128,
+          "accountId": "98885811",
+          "heroId": 57
+        },
+        {
+          "slot": 129,
+          "accountId": "193884241",
+          "heroId": 155
+        },
+        {
+          "slot": 130,
+          "accountId": "332342615",
+          "heroId": 55
+        },
+        {
+          "slot": 131,
+          "accountId": "140288368",
+          "heroId": 79
+        },
+        {
+          "slot": 132,
+          "accountId": "262476000",
+          "heroId": 126
+        }
+      ]
+    },
+    {
+      "matchId": "8673681713",
+      "stageId": "19900",
+      "reviewedAt": "2026-12-05T21:05:53.049Z",
+      "postGameTick": 87181,
+      "startedAt": "2026-02-01T16:30:01.000Z",
+      "endedAt": "2026-02-01T17:00:27.000Z",
+      "openDotaSha256": "99f9049cf9e2619bcbd1f1ed5ee1183a6930551171ed8865d83d0c071824e97e",
+      "inventorySha256": "1df7928108e82eb3099bb5522daf99f74b446d4beba40247062b8e94c3a4671b",
+      "demoSha256": "435649e740ccb56b8e830e32d07d37237e601e8f0e2fd2ecec13b74696da3620",
+      "metadataSha256": "f05e44e8e85e78d73bcfb2263532b2997951a64eba6c3d94c55253ff0126815b",
+      "replayUrl": "http://replay273.valve.net/570/8673681713_1598597745.dem.bz2",
+      "slots": [
+        {
+          "slot": 0,
+          "accountId": "124801257",
+          "heroId": 89
+        },
+        {
+          "slot": 1,
+          "accountId": "320219866",
+          "heroId": 37
+        },
+        {
+          "slot": 2,
+          "accountId": "126842529",
+          "heroId": 98
+        },
+        {
+          "slot": 3,
+          "accountId": "256156323",
+          "heroId": 119
+        },
+        {
+          "slot": 4,
+          "accountId": "210053851",
+          "heroId": 13
+        },
+        {
+          "slot": 128,
+          "accountId": "321580662",
+          "heroId": 48
+        },
+        {
+          "slot": 129,
+          "accountId": "116865891",
+          "heroId": 126
+        },
+        {
+          "slot": 130,
+          "accountId": "108958769",
+          "heroId": 79
+        },
+        {
+          "slot": 131,
+          "accountId": "847565596",
+          "heroId": 100
+        },
+        {
+          "slot": 132,
+          "accountId": "302214028",
+          "heroId": 28
+        }
+      ]
+    }
+  ]
+}
