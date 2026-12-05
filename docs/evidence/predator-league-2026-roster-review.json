@@ -1,0 +1,760 @@
+{
+  "checkedAt": "2026-12-05T20:23:22.789Z",
+  "rosterSource": "https://liquipedia.net/dota2/Predator_League/2026/Asia_Pacific",
+  "additionalSources": [
+    "https://dltv.org/events/asia-pacific-predator-league-2026",
+    "https://ggscore.com/en/dota-2/apac-predator-league-2026/playoff/euphoria-esports-vs-interactive-philippines-633518",
+    "https://bo3.gg/tr/dota2/matches/asterisk-dota2-vs-team-randoms-07-01-2026/map-1",
+    "https://cyberscore.live/es/matches/zeze-vs-nextide-by-mph-161031/"
+  ],
+  "records": [
+    {
+      "accountId": "218755597",
+      "steam64": "76561198179021325",
+      "matchId": "8638801476",
+      "heroId": 49,
+      "teamId": "7587797",
+      "slot": 128,
+      "sourceUrl": "https://ggscore.com/en/dota-2/apac-predator-league-2026/playoff/the-mob-vs-interactive-philippines-633514",
+      "name": "Jackey",
+      "publishedAliases": [
+        "Jackey",
+        "Jackie"
+      ],
+      "replayName": "Jackey...",
+      "currentOpenDotaName": "Jackie",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/218755597",
+        "fetchedAt": "2026-12-05T20:22:14.320Z",
+        "knownAt": null,
+        "payloadSha256": "6762e5d9d4a78a41eae6a74abe8935c63cfa55e2e942d8e27f759b148cf07d6d",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 49,
+          "day": 2648,
+          "month": null
+        }
+      },
+      "replaySha256": "a9d3f99a9056576d0cb3bd6d44664bee2fa3822bc99b5759e27b01d49d8de53b",
+      "maps": 4,
+      "application": {
+        "accountId": "218755597",
+        "playerId": "594",
+        "name": "Jackie",
+        "maps": 4,
+        "applySha256": "08f17f2ad88b6efb7bb23edf04d8cf3f36d5078608b52526e42a964b1c2b9d8c"
+      }
+    },
+    {
+      "accountId": "179168918",
+      "steam64": "76561198139434646",
+      "matchId": "8638801476",
+      "heroId": 120,
+      "teamId": "7587797",
+      "slot": 129,
+      "sourceUrl": "https://ggscore.com/en/dota-2/apac-predator-league-2026/playoff/the-mob-vs-interactive-philippines-633514",
+      "name": "Blitz_Kaizer",
+      "publishedAliases": [
+        "Blitz_Kaizer",
+        "BlitzKaizer"
+      ],
+      "replayName": "TriGraRadiuS",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/179168918",
+        "fetchedAt": "2026-12-05T20:22:04.811Z",
+        "knownAt": null,
+        "payloadSha256": "724b8c864a469d32b50bd552fac583d205fb26e50017849b6515795860cb7997",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 56,
+          "day": 2655,
+          "month": null
+        }
+      },
+      "replaySha256": "a9d3f99a9056576d0cb3bd6d44664bee2fa3822bc99b5759e27b01d49d8de53b",
+      "maps": 4,
+      "application": null
+    },
+    {
+      "accountId": "868905372",
+      "steam64": "76561198829171100",
+      "matchId": "8638801476",
+      "heroId": 87,
+      "teamId": "7587797",
+      "slot": 130,
+      "sourceUrl": "https://ggscore.com/en/dota-2/apac-predator-league-2026/playoff/the-mob-vs-interactive-philippines-633514",
+      "name": "Xand3r",
+      "publishedAliases": [
+        "Xand3r"
+      ],
+      "replayName": "semi clanker",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/868905372",
+        "fetchedAt": "2026-12-05T20:22:25.130Z",
+        "knownAt": null,
+        "payloadSha256": "55d7ddf700b65129e92c54eff11743a5d164f9ba9f8258431cc1bf8750e993c5",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 41,
+          "day": 2640,
+          "month": null
+        }
+      },
+      "replaySha256": "a9d3f99a9056576d0cb3bd6d44664bee2fa3822bc99b5759e27b01d49d8de53b",
+      "maps": 4,
+      "application": null
+    },
+    {
+      "accountId": "262585480",
+      "steam64": "76561198222851208",
+      "matchId": "8638801476",
+      "heroId": 106,
+      "teamId": "7587797",
+      "slot": 131,
+      "sourceUrl": "https://ggscore.com/en/dota-2/apac-predator-league-2026/playoff/the-mob-vs-interactive-philippines-633514",
+      "name": "Swiftblad3",
+      "publishedAliases": [
+        "Swiftblad3"
+      ],
+      "replayName": "Swiftblad3~",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/262585480",
+        "fetchedAt": "2026-12-05T20:22:16.986Z",
+        "knownAt": null,
+        "payloadSha256": "e6e576796b7baabf6e0b08f06561eda42cd4cb86607d243105891e3c1a0daa84",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 47,
+          "day": 2646,
+          "month": null
+        }
+      },
+      "replaySha256": "a9d3f99a9056576d0cb3bd6d44664bee2fa3822bc99b5759e27b01d49d8de53b",
+      "maps": 4,
+      "application": null
+    },
+    {
+      "accountId": "238988125",
+      "steam64": "76561198199253853",
+      "matchId": "8638906838",
+      "heroId": 37,
+      "teamId": "9878581",
+      "slot": 128,
+      "sourceUrl": "https://bo3.gg/dota2/matches/euphoria-esports-vs-interactive-philippines-07-01-2026/map-1",
+      "name": "DreeZuS",
+      "publishedAliases": [
+        "DreeZuS",
+        "PegaSuS"
+      ],
+      "replayName": "DreeZY-",
+      "currentOpenDotaName": "Pegasus",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/238988125",
+        "fetchedAt": "2026-12-05T20:22:15.635Z",
+        "knownAt": null,
+        "payloadSha256": "32bf18ed92bfd2c318d254dd59d40fb2b0c089d5795d6a34ed029f6905d8fbcf",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 48,
+          "day": 2647,
+          "month": null
+        }
+      },
+      "replaySha256": "bcdcd42a66635cec2d7822bba92becc0ee729fb0b814fa6ca5f42387eda457b1",
+      "maps": 2,
+      "application": {
+        "accountId": "238988125",
+        "playerId": "595",
+        "name": "Pegasus",
+        "maps": 2,
+        "applySha256": "84286c98cf2dd4652afc149205b7264e7bb22644aa43d2dc4bcc2ca41aaafea1"
+      }
+    },
+    {
+      "accountId": "375538331",
+      "steam64": "76561198335804059",
+      "matchId": "8638906838",
+      "heroId": 72,
+      "teamId": "9878581",
+      "slot": 129,
+      "sourceUrl": "https://bo3.gg/dota2/matches/euphoria-esports-vs-interactive-philippines-07-01-2026/map-1",
+      "name": "Rjx",
+      "publishedAliases": [
+        "Rjx"
+      ],
+      "replayName": "learning how to be better player",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/375538331",
+        "fetchedAt": "2026-12-05T20:22:21.057Z",
+        "knownAt": null,
+        "payloadSha256": "cc18fce2fe20803a841ab9d2e53783ec149619b0d53ce172fb80ef28b1c61752",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 44,
+          "day": 2643,
+          "month": null
+        }
+      },
+      "replaySha256": "bcdcd42a66635cec2d7822bba92becc0ee729fb0b814fa6ca5f42387eda457b1",
+      "maps": 2,
+      "application": null
+    },
+    {
+      "accountId": "125510841",
+      "steam64": "76561198085776569",
+      "matchId": "8638906838",
+      "heroId": 17,
+      "teamId": "9878581",
+      "slot": 130,
+      "sourceUrl": "https://bo3.gg/dota2/matches/euphoria-esports-vs-interactive-philippines-07-01-2026/map-1",
+      "name": "SESSON",
+      "publishedAliases": [
+        "SESSON"
+      ],
+      "replayName": "roller coaster",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/125510841",
+        "fetchedAt": "2026-12-05T20:22:00.757Z",
+        "knownAt": null,
+        "payloadSha256": "136eaf82d59cd54edd0682093a38d6542520ee9a6bc9867cb004372aad870e9e",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 59,
+          "day": 2658,
+          "month": null
+        }
+      },
+      "replaySha256": "bcdcd42a66635cec2d7822bba92becc0ee729fb0b814fa6ca5f42387eda457b1",
+      "maps": 2,
+      "application": null
+    },
+    {
+      "accountId": "190800902",
+      "steam64": "76561198151066630",
+      "matchId": "8638906838",
+      "heroId": 71,
+      "teamId": "9878581",
+      "slot": 131,
+      "sourceUrl": "https://bo3.gg/dota2/matches/euphoria-esports-vs-interactive-philippines-07-01-2026/map-1",
+      "name": "Pampu",
+      "publishedAliases": [
+        "Pampu"
+      ],
+      "replayName": "Pampu -",
+      "currentOpenDotaName": "Pampu -",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/190800902",
+        "fetchedAt": "2026-12-05T20:22:10.317Z",
+        "knownAt": null,
+        "payloadSha256": "12cadac0fff575fff13fc2a5152b249442833a6b33e2e38275b22ee626ab2ea0",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 52,
+          "day": 2651,
+          "month": null
+        }
+      },
+      "replaySha256": "bcdcd42a66635cec2d7822bba92becc0ee729fb0b814fa6ca5f42387eda457b1",
+      "maps": 2,
+      "application": {
+        "accountId": "190800902",
+        "playerId": "596",
+        "name": "Pampu -",
+        "maps": 2,
+        "applySha256": "67c8f4df2972093ee4873840c00c9927313439f81f54619d387489378605fe07"
+      }
+    },
+    {
+      "accountId": "451261772",
+      "steam64": "76561198411527500",
+      "matchId": "8638906838",
+      "heroId": 38,
+      "teamId": "9878581",
+      "slot": 132,
+      "sourceUrl": "https://bo3.gg/dota2/matches/euphoria-esports-vs-interactive-philippines-07-01-2026/map-1",
+      "name": "Lu_ris",
+      "publishedAliases": [
+        "Lu_ris"
+      ],
+      "replayName": "ReMoN Tada-",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/451261772",
+        "fetchedAt": "2026-12-05T20:22:23.770Z",
+        "knownAt": null,
+        "payloadSha256": "ae7932cc269ae5e8a28aea1bfabac0d980cb51a1a5485532bdb829d11b0c88e9",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 42,
+          "day": 2641,
+          "month": null
+        }
+      },
+      "replaySha256": "bcdcd42a66635cec2d7822bba92becc0ee729fb0b814fa6ca5f42387eda457b1",
+      "maps": 2,
+      "application": null
+    },
+    {
+      "accountId": "201864720",
+      "steam64": "76561198162130448",
+      "matchId": "8638910018",
+      "heroId": 87,
+      "teamId": "10020214",
+      "slot": 3,
+      "sourceUrl": "https://ggscore.com/en/dota-2/player/doin-sushi",
+      "name": "doin_sushi",
+      "publishedAliases": [
+        "doin_sushi",
+        "26"
+      ],
+      "replayName": "26",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/201864720",
+        "fetchedAt": "2026-12-05T20:22:11.747Z",
+        "knownAt": null,
+        "payloadSha256": "530b202e3db06073c0b50dd09dfabefd8534e0d0f2aaba5f8545e1add9fa29c2",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 51,
+          "day": 2650,
+          "month": null
+        }
+      },
+      "replaySha256": "bc22e20812c18ad925dc00b715344cb50196d63f0ccfedd3d3ea2d6ca03ccf66",
+      "maps": 2,
+      "application": null
+    },
+    {
+      "accountId": "185499232",
+      "steam64": "76561198145764960",
+      "matchId": "8638910018",
+      "heroId": 72,
+      "teamId": "10020213",
+      "slot": 129,
+      "sourceUrl": "https://cyberscore.live/es/matches/zeze-vs-nextide-by-mph-161031/",
+      "name": "yommau",
+      "publishedAliases": [
+        "yommau"
+      ],
+      "replayName": "yommau",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/185499232",
+        "fetchedAt": "2026-12-05T20:22:07.561Z",
+        "knownAt": null,
+        "payloadSha256": "e72ac42c9ebeebb65b7f662022c9a1af8b0699961b4a6b70766a7d0a25569875",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 54,
+          "day": 2653,
+          "month": null
+        }
+      },
+      "replaySha256": "bc22e20812c18ad925dc00b715344cb50196d63f0ccfedd3d3ea2d6ca03ccf66",
+      "maps": 2,
+      "application": null
+    },
+    {
+      "accountId": "146023859",
+      "steam64": "76561198106289587",
+      "matchId": "8638910018",
+      "heroId": 21,
+      "teamId": "10020213",
+      "slot": 130,
+      "sourceUrl": "https://cyberscore.live/es/matches/zeze-vs-nextide-by-mph-161031/",
+      "name": "Orochimanub",
+      "publishedAliases": [
+        "Orochimanub",
+        "Orochi"
+      ],
+      "replayName": "Kao",
+      "currentOpenDotaName": "Orochi",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/146023859",
+        "fetchedAt": "2026-12-05T20:22:03.460Z",
+        "knownAt": null,
+        "payloadSha256": "e444b006b940d4527361476a783f2b5394feb25e720258fdf29fe06a651ddbf7",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 57,
+          "day": 2656,
+          "month": null
+        }
+      },
+      "replaySha256": "bc22e20812c18ad925dc00b715344cb50196d63f0ccfedd3d3ea2d6ca03ccf66",
+      "maps": 2,
+      "application": {
+        "accountId": "146023859",
+        "playerId": "597",
+        "name": "Orochi",
+        "maps": 2,
+        "applySha256": "b6daac469c5c122d8ea9e5655f0f93a2bc8b6ac5439112c8b4f92a777b9d4f18"
+      }
+    },
+    {
+      "accountId": "107048911",
+      "steam64": "76561198067314639",
+      "matchId": "8638910018",
+      "heroId": 29,
+      "teamId": "10020213",
+      "slot": 131,
+      "sourceUrl": "https://cyberscore.live/es/matches/zeze-vs-nextide-by-mph-161031/",
+      "name": "GoOd",
+      "publishedAliases": [
+        "GoOd"
+      ],
+      "replayName": "Furby",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/107048911",
+        "fetchedAt": "2026-12-05T20:21:58.030Z",
+        "knownAt": null,
+        "payloadSha256": "7730226c52ae63f586d9515928f3e5c8103be363403572990f5b7540a956ee25",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 58,
+          "day": 2660,
+          "month": null
+        }
+      },
+      "replaySha256": "bc22e20812c18ad925dc00b715344cb50196d63f0ccfedd3d3ea2d6ca03ccf66",
+      "maps": 2,
+      "application": null
+    },
+    {
+      "accountId": "180302127",
+      "steam64": "76561198140567855",
+      "matchId": "8639047012",
+      "heroId": 68,
+      "teamId": "10020201",
+      "slot": 0,
+      "sourceUrl": "https://game-tournaments.com/dota-2/apac-predator-league-2026/playoff/randoms-sea-vs-asterisk-ph-633530",
+      "name": "HBK",
+      "publishedAliases": [
+        "HBK"
+      ],
+      "replayName": "HBK",
+      "currentOpenDotaName": "HBK",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/180302127",
+        "fetchedAt": "2026-12-05T20:22:06.155Z",
+        "knownAt": null,
+        "payloadSha256": "06af50759601f1fcb82601a9daec1b54bbbbd957b50667e0a960fd6500c2865e",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 55,
+          "day": 2654,
+          "month": null
+        }
+      },
+      "replaySha256": "cf41bc144c931643e9fa296c4ba38a8dbbd45cfef8b9484b6548aa7d9e21d921",
+      "maps": 2,
+      "application": {
+        "accountId": "180302127",
+        "playerId": "598",
+        "name": "HBK",
+        "maps": 2,
+        "applySha256": "73a21d18d778cfb09f69e839586a8c0da598ccbc79d0d6d52beaaeaa89b419b3"
+      }
+    },
+    {
+      "accountId": "188972713",
+      "steam64": "76561198149238441",
+      "matchId": "8639047012",
+      "heroId": 9,
+      "teamId": "10020201",
+      "slot": 1,
+      "sourceUrl": "https://game-tournaments.com/dota-2/apac-predator-league-2026/playoff/randoms-sea-vs-asterisk-ph-633530",
+      "name": "PinkMaN-",
+      "publishedAliases": [
+        "PinkMaN-"
+      ],
+      "replayName": "Ozymandias",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/188972713",
+        "fetchedAt": "2026-12-05T20:22:08.896Z",
+        "knownAt": null,
+        "payloadSha256": "a517de6ddfbb879eac6759987be7a241d07536b3e116e14a7701b07039bce835",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 53,
+          "day": 2652,
+          "month": null
+        }
+      },
+      "replaySha256": "cf41bc144c931643e9fa296c4ba38a8dbbd45cfef8b9484b6548aa7d9e21d921",
+      "maps": 2,
+      "application": null
+    },
+    {
+      "accountId": "356124184",
+      "steam64": "76561198316389912",
+      "matchId": "8639047012",
+      "heroId": 60,
+      "teamId": "10020201",
+      "slot": 3,
+      "sourceUrl": "https://game-tournaments.com/dota-2/apac-predator-league-2026/playoff/randoms-sea-vs-asterisk-ph-633530",
+      "name": "Abhi-",
+      "publishedAliases": [
+        "Abhi-",
+        "Abh1"
+      ],
+      "replayName": "Young La flame",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/356124184",
+        "fetchedAt": "2026-12-05T20:22:19.687Z",
+        "knownAt": null,
+        "payloadSha256": "80296cafbfe3541be473409f704bc2750822258b3db1f6ff70a1cc96a47a51f4",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 45,
+          "day": 2644,
+          "month": null
+        }
+      },
+      "replaySha256": "cf41bc144c931643e9fa296c4ba38a8dbbd45cfef8b9484b6548aa7d9e21d921",
+      "maps": 2,
+      "application": null
+    },
+    {
+      "accountId": "207098798",
+      "steam64": "76561198167364526",
+      "matchId": "8639047012",
+      "heroId": 72,
+      "teamId": "10020201",
+      "slot": 4,
+      "sourceUrl": "https://game-tournaments.com/dota-2/apac-predator-league-2026/playoff/randoms-sea-vs-asterisk-ph-633530",
+      "name": "Mnz",
+      "publishedAliases": [
+        "Mnz"
+      ],
+      "replayName": "Yeat",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/207098798",
+        "fetchedAt": "2026-12-05T20:22:12.933Z",
+        "knownAt": null,
+        "payloadSha256": "6517b4ab058ebed07cd2be7fe0c3c940562226031d4f707df0bf15b2ada971aa",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 50,
+          "day": 2649,
+          "month": null
+        }
+      },
+      "replaySha256": "cf41bc144c931643e9fa296c4ba38a8dbbd45cfef8b9484b6548aa7d9e21d921",
+      "maps": 2,
+      "application": null
+    },
+    {
+      "accountId": "86894490",
+      "steam64": "76561198047160218",
+      "matchId": "8639047012",
+      "heroId": 19,
+      "teamId": "8040483",
+      "slot": 128,
+      "sourceUrl": "https://game-tournaments.com/dota-2/apac-predator-league-2026/playoff/randoms-sea-vs-asterisk-ph-633530",
+      "name": "PasoLL",
+      "publishedAliases": [
+        "PasoLL"
+      ],
+      "replayName": "PasoŁŁ",
+      "currentOpenDotaName": "PasoLL",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/86894490",
+        "fetchedAt": "2026-12-05T20:21:57.289Z",
+        "knownAt": null,
+        "payloadSha256": "cf425948f4b3cda9b6dce60b1527ef5ce8dd529e2a0bb8829f6519c3ff716946",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 59,
+          "day": 2661,
+          "month": null
+        }
+      },
+      "replaySha256": "cf41bc144c931643e9fa296c4ba38a8dbbd45cfef8b9484b6548aa7d9e21d921",
+      "maps": 2,
+      "application": {
+        "accountId": "86894490",
+        "playerId": "599",
+        "name": "PasoLL",
+        "maps": 2,
+        "applySha256": "2883c0e8a1a891e9fa3ca0c7fca68dc837db44feffb1109e2ca0e74e3cf7582b"
+      }
+    },
+    {
+      "accountId": "433802502",
+      "steam64": "76561198394068230",
+      "matchId": "8639047012",
+      "heroId": 10,
+      "teamId": "8040483",
+      "slot": 129,
+      "sourceUrl": "https://game-tournaments.com/dota-2/apac-predator-league-2026/playoff/randoms-sea-vs-asterisk-ph-633530",
+      "name": "Todoroki-",
+      "publishedAliases": [
+        "Todoroki-"
+      ],
+      "replayName": "Todoroki-",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/433802502",
+        "fetchedAt": "2026-12-05T20:22:22.402Z",
+        "knownAt": null,
+        "payloadSha256": "e51a44ce249d843b0ced3636a56daa80b084904889007ef06885e16872453118",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 43,
+          "day": 2642,
+          "month": null
+        }
+      },
+      "replaySha256": "cf41bc144c931643e9fa296c4ba38a8dbbd45cfef8b9484b6548aa7d9e21d921",
+      "maps": 2,
+      "application": null
+    },
+    {
+      "accountId": "137530209",
+      "steam64": "76561198097795937",
+      "matchId": "8639047012",
+      "heroId": 107,
+      "teamId": "8040483",
+      "slot": 130,
+      "sourceUrl": "https://game-tournaments.com/dota-2/apac-predator-league-2026/playoff/randoms-sea-vs-asterisk-ph-633530",
+      "name": "Archmage-",
+      "publishedAliases": [
+        "Archmage-"
+      ],
+      "replayName": "A-",
+      "currentOpenDotaName": "Archmage-",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/137530209",
+        "fetchedAt": "2026-12-05T20:22:02.170Z",
+        "knownAt": null,
+        "payloadSha256": "62cd91ff750145ffb560c8971b3f448bc36bf8e8efbcb12bb141d28aeaa797e5",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 58,
+          "day": 2657,
+          "month": null
+        }
+      },
+      "replaySha256": "cf41bc144c931643e9fa296c4ba38a8dbbd45cfef8b9484b6548aa7d9e21d921",
+      "maps": 2,
+      "application": {
+        "accountId": "137530209",
+        "playerId": "600",
+        "name": "Archmage-",
+        "maps": 2,
+        "applySha256": "f8939bf2d00722af39ad15fb29076bdcc3cd42456b2cb704281b541390099f03"
+      }
+    },
+    {
+      "accountId": "294265040",
+      "steam64": "76561198254530768",
+      "matchId": "8639047012",
+      "heroId": 28,
+      "teamId": "8040483",
+      "slot": 131,
+      "sourceUrl": "https://game-tournaments.com/dota-2/apac-predator-league-2026/playoff/randoms-sea-vs-asterisk-ph-633530",
+      "name": "JN",
+      "publishedAliases": [
+        "JN"
+      ],
+      "replayName": "JN",
+      "currentOpenDotaName": "JN",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/294265040",
+        "fetchedAt": "2026-12-05T20:22:18.336Z",
+        "knownAt": null,
+        "payloadSha256": "f7659fdb50a8ef28826e927f0127a95be49964ae62370e64e62c5b948295537c",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 46,
+          "day": 2645,
+          "month": null
+        }
+      },
+      "replaySha256": "cf41bc144c931643e9fa296c4ba38a8dbbd45cfef8b9484b6548aa7d9e21d921",
+      "maps": 2,
+      "application": {
+        "accountId": "294265040",
+        "playerId": "601",
+        "name": "JN",
+        "maps": 2,
+        "applySha256": "d31d427061ca97057c9868a12869c2fc527110ad30ac62bdd5dfa639df578ccc"
+      }
+    },
+    {
+      "accountId": "113216131",
+      "steam64": "76561198073481859",
+      "matchId": "8639047012",
+      "heroId": 79,
+      "teamId": "8040483",
+      "slot": 132,
+      "sourceUrl": "https://game-tournaments.com/dota-2/apac-predator-league-2026/playoff/randoms-sea-vs-asterisk-ph-633530",
+      "name": "Zapheto",
+      "publishedAliases": [
+        "Zapheto"
+      ],
+      "replayName": "o boy",
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/players/113216131",
+        "fetchedAt": "2026-12-05T20:21:59.406Z",
+        "knownAt": null,
+        "payloadSha256": "bdaa39112aed20f7b45511e7ed7e59d028a9b02c73180e4229003f8940700323",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 57,
+          "day": 2659,
+          "month": null
+        }
+      },
+      "replaySha256": "cf41bc144c931643e9fa296c4ba38a8dbbd45cfef8b9484b6548aa7d9e21d921",
+      "maps": 2,
+      "application": null
+    }
+  ],
+  "verifiedAt": "2026-12-05T20:24:31.438Z",
+  "visibleParticipations": 136,
+  "visiblePlayers": 36,
+  "pendingParticipations": 34
+}
