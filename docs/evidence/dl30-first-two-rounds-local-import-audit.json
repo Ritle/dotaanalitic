@@ -1,0 +1,379 @@
+{
+  "checkedAt": "2026-12-05T16:02:30.109Z",
+  "graph": {
+    "sha256": "8a95b78fcbd28d3930b4fb5c292dfcef4aa7e5375efb214c93e0dcd81482b3cc",
+    "fetchedAt": "2026-12-04T10:40:03.999Z"
+  },
+  "uniqueMaps": 57,
+  "localMaps": 5,
+  "teams": [
+    {
+      "team": "Xtreme Gaming",
+      "teamId": "8261500",
+      "completedMapIds": [
+        "9114258304",
+        "9114349973",
+        "9114444607",
+        "9115862344",
+        "9116004034"
+      ],
+      "localMapIds": [
+        "9114258304",
+        "9114349973",
+        "9114444607"
+      ],
+      "latestTeamRefreshCreatedAt": "2026-12-02T22:20:21.081Z",
+      "refreshesSinceDec2": 1,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "Team Nemesis",
+      "teamId": "9691969",
+      "completedMapIds": [
+        "9115860230",
+        "9116006223",
+        "9114258304",
+        "9114349973",
+        "9114444607"
+      ],
+      "localMapIds": [
+        "9114258304",
+        "9114349973",
+        "9114444607"
+      ],
+      "latestTeamRefreshCreatedAt": "2026-12-02T22:20:20.677Z",
+      "refreshesSinceDec2": 1,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "DO KONCA",
+      "teamId": "10331139",
+      "completedMapIds": [
+        "9115861673",
+        "9116105377",
+        "9116267992",
+        "9114258253",
+        "9114319200"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": 8
+    },
+    {
+      "team": "LEGION",
+      "teamId": "10291652",
+      "completedMapIds": [
+        "9116823610",
+        "9117047141",
+        "9117167485",
+        "9114258253",
+        "9114319200"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "LGD Gaming",
+      "teamId": "15",
+      "completedMapIds": [
+        "9116500587",
+        "9116672064",
+        "9114263988",
+        "9114323887",
+        "9114416963"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "Team Resilience",
+      "teamId": "5017210",
+      "completedMapIds": [
+        "9114263988",
+        "9114323887",
+        "9114416963",
+        "9116847403",
+        "9117009536",
+        "9117197032"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "Team Yandex",
+      "teamId": "9823272",
+      "completedMapIds": [
+        "9116908874",
+        "9117066074",
+        "9114258502",
+        "9114347488"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "HULIGANI",
+      "teamId": "10149530",
+      "completedMapIds": [
+        "9116321057",
+        "9116529506",
+        "9114258502",
+        "9114347488"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "OG",
+      "teamId": "2586976",
+      "completedMapIds": [
+        "9114566513",
+        "9114668022",
+        "9115861673",
+        "9116105377",
+        "9116267992"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "Team Tidebound",
+      "teamId": "9640842",
+      "completedMapIds": [
+        "9114566513",
+        "9114668022",
+        "9116823610",
+        "9117047141",
+        "9117167485"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "GamerLegion",
+      "teamId": "9964962",
+      "completedMapIds": [
+        "9116319521",
+        "9116517626",
+        "9114505863",
+        "9114625019",
+        "9114720628"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": 38
+    },
+    {
+      "team": "RISE",
+      "teamId": "10348482",
+      "completedMapIds": [
+        "9115860300",
+        "9115987062",
+        "9114505863",
+        "9114625019",
+        "9114720628"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "Team Spirit",
+      "teamId": "7119388",
+      "completedMapIds": [
+        "9115860230",
+        "9116006223",
+        "9114529527",
+        "9114619932"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": "2026-11-11T00:35:45.117Z",
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "Inner Circle x Insanity",
+      "teamId": "10251974",
+      "completedMapIds": [
+        "9114529527",
+        "9114619932",
+        "9115862344",
+        "9116004034"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": 13
+    },
+    {
+      "team": "1w Team",
+      "teamId": "10182357",
+      "completedMapIds": [
+        "9116321226",
+        "9116474734",
+        "9116669328",
+        "9114506950",
+        "9114697091",
+        "9114810645"
+      ],
+      "localMapIds": [
+        "9114810645",
+        "9114697091"
+      ],
+      "latestTeamRefreshCreatedAt": "2026-12-02T21:22:20.938Z",
+      "refreshesSinceDec2": 1,
+      "priorExactFiveUnderTeamId": 30
+    },
+    {
+      "team": "Froglings",
+      "teamId": "10331884",
+      "completedMapIds": [
+        "9116948542",
+        "9117123856",
+        "9114506950",
+        "9114697091",
+        "9114810645"
+      ],
+      "localMapIds": [
+        "9114697091",
+        "9114810645"
+      ],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": 0
+    },
+    {
+      "team": "Natus Vincere",
+      "teamId": "36",
+      "completedMapIds": [
+        "9114793831",
+        "9114877485",
+        "9116321226",
+        "9116474734",
+        "9116669328"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "Yellow Submarine",
+      "teamId": "2576071",
+      "completedMapIds": [
+        "9114793831",
+        "9114877485",
+        "9116948542",
+        "9117123856"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": 0
+    },
+    {
+      "team": "PARIVISION",
+      "teamId": "9824702",
+      "completedMapIds": [
+        "9114829277",
+        "9114926818",
+        "9115860300",
+        "9115987062"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": 39
+    },
+    {
+      "team": "Team Lynx",
+      "teamId": "9928636",
+      "completedMapIds": [
+        "9114829277",
+        "9114926818",
+        "9116319521",
+        "9116517626"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "Team Liquid",
+      "teamId": "2163",
+      "completedMapIds": [
+        "9116500587",
+        "9116672064",
+        "9114793790",
+        "9114865220"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "CyberHero",
+      "teamId": "10282069",
+      "completedMapIds": [
+        "9114793790",
+        "9114865220",
+        "9116847403",
+        "9117009536",
+        "9117197032"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": 25
+    },
+    {
+      "team": "Aurora",
+      "teamId": "9467224",
+      "completedMapIds": [
+        "9114908780",
+        "9115001785",
+        "9115058345",
+        "9116321057",
+        "9116529506"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": "2026-11-03T18:14:33.130Z",
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": null
+    },
+    {
+      "team": "PlayTime",
+      "teamId": "10020555",
+      "completedMapIds": [
+        "9114908780",
+        "9115001785",
+        "9115058345",
+        "9116908874",
+        "9117066074"
+      ],
+      "localMapIds": [],
+      "latestTeamRefreshCreatedAt": null,
+      "refreshesSinceDec2": 0,
+      "priorExactFiveUnderTeamId": null
+    }
+  ]
+}
