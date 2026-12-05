@@ -1,0 +1,273 @@
+{
+  "checkedAt": "2026-12-05T16:17:08.012Z",
+  "database": "dota_dl30_descriptive_isolated",
+  "graph": {
+    "sha256": "8a95b78fcbd28d3930b4fb5c292dfcef4aa7e5375efb214c93e0dcd81482b3cc",
+    "fetchedAt": "2026-12-04T10:40:03.999Z"
+  },
+  "indexed": 57,
+  "existingInApplication": 5,
+  "foundInRegistry": 0,
+  "rows": [
+    {
+      "id": "9116500587",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116672064",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114263988",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114323887",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114416963",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114793831",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114877485",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116321226",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116474734",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116669328",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114793790",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114865220",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116948542",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9117123856",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114566513",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114668022",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9115861673",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116105377",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116267992",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116847403",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9117009536",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9117197032",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9115860230",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116006223",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114529527",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114619932",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9115862344",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116004034",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114908780",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9115001785",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9115058345",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116321057",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116529506",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116823610",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9117047141",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9117167485",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116908874",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9117066074",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114258502",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114347488",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114829277",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114926818",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9115860300",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9115987062",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116319521",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9116517626",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114505863",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114625019",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114720628",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114506950",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114258253",
+      "status": "accepted",
+      "source": "opendota"
+    },
+    {
+      "id": "9114319200",
+      "status": "accepted",
+      "source": "opendota"
+    }
+  ]
+}

@@ -2,7 +2,7 @@ import {z} from 'zod';
 import {CatalogIdSchema} from '@dota/contracts';
 import {SeriesForecastReadinessSchema,scheduledSeriesReadiness,
  SeriesPatchPracticeLineupsSchema,SeriesPatchPracticeSchema,type SeriesPatchPracticeLineups} from '../../../../../packages/contracts/dist/series/forecast.js';
-import {FreshPageScheduleTargetRepository,readSeriesPatchPractice,type Db} from '@dota/db';
+import {FreshPageScheduleTargetRepository,readSeriesPatchPractice,tournamentMapCoverage,type Db} from '@dota/db';
 import type {FastifyInstance} from 'fastify';
 
 /** Separate target and gate: a map-model activation never authorizes series probabilities. */
@@ -10,18 +10,23 @@ export class SeriesReadinessService{
  private readonly targets:FreshPageScheduleTargetRepository;
  constructor(private readonly db:Db){this.targets=new FreshPageScheduleTargetRepository(db);}
  async patchPractice(id:string,lineups:SeriesPatchPracticeLineups){
-  const readiness=await this.read(id);
+  const readiness=await this.read(id,false);
   if(readiness.bestOf!==3 || readiness.reasons.some(reason=>reason!=='SERIES_MODEL_NOT_VALIDATED') ||
     !readiness.scheduledAt || Date.parse(readiness.scheduledAt)<=Date.parse(readiness.checkedAt))
    return {status:'unavailable',reason:'SCHEDULE_UNAVAILABLE'} as const;
   return SeriesPatchPracticeSchema.parse(await readSeriesPatchPractice(this.db,lineups,readiness.checkedAt));
  }
- async read(id:string){
+ async read(id:string,includeCoverage=true){
   const base={targetUnit:'series' as const,provider:'pandascore' as const,providerMatchId:CatalogIdSchema.parse(id),
    status:'unavailable' as const,teamAWinProbability:null,teamBWinProbability:null,modelVersion:null};
   try{
    const p=await this.targets.preview(id);
-   return scheduledSeriesReadiness(p.observation,p.checkedAt,p.reasons);
+   const readiness=scheduledSeriesReadiness(p.observation,p.checkedAt,p.reasons);
+   if(!includeCoverage || readiness.bestOf!==3)return readiness;
+   const match=p.observation.match;
+   const coverage=await tournamentMapCoverage(this.db,match.tournament.providerTournamentId,
+    match.opponents.map(team=>team.providerTeamId),p.checkedAt);
+   return coverage.length?{...readiness,tournamentCoverage:coverage}:readiness;
   }catch(e){
    if(!(e instanceof Error)||!['schedule_target_not_observed','schedule_target_history_limit'].includes(e.message))throw e;
    return SeriesForecastReadinessSchema.parse({...base,bestOf:null,scheduledAt:null,checkedAt:new Date().toISOString(),sourceFetchedAt:null,sourceSha256:null,

@@ -8,6 +8,8 @@ export const SeriesForecastReadinessSchema=z.object({
  bestOf:z.number().int().min(1).max(20).nullable(),scheduledAt:z.iso.datetime({offset:true}).nullable(),
  checkedAt:z.iso.datetime({offset:true}),sourceFetchedAt:z.iso.datetime({offset:true}).nullable(),
  sourceSha256:z.string().regex(/^[a-f0-9]{64}$/).nullable(),
+ tournamentCoverage:z.array(z.object({teamId:CatalogIdSchema,observedAt:z.iso.datetime(),
+   expected:z.number().int().positive(),loaded:z.number().int().nonnegative(),verified:z.number().int().nonnegative()})).max(2).optional(),
  status:z.literal('unavailable'),teamAWinProbability:z.null(),teamBWinProbability:z.null(),
  modelVersion:z.null(),reasons:z.array(z.string().min(1)).min(1),
 }).strict();

@@ -24,6 +24,7 @@ export type Db = ReturnType<typeof createDatabase>;
 export const isApplicationConnection=(db:Db)=>configuredApplicationConnections.has(db);
 export type Executor = Db | import('kysely').Transaction<Database>;
 export * from './shared-catalogue-artifact.js';
+export * from './tournament-map-coverage.js';
 export * from './shared-schedule.js';
 export * from './temporal.js';
 export * from './context-repository.js';

@@ -78,6 +78,12 @@ const reason=(code:string)=>({SERIES_FORMAT_UNKNOWN:'Формат встречи
  </template>
  <div v-if="format===3 && readiness.data.value && scheduleReasons.length===0" class="patch-practice">
   <h4>Практика на последней подтверждённой версии игры</h4>
+  <p v-for="row in readiness.data.value?.tournamentCoverage" :key="row.teamId" :class="row.loaded<row.expected?'warning':'hint'">
+   {{match.opponents.find(t=>t.providerTeamId===row.teamId)?.name??row.teamId}} ·
+   {{row.loaded<row.expected?'История турнира загружена частично.':'Карты из сверки загружены.'}}
+   Из {{row.expected}} сыгранных карт подтверждены протоколы {{row.verified}}, в рабочей истории {{row.loaded}}.
+   Сетка турнира на {{dateLabel(row.observedAt)}}.
+  </p>
   <p v-if="!lineups">Подтвердите обе пятёрки, чтобы увидеть историю игроков.</p>
   <p v-else-if="practice.isPending.value && !practice.error.value" role="status">Загружаем профессиональные карты…</p>
   <p v-else-if="practice.error.value" role="alert">Не удалось загрузить историю. <button type="button" @click="practice.refetch()">Повторить</button></p>

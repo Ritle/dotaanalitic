@@ -33,6 +33,17 @@ test('unknown format, BO2 and missing schedule never silently become BO3',async(
  expect(fetches).toBe(0);
 });
 
+test('known tournament games include isolated protocols without claiming local player history',async()=>{
+ await sql`INSERT INTO tournament_map_inventory VALUES
+   (71,74,9001,repeat('a',64),now()-interval '1 hour'),
+   (71,74,9002,repeat('a',64),now()-interval '1 hour'),
+   (71,75,9003,repeat('b',64),now()+interval '1 day')`.execute(database.db);
+ await sql`INSERT INTO tournament_map_protocol_receipts(match_id,source_sha256) VALUES(9001,repeat('c',64))`.execute(database.db);
+ const response=await app.inject({url:path('901'),headers:{cookie}});
+ expect(response.statusCode).toBe(200);
+ expect(response.json().tournamentCoverage).toEqual([{teamId:'74',observedAt:expect.any(String),expected:2,verified:1,loaded:0}]);
+});
+
 test('patch practice counts completed local pro maps for each canonical player',async()=>{
  const params='?teamA=1,2,3,4,5&teamB=6,7,8,9,10';
  const url=path('901').replace('/readiness','/patch-practice')+params;
