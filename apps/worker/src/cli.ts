@@ -3,6 +3,7 @@ import {registerBo5FinalistWorker} from './bo5-finals.js';
 import {registerBo5ClockWorker} from './bo5-final-clocks.js';
 import {registerQualifierWorker} from './qualifier-worker.js';
 import {registerReplayPatchWorker} from './replay-patch.js';
+import {registerServerPatchReview} from './server-patch-review.js';
 import { createProviderRuntime, IngestionService, registerHistoryWorker,registerPlayerHistoryWorker,livePlayerHistoryProvider } from '@dota/ingestion';
 import { createQueue, enqueue, registerWorker, IMPORT_QUEUE } from './queue.js';
 
@@ -27,6 +28,7 @@ async function main(){
     }
     await registerWorker(boss,runtime.db,(id,signal)=>new IngestionService(runtime.db,runtime.clientForJob(signal)).ingest(id,{queueReplayPatch:true}));
     if(command==='work')await registerReplayPatchWorker(boss,runtime.db);
+    if(command==='work')await registerServerPatchReview(boss,runtime.db);
     if(command==='work')await registerHistoryWorker(boss,runtime.db,signal=>runtime.clientForJob(signal));
     if(command==='work')await registerPlayerHistoryWorker(boss,runtime.db,signal=>livePlayerHistoryProvider(runtime.db,process.env,signal));
     if(command==='work')await registerBo5FinalistWorker(boss,runtime.db,process.env.PANDASCORE_API_TOKEN);

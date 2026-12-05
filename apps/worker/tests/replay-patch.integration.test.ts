@@ -3,6 +3,8 @@ import {sql} from '@dota/db';
 import {IngestionService,OpenDotaClient} from '@dota/ingestion';
 import {testDatabase} from '../../../tests/helpers/postgres';
 import {collectNextReplayPatch} from '../src/replay-patch.js';
+import {reviewNextServerPatch} from '../src/server-patch-review.js';
+import {ArchiveLimit} from '../src/server-patch-archive.js';
 
 let fixture:Awaited<ReturnType<typeof testDatabase>>;
 beforeAll(async()=>{fixture=await testDatabase();},60000);
@@ -23,7 +25,11 @@ test('live import queues once, consumes the header and resolves a later build re
  await importer.ingest(id,{queueReplayPatch:true});
  expect(await collectNextReplayPatch(fixture.db,read)).toBe('header_read');
  expect(read).toHaveBeenCalledWith(url);
- await sql`INSERT INTO reviewed_server_patch VALUES(12345,'Synthetic','test-ref')`.execute(fixture.db);
+ const inspect=vi.fn(async()=>({patchLabel:'Synthetic',revision:'b'.repeat(40),steamBuildId:'1234',
+   steamInfSha256:'c'.repeat(64),patchNotesSha256:'d'.repeat(64)}));
+ expect(await reviewNextServerPatch(fixture.db,inspect)).toBe('confirmed');
+ expect(await reviewNextServerPatch(fixture.db,inspect)).toBe('idle');
+ expect(inspect).toHaveBeenCalledTimes(1);
  expect(await collectNextReplayPatch(fixture.db,read)).toBe('idle');
  await importer.ingest(id,{queueReplayPatch:true});
  expect(await collectNextReplayPatch(fixture.db,read)).toBe('idle');
@@ -43,4 +49,15 @@ test('live import queues once, consumes the header and resolves a later build re
  expect(await collectNextReplayPatch(fixture.db,read)).toBe('confirmed');
  expect(read).toHaveBeenLastCalledWith(payload.replay_url);
  expect(read).toHaveBeenCalledTimes(2);
+});
+
+test('a provider cooldown also delays review of the next unknown build',async()=>{
+ await sql`INSERT INTO matches(id,started_at,is_pro) VALUES (88001,now(),true),(88002,now(),true)`.execute(fixture.db);
+ await sql`INSERT INTO replay_patch_lookup(match_id,cluster,salt,status,server_version,header_sha256,fetched_at)
+   VALUES (88001,1,1,'header_read',88001,repeat('a',64),now()),(88002,1,2,'header_read',88002,repeat('b',64),now())`.execute(fixture.db);
+ const limited=vi.fn(async()=>{throw new ArchiveLimit(600000);});
+ expect(await reviewNextServerPatch(fixture.db,limited)).toBe('rate_limited');
+ expect(await reviewNextServerPatch(fixture.db,limited)).toBe('idle');
+ expect(limited).toHaveBeenCalledTimes(1);
+ expect((await sql`SELECT 1 FROM reviewed_server_patch WHERE server_version IN (88001,88002)`.execute(fixture.db)).rows).toHaveLength(0);
 });
