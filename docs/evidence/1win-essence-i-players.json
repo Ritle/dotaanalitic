@@ -1,0 +1,5027 @@
+{
+  "checkedAt": "2026-12-05T17:08:09.956Z",
+  "league": "19656",
+  "valveSha256": "11f607fd222685a3877f4331fcb9fb524b7cd1c008673076014f12d7f5d991b2",
+  "maps": [
+    {
+      "id": "8807061841",
+      "seriesId": "1096470",
+      "odSha": "db29ccda0adcf43619b63eedb05cc3a1c87474be6d3903ab5dedf55f4385cf88",
+      "stratzSha": "623e82b34946bd11d7db66c3b91b1fef59d3e19243e034eba9e240fcb5f06b64",
+      "odFetchedAt": "2026-12-05T17:05:17.364Z",
+      "stratzFetchedAt": "2026-12-05T17:05:17.969Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "1044002267"
+        },
+        {
+          "slot": 1,
+          "account": "195108598"
+        },
+        {
+          "slot": 2,
+          "account": "106573901"
+        },
+        {
+          "slot": 3,
+          "account": "164199202"
+        },
+        {
+          "slot": 4,
+          "account": "73401082"
+        },
+        {
+          "slot": 128,
+          "account": "125445069"
+        },
+        {
+          "slot": 129,
+          "account": "383788462"
+        },
+        {
+          "slot": 130,
+          "account": "175311897"
+        },
+        {
+          "slot": 131,
+          "account": "122817493"
+        },
+        {
+          "slot": 132,
+          "account": "123023873"
+        }
+      ]
+    },
+    {
+      "id": "8807150359",
+      "seriesId": "1096470",
+      "odSha": "6cd0f8bc2fd60ae3e29a45a4e2c44fdc7eccdeffe62a439d33b5e7bdc23ca49e",
+      "stratzSha": "adcabb5de0ec4422eb1a3131368c5ffd68e63c9d914adbbf1e563ad5f9d94bb8",
+      "odFetchedAt": "2026-12-05T17:05:20.620Z",
+      "stratzFetchedAt": "2026-12-05T17:05:20.910Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "125445069"
+        },
+        {
+          "slot": 1,
+          "account": "383788462"
+        },
+        {
+          "slot": 2,
+          "account": "175311897"
+        },
+        {
+          "slot": 3,
+          "account": "122817493"
+        },
+        {
+          "slot": 4,
+          "account": "123023873"
+        },
+        {
+          "slot": 128,
+          "account": "1044002267"
+        },
+        {
+          "slot": 129,
+          "account": "195108598"
+        },
+        {
+          "slot": 130,
+          "account": "106573901"
+        },
+        {
+          "slot": 131,
+          "account": "164199202"
+        },
+        {
+          "slot": 132,
+          "account": "73401082"
+        }
+      ]
+    },
+    {
+      "id": "8807232081",
+      "seriesId": "1096470",
+      "odSha": "c9a9ca6fbefb278e2d014c0dec0af57d553c4e445cf43d84cdd3e5b0950e23c5",
+      "stratzSha": "9a7b8ac3cafc64f3fd1d5151a10fbeae3aa0b395c637f7cc2708c5fc52f226d9",
+      "odFetchedAt": "2026-12-05T17:05:21.977Z",
+      "stratzFetchedAt": "2026-12-05T17:05:22.296Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "1044002267"
+        },
+        {
+          "slot": 1,
+          "account": "195108598"
+        },
+        {
+          "slot": 2,
+          "account": "106573901"
+        },
+        {
+          "slot": 3,
+          "account": "164199202"
+        },
+        {
+          "slot": 4,
+          "account": "73401082"
+        },
+        {
+          "slot": 128,
+          "account": "125445069"
+        },
+        {
+          "slot": 129,
+          "account": "383788462"
+        },
+        {
+          "slot": 130,
+          "account": "175311897"
+        },
+        {
+          "slot": 131,
+          "account": "122817493"
+        },
+        {
+          "slot": 132,
+          "account": "123023873"
+        }
+      ]
+    },
+    {
+      "id": "8806717649",
+      "seriesId": "1096377",
+      "odSha": "699d1815264b2508da157e19f076801aa72eea66595af696d47fcd262e81aed0",
+      "stratzSha": "9af991b33d621e73830387580092778a9cb7f046f2506d4ae34cc613736afb9f",
+      "odFetchedAt": "2026-12-05T17:05:23.274Z",
+      "stratzFetchedAt": "2026-12-05T17:05:23.525Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "363758022"
+        },
+        {
+          "slot": 1,
+          "account": "352545711"
+        },
+        {
+          "slot": 2,
+          "account": "1031547092"
+        },
+        {
+          "slot": 3,
+          "account": "157989498"
+        },
+        {
+          "slot": 4,
+          "account": "252737052"
+        },
+        {
+          "slot": 128,
+          "account": "125445069"
+        },
+        {
+          "slot": 129,
+          "account": "383788462"
+        },
+        {
+          "slot": 130,
+          "account": "175311897"
+        },
+        {
+          "slot": 131,
+          "account": "122817493"
+        },
+        {
+          "slot": 132,
+          "account": "123023873"
+        }
+      ]
+    },
+    {
+      "id": "8806857145",
+      "seriesId": "1096377",
+      "odSha": "a4c64ac9403f94da644272283502b7f55668c03ffa83fc37910665d788f7cace",
+      "stratzSha": "3638ed31850efc5a45300d621e136fdbfacc47e4c40886d4cc916a2b8cf559e2",
+      "odFetchedAt": "2026-12-05T17:05:24.451Z",
+      "stratzFetchedAt": "2026-12-05T17:05:25.767Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "125445069"
+        },
+        {
+          "slot": 1,
+          "account": "383788462"
+        },
+        {
+          "slot": 2,
+          "account": "175311897"
+        },
+        {
+          "slot": 3,
+          "account": "122817493"
+        },
+        {
+          "slot": 4,
+          "account": "123023873"
+        },
+        {
+          "slot": 128,
+          "account": "363758022"
+        },
+        {
+          "slot": 129,
+          "account": "1031547092"
+        },
+        {
+          "slot": 130,
+          "account": "352545711"
+        },
+        {
+          "slot": 131,
+          "account": "157989498"
+        },
+        {
+          "slot": 132,
+          "account": "252737052"
+        }
+      ]
+    },
+    {
+      "id": "8805965139",
+      "seriesId": "1096217",
+      "odSha": "c79288f86c0979c4327175de936ae8dd012f19866f3a93fe157bba68f691b7aa",
+      "stratzSha": "0fbd5ddc3369fdd7633c25ea27c248f87b88da17e1b892e709f48b71e8fd054f",
+      "odFetchedAt": "2026-12-05T17:05:27.019Z",
+      "stratzFetchedAt": "2026-12-05T17:05:27.269Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "418942836"
+        },
+        {
+          "slot": 1,
+          "account": "152168157"
+        },
+        {
+          "slot": 2,
+          "account": "140297552"
+        },
+        {
+          "slot": 3,
+          "account": "101356886"
+        },
+        {
+          "slot": 4,
+          "account": "138880576"
+        },
+        {
+          "slot": 128,
+          "account": "363758022"
+        },
+        {
+          "slot": 129,
+          "account": "252737052"
+        },
+        {
+          "slot": 130,
+          "account": "352545711"
+        },
+        {
+          "slot": 131,
+          "account": "1031547092"
+        },
+        {
+          "slot": 132,
+          "account": "157989498"
+        }
+      ]
+    },
+    {
+      "id": "8806065028",
+      "seriesId": "1096217",
+      "odSha": "c83387eb60b275bd0d09e4d0f2acdc85b115657e25e98cf7d0fec3e7a2e88faf",
+      "stratzSha": "beeafc5e5e3e9f03f3a756e364a7069be2be562b7603815217fac5e23074f580",
+      "odFetchedAt": "2026-12-05T17:05:28.133Z",
+      "stratzFetchedAt": "2026-12-05T17:05:29.418Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "418942836"
+        },
+        {
+          "slot": 1,
+          "account": "152168157"
+        },
+        {
+          "slot": 2,
+          "account": "140297552"
+        },
+        {
+          "slot": 3,
+          "account": "138880576"
+        },
+        {
+          "slot": 4,
+          "account": "101356886"
+        },
+        {
+          "slot": 128,
+          "account": "363758022"
+        },
+        {
+          "slot": 129,
+          "account": "1031547092"
+        },
+        {
+          "slot": 130,
+          "account": "352545711"
+        },
+        {
+          "slot": 131,
+          "account": "157989498"
+        },
+        {
+          "slot": 132,
+          "account": "252737052"
+        }
+      ]
+    },
+    {
+      "id": "8805773858",
+      "seriesId": "1096171",
+      "odSha": "dd8c10d27f1c4a41de9d696b6f0c486f0af22c48f9566d52e8ceadb77df07a95",
+      "stratzSha": "e6f5a42cb1b64d08c3cc2296480e99645f671ae5c29af646022ffd2468526bc2",
+      "odFetchedAt": "2026-12-05T17:05:30.180Z",
+      "stratzFetchedAt": "2026-12-05T17:05:31.490Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "125445069"
+        },
+        {
+          "slot": 1,
+          "account": "383788462"
+        },
+        {
+          "slot": 2,
+          "account": "175311897"
+        },
+        {
+          "slot": 3,
+          "account": "122817493"
+        },
+        {
+          "slot": 4,
+          "account": "123023873"
+        },
+        {
+          "slot": 128,
+          "account": "1044002267"
+        },
+        {
+          "slot": 129,
+          "account": "195108598"
+        },
+        {
+          "slot": 130,
+          "account": "106573901"
+        },
+        {
+          "slot": 131,
+          "account": "164199202"
+        },
+        {
+          "slot": 132,
+          "account": "73401082"
+        }
+      ]
+    },
+    {
+      "id": "8805862156",
+      "seriesId": "1096171",
+      "odSha": "ca28a66990b15aa95c905c49eaf0e23cc6f21186af7a58bbb9a2c971c784b756",
+      "stratzSha": "c8e9ebd873ef4f05d83386752dacdb83572263dcf66a22404775b34febb457e8",
+      "odFetchedAt": "2026-12-05T17:05:32.392Z",
+      "stratzFetchedAt": "2026-12-05T17:05:33.664Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "1044002267"
+        },
+        {
+          "slot": 1,
+          "account": "195108598"
+        },
+        {
+          "slot": 2,
+          "account": "106573901"
+        },
+        {
+          "slot": 3,
+          "account": "164199202"
+        },
+        {
+          "slot": 4,
+          "account": "73401082"
+        },
+        {
+          "slot": 128,
+          "account": "125445069"
+        },
+        {
+          "slot": 129,
+          "account": "383788462"
+        },
+        {
+          "slot": 130,
+          "account": "175311897"
+        },
+        {
+          "slot": 131,
+          "account": "122817493"
+        },
+        {
+          "slot": 132,
+          "account": "123023873"
+        }
+      ]
+    },
+    {
+      "id": "8805414368",
+      "seriesId": "1096048",
+      "odSha": "1320b000e7f30fd5a6bee1e4b48046dc4bb3c156769c95cb4c5646b884e6dfed",
+      "stratzSha": "29f0042d2e0304035b7cc321f76d4a4691df05bfcc51c0c1586b174019a2f5a0",
+      "odFetchedAt": "2026-12-05T17:05:34.282Z",
+      "stratzFetchedAt": "2026-12-05T17:05:35.577Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "140835095"
+        },
+        {
+          "slot": 1,
+          "account": "194979527"
+        },
+        {
+          "slot": 2,
+          "account": "860145568"
+        },
+        {
+          "slot": 3,
+          "account": "218231587"
+        },
+        {
+          "slot": 4,
+          "account": "217472313"
+        },
+        {
+          "slot": 128,
+          "account": "363758022"
+        },
+        {
+          "slot": 129,
+          "account": "1031547092"
+        },
+        {
+          "slot": 130,
+          "account": "352545711"
+        },
+        {
+          "slot": 131,
+          "account": "157989498"
+        },
+        {
+          "slot": 132,
+          "account": "252737052"
+        }
+      ]
+    },
+    {
+      "id": "8805569200",
+      "seriesId": "1096048",
+      "odSha": "763d5503a61ca421cde57c301d900243f6b3d5b31997065b64414cbbec2e8314",
+      "stratzSha": "2d96930f03820214f773e237e2c5b6093b15a89b9dfb2b110e38c2fbf2710299",
+      "odFetchedAt": "2026-12-05T17:05:36.514Z",
+      "stratzFetchedAt": "2026-12-05T17:05:36.751Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "363758022"
+        },
+        {
+          "slot": 1,
+          "account": "352545711"
+        },
+        {
+          "slot": 2,
+          "account": "1031547092"
+        },
+        {
+          "slot": 3,
+          "account": "157989498"
+        },
+        {
+          "slot": 4,
+          "account": "252737052"
+        },
+        {
+          "slot": 128,
+          "account": "140835095"
+        },
+        {
+          "slot": 129,
+          "account": "194979527"
+        },
+        {
+          "slot": 130,
+          "account": "860145568"
+        },
+        {
+          "slot": 131,
+          "account": "218231587"
+        },
+        {
+          "slot": 132,
+          "account": "217472313"
+        }
+      ]
+    },
+    {
+      "id": "8805663571",
+      "seriesId": "1096048",
+      "odSha": "e459b5d4b1527fce0e346f49836c615b0adba4f721da21a96b04c0071d831629",
+      "stratzSha": "bb5d9f36f61928517e842772319089f6e54799aff8a07bfefcebc36182845a65",
+      "odFetchedAt": "2026-12-05T17:05:38.053Z",
+      "stratzFetchedAt": "2026-12-05T17:05:38.302Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "363758022"
+        },
+        {
+          "slot": 1,
+          "account": "1031547092"
+        },
+        {
+          "slot": 2,
+          "account": "352545711"
+        },
+        {
+          "slot": 3,
+          "account": "157989498"
+        },
+        {
+          "slot": 4,
+          "account": "252737052"
+        },
+        {
+          "slot": 128,
+          "account": "140835095"
+        },
+        {
+          "slot": 129,
+          "account": "194979527"
+        },
+        {
+          "slot": 130,
+          "account": "217472313"
+        },
+        {
+          "slot": 131,
+          "account": "218231587"
+        },
+        {
+          "slot": 132,
+          "account": "860145568"
+        }
+      ]
+    },
+    {
+      "id": "8805197594",
+      "seriesId": "1096012",
+      "odSha": "59ddae392124669a3f2a91e996695ef138edff8a740e6e1f98f3123bf39c5b79",
+      "stratzSha": "afa635fcc4ccc77765d802c278cec396b033618a451a0587a42ffbbd897ac911",
+      "odFetchedAt": "2026-12-05T17:05:39.742Z",
+      "stratzFetchedAt": "2026-12-05T17:05:40.003Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "418942836"
+        },
+        {
+          "slot": 1,
+          "account": "152168157"
+        },
+        {
+          "slot": 2,
+          "account": "140297552"
+        },
+        {
+          "slot": 3,
+          "account": "101356886"
+        },
+        {
+          "slot": 4,
+          "account": "138880576"
+        },
+        {
+          "slot": 128,
+          "account": "181716137"
+        },
+        {
+          "slot": 129,
+          "account": "156328257"
+        },
+        {
+          "slot": 130,
+          "account": "140411011"
+        },
+        {
+          "slot": 131,
+          "account": "155447692"
+        },
+        {
+          "slot": 132,
+          "account": "118559150"
+        }
+      ]
+    },
+    {
+      "id": "8805293764",
+      "seriesId": "1096012",
+      "odSha": "be1a0328ae79a980f811684b04801153867a4f88b554d5eb21ec20b5e5d882ad",
+      "stratzSha": "cf8a968e51a3ae26ab948bce4738d7a9c912b79bfe35137cfcf0bfb7a3fcb93c",
+      "odFetchedAt": "2026-12-05T17:05:41.397Z",
+      "stratzFetchedAt": "2026-12-05T17:05:41.669Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "181716137"
+        },
+        {
+          "slot": 1,
+          "account": "156328257"
+        },
+        {
+          "slot": 2,
+          "account": "140411011"
+        },
+        {
+          "slot": 3,
+          "account": "155447692"
+        },
+        {
+          "slot": 4,
+          "account": "118559150"
+        },
+        {
+          "slot": 128,
+          "account": "418942836"
+        },
+        {
+          "slot": 129,
+          "account": "152168157"
+        },
+        {
+          "slot": 130,
+          "account": "140297552"
+        },
+        {
+          "slot": 131,
+          "account": "101356886"
+        },
+        {
+          "slot": 132,
+          "account": "138880576"
+        }
+      ]
+    },
+    {
+      "id": "8804425449",
+      "seriesId": "1095808",
+      "odSha": "9d1ccebcbfa946323c11fab3265a896d24de1e8b1d2d9f31ef48e2db20eac975",
+      "stratzSha": "751a91b49119907d17e1142628b9127be84ed20de4d79915e05ebd8851c41961",
+      "odFetchedAt": "2026-12-05T17:05:42.645Z",
+      "stratzFetchedAt": "2026-12-05T17:05:42.976Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "363758022"
+        },
+        {
+          "slot": 1,
+          "account": "1031547092"
+        },
+        {
+          "slot": 2,
+          "account": "352545711"
+        },
+        {
+          "slot": 3,
+          "account": "157989498"
+        },
+        {
+          "slot": 4,
+          "account": "252737052"
+        },
+        {
+          "slot": 128,
+          "account": "1044002267"
+        },
+        {
+          "slot": 129,
+          "account": "195108598"
+        },
+        {
+          "slot": 130,
+          "account": "106573901"
+        },
+        {
+          "slot": 131,
+          "account": "164199202"
+        },
+        {
+          "slot": 132,
+          "account": "73401082"
+        }
+      ]
+    },
+    {
+      "id": "8804529019",
+      "seriesId": "1095808",
+      "odSha": "8e70336b433b588b688798adf28b31be96ec773a301ea1ba5837b555deb9f69f",
+      "stratzSha": "937de610ce59f08ae0a28ae9ede4682d08380e76f08fdfc4ba8ec2c17ebe85b5",
+      "odFetchedAt": "2026-12-05T17:05:43.745Z",
+      "stratzFetchedAt": "2026-12-05T17:05:45.018Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "363758022"
+        },
+        {
+          "slot": 1,
+          "account": "252737052"
+        },
+        {
+          "slot": 2,
+          "account": "352545711"
+        },
+        {
+          "slot": 3,
+          "account": "157989498"
+        },
+        {
+          "slot": 4,
+          "account": "1031547092"
+        },
+        {
+          "slot": 128,
+          "account": "1044002267"
+        },
+        {
+          "slot": 129,
+          "account": "195108598"
+        },
+        {
+          "slot": 130,
+          "account": "106573901"
+        },
+        {
+          "slot": 131,
+          "account": "164199202"
+        },
+        {
+          "slot": 132,
+          "account": "73401082"
+        }
+      ]
+    },
+    {
+      "id": "8804593771",
+      "seriesId": "1095808",
+      "odSha": "c49f26cd1e677e4e128ef9415b97eee7aa61f5e8850b40e223ea5560d34b7185",
+      "stratzSha": "e975a3d5af750685a4ec18c50d59d921ff91101b7990f2236ef9fcfeffadbf67",
+      "odFetchedAt": "2026-12-05T17:05:45.920Z",
+      "stratzFetchedAt": "2026-12-05T17:05:47.197Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "1044002267"
+        },
+        {
+          "slot": 1,
+          "account": "195108598"
+        },
+        {
+          "slot": 2,
+          "account": "106573901"
+        },
+        {
+          "slot": 3,
+          "account": "164199202"
+        },
+        {
+          "slot": 4,
+          "account": "73401082"
+        },
+        {
+          "slot": 128,
+          "account": "363758022"
+        },
+        {
+          "slot": 129,
+          "account": "252737052"
+        },
+        {
+          "slot": 130,
+          "account": "352545711"
+        },
+        {
+          "slot": 131,
+          "account": "157989498"
+        },
+        {
+          "slot": 132,
+          "account": "1031547092"
+        }
+      ]
+    },
+    {
+      "id": "8804166678",
+      "seriesId": "1095736",
+      "odSha": "d5a4b7544ecc217181f861e43591b462f44439ed3fa0b718a3cf6a4dfdf99483",
+      "stratzSha": "31b400fd4b7997ad476a50d2697a459817eb4b66fe17be418e50ee5db067dabb",
+      "odFetchedAt": "2026-12-05T17:05:49.128Z",
+      "stratzFetchedAt": "2026-12-05T17:05:49.408Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "125445069"
+        },
+        {
+          "slot": 1,
+          "account": "383788462"
+        },
+        {
+          "slot": 2,
+          "account": "175311897"
+        },
+        {
+          "slot": 3,
+          "account": "122817493"
+        },
+        {
+          "slot": 4,
+          "account": "123023873"
+        },
+        {
+          "slot": 128,
+          "account": "181716137"
+        },
+        {
+          "slot": 129,
+          "account": "156328257"
+        },
+        {
+          "slot": 130,
+          "account": "140411011"
+        },
+        {
+          "slot": 131,
+          "account": "155447692"
+        },
+        {
+          "slot": 132,
+          "account": "118559150"
+        }
+      ]
+    },
+    {
+      "id": "8804334361",
+      "seriesId": "1095736",
+      "odSha": "5d4cc0b140296cbffa2d4f047130ece16860831a99a1f9fa394ba717a38f69b5",
+      "stratzSha": "eaee7b85f768564e428ec3c72b82554a2e6c2a15e2c2f876a223533fb1f24c1f",
+      "odFetchedAt": "2026-12-05T17:05:50.070Z",
+      "stratzFetchedAt": "2026-12-05T17:05:51.347Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "181716137"
+        },
+        {
+          "slot": 1,
+          "account": "156328257"
+        },
+        {
+          "slot": 2,
+          "account": "140411011"
+        },
+        {
+          "slot": 3,
+          "account": "155447692"
+        },
+        {
+          "slot": 4,
+          "account": "118559150"
+        },
+        {
+          "slot": 128,
+          "account": "125445069"
+        },
+        {
+          "slot": 129,
+          "account": "383788462"
+        },
+        {
+          "slot": 130,
+          "account": "175311897"
+        },
+        {
+          "slot": 131,
+          "account": "122817493"
+        },
+        {
+          "slot": 132,
+          "account": "123023873"
+        }
+      ]
+    },
+    {
+      "id": "8803905362",
+      "seriesId": "1095657",
+      "odSha": "e0de2d0e493294cc7c21a13384e634e499e923080be231ef48d7b7d0bd6755bf",
+      "stratzSha": "c093d72c5850fec764704280050675e5df20399393705671e193c736fe198351",
+      "odFetchedAt": "2026-12-05T17:05:51.959Z",
+      "stratzFetchedAt": "2026-12-05T17:05:53.252Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "418942836"
+        },
+        {
+          "slot": 1,
+          "account": "140297552"
+        },
+        {
+          "slot": 2,
+          "account": "101356886"
+        },
+        {
+          "slot": 3,
+          "account": "152168157"
+        },
+        {
+          "slot": 4,
+          "account": "138880576"
+        },
+        {
+          "slot": 128,
+          "account": "140251702"
+        },
+        {
+          "slot": 129,
+          "account": "145065875"
+        },
+        {
+          "slot": 130,
+          "account": "123787715"
+        },
+        {
+          "slot": 131,
+          "account": "320017600"
+        },
+        {
+          "slot": 132,
+          "account": "92487440"
+        }
+      ]
+    },
+    {
+      "id": "8803998030",
+      "seriesId": "1095657",
+      "odSha": "41646b0d5720989bfc054beace049281ab306fb7233114f1a89adc0563f08f90",
+      "stratzSha": "6411f6f3632f8315d4d691627f61c34ee1d70865308a00d243ac4dee228507cc",
+      "odFetchedAt": "2026-12-05T17:05:54.451Z",
+      "stratzFetchedAt": "2026-12-05T17:05:54.693Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "418942836"
+        },
+        {
+          "slot": 1,
+          "account": "152168157"
+        },
+        {
+          "slot": 2,
+          "account": "140297552"
+        },
+        {
+          "slot": 3,
+          "account": "138880576"
+        },
+        {
+          "slot": 4,
+          "account": "101356886"
+        },
+        {
+          "slot": 128,
+          "account": "140251702"
+        },
+        {
+          "slot": 129,
+          "account": "145065875"
+        },
+        {
+          "slot": 130,
+          "account": "320017600"
+        },
+        {
+          "slot": 131,
+          "account": "123787715"
+        },
+        {
+          "slot": 132,
+          "account": "92487440"
+        }
+      ]
+    },
+    {
+      "id": "8803706352",
+      "seriesId": "1095618",
+      "odSha": "5f617626230a3610f3d9206c540d2171abcfa0f54a1e3f2fbcaf8c2562b9a60f",
+      "stratzSha": "ab7448ed9c93750bb004293201555cb55ce8b9c5a3ef2ddb5d9d62d211f72665",
+      "odFetchedAt": "2026-12-05T17:05:55.761Z",
+      "stratzFetchedAt": "2026-12-05T17:05:56.067Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "140835095"
+        },
+        {
+          "slot": 1,
+          "account": "194979527"
+        },
+        {
+          "slot": 2,
+          "account": "860145568"
+        },
+        {
+          "slot": 3,
+          "account": "218231587"
+        },
+        {
+          "slot": 4,
+          "account": "217472313"
+        },
+        {
+          "slot": 128,
+          "account": "86698277"
+        },
+        {
+          "slot": 129,
+          "account": "346412363"
+        },
+        {
+          "slot": 130,
+          "account": "136829091"
+        },
+        {
+          "slot": 131,
+          "account": "93618577"
+        },
+        {
+          "slot": 132,
+          "account": "331855530"
+        }
+      ]
+    },
+    {
+      "id": "8803798979",
+      "seriesId": "1095618",
+      "odSha": "615c0175ecd9af5b8d57001656e09e1a99a8373811756bd3a2c424f679e2cb0a",
+      "stratzSha": "c976b3d70c4f85f618b7fe0d6669f274502d47428398c7226bc46e1356f5e113",
+      "odFetchedAt": "2026-12-05T17:05:56.821Z",
+      "stratzFetchedAt": "2026-12-05T17:05:58.104Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "86698277"
+        },
+        {
+          "slot": 1,
+          "account": "346412363"
+        },
+        {
+          "slot": 2,
+          "account": "136829091"
+        },
+        {
+          "slot": 3,
+          "account": "93618577"
+        },
+        {
+          "slot": 4,
+          "account": "331855530"
+        },
+        {
+          "slot": 128,
+          "account": "140835095"
+        },
+        {
+          "slot": 129,
+          "account": "194979527"
+        },
+        {
+          "slot": 130,
+          "account": "860145568"
+        },
+        {
+          "slot": 131,
+          "account": "218231587"
+        },
+        {
+          "slot": 132,
+          "account": "217472313"
+        }
+      ]
+    },
+    {
+      "id": "8803088532",
+      "seriesId": "1095456",
+      "odSha": "5f713601a1b0028505af7c9752df0ddf55feea157c5a51798984a46daa179a29",
+      "stratzSha": "4b44cfe22d62dea84e2eef857a2547bd01c37f5616a4fccc1fc36c1febf080e1",
+      "odFetchedAt": "2026-12-05T17:05:59.099Z",
+      "stratzFetchedAt": "2026-12-05T17:05:59.381Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "1044002267"
+        },
+        {
+          "slot": 1,
+          "account": "195108598"
+        },
+        {
+          "slot": 2,
+          "account": "106573901"
+        },
+        {
+          "slot": 3,
+          "account": "164199202"
+        },
+        {
+          "slot": 4,
+          "account": "73401082"
+        },
+        {
+          "slot": 128,
+          "account": "140251702"
+        },
+        {
+          "slot": 129,
+          "account": "145065875"
+        },
+        {
+          "slot": 130,
+          "account": "123787715"
+        },
+        {
+          "slot": 131,
+          "account": "320017600"
+        },
+        {
+          "slot": 132,
+          "account": "92487440"
+        }
+      ]
+    },
+    {
+      "id": "8803167635",
+      "seriesId": "1095456",
+      "odSha": "20cce877692b2cedcb2450802340d1c5386e242065b2383f93c686c9ea3bae0b",
+      "stratzSha": "5a788cfffe799db1fa699f3af113cffbb87e1f521e51947ae1682bc01a42cf6e",
+      "odFetchedAt": "2026-12-05T17:06:00.565Z",
+      "stratzFetchedAt": "2026-12-05T17:06:00.820Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "140251702"
+        },
+        {
+          "slot": 1,
+          "account": "320017600"
+        },
+        {
+          "slot": 2,
+          "account": "123787715"
+        },
+        {
+          "slot": 3,
+          "account": "145065875"
+        },
+        {
+          "slot": 4,
+          "account": "92487440"
+        },
+        {
+          "slot": 128,
+          "account": "1044002267"
+        },
+        {
+          "slot": 129,
+          "account": "195108598"
+        },
+        {
+          "slot": 130,
+          "account": "106573901"
+        },
+        {
+          "slot": 131,
+          "account": "164199202"
+        },
+        {
+          "slot": 132,
+          "account": "73401082"
+        }
+      ]
+    },
+    {
+      "id": "8802755227",
+      "seriesId": "1095366",
+      "odSha": "446b90e33b364ede81e8e61f352b11394c5cb5d1ee6c947629258efbc742bab2",
+      "stratzSha": "744b62bf6fa9f3fd77b0ffa3847ebff5271dbbefae60f84873934dc1caaa4553",
+      "odFetchedAt": "2026-12-05T17:06:01.606Z",
+      "stratzFetchedAt": "2026-12-05T17:06:02.895Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "125445069"
+        },
+        {
+          "slot": 1,
+          "account": "383788462"
+        },
+        {
+          "slot": 2,
+          "account": "175311897"
+        },
+        {
+          "slot": 3,
+          "account": "122817493"
+        },
+        {
+          "slot": 4,
+          "account": "123023873"
+        },
+        {
+          "slot": 128,
+          "account": "86698277"
+        },
+        {
+          "slot": 129,
+          "account": "93618577"
+        },
+        {
+          "slot": 130,
+          "account": "136829091"
+        },
+        {
+          "slot": 131,
+          "account": "346412363"
+        },
+        {
+          "slot": 132,
+          "account": "331855530"
+        }
+      ]
+    },
+    {
+      "id": "8802892505",
+      "seriesId": "1095366",
+      "odSha": "1a50395edd1c9fb7b02f9057f1da88a14ad2e829f51d2625d5e2e54f81a14ebe",
+      "stratzSha": "8191d4245cc7b510cdfe304d57b443b93a051e0413658d90d8f8aefb0e0569f5",
+      "odFetchedAt": "2026-12-05T17:06:03.566Z",
+      "stratzFetchedAt": "2026-12-05T17:06:04.853Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "86698277"
+        },
+        {
+          "slot": 1,
+          "account": "346412363"
+        },
+        {
+          "slot": 2,
+          "account": "136829091"
+        },
+        {
+          "slot": 3,
+          "account": "93618577"
+        },
+        {
+          "slot": 4,
+          "account": "331855530"
+        },
+        {
+          "slot": 128,
+          "account": "125445069"
+        },
+        {
+          "slot": 129,
+          "account": "383788462"
+        },
+        {
+          "slot": 130,
+          "account": "175311897"
+        },
+        {
+          "slot": 131,
+          "account": "122817493"
+        },
+        {
+          "slot": 132,
+          "account": "123023873"
+        }
+      ]
+    },
+    {
+      "id": "8802982182",
+      "seriesId": "1095366",
+      "odSha": "3d8362eed5355a68a7b1793052f12bf36050e37c8aa6f7da0b124bfe090fa9cb",
+      "stratzSha": "5872a4d26557c432f162ad356d6fd3e2b461dc8afa5e7bed140eb1cab668ad72",
+      "odFetchedAt": "2026-12-05T17:06:05.713Z",
+      "stratzFetchedAt": "2026-12-05T17:06:07.052Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "125445069"
+        },
+        {
+          "slot": 1,
+          "account": "383788462"
+        },
+        {
+          "slot": 2,
+          "account": "175311897"
+        },
+        {
+          "slot": 3,
+          "account": "122817493"
+        },
+        {
+          "slot": 4,
+          "account": "123023873"
+        },
+        {
+          "slot": 128,
+          "account": "86698277"
+        },
+        {
+          "slot": 129,
+          "account": "346412363"
+        },
+        {
+          "slot": 130,
+          "account": "136829091"
+        },
+        {
+          "slot": 131,
+          "account": "93618577"
+        },
+        {
+          "slot": 132,
+          "account": "331855530"
+        }
+      ]
+    },
+    {
+      "id": "8802500436",
+      "seriesId": "1095280",
+      "odSha": "13ac404f5860097fa7260ba9f2fe9769e92f99edceb3a652ca17f7411d661a6e",
+      "stratzSha": "1e3d500df451360baf3033a7e764f3c0c32c4396d615fd77588b093933ff2948",
+      "odFetchedAt": "2026-12-05T17:06:07.749Z",
+      "stratzFetchedAt": "2026-12-05T17:06:09.054Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "418942836"
+        },
+        {
+          "slot": 1,
+          "account": "152168157"
+        },
+        {
+          "slot": 2,
+          "account": "138880576"
+        },
+        {
+          "slot": 3,
+          "account": "140297552"
+        },
+        {
+          "slot": 4,
+          "account": "101356886"
+        },
+        {
+          "slot": 128,
+          "account": "363758022"
+        },
+        {
+          "slot": 129,
+          "account": "352545711"
+        },
+        {
+          "slot": 130,
+          "account": "1031547092"
+        },
+        {
+          "slot": 131,
+          "account": "157989498"
+        },
+        {
+          "slot": 132,
+          "account": "252737052"
+        }
+      ]
+    },
+    {
+      "id": "8802615564",
+      "seriesId": "1095280",
+      "odSha": "9a398eea6f4a4fa01d70ba83dd59e91bec22173f263e2d28bd5017c5404f1d2b",
+      "stratzSha": "39584dae5ae3095319277e72ae9ce52fbccf1ad893c7d9281a9b470ae5c40cb2",
+      "odFetchedAt": "2026-12-05T17:06:09.911Z",
+      "stratzFetchedAt": "2026-12-05T17:06:11.211Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "363758022"
+        },
+        {
+          "slot": 1,
+          "account": "1031547092"
+        },
+        {
+          "slot": 2,
+          "account": "352545711"
+        },
+        {
+          "slot": 3,
+          "account": "157989498"
+        },
+        {
+          "slot": 4,
+          "account": "252737052"
+        },
+        {
+          "slot": 128,
+          "account": "418942836"
+        },
+        {
+          "slot": 129,
+          "account": "152168157"
+        },
+        {
+          "slot": 130,
+          "account": "140297552"
+        },
+        {
+          "slot": 131,
+          "account": "101356886"
+        },
+        {
+          "slot": 132,
+          "account": "138880576"
+        }
+      ]
+    },
+    {
+      "id": "8802328626",
+      "seriesId": "1095265",
+      "odSha": "ad4ea6e37a346d45de6b614a227d4081bb60196e395808f19b4fd3033a811567",
+      "stratzSha": "5b1b7bb327580928035343a9e29b36c88eeec050559d6438842994a56f1bdac5",
+      "odFetchedAt": "2026-12-05T17:06:12.416Z",
+      "stratzFetchedAt": "2026-12-05T17:06:12.691Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "181716137"
+        },
+        {
+          "slot": 1,
+          "account": "140411011"
+        },
+        {
+          "slot": 2,
+          "account": "156328257"
+        },
+        {
+          "slot": 3,
+          "account": "155447692"
+        },
+        {
+          "slot": 4,
+          "account": "118559150"
+        },
+        {
+          "slot": 128,
+          "account": "140835095"
+        },
+        {
+          "slot": 129,
+          "account": "194979527"
+        },
+        {
+          "slot": 130,
+          "account": "860145568"
+        },
+        {
+          "slot": 131,
+          "account": "218231587"
+        },
+        {
+          "slot": 132,
+          "account": "217472313"
+        }
+      ]
+    },
+    {
+      "id": "8802399753",
+      "seriesId": "1095265",
+      "odSha": "c1c8550863028ea1692682968999476c353a4373072bad102be83b346e4eabc0",
+      "stratzSha": "46cba4d00ff571aadb662a97467605fd4a2648c4f89b53a86ce1cfdcb16d4a94",
+      "odFetchedAt": "2026-12-05T17:06:13.880Z",
+      "stratzFetchedAt": "2026-12-05T17:06:14.142Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "140835095"
+        },
+        {
+          "slot": 1,
+          "account": "194979527"
+        },
+        {
+          "slot": 2,
+          "account": "860145568"
+        },
+        {
+          "slot": 3,
+          "account": "218231587"
+        },
+        {
+          "slot": 4,
+          "account": "217472313"
+        },
+        {
+          "slot": 128,
+          "account": "181716137"
+        },
+        {
+          "slot": 129,
+          "account": "140411011"
+        },
+        {
+          "slot": 130,
+          "account": "156328257"
+        },
+        {
+          "slot": 131,
+          "account": "155447692"
+        },
+        {
+          "slot": 132,
+          "account": "118559150"
+        }
+      ]
+    },
+    {
+      "id": "8801558188",
+      "seriesId": "1095048",
+      "odSha": "978766276eee5930d75324723c754315ed93621c15d09bd855b06626841e188e",
+      "stratzSha": "0652900c0600f3d4a35c38c4e4b8bf8faa1c9df755f6cb1bab910db579209947",
+      "odFetchedAt": "2026-12-05T17:06:15.032Z",
+      "stratzFetchedAt": "2026-12-05T17:06:16.347Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "111620041"
+        },
+        {
+          "slot": 1,
+          "account": "190826739"
+        },
+        {
+          "slot": 2,
+          "account": "127617979"
+        },
+        {
+          "slot": 3,
+          "account": "9403474"
+        },
+        {
+          "slot": 4,
+          "account": "140288368"
+        },
+        {
+          "slot": 128,
+          "account": "140251702"
+        },
+        {
+          "slot": 129,
+          "account": "320017600"
+        },
+        {
+          "slot": 130,
+          "account": "123787715"
+        },
+        {
+          "slot": 131,
+          "account": "145065875"
+        },
+        {
+          "slot": 132,
+          "account": "92487440"
+        }
+      ]
+    },
+    {
+      "id": "8801689041",
+      "seriesId": "1095048",
+      "odSha": "1d0e4d62bdc8f13d54361865ea6c11e7d928d41829826e3d03696e39da4f2d1b",
+      "stratzSha": "7191664e9820201573905e5bc27eca296268de9a640bfcaf410be6dbd51db2e5",
+      "odFetchedAt": "2026-12-05T17:06:17.314Z",
+      "stratzFetchedAt": "2026-12-05T17:06:17.582Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "111620041"
+        },
+        {
+          "slot": 1,
+          "account": "190826739"
+        },
+        {
+          "slot": 2,
+          "account": "127617979"
+        },
+        {
+          "slot": 3,
+          "account": "9403474"
+        },
+        {
+          "slot": 4,
+          "account": "140288368"
+        },
+        {
+          "slot": 128,
+          "account": "140251702"
+        },
+        {
+          "slot": 129,
+          "account": "145065875"
+        },
+        {
+          "slot": 130,
+          "account": "123787715"
+        },
+        {
+          "slot": 131,
+          "account": "320017600"
+        },
+        {
+          "slot": 132,
+          "account": "92487440"
+        }
+      ]
+    },
+    {
+      "id": "8801752449",
+      "seriesId": "1095048",
+      "odSha": "de4f5e1b8c3c9d5ba3405625fa9d35284a43dcc699be0c9b8e1e8bfad920b5d7",
+      "stratzSha": "f5cdd7b049c1e287180f078d51bfaeb46a5a2fa056397b536b0c3a6ece3c1ff4",
+      "odFetchedAt": "2026-12-05T17:06:19.251Z",
+      "stratzFetchedAt": "2026-12-05T17:06:19.546Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "111620041"
+        },
+        {
+          "slot": 1,
+          "account": "190826739"
+        },
+        {
+          "slot": 2,
+          "account": "127617979"
+        },
+        {
+          "slot": 3,
+          "account": "9403474"
+        },
+        {
+          "slot": 4,
+          "account": "140288368"
+        },
+        {
+          "slot": 128,
+          "account": "140251702"
+        },
+        {
+          "slot": 129,
+          "account": "320017600"
+        },
+        {
+          "slot": 130,
+          "account": "123787715"
+        },
+        {
+          "slot": 131,
+          "account": "145065875"
+        },
+        {
+          "slot": 132,
+          "account": "92487440"
+        }
+      ]
+    },
+    {
+      "id": "8801213023",
+      "seriesId": "1094959",
+      "odSha": "955e64828916ed93248da1a771085754811f89131068f63b59e3743364d2bed2",
+      "stratzSha": "66b7a7c06cd9473fbea827a5b3964f4b12d818d4ceadc0cb956f6714f5385a48",
+      "odFetchedAt": "2026-12-05T17:06:20.684Z",
+      "stratzFetchedAt": "2026-12-05T17:06:20.944Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "87063175"
+        },
+        {
+          "slot": 1,
+          "account": "968545762"
+        },
+        {
+          "slot": 2,
+          "account": "100471531"
+        },
+        {
+          "slot": 3,
+          "account": "131303632"
+        },
+        {
+          "slot": 4,
+          "account": "81475303"
+        },
+        {
+          "slot": 128,
+          "account": "125445069"
+        },
+        {
+          "slot": 129,
+          "account": "383788462"
+        },
+        {
+          "slot": 130,
+          "account": "175311897"
+        },
+        {
+          "slot": 131,
+          "account": "122817493"
+        },
+        {
+          "slot": 132,
+          "account": "123023873"
+        }
+      ]
+    },
+    {
+      "id": "8801351171",
+      "seriesId": "1094959",
+      "odSha": "4631825605f2f97ec59b3b248bb927e4aabf8e2c97c8b80c29843983bf6cadd2",
+      "stratzSha": "44ce2a561be8b5acb520c80d633d5d8d888f49ee4cfe00ddb6f3d6cc98839142",
+      "odFetchedAt": "2026-12-05T17:06:22.163Z",
+      "stratzFetchedAt": "2026-12-05T17:06:22.442Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "87063175"
+        },
+        {
+          "slot": 1,
+          "account": "968545762"
+        },
+        {
+          "slot": 2,
+          "account": "131303632"
+        },
+        {
+          "slot": 3,
+          "account": "100471531"
+        },
+        {
+          "slot": 4,
+          "account": "81475303"
+        },
+        {
+          "slot": 128,
+          "account": "125445069"
+        },
+        {
+          "slot": 129,
+          "account": "383788462"
+        },
+        {
+          "slot": 130,
+          "account": "175311897"
+        },
+        {
+          "slot": 131,
+          "account": "122817493"
+        },
+        {
+          "slot": 132,
+          "account": "123023873"
+        }
+      ]
+    },
+    {
+      "id": "8801450881",
+      "seriesId": "1094959",
+      "odSha": "aaa71c4a1b82288d7febb40cc110f718a0cd57c2c76f94fbd85eb30958190eb7",
+      "stratzSha": "faa72b9a5325bee4e9c50675f221c9c55d6df929bab4e9da8b21465e16f3e9c2",
+      "odFetchedAt": "2026-12-05T17:06:24.446Z",
+      "stratzFetchedAt": "2026-12-05T17:06:24.717Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "87063175"
+        },
+        {
+          "slot": 1,
+          "account": "131303632"
+        },
+        {
+          "slot": 2,
+          "account": "100471531"
+        },
+        {
+          "slot": 3,
+          "account": "968545762"
+        },
+        {
+          "slot": 4,
+          "account": "81475303"
+        },
+        {
+          "slot": 128,
+          "account": "125445069"
+        },
+        {
+          "slot": 129,
+          "account": "383788462"
+        },
+        {
+          "slot": 130,
+          "account": "175311897"
+        },
+        {
+          "slot": 131,
+          "account": "122817493"
+        },
+        {
+          "slot": 132,
+          "account": "123023873"
+        }
+      ]
+    },
+    {
+      "id": "8800603973",
+      "seriesId": "1094855",
+      "odSha": "7931a1406a37375883190a4e47eb1a7d5565bc509804add9511540af4f4b18cc",
+      "stratzSha": "13a6aadbc5b76e36d987f1f267cc7251c5c20602b170dd447f43e9b6b9b555ff",
+      "odFetchedAt": "2026-12-05T17:06:25.682Z",
+      "stratzFetchedAt": "2026-12-05T17:06:25.969Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "140251702"
+        },
+        {
+          "slot": 1,
+          "account": "145065875"
+        },
+        {
+          "slot": 2,
+          "account": "123787715"
+        },
+        {
+          "slot": 3,
+          "account": "320017600"
+        },
+        {
+          "slot": 4,
+          "account": "92487440"
+        },
+        {
+          "slot": 128,
+          "account": "418942836"
+        },
+        {
+          "slot": 129,
+          "account": "152168157"
+        },
+        {
+          "slot": 130,
+          "account": "140297552"
+        },
+        {
+          "slot": 131,
+          "account": "101356886"
+        },
+        {
+          "slot": 132,
+          "account": "138880576"
+        }
+      ]
+    },
+    {
+      "id": "8800661907",
+      "seriesId": "1094855",
+      "odSha": "d0f90703d710986beb415bce4894fa5bf035224e97fc96f8da314080e47c578e",
+      "stratzSha": "73b99adf040e8b93d197548be1068d101f96aa0f77cb9160facf01de061120a6",
+      "odFetchedAt": "2026-12-05T17:06:26.708Z",
+      "stratzFetchedAt": "2026-12-05T17:06:28.017Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "418942836"
+        },
+        {
+          "slot": 1,
+          "account": "152168157"
+        },
+        {
+          "slot": 2,
+          "account": "140297552"
+        },
+        {
+          "slot": 3,
+          "account": "138880576"
+        },
+        {
+          "slot": 4,
+          "account": "101356886"
+        },
+        {
+          "slot": 128,
+          "account": "140251702"
+        },
+        {
+          "slot": 129,
+          "account": "145065875"
+        },
+        {
+          "slot": 130,
+          "account": "123787715"
+        },
+        {
+          "slot": 131,
+          "account": "320017600"
+        },
+        {
+          "slot": 132,
+          "account": "92487440"
+        }
+      ]
+    },
+    {
+      "id": "8800392534",
+      "seriesId": "1094803",
+      "odSha": "55766372e39880d88fb2e4ea139ba95c1a1f2636849b6cb31114a46a15e631a6",
+      "stratzSha": "a2bdea8465ad13ccd25a67489b9d0c751139b296457ae74d1401976db41d4dfa",
+      "odFetchedAt": "2026-12-05T17:06:28.835Z",
+      "stratzFetchedAt": "2026-12-05T17:06:30.153Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "363758022"
+        },
+        {
+          "slot": 1,
+          "account": "157989498"
+        },
+        {
+          "slot": 2,
+          "account": "352545711"
+        },
+        {
+          "slot": 3,
+          "account": "1031547092"
+        },
+        {
+          "slot": 4,
+          "account": "252737052"
+        },
+        {
+          "slot": 128,
+          "account": "111620041"
+        },
+        {
+          "slot": 129,
+          "account": "190826739"
+        },
+        {
+          "slot": 130,
+          "account": "127617979"
+        },
+        {
+          "slot": 131,
+          "account": "9403474"
+        },
+        {
+          "slot": 132,
+          "account": "140288368"
+        }
+      ]
+    },
+    {
+      "id": "8800459074",
+      "seriesId": "1094803",
+      "odSha": "68dd1b9a7c83e6522fc9a4fc7eb79fe14d315111cb7df64596f2dfec1d50700c",
+      "stratzSha": "866b6933205ca99a82c3726f593df9493791d5b5ff38329211a6e4563c49a9c0",
+      "odFetchedAt": "2026-12-05T17:06:31.026Z",
+      "stratzFetchedAt": "2026-12-05T17:06:32.344Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "363758022"
+        },
+        {
+          "slot": 1,
+          "account": "1031547092"
+        },
+        {
+          "slot": 2,
+          "account": "352545711"
+        },
+        {
+          "slot": 3,
+          "account": "157989498"
+        },
+        {
+          "slot": 4,
+          "account": "252737052"
+        },
+        {
+          "slot": 128,
+          "account": "111620041"
+        },
+        {
+          "slot": 129,
+          "account": "190826739"
+        },
+        {
+          "slot": 130,
+          "account": "127617979"
+        },
+        {
+          "slot": 131,
+          "account": "9403474"
+        },
+        {
+          "slot": 132,
+          "account": "140288368"
+        }
+      ]
+    },
+    {
+      "id": "8800536923",
+      "seriesId": "1094803",
+      "odSha": "eda1ec47e2f49d64d3a1b2d01294892f70911a29c4bfe95752b250b70104d5af",
+      "stratzSha": "a68ee8723fe0bfac4730908726f0b4a4e589b0af4ab64f8d1374c983c966b4a3",
+      "odFetchedAt": "2026-12-05T17:06:33.121Z",
+      "stratzFetchedAt": "2026-12-05T17:06:34.429Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "363758022"
+        },
+        {
+          "slot": 1,
+          "account": "1031547092"
+        },
+        {
+          "slot": 2,
+          "account": "352545711"
+        },
+        {
+          "slot": 3,
+          "account": "157989498"
+        },
+        {
+          "slot": 4,
+          "account": "252737052"
+        },
+        {
+          "slot": 128,
+          "account": "111620041"
+        },
+        {
+          "slot": 129,
+          "account": "190826739"
+        },
+        {
+          "slot": 130,
+          "account": "127617979"
+        },
+        {
+          "slot": 131,
+          "account": "9403474"
+        },
+        {
+          "slot": 132,
+          "account": "140288368"
+        }
+      ]
+    },
+    {
+      "id": "8800058803",
+      "seriesId": "1094714",
+      "odSha": "e57824cda418c33589be14c2fea235f25eb167da6590e42f56889c7002af0634",
+      "stratzSha": "bffd58ca2672ec247131794e687436fdfbcb79e19a7a8deea55f51b5046eb24c",
+      "odFetchedAt": "2026-12-05T17:06:35.189Z",
+      "stratzFetchedAt": "2026-12-05T17:06:36.460Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "349310876"
+        },
+        {
+          "slot": 1,
+          "account": "72393079"
+        },
+        {
+          "slot": 2,
+          "account": "241519559"
+        },
+        {
+          "slot": 3,
+          "account": "115464954"
+        },
+        {
+          "slot": 4,
+          "account": "374875067"
+        },
+        {
+          "slot": 128,
+          "account": "87063175"
+        },
+        {
+          "slot": 129,
+          "account": "968545762"
+        },
+        {
+          "slot": 130,
+          "account": "100471531"
+        },
+        {
+          "slot": 131,
+          "account": "131303632"
+        },
+        {
+          "slot": 132,
+          "account": "81475303"
+        }
+      ]
+    },
+    {
+      "id": "8800189865",
+      "seriesId": "1094714",
+      "odSha": "47941bf8ea9ff2a3d876f514f81371dff22fc84dfcb6024470fe2328bbe86e2a",
+      "stratzSha": "8c3bd47bb7b16816814673b28665114dd923f0046cd1382bc7e2cc9b56fe360e",
+      "odFetchedAt": "2026-12-05T17:06:37.334Z",
+      "stratzFetchedAt": "2026-12-05T17:06:38.609Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "87063175"
+        },
+        {
+          "slot": 1,
+          "account": "968545762"
+        },
+        {
+          "slot": 2,
+          "account": "100471531"
+        },
+        {
+          "slot": 3,
+          "account": "131303632"
+        },
+        {
+          "slot": 4,
+          "account": "81475303"
+        },
+        {
+          "slot": 128,
+          "account": "349310876"
+        },
+        {
+          "slot": 129,
+          "account": "72393079"
+        },
+        {
+          "slot": 130,
+          "account": "241519559"
+        },
+        {
+          "slot": 131,
+          "account": "115464954"
+        },
+        {
+          "slot": 132,
+          "account": "374875067"
+        }
+      ]
+    },
+    {
+      "id": "8800286142",
+      "seriesId": "1094714",
+      "odSha": "e788ec3d1d205eb6d90bef526cef72c382b16b478039eae635dff25bcee1425f",
+      "stratzSha": "c7e5cea384b624c3849c6043f6529e28fffba32b67adb72548e818541aeebc01",
+      "odFetchedAt": "2026-12-05T17:06:39.375Z",
+      "stratzFetchedAt": "2026-12-05T17:06:40.661Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "87063175"
+        },
+        {
+          "slot": 1,
+          "account": "968545762"
+        },
+        {
+          "slot": 2,
+          "account": "131303632"
+        },
+        {
+          "slot": 3,
+          "account": "100471531"
+        },
+        {
+          "slot": 4,
+          "account": "81475303"
+        },
+        {
+          "slot": 128,
+          "account": "349310876"
+        },
+        {
+          "slot": 129,
+          "account": "72393079"
+        },
+        {
+          "slot": 130,
+          "account": "374875067"
+        },
+        {
+          "slot": 131,
+          "account": "115464954"
+        },
+        {
+          "slot": 132,
+          "account": "241519559"
+        }
+      ]
+    },
+    {
+      "id": "8799897822",
+      "seriesId": "1094690",
+      "odSha": "a82a53f5c2a3a9ff5c09a39711ebe8d88946a2b572fee8aed78e31f8ff1e88d4",
+      "stratzSha": "e450029a7faec2e88aa354a51f66550112cb1636fb8d5a76b9956df1d523d4a0",
+      "odFetchedAt": "2026-12-05T17:06:41.408Z",
+      "stratzFetchedAt": "2026-12-05T17:06:42.819Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "1657135701"
+        },
+        {
+          "slot": 1,
+          "account": "383788462"
+        },
+        {
+          "slot": 2,
+          "account": "175311897"
+        },
+        {
+          "slot": 3,
+          "account": "122817493"
+        },
+        {
+          "slot": 4,
+          "account": "123023873"
+        },
+        {
+          "slot": 128,
+          "account": "140835095"
+        },
+        {
+          "slot": 129,
+          "account": "194979527"
+        },
+        {
+          "slot": 130,
+          "account": "860145568"
+        },
+        {
+          "slot": 131,
+          "account": "218231587"
+        },
+        {
+          "slot": 132,
+          "account": "217472313"
+        }
+      ]
+    },
+    {
+      "id": "8799969151",
+      "seriesId": "1094690",
+      "odSha": "0a2f1ccc778ea4b3e8f1be38991034a28ec07bf6204c61b9422d28d7eb0c018a",
+      "stratzSha": "605cf92e7376637cba927d907336b4c97de225e355706a0639c1aa02ad351ed1",
+      "odFetchedAt": "2026-12-05T17:06:44.469Z",
+      "stratzFetchedAt": "2026-12-05T17:06:45.052Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "140835095"
+        },
+        {
+          "slot": 1,
+          "account": "194979527"
+        },
+        {
+          "slot": 2,
+          "account": "860145568"
+        },
+        {
+          "slot": 3,
+          "account": "218231587"
+        },
+        {
+          "slot": 4,
+          "account": "217472313"
+        },
+        {
+          "slot": 128,
+          "account": "1657135701"
+        },
+        {
+          "slot": 129,
+          "account": "383788462"
+        },
+        {
+          "slot": 130,
+          "account": "175311897"
+        },
+        {
+          "slot": 131,
+          "account": "122817493"
+        },
+        {
+          "slot": 132,
+          "account": "123023873"
+        }
+      ]
+    },
+    {
+      "id": "8799367313",
+      "seriesId": "1094584",
+      "odSha": "39a37e9af1b62a329421c1a3e529e8e9060272e137e747059bf39baf0f536cac",
+      "stratzSha": "fc3940cc5ebccef22509cee90f2e5f1e6aa5a651dbe0c1f32933413253596c56",
+      "odFetchedAt": "2026-12-05T17:06:46.217Z",
+      "stratzFetchedAt": "2026-12-05T17:06:46.495Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "87063175"
+        },
+        {
+          "slot": 1,
+          "account": "968545762"
+        },
+        {
+          "slot": 2,
+          "account": "131303632"
+        },
+        {
+          "slot": 3,
+          "account": "100471531"
+        },
+        {
+          "slot": 4,
+          "account": "81475303"
+        },
+        {
+          "slot": 128,
+          "account": "140251702"
+        },
+        {
+          "slot": 129,
+          "account": "145065875"
+        },
+        {
+          "slot": 130,
+          "account": "320017600"
+        },
+        {
+          "slot": 131,
+          "account": "123787715"
+        },
+        {
+          "slot": 132,
+          "account": "92487440"
+        }
+      ]
+    },
+    {
+      "id": "8799432002",
+      "seriesId": "1094584",
+      "odSha": "45afab31c0829108eb5cf4f74cd256c3c873e72c99ce2723d3e24c453f299eab",
+      "stratzSha": "84d7e054212bfb8d255a1fa98e44698534f156bc781a5c0519e7c260916200a4",
+      "odFetchedAt": "2026-12-05T17:06:47.386Z",
+      "stratzFetchedAt": "2026-12-05T17:06:48.730Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "87063175"
+        },
+        {
+          "slot": 1,
+          "account": "131303632"
+        },
+        {
+          "slot": 2,
+          "account": "968545762"
+        },
+        {
+          "slot": 3,
+          "account": "100471531"
+        },
+        {
+          "slot": 4,
+          "account": "81475303"
+        },
+        {
+          "slot": 128,
+          "account": "140251702"
+        },
+        {
+          "slot": 129,
+          "account": "145065875"
+        },
+        {
+          "slot": 130,
+          "account": "123787715"
+        },
+        {
+          "slot": 131,
+          "account": "320017600"
+        },
+        {
+          "slot": 132,
+          "account": "92487440"
+        }
+      ]
+    },
+    {
+      "id": "8799499238",
+      "seriesId": "1094584",
+      "odSha": "65976869e495b87fbf2e49670d217471bf587db138584e2b250da51b3e589dd0",
+      "stratzSha": "6363711d3f7bcd6de6ff29594c403e981885cb4de3d7ab32e6f87a5aed41f69b",
+      "odFetchedAt": "2026-12-05T17:06:49.555Z",
+      "stratzFetchedAt": "2026-12-05T17:06:50.840Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "140251702"
+        },
+        {
+          "slot": 1,
+          "account": "145065875"
+        },
+        {
+          "slot": 2,
+          "account": "320017600"
+        },
+        {
+          "slot": 3,
+          "account": "123787715"
+        },
+        {
+          "slot": 4,
+          "account": "92487440"
+        },
+        {
+          "slot": 128,
+          "account": "87063175"
+        },
+        {
+          "slot": 129,
+          "account": "968545762"
+        },
+        {
+          "slot": 130,
+          "account": "100471531"
+        },
+        {
+          "slot": 131,
+          "account": "131303632"
+        },
+        {
+          "slot": 132,
+          "account": "81475303"
+        }
+      ]
+    },
+    {
+      "id": "8799205642",
+      "seriesId": "1094537",
+      "odSha": "7ed49d4e3ee80eb990227e4ddfb08a016e005a18caa5d132498a2b8d71c45fc4",
+      "stratzSha": "69ea9f119094e824ad4675af3e1ca4384842e1cd78525709b751e0cbb782cf57",
+      "odFetchedAt": "2026-12-05T17:06:51.728Z",
+      "stratzFetchedAt": "2026-12-05T17:06:53.014Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "164506534"
+        },
+        {
+          "slot": 1,
+          "account": "383788462"
+        },
+        {
+          "slot": 2,
+          "account": "175311897"
+        },
+        {
+          "slot": 3,
+          "account": "122817493"
+        },
+        {
+          "slot": 4,
+          "account": "123023873"
+        },
+        {
+          "slot": 128,
+          "account": "111620041"
+        },
+        {
+          "slot": 129,
+          "account": "190826739"
+        },
+        {
+          "slot": 130,
+          "account": "127617979"
+        },
+        {
+          "slot": 131,
+          "account": "9403474"
+        },
+        {
+          "slot": 132,
+          "account": "140288368"
+        }
+      ]
+    },
+    {
+      "id": "8799274239",
+      "seriesId": "1094537",
+      "odSha": "1e87fb600fb03022b685b27eb26432f994d603450bd264f46d19705b0d3a60f3",
+      "stratzSha": "a143a3eb62a5609b0f544a7481794613508ae3390cd6554fb0c5b754d61a8dc7",
+      "odFetchedAt": "2026-12-05T17:06:53.682Z",
+      "stratzFetchedAt": "2026-12-05T17:06:54.975Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "175311897"
+        },
+        {
+          "slot": 1,
+          "account": "383788462"
+        },
+        {
+          "slot": 2,
+          "account": "164506534"
+        },
+        {
+          "slot": 3,
+          "account": "122817493"
+        },
+        {
+          "slot": 4,
+          "account": "123023873"
+        },
+        {
+          "slot": 128,
+          "account": "111620041"
+        },
+        {
+          "slot": 129,
+          "account": "190826739"
+        },
+        {
+          "slot": 130,
+          "account": "127617979"
+        },
+        {
+          "slot": 131,
+          "account": "9403474"
+        },
+        {
+          "slot": 132,
+          "account": "140288368"
+        }
+      ]
+    },
+    {
+      "id": "8798920027",
+      "seriesId": "1094498",
+      "odSha": "b43ace6841b16882535a16d96244dfc315e886b3d2125b0be4670239defc568f",
+      "stratzSha": "03f396bcca2718ea64784e4507a8565023cdb06dbd6f215a32d870bdfee485a3",
+      "odFetchedAt": "2026-12-05T17:06:55.864Z",
+      "stratzFetchedAt": "2026-12-05T17:06:57.159Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "181716137"
+        },
+        {
+          "slot": 1,
+          "account": "156328257"
+        },
+        {
+          "slot": 2,
+          "account": "155447692"
+        },
+        {
+          "slot": 3,
+          "account": "140411011"
+        },
+        {
+          "slot": 4,
+          "account": "118559150"
+        },
+        {
+          "slot": 128,
+          "account": "968545762"
+        },
+        {
+          "slot": 129,
+          "account": "87063175"
+        },
+        {
+          "slot": 130,
+          "account": "100471531"
+        },
+        {
+          "slot": 131,
+          "account": "131303632"
+        },
+        {
+          "slot": 132,
+          "account": "81475303"
+        }
+      ]
+    },
+    {
+      "id": "8799021240",
+      "seriesId": "1094498",
+      "odSha": "7bbd0bcf24c61d75ad11b91f2d26c34e464ac25bb42cec4f4aa6d60eaf2cf1ec",
+      "stratzSha": "b94bd15535f52ec59df7a591ba0053bf727a353d3a0b6a2a45ec170f040eddb7",
+      "odFetchedAt": "2026-12-05T17:06:58.127Z",
+      "stratzFetchedAt": "2026-12-05T17:06:58.526Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "181716137"
+        },
+        {
+          "slot": 1,
+          "account": "140411011"
+        },
+        {
+          "slot": 2,
+          "account": "156328257"
+        },
+        {
+          "slot": 3,
+          "account": "155447692"
+        },
+        {
+          "slot": 4,
+          "account": "118559150"
+        },
+        {
+          "slot": 128,
+          "account": "968545762"
+        },
+        {
+          "slot": 129,
+          "account": "131303632"
+        },
+        {
+          "slot": 130,
+          "account": "100471531"
+        },
+        {
+          "slot": 131,
+          "account": "193884241"
+        },
+        {
+          "slot": 132,
+          "account": "81475303"
+        }
+      ]
+    },
+    {
+      "id": "8799120637",
+      "seriesId": "1094498",
+      "odSha": "db64a4f6a79263090afafa495c3d05f060ccbc30a53c005bd22f176dada49b73",
+      "stratzSha": "fa3cdcabaa6ef78dc95f407ac942cb5730af842a9a1adcb9bf5211ba9f24140b",
+      "odFetchedAt": "2026-12-05T17:06:59.447Z",
+      "stratzFetchedAt": "2026-12-05T17:06:59.739Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "968545762"
+        },
+        {
+          "slot": 1,
+          "account": "131303632"
+        },
+        {
+          "slot": 2,
+          "account": "100471531"
+        },
+        {
+          "slot": 3,
+          "account": "193884241"
+        },
+        {
+          "slot": 4,
+          "account": "81475303"
+        },
+        {
+          "slot": 128,
+          "account": "181716137"
+        },
+        {
+          "slot": 129,
+          "account": "140411011"
+        },
+        {
+          "slot": 130,
+          "account": "156328257"
+        },
+        {
+          "slot": 131,
+          "account": "155447692"
+        },
+        {
+          "slot": 132,
+          "account": "118559150"
+        }
+      ]
+    },
+    {
+      "id": "8798715738",
+      "seriesId": "1094456",
+      "odSha": "269352d3ee0879294568c52577001b3320aec403b3c2f61ecfe4cd6ec63b5e4e",
+      "stratzSha": "2bcab4be6fc82714a9ccb18cac9f7eae289480505c839c5405977d3b0e9291fe",
+      "odFetchedAt": "2026-12-05T17:07:00.781Z",
+      "stratzFetchedAt": "2026-12-05T17:07:01.055Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "140835095"
+        },
+        {
+          "slot": 1,
+          "account": "194979527"
+        },
+        {
+          "slot": 2,
+          "account": "860145568"
+        },
+        {
+          "slot": 3,
+          "account": "218231587"
+        },
+        {
+          "slot": 4,
+          "account": "217472313"
+        },
+        {
+          "slot": 128,
+          "account": "1041276674"
+        },
+        {
+          "slot": 129,
+          "account": "127530803"
+        },
+        {
+          "slot": 130,
+          "account": "158072796"
+        },
+        {
+          "slot": 131,
+          "account": "114162163"
+        },
+        {
+          "slot": 132,
+          "account": "127565532"
+        }
+      ]
+    },
+    {
+      "id": "8798776092",
+      "seriesId": "1094456",
+      "odSha": "2fa9a30d2f34ec03e3f6d7781d897cdde653e13d3fe1d95f6847cf4fd726cda6",
+      "stratzSha": "4e0286c293a3c1524788d65de7b63d0b9d01a55f82e8f97749e4efaebe11731e",
+      "odFetchedAt": "2026-12-05T17:07:03.205Z",
+      "stratzFetchedAt": "2026-12-05T17:07:03.484Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "140835095"
+        },
+        {
+          "slot": 1,
+          "account": "194979527"
+        },
+        {
+          "slot": 2,
+          "account": "860145568"
+        },
+        {
+          "slot": 3,
+          "account": "218231587"
+        },
+        {
+          "slot": 4,
+          "account": "217472313"
+        },
+        {
+          "slot": 128,
+          "account": "1041276674"
+        },
+        {
+          "slot": 129,
+          "account": "127530803"
+        },
+        {
+          "slot": 130,
+          "account": "158072796"
+        },
+        {
+          "slot": 131,
+          "account": "114162163"
+        },
+        {
+          "slot": 132,
+          "account": "127565532"
+        }
+      ]
+    },
+    {
+      "id": "8798846842",
+      "seriesId": "1094456",
+      "odSha": "a8716abaaf1add62a4d02681c52395e117b9cc1648447b1626a8abf227cdf397",
+      "stratzSha": "a76c94926b3d9cd0fb639e3229a98d7bc69e8636a6bdd37e916c56a614bb99e8",
+      "odFetchedAt": "2026-12-05T17:07:04.099Z",
+      "stratzFetchedAt": "2026-12-05T17:07:05.419Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "217472313"
+        },
+        {
+          "slot": 1,
+          "account": "194979527"
+        },
+        {
+          "slot": 2,
+          "account": "860145568"
+        },
+        {
+          "slot": 3,
+          "account": "218231587"
+        },
+        {
+          "slot": 4,
+          "account": "140835095"
+        },
+        {
+          "slot": 128,
+          "account": "1041276674"
+        },
+        {
+          "slot": 129,
+          "account": "127530803"
+        },
+        {
+          "slot": 130,
+          "account": "158072796"
+        },
+        {
+          "slot": 131,
+          "account": "114162163"
+        },
+        {
+          "slot": 132,
+          "account": "127565532"
+        }
+      ]
+    },
+    {
+      "id": "8798159246",
+      "seriesId": "1094303",
+      "odSha": "af6babd7829b93d265983ae61ee1e3b43fd58312f22b5e48f470f1b6b443643f",
+      "stratzSha": "abc9f0e3f3fc698bd4436a4524f714a73307149194e20b69d6e394e0672c9fb0",
+      "odFetchedAt": "2026-12-05T17:07:06.436Z",
+      "stratzFetchedAt": "2026-12-05T17:07:06.720Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "140297552"
+        },
+        {
+          "slot": 1,
+          "account": "152168157"
+        },
+        {
+          "slot": 2,
+          "account": "138880576"
+        },
+        {
+          "slot": 3,
+          "account": "101356886"
+        },
+        {
+          "slot": 4,
+          "account": "418942836"
+        },
+        {
+          "slot": 128,
+          "account": "87063175"
+        },
+        {
+          "slot": 129,
+          "account": "131303632"
+        },
+        {
+          "slot": 130,
+          "account": "100471531"
+        },
+        {
+          "slot": 131,
+          "account": "968545762"
+        },
+        {
+          "slot": 132,
+          "account": "81475303"
+        }
+      ]
+    },
+    {
+      "id": "8798213956",
+      "seriesId": "1094303",
+      "odSha": "af7d25602adfc9bb0c0a2b35502e00a6af42be1a84354fc2c1c0071651fb5157",
+      "stratzSha": "8dfff84fffbb261d2ea256b03481014e9a44cda38217f02d67c6398f74e76c19",
+      "odFetchedAt": "2026-12-05T17:07:07.626Z",
+      "stratzFetchedAt": "2026-12-05T17:07:08.916Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "418942836"
+        },
+        {
+          "slot": 1,
+          "account": "152168157"
+        },
+        {
+          "slot": 2,
+          "account": "138880576"
+        },
+        {
+          "slot": 3,
+          "account": "101356886"
+        },
+        {
+          "slot": 4,
+          "account": "140297552"
+        },
+        {
+          "slot": 128,
+          "account": "87063175"
+        },
+        {
+          "slot": 129,
+          "account": "968545762"
+        },
+        {
+          "slot": 130,
+          "account": "100471531"
+        },
+        {
+          "slot": 131,
+          "account": "131303632"
+        },
+        {
+          "slot": 132,
+          "account": "81475303"
+        }
+      ]
+    },
+    {
+      "id": "8797876187",
+      "seriesId": "1094240",
+      "odSha": "b3784a322cde5d83009442dac41efa723cbf2b7548a5cf719566d6f5a5a9cd9a",
+      "stratzSha": "3e06cbd4499ebae0612da2cebc737320ce2f4be9c211b7735301464713c640f4",
+      "odFetchedAt": "2026-12-05T17:07:09.767Z",
+      "stratzFetchedAt": "2026-12-05T17:07:11.061Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "125445069"
+        },
+        {
+          "slot": 1,
+          "account": "383788462"
+        },
+        {
+          "slot": 2,
+          "account": "175311897"
+        },
+        {
+          "slot": 3,
+          "account": "122817493"
+        },
+        {
+          "slot": 4,
+          "account": "123023873"
+        },
+        {
+          "slot": 128,
+          "account": "363758022"
+        },
+        {
+          "slot": 129,
+          "account": "352545711"
+        },
+        {
+          "slot": 130,
+          "account": "1031547092"
+        },
+        {
+          "slot": 131,
+          "account": "252737052"
+        },
+        {
+          "slot": 132,
+          "account": "157989498"
+        }
+      ]
+    },
+    {
+      "id": "8797998540",
+      "seriesId": "1094240",
+      "odSha": "39e5542dad29a1426eb182889b9ee574b9a82950a55fbf1ae95b4b10229d6fb7",
+      "stratzSha": "de42801fce07d644acac4193ebb10be5df7175695f165b5f09862efb0eed4edb",
+      "odFetchedAt": "2026-12-05T17:07:12.114Z",
+      "stratzFetchedAt": "2026-12-05T17:07:12.386Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "363758022"
+        },
+        {
+          "slot": 1,
+          "account": "1031547092"
+        },
+        {
+          "slot": 2,
+          "account": "352545711"
+        },
+        {
+          "slot": 3,
+          "account": "157989498"
+        },
+        {
+          "slot": 4,
+          "account": "252737052"
+        },
+        {
+          "slot": 128,
+          "account": "125445069"
+        },
+        {
+          "slot": 129,
+          "account": "383788462"
+        },
+        {
+          "slot": 130,
+          "account": "175311897"
+        },
+        {
+          "slot": 131,
+          "account": "122817493"
+        },
+        {
+          "slot": 132,
+          "account": "123023873"
+        }
+      ]
+    },
+    {
+      "id": "8798074361",
+      "seriesId": "1094240",
+      "odSha": "9cc167207076451baa30cb79089e86d0103f67b44bbcfcbeebcd5bf77e597070",
+      "stratzSha": "e31d4b27d004c153f48d8f1f60fb7351c6f2cf52e64e17fd57882efaa1d72d01",
+      "odFetchedAt": "2026-12-05T17:07:13.264Z",
+      "stratzFetchedAt": "2026-12-05T17:07:14.579Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "363758022"
+        },
+        {
+          "slot": 1,
+          "account": "352545711"
+        },
+        {
+          "slot": 2,
+          "account": "1031547092"
+        },
+        {
+          "slot": 3,
+          "account": "157989498"
+        },
+        {
+          "slot": 4,
+          "account": "252737052"
+        },
+        {
+          "slot": 128,
+          "account": "125445069"
+        },
+        {
+          "slot": 129,
+          "account": "383788462"
+        },
+        {
+          "slot": 130,
+          "account": "175311897"
+        },
+        {
+          "slot": 131,
+          "account": "122817493"
+        },
+        {
+          "slot": 132,
+          "account": "123023873"
+        }
+      ]
+    },
+    {
+      "id": "8797699775",
+      "seriesId": "1094213",
+      "odSha": "67e4f3676cfaab6b32b34f41c24cd84e7080d22eae8a002de6d23927f61cf180",
+      "stratzSha": "c87ea8de74996efeb39674df8f0345a8e0168d20ffb6536dd47c1eb66284c32d",
+      "odFetchedAt": "2026-12-05T17:07:15.119Z",
+      "stratzFetchedAt": "2026-12-05T17:07:16.639Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "1041276674"
+        },
+        {
+          "slot": 1,
+          "account": "127530803"
+        },
+        {
+          "slot": 2,
+          "account": "158072796"
+        },
+        {
+          "slot": 3,
+          "account": "114162163"
+        },
+        {
+          "slot": 4,
+          "account": "127565532"
+        },
+        {
+          "slot": 128,
+          "account": "111620041"
+        },
+        {
+          "slot": 129,
+          "account": "190826739"
+        },
+        {
+          "slot": 130,
+          "account": "127617979"
+        },
+        {
+          "slot": 131,
+          "account": "9403474"
+        },
+        {
+          "slot": 132,
+          "account": "140288368"
+        }
+      ]
+    },
+    {
+      "id": "8797782323",
+      "seriesId": "1094213",
+      "odSha": "9659377eb6dabd5575c5697fe26741198d8d1933024fffee73d8b383dde67b1a",
+      "stratzSha": "9c73711185102dfffc128f6115a410611fb9c4dc0d3453dc8872731478b3e313",
+      "odFetchedAt": "2026-12-05T17:07:17.565Z",
+      "stratzFetchedAt": "2026-12-05T17:07:17.866Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "1041276674"
+        },
+        {
+          "slot": 1,
+          "account": "127530803"
+        },
+        {
+          "slot": 2,
+          "account": "158072796"
+        },
+        {
+          "slot": 3,
+          "account": "114162163"
+        },
+        {
+          "slot": 4,
+          "account": "127565532"
+        },
+        {
+          "slot": 128,
+          "account": "111620041"
+        },
+        {
+          "slot": 129,
+          "account": "190826739"
+        },
+        {
+          "slot": 130,
+          "account": "127617979"
+        },
+        {
+          "slot": 131,
+          "account": "9403474"
+        },
+        {
+          "slot": 132,
+          "account": "140288368"
+        }
+      ]
+    },
+    {
+      "id": "8797481944",
+      "seriesId": "1094174",
+      "odSha": "3867a9b1acb346a549c3a72e7aaa7995823fcc0f54fefe280a8118da07f6e37c",
+      "stratzSha": "72c8ce604f68163b93c62a4b907c859946a464931176835e4d1ff62baf135db9",
+      "odFetchedAt": "2026-12-05T17:07:18.866Z",
+      "stratzFetchedAt": "2026-12-05T17:07:19.191Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "181716137"
+        },
+        {
+          "slot": 1,
+          "account": "156328257"
+        },
+        {
+          "slot": 2,
+          "account": "140411011"
+        },
+        {
+          "slot": 3,
+          "account": "155447692"
+        },
+        {
+          "slot": 4,
+          "account": "118559150"
+        },
+        {
+          "slot": 128,
+          "account": "349310876"
+        },
+        {
+          "slot": 129,
+          "account": "72393079"
+        },
+        {
+          "slot": 130,
+          "account": "374875067"
+        },
+        {
+          "slot": 131,
+          "account": "115464954"
+        },
+        {
+          "slot": 132,
+          "account": "241519559"
+        }
+      ]
+    },
+    {
+      "id": "8797561031",
+      "seriesId": "1094174",
+      "odSha": "13520f1b2b6f1f3b0549f7faaf531ebec8c74606a5c1da1f178d5876297f1378",
+      "stratzSha": "7205e1130b7ef5e1bf5615ab9aa81584aeb683610839a8c9e5274a7c4bfbb14b",
+      "odFetchedAt": "2026-12-05T17:07:20.266Z",
+      "stratzFetchedAt": "2026-12-05T17:07:20.549Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "181716137"
+        },
+        {
+          "slot": 1,
+          "account": "140411011"
+        },
+        {
+          "slot": 2,
+          "account": "156328257"
+        },
+        {
+          "slot": 3,
+          "account": "155447692"
+        },
+        {
+          "slot": 4,
+          "account": "118559150"
+        },
+        {
+          "slot": 128,
+          "account": "349310876"
+        },
+        {
+          "slot": 129,
+          "account": "72393079"
+        },
+        {
+          "slot": 130,
+          "account": "241519559"
+        },
+        {
+          "slot": 131,
+          "account": "115464954"
+        },
+        {
+          "slot": 132,
+          "account": "374875067"
+        }
+      ]
+    },
+    {
+      "id": "8797608386",
+      "seriesId": "1094174",
+      "odSha": "cdc0f7393f5427f6c24a130ad30c70edee54df39bf660bd1ae890ca4607ba50d",
+      "stratzSha": "11f61327e00e7d3740f6552526572ad954fa0772e3a4d356610ae6c6b64f1025",
+      "odFetchedAt": "2026-12-05T17:07:21.729Z",
+      "stratzFetchedAt": "2026-12-05T17:07:22.049Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "181716137"
+        },
+        {
+          "slot": 1,
+          "account": "156328257"
+        },
+        {
+          "slot": 2,
+          "account": "140411011"
+        },
+        {
+          "slot": 3,
+          "account": "155447692"
+        },
+        {
+          "slot": 4,
+          "account": "118559150"
+        },
+        {
+          "slot": 128,
+          "account": "349310876"
+        },
+        {
+          "slot": 129,
+          "account": "72393079"
+        },
+        {
+          "slot": 130,
+          "account": "374875067"
+        },
+        {
+          "slot": 131,
+          "account": "115464954"
+        },
+        {
+          "slot": 132,
+          "account": "241519559"
+        }
+      ]
+    },
+    {
+      "id": "8796840419",
+      "seriesId": "1093960",
+      "odSha": "935bdf861f7330729d4c5c0112d7a90c5a2ae3b8fa13cea211e76b9ac9e7ebbe",
+      "stratzSha": "75b0fcd6c780467fe94dd468ab0f904665e611dbe23baa4be7438617187f3e81",
+      "odFetchedAt": "2026-12-05T17:07:23.408Z",
+      "stratzFetchedAt": "2026-12-05T17:07:23.694Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "218231587"
+        },
+        {
+          "slot": 1,
+          "account": "194979527"
+        },
+        {
+          "slot": 2,
+          "account": "860145568"
+        },
+        {
+          "slot": 3,
+          "account": "217472313"
+        },
+        {
+          "slot": 4,
+          "account": "140835095"
+        },
+        {
+          "slot": 128,
+          "account": "111620041"
+        },
+        {
+          "slot": 129,
+          "account": "190826739"
+        },
+        {
+          "slot": 130,
+          "account": "127617979"
+        },
+        {
+          "slot": 131,
+          "account": "9403474"
+        },
+        {
+          "slot": 132,
+          "account": "140288368"
+        }
+      ]
+    },
+    {
+      "id": "8796923918",
+      "seriesId": "1093960",
+      "odSha": "288b12ca8ede463db2e96374aa163ac02e93271c9d707446921f961a3522e458",
+      "stratzSha": "c5a46c7d056e7fbe85defe10e256d059e51de3dc1134bd677e46dc648f09bf6d",
+      "odFetchedAt": "2026-12-05T17:07:24.378Z",
+      "stratzFetchedAt": "2026-12-05T17:07:25.671Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "217472313"
+        },
+        {
+          "slot": 1,
+          "account": "194979527"
+        },
+        {
+          "slot": 2,
+          "account": "860145568"
+        },
+        {
+          "slot": 3,
+          "account": "218231587"
+        },
+        {
+          "slot": 4,
+          "account": "140835095"
+        },
+        {
+          "slot": 128,
+          "account": "111620041"
+        },
+        {
+          "slot": 129,
+          "account": "190826739"
+        },
+        {
+          "slot": 130,
+          "account": "127617979"
+        },
+        {
+          "slot": 131,
+          "account": "9403474"
+        },
+        {
+          "slot": 132,
+          "account": "140288368"
+        }
+      ]
+    },
+    {
+      "id": "8797005855",
+      "seriesId": "1093960",
+      "odSha": "f43677decabc158ad162a6260aed9e10bf3668ce2c9de4eab07891bd8e52acb7",
+      "stratzSha": "5056d8dfda177312f87445024ac0e94a676c834b08784cfeebb8583204b00320",
+      "odFetchedAt": "2026-12-05T17:07:27.968Z",
+      "stratzFetchedAt": "2026-12-05T17:07:28.228Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "194979527"
+        },
+        {
+          "slot": 1,
+          "account": "217472313"
+        },
+        {
+          "slot": 2,
+          "account": "860145568"
+        },
+        {
+          "slot": 3,
+          "account": "218231587"
+        },
+        {
+          "slot": 4,
+          "account": "140835095"
+        },
+        {
+          "slot": 128,
+          "account": "111620041"
+        },
+        {
+          "slot": 129,
+          "account": "190826739"
+        },
+        {
+          "slot": 130,
+          "account": "127617979"
+        },
+        {
+          "slot": 131,
+          "account": "9403474"
+        },
+        {
+          "slot": 132,
+          "account": "140288368"
+        }
+      ]
+    },
+    {
+      "id": "8796584138",
+      "seriesId": "1093869",
+      "odSha": "1182e62f3842f929b2a3eb9c89ea8abd3a0d5bfce1ccdad33bf9c797e9623913",
+      "stratzSha": "5274c377213225d000351a1c3ad84ccc391883c7af926519cfa926c7f704908f",
+      "odFetchedAt": "2026-12-05T17:07:29.549Z",
+      "stratzFetchedAt": "2026-12-05T17:07:29.829Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "349310876"
+        },
+        {
+          "slot": 1,
+          "account": "72393079"
+        },
+        {
+          "slot": 2,
+          "account": "374875067"
+        },
+        {
+          "slot": 3,
+          "account": "115464954"
+        },
+        {
+          "slot": 4,
+          "account": "241519559"
+        },
+        {
+          "slot": 128,
+          "account": "418942836"
+        },
+        {
+          "slot": 129,
+          "account": "152168157"
+        },
+        {
+          "slot": 130,
+          "account": "138880576"
+        },
+        {
+          "slot": 131,
+          "account": "140297552"
+        },
+        {
+          "slot": 132,
+          "account": "101356886"
+        }
+      ]
+    },
+    {
+      "id": "8796687562",
+      "seriesId": "1093869",
+      "odSha": "e3af7d0dd7bec4479e5b248abd49e68d431cd9e8d34e0579d7f66e5afdea7c35",
+      "stratzSha": "617699912269cae0a0470607485988484f15f817ce29b6ab3b6348adf53f218b",
+      "odFetchedAt": "2026-12-05T17:07:30.806Z",
+      "stratzFetchedAt": "2026-12-05T17:07:31.122Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "418942836"
+        },
+        {
+          "slot": 1,
+          "account": "152168157"
+        },
+        {
+          "slot": 2,
+          "account": "140297552"
+        },
+        {
+          "slot": 3,
+          "account": "138880576"
+        },
+        {
+          "slot": 4,
+          "account": "101356886"
+        },
+        {
+          "slot": 128,
+          "account": "349310876"
+        },
+        {
+          "slot": 129,
+          "account": "72393079"
+        },
+        {
+          "slot": 130,
+          "account": "241519559"
+        },
+        {
+          "slot": 131,
+          "account": "115464954"
+        },
+        {
+          "slot": 132,
+          "account": "374875067"
+        }
+      ]
+    },
+    {
+      "id": "8796325317",
+      "seriesId": "1093791",
+      "odSha": "142e18f74cfa0938189a4feb67ab0b59e1c9e0971d4703dec46d061bbd05e226",
+      "stratzSha": "681de00c9927f0db61162a82c464975259f0684a752e3be323ddf982c11e2f4c",
+      "odFetchedAt": "2026-12-05T17:07:31.797Z",
+      "stratzFetchedAt": "2026-12-05T17:07:33.114Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "181716137"
+        },
+        {
+          "slot": 1,
+          "account": "140411011"
+        },
+        {
+          "slot": 2,
+          "account": "156328257"
+        },
+        {
+          "slot": 3,
+          "account": "155447692"
+        },
+        {
+          "slot": 4,
+          "account": "118559150"
+        },
+        {
+          "slot": 128,
+          "account": "140251702"
+        },
+        {
+          "slot": 129,
+          "account": "320017600"
+        },
+        {
+          "slot": 130,
+          "account": "123787715"
+        },
+        {
+          "slot": 131,
+          "account": "145065875"
+        },
+        {
+          "slot": 132,
+          "account": "92487440"
+        }
+      ]
+    },
+    {
+      "id": "8796401622",
+      "seriesId": "1093791",
+      "odSha": "8ae8260043003ce6cb2078361bf78f815fbefd1566ec1d9ba9f636d320c985c0",
+      "stratzSha": "eed79e1a9448e443c72e7b43afbc0d4e1307235cde07846d67b7d3c1b04c6afe",
+      "odFetchedAt": "2026-12-05T17:07:34.988Z",
+      "stratzFetchedAt": "2026-12-05T17:07:35.255Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "140251702"
+        },
+        {
+          "slot": 1,
+          "account": "145065875"
+        },
+        {
+          "slot": 2,
+          "account": "123787715"
+        },
+        {
+          "slot": 3,
+          "account": "320017600"
+        },
+        {
+          "slot": 4,
+          "account": "92487440"
+        },
+        {
+          "slot": 128,
+          "account": "181716137"
+        },
+        {
+          "slot": 129,
+          "account": "140411011"
+        },
+        {
+          "slot": 130,
+          "account": "156328257"
+        },
+        {
+          "slot": 131,
+          "account": "155447692"
+        },
+        {
+          "slot": 132,
+          "account": "118559150"
+        }
+      ]
+    },
+    {
+      "id": "8796125946",
+      "seriesId": "1093748",
+      "odSha": "514b09502601f25d2ca269d02d4a3f28ca417fb1cfba176f8f2321c1f917d282",
+      "stratzSha": "bc79525055afe5a3455ee72df8f33613c6340ca845f1ef6b8ab9fd6d6fa517a5",
+      "odFetchedAt": "2026-12-05T17:07:36.140Z",
+      "stratzFetchedAt": "2026-12-05T17:07:37.452Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "1041276674"
+        },
+        {
+          "slot": 1,
+          "account": "127530803"
+        },
+        {
+          "slot": 2,
+          "account": "158072796"
+        },
+        {
+          "slot": 3,
+          "account": "114162163"
+        },
+        {
+          "slot": 4,
+          "account": "120840516"
+        },
+        {
+          "slot": 128,
+          "account": "363758022"
+        },
+        {
+          "slot": 129,
+          "account": "352545711"
+        },
+        {
+          "slot": 130,
+          "account": "1031547092"
+        },
+        {
+          "slot": 131,
+          "account": "157989498"
+        },
+        {
+          "slot": 132,
+          "account": "252737052"
+        }
+      ]
+    },
+    {
+      "id": "8796201169",
+      "seriesId": "1093748",
+      "odSha": "6fe7e06b843cc08139a9fbbe9fb55de1bc3aa016542a7d21557ee25bfa719b6a",
+      "odFetchedAt": "2026-12-05T17:07:38.062Z",
+      "stratzFetchedAt": "2026-12-05T17:07:50.978Z",
+      "slots": [],
+      "issue": "missing_stratz_protocol"
+    },
+    {
+      "id": "8796216709",
+      "seriesId": "1093748",
+      "odSha": "d7e413178df6af3d8587b9670eb60269d3cdac359427bd982e370b6daf7bf3e1",
+      "stratzSha": "a2f529be169f1ff53bee013080ec2159dcad0c77712fff30251c184b63789aa3",
+      "odFetchedAt": "2026-12-05T17:07:52.806Z",
+      "stratzFetchedAt": "2026-12-05T17:07:53.087Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "363758022"
+        },
+        {
+          "slot": 1,
+          "account": "352545711"
+        },
+        {
+          "slot": 2,
+          "account": "1031547092"
+        },
+        {
+          "slot": 3,
+          "account": "157989498"
+        },
+        {
+          "slot": 4,
+          "account": "252737052"
+        },
+        {
+          "slot": 128,
+          "account": "1041276674"
+        },
+        {
+          "slot": 129,
+          "account": "127530803"
+        },
+        {
+          "slot": 130,
+          "account": "158072796"
+        },
+        {
+          "slot": 131,
+          "account": "114162163"
+        },
+        {
+          "slot": 132,
+          "account": "120840516"
+        }
+      ]
+    },
+    {
+      "id": "8795422881",
+      "seriesId": "1093554",
+      "odSha": "5c97d060f92119636415849a0972bd6d6249744227c06a3651a9473c465254d1",
+      "stratzSha": "715278e106d750fe6fc62ee10b3662db6e93c50990dbf2765e1762763a65caa2",
+      "odFetchedAt": "2026-12-05T17:07:54.540Z",
+      "stratzFetchedAt": "2026-12-05T17:07:54.844Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "156328257"
+        },
+        {
+          "slot": 1,
+          "account": "140411011"
+        },
+        {
+          "slot": 2,
+          "account": "181716137"
+        },
+        {
+          "slot": 3,
+          "account": "155447692"
+        },
+        {
+          "slot": 4,
+          "account": "118559150"
+        },
+        {
+          "slot": 128,
+          "account": "418942836"
+        },
+        {
+          "slot": 129,
+          "account": "152168157"
+        },
+        {
+          "slot": 130,
+          "account": "140297552"
+        },
+        {
+          "slot": 131,
+          "account": "138880576"
+        },
+        {
+          "slot": 132,
+          "account": "101356886"
+        }
+      ]
+    },
+    {
+      "id": "8795506924",
+      "seriesId": "1093554",
+      "odSha": "a6360111eca39dd6442722d4f0c0144ddf4c28b4924ed4915d171d353692c189",
+      "stratzSha": "ff41ae41983dbeb6ab95e31ccf37f6f71715096d4e14fa410010fc63d14817ea",
+      "odFetchedAt": "2026-12-05T17:07:56.487Z",
+      "stratzFetchedAt": "2026-12-05T17:07:56.757Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "418942836"
+        },
+        {
+          "slot": 1,
+          "account": "152168157"
+        },
+        {
+          "slot": 2,
+          "account": "140297552"
+        },
+        {
+          "slot": 3,
+          "account": "138880576"
+        },
+        {
+          "slot": 4,
+          "account": "101356886"
+        },
+        {
+          "slot": 128,
+          "account": "181716137"
+        },
+        {
+          "slot": 129,
+          "account": "156328257"
+        },
+        {
+          "slot": 130,
+          "account": "140411011"
+        },
+        {
+          "slot": 131,
+          "account": "155447692"
+        },
+        {
+          "slot": 132,
+          "account": "118559150"
+        }
+      ]
+    },
+    {
+      "id": "8795149036",
+      "seriesId": "1093461",
+      "odSha": "d0c4a32d1bc1e295ccfb8288c41145d00096a85fc76ea01f3b694d8b410ba4cf",
+      "stratzSha": "5581138f03f44f0f2518aa736a4d261e7d45d7186d5871c7d753aa7f408f38b3",
+      "odFetchedAt": "2026-12-05T17:07:58.056Z",
+      "stratzFetchedAt": "2026-12-05T17:07:58.464Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "140835095"
+        },
+        {
+          "slot": 1,
+          "account": "194979527"
+        },
+        {
+          "slot": 2,
+          "account": "860145568"
+        },
+        {
+          "slot": 3,
+          "account": "218231587"
+        },
+        {
+          "slot": 4,
+          "account": "217472313"
+        },
+        {
+          "slot": 128,
+          "account": "363758022"
+        },
+        {
+          "slot": 129,
+          "account": "1031547092"
+        },
+        {
+          "slot": 130,
+          "account": "352545711"
+        },
+        {
+          "slot": 131,
+          "account": "157989498"
+        },
+        {
+          "slot": 132,
+          "account": "252737052"
+        }
+      ]
+    },
+    {
+      "id": "8795235991",
+      "seriesId": "1093461",
+      "odSha": "a3ed1eecaaecb5c5edc4d1fb0cfedf3eabcb2bc5f9e3c8377799423fb44478d3",
+      "stratzSha": "03f49b020e2e2bb1128c95d34f3259673fd95d43afe75944a4f477bad8a683a1",
+      "odFetchedAt": "2026-12-05T17:08:00.502Z",
+      "stratzFetchedAt": "2026-12-05T17:08:00.768Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "140835095"
+        },
+        {
+          "slot": 1,
+          "account": "194979527"
+        },
+        {
+          "slot": 2,
+          "account": "860145568"
+        },
+        {
+          "slot": 3,
+          "account": "218231587"
+        },
+        {
+          "slot": 4,
+          "account": "217472313"
+        },
+        {
+          "slot": 128,
+          "account": "252737052"
+        },
+        {
+          "slot": 129,
+          "account": "363758022"
+        },
+        {
+          "slot": 130,
+          "account": "352545711"
+        },
+        {
+          "slot": 131,
+          "account": "157989498"
+        },
+        {
+          "slot": 132,
+          "account": "1031547092"
+        }
+      ]
+    },
+    {
+      "id": "8795313607",
+      "seriesId": "1093461",
+      "odSha": "aa9d907bfbed14dfc550691e2ac372d5b08afba52b8d1b1c3da44a411061e95f",
+      "stratzSha": "71484416ec43e1bd7ffaf947059348afa1f50def01eac13d3c20369e9db61971",
+      "odFetchedAt": "2026-12-05T17:08:01.984Z",
+      "stratzFetchedAt": "2026-12-05T17:08:02.244Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "140835095"
+        },
+        {
+          "slot": 1,
+          "account": "194979527"
+        },
+        {
+          "slot": 2,
+          "account": "860145568"
+        },
+        {
+          "slot": 3,
+          "account": "218231587"
+        },
+        {
+          "slot": 4,
+          "account": "217472313"
+        },
+        {
+          "slot": 128,
+          "account": "363758022"
+        },
+        {
+          "slot": 129,
+          "account": "157989498"
+        },
+        {
+          "slot": 130,
+          "account": "352545711"
+        },
+        {
+          "slot": 131,
+          "account": "252737052"
+        },
+        {
+          "slot": 132,
+          "account": "1031547092"
+        }
+      ]
+    },
+    {
+      "id": "8794891693",
+      "seriesId": "1093375",
+      "odSha": "d64f206b59a0cc26d88035c70328ec932928ed097a1c14cf9f4eb8a2bcacdb82",
+      "stratzSha": "a7d14105dc250135009264437f9dcc66ab4328cd46af5e9c5321262f29204984",
+      "odFetchedAt": "2026-12-05T17:08:03.055Z",
+      "stratzFetchedAt": "2026-12-05T17:08:04.323Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "1041276674"
+        },
+        {
+          "slot": 1,
+          "account": "127530803"
+        },
+        {
+          "slot": 2,
+          "account": "158072796"
+        },
+        {
+          "slot": 3,
+          "account": "114162163"
+        },
+        {
+          "slot": 4,
+          "account": "120840516"
+        },
+        {
+          "slot": 128,
+          "account": "125445069"
+        },
+        {
+          "slot": 129,
+          "account": "383788462"
+        },
+        {
+          "slot": 130,
+          "account": "175311897"
+        },
+        {
+          "slot": 131,
+          "account": "122817493"
+        },
+        {
+          "slot": 132,
+          "account": "123023873"
+        }
+      ]
+    },
+    {
+      "id": "8794984507",
+      "seriesId": "1093375",
+      "odSha": "e3aff361e07c13968bd1426bec640b2d4d443f8c2493d721e631454fddc70646",
+      "stratzSha": "7a5528d83be76cf0f90dfd45cafed36d92456da8f6dec8c0aa5807cb2949dc66",
+      "odFetchedAt": "2026-12-05T17:08:05.273Z",
+      "stratzFetchedAt": "2026-12-05T17:08:05.586Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "125445069"
+        },
+        {
+          "slot": 1,
+          "account": "383788462"
+        },
+        {
+          "slot": 2,
+          "account": "175311897"
+        },
+        {
+          "slot": 3,
+          "account": "122817493"
+        },
+        {
+          "slot": 4,
+          "account": "123023873"
+        },
+        {
+          "slot": 128,
+          "account": "1041276674"
+        },
+        {
+          "slot": 129,
+          "account": "127530803"
+        },
+        {
+          "slot": 130,
+          "account": "158072796"
+        },
+        {
+          "slot": 131,
+          "account": "114162163"
+        },
+        {
+          "slot": 132,
+          "account": "120840516"
+        }
+      ]
+    },
+    {
+      "id": "8794701587",
+      "seriesId": "1093315",
+      "odSha": "d4bb455b4bd3f70ebd49092789ccffbc12cf6aa3982af73f00fd67c1025a3f46",
+      "stratzSha": "720b7d2f68668f1e0e7a3ea3ee475cdc42ff99de6a82ef84d9b801745fb8e919",
+      "odFetchedAt": "2026-12-05T17:08:06.852Z",
+      "stratzFetchedAt": "2026-12-05T17:08:07.110Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "349310876"
+        },
+        {
+          "slot": 1,
+          "account": "72393079"
+        },
+        {
+          "slot": 2,
+          "account": "241519559"
+        },
+        {
+          "slot": 3,
+          "account": "115464954"
+        },
+        {
+          "slot": 4,
+          "account": "116249155"
+        },
+        {
+          "slot": 128,
+          "account": "140251702"
+        },
+        {
+          "slot": 129,
+          "account": "145065875"
+        },
+        {
+          "slot": 130,
+          "account": "123787715"
+        },
+        {
+          "slot": 131,
+          "account": "320017600"
+        },
+        {
+          "slot": 132,
+          "account": "92487440"
+        }
+      ]
+    },
+    {
+      "id": "8794774527",
+      "seriesId": "1093315",
+      "odSha": "4b00dc75c950f7858b7573b1314b39bd5896a0748ad61bd73d726f258e9a21d6",
+      "odFetchedAt": "2026-12-05T17:08:08.316Z",
+      "stratzFetchedAt": "2026-12-05T17:08:08.586Z",
+      "slots": [],
+      "issue": "missing_stratz_protocol"
+    },
+    {
+      "id": "8794796825",
+      "seriesId": "1093315",
+      "odSha": "06fa07bdee792f4bdac72da248362340cc97f4b310abc7418e75a74a04f84ff1",
+      "stratzSha": "89db3353cb7984ca2af7d39cd1166b39273d6f4152dfcf284e0702c59bd4f423",
+      "odFetchedAt": "2026-12-05T17:08:09.583Z",
+      "stratzFetchedAt": "2026-12-05T17:08:09.875Z",
+      "slots": [
+        {
+          "slot": 0,
+          "account": "349310876"
+        },
+        {
+          "slot": 1,
+          "account": "72393079"
+        },
+        {
+          "slot": 2,
+          "account": "241519559"
+        },
+        {
+          "slot": 3,
+          "account": "115464954"
+        },
+        {
+          "slot": 4,
+          "account": "116249155"
+        },
+        {
+          "slot": 128,
+          "account": "140251702"
+        },
+        {
+          "slot": 129,
+          "account": "145065875"
+        },
+        {
+          "slot": 130,
+          "account": "320017600"
+        },
+        {
+          "slot": 131,
+          "account": "123787715"
+        },
+        {
+          "slot": 132,
+          "account": "92487440"
+        }
+      ]
+    }
+  ],
+  "players": [
+    {
+      "playerId": "198",
+      "status": "verified",
+      "accounts": [
+        "122817493"
+      ],
+      "ambiguousMaps": [],
+      "name": "Rein",
+      "maps": 24
+    },
+    {
+      "playerId": "220",
+      "status": "verified",
+      "accounts": [
+        "123023873"
+      ],
+      "ambiguousMaps": [],
+      "name": "squad1x",
+      "maps": 24
+    },
+    {
+      "playerId": "231",
+      "status": "verified",
+      "accounts": [
+        "175311897"
+      ],
+      "ambiguousMaps": [],
+      "name": "swedenstrong",
+      "maps": 24
+    },
+    {
+      "playerId": "257",
+      "status": "verified",
+      "accounts": [
+        "383788462"
+      ],
+      "ambiguousMaps": [],
+      "name": "мистер мораль",
+      "maps": 24
+    },
+    {
+      "playerId": "142",
+      "status": "verified",
+      "accounts": [
+        "1031547092"
+      ],
+      "ambiguousMaps": [],
+      "name": "Elmisho",
+      "maps": 23
+    },
+    {
+      "playerId": "109",
+      "status": "verified",
+      "accounts": [
+        "157989498"
+      ],
+      "ambiguousMaps": [],
+      "name": "Scofield",
+      "maps": 23
+    },
+    {
+      "playerId": "308",
+      "status": "verified",
+      "accounts": [
+        "252737052"
+      ],
+      "ambiguousMaps": [],
+      "name": "Fr△nk",
+      "maps": 23
+    },
+    {
+      "playerId": "135",
+      "status": "verified",
+      "accounts": [
+        "352545711"
+      ],
+      "ambiguousMaps": [],
+      "name": "DarkMago♥",
+      "maps": 23
+    },
+    {
+      "playerId": "457",
+      "status": "verified",
+      "accounts": [
+        "363758022"
+      ],
+      "ambiguousMaps": [],
+      "name": "Wits",
+      "maps": 23
+    },
+    {
+      "playerId": "354",
+      "status": "verified",
+      "accounts": [
+        "125445069"
+      ],
+      "ambiguousMaps": [],
+      "name": "v1olent–",
+      "maps": 20
+    },
+    {
+      "playerId": "15",
+      "status": "verified",
+      "accounts": [
+        "140835095"
+      ],
+      "ambiguousMaps": [],
+      "name": "Batyuk",
+      "maps": 18
+    },
+    {
+      "playerId": null,
+      "status": "unknown",
+      "accounts": [
+        "194979527"
+      ],
+      "ambiguousMaps": [],
+      "name": null,
+      "maps": 18
+    },
+    {
+      "playerId": "526",
+      "status": "verified",
+      "accounts": [
+        "217472313"
+      ],
+      "ambiguousMaps": [],
+      "name": "Xakoda",
+      "maps": 18
+    },
+    {
+      "playerId": "18",
+      "status": "verified",
+      "accounts": [
+        "218231587"
+      ],
+      "ambiguousMaps": [],
+      "name": "not_me",
+      "maps": 18
+    },
+    {
+      "playerId": "54",
+      "status": "verified",
+      "accounts": [
+        "860145568"
+      ],
+      "ambiguousMaps": [],
+      "name": "Rain",
+      "maps": 18
+    },
+    {
+      "playerId": "334",
+      "status": "verified",
+      "accounts": [
+        "101356886"
+      ],
+      "ambiguousMaps": [],
+      "name": "GH",
+      "maps": 16
+    },
+    {
+      "playerId": "345",
+      "status": "verified",
+      "accounts": [
+        "118559150"
+      ],
+      "ambiguousMaps": [],
+      "name": "Varizh",
+      "maps": 16
+    },
+    {
+      "playerId": "351",
+      "status": "verified",
+      "accounts": [
+        "123787715"
+      ],
+      "ambiguousMaps": [],
+      "name": "RESPECT",
+      "maps": 16
+    },
+    {
+      "playerId": "100",
+      "status": "verified",
+      "accounts": [
+        "138880576"
+      ],
+      "ambiguousMaps": [],
+      "name": "Davai",
+      "maps": 16
+    },
+    {
+      "playerId": "199",
+      "status": "verified",
+      "accounts": [
+        "140251702"
+      ],
+      "ambiguousMaps": [],
+      "name": "Mirage`雨",
+      "maps": 16
+    },
+    {
+      "playerId": "366",
+      "status": "verified",
+      "accounts": [
+        "140297552"
+      ],
+      "ambiguousMaps": [],
+      "name": "No!ob™",
+      "maps": 16
+    },
+    {
+      "playerId": "367",
+      "status": "verified",
+      "accounts": [
+        "140411011"
+      ],
+      "ambiguousMaps": [],
+      "name": "jikroy",
+      "maps": 16
+    },
+    {
+      "playerId": "369",
+      "status": "verified",
+      "accounts": [
+        "145065875"
+      ],
+      "ambiguousMaps": [],
+      "name": "sayuw",
+      "maps": 16
+    },
+    {
+      "playerId": "376",
+      "status": "verified",
+      "accounts": [
+        "152168157"
+      ],
+      "ambiguousMaps": [],
+      "name": "OmaR",
+      "maps": 16
+    },
+    {
+      "playerId": "382",
+      "status": "verified",
+      "accounts": [
+        "155447692"
+      ],
+      "ambiguousMaps": [],
+      "name": "dalul",
+      "maps": 16
+    },
+    {
+      "playerId": "181",
+      "status": "verified",
+      "accounts": [
+        "156328257"
+      ],
+      "ambiguousMaps": [],
+      "name": "Fbz",
+      "maps": 16
+    },
+    {
+      "playerId": "397",
+      "status": "verified",
+      "accounts": [
+        "181716137"
+      ],
+      "ambiguousMaps": [],
+      "name": "inYourdreaM",
+      "maps": 16
+    },
+    {
+      "playerId": "206",
+      "status": "verified",
+      "accounts": [
+        "320017600"
+      ],
+      "ambiguousMaps": [],
+      "name": "ssnovv1",
+      "maps": 16
+    },
+    {
+      "playerId": "52",
+      "status": "verified",
+      "accounts": [
+        "418942836"
+      ],
+      "ambiguousMaps": [],
+      "name": "rincyq",
+      "maps": 16
+    },
+    {
+      "playerId": "277",
+      "status": "verified",
+      "accounts": [
+        "92487440"
+      ],
+      "ambiguousMaps": [],
+      "name": "Corrupted",
+      "maps": 16
+    },
+    {
+      "playerId": "73",
+      "status": "verified",
+      "accounts": [
+        "100471531"
+      ],
+      "ambiguousMaps": [],
+      "name": "J",
+      "maps": 14
+    },
+    {
+      "playerId": "93",
+      "status": "verified",
+      "accounts": [
+        "131303632"
+      ],
+      "ambiguousMaps": [],
+      "name": "4nalog丶01",
+      "maps": 14
+    },
+    {
+      "playerId": "322",
+      "status": "verified",
+      "accounts": [
+        "81475303"
+      ],
+      "ambiguousMaps": [],
+      "name": "Yamsun",
+      "maps": 14
+    },
+    {
+      "playerId": "313",
+      "status": "verified",
+      "accounts": [
+        "968545762"
+      ],
+      "ambiguousMaps": [],
+      "name": "rubikon155",
+      "maps": 14
+    },
+    {
+      "playerId": "82",
+      "status": "verified",
+      "accounts": [
+        "111620041"
+      ],
+      "ambiguousMaps": [],
+      "name": "SumaiL-",
+      "maps": 13
+    },
+    {
+      "playerId": "91",
+      "status": "verified",
+      "accounts": [
+        "127617979"
+      ],
+      "ambiguousMaps": [],
+      "name": "Crystallis",
+      "maps": 13
+    },
+    {
+      "playerId": "365",
+      "status": "verified",
+      "accounts": [
+        "140288368"
+      ],
+      "ambiguousMaps": [],
+      "name": "Tobi",
+      "maps": 13
+    },
+    {
+      "playerId": "406",
+      "status": "verified",
+      "accounts": [
+        "190826739"
+      ],
+      "ambiguousMaps": [],
+      "name": "BOOM",
+      "maps": 13
+    },
+    {
+      "playerId": "32",
+      "status": "verified",
+      "accounts": [
+        "9403474"
+      ],
+      "ambiguousMaps": [],
+      "name": "yamich",
+      "maps": 13
+    },
+    {
+      "playerId": "326",
+      "status": "verified",
+      "accounts": [
+        "87063175"
+      ],
+      "ambiguousMaps": [],
+      "name": "Lelis",
+      "maps": 12
+    },
+    {
+      "playerId": "56",
+      "status": "verified",
+      "accounts": [
+        "1044002267"
+      ],
+      "ambiguousMaps": [],
+      "name": "Satanic",
+      "maps": 10
+    },
+    {
+      "playerId": "38",
+      "status": "verified",
+      "accounts": [
+        "106573901"
+      ],
+      "ambiguousMaps": [],
+      "name": "No[o]ne-",
+      "maps": 10
+    },
+    {
+      "playerId": "342",
+      "status": "verified",
+      "accounts": [
+        "115464954"
+      ],
+      "ambiguousMaps": [],
+      "name": "dEsire",
+      "maps": 10
+    },
+    {
+      "playerId": "40",
+      "status": "verified",
+      "accounts": [
+        "164199202"
+      ],
+      "ambiguousMaps": [],
+      "name": "9Class",
+      "maps": 10
+    },
+    {
+      "playerId": "45",
+      "status": "verified",
+      "accounts": [
+        "195108598"
+      ],
+      "ambiguousMaps": [],
+      "name": "Noticed",
+      "maps": 10
+    },
+    {
+      "playerId": "425",
+      "status": "verified",
+      "accounts": [
+        "241519559"
+      ],
+      "ambiguousMaps": [],
+      "name": "dream`",
+      "maps": 10
+    },
+    {
+      "playerId": "134",
+      "status": "verified",
+      "accounts": [
+        "349310876"
+      ],
+      "ambiguousMaps": [],
+      "name": "MoOz",
+      "maps": 10
+    },
+    {
+      "playerId": "321",
+      "status": "verified",
+      "accounts": [
+        "72393079"
+      ],
+      "ambiguousMaps": [],
+      "name": "Worick",
+      "maps": 10
+    },
+    {
+      "playerId": "35",
+      "status": "verified",
+      "accounts": [
+        "73401082"
+      ],
+      "ambiguousMaps": [],
+      "name": "Dukalis",
+      "maps": 10
+    },
+    {
+      "playerId": null,
+      "status": "unknown",
+      "accounts": [
+        "1041276674"
+      ],
+      "ambiguousMaps": [],
+      "name": null,
+      "maps": 9
+    },
+    {
+      "playerId": "217",
+      "status": "verified",
+      "accounts": [
+        "114162163"
+      ],
+      "ambiguousMaps": [],
+      "name": "ariel",
+      "maps": 9
+    },
+    {
+      "playerId": "223",
+      "status": "verified",
+      "accounts": [
+        "127530803"
+      ],
+      "ambiguousMaps": [],
+      "name": "young G",
+      "maps": 9
+    },
+    {
+      "playerId": "226",
+      "status": "verified",
+      "accounts": [
+        "158072796"
+      ],
+      "ambiguousMaps": [],
+      "name": "Covisnine",
+      "maps": 9
+    },
+    {
+      "playerId": "281",
+      "status": "verified",
+      "accounts": [
+        "374875067"
+      ],
+      "ambiguousMaps": [],
+      "name": "MikSa`",
+      "maps": 8
+    },
+    {
+      "playerId": "90",
+      "status": "verified",
+      "accounts": [
+        "127565532"
+      ],
+      "ambiguousMaps": [],
+      "name": "Fishman",
+      "maps": 5
+    },
+    {
+      "playerId": "7",
+      "status": "verified",
+      "accounts": [
+        "136829091"
+      ],
+      "ambiguousMaps": [],
+      "name": "Whitemon",
+      "maps": 5
+    },
+    {
+      "playerId": "132",
+      "status": "verified",
+      "accounts": [
+        "331855530"
+      ],
+      "ambiguousMaps": [],
+      "name": "Pure",
+      "maps": 5
+    },
+    {
+      "playerId": "10",
+      "status": "verified",
+      "accounts": [
+        "346412363"
+      ],
+      "ambiguousMaps": [],
+      "name": "Ari",
+      "maps": 5
+    },
+    {
+      "playerId": "2",
+      "status": "verified",
+      "accounts": [
+        "86698277"
+      ],
+      "ambiguousMaps": [],
+      "name": "33",
+      "maps": 5
+    },
+    {
+      "playerId": "168",
+      "status": "verified",
+      "accounts": [
+        "93618577"
+      ],
+      "ambiguousMaps": [],
+      "name": "bzm",
+      "maps": 5
+    },
+    {
+      "playerId": "219",
+      "status": "verified",
+      "accounts": [
+        "120840516"
+      ],
+      "ambiguousMaps": [],
+      "name": "VaniLLl",
+      "maps": 4
+    },
+    {
+      "playerId": "39",
+      "status": "verified",
+      "accounts": [
+        "116249155"
+      ],
+      "ambiguousMaps": [],
+      "name": "nefrit",
+      "maps": 2
+    },
+    {
+      "playerId": "227",
+      "status": "verified",
+      "accounts": [
+        "164506534"
+      ],
+      "ambiguousMaps": [],
+      "name": "bottega",
+      "maps": 2
+    },
+    {
+      "playerId": "58",
+      "status": "verified",
+      "accounts": [
+        "1657135701"
+      ],
+      "ambiguousMaps": [],
+      "name": "nesfeer",
+      "maps": 2
+    },
+    {
+      "playerId": "121",
+      "status": "verified",
+      "accounts": [
+        "193884241"
+      ],
+      "ambiguousMaps": [],
+      "name": "ponlo",
+      "maps": 2
+    }
+  ]
+}
