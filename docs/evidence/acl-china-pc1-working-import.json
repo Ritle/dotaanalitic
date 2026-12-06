@@ -1,0 +1,27 @@
+{
+  "format": "acl-china-pc1-working-import-v1",
+  "verifiedAt": "2026-12-06T17:35:18.000Z",
+  "importerCommit": "ee63aa97",
+  "backupSha256": "64794d2f3621c23bc00bd5ddbdcfee3fef50f0ac02d733b9c853213d105a4c85",
+  "workingDatabase": {
+    "preflight": "ready_to_import",
+    "status": "applied",
+    "newMaps": 36,
+    "verifiedOpenDotaMaps": 44,
+    "postImportCheck": "already_verified",
+    "forecastSnapshots": 12,
+    "journalReports": 2,
+    "forecastAndReportHashesBeforeAndAfter": "546cff9f8bd8acb22373899981b9e04d801ff84327850359e4b28db6014e483f"
+  },
+  "api": {
+    "organizationsChecked": 14,
+    "uniqueMaps": 46,
+    "mapsVisibleOnBothSides": 46,
+    "cloudDawning": {"maps": 9, "wins": 5, "losses": 4},
+    "pandaScoreMeeting": "1467989",
+    "mapIds": ["8794511950", "8794593044"],
+    "yakultBrothersWins": 2,
+    "mapsAtSecondMapStart": 1,
+    "reverseComparisonVerified": true
+  }
+}
