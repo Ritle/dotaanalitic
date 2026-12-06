@@ -121,11 +121,12 @@ async function planOn(db:Executor,request:Request){
 export class SeriesProvisionRepository {
   constructor(private readonly db:Db){}
   async preview(input:unknown){const request=normalized(input);
+    if(this.db.isTransaction)return planOn(this.db,request);
     // OutcomeVerifier takes SHARE row locks; this path executes no mutations.
     return this.db.transaction().setIsolationLevel('repeatable read').execute(tx=>planOn(tx,request));}
   async apply(input:unknown,expected:string){
     const request=normalized(input),digest=SeriesPlanFingerprintSchema.parse(expected);
-    return this.db.transaction().execute(async tx=>{
+    const apply = async (tx:Executor)=>{
       await sql`SET LOCAL lock_timeout='5s'`.execute(tx);
       // A short local maintenance transaction. Prevent a new receipt, mapping or
       // series from appearing between review revalidation and registration.
@@ -148,6 +149,7 @@ export class SeriesProvisionRepository {
       await sql`INSERT INTO series_provision_batches(plan_sha256,policy_version,plan,result)
         VALUES (${digest},${plan.policyVersion},${JSON.stringify(plan)}::jsonb,${JSON.stringify(result)}::jsonb)`.execute(tx);
       return {status:'applied' as const,fingerprint:digest,...result};
-    });
+    };
+    return this.db.isTransaction ? apply(this.db) : this.db.transaction().execute(apply);
   }
 }

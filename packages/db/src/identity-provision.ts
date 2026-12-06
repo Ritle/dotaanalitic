@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
-import {sql} from 'kysely';
+import {sql,Transaction} from 'kysely';
 import {ProvisionBatchSchema,type ProvisionBatch,type AccountEvidence,type AliasEvidence} from '@dota/contracts';
-import type {Db,Executor} from './index.js';
+import type {Db,Executor,Database} from './index.js';
 import {canonicalContextJson} from './temporal.js';
 import {readAccountEvidence,appendAccountEvidenceInTransaction,appendAliasEvidence} from './identity-repository.js';
 const hash=(value:unknown)=>createHash('sha256').update(canonicalContextJson(value)).digest('hex');
@@ -93,6 +93,7 @@ export class IdentityProvisioner {
   private batch(input:unknown){const b=normalizeReviewedAccounts(input);
     if(b.reviewedAt>new Date().toISOString())throw new IdentityProvisionError('identity_review_in_future');return b;}
   async preview(input:unknown){const batch=this.batch(input);
+    if(this.db.isTransaction)return planOn(this.db,batch);
     return this.db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
       await sql`SET TRANSACTION READ ONLY`.execute(tx);return planOn(tx,batch);
     });
@@ -108,7 +109,7 @@ export class IdentityProvisioner {
   }
   async apply(input:unknown,expectedFingerprint:string){
     const batch=this.batch(input);if(!/^[a-f0-9]{64}$/.test(expectedFingerprint))throw new IdentityProvisionError('identity_plan_stale');
-    return this.db.transaction().execute(async tx=>{
+    const apply = async (tx:Transaction<Database>)=>{
       await sql`SET LOCAL lock_timeout='5s'`.execute(tx);
       await sql`SET LOCAL statement_timeout='15s'`.execute(tx);
       // Same numeric lock order as the existing append boundary; protect legacy/numeric writers as well.
@@ -140,6 +141,7 @@ export class IdentityProvisioner {
       const observedAt=(await sql<{observed_at:Date}>`SELECT date_trunc('milliseconds',clock_timestamp()) AS observed_at`.execute(tx)).rows[0]!.observed_at.toISOString();
       return {status:before.status==='already_applied'?'already_applied' as const:'applied' as const,observedAt,
         playersCreated,accountProofsAdded,aliasesAdded,...(batch.policyVersion==='reviewed-current-catalogue-v1'?{teamsCreated}:{}),planBefore:before,planAfter:after};
-    });
+    };
+    return this.db instanceof Transaction ? apply(this.db) : this.db.transaction().execute(apply);
   }
 }
