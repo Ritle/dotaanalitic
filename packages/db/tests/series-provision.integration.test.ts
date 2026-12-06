@@ -70,6 +70,46 @@ test('a second BO1 map blocks the entire group instead of silently splitting it'
   expect(plan.groups[0]).toMatchObject({bestOf:1,mapIds:['11','12'],reasons:['SERIES_MAP_COUNT_EXCEEDED']});
   await expect(repo().apply(request,plan.fingerprint)).rejects.toThrow('series_plan_not_ready');
 });
+const reviewedMeeting={
+  providerSeriesId:'901',pandaScoreMatchId:'1467989',bestOf:3,playedMapIds:['11','12'],
+  observedAt:'2026-10-30T00:00:00.000Z',evidenceSha256:'a'.repeat(64),
+};
+test('a reviewed two-map BO3 prevents registration of the incomplete OpenDota BO1',async()=>{
+  await importer({...payload('11'),series_type:0}).ingest('11');
+  await importer({...payload('12',true),series_id:0,series_type:0,dire_team_id:null,dire_team:null}).ingest('12');
+  const nativeOnly=await repo().preview(request);
+  expect(nativeOnly.groups[0]).toMatchObject({bestOf:1,mapIds:['11'],reasons:[]});
+  const reviewed={...request,reviewedMeetings:[reviewedMeeting]};
+  const plan=await repo().preview(reviewed);
+  expect(plan).toMatchObject({status:'blocked',request:reviewed});
+  expect(plan.groups[0]).toMatchObject({bestOf:1,mapIds:['11'],
+    reasons:['REVIEWED_MAP_MEMBERSHIP_MISMATCH','REVIEWED_SERIES_FORMAT_MISMATCH']});
+  await expect(repo().apply(reviewed,plan.fingerprint)).rejects.toThrow('series_plan_not_ready');
+  await expect(repo().apply(reviewed,nativeOnly.fingerprint)).rejects.toThrow('series_plan_changed');
+  expect((await sql`SELECT count(*)::int AS n FROM series`.execute(database.db)).rows[0]).toEqual({n:0});
+  expect((await sql`SELECT count(series_id)::int AS n FROM matches`.execute(database.db)).rows[0]).toEqual({n:0});
+});
+
+test('matching reviewed evidence can apply and is included in the decision fingerprint',async()=>{
+  for(const id of ['11','12'])await importer(payload(id)).ingest(id);
+  const reviewed={...request,reviewedMeetings:[{...reviewedMeeting,playedMapIds:['12','11']}]};
+  const plan=await repo().preview(reviewed);
+  expect(plan).toMatchObject({status:'ready',request:{reviewedMeetings:[reviewedMeeting]}});
+  const changed={...request,reviewedMeetings:[{...reviewedMeeting,evidenceSha256:'b'.repeat(64)}]};
+  await expect(repo().apply(changed,plan.fingerprint)).rejects.toThrow('series_plan_changed');
+  expect(await repo().apply(reviewed,plan.fingerprint)).toMatchObject({status:'applied',created:1});
+  expect(await repo().apply(reviewed,plan.fingerprint)).toMatchObject({status:'already_applied'});
+});
+
+test.each([
+  {patch:{bestOf:1,playedMapIds:['11']}, reason:['REVIEWED_SERIES_FORMAT_MISMATCH']},
+  {patch:{playedMapIds:['11','12']}, reason:['REVIEWED_MAP_MEMBERSHIP_MISMATCH']},
+  {patch:{playedMapIds:['11'],observedAt:'2026-10-31T20:00:00.001Z'}, reason:['REVIEWED_MEETING_AFTER_SNAPSHOT']},
+])('a reviewed format, membership or timestamp conflict blocks independently',async({patch,reason})=>{
+  await importer(payload('11')).ingest('11');
+  const plan=await repo().preview({...request,reviewedMeetings:[{...reviewedMeeting,...patch}]});
+  expect(plan).toMatchObject({status:'blocked',groups:[{reasons:reason}]});
+});
 test('explicit BO1 and BO3 receipts conflict even when there is only one map',async()=>{
   await importer({...payload('11'),series_type:0}).ingest('11');
   await importer({...payload('11'),series_type:1}).ingest('11');

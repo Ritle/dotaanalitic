@@ -4,6 +4,7 @@ import {sql,type Db,type Executor} from './index.js';
 import {OutcomeVerifier} from './outcome-verifier.js';
 import {canonicalContextJson} from './temporal.js';
 const POLICY='reviewed-opendota-series-v3';
+const CROSS_SOURCE_POLICY='reviewed-opendota-series-v4';
 // Valve GetLeagueData links series_type=3 to ELeagueNodeType.BEST_OF_TWO=4.
 // These are different enums; evidence and pinned protobuf are in S1_08_SERIES_PROVISION.md.
 // A BO2 can end 1-1. This limit never assigns a series winner or completion status.
@@ -23,6 +24,10 @@ interface MapRow {id:string;isPro:boolean|null;ingestState:string;dataRevision:s
   externalRadiant:string|null;externalDire:string|null;externalLeague:string|null}
 interface Existing {id:string;providerSeriesId:string;teamAId:string;teamBId:string;leagueId:string|null;bestOf:number}
 function normalized(input:unknown){const request=SeriesProvisionRequestSchema.parse(input);
+  if(request.reviewedMeetings){
+    request.reviewedMeetings.sort((a,b)=>compare(a.providerSeriesId,b.providerSeriesId));
+    for(const meeting of request.reviewedMeetings)meeting.playedMapIds.sort(compare);
+  }
   return {...request,providerSeriesIds:[...request.providerSeriesIds].sort(compare)};}
 
 async function planOn(db:Executor,request:Request){
@@ -59,6 +64,7 @@ async function planOn(db:Executor,request:Request){
     WHERE provider='opendota' AND provider_series_id=ANY(${ids}::text[]) ORDER BY id`.execute(db)).rows;
   const outcomes=new Map<string,Awaited<ReturnType<OutcomeVerifier['verifyProMap']>>>();
   for(const m of maps)outcomes.set(m.id,await new OutcomeVerifier(db).verifyProMap({matchId:m.id,snapshotAt:request.snapshotAt,teamASide:'radiant'}));
+  const reviewedBySeries=new Map(request.reviewedMeetings?.map(meeting=>[meeting.providerSeriesId,meeting]));
   const groups=ids.map(providerSeriesId=>{
     const selectedIds=unique([...receipts.filter(r=>r.seriesId===providerSeriesId).map(r=>r.mapId),
       ...maps.filter(m=>m.linkedProvider==='opendota'&&m.linkedProviderSeriesId===providerSeriesId).map(m=>m.id)]);
@@ -83,6 +89,15 @@ async function planOn(db:Executor,request:Request){
     if(types.some(t=>bestOfForSeriesType(t)===null)||!types.length)reasons.push('SERIES_TYPE_UNSUPPORTED');
     if(types.length>1)reasons.push('SERIES_TYPE_CONFLICT');
     const bestOf=types.length===1?bestOfForSeriesType(types[0]):null;
+    const reviewed=reviewedBySeries.get(providerSeriesId);
+    if(reviewed){
+      if(reviewed.observedAt>request.snapshotAt)reasons.push('REVIEWED_MEETING_AFTER_SNAPSHOT');
+      else{
+        if(bestOf!==reviewed.bestOf)reasons.push('REVIEWED_SERIES_FORMAT_MISMATCH');
+        if(selectedIds.length!==reviewed.playedMapIds.length || selectedIds.some((id,index)=>id!==reviewed.playedMapIds[index]))
+          reasons.push('REVIEWED_MAP_MEMBERSHIP_MISMATCH');
+      }
+    }
     const pairs=[...new Set(selected.map(m=>m.radiant&&m.dire?unique([m.radiant,m.dire]).join(':'):'unknown'))];
     const leagues=[...new Set(selected.map(m=>m.league))];
     if(pairs.length>1)reasons.push('SERIES_PARTICIPANTS_CONFLICT');
@@ -97,7 +112,8 @@ async function planOn(db:Executor,request:Request){
     return {providerSeriesId,teamAId,teamBId,leagueId,bestOf,mapIds:selectedIds,existingSeriesId:registered.length===1?registered[0]!.id:null,
       reasons:[...new Set(reasons)].sort(),maps:selected.map(m=>({...m,outcome:outcomes.get(m.id)})),receipts:evidence};
   });
-  const body={policyVersion:POLICY,request,status:groups.some(g=>g.reasons.length)?'blocked' as const:'ready' as const,groups,
+  const body={policyVersion:request.reviewedMeetings?CROSS_SOURCE_POLICY:POLICY,request,
+    status:groups.some(g=>g.reasons.length)?'blocked' as const:'ready' as const,groups,
     remoteMembershipCompleteness:'unknown',historicalAvailability:'not_assessed',trainingReady:false,deployable:false};
   return {...body,fingerprint:fingerprint(body)};
 }
@@ -124,13 +140,13 @@ export class SeriesProvisionRepository {
       for(const g of plan.groups){
         let id=g.existingSeriesId;
         if(id===null)id=(await sql<{id:string}>`INSERT INTO series(team_a_id,team_b_id,league_id,best_of,status,provider,provider_series_id,notes)
-          VALUES (${g.teamAId},${g.teamBId},${g.leagueId},${g.bestOf},NULL,'opendota',${g.providerSeriesId},${POLICY+':'+digest}) RETURNING id`.execute(tx)).rows[0]!.id;
+          VALUES (${g.teamAId},${g.teamBId},${g.leagueId},${g.bestOf},NULL,'opendota',${g.providerSeriesId},${plan.policyVersion+':'+digest}) RETURNING id`.execute(tx)).rows[0]!.id;
         mappings.push({providerSeriesId:g.providerSeriesId,seriesId:id,mapIds:g.mapIds,created:g.existingSeriesId===null});
       }
       const result=SeriesProvisionResultSchema.parse({created:mappings.filter(m=>m.created).length,mappings,mapWrites:0,
         historicalAvailability:'not_assessed',trainingReady:false,deployable:false});
       await sql`INSERT INTO series_provision_batches(plan_sha256,policy_version,plan,result)
-        VALUES (${digest},${POLICY},${JSON.stringify(plan)}::jsonb,${JSON.stringify(result)}::jsonb)`.execute(tx);
+        VALUES (${digest},${plan.policyVersion},${JSON.stringify(plan)}::jsonb,${JSON.stringify(result)}::jsonb)`.execute(tx);
       return {status:'applied' as const,fingerprint:digest,...result};
     });
   }
