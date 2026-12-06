@@ -70,7 +70,7 @@ export class CompareRepository{
         for(const member of group)representatives.set(member,selected[0]!);
       }
       const historyPlayers=[...new Set([...ids,...representatives.keys()])];
-      const inventory=await readProMapInventory(trx,sql`TRUE`,fromAt,cutoffAt,snapshotAt);
+      const inventory=await readProMapInventory(trx,sql`TRUE`,fromAt,cutoffAt,snapshotAt,{includeReviewedTeams:true});
       if(!inventory)return {status:'unavailable' as const,reason:'WINDOW_TOO_LARGE' as const,maxCandidates:5000 as const,message:'В периоде больше 5000 карт. Уточните начало истории.'};
       const accounts=(await sql<{account:string}>`SELECT external_account_id AS account FROM player_account_evidence WHERE player_id=ANY(${historyPlayers}::bigint[])
         UNION SELECT external_account_id FROM player_external_accounts WHERE player_id=ANY(${historyPlayers}::bigint[])

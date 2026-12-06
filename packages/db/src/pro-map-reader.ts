@@ -4,16 +4,20 @@ import type {Db} from './index.js';
 import {GameRegistryRepository} from './game-context-repository.js';
 import {readAccountEvidence} from './identity-repository.js';
 import {type ProMapCandidate} from './pro-maps.js';
+import {mapTeamIds,reviewedMapTeamsJoin} from './reviewed-map-teams.js';
 
 type MapRow={id:string;started_at:Date;is_pro:boolean|null;ingest_state:string;completed:boolean;radiant_win:boolean|null;duration_seconds:number|null;
-  radiant_team_id:string|null;dire_team_id:string|null;league_id:string|null;series_id:string|null;source:string;synced_at:Date;source_fetched_at:Date|null;data_revision:string};
+  effective_radiant_team_id:string|null;effective_dire_team_id:string|null;league_id:string|null;series_id:string|null;source:string;synced_at:Date;source_fetched_at:Date|null;data_revision:string};
 
-export async function readProMapInventory(trx:Db,target:RawBuilder<unknown>,fromAt:string|undefined,cutoffAt:string,snapshotAt:string){
-  const rows=(await sql<MapRow>`SELECT m.*, (m.duration_seconds>0 AND m.radiant_win IS NOT NULL AND
+export async function readProMapInventory(trx:Db,target:RawBuilder<unknown>,fromAt:string|undefined,cutoffAt:string,snapshotAt:string,
+  {includeReviewedTeams=false}:{includeReviewedTeams?:boolean}={}){
+  const teams=mapTeamIds(includeReviewedTeams);
+  const rows=(await sql<MapRow>`SELECT m.*, ${teams.radiant} AS effective_radiant_team_id, ${teams.dire} AS effective_dire_team_id,
+    (m.duration_seconds>0 AND m.radiant_win IS NOT NULL AND
     m.started_at+make_interval(secs=>m.duration_seconds)<=${cutoffAt}::timestamptz) IS TRUE AS completed,
     (SELECT max(fetched_at) FROM provider_ingest_receipts r WHERE r.canonical_match_id=m.id AND r.status IN ('accepted','partial')
       AND r.fetched_at<=${snapshotAt}::timestamptz) AS source_fetched_at
-    FROM matches m WHERE ${target} AND m.started_at<${cutoffAt}::timestamptz
+    FROM matches m ${includeReviewedTeams?reviewedMapTeamsJoin(snapshotAt):sql``} WHERE ${target} AND m.started_at<${cutoffAt}::timestamptz
     AND (${fromAt??null}::timestamptz IS NULL OR m.started_at>=${fromAt??null}::timestamptz)
     ORDER BY m.started_at DESC,m.id DESC LIMIT 5001`.execute(trx)).rows;
   if(rows.length>5000)return null;
@@ -39,7 +43,7 @@ export async function readProMapInventory(trx:Db,target:RawBuilder<unknown>,from
 
   return {candidates:rows.map(m=>({matchId:m.id,startedAt:m.started_at.toISOString(),isPro:m.is_pro,
     conflict:m.ingest_state==='conflict',completed:m.completed,radiantWin:m.radiant_win,durationSeconds:m.duration_seconds,
-    radiantTeamId:m.radiant_team_id,direTeamId:m.dire_team_id,leagueId:m.league_id,seriesId:m.series_id,source:m.source,
+    radiantTeamId:m.effective_radiant_team_id,direTeamId:m.effective_dire_team_id,leagueId:m.league_id,seriesId:m.series_id,source:m.source,
     syncedAt:m.synced_at.toISOString(),sourceFetchedAt:m.source_fetched_at?.toISOString()??null,dataRevision:m.data_revision,
     players:playersByMap.get(m.id)??[],observations:byMap.get(m.id)??[]})),registry,evidence,identityRevision:revision};
 }

@@ -1,8 +1,8 @@
 import {randomBytes} from 'node:crypto';
 import {beforeEach,afterEach,expect,test} from 'vitest';
 import type {FastifyInstance} from 'fastify';
-import {CompareReportSchema} from '@dota/contracts';
-import {sql} from '@dota/db';
+import {CompareReportSchema,ProMapReportSchema} from '@dota/contracts';
+import {MatchContextRepository,sql} from '@dota/db';
 import {testDatabase} from '../../../tests/helpers/postgres.js';
 import {seedCompare,compareInput} from '../../../tests/helpers/compare.js';
 import {catalogPlayerId,catalogTeamId} from '../../../tests/helpers/catalog.js';
@@ -61,6 +61,38 @@ test('same organizations, duplicate cross-side players, malformed IDs, unknown p
     {...q,lineupB:q.lineupA},{...q,lineupA:q.lineupA.map((p,i)=>i===4?{...p,playerId:'999999999'}:p)},{...q,teamAWinProbability:0.5}])expect((await post(payload)).statusCode).toBe(400);
   expect((await post({...q,teamBId:'999999999'})).statusCode).toBe(404);
 });
+test('descriptive team history completes a missing side from reviewed evidence without rewriting the map',async()=>{
+  const q=compareInput(),matchId='8001';
+  const ctx=new MatchContextRepository(database.db);
+  const pair={radiantTeamId:q.teamAId,direTeamId:q.teamBId};
+  const observe=(value:typeof pair,reviewState:'accepted'|'unverified',fetchedAt='2024-01-03T00:00:00.000Z')=>ctx.append({
+    matchId,fact:{field:'teams',value},eventAt:null,knownAt:null,fetchedAt,reviewState,
+    provider:'synthetic',providerRecordId:null,evidenceRef:'synthetic:reviewed-team-sides',
+    adapterVersion:'test-v1',availability:'retrospective_fact',earliestStage:'post_match'});
+  const card=async(id:string)=>ProMapReportSchema.parse((await app.inject({
+    url:`/api/v1/teams/${id}/matches?fromAt=${q.fromAt}&cutoffAt=${q.cutoffAt}`,headers:{cookie}})).json());
+  const h2h=async()=>CompareReportSchema.parse((await post(q)).json()).h2h.maps.map(map=>map.matchId);
+  await sql`UPDATE matches SET dire_team_id=NULL WHERE id=${matchId}`.execute(database.db);
+  await observe(pair,'unverified');
+  await observe(pair,'accepted','2999-01-01T00:00:00.000Z');
+  expect((await card(q.teamBId)).maps.map(map=>map.matchId)).toEqual(['8002']);
+  expect(await h2h()).toEqual(['8002']);
+
+  await observe(pair,'accepted');
+  expect((await card(q.teamBId)).maps.find(map=>map.matchId===matchId)?.opponentId).toBe(q.teamAId);
+  expect((await card(q.teamAId)).maps.find(map=>map.matchId===matchId)?.opponentId).toBe(q.teamBId);
+  expect(await h2h()).toEqual(['8002',matchId]);
+  expect((await sql`SELECT radiant_team_id,dire_team_id FROM matches WHERE id=${matchId}`.execute(database.db)).rows)
+    .toEqual([{radiant_team_id:q.teamAId,dire_team_id:null}]);
+
+  await observe({radiantTeamId:q.teamBId,direTeamId:q.teamAId},'accepted');
+  expect((await card(q.teamBId)).maps.map(map=>map.matchId)).toEqual(['8002']);
+  expect(await h2h()).toEqual(['8002']);
+
+  await sql`UPDATE matches SET dire_team_id=${q.teamBId} WHERE id=${matchId}`.execute(database.db);
+  expect((await card(q.teamBId)).maps.find(map=>map.matchId===matchId)?.opponentId).toBe(q.teamAId);
+  expect(await h2h()).toEqual(['8002',matchId]);
+},30000);
 test('replacement does not inherit old organization wins; unresolved manual five is unknown rather than zero',async()=>{
   const q=compareInput();q.lineupA[4]!.playerId=String(BigInt(catalogPlayerId)+10n);q.lineupA[4]!.isStandin=true;
   const r=CompareReportSchema.parse((await post(q)).json());expect(r.teamA.organization.nRaw).toBe(2);expect(r.teamA.selectedFiveOrganization).toMatchObject({nRaw:0,winRate:null});
