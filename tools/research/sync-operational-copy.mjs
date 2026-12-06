@@ -12,7 +12,10 @@ const editable={
   app_users:['updated_at'],teams:['name','tag','updated_at','synced_at'],players:['nickname','updated_at','synced_at'],
   player_comparison_accounts:['revoked_at'],tournament_history_organizations:['revoked_at'],stage_history_organizations:['revoked_at']
 };
-const latest='SELECT revision::text,tables FROM operations_sync.receipts ORDER BY revision DESC LIMIT 1';
+export async function readLatestOperationalReceipt(db) {
+  const {rows}=await db.query('SELECT revision::text,tables FROM operations_sync.receipts AS receipt ORDER BY receipt.revision DESC LIMIT 1');
+  return rows[0];
+}
 const digest=expression=>`encode(sha256(convert_to((${expression})::text,'UTF8')),'hex')`;
 const epoch=field=>`(extract(epoch FROM ${field})*1000000)::bigint::text`;
 function layout(table) {
@@ -115,7 +118,7 @@ export async function auditCurrent(target) {
     await target.query(sessionSettings);
     await checkTarget(target);
     const installed=(await target.query("SELECT to_regclass('operations_sync.receipts') AS receipts")).rows[0].receipts;
-    const head=installed && (await target.query(latest)).rows[0];
+    const head=installed && await readLatestOperationalReceipt(target);
     if (!head) return await checkBootstrapContents(target);
     for (const table of Object.keys(fields)) assert.deepEqual((await operationalIndex(target,table)).summary,head.tables[table],'server revision mismatch in '+table);
     return {snapshot:'pc1-operational-sync-v1',revision:head.revision,verifiedTables:Object.keys(fields).length};
@@ -130,7 +133,7 @@ export async function synchronize(source,target) {
     await target.query("SET LOCAL lock_timeout='20s'; SET LOCAL statement_timeout='2min'");
     // Take the source snapshot only after the previous publisher has committed.
     await target.query('SELECT pg_advisory_xact_lock(42261304)');
-    const head=(await target.query(latest)).rows[0];
+    const head=await readLatestOperationalReceipt(target);
     if (head) assert.deepEqual(Object.keys(head.tables).sort(),Object.keys(fields).sort(),'invalid receipt scope');
     // A freshly restored exact copy can seed its own receipt. A first *delta*
     // needs the independently pinned bootstrap before any row has been changed.

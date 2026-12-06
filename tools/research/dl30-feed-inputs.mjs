@@ -65,7 +65,7 @@ export async function collectFeedInputs(db,loadHistory,readReserve){
       // The first SELECT acquires the MVCC snapshot. Sample cutoff after that,
       // since another sync can commit between BEGIN and this statement.
       const {rows:[state]}=await db.query(`SELECT ${utc('clock_timestamp()')} AS cutoff,(${lastPage})::text AS latest,
-        (SELECT revision::text FROM operations_sync.receipts ORDER BY revision DESC LIMIT 1) AS revision,
+        (SELECT revision::text FROM operations_sync.receipts AS receipt ORDER BY receipt.revision DESC LIMIT 1) AS revision,
         EXISTS(SELECT FROM schedule_feed.bo3_inputs WHERE (meeting_id,team_low,team_high)=($1,$2,$3)) AS saved`,keys);
       if(state.saved)outcome='existing';
       else if(state.latest!==page.id || scheduleFreshnessReason(source.fetchedAt,state.cutoff) ||

@@ -39,7 +39,7 @@ export async function runCycle(page,bundle,registryUrl) {
   operations.pathname='/dota_operations_stage';
   const startedAt=new Date().toISOString();
   const cycle=await readSnapshot(operations.href,async db=>{
-    const {rows:[head]}=await db.query('SELECT revision::text FROM operations_sync.receipts ORDER BY revision DESC LIMIT 1');
+    const {rows:[head]}=await db.query('SELECT revision::text FROM operations_sync.receipts AS receipt ORDER BY receipt.revision DESC LIMIT 1');
     assert(head,'missing operational revision');
     const found=await findFirstPairs(db,page==='latest'?null:page);
     const inputs=[];

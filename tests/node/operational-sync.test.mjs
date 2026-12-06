@@ -1,7 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import pg from 'pg';
-import {changesFor,syncTable} from '../../tools/research/sync-operational-copy.mjs';
+import {changesFor,readLatestOperationalReceipt,syncTable} from '../../tools/research/sync-operational-copy.mjs';
+
+test('reads the newest numeric receipt across decimal boundaries and returns its exact ID as text',
+  {skip:!process.env.OPERATIONS_SYNC_TEST_DATABASE_URL},async()=>{
+    const db=new pg.Client({connectionString:process.env.OPERATIONS_SYNC_TEST_DATABASE_URL});
+    try {
+      await db.connect();
+      await db.query('CREATE TEMP TABLE receipts(revision bigint PRIMARY KEY,tables jsonb)');
+      const temp={query:statement=>db.query(statement.replace('operations_sync.receipts','pg_temp.receipts'))};
+      assert.equal(await readLatestOperationalReceipt(temp),undefined);
+      for (const id of ['9','10','99','100','9007199254740993']) {
+        await db.query('INSERT INTO pg_temp.receipts VALUES ($1,jsonb_build_object(\'id\',$1::bigint::text))',[id]);
+        assert.deepEqual(await readLatestOperationalReceipt(temp),{revision:id,tables:{id}});
+      }
+    } finally {await db.end();}
+});
 
 const one=row=>new Map([['1',row]]);
 test('descriptive metadata only advances on a newer source clock',()=>{

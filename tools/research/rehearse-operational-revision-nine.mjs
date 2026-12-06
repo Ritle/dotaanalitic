@@ -5,7 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import pg from 'pg';
 import {derived, operationalFields, sessionSettings, fingerprint} from './operational-copy-projection.mjs';
-import {operationalIndex, summarizeEntries, syncTable} from './sync-operational-copy.mjs';
+import {operationalIndex, readLatestOperationalReceipt, summarizeEntries, syncTable} from './sync-operational-copy.mjs';
 
 const schedule = 'upcoming_source_observations';
 const readiness = 'bo3_readiness_observations';
@@ -77,7 +77,7 @@ try {
   for (const client of [source,remote]) await client.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
   await copy.query('BEGIN');
   for (const client of [source,remote,copy]) await client.query(sessionSettings);
-  const receipt = (await remote.query('SELECT revision::text,tables FROM operations_sync.receipts ORDER BY revision DESC LIMIT 1')).rows[0];
+  const receipt = await readLatestOperationalReceipt(remote);
   assert.equal(receipt.revision,'9');
   await cloneProjections(remote,copy);
   await remote.query('ROLLBACK');
