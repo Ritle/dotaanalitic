@@ -1,0 +1,22 @@
+{
+  "format": "acl-china-pc1-player-cards-v1",
+  "checkedDateMoscow": "2026-12-06",
+  "valveLeagueId": "19575",
+  "scope": "retrospective_descriptive",
+  "maps": 46,
+  "playerSlots": 460,
+  "verifiedSteam32Accounts": 69,
+  "playerCardsChecked": 69,
+  "appearancesExpected": 460,
+  "appearancesReturned": 460,
+  "unresolvedAccounts": 0,
+  "canonicalProjectionDifferences": 0,
+  "missingAppearances": 0,
+  "unexpectedAppearances": 0,
+  "identityProofDifferences": 0,
+  "reviewedSide": {
+    "mapId": "8794593044",
+    "incompleteCardRowsBeforeFix": 10,
+    "incompleteCardRowsAfterFix": 0
+  }
+}

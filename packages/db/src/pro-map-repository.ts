@@ -27,16 +27,16 @@ export class ProMapRepository {
     return this.db.transaction().setIsolationLevel('repeatable read').execute(async trx=>{
       const table=kind==='teams'?'teams':'players';
       if(!(await sql`SELECT id FROM ${sql.table(table)} WHERE id=${id}`.execute(trx)).rows.length)return null;
-      const includeReviewedTeams=kind==='teams',teams=mapTeamIds(includeReviewedTeams);
-      const target=includeReviewedTeams?sql`(${teams.radiant}=${id} OR ${teams.dire}=${id})`:sql`EXISTS (
+      const teams=mapTeamIds(true);
+      const target=kind==='teams'?sql`(${teams.radiant}=${id} OR ${teams.dire}=${id})`:sql`EXISTS (
         SELECT 1 FROM match_players p WHERE p.match_id=m.id AND (p.player_id=${id} OR p.source_account_id::text IN (
           SELECT external_account_id FROM player_account_evidence WHERE player_id=${id}
           UNION SELECT external_account_id FROM player_external_accounts WHERE player_id=${id}
           UNION SELECT opendota_account_id::text FROM players WHERE id=${id})))`;
-      const inventory=await readProMapInventory(trx,target,query.fromAt,query.cutoffAt,snapshotAt,{includeReviewedTeams});
+      const inventory=await readProMapInventory(trx,target,query.fromAt,query.cutoffAt,snapshotAt,{includeReviewedTeams:true});
       if(!inventory)return {status:'unavailable' as const,reason:'WINDOW_TOO_LARGE' as const,maxCandidates:5000 as const,message:'В окне больше 5000 карт. Уточните начальную дату.'};
       const unattributed=(await sql<{n:string}>`SELECT count(*)::text AS n FROM matches m
-        ${includeReviewedTeams?reviewedMapTeamsJoin(snapshotAt):sql``} WHERE m.is_pro IS TRUE AND m.started_at<${query.cutoffAt}::timestamptz
+        ${reviewedMapTeamsJoin(snapshotAt)} WHERE m.is_pro IS TRUE AND m.started_at<${query.cutoffAt}::timestamptz
         AND (${query.fromAt??null}::timestamptz IS NULL OR m.started_at>=${query.fromAt??null}::timestamptz)
         AND (${teams.radiant} IS NULL OR ${teams.dire} IS NULL)`.execute(trx)).rows[0]!.n;
       return selectProMaps(kind,id,query,snapshotAt,inventory.candidates,inventory.registry,inventory.evidence,inventory.identityRevision,Number(unattributed));

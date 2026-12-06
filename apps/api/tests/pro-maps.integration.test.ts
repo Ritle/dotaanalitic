@@ -2,7 +2,7 @@ import {randomBytes} from 'node:crypto';
 import {beforeAll,afterAll,expect,test} from 'vitest';
 import type {FastifyInstance} from 'fastify';
 import {ProMapReportSchema,ProMapResponseSchema} from '@dota/contracts';
-import {sql,IdentityRepository} from '@dota/db';
+import {sql,IdentityRepository,MatchContextRepository} from '@dota/db';
 import {testDatabase} from '../../../tests/helpers/postgres.js';
 import {seedProMaps} from '../../../tests/helpers/pro-maps.js';
 import {catalogTeamId,catalogPlayerId} from '../../../tests/helpers/catalog.js';
@@ -72,4 +72,35 @@ test('oversized candidate windows are unavailable and never silently truncated i
   await sql`INSERT INTO matches(id,started_at,is_pro,radiant_win,duration_seconds,radiant_team_id)
     SELECT 100000+n,'2025-01-01'::timestamptz,true,true,1800,${catalogTeamId}::bigint FROM generate_series(1,5001) n`.execute(database.db);
   const response=ProMapResponseSchema.parse((await get()).json());expect(response).toMatchObject({status:'unavailable',reason:'WINDOW_TOO_LARGE',maxCandidates:5000});
+});
+test('player cards use reviewed organization sides and suppress them when the evidence conflicts',async()=>{
+  const matchId='8102',opponentId='9007199254740994';
+  await sql`INSERT INTO matches(id,started_at,duration_seconds,radiant_win,is_pro,radiant_team_id)
+    VALUES(${matchId},'2024-03-01T12:00:00Z',1800,true,true,${catalogTeamId})`.execute(database.db);
+  await sql`INSERT INTO match_players(match_id,player_slot,side,hero_id,source_account_id)
+    VALUES(${matchId},1,'radiant',1,1001),(${matchId},128,'dire',1,1005)`.execute(database.db);
+  const context=new MatchContextRepository(database.db);
+  const observation={
+    matchId,fact:{field:'teams' as const,value:{radiantTeamId:catalogTeamId,direTeamId:opponentId}},
+    eventAt:null,knownAt:null,fetchedAt:'2026-10-31T00:00:00.000Z',provider:'synthetic',
+    providerRecordId:null,evidenceRef:'synthetic:reviewed-sides',adapterVersion:'synthetic-v1',
+    availability:'retrospective_fact' as const,earliestStage:'post_match' as const,reviewState:'accepted' as const
+  };
+  await context.append(observation);
+  const bounds='fromAt=2024-03-01T00:00:00.000Z&cutoffAt=2024-03-02T00:00:00.000Z';
+  const player=async(offset:bigint,filter='')=>{
+    const id=String(BigInt(catalogPlayerId)+offset);
+    return ProMapReportSchema.parse((await get(bounds+filter,`/api/v1/players/${id}/matches`)).json());
+  };
+  expect((await player(1n,'&opponentId='+opponentId)).maps[0]).toMatchObject({
+    matchId,side:'radiant',organizationId:catalogTeamId,opponentId,won:true
+  });
+  expect((await player(5n)).maps[0]).toMatchObject({
+    matchId,side:'dire',organizationId:opponentId,opponentId:catalogTeamId,won:false
+  });
+  await context.append({...observation,reviewState:'conflict',evidenceRef:'synthetic:contested-sides'});
+  expect((await player(1n,'&opponentId='+opponentId)).summary.nRaw).toBe(0);
+  expect((await player(5n)).maps[0]).toMatchObject({
+    matchId,side:'dire',organizationId:null,opponentId:catalogTeamId,won:false
+  });
 });
