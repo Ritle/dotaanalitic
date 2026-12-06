@@ -9,6 +9,7 @@ import {sourceConnection} from '../../../scripts/lib/local-restore-drill.mjs';
 import {baselineDigest,previewSeries} from './state.mjs';
 import {verifyPackage,planSeries} from './series-plan.mjs';
 import {bindPandaMeeting} from './bind-panda.mjs';
+import {verifySideSources,inspectReviewedSide} from './reviewed-side.mjs';
 
 const root=fileURLToPath(new URL('../../../',import.meta.url));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -51,7 +52,12 @@ async function loadInputs(){
   const addendum=await json(addendumPath);
   const plans=[...decision.ready,{...addendum.series,observedAt:addendum.sources.pandaScore.observedAt,evidenceSha256:manifest.files[addendumPath].sha256}];
   const pandaPath='s108-acl-series-membership-pc2-20261206-r1.json';
-  return {pkg,manifest,plans,protocols,batches,panda:await json(pandaPath),pandaSha:manifest.files[pandaPath].sha256};
+  const panda=await json(pandaPath);
+  const html=await bytes('sources/dotascore.html'), demo=await bytes('sources/valve-demo-summary.json');
+  assert.equal(sha(html),panda.sources.dotaScore.sha256);
+  assert.equal(sha(demo),panda.valveReplay.summarySha256);
+  const sidePlayers=verifySideSources(html,JSON.parse(demo));
+  return {pkg,manifest,plans,protocols,batches,panda,pandaSha:manifest.files[pandaPath].sha256,sidePlayers};
 }
 
 // Map 8793172904 predates this import. Only its series link and revision metadata may change.
@@ -166,6 +172,13 @@ export async function runImport(url,mode){
       const initial=await preview();
       if(initial.status==='already_verified'){
         await verifyCompleted(tx,inputs,initial);
+        const side=await inspectReviewedSide(tx,inputs);
+        if(!side.present){
+          if(mode==='check')return {status:'ready_to_record_side',maps:46,newMaps:0};
+          await new MatchContextRepository(tx).append(side.observation);
+          assert((await inspectReviewedSide(tx,inputs)).present,'ACL_SIDE_NOT_RECORDED');
+          return {status:'side_recorded',maps:46,newMaps:0};
+        }
         return {status:'already_verified',maps:46,newMaps:0};
       }
       assert.equal(initial.planSha256,expectedPlan,'ACL_PREVIEW_CHANGED');
@@ -174,6 +187,9 @@ export async function runImport(url,mode){
       assert.equal(before.baseline,'0518111c9536983d5178c525945d072f35cb04457a2cd111738ee40652c168fa','ACL_EXISTING_MAP_CHANGED');
       if(mode==='check')return {status:'ready_to_import',missingMaps:initial.missingBaseMaps.length};
       await applyBatch(tx,inputs);
+      const side=await inspectReviewedSide(tx,inputs);
+      if(!side.present)await new MatchContextRepository(tx).append(side.observation);
+      assert((await inspectReviewedSide(tx,inputs)).present,'ACL_SIDE_NOT_RECORDED');
       assert.deepEqual((await overlapState(tx)).protected, before.protected, 'ACL_EXISTING_FACTS_CHANGED');
       const finished=await preview();
       await verifyCompleted(tx,inputs,finished);

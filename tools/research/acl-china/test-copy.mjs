@@ -57,6 +57,14 @@ try{
     assert.equal((await c.query('SELECT count(*)::int AS n FROM matches')).rows[0].n,before+36);
     const repeat=await runImport(target.href,'apply');
     assert.equal(repeat.status,'already_verified');
+    const side=await c.query(`SELECT m.dire_team_id, o.value->>'direTeamId' AS reviewed
+      FROM matches m JOIN match_field_observations o ON o.match_id=m.id
+      JOIN teams t ON t.id::text=o.value->>'direTeamId' AND t.opendota_team_id=9894442
+      WHERE m.id=8794593044 AND o.field_name='context.teams' AND o.provider='dotascore'
+      AND o.review_state='accepted' AND o.earliest_stage='post_match' AND o.known_at IS NULL`);
+    assert.equal(side.rowCount,1);
+    assert.equal(side.rows[0].dire_team_id,null);
+    assert.equal((await runImport(target.href,'check')).status,'already_verified');
     console.log(JSON.stringify({applied,repeat,driftRejected:true,rollbackVerified:true}));
   }finally{await c.end();}
 }finally{
