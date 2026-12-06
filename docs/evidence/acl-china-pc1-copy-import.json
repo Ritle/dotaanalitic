@@ -1,0 +1,25 @@
+{
+  "format": "acl-pc1-import-rehearsal-v1",
+  "backupSha256": "d90eddd3734c0499d2ae862d8d05115ff216d3fe4898fdec0503683aa03641f6",
+  "workingWrites": 0,
+  "finalStatus": "already_verified",
+  "confirmedMaps": 44,
+  "confirmedGroups": 25,
+  "repeatNewRevisions": 0,
+  "allDisplayedVerified": true,
+  "proofRollback": "passed",
+  "imported": 36,
+  "existing": "8793172904",
+  "linked": {
+    "maps": 46,
+    "linked": 46,
+    "existing_series": "1092934"
+  },
+  "acceptedDuplicates": 37,
+  "pandaRepeatWrites": 0,
+  "r5Status": "ready",
+  "proposedRevisions": 44,
+  "protectedFields": true,
+  "repeatStateIdentical": true,
+  "cloneRemoved": true
+}
