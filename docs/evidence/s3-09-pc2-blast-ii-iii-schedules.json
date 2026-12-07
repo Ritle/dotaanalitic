@@ -1,0 +1,346 @@
+{
+  "format": "bo3-blast-2025-organizer-schedules-v1",
+  "editions": [
+    {
+      "name": "BLAST SLAM II",
+      "openDotaLeagueId": "17417",
+      "pandaScoreEditionId": "8980",
+      "schedule": "https://blast.tv/dota/tournaments/blast-slam-ii/series?view=results",
+      "formatSource": "https://blast.tv/dota/news/blast-slam-II-guide",
+      "rows": [
+        {
+          "date": "2025-02-09",
+          "stage": "Grand Final",
+          "format": 5
+        },
+        {
+          "date": "2025-02-08",
+          "stage": "Semi Final 2",
+          "format": 3,
+          "blastSeriesKey": "9c29874e",
+          "mapId": "8165439859"
+        },
+        {
+          "date": "2025-02-08",
+          "stage": "Semi Final 1",
+          "format": 3,
+          "blastSeriesKey": "96a3a466",
+          "mapId": "8165034195"
+        },
+        {
+          "date": "2025-02-07",
+          "stage": "Quarter Final 2",
+          "format": 3,
+          "blastSeriesKey": "045e1a5e",
+          "mapId": "8163850148"
+        },
+        {
+          "date": "2025-02-07",
+          "stage": "Quarter Final 1",
+          "format": 3,
+          "blastSeriesKey": "e4c36663",
+          "mapId": "8163474975"
+        },
+        {
+          "date": "2025-02-06",
+          "stage": "Round 2 Match 2",
+          "format": 3,
+          "blastSeriesKey": "d50e37b6",
+          "mapId": "8162405860"
+        },
+        {
+          "date": "2025-02-06",
+          "stage": "Round 2 Match 1",
+          "format": 3,
+          "blastSeriesKey": "050289ef",
+          "mapId": "8162009134"
+        },
+        {
+          "date": "2025-02-05",
+          "stage": "Round 1 Match 2",
+          "format": 3,
+          "blastSeriesKey": "441f83ac",
+          "mapId": "8160957815"
+        },
+        {
+          "date": "2025-02-05",
+          "stage": "Round 1 Match 1",
+          "format": 3,
+          "blastSeriesKey": "b309ae3f",
+          "mapId": "8160739649"
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group A · Match: #10",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group B · Match: #10",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group B · Match: #9",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group A · Match: #9",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group A · Match: #8",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group B · Match: #8",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group A · Match: #7",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group B · Match: #7",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group B · Match: #6",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group A · Match: #6",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group B · Match: #5",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group A · Match: #5",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group A · Match: #4",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group B · Match: #4",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group B · Match: #3",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group A · Match: #3",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group B · Match: #2",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group A · Match: #2",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group A · Match: #1",
+          "format": 1
+        },
+        {
+          "date": "2025-02-04",
+          "stage": "Group B · Match: #1",
+          "format": 1
+        }
+      ]
+    },
+    {
+      "name": "BLAST SLAM III",
+      "openDotaLeagueId": "17418",
+      "pandaScoreEditionId": "9267",
+      "schedule": "https://blast.tv/dota/tournaments/blast-slam-iii/series",
+      "formatSource": "https://liquipedia.net/dota2/BLAST/Slam/3",
+      "rows": [
+        {
+          "date": "2025-05-11",
+          "stage": "Grand Final",
+          "format": 5
+        },
+        {
+          "date": "2025-05-10",
+          "stage": "Semi Final 2",
+          "format": 3,
+          "blastSeriesKey": "7a729490",
+          "mapId": "8288110586"
+        },
+        {
+          "date": "2025-05-10",
+          "stage": "Semi Final 1",
+          "format": 3,
+          "blastSeriesKey": "a7ba944d",
+          "mapId": "8287784252"
+        },
+        {
+          "date": "2025-05-09",
+          "stage": "Quarter Final 2",
+          "format": 3,
+          "blastSeriesKey": "b49d7c3c",
+          "mapId": "8286655511"
+        },
+        {
+          "date": "2025-05-09",
+          "stage": "Quarter Final 1",
+          "format": 3,
+          "blastSeriesKey": "0e3de07f",
+          "mapId": "8286388744"
+        },
+        {
+          "date": "2025-05-08",
+          "stage": "Round 2 Match 2",
+          "format": 3,
+          "blastSeriesKey": "72d4d630",
+          "mapId": "8285493861"
+        },
+        {
+          "date": "2025-05-08",
+          "stage": "Round 2 Match 1",
+          "format": 3,
+          "blastSeriesKey": "b5425495",
+          "mapId": "8285119302"
+        },
+        {
+          "date": "2025-05-07",
+          "stage": "Round 1 Match 2",
+          "format": 3,
+          "blastSeriesKey": "6d11a1c9",
+          "mapId": "8284211318"
+        },
+        {
+          "date": "2025-05-07",
+          "stage": "Round 1 Match 1",
+          "format": 3,
+          "blastSeriesKey": "80bc0493",
+          "mapId": "8283895051"
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group B · Match: #10",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group A · Match: #10",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group A · Match: #9",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group B · Match: #9",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group A · Match: #8",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group B · Match: #8",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group A · Match: #7",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group B · Match: #7",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group B · Match: #6",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group A · Match: #6",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group A · Match: #5",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group B · Match: #5",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group A · Match: #4",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group B · Match: #4",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group A · Match: #3",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group B · Match: #3",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group B · Match: #2",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group A · Match: #2",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group A · Match: #1",
+          "format": 1
+        },
+        {
+          "date": "2025-05-06",
+          "stage": "Group B · Match: #1",
+          "format": 1
+        }
+      ]
+    }
+  ],
+  "protectionNote": "Search-result URLs exposed placement information for both editions. Keep both out of untouched evaluation. No scores or team names are retained."
+}
