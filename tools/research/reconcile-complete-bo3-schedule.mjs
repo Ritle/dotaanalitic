@@ -6,13 +6,13 @@ import {pinned, sha} from './research-inputs.mjs';
 
 const priorSha = '0d852c024553478680c3a72dd8ce50fc62d429907262d93fa63ceb969819d67d';
 const catalogSha = 'e3bb729eb94e6220bc28b419086c8de0a2a1ec6ab8c7f938ef7a8c8865b8d471';
-export function countStageFormats(schedule, event, stages, timeZone) {
+export function countStageFormats(schedule, event, stages, timeZone, includeBo1=false) {
   const localDay = new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'});
   // The host's last calendar day extends past midnight UTC.
-  const formats = stages.map(stageId => ({stageId,bo2:0,bo3:0,bo5:0}));
+  const formats = stages.map(stageId => ({stageId,...(includeBo1 ? {bo1:0} : {}),bo2:0,bo3:0,bo5:0}));
   for (const m of schedule.rows) {
     const stage = formats.find(f => f.stageId === m.stage);
-    assert(stage && [2,3,5].includes(m.format) && m.status==='finished' && m.forfeit===false);
+    assert(stage && Number.isInteger(m.format) && Object.hasOwn(stage,'bo'+m.format) && m.status==='finished' && m.forfeit===false);
     assert(Date.parse(m.beginAt)<Date.parse(m.endAt) && localDay.format(new Date(m.beginAt))>=event.start &&
       localDay.format(new Date(m.endAt))<=event.end,'Meeting outside edition dates');
     stage['bo'+m.format]++;
@@ -42,7 +42,7 @@ export async function reconcileCompleteSchedule(policy, argv) {
   const scope = policy.selectScope?.(entry.stages,fullSchedule,leagueMaps,event);
   const maps = scope?.maps ?? leagueMaps;
   const meetings = scope?.meetings ?? fullSchedule;
-  const formats = countStageFormats(meetings,event,stages,policy.timeZone);
+  const formats = countStageFormats(meetings,event,stages,policy.timeZone,policy.includeBo1);
   const source = {leagueId,edition,name:event.name,stages:{total:stages.length,rows:scope?.stages ?? entry.stages},meetings};
   const review = reviewEdition(source,{leagueId,edition,stages},maps,{leagueId,candidateSeriesIds:[]},registry.inventory);
   assert(review.stages.every(s => !s.technicalBo3 && !s.unfinishedOrLate));
