@@ -1,0 +1,702 @@
+{
+  "format": "germany-2020-bracket-review-v1",
+  "pins": {
+    "calendar": [
+      ".tools/pc2-capacity-2020.json",
+      "a8868fc105d27d6575e97b55c3f20ff19d609bd2171b033dac01795d2c6dde47"
+    ],
+    "panel": [
+      ".tools/s309-bo3-independent-capacity-20261207-r1.json",
+      "7b4c3f00763bef334f4808e13071f9d0007e63a650d25dad24a1059a7422a110"
+    ],
+    "group": [
+      ".tools/germany-bracket-4888-r1.json",
+      "65661f87b05b93af2729c415d62bf48c7032ed88037695a33c4e8f25077f2066"
+    ],
+    "playoff": [
+      ".tools/germany-bracket-4908-r1.json",
+      "9fc72b561e3954e38a4dd7ed913ec02e727e4145d0301a1601d5b8dccef8e471"
+    ],
+    "edges": [
+      ".tools/germany-bracket-4908-edges-r1.json",
+      "9d541b6d82b0fb6460a85ebcec6a01722d74faee41d3fea3c119ae62e8b6b237"
+    ]
+  },
+  "sources": {
+    "valve": {
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=12436&delay_seconds=0",
+      "sha256": "330ed66472883574fdb3705206a983e323886050c27e700df0b1357d720fa9e3",
+      "at": "2026-11-26T15:04:23.693Z"
+    },
+    "openDota": {
+      "url": "https://api.opendota.com/api/explorer?sql=SELECT+m.match_id%3A%3Atext%2Cm.series_id%3A%3Atext%2Cm.series_type%2Cm.leagueid%2Cm.start_time%3A%3Atext%2Cm.duration%2Cm.radiant_team_id%3A%3Atext%2Cm.dire_team_id%3A%3Atext%2Cr.name+AS+radiant_name%2Cd.name+AS+dire_name%2Ccount%28*%29+over%28%29%3A%3Aint+AS+total+FROM+matches+m+LEFT+JOIN+teams+r+ON+r.team_id%3Dm.radiant_team_id+LEFT+JOIN+teams+d+ON+d.team_id%3Dm.dire_team_id+WHERE+m.leagueid+IN+%2811517%2C12245%2C12436%2C12548%29+ORDER+BY+m.match_id+LIMIT+5000",
+      "sha256": "047ddb49645f744c388ed2885a5f8e402d2e672e1bc2d22236204c2a8e216a96",
+      "at": "2026-11-26T15:04:20.141Z"
+    },
+    "schedule": [
+      {
+        "url": "https://api.pandascore.co/dota2/matches?filter%5Bserie_id%5D=3026&sort=id&per_page=100&page=1",
+        "fetchedAt": "2026-11-26T15:04:31.083Z",
+        "rawSha256": "cebc05f1e9131c34091d1cfbe48f448f29559426832c13afe6bf8b11fdeffc46"
+      }
+    ],
+    "stagePages": [
+      {
+        "provider": "pandascore",
+        "adapterVersion": "pandascore-schedule-audit-v1",
+        "endpoint": "/tournaments/4888/brackets?sort=-id&page=1&per_page=100",
+        "fetchedAt": "2026-12-07T01:18:36.278Z",
+        "knownAt": null,
+        "payloadSha256": "7657369769364c79c0b9e39be7de831bbc0c5c856a580b32b2ccb596050ee910",
+        "attempts": 1,
+        "rateLimitRemaining": 990
+      },
+      {
+        "provider": "pandascore",
+        "adapterVersion": "pandascore-schedule-audit-v1",
+        "endpoint": "/tournaments/4908/brackets?sort=-id&page=1&per_page=100",
+        "fetchedAt": "2026-12-07T01:18:39.452Z",
+        "knownAt": null,
+        "payloadSha256": "bff58d5bfcd9f8ba2bf1cdc8607dc9875148dcefaa3c9c04809834d6edd5a55f",
+        "attempts": 1,
+        "rateLimitRemaining": 989
+      }
+    ],
+    "playoffReferences": {
+      "provider": "pandascore",
+      "adapterVersion": "pandascore-schedule-audit-v1",
+      "endpoint": "/tournaments/4908/brackets?sort=-id&page=1&per_page=100",
+      "fetchedAt": "2026-12-07T01:19:10.587Z",
+      "knownAt": null,
+      "payloadSha256": "151c32186af0d2cdddba6eee7650021bf0be34a034444a81041c26e62bb21a5a",
+      "attempts": 1,
+      "rateLimitRemaining": 988
+    }
+  },
+  "records": [
+    {
+      "meetingId": "572499",
+      "stage": 4888,
+      "mapIds": [
+        "5644313409",
+        "5644420232"
+      ],
+      "seriesIds": [
+        "486994"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572500",
+      "stage": 4888,
+      "mapIds": [
+        "5644524719",
+        "5644626111"
+      ],
+      "seriesIds": [
+        "487032"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572501",
+      "stage": 4888,
+      "mapIds": [
+        "5645454664",
+        "5645568048",
+        "5645704332"
+      ],
+      "seriesIds": [
+        "487216"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572502",
+      "stage": 4888,
+      "mapIds": [
+        "5645794839",
+        "5645920746"
+      ],
+      "seriesIds": [
+        "487246"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572503",
+      "stage": 4888,
+      "mapIds": [
+        "5646011608",
+        "5646120280"
+      ],
+      "seriesIds": [
+        "487299"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572504",
+      "stage": 4888,
+      "mapIds": [
+        "5646857322",
+        "5646958088"
+      ],
+      "seriesIds": [
+        "487473"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572505",
+      "stage": 4888,
+      "mapIds": [
+        "5647080796",
+        "5647216127"
+      ],
+      "seriesIds": [
+        "487483"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572506",
+      "stage": 4888,
+      "mapIds": [
+        "5647318494",
+        "5647411902"
+      ],
+      "seriesIds": [
+        "487526"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572545",
+      "stage": 4888,
+      "mapIds": [
+        "5649863884",
+        "5649964618"
+      ],
+      "seriesIds": [
+        "488025"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572546",
+      "stage": 4888,
+      "mapIds": [
+        "5650042103",
+        "5650142829"
+      ],
+      "seriesIds": [
+        "488062"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572547",
+      "stage": 4888,
+      "mapIds": [
+        "5650986568",
+        "5651111603"
+      ],
+      "seriesIds": [
+        "488330"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572548",
+      "stage": 4888,
+      "mapIds": [
+        "5651227760",
+        "5651359616"
+      ],
+      "seriesIds": [
+        "488379"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572549",
+      "stage": 4888,
+      "mapIds": [
+        "5651445432",
+        "5651527300"
+      ],
+      "seriesIds": [
+        "488420"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572550",
+      "stage": 4888,
+      "mapIds": [
+        "5652528739",
+        "5652625971",
+        "5652740577"
+      ],
+      "seriesIds": [
+        "488726"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572551",
+      "stage": 4888,
+      "mapIds": [
+        "5652874521",
+        "5652969500",
+        "5653053919"
+      ],
+      "seriesIds": [
+        "488820"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572552",
+      "stage": 4888,
+      "mapIds": [
+        "5653142227",
+        "5653210988",
+        "5653244631"
+      ],
+      "seriesIds": [
+        "488938"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572553",
+      "stage": 4888,
+      "mapIds": [
+        "5655335526",
+        "5655427314",
+        "5655501543"
+      ],
+      "seriesIds": [
+        "489378"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572554",
+      "stage": 4888,
+      "mapIds": [
+        "5655584019",
+        "5655666196"
+      ],
+      "seriesIds": [
+        "489437"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572555",
+      "stage": 4888,
+      "mapIds": [
+        "5656326030",
+        "5656438498",
+        "5656502569"
+      ],
+      "seriesIds": [
+        "489593",
+        "489610"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "split_series_ids"
+    },
+    {
+      "meetingId": "572556",
+      "stage": 4888,
+      "mapIds": [
+        "5656647296",
+        "5656734434",
+        "5656805674"
+      ],
+      "seriesIds": [
+        "489629"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572557",
+      "stage": 4888,
+      "mapIds": [
+        "5656864436",
+        "5656940987",
+        "5656984992"
+      ],
+      "seriesIds": [
+        "489693"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572558",
+      "stage": 4888,
+      "mapIds": [
+        "5657590842",
+        "5657693058",
+        "5657771104"
+      ],
+      "seriesIds": [
+        "489906"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572559",
+      "stage": 4888,
+      "mapIds": [
+        "5657869665",
+        "5657983086"
+      ],
+      "seriesIds": [
+        "489950"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572560",
+      "stage": 4888,
+      "mapIds": [
+        "5658051669",
+        "5658135140"
+      ],
+      "seriesIds": [
+        "489998"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572561",
+      "stage": 4888,
+      "mapIds": [
+        "5660366645",
+        "5660457746"
+      ],
+      "seriesIds": [
+        "490622"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572562",
+      "stage": 4888,
+      "mapIds": [
+        "5660582491",
+        "5660709534"
+      ],
+      "seriesIds": [
+        "490673"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572563",
+      "stage": 4888,
+      "mapIds": [
+        "5660786161",
+        "5660907239"
+      ],
+      "seriesIds": [
+        "490719"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572564",
+      "stage": 4888,
+      "mapIds": [
+        "5661944699",
+        "5662058221"
+      ],
+      "seriesIds": [
+        "491056"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572565",
+      "stage": 4888,
+      "mapIds": [
+        "5662147624",
+        "5662307607"
+      ],
+      "seriesIds": [
+        "491120"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572566",
+      "stage": 4888,
+      "mapIds": [
+        "5662404469",
+        "5662511001"
+      ],
+      "seriesIds": [
+        "491182"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572567",
+      "stage": 4888,
+      "mapIds": [
+        "5664577929",
+        "5664677667",
+        "5664775564"
+      ],
+      "seriesIds": [
+        "491812",
+        "491843"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "split_series_ids"
+    },
+    {
+      "meetingId": "572568",
+      "stage": 4888,
+      "mapIds": [
+        "5664882954",
+        "5664987638",
+        "5665051622"
+      ],
+      "seriesIds": [
+        "491866"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572569",
+      "stage": 4888,
+      "mapIds": [
+        "5665120927",
+        "5665194183",
+        "5665261798"
+      ],
+      "seriesIds": [
+        "491942"
+      ],
+      "pandaBracket": "stage_listing",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572986",
+      "stage": 4908,
+      "mapIds": [
+        "5669000737",
+        "5669083367",
+        "5669141870"
+      ],
+      "seriesIds": [
+        "492896"
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572987",
+      "stage": 4908,
+      "mapIds": [
+        "5670450898",
+        "5670533422",
+        "5670607532"
+      ],
+      "seriesIds": [
+        "493286"
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572988",
+      "stage": 4908,
+      "mapIds": [
+        "5668713947",
+        "5668809412",
+        "5668907457"
+      ],
+      "seriesIds": [
+        "492814"
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572989",
+      "stage": 4908,
+      "mapIds": [
+        "5670212972",
+        "5670334914"
+      ],
+      "seriesIds": [
+        "493206"
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572990",
+      "stage": 4908,
+      "mapIds": [
+        "5675840157",
+        "5675969871"
+      ],
+      "seriesIds": [
+        "494663"
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572991",
+      "stage": 4908,
+      "mapIds": [
+        "5676056864",
+        "5676137940"
+      ],
+      "seriesIds": [
+        "494738"
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572992",
+      "stage": 4908,
+      "mapIds": [
+        "5679008610",
+        "5679127679"
+      ],
+      "seriesIds": [
+        "495336"
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572993",
+      "stage": 4908,
+      "mapIds": [
+        "5671860117",
+        "5671958835",
+        "5672036135"
+      ],
+      "seriesIds": [
+        "493719"
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572994",
+      "stage": 4908,
+      "mapIds": [
+        "5672119006",
+        "5672190137"
+      ],
+      "seriesIds": [
+        "493815"
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572995",
+      "stage": 4908,
+      "mapIds": [
+        "5677367000",
+        "5677422607"
+      ],
+      "seriesIds": [
+        "495068"
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572996",
+      "stage": 4908,
+      "mapIds": [
+        "5677173155",
+        "5677272676"
+      ],
+      "seriesIds": [
+        "495008"
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572997",
+      "stage": 4908,
+      "mapIds": [
+        "5678767892",
+        "5678917339"
+      ],
+      "seriesIds": [
+        "495287"
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only"
+    },
+    {
+      "meetingId": "572998",
+      "stage": 4908,
+      "mapIds": [
+        "5680873533",
+        "5680961940"
+      ],
+      "seriesIds": [
+        "495708"
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only"
+    }
+  ],
+  "summary": {
+    "played": 46,
+    "nativeLists": 44,
+    "split": 2,
+    "linkedPlayoffBo3": 13,
+    "nativeNodes": 0,
+    "independentlyAdmitted": 0
+  }
+}
