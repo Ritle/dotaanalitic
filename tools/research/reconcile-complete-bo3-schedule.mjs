@@ -34,13 +34,16 @@ export async function reconcileCompleteSchedule(policy, argv) {
   assert.deepEqual([entry.league,entry.name],policy.catalogEntry);
   const archivePins = Object.entries(prior.inputs).filter(([name]) => name.startsWith('.tools/bo3-historical-map-metadata-'));
   assert.equal(archivePins.length,3);
-  const maps = (await Promise.all(archivePins.map(([p,h]) => pinned(p,h)))).flatMap(a => a.rows)
+  const leagueMaps = (await Promise.all(archivePins.map(([p,h]) => pinned(p,h)))).flatMap(a => a.rows)
     .filter(m => String(m.leagueid)===leagueId);
   const archived = archivedReport ? JSON.parse(await readFile(archivedReport)) : null;
-  const meetings = archived ? archived.schedule : await pinned('.tools/bo3-2025-panda-'+edition+'.json',scheduleSha);
-  assert.equal(sha(JSON.stringify(meetings)+'\n'),scheduleSha);
+  const fullSchedule = archived ? archived.schedule : await pinned('.tools/bo3-2025-panda-'+edition+'.json',scheduleSha);
+  assert.equal(sha(JSON.stringify(fullSchedule)+'\n'),scheduleSha);
+  const scope = policy.selectScope?.(entry.stages,fullSchedule,leagueMaps,event);
+  const maps = scope?.maps ?? leagueMaps;
+  const meetings = scope?.meetings ?? fullSchedule;
   const formats = countStageFormats(meetings,event,stages,policy.timeZone);
-  const source = {leagueId,edition,name:event.name,stages:{total:stages.length,rows:entry.stages},meetings};
+  const source = {leagueId,edition,name:event.name,stages:{total:stages.length,rows:scope?.stages ?? entry.stages},meetings};
   const review = reviewEdition(source,{leagueId,edition,stages},maps,{leagueId,candidateSeriesIds:[]},registry.inventory);
   assert(review.stages.every(s => !s.technicalBo3 && !s.unfinishedOrLate));
   const binding = policy.bindParallel ? await policy.bindParallel(review,maps,registry.inventory,archived,meetings) :
@@ -54,7 +57,8 @@ export async function reconcileCompleteSchedule(policy, argv) {
     priorSha,catalogSha,scheduleSha,archivePins,cutoff:prior.cutoff,
     registrySha:prior.inputs[registryPath],registryObservedAt:registry.observedAt,stages:review.stages,formats,
     listed:meetings.total,playedBo3:rows.length,nativeMaps:mapIds.length,directlyExposed:rows.filter(r => r.directHit).length,
-    rows,schedule:meetings,independentlyAdmitted:0,registrationPerformed:false};
+    rows,schedule:fullSchedule,independentlyAdmitted:0,registrationPerformed:false};
+  if (scope) report.excludedStages=scope.excludedStages;
   if (policy.roundRobins) report.roundRobins = policy.roundRobins(meetings);
   if (binding.pairEvidence) report.pairEvidence = binding.pairEvidence;
   const bytes = JSON.stringify(report,null,2)+'\n';

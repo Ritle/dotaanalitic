@@ -1,5 +1,7 @@
 # Текущее состояние репозитория — Codex handoff
 
+**8 декабря · ПК 2 · S3-09.** Проверены девять из двенадцати расписаний. Все 187 BO3 пересекаются с реестром. Следующее издание — The International 2025. [Границы основной сетки FISSURE Universe 6](S3_09_PC2_TIER1_CALENDAR_SCREEN_20261207.md#fissure-universe-episode-6)
+
 **8 декабря · ПК 2 · S3-09.** Проверены восемь из двенадцати расписаний. Все 182 BO3 уже пересекались с реестром, включая 33 из Clavision. Следующая проверка — границы основной сетки FISSURE Universe: Episode 6. [Проверка Clavision](S3_09_PC2_TIER1_CALENDAR_SCREEN_20261207.md#clavision-masters-2025)
 
 **8 декабря · ПК 2 · S3-09.** У всех 17 BO3 Esports World Cup 2025 подтверждены пересечения в трёх пространствах ID. Сверены семь из двенадцати расписаний, 149 серий. Следующее из пяти оставшихся изданий — Clavision Masters 2025: Snow-Ruyi. [Сверка EWC](S3_09_PC2_TIER1_CALENDAR_SCREEN_20261207.md#esports-world-cup-2025)
