@@ -20,11 +20,14 @@ export const singapore = {league:'12906', played:17, selected:16, format:'singap
   includeUnscreened:true,
   omittedLeagues:[...calendar2020,'12906','12964','13228','13404','13503','13256'],
   schedulePin:['.tools/pc2-capacity-2021.json','2b7ac346f16ae345a89c4cdeeb6ad16cdc2ca141f62522ffb3a08487e1c429a9']};
-export const stockholm = {league:'14173', played:17, selected:7, format:'stockholm-2022-opening-history-v1',
-  includeUnscreened:true, omittedLeagues:[...singapore.omittedLeagues,'13994','14173','14391','14417','14388','14268'],
-  legacySeries:['641611','659110','659650','660711','661507'],
+const calendar2022 = {includeUnscreened:true,
+  omittedLeagues:[...singapore.omittedLeagues,'13994','14173','14391','14417','14388','14268'],
   schedulePin:['.tools/pc2-capacity-tier-crosscheck.json','45101b4bf9061b6868de543586692231339194b769293b885ea631ef54444c82'],
   teamPin:['.tools/pc2-capacity-2022.json','f03e3abd129ef92aed858514581d26dbd0f62ee54e05b32808136bcc3298b18d']};
+export const stockholm = {...calendar2022,league:'14173',played:17,selected:7,format:'stockholm-2022-opening-history-v1',
+  legacySeries:['641611','659110','659650','660711','661507']};
+export const ti2022 = {...calendar2022,league:'14268',played:18,selected:18,format:'ti-2022-opening-history-v1',
+  verifyArchivedSlots:true};
 const validId = x => typeof x === 'string' && /^[1-9]\d*$/.test(x);
 
 export async function targets(scope=epic) {
@@ -72,6 +75,21 @@ function slotQuery(fixed) {
   assert(fixed.length>0 && fixed.every(t=>validId(t.mapId)) && new Set(fixed.map(t=>t.mapId)).size===fixed.length);
   return 'SELECT match_id::text AS map, player_slot, account_id::text AS account_id FROM player_matches '+
     'WHERE match_id IN ('+fixed.map(t=>t.mapId).join(',')+') ORDER BY match_id,player_slot';
+}
+
+export function verifyArchivedOpenings(fixed,rows,archive,league) {
+  const archived=archive.base.targets.filter(t=>t.leagueId===league);
+  const targetsBySeries=new Map(archived.map(t=>[t.series,t]));
+  assert.equal(targetsBySeries.size,archived.length,'ambiguous archived series');
+  const oldSlots=Map.groupBy(archive.history.roster.rows,r=>r.match_id);
+  const currentSlots=Map.groupBy(rows,r=>r.map);
+  for (const t of fixed) {
+    const old=targetsBySeries.get(t.seriesId);
+    assert(old && old.firstMap===t.mapId && Number(old.start)===t.start,'archived first map or time changed');
+    const accounts=lineup(oldSlots.get(t.mapId)??[]);
+    assert(accounts,'missing or invalid archived lineup');
+    assert.deepEqual(lineup(currentSlots.get(t.mapId)??[]),accounts,'opening account or side changed');
+  }
 }
 
 const lookback = Date.parse('2020-01-01T00:00:00Z') / 1000;
@@ -298,6 +316,7 @@ export async function runOpeningHistory(args,scope=epic) {
   const fixed=await targets(scope);
   const receipt=await capture(dir,'slots',slotQuery(fixed),online);
   const slots=JSON.parse(receipt.body).rows;
+  if (scope.verifyArchivedSlots) verifyArchivedOpenings(fixed,slots,await pinned(...scope.teamPin),scope.league);
   if (action==='slots') console.log('Projected player slots:',slots.length,'SHA-256',receipt.sha256);
   else {
     const history=await collect(dir,fixed,slots,online,action==='partial',scope);
@@ -310,7 +329,7 @@ export async function runOpeningHistory(args,scope=epic) {
 }
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [edition,...args]=process.argv.slice(2);
-  const scopes={epic,singapore,stockholm};
-  assert(Object.hasOwn(scopes,edition),'Expected epic, singapore or stockholm');
+  const scopes={epic,singapore,stockholm,ti2022};
+  assert(Object.hasOwn(scopes,edition),'Expected '+Object.keys(scopes).join(', '));
   await runOpeningHistory(args,scopes[edition]);
 }

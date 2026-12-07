@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {completeHistory,openingTargets,singapore,stockholm} from '../../tools/research/tournament-opening-history.mjs';
+import {completeHistory,openingTargets,singapore,stockholm,ti2022,verifyArchivedOpenings} from '../../tools/research/tournament-opening-history.mjs';
 import {compareMemberWitnesses} from '../../tools/research/stockholm-legacy-witnesses.mjs';
 
 // Synthetic schedule with a swapped map order and one unbound meeting.
@@ -14,6 +14,18 @@ const map={series_id:'15',leagueid:12906,series_type:1,start_time:'1600000000',d
   radiant_team_id:9,dire_team_id:7};
 const maps=[{...map,match_id:'20'},{...map,match_id:'21',start_time:'1600000011',radiant_team_id:7,dire_team_id:9}];
 const schedule=rows=>({maps:{rows}});
+
+test('TI 2022 opening evidence binds accounts by slot to the same series, first map and time',()=>{
+  const rows=[0,1,2,3,4,128,129,130,131,132].map((player_slot,i)=>({map:'100',player_slot,account_id:String(i+1)}));
+  const fixed=[{seriesId:'20',mapId:'100',start:123}];
+  const archive={base:{targets:[{leagueId:ti2022.league,series:'20',firstMap:'100',start:'123'}]},
+    history:{roster:{rows:rows.map(r=>({...r,match_id:r.map}))}}};
+  verifyArchivedOpenings(fixed,rows.toReversed(),archive,ti2022.league);
+  assert.throws(()=>verifyArchivedOpenings([{...fixed[0],start:124}],rows,archive,ti2022.league));
+  assert.throws(()=>verifyArchivedOpenings(fixed,rows.slice(1),archive,ti2022.league));
+  const swapped=rows.map(r=>({...r,player_slot:(r.player_slot+128)%256}));
+  assert.throws(()=>verifyArchivedOpenings(fixed,swapped,archive,ti2022.league));
+});
 
 test('all reviewed editions through 2022 are excluded from Stockholm history',()=>{
   assert.equal(new Set(stockholm.omittedLeagues).size,16);
