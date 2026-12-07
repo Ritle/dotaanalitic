@@ -1,0 +1,496 @@
+{
+  "format": "summer-2021-bracket-review-v1",
+  "pins": {
+    "calendar": [
+      ".tools/pc2-capacity-2021.json",
+      "2b7ac346f16ae345a89c4cdeeb6ad16cdc2ca141f62522ffb3a08487e1c429a9"
+    ],
+    "panel": [
+      ".tools/s309-bo3-independent-capacity-20261207-r1.json",
+      "7b4c3f00763bef334f4808e13071f9d0007e63a650d25dad24a1059a7422a110"
+    ],
+    "bracket": [
+      ".tools/summer-bracket-6241-r1.json",
+      "baa1404d511cc8d24fa21ad14106487565fd9b65d3be9dc8a1a21a22929a3a8a"
+    ]
+  },
+  "sources": {
+    "valve": {
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=13228&delay_seconds=0",
+      "sha256": "59c55ab92cdf73ce139ed349beacd65f39ee67e4ea0b6c3be6dd32caf391f093",
+      "at": "2026-11-26T14:36:49.648Z"
+    },
+    "openDota": {
+      "url": "https://api.opendota.com/api/explorer?sql=SELECT+m.match_id%3A%3Atext%2Cm.series_id%3A%3Atext%2Cm.series_type%2Cm.leagueid%2Cm.start_time%3A%3Atext%2Cm.duration%2Cm.radiant_team_id%3A%3Atext%2Cm.dire_team_id%3A%3Atext%2Cr.name+AS+radiant_name%2Cd.name+AS+dire_name%2Ccount%28*%29+over%28%29%3A%3Aint+AS+total+FROM+matches+m+LEFT+JOIN+teams+r+ON+r.team_id%3Dm.radiant_team_id+LEFT+JOIN+teams+d+ON+d.team_id%3Dm.dire_team_id+WHERE+m.leagueid+IN+%2812906%2C12964%2C13228%2C13404%2C13503%2C13256%29+ORDER+BY+m.match_id+LIMIT+5000",
+      "sha256": "8cd63db3c44efb37f663cecbd6574182ecfc2272dceec1082158d1df091061de",
+      "at": "2026-11-26T14:36:46.868Z"
+    },
+    "schedule": [
+      {
+        "url": "https://api.pandascore.co/dota2/matches?filter%5Bserie_id%5D=3697&sort=id&per_page=100&page=1",
+        "fetchedAt": "2026-11-26T14:36:13.556Z",
+        "rawSha256": "074001f3cc7bc807dc2814b6c9a50a416b4a6cf2024157d703179885e28030d8"
+      }
+    ],
+    "bracket": {
+      "provider": "pandascore",
+      "adapterVersion": "pandascore-schedule-audit-v1",
+      "endpoint": "/tournaments/6241/brackets?sort=-id&page=1&per_page=100",
+      "fetchedAt": "2026-12-07T01:25:37.966Z",
+      "knownAt": null,
+      "payloadSha256": "02a593005ad617858061adcc2b51e66ef6c34eee6d2940c612a9e91c9bac5d61",
+      "attempts": 1,
+      "rateLimitRemaining": 984
+    },
+    "exposureUnionSha256": "000dd22a12d5fd12bf00b50e8aae0c7e523b58bd4bd0d67e331140b146879d56"
+  },
+  "anchorMeetings": [
+    "597993",
+    "597994",
+    "597995",
+    "597996",
+    "597997",
+    "598001",
+    "598002",
+    "598003",
+    "598004",
+    "598007",
+    "598008"
+  ],
+  "records": [
+    {
+      "meetingId": "597987",
+      "seriesId": "570057",
+      "mapIds": [
+        "6044531562",
+        "6044632445"
+      ],
+      "previousMembership": "unresolved",
+      "intervalCandidates": [
+        {
+          "seriesId": "570057",
+          "conflictingAnchors": 0
+        },
+        {
+          "seriesId": "570058",
+          "conflictingAnchors": 5
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "597988",
+      "seriesId": "570058",
+      "mapIds": [
+        "6044541398",
+        "6044650765"
+      ],
+      "previousMembership": "unresolved",
+      "intervalCandidates": [
+        {
+          "seriesId": "570057",
+          "conflictingAnchors": 5
+        },
+        {
+          "seriesId": "570058",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "597989",
+      "seriesId": "570094",
+      "mapIds": [
+        "6044798651",
+        "6044912534"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570094",
+          "conflictingAnchors": 0
+        },
+        {
+          "seriesId": "570095",
+          "conflictingAnchors": 6
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "597990",
+      "seriesId": "570095",
+      "mapIds": [
+        "6044800348",
+        "6044920853"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570094",
+          "conflictingAnchors": 6
+        },
+        {
+          "seriesId": "570095",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "597991",
+      "seriesId": "570143",
+      "mapIds": [
+        "6045055332",
+        "6045126712"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570142",
+          "conflictingAnchors": 5
+        },
+        {
+          "seriesId": "570143",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "597992",
+      "seriesId": "570142",
+      "mapIds": [
+        "6045050854",
+        "6045131188"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570142",
+          "conflictingAnchors": 0
+        },
+        {
+          "seriesId": "570143",
+          "conflictingAnchors": 5
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "597993",
+      "seriesId": "570324",
+      "mapIds": [
+        "6045945211",
+        "6046047547"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570324",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "597994",
+      "seriesId": "570325",
+      "mapIds": [
+        "6045945212",
+        "6046061195",
+        "6046161478"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570325",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "597995",
+      "seriesId": "570562",
+      "mapIds": [
+        "6047370399",
+        "6047454799",
+        "6047550708"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570562",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "597996",
+      "seriesId": "570612",
+      "mapIds": [
+        "6047661988",
+        "6047788894"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570612",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "597997",
+      "seriesId": "570980",
+      "mapIds": [
+        "6049229017",
+        "6049360832",
+        "6049437221"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570980",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "597999",
+      "seriesId": "570427",
+      "mapIds": [
+        "6046483211",
+        "6046569234"
+      ],
+      "previousMembership": "unresolved",
+      "intervalCandidates": [
+        {
+          "seriesId": "570421",
+          "conflictingAnchors": 2
+        },
+        {
+          "seriesId": "570427",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "598000",
+      "seriesId": "570421",
+      "mapIds": [
+        "6046470417",
+        "6046544052"
+      ],
+      "previousMembership": "unresolved",
+      "intervalCandidates": [
+        {
+          "seriesId": "570421",
+          "conflictingAnchors": 0
+        },
+        {
+          "seriesId": "570427",
+          "conflictingAnchors": 2
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "598001",
+      "seriesId": "570360",
+      "mapIds": [
+        "6046220760",
+        "6046319155",
+        "6046399362"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570360",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "598002",
+      "seriesId": "570370",
+      "mapIds": [
+        "6046275234",
+        "6046389369"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570370",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "598003",
+      "seriesId": "570674",
+      "mapIds": [
+        "6047895488",
+        "6047991403"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570674",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "598004",
+      "seriesId": "570676",
+      "mapIds": [
+        "6047897871",
+        "6047986029",
+        "6048044058"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570676",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "598005",
+      "seriesId": "570916",
+      "mapIds": [
+        "6048938116",
+        "6049053288"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570915",
+          "conflictingAnchors": 8
+        },
+        {
+          "seriesId": "570916",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "598006",
+      "seriesId": "570915",
+      "mapIds": [
+        "6048937284",
+        "6049050352"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "570915",
+          "conflictingAnchors": 0
+        },
+        {
+          "seriesId": "570916",
+          "conflictingAnchors": 8
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "598007",
+      "seriesId": "571060",
+      "mapIds": [
+        "6049557684",
+        "6049652918"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "571060",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    },
+    {
+      "meetingId": "598008",
+      "seriesId": "571321",
+      "mapIds": [
+        "6050625911",
+        "6050732096"
+      ],
+      "previousMembership": "series_list_only",
+      "intervalCandidates": [
+        {
+          "seriesId": "571321",
+          "conflictingAnchors": 0
+        }
+      ],
+      "pandaBracket": "linked_fixture",
+      "nativeMembership": "series_list_only",
+      "frozenExposureOverlap": false
+    }
+  ],
+  "summary": {
+    "played": 21,
+    "maps": 47,
+    "previousLists": 17,
+    "nativeLists": 21,
+    "linkedPlayoffBo3": 21,
+    "verifiedTeamParticipationSets": 12,
+    "nativeNodes": 0,
+    "frozenExposureOverlaps": 0,
+    "independentlyAdmitted": 0
+  }
+}

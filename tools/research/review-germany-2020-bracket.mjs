@@ -48,30 +48,23 @@ export function matchWindows(fixture,maps) {
   }));
 }
 
-async function review() {
-  const [calendar,panel,group,playoff,edges] = await Promise.all(Object.values(pins).map(args=>pinned(...args)));
-  const archive = calendar.editions.find(e=>e.leagueId==='12436');
-  const historic = reviewCalendar(calendar).editions.find(e=>e.leagueId==='12436');
-  const fixed = panel.historical.find(e=>e.editionId==='12436');
-  sameIds(historic.matches.map(m=>m.meetingId),fixed.rows.map(r=>r.meetingId));
-  const pages = [group,playoff];
-  for (const page of pages) {
-    assert.equal(page.source.endpoint,'/tournaments/'+page.stage+'/brackets?sort=-id&page=1&per_page=100');
-    const fixtures = archive.meetings.rows.filter(f=>String(f.stage)===page.stage);
-    sameIds(page.rows.map(r=>r.meetingId),fixtures.map(f=>String(f.id)));
-    for (const f of fixtures) {
-      const row = page.rows.find(r=>r.meetingId===String(f.id));
-      assert.deepEqual([row.stage,row.format,row.status,row.begin,row.end],[f.stage,f.format,f.status,f.beginAt,f.endAt]);
-      sameIds(row.opponents,f.opponents.map(o=>String(o.id)));
-      assert.deepEqual(row.games, f.games.map(g=>({position:g.position,status:g.status,begin:g.beginAt,end:g.endAt,native:g.nativeId})));
-    }
+export function verifyStagePage(archive,page) {
+  assert.equal(page.source.endpoint,'/tournaments/'+page.stage+'/brackets?sort=-id&page=1&per_page=100');
+  const fixtures = archive.meetings.rows.filter(f=>String(f.stage)===page.stage);
+  sameIds(page.rows.map(r=>r.meetingId),fixtures.map(f=>String(f.id)));
+  for (const f of fixtures) {
+    const row = page.rows.find(r=>r.meetingId===String(f.id));
+    assert.deepEqual([row.stage,row.format,row.status,row.begin,row.end],[f.stage,f.format,f.status,f.beginAt,f.endAt]);
+    sameIds(row.opponents,f.opponents.map(o=>String(o.id)));
+    assert.deepEqual(row.games, f.games.map(g=>({position:g.position,status:g.status,begin:g.beginAt,end:g.endAt,native:g.nativeId})));
   }
-  assert(group.rows.every(r=>r.previousCount===0));
-  assert.equal(edges.source.endpoint,playoff.source.endpoint);
-  const linked = linkedNodes(playoff.rows,edges.edges);
+}
+
+export function verifyPlayoff(playoff,edges) {
+  const linked = linkedNodes(playoff.rows,edges);
   const finals = playoff.rows.filter(r=>r.format===5);
   assert.equal(finals.length,1);
-  const graph = new Map(edges.edges.map(e=>[e.id,e.previous]));
+  const graph = new Map(edges.map(e=>[e.id,e.previous]));
   const reachable = new Set(), pending = [finals[0].meetingId];
   while (pending.length) {
     const id = pending.pop();
@@ -80,6 +73,20 @@ async function review() {
     pending.push(...graph.get(id));
   }
   sameIds([...reachable],playoff.rows.map(r=>r.meetingId));
+  return linked;
+}
+
+async function review() {
+  const [calendar,panel,group,playoff,edges] = await Promise.all(Object.values(pins).map(args=>pinned(...args)));
+  const archive = calendar.editions.find(e=>e.leagueId==='12436');
+  const historic = reviewCalendar(calendar).editions.find(e=>e.leagueId==='12436');
+  const fixed = panel.historical.find(e=>e.editionId==='12436');
+  sameIds(historic.matches.map(m=>m.meetingId),fixed.rows.map(r=>r.meetingId));
+  const pages = [group,playoff];
+  for (const page of pages) verifyStagePage(archive,page);
+  assert(group.rows.every(r=>r.previousCount===0));
+  assert.equal(edges.source.endpoint,playoff.source.endpoint);
+  const linked = verifyPlayoff(playoff,edges.edges);
   const maps = calendar.maps.rows.filter(m=>String(m.leagueid)==='12436');
   const records = historic.matches.map(m=>{
     const fixture = archive.meetings.rows.find(f=>String(f.id)===m.meetingId);
