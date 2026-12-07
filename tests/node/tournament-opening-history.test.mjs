@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {completeHistory,openingTargets,singapore} from '../../tools/research/tournament-opening-history.mjs';
+import {completeHistory,openingTargets,singapore,stockholm} from '../../tools/research/tournament-opening-history.mjs';
+import {compareMemberWitnesses} from '../../tools/research/stockholm-legacy-witnesses.mjs';
 
 // Synthetic schedule with a swapped map order and one unbound meeting.
 const scope={...singapore,played:2,selected:1};
@@ -13,6 +14,27 @@ const map={series_id:'15',leagueid:12906,series_type:1,start_time:'1600000000',d
   radiant_team_id:9,dire_team_id:7};
 const maps=[{...map,match_id:'20'},{...map,match_id:'21',start_time:'1600000011',radiant_team_id:7,dire_team_id:9}];
 const schedule=rows=>({maps:{rows}});
+
+test('all reviewed editions through 2022 are excluded from Stockholm history',()=>{
+  assert.equal(new Set(stockholm.omittedLeagues).size,16);
+  const m={series_type:1,lobby_type:1,tier:'premium',has_result:true,start_time:1650000000,leagueid:7000};
+  for(const leagueid of [...singapore.omittedLeagues,'13994','14173','14391','14417','14388','14268']) {
+    assert(!completeHistory([m,{...m,leagueid}],stockholm));
+  }
+  assert(completeHistory([m,m],stockholm));
+});
+
+test('archived maps outside the capped search require the same map, series and account',()=>{
+  const p={slot:0,account:'11',verifiedMaps:['100','200']};
+  const old=['100','101','102','103'].map(match_id=>({match_id,series_id:'7',slots:[{account_id:'11'}]}));
+  const now=new Map(old.map(m=>[m.match_id,m]));
+  now.set('102',{...old[2],series_id:'8'});
+  now.set('103',{...old[3],slots:[{account_id:'12'}]});
+  const r=compareMemberWitnesses(p,old,now);
+  assert.deepEqual(r.alsoInBoundedVerifiedHistory,['100']);
+  assert.deepEqual(r.reverifiedLegacyMapIds,['100','101']);
+  assert.equal(r.currentVerifiedCount,2);
+});
 
 test('preserves the full edition count and binds the first map before the side swap',()=>{
   assert.deepEqual(openingTargets(panel,schedule(maps),scope),[

@@ -9,6 +9,7 @@ import {lineup} from './review-earlier-bo3-history.mjs';
 import {eligibleGroups,screenRoster} from './review-bo3-dpc-history.mjs';
 import {frozenExposures} from './bo3-independent-capacity.mjs';
 import {resolveIdentity} from '../../packages/db/dist/index.js';
+import {compareStockholmArchive} from './stockholm-legacy-witnesses.mjs';
 
 const panelPin = ['.tools/s309-bo3-independent-capacity-20261207-r1.json','7b4c3f00763bef334f4808e13071f9d0007e63a650d25dad24a1059a7422a110'];
 const calendar2020 = ['11517','12245','12436','12548'];
@@ -19,10 +20,27 @@ export const singapore = {league:'12906', played:17, selected:16, format:'singap
   includeUnscreened:true,
   omittedLeagues:[...calendar2020,'12906','12964','13228','13404','13503','13256'],
   schedulePin:['.tools/pc2-capacity-2021.json','2b7ac346f16ae345a89c4cdeeb6ad16cdc2ca141f62522ffb3a08487e1c429a9']};
+export const stockholm = {league:'14173', played:17, selected:7, format:'stockholm-2022-opening-history-v1',
+  includeUnscreened:true, omittedLeagues:[...singapore.omittedLeagues,'13994','14173','14391','14417','14388','14268'],
+  legacySeries:['641611','659110','659650','660711','661507'],
+  schedulePin:['.tools/pc2-capacity-tier-crosscheck.json','45101b4bf9061b6868de543586692231339194b769293b885ea631ef54444c82'],
+  teamPin:['.tools/pc2-capacity-2022.json','f03e3abd129ef92aed858514581d26dbd0f62ee54e05b32808136bcc3298b18d']};
 const validId = x => typeof x === 'string' && /^[1-9]\d*$/.test(x);
 
 export async function targets(scope=epic) {
   const [panel,schedule] = await Promise.all([pinned(...panelPin),pinned(...scope.schedulePin)]);
+  if (scope.teamPin) {
+    const archive=await pinned(...scope.teamPin);
+    const teams=new Map(archive.teams.rows.map(row=>[row.match_id,row]));
+    assert.equal(teams.size,archive.teams.rows.length);
+    const maps=schedule.metadata.rows.filter(m=>String(m.leagueid)===scope.league).map(m=>{
+      const pair=teams.get(m.match_id);
+      assert(pair && String(pair.leagueid)===scope.league && validId(pair.radiant_team_id) &&
+        validId(pair.dire_team_id) && pair.radiant_team_id!==pair.dire_team_id,'missing native team binding');
+      return {...m,radiant_team_id:pair.radiant_team_id,dire_team_id:pair.dire_team_id};
+    });
+    return openingTargets(panel,{maps:{rows:maps}},scope);
+  }
   return openingTargets(panel,schedule,scope);
 }
 
@@ -125,7 +143,22 @@ async function collect(dir, fixed, slots, online, partial, scope) {
     maps.push(...rows);
     groups.push({bodySha256:page.sha256,fetchedAt:page.fetchedAt});
   }
-  return {seeds,groups,maps,seedRows,pending};
+  // Recheck old supporting maps outside the capped search separately. They do
+  // not increase the history counts used to compare tournament coverage.
+  const supplementalIds=(scope.legacySeries??[]).filter(id=>!series.has(id));
+  let supplementalMaps=[],supplementalReceipt=null;
+  if (supplementalIds.length) {
+    let page;
+    try { page=await capture(dir,'legacy-siblings',groupQuery(supplementalIds),online); }
+    catch(e) { if (!partial || e.code!=='ENOENT') throw e; }
+    if (page) {
+      supplementalMaps=JSON.parse(page.body).rows;
+      assert.deepEqual(new Set(supplementalMaps.map(m=>m.series_id)),new Set(supplementalIds));
+      assert(supplementalMaps.every(m=>m.total===supplementalMaps.length));
+      supplementalReceipt={bodySha256:page.sha256,fetchedAt:page.fetchedAt};
+    }
+  }
+  return {seeds,groups,maps,seedRows,pending,supplementalMaps,supplementalReceipt};
 }
 
 async function capture(dir,name,query,online) {
@@ -184,6 +217,16 @@ export function completeHistory(group,scope=epic) {
     !scope.omittedLeagues.includes(String(m.leagueid)) && m.start_time>=lookback);
 }
 
+function screenGroups(maps,scope,protectedIds,identity) {
+  const grouped=Map.groupBy(maps,m=>m.series_id);
+  const validMaps=[...grouped.values()].filter(group=>completeHistory(group,scope)).flat();
+  const {accepted,rejected}=eligibleGroups(validMaps,protectedIds,new Set(validMaps.map(m=>m.leagueid)),identity);
+  for (const [series,group] of grouped) if (!completeHistory(group,scope)) {
+    rejected.push({series,maps:group.length,reasons:['format_or_professional_map_evidence']});
+  }
+  return {grouped,validMaps,accepted,rejected};
+}
+
 async function analyze(dir,fixed,slotsReceipt,history,scope) {
   const slots=JSON.parse(slotsReceipt.body).rows, rosters=Map.groupBy(slots,r=>r.map);
   assert.equal(rosters.size,fixed.length);
@@ -204,12 +247,7 @@ async function analyze(dir,fixed,slotsReceipt,history,scope) {
     assert(BigInt(seed.map)<BigInt(target.mapId) && sibling.start_time+sibling.duration<target.start,'seed cutoff mismatch');
   }
   const protectedIds={maps:exclusions.mapIds,series:exclusions.openDotaSeriesIds};
-  const grouped=Map.groupBy(history.maps,m=>m.series_id);
-  const validMaps=[...grouped.values()].filter(group=>completeHistory(group,scope)).flat();
-  const {accepted,rejected}=eligibleGroups(validMaps,protectedIds,new Set(validMaps.map(m=>m.leagueid)),identity);
-  for (const [series,group] of grouped) if (!completeHistory(group,scope)) {
-    rejected.push({series,maps:group.length,reasons:['format_or_professional_map_evidence']});
-  }
+  const {grouped,validMaps,accepted,rejected}=screenGroups(history.maps,scope,protectedIds,identity);
   const acceptedById=new Map(accepted.map(g=>[g.series,g]));
   const meetings=fixed.map(t=>{
     const accounts=lineup(rosters.get(t.mapId));
@@ -229,7 +267,15 @@ async function analyze(dir,fixed,slotsReceipt,history,scope) {
   });
   const accounts=firstAppearances(fixed,slots).map(([a])=>a);
   const omitted=panel.historical.find(e=>e.editionId===scope.league).rows.filter(r=>r.status!=='metadata_candidate');
+  let archiveComparison;
+  if (scope.legacySeries) {
+    const witnesses=history.maps.filter(m=>scope.legacySeries.includes(m.series_id)).concat(history.supplementalMaps);
+    const checked=screenGroups(witnesses,scope,protectedIds,identity);
+    archiveComparison=await compareStockholmArchive(scope,meetings,checked,history.supplementalReceipt);
+  }
   return {format:scope.format,panel:panelPin[1],schedule:scope.schedulePin[1],
+    ...(scope.teamPin?{teamBindingsSha256:scope.teamPin[1]}:{}),
+    ...(archiveComparison?{archiveComparison}:{}),
     ...(scope.includeUnscreened?{unscreenedMeetings:omitted.map(r=>({meetingId:r.meetingId,reason:r.status}))}:{}),
     unionSha,identityRowsSha,identityBasis:'current verified same-account links, retrospective opening map slots',
     policy:{firstHistoryDate:'2020-01-01',mapsPerAccount:25,excludedLeagueIds:scope.omittedLeagues,
@@ -264,6 +310,7 @@ export async function runOpeningHistory(args,scope=epic) {
 }
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [edition,...args]=process.argv.slice(2);
-  assert(['epic','singapore'].includes(edition),'Expected epic or singapore');
-  await runOpeningHistory(args,edition==='epic'?epic:singapore);
+  const scopes={epic,singapore,stockholm};
+  assert(Object.hasOwn(scopes,edition),'Expected epic, singapore or stockholm');
+  await runOpeningHistory(args,scopes[edition]);
 }
