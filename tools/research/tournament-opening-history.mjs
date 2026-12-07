@@ -30,6 +30,8 @@ export const ti2022 = {...calendar2022,league:'14268',played:18,selected:18,form
   verifyArchivedSlots:true};
 export const arlington = {...calendar2022,league:'14417',played:17,selected:12,format:'arlington-2022-opening-history-v1',
   verifyArchivedSlots:true};
+export const dubai = {...calendar2022,league:'13994',played:9,selected:6,format:'dubai-2022-opening-history-v1',
+  verifyArchivedSlots:true};
 const validId = x => typeof x === 'string' && /^[1-9]\d*$/.test(x);
 
 export async function targets(scope=epic) {
@@ -331,7 +333,7 @@ export async function runOpeningHistory(args,scope=epic) {
 }
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [edition,...args]=process.argv.slice(2);
-  const scopes={epic,singapore,stockholm,ti2022,arlington};
+  const scopes={epic,singapore,stockholm,ti2022,arlington,dubai};
   assert(Object.hasOwn(scopes,edition),'Expected '+Object.keys(scopes).join(', '));
   await runOpeningHistory(args,scopes[edition]);
 }
