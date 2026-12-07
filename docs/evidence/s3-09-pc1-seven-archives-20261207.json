@@ -1,0 +1,531 @@
+{
+  "format": "bo3-late-archive-screen-v1",
+  "panel": "9668b68cb4b59ac5d3a2099ec89d2bdc301c5e369aaf1fe50e2c1c2e1dff06f6",
+  "catalogue": "e936d10c420aa5196e6df749ba8eefa734f5d15a55cf6019f6f91626f2312bf0",
+  "counts": {
+    "filesVisited": 31255,
+    "screenedBodies": 19627,
+    "idTokenBodies": 204
+  },
+  "gaps": {
+    "sizeLimit": 4
+  },
+  "matchedRawHashes": [],
+  "editions": [
+    {
+      "editionId": "12548",
+      "previousMaximum": 51,
+      "newWinnerFieldHits": [],
+      "newFromRoutes": [
+        "576875",
+        "576876",
+        "576922",
+        "576923",
+        "576998",
+        "576999",
+        "577000",
+        "577001"
+      ],
+      "remainingMaximum": 43,
+      "projection": {
+        "file": "bo3-2020-grid-12548.json",
+        "sha256": "e2ab00ef29789e5c11ba3ac7f4a8a149c19d7c34f49b6a8bf2877b0622744b4f",
+        "rawSha256": "d11b0dc820bc2ed5b0116e906e09cfcbe1fd0b52ad06df56a9c05c496791deb8",
+        "capturedAt": "2026-11-26T15:04:24.667Z",
+        "routes": {
+          "sources": {
+            "bo3-2020-grid-12548.json": "e2ab00ef29789e5c11ba3ac7f4a8a149c19d7c34f49b6a8bf2877b0622744b4f",
+            "bo3-2020-maps.json": "cfdcce7c07d87c310dbd9dcf87238478c547cc388820896182404605d39ca8bc"
+          },
+          "meetings": {
+            "576922": [
+              {
+                "route": "win",
+                "successorSeriesId": "509701"
+              }
+            ],
+            "576923": [
+              {
+                "route": "win",
+                "successorSeriesId": "509758"
+              }
+            ],
+            "576875": [
+              {
+                "route": "win",
+                "successorSeriesId": "510086"
+              },
+              {
+                "route": "loss",
+                "successorSeriesId": "509701"
+              }
+            ],
+            "576876": [
+              {
+                "route": "win",
+                "successorSeriesId": "510086"
+              },
+              {
+                "route": "loss",
+                "successorSeriesId": "509758"
+              }
+            ],
+            "576998": [
+              {
+                "route": "win",
+                "successorSeriesId": "510032"
+              }
+            ],
+            "576999": [
+              {
+                "route": "win",
+                "successorSeriesId": "510032"
+              }
+            ],
+            "577000": [
+              {
+                "route": "win",
+                "successorSeriesId": "510480"
+              }
+            ],
+            "577001": [
+              {
+                "route": "win",
+                "successorSeriesId": "510942"
+              },
+              {
+                "route": "loss",
+                "successorSeriesId": "510480"
+              }
+            ]
+          }
+        },
+        "candidateSeriesWithAllMapIds": 51
+      }
+    },
+    {
+      "editionId": "12906",
+      "previousMaximum": 15,
+      "newWinnerFieldHits": [],
+      "newFromRoutes": [
+        "587871",
+        "587872",
+        "587873",
+        "587874",
+        "587875",
+        "587877",
+        "587878",
+        "587879",
+        "587881",
+        "587882",
+        "587883",
+        "587884",
+        "587885",
+        "587886",
+        "587887"
+      ],
+      "remainingMaximum": 0,
+      "projection": {
+        "file": "bo3-2021-grid-12906.json",
+        "sha256": "46c32b930ef4187f96eeb7b589d1900744c3c8f17baa8b340355e2b3a1e849f4",
+        "rawSha256": "a4e3e00ed9209d5e6f435a139e5dfb2d85ed09428b82100203407361e74cbf1d",
+        "capturedAt": "2026-11-26T14:36:48.008Z",
+        "routes": {
+          "sources": {
+            "bo3-2021-grid-12906.json": "46c32b930ef4187f96eeb7b589d1900744c3c8f17baa8b340355e2b3a1e849f4",
+            "bo3-2021-maps.json": "2e683082ee72dd9aee575547b2b8f7f70a43a49e036a311190f113988b86a683"
+          },
+          "meetings": {
+            "587871": [
+              {
+                "route": "win",
+                "successorSeriesId": "546393"
+              }
+            ],
+            "587872": [
+              {
+                "route": "win",
+                "successorSeriesId": "546393"
+              }
+            ],
+            "587873": [
+              {
+                "route": "win",
+                "successorSeriesId": "546450"
+              }
+            ],
+            "587874": [
+              {
+                "route": "win",
+                "successorSeriesId": "546450"
+              }
+            ],
+            "587878": [
+              {
+                "route": "win",
+                "successorSeriesId": "546460"
+              }
+            ],
+            "587877": [
+              {
+                "route": "win",
+                "successorSeriesId": "546460"
+              }
+            ],
+            "587876": [
+              {
+                "route": "win",
+                "successorSeriesId": "546473"
+              }
+            ],
+            "587875": [
+              {
+                "route": "win",
+                "successorSeriesId": "546473"
+              }
+            ],
+            "587879": [
+              {
+                "route": "win",
+                "successorSeriesId": "546806"
+              }
+            ],
+            "587882": [
+              {
+                "route": "win",
+                "successorSeriesId": "546724"
+              }
+            ],
+            "587881": [
+              {
+                "route": "win",
+                "successorSeriesId": "546780"
+              }
+            ],
+            "587884": [
+              {
+                "route": "win",
+                "successorSeriesId": "546843"
+              }
+            ],
+            "587883": [
+              {
+                "route": "win",
+                "successorSeriesId": "546843"
+              }
+            ],
+            "587886": [
+              {
+                "route": "win",
+                "successorSeriesId": "547123"
+              },
+              {
+                "route": "loss",
+                "successorSeriesId": "547066"
+              }
+            ],
+            "587885": [
+              {
+                "route": "win",
+                "successorSeriesId": "547066"
+              }
+            ],
+            "587887": [
+              {
+                "route": "win",
+                "successorSeriesId": "547123"
+              }
+            ]
+          }
+        },
+        "candidateSeriesWithAllMapIds": 15
+      }
+    },
+    {
+      "editionId": "13994",
+      "previousMaximum": 6,
+      "newWinnerFieldHits": [],
+      "newFromRoutes": [],
+      "remainingMaximum": 6,
+      "projection": {
+        "file": "bo3-liquipedia-grid-13994.json",
+        "sha256": "1dae5e13fa6c3394384390e3cca0e1f3305c797fdde3209c288dd516bb403180",
+        "rawSha256": "d108d8ca190b6b8b981eb01b0fb8a6b44d346f11b8941d7c53c468fdd1509e7e",
+        "capturedAt": "2026-11-26T13:49:06.958Z",
+        "routes": null,
+        "candidateSeriesWithAllMapIds": 6
+      }
+    },
+    {
+      "editionId": "14173",
+      "previousMaximum": 7,
+      "newWinnerFieldHits": [],
+      "newFromRoutes": [
+        "631603",
+        "631606",
+        "631882",
+        "631884",
+        "631886",
+        "631888",
+        "631889"
+      ],
+      "remainingMaximum": 0,
+      "projection": {
+        "file": "bo3-liquipedia-grid-14173.json",
+        "sha256": "483fb8895c6f01ff4415f5fab0e13e77351ded7a2d71793c1ff36ed6efc9297d",
+        "rawSha256": "efd2289ea22909631c752e143cf9055b4f708b39430388241554607bd1a832be",
+        "capturedAt": "2026-11-26T13:49:08.033Z",
+        "routes": {
+          "sources": {
+            "bo3-2022-bracket-edges-14173.json": "d7bee7b976798804afb0e3c2affe039c6a2fe7c2b5ff85b51742a0fc0744f3d2",
+            "bo3-2022-teams.json": "f698a152522ae0f64e72366a18ca9a7c3817be09d35fb411f8c38985134f470c"
+          },
+          "meetings": {
+            "631882": [
+              {
+                "route": "win",
+                "successorSeriesId": "668557"
+              },
+              {
+                "route": "loss",
+                "successorSeriesId": "668295"
+              }
+            ],
+            "631883": [
+              {
+                "route": "win",
+                "successorSeriesId": "668626"
+              },
+              {
+                "route": "loss",
+                "successorSeriesId": "668354"
+              }
+            ],
+            "631884": [
+              {
+                "route": "win",
+                "successorSeriesId": "668626"
+              },
+              {
+                "route": "loss",
+                "successorSeriesId": "668524"
+              }
+            ],
+            "631886": [
+              {
+                "route": "win",
+                "successorSeriesId": "669060"
+              }
+            ],
+            "631887": [
+              {
+                "route": "win",
+                "successorSeriesId": "669098"
+              }
+            ],
+            "631888": [
+              {
+                "route": "win",
+                "successorSeriesId": "669098"
+              }
+            ],
+            "631889": [
+              {
+                "route": "win",
+                "successorSeriesId": "669427"
+              },
+              {
+                "route": "loss",
+                "successorSeriesId": "669374"
+              }
+            ],
+            "631890": [
+              {
+                "route": "win",
+                "successorSeriesId": "669427"
+              },
+              {
+                "route": "loss",
+                "successorSeriesId": "669194"
+              }
+            ],
+            "631603": [
+              {
+                "route": "win",
+                "successorSeriesId": "669194"
+              }
+            ],
+            "631604": [
+              {
+                "route": "win",
+                "successorSeriesId": "669374"
+              }
+            ],
+            "631606": [
+              {
+                "route": "win",
+                "successorSeriesId": "669498"
+              }
+            ],
+            "631605": [
+              {
+                "route": "win",
+                "successorSeriesId": "669498"
+              }
+            ],
+            "631607": [
+              {
+                "route": "win",
+                "successorSeriesId": "669760"
+              },
+              {
+                "route": "loss",
+                "successorSeriesId": "669715"
+              }
+            ],
+            "631608": [
+              {
+                "route": "win",
+                "successorSeriesId": "669715"
+              }
+            ],
+            "631609": [
+              {
+                "route": "win",
+                "successorSeriesId": "669760"
+              }
+            ]
+          }
+        },
+        "candidateSeriesWithAllMapIds": 7
+      }
+    },
+    {
+      "editionId": "14388",
+      "previousMaximum": 3,
+      "newWinnerFieldHits": [],
+      "newFromRoutes": [
+        "645802",
+        "645803",
+        "645804"
+      ],
+      "remainingMaximum": 0,
+      "projection": {
+        "file": "bo3-liquipedia-grid-14388.json",
+        "sha256": "e8e9640c614b444c5ff8ae33e41fdf65ab8d25b8b6411548d860cadcb8c34244",
+        "rawSha256": "7ffd862675a97e4ce2722c20f3516d8bd3ff7d203186d0a2d39e64a0619bef79",
+        "capturedAt": "2026-11-26T13:49:09.763Z",
+        "routes": {
+          "sources": {
+            "bo3-2022-bracket-edges-14388.json": "87e0d52ddae8f95a19d33417df38f89d11ee4af663a8d6434c5e221b52132d79",
+            "bo3-2022-teams.json": "f698a152522ae0f64e72366a18ca9a7c3817be09d35fb411f8c38985134f470c"
+          },
+          "meetings": {
+            "645801": [
+              {
+                "route": "win",
+                "successorSeriesId": "698883"
+              }
+            ],
+            "645800": [
+              {
+                "route": "win",
+                "successorSeriesId": "698883"
+              }
+            ],
+            "645802": [
+              {
+                "route": "win",
+                "successorSeriesId": "698615"
+              }
+            ],
+            "645803": [
+              {
+                "route": "win",
+                "successorSeriesId": "698856"
+              }
+            ],
+            "645804": [
+              {
+                "route": "win",
+                "successorSeriesId": "698921"
+              }
+            ],
+            "645805": [
+              {
+                "route": "win",
+                "successorSeriesId": "698921"
+              }
+            ],
+            "645807": [
+              {
+                "route": "win",
+                "successorSeriesId": "699252"
+              },
+              {
+                "route": "loss",
+                "successorSeriesId": "699228"
+              }
+            ],
+            "645806": [
+              {
+                "route": "win",
+                "successorSeriesId": "699228"
+              }
+            ],
+            "645808": [
+              {
+                "route": "win",
+                "successorSeriesId": "699252"
+              }
+            ]
+          }
+        },
+        "candidateSeriesWithAllMapIds": 3
+      }
+    },
+    {
+      "editionId": "14391",
+      "previousMaximum": 2,
+      "newWinnerFieldHits": [],
+      "newFromRoutes": [],
+      "remainingMaximum": 2,
+      "projection": {
+        "file": "bo3-liquipedia-grid-14391.json",
+        "sha256": "49834bbeed861b613522ba8510fe909f185051eb511372d26a55bb2cdea04026",
+        "rawSha256": "461ef0c37be60f591dc767c3a21eb09efca9cc54a2db92aef0af1d68b7627311",
+        "capturedAt": "2026-11-26T13:49:10.529Z",
+        "routes": null,
+        "candidateSeriesWithAllMapIds": 2
+      }
+    },
+    {
+      "editionId": "14417",
+      "previousMaximum": 12,
+      "newWinnerFieldHits": [],
+      "newFromRoutes": [],
+      "remainingMaximum": 12,
+      "projection": {
+        "file": "bo3-liquipedia-grid-14417.json",
+        "sha256": "fcf0756f3acb6f892c0b26a206a7addd5ff3580eea207a97fad67bd026b081c7",
+        "rawSha256": "82c7abb4245281e6574d7b02f55332a19bc3d0611b53fcf401e65a118eb894f6",
+        "capturedAt": "2026-11-26T13:49:11.629Z",
+        "routes": null,
+        "candidateSeriesWithAllMapIds": 12
+      }
+    }
+  ],
+  "sources": [],
+  "independentlyAdmitted": 0,
+  "capacity": {
+    "played": 145,
+    "maximum": 63,
+    "statuses": {
+      "no_recorded_overlap": 63,
+      "membership_pending": 6,
+      "exposed": 76
+    },
+    "minimumSeries": 100,
+    "independentlyAdmitted": 0
+  }
+}
