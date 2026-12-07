@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
-import {arlington,completeHistory,dubai,malaysia,openingTargets,singapore,stockholm,ti2022,verifyArchivedOpenings} from '../../tools/research/tournament-opening-history.mjs';
+import {arlington,completeHistory,dubai,malaysia,openingTargets,riyadh,singapore,stockholm,ti2022,verifyArchivedOpenings} from '../../tools/research/tournament-opening-history.mjs';
 import {compareMemberWitnesses} from '../../tools/research/stockholm-legacy-witnesses.mjs';
 
 // Synthetic schedule with a swapped map order and one unbound meeting.
@@ -30,6 +30,20 @@ test('Malaysia has nine bound meetings but only three clear of the archived disc
   const exposed=edition.matches.filter(m=>['ELIMINATION_BEFORE_KNOWN_FINAL','ONLY_ONE_PARTICIPANT_IN_KNOWN_FINAL'].includes(m.disclosure));
   assert.deepEqual(exposed.map(m=>m.meetingId).sort(),['645805','645806','645807','645808']);
   assert(malaysia.includeUnscreened && malaysia.verifyArchivedSlots && malaysia.omittedLeagues.includes(malaysia.league));
+});
+
+test('Riyadh binds the two eligible openings and retains the three previously seen meetings',async()=>{
+  const archive=JSON.parse(await readFile(new URL('../../docs/evidence/s3-09-bo3-2022-review.json',import.meta.url)));
+  const edition=archive.editions.find(e=>e.leagueId===riyadh.league);
+  assert.equal(edition.finishedBo3,riyadh.played);
+  const bound=edition.matches.filter(m=>m.status==='schedule_bound');
+  assert.equal(bound.length,riyadh.selected);
+  assert.deepEqual(bound.map(m=>[m.meetingId,m.seriesId,m.firstMap]),[
+    ['641985','688048','6674445805'],['641987','688378','6675726202']
+  ]);
+  assert.deepEqual(edition.matches.filter(m=>m.status==='previously_seen').map(m=>m.meetingId).sort(),
+    ['641986','641988','641990']);
+  assert(riyadh.verifyArchivedSlots && riyadh.includeUnscreened && riyadh.omittedLeagues.includes(riyadh.league));
 });
 
 for (const [tournament,exposed,pending] of [
