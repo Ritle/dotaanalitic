@@ -36,14 +36,16 @@ export async function reconcileCompleteSchedule(policy, argv) {
   assert.equal(archivePins.length,3);
   const maps = (await Promise.all(archivePins.map(([p,h]) => pinned(p,h)))).flatMap(a => a.rows)
     .filter(m => String(m.leagueid)===leagueId);
-  const meetings = archivedReport ? JSON.parse(await readFile(archivedReport)).schedule :
-    await pinned('.tools/bo3-2025-panda-'+edition+'.json',scheduleSha);
+  const archived = archivedReport ? JSON.parse(await readFile(archivedReport)) : null;
+  const meetings = archived ? archived.schedule : await pinned('.tools/bo3-2025-panda-'+edition+'.json',scheduleSha);
   assert.equal(sha(JSON.stringify(meetings)+'\n'),scheduleSha);
   const formats = countStageFormats(meetings,event,stages,policy.timeZone);
   const source = {leagueId,edition,name:event.name,stages:{total:stages.length,rows:entry.stages},meetings};
   const review = reviewEdition(source,{leagueId,edition,stages},maps,{leagueId,candidateSeriesIds:[]},registry.inventory);
   assert(review.stages.every(s => !s.technicalBo3 && !s.unfinishedOrLate));
-  const rows = bindCompleteSchedule(review,[],[],maps,registry.inventory);
+  const binding = policy.bindParallel ? await policy.bindParallel(review,maps,registry.inventory,archived) :
+    {rows:bindCompleteSchedule(review,[],[],maps,registry.inventory)};
+  const rows = binding.rows;
   for (const f of formats) assert.equal(rows.filter(r => r.stage===f.stageId).length,f.bo3);
   const mapIds = rows.flatMap(r => r.mapIds);
   assert.deepEqual([...mapIds].sort(),maps.filter(m => m.series_type===1).map(m => m.match_id).sort(),
@@ -54,6 +56,7 @@ export async function reconcileCompleteSchedule(policy, argv) {
     listed:meetings.total,playedBo3:rows.length,nativeMaps:mapIds.length,directlyExposed:rows.filter(r => r.directHit).length,
     rows,schedule:meetings,independentlyAdmitted:0,registrationPerformed:false};
   if (policy.roundRobins) report.roundRobins = policy.roundRobins(meetings);
+  if (binding.pairEvidence) report.pairEvidence = binding.pairEvidence;
   const bytes = JSON.stringify(report,null,2)+'\n';
   await writeFile(output,bytes,{flag:'wx'});
   console.log(sha(bytes),report.listed,report.playedBo3,report.nativeMaps,report.directlyExposed);
