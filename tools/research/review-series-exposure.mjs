@@ -32,7 +32,7 @@ async function checkedSource([path,digest],optional=false) {
   return bytes.toString('utf8');
 }
 
-async function databaseIds(connectionString) {
+export async function databaseIds(connectionString) {
   assert(connectionString,'DATABASE_URL required');
   const db=new pg.Client({connectionString});
   await db.connect();

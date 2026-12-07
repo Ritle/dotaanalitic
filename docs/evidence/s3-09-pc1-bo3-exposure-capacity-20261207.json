@@ -1,0 +1,21 @@
+{
+  "format": "historical-bo3-exposure-capacity-receipt-v1",
+  "archiveSha256": "e56dd8e97e3a08fc43cb48f6b6cd92b1fb7f53ccd429636fcffcb7c86ed09d20",
+  "reportSha256": "9668b68cb4b59ac5d3a2099ec89d2bdc301c5e369aaf1fe50e2c1c2e1dff06f6",
+  "reportFile": "pc1-bo3-exposure-capacity-r1.json",
+  "registryObservedAt": "2026-12-07T16:05:02.212Z",
+  "registryRevisionCount": 28,
+  "editions": 8,
+  "played": 145,
+  "ratedWithoutRecordedOverlap": 114,
+  "knownExposures": 20,
+  "unverifiedMembership": 6,
+  "placementHold": 4,
+  "insufficientPlayerHistory": 1,
+  "allPlayedDenominator": 145,
+  "afterDocumentedExclusionsDenominator": 125,
+  "completeGlobalInventory": false,
+  "independentlyAdmitted": 0,
+  "targetOutcomesRead": false,
+  "registrationPerformed": false
+}
