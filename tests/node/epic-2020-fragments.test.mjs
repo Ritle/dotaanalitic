@@ -21,3 +21,15 @@ test('one completed fragment or conflicting series metadata cannot confirm a who
   assert(!inspectMapOptions([[a],[{...b,series_id:'9'}],[c]],grid)[0].matchesFullNode);
   assert(!inspectMapOptions([[a],[b],[other]],{nodes:[],infos:grid.infos})[0].matchesFullNode);
 });
+
+test('a completed two-map node cannot absorb a separate first map of a three-game fixture',()=>{
+  const first=map('11','6',10);
+  const fragments={nodes:[node('1','7',['12','13'])],
+    infos:[{seriesId:'6',type:1,maps:['11']},{seriesId:'7',type:1,maps:['12','13']}]};
+  assert(inspectMapOptions([[b],[c]],fragments)[0].matchesFullNode);
+  const [whole]=inspectMapOptions([[first],[b],[c]],fragments);
+  assert.deepEqual(whole.nodeIds,['1']);
+  assert.deepEqual(whole.catalogueSeries,['6','7']);
+  assert(whole.issues.includes('multiple_valve_series'));
+  assert.equal(whole.matchesFullNode,false);
+});

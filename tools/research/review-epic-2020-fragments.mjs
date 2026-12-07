@@ -14,7 +14,8 @@ const pins={
   valve:['.tools/epic-two-valve-r1.json','1fb0df75d3d2124f59d9cef566bef942795e3e5a7569b3d1f664a7cb3afd1e13'],
   slots:['.tools/epic-two-slots-r1.json','e533a91d182ba557a375706d45bd919b746417e1c49e60007e17450e2b645ff5']
 };
-const league='12548';
+const epic={league:'12548',pins,reviewCalendar,played:53,stage:5057,pendingIds:['575214','575225'],
+  format:'epic-2020-fragment-audit-v1'};
 
 function fives(rows) {
   const ids=lineup(rows);
@@ -38,16 +39,17 @@ export function inspectMapOptions(windows,grid) {
   });
 }
 
-async function review() {
+export async function reviewFragments({league,pins,reviewCalendar,played,stage,pendingIds,format}) {
   const [calendar,panel,valve,slots,exposures]=await Promise.all([
-    ...Object.values(pins).map(args=>pinned(...args)),frozenExposures()
+    pinned(...pins.calendar),pinned(...pins.panel),pinned(...pins.valve),pinned(...pins.slots),frozenExposures()
   ]);
   const inventory=Object.fromEntries(Object.entries(exposures).map(([field,ids])=>[field,[...ids].sort()]));
   assert.equal(sha(JSON.stringify(inventory)),panel.unionInventorySha256);
   const old=panel.historical.find(e=>e.editionId===league);
   const archive=calendar.editions.find(e=>e.leagueId===league);
   const replay=reviewCalendar(calendar).editions.find(e=>e.leagueId===league);
-  assert.equal(replay.matches.length,53);
+  assert.equal(replay.matches.length,played);
+  assert.deepEqual(replay.matches.map(m=>m.meetingId).sort(),old.rows.map(m=>m.meetingId).sort());
   assert.equal(valve.league,league);
   assert.equal(valve.url,archive.native.source.url);
   assert.equal(valve.sha256,archive.native.source.sha256,'Valve source changed since the calendar review');
@@ -69,7 +71,7 @@ async function review() {
     priorNodes.add(binding.nodes[0].nodeId);
     for(const id of m.mapIds) { assert(!priorMaps.has(id)); priorMaps.add(id); }
   }
-  assert.deepEqual(pending.sort(),['575214','575225']);
+  assert.deepEqual(pending.sort(),pendingIds);
   assert.equal(sha(slots.body),slots.sha256);
   const body=JSON.parse(slots.body);
   assert(body.err===null && body.rows.length===body.rowCount);
@@ -79,7 +81,7 @@ async function review() {
   const targetMaps=new Set();
   const records=pending.map(meetingId=>{
     const f=archive.meetings.rows.find(m=>String(m.id)===meetingId);
-    assert(f.stage===5057 && f.format===3 && f.status==='finished' && f.forfeit===false);
+    assert(f.stage===stage && f.format===3 && f.status==='finished' && f.forfeit===false);
     assert(f.games.every(g=>g.status==='finished' && g.forfeit===false && g.nativeId===null));
     const games=f.games.toSorted((a,b)=>a.position-b.position);
     const windows=matchWindows(f,maps);
@@ -94,16 +96,18 @@ async function review() {
       assert.equal(info.type,1);
       assert.equal(info.seriesId,m.series_id);
       assert.deepEqual(info.teams,teamIds);
-      assert.deepEqual(info.maps,[m.match_id]);
-      assert.deepEqual(seriesMaps.get(m.series_id).map(row=>row.match_id),info.maps);
+      assert.equal(new Set(info.maps).size,info.maps.length);
+      assert.deepEqual(seriesMaps.get(m.series_id).map(row=>row.match_id).sort(),info.maps.toSorted());
       const nodes=valve.nodes.filter(n=>n.maps.includes(m.match_id));
       const original=bindSeries([m.match_id],archive.native.grid);
       assert.deepEqual(original.infos.map(s=>s.seriesId),[info.seriesId]);
+      assert.deepEqual(original.infos[0].maps,info.maps);
       assert.deepEqual(original.nodes.map(n=>n.nodeId).sort(),nodes.map(n=>n.nodeId).sort());
       for (const n of nodes) {
         assert(n.started && n.completed && n.type===2 && n.seriesId===info.seriesId);
         assert.deepEqual(n.teams,teamIds);
-        assert.deepEqual(n.maps,[m.match_id]);
+        assert.deepEqual(n.maps,original.nodes.find(oldNode=>oldNode.nodeId===n.nodeId).maps);
+        assert.deepEqual(n.maps.toSorted(),info.maps.toSorted());
       }
       const sides=fives(participants.get(m.match_id));
       return {mapId:m.match_id,seriesId:m.series_id,teamIds,startedAt:new Date(Number(m.start_time)*1000).toISOString(),
@@ -119,7 +123,7 @@ async function review() {
     'WHERE match_id IN ('+[...targetMaps].sort().join(',')+') ORDER BY match_id,player_slot';
   assert.equal(slots.query,expectedQuery);
   const newBindings=records.filter(r=>r.options.filter(o=>o.matchesFullNode).length===1).length;
-  return {format:'epic-2020-fragment-audit-v1',pins,sources:{schedule:archive.meetings.sources,
+  return {format,pins,sources:{schedule:archive.meetings.sources,
     openDota:calendar.maps.source,archivedValve:archive.native.source,valve:{url:valve.url,sha256:valve.sha256,fetchedAt:valve.fetchedAt},
     slots:{query:slots.query,fetchedAt:slots.fetchedAt,bodySha256:slots.sha256},exposureUnionSha256:panel.unionInventorySha256},
     records,summary:{played:replay.matches.length,priorFullNodes:priorNodes.size,priorMaps:priorMaps.size,
@@ -130,7 +134,7 @@ async function review() {
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [output,...extra]=process.argv.slice(2);
   assert(output && !extra.length,'expected a new output file');
-  const report=await review();
+  const report=await reviewFragments(epic);
   await writeFile(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
   console.log(report.summary);
 }

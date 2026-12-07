@@ -1,0 +1,176 @@
+{
+  "format": "singapore-2021-fragment-audit-v1",
+  "pins": {
+    "calendar": [
+      ".tools/pc2-capacity-2021.json",
+      "2b7ac346f16ae345a89c4cdeeb6ad16cdc2ca141f62522ffb3a08487e1c429a9"
+    ],
+    "panel": [
+      ".tools/s309-bo3-independent-capacity-20261207-r1.json",
+      "7b4c3f00763bef334f4808e13071f9d0007e63a650d25dad24a1059a7422a110"
+    ],
+    "valve": [
+      ".tools/singapore-fragment-valve-r1.json",
+      "462aa536e67afa420529c7180c5f1576c44ed32946ce6bf2e4ad4850bf46f2fe"
+    ],
+    "slots": [
+      ".tools/singapore-fragment-slots-r1.json",
+      "727177f79b0c6beee8ceb6e21310356e9aa89a84838b537eead57bdc80b81017"
+    ]
+  },
+  "sources": {
+    "schedule": [
+      {
+        "url": "https://api.pandascore.co/dota2/matches?filter%5Bserie_id%5D=3408&sort=id&per_page=100&page=1",
+        "fetchedAt": "2026-11-26T14:36:06.112Z",
+        "rawSha256": "7d91ff5ce30a9ebeabf881cf2ebfec25d996603ad481586fcd23b73f4247b095"
+      }
+    ],
+    "openDota": {
+      "url": "https://api.opendota.com/api/explorer?sql=SELECT+m.match_id%3A%3Atext%2Cm.series_id%3A%3Atext%2Cm.series_type%2Cm.leagueid%2Cm.start_time%3A%3Atext%2Cm.duration%2Cm.radiant_team_id%3A%3Atext%2Cm.dire_team_id%3A%3Atext%2Cr.name+AS+radiant_name%2Cd.name+AS+dire_name%2Ccount%28*%29+over%28%29%3A%3Aint+AS+total+FROM+matches+m+LEFT+JOIN+teams+r+ON+r.team_id%3Dm.radiant_team_id+LEFT+JOIN+teams+d+ON+d.team_id%3Dm.dire_team_id+WHERE+m.leagueid+IN+%2812906%2C12964%2C13228%2C13404%2C13503%2C13256%29+ORDER+BY+m.match_id+LIMIT+5000",
+      "sha256": "8cd63db3c44efb37f663cecbd6574182ecfc2272dceec1082158d1df091061de",
+      "at": "2026-11-26T14:36:46.868Z"
+    },
+    "archivedValve": {
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=12906&delay_seconds=0",
+      "sha256": "a4e3e00ed9209d5e6f435a139e5dfb2d85ed09428b82100203407361e74cbf1d",
+      "at": "2026-11-26T14:36:48.008Z"
+    },
+    "valve": {
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=12906&delay_seconds=0",
+      "sha256": "a4e3e00ed9209d5e6f435a139e5dfb2d85ed09428b82100203407361e74cbf1d",
+      "fetchedAt": "2026-12-07T02:37:53.427Z"
+    },
+    "slots": {
+      "query": "SELECT match_id::text AS map, player_slot, account_id::text AS account_id FROM player_matches WHERE match_id IN (5922293044,5922379061,5922438740) ORDER BY match_id,player_slot",
+      "fetchedAt": "2026-12-07T02:37:50.917Z",
+      "bodySha256": "b400eca3837cd2f3bd2ee9da3c755fedb6686fc7d505c9952a926a0a9d3ed09e"
+    },
+    "exposureUnionSha256": "000dd22a12d5fd12bf00b50e8aae0c7e523b58bd4bd0d67e331140b146879d56"
+  },
+  "records": [
+    {
+      "meetingId": "587880",
+      "stage": 5631,
+      "scheduledTeams": [
+        {
+          "id": 1656,
+          "name": "Team Secret"
+        },
+        {
+          "id": 1657,
+          "name": "LGD Gaming"
+        }
+      ],
+      "positions": [
+        {
+          "position": 1,
+          "beginAt": "2021-04-02T04:24:39Z",
+          "endAt": "2021-04-02T05:24:05Z",
+          "candidates": [
+            {
+              "mapId": "5922293044",
+              "seriesId": "546445",
+              "teamIds": [
+                "15",
+                "1838315"
+              ],
+              "startedAt": "2021-04-02T04:23:35.000Z",
+              "duration": 2478,
+              "identicalOpeningFives": true,
+              "nodes": [],
+              "frozenExposureOverlap": false
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "beginAt": "2021-04-02T05:39:56Z",
+          "endAt": "2021-04-02T06:19:40Z",
+          "candidates": [
+            {
+              "mapId": "5922379061",
+              "seriesId": "546450",
+              "teamIds": [
+                "15",
+                "1838315"
+              ],
+              "startedAt": "2021-04-02T05:40:04.000Z",
+              "duration": 1425,
+              "identicalOpeningFives": true,
+              "nodes": [
+                {
+                  "id": "92",
+                  "groupPath": [
+                    9,
+                    12
+                  ]
+                }
+              ],
+              "frozenExposureOverlap": false
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "beginAt": "2021-04-02T06:30:55Z",
+          "endAt": "2021-04-02T07:25:30Z",
+          "candidates": [
+            {
+              "mapId": "5922438740",
+              "seriesId": "546450",
+              "teamIds": [
+                "15",
+                "1838315"
+              ],
+              "startedAt": "2021-04-02T06:34:46.000Z",
+              "duration": 2115,
+              "identicalOpeningFives": true,
+              "nodes": [
+                {
+                  "id": "92",
+                  "groupPath": [
+                    9,
+                    12
+                  ]
+                }
+              ],
+              "frozenExposureOverlap": false
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "mapIds": [
+            "5922293044",
+            "5922379061",
+            "5922438740"
+          ],
+          "nodeIds": [
+            "92"
+          ],
+          "catalogueSeries": [
+            "546450",
+            "546445"
+          ],
+          "issues": [
+            "multiple_valve_series"
+          ],
+          "matchesFullNode": false
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "played": 17,
+    "priorFullNodes": 16,
+    "priorMaps": 40,
+    "reviewed": 1,
+    "candidateMaps": 3,
+    "slots": 30,
+    "newBindings": 0,
+    "completeBindings": 16,
+    "independentlyAdmitted": 0
+  }
+}
