@@ -1,0 +1,52 @@
+[
+  {
+    "steam32": "112531417",
+    "proName": "Abeng",
+    "steam64": "76561198072797145",
+    "url": "https://api.opendota.com/api/players/112531417",
+    "payloadSha256": "3dc4ce6c0cad1e173a789e2e3c615f1716bbab536b783110df179021997eee4c",
+    "fetchedAt": "2026-12-07T18:39:45.335Z",
+    "stratzSha256": "e1d12498fe4392c7f5673aed1c5c7612b670e905ecb89662dbb1f33434148777",
+    "stratzAt": "2026-12-07T18:39:44.894Z"
+  },
+  {
+    "steam32": "84429681",
+    "proName": "Moo",
+    "steam64": "76561198044695409",
+    "url": "https://api.opendota.com/api/players/84429681",
+    "payloadSha256": "2269cc39304d868431c862c7c894a71ef0c48839344376663def3b62e0f37fc8",
+    "fetchedAt": "2026-12-07T18:39:45.520Z",
+    "stratzSha256": "e1d12498fe4392c7f5673aed1c5c7612b670e905ecb89662dbb1f33434148777",
+    "stratzAt": "2026-12-07T18:39:44.894Z"
+  },
+  {
+    "steam32": "108717482",
+    "proName": "Roddgeee",
+    "steam64": "76561198068983210",
+    "url": "https://api.opendota.com/api/players/108717482",
+    "payloadSha256": "b652d7bc4c08923069aaed5baa3ba8938cf3ea1d96df68816da61c0bf4d6886e",
+    "fetchedAt": "2026-12-07T18:39:45.702Z",
+    "stratzSha256": "e1d12498fe4392c7f5673aed1c5c7612b670e905ecb89662dbb1f33434148777",
+    "stratzAt": "2026-12-07T18:39:44.894Z"
+  },
+  {
+    "steam32": "119576842",
+    "proName": "ah fu",
+    "steam64": "76561198079842570",
+    "url": "https://api.opendota.com/api/players/119576842",
+    "payloadSha256": "0eb279e14b94fb091835a9bb5c104f2e802fc41b967e897b80090b69c70fb198",
+    "fetchedAt": "2026-12-07T18:39:45.886Z",
+    "stratzSha256": "e1d12498fe4392c7f5673aed1c5c7612b670e905ecb89662dbb1f33434148777",
+    "stratzAt": "2026-12-07T18:39:44.894Z"
+  },
+  {
+    "steam32": "255219872",
+    "proName": "一",
+    "steam64": "76561198215485600",
+    "url": "https://api.opendota.com/api/players/255219872",
+    "payloadSha256": "b2bcb5e134ceb57565c8ccee4e1596233d8a30cec72245e60bd873ddf2dda387",
+    "fetchedAt": "2026-12-07T18:39:46.062Z",
+    "stratzSha256": "e1d12498fe4392c7f5673aed1c5c7612b670e905ecb89662dbb1f33434148777",
+    "stratzAt": "2026-12-07T18:39:44.894Z"
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "url": "https://api.opendota.com/api/proPlayers",
+  "fetchedAt": "2026-12-07T18:39:19.845Z",
+  "payloadSha256": "511ddf8f11670143e1053a94bbc63e3c13eea38c9e6d55eb23509c37dc4d0ac9",
+  "rows": [
+    {
+      "accountId": "40547474",
+      "steam64": "76561198000813202",
+      "name": "Aui_2000"
+    },
+    {
+      "accountId": "60943014",
+      "steam64": "76561198021208742",
+      "name": "Jabbz"
+    },
+    {
+      "accountId": "126238768",
+      "steam64": "76561198086504496",
+      "name": "Gunnar"
+    },
+    {
+      "accountId": "187824320",
+      "steam64": "76561198148090048",
+      "name": "Kitrak"
+    },
+    {
+      "accountId": "255219872",
+      "steam64": "76561198215485600",
+      "name": "Xwy"
+    },
+    {
+      "accountId": "262838756",
+      "steam64": "76561198223104484",
+      "name": "Kordan"
+    }
+  ]
+}

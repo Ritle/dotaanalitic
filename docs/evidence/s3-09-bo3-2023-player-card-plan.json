@@ -1,0 +1,359 @@
+{
+  "format": "bo3-2023-player-card-plan-v1",
+  "reviewSha256": "06146c64dcf622182e8fdf7cc846a8372037890df3130dd9721d058caed6b9a0",
+  "plans": [
+    {
+      "batch": {
+        "schemaVersion": 1,
+        "policyVersion": "reviewed-current-accounts-v1",
+        "reviewedAt": "2026-12-07T18:40:10.410Z",
+        "source": {
+          "reportSha256": "d0510d0104fba53471f5ae1d02a94bcb274fa309d53318601df6cb0323981979",
+          "payloadSha256": "511ddf8f11670143e1053a94bbc63e3c13eea38c9e6d55eb23509c37dc4d0ac9",
+          "url": "https://api.opendota.com/api/proPlayers",
+          "knownAt": "2026-12-07T18:39:19.845Z",
+          "fetchedAt": "2026-12-07T18:39:19.845Z"
+        },
+        "accounts": [
+          {
+            "accountId": "40547474",
+            "steam64": "76561198000813202",
+            "alias": "Aui_2000"
+          },
+          {
+            "accountId": "60943014",
+            "steam64": "76561198021208742",
+            "alias": "Jabbz"
+          },
+          {
+            "accountId": "126238768",
+            "steam64": "76561198086504496",
+            "alias": "Gunnar"
+          },
+          {
+            "accountId": "187824320",
+            "steam64": "76561198148090048",
+            "alias": "Kitrak"
+          },
+          {
+            "accountId": "262838756",
+            "steam64": "76561198223104484",
+            "alias": "Kordan"
+          }
+        ]
+      },
+      "plan": {
+        "policyVersion": "reviewed-current-accounts-v1",
+        "reviewSha256": "6a9ff3e2e9867c94225afef5a3e41f54abe3e101547ecd1076a91ac593dcc165",
+        "identityRevision": "1458",
+        "status": "ready",
+        "rows": [
+          {
+            "accountId": "40547474",
+            "steam64": "76561198000813202",
+            "alias": "Aui_2000",
+            "playerId": null,
+            "action": "create",
+            "accountEvidencePresent": false,
+            "aliasEvidencePresent": false,
+            "reasons": []
+          },
+          {
+            "accountId": "60943014",
+            "steam64": "76561198021208742",
+            "alias": "Jabbz",
+            "playerId": null,
+            "action": "create",
+            "accountEvidencePresent": false,
+            "aliasEvidencePresent": false,
+            "reasons": []
+          },
+          {
+            "accountId": "126238768",
+            "steam64": "76561198086504496",
+            "alias": "Gunnar",
+            "playerId": null,
+            "action": "create",
+            "accountEvidencePresent": false,
+            "aliasEvidencePresent": false,
+            "reasons": []
+          },
+          {
+            "accountId": "187824320",
+            "steam64": "76561198148090048",
+            "alias": "Kitrak",
+            "playerId": null,
+            "action": "create",
+            "accountEvidencePresent": false,
+            "aliasEvidencePresent": false,
+            "reasons": []
+          },
+          {
+            "accountId": "262838756",
+            "steam64": "76561198223104484",
+            "alias": "Kordan",
+            "playerId": null,
+            "action": "create",
+            "accountEvidencePresent": false,
+            "aliasEvidencePresent": false,
+            "reasons": []
+          }
+        ],
+        "fingerprint": "7e8291cc1eb4e768a6d2116fc5783422cb3120f3e848485617820ce2cb3a45db",
+        "plannedPlayers": 5,
+        "plannedAccountProofs": 5,
+        "plannedAliases": 5
+      }
+    },
+    {
+      "batch": {
+        "schemaVersion": 1,
+        "policyVersion": "reviewed-current-profile-v1",
+        "reviewedAt": "2026-12-07T18:40:10.410Z",
+        "source": {
+          "reportSha256": "97ad64b1a4aa5c96ab59fd540c3f5c6a1904240e966c624a178c44289e2e8c3d",
+          "payloadSha256": "3dc4ce6c0cad1e173a789e2e3c615f1716bbab536b783110df179021997eee4c",
+          "url": "https://api.opendota.com/api/players/112531417",
+          "knownAt": "2026-12-07T18:39:45.335Z",
+          "fetchedAt": "2026-12-07T18:39:45.335Z"
+        },
+        "professionalAlias": {
+          "accountId": "112531417",
+          "sourceKey": "stratz:player:112531417",
+          "name": "Abeng",
+          "payloadSha256": "e1d12498fe4392c7f5673aed1c5c7612b670e905ecb89662dbb1f33434148777",
+          "fetchedAt": "2026-12-07T18:39:44.894Z"
+        },
+        "accounts": [
+          {
+            "accountId": "112531417",
+            "steam64": "76561198072797145",
+            "alias": "Abeng"
+          }
+        ]
+      },
+      "plan": {
+        "policyVersion": "reviewed-current-profile-v1",
+        "reviewSha256": "5ce4efa8ce8bcb62b501ea5ed65be728a8e954c5d0c761946c38001df374bbc9",
+        "identityRevision": "1458",
+        "status": "ready",
+        "rows": [
+          {
+            "accountId": "112531417",
+            "steam64": "76561198072797145",
+            "alias": "Abeng",
+            "playerId": null,
+            "action": "create",
+            "accountEvidencePresent": false,
+            "aliasEvidencePresent": false,
+            "reasons": []
+          }
+        ],
+        "fingerprint": "dde3ff201ea7c8f88f955cd7f95db08393a467e06e1d300bf3b4ccbe7ed71547",
+        "plannedPlayers": 1,
+        "plannedAccountProofs": 1,
+        "plannedAliases": 1
+      }
+    },
+    {
+      "batch": {
+        "schemaVersion": 1,
+        "policyVersion": "reviewed-current-profile-v1",
+        "reviewedAt": "2026-12-07T18:40:10.410Z",
+        "source": {
+          "reportSha256": "97ad64b1a4aa5c96ab59fd540c3f5c6a1904240e966c624a178c44289e2e8c3d",
+          "payloadSha256": "2269cc39304d868431c862c7c894a71ef0c48839344376663def3b62e0f37fc8",
+          "url": "https://api.opendota.com/api/players/84429681",
+          "knownAt": "2026-12-07T18:39:45.520Z",
+          "fetchedAt": "2026-12-07T18:39:45.520Z"
+        },
+        "professionalAlias": {
+          "accountId": "84429681",
+          "sourceKey": "stratz:player:84429681",
+          "name": "Moo",
+          "payloadSha256": "e1d12498fe4392c7f5673aed1c5c7612b670e905ecb89662dbb1f33434148777",
+          "fetchedAt": "2026-12-07T18:39:44.894Z"
+        },
+        "accounts": [
+          {
+            "accountId": "84429681",
+            "steam64": "76561198044695409",
+            "alias": "Moo"
+          }
+        ]
+      },
+      "plan": {
+        "policyVersion": "reviewed-current-profile-v1",
+        "reviewSha256": "0bc4f892a0fbf1f751634f1c3cbc43a6992815e9dd0d2e5c5489236f5efc312b",
+        "identityRevision": "1458",
+        "status": "ready",
+        "rows": [
+          {
+            "accountId": "84429681",
+            "steam64": "76561198044695409",
+            "alias": "Moo",
+            "playerId": null,
+            "action": "create",
+            "accountEvidencePresent": false,
+            "aliasEvidencePresent": false,
+            "reasons": []
+          }
+        ],
+        "fingerprint": "952fd1c4cad766b176caf08ce2de233d9f10578a0352fd6bb3d019443532a4c9",
+        "plannedPlayers": 1,
+        "plannedAccountProofs": 1,
+        "plannedAliases": 1
+      }
+    },
+    {
+      "batch": {
+        "schemaVersion": 1,
+        "policyVersion": "reviewed-current-profile-v1",
+        "reviewedAt": "2026-12-07T18:40:10.410Z",
+        "source": {
+          "reportSha256": "97ad64b1a4aa5c96ab59fd540c3f5c6a1904240e966c624a178c44289e2e8c3d",
+          "payloadSha256": "b652d7bc4c08923069aaed5baa3ba8938cf3ea1d96df68816da61c0bf4d6886e",
+          "url": "https://api.opendota.com/api/players/108717482",
+          "knownAt": "2026-12-07T18:39:45.702Z",
+          "fetchedAt": "2026-12-07T18:39:45.702Z"
+        },
+        "professionalAlias": {
+          "accountId": "108717482",
+          "sourceKey": "stratz:player:108717482",
+          "name": "Roddgeee",
+          "payloadSha256": "e1d12498fe4392c7f5673aed1c5c7612b670e905ecb89662dbb1f33434148777",
+          "fetchedAt": "2026-12-07T18:39:44.894Z"
+        },
+        "accounts": [
+          {
+            "accountId": "108717482",
+            "steam64": "76561198068983210",
+            "alias": "Roddgeee"
+          }
+        ]
+      },
+      "plan": {
+        "policyVersion": "reviewed-current-profile-v1",
+        "reviewSha256": "5deaeae2216cb36bead317701a2565a44c3a9aac21bb8bbe0eb4f3b921b1b093",
+        "identityRevision": "1458",
+        "status": "ready",
+        "rows": [
+          {
+            "accountId": "108717482",
+            "steam64": "76561198068983210",
+            "alias": "Roddgeee",
+            "playerId": null,
+            "action": "create",
+            "accountEvidencePresent": false,
+            "aliasEvidencePresent": false,
+            "reasons": []
+          }
+        ],
+        "fingerprint": "fbe56ad545f0c16e68e3fb2dd02b29e73a68a5c8e815b94aadc414a0dfb6879d",
+        "plannedPlayers": 1,
+        "plannedAccountProofs": 1,
+        "plannedAliases": 1
+      }
+    },
+    {
+      "batch": {
+        "schemaVersion": 1,
+        "policyVersion": "reviewed-current-profile-v1",
+        "reviewedAt": "2026-12-07T18:40:10.410Z",
+        "source": {
+          "reportSha256": "97ad64b1a4aa5c96ab59fd540c3f5c6a1904240e966c624a178c44289e2e8c3d",
+          "payloadSha256": "0eb279e14b94fb091835a9bb5c104f2e802fc41b967e897b80090b69c70fb198",
+          "url": "https://api.opendota.com/api/players/119576842",
+          "knownAt": "2026-12-07T18:39:45.886Z",
+          "fetchedAt": "2026-12-07T18:39:45.886Z"
+        },
+        "professionalAlias": {
+          "accountId": "119576842",
+          "sourceKey": "stratz:player:119576842",
+          "name": "ah fu",
+          "payloadSha256": "e1d12498fe4392c7f5673aed1c5c7612b670e905ecb89662dbb1f33434148777",
+          "fetchedAt": "2026-12-07T18:39:44.894Z"
+        },
+        "accounts": [
+          {
+            "accountId": "119576842",
+            "steam64": "76561198079842570",
+            "alias": "ah fu"
+          }
+        ]
+      },
+      "plan": {
+        "policyVersion": "reviewed-current-profile-v1",
+        "reviewSha256": "636503d42e52d1f093a2edc4dee448bf4def29679a2d07a38c388638193d9077",
+        "identityRevision": "1458",
+        "status": "ready",
+        "rows": [
+          {
+            "accountId": "119576842",
+            "steam64": "76561198079842570",
+            "alias": "ah fu",
+            "playerId": null,
+            "action": "create",
+            "accountEvidencePresent": false,
+            "aliasEvidencePresent": false,
+            "reasons": []
+          }
+        ],
+        "fingerprint": "26226456700859574f85cc750cd670d38eeaebafeae6e2fc892c22715951049f",
+        "plannedPlayers": 1,
+        "plannedAccountProofs": 1,
+        "plannedAliases": 1
+      }
+    },
+    {
+      "batch": {
+        "schemaVersion": 1,
+        "policyVersion": "reviewed-current-profile-v1",
+        "reviewedAt": "2026-12-07T18:40:10.410Z",
+        "source": {
+          "reportSha256": "97ad64b1a4aa5c96ab59fd540c3f5c6a1904240e966c624a178c44289e2e8c3d",
+          "payloadSha256": "b2bcb5e134ceb57565c8ccee4e1596233d8a30cec72245e60bd873ddf2dda387",
+          "url": "https://api.opendota.com/api/players/255219872",
+          "knownAt": "2026-12-07T18:39:46.062Z",
+          "fetchedAt": "2026-12-07T18:39:46.062Z"
+        },
+        "professionalAlias": {
+          "accountId": "255219872",
+          "sourceKey": "stratz:player:255219872",
+          "name": "一",
+          "payloadSha256": "e1d12498fe4392c7f5673aed1c5c7612b670e905ecb89662dbb1f33434148777",
+          "fetchedAt": "2026-12-07T18:39:44.894Z"
+        },
+        "accounts": [
+          {
+            "accountId": "255219872",
+            "steam64": "76561198215485600",
+            "alias": "一"
+          }
+        ]
+      },
+      "plan": {
+        "policyVersion": "reviewed-current-profile-v1",
+        "reviewSha256": "7cc8730b94fa028abd35d42aebe01a812ff949b451970f5aad875f7810a90621",
+        "identityRevision": "1458",
+        "status": "ready",
+        "rows": [
+          {
+            "accountId": "255219872",
+            "steam64": "76561198215485600",
+            "alias": "一",
+            "playerId": null,
+            "action": "create",
+            "accountEvidencePresent": false,
+            "aliasEvidencePresent": false,
+            "reasons": []
+          }
+        ],
+        "fingerprint": "26d1daec0c6cee24ba3092e7106fdf3c45d1421413cc046f5d2444bdec10b1d9",
+        "plannedPlayers": 1,
+        "plannedAccountProofs": 1,
+        "plannedAliases": 1
+      }
+    }
+  ]
+}
