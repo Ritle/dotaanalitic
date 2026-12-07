@@ -1,0 +1,187 @@
+{
+  "format": "tier1-year-section-projection-v1",
+  "source": "https://liquipedia.net/dota2/Tier_1_Tournaments",
+  "observedOnPC2": "2026-12-08",
+  "sectionBoundaries": [
+    2026,
+    2025,
+    2024
+  ],
+  "columns": [
+    "name",
+    "start",
+    "end"
+  ],
+  "rows": [
+    [
+      "DreamLeague Season 27",
+      "2025-12-10",
+      "2025-12-21"
+    ],
+    [
+      "BLAST SLAM V",
+      "2025-11-25",
+      "2025-12-07"
+    ],
+    [
+      "PGL Wallachia Season 6",
+      "2025-11-15",
+      "2025-11-23"
+    ],
+    [
+      "FISSURE PLAYGROUND 2",
+      "2025-10-23",
+      "2025-11-02"
+    ],
+    [
+      "BLAST SLAM IV",
+      "2025-10-14",
+      "2025-11-09"
+    ],
+    [
+      "The International 2025",
+      "2025-09-04",
+      "2025-09-14"
+    ],
+    [
+      "FISSURE Universe: Episode 6",
+      "2025-08-19",
+      "2025-08-24"
+    ],
+    [
+      "Clavision Masters 2025: Snow-Ruyi",
+      "2025-07-28",
+      "2025-08-03"
+    ],
+    [
+      "Esports World Cup 2025",
+      "2025-07-08",
+      "2025-07-19"
+    ],
+    [
+      "PGL Wallachia Season 5",
+      "2025-06-21",
+      "2025-06-29"
+    ],
+    [
+      "DreamLeague Season 26",
+      "2025-05-19",
+      "2025-06-01"
+    ],
+    [
+      "BLAST SLAM III",
+      "2025-05-06",
+      "2025-05-11"
+    ],
+    [
+      "PGL Wallachia Season 4",
+      "2025-04-19",
+      "2025-04-27"
+    ],
+    [
+      "ESL One Raleigh 2025",
+      "2025-04-07",
+      "2025-04-13"
+    ],
+    [
+      "FISSURE Universe: Episode 4",
+      "2025-03-22",
+      "2025-03-30"
+    ],
+    [
+      "PGL Wallachia Season 3",
+      "2025-03-08",
+      "2025-03-16"
+    ],
+    [
+      "DreamLeague Season 25",
+      "2025-02-16",
+      "2025-03-04"
+    ],
+    [
+      "BLAST SLAM II",
+      "2025-02-04",
+      "2025-02-09"
+    ],
+    [
+      "FISSURE PLAYGROUND 1",
+      "2025-01-24",
+      "2025-02-02"
+    ],
+    [
+      "DreamLeague Season 30",
+      "2026-12-02",
+      "2026-12-13"
+    ],
+    [
+      "BLAST SLAM IX",
+      "2026-11-20",
+      "2026-11-29"
+    ],
+    [
+      "1win Essence III",
+      "2026-11-12",
+      "2026-11-18"
+    ],
+    [
+      "PARI Universe",
+      "2026-10-22",
+      "2026-11-01"
+    ],
+    [
+      "BLAST SLAM VIII",
+      "2026-09-29",
+      "2026-10-11"
+    ],
+    [
+      "The International 2026",
+      "2026-08-13",
+      "2026-08-23"
+    ],
+    [
+      "1win Essence II",
+      "2026-07-30",
+      "2026-08-05"
+    ],
+    [
+      "Esports World Cup 2026",
+      "2026-07-07",
+      "2026-07-19"
+    ],
+    [
+      "BLAST SLAM VII",
+      "2026-05-26",
+      "2026-06-07"
+    ],
+    [
+      "DreamLeague Season 29",
+      "2026-05-13",
+      "2026-05-24"
+    ],
+    [
+      "PGL Wallachia Season 8",
+      "2026-04-18",
+      "2026-04-26"
+    ],
+    [
+      "ESL One Birmingham 2026",
+      "2026-03-22",
+      "2026-03-29"
+    ],
+    [
+      "PGL Wallachia Season 7",
+      "2026-03-07",
+      "2026-03-15"
+    ],
+    [
+      "DreamLeague Season 28",
+      "2026-02-16",
+      "2026-03-01"
+    ],
+    [
+      "BLAST SLAM VI",
+      "2026-02-03",
+      "2026-02-15"
+    ]
+  ]
+}
