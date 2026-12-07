@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFile} from 'node:fs/promises';
-import {arlington,completeHistory,dubai,openingTargets,singapore,stockholm,ti2022,verifyArchivedOpenings} from '../../tools/research/tournament-opening-history.mjs';
+import {arlington,completeHistory,dubai,malaysia,openingTargets,singapore,stockholm,ti2022,verifyArchivedOpenings} from '../../tools/research/tournament-opening-history.mjs';
 import {compareMemberWitnesses} from '../../tools/research/stockholm-legacy-witnesses.mjs';
 
 // Synthetic schedule with a swapped map order and one unbound meeting.
@@ -15,6 +15,22 @@ const map={series_id:'15',leagueid:12906,series_type:1,start_time:'1600000000',d
   radiant_team_id:9,dire_team_id:7};
 const maps=[{...map,match_id:'20'},{...map,match_id:'21',start_time:'1600000011',radiant_team_id:7,dire_team_id:9}];
 const schedule=rows=>({maps:{rows}});
+
+test('Malaysia has nine bound meetings but only three clear of the archived disclosure and placement checks',async()=>{
+  const archive=JSON.parse(await readFile(new URL('../../docs/evidence/s3-09-bo3-2022-review.json',import.meta.url)));
+  const edition=archive.editions.find(e=>e.leagueId===malaysia.league);
+  assert.equal(edition.finishedBo3,malaysia.played);
+  assert.equal(new Set(edition.matches.map(m=>m.seriesId)).size,malaysia.played);
+  assert(edition.matches.every(m=>m.status==='schedule_bound'));
+  const clear=edition.matches.filter(m=>m.disclosure===null && !m.finalistHold);
+  assert.equal(clear.length,malaysia.selected);
+  assert.deepEqual(clear.map(m=>m.meetingId).sort(),['645802','645803','645804']);
+  const held=edition.matches.filter(m=>m.finalistHold && m.disclosure==='SCOPE_REVIEW');
+  assert.deepEqual(held.map(m=>m.meetingId).sort(),['645800','645801']);
+  const exposed=edition.matches.filter(m=>['ELIMINATION_BEFORE_KNOWN_FINAL','ONLY_ONE_PARTICIPANT_IN_KNOWN_FINAL'].includes(m.disclosure));
+  assert.deepEqual(exposed.map(m=>m.meetingId).sort(),['645805','645806','645807','645808']);
+  assert(malaysia.includeUnscreened && malaysia.verifyArchivedSlots && malaysia.omittedLeagues.includes(malaysia.league));
+});
 
 for (const [tournament,exposed,pending] of [
   [arlington,['644767','644776','644780'],['644768','644781']],
