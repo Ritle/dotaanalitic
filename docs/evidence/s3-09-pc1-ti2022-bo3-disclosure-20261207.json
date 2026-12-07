@@ -1,0 +1,337 @@
+{
+  "format": "bo3-ti2022-finalist-disclosure-v1",
+  "sources": {
+    "panel": [
+      ".tools/pc1-bo3-exposure-capacity-r1.json",
+      "9668b68cb4b59ac5d3a2099ec89d2bdc301c5e369aaf1fe50e2c1c2e1dff06f6"
+    ],
+    "frames": [
+      ".tools/pc1-bo3-elo-inputs-r1.json",
+      "142a46cb62166449a47828d23dbe05d4fc2b8c3190f80b5500ef2c02fa257c0b"
+    ],
+    "policy": [
+      "docs/evidence/s3-09-direct-elo-bo3-spec.json",
+      "2c52583456d8c90ee369eef83b7aab7f91dee91203a56e74fc87fce62cfced2f"
+    ]
+  },
+  "archived": {
+    "valve": [
+      "bo5-bracket33-14268.json",
+      "b675c9a367df3874a351707ff4b787a9f023e7a921e1c3822c84172943b5d3a6"
+    ],
+    "capture": [
+      "bo5-inventory-20261128/league-14268.json",
+      "ac33651c4bfbb343e8e5f6dd9c571f9f39fbbcbc9c8b3b19cd243e08a4d2c713"
+    ],
+    "bo5": [
+      "s3-09-bo5-expanded-brackets.json",
+      "4f8dcff38ba47f641f39850946eeef07cfecd75b5f1318b63b8ec264aa7a3112"
+    ],
+    "october": [
+      "s304-history-import-apply-r1/references.json",
+      "36ebf2072aa9eb1c8dd60fa454fab06145ccb4c4807b6a079e0a5323a1c69bff"
+    ]
+  },
+  "sourceFetchedAt": "2026-11-27T23:05:54.002Z",
+  "rows": [
+    {
+      "meetingId": "657871",
+      "seriesId": "715352",
+      "mapIds": [
+        "6813739089",
+        "6813782414"
+      ],
+      "node": 91,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 2
+      }
+    },
+    {
+      "meetingId": "657872",
+      "seriesId": "715367",
+      "mapIds": [
+        "6813815540",
+        "6813846659"
+      ],
+      "node": 92,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 1
+      }
+    },
+    {
+      "meetingId": "657873",
+      "seriesId": "715610",
+      "mapIds": [
+        "6815136578",
+        "6815171709"
+      ],
+      "node": 93,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 1
+      }
+    },
+    {
+      "meetingId": "657874",
+      "seriesId": "715632",
+      "mapIds": [
+        "6815213517",
+        "6815257918"
+      ],
+      "node": 94,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 2
+      }
+    },
+    {
+      "meetingId": "657875",
+      "seriesId": "715944",
+      "mapIds": [
+        "6817124589",
+        "6817224250"
+      ],
+      "node": 95,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 1
+      }
+    },
+    {
+      "meetingId": "657876",
+      "seriesId": "715989",
+      "mapIds": [
+        "6817320059",
+        "6817434540"
+      ],
+      "node": 96,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 1
+      }
+    },
+    {
+      "meetingId": "657877",
+      "seriesId": "718133",
+      "mapIds": [
+        "6829521976",
+        "6829692346",
+        "6829836531"
+      ],
+      "node": 97,
+      "stage": "playoff",
+      "storedFeeder": true,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 1
+      }
+    },
+    {
+      "meetingId": "657882",
+      "seriesId": "715641",
+      "mapIds": [
+        "6815303281",
+        "6815355000"
+      ],
+      "node": 103,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 2
+      }
+    },
+    {
+      "meetingId": "657883",
+      "seriesId": "715654",
+      "mapIds": [
+        "6815420310",
+        "6815465825"
+      ],
+      "node": 104,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 2
+      }
+    },
+    {
+      "meetingId": "657887",
+      "seriesId": "715879",
+      "mapIds": [
+        "6816712704",
+        "6816764482",
+        "6816829511"
+      ],
+      "node": 105,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 2
+      }
+    },
+    {
+      "meetingId": "657892",
+      "seriesId": "715904",
+      "mapIds": [
+        "6816889894",
+        "6816943535",
+        "6817021418"
+      ],
+      "node": 106,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 1
+      }
+    },
+    {
+      "meetingId": "657893",
+      "seriesId": "716256",
+      "mapIds": [
+        "6818469926",
+        "6818528391",
+        "6818576227"
+      ],
+      "node": 107,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 2
+      }
+    },
+    {
+      "meetingId": "657895",
+      "seriesId": "716287",
+      "mapIds": [
+        "6818633775",
+        "6818704228"
+      ],
+      "node": 108,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 1
+      }
+    },
+    {
+      "meetingId": "657896",
+      "seriesId": "716303",
+      "mapIds": [
+        "6818781180",
+        "6818876789"
+      ],
+      "node": 109,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 2
+      }
+    },
+    {
+      "meetingId": "657897",
+      "seriesId": "716345",
+      "mapIds": [
+        "6818958825",
+        "6819093598",
+        "6819203954"
+      ],
+      "node": 110,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 1
+      }
+    },
+    {
+      "meetingId": "657898",
+      "seriesId": "718088",
+      "mapIds": [
+        "6829184970",
+        "6829266295",
+        "6829345218"
+      ],
+      "node": 111,
+      "stage": "playoff",
+      "storedFeeder": false,
+      "possibleWinningSides": {
+        "pair": 2,
+        "feeders": 1
+      }
+    },
+    {
+      "meetingId": "657899",
+      "seriesId": "718446",
+      "mapIds": [
+        "6831574509",
+        "6831640716",
+        "6831727836"
+      ],
+      "node": 112,
+      "stage": "playoff",
+      "storedFeeder": true,
+      "possibleWinningSides": {
+        "pair": 1,
+        "feeders": 1
+      }
+    },
+    {
+      "meetingId": "659296",
+      "seriesId": "714871",
+      "mapIds": [
+        "6811142966",
+        "6811221669"
+      ],
+      "node": 189,
+      "stage": "group_tiebreaker",
+      "storedFeeder": false,
+      "possibleWinningSides": null
+    }
+  ],
+  "totals": {
+    "played": 145,
+    "possible": 96,
+    "representedEditions": 7,
+    "states": {
+      "no_recorded_overlap": 96,
+      "membership_pending": 6,
+      "opening_history_below_threshold": 1,
+      "exposed": 38,
+      "placement_hold": 4
+    },
+    "allPlayed": {
+      "denominator": 145,
+      "ratio": 0.6620689655172414,
+      "required": 116
+    },
+    "afterDocumentedExclusions": {
+      "denominator": 107,
+      "ratio": 0.897196261682243,
+      "required": 100
+    }
+  },
+  "priorCandidates": 114,
+  "independentlyAdmitted": 0,
+  "seriesScored": 0
+}
