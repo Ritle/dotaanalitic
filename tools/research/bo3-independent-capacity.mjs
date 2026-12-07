@@ -43,6 +43,11 @@ function exposures(data) {
   return Object.fromEntries(fields.map(k=>[k,new Set(groups.flatMap(g=>g[k]))]));
 }
 
+export async function frozenExposures() {
+  const keys = ['registry','pc1','pc2','privateIds','latest','development'];
+  return exposures(Object.fromEntries(await Promise.all(keys.map(async k=>[k,await pinned(...inputs[k])]))));
+}
+
 export function idOverlap(ids, row) {
   return ids.pandaScoreMeetingIds.has(row.meetingId) || ids.openDotaSeriesIds.has(row.seriesId) ||
     row.mapIds.some(id=>ids.mapIds.has(id));
