@@ -45,8 +45,13 @@ def archive_routes(root, ed, grid, candidates):
         return json.loads(data), digest(data)
     edge_data, edge_sha = load(edge_file)
     teams, team_sha = load(team_file)
+    meetings = projected_routes(ed, grid, candidates, edge_data["nodes"], teams["rows"])
+    return {"sources": {edge_file: edge_sha, team_file: team_sha}, "meetings": meetings}
+
+
+def projected_routes(ed, grid, candidates, edges, team_rows):
     by_map = {}
-    for m in teams["rows"]:
+    for m in team_rows:
         if str(m["leagueid"]) != ed:
             continue
         pair = frozenset(str(m[k]) for k in ("radiant_team_id", "dire_team_id"))
@@ -57,7 +62,7 @@ def archive_routes(root, ed, grid, candidates):
             by_map[mid] = pair
     pairs = {}
     completed = {str(n["seriesId"]): n for n in grid["nodes"] if n["started"] and n["completed"]}
-    edge_nodes = {str(n["series"]): n["node"] for n in edge_data["nodes"] if n["series"]}
+    edge_nodes = {str(n["series"]): n["node"] for n in edges if n["series"]}
     for s in grid["infos"]:
         maps = [str(m) for m in s["maps"]]
         sid = str(s["seriesId"])
@@ -72,6 +77,5 @@ def archive_routes(root, ed, grid, candidates):
             pairs[sid] = by_map[maps[0]]
     anchored = {str(s["seriesId"]) for s in grid["infos"] if str(s["seriesId"]) in candidates
                 and s["maps"] and set(map(str, s["maps"])) == set(candidates[str(s["seriesId"])]["mapIds"])}
-    checked = routes(edge_data["nodes"], pairs, anchored)
-    return {"sources": {edge_file: edge_sha, team_file: team_sha},
-            "meetings": {candidates[sid]["meetingId"]: edges for sid, edges in sorted(checked.items())}}
+    checked = routes(edges, pairs, anchored)
+    return {candidates[sid]["meetingId"]: path for sid, path in sorted(checked.items())}

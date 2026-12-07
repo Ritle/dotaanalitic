@@ -6,11 +6,24 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools/research"))
-from bo3_archive_routes import routes
+from bo3_archive_routes import projected_routes, routes
 from late_bo3_archives import records, run
 
 
 class ArchiveEvidence(unittest.TestCase):
+    def test_projected_routes_require_complete_parent_and_child_map_membership(self):
+        nodes = [{"nodeId": "1", "seriesId": "20", "started": True, "completed": True, "maps": ["11", "12"]},
+                 {"nodeId": "2", "seriesId": "21", "started": True, "completed": True, "maps": ["13", "14"]}]
+        grid = {"nodes": nodes, "infos": [{"seriesId": n["seriesId"], "maps": n["maps"]} for n in nodes]}
+        edges = [{"node": 1, "series": 20, "win": 2, "loss": 0, "parents": []},
+                 {"node": 2, "series": 21, "win": 0, "loss": 0, "parents": [1]}]
+        teams = [{"leagueid": 9, "match_id": str(i), "radiant_team_id": 1,
+                  "dire_team_id": 2 if i < 13 else 3} for i in range(11, 15)]
+        candidates = {"20": {"meetingId": "100", "mapIds": ["11", "12"]}}
+        self.assertEqual(list(projected_routes("9", grid, candidates, edges, teams)), ["100"])
+        self.assertFalse(projected_routes("9", grid, candidates, edges, teams[:-1]))
+        self.assertFalse(projected_routes("9", grid, {"20": {"meetingId": "100", "mapIds": ["11"]}}, edges, teams))
+
     def test_metadata_and_repeated_map_label_count_one_series(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
