@@ -1,0 +1,249 @@
+{
+  "format": "bo3-tier-calendar-index-projection-v1",
+  "source": "https://liquipedia.net/dota2/Tier_1_Tournaments",
+  "complete": false,
+  "capture": "Indexed result fragments projected to edition title and dates. Direct annual pages unavailable.",
+  "rows": [
+    {
+      "name": "FISSURE PLAYGROUND 1",
+      "start": "2025-01-24",
+      "end": "2025-02-02",
+      "openDotaLeagueId": "17588"
+    },
+    {
+      "name": "BLAST SLAM II",
+      "start": "2025-02-04",
+      "end": "2025-02-09",
+      "openDotaLeagueId": "17417"
+    },
+    {
+      "name": "DreamLeague Season 25",
+      "start": "2025-02-16",
+      "end": "2025-03-04",
+      "openDotaLeagueId": "17765"
+    },
+    {
+      "name": "PGL Wallachia Season 3",
+      "start": "2025-03-08",
+      "end": "2025-03-16",
+      "openDotaLeagueId": "17891"
+    },
+    {
+      "name": "FISSURE Universe: Episode 4",
+      "start": "2025-03-22",
+      "end": "2025-03-30",
+      "openDotaLeagueId": "17907"
+    },
+    {
+      "name": "ESL One Raleigh 2025",
+      "start": "2025-04-07",
+      "end": "2025-04-13",
+      "openDotaLeagueId": "17795"
+    },
+    {
+      "name": "PGL Wallachia Season 4",
+      "start": "2025-04-19",
+      "end": "2025-04-27",
+      "openDotaLeagueId": "18058"
+    },
+    {
+      "name": "BLAST SLAM III",
+      "start": "2025-05-06",
+      "end": "2025-05-11",
+      "openDotaLeagueId": "17418"
+    },
+    {
+      "name": "DreamLeague Season 26",
+      "start": "2025-05-19",
+      "end": "2025-06-01",
+      "openDotaLeagueId": "18111"
+    },
+    {
+      "name": "PGL Wallachia Season 5",
+      "start": "2025-06-21",
+      "end": "2025-06-29",
+      "openDotaLeagueId": "18358"
+    },
+    {
+      "name": "Esports World Cup 2025",
+      "start": "2025-07-08",
+      "end": "2025-07-19",
+      "openDotaLeagueId": "18375"
+    },
+    {
+      "name": "Clavision Masters 2025: Snow-Ruyi",
+      "start": "2025-07-28",
+      "end": "2025-08-03",
+      "openDotaLeagueId": "18359"
+    },
+    {
+      "name": "FISSURE Universe: Episode 6",
+      "start": "2025-08-19",
+      "end": "2025-08-24",
+      "openDotaLeagueId": "18433"
+    },
+    {
+      "name": "The International 2025",
+      "start": "2025-09-04",
+      "end": "2025-09-14",
+      "openDotaLeagueId": "18324"
+    },
+    {
+      "name": "BLAST SLAM IV",
+      "start": "2025-10-14",
+      "end": "2025-11-09",
+      "openDotaLeagueId": "17419"
+    },
+    {
+      "name": "FISSURE PLAYGROUND 2",
+      "start": "2025-10-23",
+      "end": "2025-11-02",
+      "openDotaLeagueId": "18863"
+    },
+    {
+      "name": "PGL Wallachia Season 6",
+      "start": "2025-11-15",
+      "end": "2025-11-23",
+      "openDotaLeagueId": "18920"
+    },
+    {
+      "name": "BLAST SLAM V",
+      "start": "2025-11-25",
+      "end": "2025-12-07",
+      "openDotaLeagueId": "17420"
+    },
+    {
+      "name": "DreamLeague Season 27",
+      "start": "2025-12-10",
+      "end": "2025-12-21",
+      "openDotaLeagueId": "18988"
+    },
+    {
+      "name": "BLAST SLAM VI",
+      "start": "2026-02-03",
+      "end": "2026-02-15",
+      "openDotaLeagueId": "19099"
+    },
+    {
+      "name": "DreamLeague Season 28",
+      "start": "2026-02-16",
+      "end": "2026-03-01",
+      "openDotaLeagueId": "19269"
+    },
+    {
+      "name": "PGL Wallachia Season 7",
+      "start": "2026-03-07",
+      "end": "2026-03-15",
+      "openDotaLeagueId": "19435"
+    },
+    {
+      "name": "ESL One Birmingham 2026",
+      "start": "2026-03-22",
+      "end": "2026-03-29",
+      "openDotaLeagueId": "19422"
+    },
+    {
+      "name": "PGL Wallachia Season 8",
+      "start": "2026-04-18",
+      "end": "2026-04-26",
+      "openDotaLeagueId": "19543"
+    },
+    {
+      "name": "DreamLeague Season 29",
+      "start": "2026-05-13",
+      "end": "2026-05-24",
+      "openDotaLeagueId": "19696"
+    },
+    {
+      "name": "BLAST SLAM VII",
+      "start": "2026-05-26",
+      "end": "2026-06-07",
+      "openDotaLeagueId": "19101"
+    },
+    {
+      "name": "Esports World Cup 2026",
+      "start": "2026-07-07",
+      "end": "2026-07-19",
+      "openDotaLeagueId": "19785"
+    },
+    {
+      "name": "1win Essence II",
+      "start": "2026-07-30",
+      "end": "2026-08-05",
+      "openDotaLeagueId": "20009"
+    },
+    {
+      "name": "The International 2026",
+      "start": "2026-08-13",
+      "end": "2026-08-23",
+      "openDotaLeagueId": "19719"
+    },
+    {
+      "name": "BLAST SLAM VIII",
+      "start": "2026-09-29",
+      "end": "2026-10-11",
+      "openDotaLeagueId": "19102"
+    },
+    {
+      "name": "PARI Universe",
+      "start": "2026-10-22",
+      "end": "2026-11-01",
+      "openDotaLeagueId": "20395"
+    },
+    {
+      "name": "1win Essence III",
+      "start": "2026-11-12",
+      "end": "2026-11-18",
+      "openDotaLeagueId": "20486"
+    },
+    {
+      "name": "BLAST SLAM IX",
+      "start": "2026-11-20",
+      "end": "2026-11-29",
+      "openDotaLeagueId": "20208"
+    },
+    {
+      "name": "DreamLeague Season 30",
+      "start": "2026-12-02",
+      "end": "2026-12-13",
+      "openDotaLeagueId": null
+    }
+  ],
+  "tierCorrections": [
+    {
+      "leagueId": "18046",
+      "tier": 2,
+      "source": "https://liquipedia.net/dota2/FISSURE/Special/1"
+    },
+    {
+      "leagueId": "18633",
+      "tier": 2,
+      "source": "https://liquipedia.net/dota2/FISSURE/Universe/7"
+    }
+  ],
+  "excludedCalendarComparators": [
+    {
+      "name": "PGL Wallachia Season 9",
+      "leagueId": "20279",
+      "tier": 2,
+      "source": "https://liquipedia.net/dota2/Portal:Statistics/2026",
+      "note": "BO3 calendar classification differs from the earlier V1 event scope."
+    },
+    {
+      "name": "FISSURE Universe Episode 8",
+      "leagueId": null,
+      "tier": 2,
+      "source": "https://liquipedia.net/dota2/Portal:Statistics/2026",
+      "note": "Tier 2 in earlier project cross-check."
+    }
+  ],
+  "protectionNotes": [
+    {
+      "edition": "BLAST SLAM VII",
+      "leagueId": "19101",
+      "scope": "already_screened_no_candidates",
+      "source": "https://blast.tv/dota/news/blast-slam-qualifier-dates-2026",
+      "note": "Calendar search displayed a final-outcome snippet. No new candidate may be added from this edition without checking the affected node."
+    }
+  ]
+}
