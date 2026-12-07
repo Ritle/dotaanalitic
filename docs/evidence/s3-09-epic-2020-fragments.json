@@ -1,0 +1,315 @@
+{
+  "format": "epic-2020-fragment-audit-v1",
+  "pins": {
+    "calendar": [
+      ".tools/pc2-capacity-2020.json",
+      "a8868fc105d27d6575e97b55c3f20ff19d609bd2171b033dac01795d2c6dde47"
+    ],
+    "panel": [
+      ".tools/s309-bo3-independent-capacity-20261207-r1.json",
+      "7b4c3f00763bef334f4808e13071f9d0007e63a650d25dad24a1059a7422a110"
+    ],
+    "valve": [
+      ".tools/epic-two-valve-r1.json",
+      "1fb0df75d3d2124f59d9cef566bef942795e3e5a7569b3d1f664a7cb3afd1e13"
+    ],
+    "slots": [
+      ".tools/epic-two-slots-r1.json",
+      "e533a91d182ba557a375706d45bd919b746417e1c49e60007e17450e2b645ff5"
+    ]
+  },
+  "sources": {
+    "schedule": [
+      {
+        "url": "https://api.pandascore.co/dota2/matches?filter%5Bserie_id%5D=3107&sort=id&per_page=100&page=1",
+        "fetchedAt": "2026-11-26T15:04:35.214Z",
+        "rawSha256": "bf8a155fe305e838919f22dd2fb43ed6fe46130cb902e6872839868bb88b0272"
+      }
+    ],
+    "openDota": {
+      "url": "https://api.opendota.com/api/explorer?sql=SELECT+m.match_id%3A%3Atext%2Cm.series_id%3A%3Atext%2Cm.series_type%2Cm.leagueid%2Cm.start_time%3A%3Atext%2Cm.duration%2Cm.radiant_team_id%3A%3Atext%2Cm.dire_team_id%3A%3Atext%2Cr.name+AS+radiant_name%2Cd.name+AS+dire_name%2Ccount%28*%29+over%28%29%3A%3Aint+AS+total+FROM+matches+m+LEFT+JOIN+teams+r+ON+r.team_id%3Dm.radiant_team_id+LEFT+JOIN+teams+d+ON+d.team_id%3Dm.dire_team_id+WHERE+m.leagueid+IN+%2811517%2C12245%2C12436%2C12548%29+ORDER+BY+m.match_id+LIMIT+5000",
+      "sha256": "047ddb49645f744c388ed2885a5f8e402d2e672e1bc2d22236204c2a8e216a96",
+      "at": "2026-11-26T15:04:20.141Z"
+    },
+    "archivedValve": {
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=12548&delay_seconds=0",
+      "sha256": "d11b0dc820bc2ed5b0116e906e09cfcbe1fd0b52ad06df56a9c05c496791deb8",
+      "at": "2026-11-26T15:04:24.667Z"
+    },
+    "valve": {
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=12548&delay_seconds=0",
+      "sha256": "d11b0dc820bc2ed5b0116e906e09cfcbe1fd0b52ad06df56a9c05c496791deb8",
+      "fetchedAt": "2026-12-07T01:35:14.484Z"
+    },
+    "slots": {
+      "query": "SELECT match_id::text AS map, player_slot, account_id::text AS account_id FROM player_matches WHERE match_id IN (5698169969,5698249237,5698321416,5698334608,5707450820,5707552571,5707647524) ORDER BY match_id,player_slot",
+      "fetchedAt": "2026-12-07T01:35:14.914Z",
+      "bodySha256": "76c3ceb1379425b4b139e25438a92992d3b8ee39d972e4ca28e697ee48b303fc"
+    },
+    "exposureUnionSha256": "000dd22a12d5fd12bf00b50e8aae0c7e523b58bd4bd0d67e331140b146879d56"
+  },
+  "records": [
+    {
+      "meetingId": "575214",
+      "stage": 5057,
+      "scheduledTeams": [
+        {
+          "id": 1647,
+          "name": "Team Liquid"
+        },
+        {
+          "id": 1699,
+          "name": "Natus Vincere"
+        }
+      ],
+      "positions": [
+        {
+          "position": 1,
+          "beginAt": "2020-11-12T16:05:06Z",
+          "endAt": "2020-11-12T16:48:40Z",
+          "candidates": [
+            {
+              "mapId": "5698169969",
+              "seriesId": "499522",
+              "teamIds": [
+                "2163",
+                "36"
+              ],
+              "startedAt": "2020-11-12T16:00:00.000Z",
+              "duration": 1985,
+              "identicalOpeningFives": true,
+              "nodes": [],
+              "frozenExposureOverlap": false
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "beginAt": "2020-11-12T17:05:22Z",
+          "endAt": "2020-11-12T17:54:11Z",
+          "candidates": [
+            {
+              "mapId": "5698249237",
+              "seriesId": "499539",
+              "teamIds": [
+                "2163",
+                "36"
+              ],
+              "startedAt": "2020-11-12T17:06:05.000Z",
+              "duration": 1942,
+              "identicalOpeningFives": true,
+              "nodes": [],
+              "frozenExposureOverlap": false
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "beginAt": "2020-11-12T18:09:51Z",
+          "endAt": "2020-11-12T19:14:16Z",
+          "candidates": [
+            {
+              "mapId": "5698321416",
+              "seriesId": "499552",
+              "teamIds": [
+                "2163",
+                "36"
+              ],
+              "startedAt": "2020-11-12T18:03:21.000Z",
+              "duration": 3075,
+              "identicalOpeningFives": true,
+              "nodes": [],
+              "frozenExposureOverlap": false
+            },
+            {
+              "mapId": "5698334608",
+              "seriesId": "499559",
+              "teamIds": [
+                "2163",
+                "36"
+              ],
+              "startedAt": "2020-11-12T18:15:05.000Z",
+              "duration": 2585,
+              "identicalOpeningFives": true,
+              "nodes": [
+                {
+                  "id": "125",
+                  "groupPath": [
+                    12,
+                    15
+                  ]
+                }
+              ],
+              "frozenExposureOverlap": false
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "mapIds": [
+            "5698169969",
+            "5698249237",
+            "5698321416"
+          ],
+          "nodeIds": [],
+          "catalogueSeries": [
+            "499552",
+            "499539",
+            "499522"
+          ],
+          "issues": [
+            "no_valve_node",
+            "multiple_valve_series"
+          ],
+          "matchesFullNode": false
+        },
+        {
+          "mapIds": [
+            "5698169969",
+            "5698249237",
+            "5698334608"
+          ],
+          "nodeIds": [
+            "125"
+          ],
+          "catalogueSeries": [
+            "499559",
+            "499539",
+            "499522"
+          ],
+          "issues": [
+            "multiple_valve_series"
+          ],
+          "matchesFullNode": false
+        }
+      ]
+    },
+    {
+      "meetingId": "575225",
+      "stage": 5057,
+      "scheduledTeams": [
+        {
+          "id": 1651,
+          "name": "Virtus.pro"
+        },
+        {
+          "id": 128028,
+          "name": "Just Error"
+        }
+      ],
+      "positions": [
+        {
+          "position": 1,
+          "beginAt": "2020-11-19T13:04:39Z",
+          "endAt": "2020-11-19T13:55:35Z",
+          "candidates": [
+            {
+              "mapId": "5707450820",
+              "seriesId": "502054",
+              "teamIds": [
+                "8195614",
+                "8195818"
+              ],
+              "startedAt": "2020-11-19T13:06:32.000Z",
+              "duration": 2350,
+              "identicalOpeningFives": true,
+              "nodes": [],
+              "frozenExposureOverlap": false
+            }
+          ]
+        },
+        {
+          "position": 2,
+          "beginAt": "2020-11-19T14:11:22Z",
+          "endAt": "2020-11-19T15:02:13Z",
+          "candidates": [
+            {
+              "mapId": "5707552571",
+              "seriesId": "502071",
+              "teamIds": [
+                "8195614",
+                "8195818"
+              ],
+              "startedAt": "2020-11-19T14:09:45.000Z",
+              "duration": 2212,
+              "identicalOpeningFives": true,
+              "nodes": [
+                {
+                  "id": "169",
+                  "groupPath": [
+                    12,
+                    15
+                  ]
+                }
+              ],
+              "frozenExposureOverlap": false
+            }
+          ]
+        },
+        {
+          "position": 3,
+          "beginAt": "2020-11-19T15:19:16Z",
+          "endAt": "2020-11-19T16:00:04Z",
+          "candidates": [
+            {
+              "mapId": "5707647524",
+              "seriesId": "502091",
+              "teamIds": [
+                "1883502",
+                "8195614"
+              ],
+              "startedAt": "2020-11-19T15:17:45.000Z",
+              "duration": 1742,
+              "identicalOpeningFives": true,
+              "nodes": [
+                {
+                  "id": "176",
+                  "groupPath": [
+                    12,
+                    22
+                  ]
+                }
+              ],
+              "frozenExposureOverlap": false
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "mapIds": [
+            "5707450820",
+            "5707552571",
+            "5707647524"
+          ],
+          "nodeIds": [
+            "169",
+            "176"
+          ],
+          "catalogueSeries": [
+            "502091",
+            "502071",
+            "502054"
+          ],
+          "issues": [
+            "multiple_valve_nodes",
+            "multiple_valve_series"
+          ],
+          "matchesFullNode": false
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "played": 53,
+    "priorFullNodes": 51,
+    "priorMaps": 127,
+    "reviewed": 2,
+    "candidateMaps": 7,
+    "slots": 70,
+    "newBindings": 0,
+    "completeBindings": 51,
+    "independentlyAdmitted": 0
+  }
+}
