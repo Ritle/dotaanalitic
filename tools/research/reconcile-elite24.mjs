@@ -47,10 +47,19 @@ export function bindParticipants(anchors) {
 async function review(evidence) {
   const [panda,calendar,history,ledger] = await Promise.all(Object.entries(inputs)
     .map(([file,digest])=>pinned('.tools/'+file,digest)));
-  const {pairs,valve} = evidence;
   const edition='7363', leagueId='16483';
   const old=calendar.editions.find(e=>e.edition===edition && e.leagueId===leagueId);
   const maps=history.metadata.rows.filter(r=>String(r.leagueid)===leagueId && r.series_type===1);
+  const stages=panda.catalogue.rows.find(r=>String(r.id)===edition).stages;
+  const schedule=panda.meetings[edition];
+  const review = reconcileEdition({old,maps,schedule,stages,inventory:ledger.inventory,...evidence});
+  return {format:'bo3-elite24-reconciliation-v1',leagueId,edition,inputs,pins,evidence,
+    registryVerifiedAt:'2026-12-07T22:25:38.303Z',registryRevisionCount:ledger.revisions.length,
+    ...review,independentlyAdmitted:0,registrationPerformed:false};
+}
+
+export function reconcileEdition({old,maps,schedule,stages,inventory,pairs,valve}) {
+  const {edition,leagueId}=old;
   const groupMaps=Map.groupBy(maps,m=>m.series_id);
   const nativeTeams=new Map(), nativeIds=new Set(), series=new Map(valve.series.map(s=>[s.id,s]));
   assert.deepEqual(pairs.native.rows.map(t=>t.match_id).sort(),maps.map(m=>m.match_id).sort());
@@ -69,11 +78,9 @@ async function review(evidence) {
     assert.deepEqual(ids,series.get(node.seriesId).maps.toSorted());
     assert.deepEqual(ids,node.maps.toSorted());
   }
-  const stages=panda.catalogue.rows.find(r=>String(r.id)===edition).stages;
-  const schedule=panda.meetings[edition];
   const source={leagueId,edition,meetings:schedule,stages:{total:stages.length,rows:stages}};
   const recalculated=reviewEdition(source,{leagueId,edition,stages:stages.map(s=>s.id)},maps,
-    {leagueId,candidateSeriesIds:[]},ledger.inventory);
+    {leagueId,candidateSeriesIds:[]},inventory);
   assert.deepEqual(recalculated.meetings,old.meetings,'Time-window review disagrees with frozen calendar');
   const rows=recalculated.meetings;
   const fixtures=new Map(pairs.panda.fixtures.map(f=>[f.meetingId,f]));
@@ -92,18 +99,17 @@ async function review(evidence) {
     assert.equal(matches.length,1,'Incomplete or ambiguous series binding for '+r.meetingId);
     const [seriesId]=matches;
     const mapIds=groupMaps.get(seriesId).toSorted((a,b)=>Number(a.start_time)-Number(b.start_time)).map(m=>m.match_id);
-    const hits=mapIds.filter(id=>ledger.inventory.mapIds.includes(id));
+    const hits=mapIds.filter(id=>inventory.mapIds.includes(id));
     return {meetingId:r.meetingId,stage:r.stage,previousStatus:r.status,intervalCandidates:r.candidates,
       providerTeams:f.opponents.map(o=>o.id),nativeTeams:teamIds,seriesId,mapIds,ledgerMapHits:hits};
   });
   assert.deepEqual(results.map(r=>r.seriesId).sort(),[...groupMaps.keys()].sort(),'Duplicate or unused series');
-  return {format:'bo3-elite24-reconciliation-v1',leagueId,edition,inputs,pins,evidence,
-    registryVerifiedAt:'2026-12-07T22:25:38.303Z',registryRevisionCount:ledger.revisions.length,
+  return {
     anchors:anchors.map(a=>a.meetingId),teamBindings:[...resolved].map(([providerId,nativeId])=>({
       providerId,nativeId,meetings:witnesses.get(providerId)})),rows:results,
     summary:{played:rows.length,previouslyUnresolved:rows.filter(r=>r.status==='time_unresolved').length,
       mapped:results.length,uniqueMaps:nativeIds.size,exposed:results.filter(r=>r.ledgerMapHits.length).length,
-      exposedMaps:results.reduce((n,r)=>n+r.ledgerMapHits.length,0)},independentlyAdmitted:0,registrationPerformed:false};
+      exposedMaps:results.reduce((n,r)=>n+r.ledgerMapHits.length,0)}};
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
