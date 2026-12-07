@@ -1125,3 +1125,20 @@ node tools/research/reconcile-dubai24.mjs .tools/dubai-repeat.json .tools/dubai2
 ```powershell
 node tools/research/reconcile-wallachia1.mjs .tools/wall1-repeat.json .tools/wall1-return.json
 ```
+
+## The International 2024
+
+У двух встреч издания PandaScore 7873 прежняя выгрузка OpenDota по лиге 16935 пропустила по первой карте. В архивных узлах Valve обе карты имели игровые ID. ПК 2 запросил индивидуальные записи OpenDota по всем пяти ID. С добавлением двух недостающих записей полное расписание дало одну уникальную нативную серию для каждой из спорных встреч. У всех пяти карт совпали состав пары, интервал игры и порядок в сетке Valve. Для Talon сопоставление названий Talon Esports и Talon ограничено этим изданием.
+
+| Встреча PandaScore | Нативная серия | Игровые ID по порядку |
+|---|---|---|
+| 1035628 · Xtreme Gaming — Talon Esports | 903790 | 7930252755, 7930304864 |
+| 1035633 · Team Falcons — beastcoast | 903988 | 7931767717, 7931849156, 7931926847 |
+
+Все пять ID входят в прежний реестр. Итог TI 2024 — 31 пересечение для 31 BO3. В календаре 2024 года подтверждено прежнее использование карт для 292 встреч из 297. Остаются две открытые встречи DreamLeague Season 24, одна отложенная Clavision и две технические записи. Новых допусков для независимой оценки нет.
+
+Именованный отчёт `s3-09-pc2-ti24-r1.json` в приватном реестре имеет SHA-256 `9cf521dc7c9af5d392c6729cb44be7d65999d80516f11c4d48622dd961cc920c`. Программа `tools/research/reconcile-ti24.mjs` доступна по SHA-256 `06addfe5dda793792c56d5d8931f771744fc7158d2ad82214425bdbeee3b67d4`. Команда для автономного повтора из полученного отчёта и перечисленных в нём архивов:
+
+```powershell
+node tools/research/reconcile-ti24.mjs .tools/ti24-repeat.json .tools/ti24-return.json
+```
