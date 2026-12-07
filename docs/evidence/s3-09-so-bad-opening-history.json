@@ -1,0 +1,37 @@
+{
+  "account": "107023378",
+  "alias": "so bad",
+  "playerId": "590",
+  "corroboratingProfile": "https://dota2protracker.com/player/107023378",
+  "source": {
+    "reportSha256": "3b84f05515bfb7fd95dfbcd58579ed710ec0588d1cbdf9c921a49910ad9455db",
+    "payloadSha256": "d16776bd3c34424f9cd6ab3080147baabd60f9c5f683d8abc4651d20e1073e51",
+    "url": "https://api.opendota.com/api/players/107023378",
+    "knownAt": "2026-12-07T03:35:09.110Z",
+    "fetchedAt": "2026-12-07T03:35:09.110Z"
+  },
+  "registryRevision": "1377",
+  "observedAt": "2026-12-07T03:35:21.119Z",
+  "applyReceiptSha256": "b60ae6b68e3a9a991e0b5be04d8d33fb9d5baeb95d0dd58338d91d2fb2a24243",
+  "screened": 115,
+  "before": 45,
+  "after": 46,
+  "epicQualified": 12,
+  "newlyQualified": [
+    {
+      "edition": "epic-2020",
+      "meetingId": "576923",
+      "seriesId": "509240",
+      "firstMapId": "5734616845",
+      "minimumMaps": 22,
+      "playerMaps": 40
+    }
+  ],
+  "nextSingleGap": {
+    "account": "184138153",
+    "affectedMeetings": [
+      "587871"
+    ]
+  },
+  "independentEvaluationPerformed": false
+}

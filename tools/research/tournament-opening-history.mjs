@@ -13,7 +13,7 @@ import {compareStockholmArchive} from './stockholm-legacy-witnesses.mjs';
 
 const panelPin = ['.tools/s309-bo3-independent-capacity-20261207-r1.json','7b4c3f00763bef334f4808e13071f9d0007e63a650d25dad24a1059a7422a110'];
 const calendar2020 = ['11517','12245','12436','12548'];
-const epic = {league:'12548', played:53, selected:51, format:'epic-2020-opening-history-v1',
+export const epic = {league:'12548', played:53, selected:51, format:'epic-2020-opening-history-v1',
   omittedLeagues:calendar2020,
   schedulePin:['.tools/pc2-capacity-2020.json','a8868fc105d27d6575e97b55c3f20ff19d609bd2171b033dac01795d2c6dde47']};
 export const singapore = {league:'12906', played:17, selected:16, format:'singapore-2021-opening-history-v1',
@@ -112,7 +112,7 @@ function firstAppearances(fixed,rows) {
   return [...first].sort(([a],[b])=>a.localeCompare(b));
 }
 
-function seedQuery(batch,omittedLeagues) {
+export function seedQuery(batch,omittedLeagues) {
   assert(batch.length && batch.every(([id,t])=>validId(id) && validId(t.mapId) && Number.isSafeInteger(t.start)));
   const values = batch.map(([a,t])=>'('+a+'::bigint,'+t.mapId+'::bigint,'+t.start+')').join(',');
   return `SELECT s.account::text AS account,p.match_id::text AS map,p.series_id::text AS series
@@ -126,7 +126,7 @@ function seedQuery(batch,omittedLeagues) {
       ORDER BY a.match_id DESC LIMIT 25) p ORDER BY s.account,p.match_id`;
 }
 
-function groupQuery(series) {
+export function groupQuery(series) {
   assert(series.length && series.every(validId));
   // Do not filter siblings by time, quality, league or roster: reject the whole
   // group locally if a sibling makes it ineligible.
@@ -187,7 +187,7 @@ async function collect(dir, fixed, slots, online, partial, scope) {
   return {seeds,groups,maps,seedRows,pending,supplementalMaps,supplementalReceipt};
 }
 
-async function capture(dir,name,query,online) {
+export async function capture(dir,name,query,online) {
   const file=join(dir,name+'.json');
   let receipt;
   try { receipt=JSON.parse(await readFile(file)); }
@@ -243,7 +243,7 @@ export function completeHistory(group,scope=epic) {
     !scope.omittedLeagues.includes(String(m.leagueid)) && m.start_time>=lookback);
 }
 
-function screenGroups(maps,scope,protectedIds,identity) {
+export function screenGroups(maps,scope,protectedIds,identity) {
   const grouped=Map.groupBy(maps,m=>m.series_id);
   const validMaps=[...grouped.values()].filter(group=>completeHistory(group,scope)).flat();
   const {accepted,rejected}=eligibleGroups(validMaps,protectedIds,new Set(validMaps.map(m=>m.leagueid)),identity);

@@ -1,0 +1,62 @@
+{
+  "account": "119631156",
+  "alias": "stingeR",
+  "playerId": "581",
+  "registryRevision": "1350",
+  "observedAt": "2026-12-07T03:16:12.870Z",
+  "source": {
+    "reportSha256": "940c91109c968c33c83cb5e4588ab45bc3a99446294e4b32611bcf569225b16d",
+    "payloadSha256": "4f23ee898ee4a886e820cb007e40530f126ef5d174ace10af4cd2ab5fecb7cfb",
+    "url": "https://api.opendota.com/api/proPlayers",
+    "knownAt": "2026-12-05T22:26:35.524Z",
+    "fetchedAt": "2026-12-05T22:26:35.524Z"
+  },
+  "corroboratingProfile": "https://stratz.com/players/119631156-st!ng3r",
+  "applyReceiptSha256": "602695571362285d2b51964d1b6a043961001d05e7c504909b4035ecd42c1dd8",
+  "screened": 115,
+  "before": 17,
+  "after": 22,
+  "newlyQualified": [
+    {
+      "edition": "arlington-2022",
+      "meetingId": "644769",
+      "seriesId": "693980",
+      "firstMapId": "6702442824",
+      "minimumMaps": 25,
+      "playerMaps": 28
+    },
+    {
+      "edition": "arlington-2022",
+      "meetingId": "644773",
+      "seriesId": "694365",
+      "firstMapId": "6704207370",
+      "minimumMaps": 25,
+      "playerMaps": 28
+    },
+    {
+      "edition": "arlington-2022",
+      "meetingId": "644777",
+      "seriesId": "694644",
+      "firstMapId": "6705491479",
+      "minimumMaps": 20,
+      "playerMaps": 28
+    },
+    {
+      "edition": "stockholm-2022",
+      "meetingId": "631606",
+      "seriesId": "669194",
+      "firstMapId": "6579091075",
+      "minimumMaps": 21,
+      "playerMaps": 27
+    },
+    {
+      "edition": "ti-2022",
+      "meetingId": "657893",
+      "seriesId": "716256",
+      "firstMapId": "6818469926",
+      "minimumMaps": 22,
+      "playerMaps": 28
+    }
+  ],
+  "independentEvaluationPerformed": false
+}

@@ -1,0 +1,35 @@
+{
+  "account": "401792574",
+  "alias": "Taiga",
+  "playerId": "580",
+  "registryRevision": "1348",
+  "observedAt": "2026-12-07T03:13:36.238Z",
+  "source": {
+    "reportSha256": "940c91109c968c33c83cb5e4588ab45bc3a99446294e4b32611bcf569225b16d",
+    "payloadSha256": "4f23ee898ee4a886e820cb007e40530f126ef5d174ace10af4cd2ab5fecb7cfb",
+    "url": "https://api.opendota.com/api/proPlayers",
+    "knownAt": "2026-12-05T22:26:35.524Z",
+    "fetchedAt": "2026-12-05T22:26:35.524Z"
+  },
+  "applyReceiptSha256": "0532f4beb0e7322e44dca3fb1701eeb0b4e2f4eb5ccd8607a1f973088a3b6d8b",
+  "screened": 115,
+  "before": 15,
+  "after": 17,
+  "newlyQualified": [
+    {
+      "meetingId": "644766",
+      "seriesId": "693470",
+      "firstMapId": "6699866232",
+      "minimumMaps": 20,
+      "taigaMaps": 26
+    },
+    {
+      "meetingId": "644775",
+      "seriesId": "694038",
+      "firstMapId": "6702750795",
+      "minimumMaps": 20,
+      "taigaMaps": 26
+    }
+  ],
+  "independentEvaluationPerformed": false
+}

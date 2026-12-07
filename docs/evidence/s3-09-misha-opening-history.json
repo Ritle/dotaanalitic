@@ -1,0 +1,54 @@
+{
+  "account": "90125566",
+  "alias": "Misha",
+  "playerId": "586",
+  "providerAlias": "темный принц",
+  "corroboratingProfile": "https://liquipedia.net/dota2/Module%3AIngameID/data",
+  "source": {
+    "reportSha256": "df6e6825dde8fe88c3347fa161263e01f9da7862b92a637e1caff4049bb60139",
+    "payloadSha256": "f6517924aa5149f6399a93758323e282e0cb77d64401909e04a3f3ac522ae496",
+    "url": "https://api.opendota.com/api/players/90125566",
+    "knownAt": "2026-12-07T03:26:24.907Z",
+    "fetchedAt": "2026-12-07T03:26:24.907Z"
+  },
+  "registryRevision": "1366",
+  "observedAt": "2026-12-07T03:26:36.311Z",
+  "applyReceiptSha256": "565bef91c81a54a02a3469db9a0789e7136a5fb5c08e9915401ca37ee45e01b9",
+  "screened": 115,
+  "before": 36,
+  "after": 39,
+  "newlyQualified": [
+    {
+      "edition": "riyadh-2022",
+      "meetingId": "641987",
+      "seriesId": "688378",
+      "firstMapId": "6675726202",
+      "minimumMaps": 22,
+      "playerMaps": 24
+    },
+    {
+      "edition": "ti-2022",
+      "meetingId": "657873",
+      "seriesId": "715610",
+      "firstMapId": "6815136578",
+      "minimumMaps": 24,
+      "playerMaps": 24
+    },
+    {
+      "edition": "ti-2022",
+      "meetingId": "657887",
+      "seriesId": "715879",
+      "firstMapId": "6816712704",
+      "minimumMaps": 24,
+      "playerMaps": 24
+    }
+  ],
+  "nextSingleGap": {
+    "account": "84772440",
+    "affectedMeetings": [
+      "587879",
+      "587886"
+    ]
+  },
+  "independentEvaluationPerformed": false
+}

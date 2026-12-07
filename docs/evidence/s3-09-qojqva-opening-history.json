@@ -1,0 +1,56 @@
+{
+  "account": "86738694",
+  "alias": "qojqva",
+  "providerAlias": "Maktub",
+  "playerId": "583",
+  "aliasId": "769",
+  "corroboratingProfile": "https://dota2protracker.com/player/86738694",
+  "source": {
+    "reportSha256": "919fe1c690e30908726aaba6d67b11e833e2fc0682f79d7e7e2a0280a00a7e5f",
+    "payloadSha256": "07e512bc247dc98ef6e6a9b578992448fee49c43cb03392617288da440faddd5",
+    "url": "https://api.opendota.com/api/players/86738694",
+    "knownAt": "2026-12-07T03:20:57.323Z",
+    "fetchedAt": "2026-12-07T03:20:57.323Z"
+  },
+  "registryRevision": "1356",
+  "observedAt": "2026-12-07T03:21:15.139Z",
+  "applyReceiptSha256": "908616498b7e67b5d5d3d9224bc164ae87773ca7b199e83841f39a8b3dd43d13",
+  "screened": 115,
+  "before": 25,
+  "after": 28,
+  "newlyQualified": [
+    {
+      "edition": "epic-2020",
+      "meetingId": "575222",
+      "seriesId": "500727",
+      "firstMapId": "5702298513",
+      "minimumMaps": 22,
+      "playerMaps": 36
+    },
+    {
+      "edition": "epic-2020",
+      "meetingId": "575247",
+      "seriesId": "505542",
+      "firstMapId": "5720751536",
+      "minimumMaps": 25,
+      "playerMaps": 36
+    },
+    {
+      "edition": "epic-2020",
+      "meetingId": "577000",
+      "seriesId": "510032",
+      "firstMapId": "5738152882",
+      "minimumMaps": 25,
+      "playerMaps": 36
+    }
+  ],
+  "nextSingleGap": {
+    "account": "187758589",
+    "affectedMeetings": [
+      "575213",
+      "575244",
+      "587874"
+    ]
+  },
+  "independentEvaluationPerformed": false
+}

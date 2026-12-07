@@ -1,0 +1,46 @@
+{
+  "account": "89117038",
+  "alias": "YapzOr",
+  "playerId": "588",
+  "providerAlias": "jack",
+  "corroboratingProfile": "https://liquipedia.net/dota2/Module%3AIngameID/data",
+  "source": {
+    "reportSha256": "3a8db76f37b4d2deb3fa663131240ff6effc94bfd4bacfd06cf3fbdb7ef2e1b5",
+    "payloadSha256": "31a410f73725b02cda6ca43067114662c625fd85776a53d56a518ae657050540",
+    "url": "https://api.opendota.com/api/players/89117038",
+    "knownAt": "2026-12-07T03:29:42.820Z",
+    "fetchedAt": "2026-12-07T03:29:42.820Z"
+  },
+  "registryRevision": "1372",
+  "observedAt": "2026-12-07T03:29:54.045Z",
+  "applyReceiptSha256": "9880b82864f307753af8d30af5754c72a8b00ea07e00b35814b40d4cb8c60aac",
+  "screened": 115,
+  "before": 41,
+  "after": 43,
+  "newlyQualified": [
+    {
+      "edition": "dubai-2022",
+      "meetingId": "624712",
+      "seriesId": "647515",
+      "firstMapId": "6458717536",
+      "minimumMaps": 18,
+      "playerMaps": 23
+    },
+    {
+      "edition": "dubai-2022",
+      "meetingId": "624716",
+      "seriesId": "647991",
+      "firstMapId": "6461239818",
+      "minimumMaps": 18,
+      "playerMaps": 23
+    }
+  ],
+  "nextSingleGap": {
+    "account": "235505993",
+    "affectedMeetings": [
+      "631603",
+      "631882"
+    ]
+  },
+  "independentEvaluationPerformed": false
+}

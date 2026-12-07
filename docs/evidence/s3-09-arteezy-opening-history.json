@@ -1,0 +1,56 @@
+{
+  "account": "86745912",
+  "alias": "Arteezy",
+  "providerAlias": "天鸽",
+  "playerId": "582",
+  "aliasId": "767",
+  "corroboratingProfile": "https://dota2protracker.com/player/Arteezy",
+  "source": {
+    "reportSha256": "940c91109c968c33c83cb5e4588ab45bc3a99446294e4b32611bcf569225b16d",
+    "payloadSha256": "4f23ee898ee4a886e820cb007e40530f126ef5d174ace10af4cd2ab5fecb7cfb",
+    "url": "https://api.opendota.com/api/proPlayers",
+    "knownAt": "2026-12-05T22:26:35.524Z",
+    "fetchedAt": "2026-12-05T22:26:35.524Z"
+  },
+  "registryRevision": "1353",
+  "observedAt": "2026-12-07T03:18:50.662Z",
+  "applyReceiptSha256": "81bbcdff684b0fc4e21d043de3ae4f3feb070a5e6f7b1c1d4afa4c5ada5bd135",
+  "screened": 115,
+  "before": 22,
+  "after": 25,
+  "newlyQualified": [
+    {
+      "edition": "arlington-2022",
+      "meetingId": "644771",
+      "seriesId": "693781",
+      "firstMapId": "6701351134",
+      "minimumMaps": 18,
+      "playerMaps": 18
+    },
+    {
+      "edition": "ti-2022",
+      "meetingId": "657871",
+      "seriesId": "715352",
+      "firstMapId": "6813739089",
+      "minimumMaps": 18,
+      "playerMaps": 18
+    },
+    {
+      "edition": "ti-2022",
+      "meetingId": "657882",
+      "seriesId": "715641",
+      "firstMapId": "6815303281",
+      "minimumMaps": 18,
+      "playerMaps": 18
+    }
+  ],
+  "nextSingleGap": {
+    "account": "86738694",
+    "affectedMeetings": [
+      "575222",
+      "575247",
+      "577000"
+    ]
+  },
+  "independentEvaluationPerformed": false
+}

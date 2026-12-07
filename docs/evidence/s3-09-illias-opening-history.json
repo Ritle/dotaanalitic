@@ -1,0 +1,59 @@
+{
+  "account": "187758589",
+  "playerId": "584",
+  "aliases": {
+    "illias": "https://liquipedia.net/dota2/Module%3AIngameID/data",
+    "Kingslayer": "https://liquipedia.net/dota2/Illias"
+  },
+  "providerAlias": "‘",
+  "source": {
+    "reportSha256": "36a7218bd761d4988004945c8af09231098bf5b2ea829c3f2f4aa4c56d0dd4d7",
+    "payloadSha256": "740f36d36528d0d1cf770ab85bf3f73a2bec865644c9786dfccb91c8a43fcfb7",
+    "url": "https://api.opendota.com/api/players/187758589",
+    "knownAt": "2026-12-07T03:22:53.960Z",
+    "fetchedAt": "2026-12-07T03:22:53.960Z"
+  },
+  "registryRevision": "1360",
+  "observedAt": "2026-12-07T03:23:07.050Z",
+  "applyReceiptSha256": "8cd7ba85e8327a93451e45f154c70fc170a57486bc01c51a787b58a4860828a4",
+  "screened": 115,
+  "before": 28,
+  "after": 31,
+  "newlyQualified": [
+    {
+      "edition": "epic-2020",
+      "meetingId": "575213",
+      "seriesId": "499490",
+      "firstMapId": "5697904719",
+      "minimumMaps": 22,
+      "playerMaps": 22
+    },
+    {
+      "edition": "epic-2020",
+      "meetingId": "575244",
+      "seriesId": "505014",
+      "firstMapId": "5718867054",
+      "minimumMaps": 22,
+      "playerMaps": 22
+    },
+    {
+      "edition": "singapore-2021",
+      "meetingId": "587874",
+      "seriesId": "545828",
+      "firstMapId": "5919286556",
+      "minimumMaps": 22,
+      "playerMaps": 22
+    }
+  ],
+  "nextSingleGap": {
+    "account": "92601861",
+    "affectedMeetings": [
+      "575216",
+      "575228",
+      "575238",
+      "575243",
+      "577001"
+    ]
+  },
+  "independentEvaluationPerformed": false
+}

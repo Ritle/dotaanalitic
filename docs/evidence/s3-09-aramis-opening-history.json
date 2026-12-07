@@ -1,0 +1,72 @@
+{
+  "account": "92601861",
+  "alias": "Aramis",
+  "playerId": "585",
+  "providerAlias": "Yabujin",
+  "corroboratingProfile": "https://stats.ru.spectral.gg/lrg2/?league=competitive2023_premium&mod=teams-profiles-team8944337-roster",
+  "source": {
+    "reportSha256": "f5e75eba53ae8b8e8c8e6ac6338f33fda08066566f03cec8c6c9a10b5dffcaec",
+    "payloadSha256": "1606b7f877d7955d2ade4936defb3e0ea084f1786a8706c17dec7e1937126ad1",
+    "url": "https://api.opendota.com/api/players/92601861",
+    "knownAt": "2026-12-07T03:24:28.276Z",
+    "fetchedAt": "2026-12-07T03:24:28.276Z"
+  },
+  "registryRevision": "1363",
+  "observedAt": "2026-12-07T03:24:40.106Z",
+  "applyReceiptSha256": "1768fb39fed2736d199ddbc13b4eeda46067a8f3a8ba1dddc15d6261da1db9e2",
+  "screened": 115,
+  "before": 31,
+  "after": 36,
+  "epicQualified": 11,
+  "newlyQualified": [
+    {
+      "edition": "epic-2020",
+      "meetingId": "575216",
+      "seriesId": "499805",
+      "firstMapId": "5699211149",
+      "minimumMaps": 36,
+      "playerMaps": 39
+    },
+    {
+      "edition": "epic-2020",
+      "meetingId": "575228",
+      "seriesId": "502403",
+      "firstMapId": "5708788689",
+      "minimumMaps": 25,
+      "playerMaps": 39
+    },
+    {
+      "edition": "epic-2020",
+      "meetingId": "575238",
+      "seriesId": "504762",
+      "firstMapId": "5717842177",
+      "minimumMaps": 22,
+      "playerMaps": 39
+    },
+    {
+      "edition": "epic-2020",
+      "meetingId": "575243",
+      "seriesId": "505083",
+      "firstMapId": "5719172639",
+      "minimumMaps": 22,
+      "playerMaps": 39
+    },
+    {
+      "edition": "epic-2020",
+      "meetingId": "577001",
+      "seriesId": "510086",
+      "firstMapId": "5738370031",
+      "minimumMaps": 22,
+      "playerMaps": 39
+    }
+  ],
+  "nextSingleGap": {
+    "account": "90125566",
+    "affectedMeetings": [
+      "641987",
+      "657873",
+      "657887"
+    ]
+  },
+  "independentEvaluationPerformed": false
+}

@@ -1,0 +1,530 @@
+{
+  "format": "bo3-canonical-elo-development-v1",
+  "independent": false,
+  "deployable": false,
+  "priorPin": [
+    ".tools/s309-bo3-player-history-comparison-r2.json",
+    "b27e7d6fef5ec5318059a59c5a620933c41c1d151e939483fcb533369d4176e4"
+  ],
+  "registryPin": [
+    ".tools/bo3-identity-1452.json",
+    "460556b66019c32ba52b05ad94dce9844f9d8471acf6a02c6958c79cb5edc24a"
+  ],
+  "registryRevision": "1452",
+  "snapshotsSha256": "bef91ce1a8b3bb965f5b923c99410413e6449f4fb25d2e9d3e75477d67a926c7",
+  "availability": "conditional_historical_results_at_completion",
+  "codeSha256": "ed35c18a1ebd48934defd9aef99e6aea3fb3edc15249d410c9b5b9a2156d2a7f",
+  "played": 144,
+  "historyMaps": 866,
+  "additionalMapIds": [
+    "8096674843",
+    "8169168507",
+    "8175424964",
+    "8175514043",
+    "8494659393",
+    "8494785261",
+    "8606298412",
+    "8606379791",
+    "8638799999",
+    "8638864749",
+    "8639163368",
+    "8644462585",
+    "8644505437",
+    "8644560003",
+    "8644924152",
+    "8644999911",
+    "8645145403",
+    "8648644194",
+    "8650276696",
+    "8650393600",
+    "8652508076",
+    "8652572868",
+    "8664915379",
+    "8664960655",
+    "8665729375",
+    "8665790480",
+    "8667787406",
+    "8669873584"
+  ],
+  "removedPriorMapIds": [],
+  "changedScores": 143,
+  "fixedHistoryCompared": 143,
+  "maxFixedHistoryChange": 0,
+  "changedFavourites": 2,
+  "multiAccountAppearances": [
+    {
+      "edition": "19719",
+      "seriesId": "1130027",
+      "playerId": "114",
+      "accountId": "170896543",
+      "rating": 1500.1445733923106,
+      "completedMaps": 17,
+      "mapsByAccount": {
+        "170896543": 17,
+        "277141004": 0
+      }
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130063",
+      "playerId": "114",
+      "accountId": "170896543",
+      "rating": 1500.1445733923106,
+      "completedMaps": 17,
+      "mapsByAccount": {
+        "170896543": 17,
+        "277141004": 0
+      }
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130312",
+      "playerId": "114",
+      "accountId": "170896543",
+      "rating": 1500.1445733923106,
+      "completedMaps": 17,
+      "mapsByAccount": {
+        "170896543": 17,
+        "277141004": 0
+      }
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130533",
+      "playerId": "114",
+      "accountId": "170896543",
+      "rating": 1500.1445733923106,
+      "completedMaps": 17,
+      "mapsByAccount": {
+        "170896543": 17,
+        "277141004": 0
+      }
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130619",
+      "playerId": "114",
+      "accountId": "170896543",
+      "rating": 1500.1445733923106,
+      "completedMaps": 17,
+      "mapsByAccount": {
+        "170896543": 17,
+        "277141004": 0
+      }
+    },
+    {
+      "edition": "19719",
+      "seriesId": "1130941",
+      "playerId": "114",
+      "accountId": "170896543",
+      "rating": 1500.1445733923106,
+      "completedMaps": 17,
+      "mapsByAccount": {
+        "170896543": 17,
+        "277141004": 0
+      }
+    }
+  ],
+  "byEdition": {
+    "19696": {
+      "played": 73,
+      "paired": 73,
+      "baseline": {
+        "n": 73,
+        "correct": 47,
+        "ties": 0,
+        "brier": 0.2266675425338718,
+        "logLoss": 0.6448941920624087,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 12,
+            "meanProbability": 0.3588331741802564,
+            "observedWinRate": 0.3333333333333333
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 43,
+            "meanProbability": 0.5053610010636541,
+            "observedWinRate": 0.627906976744186
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 18,
+            "meanProbability": 0.662389526091146,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "candidate": {
+        "n": 73,
+        "correct": 48,
+        "ties": 0,
+        "brier": 0.22637784762001445,
+        "logLoss": 0.6444928195991628,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 10,
+            "meanProbability": 0.3688731866027063,
+            "observedWinRate": 0.4
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 45,
+            "meanProbability": 0.5041271751715659,
+            "observedWinRate": 0.6
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 18,
+            "meanProbability": 0.6481378803134616,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "changedFavourite": 1,
+      "bothImproved": true
+    },
+    "19719": {
+      "played": 57,
+      "paired": 56,
+      "baseline": {
+        "n": 56,
+        "correct": 34,
+        "ties": 0,
+        "brier": 0.23713194791443432,
+        "logLoss": 0.6668253905073954,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 16,
+            "meanProbability": 0.36648678761563735,
+            "observedWinRate": 0.5
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 26,
+            "meanProbability": 0.5104318625559628,
+            "observedWinRate": 0.4230769230769231
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 14,
+            "meanProbability": 0.6596131077542277,
+            "observedWinRate": 0.6428571428571429
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "candidate": {
+        "n": 56,
+        "correct": 34,
+        "ties": 0,
+        "brier": 0.2358837458518623,
+        "logLoss": 0.6643542611496391,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 14,
+            "meanProbability": 0.374825040862885,
+            "observedWinRate": 0.42857142857142855
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 28,
+            "meanProbability": 0.5004748566200096,
+            "observedWinRate": 0.4642857142857143
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 14,
+            "meanProbability": 0.6452748959949,
+            "observedWinRate": 0.6428571428571429
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "changedFavourite": 0,
+      "bothImproved": true
+    },
+    "19785": {
+      "played": 14,
+      "paired": 14,
+      "baseline": {
+        "n": 14,
+        "correct": 8,
+        "ties": 0,
+        "brier": 0.2480481124864098,
+        "logLoss": 0.687778951029001,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 3,
+            "meanProbability": 0.3674508644962611,
+            "observedWinRate": 0.6666666666666666
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 8,
+            "meanProbability": 0.500263230040522,
+            "observedWinRate": 0.375
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 3,
+            "meanProbability": 0.6868239458727565,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "candidate": {
+        "n": 14,
+        "correct": 8,
+        "ties": 0,
+        "brier": 0.24633777034096682,
+        "logLoss": 0.6844059955972763,
+        "reliability": [
+          {
+            "lower": 0,
+            "upper": 0.2,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          },
+          {
+            "lower": 0.2,
+            "upper": 0.4,
+            "n": 2,
+            "meanProbability": 0.37810712581102274,
+            "observedWinRate": 1
+          },
+          {
+            "lower": 0.4,
+            "upper": 0.6,
+            "n": 8,
+            "meanProbability": 0.4820412418565187,
+            "observedWinRate": 0.375
+          },
+          {
+            "lower": 0.6,
+            "upper": 0.8,
+            "n": 4,
+            "meanProbability": 0.6554279963145733,
+            "observedWinRate": 0.75
+          },
+          {
+            "lower": 0.8,
+            "upper": 1,
+            "n": 0,
+            "meanProbability": null,
+            "observedWinRate": null
+          }
+        ]
+      },
+      "changedFavourite": 0,
+      "bothImproved": true
+    }
+  },
+  "pooled": {
+    "played": 144,
+    "paired": 143,
+    "baseline": {
+      "n": 143,
+      "correct": 89,
+      "ties": 0,
+      "brier": 0.2328586941467882,
+      "logLoss": 0.6576811412823493,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 31,
+          "meanProbability": 0.363617396306518,
+          "observedWinRate": 0.45161290322580644
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 77,
+          "meanProbability": 0.506543601461251,
+          "observedWinRate": 0.5324675324675324
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 35,
+          "meanProbability": 0.6633733375948024,
+          "observedWinRate": 0.6857142857142857
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        }
+      ]
+    },
+    "candidate": {
+      "n": 143,
+      "correct": 90,
+      "ties": 0,
+      "brier": 0.2320545554457265,
+      "logLoss": 0.6561783104439199,
+      "reliability": [
+        {
+          "lower": 0,
+          "upper": 0.2,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.4,
+          "n": 26,
+          "meanProbability": 0.3727883342203654,
+          "observedWinRate": 0.46153846153846156
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.6,
+          "n": 81,
+          "meanProbability": 0.5006833185547271,
+          "observedWinRate": 0.5308641975308642
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.8,
+          "n": 36,
+          "meanProbability": 0.6478345104119222,
+          "observedWinRate": 0.6666666666666666
+        },
+        {
+          "lower": 0.8,
+          "upper": 1,
+          "n": 0,
+          "meanProbability": null,
+          "observedWinRate": null
+        }
+      ]
+    },
+    "changedFavourite": 1,
+    "bothImproved": true
+  },
+  "decision": "passed_development_only",
+  "previousWeighted": {
+    "19696": {
+      "correct": 46,
+      "brier": 0.22505069462030816,
+      "logLoss": 0.641660779627838
+    },
+    "19719": {
+      "correct": 34,
+      "brier": 0.23554684144162263,
+      "logLoss": 0.6636654557886663
+    },
+    "19785": {
+      "correct": 8,
+      "brier": 0.24405211802398874,
+      "logLoss": 0.679440926183618
+    },
+    "all": {
+      "correct": 88,
+      "brier": 0.23102135300943488,
+      "logLoss": 0.6539767510739032
+    }
+  },
+  "fullReportSha256": "bdb6c4448428495640b45664ae8790f7cd88e1f500b2c472a2e21dbe51c1f2c0"
+}

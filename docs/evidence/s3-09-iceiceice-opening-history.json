@@ -1,0 +1,46 @@
+{
+  "account": "84772440",
+  "alias": "iceiceice",
+  "playerId": "587",
+  "providerAlias": "keyboard cat",
+  "corroboratingProfile": "https://dota2.fandom.com/wiki/Iceiceice",
+  "source": {
+    "reportSha256": "f51af1739da038d4da275e74f66cc1bd84f7210d4ed84e004b2f95757fe3d89d",
+    "payloadSha256": "c1894694d092af901498a13938919a2afcdc592aceffa9eb85f67328e4d26ab1",
+    "url": "https://api.opendota.com/api/players/84772440",
+    "knownAt": "2026-12-07T03:28:08.842Z",
+    "fetchedAt": "2026-12-07T03:28:08.842Z"
+  },
+  "registryRevision": "1369",
+  "observedAt": "2026-12-07T03:28:20.328Z",
+  "applyReceiptSha256": "0e1f9009ab91cc23b8573c3743002a57e6face66312a5749d9ba0fce1c9b1865",
+  "screened": 115,
+  "before": 39,
+  "after": 41,
+  "newlyQualified": [
+    {
+      "edition": "singapore-2021",
+      "meetingId": "587879",
+      "seriesId": "546393",
+      "firstMapId": "5922162182",
+      "minimumMaps": 23,
+      "playerMaps": 23
+    },
+    {
+      "edition": "singapore-2021",
+      "meetingId": "587886",
+      "seriesId": "546806",
+      "firstMapId": "5924610089",
+      "minimumMaps": 23,
+      "playerMaps": 23
+    }
+  ],
+  "nextSingleGap": {
+    "account": "89117038",
+    "affectedMeetings": [
+      "624712",
+      "624716"
+    ]
+  },
+  "independentEvaluationPerformed": false
+}
