@@ -43,7 +43,7 @@ export async function reconcileCompleteSchedule(policy, argv) {
   const source = {leagueId,edition,name:event.name,stages:{total:stages.length,rows:entry.stages},meetings};
   const review = reviewEdition(source,{leagueId,edition,stages},maps,{leagueId,candidateSeriesIds:[]},registry.inventory);
   assert(review.stages.every(s => !s.technicalBo3 && !s.unfinishedOrLate));
-  const binding = policy.bindParallel ? await policy.bindParallel(review,maps,registry.inventory,archived) :
+  const binding = policy.bindParallel ? await policy.bindParallel(review,maps,registry.inventory,archived,meetings) :
     {rows:bindCompleteSchedule(review,[],[],maps,registry.inventory)};
   const rows = binding.rows;
   for (const f of formats) assert.equal(rows.filter(r => r.stage===f.stageId).length,f.bo3);
