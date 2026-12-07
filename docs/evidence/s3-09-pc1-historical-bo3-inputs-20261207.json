@@ -1,0 +1,16 @@
+{
+  "format": "historical-bo3-elo-input-receipt-v1",
+  "archiveSha256": "e773bc96ce3298e25b4bd9965092ca7b321e8a12089f207da0e0d17ca7630ac1",
+  "manifestSha256": "142a46cb62166449a47828d23dbe05d4fc2b8c3190f80b5500ef2c02fa257c0b",
+  "seriesSha256": "02a6fcbc04752e8431bc3b184e657e27716a63529e0e0d70882c50a02b0a192d",
+  "outcomesSha256": "a332b5fb30f75b1093cfc98293e4cda483e796edf0cf91374f686df94d963393",
+  "framesSha256": "a9e17ae15afbd99c1944bbd9d2ce3cd8396c289d210ad60975a68ebd8c6fb3e1",
+  "screenedMeetings": 115,
+  "retrospectiveReady": 114,
+  "meetingsWithTimelyOutcomeHistory": 0,
+  "backgroundMapsWithVerifiedWinner": 1421,
+  "backgroundSeriesReviewed": 591,
+  "backgroundSeriesRetained": 566,
+  "backgroundMapsRetained": 1369,
+  "independentEvaluationPerformed": false
+}

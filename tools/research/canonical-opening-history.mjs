@@ -82,7 +82,7 @@ export function additionalSearches(meetings, owners, byPlayer) {
   return [...extra].sort(([a],[b]) => a.localeCompare(b));
 }
 
-async function edition(name, scope, digest, links, excluded, online) {
+export async function loadEditionHistory(name, scope, digest, links, excluded, online = false) {
   const report = await pinned('.tools/s309-'+name+'-opening-history-r1.json', digest);
   assert.deepEqual(report.pendingHistorySeries, []);
   const dir = '.tools/'+name+'-history-r1';
@@ -124,6 +124,11 @@ async function edition(name, scope, digest, links, excluded, online) {
   }
   const screened = screenGroups(maps, scope, excluded, links.owners);
   const groups = screened.accepted.map(g => ({completedAt:g.completedAt, maps:screened.grouped.get(g.series)}));
+  return {report, groups, extra, receipts};
+}
+
+async function edition(name, scope, digest, links, excluded, online) {
+  const {report, groups, extra, receipts} = await loadEditionHistory(name, scope, digest, links, excluded, online);
   const meetings = report.meetings.map(m => screenCanonicalMeeting(m, groups, links.owners, links.byPlayer));
   return {name, archiveSha256:digest, additionalSearchAccounts:extra.map(([a]) => a), receipts,
     screened:meetings.length, qualified:meetings.filter(m => m.qualified).length,
