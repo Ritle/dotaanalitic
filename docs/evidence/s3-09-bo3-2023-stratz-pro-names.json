@@ -1,0 +1,19 @@
+{
+  "format": "bo3-steam32-pro-name-review-v1",
+  "reviewedAt": "2026-12-07T18:25:11Z",
+  "source": "https://api.stratz.com/graphql",
+  "idField": "player.steamAccount.proSteamAccount.id",
+  "nameField": "player.steamAccount.proSteamAccount.name",
+  "accounts": [
+    {"steam32": "40547474", "proName": "Aui_2000"},
+    {"steam32": "60943014", "proName": "Jabbz"},
+    {"steam32": "112531417", "proName": "Abeng"},
+    {"steam32": "84429681", "proName": "Moo"},
+    {"steam32": "108717482", "proName": "Roddgeee"},
+    {"steam32": "119576842", "proName": "ah fu"},
+    {"steam32": "126238768", "proName": "Gunnar"},
+    {"steam32": "187824320", "proName": "Kitrak"},
+    {"steam32": "255219872", "proName": "一"},
+    {"steam32": "262838756", "proName": "Kordan"}
+  ]
+}
