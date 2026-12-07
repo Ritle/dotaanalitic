@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {completeHistory,openingTargets,singapore,stockholm,ti2022,verifyArchivedOpenings} from '../../tools/research/tournament-opening-history.mjs';
+import {readFile} from 'node:fs/promises';
+import {arlington,completeHistory,openingTargets,singapore,stockholm,ti2022,verifyArchivedOpenings} from '../../tools/research/tournament-opening-history.mjs';
 import {compareMemberWitnesses} from '../../tools/research/stockholm-legacy-witnesses.mjs';
 
 // Synthetic schedule with a swapped map order and one unbound meeting.
@@ -14,6 +15,18 @@ const map={series_id:'15',leagueid:12906,series_type:1,start_time:'1600000000',d
   radiant_team_id:9,dire_team_id:7};
 const maps=[{...map,match_id:'20'},{...map,match_id:'21',start_time:'1600000011',radiant_team_id:7,dire_team_id:9}];
 const schedule=rows=>({maps:{rows}});
+
+test('Arlington scope matches the archived BO3 denominator and keeps both omission reasons',async()=>{
+  const archive=JSON.parse(await readFile(new URL('../../docs/evidence/s3-09-bo3-2022-review.json',import.meta.url)));
+  const edition=archive.editions.find(e=>e.leagueId===arlington.league);
+  const byStatus=Map.groupBy(edition.matches,m=>m.status);
+  assert.equal(edition.finishedBo3,arlington.played);
+  assert.equal(new Set(edition.matches.map(m=>m.meetingId)).size,arlington.played);
+  assert.equal(byStatus.get('schedule_bound').length,arlington.selected);
+  assert.deepEqual(byStatus.get('previously_seen').map(m=>m.meetingId).sort(),['644767','644776','644780']);
+  assert.deepEqual(byStatus.get('time_unresolved').map(m=>m.meetingId).sort(),['644768','644781']);
+  assert(arlington.includeUnscreened && arlington.verifyArchivedSlots && arlington.omittedLeagues.includes(arlington.league));
+});
 
 test('TI 2022 opening evidence binds accounts by slot to the same series, first map and time',()=>{
   const rows=[0,1,2,3,4,128,129,130,131,132].map((player_slot,i)=>({map:'100',player_slot,account_id:String(i+1)}));
