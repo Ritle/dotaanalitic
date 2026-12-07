@@ -81,12 +81,9 @@ export function capacity(rows, policy) {
     allPlayed:coverage(rows.length), afterDocumentedExclusions:coverage(eligibleUpper)};
 }
 
-async function run(projections) {
-  const values = await Promise.all(Object.values(pins).map(args => pinned(...args)));
-  const [panel,frames,manifest,policy,shared,localDb,mapIndex] = values;
-  assert.equal(frames.manifestSha,pins.manifest[1]);
-  assert.equal(policy.scope.completedBefore,panel.cutoff);
-  assert(panel.revisions.every(revision => shared.revisions.includes(revision)));
+export async function capacitySources(projections) {
+  const [panel,manifest,shared,localDb,mapIndex] = await Promise.all(
+    ['panel','manifest','shared','localDb','mapIndex'].map(key => pinned(...pins[key])));
   const frozen = await frozenExposures();
   assert.equal(sha(JSON.stringify(Object.fromEntries(fields.map(k => [k,[...frozen[k]].sort()])))),panel.unionInventorySha256);
   const sources = {frozen,shared:sets(shared.inventory),pc1Database:sets(localDb.inventory),
@@ -103,6 +100,15 @@ async function run(projections) {
       openDotaSeriesIds:source.aliases.filter(a => a.provider === 'opendota').map(a => a.providerSeriesId),
       pandaScoreMeetingIds:source.aliases.filter(a => a.provider === 'pandascore').map(a => a.providerSeriesId)});
   }
+  return {sources,panel,shared};
+}
+
+async function run(projections) {
+  const {sources,panel,shared} = await capacitySources(projections);
+  const [frames,policy] = await Promise.all([pinned(...pins.frames),pinned(...pins.policy)]);
+  assert.equal(frames.manifestSha,pins.manifest[1]);
+  assert.equal(policy.scope.completedBefore,panel.cutoff);
+  assert(panel.revisions.every(revision => shared.revisions.includes(revision)));
   const editions = reports.map(([id,slug]) => {
     const e = panel.historical.find(e => e.editionId === id);
     assert(e && !policy.scope.excludedDevelopmentEditionIds.includes(id));

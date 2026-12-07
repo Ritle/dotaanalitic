@@ -1,0 +1,460 @@
+{
+  "format": "bo3-2025-meeting-exposure-v1",
+  "inputs": {
+    "bo3-2025-panda-catalogue.json": "e3bb729eb94e6220bc28b419086c8de0a2a1ec6ab8c7f938ef7a8c8865b8d471",
+    "bo3-2025-panda-parallel.json": "bbc477d52e6d750a05eefc85ae2813e3620b71fc77dd1b539f8327fda59e4ba7",
+    "pc1-bo3-2025-parallel.json": "7f39709ab595ea9df26f69b9400dc9ce70161689e2a8566207349a6fb9ae981d",
+    "pc1-bo3-2025-registry-r1.json": "bd27b4f291f4e32916779a1261be8b7baea297327b4c53c6c37b63a30d976927",
+    "bo3-2025-panda-9234.json": "5baf9646457e09299a830802b3f6aacd32e8c6203fe637aa6823a80176481c0a",
+    "bo3-2025-panda-9766.json": "2c5ef9b42a6248726a1a3b30b9ac29354d74a600bf1b4bffb9401458acb7c7e6",
+    "bo3-2025-panda-9785.json": "255c8c33c9fbfd6135e2a113a9fd619738f3b5b2c8250ab479560911a8fa48e1",
+    "bo3-2025-panda-9889.json": "2ff36aca4a62de854fbf9c278e950b709b41e3772f655f4fc4f403deee7d4eed"
+  },
+  "registry": {
+    "observedAt": "2026-12-07T18:54:21.468Z",
+    "revisions": [
+      "05a9c53d2980e37d7e075cb2c8be26276f2f059df953acf7da0db596f05c29b0",
+      "0ada57b52bb899eaba1dc93650cc755d7cad3b7c163bafdb3e3c1351930891ed",
+      "0e3a2bb7706bd830320697e58142d51df13d5437ab27ce38036d3194c504b3e0",
+      "23a0ac7ef846159df7bc10a412895329cc4bc8d66f023380449ddd09a55bd5a3",
+      "2b8f775aca64e3bf102a19b05f776b3ad308180397b43339f2c09ae43410acfb",
+      "3378b7e65e973221fac1706e73253ba44708a767eea37949fa7e48cc5162dc90",
+      "36ec74a7e2433568fd87d8a54d6e79bc07b8d9578b409978b65e6ddc76dfeb4e",
+      "3978be2354304692f7dd44f308867e176bbab7b939a423899c01fed62347fc2f",
+      "46f33cd082e1f89bb5dd15faeed829a953c8802046b7fcf7f02a1623da0d0481",
+      "4d89fb62da74a8941712f97b9d28b76de787c28b9dc733595c1aa34781c1c199",
+      "657ef8fee7e5b1418daa87a689c9f26d3c8b3e53fc493172d001902e3972dbb3",
+      "65ae27432329d30c6d6069f6ce681d745d894088f475aee629e7d3176375c64b",
+      "6737763608e68611b247dd19e083b9dbc8578828fc6f1e36e9b93b7b8ec586df",
+      "67dde1a79cef86c83aac12dd0191e667f24b16380dc0e4594fbb1958fa6c52f2",
+      "75ff4350023b40d3ace6b1632498f053cf6a1247522e4fcdb790eb467463e97c",
+      "7dd8e688e67a1700546aeaccc46927dc70eb85ede3b671906eaf34209e421eef",
+      "87b5ee88e2cc8ba346faaf7be23ef5d270c636b4d270868ff4f08a1efa651791",
+      "87cfe7aa6dafde3d886d806263a4220d5b6cd0ecdc1e1f8443f1a2ecd995775c",
+      "8982e2bf419906869e0f5648dc6ee8779cd8aefb2ced3764164bc7a47cf9e743",
+      "a46d1d1f5c2e8ba81db33e599f3bebf9d6a63a60c7fad064d10e30c031ee9027",
+      "b1a553101e689dd1307a6287f9b4369625cce147db466875f6a94564e3394663",
+      "b3b624a96a7ceb65ff7adcfb9089eb58d0f5a0332e460223f114bd783d1db88e",
+      "bd777386c576295bb8d3b0015a1ed47086cd244572f7f7b7e10a1a0ce8902113",
+      "bfdf16d1903de409d8a4703561d3bf3ee1892b294ce7a597d552c178f36d5b29",
+      "c065e9e1708b503b33dde95a17f022524a7c259083b04f1e2aeace7548fc9f7d",
+      "c163e736ef0e706cd4f297da846b5052bc2a2e14b4d0860038e92bb5f424ac9a",
+      "cf5414ed10bec648bd7891c10188e1053fbfd81ae1edff2e927992d9aece2511",
+      "d94a043a43cbdc9f1fd1e46927b361648529512c2a64b2b58d0112c29ba12dfa",
+      "f1ec3f3540427ca6f46ceb61e0d9704c303ae32de43715c53a66fdafcb5554ca",
+      "f46d2f2819e501f23634613fff5b917bfd49468f6a4c9640b9803595655c3eec"
+    ]
+  },
+  "editions": [
+    {
+      "name": "FISSURE Special",
+      "leagueId": "18046",
+      "edition": 9234,
+      "scheduleSources": [
+        {
+          "url": "https://api.pandascore.co/dota2/matches?filter%5Bserie_id%5D=9234&sort=id&per_page=100&page=1",
+          "fetchedAt": "2026-12-07T18:54:07.653Z",
+          "rawSha256": "d8cc5498c63194f39e44b94b97bf4027d89bdf383292c292bdf24c28baa7fbd4"
+        }
+      ],
+      "listed": 27,
+      "stages": [
+        {
+          "id": 16443,
+          "name": "Group Stage",
+          "tier": "b",
+          "listed": 21,
+          "canceled": 1,
+          "otherFormat": 0,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 20,
+          "technicalBo3": 0
+        },
+        {
+          "id": 16444,
+          "name": "Playoffs",
+          "tier": "b",
+          "listed": 6,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 5,
+          "technicalBo3": 0
+        }
+      ],
+      "finishedBo3": 25,
+      "previousObservedBo3": 25,
+      "possible": 4,
+      "candidates": [
+        {
+          "seriesId": "964509",
+          "mapIds": [
+            "8242681802",
+            "8242737340"
+          ],
+          "meetingId": "1157217",
+          "binding": "unique_intervals",
+          "hits": {
+            "mapIds": [],
+            "seriesId": false,
+            "meetingId": false
+          },
+          "sourcesWithHits": [],
+          "status": "no_recorded_overlap"
+        },
+        {
+          "seriesId": "965010",
+          "mapIds": [
+            "8244393751",
+            "8244519931"
+          ],
+          "meetingId": "1157223",
+          "binding": "unique_intervals",
+          "hits": {
+            "mapIds": [],
+            "seriesId": false,
+            "meetingId": false
+          },
+          "sourcesWithHits": [],
+          "status": "no_recorded_overlap"
+        },
+        {
+          "seriesId": "966028",
+          "mapIds": [
+            "8249056258",
+            "8249145527"
+          ],
+          "meetingId": "1157236",
+          "binding": "unique_intervals",
+          "hits": {
+            "mapIds": [],
+            "seriesId": false,
+            "meetingId": false
+          },
+          "sourcesWithHits": [],
+          "status": "no_recorded_overlap"
+        },
+        {
+          "seriesId": "966248",
+          "mapIds": [
+            "8250108090",
+            "8250171342"
+          ],
+          "meetingId": "1157239",
+          "binding": "unique_intervals",
+          "hits": {
+            "mapIds": [],
+            "seriesId": false,
+            "meetingId": false
+          },
+          "sourcesWithHits": [],
+          "status": "no_recorded_overlap"
+        }
+      ]
+    },
+    {
+      "name": "FISSURE Universe Episode 7",
+      "leagueId": "18633",
+      "edition": 9766,
+      "scheduleSources": [
+        {
+          "url": "https://api.pandascore.co/dota2/matches?filter%5Bserie_id%5D=9766&sort=id&per_page=100&page=1",
+          "fetchedAt": "2026-12-07T18:54:11.757Z",
+          "rawSha256": "1403d396604d92d34c27e6e3c46d3f9c3be287d1b21dba6a33894745f39566fb"
+        }
+      ],
+      "listed": 35,
+      "stages": [
+        {
+          "id": 17743,
+          "name": "Group A",
+          "tier": "a",
+          "listed": 10,
+          "canceled": 0,
+          "otherFormat": 10,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 17744,
+          "name": "Group B",
+          "tier": "a",
+          "listed": 11,
+          "canceled": 0,
+          "otherFormat": 10,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 1,
+          "technicalBo3": 0
+        },
+        {
+          "id": 17745,
+          "name": "Playoffs",
+          "tier": "a",
+          "listed": 14,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 13,
+          "technicalBo3": 0
+        }
+      ],
+      "finishedBo3": 14,
+      "previousObservedBo3": 14,
+      "possible": 1,
+      "candidates": [
+        {
+          "seriesId": "1020854",
+          "mapIds": [
+            "8504182767",
+            "8504307578"
+          ],
+          "meetingId": "1248963",
+          "binding": "unique_intervals",
+          "hits": {
+            "mapIds": [],
+            "seriesId": false,
+            "meetingId": false
+          },
+          "sourcesWithHits": [],
+          "status": "no_recorded_overlap"
+        }
+      ]
+    },
+    {
+      "name": "FISSURE PLAYGROUND 2",
+      "leagueId": "18863",
+      "edition": 9785,
+      "scheduleSources": [
+        {
+          "url": "https://api.pandascore.co/dota2/matches?filter%5Bserie_id%5D=9785&sort=id&per_page=100&page=1",
+          "fetchedAt": "2026-12-07T18:54:16.464Z",
+          "rawSha256": "37d2b860b894f951617d19fb79e1b9b7a8e3c30f70d9b2a3a0d56150fbe4dc09"
+        }
+      ],
+      "listed": 47,
+      "stages": [
+        {
+          "id": 17790,
+          "name": "Group Stage",
+          "tier": "a",
+          "listed": 33,
+          "canceled": 0,
+          "otherFormat": 0,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 33,
+          "technicalBo3": 0
+        },
+        {
+          "id": 17791,
+          "name": "Playoffs",
+          "tier": "a",
+          "listed": 14,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 13,
+          "technicalBo3": 0
+        }
+      ],
+      "finishedBo3": 46,
+      "previousObservedBo3": 47,
+      "possible": 1,
+      "candidates": [
+        {
+          "seriesId": "1027229",
+          "mapIds": [
+            "8527204055",
+            "8527314625",
+            "8527395643"
+          ],
+          "meetingId": "1252329",
+          "binding": "unique_intervals",
+          "hits": {
+            "mapIds": [],
+            "seriesId": false,
+            "meetingId": false
+          },
+          "sourcesWithHits": [],
+          "status": "no_recorded_overlap"
+        }
+      ]
+    },
+    {
+      "name": "SLAM V",
+      "leagueId": "17420",
+      "edition": 9889,
+      "scheduleSources": [
+        {
+          "url": "https://api.pandascore.co/dota2/matches?filter%5Bserie_id%5D=9889&sort=id&per_page=100&page=1",
+          "fetchedAt": "2026-12-07T18:54:20.748Z",
+          "rawSha256": "dbccc14d7bd227674e068582234a613b01d7f0664d2c8e8badc52052da794be8"
+        }
+      ],
+      "listed": 77,
+      "stages": [
+        {
+          "id": 18070,
+          "name": "Group Stage",
+          "tier": "a",
+          "listed": 66,
+          "canceled": 0,
+          "otherFormat": 66,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 0,
+          "technicalBo3": 0
+        },
+        {
+          "id": 18098,
+          "name": "Play-In",
+          "tier": "a",
+          "listed": 6,
+          "canceled": 0,
+          "otherFormat": 0,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 6,
+          "technicalBo3": 0
+        },
+        {
+          "id": 18127,
+          "name": "Playoffs",
+          "tier": "a",
+          "listed": 5,
+          "canceled": 0,
+          "otherFormat": 1,
+          "unfinishedOrLate": 0,
+          "finishedBo3": 4,
+          "technicalBo3": 0
+        }
+      ],
+      "finishedBo3": 10,
+      "previousObservedBo3": 11,
+      "possible": 7,
+      "candidates": [
+        {
+          "seriesId": "1041689",
+          "mapIds": [
+            "8583743794",
+            "8583851046",
+            "8583955565"
+          ],
+          "meetingId": "1269996",
+          "binding": "unique_intervals",
+          "hits": {
+            "mapIds": [],
+            "seriesId": false,
+            "meetingId": false
+          },
+          "sourcesWithHits": [],
+          "status": "no_recorded_overlap"
+        },
+        {
+          "seriesId": "1041687",
+          "mapIds": [
+            "8583736672",
+            "8583867438"
+          ],
+          "meetingId": "1269997",
+          "binding": "unique_intervals",
+          "hits": {
+            "mapIds": [],
+            "seriesId": false,
+            "meetingId": false
+          },
+          "sourcesWithHits": [],
+          "status": "no_recorded_overlap"
+        },
+        {
+          "seriesId": "1041765",
+          "mapIds": [
+            "8584006279",
+            "8584125715"
+          ],
+          "meetingId": "1269999",
+          "binding": "intervals_and_team_pair",
+          "hits": {
+            "mapIds": [],
+            "seriesId": false,
+            "meetingId": false
+          },
+          "sourcesWithHits": [],
+          "status": "no_recorded_overlap"
+        },
+        {
+          "seriesId": "1041783",
+          "mapIds": [
+            "8584089737",
+            "8584197263"
+          ],
+          "meetingId": "1269998",
+          "binding": "intervals_and_team_pair",
+          "hits": {
+            "mapIds": [],
+            "seriesId": false,
+            "meetingId": false
+          },
+          "sourcesWithHits": [],
+          "status": "no_recorded_overlap"
+        },
+        {
+          "seriesId": "1041827",
+          "mapIds": [
+            "8584303494",
+            "8584411768",
+            "8584493873"
+          ],
+          "meetingId": "1270001",
+          "binding": "intervals_and_team_pair",
+          "hits": {
+            "mapIds": [],
+            "seriesId": false,
+            "meetingId": false
+          },
+          "sourcesWithHits": [],
+          "status": "no_recorded_overlap"
+        },
+        {
+          "seriesId": "1043291",
+          "mapIds": [
+            "8590894249",
+            "8590957766"
+          ],
+          "meetingId": "1270662",
+          "binding": "unique_intervals",
+          "hits": {
+            "mapIds": [],
+            "seriesId": false,
+            "meetingId": false
+          },
+          "sourcesWithHits": [],
+          "status": "no_recorded_overlap"
+        },
+        {
+          "seriesId": "1043623",
+          "mapIds": [
+            "8592409166",
+            "8592494459"
+          ],
+          "meetingId": "1270664",
+          "binding": "unique_intervals",
+          "hits": {
+            "mapIds": [],
+            "seriesId": false,
+            "meetingId": false
+          },
+          "sourcesWithHits": [],
+          "status": "no_recorded_overlap"
+        }
+      ]
+    }
+  ],
+  "addedMaximum": 13,
+  "finishedBo3": 95,
+  "priorMaximum": 63,
+  "combinedMaximum": 76,
+  "combinedPlayed": 240,
+  "minimumSeries": 100,
+  "tierOneScopeVerified": false,
+  "independentlyAdmitted": 0,
+  "registrationPerformed": false
+}
