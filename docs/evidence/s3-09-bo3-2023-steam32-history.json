@@ -1,0 +1,365 @@
+{
+  "format": "bo3-2023-steam32-history-review-v1",
+  "sources": {
+    "targets": "1a09dd7700738e3cb234fc709beeba057ab2b3a7188fa46b179571e11e554925",
+    "dpc": "2a16cee5e25a7738e9352f51bfdb50e7a9e28ac0619158deb199d6b31cab81c8",
+    "schedule": "d53db176be9e077cbbd202aba1837184832d4f6c826699165ae56e0c916fb9df",
+    "scheduleSource": "f95fad2322164b0b9fc82e16d65d4ebbd8c9120402a65edbbca31f417e26bb1b",
+    "registry": "460556b66019c32ba52b05ad94dce9844f9d8471acf6a02c6958c79cb5edc24a",
+    "catalogue": "0741aab64f818f0942151c45718dc79c9bb6829caa152f88dbc02da962a145ea",
+    "stratz": "06146c64dcf622182e8fdf7cc846a8372037890df3130dd9721d058caed6b9a0",
+    "exposure": "c793a145d8a622ca6516ae129d0fc3f02d9f3b88ae8ceed50d18c3addb8ec159"
+  },
+  "registryRevision": "1452",
+  "accounts": [
+    {
+      "steam32": "40547474",
+      "proName": "Aui_2000",
+      "playerId": null,
+      "presentInCatalogue": false,
+      "otherAccountsWithSameName": []
+    },
+    {
+      "steam32": "60943014",
+      "proName": "Jabbz",
+      "playerId": null,
+      "presentInCatalogue": false,
+      "otherAccountsWithSameName": []
+    },
+    {
+      "steam32": "112531417",
+      "proName": "Abeng",
+      "playerId": null,
+      "presentInCatalogue": false,
+      "otherAccountsWithSameName": []
+    },
+    {
+      "steam32": "84429681",
+      "proName": "Moo",
+      "playerId": null,
+      "presentInCatalogue": false,
+      "otherAccountsWithSameName": []
+    },
+    {
+      "steam32": "108717482",
+      "proName": "Roddgeee",
+      "playerId": null,
+      "presentInCatalogue": false,
+      "otherAccountsWithSameName": []
+    },
+    {
+      "steam32": "119576842",
+      "proName": "ah fu",
+      "playerId": null,
+      "presentInCatalogue": false,
+      "otherAccountsWithSameName": []
+    },
+    {
+      "steam32": "126238768",
+      "proName": "Gunnar",
+      "playerId": null,
+      "presentInCatalogue": false,
+      "otherAccountsWithSameName": []
+    },
+    {
+      "steam32": "187824320",
+      "proName": "Kitrak",
+      "playerId": null,
+      "presentInCatalogue": false,
+      "otherAccountsWithSameName": []
+    },
+    {
+      "steam32": "255219872",
+      "proName": "一",
+      "playerId": null,
+      "presentInCatalogue": false,
+      "otherAccountsWithSameName": []
+    },
+    {
+      "steam32": "262838756",
+      "proName": "Kordan",
+      "playerId": null,
+      "presentInCatalogue": false,
+      "otherAccountsWithSameName": []
+    }
+  ],
+  "meetings": [
+    {
+      "tournament": "Lima Major 2023",
+      "meetingId": "732513",
+      "seriesId": "756434",
+      "cutoff": "2023-03-04T18:07:01.000Z",
+      "allTenHaveFiveDpcNumeric": false,
+      "allTenHaveFiveDpcVerified": false,
+      "minimumEarlierWitnesses": 3,
+      "shortEarlierWitnesses": [
+        {
+          "account": "91730177",
+          "maps": 3
+        },
+        {
+          "account": "116934015",
+          "maps": 3
+        },
+        {
+          "account": "97590558",
+          "maps": 3
+        },
+        {
+          "account": "16497807",
+          "maps": 3
+        },
+        {
+          "account": "221666230",
+          "maps": 3
+        }
+      ],
+      "players": [
+        {
+          "account": "60943014",
+          "earlierWitnesses": 5,
+          "dpc": {
+            "account": "60943014",
+            "numeric": 0,
+            "verified": 0
+          }
+        }
+      ]
+    },
+    {
+      "tournament": "Lima Major 2023",
+      "meetingId": "732526",
+      "seriesId": "756801",
+      "cutoff": "2023-03-05T16:04:00.000Z",
+      "allTenHaveFiveDpcNumeric": false,
+      "allTenHaveFiveDpcVerified": false,
+      "minimumEarlierWitnesses": 5,
+      "shortEarlierWitnesses": [],
+      "players": [
+        {
+          "account": "60943014",
+          "earlierWitnesses": 5,
+          "dpc": {
+            "account": "60943014",
+            "numeric": 0,
+            "verified": 0
+          }
+        }
+      ]
+    },
+    {
+      "tournament": "The Bali Major",
+      "meetingId": "799049",
+      "seriesId": "790441",
+      "cutoff": "2023-07-08T08:06:51.000Z",
+      "allTenHaveFiveDpcNumeric": false,
+      "allTenHaveFiveDpcVerified": false,
+      "minimumEarlierWitnesses": 0,
+      "shortEarlierWitnesses": [
+        {
+          "account": "91730177",
+          "maps": 3
+        },
+        {
+          "account": "116934015",
+          "maps": 3
+        },
+        {
+          "account": "97590558",
+          "maps": 3
+        },
+        {
+          "account": "16497807",
+          "maps": 3
+        },
+        {
+          "account": "221666230",
+          "maps": 3
+        },
+        {
+          "account": "10366616",
+          "maps": 0
+        },
+        {
+          "account": "100058342",
+          "maps": 0
+        },
+        {
+          "account": "86698277",
+          "maps": 0
+        },
+        {
+          "account": "94786276",
+          "maps": 0
+        }
+      ],
+      "players": [
+        {
+          "account": "40547474",
+          "earlierWitnesses": 5,
+          "dpc": {
+            "account": "40547474",
+            "numeric": 0,
+            "verified": 0
+          }
+        }
+      ]
+    },
+    {
+      "tournament": "The Bali Major",
+      "meetingId": "799060",
+      "seriesId": "790637",
+      "cutoff": "2023-07-09T03:00:31.000Z",
+      "allTenHaveFiveDpcNumeric": false,
+      "allTenHaveFiveDpcVerified": false,
+      "minimumEarlierWitnesses": 0,
+      "shortEarlierWitnesses": [
+        {
+          "account": "10366616",
+          "maps": 0
+        },
+        {
+          "account": "100058342",
+          "maps": 0
+        },
+        {
+          "account": "94786276",
+          "maps": 0
+        },
+        {
+          "account": "86698277",
+          "maps": 0
+        }
+      ],
+      "players": [
+        {
+          "account": "40547474",
+          "earlierWitnesses": 5,
+          "dpc": {
+            "account": "40547474",
+            "numeric": 0,
+            "verified": 0
+          }
+        }
+      ]
+    },
+    {
+      "tournament": "The Bali Major",
+      "meetingId": "805555",
+      "seriesId": "790247",
+      "cutoff": "2023-07-07T09:57:09.000Z",
+      "allTenHaveFiveDpcNumeric": false,
+      "allTenHaveFiveDpcVerified": false,
+      "minimumEarlierWitnesses": 0,
+      "shortEarlierWitnesses": [
+        {
+          "account": "10366616",
+          "maps": 0
+        },
+        {
+          "account": "100058342",
+          "maps": 0
+        },
+        {
+          "account": "94786276",
+          "maps": 0
+        },
+        {
+          "account": "86698277",
+          "maps": 0
+        }
+      ],
+      "players": [
+        {
+          "account": "40547474",
+          "earlierWitnesses": 5,
+          "dpc": {
+            "account": "40547474",
+            "numeric": 0,
+            "verified": 0
+          }
+        }
+      ]
+    },
+    {
+      "tournament": "Riyadh Masters 2023 by Gamers8",
+      "meetingId": "809343",
+      "seriesId": "793504",
+      "cutoff": "2023-07-20T17:05:01.000Z",
+      "allTenHaveFiveDpcNumeric": false,
+      "allTenHaveFiveDpcVerified": false,
+      "minimumEarlierWitnesses": 5,
+      "shortEarlierWitnesses": [],
+      "players": [
+        {
+          "account": "112531417",
+          "earlierWitnesses": 5,
+          "dpc": {
+            "account": "112531417",
+            "numeric": 0,
+            "verified": 0
+          }
+        }
+      ]
+    },
+    {
+      "tournament": "Riyadh Masters 2023 by Gamers8",
+      "meetingId": "809433",
+      "seriesId": "795069",
+      "cutoff": "2023-07-26T12:54:01.000Z",
+      "allTenHaveFiveDpcNumeric": false,
+      "allTenHaveFiveDpcVerified": false,
+      "minimumEarlierWitnesses": 0,
+      "shortEarlierWitnesses": [
+        {
+          "account": "91730177",
+          "maps": 3
+        },
+        {
+          "account": "116934015",
+          "maps": 3
+        },
+        {
+          "account": "97590558",
+          "maps": 3
+        },
+        {
+          "account": "16497807",
+          "maps": 3
+        },
+        {
+          "account": "221666230",
+          "maps": 3
+        },
+        {
+          "account": "10366616",
+          "maps": 0
+        },
+        {
+          "account": "100058342",
+          "maps": 0
+        },
+        {
+          "account": "94786276",
+          "maps": 0
+        },
+        {
+          "account": "86698277",
+          "maps": 0
+        }
+      ],
+      "players": [
+        {
+          "account": "40547474",
+          "earlierWitnesses": 5,
+          "dpc": {
+            "account": "40547474",
+            "numeric": 0,
+            "verified": 0
+          }
+        }
+      ]
+    }
+  ],
+  "independentlyAdmitted": 0
+}
