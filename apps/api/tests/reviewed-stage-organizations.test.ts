@@ -5,6 +5,23 @@ import {ReviewedOrganizationStagesSchema,StageHistoryOrganizationSchema} from '@
 import registry from '../src/modules/upcoming/reviewed-stage-organizations.json';
 import {reviewedOrganizationStages,reviewedStageOrganization} from '../src/modules/upcoming/reviewed-stage-organizations.js';
 import playoffReport from '../../../docs/evidence/dl30-playoff-organization-review-20261208.json';
+import stageAudit from '../../../docs/evidence/bo3-stage-source-audit-20261208.json';
+
+test('EPL Group A suggests only the two organizations verified on both sides of the same map',()=>{
+ const bytes=readFileSync(new URL('../../../docs/evidence/bo3-stage-source-audit-20261208.json',import.meta.url),'utf8').replace(/\r\n/g,'\n');
+ const group=stageAudit.stages.find(s=>s.stage==='22590')!;
+ const match=group.evidence.retrospectiveMapIdentityCheck!.proof.find(p=>p.fixture==='1859677')!;
+ const digest=createHash('sha256').update(bytes).digest('hex');
+ const stage=ReviewedOrganizationStagesSchema.parse(reviewedOrganizationStages()).find(s=>s.id===group.stage)!;
+ expect(stage.teams).toHaveLength(2);
+ for(const [side,team] of match.teams.entries()){
+  expect([team.radiantMatches,team.direMatches]).toEqual(side===0?[5,0]:[0,5]);
+  const proof=reviewedStageOrganization(stage.id,team.team);
+  expect(proof).toMatchObject({leagueId:group.evidence.valveLeague,externalTeamId:match.nativeTeams[side],matchIds:[match.map],evidenceSha256:digest});
+  expect(stage.teams).toContainEqual({providerTeamId:team.team,name:proof!.name,externalTeamId:match.nativeTeams[side],matchIds:[match.map]});
+  expect(reviewedStageOrganization('22591',team.team)).toBeUndefined();
+ }
+});
 
 test('DL30 playoff cards project the eight reviewed teams and cite the playoff report',()=>{
  const stage=ReviewedOrganizationStagesSchema.parse(reviewedOrganizationStages()).find(s=>s.id===playoffReport.stage)!;

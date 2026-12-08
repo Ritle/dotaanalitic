@@ -1,4 +1,14 @@
 {
+  "22590": {
+    "label": "EPL Masters · Play-In season 4 2026 · Group A",
+    "leagueId": "19944",
+    "reviewedAt": "2026-12-08T20:47:07.020Z",
+    "evidenceSha256": "f7386ac2a71acb1c1d2dbb8286128542890ada4d06b379afb65c6ca3274188c2",
+    "teams": {
+      "137540": {"externalTeamId":"9948367","name":"Spirit Academy","matchIds":["9127819434"]},
+      "128357": {"externalTeamId":"10164236","name":"PuckChamp","matchIds":["9127819434"]}
+    }
+  },
   "22557": {
     "label": "DreamLeague · Season 30 · Playoffs",
     "leagueId": "20635",

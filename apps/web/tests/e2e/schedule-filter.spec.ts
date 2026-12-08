@@ -164,38 +164,50 @@ test('reviews map links and applies or removes an organization for one stage',as
  await expect(page.getByRole('heading',{name:'Synthetic team'})).toBeVisible();
  await expect(stage).toHaveCount(0);
 });
-test('confirms the eight DreamLeague playoff IDs through the team cards and keeps decisions stage-specific',async({page})=>{
- const stage=playoffReport.stage;
- const pairs=Map.groupBy(playoffReport.teams,team=>team.fixture);
- await publishTargetSchedule(database.db,Array.from(pairs,([id,teams])=>match(id,stage,'Synthetic playoff',{
+const reviewedCardCases=[
+ {label:'DreamLeague playoff',stage:playoffReport.stage,resetTeam:'139547',
+  teams:playoffReport.teams.map(t=>({...t,maps:t.swissMapIds}))},
+ {label:'EPL Masters Group A',stage:'22590',resetTeam:'137540',teams:[
+  {fixture:'1859677',panda:'137540',native:'9948367',name:'Spirit Academy',maps:['9127819434']},
+  {fixture:'1859677',panda:'128357',native:'10164236',name:'PuckChamp',maps:['9127819434']}
+ ]}
+];
+for(const {label,stage,teams,resetTeam} of reviewedCardCases){
+test(`confirms ${label} IDs through individual team cards and keeps decisions stage-specific`,async({page})=>{
+ const pairs=Map.groupBy(teams,team=>team.fixture);
+ await publishTargetSchedule(database.db,Array.from(pairs,([id,teams])=>match(id,stage,'Synthetic stage',{
   opponents:teams.map(team=>({providerTeamId:team.panda,name:team.name}))
  })));
  // Synthetic roster observations exercise the normal read and owner-confirmation endpoints.
  const roster={source:{...snapshot.snapshot.source,endpoint:`/tournaments/${stage}/rosters`},
-  data:playoffReport.teams.map(team=>({providerTeamId:team.panda,name:team.name,players:[]}))};
+  data:teams.map(team=>({providerTeamId:team.panda,name:team.name,players:[]}))};
  await sql`INSERT INTO upcoming_source_cache(cache_key,payload,expires_at)
   VALUES(${'tournament:'+stage},${JSON.stringify(roster)}::jsonb,clock_timestamp()+interval '5 minutes')`.execute(database.db);
  await page.goto('/tournament-rosters/'+stage);
  const cards=page.getByRole('region',{name:'Игровая организация этапа'});
- await expect(cards).toHaveCount(8);
- for(const team of playoffReport.teams){
+ await expect(cards).toHaveCount(teams.length);
+ await expect(cards.getByRole('button',{name:'Применить только к этому этапу'})).toHaveCount(teams.length);
+ for(const [i,team] of teams.entries()){
   const card=cards.filter({has:page.getByRole('link',{name:team.name+' · '+team.native,exact:true})});
-  for(const id of team.swissMapIds)await expect(card.getByRole('link',{name:'Карта '+id})).toHaveAttribute('href','https://www.opendota.com/matches/'+id);
+  for(const id of team.maps)await expect(card.getByRole('link',{name:'Карта '+id})).toHaveAttribute('href','https://www.opendota.com/matches/'+id);
   await card.getByRole('button',{name:'Применить только к этому этапу'}).click();
   await expect(card.getByRole('button',{name:'Отменить привязку этапа'})).toBeEnabled();
+  await expect(cards.getByRole('button',{name:'Применить только к этому этапу'})).toHaveCount(teams.length-i-1);
  }
  await page.reload();
- await expect(cards.getByRole('button',{name:'Отменить привязку этапа'})).toHaveCount(8);
+ await expect(cards.getByRole('button',{name:'Отменить привязку этапа'})).toHaveCount(teams.length);
  const saved=await sql<{stage:string;panda:string;native:string}>`SELECT tournament_id AS stage,panda_team_id AS panda,opendota_team_id AS native
   FROM stage_history_organizations WHERE revoked_at IS NULL`.execute(database.db);
- expect(saved.rows).toHaveLength(8);
- for(const {panda,native} of playoffReport.teams)expect(saved.rows).toContainEqual({stage,panda,native});
+ expect(saved.rows).toHaveLength(teams.length);
+ for(const {panda,native} of teams)expect(saved.rows).toContainEqual({stage,panda,native});
  expect((await sql`SELECT 1 FROM tournament_history_organizations`.execute(database.db)).rows).toHaveLength(0);
- const dok=cards.filter({has:page.getByRole('link',{name:'DO KONCA · 10331139',exact:true})});
- await dok.getByRole('button',{name:'Отменить привязку этапа'}).click();
- await expect(dok.getByRole('button',{name:'Применить только к этому этапу'})).toBeEnabled();
- expect((await sql`SELECT 1 FROM stage_history_organizations WHERE revoked_at IS NULL`.execute(database.db)).rows).toHaveLength(7);
+ const team=teams.find(t=>t.panda===resetTeam)!;
+ const resetCard=cards.filter({has:page.getByRole('link',{name:team.name+' · '+team.native,exact:true})});
+ await resetCard.getByRole('button',{name:'Отменить привязку этапа'}).click();
+ await expect(resetCard.getByRole('button',{name:'Применить только к этому этапу'})).toBeEnabled();
+ expect((await sql`SELECT 1 FROM stage_history_organizations WHERE revoked_at IS NULL`.execute(database.db)).rows).toHaveLength(teams.length-1);
 });
+}
 test('opens a dated tournament match at role review and handles a link to a running match',async({page})=>{
  await page.goto('/tournament-rosters/'+eventA);
  const card=page.locator('article').filter({has:page.getByRole('heading',{name:'Synthetic team',exact:true})});
