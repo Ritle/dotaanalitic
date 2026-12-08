@@ -23,7 +23,8 @@ async function verifiedBody(dir,receipt){
 
 export function indexValveGraph(bytes,graph){
   const {rows}=valveMembershipSource(bytes,{file:'graph',url:graph.url,status:200,sha256:graph.bodySha256,fetchedAt:graph.fetchedAt},'graph');
-  const series=new Map(JSON.parse(bytes).series_infos.map(s=>[String(s.series_id),s.match_ids.map(String)]));
+  const infos=JSON.parse(bytes).series_infos;
+  const series=new Map(infos.map(s=>[String(s.series_id),s.match_ids.map(String)]));
   const index={graph:{sha256:graph.bodySha256,fetchedAt:graph.fetchedAt},nodes:[]};
   const mapOwners=new Map();
   for(const row of rows)for(const id of row.mapIds)mapOwners.set(id,(mapOwners.get(id)??0)+1);
@@ -37,6 +38,12 @@ export function indexValveGraph(bytes,graph){
     const node={nodeId,seriesId,teams,matches,start,complete,firstMapBound,details:[]};
     index.nodes.push(node);
   }
+  // An entry can appear in the series list before its bracket node is published.
+  const located=new Set(index.nodes.map(n=>n.seriesId+'/'+pair(n.teams)));
+  index.unplaced=infos.filter(s=>s.series_type===1 &&
+    !located.has(String(s.series_id)+'/'+pair([s.team_id_1,s.team_id_2].map(String))))
+    .map(s=>({teams:[s.team_id_1,s.team_id_2].map(String),startMs:
+      Number.isSafeInteger(s.start_time) && s.start_time>0?s.start_time*1000:null}));
   return index;
 }
 

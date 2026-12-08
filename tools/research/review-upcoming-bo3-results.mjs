@@ -94,7 +94,7 @@ export async function reviewMonitorResults(db,missing) {
       if(!proof){items.push({...item,status:owners.length===1?'awaiting_result':'owner_unavailable'});continue;}
       if(proof.state!=='verified'){
         if(missing && proof.state==='provider' && !playoff.slots.includes(row.id) &&
-          ['SERIES_MAP_MISSING','SERIES_MAP_ORDER_UNVERIFIED','CANONICAL_MAPS_UNVERIFIED'].includes(proof.reason)){
+          ['SCOPE_MAPPING_MISSING','SEARCH_INCOMPLETE','SERIES_MAP_MISSING','SERIES_MAP_ORDER_UNVERIFIED','CANONICAL_MAPS_UNVERIFIED'].includes(proof.reason)){
           missing.push({meeting:input.meeting,receiptId:proof.receiptId});
         }
         items.push({...item,status:'unverified',reason:proof.reason??proof.state,receiptId:proof.receiptId});continue;

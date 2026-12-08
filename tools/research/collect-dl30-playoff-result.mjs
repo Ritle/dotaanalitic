@@ -11,7 +11,7 @@ import policy from './dl30-playoff-bo3-policy.json' with {type:'json'};
 import {buildValveIndex} from './dl30-valve-results.mjs';
 import {verifyOrderReceipts,receiptOrderPolicy} from './dl30-receipt-order.mjs';
 import {sha} from './research-inputs.mjs';
-import {discoverPlayoffNode,readBindingScope,savePlayoffBinding} from './dl30-playoff-bracket-binding.mjs';
+import {discoverPlayoffNode,monitorDiscoveryScope,readBindingScope,savePlayoffBinding} from './dl30-playoff-bracket-binding.mjs';
 
 async function selection(tx,owner,meeting,played){
   const anchors=await readFirstMapAnchors(tx,owner,meeting);
@@ -62,15 +62,17 @@ async function collectSeriesMapEvidence(db,meeting,obs,{openDota,readIndex},regi
   const owner=owners[0].id;
   const selected=await db.transaction().setIsolationLevel('repeatable read').execute(tx=>selection(tx,owner,meeting,played));
   const discover=selected.status!=='selected';
-  if(discover && (!registered || !['SCOPE_MAPPING_MISSING','SEARCH_INCOMPLETE'].includes(selected.reason)))return pending(slot,selected.reason);
-  const scope=registered?ids:await nativeScope(db,selected,sides);
+  if(discover && !['SCOPE_MAPPING_MISSING','SEARCH_INCOMPLETE'].includes(selected.reason))return pending(slot,selected.reason);
+  const resolveScope=(tx,selection)=>discover?monitorDiscoveryScope(tx,owner,meeting):nativeScope(tx,selection,sides);
+  const scope=registered?ids:await db.transaction().setIsolationLevel('repeatable read').execute(tx=>resolveScope(tx,selected));
+  if(scope?.reason)return pending(slot,scope.reason);
   if(!scope)return pending(slot,'SCOPE_MAPPING_MISSING');
   const orderAdapter=registered?'dl30-playoff-order-v1':'bo3-monitor-order-v1';
   let index;
   try{index=await readIndex(scope.league);}
   catch(error){if(error.code==='ENOENT')return pending(slot,'VALVE_ARCHIVE_INCOMPLETE');throw error;}
   const games=played.providerGameIds.map(id=>m.games.find(g=>String(g.id)===id));
-  const candidate=discover ? discoverPlayoffNode(index,sides,games[0]) : selected;
+  const candidate=discover ? discoverPlayoffNode(index,sides,games[0],scope) : selected;
   if(candidate.reason)return pending(slot,candidate.reason);
   const seriesId=discover?candidate.node.seriesId:selected.seriesId;
   const nodes=index.nodes.filter(n=>n.seriesId===seriesId);
@@ -79,9 +81,9 @@ async function collectSeriesMapEvidence(db,meeting,obs,{openDota,readIndex},regi
     !sides.every(t=>node.teams.includes(scope.teams[t])) || node.matches.length!==played.providerGameIds.length ||
     (selected.firstMapId && selected.firstMapId!==node.matches[0].id))return pending(slot,'NATIVE_MEMBERSHIP_UNVERIFIED');
 
-  if(discover){
-    const scope=await db.transaction().setIsolationLevel('repeatable read').execute(tx=>readBindingScope(tx,owner,meeting));
-    if(scope.reason)return pending(slot,scope.reason);
+  if(registered && discover){
+    const binding=await db.transaction().setIsolationLevel('repeatable read').execute(tx=>readBindingScope(tx,owner,meeting));
+    if(binding.reason)return pending(slot,binding.reason);
   }
   const observations=new Map(),receipts=[];
   for(const entry of node.matches){
@@ -103,13 +105,14 @@ async function collectSeriesMapEvidence(db,meeting,obs,{openDota,readIndex},regi
     await sql`SELECT pg_advisory_xact_lock(hashtextextended(${'playoff-evidence:'+seriesId},0))`.execute(tx);
     const latest=await selection(tx,owner,meeting,played);
     if(selected.status==='selected' && latest.status!=='selected')return latest.reason;
-    if(!registered && JSON.stringify(scope)!==JSON.stringify(await nativeScope(tx,latest,sides)))return 'SCOPE_MAPPING_CHANGED';
     if(!registered && JSON.stringify(latest)!==JSON.stringify(selected))return 'BINDING_EVIDENCE_CHANGED';
     assert.deepEqual(latest,selected,'series binding changed during collection');
+    if(!registered && JSON.stringify(scope)!==JSON.stringify(await resolveScope(tx,latest)))return 'SCOPE_MAPPING_CHANGED';
     const {rows:[current]}=await sql`SELECT observation_sha256 FROM journal_provider_result_receipts
       WHERE provider_match_id=${slot}::bigint ORDER BY id DESC LIMIT 1`.execute(tx);
     if(current?.observation_sha256!==sha(JSON.stringify(obs)))return 'BINDING_EVIDENCE_CHANGED';
-    const binding=discover?await savePlayoffBinding(tx,owner,meeting,played,node,index.graph,obs.source,receipts):selected;
+    const binding=discover?await savePlayoffBinding(tx,owner,meeting,played,node,index.graph,obs.source,receipts,scope,
+      registered?'valve:dl30-playoff-v1/':'valve:bo3-monitor-v1/'):selected;
     const {rows:series}=await sql`SELECT id FROM series WHERE provider='opendota' AND provider_series_id=${node.seriesId}
       AND best_of=3 AND league_id=${binding.leagueId}::bigint AND least(team_a_id,team_b_id)=least(${binding.teamAId}::bigint,${binding.teamBId}::bigint)
       AND greatest(team_a_id,team_b_id)=greatest(${binding.teamAId}::bigint,${binding.teamBId}::bigint) FOR UPDATE`.execute(tx);
