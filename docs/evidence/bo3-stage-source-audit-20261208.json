@@ -1,0 +1,573 @@
+{
+  "format": "bo3-stage-source-audit-v1",
+  "checkout": "429d7771",
+  "operator": "PC 2",
+  "calendar": [
+    {
+      "endpoint": "/dota2/matches/upcoming?sort=scheduled_at,id&page=1&per_page=20",
+      "rows": 20,
+      "fetchedAt": "2026-12-08T20:35:51.204Z",
+      "sourceSha256": "c7beedce144b000ab3975724b992a8b96cd61858c3eb5d21abf05827028af8b0"
+    },
+    {
+      "endpoint": "/dota2/matches/upcoming?sort=scheduled_at,id&page=2&per_page=20",
+      "rows": 20,
+      "fetchedAt": "2026-12-08T20:35:55.136Z",
+      "sourceSha256": "907c7aeb7fe76d38ae238723996034086d29672021323f2ca7238661bc56ca05"
+    },
+    {
+      "endpoint": "/dota2/matches/upcoming?sort=scheduled_at,id&page=3&per_page=20",
+      "rows": 16,
+      "fetchedAt": "2026-12-08T20:35:59.185Z",
+      "sourceSha256": "dc348f78598c4ccaba34ba14e0a5cc5b9fe63c3b7ea025999fd901d83d860339"
+    }
+  ],
+  "databaseCopy": {
+    "dumpSha256": "2d94dd380b293cdcc3bf33dae837bffe12632f5481a7c26a5fa8051ab6a7ecc9",
+    "from": "095_bo3_confirmed_account_history.sql",
+    "to": "102_bo3_monitor_forecasts.sql",
+    "localScheduleCache": {
+      "observations": 166,
+      "latest": "2026-12-04T21:00:17.930Z"
+    }
+  },
+  "stages": [
+    {
+      "stage": "22542",
+      "pandaLeague": "5576",
+      "edition": "11241",
+      "label": "Esports Pro Circuit / Season 4 2026 / Decider",
+      "earliest": "2026-12-09T09:00:00.000Z",
+      "counts": {
+        "all": 16,
+        "upcomingBo3": 8,
+        "knownPairs": 8,
+        "cancelledBo3": 8,
+        "upcomingBo5": 0
+      },
+      "activeStageOrganizationDecisions": 0,
+      "existingPairReviewRevisions": 0,
+      "discoveryChecks": {
+        "SCOPE_MAPPING_MISSING": 8
+      },
+      "handler": "general_monitor",
+      "evidence": {
+        "valveLeague": "20212",
+        "label": "Esportsprocircuit",
+        "seriesEntries": 140,
+        "nodeGroups": 0,
+        "sourceUrl": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20212&delay_seconds=0",
+        "sourceFetchedAt": "2026-12-08T20:38:09.302Z",
+        "decodedSha256": "e01feb2c752332d05499b7a409753d0942b241b875b50a421cc4d54b4c52a19b",
+        "basis": "candidate_only_first_map_intervals_and_native_teams",
+        "fixtureChecks": [
+          {
+            "fixture": "1835011",
+            "pandaFirstMapStart": "2026-12-07T12:14:11Z",
+            "temporalCandidates": [
+              {
+                "series": "1176940",
+                "firstMap": "9125935977",
+                "pandaPlayedMaps": 2,
+                "valveListedMaps": 2
+              }
+            ]
+          },
+          {
+            "fixture": "1835012",
+            "pandaFirstMapStart": "2026-12-07T15:18:09Z",
+            "temporalCandidates": [
+              {
+                "series": "1177020",
+                "firstMap": "9126333647",
+                "pandaPlayedMaps": 3,
+                "valveListedMaps": 4
+              }
+            ]
+          },
+          {
+            "fixture": "1835013",
+            "pandaFirstMapStart": "2026-12-07T19:47:58Z",
+            "temporalCandidates": [
+              {
+                "series": "1177089",
+                "firstMap": "9126918926",
+                "pandaPlayedMaps": 2,
+                "valveListedMaps": 2
+              }
+            ]
+          },
+          {
+            "fixture": "1835014",
+            "pandaFirstMapStart": "2026-12-08T09:10:30Z",
+            "temporalCandidates": [
+              {
+                "series": "1177190",
+                "firstMap": "9127754766",
+                "pandaPlayedMaps": 2,
+                "valveListedMaps": 2
+              }
+            ]
+          },
+          {
+            "fixture": "1835015",
+            "pandaFirstMapStart": "2026-12-08T12:11:12Z",
+            "temporalCandidates": [
+              {
+                "series": "1177216",
+                "firstMap": "9128007128",
+                "pandaPlayedMaps": 3,
+                "valveListedMaps": 3
+              }
+            ]
+          },
+          {
+            "fixture": "1835016",
+            "pandaFirstMapStart": "2026-12-08T16:01:51Z",
+            "temporalCandidates": [
+              {
+                "series": "1177286",
+                "firstMap": "9128503499",
+                "pandaPlayedMaps": 3,
+                "valveListedMaps": 3
+              }
+            ]
+          }
+        ],
+        "clocksAndCountAgree": 5,
+        "reviewedPandaToNativeTeamLinks": false
+      }
+    },
+    {
+      "stage": "22591",
+      "pandaLeague": "5544",
+      "edition": "11267",
+      "label": "EPL Masters / Play-In season 4 2026 / Group B",
+      "earliest": "2026-12-09T10:00:00.000Z",
+      "counts": {
+        "all": 13,
+        "upcomingBo3": 13,
+        "knownPairs": 13,
+        "cancelledBo3": 0,
+        "upcomingBo5": 0
+      },
+      "activeStageOrganizationDecisions": 0,
+      "existingPairReviewRevisions": 0,
+      "discoveryChecks": {
+        "SCOPE_MAPPING_MISSING": 13
+      },
+      "handler": "general_monitor",
+      "evidence": {
+        "valveLeague": "19944",
+        "label": "EPL Masters 2026 ",
+        "seriesEntries": 228,
+        "nodeGroups": 0,
+        "sourceUrl": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=19944&delay_seconds=0",
+        "sourceFetchedAt": "2026-12-08T20:37:02.155Z",
+        "decodedSha256": "33d7364eaf899dfbdd79a09c4bee0ffabe03932cb660c677aa520e280074f577",
+        "basis": "candidate_only_first_map_intervals_and_native_teams",
+        "fixtureChecks": [
+          {
+            "fixture": "1859694",
+            "pandaFirstMapStart": "2026-12-08T16:03:35Z",
+            "temporalCandidates": [
+              {
+                "series": "1177287",
+                "firstMap": "9128514650",
+                "pandaPlayedMaps": 3,
+                "valveListedMaps": 3
+              }
+            ]
+          }
+        ],
+        "clocksAndCountAgree": 1,
+        "reviewedPandaToNativeTeamLinks": false,
+        "rosterCoverage": {
+          "rosterSource": {
+            "provider": "pandascore",
+            "adapterVersion": "pandascore-schedule-audit-v1",
+            "endpoint": "/tournaments/22591/rosters",
+            "fetchedAt": "2026-12-08T20:42:37.655Z",
+            "knownAt": null,
+            "payloadSha256": "b21cbd28ca97ad61ab6513d7e09659d371dd934f43a3ef67aa2b72ae13cdf119",
+            "attempts": 1,
+            "rateLimitRemaining": 969
+          },
+          "requiredTeams": 2,
+          "teams": [
+            {
+              "team": "139662",
+              "listed": 5,
+              "verifiedDistinctAccounts": 0
+            },
+            {
+              "team": "135854",
+              "listed": 7,
+              "verifiedDistinctAccounts": 0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "stage": "22557",
+      "pandaLeague": "4125",
+      "edition": "11243",
+      "label": "DreamLeague / Season 30 2026 / Playoffs",
+      "earliest": "2026-12-09T11:00:00.000Z",
+      "counts": {
+        "all": 14,
+        "upcomingBo3": 13,
+        "knownPairs": 4,
+        "cancelledBo3": 0,
+        "upcomingBo5": 1
+      },
+      "activeStageOrganizationDecisions": 0,
+      "existingPairReviewRevisions": 0,
+      "discoveryChecks": {
+        "SCOPE_MAPPING_MISSING": 4
+      },
+      "handler": "registered_dl30_playoff",
+      "evidence": {
+        "valveLeague": "20635",
+        "label": "DreamLeague Season 30",
+        "seriesEntries": 72,
+        "nodeGroups": 2,
+        "sourceUrl": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20635&delay_seconds=0",
+        "sourceFetchedAt": "2026-12-08T20:37:01.735Z",
+        "decodedSha256": "b5e75d2c7522e59780a3de3c3ae14c2cb1b90b8c8976d33ff01d8ddab2637d5f",
+        "basis": "reviewed_stage_proposal_from_swiss",
+        "reviewSha256": "ddbc0c2fa44842a03b28fd703e700408f9e74ae8e7c33d4996fdff03d4b49ef9",
+        "reviewedTeams": 8,
+        "corroboratingMaps": 11
+      }
+    },
+    {
+      "stage": "22590",
+      "pandaLeague": "5544",
+      "edition": "11267",
+      "label": "EPL Masters / Play-In season 4 2026 / Group A",
+      "earliest": "2026-12-09T13:00:00.000Z",
+      "counts": {
+        "all": 13,
+        "upcomingBo3": 13,
+        "knownPairs": 13,
+        "cancelledBo3": 0,
+        "upcomingBo5": 0
+      },
+      "activeStageOrganizationDecisions": 0,
+      "existingPairReviewRevisions": 0,
+      "discoveryChecks": {
+        "SCOPE_MAPPING_MISSING": 13
+      },
+      "handler": "general_monitor",
+      "evidence": {
+        "valveLeague": "19944",
+        "label": "EPL Masters 2026 ",
+        "seriesEntries": 228,
+        "nodeGroups": 0,
+        "sourceUrl": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=19944&delay_seconds=0",
+        "sourceFetchedAt": "2026-12-08T20:37:02.155Z",
+        "decodedSha256": "33d7364eaf899dfbdd79a09c4bee0ffabe03932cb660c677aa520e280074f577",
+        "basis": "stage_league_supported_by_one_map_with_ten_verified_account_matches",
+        "fixtureChecks": [
+          {
+            "fixture": "1859677",
+            "pandaFirstMapStart": "2026-12-08T10:16:50Z",
+            "temporalCandidates": [
+              {
+                "series": "1177200",
+                "firstMap": "9127819434",
+                "pandaPlayedMaps": 2,
+                "valveListedMaps": 2
+              }
+            ]
+          },
+          {
+            "fixture": "1859678",
+            "pandaFirstMapStart": "2026-12-08T13:10:20Z",
+            "temporalCandidates": [
+              {
+                "series": "1177237",
+                "firstMap": "9128092724",
+                "pandaPlayedMaps": 2,
+                "valveListedMaps": 2
+              }
+            ]
+          }
+        ],
+        "clocksAndCountAgree": 2,
+        "reviewedPandaToNativeTeamLinks": false,
+        "rosterCoverage": {
+          "rosterSource": {
+            "provider": "pandascore",
+            "adapterVersion": "pandascore-schedule-audit-v1",
+            "endpoint": "/tournaments/22590/rosters",
+            "fetchedAt": "2026-12-08T20:42:33.886Z",
+            "knownAt": null,
+            "payloadSha256": "8e99c64dc9d9d86275571ce016cca17104ee657c99ced7c8aa72cb30806a10db",
+            "attempts": 1,
+            "rateLimitRemaining": 970
+          },
+          "requiredTeams": 4,
+          "teams": [
+            {
+              "team": "139124",
+              "listed": 5,
+              "verifiedDistinctAccounts": 0
+            },
+            {
+              "team": "137540",
+              "listed": 5,
+              "verifiedDistinctAccounts": 5
+            },
+            {
+              "team": "136531",
+              "listed": 6,
+              "verifiedDistinctAccounts": 5
+            },
+            {
+              "team": "128357",
+              "listed": 5,
+              "verifiedDistinctAccounts": 5
+            }
+          ]
+        },
+        "retrospectiveMapIdentityCheck": {
+          "rosterSource": {
+            "provider": "pandascore",
+            "adapterVersion": "pandascore-schedule-audit-v1",
+            "endpoint": "/tournaments/22590/rosters",
+            "fetchedAt": "2026-12-08T20:43:11.968Z",
+            "knownAt": null,
+            "payloadSha256": "e0480abea1f4ac086dda97e6c3161e6f051d5420a70b547bc80d860ff962568c",
+            "attempts": 1,
+            "rateLimitRemaining": 968
+          },
+          "proof": [
+            {
+              "fixture": "1859677",
+              "map": "9127819434",
+              "valveSource": {
+                "url": "https://www.dota2.com/webapi/IDOTA2DPC/GetLeagueMatchMinimal/v001?league_id=19944&match_id=9127819434",
+                "fetchedAt": "2026-12-08T20:43:12.795Z",
+                "payloadSha256": "baee6f6fb79fcb53d1f0c3b4a222d44a44f6b3e0c321a9db2b936164bd082610",
+                "attempts": 1
+              },
+              "teams": [
+                {
+                  "team": "137540",
+                  "verified": 5,
+                  "radiantMatches": 5,
+                  "direMatches": 0
+                },
+                {
+                  "team": "128357",
+                  "verified": 5,
+                  "radiantMatches": 0,
+                  "direMatches": 5
+                }
+              ],
+              "nativeTeams": [
+                "9948367",
+                "10164236"
+              ]
+            },
+            {
+              "fixture": "1859678",
+              "map": "9128092724",
+              "valveSource": {
+                "url": "https://www.dota2.com/webapi/IDOTA2DPC/GetLeagueMatchMinimal/v001?league_id=19944&match_id=9128092724",
+                "fetchedAt": "2026-12-08T20:43:13.510Z",
+                "payloadSha256": "e569be72e70afbc20d555e33dd21308a642db8c78ebdab9e581a77e3fbd85349",
+                "attempts": 1
+              },
+              "teams": [
+                {
+                  "team": "136531",
+                  "verified": 5,
+                  "radiantMatches": 0,
+                  "direMatches": 4
+                },
+                {
+                  "team": "139124",
+                  "verified": 0,
+                  "radiantMatches": 0,
+                  "direMatches": 0
+                }
+              ],
+              "nativeTeams": [
+                "10212329",
+                "9928636"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "otherEplCatalogCandidates": [
+    {
+      "league": "20276",
+      "name": "European Pro League  2026-2027 Season",
+      "latestSeriesStart": "2026-11-28T14:00:01.000Z",
+      "series": 44
+    },
+    {
+      "league": "20278",
+      "name": "EPL Championship 2026-2027",
+      "latestSeriesStart": null,
+      "series": 0
+    }
+  ],
+  "privateInputs": {
+    "schedule": {
+      "file": "pc2-stage-audit-schedule-1796762159185.json",
+      "fileSha256": "2da468608855746c12e59cb5ec4c13d3b50a03ec389b33ca4ef468ad85013fc7"
+    },
+    "database": {
+      "file": "pc2-stage-audit-database-1796762289968.json",
+      "fileSha256": "9775c250a0c352e1009a855701610f49be855e577bc00e7556edf169330b0969"
+    },
+    "catalog": {
+      "file": "pc2-stage-audit-catalog-1796762224042.json",
+      "fileSha256": "d699e967fc4567a02e324271ed402d8e943d0b590eb17c00af43f0687ee90b91",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/leagues",
+        "fetchedAt": "2026-12-08T20:37:04.040Z",
+        "knownAt": null,
+        "payloadSha256": "8070e22fba21bd356a15714213859f26af7a421c60d725e600a21ffe2e353e22",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 59,
+          "day": 2993,
+          "month": null
+        }
+      }
+    },
+    "graph-19944": {
+      "file": "pc2-stage-audit-graph-19944-1796762222155.json",
+      "fileSha256": "948d5fb73df8cc02387afc5302fdd1b17afb334e88435efa5854017aa090eda9",
+      "source": {
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=19944&delay_seconds=0",
+        "fetchedAt": "2026-12-08T20:37:02.155Z",
+        "payloadSha256": "33d7364eaf899dfbdd79a09c4bee0ffabe03932cb660c677aa520e280074f577",
+        "attempts": 1
+      }
+    },
+    "graph-20212": {
+      "file": "pc2-stage-audit-graph-20212-1796762289303.json",
+      "fileSha256": "f936dac761e23e1987ca9a89def27e9cadb03e9cf02141083cb7c070dba373c9",
+      "source": {
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20212&delay_seconds=0",
+        "fetchedAt": "2026-12-08T20:38:09.302Z",
+        "payloadSha256": "e01feb2c752332d05499b7a409753d0942b241b875b50a421cc4d54b4c52a19b",
+        "attempts": 1
+      }
+    },
+    "graph-20635": {
+      "file": "pc2-stage-audit-graph-20635-1796762221737.json",
+      "fileSha256": "4e7f6822d749f84dc49b428caa893b8fbc489807e483e8908de8b18126b40dc1",
+      "source": {
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20635&delay_seconds=0",
+        "fetchedAt": "2026-12-08T20:37:01.735Z",
+        "payloadSha256": "b5e75d2c7522e59780a3de3c3ae14c2cb1b90b8c8976d33ff01d8ddab2637d5f",
+        "attempts": 1
+      }
+    },
+    "graph-20276": {
+      "file": "pc2-stage-audit-graph-20276-1796762223246.json",
+      "fileSha256": "57a7843f0cef70c60a2e92e185f558cc4ebb0ed665afdf116318fcea80e4099e",
+      "source": {
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20276&delay_seconds=0",
+        "fetchedAt": "2026-12-08T20:37:03.246Z",
+        "payloadSha256": "5b783c1cc65322b89206763a18b95e12b6d212bfb9decfb8db4157a33608ebcd",
+        "attempts": 1
+      }
+    },
+    "graph-20278": {
+      "file": "pc2-stage-audit-graph-20278-1796762289997.json",
+      "fileSha256": "31c51f3eed374c62f22e8ad6e7c309d143e7b0ecb0bdd383e803e25844fa0aac",
+      "source": {
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20278&delay_seconds=0",
+        "fetchedAt": "2026-12-08T20:38:09.997Z",
+        "payloadSha256": "0994f5e40e13e881bdff60ee448eb78d75e520550f0be3f58b1abe146306737f",
+        "attempts": 1
+      }
+    },
+    "times-19944": {
+      "file": "pc2-stage-audit-times-19944-1796762364642.json",
+      "fileSha256": "936d05cdc01bb0bf18b1c895c55c6b5e33d616ccd346ebb9d0acdc9ff54ffd2e",
+      "source": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/leagues/19944/matches",
+        "fetchedAt": "2026-12-08T20:39:24.641Z",
+        "knownAt": null,
+        "payloadSha256": "3f2eba0ea5b59e0436aec74b28a97230781a40181d5b50a6f0425ca95860ae42",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 58,
+          "day": 2991,
+          "month": null
+        }
+      }
+    },
+    "protocols-20212": {
+      "file": "pc2-stage-audit-protocols-20212-1796762415967.json",
+      "fileSha256": "30dc570a89e67408888f3b5cfaae0bfbd3a8b219c23b2dc06e4744852917f228"
+    },
+    "stage-22542": {
+      "file": "pc2-stage-audit-stage-22542-1796762290456.json",
+      "fileSha256": "816fa28a496bb01e2a80313e75ed2ab6928daef9ddd10d214d89808029710862",
+      "source": {
+        "provider": "pandascore",
+        "adapterVersion": "pandascore-schedule-audit-v1",
+        "endpoint": "/tournaments/22542/matches?sort=id&per_page=100&page=1",
+        "fetchedAt": "2026-12-08T20:38:10.456Z",
+        "knownAt": null,
+        "payloadSha256": "11ec547022bc8a799f85443b356ce240d2ce4ea7cce579b21f7edcb2ef7cfcb9",
+        "attempts": 1,
+        "rateLimitRemaining": 975
+      }
+    },
+    "stage-22591": {
+      "file": "pc2-stage-audit-stage-22591-1796762298292.json",
+      "fileSha256": "672fb0f9639a3091b5319ae94708733448f9d7cca012a2c42f4f6d83573704b4",
+      "source": {
+        "provider": "pandascore",
+        "adapterVersion": "pandascore-schedule-audit-v1",
+        "endpoint": "/tournaments/22591/matches?sort=id&per_page=100&page=1",
+        "fetchedAt": "2026-12-08T20:38:18.291Z",
+        "knownAt": null,
+        "payloadSha256": "5aa5e738ffcd5ba8b4c7c583e18bdebfbfa6dbcc238712ebbcf4c8c5a9ec699e",
+        "attempts": 1,
+        "rateLimitRemaining": 973
+      }
+    },
+    "stage-22590": {
+      "file": "pc2-stage-audit-stage-22590-1796762294217.json",
+      "fileSha256": "e7778e6c66798495f8e70f4402f43c64ec8c2995b600f4e5504ff6c0f4f1ade6",
+      "source": {
+        "provider": "pandascore",
+        "adapterVersion": "pandascore-schedule-audit-v1",
+        "endpoint": "/tournaments/22590/matches?sort=id&per_page=100&page=1",
+        "fetchedAt": "2026-12-08T20:38:14.217Z",
+        "knownAt": null,
+        "payloadSha256": "361f5c2421e9f804b7f9672247ab00d85827fa2e8a1888c67df02d65d319c698",
+        "attempts": 1,
+        "rateLimitRemaining": 974
+      }
+    },
+    "epl-roster-coverage": {
+      "file": "pc2-stage-audit-epl-roster-coverage-1796762557676.json",
+      "fileSha256": "28ee1833a25e42aa2cfa34e7d98b9126fd33532429ee78d570b275e3e658ae77"
+    },
+    "epl-map-accounts": {
+      "file": "pc2-stage-audit-epl-map-accounts-1796762593526.json",
+      "fileSha256": "e3eff03b67fd1728980388b69b413786c6b5a62a3bc5717e56a2c3cdfeee04f4"
+    }
+  }
+}
