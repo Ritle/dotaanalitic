@@ -1,0 +1,235 @@
+{
+  "format": "epl-opening-account-audit-v1",
+  "scope": "retrospective_map_participation",
+  "stage": "22590",
+  "fixture": "1859678",
+  "series": "1177237",
+  "mapId": "9128092724",
+  "startedAt": "2026-12-08T13:10:04.000Z",
+  "sourceAccountsAgreed": 10,
+  "localCardsVerified": 10,
+  "teams": [
+    {
+      "side": "radiant",
+      "nativeTeam": "10212329",
+      "team": "Team Synapse",
+      "pandaTeam": "139124",
+      "registered": 5,
+      "linkedAndPlayed": 0,
+      "slots": [
+        {
+          "slot": 0,
+          "account": "163061132",
+          "localPlayer": "307",
+          "localName": "Stoic",
+          "openDotaName": "Stoic",
+          "valveName": "Stoic",
+          "linkedPlayer": null,
+          "nameCandidates": [
+            {
+              "name": "Stoic",
+              "pandaId": "46359"
+            }
+          ]
+        },
+        {
+          "slot": 1,
+          "account": "968545762",
+          "localPlayer": "313",
+          "localName": "rubikon155",
+          "openDotaName": "rubikon155",
+          "valveName": "rubikon155",
+          "linkedPlayer": null,
+          "nameCandidates": [
+            {
+              "name": "rubikon155",
+              "pandaId": "53502"
+            }
+          ]
+        },
+        {
+          "slot": 2,
+          "account": "876690044",
+          "localPlayer": "312",
+          "localName": "Ji Hoon",
+          "openDotaName": null,
+          "valveName": null,
+          "linkedPlayer": null,
+          "nameCandidates": []
+        },
+        {
+          "slot": 3,
+          "account": "860264647",
+          "localPlayer": "311",
+          "localName": "emptiness死",
+          "openDotaName": "emptiness死",
+          "valveName": "emptiness死",
+          "linkedPlayer": null,
+          "nameCandidates": [
+            {
+              "name": "emptiness死",
+              "pandaId": "41089"
+            }
+          ]
+        },
+        {
+          "slot": 4,
+          "account": "123717676",
+          "localPlayer": "306",
+          "localName": "Jeezy",
+          "openDotaName": "Jeezy",
+          "valveName": "Jeezy",
+          "linkedPlayer": null,
+          "nameCandidates": [
+            {
+              "name": "Jeezy",
+              "pandaId": "44811"
+            }
+          ]
+        }
+      ],
+      "linkedButAbsent": [],
+      "withoutAccountLink": [
+        {
+          "pandaId": "41089",
+          "name": "emptiness死"
+        },
+        {
+          "pandaId": "44185",
+          "name": "Mikey"
+        },
+        {
+          "pandaId": "44811",
+          "name": "Jeezy"
+        },
+        {
+          "pandaId": "46359",
+          "name": "Stoic"
+        },
+        {
+          "pandaId": "53502",
+          "name": "rubikon155"
+        }
+      ]
+    },
+    {
+      "side": "dire",
+      "nativeTeam": "9928636",
+      "team": "Team Lynx",
+      "pandaTeam": "136531",
+      "registered": 6,
+      "linkedAndPlayed": 4,
+      "slots": [
+        {
+          "slot": 128,
+          "account": "125445069",
+          "localPlayer": "354",
+          "localName": "v1olent–",
+          "openDotaName": "v1olent–",
+          "valveName": "v1olent–",
+          "linkedPlayer": "V1olent",
+          "nameCandidates": []
+        },
+        {
+          "slot": 129,
+          "account": "40805086",
+          "localPlayer": "503",
+          "localName": "mellojul",
+          "openDotaName": "mellojul",
+          "valveName": "mellojul",
+          "linkedPlayer": "mellojul",
+          "nameCandidates": []
+        },
+        {
+          "slot": 130,
+          "account": "116249155",
+          "localPlayer": "39",
+          "localName": "nefrit",
+          "openDotaName": "nefrit",
+          "valveName": null,
+          "linkedPlayer": null,
+          "nameCandidates": [
+            {
+              "name": "Nefrit",
+              "pandaId": "10724"
+            }
+          ]
+        },
+        {
+          "slot": 131,
+          "account": "276449590",
+          "localPlayer": "432",
+          "localName": "QBFY",
+          "openDotaName": "QBFY",
+          "valveName": "QBFY",
+          "linkedPlayer": "QBFY",
+          "nameCandidates": []
+        },
+        {
+          "slot": 132,
+          "account": "1048617659",
+          "localPlayer": "494",
+          "localName": "kreker",
+          "openDotaName": "kreker",
+          "valveName": "kreker",
+          "linkedPlayer": "kreker",
+          "nameCandidates": []
+        }
+      ],
+      "linkedButAbsent": [
+        {
+          "providerPlayerId": "53425",
+          "name": "VladikTheHtiviy",
+          "linkedAccount": "148612029",
+          "unlinked": false
+        }
+      ],
+      "withoutAccountLink": [
+        {
+          "pandaId": "10724",
+          "name": "Nefrit"
+        }
+      ]
+    }
+  ],
+  "inputs": {
+    "valve": "d28c6e28000446e1db5408f68d83f44c64494651813f6dedc17a03f52e1c1b3b",
+    "opendota": "cc06cd9d07b5e9b6b96fd4d231d0f5c801f4fb105927989732ff460ab61696b3",
+    "rosters": "e439da64c764da018f0802a90d782cf210561b80850abfcf07bdf5cac9fb51f0",
+    "local": "5adb2c20db65aace7315a6ade4f8e63fab49ff4110ad8fb71d67c5dc1f744510"
+  },
+  "sources": {
+    "valve": {
+      "url": "https://www.dota2.com/webapi/IDOTA2DPC/GetLeagueMatchMinimal/v001?league_id=19944&match_id=9128092724",
+      "fetchedAt": "2026-12-08T21:33:31.919Z",
+      "payloadSha256": "e569be72e70afbc20d555e33dd21308a642db8c78ebdab9e581a77e3fbd85349",
+      "attempts": 1
+    },
+    "opendota": {
+      "provider": "opendota",
+      "adapterVersion": "opendota-provider-v2",
+      "endpoint": "/matches/9128092724",
+      "fetchedAt": "2026-12-08T21:33:31.678Z",
+      "knownAt": null,
+      "payloadSha256": "853a701f8fa15f3dc85e977d3d5954f40450e88b442c51b14634a2b753392d42",
+      "attempts": 1,
+      "rateLimitRemaining": {
+        "minute": 59,
+        "day": 2990,
+        "month": null
+      }
+    },
+    "pandascore": {
+      "provider": "pandascore",
+      "adapterVersion": "pandascore-schedule-audit-v1",
+      "endpoint": "/tournaments/22590/rosters",
+      "fetchedAt": "2026-12-08T21:33:31.423Z",
+      "knownAt": null,
+      "payloadSha256": "8e99c64dc9d9d86275571ce016cca17104ee657c99ced7c8aa72cb30806a10db",
+      "attempts": 1,
+      "rateLimitRemaining": 980
+    },
+    "catalogueObservedAt": "2026-12-08T21:33:31.427Z",
+    "accountCardsObservedAt": "2026-12-08T21:34:29.845Z"
+  }
+}
