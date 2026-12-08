@@ -1,0 +1,173 @@
+{
+  "format": "dl30-playoff-organization-review-v1",
+  "scope": "proposal_for_playoff_stage_only",
+  "edition": "11243",
+  "stage": "22557",
+  "league": "20635",
+  "sourceStage": "22545",
+  "swissReviewSha256": "62e9a722cc948cb3ad5a9232f9deaa8ca7e4b8b47ab50f39f90f9216e1f96a81",
+  "scheduleSha256": "eaf9fee02422a8efa2152732a117408f14fcde3ce041cbbac09c67eaf6da58a5",
+  "bindingsSha256": "b5334e6a4bd9caf4e5abdd643585e25efc1d383c0c7516ae3c7cd7fef04488a9",
+  "identitySha256": "460556b66019c32ba52b05ad94dce9844f9d8471acf6a02c6958c79cb5edc24a",
+  "cutoff": "2026-12-08T13:14:17.181Z",
+  "teams": [
+    {
+      "fixture": "1847936",
+      "name": "1w Team",
+      "panda": "134536",
+      "native": "10182357",
+      "swissMapIds": [
+        "9114506950"
+      ],
+      "bindingRevision": 2,
+      "linkedProfileSha256": null,
+      "earlierOrganizations": []
+    },
+    {
+      "fixture": "1847936",
+      "name": "Xtreme Gaming",
+      "panda": "128329",
+      "native": "8261500",
+      "swissMapIds": [
+        "9114258304"
+      ],
+      "bindingRevision": 1,
+      "linkedProfileSha256": "2d686f67446a50cf922259a7a14ad9e38eefb21bbc0f3577b1673bc849c1ce80",
+      "earlierOrganizations": []
+    },
+    {
+      "fixture": "1847937",
+      "name": "Team Yandex",
+      "panda": "137073",
+      "native": "9823272",
+      "swissMapIds": [
+        "9114258502"
+      ],
+      "bindingRevision": 1,
+      "linkedProfileSha256": null,
+      "earlierOrganizations": [
+        {
+          "native": "9823272",
+          "maps": 5,
+          "maxCommon": 5,
+          "examples": [
+            "9070062078",
+            "9069952836"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "1847937",
+      "name": "DO KONCA",
+      "panda": "139547",
+      "native": "10331139",
+      "swissMapIds": [
+        "9114258253",
+        "9114319200"
+      ],
+      "bindingRevision": 1,
+      "linkedProfileSha256": null,
+      "earlierOrganizations": [
+        {
+          "native": "8255888",
+          "maps": 8,
+          "maxCommon": 4,
+          "examples": [
+            "9064490683",
+            "9064337890"
+          ]
+        },
+        {
+          "native": "10331139",
+          "maps": 5,
+          "maxCommon": 5,
+          "examples": [
+            "9089886596",
+            "9089764053"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "1847938",
+      "name": "Natus Vincere",
+      "panda": "1699",
+      "native": "36",
+      "swissMapIds": [
+        "9114793831"
+      ],
+      "bindingRevision": 1,
+      "linkedProfileSha256": null,
+      "earlierOrganizations": [
+        {
+          "native": "36",
+          "maps": 4,
+          "maxCommon": 5,
+          "examples": [
+            "9075797859",
+            "9075703595"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "1847938",
+      "name": "Team Spirit",
+      "panda": "1669",
+      "native": "7119388",
+      "swissMapIds": [
+        "9114529527"
+      ],
+      "bindingRevision": 1,
+      "linkedProfileSha256": null,
+      "earlierOrganizations": [
+        {
+          "native": "7119388",
+          "maps": 7,
+          "maxCommon": 5,
+          "examples": [
+            "9070527945",
+            "9070392472"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "1847939",
+      "name": "Team Liquid",
+      "panda": "1647",
+      "native": "2163",
+      "swissMapIds": [
+        "9114793790",
+        "9114865220"
+      ],
+      "bindingRevision": 1,
+      "linkedProfileSha256": null,
+      "earlierOrganizations": [
+        {
+          "native": "2163",
+          "maps": 3,
+          "maxCommon": 4,
+          "examples": [
+            "9069021061",
+            "9068910292"
+          ]
+        }
+      ]
+    },
+    {
+      "fixture": "1847939",
+      "name": "LGD Gaming",
+      "panda": "1657",
+      "native": "15",
+      "swissMapIds": [
+        "9114263988",
+        "9114323887"
+      ],
+      "bindingRevision": 1,
+      "linkedProfileSha256": null,
+      "earlierOrganizations": []
+    }
+  ]
+}
