@@ -1,0 +1,156 @@
+{
+  "fetchedAt": "2026-12-08T13:14:17.181Z",
+  "endpoint": "/dota2/matches?filter[serie_id]=11243&filter[status]=not_started&sort=scheduled_at,id&page=1&per_page=100",
+  "total": "14",
+  "rawSha256": "3b76f6d6f9f90ccf9d824b3d882c358431b792535e4a4e3b2e5fe09c3d6bd32f",
+  "rows": [
+    {
+      "id": "1847936",
+      "stage": 22557,
+      "stageName": "Playoffs",
+      "format": 3,
+      "scheduledAt": "2026-12-09T11:00:00Z",
+      "teams": [
+        {
+          "id": 134536,
+          "name": "1w Team"
+        },
+        {
+          "id": 128329,
+          "name": "Xtreme Gaming"
+        }
+      ]
+    },
+    {
+      "id": "1847937",
+      "stage": 22557,
+      "stageName": "Playoffs",
+      "format": 3,
+      "scheduledAt": "2026-12-09T14:30:00Z",
+      "teams": [
+        {
+          "id": 137073,
+          "name": "Team Yandex"
+        },
+        {
+          "id": 139547,
+          "name": "DO KONCA"
+        }
+      ]
+    },
+    {
+      "id": "1847938",
+      "stage": 22557,
+      "stageName": "Playoffs",
+      "format": 3,
+      "scheduledAt": "2026-12-09T18:00:00Z",
+      "teams": [
+        {
+          "id": 1699,
+          "name": "Natus Vincere"
+        },
+        {
+          "id": 1669,
+          "name": "Team Spirit"
+        }
+      ]
+    },
+    {
+      "id": "1847939",
+      "stage": 22557,
+      "stageName": "Playoffs",
+      "format": 3,
+      "scheduledAt": "2026-12-10T11:00:00Z",
+      "teams": [
+        {
+          "id": 1647,
+          "name": "Team Liquid"
+        },
+        {
+          "id": 1657,
+          "name": "LGD Gaming"
+        }
+      ]
+    },
+    {
+      "id": "1847940",
+      "stage": 22557,
+      "stageName": "Playoffs",
+      "format": 3,
+      "scheduledAt": "2026-12-10T14:30:00Z",
+      "teams": []
+    },
+    {
+      "id": "1847941",
+      "stage": 22557,
+      "stageName": "Playoffs",
+      "format": 3,
+      "scheduledAt": "2026-12-10T18:00:00Z",
+      "teams": []
+    },
+    {
+      "id": "1847942",
+      "stage": 22557,
+      "stageName": "Playoffs",
+      "format": 3,
+      "scheduledAt": "2026-12-11T11:00:00Z",
+      "teams": []
+    },
+    {
+      "id": "1847943",
+      "stage": 22557,
+      "stageName": "Playoffs",
+      "format": 3,
+      "scheduledAt": "2026-12-11T14:30:00Z",
+      "teams": []
+    },
+    {
+      "id": "1847944",
+      "stage": 22557,
+      "stageName": "Playoffs",
+      "format": 3,
+      "scheduledAt": "2026-12-11T18:00:00Z",
+      "teams": []
+    },
+    {
+      "id": "1847945",
+      "stage": 22557,
+      "stageName": "Playoffs",
+      "format": 3,
+      "scheduledAt": "2026-12-12T11:00:00Z",
+      "teams": []
+    },
+    {
+      "id": "1847946",
+      "stage": 22557,
+      "stageName": "Playoffs",
+      "format": 3,
+      "scheduledAt": "2026-12-12T14:30:00Z",
+      "teams": []
+    },
+    {
+      "id": "1847947",
+      "stage": 22557,
+      "stageName": "Playoffs",
+      "format": 3,
+      "scheduledAt": "2026-12-12T18:00:00Z",
+      "teams": []
+    },
+    {
+      "id": "1847962",
+      "stage": 22557,
+      "stageName": "Playoffs",
+      "format": 3,
+      "scheduledAt": "2026-12-13T11:00:00Z",
+      "teams": []
+    },
+    {
+      "id": "1847966",
+      "stage": 22557,
+      "stageName": "Playoffs",
+      "format": 5,
+      "scheduledAt": "2026-12-13T15:00:00Z",
+      "teams": []
+    }
+  ]
+}

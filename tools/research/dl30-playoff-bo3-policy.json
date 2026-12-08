@@ -1,0 +1,30 @@
+{
+  "format": "dl30-playoff-bo3-prospective-v1",
+  "edition": "11243",
+  "stage": "22557",
+  "model": "player-history-weighted-elo-bo3-v1",
+  "slots": [
+    "1847936",
+    "1847937",
+    "1847938",
+    "1847939",
+    "1847940",
+    "1847941",
+    "1847942",
+    "1847943",
+    "1847944",
+    "1847945",
+    "1847946",
+    "1847947",
+    "1847962"
+  ],
+  "historyEndsBefore": "2026-12-02T00:00:00Z",
+  "captureEndsBefore": "2026-12-14T00:00:00Z",
+  "historySha": "bafee7d5ad05a0d2a0d1a1eefd98820abd101f350627cadd0210deb8253fcdc1",
+  "identitySha": "460556b66019c32ba52b05ad94dce9844f9d8471acf6a02c6958c79cb5edc24a",
+  "bindingsSha": "b5334e6a4bd9caf4e5abdd643585e25efc1d383c0c7516ae3c7cd7fef04488a9",
+  "membership": "All 13 listed main-event playoff slots, one primary forecast per whole BO3. BO5 excluded. Report cancelled, unplayed, changed format, replacement fixture IDs, missed and unscorable slots explicitly. No retrospective additions.",
+  "capture": "First observed not_started fixture with two bound teams before the earlier of its initial and current scheduled start. Freeze team order, latest usable-as-verified binding (reject if latest revision unusable), private probabilities and input snapshot. Require independent registry commitment before actual first map; no post-start backfill.",
+  "history": "Frozen R2 pro history only, omit whole represented series extending into main event. Use canonical identity revision 1452. No updates from Swiss or playoffs.",
+  "evaluation": "After window closure verify actual first-map time, opening lineups, canonical whole-series result and all maps, exclude technical wins from quality metrics. Retain lineup discrepancies and nonissuance in coverage audit. Compare candidate, direct Elo, IID and 0.5 on identical eligible rows, aggregate separately from historical and H2. Apply existing BO3 thresholds unchanged across independently registered editions. No early activation or public probabilities."
+}
