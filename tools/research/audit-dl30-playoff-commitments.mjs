@@ -1,0 +1,58 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import pg from 'pg';
+import policy from './dl30-playoff-bo3-policy.json' with {type:'json'};
+import {verifiedLinks} from './canonical-opening-history.mjs';
+import {beforeScheduledStart,reconcilePlayoffSlot,study} from './reconcile-dl30-playoff-bo3.mjs';
+
+const hash=b=>createHash('sha256').update(b).digest('hex');
+async function audit(){
+  assert(process.env.RESEARCH_DATABASE_URL,'research registry required');
+  const db=new pg.Client({connectionString:process.env.RESEARCH_DATABASE_URL,connectionTimeoutMillis:5000,
+    statement_timeout:20000,options:'-c default_transaction_read_only=on'});
+  const evidence=await readFile('../dl30-round2-input-coverage/.tools/bo3-identity-1452.json');
+  assert.equal(hash(evidence),policy.identitySha);
+  const {owners}=verifiedLinks(JSON.parse(evidence));
+  const prefix=Buffer.from('{"format":"shared-research-report-v1","name":"pc2-dl30-playoff-bo3-');
+  await db.connect();
+  try {
+    await db.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+    const {rows}=await db.query(`SELECT sha256,body,
+      to_char(stored_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS witness
+      FROM public.research_artifacts WHERE octet_length(body)<4096 AND substring(body from 1 for $1)=$2`,[prefix.length,prefix]);
+    const catalogue=new Map();
+    for(const row of rows){
+      assert.equal(hash(row.body),row.sha256);
+      const pointer=JSON.parse(row.body);
+      assert(!catalogue.has(pointer.name),'duplicate named commitment');
+      assert(/^[a-f0-9]{64}$/.test(pointer.sha256));
+      const {rows:[data]}=await db.query('SELECT body FROM public.research_artifacts WHERE sha256=$1',[pointer.sha256]);
+      assert(data && hash(data.body)===pointer.sha256);
+      catalogue.set(pointer.name,{storedAt:row.witness,sha256:pointer.sha256,data:JSON.parse(data.body)});
+    }
+    const registration=catalogue.get('pc2-dl30-playoff-bo3-registration.json');
+    assert.equal(registration?.sha256,study);
+    assert.deepEqual(registration.data.policy,policy);
+    const initial=await readFile(new URL('../../docs/evidence/dl30-playoff-bo3-upcoming-20261208.json',import.meta.url));
+    assert.equal(hash(initial),registration.data.initialScheduleSha256,'initial schedule differs from registration');
+    const results=[];
+    for(const slot of policy.slots){
+      const receipt=catalogue.get('pc2-dl30-playoff-bo3-'+slot+'.json');
+      let snapshot=null;
+      if(receipt){
+        assert(/^[a-f0-9]{64}$/.test(receipt.data.privateSha256));
+        snapshot=await readFile('.tools/dl30-playoff-bo3/'+receipt.data.privateSha256+'.json');
+      }
+      const result=reconcilePlayoffSlot({slot,receipt,snapshot,owners,match:null});
+      if(receipt){
+        assert(receipt.storedAt>=registration.storedAt && beforeScheduledStart(slot,receipt),'commitment outside registered schedule');
+      }
+      results.push({slot,verifiedCommitment:result.hasForecast,storedAt:receipt?.storedAt??null});
+    }
+    await db.query('COMMIT');
+    return {study,slots:results.length,verifiedCommitments:results.filter(r=>r.verifiedCommitment).length,results};
+  }finally{await db.end();}
+}
+
+audit().then(r=>console.log(JSON.stringify(r))).catch(e=>{console.error(e.message);process.exitCode=1;});
