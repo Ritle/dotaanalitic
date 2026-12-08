@@ -23,8 +23,8 @@ Play-In Season 4 2026, издание PandaScore 11267. Срез ПК 2 от 9 �
 | Zero Tenacity | raregods | [847851833](https://stratz.com/players/847851833) | ZV1, ZV2, ZV3, ZR1, ZR2 | В заявке rare gods. |  |
 | V | ponlo | [193884241](https://stratz.com/players/193884241) | ZV1, ZV2, ZV3 | Ник совпадает с заявкой. Подтвердить аккаунт. |  |
 | V | Nande | [171097887](https://stratz.com/players/171097887) | ZV1, ZV2, ZV3 | Ник совпадает с заявкой. Подтвердить аккаунт. |  |
-| V | Yayo | [116881520](https://stratz.com/players/116881520) | ZV1, ZV2, ZV3 | Ник в протоколе. В заявке V остаются Palantimos и meLes. |  |
-| V | Имя не установлено | [148180390](https://stratz.com/players/148180390) | ZV1, ZV2, ZV3 | В заявке V остаются Palantimos и meLes. |  |
+| V | Palantimos | [116881520](https://stratz.com/players/116881520) | ZV1, ZV2, ZV3 | В протоколе указан как Yayo. [Профиль Dota2ProTracker](https://dota2protracker.com/player/116881520) | Сверено |
+| V | meLes | [148180390](https://stratz.com/players/148180390) | ZV1, ZV2, ZV3 | [Профиль Dota2ProTracker](https://dota2protracker.com/player/148180390) | Сверено |
 | V | Mo13ei | [106755427](https://stratz.com/players/106755427) | ZV1, ZV2, ZV3 | Ник совпадает с заявкой. Подтвердить аккаунт. |  |
 | Red John | Имя не установлено | [402285018](https://stratz.com/players/402285018) | ZR1 | Только первая карта против Zero Tenacity. |  |
 | Red John | Panda | [196481318](https://stratz.com/players/196481318) | ZR1, ZR2 | Играл за Red John. Ещё два одноимённых аккаунта из справочника даны ниже. |  |
@@ -49,8 +49,6 @@ Play-In Season 4 2026, издание PandaScore 11267. Срез ПК 2 от 9 �
 | A · MODUS | Antares | [161839895](https://stratz.com/players/161839895) | Кандидат по имени в справочнике. |  |
 | A · MODUS | спортик | [445291085](https://stratz.com/players/445291085) | Кандидат по имени в справочнике. |  |
 | A · MODUS | bottega | [164506534](https://stratz.com/players/164506534) | Кандидат по имени в справочнике. |  |
-| B · V | Palantimos | ID уточняется | Проверить два неразобранных слота V выше. |  |
-| B · V | meLes | ID уточняется | Проверить два неразобранных слота V выше. |  |
 | B · Red John | ICon- | ID уточняется | Проверить игровые аккаунты Red John выше. |  |
 | B · Red John | Delight | ID уточняется | Проверить игровые аккаунты Red John выше. |  |
 | B · Red John | Panda | [117089283](https://stratz.com/players/117089283) · [1856010980](https://stratz.com/players/1856010980) | На картах Red John был 196481318. Здесь приведены только одноимённые альтернативы. |  |
