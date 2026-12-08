@@ -1,0 +1,78 @@
+{
+  "format": "bo3-tier1-calendar-2023-v1",
+  "source": "https://liquipedia.net/dota2/Portal:Statistics/2023",
+  "observedOnPC2": "2026-12-08",
+  "columns": [
+    "rank",
+    "name",
+    "dates",
+    "pandaEdition"
+  ],
+  "rows": [
+    [
+      1,
+      "Riyadh Masters 2023",
+      "Jul 19–30, 2023",
+      "6055"
+    ],
+    [
+      2,
+      "The International 2023",
+      "Oct 12–29, 2023",
+      "6682"
+    ],
+    [
+      3,
+      "DreamLeague Season 19",
+      "Apr 09–23, 2023",
+      "5806"
+    ],
+    [
+      3,
+      "DreamLeague Season 20",
+      "Jun 11–25, 2023",
+      "6003"
+    ],
+    [
+      3,
+      "DreamLeague Season 21",
+      "Sep 18–24, 2023",
+      "6627"
+    ],
+    [
+      3,
+      "ESL One Kuala Lumpur 2023",
+      "Dec 11–17, 2023",
+      "6783"
+    ],
+    [
+      7,
+      "The Lima Major 2023",
+      "Feb 22 – Mar 05, 2023",
+      "5667"
+    ],
+    [
+      7,
+      "The Bali Major 2023",
+      "Jun 29 – Jul 09, 2023",
+      "6061"
+    ],
+    [
+      7,
+      "ESL One Berlin Major 2023",
+      "Apr 26 – May 07, 2023",
+      "5851"
+    ],
+    [
+      10,
+      "BetBoom Dacha 2023",
+      "Sep 10–16, 2023",
+      "6138"
+    ]
+  ],
+  "firstTier2": {
+    "rank": 11,
+    "tier": 2,
+    "name": "DPC NA 2023 Tour 1: Division I"
+  }
+}
