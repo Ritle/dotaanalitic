@@ -10,11 +10,12 @@ import {OpenDotaClient,ArchiveEvidenceClient} from '../../../packages/ingestion/
 import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {leagueRosterOriginal} from '../../../packages/ingestion/src/valve/league-lineup-evidence.js';
-import {readMonitorValveIndex,runMonitorResults,reviewMonitorResults,refreshMonitorResults} from '../../../tools/research/review-upcoming-bo3-results.mjs';
+import {leagueRosterOriginal,leagueMapOriginal} from '../../../packages/ingestion/src/valve/league-lineup-evidence.js';
+import {readMonitorValveMap,readMonitorValveIndex,runMonitorResults,reviewMonitorResults,refreshMonitorResults} from '../../../tools/research/review-upcoming-bo3-results.mjs';
 
 const hash=(text:string)=>createHash('sha256').update(text).digest('hex');
-test.each([false,true])('verifies complete BO3 results and frozen forecasts (discover rematches: %s)',async discover=>{
+test.each(['bound','discover','protocols'])('verifies complete BO3 results and frozen forecasts (%s)',async mode=>{
+  const discover=mode==='discover';
   const {db,close}=await testDatabase();
   const dir=await mkdtemp(join(tmpdir(),'bo3-valve-test-'));
   try{
@@ -98,14 +99,27 @@ test.each([false,true])('verifies complete BO3 results and frozen forecasts (dis
     expect(await refreshMonitorResults(db,service)).toBe(2);
     const reason=discover?'SCOPE_MAPPING_MISSING':'SERIES_MAP_MISSING';
     expect((await reviewMonitorResults(db)).items.map(r=>r.reason)).toEqual([reason,reason]);
-    const openDota=new OpenDotaClient({maxRequests:10},{fetch:async url=>{
+    const openDota=new OpenDotaClient({maxRequests:25},{fetch:async url=>{
       const response=url.pathname==='/api/heroes'?Array.from({length:10},(_,i)=>({id:i+1,name:'synthetic_'+i,localized_name:'Synthetic '+i})):
         url.pathname==='/api/leagues'?[{leagueid:77,name:'Synthetic event',tier:'professional'}]:maps.get(url.pathname.split('/').pop()!);
       expect(response).toBeDefined();
       return new Response(JSON.stringify(response));
     }});
     let reverse=true,rateLimited=true,ambiguous=discover,infoOnly=false;
-    const archive=new ArchiveEvidenceClient({maxRequests:8,sleep:async()=>{},raw:async url=>{
+    let noBracket=false,duplicateClaim=false,badPosition=false,badWinner=false;
+    const makeArchive=()=>new ArchiveEvidenceClient({maxRequests:8,sleep:async()=>{},raw:async url=>{
+      if(url.searchParams.has('match_id')){
+        const id=url.searchParams.get('match_id')!;
+        expect(url.href).toBe(leagueMapOriginal('77',id));
+        const info=infos.find(s=>s.match_ids.includes(Number(id)))!;
+        const j=info.match_ids.indexOf(Number(id)),node=nodes.find(n=>n.series_id===info.series_id)!;
+        const radiant=j===0?111:222,dire=j===0?222:111;
+        const won=node.matches[j]!.winning_team_id===radiant;
+        return {status:200,headers:{},bytes:Buffer.from(JSON.stringify({match_id:id,start_time:info.start_time+j*10,
+          duration:1,match_outcome:(badWinner?!won:won)?2:3,tourney:{series_type:1,series_game:badPosition?j+1:j,
+            league_id:77,radiant_team_id:radiant,dire_team_id:dire},
+          players:Array.from({length:10},(_,k)=>({account_id:100001+k,player_slot:k<5?k:k+123,team_number:k<5?0:1}))}))};
+      }
       expect(url.href).toBe(leagueRosterOriginal('77'));
       const series_infos=infos.map(info=>({...info,match_ids:reverse?[...info.match_ids].reverse():info.match_ids}));
       const bracket=[...nodes];
@@ -116,9 +130,12 @@ test.each([false,true])('verifies complete BO3 results and frozen forecasts (dis
           if(!infoOnly)bracket.push({...node,node_id:10+i,series_id:500+i,matches:node.matches.map(m=>({...m,match_id:m.match_id+100}))});
         }
       }
-      return {status:rateLimited?429:200,headers:{},bytes:Buffer.from(JSON.stringify({info:{league_id:77},series_infos,node_groups:[{node_groups:[],nodes:bracket}]}))};
+      if(duplicateClaim)series_infos.push({...infos[0]!,series_id:999,match_ids:infos.map(s=>s.match_ids[0]!)});
+      return {status:rateLimited?429:200,headers:{},bytes:Buffer.from(JSON.stringify({info:{league_id:77},series_infos,node_groups:noBracket?[]:[{node_groups:[],nodes:bracket}]}))};
     }});
-    const clients={openDota,async readIndex(league:string){
+    let archive=makeArchive();
+    const clients={openDota,readValveMap:(league:string,id:string)=>readMonitorValveMap(archive,league,id,dir),async readIndex(league:string){
+      archive=makeArchive();
       const index=await readMonitorValveIndex(archive,league,dir);
       expect(hash(await readFile(join(dir,index.graph.sha256+'.json'),'utf8'))).toBe(index.graph.sha256);
       return index;
@@ -140,15 +157,50 @@ test.each([false,true])('verifies complete BO3 results and frozen forecasts (dis
       reverse=false;
       expect((await runMonitorResults(db,{},clients)).mapDelivery?.reason).toBe('NATIVE_MEMBERSHIP_UNVERIFIED');
       infoOnly=false;
+      noBracket=true;
+      expect((await runMonitorResults(db,{},clients)).mapDelivery?.reason).toBe('NATIVE_MEMBERSHIP_UNVERIFIED');
+      expect((await sql`SELECT id FROM bo3_pair_reviews`.execute(db)).rows).toHaveLength(0);
+      noBracket=false;
       reverse=true;
     }
     expect((await runMonitorResults(db,{},clients)).mapDelivery?.reason).toBe('NATIVE_MEMBERSHIP_UNVERIFIED');
     expect(openDota.requestsUsed).toBe(0);
     reverse=false;
+    if(mode==='protocols'){
+      noBracket=true;
+      duplicateClaim=true;
+      expect((await runMonitorResults(db,{},clients)).mapDelivery?.reason).toBe('NATIVE_MEMBERSHIP_UNVERIFIED');
+      duplicateClaim=false;
+      badPosition=true;
+      expect((await runMonitorResults(db,{},clients)).mapDelivery?.reason).toBe('NATIVE_MAP_CONFLICT');
+      badPosition=false;
+      badWinner=true;
+      expect((await runMonitorResults(db,{},clients)).mapDelivery?.reason).toBe('protocol_conflict');
+      badWinner=false;
+      const state=async()=> (await sql`SELECT
+        (SELECT count(*) FROM provider_ingest_receipts) AS ingested,
+        (SELECT count(*) FROM match_field_observations) AS evidence,
+        (SELECT jsonb_agg(to_jsonb(m) ORDER BY id) FROM matches m) AS maps`.execute(db)).rows;
+      const initial=await state();
+      await sql`ALTER TABLE matches ADD CONSTRAINT synthetic_final_map CHECK(id NOT IN (4102,4111))`.execute(db);
+      await expect(runMonitorResults(db,{},clients)).rejects.toMatchObject({constraint:'synthetic_final_map'});
+      expect(await state()).toEqual(initial);
+      await sql`ALTER TABLE matches DROP CONSTRAINT synthetic_final_map`.execute(db);
+    }
+    const requestsBeforeDelivery=openDota.requestsUsed;
     for(let i=0;i<2;i++)expect((await runMonitorResults(db,{},clients)).mapDelivery?.status).toBe('delivered');
-    expect(openDota.requestsUsed).toBe(9);
+    expect(openDota.requestsUsed-requestsBeforeDelivery).toBe(9);
     expect((await runMonitorResults(db,{},clients)).mapDelivery).toBeUndefined();
-    expect(openDota.requestsUsed).toBe(9);
+    expect(openDota.requestsUsed-requestsBeforeDelivery).toBe(9);
+    if(noBracket){
+      const {rows}=await sql<{evidence_ref:string}>`SELECT evidence_ref FROM match_field_observations
+        WHERE adapter_version='valve-map-protocol-v1' AND review_state='accepted'`.execute(db);
+      expect(rows).toHaveLength(5);
+      for(const row of rows){
+        const digest=row.evidence_ref.slice(7);
+        expect(hash(await readFile(join(dir,digest+'.json'),'utf8'))).toBe(digest);
+      }
+    }
     if(discover){
       const {rows}=await sql<{members:{fixtureId:string;seriesId:string}[];source_ref:string}>`SELECT members,source_ref
         FROM bo3_pair_reviews ORDER BY revision`.execute(db);

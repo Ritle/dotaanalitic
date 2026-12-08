@@ -1,6 +1,8 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {mkdir,rename,writeFile,rm} from 'node:fs/promises';
 import {join} from 'node:path';
+import {gunzipSync} from 'node:zlib';
+import {verifyValveMapParticipants} from '../../packages/ingestion/dist/valve/league-lineup-evidence.js';
 import {ArchiveEvidenceClient,OpenDotaClient,OpenDotaError,PostgresProviderBudget,ValvePatchError} from '../../packages/ingestion/dist/index.js';
 import {collectBoundSeriesEvidence} from './collect-dl30-playoff-result.mjs';
 import {indexValveGraph} from './dl30-valve-results.mjs';
@@ -145,23 +147,58 @@ export async function refreshMonitorResults(db,service) {
 }
 
 function mapClients(db,env){
-  const archive=new ArchiveEvidenceClient({maxRequests:2});
+  const archive=new ArchiveEvidenceClient({maxRequests:5});
+  const dir=env.BO3_MONITOR_EVIDENCE_DIR??'.tools/bo3-monitor-valve';
   const rpm=Number(env.OPENDOTA_RPM_BUDGET??45);
   const budget=new PostgresProviderBudget(db,{rpm,daily:Number(env.OPENDOTA_DAILY_BUDGET??2000),monthly:Number(env.OPENDOTA_MONTHLY_BUDGET??45000)});
   return {openDota:new OpenDotaClient({attempts:1,maxRequests:5,requestsPerMinute:rpm,apiKey:env.OPENDOTA_API_KEY},{budget}),
-    readIndex:league=>readMonitorValveIndex(archive,league,env.BO3_MONITOR_EVIDENCE_DIR??'.tools/bo3-monitor-valve')};
+    readIndex:league=>readMonitorValveIndex(archive,league,dir),
+    readValveMap:(league,id)=>readMonitorValveMap(archive,league,id,dir)};
 }
 
 export async function readMonitorValveIndex(archive,league,dir){
   const {bytes,source}=await archive.getCurrentLeagueGraph(league);
   const digest=sha(bytes),index=indexValveGraph(bytes,{url:source.url,bodySha256:digest,fetchedAt:source.fetchedAt});
+  const graph=JSON.parse(bytes);
+  if(String(graph.info.league_id)!==league)throw Error('Valve league mismatch');
+  if(graph.node_groups.length===0){
+    const claims=new Map();
+    for(const series of graph.series_infos)for(const id of series.match_ids.map(String))claims.set(id,(claims.get(id)??0)+1);
+    index.unbracketed=graph.series_infos.filter(s=>s.series_type===1 && [2,3].includes(s.match_ids.length) &&
+      s.match_ids.every(id=>validId(String(id)) && claims.get(String(id))===1) &&
+      Number.isSafeInteger(s.start_time) && s.start_time>0 && s.start_time<=253402300799)
+      .map(s=>({seriesId:String(s.series_id),teams:[s.team_id_1,s.team_id_2].map(String),
+        start:new Date(s.start_time*1000).toISOString(),matches:s.match_ids.map(id=>({id:String(id)}))}));
+  }
+  await archiveBody(dir,bytes,digest);
+  return index;
+}
+
+export async function readMonitorValveMap(archive,league,id,dir){
+  const {bytes,encoding,source}=await archive.getCurrentLeagueMap(league,id);
+  let map,decoded,raw;
+  try{
+    map=verifyValveMapParticipants({bytes,encoding,fetchedAt:source.fetchedAt,sourceUrl:source.url},league,id);
+    decoded=encoding==='gzip'?gunzipSync(bytes,{maxOutputLength:4*1024*1024}):bytes;
+    raw=JSON.parse(decoded);
+  }catch{return null;}
+  if(map.payloadSha256!==source.payloadSha256 || raw.tourney.series_type!==1 ||
+    ![0,1,2].includes(raw.tourney.series_game) || ![2,3].includes(raw.match_outcome) ||
+    !Number.isSafeInteger(raw.duration) || raw.duration<=0 ||
+    !(Date.parse(map.startedAt)+raw.duration*1000<=Date.parse(source.fetchedAt)))return null;
+  await archiveBody(dir,decoded,map.decodedSha256);
+  return {id,start:map.startedAt,teams:[map.radiantTeamId,map.direTeamId],
+    duration:raw.duration,winner:raw.match_outcome===2?map.radiantTeamId:map.direTeamId,
+    position:raw.tourney.series_game+1,sha256:map.decodedSha256,fetchedAt:source.fetchedAt};
+}
+
+async function archiveBody(dir,bytes,digest){
   await mkdir(dir,{recursive:true,mode:0o700});
   const temp=join(dir,randomUUID()+'.tmp');
   try{
     await writeFile(temp,bytes,{flag:'wx',mode:0o600});
     await rename(temp,join(dir,digest+'.json'));
   }finally{await rm(temp,{force:true});}
-  return index;
 }
 
 export async function runMonitorResults(db,env,clients){
