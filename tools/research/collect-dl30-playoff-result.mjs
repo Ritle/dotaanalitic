@@ -11,6 +11,7 @@ import policy from './dl30-playoff-bo3-policy.json' with {type:'json'};
 import {buildValveIndex} from './dl30-valve-results.mjs';
 import {verifyOrderReceipts,receiptOrderPolicy} from './dl30-receipt-order.mjs';
 import {sha} from './research-inputs.mjs';
+import {discoverPlayoffNode,readBindingScope,savePlayoffBinding} from './dl30-playoff-bracket-binding.mjs';
 
 async function selection(tx,owner,meeting,played){
   const anchors=await readFirstMapAnchors(tx,owner,meeting);
@@ -40,22 +41,30 @@ export async function collectPlayoffEvidence(db,slot,{resultService,readIndex,op
   assert.equal(owners.length,1,'expected one active owner');
   const owner=owners[0].id;
   const selected=await db.transaction().setIsolationLevel('repeatable read').execute(tx=>selection(tx,owner,meeting,played));
-  if(selected.status!=='selected')return pending(slot,selected.reason);
+  const discover=selected.status!=='selected';
+  if(discover && !['SCOPE_MAPPING_MISSING','SEARCH_INCOMPLETE'].includes(selected.reason))return pending(slot,selected.reason);
   let index;
   try{index=await readIndex();}
   catch(error){if(error.code==='ENOENT')return pending(slot,'VALVE_ARCHIVE_INCOMPLETE');throw error;}
-  const nodes=index.nodes.filter(n=>n.seriesId===selected.seriesId);
+  const games=played.providerGameIds.map(id=>m.games.find(g=>String(g.id)===id));
+  const candidate=discover ? discoverPlayoffNode(index,sides,games[0]) : selected;
+  if(candidate.reason)return pending(slot,candidate.reason);
+  const seriesId=discover?candidate.node.seriesId:selected.seriesId;
+  const nodes=index.nodes.filter(n=>n.seriesId===seriesId);
   const node=nodes[0];
   if(!index.graph || nodes.length!==1 || !node.complete || !(Date.parse(index.graph.fetchedAt)>=Date.parse(played.endedAt)) ||
     !sides.every(t=>node.teams.includes(ids.teams[t])) || node.matches.length!==played.providerGameIds.length ||
     (selected.firstMapId && selected.firstMapId!==node.matches[0].id))return pending(slot,'NATIVE_MEMBERSHIP_UNVERIFIED');
 
-  const games=played.providerGameIds.map(id=>m.games.find(g=>String(g.id)===id));
+  if(discover){
+    const scope=await db.transaction().setIsolationLevel('repeatable read').execute(tx=>readBindingScope(tx,owner,meeting));
+    if(scope.reason)return pending(slot,scope.reason);
+  }
   const observations=new Map(),receipts=[];
   for(const entry of node.matches){
     const detail=await openDota.getMatchSource(entry.id);
     const {match}=parseSource(detail,entry.id);
-    if(!match || match.leagueid!==ids.league || (match.series_id!=null && match.series_id!==selected.seriesId) ||
+    if(!match || match.leagueid!==ids.league || (match.series_id!=null && match.series_id!==seriesId) ||
       (match.series_type!=null && match.series_type!==1) || typeof match.radiant_win!=='boolean' ||
       !Number.isSafeInteger(match.start_time) || match.start_time<=0 || match.start_time>253402300799)
       return pending(slot,'NATIVE_MAP_CONFLICT');
@@ -67,16 +76,17 @@ export async function collectPlayoffEvidence(db,slot,{resultService,readIndex,op
   const order=verifyOrderReceipts(node,games,{policy:receiptOrderPolicy,receipts});
   if(order!=='matched')return pending(slot,order);
   const heroes=await openDota.getHeroes(),leagues=await openDota.getLeagues();
-  await db.transaction().setIsolationLevel('serializable').execute(async tx=>{
-    await sql`SELECT pg_advisory_xact_lock(hashtextextended(${'playoff-evidence:'+selected.seriesId},0))`.execute(tx);
+  const writeReason=await db.transaction().setIsolationLevel('serializable').execute(async tx=>{
+    await sql`SELECT pg_advisory_xact_lock(hashtextextended(${'playoff-evidence:'+seriesId},0))`.execute(tx);
     const latest=await selection(tx,owner,meeting,played);
     assert.deepEqual(latest,selected,'series binding changed during collection');
     const {rows:[current]}=await sql`SELECT observation_sha256 FROM journal_provider_result_receipts
       WHERE provider_match_id=${slot}::bigint ORDER BY id DESC LIMIT 1`.execute(tx);
     assert.equal(current?.observation_sha256,sha(JSON.stringify(obs)),'provider observation changed');
+    const binding=discover?await savePlayoffBinding(tx,owner,meeting,played,node,index.graph,obs.source,receipts):selected;
     const {rows:series}=await sql`SELECT id FROM series WHERE provider='opendota' AND provider_series_id=${node.seriesId}
-      AND best_of=3 AND league_id=${selected.leagueId}::bigint AND least(team_a_id,team_b_id)=least(${selected.teamAId}::bigint,${selected.teamBId}::bigint)
-      AND greatest(team_a_id,team_b_id)=greatest(${selected.teamAId}::bigint,${selected.teamBId}::bigint) FOR UPDATE`.execute(tx);
+      AND best_of=3 AND league_id=${binding.leagueId}::bigint AND least(team_a_id,team_b_id)=least(${binding.teamAId}::bigint,${binding.teamBId}::bigint)
+      AND greatest(team_a_id,team_b_id)=greatest(${binding.teamAId}::bigint,${binding.teamBId}::bigint) FOR UPDATE`.execute(tx);
     assert.equal(series.length,1,'canonical series unavailable');
     const importer=new IngestionService(tx,{getMatchSource:async id=>observations.get(id),getHeroes:async()=>heroes,getLeagues:async()=>leagues});
     const context=new MatchContextRepository(tx);
@@ -108,7 +118,12 @@ export async function collectPlayoffEvidence(db,slot,{resultService,readIndex,op
     }
     const {rows:[total]}=await sql`SELECT count(*)::int AS n FROM matches WHERE series_id=${series[0].id}`.execute(tx);
     assert.equal(total.n,node.matches.length,'unexpected map in the canonical series');
+  }).catch(error=>{
+    if(['SCOPE_MAPPING_MISSING','TEAM_MAPPING_MISSING','NATIVE_SERIES_CONFLICT','PAIR_REVIEW_CONFLICT',
+      'FIRST_MAP_BINDING_CONFLICT','SERIES_BINDING_CONFLICT','BINDING_EVIDENCE_CHANGED'].includes(error.message))return error.message;
+    throw error;
   });
+  if(writeReason)return pending(slot,writeReason);
   // The reader compares evidence.recorded_at with its snapshot clock, which must follow the write commit.
   const proofs=await db.transaction().setIsolationLevel('repeatable read').execute(tx=>seriesResultsInSnapshot(tx,owner,[meeting]));
   const proof=proofs.get(slot);

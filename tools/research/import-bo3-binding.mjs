@@ -39,11 +39,10 @@ async function organization(tx,owner,t,report) {
   return {id:team.id,decision:saved.decision_id};
 }
 
-async function saveReview(tx,owner,r,teams,localLeagueId,fetchedAt) {
+export async function saveReview(tx,owner,r,teams,localLeagueId,fetchedAt,prefix='archive:bo3-binding-v1/') {
   const {leagueId,editionId,tournamentId,openDotaLeagueId}=r.scope;
   const [low,high]=[...r.teams].sort((a,b)=>BigInt(a.providerTeamId)<BigInt(b.providerTeamId)?-1:1);
   const member={seriesId:r.candidateSeriesId,fixtureId:r.fixture,bestOf:3,...r.played};
-  const prefix='archive:bo3-binding-v1/';
   const ref=prefix+r.fixture;
   const {rows:links}=await sql`SELECT provider_match_id::text fixture,provider_series_id series,match_id::text map
     FROM v1_schedule_result_bindings WHERE owner_user_id=${owner}

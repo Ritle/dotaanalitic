@@ -38,20 +38,11 @@ test('registered fixture delivery: verified sources, atomic import, repeat deliv
       assert.equal(url.pathname,'/matches/'+slot);pandaRequests++;return new Response(data);
     });
     const readIndex=()=>buildValveIndex(dir);
-    assert.equal((await collectPlayoffEvidence(db,slot,{resultService,readIndex,syntheticOnly:true})).reason,'SCOPE_MAPPING_MISSING');
+    assert.equal((await collectPlayoffEvidence(db,slot,{resultService,readIndex,syntheticOnly:true})).reason,'NATIVE_MEMBERSHIP_UNVERIFIED');
     assert.equal((await read()).reason,'SCOPE_MAPPING_MISSING');
 
     await sql`INSERT INTO leagues(id,opendota_league_id,name,tier) VALUES (70,20635,'Synthetic playoff','professional')`.execute(db);
     await sql`INSERT INTO teams(id,opendota_team_id,name) VALUES (11,10182357,'Synthetic A'),(12,8261500,'Synthetic B')`.execute(db);
-    await sql`INSERT INTO series(league_id,team_a_id,team_b_id,provider,provider_series_id,best_of) VALUES (70,11,12,'opendota','71',3)`.execute(db);
-    const decisions=(await sql`INSERT INTO tournament_history_organizations(owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids)
-      VALUES (${owner},128329,8261500,22557,repeat('a',64),ARRAY[51,52]),(${owner},134536,10182357,22557,repeat('b',64),ARRAY[51,52])
-      RETURNING decision_id,panda_team_id::text`.execute(db)).rows.sort((a,b)=>Number(a.panda_team_id)-Number(b.panda_team_id));
-    const member={fixtureId:slot,seriesId:'71',bestOf:3,startedAt:match.begin_at,endedAt:match.end_at};
-    await sql`INSERT INTO bo3_pair_reviews(owner_user_id,panda_league_id,edition_id,tournament_id,panda_team_low,panda_team_high,
-      low_org_decision,high_org_decision,opendota_league_id,revision,covered_from,covered_until,complete,members,source_ref,source_sha256,fetched_at)
-      VALUES (${owner},4125,11243,22557,128329,134536,${decisions[0].decision_id},${decisions[1].decision_id},20635,1,
-      ${match.begin_at},${match.end_at},false,${JSON.stringify([member])}::jsonb,'synthetic:playoff',repeat('c',64),${fetchedAt})`.execute(db);
     const details=new Map();
     const matches=input.canonical.maps.map(m=>{
       const teamA=m.radiantTeamId==='10182357',radiantWin=teamA?m.winner_a:!m.winner_a;
@@ -65,7 +56,16 @@ test('registered fixture delivery: verified sources, atomic import, repeat deliv
       start_time:details.get('51').start_time,match_ids:matches.map(m=>m.match_id)}],node_groups:[{node_groups:[],nodes:[
       {node_id:9,node_type:2,series_id:71,team_id_1:10182357,team_id_2:8261500,team_1_wins:2,team_2_wins:1,
         has_started:true,is_completed:true,matches}]}]});
-    let clock=Date.parse(fetchedAt);
+    const rematch=example('2024-12-10').match,rematchSlot='1847937';
+    rematch.id=Number(rematchSlot);
+    for(const g of rematch.games){g.match_id=rematch.id;g.id+=10;}
+    const secondGraph=JSON.parse(graph),native=secondGraph.series_infos[0],bracket=secondGraph.node_groups[0].nodes[0];
+    secondGraph.series_infos.unshift({...native,series_id:72,start_time:native.start_time+86400,match_ids:[61,62,63]});
+    secondGraph.node_groups[0].nodes.unshift({...bracket,node_id:10,series_id:72,
+      matches:bracket.matches.map(m=>({...m,match_id:m.match_id+10}))});
+    for(const [id,m] of [...details])details.set(String(Number(id)+10),{...m,match_id:String(Number(id)+10),series_id:72,start_time:m.start_time+86400});
+    const graphTime='2024-12-10T13:00:00.000Z';
+    let clock=Date.parse(graphTime);
     const openDota=new OpenDotaClient({maxRequests:40},{now:()=>clock,sleep:async ms=>{clock+=ms;},fetch:async url=>{
       const map=details.get(url.pathname.split('/').at(-1));
       const payload=url.pathname==='/api/heroes'?Array.from({length:10},(_,i)=>({id:i+1,name:'synthetic_'+i,localized_name:'Synthetic '+i})):
@@ -76,9 +76,22 @@ test('registered fixture delivery: verified sources, atomic import, repeat deliv
     await assert.rejects(collectPlayoffEvidence(db,'1847966',{resultService,readIndex,openDota}),/outside registered/);
     assert.equal((await collect()).reason,'NATIVE_MEMBERSHIP_UNVERIFIED');
     assert.equal(openDota.requestsUsed,0);
-    await writeFile(join(dir,hash(graph)+'.body'),graph);
-    await writeFile(join(dir,'receipt-1-1.json'),JSON.stringify({kind:'graph',httpStatus:200,url:leagueRosterOriginal('20635'),
-      bodySha256:hash(graph),fetchedAt:new Date(fetchedAt).toISOString()}));
+    const writeGraph=async data=>{
+      const body=JSON.stringify(data);
+      await writeFile(join(dir,hash(body)+'.body'),body);
+      await writeFile(join(dir,'receipt-1-1.json'),JSON.stringify({kind:'graph',httpStatus:200,url:leagueRosterOriginal('20635'),
+        bodySha256:hash(body),fetchedAt:graphTime}));
+    };
+    const ambiguous=structuredClone(secondGraph);
+    ambiguous.series_infos[0].start_time=native.start_time;
+    await writeGraph(ambiguous);
+    assert.equal((await collect()).reason,'AMBIGUOUS_SERIES');
+    assert.equal(openDota.requestsUsed,0);
+    await writeGraph(secondGraph);
+    assert.equal((await collect()).reason,'TEAM_MAPPING_MISSING');
+    assert.equal(openDota.requestsUsed,0);
+    await sql`INSERT INTO tournament_history_organizations(owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids)
+      VALUES (${owner},128329,8261500,22557,repeat('a',64),ARRAY[51,52]),(${owner},134536,10182357,22557,repeat('b',64),ARRAY[51,52])`.execute(db);
     const firstClock=details.get('53').start_time;
     details.get('53').start_time=details.get('52').start_time;
     assert.notEqual((await collect()).status,'delivered');
@@ -88,6 +101,8 @@ test('registered fixture delivery: verified sources, atomic import, repeat deliv
     // Simulate a storage failure on the final map after two maps have been imported.
     await sql`ALTER TABLE matches ADD CONSTRAINT synthetic_last_map_unavailable CHECK (id<>53)`.execute(db);
     await assert.rejects(collect(),e=>e.constraint==='synthetic_last_map_unavailable');
+    assert.equal((await sql`SELECT count(*)::int AS n FROM bo3_pair_reviews`.execute(db)).rows[0].n,0);
+    assert.equal((await sql`SELECT count(*)::int AS n FROM series`.execute(db)).rows[0].n,0);
     assert.equal((await sql`SELECT count(*)::int AS n FROM matches`.execute(db)).rows[0].n,0);
     await sql`ALTER TABLE matches DROP CONSTRAINT synthetic_last_map_unavailable`.execute(db);
     const delivered=await collect();
@@ -102,6 +117,26 @@ test('registered fixture delivery: verified sources, atomic import, repeat deliv
     assert.deepEqual(initialCounts,{maps:3,map_receipts:6,series_receipts:1,context:6});
     assert.deepEqual(await collect(),delivered);
     assert.deepEqual(await counts(),initialCounts);
+    const rematchService=new JournalResultService(db,'synthetic-playoff-token',async url=>{
+      assert.equal(url.pathname,'/matches/'+rematchSlot);return new Response(JSON.stringify(rematch));
+    });
+    const later=await collectPlayoffEvidence(db,rematchSlot,{resultService:rematchService,readIndex,openDota,syntheticOnly:true});
+    assert.equal(later.status,'delivered',JSON.stringify(later));
+    assert.equal(later.seriesId,'72');assert.deepEqual(later.maps.map(m=>m.matchId),['61','62','63']);
+    const {rows:[latest]}=await sql`SELECT revision,members FROM bo3_pair_reviews ORDER BY revision DESC LIMIT 1`.execute(db);
+    assert.equal(latest.revision,2);
+    assert.deepEqual(latest.members.map(m=>[m.fixtureId,m.seriesId]),[[slot,'71'],[rematchSlot,'72']]);
+    assert.deepEqual(await collect(),delivered);
+    const duplicate=structuredClone(rematch);
+    duplicate.id=1847938;
+    for(const g of duplicate.games){g.match_id=duplicate.id;g.id+=10;}
+    const duplicateService=new JournalResultService(db,'synthetic-playoff-token',async url=>{
+      assert.equal(url.pathname,'/matches/'+duplicate.id);return new Response(JSON.stringify(duplicate));
+    });
+    const conflict=await collectPlayoffEvidence(db,String(duplicate.id),{resultService:duplicateService,readIndex,openDota,syntheticOnly:true});
+    assert.equal(conflict.reason,'SERIES_BINDING_CONFLICT');
+    assert.deepEqual((await sql`SELECT count(*)::int AS reviews,(SELECT count(*)::int FROM matches) AS maps FROM bo3_pair_reviews`.execute(db)).rows,
+      [{reviews:2,maps:6}]);
     await db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
       const first=await review(tx);
       assert.equal(first.status,'eligible',JSON.stringify(first));assert.equal(first.teamAWon,true);
