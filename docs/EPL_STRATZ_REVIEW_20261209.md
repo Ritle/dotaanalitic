@@ -18,7 +18,7 @@ Play-In Season 4 2026, издание PandaScore 11267. Срез ПК 2 от 9 �
 | Team Lynx | Nefrit | [116249155](https://stratz.com/players/116249155) | LS1, LS2 | Обе карты Team Lynx. Nefrit также заявлен за Zero Tenacity. |  |
 | Zero Tenacity | Nesfeer | [1657135701](https://stratz.com/players/1657135701) | ZV1, ZV2, ZV3, ZR1, ZR2 | Играл за Zero Tenacity. Есть одноимённый кандидат из справочника ниже. |  |
 | Zero Tenacity | Till The End | [185059559](https://stratz.com/players/185059559) | ZV1, ZV2, ZV3, ZR1, ZR2 | Ник совпадает с заявкой. Подтвердить аккаунт. |  |
-| Zero Tenacity | pale | [170809075](https://stratz.com/players/170809075) | ZV1, ZV2, ZV3, ZR1, ZR2 | Так записан в локальном каталоге. В заявке Zero Tenacity этого ника нет. |  |
+| Zero Tenacity | Ник не установлен | [170809075](https://stratz.com/players/170809075) | ZV1, ZV2, ZV3, ZR1, ZR2 | По проверке владельца STRATZ и Dotabuff не показывают ник. Подпись локальной карточки — `pale`. Соответствие игроку заявки остаётся открытым. | Владелец подтвердил Steam32 для всех пяти карт. |
 | Zero Tenacity | laise | [117514269](https://stratz.com/players/117514269) | ZV1, ZV2, ZV3, ZR1, ZR2 | Ник совпадает с заявкой. Подтвердить аккаунт. |  |
 | Zero Tenacity | raregods | [847851833](https://stratz.com/players/847851833) | ZV1, ZV2, ZV3, ZR1, ZR2 | В заявке rare gods. |  |
 | V | ponlo | [193884241](https://stratz.com/players/193884241) | ZV1, ZV2, ZV3 | Ник совпадает с заявкой. Подтвердить аккаунт. |  |
