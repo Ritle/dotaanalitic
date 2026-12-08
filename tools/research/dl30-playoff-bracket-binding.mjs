@@ -3,6 +3,47 @@ import ids from '../../docs/evidence/dl30-stage-team-ids.json' with {type:'json'
 import {saveReview} from './import-bo3-binding.mjs';
 import {sha} from './research-inputs.mjs';
 
+// Keep incomplete entries visible: dropping a possible rematch could turn an ambiguous fixture into a match.
+export function unbracketedSeries(infos){
+  const claims=new Map();
+  for(const s of infos)for(const id of s.match_ids.map(String))claims.set(id,(claims.get(id)??0)+1);
+  return infos.map(s=>{
+    const matches=s.match_ids.map(id=>({id:String(id)}));
+    const start=Number.isSafeInteger(s.start_time) && s.start_time>0 && s.start_time<=253402300799
+      ?new Date(s.start_time*1000).toISOString():null;
+    return {seriesId:String(s.series_id),type:s.series_type,teams:[s.team_id_1,s.team_id_2].map(String),start,matches,
+      complete:s.series_type===1 && !!start && [2,3].includes(matches.length) &&
+        matches.every(m=>/^[1-9]\d*$/.test(m.id) && claims.get(m.id)===1)};
+  });
+}
+
+export function discoverUnbracketedSeries(series,teams,game,clocks,league){
+  const pending={reason:'NATIVE_MEMBERSHIP_UNVERIFIED'};
+  const begin=Date.parse(game.begin_at),end=Date.parse(game.end_at);
+  if(game.position!==1 || !(begin<end) || !(Date.parse(clocks.fetchedAt)>=end))return pending;
+  const byId=Map.groupBy(clocks.rows,m=>m.match);
+  const possible=[];
+  for(const node of series){
+    if([0,2].includes(node.type) || node.teams.some(t=>/^[1-9]\d*$/.test(t) && !teams.includes(t)))continue;
+    const start=Date.parse(node.start);
+    if(start>=end)continue;
+    if(!node.complete || !teams.every(t=>node.teams.includes(t)))return pending;
+    const rows=byId.get(node.matches[0].id);
+    if(rows?.length!==1)return pending;
+    const [map]=rows,finish=start+1000*map.duration;
+    if(map.league!==league || (map.series!=null && map.series!==node.seriesId) || (map.type!=null && map.type!==1) ||
+      start!==map.begin*1000 || !Number.isSafeInteger(map.duration) || map.duration<=0 ||
+      !(finish<=Date.parse(clocks.fetchedAt)) || !teams.every(t=>[map.radiant,map.dire].includes(t)))return pending;
+    if(begin<finish)possible.push({node,opening:map});
+  }
+  if(possible.length>1)return {reason:'AMBIGUOUS_SERIES'};
+  if(!possible.length)return pending;
+  // A second native game in the first PandaScore window also makes the opening ambiguous.
+  const overlap=clocks.rows.filter(m=>m.league===league && teams.every(t=>[m.radiant,m.dire].includes(t)) &&
+    m.begin*1000<end && (m.begin+m.duration)*1000>begin);
+  return overlap.length===1 && overlap[0]===possible[0].opening?possible[0]:{reason:'AMBIGUOUS_SERIES'};
+}
+
 // Use identity and clocks to select a candidate before inspecting any winner.
 export function discoverPlayoffNode(index,sides,firstGame,scope=ids){
   const teams=sides.map(id=>scope.teams[id]);
@@ -62,7 +103,7 @@ export async function monitorDiscoveryScope(tx,owner,meeting){
   return {...scope,teams};
 }
 
-export async function savePlayoffBinding(tx,owner,meeting,played,node,graph,panda,receipts,scope=ids,prefix='valve:dl30-playoff-v1/'){
+export async function savePlayoffBinding(tx,owner,meeting,played,node,graph,panda,receipts,scope=ids,prefix='valve:dl30-playoff-v1/',clocks){
   const sides=[meeting.teamA,meeting.teamB];
   const {league,teams,reason}=await readBindingScope(tx,owner,meeting,scope);
   if(reason)throw new Error(reason);
@@ -76,8 +117,11 @@ export async function savePlayoffBinding(tx,owner,meeting,played,node,graph,pand
   const report={scope:{...meeting,openDotaLeagueId:scope.league},teams:sides,fixture:meeting.providerMatchId,
     candidateSeriesId:node.seriesId,played:{startedAt:played.startedAt,endedAt:played.endedAt},
     maps:node.matches.map(m=>({openDotaMatchId:m.id})),
-    bindingSha256:sha(JSON.stringify([meeting.providerMatchId,node.seriesId,node.nodeId,graph.sha256,panda.payloadSha256,...receipts.map(r=>r.sha256)]))};
-  const fetchedAt=new Date(Math.max(...[graph,panda,...receipts].map(r=>Date.parse(r.fetchedAt)))).toISOString();
+    bindingSha256:sha(JSON.stringify([meeting.providerMatchId,node.seriesId,
+      clocks?['first-map-overlap-v1',node.matches[0].id,clocks.sha256,node.matches[0].sha256]:node.nodeId,
+      graph.sha256,panda.payloadSha256,...receipts.map(r=>r.sha256)]))};
+  const sources=clocks?[graph,panda,clocks,...node.matches,...receipts]:[graph,panda,...receipts];
+  const fetchedAt=new Date(Math.max(...sources.map(r=>Date.parse(r.fetchedAt)))).toISOString();
   await saveReview(tx,owner,report,teams,league.id,fetchedAt,prefix);
   return {leagueId:league.id,teamAId:a,teamBId:b};
 }

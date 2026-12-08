@@ -6,6 +6,7 @@ import {verifyValveMapParticipants} from '../../packages/ingestion/dist/valve/le
 import {ArchiveEvidenceClient,OpenDotaClient,OpenDotaError,PostgresProviderBudget,ValvePatchError} from '../../packages/ingestion/dist/index.js';
 import {collectBoundSeriesEvidence} from './collect-dl30-playoff-result.mjs';
 import {indexValveGraph} from './dl30-valve-results.mjs';
+import {unbracketedSeries} from './dl30-playoff-bracket-binding.mjs';
 import playoff from './dl30-playoff-bo3-policy.json' with {type:'json'};
 import {pathToFileURL} from 'node:url';
 import {createDatabase,sql} from '../../packages/db/dist/index.js';
@@ -151,7 +152,8 @@ function mapClients(db,env){
   const dir=env.BO3_MONITOR_EVIDENCE_DIR??'.tools/bo3-monitor-valve';
   const rpm=Number(env.OPENDOTA_RPM_BUDGET??45);
   const budget=new PostgresProviderBudget(db,{rpm,daily:Number(env.OPENDOTA_DAILY_BUDGET??2000),monthly:Number(env.OPENDOTA_MONTHLY_BUDGET??45000)});
-  return {openDota:new OpenDotaClient({attempts:1,maxRequests:5,requestsPerMinute:rpm,apiKey:env.OPENDOTA_API_KEY},{budget}),
+  const openDota=new OpenDotaClient({attempts:1,maxRequests:6,requestsPerMinute:rpm,apiKey:env.OPENDOTA_API_KEY},{budget});
+  return {openDota,readLeagueClocks:league=>readMonitorLeagueClocks(openDota,league,dir),
     readIndex:league=>readMonitorValveIndex(archive,league,dir),
     readValveMap:(league,id)=>readMonitorValveMap(archive,league,id,dir)};
 }
@@ -161,17 +163,19 @@ export async function readMonitorValveIndex(archive,league,dir){
   const digest=sha(bytes),index=indexValveGraph(bytes,{url:source.url,bodySha256:digest,fetchedAt:source.fetchedAt});
   const graph=JSON.parse(bytes);
   if(String(graph.info.league_id)!==league)throw Error('Valve league mismatch');
-  if(graph.node_groups.length===0){
-    const claims=new Map();
-    for(const series of graph.series_infos)for(const id of series.match_ids.map(String))claims.set(id,(claims.get(id)??0)+1);
-    index.unbracketed=graph.series_infos.filter(s=>s.series_type===1 && [2,3].includes(s.match_ids.length) &&
-      s.match_ids.every(id=>validId(String(id)) && claims.get(String(id))===1) &&
-      Number.isSafeInteger(s.start_time) && s.start_time>0 && s.start_time<=253402300799)
-      .map(s=>({seriesId:String(s.series_id),teams:[s.team_id_1,s.team_id_2].map(String),
-        start:new Date(s.start_time*1000).toISOString(),matches:s.match_ids.map(id=>({id:String(id)}))}));
-  }
+  if(graph.node_groups.length===0)index.unbracketed=unbracketedSeries(graph.series_infos);
   await archiveBody(dir,bytes,digest);
   return index;
+}
+
+export async function readMonitorLeagueClocks(openDota,league,dir){
+  const {data,source,rawBody}=await openDota.getLeagueMatches(league);
+  if(source.endpoint!=='/leagues/'+league+'/matches' || sha(rawBody)!==source.payloadSha256)throw Error('League match list receipt mismatch');
+  const rows=data.map(m=>({match:m.match_id,league:m.leagueid,series:m.series_id,type:m.series_type,
+    begin:m.start_time,duration:m.duration,radiant:m.radiant_team_id,dire:m.dire_team_id}));
+  const body=JSON.stringify({format:'bo3-opening-clocks-v1',source,rows}),digest=sha(body);
+  await archiveBody(dir,body,digest);
+  return {fetchedAt:source.fetchedAt,sha256:digest,rows};
 }
 
 export async function readMonitorValveMap(archive,league,id,dir){
@@ -189,7 +193,7 @@ export async function readMonitorValveMap(archive,league,id,dir){
   await archiveBody(dir,decoded,map.decodedSha256);
   return {id,start:map.startedAt,teams:[map.radiantTeamId,map.direTeamId],
     duration:raw.duration,winner:raw.match_outcome===2?map.radiantTeamId:map.direTeamId,
-    position:raw.tourney.series_game+1,sha256:map.decodedSha256,fetchedAt:source.fetchedAt};
+    position:raw.tourney.series_game+1,players:map.players,sha256:map.decodedSha256,fetchedAt:source.fetchedAt};
 }
 
 async function archiveBody(dir,bytes,digest){

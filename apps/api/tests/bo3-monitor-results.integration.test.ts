@@ -11,11 +11,11 @@ import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {leagueRosterOriginal,leagueMapOriginal} from '../../../packages/ingestion/src/valve/league-lineup-evidence.js';
-import {readMonitorValveMap,readMonitorValveIndex,runMonitorResults,reviewMonitorResults,refreshMonitorResults} from '../../../tools/research/review-upcoming-bo3-results.mjs';
+import {readMonitorLeagueClocks,readMonitorValveMap,readMonitorValveIndex,runMonitorResults,reviewMonitorResults,refreshMonitorResults} from '../../../tools/research/review-upcoming-bo3-results.mjs';
 
 const hash=(text:string)=>createHash('sha256').update(text).digest('hex');
-test.each(['bound','discover','protocols'])('verifies complete BO3 results and frozen forecasts (%s)',async mode=>{
-  const discover=mode==='discover';
+test.each(['bound','discover','protocols','discoverProtocols'])('verifies complete BO3 results and frozen forecasts (%s)',async mode=>{
+  const discover=mode.startsWith('discover');
   const {db,close}=await testDatabase();
   const dir=await mkdtemp(join(tmpdir(),'bo3-valve-test-'));
   try{
@@ -99,7 +99,13 @@ test.each(['bound','discover','protocols'])('verifies complete BO3 results and f
     expect(await refreshMonitorResults(db,service)).toBe(2);
     const reason=discover?'SCOPE_MAPPING_MISSING':'SERIES_MAP_MISSING';
     expect((await reviewMonitorResults(db)).items.map(r=>r.reason)).toEqual([reason,reason]);
+    let missingClocks=false,wrongAccount=false;
     const openDota=new OpenDotaClient({maxRequests:25},{fetch:async url=>{
+      if(url.pathname==='/api/leagues/77/matches'){
+        const clocks=[...maps.values()];
+        return new Response(JSON.stringify(missingClocks?[]:ambiguous?
+          [...clocks,...[...maps].map(([id,row])=>({...row,match_id:Number(id)+100,series_id:Number(id)<4110?500:501}))]:clocks));
+      }
       const response=url.pathname==='/api/heroes'?Array.from({length:10},(_,i)=>({id:i+1,name:'synthetic_'+i,localized_name:'Synthetic '+i})):
         url.pathname==='/api/leagues'?[{leagueid:77,name:'Synthetic event',tier:'professional'}]:maps.get(url.pathname.split('/').pop()!);
       expect(response).toBeDefined();
@@ -118,7 +124,7 @@ test.each(['bound','discover','protocols'])('verifies complete BO3 results and f
         return {status:200,headers:{},bytes:Buffer.from(JSON.stringify({match_id:id,start_time:info.start_time+j*10,
           duration:1,match_outcome:(badWinner?!won:won)?2:3,tourney:{series_type:1,series_game:badPosition?j+1:j,
             league_id:77,radiant_team_id:radiant,dire_team_id:dire},
-          players:Array.from({length:10},(_,k)=>({account_id:100001+k,player_slot:k<5?k:k+123,team_number:k<5?0:1}))}))};
+          players:Array.from({length:10},(_,k)=>({account_id:100001+k+(wrongAccount?10:0),player_slot:k<5?k:k+123,team_number:k<5?0:1}))}))};
       }
       expect(url.href).toBe(leagueRosterOriginal('77'));
       const series_infos=infos.map(info=>({...info,match_ids:reverse?[...info.match_ids].reverse():info.match_ids}));
@@ -134,7 +140,8 @@ test.each(['bound','discover','protocols'])('verifies complete BO3 results and f
       return {status:rateLimited?429:200,headers:{},bytes:Buffer.from(JSON.stringify({info:{league_id:77},series_infos,node_groups:noBracket?[]:[{node_groups:[],nodes:bracket}]}))};
     }});
     let archive=makeArchive();
-    const clients={openDota,readValveMap:(league:string,id:string)=>readMonitorValveMap(archive,league,id,dir),async readIndex(league:string){
+    const clients={openDota,readLeagueClocks:mode==='discoverProtocols'?(league:string)=>readMonitorLeagueClocks(openDota,league,dir):undefined,
+      readValveMap:(league:string,id:string)=>readMonitorValveMap(archive,league,id,dir),async readIndex(league:string){
       archive=makeArchive();
       const index=await readMonitorValveIndex(archive,league,dir);
       expect(hash(await readFile(join(dir,index.graph.sha256+'.json'),'utf8'))).toBe(index.graph.sha256);
@@ -158,14 +165,26 @@ test.each(['bound','discover','protocols'])('verifies complete BO3 results and f
       expect((await runMonitorResults(db,{},clients)).mapDelivery?.reason).toBe('NATIVE_MEMBERSHIP_UNVERIFIED');
       infoOnly=false;
       noBracket=true;
+      missingClocks=true;
       expect((await runMonitorResults(db,{},clients)).mapDelivery?.reason).toBe('NATIVE_MEMBERSHIP_UNVERIFIED');
+      missingClocks=false;
       expect((await sql`SELECT id FROM bo3_pair_reviews`.execute(db)).rows).toHaveLength(0);
       noBracket=false;
       reverse=true;
     }
     expect((await runMonitorResults(db,{},clients)).mapDelivery?.reason).toBe('NATIVE_MEMBERSHIP_UNVERIFIED');
-    expect(openDota.requestsUsed).toBe(0);
+    expect(openDota.requestsUsed).toBe(mode==='discoverProtocols'?1:0);
     reverse=false;
+    if(mode==='discoverProtocols'){
+      noBracket=true;
+      ambiguous=true;
+      expect((await runMonitorResults(db,{},clients)).mapDelivery?.reason).toBe('AMBIGUOUS_SERIES');
+      ambiguous=false;
+      wrongAccount=true;
+      expect((await runMonitorResults(db,{},clients)).mapDelivery?.reason).toBe('FIRST_MAP_ACCOUNTS_CONFLICT');
+      wrongAccount=false;
+      expect((await sql`SELECT id FROM bo3_pair_reviews`.execute(db)).rows).toHaveLength(0);
+    }
     if(mode==='protocols'){
       noBracket=true;
       duplicateClaim=true;
@@ -189,9 +208,9 @@ test.each(['bound','discover','protocols'])('verifies complete BO3 results and f
     }
     const requestsBeforeDelivery=openDota.requestsUsed;
     for(let i=0;i<2;i++)expect((await runMonitorResults(db,{},clients)).mapDelivery?.status).toBe('delivered');
-    expect(openDota.requestsUsed-requestsBeforeDelivery).toBe(9);
+    expect(openDota.requestsUsed-requestsBeforeDelivery).toBe(mode==='discoverProtocols'?11:9);
     expect((await runMonitorResults(db,{},clients)).mapDelivery).toBeUndefined();
-    expect(openDota.requestsUsed-requestsBeforeDelivery).toBe(9);
+    expect(openDota.requestsUsed-requestsBeforeDelivery).toBe(mode==='discoverProtocols'?11:9);
     if(noBracket){
       const {rows}=await sql<{evidence_ref:string}>`SELECT evidence_ref FROM match_field_observations
         WHERE adapter_version='valve-map-protocol-v1' AND review_state='accepted'`.execute(db);
@@ -207,6 +226,16 @@ test.each(['bound','discover','protocols'])('verifies complete BO3 results and f
       expect(rows).toHaveLength(2);
       expect(rows.every(r=>r.source_ref.startsWith('valve:bo3-monitor-v1/'))).toBe(true);
       expect(rows[1]!.members.map(m=>[m.fixtureId,m.seriesId]).sort()).toEqual([['1001','321'],['1002','322']]);
+      if(noBracket){
+        const refs=await sql<{ref:string}>`SELECT evidence_ref AS ref FROM match_field_observations
+          WHERE adapter_version='bo3-opening-clock-list-v1'`.execute(db);
+        expect(refs.rows).toHaveLength(2);
+        for(const {ref} of refs.rows){
+          const body=await readFile(join(dir,ref.slice(7)+'.json'),'utf8');
+          expect(hash(body)).toBe(ref.slice(7));
+          expect(body).not.toContain('radiant_win');
+        }
+      }
     }
     const reviewed=await reviewMonitorResults(db);
     expect(reviewed.items).toMatchObject([{id:'1001',stage:'71',status:'eligible',winnerTeamId:'74',score:[2,1]},

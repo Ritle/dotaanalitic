@@ -4,6 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {gunzipSync} from 'node:zlib';
 import {leagueRosterOriginal,verifyValveMapParticipants} from '../../packages/ingestion/dist/valve/league-lineup-evidence.js';
 import {pinned,sha} from './research-inputs.mjs';
+import {discoverUnbracketedSeries,unbracketedSeries} from './dl30-playoff-bracket-binding.mjs';
 
 const stageAudit=new URL('../../docs/evidence/bo3-stage-source-audit-20261208.json',import.meta.url);
 const auditSha='f7386ac2a71acb1c1d2dbb8286128542890ada4d06b379afb65c6ca3274188c2';
@@ -50,6 +51,11 @@ async function replay(dir){
   const samePair=graph.series_infos.filter(s=>s.series_type===1 &&
     [s.team_id_1,s.team_id_2].map(String).sort().join('/')===pair.join('/'));
   const series=one(samePair.filter(s=>s.match_ids.map(String).includes(anchor.map)),'anchored BO3');
+  const first=one(meeting.games.filter(g=>g.position===1),'opening provider game');
+  const discovered=discoverUnbracketedSeries(unbracketedSeries(graph.series_infos),pair,
+    {position:1,begin_at:first.begin,end_at:first.end},{rows:od.rows,fetchedAt:od.source.fetchedAt},league);
+  assert.equal(discovered.node?.seriesId,String(series.series_id),'automatic opening discovery');
+  assert.equal(discovered.opening.match,anchor.map,'discovery disagrees with participant evidence');
   const ids=series.match_ids.map(String);
   assert.equal(ids[0],anchor.map);
   assert.equal(protocols.length,ids.length);
