@@ -2,7 +2,7 @@ import {randomUUID} from 'node:crypto';
 import {afterAll, beforeAll, expect, test} from 'vitest';
 import {sql} from '@dota/db';
 import {testDatabase} from '../../../tests/helpers/postgres.js';
-import {readBo3SeriesSelection} from '../src/modules/scenarios/bo3-series-evidence.js';
+import {readBo3SeriesSelection, selectBo3InSnapshot} from '../src/modules/scenarios/bo3-series-evidence.js';
 
 let database: Awaited<ReturnType<typeof testDatabase>>;
 let owner: string;
@@ -37,6 +37,30 @@ beforeAll(async () => {
     RETURNING decision_id,panda_team_id::text`.execute(db)).rows.sort((a,b) => a.panda_team_id.localeCompare(b.panda_team_id)).map(r => r.decision_id);
 }, 30000);
 afterAll(async () => {await database?.close();}, 30000);
+
+test('one stage-specific and one global decision bind the correct sides and cannot be copied to another stage', async () => {
+  const {db}=database;
+  const mixed={...target,providerMatchId:'903',teamA:{providerTeamId:'52'},teamB:{providerTeamId:'51'}};
+  const {rows:[global]}=await sql<{decision_id:string}>`INSERT INTO tournament_history_organizations
+    (owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids)
+    VALUES (${owner},52,32,99,repeat('c',64),ARRAY[7,8]) RETURNING decision_id`.execute(db);
+  const stage=randomUUID();
+  await sql`INSERT INTO stage_history_organizations
+    (decision_id,owner_user_id,tournament_id,panda_team_id,opendota_team_id,league_id,match_ids,evidence_sha256,reviewed_at,roster_sha256)
+    VALUES (${stage},${owner},82,51,31,700,ARRAY[5],repeat('d',64),now(),repeat('b',64))`.execute(db);
+  const anchor={seriesId:'7001',firstMapId:'5001',leagueId:'70',teamAId:'12',teamBId:'11'};
+  const anchored=(testAnchor:typeof anchor)=>db.transaction().execute(tx=>selectBo3InSnapshot(tx,owner,mixed,period,testAnchor));
+  expect(await anchored(anchor)).toMatchObject({status:'selected',basis:'first_map'});
+  expect(await anchored({...anchor,teamBId:'12'})).toMatchObject({reason:'TEAM_MAPPING_CONFLICT'});
+  const insert=(tournament:string)=>sql`INSERT INTO bo3_pair_reviews(owner_user_id,panda_league_id,edition_id,tournament_id,
+    panda_team_low,panda_team_high,low_stage_decision,high_org_decision,opendota_league_id,revision,
+    covered_from,covered_until,complete,members,source_ref,source_sha256,fetched_at)
+    VALUES (${owner},80,81,${tournament},51,52,${stage},${global!.decision_id},700,1,${time(0)},${time(23)},false,'[]',
+    'synthetic:mixed',repeat('b',64),${time(23)})`.execute(db);
+  await expect(insert('83')).rejects.toMatchObject({code:'23503'});
+  await insert('82');
+  expect(await anchored(anchor)).toMatchObject({status:'selected',teamAId:'12',teamBId:'11'});
+});
 
 test('two fixtures of one pair: partial import, complete inventory, correction and owner isolation', async () => {
   await importSeries(first.seriesId);

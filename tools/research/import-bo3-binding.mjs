@@ -39,6 +39,16 @@ async function organization(tx,owner,t,report) {
   return {id:team.id,decision:saved.decision_id};
 }
 
+function reviewDecision(team,previousGlobal,previousStage) {
+  // Keep the original confirmation when appending a rematch, even if a second
+  // source later confirms the same ID. A revoked confirmation cannot be replaced.
+  if(previousGlobal || previousStage){
+    requireFact(previousStage ? previousStage===team.stageDecision : previousGlobal===team.decision,'PAIR_REVIEW_CONFLICT');
+    return [previousGlobal,previousStage];
+  }
+  return team.stageDecision ? [null,team.stageDecision] : [team.decision,null];
+}
+
 export async function saveReview(tx,owner,r,teams,localLeagueId,fetchedAt,prefix='archive:bo3-binding-v1/') {
   const {leagueId,editionId,tournamentId,openDotaLeagueId}=r.scope;
   const [low,high]=[...r.teams].sort((a,b)=>BigInt(a.providerTeamId)<BigInt(b.providerTeamId)?-1:1);
@@ -56,7 +66,8 @@ export async function saveReview(tx,owner,r,teams,localLeagueId,fetchedAt,prefix
       'FIRST_MAP_BINDING_CONFLICT');
   }
   const {rows}=await sql`SELECT DISTINCT ON(panda_league_id,edition_id,tournament_id,panda_team_low,panda_team_high)
-    id::text,revision,members,complete,source_ref,low_org_decision,high_org_decision,covered_from,covered_until,fetched_at,
+    id::text,revision,members,complete,source_ref,low_org_decision,high_org_decision,low_stage_decision,high_stage_decision,
+    covered_from,covered_until,fetched_at,
     (panda_league_id=${leagueId} AND edition_id=${editionId} AND tournament_id=${tournamentId}
      AND panda_team_low=${low.providerTeamId} AND panda_team_high=${high.providerTeamId}) same_scope,
     opendota_league_id::text FROM bo3_pair_reviews WHERE owner_user_id=${owner}
@@ -64,10 +75,10 @@ export async function saveReview(tx,owner,r,teams,localLeagueId,fetchedAt,prefix
   const prior=rows.find(row=>row.same_scope);
   const related=m=>m.fixtureId===member.fixtureId || m.seriesId===member.seriesId;
   requireFact(!rows.some(row=>!row.same_scope && row.members.some(related)),'SERIES_BINDING_CONFLICT');
-  const lowOrg=teams.get(low.providerTeamId).decision,highOrg=teams.get(high.providerTeamId).decision;
+  const [lowOrg,lowStage]=reviewDecision(teams.get(low.providerTeamId),prior?.low_org_decision,prior?.low_stage_decision);
+  const [highOrg,highStage]=reviewDecision(teams.get(high.providerTeamId),prior?.high_org_decision,prior?.high_stage_decision);
   if(prior) {
-    requireFact(!prior.complete && prior.source_ref.startsWith(prefix) && prior.opendota_league_id===openDotaLeagueId &&
-      prior.low_org_decision===lowOrg && prior.high_org_decision===highOrg,'PAIR_REVIEW_CONFLICT');
+    requireFact(!prior.complete && prior.source_ref.startsWith(prefix) && prior.opendota_league_id===openDotaLeagueId,'PAIR_REVIEW_CONFLICT');
     const existing=prior.members.filter(related);
     if(existing.length) {
       requireFact(existing.length===1 && Object.entries(member).every(([k,v])=>existing[0][k]===v),'SERIES_BINDING_CONFLICT');
@@ -81,10 +92,10 @@ export async function saveReview(tx,owner,r,teams,localLeagueId,fetchedAt,prefix
   }
   const members=[...(prior?.members??[]),member];
   const {rows:[review]}=await sql`INSERT INTO bo3_pair_reviews(owner_user_id,panda_league_id,edition_id,tournament_id,
-    panda_team_low,panda_team_high,low_org_decision,high_org_decision,opendota_league_id,revision,
+    panda_team_low,panda_team_high,low_org_decision,high_org_decision,low_stage_decision,high_stage_decision,opendota_league_id,revision,
     covered_from,covered_until,complete,members,source_ref,source_sha256,fetched_at)
     VALUES (${owner},${leagueId},${editionId},${tournamentId},${low.providerTeamId},${high.providerTeamId},
-    ${lowOrg},${highOrg},${openDotaLeagueId},${(prior?.revision??0)+1},
+    ${lowOrg},${highOrg},${lowStage},${highStage},${openDotaLeagueId},${(prior?.revision??0)+1},
     least(${member.startedAt}::timestamptz,${prior?.covered_from??null}::timestamptz),
     greatest(${member.endedAt}::timestamptz,${prior?.covered_until??null}::timestamptz),false,
     ${JSON.stringify(members)}::jsonb,${ref},${r.bindingSha256},

@@ -7,6 +7,7 @@ function providerNote(result:Extract<SeriesJournalResult,{state:'provider'}>) {
   const reasons:Record<string,string>={
     SCOPE_MAPPING_MISSING:'Нужно подтвердить соответствие турнира OpenDota.',
     TEAM_MAPPING_MISSING:'Нужно подтвердить соответствие команд OpenDota.',
+    TEAM_MAPPING_CONFLICT:'Игровой ID команды расходится с подтверждёнными данными этой встречи. Проверьте привязку для этапа.',
     SEARCH_INCOMPLETE:'Перечень серий этой пары неполон.',
     AMBIGUOUS_SERIES:'Подходят несколько серий этих команд.',
     NO_MATCHING_SERIES:'Подходящая серия OpenDota не найдена.',

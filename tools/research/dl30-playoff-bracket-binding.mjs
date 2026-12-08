@@ -30,10 +30,12 @@ export async function readBindingScope(tx,owner,meeting){
   if(!league)return {reason:'SCOPE_MAPPING_MISSING'};
   const teams=new Map();
   for(const {providerTeamId} of sides){
-    const {rows}=await sql`SELECT t.id,o.decision_id AS decision FROM tournament_history_organizations o
-      JOIN teams t USING(opendota_team_id) WHERE o.owner_user_id=${owner} AND o.revoked_at IS NULL
-      AND o.panda_team_id=${providerTeamId} AND o.opendota_team_id=${ids.teams[providerTeamId]} FOR SHARE`.execute(tx);
+    const {rows}=await sql`SELECT t.id,d.global_decision AS decision,d.stage_decision AS "stageDecision",
+      d.conflict OR d.native_id<>${ids.teams[providerTeamId]}::bigint AS conflict
+      FROM bo3_team_decisions(${owner},${meeting.tournamentId},${providerTeamId},${ids.league}) d
+      JOIN teams t ON t.opendota_team_id=d.native_id`.execute(tx);
     if(rows.length!==1)return {reason:'TEAM_MAPPING_MISSING'};
+    if(rows[0].conflict)return {reason:'TEAM_MAPPING_CONFLICT'};
     teams.set(providerTeamId,rows[0]);
   }
   return {league,teams};

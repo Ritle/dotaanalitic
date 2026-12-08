@@ -20,6 +20,7 @@ const unresolved = (reason: string) => ({status: 'unresolved' as const, reason})
 
 type Review = {
   id: string; league_id: string | null; low_team: string | null; high_team: string | null; a_is_low: boolean;
+  team_conflict: boolean;
   covered_from: Date; covered_until: Date; fetched_at: Date; complete: boolean; members: unknown; source_ref: string;
 };
 type NativeSeries = {series_id: string | null; league_id: string | null; team_a: string; team_b: string; best_of: number};
@@ -49,26 +50,34 @@ export async function selectBo3InSnapshot(tx: Executor, owner: string, meeting: 
   const a = meeting.teamA.providerTeamId, b = meeting.teamB.providerTeamId;
   const {rows: [review]} = await sql<Review>`
     SELECT r.id::text,l.id::text league_id,r.covered_from,r.covered_until,r.fetched_at,r.complete,r.members,r.source_ref,
-      r.panda_team_low=${a}::bigint a_is_low,tl.id::text low_team,th.id::text high_team
+      r.panda_team_low=${a}::bigint a_is_low,tl.id::text low_team,th.id::text high_team,
+      (lo.conflict IS TRUE OR hi.conflict IS TRUE) team_conflict
     FROM bo3_pair_reviews r
     LEFT JOIN leagues l ON l.opendota_league_id=r.opendota_league_id
-    LEFT JOIN tournament_history_organizations lo ON lo.decision_id=r.low_org_decision
-      AND lo.owner_user_id=r.owner_user_id AND lo.panda_team_id=r.panda_team_low
-      AND lo.revoked_at IS NULL AND lo.confirmed_at<=r.recorded_at
-    LEFT JOIN tournament_history_organizations hi ON hi.decision_id=r.high_org_decision
-      AND hi.owner_user_id=r.owner_user_id AND hi.panda_team_id=r.panda_team_high
-      AND hi.revoked_at IS NULL AND hi.confirmed_at<=r.recorded_at
-    LEFT JOIN teams tl ON tl.opendota_team_id=lo.opendota_team_id
-    LEFT JOIN teams th ON th.opendota_team_id=hi.opendota_team_id
+    LEFT JOIN LATERAL bo3_team_decisions(r.owner_user_id,r.tournament_id,r.panda_team_low,r.opendota_league_id) lo ON true
+    LEFT JOIN LATERAL bo3_team_decisions(r.owner_user_id,r.tournament_id,r.panda_team_high,r.opendota_league_id) hi ON true
+    LEFT JOIN teams tl ON tl.opendota_team_id=lo.native_id AND
+      ((lo.global_decision=r.low_org_decision AND lo.global_confirmed_at<=r.recorded_at) OR
+       (lo.stage_decision=r.low_stage_decision AND lo.stage_confirmed_at<=r.recorded_at))
+    LEFT JOIN teams th ON th.opendota_team_id=hi.native_id AND
+      ((hi.global_decision=r.high_org_decision AND hi.global_confirmed_at<=r.recorded_at) OR
+       (hi.stage_decision=r.high_stage_decision AND hi.stage_confirmed_at<=r.recorded_at))
     WHERE r.owner_user_id=${owner}::uuid AND r.panda_league_id=${meeting.leagueId}::bigint
       AND r.edition_id=${meeting.editionId}::bigint AND r.tournament_id=${meeting.tournamentId}::bigint
       AND r.panda_team_low=least(${a}::bigint,${b}::bigint) AND r.panda_team_high=greatest(${a}::bigint,${b}::bigint)
       AND r.recorded_at<=now() ORDER BY r.revision DESC LIMIT 1`.execute(tx);
   if (!review && anchor) {
+    const {rows: conflictingTeams} = await sql`SELECT 1 FROM
+      (VALUES (${a}::bigint,${anchor.teamAId}::bigint),(${b}::bigint,${anchor.teamBId}::bigint)) AS side(panda,team)
+      JOIN teams t ON t.id=side.team JOIN leagues l ON l.id=${anchor.leagueId}::bigint
+      CROSS JOIN LATERAL bo3_team_decisions(${owner},${meeting.tournamentId},side.panda,l.opendota_league_id) d
+      WHERE d.conflict OR d.native_id IS DISTINCT FROM t.opendota_team_id LIMIT 1`.execute(tx);
+    if (conflictingTeams.length) return unresolved('TEAM_MAPPING_CONFLICT');
     if (await conflictingScope(tx, owner, meeting, anchor.seriesId, null)) return unresolved('BINDING_CONFLICT');
     return {status:'selected' as const, basis:'first_map' as const, ...anchor};
   }
   if (!review?.league_id) return unresolved('SCOPE_MAPPING_MISSING');
+  if (review.team_conflict) return unresolved('TEAM_MAPPING_CONFLICT');
   const low = review.low_team, high = review.high_team;
   if (!low || !high || low === high) return unresolved('TEAM_MAPPING_MISSING');
   const parsed = inventory.safeParse(review.members);

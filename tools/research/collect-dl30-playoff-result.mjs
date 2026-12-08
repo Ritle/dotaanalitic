@@ -79,6 +79,7 @@ export async function collectPlayoffEvidence(db,slot,{resultService,readIndex,op
   const writeReason=await db.transaction().setIsolationLevel('serializable').execute(async tx=>{
     await sql`SELECT pg_advisory_xact_lock(hashtextextended(${'playoff-evidence:'+seriesId},0))`.execute(tx);
     const latest=await selection(tx,owner,meeting,played);
+    if(selected.status==='selected' && latest.status!=='selected')return latest.reason;
     assert.deepEqual(latest,selected,'series binding changed during collection');
     const {rows:[current]}=await sql`SELECT observation_sha256 FROM journal_provider_result_receipts
       WHERE provider_match_id=${slot}::bigint ORDER BY id DESC LIMIT 1`.execute(tx);
@@ -119,7 +120,7 @@ export async function collectPlayoffEvidence(db,slot,{resultService,readIndex,op
     const {rows:[total]}=await sql`SELECT count(*)::int AS n FROM matches WHERE series_id=${series[0].id}`.execute(tx);
     assert.equal(total.n,node.matches.length,'unexpected map in the canonical series');
   }).catch(error=>{
-    if(['SCOPE_MAPPING_MISSING','TEAM_MAPPING_MISSING','NATIVE_SERIES_CONFLICT','PAIR_REVIEW_CONFLICT',
+    if(['SCOPE_MAPPING_MISSING','TEAM_MAPPING_MISSING','TEAM_MAPPING_CONFLICT','NATIVE_SERIES_CONFLICT','PAIR_REVIEW_CONFLICT',
       'FIRST_MAP_BINDING_CONFLICT','SERIES_BINDING_CONFLICT','BINDING_EVIDENCE_CHANGED'].includes(error.message))return error.message;
     throw error;
   });

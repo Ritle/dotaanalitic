@@ -90,8 +90,26 @@ test('registered fixture delivery: verified sources, atomic import, repeat deliv
     await writeGraph(secondGraph);
     assert.equal((await collect()).reason,'TEAM_MAPPING_MISSING');
     assert.equal(openDota.requestsUsed,0);
-    await sql`INSERT INTO tournament_history_organizations(owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids)
-      VALUES (${owner},128329,8261500,22557,repeat('a',64),ARRAY[51,52]),(${owner},134536,10182357,22557,repeat('b',64),ARRAY[51,52])`.execute(db);
+    const addStage=(panda,native,stage,league='20635')=>sql`INSERT INTO stage_history_organizations
+      (decision_id,owner_user_id,tournament_id,panda_team_id,opendota_team_id,league_id,match_ids,
+       evidence_sha256,reviewed_at,roster_sha256)
+      VALUES(gen_random_uuid(),${owner},${stage},${panda},${native},${league},ARRAY[51],repeat('c',64),now(),repeat('d',64))
+      RETURNING decision_id`.execute(db).then(r=>r.rows[0].decision_id);
+    const addGlobal=(panda,native)=>sql`INSERT INTO tournament_history_organizations
+      (owner_user_id,panda_team_id,opendota_team_id,tournament_id,roster_sha256,match_ids)
+      VALUES(${owner},${panda},${native},22545,repeat('a',64),ARRAY[51,52]) RETURNING decision_id`.execute(db).then(r=>r.rows[0].decision_id);
+    await addStage('128329','8261500','22545');
+    const highStage=await addStage('134536','10182357','22557');
+    assert.equal((await collect()).reason,'TEAM_MAPPING_MISSING','Swiss decision cannot bind a playoff fixture');
+    const wrongLeague=await addStage('128329','8261500','22557','1234');
+    assert.equal((await collect()).reason,'TEAM_MAPPING_CONFLICT');
+    await sql`UPDATE stage_history_organizations SET revoked_at=clock_timestamp() WHERE decision_id=${wrongLeague}`.execute(db);
+    const lowStage=await addStage('128329','8261500','22557');
+    const conflicting=await addGlobal('134536','8261500');
+    assert.equal((await collect()).reason,'TEAM_MAPPING_CONFLICT');
+    assert.equal(openDota.requestsUsed,0);
+    assert.equal((await sql`SELECT count(*)::int AS n FROM bo3_pair_reviews`.execute(db)).rows[0].n,0);
+    await sql`UPDATE tournament_history_organizations SET revoked_at=clock_timestamp() WHERE decision_id=${conflicting}`.execute(db);
     const firstClock=details.get('53').start_time;
     details.get('53').start_time=details.get('52').start_time;
     assert.notEqual((await collect()).status,'delivered');
@@ -113,6 +131,15 @@ test('registered fixture delivery: verified sources, atomic import, repeat deliv
       (SELECT count(*)::int FROM journal_provider_result_receipts) AS series_receipts,
       (SELECT count(*)::int FROM match_field_observations WHERE field_name LIKE 'context.%') AS context`.execute(db)).rows[0];
     const initialCounts=await counts();
+    const decisions=await sql`SELECT low_org_decision,high_org_decision,low_stage_decision,high_stage_decision
+      FROM bo3_pair_reviews`.execute(db);
+    assert.deepEqual(decisions.rows,[{low_org_decision:null,high_org_decision:null,low_stage_decision:lowStage,high_stage_decision:highStage}]);
+    // A later disagreement blocks both the standard reader and repeated collection.
+    const competing=await addGlobal('128329','10182357');
+    assert.equal((await read()).reason,'TEAM_MAPPING_CONFLICT');
+    assert.equal((await collect()).reason,'TEAM_MAPPING_CONFLICT');
+    await sql`UPDATE tournament_history_organizations SET revoked_at=clock_timestamp() WHERE decision_id=${competing}`.execute(db);
+    await addGlobal('128329','8261500');
     // The importer keeps a received row and a validated row for each of the three maps.
     assert.deepEqual(initialCounts,{maps:3,map_receipts:6,series_receipts:1,context:6});
     assert.deepEqual(await collect(),delivered);
@@ -148,6 +175,9 @@ test('registered fixture delivery: verified sources, atomic import, repeat deliv
       assert.deepEqual(await review(tx),first);
     });
     assert.equal((await read()).status,'lineup_unverified');
+    await sql`UPDATE stage_history_organizations SET revoked_at=clock_timestamp() WHERE decision_id=${lowStage}`.execute(db);
+    await addStage('128329','8261500','22557');
+    assert.equal((await read()).reason,'TEAM_MAPPING_MISSING','a later decision cannot replace the original confirmation');
     const malformed=JSON.parse(obs);malformed.data.games={};
     const badGames=JSON.stringify(malformed);
     await addReceipt(badGames,hash(badGames));assert.equal((await read()).reason,'SERIES_SOURCE_INVALID');
