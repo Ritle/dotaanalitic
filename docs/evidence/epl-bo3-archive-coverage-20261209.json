@@ -1,0 +1,136 @@
+{
+  "format": "epl-bo3-archive-coverage-v1",
+  "snapshotDate": "2026-12-08",
+  "edition": "11267",
+  "league": "19944",
+  "sourceManifestSha256": "f7386ac2a71acb1c1d2dbb8286128542890ada4d06b379afb65c6ca3274188c2",
+  "protocolBundleSha256": "f609e1a534060f52a770a6cfea16507123ee72e452fcc9371e92f8a344fc44a1",
+  "fixtures": [
+    {
+      "stage": "22590",
+      "fixture": "1859677",
+      "playedMaps": 2,
+      "teams": [
+        {
+          "id": "137540",
+          "name": "Spirit Academy",
+          "verifiedRosterAccounts": 5,
+          "firstMapSideMatches": {
+            "radiant": 5,
+            "dire": 0
+          }
+        },
+        {
+          "id": "128357",
+          "name": "PuckChamp",
+          "verifiedRosterAccounts": 5,
+          "firstMapSideMatches": {
+            "radiant": 0,
+            "dire": 5
+          }
+        }
+      ],
+      "clocks": {
+        "seriesId": "1177200",
+        "firstMapId": "9127819434",
+        "mapIds": [
+          "9127819434",
+          "9127927622"
+        ],
+        "firstMapNativeSides": [
+          "9948367",
+          "10164236"
+        ]
+      },
+      "tenAccounts": true,
+      "protocolsReplayed": true,
+      "stageOrganizationDecisions": 0,
+      "pairReviewRevisions": 0
+    },
+    {
+      "stage": "22590",
+      "fixture": "1859678",
+      "playedMaps": 2,
+      "teams": [
+        {
+          "id": "136531",
+          "name": "Team Lynx",
+          "verifiedRosterAccounts": 5,
+          "firstMapSideMatches": {
+            "radiant": 0,
+            "dire": 4
+          }
+        },
+        {
+          "id": "139124",
+          "name": "Team Synapse",
+          "verifiedRosterAccounts": 0,
+          "firstMapSideMatches": {
+            "radiant": 0,
+            "dire": 0
+          }
+        }
+      ],
+      "clocks": {
+        "seriesId": "1177237",
+        "firstMapId": "9128092724",
+        "mapIds": [
+          "9128092724",
+          "9128339053"
+        ],
+        "firstMapNativeSides": [
+          "10212329",
+          "9928636"
+        ]
+      },
+      "tenAccounts": false,
+      "protocolsReplayed": false,
+      "stageOrganizationDecisions": 0,
+      "pairReviewRevisions": 0
+    },
+    {
+      "stage": "22591",
+      "fixture": "1859694",
+      "playedMaps": 3,
+      "teams": [
+        {
+          "id": "135854",
+          "name": "Zero Tenacity",
+          "verifiedRosterAccounts": 0,
+          "firstMapSideMatches": null
+        },
+        {
+          "id": "139662",
+          "name": "V",
+          "verifiedRosterAccounts": 0,
+          "firstMapSideMatches": null
+        }
+      ],
+      "clocks": {
+        "seriesId": "1177287",
+        "firstMapId": "9128514650",
+        "mapIds": [
+          "9128514650",
+          "9128672997",
+          "9128791703"
+        ],
+        "firstMapNativeSides": [
+          "9600141",
+          "10341062"
+        ]
+      },
+      "tenAccounts": false,
+      "protocolsReplayed": false,
+      "stageOrganizationDecisions": 0,
+      "pairReviewRevisions": 0
+    }
+  ],
+  "totals": {
+    "archivedFixtures": 3,
+    "playedMaps": 7,
+    "clockMatchedSeries": 3,
+    "clockMatchedMaps": 7,
+    "firstMapsWithTenAccounts": 1,
+    "seriesWithAllValveProtocolsReplayed": 1
+  }
+}

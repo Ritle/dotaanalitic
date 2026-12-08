@@ -32,7 +32,7 @@ export function auditPositions(games,listedIds,maps){
   return ordered;
 }
 
-async function replay(dir){
+export async function replayEplMapOrder(dir){
   const audit=await pinned(stageAudit,auditSha);
   const group=one(audit.stages.filter(s=>s.stage===stage),'stage');
   const receipt=key=>{const r=audit.privateInputs[key];return pinned(join(dir,r.file),r.fileSha256);};
@@ -91,5 +91,5 @@ async function replay(dir){
 
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
   assert.equal(process.argv.length,3,'Expected archive directory');
-  console.log(JSON.stringify(await replay(process.argv[2]),null,2));
+  console.log(JSON.stringify(await replayEplMapOrder(process.argv[2]),null,2));
 }
