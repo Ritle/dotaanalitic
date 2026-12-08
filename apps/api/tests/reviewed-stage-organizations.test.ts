@@ -4,6 +4,21 @@ import {createHash} from 'node:crypto';
 import {ReviewedOrganizationStagesSchema,StageHistoryOrganizationSchema} from '@dota/contracts';
 import registry from '../src/modules/upcoming/reviewed-stage-organizations.json';
 import {reviewedOrganizationStages,reviewedStageOrganization} from '../src/modules/upcoming/reviewed-stage-organizations.js';
+import playoffReport from '../../../docs/evidence/dl30-playoff-organization-review-20261208.json';
+
+test('DL30 playoff cards project the eight reviewed teams and cite the playoff report',()=>{
+ const stage=ReviewedOrganizationStagesSchema.parse(reviewedOrganizationStages()).find(s=>s.id===playoffReport.stage)!;
+ const bytes=readFileSync(new URL('../../../docs/evidence/dl30-playoff-organization-review-20261208.json',import.meta.url));
+ const digest=createHash('sha256').update(bytes).digest('hex');
+ expect(stage.teams).toHaveLength(8);
+ expect(new Set(stage.teams.flatMap(t=>t.matchIds)).size).toBe(11);
+ for(const team of playoffReport.teams){
+  const expected={externalTeamId:team.native,name:team.name,matchIds:team.swissMapIds};
+  expect(stage.teams).toContainEqual({providerTeamId:team.panda,...expected});
+  expect(reviewedStageOrganization(stage.id,team.panda)).toMatchObject({...expected,leagueId:playoffReport.league,evidenceSha256:digest});
+ }
+ expect(reviewedStageOrganization(stage.id,'138494')).toBeUndefined(); // Swiss participant outside the eight.
+});
 
 test('all reviewed DL30 entrants resolve to distinct team IDs with the audited map coverage',()=>{
  const stage='22545';

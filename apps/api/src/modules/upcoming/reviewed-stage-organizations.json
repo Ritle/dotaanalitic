@@ -1,4 +1,20 @@
 {
+  "22557": {
+    "label": "DreamLeague · Season 30 · Playoffs",
+    "leagueId": "20635",
+    "reviewedAt": "2026-12-08T14:18:02.000Z",
+    "evidenceSha256": "ddbc0c2fa44842a03b28fd703e700408f9e74ae8e7c33d4996fdff03d4b49ef9",
+    "teams": {
+      "134536": {"externalTeamId":"10182357","name":"1w Team","matchIds":["9114506950"]},
+      "128329": {"externalTeamId":"8261500","name":"Xtreme Gaming","matchIds":["9114258304"]},
+      "137073": {"externalTeamId":"9823272","name":"Team Yandex","matchIds":["9114258502"]},
+      "139547": {"externalTeamId":"10331139","name":"DO KONCA","matchIds":["9114258253","9114319200"]},
+      "1699": {"externalTeamId":"36","name":"Natus Vincere","matchIds":["9114793831"]},
+      "1669": {"externalTeamId":"7119388","name":"Team Spirit","matchIds":["9114529527"]},
+      "1647": {"externalTeamId":"2163","name":"Team Liquid","matchIds":["9114793790","9114865220"]},
+      "1657": {"externalTeamId":"15","name":"LGD Gaming","matchIds":["9114263988","9114323887"]}
+    }
+  },
   "22545": {
     "label": "DreamLeague · Season 30 · Group Stage",
     "leagueId": "20635",
