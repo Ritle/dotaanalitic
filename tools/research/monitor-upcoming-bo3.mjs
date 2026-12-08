@@ -11,6 +11,7 @@ import {candidateId} from './bo3-player-history-contract.mjs';
 import {verifiedLinks} from './canonical-opening-history.mjs';
 import {decodeHistory, feedHistoryRevision, readPinnedHistory} from './dl30-shared-history.mjs';
 import playoff from './dl30-playoff-bo3-policy.json' with {type:'json'};
+import {runMonitorResults} from './review-upcoming-bo3-results.mjs';
 
 const protectedSlots = new Set(playoff.slots);
 const sha = value => createHash('sha256').update(value).digest('hex');
@@ -146,6 +147,13 @@ export async function registerUpcomingBo3Monitor(boss,db,env) {
   await boss.createQueue(queue,{policy:'singleton',retryLimit:0});
   await boss.work(queue,async () => runUpcomingBo3(db,env));
   await boss.schedule(queue,'*/15 * * * *',{},{singletonKey:queue});
+  const resultsQueue='bo3-monitor-results';
+  await boss.createQueue(resultsQueue,{policy:'singleton',retryLimit:0});
+  await boss.work(resultsQueue,async () => {
+    const report=await runMonitorResults(db,env);
+    return {forecasts:report.items.length,eligible:report.metrics.n};
+  });
+  await boss.schedule(resultsQueue,'5,20,35,50 * * * *',{},{singletonKey:resultsQueue});
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {

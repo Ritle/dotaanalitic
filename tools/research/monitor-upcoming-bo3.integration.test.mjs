@@ -105,6 +105,17 @@ test('two tournament stages, delayed opponents, concurrent capture and immutable
       } while(Date.now()<deadline);
       assert.equal(job?.state,'completed');
       assert.deepEqual(job.output.slots.map(s=>s.status),['already_saved','already_saved','closed']);
+      const resultsQueue='bo3-monitor-results';
+      assert.deepEqual((await boss.getSchedules(resultsQueue)).map(s=>s.cron),['5,20,35,50 * * * *']);
+      const resultJobId=await boss.send(resultsQueue,{});
+      const resultDeadline=Date.now()+20000;
+      do {
+        job=await boss.getJobById(resultsQueue,resultJobId);
+        if (job?.state==='completed' || job?.state==='failed') break;
+        await delay(100);
+      } while(Date.now()<resultDeadline);
+      assert.equal(job?.state,'completed');
+      assert.deepEqual(job.output,{forecasts:2,eligible:0});
     } finally {await boss.stop({graceful:true});}
     const moved=row('8001','201',['1','4']);
     await publish([moved],Date.now()-50);

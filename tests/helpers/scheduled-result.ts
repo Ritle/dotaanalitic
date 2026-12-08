@@ -24,9 +24,9 @@ export async function seedScheduledResult(db:Db,owner:string){
 }
 
 /** Completed local maps only, independent of schedule targets and map forecasts. */
-export async function seedCompletedBo3Maps(db:Db,firstRadiantWon=true){
-  const matchId='9007199254742888',start=Math.floor(Date.now()/1000)-60;
-  let payload={match_id:matchId,start_time:start,duration:1,radiant_win:firstRadiantWon,radiant_team_id:111,dire_team_id:222,leagueid:77,series_id:321,
+export async function seedCompletedBo3Maps(db:Db,firstRadiantWon=true,
+  {matchId='9007199254742888',seriesId=321,start=Math.floor(Date.now()/1000)-60}={}){
+  let payload={match_id:matchId,start_time:start,duration:1,radiant_win:firstRadiantWon,radiant_team_id:111,dire_team_id:222,leagueid:77,series_id:seriesId,
     players:Array.from({length:10},(_,i)=>({player_slot:i<5?i:i+123,hero_id:i+1,account_id:100001+i}))};
   async function ingest(won?:boolean){
     if(won!==undefined&&won!==payload.radiant_win){payload={...payload,radiant_win:won};await sql`UPDATE matches SET radiant_win=${won},data_revision=data_revision+1 WHERE id=${matchId}`.execute(db);}
@@ -39,7 +39,7 @@ export async function seedCompletedBo3Maps(db:Db,firstRadiantWon=true){
     await new IngestionService(db,client).ingest(map.match_id);
   }
   await ingest();
-  const series=(await sql<{id:string}>`INSERT INTO series(league_id,team_a_id,team_b_id,provider,provider_series_id) VALUES(77,11,22,'opendota','321') RETURNING id`.execute(db)).rows[0]!;
+  const series=(await sql<{id:string}>`INSERT INTO series(league_id,team_a_id,team_b_id,provider,provider_series_id) VALUES(77,11,22,'opendota',${String(seriesId)}) RETURNING id`.execute(db)).rows[0]!;
   await sql`UPDATE matches SET series_id=${series.id}::uuid,map_number=1 WHERE id=${matchId}`.execute(db);
   await sql`UPDATE match_players SET player_id=CASE WHEN side='radiant' THEN player_slot+101 ELSE player_slot-22 END WHERE match_id=${matchId}`.execute(db);
   await new MatchContextRepository(db).append({matchId,fact:{field:'map_number',value:1},eventAt:null,knownAt:null,fetchedAt:new Date().toISOString(),availability:'retrospective_fact',

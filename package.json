@@ -7,7 +7,7 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "test:bo3-monitor": "pnpm build && node --env-file-if-exists=.env --experimental-strip-types --test tools/research/monitor-upcoming-bo3.integration.test.mjs",
+    "test:bo3-monitor": "pnpm build && node --env-file-if-exists=.env --experimental-strip-types --test tools/research/monitor-upcoming-bo3.integration.test.mjs && node --env-file-if-exists=.env node_modules/vitest/vitest.mjs run apps/api/tests/bo3-monitor-results.integration.test.ts --maxWorkers=1",
     "backup:verify": "pnpm shared:build && node --env-file-if-exists=.env scripts/local-restore-drill.mjs",
     "release:execute": "pnpm shared:build && node --env-file-if-exists=.env scripts/release-execute.mjs",
     "release:journal": "pnpm shared:build && node --env-file-if-exists=.env scripts/release-journal.mjs",
