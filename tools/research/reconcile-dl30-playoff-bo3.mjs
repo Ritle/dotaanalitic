@@ -71,7 +71,7 @@ export function reconcilePlayoffSlot({slot,receipt,snapshot,owners,match,fetched
   if(match.status==='canceled')return state('cancelled','MEETING_CANCELLED');
   if(match.status!=='finished')return state('pending','MEETING_NOT_FINISHED');
   const [teamA,teamB]=r.teamIds;
-  if(match.forfeit===true || match.game_advantage!=null || match.games?.some(g=>g.forfeit===true))
+  if(match.forfeit===true || match.game_advantage!=null || (Array.isArray(match.games)&&match.games.some(g=>g?.forfeit===true)))
     return state('technical','FORFEIT_OR_ADVANTAGE');
   const provider=checkPandaSeriesResult(match,{id:slot,teamA,teamB},fetchedAt);
   if(provider.status!=='verified_provider_result')return state('provider_unverified',provider.reason);

@@ -2,12 +2,16 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import pg from 'pg';
+import {createDatabase} from '../../packages/db/dist/index.js';
+import {reviewClosedPlayoff} from './dl30-playoff-result-reader.mjs';
 import policy from './dl30-playoff-bo3-policy.json' with {type:'json'};
 import {verifiedLinks} from './canonical-opening-history.mjs';
 import {beforeScheduledStart,reconcilePlayoffSlot,study} from './reconcile-dl30-playoff-bo3.mjs';
 
 const hash=b=>createHash('sha256').update(b).digest('hex');
 async function audit(){
+  const args=process.argv.slice(2);
+  assert(args.length===0 || (args.length===1 && args[0]==='--results'),'usage: audit-dl30-playoff-commitments.mjs [--results]');
   assert(process.env.RESEARCH_DATABASE_URL,'research registry required');
   const db=new pg.Client({connectionString:process.env.RESEARCH_DATABASE_URL,connectionTimeoutMillis:5000,
     statement_timeout:20000,options:'-c default_transaction_read_only=on'});
@@ -36,7 +40,7 @@ async function audit(){
     assert.deepEqual(registration.data.policy,policy);
     const initial=await readFile(new URL('../../docs/evidence/dl30-playoff-bo3-upcoming-20261208.json',import.meta.url));
     assert.equal(hash(initial),registration.data.initialScheduleSha256,'initial schedule differs from registration');
-    const results=[];
+    const results=[],inputs=[];
     for(const slot of policy.slots){
       const receipt=catalogue.get('pc2-dl30-playoff-bo3-'+slot+'.json');
       let snapshot=null;
@@ -49,8 +53,15 @@ async function audit(){
         assert(receipt.storedAt>=registration.storedAt && beforeScheduledStart(slot,receipt),'commitment outside registered schedule');
       }
       results.push({slot,verifiedCommitment:result.hasForecast,storedAt:receipt?.storedAt??null});
+      if(args.length)inputs.push({slot,receipt,snapshot,owners});
     }
     await db.query('COMMIT');
+    if(args.length){
+      assert(process.env.DATABASE_URL,'application database required');
+      const application=createDatabase(process.env.DATABASE_URL);
+      try{return {study,verifiedCommitments:results.filter(r=>r.verifiedCommitment).length,...await reviewClosedPlayoff(application,inputs)};}
+      finally{await application.destroy();}
+    }
     return {study,slots:results.length,verifiedCommitments:results.filter(r=>r.verifiedCommitment).length,results};
   }finally{await db.end();}
 }
