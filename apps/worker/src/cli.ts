@@ -33,6 +33,11 @@ async function main(){
     if(command==='work')await registerPlayerHistoryWorker(boss,runtime.db,signal=>livePlayerHistoryProvider(runtime.db,process.env,signal));
     if(command==='work')await registerBo5FinalistWorker(boss,runtime.db,process.env.PANDASCORE_API_TOKEN);
     if(command==='work')await registerBo5ClockWorker(boss,runtime.db,process.env);
+    if(command==='work' && process.env.BO3_MONITOR_ENABLED==='true'){
+      const moduleUrl=new URL('../../../tools/research/monitor-upcoming-bo3.mjs',import.meta.url);
+      const {registerUpcomingBo3Monitor}=await import(moduleUrl.href);
+      await registerUpcomingBo3Monitor(boss,runtime.db,process.env);
+    }
     if(command==='work')await registerQualifierWorker(boss,runtime.db,runtime.clientForJob,process.env.STRATZ_API_TOKEN);
     if(command==='once'){
       const deadline=Date.now()+180000;
