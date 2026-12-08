@@ -21,6 +21,25 @@ async function verifiedBody(dir,receipt){
   return bytes;
 }
 
+export function indexValveGraph(bytes,graph){
+  const {rows}=valveMembershipSource(bytes,{file:'graph',url:graph.url,status:200,sha256:graph.bodySha256,fetchedAt:graph.fetchedAt},'graph');
+  const series=new Map(JSON.parse(bytes).series_infos.map(s=>[String(s.series_id),s.match_ids.map(String)]));
+  const index={graph:{sha256:graph.bodySha256,fetchedAt:graph.fetchedAt},nodes:[]};
+  const mapOwners=new Map();
+  for(const row of rows)for(const id of row.mapIds)mapOwners.set(id,(mapOwners.get(id)??0)+1);
+  for(const row of rows.filter(r=>r.bestOf===3 && !r.teams.includes('0'))){
+    const {nodeId,providerSeriesId:seriesId,teams,matches,reportedSeriesStartAt:start}=row;
+    const orderedUnique=same(row.mapIds,series.get(seriesId)??[]) &&
+      row.mapIds.every(id=>mapOwners.get(id)===1);
+    const complete=orderedUnique && !row.reasons.length;
+    const firstMapBound=orderedUnique && Boolean(seriesId && start) && matches.length>0 && matches.length<=3 &&
+      row.reasons.every(reason=>reason==='SOURCE_NODE_NOT_COMPLETED');
+    const node={nodeId,seriesId,teams,matches,start,complete,firstMapBound,details:[]};
+    index.nodes.push(node);
+  }
+  return index;
+}
+
 export async function buildValveIndex(dir=directory){
   const names=(await readdir(dir)).filter(n=>/^receipt-\d+-\d+\.json$/.test(n));
   const receipts=[];
@@ -36,21 +55,10 @@ export async function buildValveIndex(dir=directory){
   if(!graph)return index;
   assert(Date.parse(graph.fetchedAt)<=Date.parse(createdAt));
   const bytes=await verifiedBody(dir,graph);
-  const {rows}=valveMembershipSource(bytes,{file:'graph',url:graphUrl,status:200,sha256:graph.bodySha256,fetchedAt:graph.fetchedAt},'graph');
-  const series=new Map(JSON.parse(bytes).series_infos.map(s=>[String(s.series_id),s.match_ids.map(String)]));
-  index.graph={sha256:graph.bodySha256,fetchedAt:graph.fetchedAt};
+  Object.assign(index,indexValveGraph(bytes,graph));
   const details=Map.groupBy(receipts.filter(r=>r.kind==='map'),r=>r.url);
-  const mapOwners=new Map();
-  for(const row of rows)for(const id of row.mapIds)mapOwners.set(id,(mapOwners.get(id)??0)+1);
-  for(const row of rows.filter(r=>r.bestOf===3 && !r.teams.includes('0'))){
-    const {nodeId,providerSeriesId:seriesId,teams,matches,reportedSeriesStartAt:start}=row;
-    const orderedUnique=same(row.mapIds,series.get(seriesId)??[]) &&
-      row.mapIds.every(id=>mapOwners.get(id)===1);
-    const complete=orderedUnique && !row.reasons.length;
-    const firstMapBound=orderedUnique && Boolean(seriesId && start) && matches.length>0 && matches.length<=3 &&
-      row.reasons.every(reason=>reason==='SOURCE_NODE_NOT_COMPLETED');
-    const node={nodeId,seriesId,teams,matches,start,complete,firstMapBound,details:[]};
-    index.nodes.push(node);
+  for(const node of index.nodes){
+    const {complete,firstMapBound,matches}=node;
     if((!complete && !firstMapBound) || !matches.length)continue;
     const first=matches[0].id,url=leagueMapOriginal(ids.league,first);
     for(const r of details.get(url)??[]){

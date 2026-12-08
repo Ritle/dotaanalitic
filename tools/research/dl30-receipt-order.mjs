@@ -3,8 +3,8 @@ import stage from '../../docs/evidence/dl30-stage-team-ids.json' with {type:'jso
 
 export const receiptOrderPolicy='opendota-map-intervals-v1';
 
-function usable(receipt,map,node){
-  if(!receipt || receipt.provider!=='opendota' || receipt.league!==stage.league ||
+function usable(receipt,map,node,league=stage.league){
+  if(!receipt || receipt.provider!=='opendota' || receipt.league!==league ||
     receipt.id!==map.id || receipt.winner!==map.winner || receipt.duration!==map.duration ||
     !Array.isArray(receipt.teams) || receipt.teams.length!==2 || !node.teams.every(t=>receipt.teams.includes(t)) ||
     !/^[a-f0-9]{64}$/.test(receipt.sha256))return false;
@@ -23,14 +23,14 @@ export async function collectOrderReceipts(node,previous,first,fetchClock){
   return {policy:receiptOrderPolicy,receipts};
 }
 
-export function verifyOrderReceipts(node,games,proof){
+export function verifyOrderReceipts(node,games,proof,scope=stage){
   if(proof.policy!==receiptOrderPolicy)throw new Error('Unsupported map order policy');
   if(!Array.isArray(proof.receipts) || proof.receipts.length!==node.matches.length)return 'protocol_missing';
   const maps=[];
   for(const [index,map] of node.matches.entries()){
     const r=proof.receipts[index];
-    if(!usable(r,map,node))return 'protocol_conflict';
+    if(!usable(r,map,node,scope.league))return 'protocol_conflict';
     maps.push({...map,end:new Date(Date.parse(r.start)+r.duration*1000).toISOString(),observedAt:r.fetchedAt});
   }
-  return auditMapOrder(games.map(g=>({...g,winnerId:stage.teams[String(g.winner.id)]})),maps);
+  return auditMapOrder(games.map(g=>({...g,winnerId:scope.teams[String(g.winner.id)]})),maps);
 }

@@ -33,18 +33,41 @@ export async function collectPlayoffEvidence(db,slot,{resultService,readIndex,op
   if(String(m.id)!==slot||String(m.serie_id)!==policy.edition||String(m.tournament_id)!==policy.stage||
     String(m.league_id)!=='4125'||m.number_of_games!==3)return pending(slot,'FIXTURE_SCOPE_CHANGED');
   const sides=Array.isArray(m.opponents)?m.opponents.map(o=>String(o?.opponent?.id)):[];
-  const played=checkPandaSeriesResult(m,{id:slot,teamA:sides[0],teamB:sides[1]},obs.source.fetchedAt);
-  if(played.status!=='verified_provider_result')return pending(slot,played.reason);
   const meeting={providerMatchId:slot,leagueId:'4125',editionId:policy.edition,tournamentId:policy.stage,
     teamA:{providerTeamId:sides[0]},teamB:{providerTeamId:sides[1]}};
+  return collectSeriesMapEvidence(db,meeting,obs,{openDota,readIndex},true);
+}
+
+async function nativeScope(tx,selected,sides){
+  const {rows:[row]}=await sql`SELECT l.opendota_league_id::text AS league,a.opendota_team_id::text AS a,b.opendota_team_id::text AS b
+    FROM leagues l JOIN teams a ON a.id=${selected.teamAId} JOIN teams b ON b.id=${selected.teamBId}
+    WHERE l.id=${selected.leagueId}`.execute(tx);
+  if(!row?.league || !row.a || !row.b || row.a===row.b)return null;
+  return {league:row.league,teams:{[sides[0]]:row.a,[sides[1]]:row.b}};
+}
+
+export async function collectBoundSeriesEvidence(db,meeting,obs,clients){
+  assert(!policy.slots.includes(meeting.providerMatchId),'registered playoff fixture');
+  return collectSeriesMapEvidence(db,meeting,obs,clients,false);
+}
+
+async function collectSeriesMapEvidence(db,meeting,obs,{openDota,readIndex},registered){
+  const slot=meeting.providerMatchId,m=obs.data,sides=[meeting.teamA.providerTeamId,meeting.teamB.providerTeamId];
+  if(String(m.id)!==slot || String(m.league_id)!==meeting.leagueId || String(m.serie_id)!==meeting.editionId ||
+    String(m.tournament_id)!==meeting.tournamentId || m.number_of_games!==3)return pending(slot,'FIXTURE_SCOPE_CHANGED');
+  const played=checkPandaSeriesResult(m,{id:slot,teamA:sides[0],teamB:sides[1]},obs.source.fetchedAt);
+  if(played.status!=='verified_provider_result')return pending(slot,played.reason);
   const {rows:owners}=await sql`SELECT id FROM app_users WHERE is_active AND account_role='owner' LIMIT 2`.execute(db);
   assert.equal(owners.length,1,'expected one active owner');
   const owner=owners[0].id;
   const selected=await db.transaction().setIsolationLevel('repeatable read').execute(tx=>selection(tx,owner,meeting,played));
   const discover=selected.status!=='selected';
-  if(discover && !['SCOPE_MAPPING_MISSING','SEARCH_INCOMPLETE'].includes(selected.reason))return pending(slot,selected.reason);
+  if(discover && (!registered || !['SCOPE_MAPPING_MISSING','SEARCH_INCOMPLETE'].includes(selected.reason)))return pending(slot,selected.reason);
+  const scope=registered?ids:await nativeScope(db,selected,sides);
+  if(!scope)return pending(slot,'SCOPE_MAPPING_MISSING');
+  const orderAdapter=registered?'dl30-playoff-order-v1':'bo3-monitor-order-v1';
   let index;
-  try{index=await readIndex();}
+  try{index=await readIndex(scope.league);}
   catch(error){if(error.code==='ENOENT')return pending(slot,'VALVE_ARCHIVE_INCOMPLETE');throw error;}
   const games=played.providerGameIds.map(id=>m.games.find(g=>String(g.id)===id));
   const candidate=discover ? discoverPlayoffNode(index,sides,games[0]) : selected;
@@ -53,7 +76,7 @@ export async function collectPlayoffEvidence(db,slot,{resultService,readIndex,op
   const nodes=index.nodes.filter(n=>n.seriesId===seriesId);
   const node=nodes[0];
   if(!index.graph || nodes.length!==1 || !node.complete || !(Date.parse(index.graph.fetchedAt)>=Date.parse(played.endedAt)) ||
-    !sides.every(t=>node.teams.includes(ids.teams[t])) || node.matches.length!==played.providerGameIds.length ||
+    !sides.every(t=>node.teams.includes(scope.teams[t])) || node.matches.length!==played.providerGameIds.length ||
     (selected.firstMapId && selected.firstMapId!==node.matches[0].id))return pending(slot,'NATIVE_MEMBERSHIP_UNVERIFIED');
 
   if(discover){
@@ -64,7 +87,7 @@ export async function collectPlayoffEvidence(db,slot,{resultService,readIndex,op
   for(const entry of node.matches){
     const detail=await openDota.getMatchSource(entry.id);
     const {match}=parseSource(detail,entry.id);
-    if(!match || match.leagueid!==ids.league || (match.series_id!=null && match.series_id!==seriesId) ||
+    if(!match || match.leagueid!==scope.league || (match.series_id!=null && match.series_id!==seriesId) ||
       (match.series_type!=null && match.series_type!==1) || typeof match.radiant_win!=='boolean' ||
       !Number.isSafeInteger(match.start_time) || match.start_time<=0 || match.start_time>253402300799)
       return pending(slot,'NATIVE_MAP_CONFLICT');
@@ -73,17 +96,19 @@ export async function collectPlayoffEvidence(db,slot,{resultService,readIndex,op
       winner:match.radiant_win?match.radiant_team_id:match.dire_team_id,duration:match.duration,
       start:new Date(match.start_time*1000).toISOString(),fetchedAt:detail.source.fetchedAt,sha256:detail.source.payloadSha256});
   }
-  const order=verifyOrderReceipts(node,games,{policy:receiptOrderPolicy,receipts});
+  const order=verifyOrderReceipts(node,games,{policy:receiptOrderPolicy,receipts},scope);
   if(order!=='matched')return pending(slot,order);
   const heroes=await openDota.getHeroes(),leagues=await openDota.getLeagues();
   const writeReason=await db.transaction().setIsolationLevel('serializable').execute(async tx=>{
     await sql`SELECT pg_advisory_xact_lock(hashtextextended(${'playoff-evidence:'+seriesId},0))`.execute(tx);
     const latest=await selection(tx,owner,meeting,played);
     if(selected.status==='selected' && latest.status!=='selected')return latest.reason;
+    if(!registered && JSON.stringify(scope)!==JSON.stringify(await nativeScope(tx,latest,sides)))return 'SCOPE_MAPPING_CHANGED';
+    if(!registered && JSON.stringify(latest)!==JSON.stringify(selected))return 'BINDING_EVIDENCE_CHANGED';
     assert.deepEqual(latest,selected,'series binding changed during collection');
     const {rows:[current]}=await sql`SELECT observation_sha256 FROM journal_provider_result_receipts
       WHERE provider_match_id=${slot}::bigint ORDER BY id DESC LIMIT 1`.execute(tx);
-    assert.equal(current?.observation_sha256,sha(JSON.stringify(obs)),'provider observation changed');
+    if(current?.observation_sha256!==sha(JSON.stringify(obs)))return 'BINDING_EVIDENCE_CHANGED';
     const binding=discover?await savePlayoffBinding(tx,owner,meeting,played,node,index.graph,obs.source,receipts):selected;
     const {rows:series}=await sql`SELECT id FROM series WHERE provider='opendota' AND provider_series_id=${node.seriesId}
       AND best_of=3 AND league_id=${binding.leagueId}::bigint AND least(team_a_id,team_b_id)=least(${binding.teamAId}::bigint,${binding.teamBId}::bigint)
@@ -109,11 +134,11 @@ export async function collectPlayoffEvidence(db,slot,{resultService,readIndex,op
       const evidenceRef='sha256:'+sha(JSON.stringify([obs.source.payloadSha256,index.graph.sha256,receipts[i].sha256]));
       const {rows:priorOrder}=await sql`SELECT 1 FROM match_field_observations WHERE match_id=${map.id}
         AND field_name='context.map_number' AND value=to_jsonb(${i+1}::int) AND review_state='accepted'
-        AND adapter_version='dl30-playoff-order-v1' AND provider_record_id=${String(games[i].id)} AND evidence_ref=${evidenceRef} LIMIT 1`.execute(tx);
+        AND adapter_version=${orderAdapter} AND provider_record_id=${String(games[i].id)} AND evidence_ref=${evidenceRef} LIMIT 1`.execute(tx);
       if(!priorOrder.length)await context.append({matchId:map.id,fact:{field:'map_number',value:i+1},eventAt:null,knownAt:null,
         fetchedAt:new Date(Math.max(...[obs.source.fetchedAt,index.graph.fetchedAt,receipts[i].fetchedAt].map(Date.parse))).toISOString(),
         availability:'retrospective_fact',earliestStage:'post_match',provider:'pandascore-opendota-valve',
-        providerRecordId:String(games[i].id),evidenceRef,adapterVersion:'dl30-playoff-order-v1',reviewState:'accepted'});
+        providerRecordId:String(games[i].id),evidenceRef,adapterVersion:orderAdapter,reviewState:'accepted'});
       const {rows:[{proof}]}=await sql`SELECT verify_training_outcome(${map.id}::bigint,date_trunc('milliseconds',clock_timestamp()),'radiant') AS proof`.execute(tx);
       assert(proof.status==='verified' && proof.outcomeReceiptId===saved.receiptId,'map outcome unverified');
     }

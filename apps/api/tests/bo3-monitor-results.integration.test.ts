@@ -6,11 +6,17 @@ import {seedPredictionScenario} from '../../../tests/helpers/predictions.js';
 import {seedCompletedBo3Maps} from '../../../tests/helpers/scheduled-result.js';
 import {syntheticTargetMatch} from '../../../tests/helpers/schedule-target.js';
 import {JournalResultService} from '../src/modules/scenarios/journal-result-service.js';
-import {reviewMonitorResults,refreshMonitorResults} from '../../../tools/research/review-upcoming-bo3-results.mjs';
+import {OpenDotaClient,ArchiveEvidenceClient} from '../../../packages/ingestion/dist/index.js';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {leagueRosterOriginal} from '../../../packages/ingestion/src/valve/league-lineup-evidence.js';
+import {readMonitorValveIndex,runMonitorResults,reviewMonitorResults,refreshMonitorResults} from '../../../tools/research/review-upcoming-bo3-results.mjs';
 
 const hash=(text:string)=>createHash('sha256').update(text).digest('hex');
 test('reviews two synthetic tournaments against the actual first map and complete series, preserving frozen forecasts',async()=>{
   const {db,close}=await testDatabase();
+  const dir=await mkdtemp(join(tmpdir(),'bo3-valve-test-'));
   try{
     await seedPredictionScenario(db);
     const {rows:[owner]}=await sql<{id:string}>`INSERT INTO app_users(login,password_hash)
@@ -20,14 +26,26 @@ test('reviews two synthetic tournaments against the actual first map and complet
       VALUES(${owner!.id},74,111,71,repeat('a',64),ARRAY[5,6]),(${owner!.id},75,222,71,repeat('b',64),ARRAY[7,8])`.execute(db);
     const clock=Math.floor(Date.now()/1000)-3600;
     const finals=new Map<string,object>();
-    const addMaps:(()=>Promise<string>)[]=[];
+    const maps=new Map<string,object>();
+    const nodes:object[]=[];
+    const infos:{series_id:number;series_type:number;team_id_1:number;team_id_2:number;start_time:number;match_ids:number[]}[]=[];
     for(const i of [0,1]){
       const stage=String(71+i),edition=String(81+i),id=String(1001+i),seriesId=321+i;
       const start=clock+i*1800,iso=(seconds:number)=>new Date((start+seconds)*1000).toISOString();
       const native=await seedCompletedBo3Maps(db,i===1,{seriesId,matchId:String(4100+10*i),start});
       if(!i)await native.addSecondMap();
-      addMaps.push(!i?native.addThirdMap:native.addSecondMap);
+
       const count=i?2:3;
+      const matches=Array.from({length:count},(_,j)=>{
+        const id=4100+i*10+j,first=j===0,won=first && i===1;
+        maps.set(String(id),{match_id:String(id),start_time:start+j*10,duration:1,radiant_win:won,
+          radiant_team_id:first?111:222,dire_team_id:first?222:111,leagueid:77,series_id:seriesId,
+          players:Array.from({length:10},(_,k)=>({player_slot:k<5?k:k+123,hero_id:k+1,account_id:100001+k}))});
+        return {match_id:id,winning_team_id:first && !won?222:111,duration:1};
+      });
+      nodes.push({node_id:i+1,node_type:2,series_id:seriesId,team_id_1:111,team_id_2:222,
+        team_1_wins:2,team_2_wins:count-2,has_started:true,is_completed:true,matches});
+      infos.push({series_id:seriesId,series_type:1,team_id_1:111,team_id_2:222,start_time:start,match_ids:matches.map(m=>m.match_id)});
       const scheduledAt=iso(5),source={fetchedAt:iso(-20),payloadSha256:'d'.repeat(64),
         endpoint:'/dota2/matches/upcoming?sort=scheduled_at,id&page=1&per_page=20'};
       const teamIds=i?['75','74']:['74','75'];
@@ -79,7 +97,32 @@ test('reviews two synthetic tournaments against the actual first map and complet
     });
     expect(await refreshMonitorResults(db,service)).toBe(2);
     expect((await reviewMonitorResults(db)).items.map(r=>r.reason)).toEqual(['SERIES_MAP_MISSING','SERIES_MAP_MISSING']);
-    for(const add of addMaps) await add();
+    const openDota=new OpenDotaClient({maxRequests:10},{fetch:async url=>{
+      const response=url.pathname==='/api/heroes'?Array.from({length:10},(_,i)=>({id:i+1,name:'synthetic_'+i,localized_name:'Synthetic '+i})):
+        url.pathname==='/api/leagues'?[{leagueid:77,name:'Synthetic event',tier:'professional'}]:maps.get(url.pathname.split('/').pop()!);
+      expect(response).toBeDefined();
+      return new Response(JSON.stringify(response));
+    }});
+    let reverse=true,rateLimited=true;
+    const archive=new ArchiveEvidenceClient({maxRequests:6,sleep:async()=>{},raw:async url=>{
+      expect(url.href).toBe(leagueRosterOriginal('77'));
+      const series_infos=infos.map(info=>({...info,match_ids:reverse?[...info.match_ids].reverse():info.match_ids}));
+      return {status:rateLimited?429:200,headers:{},bytes:Buffer.from(JSON.stringify({info:{league_id:77},series_infos,node_groups:[{node_groups:[],nodes}]}))};
+    }});
+    const clients={openDota,async readIndex(league:string){
+      const index=await readMonitorValveIndex(archive,league,dir);
+      expect(hash(await readFile(join(dir,index.graph.sha256+'.json'),'utf8'))).toBe(index.graph.sha256);
+      return index;
+    }};
+    expect((await runMonitorResults(db,{},clients)).mapDelivery?.reason).toBe('archive_rate_limited');
+    rateLimited=false;
+    expect((await runMonitorResults(db,{},clients)).mapDelivery?.reason).toBe('NATIVE_MEMBERSHIP_UNVERIFIED');
+    expect(openDota.requestsUsed).toBe(0);
+    reverse=false;
+    for(let i=0;i<2;i++)expect((await runMonitorResults(db,{},clients)).mapDelivery?.status).toBe('delivered');
+    expect(openDota.requestsUsed).toBe(9);
+    expect((await runMonitorResults(db,{},clients)).mapDelivery).toBeUndefined();
+    expect(openDota.requestsUsed).toBe(9);
     const reviewed=await reviewMonitorResults(db);
     expect(reviewed.items).toMatchObject([{id:'1001',stage:'71',status:'eligible',winnerTeamId:'74',score:[2,1]},
       {id:'1002',stage:'72',status:'late',winnerTeamId:'74',score:[0,2]}]);
@@ -97,5 +140,5 @@ test('reviews two synthetic tournaments against the actual first map and complet
     expect(technical.items[0]).toMatchObject({status:'unverified',reason:'SERIES_TECHNICAL_OR_ADVANTAGE'});
     expect(technical.metrics.n).toBe(0);
     expect((await sql`SELECT * FROM bo3_monitor_forecasts ORDER BY provider_match_id`.execute(db)).rows).toEqual(before);
-  }finally{await close();}
+  }finally{await close();await rm(dir,{recursive:true,force:true});}
 },90000);

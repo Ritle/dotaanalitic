@@ -151,7 +151,7 @@ export async function registerUpcomingBo3Monitor(boss,db,env) {
   await boss.createQueue(resultsQueue,{policy:'singleton',retryLimit:0});
   await boss.work(resultsQueue,async () => {
     const report=await runMonitorResults(db,env);
-    return {forecasts:report.items.length,eligible:report.metrics.n};
+    return {forecasts:report.items.length,eligible:report.metrics.n,...(report.mapDelivery?{mapDelivery:{slot:report.mapDelivery.slot,status:report.mapDelivery.status,reason:report.mapDelivery.reason}}:{})};
   });
   await boss.schedule(resultsQueue,'5,20,35,50 * * * *',{},{singletonKey:resultsQueue});
 }

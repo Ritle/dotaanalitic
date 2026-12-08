@@ -1,4 +1,10 @@
-import {createHash} from 'node:crypto';
+import {createHash,randomUUID} from 'node:crypto';
+import {mkdir,rename,writeFile,rm} from 'node:fs/promises';
+import {join} from 'node:path';
+import {ArchiveEvidenceClient,OpenDotaClient,OpenDotaError,PostgresProviderBudget,ValvePatchError} from '../../packages/ingestion/dist/index.js';
+import {collectBoundSeriesEvidence} from './collect-dl30-playoff-result.mjs';
+import {indexValveGraph} from './dl30-valve-results.mjs';
+import playoff from './dl30-playoff-bo3-policy.json' with {type:'json'};
 import {pathToFileURL} from 'node:url';
 import {createDatabase,sql} from '../../packages/db/dist/index.js';
 import {forecastMetrics} from '../../packages/analytics/dist/forecast-metrics.js';
@@ -63,7 +69,7 @@ async function opening(tx,id,proof,snapshot) {
   return {...clock,status:matched?'eligible':'opening_accounts_differ'};
 }
 
-export async function reviewMonitorResults(db) {
+export async function reviewMonitorResults(db,missing) {
   return db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
     const {rows}=await sql`SELECT f.provider_match_id::text AS id,f.readiness_id::text,f.snapshot_text,f.snapshot_sha256,
         coalesce(s.snapshot_text,p.snapshot_text) AS schedule,coalesce(s.snapshot_sha256,p.snapshot_sha256) AS schedule_sha
@@ -87,6 +93,10 @@ export async function reviewMonitorResults(db) {
       if(!input){items.push({...item,status:'snapshot_invalid'});continue;}
       if(!proof){items.push({...item,status:owners.length===1?'awaiting_result':'owner_unavailable'});continue;}
       if(proof.state!=='verified'){
+        if(missing && proof.state==='provider' && !playoff.slots.includes(row.id) &&
+          ['SERIES_MAP_MISSING','SERIES_MAP_ORDER_UNVERIFIED','CANONICAL_MAPS_UNVERIFIED'].includes(proof.reason)){
+          missing.push({meeting:input.meeting,receiptId:proof.receiptId});
+        }
         items.push({...item,status:'unverified',reason:proof.reason??proof.state,receiptId:proof.receiptId});continue;
       }
       if(!proof.seriesId || keys(proof).some(key=>conflicts.has(key))){items.push({...item,status:'binding_conflict'});continue;}
@@ -134,9 +144,44 @@ export async function refreshMonitorResults(db,service) {
   return count;
 }
 
-export async function runMonitorResults(db,env) {
+function mapClients(db,env){
+  const archive=new ArchiveEvidenceClient({maxRequests:2});
+  const rpm=Number(env.OPENDOTA_RPM_BUDGET??45);
+  const budget=new PostgresProviderBudget(db,{rpm,daily:Number(env.OPENDOTA_DAILY_BUDGET??2000),monthly:Number(env.OPENDOTA_MONTHLY_BUDGET??45000)});
+  return {openDota:new OpenDotaClient({attempts:1,maxRequests:5,requestsPerMinute:rpm,apiKey:env.OPENDOTA_API_KEY},{budget}),
+    readIndex:league=>readMonitorValveIndex(archive,league,env.BO3_MONITOR_EVIDENCE_DIR??'.tools/bo3-monitor-valve')};
+}
+
+export async function readMonitorValveIndex(archive,league,dir){
+  const {bytes,source}=await archive.getCurrentLeagueGraph(league);
+  const digest=sha(bytes),index=indexValveGraph(bytes,{url:source.url,bodySha256:digest,fetchedAt:source.fetchedAt});
+  await mkdir(dir,{recursive:true,mode:0o700});
+  const temp=join(dir,randomUUID()+'.tmp');
+  try{
+    await writeFile(temp,bytes,{flag:'wx',mode:0o600});
+    await rename(temp,join(dir,digest+'.json'));
+  }finally{await rm(temp,{force:true});}
+  return index;
+}
+
+export async function runMonitorResults(db,env,clients){
   if(env.PANDASCORE_API_TOKEN) await refreshMonitorResults(db,new JournalResultService(db,env.PANDASCORE_API_TOKEN));
-  return reviewMonitorResults(db);
+  const missing=[],report=await reviewMonitorResults(db,missing);
+  if(!missing.length)return report;
+  const {rows:[clock]}=await sql`SELECT floor(extract(epoch FROM now())/900)::bigint AS tick`.execute(db);
+  const {meeting,receiptId}=missing[Number(BigInt(clock.tick)%BigInt(missing.length))];
+  const {rows:[receipt]}=await sql`SELECT observation_text,observation_sha256 FROM journal_provider_result_receipts
+    WHERE id=${receiptId} AND provider_match_id=${meeting.providerMatchId}`.execute(db);
+  if(!receipt || sha(receipt.observation_text)!==receipt.observation_sha256)throw Error('Monitor result receipt changed');
+  let result;
+  try{
+    result=await collectBoundSeriesEvidence(db,meeting,JSON.parse(receipt.observation_text),clients??mapClients(db,env));
+  }catch(error){
+    if(!(error instanceof OpenDotaError || error instanceof ValvePatchError) || error.code==='invalid_configuration')throw error;
+    result={slot:meeting.providerMatchId,status:'pending',reason:error.code};
+  }
+  const updated=result.status==='delivered'?await reviewMonitorResults(db):report;
+  return {...updated,mapDelivery:result};
 }
 
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){
