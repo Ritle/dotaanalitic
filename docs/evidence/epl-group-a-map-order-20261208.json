@@ -1,0 +1,91 @@
+{
+  "format": "epl-group-a-retrospective-map-order-v1",
+  "fixture": "1859677",
+  "stage": "22590",
+  "edition": "11267",
+  "league": "19944",
+  "series": "1177200",
+  "firstMapIdentityAnchor": "9127819434",
+  "nativeTeams": [
+    "9948367",
+    "10164236"
+  ],
+  "valveBracketNodes": 0,
+  "samePairBo3": 3,
+  "positions": [
+    {
+      "position": 1,
+      "mapId": "9127819434",
+      "valveSeriesGame": 0,
+      "radiantTeamId": "9948367",
+      "direTeamId": "10164236",
+      "start": "2026-12-08T10:12:24.000Z",
+      "end": "2026-12-08T10:45:37.000Z",
+      "durationSeconds": 1993,
+      "pandaStart": "2026-12-08T10:16:50Z",
+      "pandaEnd": "2026-12-08T11:07:47Z",
+      "overlapSeconds": 1727
+    },
+    {
+      "position": 2,
+      "mapId": "9127927622",
+      "valveSeriesGame": 1,
+      "radiantTeamId": "9948367",
+      "direTeamId": "10164236",
+      "start": "2026-12-08T11:20:31.000Z",
+      "end": "2026-12-08T12:09:19.000Z",
+      "durationSeconds": 2928,
+      "pandaStart": "2026-12-08T11:21:18Z",
+      "pandaEnd": "2026-12-08T12:28:42Z",
+      "overlapSeconds": 2881
+    }
+  ],
+  "stageAuditSha256": "f7386ac2a71acb1c1d2dbb8286128542890ada4d06b379afb65c6ca3274188c2",
+  "protocolBundleSha256": "f609e1a534060f52a770a6cfea16507123ee72e452fcc9371e92f8a344fc44a1",
+  "sources": {
+    "stage": {
+      "provider": "pandascore",
+      "adapterVersion": "pandascore-schedule-audit-v1",
+      "endpoint": "/tournaments/22590/matches?sort=id&per_page=100&page=1",
+      "fetchedAt": "2026-12-08T20:38:14.217Z",
+      "knownAt": null,
+      "payloadSha256": "361f5c2421e9f804b7f9672247ab00d85827fa2e8a1888c67df02d65d319c698",
+      "attempts": 1,
+      "rateLimitRemaining": 974
+    },
+    "league": {
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=19944&delay_seconds=0",
+      "fetchedAt": "2026-12-08T20:37:02.155Z",
+      "payloadSha256": "33d7364eaf899dfbdd79a09c4bee0ffabe03932cb660c677aa520e280074f577",
+      "attempts": 1
+    },
+    "mapList": {
+      "provider": "opendota",
+      "adapterVersion": "opendota-provider-v2",
+      "endpoint": "/leagues/19944/matches",
+      "fetchedAt": "2026-12-08T20:39:24.641Z",
+      "knownAt": null,
+      "payloadSha256": "3f2eba0ea5b59e0436aec74b28a97230781a40181d5b50a6f0425ca95860ae42",
+      "attempts": 1,
+      "rateLimitRemaining": {
+        "minute": 58,
+        "day": 2991,
+        "month": null
+      }
+    },
+    "protocols": [
+      {
+        "url": "https://www.dota2.com/webapi/IDOTA2DPC/GetLeagueMatchMinimal/v001?league_id=19944&match_id=9127819434",
+        "fetchedAt": "2026-12-08T20:55:17.546Z",
+        "payloadSha256": "baee6f6fb79fcb53d1f0c3b4a222d44a44f6b3e0c321a9db2b936164bd082610",
+        "attempts": 1
+      },
+      {
+        "url": "https://www.dota2.com/webapi/IDOTA2DPC/GetLeagueMatchMinimal/v001?league_id=19944&match_id=9127927622",
+        "fetchedAt": "2026-12-08T20:55:18.185Z",
+        "payloadSha256": "38108018dbaefb8520f24478adb471d84e62464e035fc251b21d6f0abd80d1bd",
+        "attempts": 1
+      }
+    ]
+  }
+}
