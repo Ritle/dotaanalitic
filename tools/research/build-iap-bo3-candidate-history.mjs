@@ -67,7 +67,7 @@ export function extendTrialIdentities(parent, trial, accounts, scope, cutoffUs, 
 export async function buildTrialCandidate({prefix,trialSha,parentMaps,addedSeries,addedMaps,accounts,retainedAccounts}) {
   const trial = await packet(prefix+'-bo3-history-trial',trialSha);
   assert.equal(trial.format,prefix+'-bo3-history-trial-v1');
-  assert.equal(trial.database,'pc2_'+prefix+'_history_trial');
+  assert.equal(trial.database,'pc2_'+prefix.replaceAll('-','_')+'_history_trial');
   const [review,inputs,parentBytes] = await Promise.all([
     packet(prefix+'-bo3-history-review',trial.reviewSha),packet(prefix+'-trial-inputs',trial.inputSha),
     readFile(candidatePath(trial.candidateSha)),
