@@ -1,6 +1,6 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import test from 'node:test';
-import {verifyMap,assignSeriesIdentity} from '../../tools/research/prepare-kuala-background-elo-draft.mjs';
+import {verifyMap,assignSeriesIdentity,mergeTrialOwnership} from '../../tools/research/prepare-kuala-background-elo-draft.mjs';
 import {completeSeries} from '../../tools/research/series-five-history.mjs';
 
 const slots=[0,1,2,3,4,128,129,130,131,132].map((player_slot,i)=>({player_slot,account_id:String(i+90)}));
@@ -60,4 +60,39 @@ test('terminal verification rejects an extra map after clinch', ()=>{
   assert.equal(completeSeries(native,3,maps),null);
   const legal=[maps[0],{...maps[1],radiantWon:false},maps[2]];
   assert(completeSeries(native,3,legal));
+});
+
+const trialScope=['90','102644565','140613225'];
+const trialBase=new Map([['90','1']]);
+const trial={
+  format:'bo3-kuala-isolated-identity-trial-v1',database:'pc2_kuala_elo_identity_trial_20261210',
+  sourceDatabase:'dota_analytics_current',workingDatabaseWrites:0,sourceScopeUnchanged:true,eplScopeUnchanged:true,
+  targetOutcomesRead:false,activationAllowed:false,
+  inputs:{identities:'95fa0dec203d8b3219ce89cb54e4ee88b8f3eb4d3dbd1768d0d44ca1fa413f2c',
+    priorDraft:'73a7aa5e06916f594df2efab44b8f335d11b8358869e146e0d5dd1acf60a337b'},
+  approvedAccounts:trialScope.slice(1),
+  applied:[{account:'102644565',alias:'iceice',idempotent:true,playerId:'2'},
+    {account:'140613225',alias:'Cty',idempotent:true,playerId:'3'}],
+  rows:trialScope.map((account,i)=>({account,playerId:String(i+1),status:'verified',observationIds:['proof:'+String(i+1)]}))
+};
+
+test('replays only the two confirmed accounts without changing the prior identity map', ()=>{
+  const merged=mergeTrialOwnership(trialBase,trial,trialScope);
+  assert.deepEqual([...merged],[['90','1'],['102644565','2'],['140613225','3']]);
+  assert.deepEqual([...trialBase],[['90','1']]);
+});
+
+test('rejects a working-database receipt or a different original identity inventory', ()=>{
+  assert.throws(()=>mergeTrialOwnership(trialBase,{...trial,database:'dota_analytics_current'},trialScope),/isolated/);
+  assert.throws(()=>mergeTrialOwnership(trialBase,{...trial,inputs:{...trial.inputs,identities:'bad'}},trialScope),/different original/);
+});
+
+test('rejects changes to unrelated owners and new canonical collisions', ()=>{
+  const changed=structuredClone(trial);
+  changed.rows[0].playerId='88';
+  assert.throws(()=>mergeTrialOwnership(trialBase,changed,trialScope),/unrelated identity/);
+  const collided=structuredClone(trial);
+  collided.rows[2].playerId='2';
+  collided.applied[1].playerId='2';
+  assert.throws(()=>mergeTrialOwnership(trialBase,collided,trialScope),/duplicate canonical/);
 });

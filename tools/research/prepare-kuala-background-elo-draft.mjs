@@ -1,9 +1,10 @@
-﻿import assert from 'node:assert/strict';
+import assert from 'node:assert/strict';
 import {writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {lineup} from './review-earlier-bo3-history.mjs';
 import {completeSeries} from './series-five-history.mjs';
 import {pinned,sha} from './research-inputs.mjs';
+import {trialDatabase} from './trial-kuala-background-identities.mjs';
 
 const DIR='.tools/epl-monitor-preparation/';
 const inputs={
@@ -82,7 +83,34 @@ function index(rows,key,ids){
   return m;
 }
 
-async function prepare(output){
+const confirmedTrialAccounts=new Map([['102644565','iceice'],['140613225','Cty']]);
+export function mergeTrialOwnership(original, trial, scope) {
+  assert(trial.format==='bo3-kuala-isolated-identity-trial-v1'&&trial.database===trialDatabase&&
+    trial.sourceDatabase===databases[0]&&trial.workingDatabaseWrites===0&&
+    trial.sourceScopeUnchanged===true&&trial.eplScopeUnchanged===true&&trial.targetOutcomesRead===false&&
+    trial.activationAllowed===false,'invalid isolated identity proof');
+  assert.equal(trial.inputs.identities,inputs.identities[1],'trial uses a different original snapshot');
+  assert.equal(trial.inputs.priorDraft,'73a7aa5e06916f594df2efab44b8f335d11b8358869e146e0d5dd1acf60a337b');
+  assert.deepEqual(sort(trial.approvedAccounts),sort(confirmedTrialAccounts.keys()),'unexpected trial account scope');
+  assert.deepEqual(sort(trial.applied.map(r=>r.account)),sort(confirmedTrialAccounts.keys()));
+  const found=index(trial.rows,r=>r.account,scope);
+  const owners=new Map(original);
+  for(const [account, row] of found){
+    assert(row.status==='verified'&&id(row.playerId)&&row.observationIds.length,'trial identity unreadable');
+    if(!confirmedTrialAccounts.has(account)){
+      assert.equal(original.get(account),row.playerId,'unrelated identity changed in trial');
+      continue;
+    }
+    const proof=trial.applied.find(r=>r.account===account);
+    assert(!original.has(account)&&proof.playerId===row.playerId&&proof.alias===confirmedTrialAccounts.get(account)&&
+      proof.idempotent===true&&row.observationIds.some(x=>x.startsWith('proof:')),'trial proof mismatch');
+    owners.set(account,row.playerId);
+  }
+  assert.equal(new Set(owners.values()).size,scope.length,'trial introduces a duplicate canonical player');
+  return owners;
+}
+
+async function prepare(output, trialInput){
   const {audit,metadata,valve,open,stratz1,stratz2,identities}=Object.fromEntries(
     await Promise.all(Object.entries(inputs).map(async([k,v])=>[k,await pinned(...v)])));
   const ids=audit.series.flatMap(s=>s.maps.map(m=>m.matchId));
@@ -103,11 +131,13 @@ async function prepare(output){
   assert.equal(identities.inputSha256,inputs.metadata[1]);
   assert.deepEqual(Object.keys(identities.sources),databases);
   const evidence=databases.map(d=>index(identities.sources[d].rows,r=>r.account,accounts));
-  const owners=new Map(accounts.flatMap(a=>{
+  let owners=new Map(accounts.flatMap(a=>{
     const [x,y]=evidence.map(m=>m.get(a));
     return x.status==='verified'&&y.status==='verified'&&id(x.playerId)&&x.playerId===y.playerId&&
       x.observationIds.length&&y.observationIds.length?[[a,x.playerId]]:[];
   }));
+  const trial=trialInput?await pinned(...trialInput):null;
+  if(trial)owners=mergeTrialOwnership(owners,trial,accounts);
   const cutoff=Math.min(...audit.cutoffs.map(r=>Date.parse(r.cutoff)/1000));
   const reports=[], verifiedBackground=[], canonicalMaps=[];
   for(const entry of audit.series){
@@ -140,7 +170,8 @@ async function prepare(output){
   }
   const credited=xs=>xs.filter(m=>[...m.teamA,...m.teamB].some(p=>p.accountId===audit.account)).length;
   const report={format:'bo3-kuala-background-elo-draft-v1',status:'isolated_research_input_not_registered',
-    inputs:Object.fromEntries(Object.entries(inputs).map(([k,[,v]])=>[k,v])),
+    inputs:{...Object.fromEntries(Object.entries(inputs).map(([k,[,v]])=>[k,v])),...(trial?{isolatedIdentityTrial:trialInput[1]}:{})},
+    ...(trial?{identityBasis:'isolated_current_account_proofs',identityTrialDatabase:trial.database}:{}),
     targetCutoffs:audit.cutoffs,historyUse:'conditional_background_only',
     historyOutcomeAvailability:'receipt_observation_not_proof_of_availability_in_2023',
     summary:{verifiedMaps:verifiedBackground.length,canonicalMaps:canonicalMaps.length,
@@ -155,7 +186,8 @@ async function prepare(output){
 }
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  const [output,...more]=process.argv.slice(2);
-  assert(output&&!more.length,'expected a new local draft filename');
-  await prepare(output);
+  const [output,trialPath,trialDigest,...more]=process.argv.slice(2);
+  assert(output&&!more.length&&((!trialPath&&!trialDigest)||(trialPath&&/^[a-f0-9]{64}$/.test(trialDigest??''))),
+    'expected a new local draft filename, optionally followed by trial file and SHA-256');
+  await prepare(output,trialPath?[trialPath,trialDigest]:null);
 }
