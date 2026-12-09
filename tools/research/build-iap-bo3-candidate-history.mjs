@@ -16,33 +16,40 @@ const packet = (kind,digest) => pinned(directory + kind + '-' + digest + '.json'
 const timeUs = value => String(BigInt(Date.parse(value)) * 1000n);
 const members = map => [...map.teamA,...map.teamB];
 
-export function extendTrialIdentities(parent, trial, accounts, scope, cutoffUs) {
-  const previous = verifiedLinks({evidence:parent}).owners;
+export function extendTrialIdentities(parent, trial, accounts, scope, cutoffUs, retainedAccounts = []) {
+  const {owners:previous,proofs:previousProofs} = verifiedLinks({evidence:parent});
   const additions = [], references = [];
   let lastId = parent.reduce((last,proof) => {
     const id = BigInt(proof.playerId);
     return id > last ? id : last;
   }, 0n);
-  assert.equal(new Set(accounts).size,accounts.length);
-  for (const accountId of accounts) {
-    assert(!parent.some(proof=>proof.externalAccountId===accountId), 'Steam32 already exists in parent evidence');
+  const selected = [...accounts,...retainedAccounts];
+  assert.equal(new Set(selected).size,selected.length);
+  const retained = new Set(retainedAccounts);
+  for (const accountId of selected) {
+    const keep = retained.has(accountId);
+    if (keep) assert(previous.has(accountId), 'Retained Steam32 has no verified parent identity');
+    else assert(!parent.some(proof=>proof.externalAccountId===accountId), 'Steam32 already exists in parent evidence');
     const rows = trial.filter(proof=>proof.externalAccountId===accountId);
     const sourceOwners = verifiedLinks({evidence:rows}).owners;
     const sourcePlayerId = sourceOwners.get(accountId);
     assert(sourcePlayerId && rows.every(proof=>proof.status==='verified' && proof.playerId===sourcePlayerId),
       'Trial account has conflicting or incomplete evidence');
-    const playerId = CanonicalPlayerIdSchema.parse(String(++lastId));
-    const evidence = rows.map(({observationId,...row}) => {
+    for (const row of rows) {
       for (const clock of [row.eventAt,row.knownAt,row.fetchedAt]) {
         if (clock !== null) assert(BigInt(timeUs(clock)) < cutoffUs);
       }
-      return {...AccountEvidenceSchema.parse({...row,playerId}),observationId:'trial:' + scope + ':' + observationId};
-    });
+    }
+    const playerId = keep ? previous.get(accountId) : CanonicalPlayerIdSchema.parse(String(++lastId));
+    const evidence = keep ? [] : rows.map(({observationId,...row})=>({
+      ...AccountEvidenceSchema.parse({...row,playerId}),observationId:'trial:' + scope + ':' + observationId,
+    }));
     additions.push(...evidence);
     references.push({accountId,trialPlayerId:sourcePlayerId,candidatePlayerId:playerId,
-      sourceObservationIds:rows.map(proof=>proof.observationId),candidateObservationIds:evidence.map(proof=>proof.observationId)});
+      sourceObservationIds:rows.map(proof=>proof.observationId),
+      candidateObservationIds:keep ? previousProofs.get(accountId) : evidence.map(proof=>proof.observationId)});
   }
-  assert.equal(new Set(references.map(ref=>ref.trialPlayerId)).size,accounts.length,
+  assert.equal(new Set(references.map(ref=>ref.trialPlayerId)).size,selected.length,
     'Trial accounts resolve to the same player');
   const proofIds = new Set(parent.map(proof=>proof.observationId));
   for (const proof of additions) {
@@ -57,13 +64,13 @@ export function extendTrialIdentities(parent, trial, accounts, scope, cutoffUs) 
   return {identities,owners,references};
 }
 
-async function build() {
-  const trial = await packet('iap-bo3-history-trial',trialSha);
-  assert.equal(trial.format,'iap-bo3-history-trial-v1');
-  assert.equal(trial.database,'pc2_iap_history_trial');
-  const [review,inputs,roster,parentBytes] = await Promise.all([
-    packet('iap-bo3-history-review',trial.reviewSha),packet('iap-trial-inputs',trial.inputSha),
-    packet('epl-owner-reviewed-fives',rosterSha),readFile(candidatePath(trial.candidateSha)),
+export async function buildTrialCandidate({prefix,trialSha,parentMaps,addedSeries,addedMaps,accounts,retainedAccounts}) {
+  const trial = await packet(prefix+'-bo3-history-trial',trialSha);
+  assert.equal(trial.format,prefix+'-bo3-history-trial-v1');
+  assert.equal(trial.database,'pc2_'+prefix+'_history_trial');
+  const [review,inputs,parentBytes] = await Promise.all([
+    packet(prefix+'-bo3-history-review',trial.reviewSha),packet(prefix+'-trial-inputs',trial.inputSha),
+    readFile(candidatePath(trial.candidateSha)),
   ]);
   assert.equal(sha(parentBytes),trial.candidateSha);
   assert.equal(inputs.reviewSha,trial.reviewSha);
@@ -71,16 +78,16 @@ async function build() {
   const parent = JSON.parse(gunzipSync(parentBytes));
   assert.equal(parent.format,'epl-bo3-history-candidate-v2');
   assert.equal(parent.usage,'future-window-preparation');
-  assert.equal(parent.maps.length,1396);
+  assert.equal(parent.maps.length,parentMaps);
   const cutoffUs = BigInt(timeUs(trial.evidenceCutoff));
   assert(BigInt(timeUs(parent.evidenceCutoff)) < cutoffUs);
-  const {identities,owners,references} = extendTrialIdentities(parent.identities,trial.identities,incoming,trialSha,cutoffUs);
+  const {identities,owners,references} = extendTrialIdentities(parent.identities,trial.identities,accounts,trialSha,cutoffUs,retainedAccounts);
   const seriesKeys = new Set(parent.maps.map(map=>map.seriesKey));
   const mapIds = new Set(parent.maps.map(map=>map.matchId));
   assert.equal(mapIds.size,parent.maps.length);
   const added = [], byLeague = new Map();
   const sourceMaps = new Map(inputs.files.map(file=>[file.matchId,file]));
-  assert.equal(sourceMaps.size,9);
+  assert.equal(sourceMaps.size,addedMaps);
   for (const group of trial.series) {
     assert(!seriesKeys.has(group.seriesKey));
     seriesKeys.add(group.seriesKey);
@@ -101,7 +108,7 @@ async function build() {
       const sourceFile = sourceMaps.get(matchId);
       assert.equal(sourceFile.seriesKey,group.seriesKey);
       assert.equal(sourceFile.league,audited.league);
-      const protocol = await packet('iap-trial-map-' + matchId,sourceFile.sha256);
+      const protocol = await packet(prefix+'-trial-map-' + matchId,sourceFile.sha256);
       const raw = JSON.parse(protocol.rawBody);
       assert.equal(sha(protocol.rawBody),protocol.source.payloadSha256);
       assert.equal(String(raw.match_id),matchId);
@@ -153,19 +160,26 @@ async function build() {
     membership.push({seriesKey:group.seriesKey,matchIds:audited.valveIds});
     byLeague.set(audited.league,membership);
   }
-  assert.equal(trial.series.length,4);
-  assert.equal(added.length,9);
+  assert.equal(trial.series.length,addedSeries);
+  assert.equal(added.length,addedMaps);
   const maps = [...parent.maps,...added];
-  assert.equal(maps.length,1405);
+  assert.equal(maps.length,parentMaps+addedMaps);
   assert.equal(mapIds.size,maps.length);
+  const provenance = trial.selectionSha
+    ? {selectionSha256:trial.selectionSha,profileSha256ByAccount:Object.fromEntries(trial.profiles.map(p=>[p.accountId,p.profileSha]))}
+    : {profileSha256:trial.profileSha};
   const candidate = {...parent,evidenceCutoff:trial.evidenceCutoff,
     parent:{sha256:trial.candidateSha,evidenceCutoff:parent.evidenceCutoff,admittedMaps:parent.maps.length},
     supplements:[...parent.supplements,...[...byLeague].map(([leagueId,membership])=>({
       leagueId,receiptDatabase:trial.database,trialSha256:trialSha,reviewSha256:trial.reviewSha,
       reserveSha256:review.reserveSha,graphSha256:review.graphs[leagueId].payloadSha256,inputSha256:trial.inputSha,
-      profileSha256:trial.profileSha,identities:references,membership,
+      ...provenance,identities:references,membership,
     }))],identities,maps,
   };
+  return {candidate,parent,added,references,trial};
+}
+
+export async function writeTrialCandidate(candidate,parent) {
   const bytes = gzipSync(Buffer.from(JSON.stringify(candidate)));
   const digest = sha(bytes);
   const path = candidatePath(digest);
@@ -176,14 +190,23 @@ async function build() {
   assert.deepEqual(replay.maps.slice(0,parent.maps.length),parent.maps);
   assert.deepEqual(replay.identities.slice(0,parent.identities.length),parent.identities);
   assert.deepEqual(replay.r2,parent.r2);
+  return {path,sha256:digest,maps:replay.maps.length};
+}
+
+async function build() {
+  const {candidate,parent,added,references,trial} = await buildTrialCandidate({
+    prefix:'iap',trialSha,parentMaps:1396,addedSeries:4,addedMaps:9,accounts:incoming,
+  });
+  const roster = await packet('epl-owner-reviewed-fives',rosterSha);
   const count = (rows,account) => rows.filter(map=>members(map).some(p=>p.accountId===account)).length;
   const team = roster.teams.find(item=>item.providerTeamId==='129891');
   const coverage = team.players.map(([providerPlayerId,account])=>({providerPlayerId,account,
-    before:count(parent.maps,account),added:count(added,account),after:count(replay.maps,account)}));
+    before:count(parent.maps,account),added:count(added,account),after:count(candidate.maps,account)}));
   assert.deepEqual(coverage,trial.coverage);
   assert(coverage.length===5&&coverage.every(p=>p.after>=5));
-  for (const account of ['194979527','221532774']) assert.equal(count(replay.maps,account),count(parent.maps,account));
-  console.log(JSON.stringify({path,sha256:digest,maps:replay.maps.length,addedSeries:trial.series.length,coverage,
+  for (const account of ['194979527','221532774']) assert.equal(count(candidate.maps,account),count(parent.maps,account));
+  const output = await writeTrialCandidate(candidate,parent);
+  console.log(JSON.stringify({...output,addedSeries:trial.series.length,coverage,
     identities:references.map(({accountId,trialPlayerId,candidatePlayerId})=>({accountId,trialPlayerId,candidatePlayerId}))},null,2));
 }
 
