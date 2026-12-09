@@ -10,18 +10,20 @@ const root=new URL('../../',import.meta.url);
 const run=promisify(execFile);
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const scorePath='tools/research/bo3-canonical-elo-development.mjs';
+const candidatePath='tools/research/score-bo3-account-group-candidate.mjs';
 const pins={
   referenceCommit:'bf30e52f00e450baae3accc695cfd78e7eca3779',
   referenceScore:'ed35c18a1ebd48934defd9aef99e6aea3fb3edc15249d410c9b5b9a2156d2a7f',
   worktreeScore:'66d9ff0bd8a5e70689ff28af8adacc87b9f1628e9ed6ae78eb35c3f2509942e2',
-  grouping:'efecd590f8893ad7b47a4aede7c71149b35318b46dd02fc1a2306679b8d2f12e',
+  grouping:'2eefce33da3e02eb541a30d596c61edfd6d000cd952b7481ab9e4c6ac2f83295',
+  groupedScorer:'e9e6d035e2eb5691e1ffc9ecb6d250de07e4b912ba8662b703023f8a421f0e39',
   rolling:'8ba858256b1fd1f04cac756b897660ef8f45519c5fb56525cc4267c4c5974484',
   weighting:'5615d48cf7cd06ae6275c4c2ef83f6148c4bfb6ab0592de1e85bfa4377b32267',
   v1Elo:'601c4e696d496b04bc8b57fa3c367f34385688a849692f2a8303d32a44709ba3',
   v1Policy:'72d353e52f1ac3ccB553006173e90caf5b0e3015c5557e191a6ab5924ade4cd3'.toLowerCase(),
 };
 const sources={
-  worktreeScore:scorePath,grouping:'tools/research/bo3-account-groups.mjs',
+  grouping:'tools/research/bo3-account-groups.mjs',groupedScorer:candidatePath,
   rolling:'tools/research/bo3-rolling-core.mjs',weighting:'tools/research/bo3-player-history-contract.mjs',
   v1Elo:'packages/prediction/dist/v1-candidate.js',v1Policy:'packages/prediction/dist/v1-features.js',
 };
@@ -30,21 +32,31 @@ async function requireSameSources() {
     assert.equal(sha(await readFile(new URL(path,root))),pins[name],'source changed: '+name);
   }));
 }
+function moduleUrl(bytes,url,overrides=new Map()) {
+  const relocated=bytes.toString('utf8').replace(/(\bfrom\s+)(['"])(\.[^'"\r\n]+)\2/g,
+    (_,lead,quote,path)=>lead+quote+(overrides.get(path)??new URL(path,url).href)+quote);
+  return 'data:text/javascript;base64,'+Buffer.from(relocated).toString('base64');
+}
 async function loadKernels(){
   await requireSameSources();
   const {stdout:bytes}=await run('git',['show',pins.referenceCommit+':'+scorePath],
     {cwd:root,windowsHide:true,encoding:'buffer',maxBuffer:5*1024*1024});
   assert.equal(sha(bytes),pins.referenceScore,'reference score changed');
-  // Execute the pinned source with the same dependencies as the working copy. Only resolve relative imports.
   const sourceUrl=new URL(scorePath,root);
-  const relocated=bytes.toString('utf8').replace(/(\bfrom\s+)(['"])(\.[^'"\r\n]+)\2/g,
-    (_,lead,quote,path)=>lead+quote+new URL(path,sourceUrl).href+quote);
-  const [reference,working]=await Promise.all([
-    import('data:text/javascript;base64,'+Buffer.from(relocated).toString('base64')),import(sourceUrl.href),
+  const checkoutBytes=await readFile(sourceUrl);
+  const observedBaseSha=sha(checkoutBytes);
+  assert(observedBaseSha===pins.worktreeScore||checkoutBytes.toString('utf8').replace(/\r\n/g,'\n')===bytes.toString('utf8'),
+    'working base is neither the audited branch nor the reference');
+  const referenceUrl=moduleUrl(bytes,sourceUrl);
+  const groupedUrl=new URL(candidatePath,root);
+  const groupedWithReference=moduleUrl(await readFile(groupedUrl),groupedUrl,
+    new Map([['./bo3-canonical-elo-development.mjs',referenceUrl]]));
+  const [reference,working,portable]=await Promise.all([
+    import(referenceUrl),import(groupedUrl.href),import(groupedWithReference),
   ]);
   assert.equal(typeof reference.score,'function');
-  assert.equal(typeof working.score,'function');
-  return {reference:reference.score,working:working.score};
+  return {reference:reference.score,working:working.scoreBo3WithConfirmedAccounts,
+    portable:portable.scoreBo3WithConfirmedAccounts,observedBaseSha};
 }
 
 const side=(start,accountBase)=>Array.from({length:5},(_,i)=>({playerId:String(start+i),accountId:String(accountBase+i)}));
@@ -77,7 +89,7 @@ function rejection(action,message) {
   assert.fail('expected a rejected link or history');
 }
 export async function compareBo3AccountGrouping(){
-  const {reference,working}=await loadKernels();
+  const {reference,working,portable,observedBaseSha}=await loadKernels();
   let identical=0,eligible=0,unavailable=0;
   for(const size of [0,4,5,6,9,10,12,16]) for(const seed of [0,1,2]) {
     for(const pattern of ['single','alternating']) for(const sideOrder of ['forward','reverse']) {
@@ -87,6 +99,7 @@ export async function compareBo3AccountGrouping(){
       const ref=reference(h,input);
       assert.deepEqual(working(h,input),ref,'difference with default disabled grouping');
       assert.deepEqual(working(h,input,[]),ref,'difference with explicit empty link set');
+      assert.deepEqual(portable(h,input,[]),ref,'difference when using the pinned base directly');
       identical++;
       if(ref.candidate===null) unavailable++; else eligible++;
     }
@@ -102,6 +115,7 @@ export async function compareBo3AccountGrouping(){
   assert.equal(regular.candidate,null);
   assert.equal(alternateRegular.candidate,null);
   const sparseLinked=working(sparse,target,[link]),altLinked=working(sparse,replacement,[link]);
+  assert.deepEqual(portable(sparse,target,[link]),sparseLinked,'grouped scorer depends on dirty base');
   const sparseCombined=projection(sparseLinked);
   assert.equal(sparseCombined.completedMaps,6);
   assert.equal(typeof sparseCombined.candidate,'number');
@@ -125,26 +139,24 @@ export async function compareBo3AccountGrouping(){
     explicitMismatch:rejection(()=>working(sparse,{...target,teamA:[{...alternate,playerId:'31'},...a.slice(1)]},[link]),/evidence disagree/),
   };
 
-  // Document a missing check without modifying or implicitly approving the working implementation.
-  const unspecified={...alternate,accountId:'199'};
-  const unexpected=working(sparse,{...target,teamA:[unspecified,...a.slice(1)]},[link]);
-  const observedUnlistedAccount={accepted:unexpected.candidate!==null,rawAccount:player(unexpected).accountId,
-    completedMaps:player(unexpected).completedMaps,matchesConfirmedVariant:unexpected.candidate===sparseLinked.candidate};
-  assert(observedUnlistedAccount.accepted&&observedUnlistedAccount.matchesConfirmedVariant);
-  assert.equal(observedUnlistedAccount.rawAccount,'199');
-  const unlistedHistory=sparse.map((m,i)=>i===1?{...m,teamA:[unspecified,...m.teamA.slice(1)]}:m);
-  const unexpectedHistory=projection(working(unlistedHistory,target,[link]));
-  assert.deepEqual(unexpectedHistory,sparseCombined,'unlisted account contributed to frozen features');
+  for (const [i,selected] of [[0,target],[1,replacement]]) {
+    const unspecified={...selected.teamA[0],accountId:'199'};
+    blockers['unlistedSelectedSteam32'+i]=rejection(()=>working(sparse,{...selected,
+      teamA:[unspecified,...selected.teamA.slice(1)]},[link]),/unconfirmed Steam32/);
+    const unlistedHistory=sparse.map((m,j)=>j===i?{...m,teamA:[unspecified,...m.teamA.slice(1)]}:m);
+    blockers['unlistedHistorySteam32'+i]=rejection(()=>working(unlistedHistory,target,[link]),/unconfirmed Steam32/);
+  }
   assert.equal(JSON.stringify({sparse,enough,target,replacement,link}),untouched,'scoring mutated an input');
 
   await requireSameSources();
-  return {format:'bo3-account-grouping-parity-synthetic-v1',syntheticOnly:true,deployable:false,
-    independentEvaluation:false,inputs:pins,disabled:{identical,eligible,unavailable},
+  assert.equal(sha(await readFile(new URL(scorePath,root))),observedBaseSha,'working base changed during audit');
+  return {format:'bo3-account-grouping-parity-synthetic-v2',syntheticOnly:true,deployable:false,
+    independentEvaluation:false,inputs:{...pins,observedBaseSha},disabled:{identical,eligible,unavailable},
     linked:{splitHistoryBefore:{primary:regular,alternate:alternateRegular},after:sparseCombined,
       preservesSelectedSteam32:true,aliasScoreIdentical:true,alreadyEligible:{before:enoughRegular,after:enoughCombined}},
-    rejected:blockers,finding:{code:'UNLISTED_STEAM32_ACCEPTED_BY_PLAYER_ID',selectedSlot:observedUnlistedAccount,
-      historySlotContributedIdenticalFeatures:true,scope:'low_level_score_with_explicit_links_not_provider_capture'},
-    recommendation:'retain_reference_until_strict_account_evidence_and_independent_evaluation'};
+    rejected:blockers,finding:{code:'UNLISTED_STEAM32_REJECTED',selectedSlots:2,historySlots:2,
+      scope:'synthetic_research_path_not_provider_capture'},
+    recommendation:'retain_registered_reference_and_validate_grouping_in_separate_future_window'};
 }
 
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
