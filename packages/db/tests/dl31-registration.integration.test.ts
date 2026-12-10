@@ -14,7 +14,8 @@ import {testDatabase} from '../../../tests/helpers/postgres.js';
 import {requiredRegistrationCode} from '../../../tools/research/conditional-registration.mjs';
 import {sha} from '../../../tools/research/exposure-ledger-core.mjs';
 import {prepareDl31OwnerReview,reviewDl31Registration} from '../../../tools/research/prepare-dl31-registration.mjs';
-import {makeDl31SyntheticCapture,pc2R4ReviewArgs} from '../../../tests/fixtures/dl31-synthetic-schedule.mjs';
+import {makeDl31SyntheticCapture,pc2R4ReviewArgs,withSyntheticPcExposure} from '../../../tests/fixtures/dl31-synthetic-schedule.mjs';
+import {readDl31Registration} from '../../../tools/research/reconcile-dl31-final-slots.mjs';
 import {dl31ReceiptStatus,registerDl31} from '../../../tools/research/register-dl31.mjs';
 import {sql} from '../dist/index.js';
 
@@ -171,6 +172,61 @@ it('rechecks new local history after the plan was committed',async () => {
   })).rejects.toThrow('dl31_inventory_changed');
   expect(await dl31ReceiptStatus(database.db)).toMatchObject({status:'not_registered'});
 });
+
+it.skipIf(!process.env.DL31_TEST_R4_INTAKE)('persists and reads back the union with fresh PC exclusions',async () => {
+  const intake = process.env.DL31_TEST_R4_INTAKE!;
+  const at = '2027-01-19T13:06:00.000Z';
+  await clock(at);
+  const directory = await mkdtemp(join(tmpdir(),'dl31-fresh-exclusions-'));
+  try {
+    const slots = Array.from({length:25},(_,index) => String(8000000+index));
+    const schedule = await makeDl31SyntheticCapture(directory,slots);
+    const scheduleArgs = [directory,await schedule.save()];
+    const [candidate,pc1Path,,peer,peerSha] = pc2R4ReviewArgs([]);
+    const baseline = await prepareDl31OwnerReview(pc2R4ReviewArgs(scheduleArgs,intake),at);
+    expect(baseline.status).toBe('awaiting_owner_review');
+    const extra = {
+      mapIds:['9007199254740993'],
+      openDotaSeriesIds:['9007199254740995'],
+      pandaScoreMeetingIds:['8000040','8000041'],
+    };
+    const original = JSON.parse(baseline.inventoryText);
+    const expected = Object.fromEntries(Object.entries(extra).map(([field,ids]) => {
+      const previous: string[] = original[field];
+      expect(ids.every(id => !previous.includes(id)),field+' fixture already present').toBe(true);
+      return [field,[...previous,...ids].sort()];
+    }));
+    const expectedText = JSON.stringify(expected);
+    const underlying = JSON.parse(await readFile(pc1Path,'utf8'));
+    const updated = withSyntheticPcExposure(underlying,extra,baseline.evidence!.pcReviews.peer.capturedAt);
+    const reportName = 'synthetic-fresh-exposure.json';
+    const reportSha = await schedule.put(reportName,updated);
+    const args = [...scheduleArgs,candidate,join(directory,reportName),reportSha,peer,peerSha,intake];
+    const review = await prepareDl31OwnerReview(args,at);
+    expect(review.status).toBe('awaiting_owner_review');
+    expect(review.inventoryText).toBe(expectedText);
+    expect(review.evidence!.exclusionUnionSha256).toBe(sha(expectedText));
+    expect(review.evidence!.exclusionUnionSha256).not.toBe(baseline.evidence!.exclusionUnionSha256);
+
+    const digest = review.digest!;
+    const result = spawnSync(process.execPath,[
+      'tools/research/register-dl31.mjs','register-owner-approved',owner,digest,...args,
+    ],{env:{...process.env,DATABASE_URL:database.url},encoding:'utf8',timeout:120_000});
+    expect(result.error).toBeUndefined();
+    expect(result.status,result.stderr).toBe(0);
+    const receipt = JSON.parse(result.stdout);
+    expect(receipt).toMatchObject({status:'registered',receiptSha256:digest,observedAt:at,
+      activationAllowed:false,collectionAllowed:false});
+
+    const plans = await sql<{digest:string;inventory_text:string}>`SELECT digest,inventory_text FROM dl31_registration_plans`.execute(database.db);
+    expect(plans.rows).toEqual([{digest,inventory_text:expectedText}]);
+    const registration = await readDl31Registration(database.db,digest);
+    expect(registration.inventory).toEqual(expected);
+    expect(registration.evidence.exclusionUnionSha256).toBe(sha(expectedText));
+    expect(registration.evidence.pcReviews.local.sha256).toBe(reportSha);
+    expect(await dl31ReceiptStatus(database.db)).toEqual(receipt);
+  } finally { await rm(directory,{recursive:true,force:true}); }
+},180_000);
 
 it('archives one exact response only for a committed receipt and the registered league',async () => {
   const plan = await fixture(), operationId = randomUUID();

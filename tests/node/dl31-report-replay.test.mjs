@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import test from 'node:test';
 import {bindingV2Sha as sha} from '../../tools/research/conditional-tournament-binding-v2.mjs';
-import {makeDl31SyntheticCapture,pc2R4ReviewArgs} from '../fixtures/dl31-synthetic-schedule.mjs';
+import {makeDl31SyntheticCapture,pc2R4ReviewArgs,withSyntheticPcExposure} from '../fixtures/dl31-synthetic-schedule.mjs';
 import {prepareDl31OwnerReview} from '../../tools/research/prepare-dl31-registration.mjs';
 
 async function capture(t,meetingIds = ['1','2']) {
@@ -116,11 +116,9 @@ test('compare-exclusions counts only added IDs in their own namespaces', {
   assert.deepEqual(unchanged.addedCounts,{mapIds:0,openDotaSeriesIds:0,pandaScoreMeetingIds:0});
   const syntheticId = '9007199254740993';
   const mapId = source.mapIds[0];
-  const report = {...source,mapIds:[...source.mapIds,syntheticId],
-    seriesKeys:[...source.seriesKeys,JSON.stringify(['opendota',mapId]),JSON.stringify(['pandascore',mapId]),
-      JSON.stringify(['pandascore',syntheticId])],
-    summary:{maps:source.summary.maps+1,openDotaSeries:source.summary.openDotaSeries+1,
-      pandaScoreSeries:source.summary.pandaScoreSeries+2}};
+  const report = withSyntheticPcExposure(source,{
+    mapIds:[syntheticId],openDotaSeriesIds:[mapId],pandaScoreMeetingIds:[mapId,syntheticId],
+  });
   const changed = await check(report);
   assert.equal(changed.status,'new_ids_found');
   assert.deepEqual(changed.addedCounts,{mapIds:1,openDotaSeriesIds:1,pandaScoreMeetingIds:2});
@@ -209,16 +207,8 @@ test('PC2 restored r4 blocks a newly exposed fixture during full preparation', {
       openDotaSeriesIds:['9007199254740995'],
       pandaScoreMeetingIds:[syntheticIds[12],'8000040'],
     };
-    const updatedReport = JSON.parse(await readFile(pc1Path,'utf8'));
-    updatedReport.capturedAt = preflight.result.pcReviews.peer.capturedAt;
-    updatedReport.mapIds.push(...extra.mapIds);
-    updatedReport.seriesKeys.push(
-      ...extra.openDotaSeriesIds.map(id => JSON.stringify(['opendota',id])),
-      ...extra.pandaScoreMeetingIds.map(id => JSON.stringify(['pandascore',id])),
-    );
-    updatedReport.summary.maps += extra.mapIds.length;
-    updatedReport.summary.openDotaSeries += extra.openDotaSeriesIds.length;
-    updatedReport.summary.pandaScoreSeries += extra.pandaScoreMeetingIds.length;
+    const updatedReport = withSyntheticPcExposure(JSON.parse(await readFile(pc1Path,'utf8')),
+      extra,preflight.result.pcReviews.peer.capturedAt);
     const name = 'synthetic-fresh-exposure.json';
     const digest = await clean.put(name,updatedReport);
     const reportPath = join(clean.directory,name);

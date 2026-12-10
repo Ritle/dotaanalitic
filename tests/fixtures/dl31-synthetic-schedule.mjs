@@ -63,3 +63,15 @@ export function pc2R4ReviewArgs(schedule,...packageArgs) {
     '.tools/pc2-h2-local-exposure-20261211.json','60eae30a0958003cbe238ea64c5c2e7d68262cd7bd1abd5ccc035307ff5feb1f',
     ...packageArgs];
 }
+
+export function withSyntheticPcExposure(report,extra,capturedAt=report.capturedAt) {
+  return {...report,capturedAt,mapIds:[...report.mapIds,...extra.mapIds],seriesKeys:[
+    ...report.seriesKeys,
+    ...extra.openDotaSeriesIds.map(id => JSON.stringify(['opendota',id])),
+    ...extra.pandaScoreMeetingIds.map(id => JSON.stringify(['pandascore',id])),
+  ],summary:{
+    maps:report.summary.maps+extra.mapIds.length,
+    openDotaSeries:report.summary.openDotaSeries+extra.openDotaSeriesIds.length,
+    pandaScoreSeries:report.summary.pandaScoreSeries+extra.pandaScoreMeetingIds.length,
+  }};
+}
