@@ -1,0 +1,57 @@
+{
+  "format": "bo3-early-2027-format-evidence-v1",
+  "reviewedOnMoscowDate": "2026-12-10",
+  "dreamLeague31": {
+    "dates": ["2027-01-20", "2027-01-31"],
+    "official": "https://pro.eslgaming.com/tour/2026/09/introducing-dotas-ept-season-26-27/",
+    "officialTeams": 16,
+    "officialStructure": "one_group_stage_then_double_elimination",
+    "detailedFormatSecondary": "https://liquipedia.net/dota2/DreamLeague/31",
+    "scenario": {
+      "groups": 2,
+      "teamsPerGroup": 8,
+      "groupsBestOf": 3,
+      "playoffStartsUpper": 8,
+      "playoffStartsLower": 4,
+      "playoffGrandFinalBestOf": 5
+    }
+  },
+  "blastSlamX": {
+    "dates": ["2027-02-16", "2027-02-28"],
+    "officialFormat": "https://blast.tv/dota/news/blast-slam-2027-news",
+    "officialBracket": "https://blast.tv/dota/tournaments/blast-slam-x/series",
+    "officialBracketBodySha256": "df89dbd0af5d3d344c578b3e11a03567b879d428fb9654af9e9eb035b71c4e7c",
+    "publishedSlotCounts": {
+      "groupA": 5,
+      "groupB": 5,
+      "groupC": 5,
+      "groupD": 5,
+      "seeding": 2,
+      "lastChance": 2,
+      "playoffsBeforeGrandFinal": 9,
+      "grandFinal": 1
+    },
+    "officialBo3Stages": ["groupA", "groupB", "groupC", "groupD", "playoffsBeforeGrandFinal"],
+    "officialGrandFinalBestOf": 5,
+    "secondaryBo3Stages": ["seeding", "lastChance"],
+    "secondaryFormats": "https://lodigank.com/dota-2/blast-slam/",
+    "lockout": true
+  },
+  "fissure": {
+    "officialCalendar": "https://fissure.pro/news/announcing-our-dota-2-tournament-dates-for-2027",
+    "windows": [["2027-01-09", "2027-01-17"], ["2027-02-05", "2027-02-14"]],
+    "publicBo3Counts": [null, null],
+    "tier1StageBindingVerified": false
+  },
+  "pglMarchReserve": {
+    "dates": ["2027-03-02", "2027-03-14"],
+    "calendar": "https://www.pglesports.com/events/",
+    "crosscheckDates": "https://1vx.gg/esports/tournament/pgl-wallachia-season-10",
+    "previousEditionOfficialFormat": "https://www.pglesports.com/dota2/wallachia-s9-2026/",
+    "scenarioSwissRounds": [8, 8, 8, 6, 3],
+    "scenarioPlayoffStartsUpper": 8,
+    "confirmedBo3Count": null
+  },
+  "eventAndFixtureIdsReconciledWithR2": false,
+  "outcomesRead": false
+}
