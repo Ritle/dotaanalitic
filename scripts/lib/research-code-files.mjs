@@ -7,12 +7,12 @@ const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const maxManifestBytes = 2 * 1024 * 1024;
 
 /** Keep legacy references readable; large inventories use one immutable file reference. */
-export async function researchCodeReferences(root, files) {
+export async function researchCodeReferences(root, files, directLimit = 256) {
  if (!Array.isArray(files) || files.length < 1 || files.length > 4096) throw Error('research_code_inventory_limit');
  for (let offset = 0; offset < files.length; offset += 256) ResearchExecutionCodeSchema.parse(files.slice(offset, offset + 256));
  if (new Set(files.map(file => file.path)).size !== files.length) throw Error('research_code_duplicate_path');
  const ordered = [...files].sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
- if (ordered.length <= 256) return ResearchExecutionCodeSchema.parse(ordered);
+ if (ordered.length <= directLimit) return ResearchExecutionCodeSchema.parse(ordered);
  const bytes = Buffer.from(JSON.stringify({ schemaVersion: 1, format: 'research-executable-file-manifest-v1', files: ordered }) + '\n');
  if (bytes.length > maxManifestBytes) throw Error('research_code_inventory_limit');
  const sha256 = digest(bytes);

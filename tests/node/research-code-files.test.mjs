@@ -21,6 +21,16 @@ test('legacy code inventories remain direct references without creating an artif
  assert.deepEqual(await researchCodeReferences(root, inventory), inventory);
  assert.deepEqual(await readdir(root), []);
 }));
+test('Elo exports keep twelve direct references and bind larger inventories in a single manifest', () => temporary(async root => {
+ const inventory = files(12);
+ assert.deepEqual(await researchCodeReferences(root, inventory, 12), inventory);
+ inventory.push({ path: 'packages/db/migrations/103_account_evidence_local_receipts.sql', sha256: 'b'.repeat(64) });
+ const refs = await researchCodeReferences(root, inventory, 12);
+ assert.equal(refs.length, 1);
+ const bytes = await readFile(path.join(root, refs[0].path));
+ assert.equal(createHash('sha256').update(bytes).digest('hex'), refs[0].sha256);
+ assert.deepEqual(JSON.parse(bytes).files, [...inventory].sort((a,b) => a.path.localeCompare(b.path)));
+}));
 test('large code inventory retains every file under a verified immutable SHA and exact retries reuse it', () => temporary(async root => {
  const inventory = files(264), references = await researchCodeReferences(root, inventory);
  assert.equal(references.length, 1);

@@ -1,5 +1,7 @@
 import { open, readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { researchCodeReferences } from './lib/research-code-files.mjs';
 import { createDatabase, ResearchEloRepository, evaluateResearchElo } from '../packages/db/dist/index.js';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 async function bounded(path, limit) {
@@ -27,9 +29,11 @@ try {
     const paths = ['packages/db/dist/research-elo.js', 'packages/db/dist/research-elo-repository.js',
       'packages/db/dist/identity.js', 'packages/db/dist/identity-repository.js', 'packages/db/dist/outcome-verifier.js',
       'packages/db/dist/dataset-splits.js', 'packages/db/dist/temporal.js', 'packages/contracts/dist/research-elo.js',
-      'packages/analytics/dist/elo.js', 'scripts/research-elo.mjs',
-      'packages/db/migrations/012_verified_dataset_boundary.sql', 'packages/db/migrations/018_outcome_verifier.sql'];
-    const code = await Promise.all(paths.map(async path => ({ path, sha256: digest(await readFile(new URL('../' + path, import.meta.url))) })));
+      'packages/analytics/dist/elo.js', 'scripts/research-elo.mjs', 'scripts/lib/research-code-files.mjs',
+      'packages/db/migrations/012_verified_dataset_boundary.sql', 'packages/db/migrations/018_outcome_verifier.sql',
+      'packages/db/migrations/103_account_evidence_local_receipts.sql'];
+    const files = await Promise.all(paths.map(async path => ({ path, sha256: digest(await readFile(new URL('../' + path, import.meta.url))) })));
+    const code = await researchCodeReferences(fileURLToPath(new URL('../', import.meta.url)), files, 12);
     db = createDatabase(process.env.DATABASE_URL);
     result = await new ResearchEloRepository(db).export(input, code);
   } else result = evaluateResearchElo(input);

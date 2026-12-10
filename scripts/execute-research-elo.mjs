@@ -21,7 +21,7 @@ async function read(path, limit, expected, raw = false) {
     return raw ? { text, data } : data;
   } finally { await file.close(); }
 }
-async function codeManifest() {
+async function codeManifest(directLimit) {
   const paths = ['scripts/execute-research-elo.mjs', 'scripts/research-journal.mjs', 'scripts/lib/research-evidence-files.mjs',
     'scripts/lib/evaluation-discovery-files.mjs', 'scripts/lib/evaluation-detail-files.mjs', 'scripts/lib/research-code-files.mjs', 'package.json', 'pnpm-lock.yaml'];
   for (const directory of ['packages/contracts/dist', 'packages/analytics/dist', 'packages/db/dist', 'packages/ingestion/dist', 'packages/db/migrations']) {
@@ -29,7 +29,7 @@ async function codeManifest() {
       if (name.endsWith('.js') || name.endsWith('.sql')) paths.push(directory + '/' + name.replaceAll('\\', '/'));
   }
   const files = await Promise.all(paths.sort().map(async path => ({ path, sha256: sha(await readFile(new URL('../' + path, import.meta.url))) })));
-  return { files, references: await researchCodeReferences(fileURLToPath(new URL('../', import.meta.url)), files) };
+  return researchCodeReferences(fileURLToPath(new URL('../', import.meta.url)), files, directLimit);
 }
 const [mode, planPath, planSha, priorPath, discoveryPath, ...rest] = process.argv.slice(2);
 if (!planPath || !/^[a-f0-9]{64}$/.test(planSha ?? '') || !priorPath || !discoveryPath ||
@@ -62,22 +62,17 @@ try {
     if (mode === 'capture') {
       const evidence = await readResearchEvidence(rest[0], rest[1], planSha);
       if (!process.env.DATABASE_URL) throw Error('execution_database_required');
-      const code = await codeManifest();
-      // Legacy snapshot keeps 12 direct references; the outer envelope also binds the full file inventory.
-      const snapshotCode = code.files.filter(c => ['packages/db/dist/research-elo.js', 'packages/db/dist/research-elo-repository.js',
-        'packages/db/dist/identity.js', 'packages/db/dist/identity-repository.js', 'packages/db/dist/outcome-verifier.js',
-        'packages/db/dist/dataset-splits.js', 'packages/db/dist/temporal.js', 'packages/contracts/dist/research-elo.js',
-        'packages/analytics/dist/elo.js', 'scripts/execute-research-elo.mjs',
-        'packages/db/migrations/012_verified_dataset_boundary.sql', 'packages/db/migrations/018_outcome_verifier.sql'].includes(c.path));
+      // Reuse the full code inventory, including the receipt migration, within the snapshot's 12-reference limit.
+      const snapshotCode = await codeManifest(12);
       db = createDatabase(process.env.DATABASE_URL);
       const snapshot = await new ResearchEloRepository(db).export(researchExecutionRequest(plan), snapshotCode);
-      artifact = freezeEvidenceResearchExecution(plan, snapshot, new Date().toISOString(), code.references, evidence.files, evidence.ledger, evidence.batches);
+      artifact = freezeEvidenceResearchExecution(plan, snapshot, new Date().toISOString(), snapshotCode, evidence.files, evidence.ledger, evidence.batches);
     } else {
       const { data: capture, text: captureText } = await read(rest[0], 67108864, rest[1], true);
       const evidence = await loadResearchEvidence(capture?.evidence, planSha);
       const revision = mode === 'revise' ? ResearchJournalRevisionSchema.parse(await read(rest[2], 65536, rest[3])) : null;
       if (!process.env.DATABASE_URL) throw Error('execution_database_required');
-      const { references: scorerCode } = await codeManifest();
+      const scorerCode = await codeManifest();
       const { canonicalContextJson } = await import('../packages/db/dist/index.js');
       // Reserve output before computing; a later disk failure is recoverable from the committed journal.
       destination = await open(rest.at(-1), 'wx');

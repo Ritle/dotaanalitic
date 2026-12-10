@@ -10,15 +10,20 @@ import { OpenDotaClient, IngestionService } from '../../ingestion/src/index.js';
 import { researchFixture, date, sourceTime } from './research-elo-fixtures.js';
 let database: Awaited<ReturnType<typeof testDatabase>>;
 const request = researchFixture().request, code = researchFixture().code;
-const read = () => new ResearchEloRepository(database.db, true).export(request, code);
+const read = (snapshotAt = request.snapshotAt) => new ResearchEloRepository(database.db, true).export({ ...request, snapshotAt }, code);
+// The public request uses milliseconds. Cross a full millisecond after the most recent database write.
+const databaseTime = async () => (await sql<{ t: Date }>`SELECT clock_timestamp() AS t FROM pg_sleep(0.002)`.execute(database.db)).rows[0]!.t.toISOString();
+let beforeTenthProof: Awaited<ReturnType<typeof read>>;
 beforeAll(async () => {
   database = await testDatabase();
   await sql`INSERT INTO teams(id,name,opendota_team_id) VALUES (11,'Synthetic A',111),(22,'Synthetic B',222)`.execute(database.db);
   const identity = new IdentityRepository(database.db);
+  const confirm = (i: number) => identity.appendAccountEvidence({ playerId: String(i + 101), externalAccountId: String(i + 10001),
+    provider: 'opendota', status: 'verified', eventAt: null, knownAt: sourceTime, fetchedAt: sourceTime,
+    source: 'synthetic-only', evidenceRef: 'synthetic:e0' });
   for (let i = 0; i < 10; i++) {
     await sql`INSERT INTO players(id,nickname) VALUES (${String(i + 101)},'Synthetic research player')`.execute(database.db);
-    await identity.appendAccountEvidence({ playerId: String(i + 101), externalAccountId: String(i + 10001), provider: 'opendota',
-      status: 'verified', eventAt: null, knownAt: sourceTime, fetchedAt: sourceTime, source: 'synthetic-only', evidenceRef: 'synthetic:e0' });
+    if (i < 9) await confirm(i);
   }
   for (let n = 1; n <= 6; n++) {
     const series = (await sql<{ id: string }>`INSERT INTO series(team_a_id,team_b_id,provider,provider_series_id)
@@ -33,6 +38,9 @@ beforeAll(async () => {
     await new IngestionService(database.db, client).ingest(payload.match_id);
     await sql`UPDATE matches SET series_id=${series},data_revision=data_revision+1 WHERE id=${payload.match_id}`.execute(database.db);
   }
+  beforeTenthProof = await read(await databaseTime());
+  await confirm(9);
+  request.snapshotAt = await databaseTime();
 }, 30000);
 afterAll(async () => { await database?.close(); }, 30000);
 async function counts() {
@@ -83,6 +91,16 @@ it('an earlier snapshot cannot consume late imports even under the explicitly re
   expect(evaluateResearchElo(result)).toMatchObject({ status: 'unavailable', metrics: null, summary: { eligibleMaps: 0 } });
 });
 
+it('admits maps only on snapshots that could see the tenth verified account', async () => {
+  const missing = evaluateResearchElo(beforeTenthProof);
+  expect(missing.summary).toMatchObject({ candidateMaps: 6, eligibleMaps: 0 });
+  expect(missing.assessments.every(row => row.reasons.includes('CURRENT_IDENTITIES_UNVERIFIED'))).toBe(true);
+  const repeated = await read(beforeTenthProof.request.snapshotAt);
+  expect(evaluateResearchElo(repeated).assessments).toEqual(missing.assessments);
+  expect(repeated.identities).toEqual(beforeTenthProof.identities);
+  expect(evaluateResearchElo(await read()).summary).toMatchObject({ eligibleMaps: 6, scoredMaps: 3 });
+});
+
 it('captures the full PostgreSQL inventory under a synthetic preregistered plan and scores without writes', async () => {
   const fixture = researchFixture();
   const prior = freezeResearchElo({ ...fixture, candidates: [], aliases: [], identities: [],
@@ -104,4 +122,22 @@ it('captures the full PostgreSQL inventory under a synthetic preregistered plan 
   expect(report).toMatchObject({ deployable: false, releaseGate: 'not_assessed', evaluation: {
     status: 'research_complete', summary: { candidateMaps: 6, warmupMaps: 3, scoredMaps: 3 } } });
   expect(await counts()).toEqual(before);
+});
+
+it('retains the old eligible maps and Elo observations after importing a backdated account conflict', async () => {
+  const frozen = await read(), original = evaluateResearchElo(frozen), bytes = JSON.stringify(frozen);
+  expect(original.summary).toMatchObject({ eligibleMaps: 6, scoredMaps: 3 });
+  await new IdentityRepository(database.db).appendAccountEvidence({ playerId: '102', externalAccountId: '10001',
+    provider: 'stratz', status: 'verified', eventAt: null, knownAt: sourceTime, fetchedAt: sourceTime,
+    source: 'synthetic-only', evidenceRef: 'synthetic:transferred-conflict' });
+  const repeated = await read(), replay = evaluateResearchElo(repeated);
+  expect(replay.summary).toEqual(original.summary);
+  expect(repeated.identities).toEqual(frozen.identities);
+  expect(replay.assessments).toEqual(original.assessments);
+  expect(replay.observations).toEqual(original.observations);
+  expect(replay.metrics).toEqual(original.metrics);
+  expect(evaluateResearchElo(JSON.parse(bytes))).toEqual(original);
+  const later = evaluateResearchElo(await read(await databaseTime()));
+  expect(later).toMatchObject({ status: 'unavailable', metrics: null, summary: { eligibleMaps: 0 } });
+  expect(later.assessments.every(row => row.reasons.includes('CURRENT_IDENTITIES_UNVERIFIED'))).toBe(true);
 });
