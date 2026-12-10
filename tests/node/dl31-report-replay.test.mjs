@@ -58,11 +58,16 @@ test('full preparation rejects a self-declared handoff and the old loose-file sy
   await assert.rejects(prepareDl31OwnerReview([...args,'old inventory',sha('old inventory')],reviewTime),/usage:/);
 });
 
-function checkInputs(args) {
-  const result = spawnSync(process.execPath,['tools/research/prepare-dl31-registration.mjs','check-inputs',...args],{
+function preparationCli(command,args) {
+  const result = spawnSync(process.execPath,['tools/research/prepare-dl31-registration.mjs',command,...args],{
     encoding:'utf8',timeout:120_000,
   });
   assert.ifError(result.error);
+  return result;
+}
+
+function checkInputs(args) {
+  const result = preparationCli('check-inputs',args);
   return {code:result.status,result:JSON.parse(result.stdout)};
 }
 
@@ -74,6 +79,51 @@ test('check-inputs reports a missing package and rejects an unpinned report with
   assert.deepEqual(checkInputs(args),blocked('input_file_missing'));
   await put('pc2-december-exposure-review-20261211.json',{privateSha:sha('old inventory')});
   assert.deepEqual(checkInputs(args),blocked('handoff_report_digest_mismatch'));
+});
+
+test('compare-exclusions refuses altered bytes and a shared registry export before reading r4',async t => {
+  const {directory,put} = await capture(t);
+  const name = 'shared-export.json';
+  const digest = await put(name,{format:'series-exposure-review-v1',sharedRegistry:{revisions:[]}});
+  const args = [join(directory,name),'0'.repeat(64),directory];
+  const altered = preparationCli('compare-exclusions',args);
+  assert.equal(altered.status,1);
+  assert.match(altered.stderr,/digest mismatch/);
+  const shared = preparationCli('compare-exclusions',[args[0],digest,directory]);
+  assert.equal(shared.status,1);
+  assert.match(shared.stderr,/shared aggregate cannot certify a PC inventory/);
+});
+
+test('compare-exclusions counts only added IDs in their own namespaces', {
+  skip:!process.env.DL31_TEST_R4_INTAKE && 'requires the restored private PC2 inventory',
+}, async t => {
+  const {directory,put} = await capture(t);
+  const intake = process.env.DL31_TEST_R4_INTAKE;
+  const source = JSON.parse(await readFile('.tools/pc2-h2-local-exposure-20261211.json','utf8'));
+  const file = 'offline-export.json';
+  const check = async report => {
+    const digest = await put(file,report);
+    const result = preparationCli('compare-exclusions',[join(directory,file),digest,intake]);
+    assert.equal(result.status,0,result.stderr);
+    const summary = JSON.parse(result.stdout);
+    assert.deepEqual(summary.report,{capturedAt:source.capturedAt,sha256:digest});
+    assert.deepEqual(summary.baseline,{revision:'r4',sha256:'c176b2387e204ed47bcdb68d87493e1ed6676b54f70373083cc3c14f8005cae2'});
+    assert.equal(summary.registrationPerformed,false);
+    return summary;
+  };
+  const unchanged = await check(source);
+  assert.equal(unchanged.status,'no_new_ids');
+  assert.deepEqual(unchanged.addedCounts,{mapIds:0,openDotaSeriesIds:0,pandaScoreMeetingIds:0});
+  const syntheticId = '9007199254740993';
+  const mapId = source.mapIds[0];
+  const report = {...source,mapIds:[...source.mapIds,syntheticId],
+    seriesKeys:[...source.seriesKeys,JSON.stringify(['opendota',mapId]),JSON.stringify(['pandascore',mapId]),
+      JSON.stringify(['pandascore',syntheticId])],
+    summary:{maps:source.summary.maps+1,openDotaSeries:source.summary.openDotaSeries+1,
+      pandaScoreSeries:source.summary.pandaScoreSeries+2}};
+  const changed = await check(report);
+  assert.equal(changed.status,'new_ids_found');
+  assert.deepEqual(changed.addedCounts,{mapIds:1,openDotaSeriesIds:1,pandaScoreMeetingIds:2});
 });
 
 test('PC2 restored r4 blocks a newly exposed fixture during full preparation', {

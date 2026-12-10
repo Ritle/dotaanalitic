@@ -6,13 +6,14 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import {readDl31SchedulePolicy} from './check-dl31-catalogs.mjs';
 import {requiredRegistrationCode} from './conditional-registration.mjs';
 import {sha} from './exposure-ledger-core.mjs';
-import {readPcInventories} from './reconcile-dl30-pc-inventories.mjs';
+import {readPcExposureReview,readPcInventories,reconcile} from './reconcile-dl30-pc-inventories.mjs';
 import {privateSwissInventory} from './register-dl30-swiss.mjs';
 import {readVerifiedDl31Report} from './verify-dl31-report.mjs';
 
 const projectRoot = fileURLToPath(new URL('../../',import.meta.url));
 const handoffReportSha = '63c8674fcf6cf716f7e4e413cfb657d41f5e741afb09bcb6f3d49caf0784bd49';
 const inputUsage = 'CANDIDATE LOCAL LOCAL_SHA PEER PEER_SHA [HANDOFF_DIR]';
+const comparisonUsage = 'REPORT REPORT_SHA [HANDOFF_DIR]';
 export const dl31ReviewUsage = 'CAPTURE REPORT_SHA '+inputUsage;
 const defaultHandoffDir = '.tools/pc1-r4-intake';
 
@@ -25,7 +26,20 @@ async function readExclusionPackage(directory) {
     readFile(join(directory,'pc2-dl31-union-20261211-r4.json')),
   ]);
   assert.equal(sha(unionBytes),registrationUnionSha256,'handoff_union_digest_mismatch');
-  return {privateSha,privateInventory:privateSwissInventory(privateText,privateSha),handoffInventory:JSON.parse(unionBytes)};
+  return {privateSha,registrationUnionSha256,privateInventory:privateSwissInventory(privateText,privateSha),
+    handoffInventory:JSON.parse(unionBytes)};
+}
+
+async function compareDl31Exclusions(args) {
+  assert([2,3].includes(args.length) && args.every(Boolean),'usage: compare-exclusions '+comparisonUsage);
+  const [path,digest,handoffDir = defaultHandoffDir] = args;
+  const {inventory,evidence} = await readPcExposureReview(path,digest);
+  const {handoffInventory,registrationUnionSha256} = await readExclusionPackage(handoffDir);
+  const {added} = reconcile(handoffInventory,{report:inventory});
+  const addedCounts = Object.fromEntries(Object.entries(added).map(([field,ids]) => [field,ids.length]));
+  return {status:Object.values(addedCounts).some(Boolean) ? 'new_ids_found' : 'no_new_ids',
+    report:{capturedAt:evidence.capturedAt,sha256:evidence.sha256},
+    baseline:{revision:'r4',sha256:registrationUnionSha256},addedCounts,registrationPerformed:false};
 }
 
 export async function dl31ExecutableManifest(candidatePath, executionRoot = projectRoot) {
@@ -187,7 +201,8 @@ export async function prepareDl31OwnerReview(args, now) {
   const [capture,reportSha,candidate,local,localSha,peer,peerSha,handoffDir = defaultHandoffDir] =
     scheduleOnly ? args.slice(1) : args;
   assert(scheduleOnly || (args[0] !== 'check-schedule' && [7,8].includes(args.length) && args.every(Boolean)),
-    'usage: prepare-dl31-registration.mjs check-schedule CAPTURE REPORT_SHA | check-inputs '+inputUsage+' | '+dl31ReviewUsage);
+    'usage: prepare-dl31-registration.mjs check-schedule CAPTURE REPORT_SHA | check-inputs '+inputUsage+
+    ' | compare-exclusions '+comparisonUsage+' | '+dl31ReviewUsage);
   const report = await readVerifiedDl31Report(capture,reportSha);
   const policy = await readDl31SchedulePolicy();
   const reasons = scheduleBlockers(report,slotBindings(report.schedule),policy,now);
@@ -211,8 +226,11 @@ export async function prepareDl31OwnerReview(args, now) {
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const args = process.argv.slice(2);
-  const {inventoryText,...summary} = args[0] === 'check-inputs' ? await checkDl31Inputs(args.slice(1))
-    : await prepareDl31OwnerReview(args,new Date().toISOString());
+  let result;
+  if (args[0] === 'check-inputs') result = await checkDl31Inputs(args.slice(1));
+  else if (args[0] === 'compare-exclusions') result = await compareDl31Exclusions(args.slice(1));
+  else result = await prepareDl31OwnerReview(args,new Date().toISOString());
+  const {inventoryText,...summary} = result;
   console.log(JSON.stringify(summary,null,2));
   if (summary.status === 'inputs_unavailable') process.exitCode = 1;
 }

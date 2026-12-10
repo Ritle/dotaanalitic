@@ -36,6 +36,18 @@ export function inventoryFromReview(review) {
   assert.deepEqual(review.summary,{maps:mapIds,openDotaSeries:openDotaSeriesIds,pandaScoreSeries:pandaScoreMeetingIds});
   return inventory;
 }
+export async function readPcExposureReview(path,digest) {
+  const review=JSON.parse(await pinned(path,digest));
+  assert(!Object.hasOwn(review,'sharedRegistry'),'shared aggregate cannot certify a PC inventory');
+  const inventory=inventoryFromReview(review);
+  assert(Date.parse(review.capturedAt)<=Date.now(),'future review');
+  const {maps,openDotaSeries,pandaScoreSeries,projectionSha256}=review.database;
+  assert([maps,openDotaSeries,pandaScoreSeries].every(n=>Number.isSafeInteger(n)&&n>=0),'invalid database counts');
+  assert(maps<=inventory.mapIds.length&&openDotaSeries<=inventory.openDotaSeriesIds.length&&
+    pandaScoreSeries<=inventory.pandaScoreMeetingIds.length,'database counts exceed inventory');
+  assert.match(projectionSha256,/^[a-f0-9]{64}$/);
+  return {inventory,evidence:{sha256:digest,capturedAt:review.capturedAt,database:{maps,openDotaSeries,pandaScoreSeries,projectionSha256}}};
+}
 function unpack(entries) {
   const files=new Map();
   for(const entry of entries) {
@@ -145,16 +157,9 @@ export async function readPcInventories(localPath,localSha,peerPath,peerSha,
   const history=wallachiaInventory(packed['public-inputs'],packed['series-registers'],packed['extended-priors']);
   const sources={archivedWallachia:history.inventory},reviews={};
   async function include(name,path,digest){
-    const review=JSON.parse(await pinned(path,digest));
-    assert(!Object.hasOwn(review,'sharedRegistry'),'shared aggregate cannot certify a PC inventory');
-    assert(Date.parse(review.capturedAt)<=Date.now(),'future review');
-    sources[name]=inventoryFromReview(review);
-    const {maps,openDotaSeries,pandaScoreSeries,projectionSha256}=review.database;
-    assert([maps,openDotaSeries,pandaScoreSeries].every(n=>Number.isSafeInteger(n)&&n>=0),'invalid database counts');
-    assert(maps<=sources[name].mapIds.length&&openDotaSeries<=sources[name].openDotaSeriesIds.length&&
-      pandaScoreSeries<=sources[name].pandaScoreMeetingIds.length,'database counts exceed inventory');
-    assert.match(projectionSha256,/^[a-f0-9]{64}$/);
-    reviews[name]={sha256:digest,capturedAt:review.capturedAt,database:{maps,openDotaSeries,pandaScoreSeries,projectionSha256}};
+    const {inventory,evidence}=await readPcExposureReview(path,digest);
+    sources[name]=inventory;
+    reviews[name]=evidence;
   }
   if(localPath) await include('local',localPath,localSha);
   if(peerPath){
