@@ -14,8 +14,10 @@ import {testDatabase} from '../../../tests/helpers/postgres.js';
 import {requiredRegistrationCode} from '../../../tools/research/conditional-registration.mjs';
 import {sha} from '../../../tools/research/exposure-ledger-core.mjs';
 import {prepareDl31OwnerReview,reviewDl31Registration} from '../../../tools/research/prepare-dl31-registration.mjs';
-import {makeDl31SyntheticCapture,pc2R4ReviewArgs,withSyntheticPcExposure} from '../../../tests/fixtures/dl31-synthetic-schedule.mjs';
-import {readDl31Registration} from '../../../tools/research/reconcile-dl31-final-slots.mjs';
+import {makeDl31SyntheticCapture,makeDl31SyntheticFinalObservation,pc2R4ReviewArgs,withSyntheticPcExposure} from '../../../tests/fixtures/dl31-synthetic-schedule.mjs';
+import {readDl31Registration,reconcileDl31FinalSlots} from '../../../tools/research/reconcile-dl31-final-slots.mjs';
+import {prepareDl31EvaluationScope} from '../../../tools/research/prepare-dl31-evaluation-scope.mjs';
+import {readVerifiedDl31Report} from '../../../tools/research/verify-dl31-report.mjs';
 import {dl31ReceiptStatus,registerDl31} from '../../../tools/research/register-dl31.mjs';
 import {sql} from '../dist/index.js';
 
@@ -225,6 +227,33 @@ it.skipIf(!process.env.DL31_TEST_R4_INTAKE)('persists and reads back the union w
     expect(registration.evidence.exclusionUnionSha256).toBe(sha(expectedText));
     expect(registration.evidence.pcReviews.local.sha256).toBe(reportSha);
     expect(await dl31ReceiptStatus(database.db)).toEqual(receipt);
+
+    const excludedMaps = [extra.mapIds[0]!, '9007199254740994'];
+    const cleanMaps = ['9007199254740996','9007199254740997'];
+    const scheduleReport = await readVerifiedDl31Report(directory,registration.evidence.scheduleSha256);
+    const {native,shared,manifest,loadBody} = makeDl31SyntheticFinalObservation(scheduleReport,digest,[
+      {meetingId:slots[0],valveNodeId:'555',mapIds:excludedMaps,openDotaSeriesId:'9900001'},
+      {meetingId:slots[1],valveNodeId:'556',mapIds:cleanMaps,openDotaSeriesId:'9900002'},
+    ]);
+    const final = await reconcileDl31FinalSlots(registration,scheduleReport,native,shared,manifest,loadBody);
+    expect(final.denominatorVerified).toBe(true);
+    expect(final.playedMapCount).toBe(4);
+    expect(final.exposure.registeredSha256).toBe(sha(expectedText));
+    expect(final.slots[0]).toMatchObject({status:'excluded_whole_series',mapIds:excludedMaps,excluded:{
+      registered:{mapIds:extra.mapIds,openDotaSeriesIds:[],pandaScoreMeetingIds:[]},
+      shared:{mapIds:[],openDotaSeriesIds:[],pandaScoreMeetingIds:[]},
+    }});
+    expect(final.slots[1]).toMatchObject({status:'bound_native_series',mapIds:cleanMaps});
+
+    const pinnedFinal = {...final,scheduleSha256:registration.evidence.scheduleSha256,
+      firstArchiveSha256:sha('synthetic first archive'),valveManifestSha256:sha(JSON.stringify(native)),
+      finalManifestSha256:sha(JSON.stringify(manifest))};
+    const scope = prepareDl31EvaluationScope(pinnedFinal,sha(JSON.stringify(pinnedFinal)));
+    expect(scope.playedMapIds).toEqual([...excludedMaps,...cleanMaps]);
+    expect(scope.candidatesForFeaturePreparation).toEqual(cleanMaps);
+    expect(scope.requiredExposure.mapIds).toEqual(excludedMaps);
+    expect(scope.requiredExposure.seriesKeys).toEqual([JSON.stringify(['opendota','9900001'])]);
+    expect(scope.evaluationAllowed).toBe(false);
   } finally { await rm(directory,{recursive:true,force:true}); }
 },180_000);
 

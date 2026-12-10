@@ -4,6 +4,7 @@ import {bindingV2Sha as sha} from '../../tools/research/conditional-tournament-b
 import {catalogStatus,catalogUrls,readDl31SchedulePolicy} from '../../tools/research/check-dl31-catalogs.mjs';
 import {prepareDl31Schedule,reviewDl31Schedule} from '../../tools/research/review-dl31-schedule.mjs';
 import {verifyDl31Report} from '../../tools/research/verify-dl31-report.mjs';
+import {swissFinalPageUrl} from '../../tools/research/review-dl30-swiss-played-maps.mjs';
 
 export async function makeDl31SyntheticCapture(directory,meetingIds = ['1','2']) {
   const put = async (file,value) => {
@@ -74,4 +75,44 @@ export function withSyntheticPcExposure(report,extra,capturedAt=report.capturedA
     openDotaSeries:report.summary.openDotaSeries+extra.openDotaSeriesIds.length,
     pandaScoreSeries:report.summary.pandaScoreSeries+extra.pandaScoreMeetingIds.length,
   }};
+}
+
+export function makeDl31SyntheticFinalObservation(report,receiptSha256,playedSlots) {
+  const fetchedAt = '2027-02-02T03:00:00.000Z';
+  const observedAt = '2027-02-02T04:00:00.000Z';
+  const inventory = {mapIds:[],openDotaSeriesIds:[],pandaScoreMeetingIds:[]};
+  const revisions = [sha('synthetic final registry')];
+  const shared = {observedAt,revisions,inventory};
+  const native = {registrationSha256:receiptSha256,leagueId:report.sources.opendota.ids[0],
+    valveObservedAt:fetchedAt,exposure:{observedAt,revisions,inventorySha256:sha(JSON.stringify(inventory))},
+    unmatchedFirstArchiveMapIds:[],series:playedSlots.map(({valveNodeId,mapIds,openDotaSeriesId}) => ({
+      valveNodeId,bestOf:2,mapIds,openDotaSeriesIds:[openDotaSeriesId],reasons:[],
+    }))};
+  const played = new Map(playedSlots.map(slot => [slot.meetingId,slot]));
+  const rows = report.schedule.series.map(meeting => {
+    const observed = played.get(meeting.matchId);
+    const matchId = Number(meeting.matchId);
+    const start = Date.parse(meeting.scheduledAt);
+    const games = observed?.mapIds.map((mapId,index) => ({
+      id:matchId*10+index+1,match_id:matchId,position:index+1,status:'finished',finished:true,forfeit:false,
+      begin_at:new Date(start+index*1_800_000).toISOString(),
+      end_at:new Date(start+index*1_800_000+1_200_000).toISOString(),
+      winner:{id:Number(meeting.teamIds[index%2]),type:'Team'},dota_match_id:mapId,
+    })) ?? [];
+    return {id:matchId,serie_id:Number(report.sources.editions.ids[0]),league_id:4125,
+      tournament_id:Number(meeting.stageId),videogame:{slug:'dota-2'},name:null,match_type:'best_of',
+      number_of_games:meeting.bestOf,status:observed?'finished':'canceled',forfeit:!observed,
+      opponents:meeting.teamIds.map(id=>({type:'Team',opponent:{id:Number(id),name:null}})),games};
+  });
+  const content = new Map();
+  const pages = report.schedule.stages.map(({id:stageId}) => {
+    const stageRows = rows.filter(row=>String(row.tournament_id)===stageId).sort((a,b)=>a.id-b.id);
+    const bytes = Buffer.from(JSON.stringify(stageRows));
+    const bodySha256 = sha(bytes);
+    content.set(bodySha256,bytes);
+    return {stageId,httpStatus:200,url:swissFinalPageUrl(stageId,1).href,page:1,perPage:100,total:stageRows.length,
+      hasNext:false,fetchedAt,bodySha256};
+  });
+  const manifest = {format:'dl31-panda-final-pages-v1',receiptSha256,pages};
+  return {native,shared,manifest,loadBody:digest=>content.get(digest)};
 }
