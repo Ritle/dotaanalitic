@@ -5,6 +5,7 @@ import type {FastifyInstance} from 'fastify';
 import {testDatabase} from '../../../../tests/helpers/postgres';
 import {seedStrength} from '../../../../tests/helpers/strength';
 import {scenarioInput} from '../../../../tests/helpers/scenario';
+import {reserveSyntheticDl31,storeSyntheticDl31} from './helpers/dl31-journal';
 import {buildApp} from '../../../api/src/app';
 import {readConfig} from '../../../api/src/config';
 import {AuthService} from '../../../api/src/modules/auth/service';
@@ -150,6 +151,56 @@ test('prepare an unscheduled map from two owner-confirmed fives and save a manua
 
 test.describe('saved Draft Lab on a narrow touchscreen',()=>{
   test.use({viewport:{width:360,height:800},isMobile:true,hasTouch:true});
+
+  test('saved Draft Lab shows the H2 journal without changing hero edits or enabling forecasts',async({page})=>{
+    const heroId=831;
+    await sql`INSERT INTO heroes(id,internal_name,localized_name)
+      VALUES (${heroId},'synthetic_journal_hero','Synthetic Journal Hero')`.execute(database.db);
+    const repo=new ScenarioRepository(database.db);
+    const saved=await repo.save(ownerId,{...scenarioInput(),title:'Синтетический сценарий журнала H2'});
+    const history=await repo.history(ownerId,saved.id,0);
+    const runId=await reserveSyntheticDl31(database.db,ownerId);
+    await storeSyntheticDl31(database.db,runId,JSON.stringify({
+      format:'conditional-future-evaluation-report-v1',status:'insufficient',syntheticOnly:true,
+      deployable:false,activationAllowed:false,counts:{pairedMaps:2,verifiedProDenominator:3},
+      coverage:2/3,dataReasons:['COVERAGE_BELOW_0_80'],
+    }));
+    const path='/api/v1/draft-lab/h2-assessment';
+    expect((await page.request.get(path)).status()).toBe(401);
+    const requests:string[]=[],writes:string[]=[];
+    await page.goto('/login');
+    await page.getByLabel('Логин').fill('synthetic-scenario-browser');
+    await page.getByLabel('Пароль').fill(password);
+    await page.getByRole('button',{name:'Войти',exact:true}).tap();
+    await expect(page.getByRole('heading',{name:'Справочники',exact:true})).toBeVisible();
+    page.on('request',request=>{
+      const {pathname}=new URL(request.url());
+      if(pathname===path || pathname.startsWith(path+'/'))requests.push(pathname);
+      if(pathname.startsWith('/api/v1/scenarios/') && !['GET','HEAD','OPTIONS'].includes(request.method()))writes.push(pathname);
+    });
+    await page.goto('/scenarios/'+saved.id);
+    await expect(page.locator('.dl31-journal')).toHaveCount(0);
+    await page.getByRole('link',{name:'Открыть Draft Lab →',exact:true}).tap();
+    const select=page.getByLabel('A: герой роли 1',{exact:true});
+    await select.selectOption(String(heroId));
+    const journal=page.locator('details.dl31-journal');
+    await expect(journal.locator('summary')).toBeVisible();
+    expect(requests).toEqual([]);
+    await journal.locator('summary').tap();
+    await expect(journal.getByText('Недостаточно данных для оценки.',{exact:true})).toBeVisible();
+    await expect(journal.getByText(/2 из 3 карт.*66,7.*80 %/)).toBeVisible();
+    await expect(journal.getByRole('link',{name:'Скачать отчёт JSON'})).toHaveAttribute('href',path+'/'+runId+'/report');
+    expect(requests).toEqual([path]);
+    await journal.getByRole('button',{name:'Обновить статус'}).tap();
+    await expect.poll(()=>requests.length).toBe(2);
+    await expect(journal.getByText('Недостаточно данных для оценки.',{exact:true})).toBeVisible();
+    await expect(select).toHaveValue(String(heroId));
+    await expect(page.getByRole('region',{name:'Статус прогноза после драфта'}))
+      .toContainText('Модель ещё не прошла независимую проверку.');
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+    expect(writes).toEqual([]);
+    expect(await repo.history(ownerId,saved.id,0)).toEqual(history);
+  });
 
   test('keeps all picks and forecast controls visible after reload without another save',async({page})=>{
     const q=scenarioInput();

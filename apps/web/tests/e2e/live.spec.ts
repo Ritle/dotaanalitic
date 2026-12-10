@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test';
 import {createHash,randomBytes} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
+import {reserveSyntheticDl31,storeSyntheticDl31} from './helpers/dl31-journal';
 import type {FastifyInstance} from 'fastify';
 import {testDatabase} from '../../../../tests/helpers/postgres';
 import {syntheticSchedule,scheduleToken} from '../../../../tests/helpers/upcoming';
@@ -64,42 +65,7 @@ for (const legacy of [false,true]) test(legacy
   const {rows: [owner]} = await sql<{id: string}>`
     SELECT id FROM app_users WHERE login='synthetic-live-ui'
   `.execute(database.db);
-  const registeredAt = '2027-01-20T01:00:00.000Z';
-  const assessmentAt = '2027-02-09T00:00:00.000Z';
-  const inventory = '{"mapIds":[],"openDotaSeriesIds":[],"pandaScoreMeetingIds":[]}';
-  const {rows: migrations} = await sql<{filename: string; checksum: string}>`
-    SELECT filename,checksum FROM schema_migrations
-    WHERE filename IN ('082_dl31_assessment_reservation.sql','083_dl31_assessment_execution.sql')
-  `.execute(database.db);
-  const candidateSha256 = sha256('synthetic candidate');
-  const environmentSha256 = sha256('synthetic environment');
-  const evidence = JSON.stringify({
-    format:'dl31-owner-review-v2',scheduleCheckedAt:registeredAt,firstScheduledAt:'2027-01-21T00:00:00.000Z',
-    exclusionUnionSha256:sha256(inventory),
-    manifest:{candidateSha256,environmentSha256,
-      code:Object.fromEntries(migrations.map(({filename,checksum}) => ['packages/db/migrations/'+filename,checksum]))}
-  });
-  const registrationSha256 = sha256(evidence);
-  // Only the approved registration is seeded in this disposable database. Later writes use the normal guards.
-  await database.db.transaction().execute(async tx => {
-    await sql`CREATE OR REPLACE FUNCTION conditional_real_registration_clock() RETURNS timestamptz LANGUAGE sql VOLATILE
-      AS ${sql.lit(`SELECT '${assessmentAt}'::timestamptz`)}`.execute(tx);
-    await sql`ALTER TABLE dl31_registration_plans DISABLE TRIGGER dl31_plan_write`.execute(tx);
-    await sql`ALTER TABLE dl31_registration_receipts DISABLE TRIGGER dl31_receipt_write`.execute(tx);
-    await sql`INSERT INTO dl31_registration_plans VALUES (${registrationSha256},${owner!.id}::uuid,
-      ${evidence},${inventory},${registeredAt}::timestamptz,pg_current_xact_id())`.execute(tx);
-    await sql`INSERT INTO dl31_registration_receipts (digest,observed_at)
-      VALUES (${registrationSha256},${registeredAt}::timestamptz)`.execute(tx);
-    await sql`ALTER TABLE dl31_registration_plans ENABLE TRIGGER dl31_plan_write`.execute(tx);
-    await sql`ALTER TABLE dl31_registration_receipts ENABLE TRIGGER dl31_receipt_write`.execute(tx);
-  });
-  const {rows: [reservation]} = await sql<{run_id: string}>`
-    INSERT INTO dl31_assessment_reservations
-      (registration_sha256,report_sha256,bundle_sha256,candidate_sha256,environment_sha256,checked_at)
-    VALUES (${registrationSha256},${sha256('source report')},${sha256('bundle')},${candidateSha256},
-      ${environmentSha256},${assessmentAt}::timestamptz) RETURNING run_id
-  `.execute(database.db);
-  const runId = reservation!.run_id;
+  const runId = await reserveSyntheticDl31(database.db,owner!.id);
 
   await page.setViewportSize({width:360,height:800});
   await page.locator('.live-card').last().getByRole('link',{name:'Открыть Draft Lab'}).click();
@@ -109,7 +75,6 @@ for (const legacy of [false,true]) test(legacy
   const downloadLink = journal.getByRole('link',{name:'Скачать отчёт JSON'});
   await expect(downloadLink).toHaveCount(0);
 
-  await sql`INSERT INTO dl31_assessment_starts (run_id,synthetic_only) VALUES (${runId}::uuid,true)`.execute(database.db);
   const reportFile=legacy ? undefined : process.env.DL31_TEST_JOURNAL_REPORT;
   const reportSha=legacy ? undefined : process.env.DL31_TEST_JOURNAL_SHA;
   expect(Boolean(reportFile)).toBe(Boolean(reportSha));
@@ -125,7 +90,7 @@ for (const legacy of [false,true]) test(legacy
     expect(JSON.parse(report)).toMatchObject({format:'conditional-future-evaluation-report-v1',
       syntheticOnly:true,deployable:false,activationAllowed:false});
   }
-  await sql`INSERT INTO dl31_assessment_results (run_id,report_text) VALUES (${runId}::uuid,${report})`.execute(database.db);
+  await storeSyntheticDl31(database.db,runId,report);
   await journal.getByRole('button',{name:'Обновить статус'}).click();
   await expect(journal.getByText('Недостаточно данных для оценки.',{exact:true})).toBeVisible();
   await expect(journal.getByText(/Тестовый отчёт/)).toBeVisible();
