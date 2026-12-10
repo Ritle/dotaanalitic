@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {reserveVerifiedAssessment} from '../../../tools/research/check-dl31-assessment.mjs';
 import {randomUUID} from 'node:crypto';
 import {collectDl31FirstLeague} from '../../../tools/research/dl31-first-collection.mjs';
-import {mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
+import {copyFile,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {exportDl31FirstArchive} from '../../../tools/research/export-dl31-first-archive.mjs';
@@ -13,7 +13,8 @@ import {afterEach,beforeEach,expect,it} from 'vitest';
 import {testDatabase} from '../../../tests/helpers/postgres.js';
 import {requiredRegistrationCode} from '../../../tools/research/conditional-registration.mjs';
 import {sha} from '../../../tools/research/exposure-ledger-core.mjs';
-import {reviewDl31Registration} from '../../../tools/research/prepare-dl31-registration.mjs';
+import {prepareDl31OwnerReview,reviewDl31Registration} from '../../../tools/research/prepare-dl31-registration.mjs';
+import {makeDl31SyntheticCapture,pc2R4ReviewArgs} from '../../../tests/fixtures/dl31-synthetic-schedule.mjs';
 import {dl31ReceiptStatus,registerDl31} from '../../../tools/research/register-dl31.mjs';
 import {sql} from '../dist/index.js';
 
@@ -86,6 +87,57 @@ it('checks the exact owner decision again before the receipt and permits a retry
   await sql`UPDATE app_users SET is_active=true WHERE id=${owner}::uuid`.execute(database.db);
   expect(await registerDl31(database.db,owner,r.digest,()=>r)).toMatchObject({status:'registered'});
 });
+
+it.skipIf(!process.env.DL31_TEST_R4_INTAKE)('rechecks the restored r4 files at approval and before writing the receipt',async () => {
+  const intake = process.env.DL31_TEST_R4_INTAKE!;
+  const at = '2027-01-19T13:06:00.000Z';
+  await clock(at);
+  const directory = await mkdtemp(join(tmpdir(),'dl31-r4-approval-'));
+  try {
+    const privateName = 'pc2-dl31-private-exclusions-20261211-r4.json';
+    const privatePath = join(directory,privateName);
+    for (const name of [privateName,'pc2-dl31-union-20261211-r4.json','pc2-december-exposure-review-20261211.json']) {
+      await copyFile(join(intake,name),join(directory,name));
+    }
+    const restore = () => copyFile(join(intake,privateName),privatePath);
+    const substitute = () => copyFile('.tools/pc2-dl31-private-exclusions-20261211-r3.json',privatePath);
+    const ids = Array.from({length:25},(_,index) => String(8000000+index));
+    const schedule = await makeDl31SyntheticCapture(directory,ids);
+    const args = pc2R4ReviewArgs([directory,await schedule.save()],directory);
+    const prepare = (time: string) => prepareDl31OwnerReview(args,time);
+    const approved = await prepare(at);
+    expect(approved.status).toBe('awaiting_owner_review');
+    const digest = approved.digest!;
+    const registerCLI = () => spawnSync(process.execPath,[
+      'tools/research/register-dl31.mjs','register-owner-approved',owner,digest,...args,
+    ],{env:{...process.env,DATABASE_URL:database.url},encoding:'utf8',timeout:120_000});
+    const counts = async () => (await sql`SELECT
+      (SELECT count(*)::int FROM dl31_registration_plans) AS plans,
+      (SELECT count(*)::int FROM dl31_registration_receipts) AS receipts`.execute(database.db)).rows[0];
+
+    await substitute();
+    const denied = registerCLI();
+    expect(denied.error).toBeUndefined();
+    expect(denied.status).toBe(1);
+    expect(denied.stderr).toContain('private_exposure_changed');
+    expect(await counts()).toEqual({plans:0,receipts:0});
+
+    await restore();
+    await expect(registerDl31(database.db,owner,digest,async (time: string) => {
+      if ((await counts())?.plans === 1) await substitute();
+      return prepare(time);
+    })).rejects.toThrow('private_exposure_changed');
+    expect(await counts()).toEqual({plans:1,receipts:0});
+
+    await restore();
+    const accepted = registerCLI();
+    expect(accepted.error).toBeUndefined();
+    expect(accepted.status,accepted.stderr).toBe(0);
+    expect(JSON.parse(accepted.stdout)).toMatchObject({status:'registered',receiptSha256:digest,
+      observedAt:at,collectionAllowed:false,activationAllowed:false});
+    expect(await counts()).toEqual({plans:1,receipts:1});
+  } finally { await rm(directory,{recursive:true,force:true}); }
+},180_000);
 
 it('rejects same-transaction observation, overlapping series and a receipt at first start',async () => {
   const r = await fixture();
