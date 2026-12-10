@@ -92,7 +92,7 @@ test('reads owner journal states and returns the original report bytes only afte
   await sql`INSERT INTO dl31_assessment_results (run_id,report_text) VALUES (${runId}::uuid,${text})`.execute(database.db);
   const status = (await get()).json();
   expect(status).toMatchObject({ status: 'assessment_result_saved', result: { runId, sha256: registrySha(text), syntheticOnly: true } });
-  expect(status.result.assessment).toEqual({ status: 'insufficient', coverageBelowMinimum: true,
+  expect(status.result.assessment).toEqual({ status: 'insufficient', coverageBelowMinimum: true, inventoryOrBudgetBlocked: false,
     coverage: { pairedMaps: 2, verifiedProDenominator: 3 },
   });
   expect(status.result).not.toHaveProperty('reportText');

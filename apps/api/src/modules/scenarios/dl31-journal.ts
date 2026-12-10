@@ -19,6 +19,7 @@ const reportSchema = z.object({
 const reportSummarySchema = z.object({
   status: Dl31AssessmentStatusSchema,
   dataReasons: z.array(z.string()).optional(),
+  reasons: z.array(z.string()).optional(),
   counts: z.unknown().optional(),
   coverage: z.number().min(0).max(1).nullish(),
 });
@@ -39,14 +40,17 @@ function summarizeReport(text: string, digest: string, syntheticOnly: boolean) {
   try {
     const parsed = reportSummarySchema.safeParse(verifiedReport(text, digest, syntheticOnly));
     if (!parsed.success) return null;
-    const { status, dataReasons, counts, coverage } = parsed.data;
+    const { status, dataReasons, reasons, counts, coverage } = parsed.data;
     if ((status === 'positive' && syntheticOnly) || (status === 'positive_synthetic_only' && !syntheticOnly)) return null;
     // Older reports may contain only an outcome. A denominator alone is not measured coverage.
     const measuredCounts = measuredCountsSchema.safeParse(counts);
     const measured = measuredCounts.success &&
       coverage === measuredCounts.data.pairedMaps / measuredCounts.data.verifiedProDenominator ? measuredCounts.data : null;
-    return { status, coverage: measured,
-      coverageBelowMinimum: status === 'insufficient' && (dataReasons?.includes('COVERAGE_BELOW_0_80') ?? false) };
+    const inventoryOrBudgetBlocked = status === 'insufficient' && coverage == null &&
+      (reasons?.includes('INVENTORY_INCOMPLETE_OR_BUDGET_EXCEEDED') ?? false);
+    return { status, coverage: measured, inventoryOrBudgetBlocked,
+      coverageBelowMinimum: !inventoryOrBudgetBlocked && status === 'insufficient' &&
+        (dataReasons?.includes('COVERAGE_BELOW_0_80') ?? false) };
   } catch (error) {
     if (error instanceof Dl31JournalIntegrityError) return null;
     throw error;

@@ -50,7 +50,10 @@ const moscow = (date: string) => formatMoscow.format(new Date(date)) + ' МСК'
       <p role="status">{{ assessment ? outcomes[assessment.status] : messages[data.status] }}</p>
       <p v-if="data.status === 'assessment_not_due'" class="hint">Оценка доступна с {{ moscow(data.assessmentAt) }}</p>
       <template v-if="data.result">
-        <p v-if="coverageText || assessment?.coverageBelowMinimum" class="hint">
+        <p v-if="assessment?.inventoryOrBudgetBlocked" class="hint">
+          Парное покрытие не рассчитано. Отчёт указывает на неполный реестр карт или превышение лимита оценивания.
+        </p>
+        <p v-else-if="coverageText || assessment?.coverageBelowMinimum" class="hint">
           {{ coverageText }}
           {{ assessment?.coverageBelowMinimum ? 'Для оценки нужно не менее 80 % парного покрытия.' : '' }}
         </p>

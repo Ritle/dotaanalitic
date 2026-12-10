@@ -58,9 +58,11 @@ test('Draft Lab reads the H2 journal after its owner opens the section', async (
   await expect(page.getByRole('link', {name:'Скачать отчёт JSON'})).toHaveCount(0);
 });
 
-for (const legacy of [false,true]) test(legacy
-  ? 'Draft Lab shows and downloads a legacy H2 report without coverage'
-  : 'Draft Lab shows and downloads the unchanged saved H2 report', async ({page}) => {
+for (const [kind,title] of [
+  ['measured','Draft Lab shows and downloads the unchanged saved H2 report'],
+  ['legacy','Draft Lab shows and downloads a legacy H2 report without coverage'],
+  ['blocked','Draft Lab explains why coverage was not calculated in the H2 report'],
+] as const) test(title, async ({page}) => {
   const sha256 = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
   const {rows: [owner]} = await sql<{id: string}>`
     SELECT id FROM app_users WHERE login='synthetic-live-ui'
@@ -75,14 +77,17 @@ for (const legacy of [false,true]) test(legacy
   const downloadLink = journal.getByRole('link',{name:'Скачать отчёт JSON'});
   await expect(downloadLink).toHaveCount(0);
 
-  const reportFile=legacy ? undefined : process.env.DL31_TEST_JOURNAL_REPORT;
-  const reportSha=legacy ? undefined : process.env.DL31_TEST_JOURNAL_SHA;
+  const reportFile=kind==='measured' ? process.env.DL31_TEST_JOURNAL_REPORT : undefined;
+  const reportSha=kind==='measured' ? process.env.DL31_TEST_JOURNAL_SHA : undefined;
   expect(Boolean(reportFile)).toBe(Boolean(reportSha));
   const report=reportFile ? await readFile(reportFile,'utf8') : JSON.stringify({
     format:'conditional-future-evaluation-report-v1',status:'insufficient',syntheticOnly:true,
     deployable:false,activationAllowed:false,note:'Тестовый отчёт',
-    ...(legacy ? {counts:{verifiedProDenominator:0},coverage:null} : {
+    ...(kind==='measured' ? {
       counts:{pairedMaps:2,verifiedProDenominator:3},coverage:2/3,dataReasons:['COVERAGE_BELOW_0_80'],
+    } : {
+      counts:{verifiedProDenominator:2,knownPossibleMaps:4},coverage:null,
+      ...(kind==='blocked' ? {reasons:['INVENTORY_INCOMPLETE_OR_BUDGET_EXCEEDED'],scoringPerformed:false} : {}),
     }),
   },null,2)+'\n';
   if(reportFile){
@@ -96,14 +101,17 @@ for (const legacy of [false,true]) test(legacy
   await expect(journal.getByText(/Тестовый отчёт/)).toBeVisible();
   const digest = sha256(report);
   const parsedReport = JSON.parse(report);
-  if (!legacy) {
+  if (kind==='measured') {
     await expect(journal.getByText('Для оценки нужно не менее 80 % парного покрытия.', {exact:false})).toBeVisible();
     const format = new Intl.NumberFormat('ru-RU', {style:'percent',maximumFractionDigits:1});
     const {pairedMaps,verifiedProDenominator} = parsedReport.counts;
     await expect(journal.getByText(`Парное покрытие — ${pairedMaps} из ${verifiedProDenominator} карт (${format.format(parsedReport.coverage)}).`, {exact:false})).toBeVisible();
   } else {
-    await expect(journal.getByText(/Парное покрытие/)).toHaveCount(0);
+    await expect(journal.getByText(/Парное покрытие —|80 %/)).toHaveCount(0);
   }
+  const blocked = journal.getByText(/Парное покрытие не рассчитано.*неполный реестр карт или превышение лимита/);
+  if (kind==='blocked') await expect(blocked).toBeVisible();
+  else await expect(blocked).toHaveCount(0);
   await expect(journal.getByText('SHA-256 '+digest,{exact:true})).toBeVisible();
   await expect(downloadLink).toHaveAttribute('href','/api/v1/draft-lab/h2-assessment/'+runId+'/report');
   const [download] = await Promise.all([page.waitForEvent('download'),downloadLink.click()]);

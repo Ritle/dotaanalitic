@@ -7,6 +7,7 @@ export const Dl31AssessmentStatusSchema = z.enum(['insufficient', 'negative', 'p
 const assessmentSummary = z.object({
   status: Dl31AssessmentStatusSchema,
   coverageBelowMinimum: z.boolean(),
+  inventoryOrBudgetBlocked: z.boolean().optional(),
   coverage: z.object({ pairedMaps: z.int().nonnegative(), verifiedProDenominator: z.int().positive() })
     .refine(({ pairedMaps, verifiedProDenominator }) => pairedMaps <= verifiedProDenominator).nullable(),
 });
