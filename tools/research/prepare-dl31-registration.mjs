@@ -119,12 +119,21 @@ export function reviewDl31Registration(report, scheduleSha256, {report:exclusion
 }
 
 export async function prepareDl31OwnerReview(args, now) {
-  const [capture,reportSha,candidate,local,localSha,peer,peerSha,privatePath,privateSha,...extra] = args;
-  assert(privateSha && !extra.length,
-    'usage: prepare-dl31-registration.mjs CAPTURE REPORT_SHA CANDIDATE LOCAL LOCAL_SHA PEER PEER_SHA PRIVATE PRIVATE_SHA');
+  const scheduleOnly = args.length === 3 && args[0] === 'check-schedule';
+  const [capture,reportSha,candidate,local,localSha,peer,peerSha,privatePath,privateSha,...extra] =
+    scheduleOnly ? args.slice(1) : args;
+  assert(scheduleOnly || (privateSha && !extra.length),
+    'usage: prepare-dl31-registration.mjs check-schedule CAPTURE REPORT_SHA | CAPTURE REPORT_SHA CANDIDATE LOCAL LOCAL_SHA PEER PEER_SHA PRIVATE PRIVATE_SHA');
   const report = await readVerifiedDl31Report(capture,reportSha);
   const policy = await readDl31SchedulePolicy();
   const reasons = scheduleBlockers(report,slotBindings(report.schedule),policy,now);
+  if (scheduleOnly) {
+    return {status: reasons.length ? 'schedule_unavailable' : 'schedule_ready_for_package_preparation',
+      catalogStatus: report.status, catalogIds: Object.fromEntries(
+        Object.entries(report.sources).map(([name, source]) => [name, source.ids])),
+      firstScheduledAt: report.schedule?.firstScheduledAt ?? null, reasons,
+      digest: null, registrationPerformed: false};
+  }
   if (reasons.length) {
     return {status:'unavailable',reasons,digest:null,registrationPerformed:false};
   }

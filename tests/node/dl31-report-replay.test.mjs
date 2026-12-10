@@ -84,6 +84,24 @@ test('preparation stops at verified schedule blockers before opening candidate o
   });
 });
 
+test('schedule-only review reports first start and missing evidence from the verified archive', async t => {
+  const {directory,report,save} = await capture(t);
+  const now = '2027-01-19T13:06:00.000Z';
+  const check = digest => prepareDl31OwnerReview(['check-schedule',directory,digest],now);
+  const result = await check(await save());
+  assert.deepEqual(result.reasons,['SAMPLE_SIZE_UNVERIFIED']);
+  assert.equal(result.firstScheduledAt,report.schedule.firstScheduledAt);
+  assert.deepEqual(result.catalogIds.editions,['700']);
+  assert.equal(result.status,'schedule_unavailable');
+  assert.equal(result.digest,null);
+  assert.equal(result.registrationPerformed,false);
+  const before = await save();
+  delete report.schedule;
+  const digest = await save();
+  await assert.rejects(check(before),/digest_mismatch_report/);
+  assert.equal((await check(digest)).firstScheduledAt,null);
+});
+
 test('rejects altered report bytes, raw files and a forged derived count', async t => {
   const {report,put,save,verify} = await capture(t);
   const original = await save();
