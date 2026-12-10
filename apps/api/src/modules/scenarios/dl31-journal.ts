@@ -24,6 +24,20 @@ const reportSummarySchema = z.object({
   coverage: z.number().min(0).max(1).nullish(),
 });
 const measuredCountsSchema = z.object({ pairedMaps: z.int().nonnegative(), verifiedProDenominator: z.int().positive() });
+const seriesCountSchema = z.object({ pairedSeries: z.int().nonnegative() });
+
+// These numbers are part of the frozen report's reason codes. Do not infer unmet criteria from counts alone.
+function sampleFloor(reasons: string[], code: string, actual: number, minimum: number) {
+  return reasons.includes(code) && actual < minimum ? { actual, minimum } : null;
+}
+
+function sampleShortfall(pairedMaps: number, counts: unknown, reasons: string[]) {
+  const seriesCount = seriesCountSchema.safeParse(counts);
+  const maps = sampleFloor(reasons, 'MAPS_BELOW_50', pairedMaps, 50);
+  const series = seriesCount.success && seriesCount.data.pairedSeries <= pairedMaps
+    ? sampleFloor(reasons, 'SERIES_BELOW_25', seriesCount.data.pairedSeries, 25) : null;
+  return maps || series ? { maps, series } : null;
+}
 
 export class Dl31JournalIntegrityError extends Error {}
 
@@ -49,6 +63,8 @@ function summarizeReport(text: string, digest: string, syntheticOnly: boolean) {
     const inventoryOrBudgetBlocked = status === 'insufficient' && coverage == null &&
       (reasons?.includes('INVENTORY_INCOMPLETE_OR_BUDGET_EXCEEDED') ?? false);
     return { status, coverage: measured, inventoryOrBudgetBlocked,
+      sampleShortfall: status === 'insufficient' && measured
+        ? sampleShortfall(measured.pairedMaps, counts, dataReasons ?? []) : null,
       coverageBelowMinimum: !inventoryOrBudgetBlocked && status === 'insufficient' &&
         (dataReasons?.includes('COVERAGE_BELOW_0_80') ?? false) };
   } catch (error) {

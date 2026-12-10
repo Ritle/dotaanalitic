@@ -36,6 +36,13 @@ const coverageText = computed(() => {
   const fraction = value < 0.8 && Math.round(value * 1000) >= 800 ? 'менее 80 %' : percent.format(value);
   return `Парное покрытие — ${counts.pairedMaps} из ${counts.verifiedProDenominator} карт (${fraction}).`;
 });
+const shortfallText = computed(() => {
+  const shortfall = assessment.value?.sampleShortfall;
+  if (!shortfall) return null;
+  return ([['Карты', shortfall.maps], ['Серии', shortfall.series]] as const)
+    .map(([label, count]) => count ? `${label} — ${count.actual} из ${count.minimum}, не хватает ${count.minimum - count.actual}.` : '')
+    .filter(Boolean).join(' ');
+});
 const formatMoscow = new Intl.DateTimeFormat('ru-RU', {
   dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Moscow',
 });
@@ -57,6 +64,7 @@ const moscow = (date: string) => formatMoscow.format(new Date(date)) + ' МСК'
           {{ coverageText }}
           {{ assessment?.coverageBelowMinimum ? 'Для оценки нужно не менее 80 % парного покрытия.' : '' }}
         </p>
+        <p v-if="shortfallText" class="hint">{{ shortfallText }}</p>
         <p class="hint">
           {{ data.result.syntheticOnly ? 'Тестовый отчёт' : 'Исследовательский отчёт' }} · {{ moscow(data.result.savedAt) }}
         </p>

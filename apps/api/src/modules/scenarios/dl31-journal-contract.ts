@@ -4,10 +4,13 @@ const time = z.iso.datetime({ precision: 3 });
 const sha256 = z.string().regex(/^[a-f0-9]{64}$/);
 
 export const Dl31AssessmentStatusSchema = z.enum(['insufficient', 'negative', 'positive', 'positive_synthetic_only']);
+const sampleFloor = z.object({ actual: z.int().nonnegative(), minimum: z.int().positive() })
+  .refine(({ actual, minimum }) => actual < minimum);
 const assessmentSummary = z.object({
   status: Dl31AssessmentStatusSchema,
   coverageBelowMinimum: z.boolean(),
   inventoryOrBudgetBlocked: z.boolean().optional(),
+  sampleShortfall: z.object({ maps: sampleFloor.nullable(), series: sampleFloor.nullable() }).nullable().optional(),
   coverage: z.object({ pairedMaps: z.int().nonnegative(), verifiedProDenominator: z.int().positive() })
     .refine(({ pairedMaps, verifiedProDenominator }) => pairedMaps <= verifiedProDenominator).nullable(),
 });

@@ -60,6 +60,7 @@ test('Draft Lab reads the H2 journal after its owner opens the section', async (
 
 for (const [kind,title] of [
   ['measured','Draft Lab shows and downloads the unchanged saved H2 report'],
+  ['series','Draft Lab shows a shortage of series even at full H2 coverage'],
   ['legacy','Draft Lab shows and downloads a legacy H2 report without coverage'],
   ['blocked','Draft Lab explains why coverage was not calculated in the H2 report'],
 ] as const) test(title, async ({page}) => {
@@ -84,7 +85,11 @@ for (const [kind,title] of [
     format:'conditional-future-evaluation-report-v1',status:'insufficient',syntheticOnly:true,
     deployable:false,activationAllowed:false,note:'Тестовый отчёт',
     ...(kind==='measured' ? {
-      counts:{pairedMaps:2,verifiedProDenominator:3},coverage:2/3,dataReasons:['COVERAGE_BELOW_0_80'],
+      counts:{pairedMaps:2,pairedSeries:1,verifiedProDenominator:3},coverage:2/3,
+      dataReasons:['COVERAGE_BELOW_0_80','MAPS_BELOW_50','SERIES_BELOW_25'],
+    } : kind==='series' ? {
+      counts:{pairedMaps:60,pairedSeries:20,verifiedProDenominator:60},coverage:1,
+      dataReasons:['SERIES_BELOW_25'],
     } : {
       counts:{verifiedProDenominator:2,knownPossibleMaps:4},coverage:null,
       ...(kind==='blocked' ? {reasons:['INVENTORY_INCOMPLETE_OR_BUDGET_EXCEEDED'],scoringPerformed:false} : {}),
@@ -106,8 +111,13 @@ for (const [kind,title] of [
     const format = new Intl.NumberFormat('ru-RU', {style:'percent',maximumFractionDigits:1});
     const {pairedMaps,verifiedProDenominator} = parsedReport.counts;
     await expect(journal.getByText(`Парное покрытие — ${pairedMaps} из ${verifiedProDenominator} карт (${format.format(parsedReport.coverage)}).`, {exact:false})).toBeVisible();
+    await expect(journal.getByText(/Карты — 2 из 50, не хватает 48.*Серии — 1 из 25, не хватает 24/)).toBeVisible();
+  } else if (kind==='series') {
+    await expect(journal.getByText(/Парное покрытие — 60 из 60 карт \(100/)).toBeVisible();
+    await expect(journal.getByText('Серии — 20 из 25, не хватает 5.', {exact:true})).toBeVisible();
+    await expect(journal.getByText(/Карты —|Для оценки нужно не менее 80/)).toHaveCount(0);
   } else {
-    await expect(journal.getByText(/Парное покрытие —|80 %/)).toHaveCount(0);
+    await expect(journal.getByText(/Парное покрытие —|80 %|не хватает/)).toHaveCount(0);
   }
   const blocked = journal.getByText(/Парное покрытие не рассчитано.*неполный реестр карт или превышение лимита/);
   if (kind==='blocked') await expect(blocked).toBeVisible();
