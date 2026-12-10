@@ -1,0 +1,78 @@
+{
+  "valveBracket": {
+    "pc2-stage-audit-graph-20635-1796762221737.json": "4e7f6822d749f84dc49b428caa893b8fbc489807e483e8908de8b18126b40dc1"
+  },
+  "eplDurations": {
+    "pc2-stage-audit-times-19944-1796762364642.json": "936d05cdc01bb0bf18b1c895c55c6b5e33d616ccd346ebb9d0acdc9ff54ffd2e"
+  },
+  "playoffStage": {
+    "pc2-stage-audit-stage-22542-1796762290456.json": "816fa28a496bb01e2a80313e75ed2ab6928daef9ddd10d214d89808029710862"
+  },
+  "eplStageA": {
+    "pc2-stage-audit-stage-22590-1796762294217.json": "e7778e6c66798495f8e70f4402f43c64ec8c2995b600f4e5504ff6c0f4f1ade6"
+  },
+  "eplStageB": {
+    "pc2-stage-audit-stage-22591-1796762298292.json": "672fb0f9639a3091b5319ae94708733448f9d7cca012a2c42f4f6d83573704b4"
+  },
+  "lineupReview": {
+    "epl-stratz-review-snapshot.json": "b9e9596b42802091e32028850c3e601c06dc2269ef5d5309e91d00b9c1c38011"
+  },
+  "lineupSlots": {
+    "epl-z10-redjohn-slots.json": "d26930a3ea7292aa0c33651e03f5ca2188895f1c9e2ec402b7613ef21546f143"
+  },
+  "maplist": {
+    "epl-z10-redjohn-maplist.json": "909051e26468f2002bcb511303c7297fa81350b4e2c56e1b3f60f6e820a20bc7"
+  },
+  "eplMonitor": {
+    "pc2-epl-r2-monitor-receipts-post-1859683-r1.json": "50c9f3d3c17164d8a8ac8a6e74636cb20e19dc51e17ee50b2aa94c19c524e051"
+  },
+  "schedule": {
+    "dl30-playoffs-upcoming-1208.json": "eaf9fee02422a8efa2152732a117408f14fcde3ce041cbbac09c67eaf6da58a5"
+  },
+  "playoffHistory": {
+    "dl30-playoff-history-r2.gz": "bafee7d5ad05a0d2a0d1a1eefd98820abd101f350627cadd0210deb8253fcdc1"
+  },
+  "eplHistory": {
+    "epl-monitor-preparation/epl-bo3-history-candidate-06284d7ce393936450a5d4a61460ff9b4114a45ac51106b1630800ed4275c9f4.json.gz": "06284d7ce393936450a5d4a61460ff9b4114a45ac51106b1630800ed4275c9f4",
+    "epl-monitor-preparation/epl-bo3-history-candidate-17a5de1819b48823db65ad7b7f6f614fc807936db117efba741f8dab47416f34.json.gz": "17a5de1819b48823db65ad7b7f6f614fc807936db117efba741f8dab47416f34",
+    "epl-monitor-preparation/epl-bo3-history-candidate-1ddbe4f3dafcce82cd09479e48ea946e545e55afabe73a075c8471b19a37555d.json.gz": "1ddbe4f3dafcce82cd09479e48ea946e545e55afabe73a075c8471b19a37555d",
+    "epl-monitor-preparation/epl-bo3-history-candidate-2b2176c54260d3a62e13f61481a6d205bc3f0987707a1b2df07af5e81d6139e4.json.gz": "2b2176c54260d3a62e13f61481a6d205bc3f0987707a1b2df07af5e81d6139e4",
+    "epl-monitor-preparation/epl-bo3-history-candidate-699b2a2bb5e131a761f2450abf9d49b76290c3ca9067fb8eda54d425cbad1106.json.gz": "699b2a2bb5e131a761f2450abf9d49b76290c3ca9067fb8eda54d425cbad1106",
+    "epl-monitor-preparation/epl-bo3-history-candidate-876201e6471a9ac7843f7a7b8c1c83ee9719a95f51e5273c5a3a57698deacee1.json.gz": "876201e6471a9ac7843f7a7b8c1c83ee9719a95f51e5273c5a3a57698deacee1",
+    "epl-monitor-preparation/epl-bo3-history-candidate-90dc15da34a95ed57618ceedc598d942243a94f7f02f3f96df7e3da73eff2046.json.gz": "90dc15da34a95ed57618ceedc598d942243a94f7f02f3f96df7e3da73eff2046",
+    "epl-monitor-preparation/epl-bo3-history-candidate-aa6fafcd21828ba940f4951d0dc0f7a9c84de83c82f327e824efc4c4ea277da7.json.gz": "aa6fafcd21828ba940f4951d0dc0f7a9c84de83c82f327e824efc4c4ea277da7",
+    "epl-monitor-preparation/epl-bo3-history-candidate-d8136400d11effc0290a2fa41b0f483298d79e853cd87b827e23218f21d3fc5f.json.gz": "d8136400d11effc0290a2fa41b0f483298d79e853cd87b827e23218f21d3fc5f"
+  },
+  "forecast": {
+    "dl30-playoff-bo3/049cc17bf83659b56e905f6707f9a58c9ef4a16acdc7cb50a281a9a7e5770937.json": "049cc17bf83659b56e905f6707f9a58c9ef4a16acdc7cb50a281a9a7e5770937",
+    "dl30-playoff-bo3/1a9b75ba01cf2d522049aa081e75d5d8d5efc1cf003d87f9f2c954e3dddf79ca.json": "1a9b75ba01cf2d522049aa081e75d5d8d5efc1cf003d87f9f2c954e3dddf79ca",
+    "dl30-playoff-bo3/51b331eca24ca673872e19e74f45896bc417ece9ba8d3f1d62dfa9e8df36a411.json": "51b331eca24ca673872e19e74f45896bc417ece9ba8d3f1d62dfa9e8df36a411",
+    "dl30-playoff-bo3/7599699490a010efe681418e9cd9c45987f013c6a88e783793d29b46428b0d9d.json": "7599699490a010efe681418e9cd9c45987f013c6a88e783793d29b46428b0d9d"
+  },
+  "monitorClocks": {
+    "bo3-monitor-valve/0f274028674b6edc292681adaaf8b2481ae3545fe3cc8d914c2dc2bde50a1217.json": "0f274028674b6edc292681adaaf8b2481ae3545fe3cc8d914c2dc2bde50a1217",
+    "bo3-monitor-valve/3bc149ac40613cd48133198f4707a1a2a7070e240615190193af42da7de9d88e.json": "3bc149ac40613cd48133198f4707a1a2a7070e240615190193af42da7de9d88e",
+    "bo3-monitor-valve/4009a81641e40205261ca181055b83ada975b9e2789c9c1850a2e60dac9bd9c8.json": "4009a81641e40205261ca181055b83ada975b9e2789c9c1850a2e60dac9bd9c8",
+    "bo3-monitor-valve/53ce4c37f44e3acddc9294f44ca8d0aa26d8f11e0b5b635581b701b8e1bae876.json": "53ce4c37f44e3acddc9294f44ca8d0aa26d8f11e0b5b635581b701b8e1bae876",
+    "bo3-monitor-valve/ba6d7b8246534a2bf2d8c6ba4b6d5979b44fff5df34ecb139a93ad242edb36d2.json": "ba6d7b8246534a2bf2d8c6ba4b6d5979b44fff5df34ecb139a93ad242edb36d2",
+    "bo3-monitor-valve/c3514a53f024fe10cee8aaefbdce30e3dffe878f8516adcbf521912f0b21d950.json": "c3514a53f024fe10cee8aaefbdce30e3dffe878f8516adcbf521912f0b21d950",
+    "bo3-monitor-valve/cc96dd388c1cd9d2a4cffcca38fc8f95425e4476f40ed145c0eba02af9f99fea.json": "cc96dd388c1cd9d2a4cffcca38fc8f95425e4476f40ed145c0eba02af9f99fea",
+    "bo3-monitor-valve/d4761a987f1166a7497bf04b259dbcb8b413c8a584dd0dc29738e1b2a3717707.json": "d4761a987f1166a7497bf04b259dbcb8b413c8a584dd0dc29738e1b2a3717707"
+  },
+  "eplGraph": {
+    "bo3-monitor-valve/8a29e74e82ea28f22ae720d1371067832fa7aba81418c69c49513ac4eb5f75e4.json": "8a29e74e82ea28f22ae720d1371067832fa7aba81418c69c49513ac4eb5f75e4",
+    "bo3-monitor-valve/a20c9dca24996d090527685e8c12468690d4cd3a1605d1694fc42ddd96abd6ca.json": "a20c9dca24996d090527685e8c12468690d4cd3a1605d1694fc42ddd96abd6ca"
+  },
+  "valveMap": {
+    "bo3-monitor-valve/e31bb67014948608062666bf370c61d12c2262bd6f4612e7d22c8c42fd6e5a2d.json": "e31bb67014948608062666bf370c61d12c2262bd6f4612e7d22c8c42fd6e5a2d",
+    "bo3-monitor-valve/f733cefac22756c10bed42be28030dda4bf64a01b6b9eeb7850347c382f43551.json": "f733cefac22756c10bed42be28030dda4bf64a01b6b9eeb7850347c382f43551"
+  },
+  "openDotaMap": {
+    "epl-replay-1859677/9127819434.json": "8f55721c275efaaac115067c7da723c780276c786dc45cb1e09a471fe7170a3e",
+    "epl-replay-1859677/9127927622.json": "dc5e766aec34b726ed22591c219edc08f556afda7c913f997a6fecd79e313140",
+    "epl-lynx-opendota-cc06cd9d07b5e9b6b96fd4d231d0f5c801f4fb105927989732ff460ab61696b3.json": "cc06cd9d07b5e9b6b96fd4d231d0f5c801f4fb105927989732ff460ab61696b3"
+  },
+  "valveBundle": {
+    "epl-group-a-map-protocols-f609e1a534060f52a770a6cfea16507123ee72e452fcc9371e92f8a344fc44a1.json": "f609e1a534060f52a770a6cfea16507123ee72e452fcc9371e92f8a344fc44a1"
+  }
+}
