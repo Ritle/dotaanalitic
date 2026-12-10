@@ -19,8 +19,6 @@ const early='2023-01-01T00:00:00.000Z',fetchedAt='2026-10-30T00:00:00.000Z';
 const ids=Array.from({length:10},(_,i)=>String(9007199254741001n+BigInt(i)));
 const slot=(i:number)=>i<5?i:i+123;
 const time=(day:number)=>new Date(Date.UTC(2024,0,day)).toISOString();
-const request:DatasetBuildRequest={stage:'pre_match',teamASide:'radiant',fromAt:time(1),trainUntil:time(5),
-  calibrationUntil:time(10),validationUntil:time(15),toAt:time(20),snapshotAt:'2026-10-31T20:00:00.000Z',maxMaps:100};
 beforeAll(async()=>{
   database=await testDatabase();
   await sql`INSERT INTO teams(id,name,opendota_team_id) VALUES (11,'Synthetic A',111),(22,'Synthetic B',222)`.execute(database.db);
@@ -50,6 +48,9 @@ beforeAll(async()=>{
       fetchedAt,availability:'verified_asof',earliestStage:'pre_match',provider:'synthetic',providerRecordId:null,
       evidenceRef:'synthetic:announcement',adapterVersion:'synthetic-v1',reviewState:'accepted'});
   }
+  const snapshotAt=(await sql<{t:Date}>`SELECT clock_timestamp() AS t`.execute(database.db)).rows[0]!.t.toISOString();
+  const request:DatasetBuildRequest={stage:'pre_match',teamASide:'radiant',fromAt:time(1),trainUntil:time(5),
+    calibrationUntil:time(10),validationUntil:time(15),toAt:time(20),snapshotAt,maxMaps:100};
   const frozen=await new DatasetBuilder(database.db,{syntheticOnly:true}).prepare(request,'synthetic-audit-code',true);
   if(frozen.status!=='frozen')throw new Error(JSON.stringify(frozen));datasetId=frozen.datasetId;
 },30000);

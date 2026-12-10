@@ -13,7 +13,7 @@ import { resolveIdentity, IDENTITY_POLICY_VERSION } from './identity.js';
 import { canonicalContextJson } from './temporal.js';
 import { assessProviderSeriesAliases, assignDatasetSplits, type ProviderSeriesAlias, type SplitMember } from './dataset-splits.js';
 
-export const DATASET_PREPARATION_POLICY='strict-context-preparation-v2';
+export const DATASET_PREPARATION_POLICY='strict-context-preparation-v3';
 const hash=(value:unknown)=>createHash('sha256').update(canonicalContextJson(value)).digest('hex');
 const synthetic=(value:unknown)=>/synthetic|fixture|demo/i.test(canonicalContextJson(value));
 type MapAssessment={matchId:string;reasons:string[];split:string|null;patchId:string|null};
@@ -96,7 +96,7 @@ export class DatasetBuilder {
         const participants=(await sql<Participant>`SELECT player_slot,source_account_id,hero_id FROM match_players
           WHERE match_id=${map.matchId} ORDER BY player_slot`.execute(trx)).rows;
         const accounts=participants.flatMap(p=>p.source_account_id??[]);
-        const identities=(await readAccountEvidence(trx,accounts)).filter(e=>e.fetchedAt<=request.snapshotAt);
+        const identities=await readAccountEvidence(trx,accounts,request.snapshotAt);
         const identityProofIds=new Set<string>();
         if(participants.length!==10 || lineup?.field!=='lineup' || lineup.value?.length!==10) reasons.push('ACTUAL_LINEUP_INCOMPLETE');
         else for(const member of lineup.value) {

@@ -20,7 +20,7 @@ let builder: DatasetBuilder;
 let nextMap = 9007199254750000n;
 let nextSeries = 1000;
 const fetchedAt = '2026-10-30T00:00:00.000Z';
-const snapshotAt = '2026-10-31T20:00:00.000Z';
+let snapshotAt: string;
 const early = '2023-01-01T00:00:00.000Z';
 const playerIds = Array.from({ length: 10 }, (_, i) => String(9007199254741001n + BigInt(i)));
 const slot = (index: number) => index < 5 ? index : index + 123;
@@ -32,6 +32,7 @@ const query = (day: number, overrides: Partial<DatasetBuildRequest> = {}): Datas
 });
 const run = (day: number, persist = false, overrides: Partial<DatasetBuildRequest> = {}) =>
   builder.prepare(query(day, overrides), 'synthetic-builder-code', persist);
+const databaseTime = async () => (await sql<{ t: Date }>`SELECT clock_timestamp() AS t`.execute(database.db)).rows[0]!.t.toISOString();
 
 beforeAll(async () => {
   database = await testDatabase(); builder = new DatasetBuilder(database.db, { syntheticOnly: true });
@@ -46,6 +47,7 @@ beforeAll(async () => {
   await new GameRegistryRepository(database.db).appendPatch({ patchId: '1', releasedAt: early,
     coverageUntil: '2025-01-01T00:00:00.000Z', eventAt: early, knownAt: early, fetchedAt,
     source: 'synthetic', evidenceRef: 'synthetic:release', reviewState: 'accepted' });
+  snapshotAt = await databaseTime();
 }, 30000);
 afterAll(async () => { await database?.close(); }, 30000);
 
@@ -67,12 +69,13 @@ async function series() {
 }
 type ProofMode = 'complete' | 'missing' | 'late' | 'future_fetch' | 'wrong_team' | 'wrong_lineup' | 'wrong_heroes' | 'retrospective';
 async function map(day: number, options: { hour?: number; series?: Awaited<ReturnType<typeof series>> | null;
-  proof?: ProofMode; receiptTime?: string } = {}) {
+  proof?: ProofMode; receiptTime?: string; firstAccountId?: number } = {}) {
   const matchId = String(nextMap++), startedAt = time(day, options.hour ?? 1);
   const group = options.series === undefined ? await series() : options.series;
   const payload = { match_id: matchId, start_time: Date.parse(startedAt) / 1000, duration: 1800, radiant_win: true,
     radiant_team_id: 111, dire_team_id: 222, leagueid: 77, series_id: group?.providerId ?? 0,
-    players: Array.from({ length: 10 }, (_, i) => ({ player_slot: slot(i), hero_id: i + 1, account_id: 100001 + i })) };
+    players: Array.from({ length: 10 }, (_, i) => ({ player_slot: slot(i), hero_id: i + 1,
+      account_id: i === 0 && options.firstAccountId !== undefined ? options.firstAccountId : 100001 + i })) };
   const result = await ingest(payload, options.receiptTime);
   const mode = options.proof ?? 'complete';
   if (mode !== 'missing') {
@@ -87,7 +90,7 @@ async function map(day: number, options: { hour?: number; series?: Awaited<Retur
     ];
     for (const fact of facts) await new MatchContextRepository(database.db).append({ matchId, fact,
       eventAt: early, knownAt: mode === 'retrospective' ? null : mode === 'late' ? time(day, 2) : early,
-      fetchedAt: mode === 'future_fetch' ? '2026-11-02T00:00:00.000Z' : fetchedAt,
+      fetchedAt: mode === 'future_fetch' ? new Date(Date.parse(snapshotAt) + 60000).toISOString() : fetchedAt,
       availability: mode === 'retrospective' ? 'retrospective_fact' : 'verified_asof',
       earliestStage: mode === 'retrospective' ? 'post_match' : fact.field === 'heroes' ? 'post_draft' : 'pre_match',
       provider: 'synthetic-archive', providerRecordId: null, evidenceRef: 'synthetic:dated-context',
@@ -242,7 +245,7 @@ it('OutcomeVerifier rejects unknown sides, non-pro, conflicts, late receipts and
     const sample = await map(15 + i); await sql`UPDATE matches SET ${change} WHERE id=${sample.matchId}`.execute(database.db);
     expect(await verifier.verifyProMap({ matchId: sample.matchId, snapshotAt, teamASide: 'radiant' })).toMatchObject({ status: 'unavailable', reasons: expect.arrayContaining([reasons[i]]) });
   }
-  const late = await map(19, { receiptTime: '2026-11-02T00:00:00.000Z' });
+  const late = await map(19, { receiptTime: new Date(Date.parse(snapshotAt) + 60000).toISOString() });
   expect(await verifier.verifyProMap({ matchId: late.matchId, snapshotAt, teamASide: 'radiant' })).toMatchObject({ status: 'unavailable', reasons: ['NO_MATCHING_VERIFIED_RECEIPT_AT_SNAPSHOT'] });
 }, 30000);
 
@@ -271,6 +274,50 @@ it('identity evidence row ordering cannot change frozen inputs or dataset identi
     expect((await frozenInputs(reversed.datasetId)).inputs[0]!.inputSnapshotHash).toBe(firstInput.inputSnapshotHash);
     expect(reversed).toMatchObject({ datasetId: first.datasetId, fingerprint: first.fingerprint, duplicate: true });
   } finally { spy.mockRestore(); }
+}, 30000);
+
+it('keeps the previous dataset inputs when a conflicting account proof arrives after the snapshot', async () => {
+  const { matchId } = await map(26);
+  const cutoff = await databaseTime();
+  const stages = ['pre_match', 'post_draft'] as const;
+  const originals = [];
+  for (const stage of stages) {
+    const frozen = requireFrozen(await run(26, true, { stage, snapshotAt: cutoff }));
+    originals.push({ stage, frozen, bytes: await builder.exportFrozen(frozen.datasetId),
+      inputs: (await frozenInputs(frozen.datasetId)).inputs });
+  }
+  await new IdentityRepository(database.db).appendAccountEvidence({
+    playerId: playerIds[1]!, externalAccountId: '100001', provider: 'stratz', status: 'verified',
+    eventAt: time(26), knownAt: time(26), fetchedAt, source: 'synthetic', evidenceRef: 'synthetic:late-transfer'
+  });
+  for (const { stage, frozen, bytes, inputs } of originals) {
+    expect(await builder.exportFrozen(frozen.datasetId)).toEqual(bytes);
+    const repeated = requireFrozen(await run(26, true, { stage, snapshotAt: cutoff }));
+    expect(repeated.summary.assessments).toEqual(frozen.summary.assessments);
+    expect((await frozenInputs(repeated.datasetId)).inputs).toEqual(inputs);
+    expect(await run(26, false, { stage, snapshotAt: await databaseTime() })).toMatchObject({
+      status: 'unavailable', reason: 'NO_ELIGIBLE_MAPS',
+      summary: { eligible: 0, assessments: [{ matchId, reasons: ['IDENTITY_OR_LINEUP_MISMATCH'] }] }
+    });
+  }
+}, 30000);
+
+it('admits a map with a newly linked account only on a later dataset snapshot', async () => {
+  const firstAccountId = 700001;
+  const { matchId } = await map(27, { firstAccountId });
+  const cutoff = await databaseTime();
+  const missing = await run(27, false, { snapshotAt: cutoff });
+  expect(missing).toMatchObject({ status: 'unavailable', summary: {
+    eligible: 0, assessments: [{ matchId, reasons: ['IDENTITY_OR_LINEUP_MISMATCH'] }]
+  } });
+  await new IdentityRepository(database.db).appendAccountEvidence({
+    playerId: playerIds[0]!, externalAccountId: String(firstAccountId), provider: 'opendota', status: 'verified',
+    eventAt: early, knownAt: early, fetchedAt, source: 'synthetic', evidenceRef: 'synthetic:late-first-confirmation'
+  });
+  expect(await run(27, false, { snapshotAt: cutoff })).toEqual(missing);
+  expect(await run(27, false, { snapshotAt: await databaseTime() })).toMatchObject({
+    status: 'prepared', summary: { eligible: 1, assessments: [{ matchId, reasons: [] }] }
+  });
 }, 30000);
 
 it('CLI previews/builds fail closed, exports exact verified bytes and refuses overwriting an export', async () => {

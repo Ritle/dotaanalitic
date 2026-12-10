@@ -9,7 +9,8 @@ import { IngestionService, OpenDotaClient } from '../../ingestion/src/index.js';
 let database: Awaited<ReturnType<typeof testDatabase>>;
 let builder: DatasetBuilder;
 let nextMap=9007199254760000n;
-const fetchedAt='2026-10-30T00:00:00.000Z', snapshotAt='2026-10-31T20:00:00.000Z', early='2023-01-01T00:00:00.000Z';
+const fetchedAt='2026-10-30T00:00:00.000Z', early='2023-01-01T00:00:00.000Z';
+let snapshotAt:string;
 const playerIds=Array.from({length:10},(_,i)=>String(9007199254741001n+BigInt(i)));
 const slot=(i:number)=>i<5?i:i+123;
 const time=(day:number)=>new Date(Date.UTC(2024,0,day,12)).toISOString();
@@ -28,6 +29,7 @@ beforeAll(async()=>{
   await sql`INSERT INTO patches(id,label,released_at) VALUES (1,'synthetic-series',${early})`.execute(database.db);
   await new GameRegistryRepository(database.db).appendPatch({patchId:'1',releasedAt:early,coverageUntil:'2025-01-01T00:00:00.000Z',
     eventAt:early,knownAt:early,fetchedAt,source:'synthetic',evidenceRef:'synthetic:release',reviewState:'accepted'});
+  snapshotAt=(await sql<{t:Date}>`SELECT clock_timestamp() AS t`.execute(database.db)).rows[0]!.t.toISOString();
 },30000);
 afterAll(async()=>{await database?.close();},30000);
 async function series(providerSeriesId:string,teamBId='22',provider='opendota') {
@@ -89,7 +91,7 @@ it('keeps distinct canonical UUIDs in the frozen inventory while grouping a comp
     seriesOrganizationsKnown:boolean}[];seriesAliases:{seriesId:string;providerSeriesKey:string}[]};split_policy:{version:string};cutoff_policy_version:string}>`
     SELECT source_manifest,split_policy,cutoff_policy_version FROM training_dataset_versions WHERE id=${result.datasetId}`.execute(database.db);
   const snapshot=rows[0]!;
-  expect(snapshot.cutoff_policy_version).toBe('strict-context-preparation-v2');
+  expect(snapshot.cutoff_policy_version).toBe('strict-context-preparation-v3');
   expect(snapshot.split_policy.version).toBe('explicit-windows-provider-series-v2');
   expect(snapshot.source_manifest.seriesInventory).toEqual([
     {matchId:one,seriesId:first,startedAt:time(16),providerSeriesKey:'opendota:904',seriesConflict:false,seriesOrganizationsKnown:true},

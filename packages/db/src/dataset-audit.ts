@@ -32,7 +32,7 @@ export function auditFrozenDatasetContent(rawCanonicalContent:string,expectedSha
   const {manifest,maps}=parsed.data,source=manifest.source_manifest,query=source.request;
   const errors=new Set<string>(),blockers=new Set<string>();
   const fail=(code:string)=>errors.add(code);
-  const modern=source.policyVersion==='strict-context-preparation-v2';
+  const modern=source.policyVersion==='strict-context-preparation-v2' || source.policyVersion==='strict-context-preparation-v3';
   if(!modern && source.policyVersion!=='strict-context-preparation-v1')
     return result('unavailable',['UNSUPPORTED_PREPARATION_POLICY'],fingerprint,summary);
   if(manifest.cutoff_policy_version!==source.policyVersion || manifest.stage!==query.stage ||

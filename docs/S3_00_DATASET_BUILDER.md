@@ -2,7 +2,9 @@
 
 **Область:** основной текст описывает прежний strict builder. С2026-11-02 отдельно реализован S3-01/V1-data, описанный в последнем разделе: conditional player-Elo dataset, без обязательных patch/role/draft inputs. Strict поведение не изменено.
 
-**Дополнение S3-01:** текущая preparation policy — `strict-context-preparation-v2`, split policy — `explicit-windows-provider-series-v2`. Все canonical aliases одного provider series ID проверяются вместе, включая aliases без карт и siblings вне окна. Старые frozen snapshots сохраняются; новый независимый audit сообщает ограничение legacy v1. Формат input остаётся `prepared-context-v1`. Подробности, CLI аудита и открытый empirical gate: [S3-01](S3_01_SPLIT_AUDIT.md).
+Версия подготовки `strict-context-preparation-v3` использует миграцию 103. Для записей `player_account_evidence` на момент `snapshotAt` нужны и дата получения у источника, и локальная квитанция о наличии привязки. К известности до старта карты по-прежнему применяются ограничения `knownAt` и `eventAt`. Ранее сохранённые наборы открываются по своей версии.
+
+Начиная с версии подготовки v2, политика разбиения `explicit-windows-provider-series-v2` проверяет все внутренние записи одного provider series ID вместе, включая записи без карт и карты за границей окна. Формат входных данных — `prepared-context-v1`. [Аудит разбиения](S3_01_SPLIT_AUDIT.md)
 
 `OutcomeVerifier` и `DatasetBuilder` подготавливают контекст **одной профессиональной карты**, отдельную проверенную метку и воспроизводимый manifest. Формат `prepared-context-v1`: `input_features={}`, `featureState/historyState=not_built`, `trainingReady:false`, `deployable:false`. Числовой feature builder остаётся S3-02, обучение и выпуск моделей — S3-03..06. Сценарии, отчёты, прогнозы и пользовательские оценки не читаются как источник примеров.
 
