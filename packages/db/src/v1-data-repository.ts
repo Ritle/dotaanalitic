@@ -50,8 +50,8 @@ export class V1DataRepository {
         review_state AS "reviewState",availability_class AS availability FROM match_field_observations
         WHERE match_id=ANY(${ids}::bigint[]) AND fetched_at<=${request.snapshotAt}::timestamptz
           AND id>${afterId}::bigint ORDER BY match_field_observations.id LIMIT ${limit}`.execute(tx)).rows);
-      const identities = (await readAccountEvidence(tx, [...new Set(players.flatMap(row => row.sourceAccountId ?? []))]))
-        .filter(row => row.fetchedAt <= request.snapshotAt);
+      const accounts = [...new Set(players.flatMap(row => row.sourceAccountId ?? []))];
+      const identities = await readAccountEvidence(tx, accounts, request.snapshotAt);
       const identityRevision = (await sql<{ revision: string }>`SELECT revision::text FROM identity_registry_state WHERE singleton`.execute(tx)).rows[0]!.revision;
       const byMap = new Map<string, ResearchEloMap['players']>(), byFact = new Map<string, ResearchEloMap['facts']>();
       for (const { matchId, ...player } of players) { const rows = byMap.get(matchId) ?? []; rows.push(player); byMap.set(matchId, rows); }

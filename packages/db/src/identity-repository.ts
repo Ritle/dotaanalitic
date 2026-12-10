@@ -15,20 +15,23 @@ type EvidenceRow = {
   evidence_ref: string | null; source: string;
 };
 
-/** Legacy links have NO historical known_at; they are current descriptive evidence only. */
-export async function readAccountEvidence(db: Executor, accountIds: readonly string[]): Promise<StoredAccountEvidence[]> {
+/** A snapshot bounds collection and confirmation without assigning historical known_at to legacy links. */
+export async function readAccountEvidence(db: Executor, accountIds: readonly string[], snapshotAt: string | null = null): Promise<StoredAccountEvidence[]> {
   if (accountIds.length === 0) return [];
   const { rows } = await sql<EvidenceRow>`
     SELECT 'proof:'||id::text AS observation_id,player_id,provider,external_account_id,link_status,
       event_at,known_at,fetched_at,evidence_ref,source FROM player_account_evidence
       WHERE external_account_id=ANY(${accountIds}::text[])
+      AND (${snapshotAt}::timestamptz IS NULL OR fetched_at<=${snapshotAt}::timestamptz)
     UNION ALL
     SELECT 'legacy:'||id::text AS observation_id,player_id,provider,external_account_id,link_status,
       NULL::timestamptz,NULL::timestamptz,observed_at AS fetched_at,evidence_ref,'legacy-current-link' AS source
       FROM player_external_accounts WHERE external_account_id=ANY(${accountIds}::text[])
       AND provider IN ('opendota','stratz')
       AND link_status IN ('verified','rejected') AND length(btrim(evidence_ref))>0
-      AND (link_status<>'verified' OR verified_at IS NOT NULL)`.execute(db);
+      AND (link_status<>'verified' OR verified_at IS NOT NULL)
+      AND (${snapshotAt}::timestamptz IS NULL OR (observed_at<=${snapshotAt}::timestamptz
+        AND (link_status<>'verified' OR verified_at<=${snapshotAt}::timestamptz)))`.execute(db);
   return rows.map(row => ({ observationId: row.observation_id, ...AccountEvidenceSchema.parse({
     playerId: row.player_id, provider: row.provider, externalAccountId: row.external_account_id,
     status: row.link_status, eventAt: row.event_at?.toISOString() ?? null, knownAt: row.known_at?.toISOString() ?? null,

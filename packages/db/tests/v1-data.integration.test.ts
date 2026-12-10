@@ -104,12 +104,10 @@ describe('DATA-01: availability of a legacy account confirmation in the runtime 
   const observed = '2026-10-29T00:00:00.000Z';
   const verified = '2026-10-31T20:00:00.001Z';
   let observationId: string;
-  let visibleBetween: boolean;
-
-  async function visibleAt(snapshotAt: string) {
+  async function proofAt(snapshotAt: string) {
     const inventory = await new V1DataRepository(database.db, true)
       .exportReleaseInventory({ ...releaseWindow, snapshotAt }, code);
-    return prepareReleaseHistory(inventory).history.identities.some(row => row.observationId === observationId);
+    return prepareReleaseHistory(inventory).history.identities.find(row => row.observationId === observationId);
   }
 
   beforeAll(async () => {
@@ -118,16 +116,31 @@ describe('DATA-01: availability of a legacy account confirmation in the runtime 
       VALUES (101,'stratz','10001','verified','synthetic:late-confirmation',${observed},${verified})
       RETURNING id::text`.execute(database.db);
     observationId = 'legacy:' + inserted.rows[0]!.id;
-    visibleBetween = await visibleAt(new Date(Date.parse(verified) - 1).toISOString());
   });
 
-  it('excludes the legacy record before observation and includes it at verification', async () => {
-    expect(await visibleAt('2026-10-28T23:59:59.999Z')).toBe(false);
-    expect(await visibleAt(verified)).toBe(true);
+  it('excludes the legacy confirmation before observation and just before verification', async () => {
+    expect(await proofAt('2026-10-28T23:59:59.999Z')).toBeUndefined();
+    expect(await proofAt(new Date(Date.parse(verified) - 1).toISOString())).toBeUndefined();
   });
 
-  // Remove .fails when the runtime inventory respects verified_at for legacy confirmations.
-  it.fails('excludes the legacy confirmation one millisecond before verification', () => {
-    expect(visibleBetween).toBe(false);
+  it('includes the proof at verification and later with its original observation clock', async () => {
+    const proof = await proofAt(verified);
+    expect(proof).toMatchObject({ status: 'verified', fetchedAt: observed, knownAt: null, eventAt: null });
+    expect(await proofAt(new Date(Date.parse(verified) + 1).toISOString())).toEqual(proof);
+  });
+
+  it('applies a conflicting confirmation only after its sub-millisecond boundary and replays the earlier inventory', async () => {
+    const repo = new V1DataRepository(database.db, true);
+    await sql`INSERT INTO player_external_accounts
+      (player_id,provider,external_account_id,link_status,evidence_ref,observed_at,verified_at)
+      VALUES (101,'stratz','10002','verified','synthetic:late-conflict',${observed},'2026-10-31T20:00:00.001001Z')`.execute(database.db);
+    const earlier = await repo.exportReleaseInventory({ ...releaseWindow, snapshotAt: verified }, code);
+    expect(prepareReleaseHistory(earlier).history.maps).toHaveLength(6);
+    const later = await repo.exportReleaseInventory({ ...releaseWindow, snapshotAt: '2026-10-31T20:00:00.002Z' }, code);
+    const replay = prepareReleaseHistory(later);
+    expect(replay.history.maps).toHaveLength(0);
+    expect(replay.assessments).toHaveLength(6);
+    for (const map of replay.assessments) expect(map.reasons).toContain('IDENTITY_CONFLICT');
+    expect(verifyV1ReleaseInventory(earlier)).toEqual(earlier);
   });
 });
