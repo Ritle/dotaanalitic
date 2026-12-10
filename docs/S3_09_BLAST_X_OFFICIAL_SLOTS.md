@@ -26,3 +26,5 @@ node tools/research/audit-blast-x-official-slots.mjs .tools/epl-monitor-preparat
 Проверки проекта прошли: `pnpm install --frozen-lockfile --offline`, `pnpm typecheck`, `pnpm test` (1133 теста) и `pnpm build`.
 
 Следующая доступная задача — проверить в свежих источниках официальный формат групп и ID основного турнира DreamLeague 31. Для BLAST вернуться к привязке слотов после публикации фактических команд, точных часов и узлов Valve или ID PandaScore. Приоритет P2 по S3-09. Рекомендуемая модель Codex — GPT-6.2 Sol · High.
+
+**Повторная сверка DreamLeague 31.** Два материала ESL не содержат формата групповых серий, основной ID в доступных каталогах не найден. Поэтому 73 BO3 и суммарные 106 ещё не подтверждены как план для регистрации. [Сверка после BLAST](S3_09_DL31_ORGANIZER_CATALOG_20261210.md)
