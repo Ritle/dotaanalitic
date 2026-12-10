@@ -279,6 +279,31 @@ it.skipIf(!process.env.DL31_TEST_R4_INTAKE)('persists and reads back the union w
     expect(bindDl31EvaluationBundle(scope,bundle)).toMatchObject({
       playedMapCount:4,excludedPlayedMaps:2,pairedMaps:2,pairedCoverage:0.5,scoringPerformed:false,
     });
+
+    // Apply the journal's reducer to this exact synthetic bundle.
+    const policy = JSON.parse(await readFile('tools/research/player-hero-conditional-future-policy.json','utf8'));
+    const artifactBytes = await readFile(policy.candidate.artifactPath);
+    expect(sha(artifactBytes)).toBe(registration.evidence.manifest.candidateSha256);
+    const {cohort,features,labels} = bundle;
+    const score = spawnSync(process.env.DL31_PARITY_PYTHON ?? 'python',['-B','-c',[
+      'import json, sys',
+      'from dl31_assessment_metrics import reduce_bundle',
+      'payload = json.load(sys.stdin)',
+      'print(json.dumps(reduce_bundle(payload["bundle"], payload["artifact"]), allow_nan=False))',
+    ].join('\n')],{
+      cwd:'tools/research',env:{...process.env,PYTHONIOENCODING:'utf-8'},
+      input:JSON.stringify({bundle:{cohort,features,labels},artifact:JSON.parse(artifactBytes.toString('utf8'))}),
+      encoding:'utf8',timeout:90_000,maxBuffer:4*1024*1024,
+    });
+    expect(score.error).toBeUndefined();
+    expect(score.status,score.stderr).toBe(0);
+    const numerical = JSON.parse(score.stdout);
+    expect(numerical).toMatchObject({
+      status:'insufficient',counts:{verifiedProDenominator:4,pairedMaps:2,pairedSeries:1},
+      scoringPerformed:true,coverage:0.5,pairedMapIds:cleanMaps,
+      dataReasons:expect.arrayContaining(['COVERAGE_BELOW_0_80']),
+      metrics:{H2_cal:{logLoss:expect.any(Number)}},
+    });
   } finally {
     vi.unstubAllEnvs();
     await rm(directory,{recursive:true,force:true});
@@ -538,8 +563,14 @@ it.skipIf(!process.env.DL31_TEST_BUNDLE_DIR)('stores the H2 numerical report byt
   expect(saved.body).toMatchObject({runId,status:'assessment_result_saved',syntheticOnly:true,startedAt,resultSha256:sha(expected)});
   expect(assessment('rehearse-run',runId,'absent-report',reportSha,'absent-bundle',bundleSha)).toEqual(saved);
   const stored=assessment('execution-result',runId);
+  expect(stored.code).toBe(0);
   expect(stored.body.reportText).toBe(expected);
-  expect(reference.report).toMatchObject({status:'insufficient',counts:{pairedMaps:2,verifiedProDenominator:3}});
+  expect(JSON.parse(stored.body.reportText)).toMatchObject({
+    status:'insufficient',syntheticOnly:true,counts:{pairedMaps:2,verifiedProDenominator:3},
+    scoringPerformed:true,coverage:2/3,dataReasons:expect.arrayContaining(['COVERAGE_BELOW_0_80']),
+    metrics:{H2_cal:{logLoss:expect.any(Number)}},
+    independentTestCompleted:false,releaseGatePassed:false,activationAllowed:false,deployable:false,
+  });
   if (process.env.DL31_KEEP_SYNTHETIC_BUNDLE==='1') {
     const reportFile=join(dir,'journal-'+runId+'.json');
     await writeFile(reportFile,stored.body.reportText,{flag:'wx'});
