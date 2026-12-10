@@ -148,17 +148,21 @@ function reconcileDl31Inputs(local,localSha,peer,peerSha,{privateInventory,hando
 export async function checkDl31Inputs(args,now = new Date().toISOString()) {
   assert([5,6].includes(args.length) && args.every(Boolean),'usage: check-inputs '+inputUsage);
   const [candidate,local,localSha,peer,peerSha,handoffDir = defaultHandoffDir] = args;
-  const blocked = (stage,reasons) => ({status:'inputs_unavailable',stage,reasons,registrationPerformed:false});
+  let pcReviews;
+  const blocked = (stage,reasons) => ({status:'inputs_unavailable',stage,reasons,registrationPerformed:false,
+    ...(pcReviews && {pcReviews})});
   let stage = 'handoff';
   try {
     const handoff = await readExclusionPackage(handoffDir);
     stage = 'exposure';
     const {report} = await reconcileDl31Inputs(local,localSha,peer,peerSha,handoff);
+    pcReviews = Object.fromEntries(Object.entries(report.reviews)
+      .map(([source,{capturedAt,sha256}]) => [source,{capturedAt,sha256}]));
     const reasons = exclusionBlockers(report,now);
     if (reasons.length) return blocked(stage,reasons);
     stage = 'runtime';
     const manifest = await dl31MeasuredManifest(candidate);
-    return {status:'inputs_verified',registrationPerformed:false,handoffReportSha,
+    return {status:'inputs_verified',registrationPerformed:false,handoffReportSha,pcReviews,
       privateSha:handoff.privateSha,exclusionUnionSha256:report.unionSha256,
       exclusionCounts:report.total,registryRevisionCount:report.sharedRegistry.revisions.length,
       candidateSha256:manifest.candidateSha256,environmentSha256:manifest.environmentSha256,

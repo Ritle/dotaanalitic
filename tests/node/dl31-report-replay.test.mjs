@@ -132,6 +132,15 @@ test('PC2 restored r4 blocks a newly exposed fixture during full preparation', {
     assert.equal(preflight.result[field],control.evidence.manifest[field]);
   }
   assert.equal(preflight.result.registrationPerformed,false);
+  const expectedReviews = Object.fromEntries(Object.entries(control.evidence.pcReviews)
+    .map(([source,{capturedAt,sha256}]) => [source,{capturedAt,sha256}]));
+  assert.deepEqual(preflight.result.pcReviews,expectedReviews);
+  const mismatchedCandidate = pc2R4ReviewArgs([], ...packageArgs);
+  mismatchedCandidate[0] = join(intake,'pc2-december-exposure-review-20261211.json');
+  assert.deepEqual(checkInputs(mismatchedCandidate),{code:1,result:{
+    status:'inputs_unavailable',stage:'runtime',reasons:['candidate_digest_mismatch'],
+    registrationPerformed:false,pcReviews:expectedReviews,
+  }});
   const current = JSON.parse(control.inventoryText);
   for (const [field,ids] of Object.entries(frozen)) {
     const liveIds = new Set(current[field]);
