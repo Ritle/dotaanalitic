@@ -3,7 +3,7 @@ import {sql,Transaction} from 'kysely';
 import {ProvisionBatchSchema,type ProvisionBatch,type AccountEvidence,type AliasEvidence} from '@dota/contracts';
 import type {Db,Executor,Database} from './index.js';
 import {canonicalContextJson} from './temporal.js';
-import {readAccountEvidence,appendAccountEvidenceInTransaction,appendAliasEvidence} from './identity-repository.js';
+import {readAccountEvidence,appendAccountEvidenceInTransaction,appendAliasEvidence,observeLocalAccountEvidence} from './identity-repository.js';
 const hash=(value:unknown)=>createHash('sha256').update(canonicalContextJson(value)).digest('hex');
 const compare=(a:string,b:string)=>BigInt(a)<BigInt(b)?-1:BigInt(a)>BigInt(b)?1:0;
 export function normalizeReviewedAccounts(input:unknown){
@@ -142,6 +142,9 @@ export class IdentityProvisioner {
       return {status:before.status==='already_applied'?'already_applied' as const:'applied' as const,observedAt,
         playersCreated,accountProofsAdded,aliasesAdded,...(batch.policyVersion==='reviewed-current-catalogue-v1'?{teamsCreated}:{}),planBefore:before,planAfter:after};
     };
-    return this.db instanceof Transaction ? apply(this.db) : this.db.transaction().execute(apply);
+    if(this.db instanceof Transaction)return apply(this.db);
+    const result=await this.db.transaction().execute(apply);
+    await observeLocalAccountEvidence(this.db);
+    return result;
   }
 }

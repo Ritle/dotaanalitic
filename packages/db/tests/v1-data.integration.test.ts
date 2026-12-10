@@ -1,6 +1,6 @@
 import { beforeAll, afterAll, describe, expect, it } from 'vitest';
 import { testDatabase } from '../../../tests/helpers/postgres.js';
-import { sql, IdentityRepository } from '../src/index.js';
+import { sql, IdentityRepository, appendAccountEvidenceInTransaction, observeLocalAccountEvidence, readAccountEvidence } from '../src/index.js';
 import { V1DataRepository } from '../src/v1-data-repository.js';
 import { verifyV1Data } from '../src/v1-data.js';
 import { verifyV1ReleaseInventory, prepareReleaseHistory } from '../src/v1-release-inventory.js';
@@ -33,6 +33,9 @@ beforeAll(async () => {
     await new IngestionService(database.db, client).ingest(payload.match_id);
     await sql`UPDATE matches SET series_id=${series},data_revision=data_revision+1 WHERE id=${payload.match_id}`.execute(database.db);
   }
+  // The ten synthetic baseline proofs have now been independently witnessed by this database.
+  const clock = await sql<{ cutoff: Date }>`SELECT clock_timestamp() AS cutoff`.execute(database.db);
+  releaseWindow.snapshotAt = request.snapshotAt = clock.rows[0]!.cutoff.toISOString();
 }, 30000);
 afterAll(async () => { await database?.close(); }, 30000);
 async function counts() {
@@ -102,7 +105,7 @@ it('retains out-of-window siblings for whole-series exclusion and blocks synthet
 
 describe('DATA-01: availability of a legacy account confirmation in the runtime inventory', () => {
   const observed = '2026-10-29T00:00:00.000Z';
-  const verified = '2026-10-31T20:00:00.001Z';
+  let verified: string;
   let observationId: string;
   async function proofAt(snapshotAt: string) {
     const inventory = await new V1DataRepository(database.db, true)
@@ -111,6 +114,7 @@ describe('DATA-01: availability of a legacy account confirmation in the runtime 
   }
 
   beforeAll(async () => {
+    verified = releaseWindow.snapshotAt;
     const inserted = await sql<{ id: string }>`INSERT INTO player_external_accounts
       (player_id,provider,external_account_id,link_status,evidence_ref,observed_at,verified_at)
       VALUES (101,'stratz','10001','verified','synthetic:late-confirmation',${observed},${verified})
@@ -133,10 +137,10 @@ describe('DATA-01: availability of a legacy account confirmation in the runtime 
     const repo = new V1DataRepository(database.db, true);
     await sql`INSERT INTO player_external_accounts
       (player_id,provider,external_account_id,link_status,evidence_ref,observed_at,verified_at)
-      VALUES (101,'stratz','10002','verified','synthetic:late-conflict',${observed},'2026-10-31T20:00:00.001001Z')`.execute(database.db);
+      VALUES (101,'stratz','10002','verified','synthetic:late-conflict',${observed},${verified}::timestamptz + interval '1 microsecond')`.execute(database.db);
     const earlier = await repo.exportReleaseInventory({ ...releaseWindow, snapshotAt: verified }, code);
     expect(prepareReleaseHistory(earlier).history.maps).toHaveLength(6);
-    const later = await repo.exportReleaseInventory({ ...releaseWindow, snapshotAt: '2026-10-31T20:00:00.002Z' }, code);
+    const later = await repo.exportReleaseInventory({ ...releaseWindow, snapshotAt: new Date(Date.parse(verified) + 1).toISOString() }, code);
     const replay = prepareReleaseHistory(later);
     expect(replay.history.maps).toHaveLength(0);
     expect(replay.assessments).toHaveLength(6);
@@ -168,8 +172,42 @@ describe('DATA-01: importing a proof after the V1 inventory cutoff', () => {
     expect(prepareReleaseHistory(original).history.maps).toHaveLength(6);
   });
 
-  // An old fetched_at currently admits the newly imported conflict. Remove .fails when local arrival is bounded.
-  it.fails('keeps the same eligible maps when querying the old cutoff after import', () => {
+  it('keeps the same eligible maps when querying the old cutoff after import', () => {
     expect(repeatedMapIds).toEqual(prepareReleaseHistory(original).history.maps.map(m => m.matchId));
+  });
+
+  it('witnesses an external transaction only after commit and protects the first local receipt', async () => {
+    const account = '99881';
+    const { proofId, duringImport } = await database.db.transaction().execute(async tx => {
+      const { observationId } = await appendAccountEvidenceInTransaction(tx, {
+        playerId: '101', externalAccountId: account, provider: 'stratz', status: 'verified',
+        knownAt: sourceTime, fetchedAt: sourceTime, eventAt: null, source: 'synthetic-only', evidenceRef: 'synthetic:open-import'
+      });
+      const proofId = observationId.slice('proof:'.length);
+      await sql`SAVEPOINT self_witness`.execute(tx);
+      await expect(sql`INSERT INTO account_evidence_local_receipts(evidence_id) VALUES (${proofId})`.execute(tx))
+        .rejects.toThrow('account_evidence_not_yet_committed');
+      await sql`ROLLBACK TO SAVEPOINT self_witness`.execute(tx);
+      await observeLocalAccountEvidence(database.db);
+      const clock = await sql<{ t: Date }>`SELECT clock_timestamp() AS t`.execute(tx);
+      return { proofId, duringImport: clock.rows[0]!.t.toISOString() };
+    });
+    expect(await readAccountEvidence(database.db, [account], duringImport)).toEqual([]);
+    // Both user-supplied receipt fields must be replaced with this database's own observations.
+    await sql`INSERT INTO account_evidence_local_receipts(evidence_id, database_key, observed_at)
+      VALUES (${proofId}, 'foreign-database', ${sourceTime})`.execute(database.db);
+    const receipts = async () => (await sql<{ local: boolean; at: string; before: string }>`
+      SELECT database_key=account_evidence_database_key() AS local,
+        to_char(observed_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS at,
+        to_char((observed_at-interval '1 microsecond') AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS before
+      FROM account_evidence_local_receipts WHERE evidence_id=${proofId}`.execute(database.db)).rows;
+    const first = await receipts();
+    expect(first).toHaveLength(1);
+    expect(first[0]!.local).toBe(true);
+    await Promise.all([observeLocalAccountEvidence(database.db), observeLocalAccountEvidence(database.db)]);
+    expect(await receipts()).toEqual(first);
+    expect(await readAccountEvidence(database.db, [account], duringImport)).toEqual([]);
+    expect(await readAccountEvidence(database.db, [account], first[0]!.before)).toEqual([]);
+    expect(await readAccountEvidence(database.db, [account], first[0]!.at)).toMatchObject([{ fetchedAt: sourceTime }]);
   });
 });

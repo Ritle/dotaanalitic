@@ -23,6 +23,9 @@ export async function readAccountEvidence(db: Executor, accountIds: readonly str
       event_at,known_at,fetched_at,evidence_ref,source FROM player_account_evidence
       WHERE external_account_id=ANY(${accountIds}::text[])
       AND (${snapshotAt}::timestamptz IS NULL OR fetched_at<=${snapshotAt}::timestamptz)
+      ${snapshotAt === null ? sql`` : sql`AND EXISTS (
+        SELECT 1 FROM account_evidence_local_receipts r WHERE r.evidence_id=player_account_evidence.id
+        AND r.database_key=account_evidence_database_key() AND r.observed_at<=${snapshotAt}::timestamptz)`}
     UNION ALL
     SELECT 'legacy:'||id::text AS observation_id,player_id,provider,external_account_id,link_status,
       NULL::timestamptz,NULL::timestamptz,observed_at AS fetched_at,evidence_ref,'legacy-current-link' AS source
@@ -59,11 +62,18 @@ export async function appendAliasEvidence(db: Executor,input: AliasEvidence): Pr
   return (await sql<{id:string}>`SELECT id FROM player_alias_history WHERE evidence_sha256=${digest}`.execute(db)).rows[0]!.id;
 }
 
+/** Run in a fresh transaction after commit. Retries also reconcile interrupted or external imports. */
+export async function observeLocalAccountEvidence(db: Db) {
+  await sql`SELECT observe_local_account_evidence()`.execute(db);
+}
+
 export class IdentityRepository {
   constructor(private readonly db: Db) {}
 
   async appendAccountEvidence(input: AccountEvidence) {
-    return this.db.transaction().execute(tx => appendAccountEvidenceInTransaction(tx,input));
+    const result = await this.db.transaction().execute(tx => appendAccountEvidenceInTransaction(tx,input));
+    await observeLocalAccountEvidence(this.db);
+    return result;
   }
 
   async appendAlias(input: AliasEvidence): Promise<string> {

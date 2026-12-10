@@ -1,4 +1,5 @@
 import { parseArgs } from 'node:util';
+import { observeLocalAccountEvidence } from '@dota/db';
 import {registerBo5FinalistWorker} from './bo5-finals.js';
 import {registerBo5ClockWorker} from './bo5-final-clocks.js';
 import {registerQualifierWorker} from './qualifier-worker.js';
@@ -27,6 +28,12 @@ async function main(){
       if(command==='enqueue'||!jobId)return;
     }
     await registerWorker(boss,runtime.db,(id,signal)=>new IngestionService(runtime.db,runtime.clientForJob(signal)).ingest(id,{queueReplayPatch:true}));
+    if(command==='work'){
+      const queue='local-account-evidence-receipts';
+      await boss.createQueue(queue,{policy:'singleton'});
+      await boss.work(queue,async()=>{await observeLocalAccountEvidence(runtime.db);});
+      await boss.schedule(queue,'* * * * *',{},{singletonKey:queue});
+    }
     if(command==='work')await registerReplayPatchWorker(boss,runtime.db);
     if(command==='work')await registerServerPatchReview(boss,runtime.db);
     if(command==='work')await registerHistoryWorker(boss,runtime.db,signal=>runtime.clientForJob(signal));
