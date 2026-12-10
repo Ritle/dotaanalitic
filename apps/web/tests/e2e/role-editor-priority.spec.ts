@@ -106,17 +106,53 @@ test('duplicate proposed roles are shown without assigning the remaining positio
  for(const p of q.lineupA)await expect(scenarioPicker(page,`A: игрок ${p.rolePos}`).getByRole('status')).toHaveAttribute('data-selected-id',p.playerId!);
 });
 
-test('manual role changes survive a late initial source response',async({page})=>{
+test('a late source response preserves the manually reassigned player, hero and stand-in through reload',async({page})=>{
  let release!:()=>void,started!:()=>void;const gate=new Promise<void>(r=>release=r),entered=new Promise<void>(r=>started=r);let held=false;
  await page.route('**/api/v1/lineup-role-profiles',async route=>{
   if(route.request().postDataJSON().teamId===scenarioInput().teamAId&&!held){held=true;const response=await route.fetch();started();await gate;await route.fulfill({response});}
   else await route.continue();
  });
- const q=await prepare(page);await entered;await page.getByLabel('A: роль игрока 1',{exact:true}).selectOption('5');release();
+ const q=await prepare(page);await entered;
+ const playerId=q.lineupA[0]!.playerId!;
+ const displacedId=q.lineupA[4]!.playerId!;
+ const confirm=page.getByLabel('Подтверждаю выбранные 5+5, роли и необязательные ожидаемые составы',{exact:true});
+ try{
+  await page.getByLabel('A: герой роли 1',{exact:true}).selectOption('1');
+  await page.getByLabel('A: замена игрока 1',{exact:true}).check();
+  await confirm.check();
+  await page.getByLabel('A: роль игрока 1',{exact:true}).selectOption('5');
+ }finally{release();}
  await expect(region(page).getByText('Определено автоматически · Pro-история',{exact:true})).toHaveCount(5);
  await expect(region(page).getByLabel('Автоподстановка ролей A',{exact:true})).not.toBeChecked();
  await expect(page.getByLabel('A: роль игрока 1',{exact:true})).toHaveValue('5');
- await expect(scenarioPicker(page,'A: игрок 1').getByRole('status')).toHaveAttribute('data-selected-id',q.lineupA[0]!.playerId!);
+ await expect(page.getByLabel('A: роль игрока 5',{exact:true})).toHaveValue('1');
+ await expect(scenarioPicker(page,'A: игрок 1').getByRole('status')).toHaveAttribute('data-selected-id',playerId);
+ await expect(scenarioPicker(page,'A: игрок 5').getByRole('status')).toHaveAttribute('data-selected-id',displacedId);
+ await expect(page.getByLabel('A: герой роли 5',{exact:true})).toHaveValue('1');
+ await expect(page.getByLabel('A: герой роли 1',{exact:true})).toHaveValue('');
+ await expect(page.getByLabel('A: замена игрока 1',{exact:true})).toBeChecked();
+ await expect(page.getByLabel('A: замена игрока 5',{exact:true})).not.toBeChecked();
+ await expect(confirm).not.toBeChecked();
+ await confirm.check();
+ const [response]=await Promise.all([
+  page.waitForResponse(r=>r.url().endsWith('/scenarios')&&r.request().method()==='POST'),
+  page.getByRole('button',{name:'Сохранить сценарий',exact:true}).click(),
+ ]);
+ expect(response.status()).toBe(201);
+ const saved=await response.json();
+ expect(saved.input.lineupA).toEqual(expect.arrayContaining([
+  expect.objectContaining({playerId,rolePos:5,isStandin:true}),
+  expect.objectContaining({playerId:displacedId,rolePos:1,isStandin:false}),
+ ]));
+ expect(saved.input.draft.assignments).toContainEqual({teamSlot:'A',rolePos:5,heroId:1});
+ await expect(page.getByRole('heading',{name:'Сценарий · редакция 1',exact:true})).toBeVisible();
+ await page.reload();
+ await expect(scenarioPicker(page,'A: игрок 5').getByRole('status')).toHaveAttribute('data-selected-id',playerId);
+ await expect(scenarioPicker(page,'A: игрок 1').getByRole('status')).toHaveAttribute('data-selected-id',displacedId);
+ await expect(page.getByLabel('A: герой роли 5',{exact:true})).toHaveValue('1');
+ await expect(page.getByLabel('A: герой роли 1',{exact:true})).toHaveValue('');
+ await expect(page.getByLabel('A: замена игрока 5',{exact:true})).toBeChecked();
+ await expect(page.getByLabel('A: замена игрока 1',{exact:true})).not.toBeChecked();
 });
 
 test('manual player replacements also survive a late initial source response',async({page})=>{
