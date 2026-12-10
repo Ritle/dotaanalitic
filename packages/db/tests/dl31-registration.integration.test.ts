@@ -9,15 +9,17 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {exportDl31FirstArchive} from '../../../tools/research/export-dl31-first-archive.mjs';
 import {readDl31FirstArchive} from '../../../tools/research/verify-dl31-first-archive.mjs';
-import {afterEach,beforeEach,expect,it} from 'vitest';
+import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {testDatabase} from '../../../tests/helpers/postgres.js';
 import {requiredRegistrationCode} from '../../../tools/research/conditional-registration.mjs';
 import {sha} from '../../../tools/research/exposure-ledger-core.mjs';
+import {exposureSnapshot} from '../../../tools/research/shared-exposure.mjs';
 import {prepareDl31OwnerReview,reviewDl31Registration} from '../../../tools/research/prepare-dl31-registration.mjs';
 import {makeDl31SyntheticCapture,makeDl31SyntheticFinalObservation,pc2R4ReviewArgs,withSyntheticPcExposure} from '../../../tests/fixtures/dl31-synthetic-schedule.mjs';
 import {readDl31Registration,reconcileDl31FinalSlots} from '../../../tools/research/reconcile-dl31-final-slots.mjs';
 import {prepareDl31EvaluationScope} from '../../../tools/research/prepare-dl31-evaluation-scope.mjs';
 import {readVerifiedDl31Report} from '../../../tools/research/verify-dl31-report.mjs';
+import {bindDl31EvaluationBundle} from '../../../tools/research/verify-dl31-evaluation-bundle.mjs';
 import {dl31ReceiptStatus,registerDl31} from '../../../tools/research/register-dl31.mjs';
 import {sql} from '../dist/index.js';
 
@@ -180,7 +182,12 @@ it.skipIf(!process.env.DL31_TEST_R4_INTAKE)('persists and reads back the union w
   const at = '2027-01-19T13:06:00.000Z';
   await clock(at);
   const directory = await mkdtemp(join(tmpdir(),'dl31-fresh-exclusions-'));
+  vi.stubEnv('RESEARCH_DATABASE_URL',database.url);
   try {
+    const snapshot = await exposureSnapshot('draft-lab-review',{fixture:sha('synthetic DL31 registry')},
+      {mapIds:[],openDotaSeriesIds:[],pandaScoreMeetingIds:[]});
+    await sql`INSERT INTO research_exposure_snapshots(sha256,snapshot_text) VALUES(${sha(snapshot)},${snapshot})`
+      .execute(database.db);
     const slots = Array.from({length:25},(_,index) => String(8000000+index));
     const schedule = await makeDl31SyntheticCapture(directory,slots);
     const scheduleArgs = [directory,await schedule.save()];
@@ -188,7 +195,7 @@ it.skipIf(!process.env.DL31_TEST_R4_INTAKE)('persists and reads back the union w
     const baseline = await prepareDl31OwnerReview(pc2R4ReviewArgs(scheduleArgs,intake),at);
     expect(baseline.status).toBe('awaiting_owner_review');
     const extra = {
-      mapIds:['9007199254740993'],
+      mapIds:['9007199254741201'],
       openDotaSeriesIds:['9007199254740995'],
       pandaScoreMeetingIds:['8000040','8000041'],
     };
@@ -228,8 +235,8 @@ it.skipIf(!process.env.DL31_TEST_R4_INTAKE)('persists and reads back the union w
     expect(registration.evidence.pcReviews.local.sha256).toBe(reportSha);
     expect(await dl31ReceiptStatus(database.db)).toEqual(receipt);
 
-    const excludedMaps = [extra.mapIds[0]!, '9007199254740994'];
-    const cleanMaps = ['9007199254740996','9007199254740997'];
+    const excludedMaps = [extra.mapIds[0]!, '9007199254741202'];
+    const cleanMaps = ['9007199254741203','9007199254741204'];
     const scheduleReport = await readVerifiedDl31Report(directory,registration.evidence.scheduleSha256);
     const {native,shared,manifest,loadBody} = makeDl31SyntheticFinalObservation(scheduleReport,digest,[
       {meetingId:slots[0],valveNodeId:'555',mapIds:excludedMaps,openDotaSeriesId:'9900001'},
@@ -254,7 +261,28 @@ it.skipIf(!process.env.DL31_TEST_R4_INTAKE)('persists and reads back the union w
     expect(scope.requiredExposure.mapIds).toEqual(excludedMaps);
     expect(scope.requiredExposure.seriesKeys).toEqual([JSON.stringify(['opendota','9900001'])]);
     expect(scope.evaluationAllowed).toBe(false);
-  } finally { await rm(directory,{recursive:true,force:true}); }
+
+    const {buildSyntheticDl31Cohort} = await import('../../../tests/fixtures/dl31-synthetic-cohort.mjs');
+    const bundle = await buildSyntheticDl31Cohort(scope);
+    expect(bundle.archive.targetMapIds).toEqual(cleanMaps);
+    expect(bundle.cohort.syntheticOnly).toBe(true);
+    expect(bundle.cohort.rows.map(({matchId,inDenominator,pairedEligible}:{
+      matchId:string;inDenominator:boolean;pairedEligible:boolean
+    })=>({matchId,inDenominator,pairedEligible}))).toEqual([
+      ...excludedMaps.map(matchId=>({matchId,inDenominator:true,pairedEligible:false})),
+      ...cleanMaps.map(matchId=>({matchId,inDenominator:true,pairedEligible:true})),
+    ]);
+    expect(bundle.cohort.rows.filter((row:{matchId:string})=>excludedMaps.includes(row.matchId))
+      .every((row:{reasons:string[]})=>row.reasons.includes('EXPOSED_MAP_OR_SERIES'))).toBe(true);
+    expect(bundle.features.rows.map((row:{matchId:string})=>row.matchId)).toEqual(cleanMaps);
+    expect(bundle.labels.rows.map((row:{matchId:string})=>row.matchId)).toEqual(cleanMaps);
+    expect(bindDl31EvaluationBundle(scope,bundle)).toMatchObject({
+      playedMapCount:4,excludedPlayedMaps:2,pairedMaps:2,pairedCoverage:0.5,scoringPerformed:false,
+    });
+  } finally {
+    vi.unstubAllEnvs();
+    await rm(directory,{recursive:true,force:true});
+  }
 },180_000);
 
 it('archives one exact response only for a committed receipt and the registered league',async () => {
