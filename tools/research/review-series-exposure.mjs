@@ -120,7 +120,14 @@ export async function combineSeriesExposure(local,inputDigests,connectionString)
     ...inventory.openDotaSeriesIds.map(openDotaKey),...inventory.pandaScoreMeetingIds.map(pandaKey)])},revisions};
 }
 
-async function main(output) {
+export function reviewRegistryConnection(mode, configured) {
+  if (mode === '--local-only') return undefined;
+  assert(mode === undefined || mode === '--shared','invalid_exposure_review_mode');
+  if (mode === '--shared') assert(configured,'RESEARCH_DATABASE_URL required');
+  return configured;
+}
+
+async function main(output, registryConnection) {
   const [reconciliation,development,providerReview,candidates,essenceReview,previousText,discoveryText]=await Promise.all(
     Object.values(sources).map(ref=>checkedSource(ref)));
   const archived=JSON.parse(reconciliation);
@@ -155,7 +162,7 @@ async function main(output) {
   const inputDigests=Object.fromEntries(Object.entries(sources).map(([key,ref])=>[key,ref[1]]));
   inputDigests.database=sha(JSON.stringify(db));
   if(archiveText!==null) inputDigests.archive=archiveRef[1];
-  const {known,revisions}=await combineSeriesExposure(local,inputDigests,process.env.RESEARCH_DATABASE_URL);
+  const {known,revisions}=await combineSeriesExposure(local,inputDigests,registryConnection);
   const report={
     format:'series-exposure-review-v1',capturedAt:new Date().toISOString(),
     ...(revisions ? {sharedRegistry:{revisions}} : {}),
@@ -184,9 +191,7 @@ async function main(output) {
 }
 
 if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
-  const [output,...extra]=process.argv.slice(2);
-  assert(output && (!extra.length || (extra.length===1 && extra[0]==='--shared')),
-    'usage: review-series-exposure.mjs NEW_REPORT.json [--shared]');
-  if (extra.length) assert(process.env.RESEARCH_DATABASE_URL,'RESEARCH_DATABASE_URL required');
-  await main(output);
+  const [output,mode,...extra]=process.argv.slice(2);
+  assert(output && !extra.length,'usage: review-series-exposure.mjs NEW_REPORT.json [--local-only | --shared]');
+  await main(output,reviewRegistryConnection(mode,process.env.RESEARCH_DATABASE_URL));
 }

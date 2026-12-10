@@ -1,6 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {reviewedEssenceIIIKeys,reviewedLeagueDiscovery,screenPriorSeries} from '../../tools/research/review-series-exposure.mjs';
+import {combineSeriesExposure,reviewRegistryConnection,reviewedEssenceIIIKeys,reviewedLeagueDiscovery,screenPriorSeries} from '../../tools/research/review-series-exposure.mjs';
+
+test('local-only review ignores the configured registry and retains the original export modes',async()=>{
+  const configured='invalid-registry-for-offline-test';
+  const local={mapIds:['42'],seriesKeys:[]};
+  assert.deepEqual(await combineSeriesExposure(local,{},reviewRegistryConnection('--local-only',configured)),{known:local});
+  assert.equal(reviewRegistryConnection(undefined,configured),configured);
+  assert.equal(reviewRegistryConnection('--shared',configured),configured);
+  assert.equal(reviewRegistryConnection(undefined,undefined),undefined);
+  assert.throws(()=>reviewRegistryConnection('--shared',undefined),/RESEARCH_DATABASE_URL required/);
+  assert.throws(()=>reviewRegistryConnection('--local',configured),/invalid_exposure_review_mode/);
+});
 
 test('a known sibling or an OpenDota series ID excludes the whole BO3',()=>{
   const groups=[
