@@ -160,9 +160,9 @@ export function evidenceIds(kind,data) {
   return project(k => [...ids[k]].sort());
 }
 
-async function main([privatePath,reportPath,...extra]) {
+async function main([privatePath,reportPath,unionPath,...extra]) {
   const connectionString = process.env.RESEARCH_DATABASE_URL;
-  assert(privatePath && reportPath && !extra.length && connectionString,'expected private output, report output and read access to registry');
+  assert(privatePath && reportPath && !extra.length && connectionString,'expected private output, report output, optional union output and read access to registry');
   const previous = JSON.parse(await pinned('.tools/pc2-dl31-pc-exclusions-20261211-r2.json','101514c9522c4f75d7d8ef809b649aa6972949bdd516ef1414942cc7a4eed55d'));
   const r3 = privateSwissInventory((await pinned('.tools/pc2-dl31-private-exclusions-20261211-r3.json',previous.privateSha)).toString(),previous.privateSha);
   const archives = await readFile('docs/evidence/pc2-december-exposure-sources-20261211.json');
@@ -213,6 +213,11 @@ async function main([privatePath,reportPath,...extra]) {
   await publishArchiveBytes(privatePath,bytes);
   const reportBytes = Buffer.from(json(report));
   await publishArchiveBytes(reportPath,reportBytes);
+  if (unionPath) {
+    const unionBytes = Buffer.from(JSON.stringify(current.inventory));
+    assert.equal(sha(unionBytes),report.registrationUnionSha256);
+    await publishArchiveBytes(unionPath,unionBytes);
+  }
   console.log(json({reportSha:sha(reportBytes),privateSha,added:counts(report.added),total:report.registrationUnion,swiss:report.swiss,contributions}));
 }
 

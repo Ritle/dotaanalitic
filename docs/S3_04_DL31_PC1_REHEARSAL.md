@@ -299,3 +299,37 @@ node --env-file=../../.env tools/research/review-pc2-december-exposures.mjs .too
 ```
 
 Прошли четыре целевых теста, установка зависимостей по lockfile из кэша, проверка типов, сборка и 1 133 пакетных теста. Ближайшая доступная задача ПК 2 — собрать и локально воспроизвести пакет r4 для передачи на ПК 1. Проверка встреч DL31 по этому списку отложена до публикации сетки с ID.
+
+## Пакет r4 для ПК 1
+
+ПК 2 сохранил архив `.tools/pc2-to-pc1-draftlab-r4.zip` размером 540 632 байта. SHA-256 архива — `ef8b8086f89d4ccdb9af9df54c1f0b7d55943ee5228511cf9efd31cdfefe7090`. Внутри три файла.
+
+| Файл | Назначение |
+| --- | --- |
+| `pc2-dl31-private-exclusions-20261211-r4.json` | Частные исключения для параметра `privatePath` в подготовке регистрации DL31. 7 437 карт, 2 145 серий OpenDota, 39 встреч PandaScore. |
+| `pc2-dl31-union-20261211-r4.json` | Снимок объединённых ID на момент сверки. 18 487 карт, 8 269 серий OpenDota, 632 встречи PandaScore. |
+| `pc2-december-exposure-review-20261211.json` | Итоги сверки и SHA-256 обоих списков. |
+
+После получения ZIP его можно проверить в PowerShell без установки зависимостей. В примере архив лежит в `.tools`, папка назначения новая.
+
+```powershell
+$archive = '.tools/pc2-to-pc1-draftlab-r4.zip'
+if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ne 'ef8b8086f89d4ccdb9af9df54c1f0b7d55943ee5228511cf9efd31cdfefe7090') { throw 'SHA-256 архива не совпал' }
+$dest = '.tools/pc1-r4-intake'
+Expand-Archive -LiteralPath $archive -DestinationPath $dest -ErrorAction Stop
+function Confirm-Digest($name, $expected) {
+    if ((Get-FileHash -LiteralPath (Join-Path $dest $name) -Algorithm SHA256 -ErrorAction Stop).Hash -ne $expected) { throw "SHA-256 файла $name не совпал" }
+}
+$reportName = 'pc2-december-exposure-review-20261211.json'
+Confirm-Digest $reportName '63c8674fcf6cf716f7e4e413cfb657d41f5e741afb09bcb6f3d49caf0784bd49'
+$report = Get-Content -Raw -LiteralPath (Join-Path $dest $reportName) | ConvertFrom-Json
+Confirm-Digest 'pc2-dl31-private-exclusions-20261211-r4.json' $report.privateSha
+Confirm-Digest 'pc2-dl31-union-20261211-r4.json' $report.registrationUnionSha256
+$report.registrationUnion
+```
+
+Команда проверки работает автономно. На ПК 2 архив был распакован в новую папку. Все ID частного файла и все прибавления из отчёта вошли в соответствующие списки полного снимка. Повторная сборка с `--zip` дала тот же SHA-256. При изменении любого из трёх файлов проверка останавливается. Для повторной сборки на ПК 2 команда сверки из предыдущего раздела принимает дополнительным последним аргументом `.tools/pc2-dl31-union-20261211-r4.json`. Затем выполните `python tools/research/pack_dl31_r4.py .tools --zip .tools/pc2-to-pc1-draftlab-r4.zip`.
+
+Проверки ПК 2 прошли: автономная распаковка средствами PowerShell, два теста упаковки, четыре теста сверки исходных данных, установка из кэша по lockfile, проверка типов, сборка и 1 133 пакетных теста.
+
+Следующая доступная проверка ПК 2 — прогнать восстановленный r4 через подготовку регистрации DL31 с тестовыми встречами, одна из которых есть среди новых исключений. Реальные встречи можно сверить после публикации сетки с ID.
