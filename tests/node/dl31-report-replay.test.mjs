@@ -201,6 +201,56 @@ test('PC2 restored r4 blocks a newly exposed fixture during full preparation', {
   assert.deepEqual(blocked,{status:'unavailable',reasons:['TARGET_SERIES_ALREADY_EXPOSED'],
     excludedSeries:[hit],digest:null,registrationPerformed:false});
   t.diagnostic('Two synthetic 25-slot schedules. Verified handoff blocked one fixture and accepted the clean control for review.');
+
+  await t.test('fresh exclusions extend the preflight union and block the affected slot',async () => {
+    const [candidate,pc1Path,,peer,peerSha] = pc2R4ReviewArgs([]);
+    const extra = {
+      mapIds:['9007199254740993'],
+      openDotaSeriesIds:['9007199254740995'],
+      pandaScoreMeetingIds:[syntheticIds[12],'8000040'],
+    };
+    const updatedReport = JSON.parse(await readFile(pc1Path,'utf8'));
+    updatedReport.capturedAt = preflight.result.pcReviews.peer.capturedAt;
+    updatedReport.mapIds.push(...extra.mapIds);
+    updatedReport.seriesKeys.push(
+      ...extra.openDotaSeriesIds.map(id => JSON.stringify(['opendota',id])),
+      ...extra.pandaScoreMeetingIds.map(id => JSON.stringify(['pandascore',id])),
+    );
+    updatedReport.summary.maps += extra.mapIds.length;
+    updatedReport.summary.openDotaSeries += extra.openDotaSeriesIds.length;
+    updatedReport.summary.pandaScoreSeries += extra.pandaScoreMeetingIds.length;
+    const name = 'synthetic-fresh-exposure.json';
+    const digest = await clean.put(name,updatedReport);
+    const reportPath = join(clean.directory,name);
+
+    const compared = preparationCli('compare-exclusions',[reportPath,digest,intake]);
+    assert.equal(compared.status,0,compared.stderr);
+    const comparison = JSON.parse(compared.stdout);
+    assert.equal(comparison.status,'new_ids_found');
+    assert.deepEqual(comparison.addedCounts,{mapIds:1,openDotaSeriesIds:1,pandaScoreMeetingIds:2});
+
+    // Build the expected result separately, preserving every ID in the previous union.
+    const expected = Object.fromEntries(Object.entries(current).map(([field,ids]) => {
+      assert(extra[field].every(id => !ids.includes(id)),field+' fixture already present');
+      return [field,[...ids,...extra[field]].sort()];
+    }));
+    const args = [candidate,reportPath,digest,peer,peerSha,intake];
+    const updated = checkInputs(args);
+    assert.equal(updated.code,0);
+    assert.equal(updated.result.status,'inputs_verified');
+    assert.equal(updated.result.registrationPerformed,false);
+    assert.equal(updated.result.registryRevisionCount,preflight.result.registryRevisionCount,'registry changed during the rehearsal');
+    assert.deepEqual(updated.result.pcReviews.local,{capturedAt:updatedReport.capturedAt,sha256:digest});
+    assert.deepEqual(updated.result.exclusionCounts,Object.fromEntries(
+      Object.entries(expected).map(([field,ids]) => [field,ids.length])));
+    assert.equal(updated.result.exclusionUnionSha256,sha(JSON.stringify(expected)));
+    assert.notEqual(updated.result.exclusionUnionSha256,preflight.result.exclusionUnionSha256);
+
+    const affected = await prepareDl31OwnerReview([...cleanArgs,...args],reviewTime);
+    assert.deepEqual(affected,{status:'unavailable',reasons:['TARGET_SERIES_ALREADY_EXPOSED'],
+      excludedSeries:[syntheticIds[12]],digest:null,registrationPerformed:false});
+    assert.equal(sha(await readFile(join(intake,unionName))),comparison.baseline.sha256);
+  });
 });
 
 test('schedule-only review reports first start and missing evidence from the verified archive', async t => {
