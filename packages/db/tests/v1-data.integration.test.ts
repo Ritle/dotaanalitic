@@ -144,3 +144,32 @@ describe('DATA-01: availability of a legacy account confirmation in the runtime 
     expect(verifyV1ReleaseInventory(earlier)).toEqual(earlier);
   });
 });
+
+describe('DATA-01: importing a proof after the V1 inventory cutoff', () => {
+  let original: Awaited<ReturnType<V1DataRepository['exportReleaseInventory']>>;
+  let repeatedMapIds: string[];
+
+  beforeAll(async () => {
+    const repo = new V1DataRepository(database.db, true);
+    original = await repo.exportReleaseInventory(releaseWindow, code);
+    const clock = await sql<{ after_cutoff: boolean }>`SELECT clock_timestamp() > ${releaseWindow.snapshotAt}::timestamptz AS after_cutoff`.execute(database.db);
+    expect(clock.rows[0]!.after_cutoff).toBe(true);
+    await new IdentityRepository(database.db).appendAccountEvidence({
+      playerId: '101', externalAccountId: '10008', provider: 'stratz', status: 'verified',
+      knownAt: sourceTime, fetchedAt: sourceTime, eventAt: null,
+      source: 'synthetic-only', evidenceRef: 'synthetic:transferred-conflicting-proof'
+    });
+    const repeated = await repo.exportReleaseInventory(releaseWindow, code);
+    repeatedMapIds = prepareReleaseHistory(repeated).history.maps.map(m => m.matchId);
+  });
+
+  it('can replay the original six maps from the frozen source after import', () => {
+    expect(verifyV1ReleaseInventory(original)).toEqual(original);
+    expect(prepareReleaseHistory(original).history.maps).toHaveLength(6);
+  });
+
+  // An old fetched_at currently admits the newly imported conflict. Remove .fails when local arrival is bounded.
+  it.fails('keeps the same eligible maps when querying the old cutoff after import', () => {
+    expect(repeatedMapIds).toEqual(prepareReleaseHistory(original).history.maps.map(m => m.matchId));
+  });
+});
