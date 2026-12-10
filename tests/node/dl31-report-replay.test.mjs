@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {spawnSync} from 'node:child_process';
 import {mkdtemp,readdir,readFile,rmdir,unlink,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
@@ -57,6 +58,24 @@ test('full preparation rejects a self-declared handoff and the old loose-file sy
   await assert.rejects(prepareDl31OwnerReview([...args,'old inventory',sha('old inventory')],reviewTime),/usage:/);
 });
 
+function checkInputs(args) {
+  const result = spawnSync(process.execPath,['tools/research/prepare-dl31-registration.mjs','check-inputs',...args],{
+    encoding:'utf8',timeout:120_000,
+  });
+  assert.ifError(result.error);
+  return {code:result.status,result:JSON.parse(result.stdout)};
+}
+
+test('check-inputs reports a missing package and rejects an unpinned report without a schedule', async t => {
+  const {directory,put} = await capture(t);
+  const args = ['missing-model','missing-local','local-pin','missing-peer','peer-pin',directory];
+  const blocked = reason => ({code:1,result:{status:'inputs_unavailable',stage:'handoff',
+    reasons:[reason],registrationPerformed:false}});
+  assert.deepEqual(checkInputs(args),blocked('input_file_missing'));
+  await put('pc2-december-exposure-review-20261211.json',{privateSha:sha('old inventory')});
+  assert.deepEqual(checkInputs(args),blocked('handoff_report_digest_mismatch'));
+});
+
 test('PC2 restored r4 blocks a newly exposed fixture during full preparation', {
   skip:!process.env.DL31_TEST_R4_INTAKE && 'requires the restored private PC2 inventory and evaluator',
 }, async t => {
@@ -88,6 +107,9 @@ test('PC2 restored r4 blocks a newly exposed fixture during full preparation', {
   await writeFile(join(staging,privateName),await readFile(oldFile));
   await writeFile(join(staging,unionName),union);
   await assert.rejects(run(cleanArgs,staging),/private_exposure_changed/);
+  assert.deepEqual(checkInputs(pc2R4ReviewArgs([],staging)),{code:1,result:{
+    status:'inputs_unavailable',stage:'handoff',reasons:['private_exposure_changed'],registrationPerformed:false,
+  }});
   await writeFile(join(staging,privateName),await readFile(join(intake,privateName)));
   await writeFile(join(staging,unionName),'{}');
   await assert.rejects(run(cleanArgs,staging),/handoff_union_digest_mismatch/);
@@ -101,6 +123,15 @@ test('PC2 restored r4 blocks a newly exposed fixture during full preparation', {
   assert.equal(control.evidence.manifest.privateSha,r4.privateSha);
   assert.equal(control.evidence.manifest.handoffReportSha,sha(receipt));
   assert.equal(sha(control.inventoryText),control.evidence.exclusionUnionSha256);
+  const preflight = checkInputs(pc2R4ReviewArgs([], ...packageArgs));
+  assert.equal(preflight.code,0);
+  assert.equal(preflight.result.status,'inputs_verified');
+  assert(preflight.result.registryRevisionCount > 0);
+  assert.match(preflight.result.exclusionUnionSha256,/^[a-f0-9]{64}$/);
+  for (const field of ['handoffReportSha','privateSha','candidateSha256','environmentSha256']) {
+    assert.equal(preflight.result[field],control.evidence.manifest[field]);
+  }
+  assert.equal(preflight.result.registrationPerformed,false);
   const current = JSON.parse(control.inventoryText);
   for (const [field,ids] of Object.entries(frozen)) {
     const liveIds = new Set(current[field]);
