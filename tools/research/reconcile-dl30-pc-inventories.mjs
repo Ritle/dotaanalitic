@@ -163,6 +163,10 @@ export async function readPcInventories(localPath,localSha,peerPath,peerSha,
   }
   if (registry.privateInventory) sources.private = registry.privateInventory;
   const inputDigests={base:packageDigest,...archives};
+  if (registry.handoffInventory) {
+    sources.handoff = registry.handoffInventory;
+    inputDigests.handoff = sha(JSON.stringify(registry.handoffInventory));
+  }
   if (localSha) inputDigests.local=localSha;
   if (peerSha) inputDigests.peer=peerSha;
   const {inventory,summary,registryRevisions}=await combineDraftInventories(lists,sources,inputDigests,registry);

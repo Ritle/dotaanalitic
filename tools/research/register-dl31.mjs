@@ -3,7 +3,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createDatabase,sql} from '../../packages/db/dist/index.js';
 import {sha} from './exposure-ledger-core.mjs';
-import {prepareDl31OwnerReview} from './prepare-dl31-registration.mjs';
+import {dl31ReviewUsage,prepareDl31OwnerReview} from './prepare-dl31-registration.mjs';
 
 async function receipt(db) {
   const {rows:[row]} = await sql`SELECT r.digest,r.observed_at,p.owner_id FROM dl31_registration_receipts r
@@ -65,9 +65,11 @@ export async function registerDl31(db, owner, digest, prepare) {
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const [action,owner,digest,...args] = process.argv.slice(2);
+  // A retry using the former nine arguments can still retrieve its immutable receipt.
+  // Creating a new plan always goes through the current package-only preparation.
   assert((action === 'status' && process.argv.length === 3) ||
-    (action === 'register-owner-approved' && args.length === 9),
-  'usage: status | register-owner-approved OWNER_UUID REVIEW_SHA CAPTURE REPORT_SHA CANDIDATE LOCAL LOCAL_SHA PEER PEER_SHA PRIVATE PRIVATE_SHA');
+    (action === 'register-owner-approved' && [7,8,9].includes(args.length)),
+  'usage: status | register-owner-approved OWNER_UUID REVIEW_SHA '+dl31ReviewUsage);
   assert(process.env.DATABASE_URL,'DATABASE_URL required');
   const db = createDatabase(process.env.DATABASE_URL);
   try {

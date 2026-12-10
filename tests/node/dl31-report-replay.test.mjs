@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {mkdtemp,readdir,readFile,rmdir,unlink,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join,resolve} from 'node:path';
 import test from 'node:test';
 import {bindingV2Sha as sha} from '../../tools/research/conditional-tournament-binding-v2.mjs';
 import {catalogStatus,catalogUrls,readDl31SchedulePolicy} from '../../tools/research/check-dl31-catalogs.mjs';
@@ -79,7 +79,7 @@ test('replays a relocated schedule report and accepts existing snapshots without
 test('preparation stops at verified schedule blockers before opening candidate or exclusion files', async t => {
   const {directory,save}=await capture(t);
   const digest=await save();
-  const args=[directory,digest,'absent-model','absent-local','pin','absent-peer','pin','absent-private','pin'];
+  const args=[directory,digest,'absent-model','absent-local','pin','absent-peer','pin','absent-package'];
   const result=await prepareDl31OwnerReview(args,'2027-01-20T11:00:00.000Z');
   assert.deepEqual(result,{
     status:'unavailable',reasons:['SAMPLE_SIZE_UNVERIFIED','REGISTRATION_WINDOW_CLOSED'],
@@ -98,6 +98,14 @@ test('a complete synthetic 25-slot schedule passes schedule-only preparation', a
   assert.equal(result.registrationPerformed,false);
 });
 
+test('full preparation rejects a self-declared handoff and the old loose-file syntax', async t => {
+  const {directory,save,put} = await capture(t,syntheticIds);
+  const args = [directory,await save(),'unused-model','local','local-pin','peer','peer-pin'];
+  await put('pc2-december-exposure-review-20261211.json',{privateSha:sha('old inventory')});
+  await assert.rejects(prepareDl31OwnerReview([...args,directory],reviewTime),/handoff_report_digest_mismatch/);
+  await assert.rejects(prepareDl31OwnerReview([...args,'old inventory',sha('old inventory')],reviewTime),/usage:/);
+});
+
 test('PC2 restored r4 blocks a newly exposed fixture during full preparation', {
   skip:!process.env.DL31_TEST_R4_INTAKE && 'requires the restored private PC2 inventory and evaluator',
 }, async t => {
@@ -107,7 +115,8 @@ test('PC2 restored r4 blocks a newly exposed fixture during full preparation', {
   const r4 = JSON.parse(receipt);
   const union = await readFile(join(intake,'pc2-dl31-union-20261211-r4.json'));
   assert.equal(sha(union),r4.registrationUnionSha256);
-  const excluded = new Set(JSON.parse(union).pandaScoreMeetingIds);
+  const frozen = JSON.parse(union);
+  const excluded = new Set(frozen.pandaScoreMeetingIds);
   const hit = r4.added.pandaScoreMeetingIds[0];
   assert(excluded.has(hit) && syntheticIds.every(id => !excluded.has(id)));
   const dirtyIds = [...syntheticIds];
@@ -116,29 +125,45 @@ test('PC2 restored r4 blocks a newly exposed fixture during full preparation', {
   const clean = await capture(t,syntheticIds), dirty = await capture(t,dirtyIds);
   const cleanArgs = [clean.directory,await clean.save()], dirtyArgs = [dirty.directory,await dirty.save()];
   const oldFile = '.tools/pc2-dl31-private-exclusions-20261211-r3.json';
-  const newFile = join(intake,'pc2-dl31-private-exclusions-20261211-r4.json');
-  const run = (schedule,path,digest) => prepareDl31OwnerReview([...schedule,'.tools/s304-hero-fit-r1/artifact.json',
+  const run = (schedule,...packageArgs) => prepareDl31OwnerReview([...schedule,'.tools/s304-hero-fit-r1/artifact.json',
     '../../.tools/pc2-h2-cross-pc-exclusions-20261205/s304-dl30-local-series-review-2026-11-22T22-31-14-197Z.json',
     '8b747015d726a0bdf99bbdfdb47bb62c4247237c24da0463f74967fe6d15646a',
     '.tools/pc2-h2-local-exposure-20261211.json','60eae30a0958003cbe238ea64c5c2e7d68262cd7bd1abd5ccc035307ff5feb1f',
-    path,digest],reviewTime);
-  const baseline = await run(dirtyArgs,oldFile,'2bd48afa977dc4553035e1aeae9d306f09e40ec03ba57f79a622af24d5fef250');
-  assert.equal(baseline.status,'awaiting_owner_review');
-  assert.equal(baseline.evidence.exclusionUnionSha256,r4.previousUnionSha256,'r3 registry checkpoint changed');
-  assert.equal(baseline.registrationPerformed,false);
+    ...packageArgs],reviewTime);
+  await assert.rejects(run(dirtyArgs,oldFile,'2bd48afa977dc4553035e1aeae9d306f09e40ec03ba57f79a622af24d5fef250'),/usage:/);
+  const staging = clean.directory;
+  const reportName = 'pc2-december-exposure-review-20261211.json';
+  const privateName = 'pc2-dl31-private-exclusions-20261211-r4.json';
+  const unionName = 'pc2-dl31-union-20261211-r4.json';
+  await writeFile(join(staging,reportName),'{}');
+  await assert.rejects(run(cleanArgs,staging),/handoff_report_digest_mismatch/);
+  await writeFile(join(staging,reportName),receipt);
+  await writeFile(join(staging,privateName),await readFile(oldFile));
+  await writeFile(join(staging,unionName),union);
+  await assert.rejects(run(cleanArgs,staging),/private_exposure_changed/);
+  await writeFile(join(staging,privateName),await readFile(join(intake,privateName)));
+  await writeFile(join(staging,unionName),'{}');
+  await assert.rejects(run(cleanArgs,staging),/handoff_union_digest_mismatch/);
 
-  const control = await run(cleanArgs,newFile,r4.privateSha);
+  const packageArgs = resolve(intake) === resolve('.tools/pc1-r4-intake') ? [] : [intake];
+  const control = await run(cleanArgs,...packageArgs);
   assert.equal(control.status,'awaiting_owner_review');
   assert.equal(control.registrationPerformed,false);
   assert.deepEqual(control.reasons,[]);
   assert.deepEqual(control.evidence.slots.map(slot => slot.matchId),syntheticIds);
   assert.equal(control.evidence.manifest.privateSha,r4.privateSha);
-  assert.equal(control.inventoryText,union.toString(),'reconciled IDs differ from the frozen r4 handoff');
+  assert.equal(control.evidence.manifest.handoffReportSha,sha(receipt));
+  assert.equal(sha(control.inventoryText),control.evidence.exclusionUnionSha256);
+  const current = JSON.parse(control.inventoryText);
+  for (const [field,ids] of Object.entries(frozen)) {
+    const liveIds = new Set(current[field]);
+    assert(ids.every(id => liveIds.has(id)),field+' missing IDs from the frozen handoff');
+  }
 
-  const blocked = await run(dirtyArgs,newFile,r4.privateSha);
+  const blocked = await run(dirtyArgs,intake);
   assert.deepEqual(blocked,{status:'unavailable',reasons:['TARGET_SERIES_ALREADY_EXPOSED'],
     excludedSeries:[hit],digest:null,registrationPerformed:false});
-  t.diagnostic('Synthetic 25-slot schedules. r3 overlap case and r4 clean control reached owner review. r4 blocked one fixture. No registration.');
+  t.diagnostic('Two synthetic 25-slot schedules. Verified handoff blocked one fixture and accepted the clean control for review.');
 });
 
 test('schedule-only review reports first start and missing evidence from the verified archive', async t => {

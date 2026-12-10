@@ -11,6 +11,20 @@ import {privateSwissInventory} from './register-dl30-swiss.mjs';
 import {readVerifiedDl31Report} from './verify-dl31-report.mjs';
 
 const projectRoot = fileURLToPath(new URL('../../',import.meta.url));
+const handoffReportSha = '63c8674fcf6cf716f7e4e413cfb657d41f5e741afb09bcb6f3d49caf0784bd49';
+export const dl31ReviewUsage = 'CAPTURE REPORT_SHA CANDIDATE LOCAL LOCAL_SHA PEER PEER_SHA [HANDOFF_DIR]';
+
+async function readExclusionPackage(directory) {
+  const receipt = await readFile(join(directory,'pc2-december-exposure-review-20261211.json'));
+  assert.equal(sha(receipt),handoffReportSha,'handoff_report_digest_mismatch');
+  const {privateSha,registrationUnionSha256} = JSON.parse(receipt);
+  const [privateText,unionBytes] = await Promise.all([
+    readFile(join(directory,'pc2-dl31-private-exclusions-20261211-r4.json'),'utf8'),
+    readFile(join(directory,'pc2-dl31-union-20261211-r4.json')),
+  ]);
+  assert.equal(sha(unionBytes),registrationUnionSha256,'handoff_union_digest_mismatch');
+  return {privateSha,privateInventory:privateSwissInventory(privateText,privateSha),handoffInventory:JSON.parse(unionBytes)};
+}
 
 export async function dl31ExecutableManifest(candidatePath, executionRoot = projectRoot) {
   const {policy,policySha256,proposalSha256} = await readDl31SchedulePolicy();
@@ -18,7 +32,7 @@ export async function dl31ExecutableManifest(candidatePath, executionRoot = proj
   assert.equal(candidateSha256,policy.candidate.artifactSha256,'candidate_digest_mismatch');
   const paths = [...requiredRegistrationCode,'tools/research/check-dl31-catalogs.mjs',
     'tools/research/review-dl31-schedule.mjs','tools/research/verify-dl31-report.mjs',
-    'tools/research/prepare-dl31-registration.mjs','tools/research/register-dl31.mjs',
+    'tools/research/prepare-dl31-registration.mjs','tools/research/register-dl31.mjs','tools/research/reconcile-dl30-pc-inventories.mjs',
     'tools/research/check-dl30-swiss-environment.mjs','packages/db/migrations/079_dl31_registration.sql',
     'tools/research/check-dl31-assessment.mjs','tools/research/verify-dl31-evaluation-bundle.mjs',
     'packages/db/migrations/082_dl31_assessment_reservation.sql',
@@ -120,10 +134,10 @@ export function reviewDl31Registration(report, scheduleSha256, {report:exclusion
 
 export async function prepareDl31OwnerReview(args, now) {
   const scheduleOnly = args.length === 3 && args[0] === 'check-schedule';
-  const [capture,reportSha,candidate,local,localSha,peer,peerSha,privatePath,privateSha,...extra] =
+  const [capture,reportSha,candidate,local,localSha,peer,peerSha,handoffDir = '.tools/pc1-r4-intake'] =
     scheduleOnly ? args.slice(1) : args;
-  assert(scheduleOnly || (privateSha && !extra.length),
-    'usage: prepare-dl31-registration.mjs check-schedule CAPTURE REPORT_SHA | CAPTURE REPORT_SHA CANDIDATE LOCAL LOCAL_SHA PEER PEER_SHA PRIVATE PRIVATE_SHA');
+  assert(scheduleOnly || (args[0] !== 'check-schedule' && [7,8].includes(args.length) && args.every(Boolean)),
+    'usage: prepare-dl31-registration.mjs check-schedule CAPTURE REPORT_SHA | '+dl31ReviewUsage);
   const report = await readVerifiedDl31Report(capture,reportSha);
   const policy = await readDl31SchedulePolicy();
   const reasons = scheduleBlockers(report,slotBindings(report.schedule),policy,now);
@@ -137,12 +151,12 @@ export async function prepareDl31OwnerReview(args, now) {
   if (reasons.length) {
     return {status:'unavailable',reasons,digest:null,registrationPerformed:false};
   }
+  const {privateSha,privateInventory,handoffInventory} = await readExclusionPackage(handoffDir);
   assert(process.env.RESEARCH_DATABASE_URL,'RESEARCH_DATABASE_URL required');
-  const privateInventory = privateSwissInventory(await readFile(privatePath,'utf8'),privateSha);
   const manifest = await dl31MeasuredManifest(candidate);
   const exclusions = await readPcInventories(local,localSha,peer,peerSha,{connectionString:process.env.RESEARCH_DATABASE_URL,
-    publish:false,privateInventory});
-  const review = reviewDl31Registration(report,reportSha,exclusions,{...manifest,privateSha},now);
+    publish:false,privateInventory,handoffInventory});
+  const review = reviewDl31Registration(report,reportSha,exclusions,{...manifest,privateSha,handoffReportSha},now);
   return review.evidence ? {...review,inventoryText:JSON.stringify(exclusions.inventory)} : review;
 }
 
