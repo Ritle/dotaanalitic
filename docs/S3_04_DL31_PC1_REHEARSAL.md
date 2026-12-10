@@ -454,3 +454,35 @@ node --env-file=.env tools/research/prepare-dl31-registration.mjs check-inputs C
 В восстановленной копии проверены успешный запуск и отказ с `candidate_digest_mismatch`. Обе даты и SHA-256 в выводе совпали. Прошли 25 целевых тестов, проверка типов, сборка и 1 133 пакетных теста.
 
 Следующая доступная задача — проверить на ПК 2 автономную команду выгрузки для ПК 1 и подготовить инструкцию с получением SHA-256. Сверка свежей выгрузки ПК 1 возможна после её формирования.
+
+## Свежая автономная выгрузка ПК 1
+
+Вставьте команды в PowerShell из корня проекта на ПК 1. В `.env` нужен `DATABASE_URL` именно рабочего экземпляра ПК 1. Режим `--local-only` допускает отсутствующий, настроенный или недоступный `RESEARCH_DATABASE_URL`. Он читает локальный PostgreSQL и закреплённые файлы исследования.
+
+```powershell
+New-Item -ItemType Directory -Force -Path .tools | Out-Null
+$output = ".tools/series-pc1-local-$(Get-Date -Format yyyyMMdd-HHmmss).json"
+$stdout = node --env-file=.env tools/research/review-series-exposure.mjs $output --local-only
+if ($LASTEXITCODE -ne 0) { throw 'Автономная выгрузка не завершилась' }
+$summary = $stdout | ConvertFrom-Json -ErrorAction Stop
+$digest = (Get-FileHash -LiteralPath $output -Algorithm SHA256 -ErrorAction Stop).Hash.ToLowerInvariant()
+if ($summary.sha256 -ne $digest) { throw 'SHA-256 отчёта не совпал' }
+[pscustomobject]@{
+  Report = $output
+  SHA256 = $digest
+  Maps = $summary.maps
+  OpenDotaSeries = $summary.openDotaSeries
+  PandaScoreMeetings = $summary.pandaScoreSeries
+  ArchiveAvailable = $summary.archiveAvailable
+}
+```
+
+Для `check-inputs` используйте путь `Report` и значение `SHA256` как пару аргументов ПК 1. Если `ArchiveAvailable` равно `False`, выгрузка всё равно содержит свежие ID из рабочей базы и доступных файлов. Дополнительный локальный архив `.tools/s304-series-reconciliation-r1.json` должен иметь SHA-256 `ddffc46af97c411bba20e5d3c407a30584f8be076e8511f866df3eb73173c9e3`. Возьмите его из проверенной копии рабочего дерева, если нужно включить и этот источник. Результат с отсутствующим архивом используйте вместе с r4.
+
+На ПК 2 в восстановленной копии без архива получены 3 365 карт, 1 608 серий OpenDota и 18 встреч PandaScore. После восстановления архива получены 5 712 карт, 1 805 серий и 18 встреч. Все 2 347 дополнительных карт и 197 серий уже были в r4. Со строго отсутствующей `RESEARCH_DATABASE_URL` выгрузка повторила все ID прежнего автономного отчёта ПК 2, а хеш проекции БД совпал в прогонах с архивом и без него. Повторная запись по занятому пути завершилась ошибкой, исходный файл сохранился.
+
+Проверочная выгрузка находится в `.tools/pc2-dl31-r4-code-restore-20261211/.tools/series-pc2-no-registry-20261211.json` относительно корня основного проекта. SHA-256 — `f5cb27a24cc7cd046fb1beb2dc6ff29f0bc596a14fc5f60de76abb127ef53bd5`. Это чтение базы ПК 2. Свежая выгрузка ПК 1 потребует запуска на ПК 1.
+
+Прошли шесть целевых тестов выгрузки, установка из кэша по lockfile, проверка типов, сборка и 1 133 пакетных теста.
+
+Следующая доступная задача — подготовить на ПК 2 сравнение произвольной свежей автономной выгрузки с r4 с раздельным подсчётом добавленных ID по трём группам. Реальную сверку новой выгрузки ПК 1 можно провести после её формирования.
