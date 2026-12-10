@@ -84,9 +84,18 @@ test('reads owner journal states and returns the original report bytes only afte
   expect((await get(url)).statusCode).toBe(404);
   await sql`INSERT INTO dl31_assessment_starts (run_id,synthetic_only) VALUES (${runId}::uuid,true)`.execute(database.db);
   expect((await get()).json()).toMatchObject({ status: 'assessment_started_result_unknown', result: null });
-  const text = '{\n  "format":"conditional-future-evaluation-report-v1",\n  "syntheticOnly":true,"deployable":false,"activationAllowed":false,"status":"insufficient","note":"Тест"\n}\n';
+  const text = JSON.stringify({ format: 'conditional-future-evaluation-report-v1', syntheticOnly: true,
+    deployable: false, activationAllowed: false, status: 'insufficient', note: 'Тест',
+    counts: { pairedMaps: 2, verifiedProDenominator: 3 }, coverage: 2 / 3,
+    dataReasons: ['COVERAGE_BELOW_0_80', 'MAPS_BELOW_50'],
+  }, null, 2) + '\n';
   await sql`INSERT INTO dl31_assessment_results (run_id,report_text) VALUES (${runId}::uuid,${text})`.execute(database.db);
-  expect((await get()).json()).toMatchObject({ status: 'assessment_result_saved', result: { runId, sha256: registrySha(text), syntheticOnly: true } });
+  const status = (await get()).json();
+  expect(status).toMatchObject({ status: 'assessment_result_saved', result: { runId, sha256: registrySha(text), syntheticOnly: true } });
+  expect(status.result.assessment).toEqual({ status: 'insufficient', coverageBelowMinimum: true,
+    coverage: { pairedMaps: 2, verifiedProDenominator: 3 },
+  });
+  expect(status.result).not.toHaveProperty('reportText');
   const result = await get(url);
   expect(result.statusCode).toBe(200);
   expect(result.headers['cache-control']).toBe('no-store');
@@ -109,6 +118,7 @@ test('reads owner journal states and returns the original report bytes only afte
   expect(rejected.statusCode).toBe(409);
   expect(rejected.json()).toMatchObject({ error: { code: 'DL31_REPORT_INTEGRITY' } });
   expect(rejected.payload).not.toContain('Тест');
+  expect((await get()).json()).toMatchObject({ status: 'assessment_result_saved', result: { assessment: null } });
 
   await sql`ALTER TABLE dl31_assessment_results RENAME TO dl31_assessment_fixture_results`.execute(database.db);
   expect((await get()).json()).toMatchObject({ status: 'schema_required', result: null });

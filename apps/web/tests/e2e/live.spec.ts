@@ -57,7 +57,9 @@ test('Draft Lab reads the H2 journal after its owner opens the section', async (
   await expect(page.getByRole('link', {name:'Скачать отчёт JSON'})).toHaveCount(0);
 });
 
-test('Draft Lab shows and downloads the unchanged saved H2 report', async ({page}) => {
+for (const legacy of [false,true]) test(legacy
+  ? 'Draft Lab shows and downloads a legacy H2 report without coverage'
+  : 'Draft Lab shows and downloads the unchanged saved H2 report', async ({page}) => {
   const sha256 = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
   const {rows: [owner]} = await sql<{id: string}>`
     SELECT id FROM app_users WHERE login='synthetic-live-ui'
@@ -108,12 +110,16 @@ test('Draft Lab shows and downloads the unchanged saved H2 report', async ({page
   await expect(downloadLink).toHaveCount(0);
 
   await sql`INSERT INTO dl31_assessment_starts (run_id,synthetic_only) VALUES (${runId}::uuid,true)`.execute(database.db);
-  const reportFile=process.env.DL31_TEST_JOURNAL_REPORT;
-  const reportSha=process.env.DL31_TEST_JOURNAL_SHA;
+  const reportFile=legacy ? undefined : process.env.DL31_TEST_JOURNAL_REPORT;
+  const reportSha=legacy ? undefined : process.env.DL31_TEST_JOURNAL_SHA;
   expect(Boolean(reportFile)).toBe(Boolean(reportSha));
   const report=reportFile ? await readFile(reportFile,'utf8') : JSON.stringify({
     format:'conditional-future-evaluation-report-v1',status:'insufficient',syntheticOnly:true,
-    deployable:false,activationAllowed:false,note:'Тестовый отчёт'},null,2)+'\n';
+    deployable:false,activationAllowed:false,note:'Тестовый отчёт',
+    ...(legacy ? {counts:{verifiedProDenominator:0},coverage:null} : {
+      counts:{pairedMaps:2,verifiedProDenominator:3},coverage:2/3,dataReasons:['COVERAGE_BELOW_0_80'],
+    }),
+  },null,2)+'\n';
   if(reportFile){
     expect(sha256(report)).toBe(reportSha);
     expect(JSON.parse(report)).toMatchObject({format:'conditional-future-evaluation-report-v1',
@@ -121,9 +127,18 @@ test('Draft Lab shows and downloads the unchanged saved H2 report', async ({page
   }
   await sql`INSERT INTO dl31_assessment_results (run_id,report_text) VALUES (${runId}::uuid,${report})`.execute(database.db);
   await journal.getByRole('button',{name:'Обновить статус'}).click();
-  await expect(journal.getByText('Отчёт сохранён.',{exact:true})).toBeVisible();
+  await expect(journal.getByText('Недостаточно данных для оценки.',{exact:true})).toBeVisible();
   await expect(journal.getByText(/Тестовый отчёт/)).toBeVisible();
   const digest = sha256(report);
+  const parsedReport = JSON.parse(report);
+  if (!legacy) {
+    await expect(journal.getByText('Для оценки нужно не менее 80 % парного покрытия.', {exact:false})).toBeVisible();
+    const format = new Intl.NumberFormat('ru-RU', {style:'percent',maximumFractionDigits:1});
+    const {pairedMaps,verifiedProDenominator} = parsedReport.counts;
+    await expect(journal.getByText(`Парное покрытие — ${pairedMaps} из ${verifiedProDenominator} карт (${format.format(parsedReport.coverage)}).`, {exact:false})).toBeVisible();
+  } else {
+    await expect(journal.getByText(/Парное покрытие/)).toHaveCount(0);
+  }
   await expect(journal.getByText('SHA-256 '+digest,{exact:true})).toBeVisible();
   await expect(downloadLink).toHaveAttribute('href','/api/v1/draft-lab/h2-assessment/'+runId+'/report');
   const [download] = await Promise.all([page.waitForEvent('download'),downloadLink.click()]);

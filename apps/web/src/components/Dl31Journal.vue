@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import { useQuery } from '@tanstack/vue-query';
 import { Dl31JournalStatusSchema } from '../../../api/src/modules/scenarios/dl31-journal-contract';
 import { readCatalog } from '../catalog';
@@ -19,8 +19,23 @@ const messages = {
   assessment_due: 'Срок оценки наступил. Расчёт ещё не зарезервирован.',
   assessment_reserved: 'Расчёт зарезервирован.',
   assessment_started_result_unknown: 'Старт расчёта записан. Отчёт пока отсутствует.',
-  assessment_result_saved: 'Отчёт сохранён.',
+  assessment_result_saved: 'Отчёт сохранён. Итог недоступен.',
 };
+const outcomes = {
+  insufficient: 'Недостаточно данных для оценки.',
+  negative: 'Кандидат не прошёл критерии оценки.',
+  positive: 'Критерии оценки выполнены. Отчёт не активирует модель.',
+  positive_synthetic_only: 'Критерии выполнены на тестовых данных.',
+};
+const assessment = computed(() => data.value?.result?.assessment);
+const percent = new Intl.NumberFormat('ru-RU', { style: 'percent', maximumFractionDigits: 1 });
+const coverageText = computed(() => {
+  const counts = assessment.value?.coverage;
+  if (!counts) return null;
+  const value = counts.pairedMaps / counts.verifiedProDenominator;
+  const fraction = value < 0.8 && Math.round(value * 1000) >= 800 ? 'менее 80 %' : percent.format(value);
+  return `Парное покрытие — ${counts.pairedMaps} из ${counts.verifiedProDenominator} карт (${fraction}).`;
+});
 const formatMoscow = new Intl.DateTimeFormat('ru-RU', {
   dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Moscow',
 });
@@ -32,9 +47,13 @@ const moscow = (date: string) => formatMoscow.format(new Date(date)) + ' МСК'
     <summary>Проверка модели H2 · DreamLeague 31</summary>
     <p v-if="isError" role="alert">Не удалось прочитать журнал H2.</p>
     <template v-else-if="data">
-      <p role="status">{{ messages[data.status] }}</p>
+      <p role="status">{{ assessment ? outcomes[assessment.status] : messages[data.status] }}</p>
       <p v-if="data.status === 'assessment_not_due'" class="hint">Оценка доступна с {{ moscow(data.assessmentAt) }}</p>
       <template v-if="data.result">
+        <p v-if="coverageText || assessment?.coverageBelowMinimum" class="hint">
+          {{ coverageText }}
+          {{ assessment?.coverageBelowMinimum ? 'Для оценки нужно не менее 80 % парного покрытия.' : '' }}
+        </p>
         <p class="hint">
           {{ data.result.syntheticOnly ? 'Тестовый отчёт' : 'Исследовательский отчёт' }} · {{ moscow(data.result.savedAt) }}
         </p>
