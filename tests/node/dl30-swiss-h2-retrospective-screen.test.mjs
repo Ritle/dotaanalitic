@@ -81,3 +81,28 @@ test('refuses to pass coverage when a round or series is incomplete', () => {
   assert.throws(() => buildScreen({...x, rows: x.rows.filter(row => row.map_id !== '4000')}),
     /incomplete_or_conflicting_native_series/);
 });
+
+test('requires a one-to-one round and opponent match for every fresh clock, preserving old bindings', () => {
+  const x = fixture();
+  const providerIds = new Map(Object.entries(x.teamByPandaId).map(([k,v]) => [v,k]));
+  const clocks = [...x.scheduled].map(([id, row], index) => ({
+    id, teams: row.pair.split('/').map(k => providerIds.get(k)).reverse(),
+    beginAt: new Date(Date.UTC(2026, 11, 2 + Math.floor(index / 12), 9)).toISOString(),
+  }));
+  x.scheduled.set('2000', {pair: null});
+  x.excluded.pandaScoreMeetingIds.add('2000');
+  const run = (input) => buildScreen({...x, clocks: input});
+  const result = run(clocks);
+  assert.equal(result.pandaScoreSeriesBound, 72);
+  assert.equal(result.knownExcluded.maps, 2);
+  assert.equal(result.ledger[0].pandaScoreBinding, 'same_stage_utc_round_and_opponents');
+  assert.equal(result.ledger[0].firstMapMinusMeetingSeconds, 0);
+  const first = patch => [{...clocks[0], ...patch}, ...clocks.slice(1)];
+  assert.throws(() => run(clocks.slice(1)), /incomplete_stage_clocks/);
+  assert.throws(() => run(first({id: clocks[1].id})), /incomplete_stage_clocks/);
+  assert.throws(() => run(first({teams: clocks[1].teams})), /ambiguous_round_pair/);
+  assert.throws(() => run(first({beginAt: null})), /missing_meeting_clock/);
+  assert.throws(() => run(first({beginAt: clocks[12].beginAt})), /stage_clock_binding_conflict/);
+  x.scheduled.set('2000', {pair: x.scheduled.get('2001').pair});
+  assert.throws(() => run(clocks), /archived_opponents_changed/);
+});

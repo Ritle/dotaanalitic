@@ -36,7 +36,7 @@ export function auditUnboundMeetings(scheduledIds, boundIds, exclusionIds) {
   return {count: unbound.length, excludedIds: unbound.filter(id => exclusionIds.has(id)).sort()};
 }
 
-export function buildScreen({rows, scheduled, prior, teamByPandaId, excluded}) {
+export function buildScreen({rows, scheduled, prior, teamByPandaId, excluded, clocks}) {
   const roster = Object.values(teamByPandaId);
   assert(roster.length === 24 && new Set(roster).size === 24 && roster.every(numericId));
   const matches = [];
@@ -70,6 +70,25 @@ export function buildScreen({rows, scheduled, prior, teamByPandaId, excluded}) {
     return {roundByUtcDay: index + 1, day, series: series.length, maps: series.reduce((n, r) => n + r.maps.length, 0)};
   });
   assert(scheduled.size === 72 && nativeSeries.length === 72, 'unexpected_swiss_stage_size');
+  const byRoundPair = new Map();
+  if (clocks) {
+    assert(clocks.length === scheduled.size && new Set(clocks.map(m => m.id)).size === clocks.length,
+      'incomplete_stage_clocks');
+    for (const meeting of clocks) {
+      const old = scheduled.get(meeting.id);
+      const teams = meeting.teams.map(id => teamByPandaId[id]);
+      assert(old && !old.conflict && teams.length === 2 && teams.every(numericId) && teams[0] !== teams[1],
+        'invalid_stage_meeting');
+      const key = pairKey(teams);
+      assert(!old.pair || old.pair === key, 'archived_opponents_changed');
+      assert(typeof meeting.beginAt === 'string' && /(?:Z|[+-]\d\d:\d\d)$/.test(meeting.beginAt) &&
+        Number.isFinite(Date.parse(meeting.beginAt)), 'missing_meeting_clock');
+      const day = new Date(meeting.beginAt).toISOString().slice(0, 10);
+      const roundPair = day+'/'+key;
+      assert(swissDays.includes(day) && !byRoundPair.has(roundPair), 'ambiguous_round_pair');
+      byRoundPair.set(roundPair, meeting);
+    }
+  }
   const archive = new Map(prior.map(row => [row.openDotaSeriesId, row]));
   assert(archive.size === prior.length, 'duplicate_prior_cross_binding');
   const ledger = [];
@@ -91,11 +110,20 @@ export function buildScreen({rows, scheduled, prior, teamByPandaId, excluded}) {
         pair.meetingId = candidates[0][0];
       }
     }
+    let clock;
+    if (clocks) {
+      clock = byRoundPair.get(series.day+'/'+series.teamKey);
+      assert(clock && (!pair.meetingId || pair.meetingId === clock.id), 'stage_clock_binding_conflict');
+      pair.source ??= 'same_stage_utc_round_and_opponents';
+      pair.meetingId = clock.id;
+    }
     const overlap = screenExposure({seriesId: series.seriesId, mapIds, meetingId: pair.meetingId}, excluded);
     if (pinned?.status === 'excluded_whole_series')
       assert.equal(overlap.status, 'excluded_whole_series', 'excluded_prior_series_missing_from_fresh_union');
     ledger.push({day: series.day, openDotaSeriesId: series.seriesId, pandaScoreMeetingId: pair.meetingId,
       pandaScoreBinding: pair.source, maps: series.maps.map(({mapId, tenFinalHeroes}) => ({mapId, tenFinalHeroes})),
+      ...(clock && {pandaScoreBeginAt: clock.beginAt, firstNativeMapAt: series.maps[0].at,
+        firstMapMinusMeetingSeconds: (Date.parse(series.maps[0].at)-Date.parse(clock.beginAt))/1000}),
       exposure: overlap});
   }
   const bound = ledger.filter(row => row.pandaScoreMeetingId);
@@ -147,8 +175,9 @@ async function document(path, pin) {
   return {data: JSON.parse(bytes), sha256: digest};
 }
 
-async function run([input, output]) {
-  assert(input && output, 'usage: node --env-file=../../.env tools/research/dl30-swiss-h2-retrospective-screen.mjs PROJECTION REPORT');
+async function run([input, output, clockPath, ...extra]) {
+  assert(!extra.length);
+  assert(input && output, 'usage: dl30-swiss-h2-retrospective-screen.mjs PROJECTION REPORT [TEAM_CLOCKS]');
   const root = '../..';
   const historical = `${root}/.tools/pc2-h2-dl30-metadata-inputs-20261205.json`;
   const historicalScreen = `${root}/.tools/pc2-h2-dl30-metadata-screen-20261205.json`;
@@ -199,13 +228,22 @@ async function run([input, output]) {
     assert(scheduled.has(row.meeting), 'unmatched_swiss_schedule_row');
     addPair(row.meeting, row.teams);
   }
+  const clockDoc = clockPath ? await document(clockPath) : null;
+  if (clockDoc) {
+    const {format, stage, source, meetings} = clockDoc.data;
+    assert(format === 'dl30-swiss-team-clocks-v1' && stage === '22545' && source.provider === 'pandascore' &&
+      source.endpoint === '/tournaments/22545/matches?sort=id&per_page=100&page=1' &&
+      /^[0-9a-f]{64}$/.test(source.payloadSha256) && Array.isArray(meetings) &&
+      meetings.every(m => Object.keys(m).sort().join(',') === 'beginAt,id,teams'), 'invalid_clock_projection');
+  }
   const result = buildScreen({rows: cap.data.rows, scheduled, prior: mapping.data.rows,
-    teamByPandaId: teamIds.data.teams, excluded});
+    teamByPandaId: teamIds.data.teams, excluded, clocks: clockDoc?.data.meetings});
   const report = {format: 'pc2-h2-dl30-swiss-retrospective-screen-v1', checkedAt: new Date().toISOString(), pc: 'ПК 2',
     scope: {nativeLeagueId: '20635', pandaScoreStageId: '22545', pandaScoreEditionId: '11243',
       stageInventory: 'native_coverage_consistent_with_72_published_slots', fullPandaScoreCrosswalk: result.pandaScoreSeriesBound === 72},
     sources: {nativeProjection: {sha256: cap.sha256, fetchedAt: cap.data.fetchedAt, rawResponseSha256: cap.data.rawResponseSha256},
       archivedScheduleProjectionSha256: archive.sha256, archivedCrosswalkSha256: mapping.sha256,
+      ...(clockDoc && {clockProjectionSha256: clockDoc.sha256, clockSource: clockDoc.data.source}),
       teamCrosswalkSha256: teamIds.sha256, pc1ArchiveCapturedAt: union.report.reviews.local.capturedAt,
       pc2ArchiveCapturedAt: union.report.reviews.peer.capturedAt,
       privateExclusionsSha256: privatePin, exclusionUnionSha256: union.report.unionSha256,
