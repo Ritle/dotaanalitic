@@ -1,4 +1,4 @@
-import { beforeAll, afterAll, expect, it } from 'vitest';
+import { beforeAll, afterAll, describe, expect, it } from 'vitest';
 import { testDatabase } from '../../../tests/helpers/postgres.js';
 import { sql, IdentityRepository } from '../src/index.js';
 import { V1DataRepository } from '../src/v1-data-repository.js';
@@ -98,4 +98,36 @@ it('retains out-of-window siblings for whole-series exclusion and blocks synthet
     expect(result.report.assessments.find(m => m.matchId === first.matchId)!.selected).toBe(false);
   } finally { await sql`UPDATE series SET provider_series_id='2' WHERE id=${second.seriesId}`.execute(database.db); }
   await expect(new V1DataRepository(database.db).export(request, code)).rejects.toThrow('v1_synthetic_evidence_forbidden');
+});
+
+describe('DATA-01: availability of a legacy account confirmation in the runtime inventory', () => {
+  const observed = '2026-10-29T00:00:00.000Z';
+  const verified = '2026-10-31T20:00:00.001Z';
+  let observationId: string;
+  let visibleBetween: boolean;
+
+  async function visibleAt(snapshotAt: string) {
+    const inventory = await new V1DataRepository(database.db, true)
+      .exportReleaseInventory({ ...releaseWindow, snapshotAt }, code);
+    return prepareReleaseHistory(inventory).history.identities.some(row => row.observationId === observationId);
+  }
+
+  beforeAll(async () => {
+    const inserted = await sql<{ id: string }>`INSERT INTO player_external_accounts
+      (player_id,provider,external_account_id,link_status,evidence_ref,observed_at,verified_at)
+      VALUES (101,'stratz','10001','verified','synthetic:late-confirmation',${observed},${verified})
+      RETURNING id::text`.execute(database.db);
+    observationId = 'legacy:' + inserted.rows[0]!.id;
+    visibleBetween = await visibleAt(new Date(Date.parse(verified) - 1).toISOString());
+  });
+
+  it('excludes the legacy record before observation and includes it at verification', async () => {
+    expect(await visibleAt('2026-10-28T23:59:59.999Z')).toBe(false);
+    expect(await visibleAt(verified)).toBe(true);
+  });
+
+  // Remove .fails when the runtime inventory respects verified_at for legacy confirmations.
+  it.fails('excludes the legacy confirmation one millisecond before verification', () => {
+    expect(visibleBetween).toBe(false);
+  });
 });
