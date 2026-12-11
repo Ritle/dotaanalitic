@@ -2,6 +2,9 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {checkH2FutureWatch} from '../../tools/research/check-h2-future-watch.mjs';
 import {organizerScheduleFixture} from '../fixtures/h2-organizer-schedules.mjs';
+import {sha} from '../../tools/research/exposure-ledger-core.mjs';
+import {buildReadinessSnapshot} from '../../tools/research/summarize-h2-joint-readiness.mjs';
+import {rehearseReviewedSchedules} from '../../tools/research/rehearse-h2-joint-registration.mjs';
 
 const now = () => Date.parse('2026-12-11T00:00:00Z');
 const received = (rows, extra={}) => ({
@@ -161,3 +164,64 @@ test('after opening, a provider change must corroborate before either schedule i
   const report = await checkH2FutureWatch(input);
   assert(report.reviews.every(row=>row.status === 'organizer_schedule_uncorroborated' && !row.slots.length));
 });
+
+for (const [edition,movedTo] of [
+  ['fissure-2027-january','2027-01-09T12:30:00.000Z'],
+  ['dreamleague-31','2027-01-20T11:30:00.000Z'],
+]) {
+  test('a corroborated reschedule keeps the meeting exactly once through rehearsal: '+edition,async()=>{
+    const input=organizerWindowFixture();
+    const provider=input.watch.reviews.find(event=>event.key===edition);
+    const slot=provider.slots[0];
+    const originalTime=slot.scheduledAt;
+    const doc=input.documents[edition];
+    const official=doc.review.fixtures.find(row=>row.slot==='S'+slot.matchId);
+    for (const document of Object.values(input.documents)) document.reviewFileSha256=sha(JSON.stringify(document.review));
+
+    async function snapshot() {
+      const report=await checkH2FutureWatch(input);
+      const watchBytes=Buffer.from(JSON.stringify({...report,syntheticOnly:true}));
+      return buildReadinessSnapshot(watchBytes,input.documents,{inventories:[{pandaScoreMeetingIds:[]}]},input.now());
+    }
+    function rehearse(current,saved=current.summary) {
+      const bytes=Buffer.from(JSON.stringify(saved));
+      return rehearseReviewedSchedules(bytes,sha(bytes),current,saved.candidateSha256,new Date(input.now()).toISOString());
+    }
+
+    const updateOrganizer=()=>{
+      official.scheduledAt=movedTo;
+      doc.review.observedAt=new Date(input.now()).toISOString();
+      doc.bytes=Buffer.from('Synthetic organizer schedule revision: '+JSON.stringify(doc.review.fixtures));
+      doc.review.sourceSha256=sha(doc.bytes);
+      doc.reviewFileSha256=sha(JSON.stringify(doc.review));
+    };
+    const updateProvider=()=>{slot.scheduledAt=movedTo;};
+    const [first,second]=edition==='fissure-2027-january' ? [updateProvider,updateOrganizer] : [updateOrganizer,updateProvider];
+    const before=await snapshot(), original=rehearse(before);
+    const originalBytes=JSON.stringify(original);
+    input.setTime('2027-01-08T10:15:00Z');
+    first();
+    const pending=await snapshot();
+    assert.equal(pending.summary.status,'schedule_unconfirmed');
+    assert.throws(()=>rehearse(pending),/insufficient_reviewed_schedule/);
+
+    input.setTime('2027-01-08T10:30:00Z');
+    second();
+    const updated=await snapshot(), receipt=rehearse(updated);
+    assert.throws(()=>rehearse(updated,before.summary),/readiness_inputs_changed/);
+    const allSlots=receipt.scopes.flatMap(event=>event.slots);
+    assert.equal(allSlots.length,25);
+    assert.equal(new Set(allSlots.map(row=>row.matchId)).size,25);
+    const expected=structuredClone(original.scopes);
+    const previous=expected.find(event=>event.key===edition).slots.find(row=>row.matchId===slot.matchId);
+    assert.equal(previous.scheduledAt,originalTime);
+    previous.scheduledAt=movedTo;
+    assert.deepEqual(receipt.scopes,expected);
+    assert.deepEqual(receipt.remaining,original.remaining);
+    assert.equal(receipt.earliestSeriesAt,allSlots.map(row=>row.scheduledAt).sort()[0]);
+    assert.notEqual(receipt.readinessSha256,original.readinessSha256);
+    assert.deepEqual(rehearse(await snapshot()),receipt);
+    assert.equal(JSON.stringify(original),originalBytes);
+    assert.equal(receipt.registrationPerformed,false);
+  });
+}
