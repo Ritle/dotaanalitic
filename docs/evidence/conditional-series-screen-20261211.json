@@ -1,0 +1,230 @@
+{
+  "format": "unrevealed-recent-series-screen-v1",
+  "window": {
+    "fromInclusive": "2026-12-09T00:00:00.000Z",
+    "untilExclusive": "2026-12-11T00:00:00.000Z"
+  },
+  "protectedLeagueIds": [
+    "20635"
+  ],
+  "fetchedAt": "2026-12-11T14:16:54.075Z",
+  "observedMaps": 23,
+  "series": [
+    {
+      "leagueId": "18941",
+      "leagueName": "EPL Championship 2025-2026",
+      "providerTier": "professional",
+      "seriesId": "1177881",
+      "firstObservedStartAt": "2026-12-10T20:30:11.000Z",
+      "bestOf": 3,
+      "mapIds": [
+        "9133527652"
+      ],
+      "hits": [],
+      "decision": "awaiting_evidence",
+      "pending": [
+        "native_id_shared_across_leagues",
+        "observed_map_count_below_format_minimum",
+        "official_tier_unverified",
+        "pandascore_binding_missing",
+        "two_pc_exposure_review_missing"
+      ]
+    },
+    {
+      "leagueId": "19944",
+      "leagueName": "EPL Masters 2026 ",
+      "providerTier": "professional",
+      "seriesId": "1177459",
+      "firstObservedStartAt": "2026-12-09T10:10:02.000Z",
+      "bestOf": 3,
+      "mapIds": [
+        "9129847824",
+        "9129989078"
+      ],
+      "hits": [],
+      "decision": "awaiting_evidence",
+      "pending": [
+        "official_tier_unverified",
+        "pandascore_binding_missing",
+        "two_pc_exposure_review_missing"
+      ]
+    },
+    {
+      "leagueId": "19944",
+      "leagueName": "EPL Masters 2026 ",
+      "providerTier": "professional",
+      "seriesId": "1177504",
+      "firstObservedStartAt": "2026-12-09T13:13:02.000Z",
+      "bestOf": 3,
+      "mapIds": [
+        "9130123058",
+        "9130310447",
+        "9130454305"
+      ],
+      "hits": [],
+      "decision": "awaiting_evidence",
+      "pending": [
+        "official_tier_unverified",
+        "pandascore_binding_missing",
+        "two_pc_exposure_review_missing"
+      ]
+    },
+    {
+      "leagueId": "19944",
+      "leagueName": "EPL Masters 2026 ",
+      "providerTier": "professional",
+      "seriesId": "1177578",
+      "firstObservedStartAt": "2026-12-09T17:04:50.000Z",
+      "bestOf": 3,
+      "mapIds": [
+        "9130636800",
+        "9130795913"
+      ],
+      "hits": [],
+      "decision": "awaiting_evidence",
+      "pending": [
+        "official_tier_unverified",
+        "pandascore_binding_missing",
+        "two_pc_exposure_review_missing"
+      ]
+    },
+    {
+      "leagueId": "19944",
+      "leagueName": "EPL Masters 2026 ",
+      "providerTier": "professional",
+      "seriesId": "1177632",
+      "firstObservedStartAt": "2026-12-09T19:36:13.000Z",
+      "bestOf": 3,
+      "mapIds": [
+        "9130916121",
+        "9131096384"
+      ],
+      "hits": [],
+      "decision": "awaiting_evidence",
+      "pending": [
+        "official_tier_unverified",
+        "pandascore_binding_missing",
+        "two_pc_exposure_review_missing"
+      ]
+    },
+    {
+      "leagueId": "19944",
+      "leagueName": "EPL Masters 2026 ",
+      "providerTier": "professional",
+      "seriesId": "1177732",
+      "firstObservedStartAt": "2026-12-10T10:07:10.000Z",
+      "bestOf": 3,
+      "mapIds": [
+        "9131970591",
+        "9132088866",
+        "9132227564"
+      ],
+      "hits": [],
+      "decision": "awaiting_evidence",
+      "pending": [
+        "official_tier_unverified",
+        "pandascore_binding_missing",
+        "two_pc_exposure_review_missing"
+      ]
+    },
+    {
+      "leagueId": "19944",
+      "leagueName": "EPL Masters 2026 ",
+      "providerTier": "professional",
+      "seriesId": "1177780",
+      "firstObservedStartAt": "2026-12-10T13:27:21.000Z",
+      "bestOf": 3,
+      "mapIds": [
+        "9132383064",
+        "9132566583"
+      ],
+      "hits": [],
+      "decision": "awaiting_evidence",
+      "pending": [
+        "official_tier_unverified",
+        "pandascore_binding_missing",
+        "two_pc_exposure_review_missing"
+      ]
+    },
+    {
+      "leagueId": "19944",
+      "leagueName": "EPL Masters 2026 ",
+      "providerTier": "professional",
+      "seriesId": "1177833",
+      "firstObservedStartAt": "2026-12-10T16:04:52.000Z",
+      "bestOf": 3,
+      "mapIds": [
+        "9132840203",
+        "9133038725"
+      ],
+      "hits": [],
+      "decision": "awaiting_evidence",
+      "pending": [
+        "official_tier_unverified",
+        "pandascore_binding_missing",
+        "two_pc_exposure_review_missing"
+      ]
+    },
+    {
+      "leagueId": "19944",
+      "leagueName": "EPL Masters 2026 ",
+      "providerTier": "professional",
+      "seriesId": "1177881",
+      "firstObservedStartAt": "2026-12-10T19:09:35.000Z",
+      "bestOf": 3,
+      "mapIds": [
+        "9133326955"
+      ],
+      "hits": [],
+      "decision": "awaiting_evidence",
+      "pending": [
+        "native_id_shared_across_leagues",
+        "observed_map_count_below_format_minimum",
+        "official_tier_unverified",
+        "pandascore_binding_missing",
+        "two_pc_exposure_review_missing"
+      ]
+    }
+  ],
+  "unlinked": [
+    {
+      "leagueId": "18631",
+      "mapId": "9130018257",
+      "startedAt": "2026-12-09T12:09:18.000Z",
+      "decision": "awaiting_series_id"
+    },
+    {
+      "leagueId": "18631",
+      "mapId": "9130106568",
+      "startedAt": "2026-12-09T12:57:31.000Z",
+      "decision": "awaiting_series_id"
+    },
+    {
+      "leagueId": "18631",
+      "mapId": "9130231047",
+      "startedAt": "2026-12-09T13:57:39.000Z",
+      "decision": "awaiting_series_id"
+    },
+    {
+      "leagueId": "18631",
+      "mapId": "9132379527",
+      "startedAt": "2026-12-10T13:16:32.000Z",
+      "decision": "awaiting_series_id"
+    },
+    {
+      "leagueId": "18631",
+      "mapId": "9132513143",
+      "startedAt": "2026-12-10T14:05:40.000Z",
+      "decision": "awaiting_series_id"
+    }
+  ],
+  "eligibleSeries": 0,
+  "registered": false,
+  "sourceSha256": "b95e157de08f2d7833e6ac05f3187fed243194355c1d6b7f77da20e79de5aea9",
+  "registry": {
+    "observedAt": "2026-12-11T14:17:02.752Z",
+    "revisions": 41,
+    "sha256": "084c246dfc79c9dc99d5d574b168044982e8fb5c8e6131a8a1a2d95d717b6994"
+  },
+  "supplementSha256": []
+}

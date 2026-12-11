@@ -1,0 +1,127 @@
+import assert from 'node:assert/strict';
+import {readFile, writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {id, sha} from './exposure-ledger-core.mjs';
+import {requestSource} from './clock-source-http.mjs';
+
+const from = Date.parse('2026-12-09T00:00:00Z') / 1000;
+const until = Date.parse('2026-12-11T00:00:00Z') / 1000;
+const limit = 1000;
+// DL30 has its own registered cohorts. Keep its playoff map metadata out of this capture.
+export const recentSeriesQuery = `WITH recent AS (
+  SELECT m.match_id,m.leagueid,m.series_id FROM matches m JOIN leagues l USING (leagueid)
+  WHERE m.start_time >= ${from} AND m.start_time < ${until} AND l.tier IN ('premium','professional')
+    AND m.leagueid <> 20635
+), siblings AS (
+  SELECT DISTINCT leagueid,series_id FROM recent WHERE series_id > 0
+)
+SELECT m.match_id::text AS map, m.leagueid::text AS league, l.name, l.tier,
+       m.series_id::text AS series, m.series_type, m.start_time
+FROM matches m JOIN leagues l USING (leagueid)
+WHERE m.start_time < ${until} AND (
+  EXISTS (SELECT 1 FROM siblings s WHERE s.leagueid=m.leagueid AND s.series_id=m.series_id)
+  OR EXISTS (SELECT 1 FROM recent r WHERE r.match_id=m.match_id AND coalesce(r.series_id,0)=0)
+)
+ORDER BY m.leagueid,m.series_id,m.start_time,m.match_id LIMIT ${limit}`;
+
+function readPage(capture) {
+  assert.equal(capture.query,recentSeriesQuery,'unexpected metadata query');
+  assert.equal(sha(capture.body),capture.sha256,'metadata checksum mismatch');
+  assert(Date.parse(capture.fetchedAt)>=until*1000,'metadata retrieved before cutoff');
+  const {rows,rowCount,err} = JSON.parse(capture.body);
+  assert(err===null && Array.isArray(rows) && rows.length===rowCount && rows.length<limit,'incomplete metadata response');
+  const seen = new Set();
+  for (const row of rows) {
+    assert.deepEqual(Object.keys(row).sort(),['league','map','name','series','series_type','start_time','tier']);
+    id(row.map);
+    id(row.league);
+    assert(row.league!=='20635' && !seen.has(row.map),'protected league or duplicate map');
+    assert(typeof row.name==='string' && ['premium','professional'].includes(row.tier),'invalid league metadata');
+    assert(Number.isSafeInteger(row.start_time) && row.start_time>0 && row.start_time<until,'invalid map time');
+    assert(row.series_type===null || Number.isSafeInteger(row.series_type),'invalid provider series type');
+    if (row.series!==null && row.series!=='0') id(row.series);
+    seen.add(row.map);
+  }
+  return rows;
+}
+
+export function screenRecentSeries(capture, inventories) {
+  const rows = readPage(capture);
+  assert(inventories.length,'missing exposure inventories');
+  const sources = inventories.map(({name,inventory})=>({name,
+    mapIds:new Set(inventory.mapIds.map(id)),seriesIds:new Set(inventory.openDotaSeriesIds.map(id))}));
+  const groups = new Map(), unlinked = [];
+  for (const row of rows) {
+    if (row.series===null || row.series==='0') {
+      unlinked.push({leagueId:row.league,mapId:row.map,startedAt:new Date(row.start_time*1000).toISOString(),
+        decision:'awaiting_series_id'});
+      continue;
+    }
+    const key = row.league+'/'+row.series;
+    if (!groups.has(key)) groups.set(key,[]);
+    groups.get(key).push(row);
+  }
+  const nativeIdCounts = new Map();
+  for (const [opening] of groups.values()) {
+    nativeIdCounts.set(opening.series,(nativeIdCounts.get(opening.series)??0)+1);
+  }
+  const series = [...groups.values()].map(group=>{
+    const opening = group[0];
+    assert(group.some(row=>row.start_time>=from),'series has no in-window map');
+    const mapIds = group.map(row=>row.map);
+    const hits = sources.flatMap(source=>{
+      const maps = mapIds.filter(map=>source.mapIds.has(map));
+      const nativeSeries = source.seriesIds.has(opening.series);
+      return maps.length || nativeSeries ? [{source:source.name,mapIds:maps,nativeSeries}] : [];
+    });
+    const format = group.every(row=>row.series_type===opening.series_type) ?
+      ({0:1,1:3,2:5,3:2}[opening.series_type]??null) : null;
+    let decision = 'awaiting_evidence';
+    const pending = [];
+    if (hits.length) decision = 'excluded_whole_series';
+    else if (opening.start_time<from) decision = 'started_before_window';
+    else {
+      if (format===null) pending.push('series_format_unverified');
+      if (format!==3) pending.push('outside_bo3_format');
+      if (nativeIdCounts.get(opening.series)>1) pending.push('native_id_shared_across_leagues');
+      if (format!==null && mapIds.length<Math.ceil(format/2)) pending.push('observed_map_count_below_format_minimum');
+      pending.push('official_tier_unverified','pandascore_binding_missing','two_pc_exposure_review_missing');
+    }
+    return {leagueId:opening.league,leagueName:opening.name,providerTier:opening.tier,seriesId:opening.series,
+      firstObservedStartAt:new Date(opening.start_time*1000).toISOString(),bestOf:format,mapIds,hits,decision,pending};
+  });
+  return {format:'unrevealed-recent-series-screen-v1',window:{fromInclusive:new Date(from*1000).toISOString(),
+    untilExclusive:new Date(until*1000).toISOString()},protectedLeagueIds:['20635'],fetchedAt:capture.fetchedAt,
+    observedMaps:rows.length,series,unlinked,eligibleSeries:0,registered:false};
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
+  const [action,file,output,...input] = process.argv.slice(2);
+  if (action==='capture') {
+    assert(file && !output,'usage: capture NEW_METADATA.json');
+    const url = new URL('https://api.opendota.com/api/explorer');
+    url.searchParams.set('sql',recentSeriesQuery);
+    const headers = {Accept:'application/json'};
+    if (process.env.OPENDOTA_API_KEY) headers.Authorization = 'Bearer '+process.env.OPENDOTA_API_KEY;
+    const {bytes,fetchedAt} = await requestSource(url,fetch,headers);
+    const capture = {query:recentSeriesQuery,fetchedAt,body:bytes.toString('utf8'),sha256:sha(bytes)};
+    const rows = readPage(capture);
+    await writeFile(file,JSON.stringify(capture)+'\n',{flag:'wx'});
+    console.log(JSON.stringify({fetchedAt,rows:rows.length}));
+  } else {
+    assert(action==='screen' && file && output && input.length,'usage: screen METADATA NEW_REPORT REGISTRY [OTHER_INVENTORY ...]');
+    const inputs = await Promise.all([file,...input].map(path=>readFile(path)));
+    const [capture,registry,...additional] = inputs.map(bytes=>JSON.parse(bytes));
+    assert(Array.isArray(registry.revisions) && registry.revisions.length,'missing shared registry revisions');
+    assert(Date.parse(registry.observedAt)>=Date.parse(capture.fetchedAt),'registry snapshot predates metadata');
+    const inventories = [{name:'shared_registry',inventory:registry.inventory},
+      ...additional.map((data,index)=>({name:'supplement_'+(index+1),inventory:data.inventory??data}))];
+    const report = {...screenRecentSeries(capture,inventories),sourceSha256:sha(inputs[0]),
+      registry:{observedAt:registry.observedAt,revisions:registry.revisions.length,sha256:sha(inputs[1])},
+      supplementSha256:inputs.slice(2).map(sha)};
+    const text = JSON.stringify(report,null,2)+'\n';
+    await writeFile(output,text,{flag:'wx'});
+    console.log(JSON.stringify({sha256:sha(text),maps:report.observedMaps,series:report.series.length}));
+  }
+}
