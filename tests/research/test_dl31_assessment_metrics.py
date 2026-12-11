@@ -26,6 +26,44 @@ def coverage_fixture(denominator):
 
 
 class DreamLeague31MetricTests(unittest.TestCase):
+    def test_outcome_floor_alone_blocks_a_positive_signal_at_full_coverage(self):
+        for rare_outcome in (True, False):
+            data = fixture(60)
+            bundle = data['bundle']
+            rare_indices = set(range(0, 18, 2))
+            boundary = 18
+            for index, (feature, label) in enumerate(zip(bundle['features']['rows'], bundle['labels']['rows'])):
+                # Deliberately separable synthetic signal. The boundary map stays at 50% in both runs.
+                has_rare_signal = index in rare_indices
+                sign = 0 if index == boundary else (1 if has_rare_signal == rare_outcome else -1)
+                elo, hero = sign * .2, sign * 5
+                feature['inputs'] = {'eloLogit': elo, 'observedHeroPracticeLog90Delta': hero}
+                feature['encoded'] = {'H0': [elo], 'H1': [elo], 'H2': [elo, hero]}
+                label['teamAWon'] = rare_outcome if has_rare_signal else not rare_outcome
+
+            predictions = None
+            for rare_count, expected, reasons in (
+                (9, 'insufficient', ['LABELS_BELOW_10_EACH']),
+                (10, 'criteria_met', []),
+            ):
+                with self.subTest(rare_outcome=rare_outcome, rare_count=rare_count):
+                    bundle['labels']['rows'][boundary]['teamAWon'] = rare_outcome if rare_count == 10 else not rare_outcome
+                    result = reduce_bundle(bundle, data['artifact'])
+                    self.assertEqual(result['counts']['pairedMaps'], 60)
+                    self.assertEqual(result['counts']['pairedSeries'], 30)
+                    self.assertEqual(result['counts']['verifiedProDenominator'], 60)
+                    self.assertEqual(result['coverage'], 1)
+                    self.assertTrue(result['scoringPerformed'])
+                    self.assertEqual(sum(row['label'] == rare_outcome for row in result['ledger']), rare_count)
+                    self.assertEqual(result['status'], expected)
+                    self.assertEqual(result['dataReasons'], reasons)
+                    self.assertEqual(result['metricReasons'], [])
+                    current = [row['predictions'] for row in result['ledger']]
+                    if predictions is None:
+                        predictions = current
+                    else:
+                        self.assertEqual(current, predictions)
+
     def test_series_floor_alone_blocks_a_positive_signal_at_full_coverage(self):
         baseline = None
         # Same 60 maps, inputs and labels. Only the grouping into complete BO2s and BO3s changes.
