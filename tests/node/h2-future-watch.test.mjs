@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {checkH2FutureWatch} from '../../tools/research/check-h2-future-watch.mjs';
+import {mkdtemp,readFile,readdir,rm,writeFile} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {checkH2FutureWatch,runH2WatchCommand} from '../../tools/research/check-h2-future-watch.mjs';
 import {organizerScheduleFixture} from '../fixtures/h2-organizer-schedules.mjs';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
 import {buildReadinessSnapshot} from '../../tools/research/summarize-h2-joint-readiness.mjs';
@@ -163,6 +166,64 @@ test('after opening, a provider change must corroborate before either schedule i
   input.watch.reviews[0].slots[0].scheduledAt = '2027-01-09T12:30:00.000Z';
   const report = await checkH2FutureWatch(input);
   assert(report.reviews.every(row=>row.status === 'organizer_schedule_uncorroborated' && !row.slots.length));
+});
+
+test('one readiness invocation archives the same watch it summarizes, including an unconfirmed reschedule',async(t)=>{
+  const root=await mkdtemp(join(tmpdir(),'h2-readiness-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const input=organizerWindowFixture();
+  const catalogue=join(root,'catalogue.json'),shared=join(root,'shared.json'),directory=join(root,'archive');
+  await writeFile(catalogue,JSON.stringify(input.dl31Catalogue));
+  for (const [key,doc] of Object.entries(input.documents)) {
+    await writeFile(join(root,key+'.review.json'),JSON.stringify(doc.review));
+    await writeFile(join(root,key+'.source'),doc.bytes);
+  }
+  const sharedBytes=Buffer.from(JSON.stringify({pandaScoreMeetingIds:[]}));
+  await writeFile(shared,sharedBytes);
+  const args=['readiness',catalogue,root,shared,sha(sharedBytes)];
+  const options={directory,read:input.read,now:input.now,loadExclusions:async(path,digest)=>{
+    const bytes=await readFile(path);
+    assert.equal(sha(bytes),digest,'exclusion_input_digest_mismatch');
+    return {inventories:[JSON.parse(bytes)],registrySha256:digest};
+  }};
+  await assert.rejects(runH2WatchCommand([...args.slice(0,-1),sha('other')],options),/exclusion_input_digest_mismatch/);
+  assert.equal(input.calls.length,0);
+  const ready=await runH2WatchCommand(args,options);
+  assert.equal(input.calls.length,4);
+  assert.equal(ready.status,'planned_capacity_possible');
+  assert.deepEqual(ready.remaining,{series:25,minMaps:50,maxMaps:75});
+  const [watch,summary]=await Promise.all([readFile(ready.path),readFile(ready.summaryPath)]);
+  assert.equal(JSON.parse(summary).watchSha256,sha(watch));
+  assert.equal(ready.sha256,sha(watch));
+  assert.equal(ready.summarySha256,sha(summary));
+  assert.equal(JSON.parse(watch).dl31CatalogueSha256,sha(await readFile(catalogue)));
+  assert.equal(JSON.parse(summary).registrationPerformed,false);
+  const repeated=await Promise.all([runH2WatchCommand(args,options),runH2WatchCommand(args,options)]);
+  assert.deepEqual(repeated,[ready,ready]);
+  assert.equal((await readdir(directory)).length,2);
+  input.watch.reviews[0].slots[0].scheduledAt='2027-01-09T12:30:00.000Z';
+  input.setTime('2027-01-08T10:15:00Z');
+  const pending=await runH2WatchCommand(args,options);
+  assert.equal(pending.status,'schedule_unconfirmed');
+  assert.equal(pending.remaining,null);
+  assert(pending.reviews.every(row=>row.status==='organizer_schedule_uncorroborated'));
+  assert.equal(JSON.parse(await readFile(pending.summaryPath)).watchSha256,sha(await readFile(pending.path)));
+  assert.deepEqual(await readFile(ready.summaryPath),summary);
+  assert.equal((await readdir(directory)).length,4);
+  const key='fissure-2027-january';
+  const doc=input.documents[key];
+  doc.review.fixtures[0].scheduledAt=input.watch.reviews[0].slots[0].scheduledAt;
+  doc.review.observedAt=new Date(input.now()).toISOString();
+  doc.bytes=Buffer.from('Synthetic updated calendar: '+JSON.stringify(doc.review.fixtures));
+  doc.review.sourceSha256=sha(doc.bytes);
+  await writeFile(join(root,key+'.source'),doc.bytes);
+  await writeFile(join(root,key+'.review.json'),JSON.stringify(doc.review));
+  const updated=await runH2WatchCommand(args,options);
+  assert.equal(updated.status,'planned_capacity_possible');
+  assert.deepEqual(updated.remaining,ready.remaining);
+  const updatedSummary=JSON.parse(await readFile(updated.summaryPath));
+  assert.equal(updatedSummary.earliestCorroboratedStart,'2027-01-09T12:30:00.000Z');
+  assert.equal(updatedSummary.watchSha256,sha(await readFile(updated.path)));
 });
 
 for (const [edition,movedTo] of [

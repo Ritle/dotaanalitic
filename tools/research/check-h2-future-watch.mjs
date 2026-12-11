@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import {readFile, writeFile} from 'node:fs/promises';
-import {resolve} from 'node:path';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createDatabase, PandaScoreQuotaRepository} from '../../packages/db/dist/index.js';
 import {DurablePandaScoreBudget} from '../../packages/ingestion/dist/index.js';
@@ -10,6 +10,9 @@ import {requestSource} from './clock-source-http.mjs';
 import {projectSchedule} from './collect-series-upcoming-stages.mjs';
 import {sha} from './exposure-ledger-core.mjs';
 import {compareOrganizerSchedules,readOrganizerDocuments,readOrganizerStarts} from './compare-h2-organizer-schedules.mjs';
+import {publishArchiveBytes} from './capture-dl30-swiss-final-pages.mjs';
+import {buildReadinessSnapshot} from './summarize-h2-joint-readiness.mjs';
+import {readUpcomingExclusionInputs} from './screen-h2-joint-exclusions.mjs';
 
 const windows = [
   {key:'fissure-2027-january', from:'2027-01-08T00:00:00Z', until:'2027-01-19T00:00:00Z',
@@ -144,30 +147,52 @@ export async function checkH2FutureWatch({read, dl31Catalogue, documents={}, now
   return {...report,organizerCutoff:{firstScheduledAt:earliest,editions:official.editions}};
 }
 
+export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=readUpcomingExclusionInputs,
+  directory='.tools/h2-readiness'}) {
+  const readiness=args[0]==='readiness';
+  const [cataloguePath,organizerDirectory,sharedPath,sharedSha]=readiness ? args.slice(1) : [args[0],args[2]];
+  const output=args[1];
+  assert(readiness ? args.length===5 && cataloguePath && organizerDirectory && sharedPath && /^[a-f0-9]{64}$/.test(sharedSha)
+    : cataloguePath && /^\.tools\/[a-zA-Z0-9_-]+\.json$/.test(output??'') && args.length<=3,
+    'usage: check-h2-future-watch DL31_CATALOGUE_REPORT .tools/NEW_REPORT.json [ORGANIZERS] | readiness DL31_CATALOGUE_REPORT ORGANIZERS SHARED_SNAPSHOT SHARED_SHA');
+  const [bytes,documents,exclusions]=await Promise.all([readFile(cataloguePath),
+    organizerDirectory ? readOrganizerDocuments(organizerDirectory) : {},
+    readiness ? loadExclusions(sharedPath,sharedSha,now()) : null]);
+  const report={...await checkH2FutureWatch({dl31Catalogue:JSON.parse(bytes),documents,now,read}),dl31CatalogueSha256:sha(bytes)};
+  const watchBytes=Buffer.from(JSON.stringify(report,null,2)+'\n');
+  const digest=sha(watchBytes);
+  const watchPath=readiness ? join(directory,'watch-'+digest+'.json') : output;
+  const result={path:watchPath,sha256:digest,reviews:report.reviews.map(r=>({
+    key:r.key,status:r.status,error:r.error,stages:r.stages.length,slots:r.slots.length,firstObservedStart:r.firstObservedStart,
+  }))};
+  if (!readiness) {
+    await writeFile(watchPath,watchBytes,{flag:'wx'});
+    return result;
+  }
+  const {summary}=buildReadinessSnapshot(watchBytes,documents,exclusions,now());
+  const summaryBytes=Buffer.from(JSON.stringify(summary,null,2)+'\n');
+  const summarySha256=sha(summaryBytes);
+  const summaryPath=join(directory,'summary-'+summarySha256+'.json');
+  await mkdir(directory,{recursive:true});
+  await publishArchiveBytes(watchPath,watchBytes);
+  await publishArchiveBytes(summaryPath,summaryBytes);
+  return {...result,summaryPath,summarySha256,status:summary.status,remaining:summary.remaining};
+}
+
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  const [cataloguePath,output,organizerDirectory,...extra] = process.argv.slice(2);
-  assert(cataloguePath && /^\.tools\/[a-zA-Z0-9_-]+\.json$/.test(output??'') && !extra.length,
-    'usage: check-h2-future-watch DL31_CATALOGUE_REPORT .tools/NEW_REPORT.json [ORGANIZER_DIRECTORY]');
-  const [bytes,documents] = await Promise.all([readFile(cataloguePath),
-    organizerDirectory ? readOrganizerDocuments(organizerDirectory) : {}]);
-  const dl31Catalogue=JSON.parse(bytes);
   const url = new URL(process.env.DATABASE_URL);
   const token=process.env.PANDASCORE_API_TOKEN?.trim();
   assert(['127.0.0.1','localhost','[::1]'].includes(url.hostname) && token,'local quota DB and PandaScore token required');
   const db=createDatabase(url.href);
   try {
     const budget=new DurablePandaScoreBudget(new PandaScoreQuotaRepository(db));
-    const report={...await checkH2FutureWatch({dl31Catalogue,documents,
+    const result=await runH2WatchCommand(process.argv.slice(2),{
       read:(url,deadline)=>requestSource(url,(target,options)=>{
         const remaining = deadline-Date.now();
         assert(remaining > 0,'watch_deadline_reached');
         return fetch(target,{...options,signal:AbortSignal.any([options.signal,AbortSignal.timeout(Math.min(25000,remaining))])});
-      },{Authorization:'Bearer '+token},budget)}), dl31CatalogueSha256:sha(bytes)};
-    const body=JSON.stringify(report,null,2)+'\n';
-    await writeFile(output,body,{flag:'wx'});
-    console.log(JSON.stringify({path:output,sha256:sha(body),reviews:report.reviews.map(r=>({
-      key:r.key,status:r.status,error:r.error,stages:r.stages.length,slots:r.slots.length,firstObservedStart:r.firstObservedStart,
-    }))}));
-    if (report.reviews.some(r=>r.status==='source_check_incomplete')) process.exitCode=1;
+      },{Authorization:'Bearer '+token},budget)});
+    console.log(JSON.stringify(result));
+    if (result.reviews.some(r=>r.status==='source_check_incomplete')) process.exitCode=1;
   } finally {await db.destroy();}
 }
