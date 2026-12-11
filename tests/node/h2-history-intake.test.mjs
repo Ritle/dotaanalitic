@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {screenHistoryIntake} from '../../tools/research/screen-h2-history-intake.mjs';
+import {reconcileHistorySeriesScope} from '../../tools/research/reconcile-h2-history-series-scope.mjs';
 
 const row = (map, series, league = '20') => ({
   map, series, league, start_time:1795700000, name:'Synthetic league ' + league, tier:'professional',
@@ -39,4 +40,19 @@ test('a later exposure supplement removes the complete candidate series without 
   assert.deepEqual(amended.candidateSeries.map(s=>s.seriesId),['12']);
   assert.equal(amended.leagues[0].excludedMaps,2);
   assert.equal(prior.observedMaps,amended.observedMaps);
+});
+
+test('a map outside the historical window holds its whole native series for separate review',()=>{
+  const metadata = capture([row('1','11'),row('3','12')]);
+  const candidate = screenHistoryIntake(metadata,[inventory()]);
+  const projection = {format:'h2-historical-series-scope-projection-v1', candidateSha256:'test', labelsRequested:false,
+    rows:[{...row('2','11'),start_time:1795100000},...metadata.rows].map(({map,series,league,start_time}) =>
+      ({map,series,league,series_type:1,start_time}))};
+  const result = reconcileHistorySeriesScope(candidate,projection,'test');
+  assert.deepEqual(result.candidateSeries.map(s=>s.seriesId),['12']);
+  assert.equal(result.heldSeries[0].seriesId,'11');
+  assert.deepEqual(result.heldSeries[0].observedMapIds,['2','1']);
+  assert.equal(result.completeSeriesVerified,false);
+  assert.equal(result.independenceEstablished,false);
+  assert.throws(()=>reconcileHistorySeriesScope(candidate,projection,'other'),/not_bound/);
 });
