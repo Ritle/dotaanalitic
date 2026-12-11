@@ -46,6 +46,14 @@ const settingsOpen=ref(false);
 function toggleSettings(event:Event){if(event.target===event.currentTarget&&event.target instanceof HTMLDetailsElement)settingsOpen.value=event.target.open;}
 const draft=ref<DraftInput>({assignments:[],bans:[]}),preview=ref<Assessment|null>(null);let editGeneration=0;
 const error=ref(''),busy=ref(false),conflict=ref(false),revision=ref<number|null>(null),loadedId=ref(''),saved=ref<ScenarioSnapshot|null>(null),dirty=ref(false);
+let draftCheck:AbortController|null=null;
+function cancelDraftCheck(){
+  if(!draftCheck)return;
+  draftCheck.abort();
+  draftCheck=null;
+  busy.value=false;
+}
+onBeforeUnmount(cancelDraftCheck);
 function confirmEditorExit(to:RouteLocationNormalized){
   const target=typeof to.query.scheduleTarget==='string'?to.query.scheduleTarget:'';
   const sameEditor=String(to.params.id??'')===id.value && target===originTargetId.value &&
@@ -137,6 +145,7 @@ function hydrate(s:ScenarioSnapshot,orderA=form.lineupA,orderB=form.lineupB){
 }
 watch(()=>current.data.value,s=>{if(s&&loadedId.value!==s.id)hydrate(s);},{immediate:true});
 watch([id,originTargetId],()=>{settingsOpen.value=false;initializedTarget.value='';importedTarget.value='';importedConfirmedAt.value=null;error.value='';conflict.value=false;revision.value=null;loadedId.value='';saved.value=null;historyOffset.value=0;
+  cancelDraftCheck();
   captureRequested.value='';createRequestId.value=null;
   manualRoles.A=false;manualRoles.B=false;editedLineup.A=false;editedLineup.B=false;
   Object.assign(form,blank());expectedA.value=five();expectedB.value=five();baselineA.value=false;baselineB.value=false;confirmed.value=false;dirty.value=false;
@@ -172,10 +181,20 @@ function collect(requireConfirmation=true){
   return parsed.data;
 }
 async function checkDraft(){
-  error.value='';const input=collect(false);if(!input)return;busy.value=true;const generation=editGeneration;
-  try{const assessment=await readCatalog('scenarios/draft-check',DraftAssessmentSchema,new AbortController().signal,{method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(input)});
-    if(editGeneration===generation)preview.value=assessment;
-  }catch(e){error.value=e instanceof Error?e.message:'Не удалось проверить доступность.';}finally{busy.value=false;}
+  if(busy.value)return;
+  error.value='';const input=collect(false);if(!input)return;
+  const request=new AbortController(),generation=editGeneration;
+  const isCurrent=()=>draftCheck===request&&editGeneration===generation;
+  draftCheck=request;busy.value=true;
+  try{
+    const assessment=await readCatalog('scenarios/draft-check',DraftAssessmentSchema,request.signal,
+      {method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(input)});
+    if(isCurrent())preview.value=assessment;
+  }catch(e){
+    if(isCurrent())error.value=e instanceof Error?e.message:'Не удалось проверить доступность.';
+  }finally{
+    if(draftCheck===request){draftCheck=null;busy.value=false;}
+  }
 }
 async function save(){
   if(busy.value||!draftReady.value)return;

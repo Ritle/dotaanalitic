@@ -7,19 +7,25 @@ import {ScenarioRepository} from '../../../../packages/db/src/index';
 import {buildApp} from '../../../api/src/app';import {readConfig} from '../../../api/src/config';import {AuthService} from '../../../api/src/modules/auth/service';
 let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string,id:string;
 const navigationIds:string[]=[];
+const navigationAssessments:string[]=[];
 test.beforeAll(async()=>{
   database=await testDatabase();await seedDraft(database.db);await draftRule(database.db,1,true);await draftRule(database.db,12,false);
   password=randomBytes(24).toString('base64url');const owner=await new AuthService(database.db).provision('synthetic-draft-browser',password);
-  api=await buildApp(readConfig({DATABASE_URL:database.url,WEB_ORIGIN:'http://127.0.0.1:5179'}),{db:database.db,logger:false});
   const q=draftInput();delete q.draft;const saved=await new ScenarioRepository(database.db).save(owner.id,q);
-  id=saved.id;await api.listen({host:'127.0.0.1',port:3151});
+  id=saved.id;
   for(const title of ['Synthetic navigation A','Synthetic navigation B']){
     const input=draftInput();input.title=title;input.scheduledAt=null;
-    navigationIds.push((await new ScenarioRepository(database.db).save(owner.id,input)).id);
+    const snapshot=await new ScenarioRepository(database.db).save(owner.id,input);
+    navigationIds.push(snapshot.id);
+    navigationAssessments.push(JSON.stringify(snapshot.draftAssessment));
   }
 });
-test.afterAll(async()=>{await api?.close();await database?.close();});
-test.afterEach(async({page})=>{page.removeAllListeners('dialog');});
+test.beforeEach(async()=>{
+  api=await buildApp(readConfig({DATABASE_URL:database.url,WEB_ORIGIN:'http://127.0.0.1:5179'}),{db:database.db,logger:false});
+  await api.listen({host:'127.0.0.1',port:3151});
+});
+test.afterEach(async({page})=>{page.removeAllListeners('dialog');await page.close();await api?.close();});
+test.afterAll(async()=>{await database?.close();});
 
 test('unsaved draft survives cancelled route changes and reload without entering another scenario',async({page})=>{
   await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-draft-browser');
@@ -80,6 +86,50 @@ test('unsaved draft survives cancelled route changes and reload without entering
   await expect(page.getByLabel('Название',{exact:true})).toHaveValue('Synthetic navigation A');
   expect(dialogs).toHaveLength(count);
 });
+for(const lateStatus of [200,503]){
+  test(`late draft check ${lateStatus} cannot change the next card or unlock its request`,async({page})=>{
+    await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-draft-browser');
+    await page.getByLabel('Пароль').fill(password);await page.getByRole('button',{name:'Войти',exact:true}).click();
+    await expect(page.getByRole('heading',{name:'Справочники',exact:true})).toBeVisible();
+    await page.goto('/scenarios/'+navigationIds[0]);
+    await expect(page.getByLabel('Название',{exact:true})).toHaveValue('Synthetic navigation A');
+    // Deliver the saved synthetic responses even after cancellation to exercise stale response handling.
+    await page.evaluate(({status,assessments})=>{
+      const original=window.fetch.bind(window);
+      let sequence=0;
+      window.fetch=async(input,init)=>{
+        if(!String(input).endsWith('/scenarios/draft-check'))return original(input,init);
+        const index=++sequence;
+        init?.signal?.addEventListener('abort',()=>document.body.dataset.cancelledCheck=String(index),{once:true});
+        await new Promise<void>(resolve=>{
+          window.addEventListener('release-check-'+index,()=>resolve(),{once:true});
+          document.body.dataset.pendingCheck=String(index);
+        });
+        return Response.json(JSON.parse(assessments[index-1]!),{status:index===1?status:200});
+      };
+    },{status:lateStatus,assessments:navigationAssessments});
+    const check=page.getByRole('button',{name:'Проверить доступность героев',exact:true});
+    const preview=page.getByRole('region',{name:'Проверка доступности драфта',exact:true});
+    await check.click();
+    await expect(page.locator('body')).toHaveAttribute('data-pending-check','1');
+    await page.getByRole('link',{name:'Synthetic navigation B',exact:true}).click();
+    await expect(page.getByLabel('Название',{exact:true})).toHaveValue('Synthetic navigation B');
+    await expect(page.locator('body')).toHaveAttribute('data-cancelled-check','1');
+    await check.click();
+    await expect(page.locator('body')).toHaveAttribute('data-pending-check','2');
+    await page.evaluate(async()=>{
+      window.dispatchEvent(new Event('release-check-1'));
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    });
+    await expect(check).toBeDisabled();
+    await expect(preview).toHaveCount(0);
+    await expect(page.getByRole('complementary',{name:'Действия карты'}).getByRole('alert')).toHaveCount(0);
+    await page.evaluate(()=>window.dispatchEvent(new Event('release-check-2')));
+    await expect(check).toBeEnabled();
+    await expect(preview).toBeVisible();
+  });
+}
+
 test('Draft Lab partial/complete picks, bans, swap, unknown vs source deny, immutable history and mobile layout',async({page})=>{
   await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-draft-browser');await page.getByLabel('Пароль').fill(password);await page.getByRole('button',{name:'Войти',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Справочники',exact:true})).toBeVisible();await page.setViewportSize({width:1440,height:900});await page.goto(`/scenarios/${id}/draft`);
