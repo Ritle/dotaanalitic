@@ -1,0 +1,135 @@
+"""Compare the two reviewed organizer pages. Links are observed, never followed."""
+
+import argparse
+from datetime import datetime, timezone
+from hashlib import sha256
+from http.client import HTTPException
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+
+PAGES = {
+    "fissure-2027-january": "https://fissure.pro/news/announcing-our-dota-2-tournament-dates-for-2027",
+    "dreamleague-31": "https://pro.eslgaming.com/tour/dota2/season26-27/",
+}
+LIMIT = 2 * 1024 * 1024
+VOID = set("area base br col embed hr img input link meta param source track wbr".split())
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+class EventSection(HTMLParser):
+    def __init__(self, key):
+        super().__init__()
+        self.key = key
+        self.stack = []
+        self.sections = 0
+        self.text = []
+        self.targets = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if not self.stack:
+            classes = (attrs.get("class") or "").split()
+            if self.key == "dreamleague-31":
+                selected = "elementor-element-2282283" in classes
+            else:
+                selected = any(name.startswith("News_body__") for name in classes)
+            if tag != "div" or not selected:
+                return
+            self.sections += 1
+        if tag not in VOID:
+            self.stack.append(tag)
+        if tag in {"a", "img", "iframe", "source"}:
+            for name in ("href", "src", "srcset", "data-src"):
+                if attrs.get(name):
+                    self.targets.append((tag, name, attrs[name]))
+
+    def handle_endtag(self, tag):
+        if tag in self.stack:
+            index = len(self.stack) - 1 - self.stack[::-1].index(tag)
+            del self.stack[index:]
+
+    def handle_data(self, data):
+        if self.stack and not any(tag in self.stack for tag in ("script", "style")):
+            self.text.append(data)
+
+
+def section_digest(key, body):
+    parser = EventSection(key)
+    parser.feed(body.decode("utf-8-sig"))
+    parser.close()
+    text = " ".join(" ".join(parser.text).split())
+    anchor = "Season 31" if key == "dreamleague-31" else "Dota 2 tournament dates for 2027"
+    if parser.sections != 1 or parser.stack or anchor not in text:
+        raise ValueError("unrecognized_event_section")
+    return digest(json.dumps([text, parser.targets], ensure_ascii=False).encode())
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+def fetch_page(url):
+    request = Request(url, headers={"Accept": "text/html", "User-Agent": "Dota2ProAnalytics/1.0"})
+    with build_opener(NoRedirect()).open(request, timeout=15) as response:
+        if response.status != 200 or response.headers.get_content_type() != "text/html":
+            raise ValueError("unexpected_response")
+        body = response.read(LIMIT + 1)
+        if len(body) > LIMIT:
+            raise ValueError("page_too_large")
+        return body
+
+
+def compare_pages(directory, fetch=fetch_page):
+    rows = []
+    for key, url in PAGES.items():
+        row = {"key": key, "url": url}
+        rows.append(row)
+        try:
+            review = json.loads((directory / (key + ".review.json")).read_text("utf-8-sig"))
+            original = (directory / (key + ".source")).read_bytes()
+            row["reviewedSha256"] = digest(original)
+            if (review["key"], review["url"], review["sourceSha256"]) != (key, url, row["reviewedSha256"]):
+                raise ValueError("invalid_reference")
+            row["reviewedSectionSha256"] = section_digest(key, original)
+        except (OSError, KeyError, TypeError, ValueError):
+            row["status"] = "invalid_reference"
+            continue
+        try:
+            body = fetch(url)
+            row["observedSha256"] = digest(body)
+            row["observedSectionSha256"] = section_digest(key, body)
+            row["status"] = ("section_unchanged" if row["observedSectionSha256"] == row["reviewedSectionSha256"]
+                             else "section_changed")
+        except HTTPError as error:
+            redirected = error.code in {301, 302, 303, 307, 308} and error.headers.get("Location")
+            row.update(status="review_redirect" if redirected else "source_unavailable", httpStatus=error.code)
+            error.close()
+        except (URLError, OSError, HTTPException):
+            row["status"] = "source_unavailable"
+        except ValueError:
+            row["status"] = "review_layout" if "observedSha256" in row else "source_unavailable"
+        finally:
+            row["checkedAt"] = datetime.now(timezone.utc).isoformat()
+    return {"format": "h2-organizer-page-check-v1", "pages": rows}
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("directory", type=Path)
+    cli.add_argument("output", type=Path)
+    args = cli.parse_args()
+    report = compare_pages(args.directory)
+    with args.output.open("x", encoding="utf-8") as output:
+        json.dump(report, output, indent=2)
+        output.write("\n")
+    for page in report["pages"]:
+        print(page["key"], page["status"])
+    raise SystemExit(int(any(page["status"] in {"source_unavailable", "invalid_reference"} for page in report["pages"])))
