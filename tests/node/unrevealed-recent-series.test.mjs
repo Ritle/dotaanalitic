@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
-import {buildRecentSeriesQuery, recentSeriesQuery, screenRecentSeries} from '../../tools/research/screen-unrevealed-recent-series.mjs';
+import {buildRecentSeriesQuery, recentSeriesQuery, screenRecentSeries, currentScreen} from '../../tools/research/screen-unrevealed-recent-series.mjs';
 
 const start = Date.parse('2026-12-09T00:00:00Z') / 1000;
 const map = (league,series,mapId,startOffset=60)=>({league,series,map:mapId,
@@ -11,6 +11,38 @@ const capture = rows=>{
   return {query:recentSeriesQuery,body,sha256:sha(body),fetchedAt:'2026-12-11T12:00:00.000Z'};
 };
 const sources = mapIds=>[{name:'shared_registry',inventory:{mapIds,openDotaSeriesIds:[]}}];
+
+test('withholds candidate decisions when only a registry and an unrelated supplement are available',async()=>{
+  const registry=Buffer.from(JSON.stringify({observedAt:'2026-12-11T13:00:00Z',revisions:['r1'],inventory:sources([])[0].inventory}));
+  const other=Buffer.from(JSON.stringify(sources([])[0].inventory));
+  const report=await currentScreen(Buffer.from(JSON.stringify(capture([map('8','10','100')]))),[registry,other],
+    async()=>({r4:null}));
+  assert.equal(report.status,'incomplete');
+  assert.equal(report.reason,'r4_unavailable');
+  assert.equal(report.registered,false);
+  assert.equal(report.series,undefined);
+});
+
+test('a replaced r4 file and an unavailable registry both leave screening incomplete',async()=>{
+  const bytes=Buffer.from(JSON.stringify(capture([map('8','10','100')])));
+  const damaged=await currentScreen(bytes,[],async()=>({r4:Buffer.from('{}')}));
+  assert.equal(damaged.reason,'r4_digest_mismatch');
+  assert.equal(damaged.series,undefined);
+  const offline=await currentScreen(bytes,[],async()=>({reason:'registry_unavailable'}));
+  assert.equal(offline.status,'incomplete');
+  assert.equal(offline.reason,'registry_unavailable');
+  assert.equal(offline.series,undefined);
+});
+
+test('current screening flags known unlinked maps without inventing their series',()=>{
+  const page=capture([map('8',null,'100'),map('8','0','101')]);
+  const inventory=[{name:'r4',inventory:{mapIds:['100'],openDotaSeriesIds:[]}}];
+  const report=screenRecentSeries(page,inventory,{checkUnlinked:true});
+  assert.deepEqual(report.unlinked.map(row=>[row.decision,row.hits]),[
+    ['excluded_known_map',['r4']],['awaiting_series_id',[]]]);
+  assert.deepEqual(report.series,[]);
+  assert.equal(screenRecentSeries(page,inventory).unlinked[0].decision,'awaiting_series_id');
+});
 
 test('binds later windows to the captured query and checks cutoff, earlier siblings and unlinked maps',()=>{
   const window = {fromInclusive:'2026-12-11T00:00:00.000Z',untilExclusive:'2026-12-11T18:00:00.000Z'};

@@ -1,5 +1,19 @@
 # Поиск дополнительных серий для BO3 и Draft Lab H2
 
+## Штатная сверка исключений H2
+
+Из корня проекта передайте сохранённые метаданные OpenDota и новый путь для отчёта. В worktree ПК 2 файл окружения находится в `../../.env`.
+
+```powershell
+node --env-file=.env tools/research/screen-unrevealed-recent-series.mjs screen METADATA.json NEW_REPORT.json
+```
+
+Скринер читает снимок раскрытий и оригинал r4 в одной транзакции приватного реестра, проверяет SHA-256 r4 и записывает оба входа по их хешам в `.tools/h2-screen-sources/`. Отчёт версии 2 указывает источники совпадений по каждой серии. Для карты без ID серии проверяется её собственный ID. Статус `exclusions_checked` означает, что выполнена сверка перечней. Допуск в выборку требует отдельной проверки.
+
+При отсутствии обязательного входа скринер сохраняет статус `incomplete` («Проверка неполная»), причину и завершает команду с кодом 2. Список кандидатов в таком отчёте отсутствует. Для повтора с сохранёнными входами используйте `screen METADATA NEW_REPORT REGISTRY_SNAPSHOT R4`. Для точного воспроизведения исторического отчёта версии 1 используйте `replay` с первоначальным набором файлов.
+
+11 декабря в 21:29:52 МСК на сохранённых метаданных за 9–10 декабря получены 9 исключённых групп и 5 карт без ID серии. Снимок реестра содержит 41 ревизию. Отчёт `pc2-h2-screen-auto-final-20261211.json` опубликован в приватном реестре. Автономный повтор из двух сохранённых входов и обратное чтение дали SHA-256 `a6f79cba52cb3ef666f908d9585967a266a43d61fe6c594daab70a6e787b0c6e`.
+
 ## 9–10 декабря · итог после получения r4 · ПК 2
 
 Все семь BO3 EPL Masters с однозначным нативным ID сопоставлены со встречами предматчевого расписания PandaScore от 8 декабря. Пара команд проверена на каждой из 16 карт. Для Spirit Academy (OpenDota Team Spirit Academy) использована действовавшая до обеих встреч привязка организации в группе A, PandaScore `137540` к OpenDota `9948367`.
@@ -51,7 +65,7 @@
 
 ```powershell
 node --env-file=.env tools/research/screen-unrevealed-recent-series.mjs capture NEW_METADATA.json 2026-12-11T00:00:00.000Z 2026-12-11T18:00:00.000Z
-node tools/research/screen-unrevealed-recent-series.mjs screen NEW_METADATA.json NEW_REPORT.json REGISTRY_AFTER.json R4.json
+node --env-file=.env tools/research/screen-unrevealed-recent-series.mjs screen NEW_METADATA.json NEW_REPORT.json
 ```
 
 ## 9 и 10 декабря · ПК 1
@@ -79,5 +93,5 @@ node tools/research/screen-unrevealed-recent-series.mjs screen NEW_METADATA.json
 Локальный снимок OpenDota `opendota.json` имеет SHA-256 `b95e157de08f2d7833e6ac05f3187fed243194355c1d6b7f77da20e79de5aea9`, снимок реестра `registry-after.json` — `084c246dfc79c9dc99d5d574b168044982e8fb5c8e6131a8a1a2d95d717b6994`. Оба хранятся в `.tools/conditional-screen-20261211`. Два прохода вывели одинаковый SHA-256 отчёта `b168e47ee4e5c3d0e11c56286420da1514c4b6889be733d085fff4eff3e2d9d3`.
 
 ```powershell
-node tools/research/screen-unrevealed-recent-series.mjs screen .tools/conditional-screen-20261211/opendota.json .tools/conditional-screen-20261211/replay-2.json .tools/conditional-screen-20261211/registry-after.json
+node tools/research/screen-unrevealed-recent-series.mjs replay .tools/conditional-screen-20261211/opendota.json .tools/conditional-screen-20261211/replay-2.json .tools/conditional-screen-20261211/registry-after.json
 ```

@@ -7,10 +7,10 @@ import {publishArchiveBytes} from './capture-dl30-swiss-final-pages.mjs';
 import {readSharedH2Reservation} from './dl30-h2-shared-membership.mjs';
 import {sha} from './exposure-ledger-core.mjs';
 import {fromKeys, readSharedExposure} from './shared-exposure.mjs';
+import {h2R4Sha256 as baselineSha, readR4} from './h2-screen-sources.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const reservationSha = 'bfb0d70269f2e63f23b7bad3db775502ef49cff718bafbb4bb5802ea58c766cc';
-const baselineSha = 'c176b2387e204ed47bcdb68d87493e1ed6676b54f70373083cc3c14f8005cae2';
 const encode = value => Buffer.from(JSON.stringify(value) + '\n');
 
 export function mergeExclusions(reservation, baselineBytes, snapshot) {
@@ -33,9 +33,8 @@ export async function readExclusionIntake(db) {
     assert(reservation?.sha256 === reservationSha && reservation.data.baselineSha256 === baselineSha,
       'unexpected_dl30_reservation');
     const snapshot = await readSharedExposure(db);
-    const {rows: [baseline]} = await db.query(
-      'SELECT body FROM research_artifacts WHERE sha256=$1', [baselineSha]);
-    const inventory = baseline ? mergeExclusions(reservation, baseline.body, snapshot) : null;
+    const baseline = await readR4(db);
+    const inventory = baseline ? mergeExclusions(reservation, baseline, snapshot) : null;
     await db.query('COMMIT');
     return {status: inventory ? 'exclusions_ready' : 'awaiting_r4', baselineSha256: baselineSha,
       reservationSha256: reservationSha, snapshot, inventory};

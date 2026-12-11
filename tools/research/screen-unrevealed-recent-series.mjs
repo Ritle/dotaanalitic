@@ -4,6 +4,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {id, sha} from './exposure-ledger-core.mjs';
 import {requestSource} from './clock-source-http.mjs';
+import {h2R4Sha256, loadScreenSources} from './h2-screen-sources.mjs';
 
 const originalWindow = {fromInclusive:'2026-12-09T00:00:00.000Z',untilExclusive:'2026-12-11T00:00:00.000Z'};
 function windowSeconds(window) {
@@ -60,7 +61,7 @@ function readPage(capture,window) {
   return rows;
 }
 
-export function screenRecentSeries(capture, inventories) {
+export function screenRecentSeries(capture, inventories,{checkUnlinked=false}={}) {
   const window = capture.window===undefined ? originalWindow : capture.window;
   const {from,until} = windowSeconds(window);
   const rows = readPage(capture,window);
@@ -71,8 +72,13 @@ export function screenRecentSeries(capture, inventories) {
   for (const row of rows) {
     if (row.series===null || row.series==='0') {
       assert(row.start_time>=from,'unlinked map outside window');
-      unlinked.push({leagueId:row.league,mapId:row.map,startedAt:new Date(row.start_time*1000).toISOString(),
-        decision:'awaiting_series_id'});
+      const entry={leagueId:row.league,mapId:row.map,startedAt:new Date(row.start_time*1000).toISOString(),
+        decision:'awaiting_series_id'};
+      if (checkUnlinked) {
+        entry.hits=sources.filter(source=>source.mapIds.has(row.map)).map(source=>source.name);
+        if (entry.hits.length) entry.decision='excluded_known_map';
+      }
+      unlinked.push(entry);
       continue;
     }
     const key = row.league+'/'+row.series;
@@ -113,6 +119,45 @@ export function screenRecentSeries(capture, inventories) {
     observedMaps:rows.length,series,unlinked,eligibleSeries:0,registered:false};
 }
 
+function replayScreen(metadata,registryBytes,supplements,current=false) {
+  const capture=JSON.parse(metadata), registry=JSON.parse(registryBytes);
+  assert(Array.isArray(registry.revisions) && registry.revisions.length,'missing shared registry revisions');
+  assert(Date.parse(registry.observedAt)>=Date.parse(capture.fetchedAt),'registry snapshot predates metadata');
+  const inventories=[{name:'shared_registry',inventory:registry.inventory}];
+  for (const [index,bytes] of supplements.entries()) {
+    const data=JSON.parse(bytes);
+    inventories.push({name:current && sha(bytes)===h2R4Sha256?'r4':'supplement_'+(index+1),inventory:data.inventory??data});
+  }
+  return {...screenRecentSeries(capture,inventories,{checkUnlinked:current}),sourceSha256:sha(metadata),
+    registry:{observedAt:registry.observedAt,revisions:registry.revisions.length,sha256:sha(registryBytes)},
+    supplementSha256:supplements.map(sha)};
+}
+
+export async function currentScreen(metadata,inputs,load=loadScreenSources) {
+  let [registry,...supplements]=inputs;
+  const incomplete=reason=>({format:'unrevealed-recent-series-screen-v2',status:'incomplete',reason,
+    message:'Проверка неполная',sourceSha256:sha(metadata),expectedR4Sha256:h2R4Sha256,registered:false});
+  if (inputs.includes(null)) return incomplete('input_file_unavailable');
+  if (!supplements.some(bytes=>sha(bytes)===h2R4Sha256)) {
+    const live=await load(!registry);
+    if (live.reason) return incomplete(live.reason);
+    if (!live.r4) return incomplete('r4_unavailable');
+    if (sha(live.r4)!==h2R4Sha256) return incomplete('r4_digest_mismatch');
+    registry??=live.registry;
+    supplements.push(live.r4);
+  }
+  if (!registry) return incomplete('registry_unavailable');
+  const snapshot=JSON.parse(registry);
+  if (!Array.isArray(snapshot?.revisions) || !snapshot.revisions.length ||
+    !snapshot.revisions.every(digest=>typeof digest==='string' && /^[a-f0-9]{64}$/.test(digest)) ||
+    !['mapIds','openDotaSeriesIds','pandaScoreMeetingIds'].every(key=>Array.isArray(snapshot.inventory?.[key])) ||
+    !(Date.parse(snapshot.observedAt)>=Date.parse(JSON.parse(metadata).fetchedAt))) {
+    return incomplete('registry_snapshot_incomplete_or_stale');
+  }
+  return {...replayScreen(metadata,registry,supplements,true),format:'unrevealed-recent-series-screen-v2',
+    status:'exclusions_checked',r4Sha256:h2R4Sha256};
+}
+
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
   const [action,file,output,...input] = process.argv.slice(2);
   if (action==='capture') {
@@ -130,18 +175,18 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.met
     await writeFile(file,JSON.stringify(capture)+'\n',{flag:'wx'});
     console.log(JSON.stringify({fetchedAt,rows:rows.length}));
   } else {
-    assert(action==='screen' && file && output && input.length,'usage: screen METADATA NEW_REPORT REGISTRY [OTHER_INVENTORY ...]');
-    const inputs = await Promise.all([file,...input].map(path=>readFile(path)));
-    const [capture,registry,...additional] = inputs.map(bytes=>JSON.parse(bytes));
-    assert(Array.isArray(registry.revisions) && registry.revisions.length,'missing shared registry revisions');
-    assert(Date.parse(registry.observedAt)>=Date.parse(capture.fetchedAt),'registry snapshot predates metadata');
-    const inventories = [{name:'shared_registry',inventory:registry.inventory},
-      ...additional.map((data,index)=>({name:'supplement_'+(index+1),inventory:data.inventory??data}))];
-    const report = {...screenRecentSeries(capture,inventories),sourceSha256:sha(inputs[0]),
-      registry:{observedAt:registry.observedAt,revisions:registry.revisions.length,sha256:sha(inputs[1])},
-      supplementSha256:inputs.slice(2).map(sha)};
+    assert(file && output && (action==='screen' || (action==='replay' && input.length)),
+      'usage: screen METADATA NEW_REPORT [REGISTRY [INVENTORY ...]] | replay METADATA NEW_REPORT REGISTRY [INVENTORY ...]');
+    const metadata=await readFile(file);
+    const inputs=await Promise.all(input.map(path=>readFile(path).catch(error=>{
+      if (action==='screen' && error.code==='ENOENT') return null;
+      throw error;
+    })));
+    const report=action==='screen' ? await currentScreen(metadata,inputs) : replayScreen(metadata,inputs[0],inputs.slice(1));
     const text = JSON.stringify(report,null,2)+'\n';
     await writeFile(output,text,{flag:'wx'});
-    console.log(JSON.stringify({sha256:sha(text),maps:report.observedMaps,series:report.series.length}));
+    console.log(JSON.stringify({sha256:sha(text),status:report.status,reason:report.reason,message:report.message,
+      maps:report.observedMaps,series:report.series?.length}));
+    if (report.status==='incomplete') process.exitCode=2;
   }
 }
