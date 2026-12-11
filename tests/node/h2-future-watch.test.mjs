@@ -6,6 +6,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {checkDl31EditionRoute,checkH2FutureWatch,runH2WatchCommand,runH2ScheduleCycle} from '../../tools/research/check-h2-future-watch.mjs';
 import {organizerScheduleFixture} from '../fixtures/h2-organizer-schedules.mjs';
+import {readOrganizerDocuments,readOrganizerStarts} from '../../tools/research/compare-h2-organizer-schedules.mjs';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
 import {h2SourceArchivePath} from '../../tools/research/h2-screen-sources.mjs';
 import {buildReadinessSnapshot} from '../../tools/research/summarize-h2-joint-readiness.mjs';
@@ -414,13 +415,13 @@ test('synthetic FISSURE catalogue card proceeds from dates to reviewed fixtures 
     return JSON.parse(execFileSync(process.platform==='win32'?'python':'python3',['-c',script,dir,edition,archive,String(deadline),String(input.now())],
       {input:JSON.stringify(bodies),encoding:'utf8',windowsHide:true,timeout:10000}));
   }
-  const cycle=async()=>{
+  const cycle=async(expectedCode=0)=>{
     const result=await runH2ScheduleCycle(root,()=>runH2WatchCommand(['readiness',catalogue,root],{
       read:input.read,now:input.now,directory:join(root,'reports'),checkPage,
       loadCurrentSources:async()=>({registry:Buffer.from('{}')}),
       loadExclusions:async()=>({inventories:[{pandaScoreMeetingIds:[]}]}),
     }));
-    assert.equal(result.exitCode,0,JSON.stringify(result.report));
+    assert.equal(result.exitCode,expectedCode,JSON.stringify(result.report));
     const watch=JSON.parse(await readFile(result.report.path));
     assert.equal(watch.registrationPerformed,false);
     assert.equal(watch.targetOutcomesRequested,false);
@@ -436,7 +437,24 @@ test('synthetic FISSURE catalogue card proceeds from dates to reviewed fixtures 
   assert.equal(Date.parse(first.observedAt),input.now());
   assert.equal(await readFile(first.sourcePath,'utf8'),publication);
   assert.equal(sha(await readFile(first.receiptPath)),first.receiptSha256);
-  await saveReview(key,{...full,url:card},publication);
+  const draftBytes=await readFile(first.reviewDraft.path);
+  assert.equal(sha(draftBytes),first.reviewDraft.sha256);
+  const draft=JSON.parse(draftBytes);
+  assert.deepEqual(draft.catalogueDates,{start:'2027-01-09',end:'2027-01-17'});
+  assert.equal(draft.receiptSha256,first.receiptSha256);
+  assert.deepEqual(draft.review,{key,url:card,sourceSha256:first.sourceSha256,observedAt:first.observedAt,
+    publication:null,editionId:null,tier1Reviewed:false,stages:[],fixtures:[]});
+  const draftDocuments=await readOrganizerDocuments(join(root,'reports'));
+  assert.deepEqual(draftDocuments,{});
+  assert.throws(()=>readOrganizerStarts({[key]:{bytes:Buffer.from(publication),review:draft.review}},input.now()));
+  await writeFile(first.reviewDraft.path,'damaged');
+  const damaged=await cycle(1);
+  assert.equal(damaged.status,'organizer_check_incomplete');
+  assert.equal(damaged.organizerPages.pages[0].firstCards[0].reviewDraft.status,'draft_unavailable');
+  assert.equal(await readFile(first.reviewDraft.path,'utf8'),'damaged');
+  await writeFile(first.reviewDraft.path,draftBytes);
+  await saveReview(key,{...draft.review,editionId:full.editionId,tier1Reviewed:full.tier1Reviewed,
+    publication:full.publication,stages:full.stages,fixtures:full.fixtures},publication);
   bodies[card]=publication.replace('12:00','12:30');
   const rescheduled=await cycle();
   assert.equal(rescheduled.organizerPages.pages[0].status,'document_changed');

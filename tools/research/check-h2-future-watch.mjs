@@ -189,6 +189,22 @@ export async function checkDl31EditionRoute(timeout,request=fetch) {
   return {...observation,checkedAt:new Date().toISOString()};
 }
 
+async function saveFissureReviewDraft(directory,card) {
+  const receiptBytes=await readFile(card.receiptPath);
+  assert.equal(sha(receiptBytes),card.receiptSha256,'first_card_receipt_changed');
+  const receipt=JSON.parse(receiptBytes);
+  assert(receipt.format==='h2-first-fissure-card-v1' && receipt.url===card.url &&
+    receipt.observedAt===card.observedAt && receipt.sourceSha256===card.sourceSha256,'first_card_receipt_mismatch');
+  const review={key:'fissure-2027-january',url:receipt.url,sourceSha256:receipt.sourceSha256,
+    observedAt:receipt.observedAt,publication:null,editionId:null,tier1Reviewed:false,stages:[],fixtures:[]};
+  const bytes=Buffer.from(JSON.stringify({format:'h2-fissure-review-draft-v1',receiptSha256:card.receiptSha256,
+    catalogueDates:{start:receipt.startDate,end:receipt.endDate},review},null,2)+'\n');
+  const sha256=sha(bytes);
+  const path=join(directory,'fissure-review-draft-'+sha256+'.json');
+  await publishArchiveBytes(path,bytes);
+  return {path,sha256};
+}
+
 async function organizerPageReport(directory,documents,checkPage,now,checkEditionRoute,archive) {
   const official=organizerWindow(documents,now());
   const pages=await Promise.all(windows.map(async window=>{
@@ -353,6 +369,12 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
   let organizerPages;
   if (checkPage) {
     const observation=await organizerPageReport(organizerDirectory,documents,checkPage,now,checkEditionRoute,join(directory,'first-cards'));
+    for (const card of observation.pages.find(page=>page.key==='fissure-2027-january')?.catalogue?.firstCards ?? []) {
+      if (card.status==='archived') {
+        try {card.reviewDraft=await saveFissureReviewDraft(directory,card);}
+        catch {card.reviewDraft={status:'draft_unavailable'};}
+      }
+    }
     const evidence=Buffer.from(JSON.stringify({...observation,summarySha256},null,2)+'\n');
     const sha256=sha(evidence);
     const path=join(directory,'organizers-'+sha256+'.json');
@@ -408,7 +430,7 @@ export async function runH2ScheduleCycle(organizers,runWatch=runLocalH2Watch) {
     const pages=report.organizerPages?.pages ?? [];
     if (pages.some(row=>['invalid_reference','source_unavailable','checker_unavailable'].includes(row.status)
       || row.linkedPageStatus==='source_unavailable' || row.editionRouteStatus==='source_unavailable' || row.catalogueStatus==='source_unavailable'
-      || row.firstCards?.some(card=>card.status==='capture_incomplete'))) {
+      || row.firstCards?.some(card=>card.status==='capture_incomplete' || card.reviewDraft?.status==='draft_unavailable'))) {
       return {exitCode:1,report:{...report,status:'organizer_check_incomplete',readinessStatus:report.status}};
     }
     if (pages.some(row=>['section_changed','document_changed','review_event_page','review_layout','review_redirect'].includes(row.status)
