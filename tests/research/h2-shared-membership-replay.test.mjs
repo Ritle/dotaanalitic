@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
-import {mkdtemp, rmdir, unlink, writeFile} from 'node:fs/promises';
+import {mkdtemp, readFile, rmdir, unlink, writeFile} from 'node:fs/promises';
 import {join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
 import {buildSharedH2Membership, planSharedReservation} from '../../tools/research/dl30-h2-shared-membership.mjs';
+import {prepareEnrollment,prepareFiles} from '../../tools/research/prepare-dl30-h2-enrollment.mjs';
 
 const root = fileURLToPath(new URL('../../',import.meta.url));
 const python = resolve(root,process.env.H2_TEST_PYTHON ??
@@ -30,7 +31,7 @@ test('verified synthetic series goes from shared membership to H2 evaluation and
   const {bindConditionalFutureSources} = await import('../../tools/research/conditional-future-source-binding.mjs');
   const {buildConditionalEvaluationBundle} = await import('../../tools/research/conditional-evaluation.mjs');
 
-  const prepare = (withExcludedHistory=false,incompleteDraft=false)=>{
+  const prepare = async (withExcludedHistory=false,incompleteDraft=false)=>{
     const {schedule,...fixture} = evaluatorFixture();
     const {archive,featureInput,enrollmentInput} = fixture;
     const [opening,second] = featureInput.cases;
@@ -65,22 +66,17 @@ test('verified synthetic series goes from shared membership to H2 evaluation and
     const receipt = {data,storedAt:time,sha256:sha(JSON.stringify(data))};
     const membership = buildSharedH2Membership(receipt,[{slot:data.slots[0],status:'no_forecast',
       h2Membership:{seriesId:'99',firstMapAt:iso(T),maps:[openingReceipt,secondReceipt].map(({matchId,receiptId})=>({matchId,receiptId}))}}],empty);
-    const series = membership.rows.find(row=>row.status==='enrolled_for_h2');
-    assert.equal(membership.series,1);
-    assert.equal(membership.scoringAllowed,false);
-    assert.equal(series.seriesId,JSON.parse(opening.target.seriesKey)[1]);
-    assert.deepEqual(series.maps,[openingReceipt,secondReceipt].map(({matchId,receiptId})=>({matchId,receiptId})));
-    assert.deepEqual(membership.mapIds,featureInput.series[0].mapIds);
-    enrollmentInput.preparedTargetIds = membership.mapIds;
     editPage({input:enrollmentInput},rows=>rows.splice(0,rows.length,
       ...[openingReceipt,secondReceipt].map(r=>JSON.parse(r.rawBody))));
+    delete enrollmentInput.preparedTargetIds;
+    fixture.enrollmentInput = await prepareEnrollment(membership,archive,enrollmentInput);
     const holdout = bindConditionalFutureSources(featureInput,archive).features;
     const {cohort,features,labels} = buildConditionalEvaluationBundle(fixture);
-    return {membership,holdout,equalityId,input:{bundle:{cohort,features,labels},artifact,schedule}};
+    return {membership,archive,template:enrollmentInput,holdout,equalityId,input:{bundle:{cohort,features,labels},artifact,schedule}};
   };
 
-  const baseline = prepare();
-  const full = prepare(true);
+  const baseline = await prepare();
+  const full = await prepare(true);
   const [first,second] = full.holdout.rows;
   assert.deepEqual(baseline.input.bundle.features.rows.map(row=>row.inputs),
     full.input.bundle.features.rows.map(row=>row.inputs));
@@ -89,16 +85,42 @@ test('verified synthetic series goes from shared membership to H2 evaluation and
     assert.deepEqual(row.feature.mapLedger.find(map=>map.matchId===full.equalityId).reasons,['HISTORY_NOT_STRICTLY_EARLIER']);
     assert.equal(row.feature.eloSnapshot.history.usedMatchIds.length,6);
   }
-  const partial = prepare(true,true);
+  const partial = await prepare(true,true);
   assert.deepEqual(partial.input.bundle.cohort.counts,{knownPossibleMaps:2,verifiedProDenominator:2,pairedMaps:0,pairedSeries:0,verifiedLabels:2});
   assert(partial.input.bundle.cohort.rows[1].reasons.includes('TARGET_HEROES_INCOMPLETE_OR_DUPLICATE'));
   assert(partial.input.bundle.cohort.rows.every(row=>row.reasons.includes('SERIES_HAS_UNAVAILABLE_MEMBER')));
-  const replay = prepare(true);
+  const replay = await prepare(true);
   assert.deepEqual(replay,full);
 
   const scratch = await mkdtemp(join(root,'.tools/h2-membership-replay-'));
   const files = [];
   try {
+    const args = [];
+    for (const name of ['membership','archive','template']) {
+      const path = join(scratch,name+'.json'), bytes = JSON.stringify(full[name]);
+      await writeFile(path,bytes);
+      files.push(path);
+      args.push(path,sha(bytes));
+    }
+    const output = join(scratch,'prepared.json');
+    args.push(output);
+    const receipt = JSON.parse(execFileSync(process.execPath,['tools/research/prepare-dl30-h2-enrollment.mjs',...args],
+      {cwd:root,encoding:'utf8',timeout:120000}));
+    files.push(output);
+    assert.deepEqual(await prepareFiles(args),receipt);
+    const saved = await readFile(output);
+    assert.equal(sha(saved),receipt.sha256);
+    assert.deepEqual(JSON.parse(saved).preparedTargetIds,full.membership.mapIds);
+    assert.equal(receipt.maps,2);
+    assert(receipt.pendingSlots.length>0);
+    await writeFile(args[0],' ','utf8');
+    await assert.rejects(prepareFiles(args),/sha_mismatch/);
+    const missing = structuredClone(full.archive);
+    missing.targetMapIds.pop();
+    await assert.rejects(prepareEnrollment(full.membership,missing,full.template),/archive_target_scope_mismatch/);
+    const wrong = structuredClone(full.membership);
+    wrong.rows.find(row=>row.status==='enrolled_for_h2').maps[0].receiptId='7000';
+    await assert.rejects(prepareEnrollment(wrong,full.archive,full.template),/outcome_receipt_mismatch/);
     const score = async (input,name)=>{
       const path = join(scratch,name+'.json');
       await writeFile(path,JSON.stringify(input),{flag:'wx'});
