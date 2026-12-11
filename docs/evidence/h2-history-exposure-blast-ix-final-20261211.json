@@ -1,0 +1,14 @@
+{
+  "format": "h2-historical-exposure-supplement-v1",
+  "reason": "prior_post_match_map_details_capture_for_bo5_lineup_review",
+  "source": {
+    "registryArtifact": "s309-bo5-blast-actual-five-r1.json",
+    "sha256": "b8d5116b18702965f2d37063e091233f262b5175df735ea118e91c6cf5979bb6",
+    "fetchedAt": "2026-11-29T20:13:45.635Z",
+    "sourceEndpoint": "/matches/9110755125",
+    "seriesBindingReference": "S3_09_BO5_BLAST_IX_FIRST_MAP.md"
+  },
+  "mapIds": ["9110755125"],
+  "openDotaSeriesIds": ["1174261"],
+  "pandaScoreMeetingIds": ["1816502"]
+}

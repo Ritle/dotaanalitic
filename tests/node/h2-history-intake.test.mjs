@@ -29,3 +29,14 @@ test('the intake rejects result columns, duplicate maps and rows outside the pas
   assert.throws(()=>screenHistoryIntake(capture([{...fixture,start_time:1796200000}]),[inventory()]),/outside/);
   assert.throws(()=>screenHistoryIntake(capture([fixture]),[]),/inventory_required/);
 });
+
+test('a later exposure supplement removes the complete candidate series without changing prior evidence',()=>{
+  const metadata = capture([row('1','11'),row('2','11'),row('3','12')]);
+  const original = [inventory(),inventory()];
+  const prior = screenHistoryIntake(metadata,original);
+  const amended = screenHistoryIntake(metadata,[...original,inventory(['1'])]);
+  assert.deepEqual(prior.candidateSeries.map(s=>s.seriesId),['11','12']);
+  assert.deepEqual(amended.candidateSeries.map(s=>s.seriesId),['12']);
+  assert.equal(amended.leagues[0].excludedMaps,2);
+  assert.equal(prior.observedMaps,amended.observedMaps);
+});

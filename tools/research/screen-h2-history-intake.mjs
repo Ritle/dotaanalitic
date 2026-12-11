@@ -65,13 +65,14 @@ export function screenHistoryIntake(capture, inventories) {
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  const [capturePath, archivePath, registryPath, outputPath, ...extra] = process.argv.slice(2);
-  assert(capturePath && archivePath && registryPath && outputPath && !extra.length,
-    'usage: screen-h2-history-intake CAPTURE PRIOR_UNION CURRENT_REGISTRY OUTPUT');
-  const bytes = await Promise.all([capturePath, archivePath, registryPath].map(path => readFile(path)));
-  const [capture, prior, registry] = bytes.map(value => JSON.parse(value));
-  const report = {...screenHistoryIntake(capture,[prior,registry.inventory]), inputs:{
+  const [capturePath, archivePath, registryPath, outputPath, ...supplementPaths] = process.argv.slice(2);
+  assert(capturePath && archivePath && registryPath && outputPath,
+    'usage: screen-h2-history-intake CAPTURE PRIOR_UNION CURRENT_REGISTRY OUTPUT [SUPPLEMENT ...]');
+  const bytes = await Promise.all([capturePath, archivePath, registryPath, ...supplementPaths].map(path => readFile(path)));
+  const [capture, prior, registry, ...supplements] = bytes.map(value => JSON.parse(value));
+  const report = {...screenHistoryIntake(capture,[prior,registry.inventory,...supplements]), inputs:{
     metadataSha256:sha(bytes[0]), priorUnionSha256:sha(bytes[1]), registrySha256:sha(bytes[2]),
+    ...(supplements.length ? {supplementSha256:bytes.slice(3).map(sha)} : {}),
   }};
   const body = JSON.stringify(report,null,2)+'\n';
   await writeFile(outputPath,body,{flag:'wx'});
