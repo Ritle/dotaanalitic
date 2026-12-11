@@ -10,7 +10,12 @@ from urllib.error import HTTPError, URLError
 
 RESEARCH = Path(__file__).resolve().parents[2] / "tools" / "research"
 sys.path.insert(0, str(RESEARCH))
-from check_h2_organizer_pages import ESL_CARD_LINK, PAGES, compare_pages, digest, read_linked_edition
+from check_h2_organizer_pages import ESL_CARD_LINK, FISSURE_EVENTS, PAGES, check_fissure_catalogue, compare_pages, digest, read_linked_edition
+
+
+def catalogue(props):
+    state = json.dumps({"page": "/events", "props": {"pageProps": props}})
+    return f'<script type="application/json" id="__NEXT_DATA__">{state}</script>'.encode()
 
 
 class OrganizerPagesTest(unittest.TestCase):
@@ -28,6 +33,26 @@ class OrganizerPagesTest(unittest.TestCase):
             (self.directory / (key + ".source")).write_bytes(body)
             review = {"key": key, "url": url, "sourceSha256": digest(body)}
             (self.directory / (key + ".review.json")).write_text(json.dumps(review), encoding="utf-8")
+        self.pages[FISSURE_EVENTS] = catalogue({"liveUpcomingEvents": []})
+
+    def test_january_candidates_use_only_current_events_and_overlapping_dates(self):
+        dota = {"discipline": "dota", "slug": "event-27", "startDate": "2027-01-16", "endDate": "2027-01-19"}
+        events = [dota, dict(dota, discipline="cs"), dict(dota, startDate="2027-01-18"), dict(dota, endDate=None)]
+        check = lambda rows: check_fissure_catalogue(lambda url: catalogue({"liveUpcomingEvents": rows, "pastEvents": [dota]}))
+        empty = check([])
+        self.assertEqual((empty["status"], empty["candidateCount"]), ("no_candidate", 0))
+        report = check(events)
+        self.assertEqual((report["status"], report["liveUpcomingCount"], report["candidateCount"], report["unresolvedCount"]),
+                         ("review_catalogue", 4, 1, 1))
+        self.assertEqual(report["candidates"][0]["url"], FISSURE_EVENTS + "/event-27")
+        self.assertEqual(check([dict(dota, slug="../other")])["unresolvedCount"], 1)
+
+    def test_incomplete_catalogue_is_distinct_from_an_empty_list(self):
+        for body in [b"unavailable", catalogue({"pastEvents": []}), catalogue({"liveUpcomingEvents": None})]:
+            self.assertEqual(check_fissure_catalogue(lambda url: body)["status"], "review_layout")
+        def offline(url):
+            raise TimeoutError()
+        self.assertEqual(check_fissure_catalogue(offline)["status"], "source_unavailable")
 
     def statuses(self, fetch):
         return [row["status"] for row in compare_pages(self.directory, fetch)["pages"]]
@@ -93,7 +118,7 @@ class OrganizerPagesTest(unittest.TestCase):
             requested.append(url)
             return self.pages[url]
         self.assertEqual(self.statuses(capture), ["section_unchanged", "invalid_reference"])
-        self.assertEqual(requested, [PAGES["fissure-2027-january"]])
+        self.assertEqual(requested, [PAGES["fissure-2027-january"], FISSURE_EVENTS])
 
     def test_failed_or_redirected_page_does_not_hide_second_edition(self):
         for error, expected in [(URLError("timeout"), "source_unavailable"),

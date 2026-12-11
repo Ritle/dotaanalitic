@@ -337,6 +337,14 @@ test('periodic readiness reports changed, unavailable and late organizer observa
   const missingPython=await run(async()=>{throw Error('interpreter missing');});
   assert.equal(missingPython.exitCode,1);
   assert(missingPython.report.organizerPages.pages.every(r=>r.status==='checker_unavailable'));
+  for (const [status,expected,code] of [['no_candidate','planned_capacity_possible',0],['review_layout','organizer_review_required',0],
+    ['review_catalogue','organizer_review_required',0],['source_unavailable','organizer_check_incomplete',1]]) {
+    const catalogue=await run(async(_dir,key)=>({...row(key,'section_unchanged'),
+      ...(key==='fissure-2027-january' && {catalogue:{status}})}));
+    assert.equal(catalogue.report.organizerPages.pages[0].catalogueStatus,status);
+    assert.equal(catalogue.report.status,expected);
+    assert.equal(catalogue.exitCode,code);
+  }
   for (const [status,expected,code] of [['generic_redirect','planned_capacity_possible',0],
     ['review_event_page','organizer_review_required',0],['source_unavailable','organizer_check_incomplete',1]]) {
     let calls=0;

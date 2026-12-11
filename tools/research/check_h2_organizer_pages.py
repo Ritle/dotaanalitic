@@ -1,7 +1,7 @@
 """Compare reviewed organizer pages and the edition metadata at ESL's reviewed card link."""
 
 import argparse
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from hashlib import sha256
 from http.client import HTTPException
 from html.parser import HTMLParser
@@ -18,6 +18,7 @@ PAGES = {
 }
 LIMIT = 2 * 1024 * 1024
 ESL_CARD_LINK = "https://pro.eslgaming.com/dreamleague/season28/"
+FISSURE_EVENTS = "https://fissure.pro/events"
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 
 
@@ -156,6 +157,78 @@ def read_linked_edition(open_request=None):
         return dict(observation, status="source_unavailable")
 
 
+class CatalogueState(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.active = False
+        self.payloads = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "script":
+            self.active = dict(attrs).get("id") == "__NEXT_DATA__"
+            if self.active:
+                self.payloads.append([])
+
+    def handle_data(self, data):
+        if self.active:
+            self.payloads[-1].append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.active = False
+
+
+def check_fissure_catalogue(fetch):
+    result = {"url": FISSURE_EVENTS}
+    try:
+        body = fetch(FISSURE_EVENTS)
+    except HTTPError as error:
+        result["httpStatus"] = error.code
+        error.close()
+        return dict(result, status="source_unavailable")
+    except (OSError, HTTPException, ValueError):
+        return dict(result, status="source_unavailable")
+    result["sourceSha256"] = digest(body)
+    try:
+        parser = CatalogueState()
+        parser.feed(body.decode("utf-8-sig"))
+        parser.close()
+        if parser.active or len(parser.payloads) != 1:
+            raise ValueError("unrecognized_catalogue")
+        page = json.loads("".join(parser.payloads[0]))
+        events = page["props"]["pageProps"]["liveUpcomingEvents"]
+        if page["page"] != "/events" or not isinstance(events, list):
+            raise ValueError("unrecognized_event_list")
+        candidates = []
+        unresolved = 0
+        for event in events:
+            if not isinstance(event, dict):
+                unresolved += 1
+                continue
+            if event.get("discipline") == "cs":
+                continue
+            try:
+                start = date.fromisoformat(event["startDate"])
+                end = date.fromisoformat(event["endDate"])
+                if end < start:
+                    raise ValueError("reversed_dates")
+            except (TypeError, KeyError, ValueError):
+                unresolved += 1
+                continue
+            if start > date(2027, 1, 17) or end < date(2027, 1, 9):
+                continue
+            slug = event.get("slug")
+            if event.get("discipline") != "dota" or not isinstance(slug, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,120}", slug):
+                unresolved += 1
+                continue
+            candidates.append({"url": FISSURE_EVENTS + "/" + slug, "startDate": start.isoformat(), "endDate": end.isoformat()})
+        return dict(result, status="review_catalogue" if candidates or unresolved else "no_candidate",
+                    liveUpcomingCount=len(events), candidateCount=len(candidates), unresolvedCount=unresolved,
+                    candidates=candidates[:10])
+    except (ValueError, KeyError, TypeError):
+        return dict(result, status="review_layout")
+
+
 def compare_pages(directory, fetch=fetch_page, *, keys=PAGES, read_edition=read_linked_edition):
     rows = []
     for key in keys:
@@ -188,8 +261,9 @@ def compare_pages(directory, fetch=fetch_page, *, keys=PAGES, read_edition=read_
             row["status"] = "source_unavailable"
         except ValueError:
             row["status"] = "review_layout" if "observedSha256" in row else "source_unavailable"
-        finally:
-            row["checkedAt"] = datetime.now(timezone.utc).isoformat()
+        if key == "fissure-2027-january":
+            row["catalogue"] = check_fissure_catalogue(fetch)
+        row["checkedAt"] = datetime.now(timezone.utc).isoformat()
     return {"format": "h2-organizer-page-check-v1", "pages": rows}
 
 
@@ -210,4 +284,5 @@ if __name__ == "__main__":
             print(page["key"], page["status"])
     raise SystemExit(int(any(page["status"] in {"source_unavailable", "invalid_reference"}
                              or page.get("linkedPage", {}).get("status") == "source_unavailable"
+                             or page.get("catalogue", {}).get("status") == "source_unavailable"
                              for page in report["pages"])))
