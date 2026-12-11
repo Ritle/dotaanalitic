@@ -35,7 +35,7 @@ export function reviewJointWindow(watch, now=Date.now()) {
     Array.isArray(watch.reviews) && watch.reviews.length === keys.length,'invalid_metadata_watch');
   const byKey = new Map(watch.reviews.map(row => [row?.key,row]));
   assert(keys.every(key => byKey.has(key)),'invalid_watch_editions');
-  const fresh = now - checkedAt <= 86400000 && now < bounds[0];
+  const fresh = now - checkedAt <= 86400000 && now < bounds.at(-1);
   const seen = new Set(), combined = [];
   const editions = keys.map((key,i) => {
     const row = byKey.get(key);
