@@ -87,13 +87,14 @@ test('reads owner journal states and returns the original report bytes only afte
   const text = JSON.stringify({ format: 'conditional-future-evaluation-report-v1', syntheticOnly: true,
     deployable: false, activationAllowed: false, status: 'insufficient', note: 'Тест',
     counts: { pairedMaps: 2, pairedSeries: 1, verifiedProDenominator: 3 }, coverage: 2 / 3,
-    dataReasons: ['COVERAGE_BELOW_0_80', 'MAPS_BELOW_50', 'SERIES_BELOW_25'],
+    dataReasons: ['COVERAGE_BELOW_0_80', 'MAPS_BELOW_50', 'SERIES_BELOW_25', 'LABELS_BELOW_10_EACH'],
   }, null, 2) + '\n';
   await sql`INSERT INTO dl31_assessment_results (run_id,report_text) VALUES (${runId}::uuid,${text})`.execute(database.db);
   const status = (await get()).json();
   expect(status).toMatchObject({ status: 'assessment_result_saved', result: { runId, sha256: registrySha(text), syntheticOnly: true } });
   expect(status.result.assessment).toEqual({ status: 'insufficient', coverageBelowMinimum: true, inventoryOrBudgetBlocked: false,
     coverage: { pairedMaps: 2, verifiedProDenominator: 3 },
+    outcomesBelowMinimum: true,
     sampleShortfall: { maps: { actual: 2, minimum: 50 }, series: { actual: 1, minimum: 25 } },
   });
   expect(status.result).not.toHaveProperty('reportText');

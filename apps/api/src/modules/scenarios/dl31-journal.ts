@@ -63,6 +63,8 @@ function summarizeReport(text: string, digest: string, syntheticOnly: boolean) {
     const inventoryOrBudgetBlocked = status === 'insufficient' && coverage == null &&
       (reasons?.includes('INVENTORY_INCOMPLETE_OR_BUDGET_EXCEEDED') ?? false);
     return { status, coverage: measured, inventoryOrBudgetBlocked,
+      outcomesBelowMinimum: status === 'insufficient' && !inventoryOrBudgetBlocked &&
+        (dataReasons?.includes('LABELS_BELOW_10_EACH') ?? false),
       sampleShortfall: status === 'insufficient' && measured
         ? sampleShortfall(measured.pairedMaps, counts, dataReasons ?? []) : null,
       coverageBelowMinimum: !inventoryOrBudgetBlocked && status === 'insufficient' &&

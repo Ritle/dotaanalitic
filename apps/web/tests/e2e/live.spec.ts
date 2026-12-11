@@ -61,6 +61,7 @@ test('Draft Lab reads the H2 journal after its owner opens the section', async (
 for (const [kind,title] of [
   ['measured','Draft Lab shows and downloads the unchanged saved H2 report'],
   ['series','Draft Lab shows a shortage of series even at full H2 coverage'],
+  ['outcomes','Draft Lab explains a shortage of wins even at full H2 coverage'],
   ['legacy','Draft Lab shows and downloads a legacy H2 report without coverage'],
   ['blocked','Draft Lab explains why coverage was not calculated in the H2 report'],
 ] as const) test(title, async ({page}) => {
@@ -86,10 +87,10 @@ for (const [kind,title] of [
     deployable:false,activationAllowed:false,note:'Тестовый отчёт',
     ...(kind==='measured' ? {
       counts:{pairedMaps:2,pairedSeries:1,verifiedProDenominator:3},coverage:2/3,
-      dataReasons:['COVERAGE_BELOW_0_80','MAPS_BELOW_50','SERIES_BELOW_25'],
-    } : kind==='series' ? {
-      counts:{pairedMaps:60,pairedSeries:20,verifiedProDenominator:60},coverage:1,
-      dataReasons:['SERIES_BELOW_25'],
+      dataReasons:['COVERAGE_BELOW_0_80','MAPS_BELOW_50','SERIES_BELOW_25','LABELS_BELOW_10_EACH'],
+    } : kind==='series' || kind==='outcomes' ? {
+      counts:{pairedMaps:60,pairedSeries:kind==='series' ? 20 : 30,verifiedProDenominator:60},coverage:1,
+      dataReasons:kind==='series' ? ['SERIES_BELOW_25'] : ['LABELS_BELOW_10_EACH'],
     } : {
       counts:{verifiedProDenominator:2,knownPossibleMaps:4},coverage:null,
       ...(kind==='blocked' ? {reasons:['INVENTORY_INCOMPLETE_OR_BUDGET_EXCEEDED'],scoringPerformed:false} : {}),
@@ -116,10 +117,16 @@ for (const [kind,title] of [
     await expect(journal.getByText(/Парное покрытие — 60 из 60 карт \(100/)).toBeVisible();
     await expect(journal.getByText('Серии — 20 из 25, не хватает 5.', {exact:true})).toBeVisible();
     await expect(journal.getByText(/Карты —|Для оценки нужно не менее 80/)).toHaveCount(0);
+  } else if (kind==='outcomes') {
+    await expect(journal.getByText(/Парное покрытие — 60 из 60 карт \(100/)).toBeVisible();
+    await expect(journal.getByText(/Карты —|Серии —|Для оценки нужно не менее 80/)).toHaveCount(0);
   } else {
     await expect(journal.getByText(/Парное покрытие —|80 %|не хватает/)).toHaveCount(0);
   }
   const blocked = journal.getByText(/Парное покрытие не рассчитано.*неполный реестр карт или превышение лимита/);
+  const outcomeFloor = journal.getByText(/В парной выборке меньше 10 побед хотя бы одной стороны/);
+  if (kind==='measured' || kind==='outcomes') await expect(outcomeFloor).toBeVisible();
+  else await expect(outcomeFloor).toHaveCount(0);
   if (kind==='blocked') await expect(blocked).toBeVisible();
   else await expect(blocked).toHaveCount(0);
   await expect(journal.getByText('SHA-256 '+digest,{exact:true})).toBeVisible();

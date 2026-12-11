@@ -65,6 +65,9 @@ const moscow = (date: string) => formatMoscow.format(new Date(date)) + ' МСК'
           {{ assessment?.coverageBelowMinimum ? 'Для оценки нужно не менее 80 % парного покрытия.' : '' }}
         </p>
         <p v-if="shortfallText" class="hint">{{ shortfallText }}</p>
+        <p v-if="assessment?.outcomesBelowMinimum" class="hint">
+          В парной выборке меньше 10 побед хотя бы одной стороны. Для оценки нужно не менее 10 побед каждой стороны.
+        </p>
         <p class="hint">
           {{ data.result.syntheticOnly ? 'Тестовый отчёт' : 'Исследовательский отчёт' }} · {{ moscow(data.result.savedAt) }}
         </p>
