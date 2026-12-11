@@ -13,6 +13,7 @@ import {compareOrganizerSchedules,readOrganizerDocuments,readOrganizerStarts} fr
 import {publishArchiveBytes} from './capture-dl30-swiss-final-pages.mjs';
 import {buildReadinessSnapshot} from './summarize-h2-joint-readiness.mjs';
 import {readUpcomingExclusionInputs} from './screen-h2-joint-exclusions.mjs';
+import {h2SourceArchivePath,loadScreenSources} from './h2-screen-sources.mjs';
 
 const windows = [
   {key:'fissure-2027-january', from:'2027-01-08T00:00:00Z', until:'2027-01-19T00:00:00Z',
@@ -148,16 +149,25 @@ export async function checkH2FutureWatch({read, dl31Catalogue, documents={}, now
 }
 
 export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=readUpcomingExclusionInputs,
-  directory='.tools/h2-readiness'}) {
+  loadCurrentSources=loadScreenSources,directory='.tools/h2-readiness'}) {
   const readiness=args[0]==='readiness';
-  const [cataloguePath,organizerDirectory,sharedPath,sharedSha]=readiness ? args.slice(1) : [args[0],args[2]];
+  const [cataloguePath,organizerDirectory]=readiness ? args.slice(1,3) : [args[0],args[2]];
+  let [sharedPath,sharedSha]=args.slice(3);
   const output=args[1];
-  assert(readiness ? args.length===5 && cataloguePath && organizerDirectory && sharedPath && /^[a-f0-9]{64}$/.test(sharedSha)
+  assert(readiness ? cataloguePath && organizerDirectory && (args.length===3 ||
+    (args.length===5 && sharedPath && /^[a-f0-9]{64}$/.test(sharedSha)))
     : cataloguePath && /^\.tools\/[a-zA-Z0-9_-]+\.json$/.test(output??'') && args.length<=3,
-    'usage: check-h2-future-watch DL31_CATALOGUE_REPORT .tools/NEW_REPORT.json [ORGANIZERS] | readiness DL31_CATALOGUE_REPORT ORGANIZERS SHARED_SNAPSHOT SHARED_SHA');
-  const [bytes,documents,exclusions]=await Promise.all([readFile(cataloguePath),
-    organizerDirectory ? readOrganizerDocuments(organizerDirectory) : {},
-    readiness ? loadExclusions(sharedPath,sharedSha,now()) : null]);
+    'usage: check-h2-future-watch DL31_CATALOGUE_REPORT .tools/NEW_REPORT.json [ORGANIZERS] | readiness DL31_CATALOGUE_REPORT ORGANIZERS [SHARED_SNAPSHOT SHARED_SHA]');
+  const [bytes,documents]=await Promise.all([readFile(cataloguePath),
+    organizerDirectory ? readOrganizerDocuments(organizerDirectory) : {}]);
+  if (readiness && args.length===3) {
+    const current=await loadCurrentSources(true);
+    if (current.reason || !current.registry) return {status:'incomplete',reason:current.reason??'registry_unavailable',
+      message:'Не удалось получить проверенный список исключений из общего реестра.',registrationPerformed:false};
+    sharedSha=sha(current.registry);
+    sharedPath=h2SourceArchivePath(sharedSha);
+  }
+  const exclusions=readiness ? await loadExclusions(sharedPath,sharedSha,now()) : null;
   const report={...await checkH2FutureWatch({dl31Catalogue:JSON.parse(bytes),documents,now,read}),dl31CatalogueSha256:sha(bytes)};
   const watchBytes=Buffer.from(JSON.stringify(report,null,2)+'\n');
   const digest=sha(watchBytes);
@@ -176,7 +186,8 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
   await mkdir(directory,{recursive:true});
   await publishArchiveBytes(watchPath,watchBytes);
   await publishArchiveBytes(summaryPath,summaryBytes);
-  return {...result,summaryPath,summarySha256,status:summary.status,remaining:summary.remaining};
+  return {...result,summaryPath,summarySha256,registryPath:sharedPath,registrySha256:sharedSha,
+    status:summary.status,remaining:summary.remaining};
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
@@ -193,6 +204,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
         return fetch(target,{...options,signal:AbortSignal.any([options.signal,AbortSignal.timeout(Math.min(25000,remaining))])});
       },{Authorization:'Bearer '+token},budget)});
     console.log(JSON.stringify(result));
-    if (result.reviews.some(r=>r.status==='source_check_incomplete')) process.exitCode=1;
+    if (result.status==='incomplete') process.exitCode=2;
+    else if (result.reviews.some(r=>r.status==='source_check_incomplete')) process.exitCode=1;
   } finally {await db.destroy();}
 }

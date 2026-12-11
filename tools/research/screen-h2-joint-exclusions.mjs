@@ -3,6 +3,7 @@ import {readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {id,sha} from './exposure-ledger-core.mjs';
+import {h2R4Sha256 as priorDigest,h2SourceArchivePath} from './h2-screen-sources.mjs';
 import {screenExposure} from './dl30-swiss-h2-retrospective-screen.mjs';
 import {reviewJointWindow} from './check-h2-joint-window.mjs';
 
@@ -51,7 +52,6 @@ export function screenJointExclusions(receipt,bindings,inventories) {
 }
 
 const priorPath = '.tools/pc2-dl31-union-20261211-r4.json';
-const priorDigest = 'c176b2387e204ed47bcdb68d87493e1ed6676b54f70373083cc3c14f8005cae2';
 async function readPinned(path,digest) {
   const bytes = await readFile(path);
   assert.equal(sha(bytes),digest,'exclusion_input_digest_mismatch');
@@ -60,9 +60,15 @@ async function readPinned(path,digest) {
 
 export async function readUpcomingExclusionInputs(sharedPath,digest,now=Date.now()) {
   assert(/^[a-f0-9]{64}$/.test(digest),'invalid_shared_digest');
-  const [baseline,shared] = await Promise.all([readPinned(priorPath,priorDigest),readPinned(sharedPath,digest)]);
+  const baselineFile=readPinned(h2SourceArchivePath(priorDigest),priorDigest).catch(error=>{
+    if (error.code!=='ENOENT') throw error;
+    return readPinned(priorPath,priorDigest);
+  });
+  const [baseline,shared] = await Promise.all([baselineFile,readPinned(sharedPath,digest)]);
   assert(Array.isArray(shared.revisions) && shared.revisions.length && Date.parse(shared.observedAt)<=now,
     'invalid_shared_snapshot');
+  assert(Array.isArray(shared.inventory?.pandaScoreMeetingIds),'missing_meeting_inventory');
+  shared.inventory.pandaScoreMeetingIds.forEach(id);
   return {inventories:[baseline,shared.inventory],r4Sha256:priorDigest,registrySha256:digest,
     registryObservedAt:shared.observedAt};
 }

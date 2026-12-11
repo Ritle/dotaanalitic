@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {checkH2FutureWatch,runH2WatchCommand} from '../../tools/research/check-h2-future-watch.mjs';
 import {organizerScheduleFixture} from '../fixtures/h2-organizer-schedules.mjs';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
+import {h2SourceArchivePath} from '../../tools/research/h2-screen-sources.mjs';
 import {buildReadinessSnapshot} from '../../tools/research/summarize-h2-joint-readiness.mjs';
 import {rehearseReviewedSchedules} from '../../tools/research/rehearse-h2-joint-registration.mjs';
 
@@ -224,6 +225,54 @@ test('one readiness invocation archives the same watch it summarizes, including 
   const updatedSummary=JSON.parse(await readFile(updated.summaryPath));
   assert.equal(updatedSummary.earliestCorroboratedStart,'2027-01-09T12:30:00.000Z');
   assert.equal(updatedSummary.watchSha256,sha(await readFile(updated.path)));
+});
+
+test('default readiness reads the registry each time and never substitutes an older successful summary',async(t)=>{
+  const root=await mkdtemp(join(tmpdir(),'h2-current-exclusions-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const input=organizerWindowFixture();
+  for (const [key,doc] of Object.entries(input.documents)) {
+    await writeFile(join(root,key+'.review.json'),JSON.stringify(doc.review));
+    await writeFile(join(root,key+'.source'),doc.bytes);
+  }
+  const catalogue=join(root,'catalogue.json'),directory=join(root,'archive');
+  await writeFile(catalogue,JSON.stringify(input.dl31Catalogue));
+  const args=['readiness',catalogue,root];
+  const snapshot=ids=>Buffer.from(JSON.stringify({pandaScoreMeetingIds:ids}));
+  let registry=snapshot([]),reads=0;
+  const options={directory,read:input.read,now:input.now,
+    loadCurrentSources:async needRegistry=>{
+      assert.equal(needRegistry,true);
+      reads++;
+      return {registry};
+    },
+    loadExclusions:async(path,digest)=>{
+      assert.equal(path,h2SourceArchivePath(sha(registry)));
+      assert.equal(digest,sha(registry));
+      return {inventories:[JSON.parse(registry)],registrySha256:digest};
+    }};
+  const first=await runH2WatchCommand(args,options);
+  assert.equal(first.remaining.series,25);
+  registry=snapshot(['1000']);
+  const second=await runH2WatchCommand(args,options);
+  assert.equal(reads,2);
+  assert.equal(second.remaining.series,24);
+  assert.equal(second.registrySha256,sha(registry));
+  assert.equal(JSON.parse(await readFile(second.summaryPath)).registrySha256,second.registrySha256);
+  const archived=await readdir(directory);
+  const calls=input.calls.length;
+  for (const reason of ['registry_unavailable','r4_unavailable','r4_digest_mismatch']) {
+    const result=await runH2WatchCommand(args,{...options,loadCurrentSources:async()=>({reason})});
+    assert.equal(result.status,'incomplete');
+    assert.equal(result.reason,reason);
+    assert.equal(result.summaryPath,undefined);
+  }
+  await assert.rejects(runH2WatchCommand([...args,first.registryPath],options),/usage:/);
+  assert.equal(input.calls.length,calls);
+  assert.deepEqual(await readdir(directory),archived);
+  const pinned=await runH2WatchCommand([...args,second.registryPath,second.registrySha256],{
+    ...options,loadCurrentSources:()=>assert.fail('explicit snapshot contacted registry')});
+  assert.deepEqual(pinned,second);
 });
 
 for (const [edition,movedTo] of [
