@@ -58,6 +58,12 @@ const selectInventory = `
          coalesce((SELECT jsonb_object_agg(field,ids) FROM lists),'{}'::jsonb) AS inventory,
          ARRAY(SELECT sha256 FROM batches ORDER BY sha256 COLLATE "C") AS revisions`;
 
+export async function readSharedExposure(client) {
+  const {rows:[row]} = await client.query(selectInventory);
+  return {inventory:Object.fromEntries(fields.map(field => [field,row.inventory[field] ?? []])),
+    revisions:row.revisions,observedAt:row.observed_at.toISOString()};
+}
+
 export async function sharedExposure(connectionString,snapshotText) {
   assert(connectionString,'RESEARCH_DATABASE_URL required');
   const url=URL.canParse(connectionString) ? new URL(connectionString) : null;
@@ -72,10 +78,9 @@ export async function sharedExposure(connectionString,snapshotText) {
       await client.query('INSERT INTO research_exposure_snapshots(sha256,snapshot_text) VALUES($1,$2) ON CONFLICT (sha256) DO NOTHING',
         [sha(snapshotText),snapshotText]);
     }
-    const {rows:[row]} = await client.query(selectInventory);
+    const snapshot = await readSharedExposure(client);
     await client.query('COMMIT');
-    return {inventory:Object.fromEntries(fields.map(field => [field,row.inventory[field] ?? []])),
-      revisions:row.revisions,observedAt:row.observed_at.toISOString()};
+    return snapshot;
   } catch(error) {
     // Disconnect rolls back any open transaction. Keep credentials and input records out of CLI errors.
     const code = /^[A-Z0-9_]{2,24}$/.test(error.code ?? '') ? error.code : 'connection_or_query_error';

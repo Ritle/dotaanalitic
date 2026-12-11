@@ -36,17 +36,19 @@ export function inventoryFromReview(review) {
   assert.deepEqual(review.summary,{maps:mapIds,openDotaSeries:openDotaSeriesIds,pandaScoreSeries:pandaScoreMeetingIds});
   return inventory;
 }
-export async function readPcExposureReview(path,digest) {
-  const review=JSON.parse(await pinned(path,digest));
+export function verifyPcExposureReview(review,digest,now) {
   assert(!Object.hasOwn(review,'sharedRegistry'),'shared aggregate cannot certify a PC inventory');
   const inventory=inventoryFromReview(review);
-  assert(Date.parse(review.capturedAt)<=Date.now(),'future review');
+  assert(Date.parse(review.capturedAt)<=now,'future review');
   const {maps,openDotaSeries,pandaScoreSeries,projectionSha256}=review.database;
   assert([maps,openDotaSeries,pandaScoreSeries].every(n=>Number.isSafeInteger(n)&&n>=0),'invalid database counts');
   assert(maps<=inventory.mapIds.length&&openDotaSeries<=inventory.openDotaSeriesIds.length&&
     pandaScoreSeries<=inventory.pandaScoreMeetingIds.length,'database counts exceed inventory');
   assert.match(projectionSha256,/^[a-f0-9]{64}$/);
   return {inventory,evidence:{sha256:digest,capturedAt:review.capturedAt,database:{maps,openDotaSeries,pandaScoreSeries,projectionSha256}}};
+}
+export async function readPcExposureReview(path,digest) {
+  return verifyPcExposureReview(JSON.parse(await pinned(path,digest)),digest,Date.now());
 }
 function unpack(entries) {
   const files=new Map();
