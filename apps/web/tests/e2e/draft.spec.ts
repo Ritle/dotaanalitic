@@ -6,14 +6,80 @@ import {seedDraft,draftInput,draftRule} from '../../../../tests/helpers/draft';
 import {ScenarioRepository} from '../../../../packages/db/src/index';
 import {buildApp} from '../../../api/src/app';import {readConfig} from '../../../api/src/config';import {AuthService} from '../../../api/src/modules/auth/service';
 let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string,id:string;
+const navigationIds:string[]=[];
 test.beforeAll(async()=>{
   database=await testDatabase();await seedDraft(database.db);await draftRule(database.db,1,true);await draftRule(database.db,12,false);
   password=randomBytes(24).toString('base64url');const owner=await new AuthService(database.db).provision('synthetic-draft-browser',password);
   api=await buildApp(readConfig({DATABASE_URL:database.url,WEB_ORIGIN:'http://127.0.0.1:5179'}),{db:database.db,logger:false});
   const q=draftInput();delete q.draft;const saved=await new ScenarioRepository(database.db).save(owner.id,q);
   id=saved.id;await api.listen({host:'127.0.0.1',port:3151});
+  for(const title of ['Synthetic navigation A','Synthetic navigation B']){
+    const input=draftInput();input.title=title;input.scheduledAt=null;
+    navigationIds.push((await new ScenarioRepository(database.db).save(owner.id,input)).id);
+  }
 });
 test.afterAll(async()=>{await api?.close();await database?.close();});
+test.afterEach(async({page})=>{page.removeAllListeners('dialog');});
+
+test('unsaved draft survives cancelled route changes and reload without entering another scenario',async({page})=>{
+  await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-draft-browser');
+  await page.getByLabel('Пароль').fill(password);await page.getByRole('button',{name:'Войти',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Справочники',exact:true})).toBeVisible();
+  const [a,b]=navigationIds;
+  await page.goto('/scenarios/'+a);
+  const hero=page.getByRole('combobox',{name:'A: герой роли 1',exact:true});
+  await expect(hero).toHaveValue('');
+  const dialogs:string[]=[];
+  let accept=false;
+  page.on('dialog',async dialog=>{dialogs.push(dialog.type());if(accept)await dialog.accept();else await dialog.dismiss();});
+  await hero.selectOption('1');
+  await page.getByRole('combobox',{name:'Герой для бана',exact:true}).selectOption('2');
+  await page.getByRole('button',{name:'Добавить бан',exact:true}).click();
+  await page.getByLabel('Название',{exact:true}).fill('Unsaved navigation A');
+  await page.getByRole('link',{name:'Открыть Draft Lab →',exact:true}).click();
+  await expect(page).toHaveURL(new RegExp('/scenarios/'+a+'/draft'));
+  expect(dialogs).toEqual([]);
+  await expect(hero).toHaveValue('1');
+  await page.getByRole('link',{name:'Synthetic navigation B',exact:true}).click();
+  await expect.poll(()=>dialogs.length).toBe(1);
+  await expect(page).toHaveURL(new RegExp('/scenarios/'+a+'/draft'));
+  await expect(hero).toHaveValue('1');
+  await expect(page.getByRole('button',{name:'Удалить бан 2',exact:true})).toBeVisible();
+  await expect(page.getByLabel('Название',{exact:true})).toHaveValue('Unsaved navigation A');
+  await page.getByRole('link',{name:'← Справочники',exact:true}).click();
+  await expect.poll(()=>dialogs.length).toBe(2);
+  await expect(hero).toHaveValue('1');
+  await page.evaluate(()=>window.location.reload());
+  await expect.poll(()=>dialogs.at(-1)).toBe('beforeunload');
+  await expect(hero).toHaveValue('1');
+  let release!:()=>void,entered!:()=>void;
+  const pending=new Promise<void>(resolve=>{release=resolve;}),started=new Promise<void>(resolve=>{entered=resolve;});
+  await page.route('**/api/v1/scenarios/draft-check',async route=>{
+    entered();await pending;await route.continue();
+  });
+  try{
+    await page.getByRole('button',{name:'Проверить доступность героев',exact:true}).click();
+    await started;
+    const beforeBusy=dialogs.length;
+    await page.getByRole('link',{name:'Synthetic navigation B',exact:true}).click();
+    await expect(page.getByRole('alert')).toContainText('Дождитесь завершения текущего запроса');
+    await expect(page).toHaveURL(new RegExp('/scenarios/'+a+'/draft'));
+    expect(dialogs).toHaveLength(beforeBusy);
+  }finally{release();}
+  await expect(page.getByRole('button',{name:'Проверить доступность героев',exact:true})).toBeEnabled();
+  await page.unroute('**/api/v1/scenarios/draft-check');
+  accept=true;
+  await page.getByRole('link',{name:'Synthetic navigation B',exact:true}).click();
+  await expect(page).toHaveURL('/scenarios/'+b);
+  await expect(hero).toHaveValue('');
+  await expect(page.getByRole('button',{name:'Удалить бан 2',exact:true})).toHaveCount(0);
+  const count=dialogs.length;
+  await page.getByRole('link',{name:'Synthetic navigation A',exact:true}).click();
+  await expect(page).toHaveURL('/scenarios/'+a);
+  await expect(hero).toHaveValue('');
+  await expect(page.getByLabel('Название',{exact:true})).toHaveValue('Synthetic navigation A');
+  expect(dialogs).toHaveLength(count);
+});
 test('Draft Lab partial/complete picks, bans, swap, unknown vs source deny, immutable history and mobile layout',async({page})=>{
   await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-draft-browser');await page.getByLabel('Пароль').fill(password);await page.getByRole('button',{name:'Войти',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Справочники',exact:true})).toBeVisible();await page.setViewportSize({width:1440,height:900});await page.goto(`/scenarios/${id}/draft`);

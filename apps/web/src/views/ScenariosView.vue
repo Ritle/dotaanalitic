@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import {computed,reactive,ref,watch} from 'vue';
-import {useRoute,useRouter} from 'vue-router';
+import {computed,onBeforeUnmount,onMounted,reactive,ref,watch} from 'vue';
+import {onBeforeRouteLeave,onBeforeRouteUpdate,useRoute,useRouter,type RouteLocationNormalized} from 'vue-router';
 import {useQuery,useQueryClient} from '@tanstack/vue-query';
 import {ScenarioInputSchema,ScenarioSnapshotSchema,ScenarioListSchema,ScenarioHistorySchema,DraftAssessmentSchema,V1ScheduleTargetSavedSchema,type ScenarioInput,type ScenarioSnapshot,type DraftInput,type DraftAssessment as Assessment} from '@dota/contracts';
 import {LineupTemplateReportSchema} from '../../../api/src/modules/catalog/lineup-templates-contract';
@@ -46,6 +46,23 @@ const settingsOpen=ref(false);
 function toggleSettings(event:Event){if(event.target===event.currentTarget&&event.target instanceof HTMLDetailsElement)settingsOpen.value=event.target.open;}
 const draft=ref<DraftInput>({assignments:[],bans:[]}),preview=ref<Assessment|null>(null);let editGeneration=0;
 const error=ref(''),busy=ref(false),conflict=ref(false),revision=ref<number|null>(null),loadedId=ref(''),saved=ref<ScenarioSnapshot|null>(null),dirty=ref(false);
+function confirmEditorExit(to:RouteLocationNormalized){
+  const target=typeof to.query.scheduleTarget==='string'?to.query.scheduleTarget:'';
+  const sameEditor=String(to.params.id??'')===id.value && target===originTargetId.value &&
+    ['/scenarios/:id','/scenarios/:id/draft'].includes(to.matched.at(-1)?.path??'');
+  if(sameEditor||!dirty.value||!ownerAuth.value)return true;
+  if(busy.value){error.value='Дождитесь завершения текущего запроса перед переходом.';return false;}
+  return window.confirm('Есть несохранённые изменения карты. Покинуть редактор и отбросить их?');
+}
+onBeforeRouteLeave(confirmEditorExit);
+onBeforeRouteUpdate(confirmEditorExit);
+function preventUnsavedReload(event:BeforeUnloadEvent){
+  if(!dirty.value||!ownerAuth.value)return;
+  event.preventDefault();
+  event.returnValue='';
+}
+onMounted(()=>window.addEventListener('beforeunload',preventUnsavedReload));
+onBeforeUnmount(()=>window.removeEventListener('beforeunload',preventUnsavedReload));
 const captureRequested=ref('');
 const createRequestId=ref<string|null>(null);
 const draftConflict=computed(()=>{const ids=[...draft.value.assignments,...draft.value.bans].map(h=>h.heroId);return new Set(ids).size!==ids.length;});
@@ -170,6 +187,7 @@ async function save(){
       await readCatalog(`scenarios/${id.value}`,ScenarioSnapshotSchema,new AbortController().signal,
         {method:'PUT',headers:{'content-type':'application/json','x-csrf-token':csrf},
           body:JSON.stringify({expectedRevision:revision.value,input})});
+    dirty.value=false;
     cache.setQueryData(['scenario',s.id],s);await cache.invalidateQueries({queryKey:['scenarios']});
     if(isNew.value)await router.replace({path:`/scenarios/${s.id}`,query:originTargetId.value?{scheduleTarget:originTargetId.value}:{}});
     hydrate(s,orderA,orderB);captureRequested.value=`${s.id}:${s.revision}`;await cache.invalidateQueries({queryKey:['scenario-history',s.id]});
