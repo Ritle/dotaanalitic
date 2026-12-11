@@ -168,8 +168,10 @@ test('registered fixture delivery: verified sources, atomic import, repeat deliv
       const first=await review(tx);
       assert.equal(first.status,'eligible',JSON.stringify(first));assert.equal(first.teamAWon,true);
       assert.equal(first.laterLineup,'unchanged');assert.deepEqual(first.mapIds,['51','52','53']);assert.deepEqual(first.mapReceipts,imported);
-      const [missed]=await reviewPlayoffInSnapshot(tx,owner,[{slot,receipt:null,snapshot:null}]);
+      const [missed]=await reviewPlayoffInSnapshot(tx,owner,[{slot,receipt:null,snapshot:null}],new Set([slot]));
       assert.equal(missed.status,'no_forecast');assert.equal(missed.outcomeStatus,'verified');
+      assert.deepEqual(missed.h2Membership.maps.map(map=>map.matchId),['51','52','53']);
+      assert.deepEqual(missed.h2Membership.maps.map(map=>map.receiptId),imported);
       assert.equal(missed.teamAWon,undefined);
       await sql`UPDATE match_players SET source_account_id=111111 WHERE match_id=51 AND player_slot=0`.execute(db);
       assert.deepEqual(await review(tx),first);

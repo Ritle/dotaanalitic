@@ -37,7 +37,7 @@ async function readVerifiedMaps(tx,result,teamIds){
 }
 
 // The same repeatable-read transaction covers the review, outcome receipts and participant rows.
-export async function reviewPlayoffInSnapshot(tx,owner,inputs){
+export async function reviewPlayoffInSnapshot(tx,owner,inputs,h2Slots=new Set()){
   const teamsBySlot=new Map(inputs.filter(i=>i.receipt).map(i=>[i.slot,i.receipt.data.teamIds]));
   const absent=inputs.filter(i=>!i.receipt).map(i=>i.slot);
   // For coverage only: the reported opponents can orient the verified result of a missed fixture.
@@ -81,6 +81,14 @@ export async function reviewPlayoffInSnapshot(tx,owner,inputs){
       if(maps)canonical={meetingId:slot,seriesId:proof.seriesId,teamIds,maps};
     }
     const result=reconcilePlayoffSlot({...input,match,fetchedAt:proof.fetchedAt,canonical});
+    // H2 uses verified map membership even when the BO3 forecast was absent or the opening lineup changed.
+    if(h2Slots.has(slot) && canonical && proof.state==='verified'){
+      const first=match.games.find(game=>String(game.id)===proof.maps[0].providerGameId);
+      const firstMapAt=Math.min(Date.parse(canonical.maps[0].began),Date.parse(first?.begin_at));
+      if(Number.isFinite(firstMapAt)) result.h2Membership={seriesId:canonical.seriesId,
+        firstMapAt:new Date(firstMapAt).toISOString(),
+        maps:proof.maps.map(map=>({matchId:map.matchId,receiptId:map.outcomeReceiptId}))};
+    }
     if(proof.reason && result.status==='canonical_unverified')result.reason=proof.reason;
     results.push({...result,...provenance,outcomeStatus:proof.state==='verified'&&!canonical?'binding_conflict':proof.state,
       ...(!receipt&&proof.reason?{outcomeReason:proof.reason}:{}),...(proof.state==='verified'?{bindingBasis:proof.bindingBasis,
@@ -90,13 +98,13 @@ export async function reviewPlayoffInSnapshot(tx,owner,inputs){
     outcomeStatus:'binding_conflict',reason:'BINDING_CONFLICT'}:r);
 }
 
-export async function reviewClosedPlayoff(db,inputs){
+export async function reviewClosedPlayoff(db,inputs,h2Slots=new Set()){
   assert.deepEqual(inputs.map(i=>i.slot),policy.slots);
   return db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
     const {rows:[clock]}=await sql`SELECT now()>=${policy.captureEndsBefore}::timestamptz AS closed`.execute(tx);
     if(!clock.closed)return {status:'window_open',evaluateAfter:policy.captureEndsBefore,registeredSlots:inputs.length};
     const {rows:owners}=await sql`SELECT id FROM app_users WHERE account_role='owner' AND is_active LIMIT 2`.execute(tx);
     assert.equal(owners.length,1,'expected one active owner in the application database');
-    return {status:'reviewed',results:await reviewPlayoffInSnapshot(tx,owners[0].id,inputs)};
+    return {status:'reviewed',results:await reviewPlayoffInSnapshot(tx,owners[0].id,inputs,h2Slots)};
   });
 }

@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
+import {basename} from 'node:path';
+import {auditPlayoffCommitments} from './audit-dl30-playoff-commitments.mjs';
 import {createDatabase,sql,MatchContextRepository} from '../../packages/db/dist/index.js';
 import {IngestionService,OpenDotaClient,PostgresProviderBudget,parseSource} from '../../packages/ingestion/dist/index.js';
 import {JournalResultService} from '../../apps/api/dist/modules/scenarios/journal-result-service.js';
@@ -214,9 +216,14 @@ async function main(){
   try{
     const rpm=Number(process.env.OPENDOTA_RPM_BUDGET??45);
     const budget=new PostgresProviderBudget(db,{rpm,daily:Number(process.env.OPENDOTA_DAILY_BUDGET??2000),monthly:Number(process.env.OPENDOTA_MONTHLY_BUDGET??45000)});
-    return await collectPlayoffEvidence(db,slot,{readIndex:()=>buildValveIndex(directory),
+    const collected=await collectPlayoffEvidence(db,slot,{readIndex:()=>buildValveIndex(directory),
       openDota:new OpenDotaClient({attempts:1,maxRequests:5,requestsPerMinute:rpm,apiKey:process.env.OPENDOTA_API_KEY},{budget}),
       resultService:new JournalResultService(db,process.env.PANDASCORE_API_TOKEN)});
+    if(collected.status==='delivered' && basename(process.cwd())==='dl30-bo3-frozen-11f9c1ef'){
+      const {h2Enrollment}=await auditPlayoffCommitments(['--results']);
+      return {...collected,h2Enrollment};
+    }
+    return collected;
   }finally{await db.destroy();}
 }
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url){

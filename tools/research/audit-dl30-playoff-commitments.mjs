@@ -1,16 +1,19 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
 import pg from 'pg';
 import {createDatabase} from '../../packages/db/dist/index.js';
 import {reviewClosedPlayoff} from './dl30-playoff-result-reader.mjs';
 import policy from './dl30-playoff-bo3-policy.json' with {type:'json'};
 import {verifiedLinks} from './canonical-opening-history.mjs';
 import {beforeScheduledStart,reconcilePlayoffSlot,study} from './reconcile-dl30-playoff-bo3.mjs';
+import {buildSharedH2Membership,readSharedH2Reservation,saveSharedH2Membership} from './dl30-h2-shared-membership.mjs';
+import {sharedExposure} from './shared-exposure.mjs';
 
 const hash=b=>createHash('sha256').update(b).digest('hex');
-async function audit(){
-  const args=process.argv.slice(2);
+export async function auditPlayoffCommitments(args){
   assert(args.length===0 || (args.length===1 && args[0]==='--results'),'usage: audit-dl30-playoff-commitments.mjs [--results]');
   assert(process.env.RESEARCH_DATABASE_URL,'research registry required');
   const db=new pg.Client({connectionString:process.env.RESEARCH_DATABASE_URL,connectionTimeoutMillis:5000,
@@ -55,15 +58,26 @@ async function audit(){
       results.push({slot,verifiedCommitment:result.hasForecast,storedAt:receipt?.storedAt??null});
       if(args.length)inputs.push({slot,receipt,snapshot,owners});
     }
+    const h2=args.length ? await readSharedH2Reservation(db) : null;
     await db.query('COMMIT');
     if(args.length){
       assert(process.env.DATABASE_URL,'application database required');
       const application=createDatabase(process.env.DATABASE_URL);
-      try{return {study,verifiedCommitments:results.filter(r=>r.verifiedCommitment).length,...await reviewClosedPlayoff(application,inputs)};}
+      try{
+        const review=await reviewClosedPlayoff(application,inputs,new Set(h2?.data.slots));
+        if(h2 && review.status==='reviewed'){
+          const current=await sharedExposure(process.env.RESEARCH_DATABASE_URL);
+          const membership=buildSharedH2Membership(h2,review.results,current.inventory);
+          review.h2Enrollment=await saveSharedH2Membership('.tools/dl30-playoff-bo3/h2-membership',membership);
+        }
+        return {study,verifiedCommitments:results.filter(r=>r.verifiedCommitment).length,...review};
+      }
       finally{await application.destroy();}
     }
     return {study,slots:results.length,verifiedCommitments:results.filter(r=>r.verifiedCommitment).length,results};
   }finally{await db.end();}
 }
 
-audit().then(r=>console.log(JSON.stringify(r))).catch(e=>{console.error(e.message);process.exitCode=1;});
+if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
+  auditPlayoffCommitments(process.argv.slice(2)).then(r=>console.log(JSON.stringify(r))).catch(e=>{console.error(e.message);process.exitCode=1;});
+}
