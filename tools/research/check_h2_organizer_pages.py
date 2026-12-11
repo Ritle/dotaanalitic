@@ -1,4 +1,4 @@
-"""Compare the two reviewed organizer pages. Links are observed, never followed."""
+"""Compare reviewed organizer pages and the edition metadata at ESL's reviewed card link."""
 
 import argparse
 from datetime import datetime, timezone
@@ -7,6 +7,7 @@ from http.client import HTTPException
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import re
 from urllib.error import HTTPError, URLError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -16,6 +17,7 @@ PAGES = {
     "dreamleague-31": "https://pro.eslgaming.com/tour/dota2/season26-27/",
 }
 LIMIT = 2 * 1024 * 1024
+ESL_CARD_LINK = "https://pro.eslgaming.com/dreamleague/season28/"
 VOID = set("area base br col embed hr img input link meta param source track wbr".split())
 
 
@@ -60,7 +62,7 @@ class EventSection(HTMLParser):
             self.text.append(data)
 
 
-def section_digest(key, body):
+def parse_section(key, body):
     parser = EventSection(key)
     parser.feed(body.decode("utf-8-sig"))
     parser.close()
@@ -68,7 +70,8 @@ def section_digest(key, body):
     anchor = "Season 31" if key == "dreamleague-31" else "Dota 2 tournament dates for 2027"
     if parser.sections != 1 or parser.stack or anchor not in text:
         raise ValueError("unrecognized_event_section")
-    return digest(json.dumps([text, parser.targets], ensure_ascii=False).encode())
+    return digest(json.dumps([text, parser.targets], ensure_ascii=False).encode()), [
+        value for tag, attr, value in parser.targets if (tag, attr) == ("a", "href")]
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -87,7 +90,73 @@ def fetch_page(url):
         return body
 
 
-def compare_pages(directory, fetch=fetch_page, *, keys=PAGES):
+class EditionHead(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.in_head = False
+        self.in_title = False
+        self.done = False
+        self.title = []
+        self.canonical = []
+
+    def handle_starttag(self, tag, attrs):
+        if self.done:
+            return
+        if tag == "head":
+            self.in_head = True
+        if tag == "body":
+            self.done = True
+        if self.in_head and tag == "title":
+            self.in_title = True
+        if self.in_head and tag == "link":
+            attrs = dict(attrs)
+            if "canonical" in (attrs.get("rel") or "").lower().split():
+                self.canonical.append(attrs.get("href"))
+
+    def handle_endtag(self, tag):
+        if tag == "title":
+            self.in_title = False
+        if tag == "head":
+            self.done = True
+
+    def handle_data(self, data):
+        if self.in_title and not self.done:
+            self.title.append(data)
+
+
+def read_linked_edition(open_request=None):
+    request = Request(ESL_CARD_LINK, headers={"Accept": "text/html", "User-Agent": "Dota2ProAnalytics/1.0"})
+    open_request = open_request or build_opener(NoRedirect()).open
+    observation = {"url": ESL_CARD_LINK}
+    try:
+        with open_request(request, timeout=12) as response:
+            observation["httpStatus"] = response.status
+            if response.status != 200 or response.headers.get_content_type() != "text/html":
+                return dict(observation, status="review_event_page")
+            parser = EditionHead()
+            remaining = LIMIT
+            while remaining and not parser.done:
+                data = response.read(min(8192, remaining))
+                if not data:
+                    break
+                remaining -= len(data)
+                # Edition tokens and the reviewed canonical address are ASCII.
+                parser.feed(data.decode("latin-1"))
+            seasons = re.findall(r"\bDreamLeague\s+Season\s+(\d+)\b", "".join(parser.title), re.I)
+            observation["titleSeason"] = seasons[0] if len(seasons) == 1 else None
+            observation["canonicalMatchesCardLink"] = parser.canonical == [ESL_CARD_LINK]
+            unchanged = parser.done and seasons == ["28"] and observation["canonicalMatchesCardLink"]
+            return dict(observation, status="previous_edition" if unchanged else "review_event_page")
+    except HTTPError as error:
+        observation["httpStatus"] = error.code
+        redirect = error.code in {301, 302, 303, 307, 308} and error.headers.get("Location")
+        error.close()
+        return dict(observation, status="review_event_page" if redirect else "source_unavailable")
+    except (OSError, HTTPException, ValueError):
+        return dict(observation, status="source_unavailable")
+
+
+def compare_pages(directory, fetch=fetch_page, *, keys=PAGES, read_edition=read_linked_edition):
     rows = []
     for key in keys:
         url = PAGES[key]
@@ -99,16 +168,18 @@ def compare_pages(directory, fetch=fetch_page, *, keys=PAGES):
             row["reviewedSha256"] = digest(original)
             if (review["key"], review["url"], review["sourceSha256"]) != (key, url, row["reviewedSha256"]):
                 raise ValueError("invalid_reference")
-            row["reviewedSectionSha256"] = section_digest(key, original)
+            row["reviewedSectionSha256"], _ = parse_section(key, original)
         except (OSError, KeyError, TypeError, ValueError):
             row["status"] = "invalid_reference"
             continue
         try:
             body = fetch(url)
             row["observedSha256"] = digest(body)
-            row["observedSectionSha256"] = section_digest(key, body)
+            row["observedSectionSha256"], links = parse_section(key, body)
             row["status"] = ("section_unchanged" if row["observedSectionSha256"] == row["reviewedSectionSha256"]
                              else "section_changed")
+            if key == "dreamleague-31" and row["status"] == "section_unchanged" and links == [ESL_CARD_LINK]:
+                row["linkedPage"] = read_edition()
         except HTTPError as error:
             redirected = error.code in {301, 302, 303, 307, 308} and error.headers.get("Location")
             row.update(status="review_redirect" if redirected else "source_unavailable", httpStatus=error.code)
@@ -137,4 +208,6 @@ if __name__ == "__main__":
             output.write("\n")
         for page in report["pages"]:
             print(page["key"], page["status"])
-    raise SystemExit(int(any(page["status"] in {"source_unavailable", "invalid_reference"} for page in report["pages"])))
+    raise SystemExit(int(any(page["status"] in {"source_unavailable", "invalid_reference"}
+                             or page.get("linkedPage", {}).get("status") == "source_unavailable"
+                             for page in report["pages"])))

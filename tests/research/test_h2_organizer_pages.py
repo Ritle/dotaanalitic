@@ -1,4 +1,5 @@
 import json
+from email.message import Message
 from io import BytesIO
 from pathlib import Path
 import subprocess
@@ -9,7 +10,7 @@ from urllib.error import HTTPError, URLError
 
 RESEARCH = Path(__file__).resolve().parents[2] / "tools" / "research"
 sys.path.insert(0, str(RESEARCH))
-from check_h2_organizer_pages import PAGES, compare_pages, digest
+from check_h2_organizer_pages import ESL_CARD_LINK, PAGES, compare_pages, digest, read_linked_edition
 
 
 class OrganizerPagesTest(unittest.TestCase):
@@ -30,6 +31,39 @@ class OrganizerPagesTest(unittest.TestCase):
 
     def statuses(self, fetch):
         return [row["status"] for row in compare_pages(self.directory, fetch)["pages"]]
+
+    def test_only_the_reviewed_unchanged_dl31_link_is_probed(self):
+        key = "dreamleague-31"
+        body = self.pages[PAGES[key]].replace(b"/schedule", ESL_CARD_LINK.encode())
+        (self.directory / (key + ".source")).write_bytes(body)
+        review = {"key": key, "url": PAGES[key], "sourceSha256": digest(body)}
+        (self.directory / (key + ".review.json")).write_text(json.dumps(review))
+        def check(current):
+            return compare_pages(self.directory, lambda url: current, keys=[key],
+                                 read_edition=lambda: {"status": "previous_edition"})["pages"][0]
+        self.assertEqual(check(body)["linkedPage"]["status"], "previous_edition")
+        self.assertNotIn("linkedPage", check(body.replace(ESL_CARD_LINK.encode(), b"https://example.org/")))
+
+    def test_event_head_requires_agreeing_title_and_canonical(self):
+        def check(season, canonical):
+            content = f'<head><title>DreamLeague Season {season}</title><link rel="canonical" href="{canonical}"></head>'
+            response = BytesIO((content + '<body>DreamLeague Season 31</body>').encode())
+            response.status = 200
+            response.headers = Message()
+            response.headers["Content-Type"] = "text/html"
+            return read_linked_edition(lambda req, timeout: response)
+        self.assertEqual(check(28, ESL_CARD_LINK)["status"], "previous_edition")
+        changed = check(31, ESL_CARD_LINK)
+        self.assertEqual((changed["status"], changed["titleSeason"]), ("review_event_page", "31"))
+        self.assertEqual(check(28, "/dreamleague/season31/")["status"], "review_event_page")
+
+    def test_linked_redirect_and_timeout_have_distinct_statuses(self):
+        def redirect(req, timeout):
+            raise HTTPError(req.full_url, 301, "redirect", {"Location": "https://example.org/"}, BytesIO())
+        def timeout_error(req, timeout):
+            raise TimeoutError()
+        self.assertEqual(read_linked_edition(redirect)["status"], "review_event_page")
+        self.assertEqual(read_linked_edition(timeout_error)["status"], "source_unavailable")
 
     def test_collector_can_read_one_edition_on_an_input_error(self):
         args = [sys.executable, str(RESEARCH / "check_h2_organizer_pages.py"),

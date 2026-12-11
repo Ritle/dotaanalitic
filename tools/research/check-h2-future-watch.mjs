@@ -149,6 +149,10 @@ async function checkOrganizerPage(directory,key,timeout) {
   assert(report.format==='h2-organizer-page-check-v1' && report.pages?.length===1 && report.pages[0].key===key);
   assert(['section_unchanged','section_changed','review_layout','review_redirect','invalid_reference','source_unavailable']
     .includes(report.pages[0].status));
+  if (report.pages[0].linkedPage) {
+    assert(key==='dreamleague-31' && ['previous_edition','review_event_page','source_unavailable']
+      .includes(report.pages[0].linkedPage.status));
+  }
   return report.pages[0];
 }
 
@@ -304,7 +308,9 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
     const sha256=sha(evidence);
     const path=join(directory,'organizers-'+sha256+'.json');
     await publishArchiveBytes(path,evidence);
-    organizerPages={path,sha256,pages:observation.pages.map(({key,status})=>({key,status}))};
+    organizerPages={path,sha256,pages:observation.pages.map(({key,status,linkedPage})=>({
+      key,status,...(linkedPage && {linkedPageStatus:linkedPage.status}),
+    }))};
   }
   const reviews=result.reviews.map(row=>({...row,organizerStatus:summary.editions.find(edition=>edition.schedule.key===row.key).schedule.status}));
   return {...result,reviews,summaryPath,summarySha256,registryPath:sharedPath,registrySha256:sharedSha,
@@ -345,10 +351,12 @@ export async function runH2ScheduleCycle(organizers,runWatch=runLocalH2Watch) {
     const exitCode=watchExitCode(report);
     if (exitCode===1) return {exitCode,report:{...report,status:'source_check_incomplete',readinessStatus:report.status}};
     const pages=report.organizerPages?.pages ?? [];
-    if (pages.some(row=>['invalid_reference','source_unavailable','checker_unavailable'].includes(row.status))) {
+    if (pages.some(row=>['invalid_reference','source_unavailable','checker_unavailable'].includes(row.status)
+      || row.linkedPageStatus==='source_unavailable')) {
       return {exitCode:1,report:{...report,status:'organizer_check_incomplete',readinessStatus:report.status}};
     }
-    if (pages.some(row=>['section_changed','review_layout','review_redirect'].includes(row.status))) {
+    if (pages.some(row=>['section_changed','review_layout','review_redirect'].includes(row.status)
+      || row.linkedPageStatus==='review_event_page')) {
       return {exitCode,report:{...report,status:'organizer_review_required',readinessStatus:report.status}};
     }
     if (pages.some(row=>row.status==='watch_deadline_reached')) {

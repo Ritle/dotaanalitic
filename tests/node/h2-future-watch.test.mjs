@@ -300,6 +300,14 @@ test('periodic readiness reports changed, unavailable and late organizer observa
   assert.equal(sha(archived),changed.report.organizerPages.sha256);
   assert.equal(JSON.parse(archived).summarySha256,changed.report.summarySha256);
   assert.deepEqual(changed.report.organizerPages.pages.map(r=>r.status),['section_unchanged','section_changed']);
+  for (const [status,expected,code] of [['previous_edition','planned_capacity_possible',0],
+    ['review_event_page','organizer_review_required',0],['source_unavailable','organizer_check_incomplete',1]]) {
+    const linked=await run(async(_dir,key)=>({...row(key,'section_unchanged'),
+      ...(key==='dreamleague-31' && {linkedPage:{status}})}));
+    assert.equal(linked.report.organizerPages.pages[1].linkedPageStatus,status);
+    assert.equal(linked.report.status,expected);
+    assert.equal(linked.exitCode,code);
+  }
   const failed=await run(async(_dir,key)=>row(key,key==='dreamleague-31'?'source_unavailable':'section_changed'));
   assert.equal(failed.exitCode,1);
   assert.equal(failed.report.status,'organizer_check_incomplete');
