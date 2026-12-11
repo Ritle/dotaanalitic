@@ -27,8 +27,21 @@ test('Draft Lab partial/complete picks, bans, swap, unknown vs source deny, immu
   await expect(save).toBeInViewport();
   await expect(page.getByRole('complementary',{name:'Действия карты',exact:true})).toContainText('Выбрано героев: 0 / 10');await hero('A',1).selectOption('1');await page.getByRole('button',{name:'Проверить доступность героев',exact:true}).click();
   const preview=page.getByRole('region',{name:'Проверка доступности драфта',exact:true});await expect(preview).toContainText('Указанные герои доступны');await expect(preview).toContainText('Порядок пиков и банов не проверялся');
-  await hero('A',2).selectOption('1');await expect(page.getByText('Есть повторяющиеся герои',{exact:true})).toBeVisible();await expect(preview).toHaveCount(0);await save.click();await expect(page.getByRole('alert')).toContainText('только один раз');
+  await expect(hero('A',2).locator('option[value="1"]')).toHaveJSProperty('disabled',true);
+  await expect(hero('B',1).locator('option[value="1"]')).toHaveJSProperty('disabled',true);
+  await expect(hero('A',1).locator('option[value="1"]')).toHaveJSProperty('disabled',false);
+  await expect(page.getByRole('combobox',{name:'Герой для бана',exact:true}).locator('option[value="1"]')).toHaveJSProperty('disabled',true);
+  await hero('A',2).evaluate(element=>{
+    (element as HTMLSelectElement).value='1';
+    element.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+  await expect(hero('A',2)).toHaveValue('');
+  await expect(page.getByRole('alert')).toContainText('Этот герой уже выбран для другого игрока или находится в бане.');
+  await expect(preview).toHaveCount(1);
   await hero('A',2).selectOption('2');await page.getByRole('combobox',{name:'Герой для бана',exact:true}).selectOption('3');await page.getByRole('combobox',{name:'Команда бана',exact:true}).selectOption('B');await page.getByRole('button',{name:'Добавить бан',exact:true}).click();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await expect(hero('A',3).locator('option[value="3"]')).toHaveJSProperty('disabled',true);
+  await expect(hero('B',3).locator('option[value="3"]')).toHaveJSProperty('disabled',true);
   await page.getByRole('button',{name:'Проверить доступность героев',exact:true}).click();await expect(preview).toContainText('Доступность не установлена полностью');
   await save.click();await expect(page.getByRole('heading',{name:'Сценарий · редакция 2',exact:true})).toBeVisible();await page.reload();
   await expect(hero('A',1)).toHaveValue('1');await expect(hero('A',2)).toHaveValue('2');await expect(page.getByRole('button',{name:'Удалить бан 3',exact:true})).toBeVisible();
@@ -38,7 +51,11 @@ test('Draft Lab partial/complete picks, bans, swap, unknown vs source deny, immu
   await preview.getByText('Герои, патч и источники проверки',{exact:true}).click();
   await preview.getByText('Источники проверки',{exact:true}).click();await expect(preview).toContainText('synthetic:draft-hero-12-false');
   await save.click();await expect(page.getByRole('alert')).toContainText('недоступен по подтверждённому источнику');await expect(hero('A',1)).toHaveValue('12');await expect(page.getByRole('heading',{name:'Сценарий · редакция 2',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Удалить бан 3',exact:true}).click();await hero('A',1).selectOption('');await hero('A',2).selectOption('1');await hero('A',1).selectOption('2');
+  await page.getByRole('button',{name:'Удалить бан 3',exact:true}).click();
+  await expect(hero('A',3).locator('option[value="3"]')).toHaveJSProperty('disabled',false);
+  await hero('A',1).selectOption('');
+  await expect(hero('B',1).locator('option[value="12"]')).toHaveJSProperty('disabled',false);
+  await hero('A',2).selectOption('1');await hero('A',1).selectOption('2');
   for(let i=2;i<10;i++)await hero(i<5?'A':'B',i%5+1).selectOption(String(i+1));
   await page.getByRole('combobox',{name:'Герой для бана',exact:true}).selectOption('11');await page.getByRole('button',{name:'Добавить бан',exact:true}).click();
   for(let i=0;i<10;i++)await expect(hero(i<5?'A':'B',i%5+1)).toHaveValue(String(i===0?2:i===1?1:i+1));

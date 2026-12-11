@@ -18,13 +18,24 @@ const names=ref(new Map<number,string>());
 watch(()=>heroes.data.value,data=>{for(const h of data?.items??[])names.value.set(Number(h.id),h.name);},{immediate:true});
 const listed=computed(()=>new Set(heroes.data.value?.items.map(h=>Number(h.id))??[]));
 const picked=(slot:'A'|'B',role:number)=>props.modelValue.assignments.find(p=>p.teamSlot===slot&&p.rolePos===role)?.heroId??null;
+function heroUnavailable(heroId:number,slot?:'A'|'B',rolePos?:number){
+  return props.modelValue.bans.some(hero=>hero.heroId===heroId) ||
+    props.modelValue.assignments.some(hero=>hero.heroId===heroId && (hero.teamSlot!==slot || hero.rolePos!==rolePos));
+}
 function assign(slot:'A'|'B',rolePos:number,event:Event){
-  const value=(event.target as HTMLSelectElement).value,heroId=value?Number(value):null;
+  const select=event.target as HTMLSelectElement;
+  const heroId=select.value?Number(select.value):null;
+  error.value='';
+  if(heroId!==null && heroUnavailable(heroId,slot,rolePos)){
+    error.value='Этот герой уже выбран для другого игрока или находится в бане.';
+    select.value=String(picked(slot,rolePos)??'');
+    return;
+  }
   emit('update:modelValue',{...props.modelValue,assignments:[...props.modelValue.assignments.filter(p=>p.teamSlot!==slot||p.rolePos!==rolePos),...(heroId===null?[]:[{teamSlot:slot,rolePos,heroId}])]});
 }
 function addBan(){
   error.value='';if(!banHero.value){error.value='Выберите героя для бана.';return;}const heroId=Number(banHero.value);
-  if([...props.modelValue.assignments,...props.modelValue.bans].some(h=>h.heroId===heroId)){error.value='Этот герой уже назначен или забанен.';return;}
+  if(heroUnavailable(heroId)){error.value='Этот герой уже назначен или забанен.';return;}
   if(props.modelValue.bans.length>=40){error.value='Достигнут лимит размера заявки (40 банов).';return;}
   emit('update:modelValue',{...props.modelValue,bans:[...props.modelValue.bans,{teamSlot:banSide.value,heroId}]});banHero.value='';
 }
@@ -35,20 +46,21 @@ function addBan(){
     <label>Поиск героев в локальном каталоге<input v-model="search" type="search" maxlength="80" /></label>
     <p v-if="heroes.isPending.value" role="status">Загрузка героев…</p><p v-else-if="heroes.error.value" class="error" role="alert">{{heroes.error.value.message}} <button type="button" @click="heroes.refetch()">Повторить загрузку героев</button></p>
     <p v-else-if="!heroes.data.value?.items.length">Герои по запросу не найдены. Измените поиск или синхронизируйте каталог.</p>
+    <p v-if="error" role="alert" class="error">{{error}}</p>
     <p v-if="heroes.data.value?.hasMore" class="hint">Показаны первые100 героев. Уточните поиск по имени или ID.</p>
     <DraftDisplayLabels :provided-labels="selectedNames" :player-ids="playerIds" :team-ids="[teamAId??null,teamBId??null]" compact v-slot="{labels}"><div class="draft-grid"><fieldset v-for="slot in (['A','B'] as const)" :key="slot"><legend>Герои {{slot}}<template v-if="slot==='A'?teamALabel:teamBLabel"> · {{slot==='A'?teamALabel:teamBLabel}}</template><template v-else-if="slot==='A'?teamAId:teamBId"> · <ReportEntityLabel kind="teams" :id="(slot==='A'?teamAId:teamBId)??null" :name="labels['team:'+(slot==='A'?teamAId:teamBId)]" compact /></template></legend>
       <div v-for="p in (slot==='A'?lineupA:lineupB)" :key="p.rolePos" class="draft-player-row"><div class="draft-player"><strong>{{roleName(p.rolePos)}}</strong><ReportEntityLabel kind="players" :id="p.playerId" :name="labels['player:'+p.playerId]" compact /></div><div class="draft-pick"><label><span class="pick-label">{{slot}}: герой роли {{p.rolePos}}</span>
         <select :aria-label="`${slot}: герой роли ${p.rolePos}`" :value="picked(slot,p.rolePos)??''" @change="assign(slot,p.rolePos,$event)">
-          <option value="">Не назначен</option><option v-if="picked(slot,p.rolePos)!==null&&!listed.has(picked(slot,p.rolePos)!)" :value="picked(slot,p.rolePos)">{{heroOptionLabel(picked(slot,p.rolePos)!,names.get(picked(slot,p.rolePos)!))}}</option>
-          <option v-for="h in heroes.data.value?.items" :key="h.id" :value="h.id">{{heroOptionLabel(h.id,h.name)}}</option>
+          <option value="">Не назначен</option><option v-if="picked(slot,p.rolePos)!==null&&!listed.has(picked(slot,p.rolePos)!)" :value="picked(slot,p.rolePos)" :disabled="heroUnavailable(picked(slot,p.rolePos)!,slot,p.rolePos)">{{heroOptionLabel(picked(slot,p.rolePos)!,names.get(picked(slot,p.rolePos)!))}}</option>
+          <option v-for="h in heroes.data.value?.items" :key="h.id" :value="h.id" :disabled="heroUnavailable(Number(h.id),slot,p.rolePos)">{{heroOptionLabel(h.id,h.name)}}</option>
         </select>
       </label><div v-if="picked(slot,p.rolePos)!==null" v-show="!names.get(picked(slot,p.rolePos)!)?.trim()" class="hint player" :data-selected-hero="slot+':'+p.rolePos">Выбран: <ReportEntityLabel kind="heroes" :id="String(picked(slot,p.rolePos))" :name="names.get(picked(slot,p.rolePos)!)" compact /></div></div></div>
     </fieldset></div></DraftDisplayLabels>
     <details class="draft-help"><summary>Правила выбора героев</summary><p>Команды A/B обозначают выбранные составы. Каждый герой назначается один раз; герой из бана недоступен для пика. Можно сохранить от 0 до 10 героев. Список банов не задаёт хронологический порядок.</p></details>
     <fieldset class="ban-fieldset"><legend>Необязательные баны</legend><div class="ban-picker">
       <label>Команда бана<select v-model="banSide" aria-label="Команда бана"><option>A</option><option>B</option></select></label>
-      <label>Герой для бана<select v-model="banHero" aria-label="Герой для бана"><option value="">Выберите героя</option><option v-if="banHero&&!listed.has(Number(banHero))" :value="banHero">{{heroOptionLabel(banHero,names.get(Number(banHero)))}}</option><option v-for="h in heroes.data.value?.items" :key="h.id" :value="h.id">{{heroOptionLabel(h.id,h.name)}}</option></select></label>
-    <button type="button" @click="addBan">Добавить бан</button></div><p v-if="error" role="alert" class="error">{{error}}</p>
+      <label>Герой для бана<select v-model="banHero" aria-label="Герой для бана"><option value="">Выберите героя</option><option v-if="banHero&&!listed.has(Number(banHero))" :value="banHero" :disabled="heroUnavailable(Number(banHero))">{{heroOptionLabel(banHero,names.get(Number(banHero)))}}</option><option v-for="h in heroes.data.value?.items" :key="h.id" :value="h.id" :disabled="heroUnavailable(Number(h.id))">{{heroOptionLabel(h.id,h.name)}}</option></select></label>
+    <button type="button" @click="addBan">Добавить бан</button></div>
       <ul v-if="modelValue.bans.length"><li v-for="h in modelValue.bans" :key="h.heroId" :data-banned-hero="h.heroId">{{h.teamSlot}} · <ReportEntityLabel kind="heroes" :id="String(h.heroId)" :name="names.get(h.heroId)" /> <button type="button" :aria-label="`Удалить бан ${h.heroId}`" @click="emit('update:modelValue',{...modelValue,bans:modelValue.bans.filter(p=>p.heroId!==h.heroId)})">Удалить</button></li></ul>
     </fieldset>
   </fieldset>
