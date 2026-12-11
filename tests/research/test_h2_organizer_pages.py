@@ -1,12 +1,14 @@
 import json
 from io import BytesIO
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
 from urllib.error import HTTPError, URLError
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "research"))
+RESEARCH = Path(__file__).resolve().parents[2] / "tools" / "research"
+sys.path.insert(0, str(RESEARCH))
 from check_h2_organizer_pages import PAGES, compare_pages, digest
 
 
@@ -28,6 +30,14 @@ class OrganizerPagesTest(unittest.TestCase):
 
     def statuses(self, fetch):
         return [row["status"] for row in compare_pages(self.directory, fetch)["pages"]]
+
+    def test_collector_can_read_one_edition_on_an_input_error(self):
+        args = [sys.executable, str(RESEARCH / "check_h2_organizer_pages.py"),
+                str(self.directory / "missing"), "-", "--edition", "dreamleague-31"]
+        result = subprocess.run(args, capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 1)
+        pages = json.loads(result.stdout)["pages"]
+        self.assertEqual([(row["key"], row["status"]) for row in pages], [("dreamleague-31", "invalid_reference")])
 
     def test_hashes_only_the_scoped_visible_content_and_resources(self):
         for old, new, expected in [(b"Menu", b"News", "section_unchanged"),

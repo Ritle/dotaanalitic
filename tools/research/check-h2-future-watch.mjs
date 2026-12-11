@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import {execFile} from 'node:child_process';
 import {mkdir,readdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
-import {pathToFileURL} from 'node:url';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {promisify} from 'node:util';
 import {createDatabase, PandaScoreQuotaRepository} from '../../packages/db/dist/index.js';
 import {DurablePandaScoreBudget} from '../../packages/ingestion/dist/index.js';
 import {PandaIdSchema} from '../../packages/ingestion/dist/pandascore/schemas.js';
@@ -128,6 +130,50 @@ function organizerWindow(documents,now) {
   }))};
 }
 
+function watchDeadline(official,window) {
+  return official.complete ? official.earliest : Math.min(Date.parse(window.from),official.earliest ?? Infinity);
+}
+
+async function checkOrganizerPage(directory,key,timeout) {
+  const checker=fileURLToPath(new URL('./check_h2_organizer_pages.py',import.meta.url));
+  const python=process.platform==='win32' ? 'python' : 'python3';
+  let stdout;
+  try {
+    ({stdout}=await promisify(execFile)(python,[checker,resolve(directory),'-','--edition',key],
+      {timeout,windowsHide:true,maxBuffer:16384}));
+  } catch (error) {
+    if (error.code!==1 || !error.stdout) throw error;
+    stdout=error.stdout;
+  }
+  const report=JSON.parse(stdout);
+  assert(report.format==='h2-organizer-page-check-v1' && report.pages?.length===1 && report.pages[0].key===key);
+  assert(['section_unchanged','section_changed','review_layout','review_redirect','invalid_reference','source_unavailable']
+    .includes(report.pages[0].status));
+  return report.pages[0];
+}
+
+async function organizerPageReport(directory,documents,checkPage,now) {
+  const official=organizerWindow(documents,now());
+  const pages=await Promise.all(windows.map(async window=>{
+    const key=window.key;
+    const deadline=watchDeadline(official,window);
+    const remaining=deadline-now();
+    const closed={key,status:'watch_deadline_reached'};
+    if (remaining<=0) return closed;
+    try {
+      const page=await checkPage(directory,key,Math.min(25000,remaining));
+      if (now()>=deadline) return closed;
+      if (!documents[key] || page.reviewedSha256!==documents[key].review.sourceSha256) {
+        return {key,status:'invalid_reference'};
+      }
+      return page;
+    } catch {
+      return now()>=deadline ? closed : {key,status:'checker_unavailable'};
+    }
+  }));
+  return {format:'h2-organizer-cycle-v1',checkedAt:new Date(now()).toISOString(),pages};
+}
+
 export async function checkH2FutureWatch({read, dl31Catalogue, documents={}, now=Date.now}) {
   const started = now();
   const checkedAt = new Date(started).toISOString();
@@ -138,8 +184,7 @@ export async function checkH2FutureWatch({read, dl31Catalogue, documents={}, now
     const result = {key:window.key, stages:[], slots:[], sourceReceipts:[], firstObservedStart:null,
       verifiedFirstStart:null, registrationAllowed:false};
     reviews.push(result);
-    const calendarLimit = Date.parse(window.from);
-    const deadline = official.complete ? official.earliest : Math.min(calendarLimit,official.earliest ?? Infinity);
+    const deadline = watchDeadline(official,window);
     if (now() >= deadline) {
       result.status = deadline === official.earliest ? 'watch_deadline_reached' : 'watch_window_reached';
       continue;
@@ -190,7 +235,7 @@ export async function checkH2FutureWatch({read, dl31Catalogue, documents={}, now
 
 export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=readUpcomingExclusionInputs,
   loadCurrentSources=loadScreenSources,directory='.tools/h2-readiness',catalogueDirectory='.tools',
-  refreshCatalogue=collectDl31Catalogue}) {
+  refreshCatalogue=collectDl31Catalogue,checkPage}) {
   const readiness=args[0]==='readiness';
   const inputs=args.slice(1);
   const autoCatalogue=readiness && (inputs.length===1 || inputs.length===3);
@@ -252,14 +297,24 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
   await mkdir(directory,{recursive:true});
   await publishArchiveBytes(watchPath,watchBytes);
   await publishArchiveBytes(summaryPath,summaryBytes);
+  let organizerPages;
+  if (checkPage) {
+    const observation=await organizerPageReport(organizerDirectory,documents,checkPage,now);
+    const evidence=Buffer.from(JSON.stringify({...observation,summarySha256},null,2)+'\n');
+    const sha256=sha(evidence);
+    const path=join(directory,'organizers-'+sha256+'.json');
+    await publishArchiveBytes(path,evidence);
+    organizerPages={path,sha256,pages:observation.pages.map(({key,status})=>({key,status}))};
+  }
   const reviews=result.reviews.map(row=>({...row,organizerStatus:summary.editions.find(edition=>edition.schedule.key===row.key).schedule.status}));
   return {...result,reviews,summaryPath,summarySha256,registryPath:sharedPath,registrySha256:sharedSha,
+    ...(organizerPages && {organizerPages}),
     ...(selected ? {cataloguePath:selected.path,catalogueRefreshAttempted:refreshed,catalogueCheckedAt:selected.report.checkedAt,catalogueSha256:sha(bytes),
       catalogueValidThrough:new Date(selected.checkedAt+catalogueLifetime).toISOString()} : {}),
     status:summary.status,remaining:summary.remaining};
 }
 
-async function runLocalH2Watch(args) {
+async function runLocalH2Watch(args,options) {
   const url = new URL(process.env.DATABASE_URL);
   const token=process.env.PANDASCORE_API_TOKEN?.trim();
   assert(['127.0.0.1','localhost','[::1]'].includes(url.hostname) && token,'local quota DB and PandaScore token required');
@@ -268,6 +323,7 @@ async function runLocalH2Watch(args) {
     const repository=new PandaScoreQuotaRepository(db);
     const budget=new DurablePandaScoreBudget(repository);
     const watch=()=>runH2WatchCommand(args,{
+      ...options,
       read:(url,deadline)=>requestSource(url,(target,options)=>{
         const remaining = deadline-Date.now();
         assert(remaining > 0,'watch_deadline_reached');
@@ -285,9 +341,19 @@ function watchExitCode(result) {
 
 export async function runH2ScheduleCycle(organizers,runWatch=runLocalH2Watch) {
   try {
-    const report=await runWatch(['readiness',organizers]);
+    const report=await runWatch(['readiness',organizers],{checkPage:checkOrganizerPage});
     const exitCode=watchExitCode(report);
     if (exitCode===1) return {exitCode,report:{...report,status:'source_check_incomplete',readinessStatus:report.status}};
+    const pages=report.organizerPages?.pages ?? [];
+    if (pages.some(row=>['invalid_reference','source_unavailable','checker_unavailable'].includes(row.status))) {
+      return {exitCode:1,report:{...report,status:'organizer_check_incomplete',readinessStatus:report.status}};
+    }
+    if (pages.some(row=>['section_changed','review_layout','review_redirect'].includes(row.status))) {
+      return {exitCode,report:{...report,status:'organizer_review_required',readinessStatus:report.status}};
+    }
+    if (pages.some(row=>row.status==='watch_deadline_reached')) {
+      return {exitCode,report:{...report,status:'organizer_window_closed',readinessStatus:report.status}};
+    }
     if (report.status==='schedule_unconfirmed' && report.reviews.length===windows.length && report.reviews.every(row=>{
       if (['no_provider_stage_candidates','no_future_match_rows'].includes(row.status)) return true;
       return row.status==='provider_schedule_pending_official_crosscheck' &&

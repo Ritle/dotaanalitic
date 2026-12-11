@@ -87,9 +87,10 @@ def fetch_page(url):
         return body
 
 
-def compare_pages(directory, fetch=fetch_page):
+def compare_pages(directory, fetch=fetch_page, *, keys=PAGES):
     rows = []
-    for key, url in PAGES.items():
+    for key in keys:
+        url = PAGES[key]
         row = {"key": key, "url": url}
         rows.append(row)
         try:
@@ -124,12 +125,16 @@ def compare_pages(directory, fetch=fetch_page):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("directory", type=Path)
-    cli.add_argument("output", type=Path)
+    cli.add_argument("output", help="new report file, or - for JSON on stdout")
+    cli.add_argument("--edition", choices=PAGES)
     args = cli.parse_args()
-    report = compare_pages(args.directory)
-    with args.output.open("x", encoding="utf-8") as output:
-        json.dump(report, output, indent=2)
-        output.write("\n")
-    for page in report["pages"]:
-        print(page["key"], page["status"])
+    report = compare_pages(args.directory, keys=[args.edition] if args.edition else PAGES)
+    if args.output == "-":
+        print(json.dumps(report))
+    else:
+        with Path(args.output).open("x", encoding="utf-8") as output:
+            json.dump(report, output, indent=2)
+            output.write("\n")
+        for page in report["pages"]:
+            print(page["key"], page["status"])
     raise SystemExit(int(any(page["status"] in {"source_unavailable", "invalid_reference"} for page in report["pages"])))

@@ -272,6 +272,53 @@ function organizerWindowFixture(at='2027-01-08T10:00:00Z') {
   return {watch,documents,dl31Catalogue,calls,read,now:()=>timestamp,setTime:value=>{timestamp=Date.parse(value);}};
 }
 
+test('periodic readiness reports changed, unavailable and late organizer observations independently of provider evidence',async t=>{
+  const root=await mkdtemp(join(tmpdir(),'h2-cycle-pages-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const input=organizerWindowFixture('2027-01-09T11:59:59.999Z');
+  const catalogue=join(root,'catalogue.json');
+  await writeFile(catalogue,JSON.stringify(input.dl31Catalogue));
+  for (const [key,doc] of Object.entries(input.documents)) {
+    await writeFile(join(root,key+'.review.json'),JSON.stringify(doc.review));
+    await writeFile(join(root,key+'.source'),doc.bytes);
+  }
+  const run=checkPage=>runH2ScheduleCycle(root,()=>runH2WatchCommand(['readiness',catalogue,root],{
+    directory:join(root,'results'),read:input.read,now:input.now,checkPage,
+    loadCurrentSources:async()=>({registry:Buffer.from('{}')}),
+    loadExclusions:async()=>({inventories:[{pandaScoreMeetingIds:[]}]}),
+  }));
+  const row=(key,status)=>({key,status,reviewedSha256:input.documents[key].review.sourceSha256});
+  const changed=await run(async(directory,key,timeout)=>{
+    assert.equal(directory,root);
+    assert.equal(timeout,1);
+    return row(key,key==='dreamleague-31'?'section_changed':'section_unchanged');
+  });
+  assert.equal(changed.exitCode,0);
+  assert.equal(changed.report.status,'organizer_review_required');
+  assert.equal(changed.report.readinessStatus,'planned_capacity_possible');
+  const archived=await readFile(changed.report.organizerPages.path);
+  assert.equal(sha(archived),changed.report.organizerPages.sha256);
+  assert.equal(JSON.parse(archived).summarySha256,changed.report.summarySha256);
+  assert.deepEqual(changed.report.organizerPages.pages.map(r=>r.status),['section_unchanged','section_changed']);
+  const failed=await run(async(_dir,key)=>row(key,key==='dreamleague-31'?'source_unavailable':'section_changed'));
+  assert.equal(failed.exitCode,1);
+  assert.equal(failed.report.status,'organizer_check_incomplete');
+  assert.equal(failed.report.summarySha256,changed.report.summarySha256);
+  assert.deepEqual(failed.report.organizerPages.pages.map(r=>r.status),['section_changed','source_unavailable']);
+  const missingPython=await run(async()=>{throw Error('interpreter missing');});
+  assert.equal(missingPython.exitCode,1);
+  assert(missingPython.report.organizerPages.pages.every(r=>r.status==='checker_unavailable'));
+  let requests=0;
+  const late=await run(async(_dir,key)=>{
+    requests++;
+    input.setTime('2027-01-09T12:00:00Z');
+    return row(key,'section_changed');
+  });
+  assert.equal(requests,1);
+  assert.equal(late.report.status,'organizer_window_closed');
+  assert(late.report.organizerPages.pages.every(r=>r.status==='watch_deadline_reached'));
+});
+
 test('after calendar opening, the two full organizer schedules allow a corroborated refresh',async()=>{
   const input = organizerWindowFixture('2027-01-09T11:59:59.999Z');
   const report = await checkH2FutureWatch(input);
