@@ -44,9 +44,9 @@ function possiblePairings(official,listed) {
   return official.every((_,i)=>assign(i,new Set()));
 }
 
-function compareEdition(key,document,provider,observed,now,dl31Edition) {
-  const result = {key,providerStatus:provider.status,status:'awaiting_organizer_document',firstScheduledAt:null};
-  if (!document) return result;
+function inspectOrganizerDocument(key,document,now) {
+  const result = {key,status:'awaiting_organizer_document',firstScheduledAt:null};
+  if (!document) return {result};
   const review = reviewSchema.parse(document.review);
   const url = new URL(review.url);
   assert(review.key === key && url.protocol === 'https:' && hosts[key].includes(url.hostname) &&
@@ -55,7 +55,7 @@ function compareEdition(key,document,provider,observed,now,dl31Edition) {
   assert(Date.parse(review.observedAt) <= now,'future_organizer_review');
   Object.assign(result,{url:review.url,sourceSha256:review.sourceSha256,reviewSha256:sha(JSON.stringify(review)),
     observedAt:review.observedAt,tier1Reviewed:review.tier1Reviewed});
-  if (review.publication !== 'complete_main_event') return {...result,status:review.publication};
+  if (review.publication !== 'complete_main_event') return {result:{...result,status:review.publication}};
   assert(review.editionId && review.fixtures.length && new Set(review.fixtures.map(f=>f.slot)).size === review.fixtures.length,
     'invalid_complete_schedule');
   const declared = new Set(review.stages?.map(stage=>stage.id));
@@ -63,9 +63,23 @@ function compareEdition(key,document,provider,observed,now,dl31Edition) {
   if (!declared.size || declared.size !== review.stages.length || used.size !== declared.size ||
     [...declared].some(id=>!used.has(id)) || (key === 'dreamleague-31' &&
     !['main_group_stage','main_playoffs'].every(role=>review.stages.some(stage=>stage.role === role)))) {
-    return {...result,status:'incomplete_main_stages'};
+    return {result:{...result,status:'incomplete_main_stages'}};
   }
   const first = Math.min(...review.fixtures.map(f=>Date.parse(f.scheduledAt)));
+  return {result,review,first,declared};
+}
+
+export function readOrganizerStarts(documents,now) {
+  return Object.keys(hosts).map(key=>{
+    const {result,first,review} = inspectOrganizerDocument(key,documents[key],now);
+    return {key,first,fixtures:review?.fixtures,sourceSha256:result.sourceSha256,reviewSha256:result.reviewSha256};
+  });
+}
+
+function compareEdition(key,document,provider,observed,now,dl31Edition) {
+  const {result:details,review,first,declared} = inspectOrganizerDocument(key,document,now);
+  const result = {...details,providerStatus:provider.status};
+  if (!review) return result;
   if (first <= now) return {...result,status:'earliest_series_reached'};
   if (!observed) return {...result,status:'awaiting_provider_schedule'};
   const stages = new Set(provider.stages.map(stage=>stage.id));

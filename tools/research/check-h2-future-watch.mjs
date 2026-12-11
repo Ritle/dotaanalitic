@@ -9,6 +9,7 @@ import {hasCatalogCandidates} from './check-dl31-catalogs.mjs';
 import {requestSource} from './clock-source-http.mjs';
 import {projectSchedule} from './collect-series-upcoming-stages.mjs';
 import {sha} from './exposure-ledger-core.mjs';
+import {compareOrganizerSchedules,readOrganizerDocuments,readOrganizerStarts} from './compare-h2-organizer-schedules.mjs';
 
 const windows = [
   {key:'fissure-2027-january', from:'2027-01-08T00:00:00Z', until:'2027-01-19T00:00:00Z',
@@ -44,11 +45,14 @@ function projectStages(rows, window) {
   return selected;
 }
 
-async function page(read, url, window, now) {
-  assert(now() < Date.parse(window.from),'watch_window_reached');
-  const {bytes,fetchedAt,page:headers} = await read(url);
+async function page(read, url, deadline, now) {
+  const started = now();
+  assert(started < deadline,'watch_deadline_reached');
+  const {bytes,fetchedAt,page:headers} = await read(url,deadline);
   const fetched = instant(fetchedAt);
-  assert(Number.isFinite(fetched) && fetched < Date.parse(window.from),'watch_window_reached');
+  const finished = now();
+  assert(finished < deadline && fetched < deadline,'watch_deadline_reached');
+  assert(fetched >= started && fetched <= finished,'invalid_watch_fetch_clock');
   const rows = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   assert(Array.isArray(rows) && rows.length <= 100 && headers?.number === '1' && headers.size === '100' &&
     headers.total === String(rows.length) && headers.hasNext === false, 'provider_page_incomplete');
@@ -64,20 +68,40 @@ function dl31Edition(report, now) {
   return PandaIdSchema.parse(sources.editions.ids[0]);
 }
 
-export async function checkH2FutureWatch({read, dl31Catalogue, now=Date.now}) {
-  const checkedAt = new Date(now()).toISOString();
-  const edition = dl31Edition(dl31Catalogue,now());
+function organizerWindow(documents,now) {
+  const starts = readOrganizerStarts(documents,now);
+  for (const [i,start] of starts.entries()) if (start.fixtures) {
+    const window = windows[i];
+    assert(start.key === window.key && start.fixtures.every(fixture=>{
+      const time = instant(fixture.scheduledAt);
+      return time >= Date.parse(window.from) && time < Date.parse(window.until);
+    }),'organizer_fixture_outside_watch_window');
+  }
+  const known = starts.filter(start=>Number.isFinite(start.first));
+  const earliest = known.length ? Math.min(...known.map(start=>start.first)) : null;
+  return {earliest,complete:known.length === windows.length,editions:known.map(({key,first,sourceSha256,reviewSha256})=>({
+    key,firstScheduledAt:new Date(first).toISOString(),sourceSha256,reviewSha256,
+  }))};
+}
+
+export async function checkH2FutureWatch({read, dl31Catalogue, documents={}, now=Date.now}) {
+  const started = now();
+  const checkedAt = new Date(started).toISOString();
+  const edition = dl31Edition(dl31Catalogue,started);
+  const official = organizerWindow(documents,started);
   const reviews = [];
   for (const window of windows) {
     const result = {key:window.key, stages:[], slots:[], sourceReceipts:[], firstObservedStart:null,
       verifiedFirstStart:null, registrationAllowed:false};
     reviews.push(result);
-    if (now() >= Date.parse(window.from)) {
-      result.status = 'watch_window_reached';
+    const calendarLimit = Date.parse(window.from);
+    const deadline = official.complete ? official.earliest : Math.min(calendarLimit,official.earliest ?? Infinity);
+    if (now() >= deadline) {
+      result.status = deadline === official.earliest ? 'watch_deadline_reached' : 'watch_window_reached';
       continue;
     }
     try {
-      const stages = await page(read,urlFor('tournaments',{'range[begin_at]':ranged(window.from,window.until)}),window,now);
+      const stages = await page(read,urlFor('tournaments',{'range[begin_at]':ranged(window.from,window.until)}),deadline,now);
       result.sourceReceipts.push(stages.receipt);
       result.stages = projectStages(stages.rows,window);
       if (!result.stages.length) {result.status='no_provider_stage_candidates';continue;}
@@ -89,7 +113,7 @@ export async function checkH2FutureWatch({read, dl31Catalogue, now=Date.now}) {
         continue;
       }
       const upcoming = await page(read,urlFor('matches',{'filter[serie_id]':editionId,
-        'filter[status]':'not_started','range[scheduled_at]':ranged(window.from,window.until)}),window,now);
+        'filter[status]':'not_started','range[scheduled_at]':ranged(window.from,window.until)}),deadline,now);
       result.sourceReceipts.push(upcoming.receipt);
       const scope = {leagueId,editionId,stages:result.stages,windowStart:window.from,windowEnd:window.until};
       result.slots=projectSchedule(upcoming.rows,scope,null,upcoming.fetched);
@@ -97,21 +121,35 @@ export async function checkH2FutureWatch({read, dl31Catalogue, now=Date.now}) {
       result.status=result.slots.length ? 'provider_schedule_pending_official_crosscheck' : 'no_future_match_rows';
     } catch (error) {
       result.status='source_check_incomplete';
-      const safe = new Set(['provider_page_incomplete','duplicate_stage_id','stage_outside_window','watch_window_reached']);
+      const safe = new Set(['provider_page_incomplete','duplicate_stage_id','stage_outside_window','watch_deadline_reached','invalid_watch_fetch_clock']);
       result.error = safe.has(error?.message) ? error.message :
         /^HTTP_[0-9]{3}$/.test(error?.code ?? '') ? error.code : 'source_or_projection_failed';
     }
   }
-  return {format:'h2-future-watch-v1',checkedAt,scope:'stage_catalogue_and_not_started_fixtures_only',
+  const report = {format:'h2-future-watch-v1',checkedAt,scope:'stage_catalogue_and_not_started_fixtures_only',
     dl31EditionCrosschecked:edition, reviews, targetOutcomesRequested:false,
     registrationPerformed:false, scoringPerformed:false};
+  if (!official.complete) return report;
+  const finished = now();
+  const earliest = new Date(official.earliest).toISOString();
+  const invalidate = status=>{
+    for (const row of reviews) if (row.slots.length) Object.assign(row,{slots:[],firstObservedStart:null,status});
+  };
+  if (finished >= official.earliest) {
+    invalidate('watch_deadline_reached');
+  } else {
+    const comparison = compareOrganizerSchedules(report,documents,finished);
+    if (comparison.earliestCorroboratedStart !== earliest) invalidate('organizer_schedule_uncorroborated');
+  }
+  return {...report,organizerCutoff:{firstScheduledAt:earliest,editions:official.editions}};
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  const [cataloguePath,output,...extra] = process.argv.slice(2);
+  const [cataloguePath,output,organizerDirectory,...extra] = process.argv.slice(2);
   assert(cataloguePath && /^\.tools\/[a-zA-Z0-9_-]+\.json$/.test(output??'') && !extra.length,
-    'usage: check-h2-future-watch DL31_CATALOGUE_REPORT .tools/NEW_REPORT.json');
-  const bytes = await readFile(cataloguePath);
+    'usage: check-h2-future-watch DL31_CATALOGUE_REPORT .tools/NEW_REPORT.json [ORGANIZER_DIRECTORY]');
+  const [bytes,documents] = await Promise.all([readFile(cataloguePath),
+    organizerDirectory ? readOrganizerDocuments(organizerDirectory) : {}]);
   const dl31Catalogue=JSON.parse(bytes);
   const url = new URL(process.env.DATABASE_URL);
   const token=process.env.PANDASCORE_API_TOKEN?.trim();
@@ -119,8 +157,12 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const db=createDatabase(url.href);
   try {
     const budget=new DurablePandaScoreBudget(new PandaScoreQuotaRepository(db));
-    const report={...await checkH2FutureWatch({dl31Catalogue,
-      read:url=>requestSource(url,fetch,{Authorization:'Bearer '+token},budget)}), dl31CatalogueSha256:sha(bytes)};
+    const report={...await checkH2FutureWatch({dl31Catalogue,documents,
+      read:(url,deadline)=>requestSource(url,(target,options)=>{
+        const remaining = deadline-Date.now();
+        assert(remaining > 0,'watch_deadline_reached');
+        return fetch(target,{...options,signal:AbortSignal.any([options.signal,AbortSignal.timeout(Math.min(25000,remaining))])});
+      },{Authorization:'Bearer '+token},budget)}), dl31CatalogueSha256:sha(bytes)};
     const body=JSON.stringify(report,null,2)+'\n';
     await writeFile(output,body,{flag:'wx'});
     console.log(JSON.stringify({path:output,sha256:sha(body),reviews:report.reviews.map(r=>({

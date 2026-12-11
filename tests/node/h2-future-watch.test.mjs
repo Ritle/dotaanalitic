@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {checkH2FutureWatch} from '../../tools/research/check-h2-future-watch.mjs';
+import {organizerScheduleFixture} from '../fixtures/h2-organizer-schedules.mjs';
 
 const now = () => Date.parse('2026-12-11T00:00:00Z');
 const received = (rows, extra={}) => ({
@@ -87,4 +88,76 @@ test('DL31 reads a provider schedule only with a fresh matching main-event catal
   const stale=await checkH2FutureWatch({now,dl31Catalogue:{...catalogue(['201']),checkedAt:'2026-12-09T23:59:59Z'},read});
   assert.equal(stale.reviews[1].slots.length,0);
   assert.equal(stale.reviews[1].status,'dl31_catalogue_crosscheck_required');
+});
+
+function organizerWindowFixture(at='2027-01-08T10:00:00Z') {
+  const {watch,documents} = organizerScheduleFixture();
+  const start = Date.parse(at);
+  const dl31Catalogue = {...catalogue(['22']),checkedAt:new Date(start).toISOString()};
+  let timestamp = start;
+  const calls = [];
+  const response = (rows, extra={})=>({...received(rows,extra),fetchedAt:new Date(timestamp).toISOString()});
+  const read = async (value,deadline)=>{
+    const url = new URL(value);
+    calls.push({url,deadline});
+    if (url.pathname.endsWith('/tournaments')) {
+      const fissure = url.searchParams.get('range[begin_at]').startsWith('2027-01-08');
+      const edition = watch.reviews[fissure ? 0 : 1];
+      return response(edition.stages.map(row=>stage({id:row.id,series:row.editionId,league:row.leagueId,
+        edition:fissure ? 'FISSURE next event' : 'DreamLeague Season 31',
+        at:fissure ? '2027-01-09T05:00:00Z' : '2027-01-20T05:00:00Z'})));
+    }
+    assert.equal(url.searchParams.get('filter[status]'),'not_started');
+    const editionId = url.searchParams.get('filter[serie_id]');
+    const edition = watch.reviews[editionId === '11' ? 0 : 1];
+    return response(edition.slots.map(slot=>({...fixture(),id:slot.matchId,serie_id:editionId,
+      league_id:edition.stages[0].leagueId,tournament_id:slot.stageId,scheduled_at:slot.scheduledAt,
+      opponents:slot.teamIds.map(id=>({type:'Team',opponent:{id}}))})));
+  };
+  return {watch,documents,dl31Catalogue,calls,read,now:()=>timestamp,setTime:value=>{timestamp=Date.parse(value);}};
+}
+
+test('after calendar opening, the two full organizer schedules allow a corroborated refresh',async()=>{
+  const input = organizerWindowFixture('2027-01-09T11:59:59.999Z');
+  const report = await checkH2FutureWatch(input);
+  assert.deepEqual(report.reviews.map(row=>row.slots.length),[13,12]);
+  assert.equal(report.organizerCutoff.firstScheduledAt,'2027-01-09T12:00:00.000Z');
+  assert.equal(input.calls.length,4);
+  assert(input.calls.every(call=>call.deadline===Date.parse(report.organizerCutoff.firstScheduledAt)));
+  assert(report.reviews.every(row=>row.verifiedFirstStart === null && !row.registrationAllowed));
+});
+
+test('partial organizer data does not extend the earlier calendar limit',async()=>{
+  const input = organizerWindowFixture();
+  input.documents['dreamleague-31'].review.publication = 'partial';
+  const report = await checkH2FutureWatch(input);
+  assert(!report.organizerCutoff);
+  assert.equal(report.reviews[0].status,'watch_window_reached');
+  assert.equal(report.reviews[0].slots.length,0);
+  assert.equal(input.calls.length,2);
+});
+
+test('both editions stop at the first series and a response crossing the deadline is discarded',async()=>{
+  const atDeadline = organizerWindowFixture('2027-01-09T12:00:00Z');
+  const stopped = await checkH2FutureWatch(atDeadline);
+  assert.equal(atDeadline.calls.length,0);
+  assert(stopped.reviews.every(row=>row.status === 'watch_deadline_reached'));
+
+  const input = organizerWindowFixture('2027-01-09T11:59:59.999Z');
+  const report = await checkH2FutureWatch({...input,read:async (...args)=>{
+    const result = await input.read(...args);
+    if (input.calls.length === 4) input.setTime('2027-01-09T12:00:00Z');
+    return result;
+  }});
+  assert.equal(input.calls.length,4);
+  assert(report.reviews.every(row=>row.slots.length === 0));
+  assert.equal(report.reviews[0].status,'watch_deadline_reached');
+  assert.equal(report.reviews[1].error,'watch_deadline_reached');
+});
+
+test('after opening, a provider change must corroborate before either schedule is returned',async()=>{
+  const input = organizerWindowFixture();
+  input.watch.reviews[0].slots[0].scheduledAt = '2027-01-09T12:30:00.000Z';
+  const report = await checkH2FutureWatch(input);
+  assert(report.reviews.every(row=>row.status === 'organizer_schedule_uncorroborated' && !row.slots.length));
 });
