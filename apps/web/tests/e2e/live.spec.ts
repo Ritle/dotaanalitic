@@ -4,8 +4,10 @@ import {readFile} from 'node:fs/promises';
 import {reserveSyntheticDl31,storeSyntheticDl31} from './helpers/dl31-journal';
 import type {FastifyInstance} from 'fastify';
 import {testDatabase} from '../../../../tests/helpers/postgres';
+import {scenarioInput} from '../../../../tests/helpers/scenario';
+import {seedStrength} from '../../../../tests/helpers/strength';
 import {syntheticSchedule,scheduleToken} from '../../../../tests/helpers/upcoming';
-import {sql} from '../../../../packages/db/src/index';
+import {ScenarioRepository,sql} from '../../../../packages/db/src/index';
 import {buildApp} from '../../../api/src/app';
 import {readConfig} from '../../../api/src/config';
 import {AuthService} from '../../../api/src/modules/auth/service';
@@ -153,6 +155,50 @@ for (const [kind,title] of [
   expect(downloaded.equals(Buffer.from(report,'utf8'))).toBe(true);
   expect(sha256(downloaded)).toBe(digest);
   expect(await journal.evaluate(element => element.scrollWidth<=element.clientWidth)).toBe(true);
+});
+
+test('positive synthetic H2 report is visible in a saved draft without enabling forecasts',async({page})=>{
+  const {rows:[owner]}=await sql<{id:string}>`
+    SELECT id FROM app_users WHERE login='synthetic-live-ui'
+  `.execute(database.db);
+  await seedStrength(database.db);
+  const assignments=(['A','B'] as const).flatMap((teamSlot,side)=>
+    Array.from({length:5},(_,i)=>({teamSlot,rolePos:i+1,heroId:840+side*5+i})));
+  await sql`INSERT INTO heroes(id,internal_name,localized_name) VALUES ${sql.join(assignments.map(({heroId})=>
+    sql`(${heroId},${'synthetic_positive_'+heroId},${'Synthetic Positive Hero '+heroId})`))}`.execute(database.db);
+  const repo=new ScenarioRepository(database.db);
+  const saved=await repo.save(owner!.id,{...scenarioInput(),title:'Синтетический контроль H2',draft:{assignments,bans:[]}});
+  const history=await repo.history(owner!.id,saved.id,0);
+  const runId=await reserveSyntheticDl31(database.db,owner!.id);
+  const report=JSON.stringify({
+    format:'conditional-future-evaluation-report-v1',status:'positive_synthetic_only',syntheticOnly:true,
+    basis:'conditional_reconstructed',scoringPerformed:true,independentTestCompleted:false,releaseGatePassed:false,
+    deployable:false,activationAllowed:false,counts:{pairedMaps:60,pairedSeries:30,verifiedProDenominator:60},
+    coverage:1,dataReasons:[],metricReasons:[],
+  },null,2)+'\n';
+  await storeSyntheticDl31(database.db,runId,report);
+
+  await page.setViewportSize({width:360,height:800});
+  await page.goto('/scenarios/'+saved.id);
+  await page.getByRole('link',{name:'Открыть Draft Lab →',exact:true}).click();
+  for (const {teamSlot,rolePos,heroId} of assignments) {
+    await expect(page.getByLabel(`${teamSlot}: герой роли ${rolePos}`,{exact:true})).toHaveValue(String(heroId));
+  }
+  const journal=page.locator('details.dl31-journal');
+  await journal.locator('summary').click();
+  await expect(journal.getByText('Критерии выполнены на тестовых данных.',{exact:true})).toBeVisible();
+  await expect(journal.getByText(/Тестовый отчёт/)).toBeVisible();
+  await expect(journal.getByText(/Парное покрытие — 60 из 60 карт \(100/)).toBeVisible();
+  const forecast=page.getByRole('region',{name:'Статус прогноза после драфта'});
+  await expect(forecast).toContainText('Вероятность победы после драфта не публикуется.');
+  await expect(forecast.getByText('%')).toHaveCount(0);
+  await expect(forecast.getByRole('button')).toHaveCount(0);
+  const digest=createHash('sha256').update(report).digest('hex');
+  await expect(journal.getByText('SHA-256 '+digest,{exact:true})).toBeVisible();
+  const [download]=await Promise.all([page.waitForEvent('download'),journal.getByRole('link',{name:'Скачать отчёт JSON'}).click()]);
+  expect(await readFile(await download.path(),'utf8')).toBe(report);
+  expect(await repo.history(owner!.id,saved.id,0)).toEqual(history);
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 
 test('automatic refresh respects cooldown, retains stale cards on failure, then replaces completed series with empty list',async({page})=>{
