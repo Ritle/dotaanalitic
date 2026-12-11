@@ -5,7 +5,7 @@ import {testDatabase} from '../../../../tests/helpers/postgres';
 import {seedDraft,draftInput,draftRule} from '../../../../tests/helpers/draft';
 import {ScenarioRepository} from '../../../../packages/db/src/index';
 import {buildApp} from '../../../api/src/app';import {readConfig} from '../../../api/src/config';import {AuthService} from '../../../api/src/modules/auth/service';
-let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string,id:string,recoveryId:string;
+let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string,id:string,recoveryId:string,twoTabId:string;
 const navigationIds:string[]=[];
 const navigationAssessments:string[]=[];
 test.beforeAll(async()=>{
@@ -15,6 +15,8 @@ test.beforeAll(async()=>{
   id=saved.id;
   const recovery=draftInput();recovery.title='Synthetic save recovery';recovery.scheduledAt=null;
   recoveryId=(await new ScenarioRepository(database.db).save(owner.id,recovery)).id;
+  const twoTab=draftInput();twoTab.title='Synthetic two-tab draft';twoTab.scheduledAt=null;
+  twoTabId=(await new ScenarioRepository(database.db).save(owner.id,twoTab)).id;
   for(const title of ['Synthetic navigation A','Synthetic navigation B']){
     const input=draftInput();input.title=title;input.scheduledAt=null;
     const snapshot=await new ScenarioRepository(database.db).save(owner.id,input);
@@ -88,6 +90,56 @@ test('unsaved draft survives cancelled route changes and reload without entering
   await expect(page.getByLabel('Название',{exact:true})).toHaveValue('Synthetic navigation A');
   expect(dialogs).toHaveLength(count);
 });
+test('two tabs keep local edits after background refresh and failed conflict reload',async({page,context})=>{
+  await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-draft-browser');
+  await page.getByLabel('Пароль').fill(password);await page.getByRole('button',{name:'Войти',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Справочники',exact:true})).toBeVisible();
+  await page.goto('/scenarios/'+twoTabId);
+  const other=await context.newPage();
+  const title=page.getByLabel('Название',{exact:true});
+  const hero=page.getByRole('combobox',{name:'A: герой роли 1',exact:true});
+  const confirm=page.getByLabel('Подтверждаю выбранные 5+5, роли и необязательные ожидаемые составы',{exact:true});
+  const controls=page.getByRole('complementary',{name:'Действия карты'});
+  const save=controls.getByRole('button',{name:'Сохранить сценарий',exact:true});
+  const reload=controls.getByRole('button',{name:'Загрузить сохранённую редакцию · заменить мои правки'});
+  const path='/api/v1/scenarios/'+twoTabId;
+  try{
+    await other.goto('/scenarios/'+twoTabId);
+    await expect(other.getByRole('heading',{name:'Сценарий · редакция 1',exact:true})).toBeVisible();
+    await title.fill('Local unsaved draft');await hero.selectOption('1');
+    await other.getByLabel('Название',{exact:true}).fill('Saved from another tab');
+    await other.getByRole('combobox',{name:'A: герой роли 1',exact:true}).selectOption('2');
+    await other.getByLabel('Подтверждаю выбранные 5+5, роли и необязательные ожидаемые составы',{exact:true}).check();
+    await other.getByRole('button',{name:'Сохранить сценарий',exact:true}).click();
+    await expect(other.getByRole('heading',{name:'Сценарий · редакция 2',exact:true})).toBeVisible();
+    await page.bringToFront();
+    const refreshed=page.waitForResponse(r=>new URL(r.url()).pathname===path&&r.request().method()==='GET');
+    await page.evaluate(()=>{window.dispatchEvent(new Event('offline'));window.dispatchEvent(new Event('online'));});
+    await refreshed;
+    await expect(title).toHaveValue('Local unsaved draft');await expect(hero).toHaveValue('1');
+    await confirm.check();await save.click();
+    await expect(controls.getByRole('alert')).toContainText('Сценарий уже изменён');
+    await page.route('**'+path,route=>route.request().method()==='GET'?route.fulfill({status:503,body:'{}'}):route.continue());
+    await reload.click();
+    await expect(controls.getByRole('alert')).toContainText('Не удалось загрузить редакцию');
+    await expect(title).toHaveValue('Local unsaved draft');await expect(hero).toHaveValue('1');
+    await expect(reload).toBeVisible();
+    await page.unroute('**'+path);
+    let release!:()=>void;
+    const pending=new Promise<void>(resolve=>{release=resolve;});
+    await page.route('**'+path,async route=>{if(route.request().method()==='GET'){await pending;}await route.continue();});
+    try{
+      await reload.click();
+      await expect(title).toBeDisabled();await expect(hero).toBeDisabled();await expect(reload).toBeDisabled();
+    }finally{release();}
+    await expect(page.getByRole('heading',{name:'Сценарий · редакция 2',exact:true})).toBeVisible();
+    await expect(title).toBeEnabled();await expect(title).toHaveValue('Saved from another tab');await expect(hero).toHaveValue('2');
+    await expect(controls.getByRole('alert')).toHaveCount(0);
+    const history=await (await page.request.get(path+'/history')).json();
+    expect(history.items).toHaveLength(2);
+  }finally{await other.close();}
+});
+
 test('lost update response preserves edits and recovers the committed draft without duplicate revisions',async({page})=>{
   await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-draft-browser');
   await page.getByLabel('Пароль').fill(password);await page.getByRole('button',{name:'Войти',exact:true}).click();

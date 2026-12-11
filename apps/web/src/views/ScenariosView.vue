@@ -161,7 +161,13 @@ watch([()=>originTarget.data.value,isNew],([target,newScenario])=>{
   initializedTarget.value=originTargetId.value;confirmed.value=false;dirty.value=false;
 },{immediate:true});
 async function reload(){
-  error.value='';const r=await current.refetch();if(r.data){hydrate(r.data);conflict.value=false;}else error.value='Не удалось загрузить редакцию.';
+  if(busy.value)return;
+  busy.value=true;error.value='';
+  try{
+    const r=await current.refetch();
+    if(r.isSuccess&&r.data){hydrate(r.data);conflict.value=false;}
+    else error.value='Не удалось загрузить редакцию. Правки остались в форме. Повторите загрузку.';
+  }finally{busy.value=false;}
 }
 function applyRoles(slot:'A'|'B',rows:RoleMember[]){
   editedLineup[slot]=true;
