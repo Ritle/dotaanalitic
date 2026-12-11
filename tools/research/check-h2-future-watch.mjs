@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {mkdir,readdir,readFile,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createDatabase, PandaScoreQuotaRepository} from '../../packages/db/dist/index.js';
@@ -63,9 +63,47 @@ async function page(read, url, deadline, now) {
   return {rows, fetched, receipt:{url,fetchedAt,items:rows.length,sha256:sha(bytes)}};
 }
 
+const catalogueLifetime=24*60*60*1000;
+
+function incompleteCatalogue(reason,latest) {
+  return {status:'incomplete',reason,catalogueCheckedAt:latest?.report.checkedAt,
+    message:'Обновите локальный каталог DreamLeague 31 командой check-dl31-catalogs.mjs.',registrationPerformed:false};
+}
+
+async function newestCatalogue(directory,now) {
+  let entries;
+  try { entries=await readdir(directory,{withFileTypes:true}); }
+  catch (error) { if (error.code!=='ENOENT') throw error; entries=[]; }
+  let latest,conflict=false;
+  for (const entry of entries) {
+    if (!entry.isDirectory() || !entry.name.startsWith('dl31-catalog-')) continue;
+    const path=join(directory,entry.name,'report.json');
+    let bytes,report;
+    try { bytes=await readFile(path); report=JSON.parse(bytes); }
+    catch (error) { if (error.code==='ENOENT' || error instanceof SyntaxError) continue; throw error; }
+    const checkedAt=instant(report?.checkedAt);
+    if (report?.format!=='dl31-catalog-precheck-v1' || !Number.isFinite(checkedAt) || checkedAt>now) continue;
+    if (!latest || checkedAt>latest.checkedAt) {
+      latest={bytes,report,path,checkedAt};
+      conflict=false;
+    } else if (checkedAt===latest.checkedAt) {
+      if (!bytes.equals(latest.bytes)) conflict=true;
+      else if (path<latest.path) latest.path=path;
+    }
+  }
+  if (!latest) return incompleteCatalogue('catalogue_missing');
+  if (now-latest.checkedAt>catalogueLifetime) return incompleteCatalogue('catalogue_stale',latest);
+  if (conflict) return incompleteCatalogue('catalogue_conflict',latest);
+  for (const key of ['valve','opendota','editions']) {
+    const source=latest.report.sources?.[key];
+    if (!source || source.error || !Array.isArray(source.ids)) return incompleteCatalogue('catalogue_incomplete',latest);
+  }
+  return latest;
+}
+
 function dl31Edition(report, now) {
   const checkedAt = instant(report.checkedAt);
-  if (report.format !== 'dl31-catalog-precheck-v1' || !(checkedAt <= now && now-checkedAt <= 86400000)) return null;
+  if (report.format !== 'dl31-catalog-precheck-v1' || !(checkedAt <= now && now-checkedAt <= catalogueLifetime)) return null;
   const {sources} = report;
   if (!sources || !['valve','opendota','editions'].every(key => Array.isArray(sources[key]?.ids)) ||
       !hasCatalogCandidates(sources)) return null;
@@ -149,18 +187,23 @@ export async function checkH2FutureWatch({read, dl31Catalogue, documents={}, now
 }
 
 export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=readUpcomingExclusionInputs,
-  loadCurrentSources=loadScreenSources,directory='.tools/h2-readiness'}) {
+  loadCurrentSources=loadScreenSources,directory='.tools/h2-readiness',catalogueDirectory='.tools'}) {
   const readiness=args[0]==='readiness';
-  const [cataloguePath,organizerDirectory]=readiness ? args.slice(1,3) : [args[0],args[2]];
-  let [sharedPath,sharedSha]=args.slice(3);
+  const inputs=args.slice(1);
+  const autoCatalogue=readiness && (inputs.length===1 || inputs.length===3);
+  if (autoCatalogue) inputs.unshift(null);
+  const [cataloguePath,organizerDirectory]=readiness ? inputs : [args[0],args[2]];
+  let [sharedPath,sharedSha]=inputs.slice(2);
   const output=args[1];
-  assert(readiness ? cataloguePath && organizerDirectory && (args.length===3 ||
-    (args.length===5 && sharedPath && /^[a-f0-9]{64}$/.test(sharedSha)))
+  assert(readiness ? (autoCatalogue || cataloguePath) && organizerDirectory && (inputs.length===2 ||
+    (inputs.length===4 && sharedPath && /^[a-f0-9]{64}$/.test(sharedSha)))
     : cataloguePath && /^\.tools\/[a-zA-Z0-9_-]+\.json$/.test(output??'') && args.length<=3,
-    'usage: check-h2-future-watch DL31_CATALOGUE_REPORT .tools/NEW_REPORT.json [ORGANIZERS] | readiness DL31_CATALOGUE_REPORT ORGANIZERS [SHARED_SNAPSHOT SHARED_SHA]');
-  const [bytes,documents]=await Promise.all([readFile(cataloguePath),
+    'usage: check-h2-future-watch DL31_CATALOGUE_REPORT .tools/NEW_REPORT.json [ORGANIZERS] | readiness [DL31_CATALOGUE_REPORT] ORGANIZERS [SHARED_SNAPSHOT SHARED_SHA]');
+  const selected=autoCatalogue ? await newestCatalogue(catalogueDirectory,now()) : null;
+  if (selected?.status==='incomplete') return selected;
+  const [bytes,documents]=await Promise.all([selected?.bytes??readFile(cataloguePath),
     organizerDirectory ? readOrganizerDocuments(organizerDirectory) : {}]);
-  if (readiness && args.length===3) {
+  if (readiness && !sharedPath) {
     const current=await loadCurrentSources(true);
     if (current.reason || !current.registry) return {status:'incomplete',reason:current.reason??'registry_unavailable',
       message:'Не удалось получить проверенный список исключений из общего реестра.',registrationPerformed:false};
@@ -168,6 +211,7 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
     sharedPath=h2SourceArchivePath(sharedSha);
   }
   const exclusions=readiness ? await loadExclusions(sharedPath,sharedSha,now()) : null;
+  if (selected && now()-selected.checkedAt>catalogueLifetime) return incompleteCatalogue('catalogue_stale',selected);
   const report={...await checkH2FutureWatch({dl31Catalogue:JSON.parse(bytes),documents,now,read}),dl31CatalogueSha256:sha(bytes)};
   const watchBytes=Buffer.from(JSON.stringify(report,null,2)+'\n');
   const digest=sha(watchBytes);
@@ -187,6 +231,8 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
   await publishArchiveBytes(watchPath,watchBytes);
   await publishArchiveBytes(summaryPath,summaryBytes);
   return {...result,summaryPath,summarySha256,registryPath:sharedPath,registrySha256:sharedSha,
+    ...(selected ? {cataloguePath:selected.path,catalogueCheckedAt:selected.report.checkedAt,catalogueSha256:sha(bytes),
+      catalogueValidThrough:new Date(selected.checkedAt+catalogueLifetime).toISOString()} : {}),
     status:summary.status,remaining:summary.remaining};
 }
 

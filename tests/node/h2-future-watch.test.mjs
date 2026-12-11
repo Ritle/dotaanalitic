@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {mkdtemp,readFile,readdir,rm,writeFile} from 'node:fs/promises';
+import {mkdir,mkdtemp,readFile,readdir,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {checkH2FutureWatch,runH2WatchCommand} from '../../tools/research/check-h2-future-watch.mjs';
@@ -33,6 +33,52 @@ test('empty stage pages do not trigger match requests',async()=>{
   assert.deepEqual(requested,['/dota2/tournaments','/dota2/tournaments']);
   assert(report.reviews.every(r=>r.status==='no_provider_stage_candidates' && !r.registrationAllowed));
   assert.equal(report.targetOutcomesRequested,false);
+});
+
+test('automatic readiness selects by observation time, accepts the 24h boundary and reports when to refresh',async(t)=>{
+  const root=await mkdtemp(join(tmpdir(),'h2-catalogue-selection-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const args=['readiness',root], start=now();
+  let timestamp=start, registryReads=0, providerReads=0;
+  const options={directory:join(root,'ready'),catalogueDirectory:root,now:()=>timestamp,
+    loadCurrentSources:async()=>{registryReads++;return {registry:Buffer.from('{}')};},
+    loadExclusions:async()=>({inventories:[{pandaScoreMeetingIds:[]}]}),
+    read:async()=>{providerReads++;return {...received([]),fetchedAt:new Date(timestamp).toISOString()};}};
+  async function save(suffix,age,overrides={}) {
+    const directory=join(root,'dl31-catalog-'+suffix);
+    await mkdir(directory,{recursive:true});
+    const bytes=JSON.stringify({...catalogue(),checkedAt:new Date(start-age).toISOString(),...overrides});
+    const path=join(directory,'report.json');
+    await writeFile(path,bytes);
+    return {path,digest:sha(bytes)};
+  }
+  await save('future',-3600000);
+  assert.equal((await runH2WatchCommand(args,options)).reason,'catalogue_missing');
+  await save('old',86400001);
+  assert.equal((await runH2WatchCommand(args,options)).reason,'catalogue_stale');
+  assert.equal(registryReads,0);
+  assert.equal(providerReads,0);
+  const latest=await save('valid',86400000);
+  await save('written-afterwards',86401000);
+  const ready=await runH2WatchCommand(args,options);
+  assert.equal(ready.cataloguePath,latest.path);
+  assert.equal(ready.catalogueValidThrough,new Date(start).toISOString());
+  assert.equal(ready.catalogueSha256,latest.digest);
+  assert.equal(JSON.parse(await readFile(ready.path)).dl31CatalogueSha256,latest.digest);
+  assert.equal(registryReads,1);
+  assert.equal(providerReads,2);
+  timestamp++;
+  assert.equal((await runH2WatchCommand(args,options)).reason,'catalogue_stale');
+  await save('recent-error',2000,{sources:{...catalogue().sources,valve:{error:'HTTP_503'}}});
+  assert.equal((await runH2WatchCommand(args,options)).reason,'catalogue_incomplete');
+  await save('recent-success',2000);
+  assert.equal((await runH2WatchCommand(args,options)).reason,'catalogue_conflict');
+  assert.equal(registryReads,1);
+  assert.equal(providerReads,2);
+  const newer=await save('newer',1000);
+  const pinned=await runH2WatchCommand([...args,'shared.json',sha('shared')],options);
+  assert.equal(pinned.cataloguePath,newer.path);
+  assert.equal(registryReads,1);
 });
 
 test('FISSURE only reads not-started fixtures and does not promote provider clocks to verified starts',async()=>{
