@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from test_conditional_future_evaluate import fixture
@@ -25,6 +26,42 @@ def coverage_fixture(denominator):
 
 
 class DreamLeague31MetricTests(unittest.TestCase):
+    def test_series_floor_alone_blocks_a_positive_signal_at_full_coverage(self):
+        baseline = None
+        # Same 60 maps, inputs and labels. Only the grouping into complete BO2s and BO3s changes.
+        for lengths, expected, reasons in (
+            ([3] * 12 + [2] * 12, 'insufficient', ['SERIES_BELOW_25']),
+            ([3] * 10 + [2] * 15, 'criteria_met', []),
+        ):
+            with self.subTest(series=len(lengths)):
+                data = fixture(60)
+                bundle = data['bundle']
+                series_keys = [json.dumps(['opendota', str(number)], separators=(',', ':'))
+                               for number, length in enumerate(lengths, 1) for _ in range(length)]
+                self.assertEqual(len(series_keys), 60)
+                for block in bundle.values():
+                    for row, key in zip(block['rows'], series_keys):
+                        row['seriesKey'] = key
+                bundle['cohort']['counts']['pairedSeries'] = len(lengths)
+
+                result = reduce_bundle(bundle, data['artifact'])
+                self.assertEqual(result['counts']['pairedMaps'], 60)
+                self.assertEqual(result['counts']['verifiedProDenominator'], 60)
+                self.assertEqual(result['counts']['pairedSeries'], len(lengths))
+                self.assertEqual(result['coverage'], 1)
+                self.assertTrue(result['scoringPerformed'])
+                self.assertEqual(result['status'], expected)
+                self.assertEqual(result['dataReasons'], reasons)
+                self.assertEqual(result['metricReasons'], [])
+                for values in result['metrics'].values():
+                    self.assertEqual(values['series'], len(lengths))
+                metrics = {variant: {key: value for key, value in values.items() if key != 'series'}
+                           for variant, values in result['metrics'].items()}
+                if baseline is None:
+                    baseline = metrics
+                else:
+                    self.assertEqual(metrics, baseline)
+
     def test_paired_coverage_blocks_a_positive_signal_even_when_all_metrics_pass(self):
         baseline = None
         for denominator, expected in ((160, 'insufficient'), (101, 'insufficient'),
