@@ -45,7 +45,7 @@ export function verifyDl30ReviewTime(membership,recordedAt) {
   assert(Date.parse(recordedAt)>=Date.parse(policy.captureEndsBefore) && Date.parse(recordedAt)<=Date.now(),'outside_closed_review');
 }
 
-export async function prepareEnrollment(membership,archive,template) {
+export async function reviewEnrollment(membership,archive,template) {
   const {verifyConditionalEnrollment} = await import('./conditional-enrollment.mjs');
   const enrolled = enrolledSeries(membership), targetIds = membership.mapIds;
   assert.deepEqual([...targetIds].sort(),[...archive.targetMapIds].sort(),'archive_target_scope_mismatch');
@@ -76,7 +76,11 @@ export async function prepareEnrollment(membership,archive,template) {
         String(native.match_id)===matchId,'source_detail_mismatch');
     }
   }
-  return input;
+  return {input,review};
+}
+
+export async function prepareEnrollment(membership,archive,template) {
+  return (await reviewEnrollment(membership,archive,template)).input;
 }
 
 export async function prepareFiles(args) {

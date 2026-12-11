@@ -48,3 +48,23 @@ node --env-file=.env tools/research/export-dl30-h2-archive.mjs $membership $memb
 В выводе команды `output` и `sha256` — значения для `$archive` и `$archiveSha` на следующем шаге. При повторе используйте те же время и входные файлы. Если содержимое БД изменилось и результат отличается, существующий файл защищён от перезаписи.
 
 Для воспроизведения проверки задайте `H2_TEST_DATABASE_URL` с адресом тестового PostgreSQL и запустите `node --test tests/research/dl30-h2-archive.integration.test.mjs`. Сценарий создаёт временные таблицы в одной транзакции. Без этой переменной выполняется только проверка, что CLI отклоняет ранний запуск и подмену файла до обращения к БД.
+
+### Как собрать список сыгранных серий без ручного шаблона
+
+После экспорта карт выполните из корня проекта следующую команду. Она создаёт готовый вход `conditional-enrollment-input-v1` для дополнительной выборки плей-офф DL30.
+
+```powershell
+node tools/research/build-dl30-h2-enrollment.mjs $membership $membershipSha $archive $archiveSha $graph $graphSha $page $pageSha $inventory $inventorySha .tools/dl30-h2-enrollment.json
+```
+
+- `$graph` — путь к квитанции `receipt-*.json` сборщика Valve с `kind=graph` для лиги 20635. Рядом должен лежать исходный файл `<bodySha256>.body`.
+- `$page` — сохранённая запись OpenDota в формате `EvaluationDiscoveryEntry` для `/leagues/20635/matches`. В ней нужны исходный текст ответа, его SHA-256, время получения, endpoint, sequence и статус `captured`. Обе страницы должны быть получены после закрытия окна.
+- `$inventory` — закреплённый список ранее раскрытых карт и серий с массивами строковых ID `mapIds`, `openDotaSeriesIds`, `pandaScoreMeetingIds`. Для каждого файла используйте его сохранённую SHA-256.
+
+Команда сверяет порядок карт в сетке Valve, проверяет их присутствие на странице OpenDota и сопоставляет с архивом по ID карты. Время завершения серии берётся по последней сыгранной карте. Ожидающие слоты остаются в `pendingSlots`. Полная страница OpenDota сохраняется во входе, чтобы последующая проверка видела и карты вне списка подготовленных целей.
+
+Сохраните JSON из вывода команды вместе с архивом. В `sources` записаны SHA-256 всех пяти входов. Поле `maps` показывает число подготовленных карт, `eligibleMaps` — сколько прошло проверку зачисления. При `denominatorComplete: false` смотрите `reasons` и `pendingSlots`. Для сохранения подробного отчёта передайте выходной путь и SHA в штатную команду.
+
+```powershell
+node tools/research/conditional-enrollment-files.mjs build .tools/dl30-h2-enrollment.json $enrollmentSha $archive $archiveSha .tools/dl30-h2-review
+```
