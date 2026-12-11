@@ -3,7 +3,7 @@ import test from 'node:test';
 import {mkdir,mkdtemp,readFile,readdir,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {checkH2FutureWatch,runH2WatchCommand} from '../../tools/research/check-h2-future-watch.mjs';
+import {checkH2FutureWatch,runH2WatchCommand,runH2ScheduleCycle} from '../../tools/research/check-h2-future-watch.mjs';
 import {organizerScheduleFixture} from '../fixtures/h2-organizer-schedules.mjs';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
 import {h2SourceArchivePath} from '../../tools/research/h2-screen-sources.mjs';
@@ -33,6 +33,46 @@ test('empty stage pages do not trigger match requests',async()=>{
   assert.deepEqual(requested,['/dota2/tournaments','/dota2/tournaments']);
   assert(report.reviews.every(r=>r.status==='no_provider_stage_candidates' && !r.registrationAllowed));
   assert.equal(report.targetOutcomesRequested,false);
+});
+
+test('schedule collector distinguishes a successful empty poll, a partial provider failure and unavailable inputs',async t=>{
+  const root=await mkdtemp(join(tmpdir(),'h2-feed-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const directory=join(root,'dl31-catalog-fixture');
+  await mkdir(directory);
+  await writeFile(join(directory,'report.json'),JSON.stringify(catalogue()));
+  const options={directory:join(root,'reports'),catalogueDirectory:root,now,read:async()=>received([]),
+    loadCurrentSources:async()=>({registry:Buffer.from('{}')}),
+    loadExclusions:async()=>({inventories:[{pandaScoreMeetingIds:[]}]})};
+  const cycle=()=>runH2ScheduleCycle(root,args=>runH2WatchCommand(args,options));
+  const waiting=await cycle();
+  assert.equal(waiting.exitCode,0);
+  assert.equal(waiting.report.status,'awaiting_publication');
+  assert.equal(JSON.parse(await readFile(waiting.report.summaryPath)).status,'schedule_unconfirmed');
+  const withOnePublished={status:'schedule_unconfirmed',reviews:[
+    {key:'fissure-2027-january',status:'provider_schedule_pending_official_crosscheck',organizerStatus:'schedule_matches'},
+    {key:'dreamleague-31',status:'provider_schedule_pending_official_crosscheck',organizerStatus:'dates_only'}]};
+  assert.equal((await runH2ScheduleCycle(root,async()=>withOnePublished)).report.status,'awaiting_publication');
+  withOnePublished.reviews[1].organizerStatus='schedule_disagrees';
+  assert.deepEqual(await runH2ScheduleCycle(root,async()=>withOnePublished),{exitCode:0,report:withOnePublished});
+  options.read=async url=>{
+    if (new URL(url).searchParams.get('range[begin_at]').startsWith('2027-01-19')) {
+      throw Object.assign(new Error('synthetic provider failure'),{code:'HTTP_503'});
+    }
+    return received([]);
+  };
+  const failed=await cycle();
+  assert.equal(failed.exitCode,1);
+  assert.equal(failed.report.status,'source_check_incomplete');
+  assert.equal(failed.report.readinessStatus,'schedule_unconfirmed');
+  assert.deepEqual(failed.report.reviews.map(row=>[row.key,row.error]),[
+    ['fissure-2027-january',undefined],['dreamleague-31','HTTP_503']]);
+  options.loadCurrentSources=async()=>({reason:'registry_unavailable'});
+  const missing=await cycle();
+  assert.equal(missing.exitCode,2);
+  assert.equal(missing.report.reason,'registry_unavailable');
+  const thrown=await runH2ScheduleCycle(root,async()=>{throw new Error('private input');});
+  assert.deepEqual(thrown,{exitCode:1,report:{status:'h2_check_failed',reason:'watch_failed'}});
 });
 
 test('automatic readiness selects by observation time, accepts the 24h boundary and reports when to refresh',async(t)=>{

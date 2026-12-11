@@ -4,10 +4,25 @@ import {createDatabase,sql,collectSharedSchedulePage,PandaScoreQuotaRepository} 
 import {PandaScoreClient} from '../../packages/ingestion/dist/pandascore/client.js';
 import {DurablePandaScoreBudget} from '../../packages/ingestion/dist/pandascore/budget.js';
 
-const db=createDatabase('postgresql://dota-schedule@localhost/dota_operations_stage?host=%2Fvar%2Frun%2Fpostgresql');
+let db;
 try {
   const [mode,...extra]=process.argv.slice(2);
-  if(extra.length||!['check','collect'].includes(mode))throw Error('usage');
+  if(mode==='h2-readiness'){
+    if(extra.length!==1 || !extra[0])throw Error('usage');
+    // The local checkout supplies H2 and its evidence files. The deployed feed bundle runs check/collect.
+    const {runH2ScheduleCycle}=await import(new URL('./check-h2-future-watch.mjs',import.meta.url));
+    const {exitCode,report}=await runH2ScheduleCycle(extra[0]);
+    console.log(JSON.stringify(report));
+    process.exitCode=exitCode;
+  } else {
+    if(extra.length||!['check','collect'].includes(mode))throw Error('usage');
+    db=createDatabase('postgresql://dota-schedule@localhost/dota_operations_stage?host=%2Fvar%2Frun%2Fpostgresql');
+    await runScheduleFeed(mode,db);
+  }
+} catch {console.error('schedule_feed_failed');process.exitCode=1;}
+finally {await db?.destroy();}
+
+async function runScheduleFeed(mode,db) {
   if(mode==='check'){
     const result=await sql`SELECT current_user AS identity,current_database() AS database,
     (SELECT count(*)::int FROM schedule_feed.pages) AS pages,
@@ -24,5 +39,4 @@ try {
     console.log(JSON.stringify(result));
     if(!['published','busy','cooldown'].includes(result.status))process.exitCode=1;
   }
-} catch {console.error('schedule_feed_failed');process.exitCode=1;}
-finally {await db.destroy();}
+}

@@ -252,27 +252,55 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
   await mkdir(directory,{recursive:true});
   await publishArchiveBytes(watchPath,watchBytes);
   await publishArchiveBytes(summaryPath,summaryBytes);
-  return {...result,summaryPath,summarySha256,registryPath:sharedPath,registrySha256:sharedSha,
+  const reviews=result.reviews.map(row=>({...row,organizerStatus:summary.editions.find(edition=>edition.schedule.key===row.key).schedule.status}));
+  return {...result,reviews,summaryPath,summarySha256,registryPath:sharedPath,registrySha256:sharedSha,
     ...(selected ? {cataloguePath:selected.path,catalogueRefreshAttempted:refreshed,catalogueCheckedAt:selected.report.checkedAt,catalogueSha256:sha(bytes),
       catalogueValidThrough:new Date(selected.checkedAt+catalogueLifetime).toISOString()} : {}),
     status:summary.status,remaining:summary.remaining};
 }
 
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+async function runLocalH2Watch(args) {
   const url = new URL(process.env.DATABASE_URL);
   const token=process.env.PANDASCORE_API_TOKEN?.trim();
   assert(['127.0.0.1','localhost','[::1]'].includes(url.hostname) && token,'local quota DB and PandaScore token required');
   const db=createDatabase(url.href);
   try {
     const budget=new DurablePandaScoreBudget(new PandaScoreQuotaRepository(db));
-    const result=await runH2WatchCommand(process.argv.slice(2),{
+    return await runH2WatchCommand(args,{
       read:(url,deadline)=>requestSource(url,(target,options)=>{
         const remaining = deadline-Date.now();
         assert(remaining > 0,'watch_deadline_reached');
         return fetch(target,{...options,signal:AbortSignal.any([options.signal,AbortSignal.timeout(Math.min(25000,remaining))])});
       },{Authorization:'Bearer '+token},budget)});
-    console.log(JSON.stringify(result));
-    if (result.status==='incomplete') process.exitCode=2;
-    else if (result.reviews.some(r=>r.status==='source_check_incomplete')) process.exitCode=1;
   } finally {await db.destroy();}
+}
+
+function watchExitCode(result) {
+  if (result.status==='incomplete') return 2;
+  return result.reviews.some(row=>row.status==='source_check_incomplete') ? 1 : 0;
+}
+
+export async function runH2ScheduleCycle(organizers,runWatch=runLocalH2Watch) {
+  try {
+    const report=await runWatch(['readiness',organizers]);
+    const exitCode=watchExitCode(report);
+    if (exitCode===1) return {exitCode,report:{...report,status:'source_check_incomplete',readinessStatus:report.status}};
+    if (report.status==='schedule_unconfirmed' && report.reviews.length===windows.length && report.reviews.every(row=>{
+      if (['no_provider_stage_candidates','no_future_match_rows'].includes(row.status)) return true;
+      return row.status==='provider_schedule_pending_official_crosscheck' &&
+        ['dates_only','partial','schedule_matches','times_match_teams_pending'].includes(row.organizerStatus);
+    })) {
+      return {exitCode,report:{...report,status:'awaiting_publication',readinessStatus:report.status}};
+    }
+    return {exitCode,report};
+  } catch (error) {
+    const reason=typeof error?.code==='string' && /^[A-Z0-9_]{1,60}$/.test(error.code) ? error.code : 'watch_failed';
+    return {exitCode:1,report:{status:'h2_check_failed',reason}};
+  }
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const result=await runLocalH2Watch(process.argv.slice(2));
+  console.log(JSON.stringify(result));
+  process.exitCode=watchExitCode(result);
 }
