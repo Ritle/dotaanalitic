@@ -3,7 +3,7 @@ import test from 'node:test';
 import {mkdir,mkdtemp,readFile,readdir,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {checkH2FutureWatch,runH2WatchCommand,runH2ScheduleCycle} from '../../tools/research/check-h2-future-watch.mjs';
+import {checkDl31EditionRoute,checkH2FutureWatch,runH2WatchCommand,runH2ScheduleCycle} from '../../tools/research/check-h2-future-watch.mjs';
 import {organizerScheduleFixture} from '../fixtures/h2-organizer-schedules.mjs';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
 import {h2SourceArchivePath} from '../../tools/research/h2-screen-sources.mjs';
@@ -272,6 +272,27 @@ function organizerWindowFixture(at='2027-01-08T10:00:00Z') {
   return {watch,documents,dl31Catalogue,calls,read,now:()=>timestamp,setTime:value=>{timestamp=Date.parse(value);}};
 }
 
+test('DL31 route checks only the first HTTP response and distinguishes the generic redirect from a publication signal',async()=>{
+  for (const [status,location,expected] of [
+    [301,'https://pro.eslgaming.com/dreamleague','generic_redirect'],[302,'/dreamleague/','generic_redirect'],
+    [307,'https://another.example/dreamleague','review_event_page'],[301,'/dreamleague/events/31','review_event_page'],
+    [200,null,'review_event_page'],[301,null,'source_unavailable'],[429,null,'source_unavailable'],[503,null,'source_unavailable'],
+  ]) {
+    let calls=0,cancels=0;
+    const result=await checkDl31EditionRoute(5000,async(url,options)=>{
+      calls++;
+      assert.equal(url,'https://pro.eslgaming.com/dreamleague/season31/');
+      assert.equal(options.redirect,'manual');
+      return {status,headers:new Headers(location ? {location} : {}),body:{cancel:async()=>{cancels++;}}};
+    });
+    assert.equal(result.status,expected);
+    assert.equal(result.httpStatus,status);
+    assert.equal(calls,1);
+    assert.equal(cancels,1);
+  }
+  assert.equal((await checkDl31EditionRoute(50,async()=>{throw Error('offline');})).status,'source_unavailable');
+});
+
 test('periodic readiness reports changed, unavailable and late organizer observations independently of provider evidence',async t=>{
   const root=await mkdtemp(join(tmpdir(),'h2-cycle-pages-'));
   t.after(()=>rm(root,{recursive:true,force:true}));
@@ -282,8 +303,8 @@ test('periodic readiness reports changed, unavailable and late organizer observa
     await writeFile(join(root,key+'.review.json'),JSON.stringify(doc.review));
     await writeFile(join(root,key+'.source'),doc.bytes);
   }
-  const run=checkPage=>runH2ScheduleCycle(root,()=>runH2WatchCommand(['readiness',catalogue,root],{
-    directory:join(root,'results'),read:input.read,now:input.now,checkPage,
+  const run=(checkPage,checkEditionRoute)=>runH2ScheduleCycle(root,()=>runH2WatchCommand(['readiness',catalogue,root],{
+    directory:join(root,'results'),read:input.read,now:input.now,checkPage,checkEditionRoute,
     loadCurrentSources:async()=>({registry:Buffer.from('{}')}),
     loadExclusions:async()=>({inventories:[{pandaScoreMeetingIds:[]}]}),
   }));
@@ -316,12 +337,28 @@ test('periodic readiness reports changed, unavailable and late organizer observa
   const missingPython=await run(async()=>{throw Error('interpreter missing');});
   assert.equal(missingPython.exitCode,1);
   assert(missingPython.report.organizerPages.pages.every(r=>r.status==='checker_unavailable'));
+  for (const [status,expected,code] of [['generic_redirect','planned_capacity_possible',0],
+    ['review_event_page','organizer_review_required',0],['source_unavailable','organizer_check_incomplete',1]]) {
+    let calls=0;
+    const direct=await run(async(_dir,key)=>row(key,'section_unchanged'),async()=>{calls++;return {status};});
+    assert.equal(calls,1);
+    assert.equal(direct.report.organizerPages.pages[0].editionRouteStatus,undefined);
+    assert.equal(direct.report.organizerPages.pages[1].editionRouteStatus,status);
+    assert.equal(direct.report.status,expected);
+    assert.equal(direct.exitCode,code);
+  }
+  const withoutCard=await run(async()=>{throw Error('offline');},async()=>({status:'review_event_page'}));
+  assert.equal(withoutCard.exitCode,1);
+  assert.deepEqual(withoutCard.report.organizerPages.pages[1],{key:'dreamleague-31',status:'checker_unavailable',
+    editionRouteStatus:'review_event_page'});
+  const evidence=JSON.parse(await readFile(withoutCard.report.organizerPages.path));
+  assert.equal(evidence.pages[1].editionRoute.status,'review_event_page');
   let requests=0;
   const late=await run(async(_dir,key)=>{
     requests++;
     input.setTime('2027-01-09T12:00:00Z');
     return row(key,'section_changed');
-  });
+  },async()=>assert.fail('edition route requested after cutoff'));
   assert.equal(requests,1);
   assert.equal(late.report.status,'organizer_window_closed');
   assert(late.report.organizerPages.pages.every(r=>r.status==='watch_deadline_reached'));

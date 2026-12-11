@@ -156,7 +156,34 @@ async function checkOrganizerPage(directory,key,timeout) {
   return report.pages[0];
 }
 
-async function organizerPageReport(directory,documents,checkPage,now) {
+export async function checkDl31EditionRoute(timeout,request=fetch) {
+  const url='https://pro.eslgaming.com/dreamleague/season31/';
+  const home='https://pro.eslgaming.com/dreamleague';
+  const observation={url,status:'source_unavailable'};
+  try {
+    const response=await request(url,{redirect:'manual',signal:AbortSignal.timeout(Math.min(timeout,12000)),
+      headers:{Accept:'text/html','User-Agent':'Dota2ProAnalytics/1.0'}});
+    observation.httpStatus=response.status;
+    await response.body?.cancel();
+    if (response.status===200) observation.status='review_event_page';
+    const location=response.headers.get('location');
+    if ([301,302,303,307,308].includes(response.status) && location) {
+      const target=new URL(location,url).href;
+      if (target===home || target===home+'/') {
+        observation.status='generic_redirect';
+        observation.redirectTo=target;
+      } else {
+        observation.status='review_event_page';
+        observation.redirectSha256=sha(target);
+      }
+    }
+  } catch {
+    // Keep an incomplete observation if the request times out or the Location is invalid.
+  }
+  return {...observation,checkedAt:new Date().toISOString()};
+}
+
+async function organizerPageReport(directory,documents,checkPage,now,checkEditionRoute) {
   const official=organizerWindow(documents,now());
   const pages=await Promise.all(windows.map(async window=>{
     const key=window.key;
@@ -164,16 +191,25 @@ async function organizerPageReport(directory,documents,checkPage,now) {
     const remaining=deadline-now();
     const closed={key,status:'watch_deadline_reached'};
     if (remaining<=0) return closed;
-    try {
-      const page=await checkPage(directory,key,Math.min(25000,remaining));
-      if (now()>=deadline) return closed;
-      if (!documents[key] || page.reviewedSha256!==documents[key].review.sourceSha256) {
-        return {key,status:'invalid_reference'};
+    const timeout=Math.min(25000,remaining);
+    async function readCard() {
+      try {
+        const page=await checkPage(directory,key,timeout);
+        if (!documents[key] || page.reviewedSha256!==documents[key].review.sourceSha256) {
+          return {key,status:'invalid_reference'};
+        }
+        return page;
+      } catch {
+        return {key,status:'checker_unavailable'};
       }
-      return page;
-    } catch {
-      return now()>=deadline ? closed : {key,status:'checker_unavailable'};
     }
+    const [page,editionRoute]=await Promise.all([
+      readCard(),
+      key==='dreamleague-31' && documents[key] && checkEditionRoute && now()<deadline
+        ? checkEditionRoute(Math.min(timeout,deadline-now())) : undefined,
+    ]);
+    if (now()>=deadline) return closed;
+    return editionRoute ? {...page,editionRoute} : page;
   }));
   return {format:'h2-organizer-cycle-v1',checkedAt:new Date(now()).toISOString(),pages};
 }
@@ -239,7 +275,7 @@ export async function checkH2FutureWatch({read, dl31Catalogue, documents={}, now
 
 export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=readUpcomingExclusionInputs,
   loadCurrentSources=loadScreenSources,directory='.tools/h2-readiness',catalogueDirectory='.tools',
-  refreshCatalogue=collectDl31Catalogue,checkPage}) {
+  refreshCatalogue=collectDl31Catalogue,checkPage,checkEditionRoute}) {
   const readiness=args[0]==='readiness';
   const inputs=args.slice(1);
   const autoCatalogue=readiness && (inputs.length===1 || inputs.length===3);
@@ -303,13 +339,13 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
   await publishArchiveBytes(summaryPath,summaryBytes);
   let organizerPages;
   if (checkPage) {
-    const observation=await organizerPageReport(organizerDirectory,documents,checkPage,now);
+    const observation=await organizerPageReport(organizerDirectory,documents,checkPage,now,checkEditionRoute);
     const evidence=Buffer.from(JSON.stringify({...observation,summarySha256},null,2)+'\n');
     const sha256=sha(evidence);
     const path=join(directory,'organizers-'+sha256+'.json');
     await publishArchiveBytes(path,evidence);
-    organizerPages={path,sha256,pages:observation.pages.map(({key,status,linkedPage})=>({
-      key,status,...(linkedPage && {linkedPageStatus:linkedPage.status}),
+    organizerPages={path,sha256,pages:observation.pages.map(({key,status,linkedPage,editionRoute})=>({
+      key,status,...(linkedPage && {linkedPageStatus:linkedPage.status}),...(editionRoute && {editionRouteStatus:editionRoute.status}),
     }))};
   }
   const reviews=result.reviews.map(row=>({...row,organizerStatus:summary.editions.find(edition=>edition.schedule.key===row.key).schedule.status}));
@@ -347,16 +383,16 @@ function watchExitCode(result) {
 
 export async function runH2ScheduleCycle(organizers,runWatch=runLocalH2Watch) {
   try {
-    const report=await runWatch(['readiness',organizers],{checkPage:checkOrganizerPage});
+    const report=await runWatch(['readiness',organizers],{checkPage:checkOrganizerPage,checkEditionRoute:checkDl31EditionRoute});
     const exitCode=watchExitCode(report);
     if (exitCode===1) return {exitCode,report:{...report,status:'source_check_incomplete',readinessStatus:report.status}};
     const pages=report.organizerPages?.pages ?? [];
     if (pages.some(row=>['invalid_reference','source_unavailable','checker_unavailable'].includes(row.status)
-      || row.linkedPageStatus==='source_unavailable')) {
+      || row.linkedPageStatus==='source_unavailable' || row.editionRouteStatus==='source_unavailable')) {
       return {exitCode:1,report:{...report,status:'organizer_check_incomplete',readinessStatus:report.status}};
     }
     if (pages.some(row=>['section_changed','review_layout','review_redirect'].includes(row.status)
-      || row.linkedPageStatus==='review_event_page')) {
+      || row.linkedPageStatus==='review_event_page' || row.editionRouteStatus==='review_event_page')) {
       return {exitCode,report:{...report,status:'organizer_review_required',readinessStatus:report.status}};
     }
     if (pages.some(row=>row.status==='watch_deadline_reached')) {
