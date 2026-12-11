@@ -1,0 +1,33 @@
+{
+  "format": "dl30-h2-database-preflight-v1",
+  "checkedAt": "2026-12-11T16:06:06.193620Z",
+  "host": "188.120.244.4",
+  "database": "dota_operations_stage",
+  "testedRole": "dota_registry_pc1",
+  "requiredColumns": 36,
+  "missingColumns": [],
+  "outcomeFunction": "verify_training_outcome(bigint,timestamp with time zone,text)",
+  "outcomeFunctionPresent": true,
+  "missingSelect": [
+    "app_users",
+    "journal_provider_result_receipts",
+    "leagues",
+    "matches",
+    "match_players",
+    "provider_ingest_receipts",
+    "series"
+  ],
+  "playoffServices": {
+    "dota-dl30-playoff-capture.service": "not-found",
+    "dota-dl30-playoff-audit.service": "not-found"
+  },
+  "playoffWorkingDirectoryPresent": false,
+  "playoffEnvironmentFilesPresent": false,
+  "collectorLocationAccordingToHandoff": "PC2",
+  "pc2DatabaseConnectionVerified": false,
+  "r4PresentInRegistry": false,
+  "r4RequestPresentInRegistry": true,
+  "outcomeRowsRead": false,
+  "deploymentPerformed": false,
+  "status": "awaiting_pc2_database_preflight"
+}
