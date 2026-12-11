@@ -5,6 +5,8 @@ import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import {buildFromPages} from '../../tools/research/build-dl30-h2-enrollment.mjs';
+import {prepareFromRegistry} from '../../tools/research/prepare-dl30-h2-from-registry.mjs';
+import {materializePage} from '../../tools/research/capture-dl30-h2-final-league-page.mjs';
 import {compileDl31SourceRuntime} from '../../tools/research/build-dl31-source-archive.mjs';
 import {buildSharedH2Membership,planSharedReservation} from '../../tools/research/dl30-h2-shared-membership.mjs';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
@@ -44,6 +46,20 @@ function fixture() {
   return {membership,archive,graph,raw,page};
 }
 const run=(f,exposure=inventory)=>buildFromPages(f.membership,f.archive,f.graph,json(f.raw),f.page,exposure);
+
+test('combined preparation stops before the window and propagates missing maps and quota delays',async t=>{
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-13T23:59:59.999Z')});
+  const digest='a'.repeat(64);
+  const args=['membership',digest,'archive',digest,'graph',digest,'inventory',digest,'output'];
+  assert.deepEqual(await prepareFromRegistry(args),{status:'window_open',availableAt:'2026-12-14T00:00:00.000Z'});
+  for (const result of [{status:'awaiting_verified_maps'},{status:'page_incomplete',missingMapIds:['202']},
+    {status:'page_unavailable',httpStatus:429,retryAfterMs:60000}]) {
+    assert.deepEqual(await prepareFromRegistry([...args,'--retry-incomplete'],async captureArgs=>{
+      assert.deepEqual(captureArgs,['membership',digest,'--retry-incomplete']);
+      return result;
+    }),result);
+  }
+});
 
 test('preserves pending slots, detects disagreement and rechecks exposure',async()=>{
   const f=fixture();
@@ -102,6 +118,28 @@ test('CLI replays pinned Valve and OpenDota pages into a usable enrollment file'
     assert.equal(saved.eligibleMaps,2);
     assert.equal(saved.verifiedProDenominator,2);
     assert.equal(saved.deployable,false);
+    const combinedArgs=[...args.slice(0,6),...args.slice(8),join(dir,'combined.json')];
+    const capture=async captureArgs=>{
+      assert.deepEqual(captureArgs,args.slice(0,2));
+      return materializePage({page:f.page,status:'page_ready',replayed:true},dir);
+    };
+    const combined=await prepareFromRegistry(combinedArgs,capture);
+    assert.equal(combined.status,'enrollment_ready');
+    assert.equal(combined.enrollment.sha256,checked.sha256);
+    assert.equal(combined.enrollment.sources.pageSha,combined.page.sha256);
+    assert.deepEqual(await readFile(combined.enrollment.output),bytes);
+    assert.deepEqual(await prepareFromRegistry(combinedArgs,capture),combined);
+    const pendingMembership=structuredClone(f.membership);
+    pendingMembership.rows.push({slot:'1847936',status:'awaiting_verified_maps'});
+    const pendingBytes=json(pendingMembership),pendingPath=join(dir,'pending.json');
+    await writeFile(pendingPath,pendingBytes);
+    const partial=await prepareFromRegistry([pendingPath,sha(pendingBytes),...combinedArgs.slice(2,-1),join(dir,'partial.json')],
+      async()=>combined.page);
+    assert.equal(partial.status,'enrollment_incomplete');
+    assert.deepEqual(partial.enrollment.pendingSlots,['1847936']);
+    await assert.rejects(prepareFromRegistry(combinedArgs,async()=>({...combined.page,sha256:'0'.repeat(64)})),
+      /discovery_file_sha_mismatch/);
+    assert.deepEqual(await readFile(combined.enrollment.output),bytes);
     await writeFile(bodyPath,'{}');
     assert.throws(cli,error=>error.stderr.includes('discovery_file_sha_mismatch'));
     assert.deepEqual(await readFile(path),bytes);

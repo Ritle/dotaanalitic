@@ -109,8 +109,7 @@ export async function materializePage({page,...summary},directory) {
   return {...summary,output,sha256:pageSha,payloadSha256:page.payloadSha256};
 }
 
-async function main() {
-  const args=process.argv.slice(2);
+export async function capturePageFiles(args) {
   assert((args.length===2 || (args.length===3 && args[2]==='--retry-incomplete')) &&
     /^[a-f0-9]{64}$/.test(args[1]),'expected_membership_path_and_sha');
   if (new Date().toISOString()<opensAt) return waiting();
@@ -135,7 +134,7 @@ async function main() {
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
-  main().then(result=>{
+  capturePageFiles(process.argv.slice(2)).then(result=>{
     console.log(JSON.stringify(result));
     if (result.status!=='page_ready') process.exitCode=2;
   }).catch(error=>{
