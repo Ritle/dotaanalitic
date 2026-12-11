@@ -134,13 +134,15 @@ function watchDeadline(official,window) {
   return official.complete ? official.earliest : Math.min(Date.parse(window.from),official.earliest ?? Infinity);
 }
 
-async function checkOrganizerPage(directory,key,timeout) {
+async function checkOrganizerPage(directory,key,timeout,{archive,deadline}) {
   const checker=fileURLToPath(new URL('./check_h2_organizer_pages.py',import.meta.url));
   const python=process.platform==='win32' ? 'python' : 'python3';
   let stdout;
   try {
-    ({stdout}=await promisify(execFile)(python,[checker,resolve(directory),'-','--edition',key],
-      {timeout,windowsHide:true,maxBuffer:16384}));
+    const args=[checker,resolve(directory),'-','--edition',key];
+    if (key==='fissure-2027-january') args.push('--first-card-directory',resolve(archive),
+      '--capture-before',new Date(deadline).toISOString());
+    ({stdout}=await promisify(execFile)(python,args,{timeout,windowsHide:true,maxBuffer:65536}));
   } catch (error) {
     if (error.code!==1 || !error.stdout) throw error;
     stdout=error.stdout;
@@ -187,7 +189,7 @@ export async function checkDl31EditionRoute(timeout,request=fetch) {
   return {...observation,checkedAt:new Date().toISOString()};
 }
 
-async function organizerPageReport(directory,documents,checkPage,now,checkEditionRoute) {
+async function organizerPageReport(directory,documents,checkPage,now,checkEditionRoute,archive) {
   const official=organizerWindow(documents,now());
   const pages=await Promise.all(windows.map(async window=>{
     const key=window.key;
@@ -198,7 +200,7 @@ async function organizerPageReport(directory,documents,checkPage,now,checkEditio
     const timeout=Math.min(25000,remaining);
     async function readCard() {
       try {
-        const page=await checkPage(directory,key,timeout);
+        const page=await checkPage(directory,key,timeout,{archive,deadline});
         if (!documents[key] || page.reviewedSha256!==documents[key].review.sourceSha256) {
           return {key,status:'invalid_reference'};
         }
@@ -350,13 +352,14 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
   await publishArchiveBytes(summaryPath,summaryBytes);
   let organizerPages;
   if (checkPage) {
-    const observation=await organizerPageReport(organizerDirectory,documents,checkPage,now,checkEditionRoute);
+    const observation=await organizerPageReport(organizerDirectory,documents,checkPage,now,checkEditionRoute,join(directory,'first-cards'));
     const evidence=Buffer.from(JSON.stringify({...observation,summarySha256},null,2)+'\n');
     const sha256=sha(evidence);
     const path=join(directory,'organizers-'+sha256+'.json');
     await publishArchiveBytes(path,evidence);
     organizerPages={path,sha256,pages:observation.pages.map(({key,status,linkedPage,editionRoute,catalogue})=>({
       ...(catalogue && {catalogueStatus:catalogue.status}),
+      ...(catalogue?.firstCards?.length && {firstCards:catalogue.firstCards}),
       key,status,...(linkedPage && {linkedPageStatus:linkedPage.status}),...(editionRoute && {editionRouteStatus:editionRoute.status}),
     }))};
   }
@@ -404,7 +407,8 @@ export async function runH2ScheduleCycle(organizers,runWatch=runLocalH2Watch) {
     if (exitCode===1) return {exitCode,report:{...report,status:'source_check_incomplete',readinessStatus:report.status}};
     const pages=report.organizerPages?.pages ?? [];
     if (pages.some(row=>['invalid_reference','source_unavailable','checker_unavailable'].includes(row.status)
-      || row.linkedPageStatus==='source_unavailable' || row.editionRouteStatus==='source_unavailable' || row.catalogueStatus==='source_unavailable')) {
+      || row.linkedPageStatus==='source_unavailable' || row.editionRouteStatus==='source_unavailable' || row.catalogueStatus==='source_unavailable'
+      || row.firstCards?.some(card=>card.status==='capture_incomplete'))) {
       return {exitCode:1,report:{...report,status:'organizer_check_incomplete',readinessStatus:report.status}};
     }
     if (pages.some(row=>['section_changed','document_changed','review_event_page','review_layout','review_redirect'].includes(row.status)

@@ -338,6 +338,10 @@ test('periodic readiness reports changed, unavailable and late organizer observa
   const missingPython=await run(async()=>{throw Error('interpreter missing');});
   assert.equal(missingPython.exitCode,1);
   assert(missingPython.report.organizerPages.pages.every(r=>r.status==='checker_unavailable'));
+  const captureFailure=await run(async(_dir,key)=>({...row(key,'section_unchanged'),
+    ...(key==='fissure-2027-january' && {catalogue:{status:'review_catalogue',firstCards:[{status:'capture_incomplete'}]}})}));
+  assert.equal(captureFailure.exitCode,1);
+  assert.equal(captureFailure.report.status,'organizer_check_incomplete');
   for (const [status,expected,code] of [['no_candidate','planned_capacity_possible',0],['review_layout','organizer_review_required',0],
     ['review_catalogue','organizer_review_required',0],['source_unavailable','organizer_check_incomplete',1]]) {
     const catalogue=await run(async(_dir,key)=>({...row(key,'section_unchanged'),
@@ -397,16 +401,17 @@ test('synthetic FISSURE catalogue card proceeds from dates to reviewed fixtures 
   const dl=documents['dreamleague-31'];
   await saveReview('dreamleague-31',dl.review,dl.bytes);
   await saveReview(key,{...full,url:announce,publication:'dates_only',fixtures:[],stages:[],editionId:null},bodies[announce]);
-  function checkPage(dir,edition) {
+  function checkPage(dir,edition,timeout,{archive,deadline}) {
     if (edition!==key) return {key:edition,status:'section_unchanged',reviewedSha256:dl.review.sourceSha256};
     const script=[
       'import sys,json','from pathlib import Path',"sys.path.insert(0,'tools/research')",
       'from check_h2_organizer_pages import compare_pages',
-      'pages=json.load(sys.stdin)',
-      'r=compare_pages(Path(sys.argv[1]),lambda url: pages[url].encode(), keys=[sys.argv[2]])',
+      'from datetime import datetime,timezone','pages=json.load(sys.stdin)',
+      'clock=lambda ms: datetime.fromtimestamp(int(ms)/1000,timezone.utc)',
+      'r=compare_pages(Path(sys.argv[1]),lambda url: pages[url].encode(), keys=[sys.argv[2]], archive=Path(sys.argv[3]), deadline=clock(sys.argv[4]), now=lambda:clock(sys.argv[5]))',
       "print(json.dumps(r['pages'][0]))",
     ].join('\n');
-    return JSON.parse(execFileSync(process.platform==='win32'?'python':'python3',['-c',script,dir,edition],
+    return JSON.parse(execFileSync(process.platform==='win32'?'python':'python3',['-c',script,dir,edition,archive,String(deadline),String(input.now())],
       {input:JSON.stringify(bodies),encoding:'utf8',windowsHide:true,timeout:10000}));
   }
   const cycle=async()=>{
@@ -425,7 +430,18 @@ test('synthetic FISSURE catalogue card proceeds from dates to reviewed fixtures 
   assert.equal(found.status,'organizer_review_required');
   const archived=JSON.parse(await readFile(found.organizerPages.path));
   assert.equal(archived.pages[0].catalogue.candidates[0].url,card);
+  const first=found.organizerPages.pages[0].firstCards[0];
+  assert.equal(first.status,'archived');
+  assert.equal(first.sourceSha256,sha(publication));
+  assert.equal(Date.parse(first.observedAt),input.now());
+  assert.equal(await readFile(first.sourcePath,'utf8'),publication);
+  assert.equal(sha(await readFile(first.receiptPath)),first.receiptSha256);
   await saveReview(key,{...full,url:card},publication);
+  bodies[card]=publication.replace('12:00','12:30');
+  const rescheduled=await cycle();
+  assert.equal(rescheduled.organizerPages.pages[0].status,'document_changed');
+  assert.deepEqual(rescheduled.organizerPages.pages[0].firstCards,[first]);
+  bodies[card]=publication;
   const ready=await cycle();
   assert.equal(ready.reviews[0].organizerStatus,'schedule_matches');
   assert.equal(ready.reviews[0].slots,13);

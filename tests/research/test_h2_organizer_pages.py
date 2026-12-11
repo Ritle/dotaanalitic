@@ -1,16 +1,20 @@
 import json
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
 from email.message import Message
 from io import BytesIO
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
+from threading import Barrier
 import unittest
 from urllib.error import HTTPError, URLError
 
 RESEARCH = Path(__file__).resolve().parents[2] / "tools" / "research"
 sys.path.insert(0, str(RESEARCH))
 from check_h2_organizer_pages import ESL_CARD_LINK, FISSURE_EVENTS, PAGES, check_fissure_catalogue, compare_pages, digest, read_linked_edition
+from h2_first_fissure_card import first_card
 
 
 def catalogue(props):
@@ -81,6 +85,55 @@ class OrganizerPagesTest(unittest.TestCase):
         path.write_text(json.dumps(dict(review, url=card + "?other")))
         self.assertEqual(check(events)["status"], "invalid_reference")
         self.assertEqual(requests, [])
+
+    def test_candidate_archive_retries_and_checks_actual_receive_time(self):
+        key = "fissure-2027-january"
+        card = FISSURE_EVENTS + "/test-event"
+        archive = self.directory / "first-cards"
+        deadline = datetime(2027, 1, 15, tzinfo=timezone.utc)
+        earliest = datetime(2027, 1, 8, 10, tzinfo=timezone.utc)
+        clock = earliest - timedelta(hours=1)
+        self.pages[FISSURE_EVENTS] = catalogue({"liveUpcomingEvents": [
+            {"slug": "test-event", "discipline": "dota", "startDate": "2027-01-09", "endDate": "2027-01-17"}]})
+        def check(fetch):
+            page = compare_pages(self.directory, fetch, keys=[key], archive=archive,
+                                 deadline=deadline, now=lambda: clock)["pages"][0]
+            return page["catalogue"]["firstCards"][0]
+        def late(url):
+            nonlocal clock
+            if url == card:
+                clock = earliest
+                return b"too late"
+            return self.pages[url]
+        self.assertEqual(check(self.pages.__getitem__)["status"], "capture_incomplete")
+        self.assertEqual(check(late)["status"], "window_closed")
+        self.assertEqual(check(self.pages.__getitem__)["status"], "window_closed")
+        self.assertFalse(archive.exists())
+        clock = earliest - timedelta(minutes=10)
+        self.pages[card] = b"first publication"
+        first = check(self.pages.__getitem__)
+        self.assertEqual(first["observedAt"], clock.isoformat())
+        self.assertEqual(first["sourceSha256"], digest(self.pages.pop(card)))
+        self.assertEqual(check(self.pages.__getitem__), first)
+        Path(first["sourcePath"]).write_bytes(b"damaged")
+        self.assertEqual(check(self.pages.__getitem__)["status"], "capture_incomplete")
+        self.assertEqual(Path(first["sourcePath"]).read_bytes(), b"damaged")
+
+    def test_concurrent_first_card_publishes_one_complete_copy(self):
+        archive = self.directory / "race"
+        barrier = Barrier(2)
+        now = datetime.now(timezone.utc)
+        candidate = {"url": FISSURE_EVENTS + "/race", "startDate": "2027-01-09", "endDate": "2027-01-17"}
+        def publish(body):
+            def read(url):
+                barrier.wait(timeout=5)
+                return body, now
+            return first_card(archive, candidate, digest(b"catalogue"), now + timedelta(hours=1), read, lambda: now)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            a, b = pool.map(publish, [b"first", b"second"])
+        self.assertEqual(a, b)
+        self.assertEqual(a["sourceSha256"], digest(Path(a["sourcePath"]).read_bytes()))
+        self.assertEqual(a["receiptSha256"], digest(Path(a["receiptPath"]).read_bytes()))
 
     def statuses(self, fetch):
         return [row["status"] for row in compare_pages(self.directory, fetch)["pages"]]
