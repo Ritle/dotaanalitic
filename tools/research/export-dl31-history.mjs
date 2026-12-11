@@ -56,16 +56,18 @@ export function evidenceMatches(row,outcome,cutoff) {
     receipt.adapterVersion===outcome.sourceEvidence.adapterVersion && receipt.fetchedAt===outcome.sourceEvidence.receiptFetchedAt;
 }
 
+export function storedMatchReceipt({canonicalId,source_payload,fetchedAt,...r}) {
+  assert.equal(canonicalId,r.matchId,'dl31_history_native_id_mismatch');
+  const body = JSON.stringify(source_payload);
+  return {...r,rawBody:body,bodySha256:sha(body),fetchedAt:fetchedAt.toISOString(),endpoint:'/matches/'+r.matchId,kind:'stored_projection'};
+}
+
 async function prepare(snapshot) {
   const {inspectConditionalSources} = await import('./conditional-future-source-binding.mjs');
   const {recordedAt,league,teams,identities,outcomes,sources} = snapshot;
   const rawBody = JSON.stringify(league.source_payload);
   const leagues = {rawBody,bodySha256:sha(rawBody),fetchedAt:league.fetched_at.toISOString()};
-  const receipts = sources.map(({canonicalId,source_payload,fetchedAt,...r})=>{
-    assert.equal(canonicalId,r.matchId,'dl31_history_native_id_mismatch');
-    const body = JSON.stringify(source_payload);
-    return {...r,rawBody:body,bodySha256:sha(body),fetchedAt:fetchedAt.toISOString(),endpoint:'/matches/'+r.matchId,kind:'stored_projection'};
-  });
+  const receipts = sources.map(storedMatchReceipt);
   const basis = {recordedAt,identityRevision:snapshot.identityRevision,warmupFromAtUs:'0',
     cutoff:cutoffAt(recordedAt),leagueReceiptId:league.id,leagueOriginalSha256:league.payload_sha256,
     leagueProjectionSha256:leagues.bodySha256,identitiesSha256:sha(serialize(identities)),teamsSha256:sha(serialize(teams)),

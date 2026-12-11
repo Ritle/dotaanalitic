@@ -12,8 +12,7 @@ const hash = /^[a-f0-9]{64}$/;
 const unique = (values,reason)=>assert.equal(new Set(values).size,values.length,reason);
 const members = row=>row.maps.map(map=>map.matchId);
 
-export async function prepareEnrollment(membership,archive,template) {
-  const {verifyConditionalEnrollment} = await import('./conditional-enrollment.mjs');
+export function enrolledSeries(membership) {
   assert(membership.format==='h2-shared-series-map-membership-v1' && membership.supplementalOnly===true &&
     membership.scoringAllowed===false && membership.activationAllowed===false,'invalid_membership_scope');
   assert(hash.test(membership.reservationSha256) && Number.isFinite(Date.parse(membership.registeredAt)),
@@ -37,16 +36,26 @@ export async function prepareEnrollment(membership,archive,template) {
   const targetIds = enrolled.flatMap(members);
   assert.equal(enrolled.length,membership.series,'membership_series_count');
   assert.deepEqual(targetIds,membership.mapIds,'membership_map_list');
+  return enrolled;
+}
+
+export function verifyDl30ReviewTime(membership,recordedAt) {
+  assert.equal(membership.reservationSha256,'bfb0d70269f2e63f23b7bad3db775502ef49cff718bafbb4bb5802ea58c766cc',
+    'unexpected_dl30_reservation');
+  assert(Date.parse(recordedAt)>=Date.parse(policy.captureEndsBefore) && Date.parse(recordedAt)<=Date.now(),'outside_closed_review');
+}
+
+export async function prepareEnrollment(membership,archive,template) {
+  const {verifyConditionalEnrollment} = await import('./conditional-enrollment.mjs');
+  const enrolled = enrolledSeries(membership), targetIds = membership.mapIds;
   assert.deepEqual([...targetIds].sort(),[...archive.targetMapIds].sort(),'archive_target_scope_mismatch');
   if (template.preparedTargetIds?.length) {
     assert.deepEqual([...template.preparedTargetIds].sort(),[...targetIds].sort(),'template_target_scope_mismatch');
   }
   const input = {...template,preparedTargetIds:targetIds};
   if (!archive.syntheticOnly) {
-    const archived = Date.parse(archive.recordedAt);
-    assert.equal(membership.reservationSha256,'bfb0d70269f2e63f23b7bad3db775502ef49cff718bafbb4bb5802ea58c766cc',
-      'unexpected_dl30_reservation');
-    assert(archived>=Date.parse(policy.captureEndsBefore) && Date.parse(input.snapshotAt)<=Date.now(),'outside_closed_review');
+    verifyDl30ReviewTime(membership,archive.recordedAt);
+    assert(Date.parse(input.snapshotAt)<=Date.now(),'outside_closed_review');
   }
   const review = verifyConditionalEnrollment(input,archive);
   const byMap = new Map(review.rows.map(row=>[row.matchId,row]));
