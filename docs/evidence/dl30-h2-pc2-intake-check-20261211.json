@@ -1,0 +1,35 @@
+{
+  "format": "dl30-h2-pc2-intake-check-v1",
+  "checkedAt": "2026-12-11T16:13:11.391Z",
+  "status": "awaiting_pc2_inputs",
+  "reservationSha256": "bfb0d70269f2e63f23b7bad3db775502ef49cff718bafbb4bb5802ea58c766cc",
+  "registeredSlots": 7,
+  "sharedSnapshotSha256": "0d1148415b84d8b95fbd01b4bd35ea9a89c3a6a11412a4fe077ad1ffea551b9b",
+  "sharedRevisions": 41,
+  "coversReservedRevisions": true,
+  "sharedCounts": {
+    "mapIds": 18187,
+    "openDotaSeriesIds": 8210,
+    "pandaScoreMeetingIds": 610
+  },
+  "pending": [
+    {
+      "name": "pc2-dl31-union-20261211-r4.json",
+      "expectedSha256": "c176b2387e204ed47bcdb68d87493e1ed6676b54f70373083cc3c14f8005cae2",
+      "artifactPresent": false,
+      "taskName": "pc2-task-dl30-h2-exclusion-r4-20261211.json",
+      "taskSha256": "f02d3f3a744a230b01a963e25e44fd8085a4e0f2f76b2a1205ecbf72012f38c7",
+      "taskListed": true
+    },
+    {
+      "name": "pc2-dl30-h2-database-preflight-20261211.json",
+      "namedReportPresent": false,
+      "taskName": "pc2-task-dl30-h2-database-preflight-20261211-r2.json",
+      "taskSha256": "147bbce5253328346d13d5e3a849bad84b7680712eaa929cfdcbbf630fd896ba",
+      "taskListed": true
+    }
+  ],
+  "unionPrepared": false,
+  "outcomesRead": false,
+  "registryWritten": false
+}
