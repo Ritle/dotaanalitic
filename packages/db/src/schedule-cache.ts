@@ -54,10 +54,25 @@ export class ScheduleCacheRepository{
   }
 }
 /** Atomic across API processes and restarts; leaves room below the documented 1000/hour starter limit. */
+const pandaScoreHourlyBudget=900;
 export class PandaScoreQuotaRepository{
   constructor(private readonly db:Db,private readonly authorityUrl=configuredScheduleAuthority(db)){}
   private atAuthority<T>(action:(db:Db)=>Promise<T>){
     return this.authorityUrl?withScheduleAuthority(this.authorityUrl,action):action(this.db);
+  }
+  async withH2ScheduleSlot<T>(watch:()=>Promise<T>){
+    return this.atAuthority(db=>db.transaction().execute(async tx=>{
+      // Separate from the shared schedule page (1) and DL30 intake (2).
+      const {rows:[lock]}=await sql<{held:boolean}>`SELECT pg_try_advisory_xact_lock(304091,3) AS held`.execute(tx);
+      if(!lock!.held)return {status:'busy'} as const;
+      const {rows:[pause]}=await sql<{retry_at:Date}>`SELECT retry_at FROM (
+        SELECT greatest(blocked_until, CASE WHEN requests_used>=${pandaScoreHourlyBudget}
+          THEN hour_start+interval '1 hour' END) AS retry_at
+        FROM pandascore_request_quota WHERE singleton
+      ) quota WHERE retry_at>clock_timestamp()`.execute(tx);
+      if(pause)return {status:'cooldown',retryAt:pause.retry_at.toISOString()} as const;
+      return watch();
+    }));
   }
   async claim(){
     return this.atAuthority(db=>db.transaction().execute(async tx=>{
@@ -66,7 +81,7 @@ export class PandaScoreQuotaRepository{
       await sql`UPDATE pandascore_request_quota SET requests_used=CASE WHEN hour_start<date_trunc('hour',clock_timestamp(),'UTC') THEN 0 ELSE requests_used END,
         hour_start=date_trunc('hour',clock_timestamp(),'UTC') WHERE singleton`.execute(tx);
       const r=await sql<{wait_ms:string}>`SELECT greatest(0,ceil(extract(epoch FROM greatest(next_request_at,blocked_until,
-        CASE WHEN requests_used>=900 THEN hour_start+interval '1 hour' ELSE clock_timestamp() END)-clock_timestamp())*1000))::bigint wait_ms
+        CASE WHEN requests_used>=${pandaScoreHourlyBudget} THEN hour_start+interval '1 hour' ELSE clock_timestamp() END)-clock_timestamp())*1000))::bigint wait_ms
         FROM pandascore_request_quota WHERE singleton`.execute(tx);
       const wait=Number(r.rows[0]!.wait_ms);if(wait>0)return {allowed:false,retryAfterMs:wait};
       await sql`UPDATE pandascore_request_quota SET requests_used=requests_used+1,next_request_at=clock_timestamp()+interval '4 seconds' WHERE singleton`.execute(tx);

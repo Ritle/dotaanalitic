@@ -4,7 +4,9 @@ import pg from 'pg';
 import { verifyMigrationOrder } from '../../scripts/lib/migration-order.mjs';
 import { createHash, randomBytes } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
+import { promisify } from 'node:util';
+import { createDatabase, PandaScoreQuotaRepository, sql } from '../../packages/db/dist/index.js';
 import { fileURLToPath } from 'node:url';
 
 const archivedWindowsFilenames = ['053_owner_lineup_templates.sql', '054_upcoming_forecast_preparations.sql'];
@@ -52,6 +54,40 @@ before(async () => {
  created = true;
  migrate();
 }, { timeout: 60000 });
+
+test('H2 skips concurrent runs and provider pauses before spending quota', async () => {
+ const db=createDatabase(connectionString);
+ const quota=new PandaScoreQuotaRepository(db,'');
+ const cycle=async()=>{
+   const {stdout}=await promisify(execFile)(process.execPath,[
+     fileURLToPath(new URL('../../tools/research/run-schedule-feed.mjs',import.meta.url)),
+     'h2-readiness','unused-during-skip',
+   ],{env:{...process.env,DATABASE_URL:connectionString,PANDASCORE_SHARED_DATABASE_URL:'',
+     PANDASCORE_API_TOKEN:'synthetic',RESEARCH_DATABASE_URL:'postgres://localhost:1/unreachable'},timeout:15000});
+   return JSON.parse(stdout);
+ };
+ try {
+   await quota.withH2ScheduleSlot(async()=>{
+     assert.equal((await quota.claim()).allowed,true);
+     assert.deepEqual(await cycle(),{status:'busy'});
+     await quota.observe(429,90000,null);
+   });
+   const state=async()=>(await sql`SELECT requests_used,blocked_until FROM pandascore_request_quota WHERE singleton`.execute(db)).rows[0];
+   const before=await state();
+   assert.equal(before.requests_used,1);
+   const paused={status:'cooldown',retryAt:before.blocked_until.toISOString()};
+   assert.deepEqual(await cycle(),paused);
+   const concurrent=await Promise.all([cycle(),cycle()]);
+   assert(concurrent.some(result=>result.status==='cooldown'));
+   for(const result of concurrent)assert.deepEqual(result,result.status==='busy'?{status:'busy'}:paused);
+   assert.deepEqual(await state(),before);
+   await sql`UPDATE pandascore_request_quota SET blocked_until='-infinity',requests_used=900`.execute(db);
+   assert.equal((await cycle()).status,'cooldown');
+   await sql`UPDATE pandascore_request_quota SET hour_start=hour_start-interval '1 hour'`.execute(db);
+   await assert.rejects(quota.withH2ScheduleSlot(async()=>{throw Error('synthetic failure');}),/synthetic failure/);
+   assert.equal(await quota.withH2ScheduleSlot(async()=>'resumed'),'resumed');
+ } finally {await db.destroy();}
+});
 after(async () => {
  try { if (created) await admin.query(`DROP DATABASE "${testName}" WITH (FORCE)`); }
  finally { await admin.end(); }

@@ -263,19 +263,22 @@ async function runLocalH2Watch(args) {
   const url = new URL(process.env.DATABASE_URL);
   const token=process.env.PANDASCORE_API_TOKEN?.trim();
   assert(['127.0.0.1','localhost','[::1]'].includes(url.hostname) && token,'local quota DB and PandaScore token required');
-  const db=createDatabase(url.href);
+  const db=createDatabase(process.env.DATABASE_URL);
   try {
-    const budget=new DurablePandaScoreBudget(new PandaScoreQuotaRepository(db));
-    return await runH2WatchCommand(args,{
+    const repository=new PandaScoreQuotaRepository(db);
+    const budget=new DurablePandaScoreBudget(repository);
+    const watch=()=>runH2WatchCommand(args,{
       read:(url,deadline)=>requestSource(url,(target,options)=>{
         const remaining = deadline-Date.now();
         assert(remaining > 0,'watch_deadline_reached');
         return fetch(target,{...options,signal:AbortSignal.any([options.signal,AbortSignal.timeout(Math.min(25000,remaining))])});
       },{Authorization:'Bearer '+token},budget)});
+    return await repository.withH2ScheduleSlot(watch);
   } finally {await db.destroy();}
 }
 
 function watchExitCode(result) {
+  if (result.status==='busy' || result.status==='cooldown') return 0;
   if (result.status==='incomplete') return 2;
   return result.reviews.some(row=>row.status==='source_check_incomplete') ? 1 : 0;
 }
