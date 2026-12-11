@@ -59,6 +59,15 @@ async function readPinned(path,digest) {
   return JSON.parse(bytes);
 }
 
+export async function readUpcomingExclusionInputs(sharedPath,digest,now=Date.now()) {
+  assert(/^[a-f0-9]{64}$/.test(digest),'invalid_shared_digest');
+  const [baseline,shared] = await Promise.all([readPinned(priorPath,priorDigest),readPinned(sharedPath,digest)]);
+  assert(Array.isArray(shared.revisions) && shared.revisions.length && Date.parse(shared.observedAt)<=now,
+    'invalid_shared_snapshot');
+  return {inventories:[baseline,shared.inventory],r4Sha256:priorDigest,registrySha256:digest,
+    registryObservedAt:shared.observedAt};
+}
+
 export function screenUpcomingMeetings(watch,inventories,now=Date.now()) {
   const preflight = reviewJointWindow(watch,now);
   const sets = inventories.map(inventory => {
@@ -113,12 +122,9 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     const [mode,watchPath,sharedPath,digest] = args;
     assert(args.length === 4 && mode === 'watch' && /^[a-f0-9]{64}$/.test(digest),
       'usage: watch WATCH_REPORT SHARED_SNAPSHOT SHARED_SHA .tools/NEW_REPORT.json');
-    const watchBytes = await readFile(watchPath);
-    const shared = await readPinned(sharedPath,digest);
-    assert(Array.isArray(shared.revisions) && shared.revisions.length && Date.parse(shared.observedAt)<=Date.now(),
-      'invalid_shared_snapshot');
-    report = {...screenUpcomingMeetings(JSON.parse(watchBytes),[await readPinned(priorPath,priorDigest),shared.inventory]),
-      watchSha256:sha(watchBytes),r4Sha256:priorDigest,registrySha256:digest,registryObservedAt:shared.observedAt};
+    const now = Date.now();
+    const [watchBytes,{inventories,...source}] = await Promise.all([readFile(watchPath),readUpcomingExclusionInputs(sharedPath,digest,now)]);
+    report = {...screenUpcomingMeetings(JSON.parse(watchBytes),inventories,now),watchSha256:sha(watchBytes),...source};
   }
   const bytes = JSON.stringify(report,null,2)+'\n';
   await writeFile(output,bytes,{flag:'wx'});

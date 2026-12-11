@@ -24,7 +24,7 @@ const instant = value => {
   const parsed = typeof value === 'string' ? Date.parse(value) : NaN;
   return Number.isFinite(parsed) && new Date(parsed).toISOString() === value ? parsed : NaN;
 };
-const count = slots => ({series:slots.length,minMaps:slots.reduce((n,row) => n + mapMinimum.get(row.bestOf),0),
+export const countPlannedMaps = slots => ({series:slots.length,minMaps:slots.reduce((n,row) => n + mapMinimum.get(row.bestOf),0),
   maxMaps:slots.reduce((n,row) => n + row.bestOf,0)});
 
 export function reviewJointWindow(watch, now=Date.now()) {
@@ -50,9 +50,9 @@ export function reviewJointWindow(watch, now=Date.now()) {
       seen.add(slot.matchId);
       combined.push(slot);
     }
-    return {key,metadataStatus:row.status,observed:available ? count(row.slots) : null};
+    return {key,metadataStatus:row.status,observed:available ? countPlannedMaps(row.slots) : null};
   });
-  const pooled = editions.every(row => row.observed !== null) ? count(combined) : null;
+  const pooled = editions.every(row => row.observed !== null) ? countPlannedMaps(combined) : null;
   return {format:'h2-joint-window-preflight-v1',evaluatedAt:new Date(now).toISOString(),
     selectionSha256,parentPolicySha256:selection.parentPolicySha256,candidateSha256:selection.candidateSha256,
     watchStatus:fresh ? 'fresh' : 'stale',watchCheckedAt:watch.checkedAt,

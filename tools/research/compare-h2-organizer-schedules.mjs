@@ -109,11 +109,7 @@ export function compareOrganizerSchedules(watch,documents,now=Date.now()) {
     earliestCorroboratedStart:first,registrationPerformed:false};
 }
 
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  const [watchPath,directory,output,...extra] = process.argv.slice(2);
-  assert(watchPath && directory && /^\.tools\/[a-zA-Z0-9_-]+\.json$/.test(output??'') && !extra.length,
-    'usage: compare-h2-organizer-schedules WATCH REVIEW_DIRECTORY .tools/NEW_REPORT.json');
-  const watchBytes = await readFile(watchPath);
+export async function readOrganizerDocuments(directory) {
   const documents = {};
   for (const key of Object.keys(hosts)) {
     let reviewBytes;
@@ -121,6 +117,14 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     catch (error) {if (error.code === 'ENOENT') continue; throw error;}
     documents[key] = {review:JSON.parse(reviewBytes),bytes:await readFile(join(directory,key+'.source'))};
   }
+  return documents;
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const [watchPath,directory,output,...extra] = process.argv.slice(2);
+  assert(watchPath && directory && /^\.tools\/[a-zA-Z0-9_-]+\.json$/.test(output??'') && !extra.length,
+    'usage: compare-h2-organizer-schedules WATCH REVIEW_DIRECTORY .tools/NEW_REPORT.json');
+  const [watchBytes,documents] = await Promise.all([readFile(watchPath),readOrganizerDocuments(directory)]);
   const report = {...compareOrganizerSchedules(JSON.parse(watchBytes),documents),watchSha256:sha(watchBytes)};
   await writeFile(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
   console.log(JSON.stringify({output,editions:report.editions.map(e=>[e.key,e.status]),earliest:report.earliestCorroboratedStart}));
