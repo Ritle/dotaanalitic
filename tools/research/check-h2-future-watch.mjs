@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url';
 import {createDatabase, PandaScoreQuotaRepository} from '../../packages/db/dist/index.js';
 import {DurablePandaScoreBudget} from '../../packages/ingestion/dist/index.js';
 import {PandaIdSchema} from '../../packages/ingestion/dist/pandascore/schemas.js';
-import {hasCatalogCandidates} from './check-dl31-catalogs.mjs';
+import {collectDl31Catalogue,hasCatalogCandidates} from './check-dl31-catalogs.mjs';
 import {requestSource} from './clock-source-http.mjs';
 import {projectSchedule} from './collect-series-upcoming-stages.mjs';
 import {sha} from './exposure-ledger-core.mjs';
@@ -96,7 +96,9 @@ async function newestCatalogue(directory,now) {
   if (conflict) return incompleteCatalogue('catalogue_conflict',latest);
   for (const key of ['valve','opendota','editions']) {
     const source=latest.report.sources?.[key];
-    if (!source || source.error || !Array.isArray(source.ids)) return incompleteCatalogue('catalogue_incomplete',latest);
+    if (!source || source.error || !Array.isArray(source.ids)) return {
+      ...incompleteCatalogue('catalogue_incomplete',latest),source:key,
+      sourceError:typeof source?.error==='string' && /^[a-z0-9_]{1,80}$/i.test(source.error) ? source.error : 'invalid_source_result'};
   }
   return latest;
 }
@@ -187,7 +189,8 @@ export async function checkH2FutureWatch({read, dl31Catalogue, documents={}, now
 }
 
 export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=readUpcomingExclusionInputs,
-  loadCurrentSources=loadScreenSources,directory='.tools/h2-readiness',catalogueDirectory='.tools'}) {
+  loadCurrentSources=loadScreenSources,directory='.tools/h2-readiness',catalogueDirectory='.tools',
+  refreshCatalogue=collectDl31Catalogue}) {
   const readiness=args[0]==='readiness';
   const inputs=args.slice(1);
   const autoCatalogue=readiness && (inputs.length===1 || inputs.length===3);
@@ -199,10 +202,25 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
     (inputs.length===4 && sharedPath && /^[a-f0-9]{64}$/.test(sharedSha)))
     : cataloguePath && /^\.tools\/[a-zA-Z0-9_-]+\.json$/.test(output??'') && args.length<=3,
     'usage: check-h2-future-watch DL31_CATALOGUE_REPORT .tools/NEW_REPORT.json [ORGANIZERS] | readiness [DL31_CATALOGUE_REPORT] ORGANIZERS [SHARED_SNAPSHOT SHARED_SHA]');
-  const selected=autoCatalogue ? await newestCatalogue(catalogueDirectory,now()) : null;
+  let refreshed=false;
+  async function ensureCatalogue() {
+    const current=await newestCatalogue(catalogueDirectory,now());
+    if (refreshed || !['catalogue_missing','catalogue_stale'].includes(current.reason)) return current;
+    refreshed=true;
+    try { await refreshCatalogue({baseDirectory:catalogueDirectory}); }
+    catch (error) {
+      return {status:'incomplete',reason:'catalogue_refresh_failed',catalogueRefreshAttempted:true,
+        errorCode:/^[A-Z0-9_]{1,80}$/.test(error?.code??'') ? error.code : 'collection_failed',
+        message:'Не удалось получить и сохранить новый отчёт каталога DreamLeague 31.',registrationPerformed:false};
+    }
+    const selected=await newestCatalogue(catalogueDirectory,now());
+    if (selected.status==='incomplete') return {...selected,catalogueRefreshAttempted:true};
+    return selected;
+  }
+  let selected=autoCatalogue ? await ensureCatalogue() : null;
   if (selected?.status==='incomplete') return selected;
-  const [bytes,documents]=await Promise.all([selected?.bytes??readFile(cataloguePath),
-    organizerDirectory ? readOrganizerDocuments(organizerDirectory) : {}]);
+  const documents=organizerDirectory ? await readOrganizerDocuments(organizerDirectory) : {};
+  const explicitBytes=selected ? null : await readFile(cataloguePath);
   if (readiness && !sharedPath) {
     const current=await loadCurrentSources(true);
     if (current.reason || !current.registry) return {status:'incomplete',reason:current.reason??'registry_unavailable',
@@ -211,7 +229,11 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
     sharedPath=h2SourceArchivePath(sharedSha);
   }
   const exclusions=readiness ? await loadExclusions(sharedPath,sharedSha,now()) : null;
-  if (selected && now()-selected.checkedAt>catalogueLifetime) return incompleteCatalogue('catalogue_stale',selected);
+  if (selected && now()-selected.checkedAt>catalogueLifetime) {
+    selected=await ensureCatalogue();
+    if (selected.status==='incomplete') return selected;
+  }
+  const bytes=selected?.bytes??explicitBytes;
   const report={...await checkH2FutureWatch({dl31Catalogue:JSON.parse(bytes),documents,now,read}),dl31CatalogueSha256:sha(bytes)};
   const watchBytes=Buffer.from(JSON.stringify(report,null,2)+'\n');
   const digest=sha(watchBytes);
@@ -231,7 +253,7 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
   await publishArchiveBytes(watchPath,watchBytes);
   await publishArchiveBytes(summaryPath,summaryBytes);
   return {...result,summaryPath,summarySha256,registryPath:sharedPath,registrySha256:sharedSha,
-    ...(selected ? {cataloguePath:selected.path,catalogueCheckedAt:selected.report.checkedAt,catalogueSha256:sha(bytes),
+    ...(selected ? {cataloguePath:selected.path,catalogueRefreshAttempted:refreshed,catalogueCheckedAt:selected.report.checkedAt,catalogueSha256:sha(bytes),
       catalogueValidThrough:new Date(selected.checkedAt+catalogueLifetime).toISOString()} : {}),
     status:summary.status,remaining:summary.remaining};
 }

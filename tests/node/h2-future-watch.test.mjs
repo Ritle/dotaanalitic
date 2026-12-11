@@ -39,8 +39,9 @@ test('automatic readiness selects by observation time, accepts the 24h boundary 
   const root=await mkdtemp(join(tmpdir(),'h2-catalogue-selection-'));
   t.after(()=>rm(root,{recursive:true,force:true}));
   const args=['readiness',root], start=now();
-  let timestamp=start, registryReads=0, providerReads=0;
+  let timestamp=start, registryReads=0, providerReads=0, refreshes=0;
   const options={directory:join(root,'ready'),catalogueDirectory:root,now:()=>timestamp,
+    refreshCatalogue:async()=>{refreshes++;},
     loadCurrentSources:async()=>{registryReads++;return {registry:Buffer.from('{}')};},
     loadExclusions:async()=>({inventories:[{pandaScoreMeetingIds:[]}]}),
     read:async()=>{providerReads++;return {...received([]),fetchedAt:new Date(timestamp).toISOString()};}};
@@ -56,11 +57,13 @@ test('automatic readiness selects by observation time, accepts the 24h boundary 
   assert.equal((await runH2WatchCommand(args,options)).reason,'catalogue_missing');
   await save('old',86400001);
   assert.equal((await runH2WatchCommand(args,options)).reason,'catalogue_stale');
+  assert.equal(refreshes,2);
   assert.equal(registryReads,0);
   assert.equal(providerReads,0);
   const latest=await save('valid',86400000);
   await save('written-afterwards',86401000);
   const ready=await runH2WatchCommand(args,options);
+  assert.equal(ready.catalogueRefreshAttempted,false);
   assert.equal(ready.cataloguePath,latest.path);
   assert.equal(ready.catalogueValidThrough,new Date(start).toISOString());
   assert.equal(ready.catalogueSha256,latest.digest);
@@ -79,6 +82,65 @@ test('automatic readiness selects by observation time, accepts the 24h boundary 
   const pinned=await runH2WatchCommand([...args,'shared.json',sha('shared')],options);
   assert.equal(pinned.cataloguePath,newer.path);
   assert.equal(registryReads,1);
+  assert.equal(refreshes,3);
+});
+
+test('one refresh supplies missing and expired catalogues before polling schedules',async(t)=>{
+  const root=await mkdtemp(join(tmpdir(),'h2-catalogue-refresh-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const args=['readiness',root],day=86400000;
+  let time=now(),attempts=0,polls=0,registryReads=0,failSource=false;
+  const options={directory:join(root,'ready'),catalogueDirectory:root,now:()=>time,
+    loadCurrentSources:async()=>{registryReads++;return {registry:Buffer.from('{}')};},
+    loadExclusions:async()=>({inventories:[{pandaScoreMeetingIds:[]}]}),
+    read:async()=>{polls++;return {...received([]),fetchedAt:new Date(time).toISOString()};},
+    refreshCatalogue:async({baseDirectory})=>{
+      const directory=join(baseDirectory,'dl31-catalog-'+(++attempts));
+      await mkdir(directory);
+      const report={...catalogue(),checkedAt:new Date(time).toISOString()};
+      if (failSource) report.sources.editions={error:'HTTP_429'};
+      await writeFile(join(directory,'report.json'),JSON.stringify(report));
+    }};
+  const first=await runH2WatchCommand(args,options);
+  assert.equal(first.status,'schedule_unconfirmed');
+  assert.equal(first.catalogueRefreshAttempted,true);
+  assert.equal(attempts,1);
+  const fresh=await runH2WatchCommand(args,options);
+  assert.equal(fresh.catalogueRefreshAttempted,false);
+  assert.equal(fresh.catalogueSha256,first.catalogueSha256);
+  assert.equal(attempts,1);
+  time+=day+1;
+  const updated=await runH2WatchCommand(args,options);
+  assert.equal(updated.catalogueRefreshAttempted,true);
+  assert.notEqual(updated.catalogueSha256,first.catalogueSha256);
+  assert.equal(attempts,2);
+  time+=day+1;
+  failSource=true;
+  const partial=await runH2WatchCommand(args,options);
+  assert.equal(partial.reason,'catalogue_incomplete');
+  assert.equal(partial.sourceError,'HTTP_429');
+  assert.equal(partial.catalogueRefreshAttempted,true);
+  assert.equal(attempts,3);
+  assert.equal((await runH2WatchCommand(args,options)).reason,'catalogue_incomplete');
+  assert.equal(attempts,3);
+  assert.equal(registryReads,3);
+  assert.equal(polls,6);
+  time+=day+1;
+  const failed=await runH2WatchCommand(args,{...options,refreshCatalogue:async()=>{throw new Error('test failure');}});
+  assert.equal(failed.reason,'catalogue_refresh_failed');
+  assert.equal(failed.errorCode,'collection_failed');
+  assert.equal(failed.catalogueRefreshAttempted,true);
+  assert.equal(polls,6);
+  failSource=false;
+  const recovered=await runH2WatchCommand(args,options);
+  time+=day;
+  const crossed=await runH2WatchCommand(args,{...options,loadCurrentSources:async()=>{
+    time++;
+    return {registry:Buffer.from('{}')};
+  }});
+  assert.equal(crossed.catalogueRefreshAttempted,true);
+  assert.notEqual(crossed.catalogueSha256,recovered.catalogueSha256);
+  assert.equal(attempts,5);
 });
 
 test('FISSURE only reads not-started fixtures and does not promote provider clocks to verified starts',async()=>{

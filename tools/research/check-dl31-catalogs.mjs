@@ -143,12 +143,9 @@ async function checkSchedule(directory, db, sources, reviewPath, organizerPath) 
   }
 }
 
-async function check() {
-  const [flag,reviewPath,organizerPath,...extra] = process.argv.slice(2);
-  assert(flag === undefined || flag === '--schedule' && reviewPath && organizerPath && !extra.length,
-    'usage: check-dl31-catalogs.mjs [--schedule ORGANIZER_REVIEW.json ORGANIZER_SOURCE_FILE]');
-  await mkdir('.tools',{recursive:true});
-  const directory = await mkdtemp(join('.tools','dl31-catalog-'));
+export async function collectDl31Catalogue({baseDirectory='.tools',reviewPath,organizerPath}={}) {
+  await mkdir(baseDirectory,{recursive:true});
+  const directory = await mkdtemp(join(baseDirectory,'dl31-catalog-'));
   const sources = {};
   const db = process.env.DATABASE_URL ? createDatabase(process.env.DATABASE_URL) : null;
   let schedule;
@@ -162,19 +159,28 @@ async function check() {
         source.ids = candidates(key,parseBindingEvidenceJson(bytes.toString('utf8')),page);
       } catch (error) {
         source.error = failureCode(error);
-        process.exitCode = 1;
       }
     }
-    if (flag) {
+    if (reviewPath) {
       try { schedule = await checkSchedule(directory,db,sources,reviewPath,organizerPath); }
       catch (error) { schedule = {status:'schedule_unverified',error:failureCode(error)}; }
-      if (['schedule_unverified','schedule_fixtures_disagree'].includes(schedule.status)) process.exitCode = 1;
     }
   } finally { await db?.destroy(); }
   const report = {format:'dl31-catalog-precheck-v1',status:catalogStatus(sources),checkedAt:new Date().toISOString(),
     directory,sources,schedule,registrationPerformed:false};
   const reportText = JSON.stringify(report,null,2)+'\n';
   await writeFile(join(directory,'report.json'),reportText,{flag:'wx'});
+  return {report,sha256:sha(reportText)};
+}
+
+async function check() {
+  const [flag,reviewPath,organizerPath,...extra] = process.argv.slice(2);
+  assert(flag === undefined || flag === '--schedule' && reviewPath && organizerPath && !extra.length,
+    'usage: check-dl31-catalogs.mjs [--schedule ORGANIZER_REVIEW.json ORGANIZER_SOURCE_FILE]');
+  const {report,sha256}=await collectDl31Catalogue({reviewPath,organizerPath});
+  const {sources,schedule,directory}=report;
+  if (Object.values(sources).some(source=>source.error) ||
+      ['schedule_unverified','schedule_fixtures_disagree'].includes(schedule?.status)) process.exitCode=1;
   console.log(report.status, '·', new Date(report.checkedAt).toLocaleString('ru-RU',{timeZone:'Europe/Moscow'}), 'МСК');
   for (const [key,label] of [['valve','Valve'],['opendota','OpenDota'],['editions','PandaScore']]) {
     const source = sources[key];
@@ -195,7 +201,7 @@ async function check() {
     }
   } else if (schedule?.error) console.log('Сверка расписания не завершена (' + schedule.error + ')');
   else if (schedule?.status === 'catalog_candidates_required') console.log('Для сверки сетки нужны ID основного турнира');
-  console.log('Отчёт', join(directory,'report.json'), '· SHA-256', sha(reportText));
+  console.log('Отчёт', join(directory,'report.json'), '· SHA-256', sha256);
 }
 
 export function scheduleMessage(status) {
