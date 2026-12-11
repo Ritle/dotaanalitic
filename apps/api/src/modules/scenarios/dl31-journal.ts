@@ -19,12 +19,19 @@ const reportSchema = z.object({
 const reportSummarySchema = z.object({
   status: Dl31AssessmentStatusSchema,
   dataReasons: z.array(z.string()).optional(),
+  metricReasons: z.array(z.string()).optional(),
   reasons: z.array(z.string()).optional(),
   counts: z.unknown().optional(),
   coverage: z.number().min(0).max(1).nullish(),
 });
 const measuredCountsSchema = z.object({ pairedMaps: z.int().nonnegative(), verifiedProDenominator: z.int().positive() });
 const seriesCountSchema = z.object({ pairedSeries: z.int().nonnegative() });
+const metricReasonGroups = [
+  ['log_loss_h1', ['NO_SIGNIFICANT_LOGLOSS_GAIN_OVER_H1']],
+  ['log_loss_h0', ['LOGLOSS_NOT_BETTER_THAN_H0']],
+  ['brier', ['BRIER_WORSE_THAN_H0', 'BRIER_WORSE_THAN_H1']],
+  ['calibration', ['H2_ECE_ABOVE_0_10']],
+] as const;
 
 // These numbers are part of the frozen report's reason codes. Do not infer unmet criteria from counts alone.
 function sampleFloor(reasons: string[], code: string, actual: number, minimum: number) {
@@ -54,7 +61,7 @@ function summarizeReport(text: string, digest: string, syntheticOnly: boolean) {
   try {
     const parsed = reportSummarySchema.safeParse(verifiedReport(text, digest, syntheticOnly));
     if (!parsed.success) return null;
-    const { status, dataReasons, reasons, counts, coverage } = parsed.data;
+    const { status, dataReasons, metricReasons, reasons, counts, coverage } = parsed.data;
     if ((status === 'positive' && syntheticOnly) || (status === 'positive_synthetic_only' && !syntheticOnly)) return null;
     // Older reports may contain only an outcome. A denominator alone is not measured coverage.
     const measuredCounts = measuredCountsSchema.safeParse(counts);
@@ -63,6 +70,9 @@ function summarizeReport(text: string, digest: string, syntheticOnly: boolean) {
     const inventoryOrBudgetBlocked = status === 'insufficient' && coverage == null &&
       (reasons?.includes('INVENTORY_INCOMPLETE_OR_BUDGET_EXCEEDED') ?? false);
     return { status, coverage: measured, inventoryOrBudgetBlocked,
+      metricFailures: status === 'negative' ? metricReasonGroups
+        .filter(([, codes]) => codes.some(code => metricReasons?.includes(code)))
+        .map(([group]) => group) : [],
       outcomesBelowMinimum: status === 'insufficient' && !inventoryOrBudgetBlocked &&
         (dataReasons?.includes('LABELS_BELOW_10_EACH') ?? false),
       sampleShortfall: status === 'insufficient' && measured

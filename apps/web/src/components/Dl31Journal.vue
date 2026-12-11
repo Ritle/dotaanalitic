@@ -28,6 +28,12 @@ const outcomes = {
   positive_synthetic_only: 'Критерии выполнены на тестовых данных.',
 };
 const assessment = computed(() => data.value?.result?.assessment);
+const metricMessages = {
+  log_loss_h1: 'Не подтверждено улучшение по log loss относительно предматчевой модели H1.',
+  log_loss_h0: 'Ошибка по log loss не ниже, чем у базовой модели H0.',
+  brier: 'Ошибка вероятностей по Brier выше, чем у одной или обеих базовых моделей.',
+  calibration: 'Отклонение прогнозных вероятностей от наблюдаемых частот выше допустимого по ECE.',
+};
 const percent = new Intl.NumberFormat('ru-RU', { style: 'percent', maximumFractionDigits: 1 });
 const coverageText = computed(() => {
   const counts = assessment.value?.coverage;
@@ -68,6 +74,9 @@ const moscow = (date: string) => formatMoscow.format(new Date(date)) + ' МСК'
         <p v-if="assessment?.outcomesBelowMinimum" class="hint">
           В парной выборке меньше 10 побед хотя бы одной стороны. Для оценки нужно не менее 10 побед каждой стороны.
         </p>
+        <ul v-if="assessment?.status === 'negative' && assessment.metricFailures?.length" class="hint" aria-label="Причины отказа по качеству">
+          <li v-for="reason in assessment.metricFailures" :key="reason">{{ metricMessages[reason] }}</li>
+        </ul>
         <p class="hint">
           {{ data.result.syntheticOnly ? 'Тестовый отчёт' : 'Исследовательский отчёт' }} · {{ moscow(data.result.savedAt) }}
         </p>

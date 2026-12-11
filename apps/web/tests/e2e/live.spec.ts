@@ -62,6 +62,8 @@ for (const [kind,title] of [
   ['measured','Draft Lab shows and downloads the unchanged saved H2 report'],
   ['series','Draft Lab shows a shortage of series even at full H2 coverage'],
   ['outcomes','Draft Lab explains a shortage of wins even at full H2 coverage'],
+  ['negative','Draft Lab explains H2 quality failures with sufficient data'],
+  ['negativeLegacy','Draft Lab shows an older negative H2 report without quality details'],
   ['legacy','Draft Lab shows and downloads a legacy H2 report without coverage'],
   ['blocked','Draft Lab explains why coverage was not calculated in the H2 report'],
 ] as const) test(title, async ({page}) => {
@@ -81,9 +83,10 @@ for (const [kind,title] of [
 
   const reportFile=kind==='measured' ? process.env.DL31_TEST_JOURNAL_REPORT : undefined;
   const reportSha=kind==='measured' ? process.env.DL31_TEST_JOURNAL_SHA : undefined;
+  const negative=kind==='negative' || kind==='negativeLegacy';
   expect(Boolean(reportFile)).toBe(Boolean(reportSha));
   const report=reportFile ? await readFile(reportFile,'utf8') : JSON.stringify({
-    format:'conditional-future-evaluation-report-v1',status:'insufficient',syntheticOnly:true,
+    format:'conditional-future-evaluation-report-v1',status:negative ? 'negative' : 'insufficient',syntheticOnly:true,
     deployable:false,activationAllowed:false,note:'Тестовый отчёт',
     ...(kind==='measured' ? {
       counts:{pairedMaps:2,pairedSeries:1,verifiedProDenominator:3},coverage:2/3,
@@ -91,6 +94,10 @@ for (const [kind,title] of [
     } : kind==='series' || kind==='outcomes' ? {
       counts:{pairedMaps:60,pairedSeries:kind==='series' ? 20 : 30,verifiedProDenominator:60},coverage:1,
       dataReasons:kind==='series' ? ['SERIES_BELOW_25'] : ['LABELS_BELOW_10_EACH'],
+    } : negative ? {
+      counts:{pairedMaps:60,pairedSeries:30,verifiedProDenominator:60},coverage:1,
+      ...(kind==='negative' ? {dataReasons:[],metricReasons:['NO_SIGNIFICANT_LOGLOSS_GAIN_OVER_H1',
+        'LOGLOSS_NOT_BETTER_THAN_H0','BRIER_WORSE_THAN_H0','BRIER_WORSE_THAN_H1','H2_ECE_ABOVE_0_10','UNKNOWN_METRIC_CODE']} : {}),
     } : {
       counts:{verifiedProDenominator:2,knownPossibleMaps:4},coverage:null,
       ...(kind==='blocked' ? {reasons:['INVENTORY_INCOMPLETE_OR_BUDGET_EXCEEDED'],scoringPerformed:false} : {}),
@@ -103,7 +110,7 @@ for (const [kind,title] of [
   }
   await storeSyntheticDl31(database.db,runId,report);
   await journal.getByRole('button',{name:'Обновить статус'}).click();
-  await expect(journal.getByText('Недостаточно данных для оценки.',{exact:true})).toBeVisible();
+  await expect(journal.getByText(negative ? 'Кандидат не прошёл критерии оценки.' : 'Недостаточно данных для оценки.',{exact:true})).toBeVisible();
   await expect(journal.getByText(/Тестовый отчёт/)).toBeVisible();
   const digest = sha256(report);
   const parsedReport = JSON.parse(report);
@@ -117,7 +124,7 @@ for (const [kind,title] of [
     await expect(journal.getByText(/Парное покрытие — 60 из 60 карт \(100/)).toBeVisible();
     await expect(journal.getByText('Серии — 20 из 25, не хватает 5.', {exact:true})).toBeVisible();
     await expect(journal.getByText(/Карты —|Для оценки нужно не менее 80/)).toHaveCount(0);
-  } else if (kind==='outcomes') {
+  } else if (kind==='outcomes' || negative) {
     await expect(journal.getByText(/Парное покрытие — 60 из 60 карт \(100/)).toBeVisible();
     await expect(journal.getByText(/Карты —|Серии —|Для оценки нужно не менее 80/)).toHaveCount(0);
   } else {
@@ -129,6 +136,15 @@ for (const [kind,title] of [
   else await expect(outcomeFloor).toHaveCount(0);
   if (kind==='blocked') await expect(blocked).toBeVisible();
   else await expect(blocked).toHaveCount(0);
+  const quality = journal.getByRole('list',{name:'Причины отказа по качеству'});
+  if (kind==='negative') {
+    await expect(quality.getByRole('listitem')).toHaveCount(4);
+    await expect(quality).toContainText('Не подтверждено улучшение по log loss относительно предматчевой модели H1.');
+    await expect(quality).toContainText('Ошибка по log loss не ниже, чем у базовой модели H0.');
+    await expect(quality.getByText(/по Brier/)).toHaveCount(1);
+    await expect(quality).toContainText('выше допустимого по ECE');
+    await expect(journal.getByText('UNKNOWN_METRIC_CODE')).toHaveCount(0);
+  } else await expect(quality).toHaveCount(0);
   await expect(journal.getByText('SHA-256 '+digest,{exact:true})).toBeVisible();
   await expect(downloadLink).toHaveAttribute('href','/api/v1/draft-lab/h2-assessment/'+runId+'/report');
   const [download] = await Promise.all([page.waitForEvent('download'),downloadLink.click()]);
