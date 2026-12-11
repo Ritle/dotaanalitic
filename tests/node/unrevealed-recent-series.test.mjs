@@ -12,6 +12,21 @@ const capture = rows=>{
 };
 const sources = mapIds=>[{name:'shared_registry',inventory:{mapIds,openDotaSeriesIds:[]}}];
 
+test('a missing or altered BLAST final supplement stops current screening before registry access',async()=>{
+  const metadata=Buffer.from(JSON.stringify(capture([map('8','10','100')])));
+  const unexpectedRegistryRead=()=>assert.fail('registry read before required supplement check');
+  for (const [reader,reason] of [
+    [async()=>{ throw new Error('file unavailable'); },'blast_ix_final_unavailable'],
+    [async()=>Buffer.from('{}'),'blast_ix_final_digest_mismatch'],
+  ]) {
+    const report=await currentScreen(metadata,[],unexpectedRegistryRead,reader);
+    assert.equal(report.status,'incomplete');
+    assert.equal(report.reason,reason);
+    assert.equal(report.registered,false);
+    assert.equal(report.series,undefined);
+  }
+});
+
 test('withholds candidate decisions when only a registry and an unrelated supplement are available',async()=>{
   const registry=Buffer.from(JSON.stringify({observedAt:'2026-12-11T13:00:00Z',revisions:['r1'],inventory:sources([])[0].inventory}));
   const other=Buffer.from(JSON.stringify(sources([])[0].inventory));
@@ -42,6 +57,20 @@ test('current screening flags known unlinked maps without inventing their series
     ['excluded_known_map',['r4']],['awaiting_series_id',[]]]);
   assert.deepEqual(report.series,[]);
   assert.equal(screenRecentSeries(page,inventory).unlinked[0].decision,'awaiting_series_id');
+});
+
+test('a league-bound exposure excludes five sibling maps and keeps an unrelated native-ID collision pending',()=>{
+  const rows=['101','102','103','104','105'].map((id,i)=>map('8','10',id,i+1));
+  const report=screenRecentSeries(capture([...rows,map('9','10','200')]),[
+    {name:'blast_ix_final',seriesLeagueId:'8',inventory:{mapIds:['101'],openDotaSeriesIds:['10']}},
+  ]);
+  const [final,other]=report.series;
+  assert.equal(final.decision,'excluded_whole_series');
+  assert.equal(final.mapIds.length,5);
+  assert.deepEqual(final.hits,[{source:'blast_ix_final',mapIds:['101'],nativeSeries:true}]);
+  assert.equal(other.decision,'awaiting_evidence');
+  assert.deepEqual(other.hits,[]);
+  assert(other.pending.includes('native_id_shared_across_leagues'));
 });
 
 test('binds later windows to the captured query and checks cutoff, earlier siblings and unlinked maps',()=>{

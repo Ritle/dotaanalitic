@@ -66,7 +66,7 @@ export function screenRecentSeries(capture, inventories,{checkUnlinked=false}={}
   const {from,until} = windowSeconds(window);
   const rows = readPage(capture,window);
   assert(inventories.length,'missing exposure inventories');
-  const sources = inventories.map(({name,inventory})=>({name,
+  const sources = inventories.map(({name,inventory,seriesLeagueId})=>({name,seriesLeagueId,
     mapIds:new Set(inventory.mapIds.map(id)),seriesIds:new Set(inventory.openDotaSeriesIds.map(id))}));
   const groups = new Map(), unlinked = [];
   for (const row of rows) {
@@ -95,7 +95,8 @@ export function screenRecentSeries(capture, inventories,{checkUnlinked=false}={}
     const mapIds = group.map(row=>row.map);
     const hits = sources.flatMap(source=>{
       const maps = mapIds.filter(map=>source.mapIds.has(map));
-      const nativeSeries = source.seriesIds.has(opening.series);
+      const nativeSeries = source.seriesIds.has(opening.series) &&
+        (source.seriesLeagueId===undefined || source.seriesLeagueId===opening.league);
       return maps.length || nativeSeries ? [{source:source.name,mapIds:maps,nativeSeries}] : [];
     });
     const format = group.every(row=>row.series_type===opening.series_type) ?
@@ -119,26 +120,44 @@ export function screenRecentSeries(capture, inventories,{checkUnlinked=false}={}
     observedMaps:rows.length,series,unlinked,eligibleSeries:0,registered:false};
 }
 
-function replayScreen(metadata,registryBytes,supplements,current=false) {
+const blastFinalFile = new URL('../../docs/evidence/h2-history-exposure-blast-ix-final-20261211.json',import.meta.url);
+const blastFinalSha256 = '9a987818bc76f336f0e38f807be3a75d4e1de42e7255794e16dbac1e1c406fbc';
+
+function replayScreen(metadata,registryBytes,supplements,version=1) {
   const capture=JSON.parse(metadata), registry=JSON.parse(registryBytes);
   assert(Array.isArray(registry.revisions) && registry.revisions.length,'missing shared registry revisions');
   assert(Date.parse(registry.observedAt)>=Date.parse(capture.fetchedAt),'registry snapshot predates metadata');
   const inventories=[{name:'shared_registry',inventory:registry.inventory}];
   for (const [index,bytes] of supplements.entries()) {
     const data=JSON.parse(bytes);
-    inventories.push({name:current && sha(bytes)===h2R4Sha256?'r4':'supplement_'+(index+1),inventory:data.inventory??data});
+    const digest=sha(bytes);
+    let name='supplement_'+(index+1);
+    if (version>=2 && digest===h2R4Sha256) name='r4';
+    if (version>=3 && digest===blastFinalSha256) name='blast_ix_final';
+    // The Valve bracket binds this supplement's native series to BLAST league 20208.
+    const seriesLeagueId=name==='blast_ix_final'?'20208':undefined;
+    inventories.push({name,inventory:data.inventory??data,seriesLeagueId});
   }
-  return {...screenRecentSeries(capture,inventories,{checkUnlinked:current}),sourceSha256:sha(metadata),
+  return {...screenRecentSeries(capture,inventories,{checkUnlinked:version>=2}),sourceSha256:sha(metadata),
     registry:{observedAt:registry.observedAt,revisions:registry.revisions.length,sha256:sha(registryBytes)},
     supplementSha256:supplements.map(sha)};
 }
 
-export async function currentScreen(metadata,inputs,load=loadScreenSources) {
+async function screenWithRequiredSources(metadata,inputs,version,load,readSupplement) {
   let [registry,...supplements]=inputs;
-  const incomplete=reason=>({format:'unrevealed-recent-series-screen-v2',status:'incomplete',reason,
+  const format='unrevealed-recent-series-screen-v'+version;
+  const incomplete=reason=>({format,status:'incomplete',reason,
     message:'Проверка неполная',sourceSha256:sha(metadata),expectedR4Sha256:h2R4Sha256,registered:false});
   if (inputs.includes(null)) return incomplete('input_file_unavailable');
+  let blastFinal;
+  if (version===3) {
+    try { blastFinal=await readSupplement(blastFinalFile); }
+    catch { return incomplete('blast_ix_final_unavailable'); }
+    if (sha(blastFinal)!==blastFinalSha256) return incomplete('blast_ix_final_digest_mismatch');
+    supplements=supplements.filter(bytes=>sha(bytes)!==blastFinalSha256);
+  }
   if (!supplements.some(bytes=>sha(bytes)===h2R4Sha256)) {
+    if (version===2) return incomplete('r4_unavailable');
     const live=await load(!registry);
     if (live.reason) return incomplete(live.reason);
     if (!live.r4) return incomplete('r4_unavailable');
@@ -154,8 +173,13 @@ export async function currentScreen(metadata,inputs,load=loadScreenSources) {
     !(Date.parse(snapshot.observedAt)>=Date.parse(JSON.parse(metadata).fetchedAt))) {
     return incomplete('registry_snapshot_incomplete_or_stale');
   }
-  return {...replayScreen(metadata,registry,supplements,true),format:'unrevealed-recent-series-screen-v2',
+  if (blastFinal) supplements.push(blastFinal);
+  return {...replayScreen(metadata,registry,supplements,version),format,
     status:'exclusions_checked',r4Sha256:h2R4Sha256};
+}
+
+export function currentScreen(metadata,inputs,load=loadScreenSources,readSupplement=readFile) {
+  return screenWithRequiredSources(metadata,inputs,3,load,readSupplement);
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
@@ -175,14 +199,17 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.met
     await writeFile(file,JSON.stringify(capture)+'\n',{flag:'wx'});
     console.log(JSON.stringify({fetchedAt,rows:rows.length}));
   } else {
-    assert(file && output && (action==='screen' || (action==='replay' && input.length)),
-      'usage: screen METADATA NEW_REPORT [REGISTRY [INVENTORY ...]] | replay METADATA NEW_REPORT REGISTRY [INVENTORY ...]');
+    assert(file && output && (action==='screen' || (action==='replay' && input.length) || (action==='replay-v2' && input.length>=2)),
+      'usage: screen METADATA NEW_REPORT [REGISTRY [INVENTORY ...]] | replay METADATA NEW_REPORT REGISTRY [INVENTORY ...] | replay-v2 METADATA NEW_REPORT REGISTRY R4 [INVENTORY ...]');
     const metadata=await readFile(file);
     const inputs=await Promise.all(input.map(path=>readFile(path).catch(error=>{
       if (action==='screen' && error.code==='ENOENT') return null;
       throw error;
     })));
-    const report=action==='screen' ? await currentScreen(metadata,inputs) : replayScreen(metadata,inputs[0],inputs.slice(1));
+    let report;
+    if (action==='screen') report=await currentScreen(metadata,inputs);
+    else if (action==='replay-v2') report=await screenWithRequiredSources(metadata,inputs,2);
+    else report=replayScreen(metadata,inputs[0],inputs.slice(1));
     const text = JSON.stringify(report,null,2)+'\n';
     await writeFile(output,text,{flag:'wx'});
     console.log(JSON.stringify({sha256:sha(text),status:report.status,reason:report.reason,message:report.message,
