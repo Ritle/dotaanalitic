@@ -210,7 +210,13 @@ async function save(){
     cache.setQueryData(['scenario',s.id],s);await cache.invalidateQueries({queryKey:['scenarios']});
     if(isNew.value)await router.replace({path:`/scenarios/${s.id}`,query:originTargetId.value?{scheduleTarget:originTargetId.value}:{}});
     hydrate(s,orderA,orderB);captureRequested.value=`${s.id}:${s.revision}`;await cache.invalidateQueries({queryKey:['scenario-history',s.id]});
-  }catch(e){error.value=creating&&unknownSaveOutcome(e)?'Не удалось подтвердить создание карты. Правки остались в форме. Повторите сохранение.':e instanceof Error?e.message:'Не удалось сохранить сценарий.';conflict.value=e instanceof CatalogRequestError&&e.status===409;}
+  }catch(e){
+    if(unknownSaveOutcome(e)){
+      error.value=creating?'Не удалось подтвердить создание карты. Правки остались в форме. Повторите сохранение.':
+        'Не удалось подтвердить сохранение карты. Правки остались в форме. Повторите сохранение. Если появится сообщение об изменённой редакции, загрузите сохранённую редакцию.';
+    }else error.value=e instanceof Error?e.message:'Не удалось сохранить сценарий.';
+    conflict.value=e instanceof CatalogRequestError&&e.status===409;
+  }
   finally{busy.value=false;}
 }
 </script>

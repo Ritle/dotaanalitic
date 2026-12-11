@@ -5,7 +5,7 @@ import {testDatabase} from '../../../../tests/helpers/postgres';
 import {seedDraft,draftInput,draftRule} from '../../../../tests/helpers/draft';
 import {ScenarioRepository} from '../../../../packages/db/src/index';
 import {buildApp} from '../../../api/src/app';import {readConfig} from '../../../api/src/config';import {AuthService} from '../../../api/src/modules/auth/service';
-let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string,id:string;
+let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string,id:string,recoveryId:string;
 const navigationIds:string[]=[];
 const navigationAssessments:string[]=[];
 test.beforeAll(async()=>{
@@ -13,6 +13,8 @@ test.beforeAll(async()=>{
   password=randomBytes(24).toString('base64url');const owner=await new AuthService(database.db).provision('synthetic-draft-browser',password);
   const q=draftInput();delete q.draft;const saved=await new ScenarioRepository(database.db).save(owner.id,q);
   id=saved.id;
+  const recovery=draftInput();recovery.title='Synthetic save recovery';recovery.scheduledAt=null;
+  recoveryId=(await new ScenarioRepository(database.db).save(owner.id,recovery)).id;
   for(const title of ['Synthetic navigation A','Synthetic navigation B']){
     const input=draftInput();input.title=title;input.scheduledAt=null;
     const snapshot=await new ScenarioRepository(database.db).save(owner.id,input);
@@ -86,6 +88,56 @@ test('unsaved draft survives cancelled route changes and reload without entering
   await expect(page.getByLabel('Название',{exact:true})).toHaveValue('Synthetic navigation A');
   expect(dialogs).toHaveLength(count);
 });
+test('lost update response preserves edits and recovers the committed draft without duplicate revisions',async({page})=>{
+  await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-draft-browser');
+  await page.getByLabel('Пароль').fill(password);await page.getByRole('button',{name:'Войти',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Справочники',exact:true})).toBeVisible();
+  await page.goto('/scenarios/'+recoveryId);
+  const hero=page.getByRole('combobox',{name:'A: герой роли 1',exact:true});
+  const title=page.getByLabel('Название',{exact:true});
+  const confirm=page.getByLabel('Подтверждаю выбранные 5+5, роли и необязательные ожидаемые составы',{exact:true});
+  const save=page.getByRole('button',{name:'Сохранить сценарий',exact:true});
+  const controls=page.getByRole('complementary',{name:'Действия карты'});
+  const endpoint='**/api/v1/scenarios/'+recoveryId;
+  const before=await (await page.request.get('/api/v1/scenarios/'+recoveryId)).json();
+  await hero.selectOption('1');await title.fill('Committed despite lost response');await confirm.check();
+  let puts=0;
+  await page.route(endpoint,async route=>{
+    if(route.request().method()!=='PUT')return route.continue();
+    puts++;
+    const response=await route.fetch({maxRetries:0});
+    if(puts===1){expect(response.status()).toBe(200);return route.abort('failed');}
+    expect(response.status()).toBe(409);return route.fulfill({response});
+  });
+  await save.click();
+  await expect(controls.getByRole('alert')).toContainText('Не удалось подтвердить сохранение карты');
+  await expect(hero).toHaveValue('1');await expect(title).toHaveValue('Committed despite lost response');
+  await expect(save).toBeEnabled();
+  await save.click();
+  await expect(controls.getByRole('alert')).toContainText('Сценарий уже изменён');
+  await expect(hero).toHaveValue('1');
+  expect(puts).toBe(2);
+  const committed=await (await page.request.get('/api/v1/scenarios/'+recoveryId)).json();
+  expect(committed.revision).toBe(2);
+  await controls.getByRole('button',{name:'Загрузить сохранённую редакцию · заменить мои правки'}).click();
+  await expect(page.getByRole('heading',{name:'Сценарий · редакция 2',exact:true})).toBeVisible();
+  await expect(hero).toHaveValue('1');await expect(controls.getByRole('alert')).toHaveCount(0);
+  await page.unroute(endpoint);
+  await title.fill('Retry after failure before commit');await confirm.check();
+  await page.route(endpoint,route=>route.request().method()==='PUT'?route.abort('failed'):route.continue());
+  await save.click();
+  await expect(controls.getByRole('alert')).toContainText('Не удалось подтвердить сохранение карты');
+  expect((await (await page.request.get('/api/v1/scenarios/'+recoveryId)).json()).revision).toBe(2);
+  await expect(title).toHaveValue('Retry after failure before commit');
+  await page.unroute(endpoint);await save.click();
+  await expect(page.getByRole('heading',{name:'Сценарий · редакция 3',exact:true})).toBeVisible();
+  await page.reload();await expect(title).toHaveValue('Retry after failure before commit');await expect(hero).toHaveValue('1');
+  const history=await (await page.request.get('/api/v1/scenarios/'+recoveryId+'/history')).json();
+  expect(history.items).toHaveLength(3);
+  expect(history.items.find((s:{revision:number})=>s.revision===1)).toEqual(before);
+  expect(history.items.find((s:{revision:number})=>s.revision===2)).toEqual(committed);
+});
+
 for(const lateStatus of [200,503]){
   test(`late draft check ${lateStatus} cannot change the next card or unlock its request`,async({page})=>{
     await page.goto('/login');await page.getByLabel('Логин').fill('synthetic-draft-browser');
