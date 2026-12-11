@@ -59,6 +59,13 @@ test('whole-series reconciliation checks identity, number, time and winner for e
  expect(checkCanonicalMaps(games,[direct[0]!,{...direct[1]!,winner_a:false},direct[2]!]))
    .toMatchObject({state:'provider',reason:'SERIES_MAP_WINNER_CONFLICT',mapNumber:2});
 });
+test('a finished 2:0 needs game records before the monitor can verify the provider result',()=>{
+ const m={...match(),results:[{team_id:10,score:2},{team_id:20,score:0}],games:[]};
+ expect(checkPandaSeriesResult(m,expected,fetchedAt)).toMatchObject({
+  status:'unavailable',reason:'SERIES_MAPS_INCOMPLETE',canonicalProOutcome:false});
+ expect(checkPandaSeriesResult({...m,games:[game(1,10),game(2,10)]},expected,fetchedAt)).toMatchObject({
+  status:'verified_provider_result',providerGameIds:['101','102'],canonicalProOutcome:false});
+});
 test('2:0 can leave an unplayed placeholder but cannot have a played third map or overlap',()=>{
  const m={...match(),results:[{team_id:10,score:2},{team_id:20,score:0}],games:[game(1,10),game(2,10),{...game(3,20),status:'not_started',finished:false,begin_at:null,end_at:null,winner:null}]};
  expect(checkPandaSeriesResult(m,expected,fetchedAt).status).toBe('verified_provider_result');

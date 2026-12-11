@@ -11,9 +11,43 @@ import {mkdtemp,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {leagueRosterOriginal,leagueMapOriginal} from '../../../packages/ingestion/src/valve/league-lineup-evidence.js';
-import {readMonitorLeagueClocks,readMonitorValveMap,readMonitorValveIndex,runMonitorResults,reviewMonitorResults,refreshMonitorResults} from '../../../tools/research/review-upcoming-bo3-results.mjs';
+import {compareMonitorOpening,readMonitorLeagueClocks,readMonitorValveMap,readMonitorValveIndex,runMonitorResults,reviewMonitorResults,refreshMonitorResults} from '../../../tools/research/review-upcoming-bo3-results.mjs';
 
 const hash=(text:string)=>createHash('sha256').update(text).digest('hex');
+test('opening accounts and verified people have separate pre-start checks',async()=>{
+  const {db,close}=await testDatabase();
+  try{
+    const {rows:[owner]}=await sql<{id:string}>`INSERT INTO app_users(login,password_hash)
+      VALUES('synthetic-alt-owner',repeat('x',40)) RETURNING id`.execute(db);
+    await sql`INSERT INTO players(id,nickname,opendota_account_id)
+      SELECT n,'Synthetic '||n,n+1000 FROM generate_series(1,12) n`.execute(db);
+    await sql`INSERT INTO player_account_evidence(player_id,provider,external_account_id,link_status,source,
+      evidence_ref,known_at,fetched_at,evidence_sha256)
+      SELECT n,'opendota',(n+1000)::text,'verified','synthetic','test','2020-01-01','2020-01-01',
+        lpad(n::text,64,'0') FROM generate_series(1,12) n`.execute(db);
+    await sql`INSERT INTO player_comparison_accounts(primary_id,additional_id,owner_id,source_url,confirmed_at,revoked_at)
+      VALUES(1,11,${owner!.id},'https://example.test/account','2020-01-02T00:00:00.000001Z','2020-01-04')`.execute(db);
+    const side=(first:number)=>Array.from({length:5},(_,i)=>({playerId:String(first+i),accountId:String(1000+first+i)}));
+    const expected=[side(1),side(6)];
+    const accounts=expected.map(t=>t.map(p=>p.accountId));
+    const compare=(id:string,at='2020-01-03T00:00:00.000000Z')=>
+      compareMonitorOpening(db,expected,[[...accounts[0]!.slice(1),id],accounts[1]],at);
+    expect(await compare('1001')).toMatchObject({status:'eligible',openingPlayers:{status:'same_accounts'}});
+    expect(await compare('1011')).toMatchObject({status:'opening_accounts_differ',openingPlayers:{status:'same_players'}});
+    expect((await compare('1011','2020-01-02T00:00:00.000000Z')).openingPlayers.status).toBe('different_lineups');
+    expect((await compare('1011','2020-01-04T00:00:00.000000Z')).openingPlayers.status).toBe('different_lineups');
+    expect((await compare('1012')).openingPlayers.status).toBe('different_lineups');
+    expect((await compare('1099')).openingPlayers.status).toBe('unverified');
+    expect((await compareMonitorOpening(db,expected,[['1001','1011',...accounts[0]!.slice(2)],accounts[1]],
+      '2020-01-03T00:00:00.000000Z')).openingPlayers.status).toBe('unverified');
+    await sql`INSERT INTO player_account_evidence(player_id,provider,external_account_id,link_status,source,
+      evidence_ref,known_at,fetched_at,evidence_sha256)
+      VALUES(11,'opendota','1011','rejected','synthetic','test','2020-01-03T00:00:00.000Z',
+        '2020-01-03T00:00:00.001Z',repeat('f',64))`.execute(db);
+    expect((await compare('1011','2020-01-03T00:00:00.000999Z')).openingPlayers.status).toBe('same_players');
+    expect((await compare('1011','2020-01-03T00:00:00.001000Z')).openingPlayers.status).toBe('unverified');
+  }finally{await close();}
+},90000);
 test.each(['bound','discover','protocols','discoverProtocols'])('verifies complete BO3 results and frozen forecasts (%s)',async mode=>{
   const discover=mode.startsWith('discover');
   const {db,close}=await testDatabase();
@@ -92,6 +126,9 @@ test.each(['bound','discover','protocols','discoverProtocols'])('verifies comple
     }
     // The provider can publish 'finished' before completing its game list.
     await receipt('1001',{...finals.get('1001'),games:[]},1200000);
+    const incomplete=await reviewMonitorResults(db);
+    expect(incomplete.items[0]).toMatchObject({id:'1001',status:'unverified',reason:'SERIES_MAPS_INCOMPLETE'});
+    expect(incomplete.metrics.n).toBe(0);
     const service=new JournalResultService(db,'synthetic-token',async url=>{
       const data=finals.get(url.pathname.split('/').pop()!);expect(data).toBeDefined();
       return new Response(JSON.stringify(data));
@@ -166,7 +203,12 @@ test.each(['bound','discover','protocols','discoverProtocols'])('verifies comple
       infoOnly=false;
       noBracket=true;
       missingClocks=true;
-      expect((await runMonitorResults(db,{},clients)).mapDelivery?.reason).toBe('NATIVE_MEMBERSHIP_UNVERIFIED');
+      const waiting=await runMonitorResults(db,{},clients);
+      expect(waiting.mapDelivery).toMatchObject({status:'pending',reason:'NATIVE_MEMBERSHIP_UNVERIFIED'});
+      const readAgain=await reviewMonitorResults(db);
+      expect(readAgain.items).toEqual(waiting.items);
+      expect(readAgain.mapDelivery).toBeUndefined();
+      expect(readAgain.metrics.n).toBe(0);
       missingClocks=false;
       expect((await sql`SELECT id FROM bo3_pair_reviews`.execute(db)).rows).toHaveLength(0);
       noBracket=false;

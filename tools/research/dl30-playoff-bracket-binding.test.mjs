@@ -23,6 +23,7 @@ test('opening discovery requires evidence for competing series and a unique nati
   const prior={...first,match:'9',series:'6',begin:75,duration:40};
   const pick=(infos,rows)=>discoverUnbracketedSeries(unbracketedSeries(infos),teams,game,{rows,fetchedAt:iso(200)},'3');
   assert.equal(pick([earlier,series],[prior,first]).node.seriesId,'7');
+  assert.equal(pick([{...series,match_ids:[]}],[]).reason,'NATIVE_MEMBERSHIP_UNVERIFIED');
   assert.equal(pick([earlier,series],[first]).reason,'NATIVE_MEMBERSHIP_UNVERIFIED');
   assert.equal(pick([{...earlier,match_ids:[]},series],[first]).reason,'NATIVE_MEMBERSHIP_UNVERIFIED');
   assert.equal(pick([series],[{...first,series:'8'}]).reason,'NATIVE_MEMBERSHIP_UNVERIFIED');

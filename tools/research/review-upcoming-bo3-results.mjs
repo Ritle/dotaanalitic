@@ -9,7 +9,9 @@ import {indexValveGraph} from './dl30-valve-results.mjs';
 import {unbracketedSeries} from './dl30-playoff-bracket-binding.mjs';
 import playoff from './dl30-playoff-bo3-policy.json' with {type:'json'};
 import {pathToFileURL} from 'node:url';
-import {createDatabase,sql} from '../../packages/db/dist/index.js';
+import {createDatabase,readAccountEvidence,resolveIdentity,sql} from '../../packages/db/dist/index.js';
+import {comparisonAccountLinks} from '../../packages/db/dist/comparison-accounts.js';
+import {hasBothFives} from './dl30-first-map-lineups.mjs';
 import {forecastMetrics} from '../../packages/analytics/dist/forecast-metrics.js';
 import {JournalResultService} from '../../apps/api/dist/modules/scenarios/journal-result-service.js';
 import {checkPandaSeriesResult} from '../../apps/api/dist/modules/upcoming/series-result.js';
@@ -40,10 +42,39 @@ function target(row) {
     tournamentId:snapshot.stage,teamA:{providerTeamId:snapshot.teamIds[0]},teamB:{providerTeamId:snapshot.teamIds[1]}}};
 }
 
+// The registered v1 metric requires exact opening Steam32s. Resolve people separately
+// using only identity evidence and owner decisions available before the first map.
+export async function compareMonitorOpening(tx,expected,actual,identityCutoff) {
+  const selected=expected.map(side=>side.map(p=>p.accountId));
+  if (!hasBothFives(selected) || !hasBothFives(actual)) return {status:'opening_unverified'};
+  if (selected.every((side,i)=>same(side.toSorted(),actual[i].toSorted()))) {
+    return {status:'eligible',openingPlayers:{status:'same_accounts'}};
+  }
+  const result={status:'opening_accounts_differ'};
+  const unresolved={...result,openingPlayers:{status:'unverified'}};
+  const ids=[...new Set([...selected.flat(),...actual.flat()])];
+  // Account evidence is stored in milliseconds. Owner links keep the SQL cutoff below.
+  const at=new Date(identityCutoff).toISOString();
+  const evidence=(await readAccountEvidence(tx,ids)).filter(row=>row.fetchedAt<=at);
+  const owners=new Map(ids.map(id=>[id,resolveIdentity(evidence,id,at).playerId]));
+  if ([...owners.values()].some(id=>!id) ||
+      expected.flat().some(p=>owners.get(p.accountId)!==p.playerId)) return unresolved;
+  const playerIds=new Set(owners.values());
+  const links=await comparisonAccountLinks(tx,[...playerIds],identityCutoff);
+  const roots=new Map(links.map(link=>[link.additionalId,link.primaryId]));
+  const players=sides=>sides.map(accounts=>accounts.map(id=>roots.get(owners.get(id))??owners.get(id)).sort());
+  const wanted=players(selected), played=players(actual);
+  if (new Set(wanted.flat()).size!==10 || new Set(played.flat()).size!==10) return unresolved;
+  return {...result,openingPlayers:{status:same(wanted,played)?'same_players':'different_lineups',
+    identityCutoff,accountLinkIds:links.filter(l=>playerIds.has(l.additionalId)).map(l=>l.id)}};
+}
+
 async function opening(tx,id,proof,snapshot) {
   const first = proof.maps[0];
   const {rows:[row]} = await sql`SELECT f.captured_at < least(m.started_at,(game->>'begin_at')::timestamptz) AS early,
       to_char(least(m.started_at,(game->>'begin_at')::timestamptz) AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS began,
+      to_char((least(m.started_at,(game->>'begin_at')::timestamptz)-interval '1 microsecond')
+        AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS identity_cutoff,
       m.radiant_win=(game#>>'{winner,id}'=${snapshot.teamIds[0]}) AS a_radiant,
       r.source_payload->'players' AS players,
       (SELECT jsonb_agg(jsonb_build_array(p.player_slot,p.source_account_id::text) ORDER BY p.player_slot)
@@ -68,8 +99,7 @@ async function opening(tx,id,proof,snapshot) {
   if (!expected.every(side=>Array.isArray(side) && side.length===5 && side.every(p=>validId(p?.accountId))) ||
       new Set(expected.flat().map(p=>p.accountId)).size!==10) return {...clock,status:'opening_unverified'};
   const actual=row.a_radiant?[radiant,dire]:[dire,radiant];
-  const matched=expected.every((side,i)=>same(side.map(p=>p.accountId).sort(),actual[i].sort()));
-  return {...clock,status:matched?'eligible':'opening_accounts_differ'};
+  return {...clock,...await compareMonitorOpening(tx,expected,actual,row.identity_cutoff)};
 }
 
 export async function reviewMonitorResults(db,missing) {
