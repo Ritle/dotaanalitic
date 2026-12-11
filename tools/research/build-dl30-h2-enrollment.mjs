@@ -17,23 +17,29 @@ const league = binding.league;
 const editionKey = 'dreamleague-30-playoffs-h2-supplement';
 const key = seriesId=>JSON.stringify(['opendota',seriesId]);
 
-export async function buildFromPages(membership,archive,graph,bytes,rawPage,inventory) {
-  enrolledSeries(membership);
-  if (!archive.syntheticOnly) verifyDl30ReviewTime(membership,archive.recordedAt);
+export function inspectFinalLeaguePage(rawPage,latestAllowedMs) {
   const page = EvaluationDiscoveryEntrySchema.parse(rawPage);
   assert(page.status==='captured' && page.endpoint==='/leagues/'+league+'/matches' &&
     sha(page.rawBody)===page.payloadSha256,'invalid_league_page');
-  assert(graph.kind==='graph' && !graph.error && graph.httpStatus===200 && graph.url===leagueRosterOriginal(league),
-    'invalid_valve_receipt');
-  for (const at of [page.fetchedAt,graph.fetchedAt]) {
-    assert(new Date(at).toISOString()===at && at>=until && (archive.syntheticOnly || Date.parse(at)<=Date.now()),
-      'invalid_final_page_clock');
-  }
+  const at=Date.parse(page.fetchedAt);
+  assert(page.fetchedAt>=until && at<=latestAllowedMs,'invalid_final_page_clock');
   const played = EvaluationDiscoveryRowsSchema.parse(JSON.parse(page.rawBody));
   assert(played.every(r=>(r.leagueid===null || r.leagueid===league) &&
-    (r.start_time===null || r.start_time*1000<=Date.parse(page.fetchedAt))),'foreign_or_future_league_row');
+    (r.start_time===null || r.start_time*1000<=at)),'foreign_or_future_league_row');
   const byId = new Map(played.map(row=>[row.match_id,row]));
   assert.equal(byId.size,played.length,'duplicate_league_map');
+  return {page,played,byId};
+}
+
+export async function buildFromPages(membership,archive,graph,bytes,rawPage,inventory) {
+  enrolledSeries(membership);
+  if (!archive.syntheticOnly) verifyDl30ReviewTime(membership,archive.recordedAt);
+  const latestAllowedMs=archive.syntheticOnly?Infinity:Date.now();
+  const {page,played,byId}=inspectFinalLeaguePage(rawPage,latestAllowedMs);
+  assert(graph.kind==='graph' && !graph.error && graph.httpStatus===200 && graph.url===leagueRosterOriginal(league),
+    'invalid_valve_receipt');
+  assert(new Date(graph.fetchedAt).toISOString()===graph.fetchedAt && graph.fetchedAt>=until &&
+    Date.parse(graph.fetchedAt)<=latestAllowedMs,'invalid_final_page_clock');
   const receipts = new Map(archive.receipts.map(row=>[row.matchId,row]));
   const {nodes} = indexValveGraph(bytes,graph);
   const valveClaims = new Map();

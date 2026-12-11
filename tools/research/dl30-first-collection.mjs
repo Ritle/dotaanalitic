@@ -86,6 +86,7 @@ export async function captureLeagueResponse({endpoint,leagueId},fetchProvider,si
     await client.getLeagueMatchDiscovery(leagueId);
   } catch (error) {
     failure ??= signal.aborted ? 'transport_cancelled' : error instanceof OpenDotaError ? error.code : 'transport_guard_failed';
+    if (error instanceof OpenDotaError) retryAfterMs ??= error.retryAfterMs;
   }
   return {httpStatus, body, failure,...(retryAfterMs===null?{}:{retryAfterMs})};
 }

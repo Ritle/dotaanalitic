@@ -68,3 +68,24 @@ node tools/research/build-dl30-h2-enrollment.mjs $membership $membershipSha $arc
 ```powershell
 node tools/research/conditional-enrollment-files.mjs build .tools/dl30-h2-enrollment.json $enrollmentSha $archive $archiveSha .tools/dl30-h2-review
 ```
+
+### Получение итоговой страницы OpenDota для обоих ПК
+
+После **14 декабря 2026 года, 03:00 МСК** запустите из корня проекта команду с квитанцией состава серий и её SHA-256.
+
+```powershell
+node --env-file=.env tools/research/capture-dl30-h2-final-league-page.mjs $membership $membershipSha
+```
+
+При `page_ready` используйте `output` как `$page`, а `sha256` как `$pageSha` в команде сборки списка серий. `payloadSha256` относится к исходному HTTP-ответу, `registrySha256` — к записи общего реестра. Повторный запуск на другом ПК сверяет сохранённые байты и записывает локальную копию в `.tools/dl30-h2-final-league`. Если существующая страница уже включает карты уточнённого состава серий, она подходит и для новой квитанции.
+
+Оба ПК должны видеть один реестр через `RESEARCH_DATABASE_URL`. Для нового запроса используется `DATABASE_URL` базы квот и, если настроен, `OPENDOTA_API_KEY`. Обычный повтор по сохранённой странице не расходует квоту. Одновременные обращения координируются блокировкой PostgreSQL.
+
+| Статус | Действие |
+|---|---|
+| `window_open` | Дождаться `availableAt`. До закрытия окна запросы к OpenDota отключены. |
+| `awaiting_verified_maps` | Повторить с квитанцией, в которой появились проверенные карты. |
+| `page_incomplete` | Посмотреть `missingMapIds`. Обычный повтор вернёт сохранённый ответ. Чтобы проверить, появились ли карты у источника, добавить к команде `--retry-incomplete`. Старый снимок сохраняется. |
+| `page_unavailable` | Проверить `reason` и `httpStatus`. При ограничении квоты учитывать `retryAfterMs` перед повтором. |
+
+Код выхода 0 означает готовую страницу, 2 — ожидание или неполные данные, 1 — ошибку входных файлов, реестра или записи. Команда выполняет одну проверку по запуску.
