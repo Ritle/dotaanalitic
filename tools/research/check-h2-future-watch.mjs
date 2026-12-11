@@ -1,0 +1,131 @@
+import assert from 'node:assert/strict';
+import {readFile, writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createDatabase, PandaScoreQuotaRepository} from '../../packages/db/dist/index.js';
+import {DurablePandaScoreBudget} from '../../packages/ingestion/dist/index.js';
+import {PandaIdSchema} from '../../packages/ingestion/dist/pandascore/schemas.js';
+import {hasCatalogCandidates} from './check-dl31-catalogs.mjs';
+import {requestSource} from './clock-source-http.mjs';
+import {projectSchedule} from './collect-series-upcoming-stages.mjs';
+import {sha} from './exposure-ledger-core.mjs';
+
+const windows = [
+  {key:'fissure-2027-january', from:'2027-01-08T00:00:00Z', until:'2027-01-19T00:00:00Z',
+    matches:/\bfissure\b/i},
+  {key:'dreamleague-31', from:'2027-01-19T00:00:00Z', until:'2027-02-02T00:00:00Z',
+    matches:/\bdream\s*league[\s:-]*(?:(?:season|s)[\s:-]*)?31\b/i},
+];
+const excluded = /qualif|division|play[ -]?in|exhibition/i;
+const pageParams = {page:'1', per_page:'100'};
+const ranged = (from, until) => from+','+new Date(Date.parse(until)-1000).toISOString();
+const time = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/u;
+const instant = value => typeof value === 'string' && time.test(value) ? Date.parse(value) : NaN;
+const urlFor = (route, params) => {
+  const url = new URL('https://api.pandascore.co/dota2/'+route);
+  url.search = new URLSearchParams({...params,...pageParams});
+  return url.href;
+};
+
+function projectStages(rows, window) {
+  const seen = new Set(), selected = [];
+  for (const row of rows) {
+    const id = PandaIdSchema.parse(row.id);
+    assert(!seen.has(id),'duplicate_stage_id');
+    seen.add(id);
+    const begin = instant(row.begin_at);
+    assert(begin >= Date.parse(window.from) && begin < Date.parse(window.until),'stage_outside_window');
+    const label = [row.league?.name, row.serie?.full_name, row.serie?.slug, row.name]
+      .filter(v => typeof v === 'string').join(' ').normalize('NFKC');
+    if (!window.matches.test(label) || excluded.test(label)) continue;
+    selected.push({id, editionId:PandaIdSchema.parse(row.serie?.id), leagueId:PandaIdSchema.parse(row.league?.id),
+      beginAt:new Date(begin).toISOString()});
+  }
+  return selected;
+}
+
+async function page(read, url, window, now) {
+  assert(now() < Date.parse(window.from),'watch_window_reached');
+  const {bytes,fetchedAt,page:headers} = await read(url);
+  const fetched = instant(fetchedAt);
+  assert(Number.isFinite(fetched) && fetched < Date.parse(window.from),'watch_window_reached');
+  const rows = JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  assert(Array.isArray(rows) && rows.length <= 100 && headers?.number === '1' && headers.size === '100' &&
+    headers.total === String(rows.length) && headers.hasNext === false, 'provider_page_incomplete');
+  return {rows, fetched, receipt:{url,fetchedAt,items:rows.length,sha256:sha(bytes)}};
+}
+
+function dl31Edition(report, now) {
+  const checkedAt = instant(report.checkedAt);
+  if (report.format !== 'dl31-catalog-precheck-v1' || !(checkedAt <= now && now-checkedAt <= 86400000)) return null;
+  const {sources} = report;
+  if (!sources || !['valve','opendota','editions'].every(key => Array.isArray(sources[key]?.ids)) ||
+      !hasCatalogCandidates(sources)) return null;
+  return PandaIdSchema.parse(sources.editions.ids[0]);
+}
+
+export async function checkH2FutureWatch({read, dl31Catalogue, now=Date.now}) {
+  const checkedAt = new Date(now()).toISOString();
+  const edition = dl31Edition(dl31Catalogue,now());
+  const reviews = [];
+  for (const window of windows) {
+    const result = {key:window.key, stages:[], slots:[], sourceReceipts:[], firstObservedStart:null,
+      verifiedFirstStart:null, registrationAllowed:false};
+    reviews.push(result);
+    if (now() >= Date.parse(window.from)) {
+      result.status = 'watch_window_reached';
+      continue;
+    }
+    try {
+      const stages = await page(read,urlFor('tournaments',{'range[begin_at]':ranged(window.from,window.until)}),window,now);
+      result.sourceReceipts.push(stages.receipt);
+      result.stages = projectStages(stages.rows,window);
+      if (!result.stages.length) {result.status='no_provider_stage_candidates';continue;}
+      const pairs = new Set(result.stages.map(stage => stage.leagueId+'/'+stage.editionId));
+      if (pairs.size !== 1) {result.status='ambiguous_provider_edition';continue;}
+      const {leagueId,editionId} = result.stages[0];
+      if (window.key === 'dreamleague-31' && (edition !== editionId || leagueId !== '4125')) {
+        result.status='dl31_catalogue_crosscheck_required';
+        continue;
+      }
+      const upcoming = await page(read,urlFor('matches',{'filter[serie_id]':editionId,
+        'filter[status]':'not_started','range[scheduled_at]':ranged(window.from,window.until)}),window,now);
+      result.sourceReceipts.push(upcoming.receipt);
+      const scope = {leagueId,editionId,stages:result.stages,windowStart:window.from,windowEnd:window.until};
+      result.slots=projectSchedule(upcoming.rows,scope,null,upcoming.fetched);
+      result.firstObservedStart=result.slots.map(slot=>slot.scheduledAt).sort()[0]??null;
+      result.status=result.slots.length ? 'provider_schedule_pending_official_crosscheck' : 'no_future_match_rows';
+    } catch (error) {
+      result.status='source_check_incomplete';
+      const safe = new Set(['provider_page_incomplete','duplicate_stage_id','stage_outside_window','watch_window_reached']);
+      result.error = safe.has(error?.message) ? error.message :
+        /^HTTP_[0-9]{3}$/.test(error?.code ?? '') ? error.code : 'source_or_projection_failed';
+    }
+  }
+  return {format:'h2-future-watch-v1',checkedAt,scope:'stage_catalogue_and_not_started_fixtures_only',
+    dl31EditionCrosschecked:edition, reviews, targetOutcomesRequested:false,
+    registrationPerformed:false, scoringPerformed:false};
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const [cataloguePath,output,...extra] = process.argv.slice(2);
+  assert(cataloguePath && /^\.tools\/[a-zA-Z0-9_-]+\.json$/.test(output??'') && !extra.length,
+    'usage: check-h2-future-watch DL31_CATALOGUE_REPORT .tools/NEW_REPORT.json');
+  const bytes = await readFile(cataloguePath);
+  const dl31Catalogue=JSON.parse(bytes);
+  const url = new URL(process.env.DATABASE_URL);
+  const token=process.env.PANDASCORE_API_TOKEN?.trim();
+  assert(['127.0.0.1','localhost','[::1]'].includes(url.hostname) && token,'local quota DB and PandaScore token required');
+  const db=createDatabase(url.href);
+  try {
+    const budget=new DurablePandaScoreBudget(new PandaScoreQuotaRepository(db));
+    const report={...await checkH2FutureWatch({dl31Catalogue,
+      read:url=>requestSource(url,fetch,{Authorization:'Bearer '+token},budget)}), dl31CatalogueSha256:sha(bytes)};
+    const body=JSON.stringify(report,null,2)+'\n';
+    await writeFile(output,body,{flag:'wx'});
+    console.log(JSON.stringify({path:output,sha256:sha(body),reviews:report.reviews.map(r=>({
+      key:r.key,status:r.status,error:r.error,stages:r.stages.length,slots:r.slots.length,firstObservedStart:r.firstObservedStart,
+    }))}));
+    if (report.reviews.some(r=>r.status==='source_check_incomplete')) process.exitCode=1;
+  } finally {await db.destroy();}
+}
