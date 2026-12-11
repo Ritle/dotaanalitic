@@ -2,9 +2,12 @@ import assert from 'node:assert/strict';
 import {readFile, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {isDeepStrictEqual} from 'node:util';
 import {registrationDigest} from './conditional-registration.mjs';
 import {sha} from './exposure-ledger-core.mjs';
 import {reviewJointWindow} from './check-h2-joint-window.mjs';
+import {readReadinessSnapshot} from './summarize-h2-joint-readiness.mjs';
+import {screenUpcomingMeetings} from './screen-h2-joint-exclusions.mjs';
 
 const selectionBytes = await readFile(new URL('../../docs/evidence/h2-january-joint-window-owner-selection-20261211.json',import.meta.url));
 const selection = JSON.parse(selectionBytes);
@@ -54,14 +57,57 @@ export function replayJointRehearsal(receipt,input,candidateDigest) {
   assert.deepEqual(receipt,rehearseJointRegistration(input,candidateDigest,receipt.recordedAt),'rehearsal_changed');
 }
 
+export function rehearseReviewedSchedules(summaryBytes,expectedSha,snapshot,candidateDigest,recordedAt) {
+  assert.equal(sha(summaryBytes),expectedSha,'readiness_digest_mismatch');
+  const saved=JSON.parse(summaryBytes);
+  assert.equal(saved.format,'h2-joint-readiness-summary-v2','reviewed_snapshot_required');
+  assert(isDeepStrictEqual(snapshot.summary,saved),'readiness_inputs_changed');
+  const now=clock(recordedAt);
+  assert(clock(saved.checkedAt)<=now,'future_readiness_summary');
+  assert.equal(candidateDigest,selection.candidateSha256,'candidate_changed');
+  assert.equal(saved.status,'planned_capacity_possible','insufficient_reviewed_schedule');
+  assert.equal(saved.tier1Reviewed,true,'tier1_review_required');
+  assert(now<clock(saved.earliestCorroboratedStart),'registration_deadline_reached');
+  assert(now-clock(saved.watchCheckedAt)<=86400000,'watch_not_current');
+  const screen=screenUpcomingMeetings(snapshot.watch,snapshot.inventories,clock(saved.watchCheckedAt));
+  const scopes=screen.editions.map(({key,excludedIds})=>{
+    const excluded=new Set(excludedIds);
+    const slots=snapshot.watch.reviews.find(event=>event.key===key).slots.map(({matchId,scheduledAt,bestOf,stageId})=>
+      ({matchId,scheduledAt,bestOf,stageId,excluded:excluded.has(matchId)}));
+    return {key,slots};
+  });
+  const body={format:'h2-reviewed-registration-rehearsal-v1',recordedAt,readinessSha256:expectedSha,
+    ...(snapshot.watch.syntheticOnly===true ? {syntheticOnly:true} : {}),
+    selectionSha256:saved.selectionSha256,policySha256:saved.policySha256,candidateSha256:candidateDigest,
+    earliestSeriesAt:saved.earliestCorroboratedStart,scopes,remaining:saved.remaining,excluded:saved.excluded,
+    registrationPerformed:false,collectionAllowed:false,activationAllowed:false};
+  return {...body,fingerprint:registrationDigest(body)};
+}
+
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  const [output,...extra] = process.argv.slice(2);
-  assert(/^\.tools\/[a-zA-Z0-9_-]+\.json$/.test(output??'') && !extra.length,'usage: rehearse-h2-joint-registration .tools/NEW_REPORT.json');
-  const {jointRehearsalFixture,recordedAt} = await import('../../tests/fixtures/h2-joint-registration.mjs');
-  const input = jointRehearsalFixture();
+  const args=process.argv.slice(2);
+  const reviewed=args[0]==='reviewed';
+  const output=args.at(-1);
+  assert((reviewed ? args.length===7 : args.length===1) && /^\.tools\/[a-zA-Z0-9_-]+\.json$/.test(output??''),
+    'usage: rehearse-h2-joint-registration [reviewed SUMMARY SHA256 WATCH ORGANIZERS SHARED_SNAPSHOT] .tools/NEW_REPORT.json');
   const candidatePath = new URL('../../'+policy.candidate.artifactPath,import.meta.url);
-  const receipt = rehearseJointRegistration(input,sha(await readFile(candidatePath)),recordedAt);
+  const candidateDigest=sha(await readFile(candidatePath));
+  let receipt;
+  if (reviewed) {
+    const [,file,digest,watch,directory,shared]=args;
+    const bytes=await readFile(file);
+    assert.equal(sha(bytes),digest,'readiness_digest_mismatch');
+    const saved=JSON.parse(bytes);
+    const snapshot=await readReadinessSnapshot(watch,directory,shared,saved.registrySha256,clock(saved.checkedAt));
+    receipt=rehearseReviewedSchedules(bytes,digest,snapshot,candidateDigest,new Date().toISOString());
+  } else {
+    const {jointRehearsalFixture,recordedAt}=await import('../../tests/fixtures/h2-joint-registration.mjs');
+    const input=jointRehearsalFixture();
+    receipt=rehearseJointRegistration(input,candidateDigest,recordedAt);
+    replayJointRehearsal(receipt,input,candidateDigest);
+  }
+  assert.equal(sha(await readFile(candidatePath)),candidateDigest,'candidate_changed');
   await writeFile(output,JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});
-  replayJointRehearsal(JSON.parse(await readFile(output)),input,sha(await readFile(candidatePath)));
-  console.log(JSON.stringify({output,fingerprint:receipt.fingerprint,counts:receipt.counts,earliest:receipt.earliestSeriesAt}));
+  assert.deepEqual(JSON.parse(await readFile(output)),receipt,'rehearsal_changed');
+  console.log(JSON.stringify({output,fingerprint:receipt.fingerprint,counts:receipt.remaining??receipt.counts,earliest:receipt.earliestSeriesAt}));
 }

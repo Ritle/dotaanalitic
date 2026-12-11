@@ -129,7 +129,8 @@ export async function readOrganizerDocuments(directory) {
     let reviewBytes;
     try { reviewBytes = await readFile(join(directory,key+'.review.json')); }
     catch (error) {if (error.code === 'ENOENT') continue; throw error;}
-    documents[key] = {review:JSON.parse(reviewBytes),bytes:await readFile(join(directory,key+'.source'))};
+    documents[key] = {review:JSON.parse(reviewBytes),reviewFileSha256:sha(reviewBytes),
+      bytes:await readFile(join(directory,key+'.source'))};
   }
   return documents;
 }

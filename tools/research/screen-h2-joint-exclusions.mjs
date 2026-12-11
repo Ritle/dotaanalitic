@@ -4,7 +4,6 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {id,sha} from './exposure-ledger-core.mjs';
 import {screenExposure} from './dl30-swiss-h2-retrospective-screen.mjs';
-import {replayJointRehearsal} from './rehearse-h2-joint-registration.mjs';
 import {reviewJointWindow} from './check-h2-joint-window.mjs';
 
 const namespaces = ['mapIds','openDotaSeriesIds','pandaScoreMeetingIds'];
@@ -86,6 +85,7 @@ export function screenUpcomingMeetings(watch,inventories,now=Date.now()) {
 }
 
 async function rehearse() {
+  const {replayJointRehearsal} = await import('./rehearse-h2-joint-registration.mjs');
   const {jointRehearsalFixture} = await import('../../tests/fixtures/h2-joint-registration.mjs');
   const {syntheticBindings} = await import('../../tests/fixtures/h2-joint-exclusions.mjs');
   const receipt = JSON.parse(await readFile('.tools/pc2-h2-joint-registration-trial-20261211.json'));

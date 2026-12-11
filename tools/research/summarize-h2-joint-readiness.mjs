@@ -52,15 +52,26 @@ export function summarizeJointReadiness(watch,documents,inventories,now=Date.now
     independenceEstablished:false,registrationPerformed:false,scoringPerformed:false};
 }
 
+export function buildReadinessSnapshot(watchBytes,documents,{inventories,...source},now) {
+  const watch=JSON.parse(watchBytes);
+  const summary={...summarizeJointReadiness(watch,documents,inventories,now),format:'h2-joint-readiness-summary-v2',
+    watchSha256:sha(watchBytes),...source,reviewFileSha256:Object.fromEntries(
+      Object.entries(documents).map(([key,doc])=>[key,doc.reviewFileSha256]))};
+  return {summary,watch,inventories};
+}
+
+export async function readReadinessSnapshot(watchPath,directory,sharedPath,sharedDigest,now) {
+  const [watch,documents,exclusions]=await Promise.all([
+    readFile(watchPath),readOrganizerDocuments(directory),readUpcomingExclusionInputs(sharedPath,sharedDigest,now),
+  ]);
+  return buildReadinessSnapshot(watch,documents,exclusions,now);
+}
+
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const [watchPath,directory,sharedPath,sharedDigest,output,...extra] = process.argv.slice(2);
   assert(watchPath && directory && sharedPath && sharedDigest && /^\.tools\/[a-zA-Z0-9_-]+\.json$/.test(output??'') && !extra.length,
     'usage: summarize-h2-joint-readiness WATCH REVIEW_DIRECTORY SHARED_SNAPSHOT SHARED_SHA .tools/NEW_REPORT.json');
-  const now = Date.now();
-  const [watchBytes,documents,{inventories,...source}] = await Promise.all([
-    readFile(watchPath),readOrganizerDocuments(directory),readUpcomingExclusionInputs(sharedPath,sharedDigest,now),
-  ]);
-  const summary = {...summarizeJointReadiness(JSON.parse(watchBytes),documents,inventories,now),watchSha256:sha(watchBytes),...source};
+  const {summary}=await readReadinessSnapshot(watchPath,directory,sharedPath,sharedDigest,Date.now());
   const bytes = JSON.stringify(summary,null,2)+'\n';
   await writeFile(output,bytes,{flag:'wx'});
   console.log(JSON.stringify({output,sha256:sha(bytes),status:summary.status,remaining:summary.remaining,
