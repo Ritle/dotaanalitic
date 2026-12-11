@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {execFileSync} from 'node:child_process';
 import {mkdir,mkdtemp,readFile,readdir,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -370,6 +371,85 @@ test('periodic readiness reports changed, unavailable and late organizer observa
   assert.equal(requests,1);
   assert.equal(late.report.status,'organizer_window_closed');
   assert(late.report.organizerPages.pages.every(r=>r.status==='watch_deadline_reached'));
+});
+
+test('synthetic FISSURE catalogue card proceeds from dates to reviewed fixtures and preserves provider disagreements',async t=>{
+  const root=await mkdtemp(join(tmpdir(),'h2-synthetic-publication-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const input=organizerWindowFixture('2027-01-07T22:00:00Z');
+  const key='fissure-2027-january', card='https://fissure.pro/events/synthetic-january';
+  const announce='https://fissure.pro/news/announcing-our-dota-2-tournament-dates-for-2027';
+  const {documents}=input, full=structuredClone(documents[key].review);
+  const catalogue=join(root,'dl31.json');
+  await writeFile(catalogue,JSON.stringify(input.dl31Catalogue));
+  const publication='<html><main>Synthetic fixture list: '+JSON.stringify(full.fixtures)+'</main></html>';
+  const bodies={
+    [announce]:'<div class="News_body__test">Dota 2 tournament dates for 2027</div>',
+    [card]:publication,
+    'https://fissure.pro/events':'<script id="__NEXT_DATA__">'+JSON.stringify({page:'/events',props:{pageProps:{
+      liveUpcomingEvents:[{discipline:'dota',slug:'synthetic-january',startDate:'2027-01-09',endDate:'2027-01-17'}],
+    }}})+'</script>',
+  };
+  async function saveReview(edition,review,body) {
+    await writeFile(join(root,edition+'.source'),body);
+    await writeFile(join(root,edition+'.review.json'),JSON.stringify({...review,sourceSha256:sha(body)}));
+  }
+  const dl=documents['dreamleague-31'];
+  await saveReview('dreamleague-31',dl.review,dl.bytes);
+  await saveReview(key,{...full,url:announce,publication:'dates_only',fixtures:[],stages:[],editionId:null},bodies[announce]);
+  function checkPage(dir,edition) {
+    if (edition!==key) return {key:edition,status:'section_unchanged',reviewedSha256:dl.review.sourceSha256};
+    const script=[
+      'import sys,json','from pathlib import Path',"sys.path.insert(0,'tools/research')",
+      'from check_h2_organizer_pages import compare_pages',
+      'pages=json.load(sys.stdin)',
+      'r=compare_pages(Path(sys.argv[1]),lambda url: pages[url].encode(), keys=[sys.argv[2]])',
+      "print(json.dumps(r['pages'][0]))",
+    ].join('\n');
+    return JSON.parse(execFileSync(process.platform==='win32'?'python':'python3',['-c',script,dir,edition],
+      {input:JSON.stringify(bodies),encoding:'utf8',windowsHide:true,timeout:10000}));
+  }
+  const cycle=async()=>{
+    const result=await runH2ScheduleCycle(root,()=>runH2WatchCommand(['readiness',catalogue,root],{
+      read:input.read,now:input.now,directory:join(root,'reports'),checkPage,
+      loadCurrentSources:async()=>({registry:Buffer.from('{}')}),
+      loadExclusions:async()=>({inventories:[{pandaScoreMeetingIds:[]}]}),
+    }));
+    assert.equal(result.exitCode,0,JSON.stringify(result.report));
+    const watch=JSON.parse(await readFile(result.report.path));
+    assert.equal(watch.registrationPerformed,false);
+    assert.equal(watch.targetOutcomesRequested,false);
+    return result.report;
+  };
+  const found=await cycle();
+  assert.equal(found.status,'organizer_review_required');
+  const archived=JSON.parse(await readFile(found.organizerPages.path));
+  assert.equal(archived.pages[0].catalogue.candidates[0].url,card);
+  await saveReview(key,{...full,url:card},publication);
+  const ready=await cycle();
+  assert.equal(ready.reviews[0].organizerStatus,'schedule_matches');
+  assert.equal(ready.reviews[0].slots,13);
+  assert.equal(ready.organizerPages.pages[0].catalogueStatus,'reviewed_candidate');
+  assert.equal(ready.status,'planned_capacity_possible');
+  const baseline=structuredClone(input.watch.reviews[0]);
+  for (const kind of ['stage','teams','time']) {
+    const provider=structuredClone(baseline);
+    if (kind==='stage') {
+      provider.stages[0].id='999';
+      for (const slot of provider.slots) slot.stageId='999';
+    } else if (kind==='teams') provider.slots[0].teamIds=['3','4'];
+    else provider.slots[0].scheduledAt='2027-01-09T12:30:00Z';
+    input.watch.reviews[0]=provider;
+    const pending=await cycle();
+    assert.equal(pending.status,'schedule_unconfirmed');
+    assert.equal(pending.reviews[0].slots,0);
+    const {status,differences}=pending.reviews[0].organizerComparison;
+    assert.equal(status,kind==='stage'?'stage_lists_disagree':'schedule_disagrees');
+    if (kind==='stage') assert.deepEqual(differences,[{reason:'stage_lists_disagree',organizerOnly:['111'],providerOnly:['999']}]);
+    if (kind==='teams') assert.equal(differences[0].reason,'teams_disagree');
+    if (kind==='time') assert.deepEqual(differences.map(d=>[d.slot[1],d.organizerCount,d.providerCount]),[
+      ['2027-01-09T12:00:00.000Z',1,0],['2027-01-09T12:30:00.000Z',0,1]]);
+  }
 });
 
 test('after calendar opening, the two full organizer schedules allow a corroborated refresh',async()=>{

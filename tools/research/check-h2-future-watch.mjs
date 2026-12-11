@@ -147,14 +147,14 @@ async function checkOrganizerPage(directory,key,timeout) {
   }
   const report=JSON.parse(stdout);
   assert(report.format==='h2-organizer-page-check-v1' && report.pages?.length===1 && report.pages[0].key===key);
-  assert(['section_unchanged','section_changed','review_layout','review_redirect','invalid_reference','source_unavailable']
+  assert(['section_unchanged','section_changed','document_unchanged','document_changed','review_event_page','review_layout','review_redirect','invalid_reference','source_unavailable']
     .includes(report.pages[0].status));
   if (report.pages[0].linkedPage) {
     assert(key==='dreamleague-31' && ['previous_edition','review_event_page','source_unavailable']
       .includes(report.pages[0].linkedPage.status));
   }
   if (report.pages[0].catalogue) {
-    assert(key==='fissure-2027-january' && ['no_candidate','review_catalogue','review_layout','source_unavailable']
+    assert(key==='fissure-2027-january' && ['no_candidate','reviewed_candidate','review_catalogue','review_layout','source_unavailable']
       .includes(report.pages[0].catalogue.status));
   }
   return report.pages[0];
@@ -272,7 +272,13 @@ export async function checkH2FutureWatch({read, dl31Catalogue, documents={}, now
     invalidate('watch_deadline_reached');
   } else {
     const comparison = compareOrganizerSchedules(report,documents,finished);
-    if (comparison.earliestCorroboratedStart !== earliest) invalidate('organizer_schedule_uncorroborated');
+    if (comparison.earliestCorroboratedStart !== earliest) {
+      for (const event of comparison.editions) {
+        const row=reviews.find(review=>review.key===event.key);
+        row.organizerComparison={status:event.status,...(event.differences && {differences:event.differences})};
+      }
+      invalidate('organizer_schedule_uncorroborated');
+    }
   }
   return {...report,organizerCutoff:{firstScheduledAt:earliest,editions:official.editions}};
 }
@@ -329,6 +335,7 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
   const watchPath=readiness ? join(directory,'watch-'+digest+'.json') : output;
   const result={path:watchPath,sha256:digest,reviews:report.reviews.map(r=>({
     key:r.key,status:r.status,error:r.error,stages:r.stages.length,slots:r.slots.length,firstObservedStart:r.firstObservedStart,
+    ...(r.organizerComparison && {organizerComparison:r.organizerComparison}),
   }))};
   if (!readiness) {
     await writeFile(watchPath,watchBytes,{flag:'wx'});
@@ -353,7 +360,11 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
       key,status,...(linkedPage && {linkedPageStatus:linkedPage.status}),...(editionRoute && {editionRouteStatus:editionRoute.status}),
     }))};
   }
-  const reviews=result.reviews.map(row=>({...row,organizerStatus:summary.editions.find(edition=>edition.schedule.key===row.key).schedule.status}));
+  const reviews=result.reviews.map(row=>{
+    const {status,differences}=summary.editions.find(edition=>edition.schedule.key===row.key).schedule;
+    return {...row,organizerStatus:status,...(!row.organizerComparison && differences?.length &&
+      {organizerComparison:{status,differences}})};
+  });
   return {...result,reviews,summaryPath,summarySha256,registryPath:sharedPath,registrySha256:sharedSha,
     ...(organizerPages && {organizerPages}),
     ...(selected ? {cataloguePath:selected.path,catalogueRefreshAttempted:refreshed,catalogueCheckedAt:selected.report.checkedAt,catalogueSha256:sha(bytes),
@@ -396,7 +407,7 @@ export async function runH2ScheduleCycle(organizers,runWatch=runLocalH2Watch) {
       || row.linkedPageStatus==='source_unavailable' || row.editionRouteStatus==='source_unavailable' || row.catalogueStatus==='source_unavailable')) {
       return {exitCode:1,report:{...report,status:'organizer_check_incomplete',readinessStatus:report.status}};
     }
-    if (pages.some(row=>['section_changed','review_layout','review_redirect'].includes(row.status)
+    if (pages.some(row=>['section_changed','document_changed','review_event_page','review_layout','review_redirect'].includes(row.status)
       || row.linkedPageStatus==='review_event_page' || row.editionRouteStatus==='review_event_page'
       || ['review_catalogue','review_layout'].includes(row.catalogueStatus))) {
       return {exitCode,report:{...report,status:'organizer_review_required',readinessStatus:report.status}};

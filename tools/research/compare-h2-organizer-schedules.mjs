@@ -87,7 +87,8 @@ function compareEdition(key,document,provider,observed,now,dl31Edition) {
     (key !== 'dreamleague-31' || (dl31Edition === review.editionId && provider.stages.every(s=>s.leagueId === '4125'))),
     'edition_disagrees');
   if (stages.size !== declared.size || [...stages].some(id=>!declared.has(id))) {
-    return {...result,status:'stage_lists_disagree'};
+    return {...result,status:'stage_lists_disagree',differences:[{reason:'stage_lists_disagree',
+      organizerOnly:[...declared].filter(id=>!stages.has(id)),providerOnly:[...stages].filter(id=>!declared.has(id))}]};
   }
   const slots = provider.slots.map(slot => {
     assert(slot.editionId === review.editionId && stages.has(slot.stageId),'foreign_provider_slot');

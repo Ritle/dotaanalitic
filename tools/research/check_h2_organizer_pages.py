@@ -229,6 +229,21 @@ def check_fissure_catalogue(fetch):
         return dict(result, status="review_layout")
 
 
+def check_reviewed_fissure_card(row, review, fetch):
+    catalogue = check_fissure_catalogue(fetch)
+    row["catalogue"] = catalogue
+    if not any(card["url"] == row["url"] for card in catalogue.get("candidates", [])):
+        if catalogue["status"] in {"source_unavailable", "review_layout"}:
+            return catalogue["status"]
+        return "review_event_page"
+    row["observedSha256"] = digest(fetch(row["url"]))
+    if row["observedSha256"] != row["reviewedSha256"]:
+        return "document_changed"
+    if review.get("publication") == "complete_main_event" and catalogue["candidateCount"] == 1 and catalogue["unresolvedCount"] == 0:
+        catalogue["status"] = "reviewed_candidate"
+    return "document_unchanged"
+
+
 def compare_pages(directory, fetch=fetch_page, *, keys=PAGES, read_edition=read_linked_edition):
     rows = []
     for key in keys:
@@ -239,20 +254,29 @@ def compare_pages(directory, fetch=fetch_page, *, keys=PAGES, read_edition=read_
             review = json.loads((directory / (key + ".review.json")).read_text("utf-8-sig"))
             original = (directory / (key + ".source")).read_bytes()
             row["reviewedSha256"] = digest(original)
+            event_card = key == "fissure-2027-january" and re.fullmatch(
+                re.escape(FISSURE_EVENTS) + r"/[A-Za-z0-9_-]{1,120}", review["url"])
+            if event_card:
+                url = review["url"]
+                row["url"] = url
             if (review["key"], review["url"], review["sourceSha256"]) != (key, url, row["reviewedSha256"]):
                 raise ValueError("invalid_reference")
-            row["reviewedSectionSha256"], _ = parse_section(key, original)
+            if not event_card:
+                row["reviewedSectionSha256"], _ = parse_section(key, original)
         except (OSError, KeyError, TypeError, ValueError):
             row["status"] = "invalid_reference"
             continue
         try:
-            body = fetch(url)
-            row["observedSha256"] = digest(body)
-            row["observedSectionSha256"], links = parse_section(key, body)
-            row["status"] = ("section_unchanged" if row["observedSectionSha256"] == row["reviewedSectionSha256"]
-                             else "section_changed")
-            if key == "dreamleague-31" and row["status"] == "section_unchanged" and links == [ESL_CARD_LINK]:
-                row["linkedPage"] = read_edition()
+            if event_card:
+                row["status"] = check_reviewed_fissure_card(row, review, fetch)
+            else:
+                body = fetch(url)
+                row["observedSha256"] = digest(body)
+                row["observedSectionSha256"], links = parse_section(key, body)
+                row["status"] = ("section_unchanged" if row["observedSectionSha256"] == row["reviewedSectionSha256"]
+                                 else "section_changed")
+                if key == "dreamleague-31" and row["status"] == "section_unchanged" and links == [ESL_CARD_LINK]:
+                    row["linkedPage"] = read_edition()
         except HTTPError as error:
             redirected = error.code in {301, 302, 303, 307, 308} and error.headers.get("Location")
             row.update(status="review_redirect" if redirected else "source_unavailable", httpStatus=error.code)
@@ -261,7 +285,7 @@ def compare_pages(directory, fetch=fetch_page, *, keys=PAGES, read_edition=read_
             row["status"] = "source_unavailable"
         except ValueError:
             row["status"] = "review_layout" if "observedSha256" in row else "source_unavailable"
-        if key == "fissure-2027-january":
+        if key == "fissure-2027-january" and "catalogue" not in row:
             row["catalogue"] = check_fissure_catalogue(fetch)
         row["checkedAt"] = datetime.now(timezone.utc).isoformat()
     return {"format": "h2-organizer-page-check-v1", "pages": rows}

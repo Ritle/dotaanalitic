@@ -54,6 +54,34 @@ class OrganizerPagesTest(unittest.TestCase):
             raise TimeoutError()
         self.assertEqual(check_fissure_catalogue(offline)["status"], "source_unavailable")
 
+    def test_reviewed_card_requires_a_current_candidate_and_matching_original(self):
+        key = "fissure-2027-january"
+        card = FISSURE_EVENTS + "/test-event"
+        original = b"synthetic reviewed fixtures"
+        review = {"key": key, "url": card, "publication": "complete_main_event", "sourceSha256": digest(original)}
+        (self.directory / (key + ".source")).write_bytes(original)
+        path = self.directory / (key + ".review.json")
+        path.write_text(json.dumps(review))
+        events = [{"slug": "test-event", "discipline": "dota", "startDate": "2027-01-09", "endDate": "2027-01-17"}]
+        self.pages[card] = original
+        requests = []
+        def capture(url):
+            requests.append(url)
+            return self.pages[url]
+        def check(listings):
+            requests.clear()
+            self.pages[FISSURE_EVENTS] = catalogue({"liveUpcomingEvents": listings})
+            return compare_pages(self.directory, capture, keys=[key])["pages"][0]
+        self.assertEqual(check([])["status"], "review_event_page")
+        self.assertEqual(requests, [FISSURE_EVENTS])
+        self.assertEqual(check(events + [dict(events[0], slug="other")])["catalogue"]["status"], "review_catalogue")
+        self.pages[card] += b" changed"
+        changed = check(events)
+        self.assertEqual((changed["status"], changed["catalogue"]["status"]), ("document_changed", "review_catalogue"))
+        path.write_text(json.dumps(dict(review, url=card + "?other")))
+        self.assertEqual(check(events)["status"], "invalid_reference")
+        self.assertEqual(requests, [])
+
     def statuses(self, fetch):
         return [row["status"] for row in compare_pages(self.directory, fetch)["pages"]]
 
