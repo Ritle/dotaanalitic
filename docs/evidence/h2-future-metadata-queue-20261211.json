@@ -1,0 +1,363 @@
+{
+  "format": "h2-future-metadata-queue-v1",
+  "asOf": "2026-12-11T00:55:20.254Z",
+  "scope": "schedule_and_ids_only",
+  "targetOutcomesRequested": false,
+  "registeredWindows": 0,
+  "verifiedStartSlots": 0,
+  "scoringPerformed": false,
+  "entries": [
+    {
+      "key": "fissure-2027-january",
+      "scope": "watch_candidate",
+      "organizer": "FISSURE",
+      "source": "https://fissure.pro/news/announcing-our-dota-2-tournament-dates-for-2027",
+      "organizerDates": [
+        "2027-01-09",
+        "2027-01-17"
+      ],
+      "evidence": "organizer_announcement_only",
+      "verifiedEditionId": null,
+      "verifiedFirstStart": null,
+      "slots": []
+    },
+    {
+      "key": "dreamleague-31",
+      "scope": "primary_proposal_pending_registration",
+      "organizer": "ESL",
+      "source": "https://pro.eslgaming.com/tour/dota2/season26-27/",
+      "organizerDates": [
+        "2027-01-20",
+        "2027-01-31"
+      ],
+      "evidence": "three_provider_catalogues_without_main_id",
+      "providerCaptureSha256": "c182effb464ccdb189d810ce698acd002f74419c00118421db9051b2997feed1",
+      "verifiedEditionId": null,
+      "verifiedFirstStart": null,
+      "slots": []
+    },
+    {
+      "key": "blast-slam-x-lockout",
+      "scope": "separate_mode_watch_candidate",
+      "organizer": "BLAST",
+      "source": "https://blast.tv/dota/tournaments/blast-slam-x/series",
+      "organizerDates": [
+        "2027-02-16",
+        "2027-02-28"
+      ],
+      "evidence": "organizer_slot_ids_without_confirmed_clocks",
+      "providerCaptureSha256": "58fd3f78f2f70bd6009022e649bc5702aa0ea2dbc43e7d5c262baa6c6da57906",
+      "verifiedNativeLeagueId": "20682",
+      "verifiedEditionId": null,
+      "verifiedFirstStart": null,
+      "slots": [
+        {
+          "organizerSlotId": "70c9990c-1126-41bb-84bb-4630e89b96f9",
+          "stage": "group-a",
+          "position": "group-a/ub-semi-final-1",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "e998f1c5-9d99-4e86-bc1e-19d3600285b2",
+          "stage": "group-a",
+          "position": "group-a/ub-semi-final-2",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "ba98c3fd-c2e3-4896-89dd-10f730e305a6",
+          "stage": "group-a",
+          "position": "group-a/lb-semi-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "f8aa0fab-68d7-405d-80f6-6f347e9e9982",
+          "stage": "group-a",
+          "position": "group-a/ub-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "fbf0e2b3-ed9c-4c93-ae49-e8af236bc0e1",
+          "stage": "group-a",
+          "position": "group-a/lb-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "a7067d65-ea50-4179-b794-04f94861d92f",
+          "stage": "group-b",
+          "position": "group-b/ub-semi-final-1",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "1cd18a0a-5028-4b00-88e5-162c31d97e9f",
+          "stage": "group-b",
+          "position": "group-b/ub-semi-final-2",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "6c5c4ba0-132e-4994-b45f-f8d9f2fa2e22",
+          "stage": "group-b",
+          "position": "group-b/lb-semi-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "def2506b-341d-4622-b613-af14a6885405",
+          "stage": "group-b",
+          "position": "group-b/ub-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "eae4ab35-d9cc-4922-8155-af7c5e6f3f50",
+          "stage": "group-b",
+          "position": "group-b/lb-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "446cea94-f120-415b-9ecb-e2ded56d6bfd",
+          "stage": "group-c",
+          "position": "group-c/ub-semi-final-1",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "bd861210-929f-44a1-a052-e55e2250d260",
+          "stage": "group-c",
+          "position": "group-c/ub-semi-final-2",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "0b404cff-6a29-40d0-8524-f7a144ae58ec",
+          "stage": "group-c",
+          "position": "group-c/lb-semi-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "e59720d3-a50e-4c61-b035-579938ec8d48",
+          "stage": "group-c",
+          "position": "group-c/ub-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "97a661fa-835f-4891-9c44-e85a47b450a0",
+          "stage": "group-c",
+          "position": "group-c/lb-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "3f350033-0c25-45ad-934d-2989b02fa0a5",
+          "stage": "group-d",
+          "position": "group-d/ub-semi-final-1",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "8dc2adef-100b-4527-b184-61705b4fbcb9",
+          "stage": "group-d",
+          "position": "group-d/ub-semi-final-2",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "5eb4376a-e4bc-4a47-863f-800a1226fac9",
+          "stage": "group-d",
+          "position": "group-d/lb-semi-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "9f944a6e-195f-4b15-a537-68716a4c4e07",
+          "stage": "group-d",
+          "position": "group-d/ub-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "24f4c614-585f-45b3-b95d-7e2466169607",
+          "stage": "group-d",
+          "position": "group-d/lb-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "8ead4768-c42b-448d-bd87-73db80e35c1d",
+          "stage": "seeding",
+          "position": "seeding/seeding-match-1",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "b13f5013-b534-4901-9761-d03c02d0ceb1",
+          "stage": "seeding",
+          "position": "seeding/seeding-match-2",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "b6ef05da-046d-4809-998b-2f10cf41d4eb",
+          "stage": "last-chance",
+          "position": "last-chance/match-1",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "2c1bd003-6174-4c6a-aa8a-b6c1c2204377",
+          "stage": "last-chance",
+          "position": "last-chance/match-2",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "84a46c26-4fa4-4642-93d7-d6f915d3d69b",
+          "stage": "playoffs",
+          "position": "playoffs/ub-quarter-final-1",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "331b1256-bc7d-401e-9c4d-6c75bf8f092f",
+          "stage": "playoffs",
+          "position": "playoffs/ub-quarter-final-2",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "52daa751-ab21-473e-bd7d-4fec1a6945d4",
+          "stage": "playoffs",
+          "position": "playoffs/ub-semi-final-1",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "0b88d72f-d1bd-4901-839f-e026f565f8f3",
+          "stage": "playoffs",
+          "position": "playoffs/ub-semi-final-2",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "2aba5e5e-6398-44f3-89ca-9d6871af0ab1",
+          "stage": "playoffs",
+          "position": "playoffs/lb-quarter-final-1",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "81538d56-c4db-4a43-8b0d-84804f76f231",
+          "stage": "playoffs",
+          "position": "playoffs/lb-quarter-final-2",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "dffd6561-7a39-46da-973b-fff9cbfcc5a6",
+          "stage": "playoffs",
+          "position": "playoffs/ub-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "95a810b7-ccd7-4c85-a914-57fd0bc1a1c7",
+          "stage": "playoffs",
+          "position": "playoffs/lb-semi-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "b58ca303-151c-4495-b039-2b8427fc4f75",
+          "stage": "playoffs",
+          "position": "playoffs/lb-final",
+          "format": "BO3",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        },
+        {
+          "organizerSlotId": "1657a5d5-5e19-4923-9a13-df71e5f59081",
+          "stage": "playoffs",
+          "position": "playoffs/grand-final",
+          "format": "BO5",
+          "canonicalSeriesId": null,
+          "verifiedStartAt": null,
+          "eligible": false
+        }
+      ]
+    }
+  ]
+}
