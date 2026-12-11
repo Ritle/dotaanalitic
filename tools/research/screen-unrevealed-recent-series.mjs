@@ -5,11 +5,22 @@ import {pathToFileURL} from 'node:url';
 import {id, sha} from './exposure-ledger-core.mjs';
 import {requestSource} from './clock-source-http.mjs';
 
-const from = Date.parse('2026-12-09T00:00:00Z') / 1000;
-const until = Date.parse('2026-12-11T00:00:00Z') / 1000;
+const originalWindow = {fromInclusive:'2026-12-09T00:00:00.000Z',untilExclusive:'2026-12-11T00:00:00.000Z'};
+function windowSeconds(window) {
+  const parse = value=>{
+    assert(typeof value==='string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.000Z$/.test(value)
+      && Number.isFinite(Date.parse(value)) && new Date(value).toISOString()===value,'expected UTC whole seconds');
+    return Date.parse(value)/1000;
+  };
+  const from = parse(window.fromInclusive), until = parse(window.untilExclusive);
+  assert(from<until,'empty screening window');
+  return {from,until};
+}
 const limit = 1000;
 // DL30 has its own registered cohorts. Keep its playoff map metadata out of this capture.
-export const recentSeriesQuery = `WITH recent AS (
+export function buildRecentSeriesQuery(window) {
+  const {from,until} = windowSeconds(window);
+  return `WITH recent AS (
   SELECT m.match_id,m.leagueid,m.series_id FROM matches m JOIN leagues l USING (leagueid)
   WHERE m.start_time >= ${from} AND m.start_time < ${until} AND l.tier IN ('premium','professional')
     AND m.leagueid <> 20635
@@ -24,9 +35,12 @@ WHERE m.start_time < ${until} AND (
   OR EXISTS (SELECT 1 FROM recent r WHERE r.match_id=m.match_id AND coalesce(r.series_id,0)=0)
 )
 ORDER BY m.leagueid,m.series_id,m.start_time,m.match_id LIMIT ${limit}`;
+}
+export const recentSeriesQuery = buildRecentSeriesQuery(originalWindow);
 
-function readPage(capture) {
-  assert.equal(capture.query,recentSeriesQuery,'unexpected metadata query');
+function readPage(capture,window) {
+  const {until} = windowSeconds(window);
+  assert.equal(capture.query,buildRecentSeriesQuery(window),'unexpected metadata query');
   assert.equal(sha(capture.body),capture.sha256,'metadata checksum mismatch');
   assert(Date.parse(capture.fetchedAt)>=until*1000,'metadata retrieved before cutoff');
   const {rows,rowCount,err} = JSON.parse(capture.body);
@@ -47,13 +61,16 @@ function readPage(capture) {
 }
 
 export function screenRecentSeries(capture, inventories) {
-  const rows = readPage(capture);
+  const window = capture.window===undefined ? originalWindow : capture.window;
+  const {from,until} = windowSeconds(window);
+  const rows = readPage(capture,window);
   assert(inventories.length,'missing exposure inventories');
   const sources = inventories.map(({name,inventory})=>({name,
     mapIds:new Set(inventory.mapIds.map(id)),seriesIds:new Set(inventory.openDotaSeriesIds.map(id))}));
   const groups = new Map(), unlinked = [];
   for (const row of rows) {
     if (row.series===null || row.series==='0') {
+      assert(row.start_time>=from,'unlinked map outside window');
       unlinked.push({leagueId:row.league,mapId:row.map,startedAt:new Date(row.start_time*1000).toISOString(),
         decision:'awaiting_series_id'});
       continue;
@@ -99,14 +116,17 @@ export function screenRecentSeries(capture, inventories) {
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
   const [action,file,output,...input] = process.argv.slice(2);
   if (action==='capture') {
-    assert(file && !output,'usage: capture NEW_METADATA.json');
+    assert(file && (!output || input.length===1),'usage: capture NEW_METADATA.json [FROM_UTC UNTIL_UTC]');
+    const window = output ? {fromInclusive:output,untilExclusive:input[0]} : originalWindow;
+    const query = buildRecentSeriesQuery(window);
+    assert(Date.parse(window.untilExclusive)<=Date.now(),'screen only elapsed windows');
     const url = new URL('https://api.opendota.com/api/explorer');
-    url.searchParams.set('sql',recentSeriesQuery);
+    url.searchParams.set('sql',query);
     const headers = {Accept:'application/json'};
     if (process.env.OPENDOTA_API_KEY) headers.Authorization = 'Bearer '+process.env.OPENDOTA_API_KEY;
     const {bytes,fetchedAt} = await requestSource(url,fetch,headers);
-    const capture = {query:recentSeriesQuery,fetchedAt,body:bytes.toString('utf8'),sha256:sha(bytes)};
-    const rows = readPage(capture);
+    const capture = {window,query,fetchedAt,body:bytes.toString('utf8'),sha256:sha(bytes)};
+    const rows = readPage(capture,window);
     await writeFile(file,JSON.stringify(capture)+'\n',{flag:'wx'});
     console.log(JSON.stringify({fetchedAt,rows:rows.length}));
   } else {

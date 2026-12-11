@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
-import {recentSeriesQuery, screenRecentSeries} from '../../tools/research/screen-unrevealed-recent-series.mjs';
+import {buildRecentSeriesQuery, recentSeriesQuery, screenRecentSeries} from '../../tools/research/screen-unrevealed-recent-series.mjs';
 
 const start = Date.parse('2026-12-09T00:00:00Z') / 1000;
 const map = (league,series,mapId,startOffset=60)=>({league,series,map:mapId,
@@ -11,6 +11,23 @@ const capture = rows=>{
   return {query:recentSeriesQuery,body,sha256:sha(body),fetchedAt:'2026-12-11T12:00:00.000Z'};
 };
 const sources = mapIds=>[{name:'shared_registry',inventory:{mapIds,openDotaSeriesIds:[]}}];
+
+test('binds later windows to the captured query and checks cutoff, earlier siblings and unlinked maps',()=>{
+  const window = {fromInclusive:'2026-12-11T00:00:00.000Z',untilExclusive:'2026-12-11T18:00:00.000Z'};
+  const offset = 2*86400;
+  const packet = rows=>({...capture(rows),window,query:buildRecentSeriesQuery(window),fetchedAt:window.untilExclusive});
+  const rows = [map('8','10','100',offset-1),map('8','10','101',offset),map('9',null,'102',offset)];
+  const report = screenRecentSeries(packet(rows),sources([]));
+  assert.deepEqual(report.window,window);
+  assert.equal(report.series[0].decision,'started_before_window');
+  assert.equal(report.unlinked.length,1);
+  assert.throws(()=>screenRecentSeries({...packet(rows),query:recentSeriesQuery},sources([])),/unexpected metadata query/);
+  assert.throws(()=>screenRecentSeries({...packet(rows),fetchedAt:window.fromInclusive},sources([])),/before cutoff/);
+  assert.throws(()=>screenRecentSeries(packet([map('8',null,'103',offset-1)]),sources([])),/outside window/);
+  assert.throws(()=>screenRecentSeries(packet([map('8','10','104',offset+18*3600)]),sources([])),/invalid map time/);
+  assert.throws(()=>buildRecentSeriesQuery({...window,untilExclusive:window.fromInclusive}),/empty screening window/);
+  assert.throws(()=>buildRecentSeriesQuery({...window,fromInclusive:'2026-02-31T00:00:00.000Z'}),/UTC whole seconds/);
+});
 
 test('one known map excludes the whole series and equal native IDs keep separate league membership',()=>{
   const [one,two] = screenRecentSeries(capture([map('8','10','100'),map('8','10','101'),
