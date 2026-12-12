@@ -82,12 +82,19 @@ def run():
     return report
 
 
+def needed_clocks(batch, rows, builds):
+    needed = {donor for group in batch['batch'] for mid, donor in group['historyToVerify'].items()
+              if not rows[mid]['complete'] and builds.get(mid) == builds.get(donor) == batch['buildHypothesis']}
+    require(needed <= set(batch['clockIds']), 'Unplanned provider request')
+    return needed
+
+
 def review_batches(queue, receipts, sources, builds, clocks, locators, valve_index, baseline, inputs,
-                   *, report_format, check_score):
+                   *, report_format, check_score, versions=VERSIONS):
     maps = index(sources['history']['maps'])
     before, before_rows = audit_rows(sources, builds, clocks)
     require({w:s['complete'] for w,s in before['windows'].items()} == baseline, 'Baseline differs')
-    batches = [(event, b) for event in queue['events'] if event['providerLeagueId'] in VERSIONS
+    batches = [(event, b) for event in queue['events'] if event['providerLeagueId'] in versions
                for b in event['batches'] if b['buildHypothesis'] is not None]
     header_ids = {mid for _, b in batches for mid in b['headerIds']}
     require({k for k in receipts if k.isdecimal()} == header_ids, 'Replay requests differ from plan')
@@ -105,11 +112,8 @@ def review_batches(queue, receipts, sources, builds, clocks, locators, valve_ind
     verified_clocks = {}
     for event, batch in batches:
         league = event['providerLeagueId']
-        needed = {donor for g in batch['batch'] for mid, donor in g['historyToVerify'].items()
-                  if not after_headers[mid]['complete'] and builds.get(mid) == builds.get(donor) == batch['buildHypothesis']}
-        require(needed <= set(batch['clockIds']), 'Unplanned provider request')
-        for mid in sorted(needed):
-            version = VERSIONS[league].get(builds[mid])
+        for mid in sorted(needed_clocks(batch, after_headers, builds)):
+            version = versions[league].get(builds[mid])
             require(version is not None, 'Missing STRATZ version for the observed replay build')
             clock = clock_row(maps[mid], receipts['stratz-'+mid], True, league=int(league), version=version)
             verified_clocks[mid] = clock

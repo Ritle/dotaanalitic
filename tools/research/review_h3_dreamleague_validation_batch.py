@@ -45,10 +45,10 @@ def load_batch(archive_root):
     return queue, batch, sources, maps, locators
 
 
-def capture(maps, locators):
-    CACHE.mkdir(exist_ok=True)
+def capture(maps, locators, cache=CACHE):
+    cache.mkdir(exist_ok=True)
     for mid, url in locators.items():
-        path = CACHE / (mid + '.json')
+        path = cache / (mid + '.json')
         if not path.exists():
             response = capture_url(url)
             receipt = dict(url=url, discoveryReceiptSha256=maps[mid]['receiptSha256'],

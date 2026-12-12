@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
-from review_h3_first_batches import source_membership
+from review_h3_first_batches import needed_clocks, source_membership
 
 
 def league(map_ids, node_type=2, series_type=1):
@@ -14,6 +14,19 @@ def league(map_ids, node_type=2, series_type=1):
 
 
 class FirstBatchMembershipTest(unittest.TestCase):
+    def test_clock_requests_follow_actual_build_and_are_deduplicated(self):
+        batch = dict(buildHypothesis='6852', clockIds=['8'],
+                     batch=[dict(historyToVerify={'1':'8', '2':'8', '3':'9', '4':'7'})])
+        rows = {mid: dict(complete=mid == '4') for mid in '1234'}
+        builds = {mid:'6852' for mid in '1234789'}
+        builds['3'] = '6856'
+        self.assertEqual(needed_clocks(batch, rows, builds), {'8'})
+        del builds['8']
+        self.assertEqual(needed_clocks(batch, rows, builds), set())
+        builds['3'] = '6852'
+        with self.assertRaisesRegex(ValueError, 'Unplanned'):
+            needed_clocks(batch, rows, builds)
+
     def test_full_bo2_and_missing_third_map_in_bo3(self):
         self.assertEqual(source_membership(league([1,2],4,3), {'1','2'}, '4')['status'], 'complete_map_list')
         row = source_membership(league([1,2,3]), {'1','2'}, '4')
