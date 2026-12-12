@@ -173,7 +173,20 @@ function finalWindowStatus(scope) {
 async function restoreSwissFinalArchive(receiptSha256,directory,registry,parent,readScope) {
   const digest=await registry.find(receiptSha256,parent);
   if (!digest) return null;
-  const scope=await readScope(digest);
+  const loadPage=async key=>{
+    const path=join(directory,key+'.json');
+    const existing=await readOptional(path);
+    if (existing) {
+      assert.equal(sha(existing),key,'swiss_final_cached_page_changed');
+      return existing;
+    }
+    const page=await registry.read(key);
+    assert.equal(sha(page),key,'swiss_final_registry_artifact_changed');
+    await mkdir(directory,{recursive:true});
+    await publish(path,page);
+    return page;
+  };
+  const scope=await readScope(digest,loadPage);
   const status=finalWindowStatus(scope);
   if (status) return {status,evaluationAllowed:false};
   assert.equal(scope.receiptSha256,receiptSha256,'swiss_final_receipt_changed');
@@ -181,17 +194,9 @@ async function restoreSwissFinalArchive(receiptSha256,directory,registry,parent,
   assert.equal(sha(bytes),digest,'swiss_final_registry_artifact_changed');
   const manifest=parseBindingEvidenceJson(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   assert.equal(manifest.parentManifestSha256??null,parent,'swiss_final_registry_manifest_parent');
-  await mkdir(directory,{recursive:true});
-  const reviewed=await reconcileSwissPlayedMaps(scope,manifest,async key=>{
-    const path=join(directory,key+'.json');
-    const existing=await readOptional(path);
-    if (existing) return existing;
-    const page=await registry.read(key);
-    assert.equal(sha(page),key,'swiss_final_registry_artifact_changed');
-    await publish(path,page);
-    return page;
-  });
+  const reviewed=await reconcileSwissPlayedMaps(scope,manifest,loadPage);
   assert(!reviewed.missingStages.length,'swiss_final_registry_stages_missing');
+  await mkdir(directory,{recursive:true});
   await publish(join(directory,'scope.json'),jsonBytes({receiptSha256:scope.receiptSha256,stages:scope.stages}));
   const manifestPath=join(directory,parent ? 'manifest-after-'+parent+'.json' : 'manifest.json');
   await publish(manifestPath,bytes);
@@ -234,8 +239,8 @@ export async function captureSwissFinalPages(receiptSha256,directory,options) {
   if (refreshFrom) verifyRefreshReference(refreshFrom);
   const parent=refreshFrom?.manifestSha256??null;
   if (registry?.mode==='restore') {
-    const restored=await restoreSwissFinalArchive(receiptSha256,directory,registry,parent,async digest=>
-      await readSwissReplayScope(registry,receiptSha256,digest) ?? await options.readScope?.(receiptSha256));
+    const restored=await restoreSwissFinalArchive(receiptSha256,directory,registry,parent,async (digest,loadPage)=>
+      await readSwissReplayScope(registry,receiptSha256,digest,loadPage) ?? await options.readScope?.(receiptSha256));
     return restored??{status:'swiss_final_archive_registry_pending',evaluationAllowed:false};
   }
   const scope=await options.readScope(receiptSha256);

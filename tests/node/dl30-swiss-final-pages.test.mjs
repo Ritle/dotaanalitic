@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
-import {cp,mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
+import {cp,mkdtemp,readFile,readdir,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {basename,join} from 'node:path';
 import {test} from 'node:test';
@@ -155,6 +155,53 @@ test('another operator restores and verifies exact revisions using only the regi
     first.pages.set('703',[row('703','canceled')]);
     const refreshed=await first.capture(ref(initial),autonomous);
     assert.deepEqual(first.calls,['701','702','703','702','703']);
+
+    await t.test('resumes after interrupted predraft and final page downloads',async resumeTest=>{
+      const resumed=await fixture(resumeTest,receipt);
+      const replay=await freezeSwissReplayScope(writer,receipt,refreshed.manifestSha256);
+      const predraft=replay.evidence.operations.map(({bodySha256})=>bodySha256);
+      const original=JSON.parse(await readFile(refreshed.manifestPath));
+      const final=original.pages.map(({bodySha256})=>bodySha256);
+      const allPages=new Set([...predraft,...final]);
+      assert.equal(allPages.size,predraft.length+final.length);
+      let interruptedPage;
+      const reads=[];
+      const network={...readOnly,async read(digest) {
+        if (allPages.has(digest)) reads.push(digest);
+        if (digest===interruptedPage) throw new Error('test_registry_disconnect');
+        return readOnly.read(digest);
+      }};
+      const restoreWithInterruptions=()=>resumed.capture(ref(initial),{...restore,registry:network});
+      const pageFiles=keys=>keys.map(key=>key+'.json').sort();
+
+      interruptedPage=predraft[1];
+      await assert.rejects(restoreWithInterruptions(),/test_registry_disconnect/);
+      assert.deepEqual(reads.splice(0),predraft.slice(0,2));
+      assert.deepEqual(await readdir(resumed.directory),pageFiles(predraft.slice(0,1)));
+
+      interruptedPage=final[1];
+      await assert.rejects(restoreWithInterruptions(),/test_registry_disconnect/);
+      assert.deepEqual(reads.splice(0),[...predraft.slice(1),...final.slice(0,2)]);
+      assert.deepEqual((await readdir(resumed.directory)).sort(),pageFiles([...predraft,final[0]]));
+
+      interruptedPage=undefined;
+      for (const digest of [predraft[0],final[0]]) {
+        const path=join(resumed.directory,digest+'.json');
+        const verified=await readFile(path);
+        await writeFile(path,'changed cached page');
+        await assert.rejects(restoreWithInterruptions(),/swiss_final_cached_page_changed/);
+        assert.deepEqual(reads.splice(0),[]);
+        assert.deepEqual((await readdir(resumed.directory)).sort(),pageFiles([...predraft,final[0]]));
+        await writeFile(path,verified);
+      }
+
+      const result=await restoreWithInterruptions();
+      assert.deepEqual(reads,final.slice(1));
+      assert.equal(result.manifestSha256,refreshed.manifestSha256);
+      assert.deepEqual(await readFile(result.manifestPath),await readFile(refreshed.manifestPath));
+      assert.deepEqual(resumed.calls,[]);
+      assert.deepEqual(resumed.quota,[]);
+    });
 
     const restored=await second.capture(ref(initial),restore);
     assert.equal(restored.status,'swiss_final_archive_restored');

@@ -100,11 +100,11 @@ export function swissFinalArchiveRegistry(db,mode) {
   };
 }
 
-export async function readSwissReplayScope(registry,receipt,digest) {
+export async function readSwissReplayScope(registry,receipt,digest,loadPage=key=>registry.read(key)) {
   const replayScopeSha256=await registry.findReplay?.(digest);
   if (!replayScopeSha256) return null;
   const bytes=await registry.read(replayScopeSha256);
   verifyBytes(bytes,replayScopeSha256);
-  const scope=await replaySwissScheduleScope(parse(bytes),receipt,digest,key=>registry.read(key));
+  const scope=await replaySwissScheduleScope(parse(bytes),receipt,digest,loadPage);
   return {...scope,replayScopeSha256};
 }
