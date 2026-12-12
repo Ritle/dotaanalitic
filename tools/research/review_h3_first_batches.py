@@ -66,8 +66,8 @@ def terminal_score(node, best_of, map_count):
             and (map_count == 2 if best_of == 2 else max(scores) == best_of//2 + 1 and min(scores) < max(scores)))
 
 
-def audit_rows(sources, builds, clocks):
-    audit = audit_sources(sources, builds, clocks)
+def audit_rows(sources, builds, clocks, *, verified_client_profiles=None):
+    audit = audit_sources(sources, builds, clocks, verified_client_profiles=verified_client_profiles)
     return audit, {r['id']: r for r in audit['maps']}
 
 

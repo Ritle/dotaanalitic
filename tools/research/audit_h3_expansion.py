@@ -181,7 +181,7 @@ def audit():
     return audit_sources(s, *observations(s))
 
 
-def audit_sources(s, builds, clocks):
+def audit_sources(s, builds, clocks, *, verified_client_profiles=None):
     rule = s['rules']
     require(rule['format'] == 'h3-expansion-source-policy-v1' and not rule['activationAllowed']
             and rule['speedAndRange']['missing'] == 'null_without_fallback'
@@ -207,6 +207,9 @@ def audit_sources(s, builds, clocks):
         for ident,hero in cat.items():
             require(ident == hero['id'] and names.setdefault(hero['name'],ident) == ident,'Catalogue identity changed')
     client = exact_profiles(s,names)
+    if verified_client_profiles is not None:
+        require(client.keys().isdisjoint(verified_client_profiles), 'Conflicting client profile evidence')
+        client.update(verified_client_profiles)
     dated = index(s['profile-comparison-plan']['maps'])
     members = defaultdict(set)
     meta = index(s['meta'])
