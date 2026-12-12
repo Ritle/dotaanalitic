@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import {mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
+import {cp,mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {basename,join} from 'node:path';
 import {test} from 'node:test';
-import {captureSwissFinalPages} from '../../tools/research/capture-dl30-swiss-final-pages.mjs';
+import {createDatabase} from '../../packages/db/dist/index.js';
+import {captureSwissFinalPages,withSwissFinalRefreshSlot} from '../../tools/research/capture-dl30-swiss-final-pages.mjs';
 import {reconcileSwissPlayedMaps} from '../../tools/research/review-dl30-swiss-played-maps.mjs';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
 
@@ -45,7 +46,8 @@ async function fixture(t) {
       if (body===null) return new Response(null,{status:429,headers:{'retry-after':'60'}});
       return Response.json(body,{headers:{'x-page':'1','x-per-page':'100','x-total':String(body.length)}});
     }};
-  const capture=(refreshFrom)=>captureSwissFinalPages(receiptSha,directory,{...options,refreshFrom});
+  const capture=(refreshFrom,override={})=>captureSwissFinalPages(receiptSha,directory,{
+    ...options,refreshFrom,withRefreshSlot:(_parent,action)=>action(),...override});
   const review=manifest=>reconcileSwissPlayedMaps(scope,manifest,digest=>readFile(join(directory,digest+'.json')));
   return {directory,scope,pages,calls,quota,capture,review};
 }
@@ -100,4 +102,67 @@ test('rejects invalid parent evidence before provider requests and observes the 
   await assert.rejects(f.capture(unknown),/discovery_file_sha_mismatch/);
   await assert.rejects(f.capture({...ref(initial),manifestName:'../manifest.json'}),/swiss_final_parent_reference/);
   assert.deepEqual(f.calls,['701','702','703']);
+});
+
+async function exerciseOverlap(t,slotForFirst,slotForSecond) {
+  const first=await fixture(t),second=await fixture(t);
+  const original=await first.capture();
+  const previous=await readFile(original.manifestPath);
+  await cp(first.directory,second.directory,{recursive:true});
+  first.scope.observedAt=second.scope.observedAt='2026-12-09T01:00:00.000Z';
+  first.pages.set('702',[finishedRow('702')]);
+  first.pages.set('703',[row('703','canceled')]);
+  const entered=Promise.withResolvers(),unblock=Promise.withResolvers();
+  const refreshFrom=ref(original);
+  const active=first.capture(refreshFrom,{withRefreshSlot:slotForFirst,
+    readTime:async()=>{
+      if (first.calls.at(-1)==='703') {
+        entered.resolve();
+        await unblock.promise;
+        throw Error('synthetic interruption');
+      }
+      return first.scope.observedAt;
+    }});
+  const interrupted=assert.rejects(active,/synthetic interruption/);
+  try {
+    await Promise.race([entered.promise,active]);
+    assert.deepEqual(await second.capture(refreshFrom,{withRefreshSlot:slotForSecond}),{
+      status:'swiss_final_archive_busy',parentManifestSha256:original.manifestSha256,evaluationAllowed:false});
+    assert.deepEqual(second.calls,[]);
+    assert.deepEqual(second.quota,[]);
+    assert.equal(await slotForSecond(sha('another Swiss archive revision'),async()=>true),true);
+  } finally {
+    unblock.resolve();
+    await interrupted;
+  }
+
+  const recovered=await first.capture(refreshFrom,{withRefreshSlot:slotForSecond});
+  assert.deepEqual(recovered.refetchedStageIds,['702','703']);
+  assert.deepEqual(first.calls,['701','702','703','702','703','703']);
+  assert.deepEqual(await readFile(original.manifestPath),previous);
+  const report=await first.review(JSON.parse(await readFile(recovered.manifestPath)));
+  assert.equal(report.providerEvidenceCounts.playedMaps,2);
+  assert.deepEqual(await first.capture(refreshFrom,{withRefreshSlot:slotForSecond}),recovered);
+  assert.equal(first.calls.length,6);
+}
+
+test('a concurrent refresh stops before claiming quota and can resume the saved stage after interruption',async t=>{
+  const held=new Set();
+  const slot=async (parent,action)=>{
+    if (held.has(parent)) return {status:'swiss_final_archive_busy',parentManifestSha256:parent,evaluationAllowed:false};
+    held.add(parent);
+    try { return await action(); } finally { held.delete(parent); }
+  };
+  await exerciseOverlap(t,slot,slot);
+});
+
+test('independent PostgreSQL connections share the refresh lock and release it after an exception',{
+  skip:!process.env.H2_TEST_DATABASE_URL
+},async t=>{
+  const url=process.env.H2_TEST_DATABASE_URL;
+  assert(['127.0.0.1','localhost','[::1]'].includes(new URL(url).hostname),'expected_local_test_database');
+  const a=createDatabase(url),b=createDatabase(url);
+  t.after(()=>Promise.all([a.destroy(),b.destroy()]));
+  const slotFor=db=>(parent,action)=>withSwissFinalRefreshSlot(db,receiptSha,parent,action);
+  await exerciseOverlap(t,slotFor(a),slotFor(b));
 });

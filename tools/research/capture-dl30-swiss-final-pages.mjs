@@ -3,7 +3,7 @@ import {randomUUID} from 'node:crypto';
 import {link,mkdir,readFile,unlink,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {createDatabase,PandaScoreQuotaRepository,sql} from '../../packages/db/dist/index.js';
+import {configuredScheduleAuthority,createDatabase,PandaScoreQuotaRepository,sql,withScheduleAuthority} from '../../packages/db/dist/index.js';
 import {retryAfterMilliseconds} from '../../packages/ingestion/dist/opendota/client.js';
 import {DurablePandaScoreBudget} from '../../apps/api/dist/modules/upcoming/service.js';
 import {bounded} from '../../scripts/lib/evaluation-discovery-files.mjs';
@@ -157,6 +157,20 @@ async function prepareSwissRefresh(scope,directory,reference,verify) {
   return {refresh:{parentManifestSha256:manifestSha256,refetchedStageIds,inheritedPages}};
 }
 
+export async function withSwissFinalRefreshSlot(db,receiptSha256,parentManifestSha256,action) {
+  assert([receiptSha256,parentManifestSha256].every(value=>/^[a-f0-9]{64}$/.test(value)),
+    'swiss_final_refresh_lock_scope');
+  const key='dl30-swiss-final-refresh:'+receiptSha256+':'+parentManifestSha256;
+  const acquire=authority=>authority.transaction().execute(async tx=>{
+    // The quota uses its own connection and survives a failed or interrupted capture.
+    const {rows:[lock]}=await sql`SELECT pg_try_advisory_xact_lock(hashtextextended(${key},0)) AS held`.execute(tx);
+    if (!lock.held) return {status:'swiss_final_archive_busy',parentManifestSha256,evaluationAllowed:false};
+    return action();
+  });
+  const authorityUrl=configuredScheduleAuthority(db);
+  return authorityUrl ? withScheduleAuthority(authorityUrl,acquire) : acquire(db);
+}
+
 export async function captureSwissFinalPages(receiptSha256,directory,options) {
   const scope = await options.readScope(receiptSha256);
   if (scope.status !== 'swiss_schedule_archive_reviewed' || scope.observedAt < scope.window.untilExclusive)
@@ -166,10 +180,14 @@ export async function captureSwissFinalPages(receiptSha256,directory,options) {
   const verify=async (manifest,loadBody)=>reconcileSwissPlayedMaps(await options.readScope(receiptSha256),manifest,loadBody);
   const preparation=options.refreshFrom ? await prepareSwissRefresh(scope,directory,options.refreshFrom,verify) : {};
   if (preparation.current) return {status:'swiss_final_archive_current',...preparation.current,evaluationAllowed:false};
-  const result = await capturePandaFinalPages(scope,directory,options,{
-    format:'dl30-swiss-final-pages-v1',verify,refresh:preparation.refresh
-  });
-  return {status:'swiss_final_archive_verified',...result,evaluationAllowed:false};
+  const capture=async()=>{
+    const result = await capturePandaFinalPages(scope,directory,options,{
+      format:'dl30-swiss-final-pages-v1',verify,refresh:preparation.refresh
+    });
+    return {status:'swiss_final_archive_verified',...result,evaluationAllowed:false};
+  };
+  if (!preparation.refresh) return capture();
+  return options.withRefreshSlot(preparation.refresh.parentManifestSha256,capture);
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
@@ -188,6 +206,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
       budget:new DurablePandaScoreBudget(new PandaScoreQuotaRepository(db)),fetcher:globalThis.fetch,
       apiToken:process.env.PANDASCORE_API_TOKEN,
       refreshFrom:extra.length ? {manifestName:extra[1],manifestSha256:extra[2]} : undefined,
+      withRefreshSlot:(parent,action)=>withSwissFinalRefreshSlot(db,receipt,parent,action)
     });
     console.log(JSON.stringify(result,null,2));
   } finally { await db.destroy(); }
