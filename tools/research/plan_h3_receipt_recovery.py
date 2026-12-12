@@ -75,7 +75,7 @@ def describe_batches(events, recovery):
             for event in events for batch in event['batches']]
 
 
-def plan(archive_root):
+def recovery_state(archive_root):
     sources = load_sources(archive_root)
     joint = read_pinned(*PLAN)
     bracket = (BRACKET_PLAN, joint['inputs'][BRACKET_PLAN])
@@ -95,23 +95,31 @@ def plan(archive_root):
     events = rank_events(dict(maps=targets), catalogue, sources, builds, clocks, ready, membership, windows=WINDOWS)
     for event in events:
         scheduled_requests([event], builds, clocks)
+    return dict(sources=sources, events=events, targets=targets, membership=membership, ready=ready,
+                builds=builds, clocks=clocks, baseline=baseline, sourcePinsSha256=pins_sha,
+                inputs=dict((PLAN, bracket, EVENTS, EWC, BUILD_6788, LATEST)))
+
+
+def plan(archive_root):
+    state = recovery_state(archive_root)
+    events = state['events']
     indexes = (BRACKET_LOCATORS, BIRMINGHAM_LOCATORS)
     locators = [read_pinned(archive_root.joinpath(*Path(path).parts[1:]), sha) for path, sha in indexes]
-    recovery = recovery_rows(events, index(sources['history']['maps']), locators, archive_root)
+    recovery = recovery_rows(events, index(state['sources']['history']['maps']), locators, archive_root)
 
     groups = {window: defaultdict(set) for window in WINDOWS}
-    for row in targets:
+    for row in state['targets']:
         groups[row['window']][row['series']].add(row['id'])
     windows = {}
     for window in WINDOWS:
         window_rows = [row for row in recovery if any(use['window'] == window for use in row['uses'])]
         missing = [row for row in window_rows if row['status'] == 'missing_receipt']
-        windows[window] = dict(covered=covered_map_count(groups[window], membership, ready),
+        windows[window] = dict(covered=covered_map_count(groups[window], state['membership'], state['ready']),
                                requiredHeaders=len(window_rows), missingReceipts=len(missing),
                                missingWithBuildHypothesis=sum(any(use['window'] == window and use['buildHypothesis']
                                                                   for use in row['uses']) for row in missing))
-    return dict(format='h3-receipt-recovery-plan-v1', scope='exposed_development_only', sourcePinsSha256=pins_sha,
-                inputs=dict((PLAN, bracket, EVENTS, EWC, BUILD_6788, LATEST, *indexes)), windows=windows,
+    return dict(format='h3-receipt-recovery-plan-v1', scope='exposed_development_only',
+                sourcePinsSha256=state['sourcePinsSha256'], inputs={**state['inputs'], **dict(indexes)}, windows=windows,
                 planningScope='first_batch_per_event_and_build_hypothesis',
                 batches=describe_batches(events, recovery), items=recovery,
                 trainingPerformed=False, outcomesScored=False, deployable=False)
