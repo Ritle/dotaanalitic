@@ -12,8 +12,10 @@ import {readScheduleBody} from './collect-series-upcoming-stages.mjs';
 import {parseBindingEvidenceJson} from './conditional-tournament-binding-v2.mjs';
 import {reviewSwissScheduleArchive} from './review-dl30-swiss-schedule-archive.mjs';
 import {finalPageMeetingId,reconcileSwissPlayedMaps,swissFinalPageUrl} from './review-dl30-swiss-played-maps.mjs';
+import {swissFinalArchiveFormat,swissFinalArchiveRegistry} from './swiss-final-archive-registry.mjs';
 
 const jsonBytes = value => Buffer.from(JSON.stringify(value,null,2)+'\n');
+const initialRegistrySlot=sha('dl30-swiss-final-initial');
 
 async function readOptional(path) {
   try { return await readFile(path); }
@@ -135,10 +137,14 @@ export async function capturePandaFinalPages(scope,directory,options,{format,ver
   return {manifestPath:output,manifestSha256:sha(bytes),...lineage};
 }
 
-async function prepareSwissRefresh(scope,directory,reference,verify) {
+function verifyRefreshReference(reference) {
   const {manifestName,manifestSha256}=reference;
   assert(/^manifest(?:-after-[a-f0-9]{64})?\.json$/.test(manifestName) &&
     /^[a-f0-9]{64}$/.test(manifestSha256),'swiss_final_parent_reference');
+}
+
+async function prepareSwissRefresh(scope,directory,reference,verify) {
+  const {manifestName,manifestSha256}=reference;
   const manifestPath=join(directory,manifestName);
   const {bytes}=await bounded(manifestPath,1048576,manifestSha256);
   const parent=parseBindingEvidenceJson(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
@@ -155,6 +161,30 @@ async function prepareSwissRefresh(scope,directory,reference,verify) {
   const refetchedStageIds=scope.stages.filter(stage=>pending.has(stage.id)).map(stage=>stage.id);
   const inheritedPages=Map.groupBy(parent.pages.filter(page=>!pending.has(page.stageId)),page=>page.stageId);
   return {refresh:{parentManifestSha256:manifestSha256,refetchedStageIds,inheritedPages}};
+}
+
+async function restoreSwissFinalArchive(scope,directory,registry,parent,verify) {
+  const digest=await registry.find(scope.receiptSha256,parent);
+  if (!digest) return null;
+  const bytes=await registry.read(digest);
+  assert.equal(sha(bytes),digest,'swiss_final_registry_artifact_changed');
+  const manifest=parseBindingEvidenceJson(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  assert.equal(manifest.parentManifestSha256??null,parent,'swiss_final_registry_manifest_parent');
+  await mkdir(directory,{recursive:true});
+  const reviewed=await verify(manifest,async key=>{
+    const path=join(directory,key+'.json');
+    const existing=await readOptional(path);
+    if (existing) return existing;
+    const page=await registry.read(key);
+    assert.equal(sha(page),key,'swiss_final_registry_artifact_changed');
+    await publish(path,page);
+    return page;
+  });
+  assert(!reviewed.missingStages.length,'swiss_final_registry_stages_missing');
+  await publish(join(directory,'scope.json'),jsonBytes({receiptSha256:scope.receiptSha256,stages:scope.stages}));
+  const manifestPath=join(directory,parent ? 'manifest-after-'+parent+'.json' : 'manifest.json');
+  await publish(manifestPath,bytes);
+  return {status:'swiss_final_archive_restored',manifestPath,manifestSha256:digest,evaluationAllowed:false};
 }
 
 export async function withSwissFinalRefreshSlot(db,receiptSha256,parentManifestSha256,action) {
@@ -178,24 +208,40 @@ export async function captureSwissFinalPages(receiptSha256,directory,options) {
       evaluationAllowed:false};
   assert.equal(scope.receiptSha256,receiptSha256,'swiss_final_receipt_changed');
   const verify=async (manifest,loadBody)=>reconcileSwissPlayedMaps(await options.readScope(receiptSha256),manifest,loadBody);
-  const preparation=options.refreshFrom ? await prepareSwissRefresh(scope,directory,options.refreshFrom,verify) : {};
-  if (preparation.current) return {status:'swiss_final_archive_current',...preparation.current,evaluationAllowed:false};
+  const {registry,refreshFrom}=options;
+  if (refreshFrom) verifyRefreshReference(refreshFrom);
+  const parent=refreshFrom?.manifestSha256??null;
   const capture=async()=>{
+    if (registry) {
+      const restored=await restoreSwissFinalArchive(scope,directory,registry,parent,verify);
+      if (restored) return restored;
+      if (registry.mode==='restore') return {status:'swiss_final_archive_registry_pending',evaluationAllowed:false};
+    }
+    const preparation=refreshFrom ? await prepareSwissRefresh(scope,directory,refreshFrom,verify) : {};
+    if (preparation.current) return {status:'swiss_final_archive_current',...preparation.current,evaluationAllowed:false};
     const result = await capturePandaFinalPages(scope,directory,options,{
-      format:'dl30-swiss-final-pages-v1',verify,refresh:preparation.refresh
+      format:swissFinalArchiveFormat,verify,refresh:preparation.refresh
     });
+    if (registry) {
+      const {bytes}=await bounded(result.manifestPath,1048576,result.manifestSha256);
+      await registry.publish(receiptSha256,parent,result.manifestSha256,bytes,key=>readFile(join(directory,key+'.json')));
+    }
     return {status:'swiss_final_archive_verified',...result,evaluationAllowed:false};
   };
-  if (!preparation.refresh) return capture();
-  return options.withRefreshSlot(preparation.refresh.parentManifestSha256,capture);
+  if (registry?.mode==='restore' || (!parent && !registry)) return capture();
+  return options.withRefreshSlot(parent??initialRegistrySlot,capture);
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const [receipt,directory,...extra] = process.argv.slice(2);
+  const mode=extra.at(-1)==='--from-registry' ? 'restore' : extra.at(-1)==='--share-registry' ? 'share' : null;
+  if (mode) extra.pop();
   assert(receipt && directory && (!extra.length || (extra.length===3 && extra[0]==='--refresh-from')) &&
     process.env.DATABASE_URL,
-    'usage: capture-dl30-swiss-final-pages.mjs RECEIPT_SHA256 ARCHIVE_DIRECTORY [--refresh-from MANIFEST_NAME SHA256]');
+    'usage: capture-dl30-swiss-final-pages.mjs RECEIPT_SHA256 ARCHIVE_DIRECTORY [--refresh-from MANIFEST_NAME SHA256] [--from-registry|--share-registry]');
+  if (mode) assert(process.env.RESEARCH_DATABASE_URL,'research_database_url_required');
   const db = createDatabase(process.env.DATABASE_URL);
+  const registryDb=mode ? createDatabase(process.env.RESEARCH_DATABASE_URL) : null;
   try {
     const result = await captureSwissFinalPages(receipt,directory,{
       readScope:digest => reviewSwissScheduleArchive(db,digest),
@@ -206,8 +252,9 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
       budget:new DurablePandaScoreBudget(new PandaScoreQuotaRepository(db)),fetcher:globalThis.fetch,
       apiToken:process.env.PANDASCORE_API_TOKEN,
       refreshFrom:extra.length ? {manifestName:extra[1],manifestSha256:extra[2]} : undefined,
-      withRefreshSlot:(parent,action)=>withSwissFinalRefreshSlot(db,receipt,parent,action)
+      withRefreshSlot:(parent,action)=>withSwissFinalRefreshSlot(db,receipt,parent,action),
+      registry:registryDb ? swissFinalArchiveRegistry(registryDb,mode) : undefined
     });
     console.log(JSON.stringify(result,null,2));
-  } finally { await db.destroy(); }
+  } finally { await Promise.all([db.destroy(),registryDb?.destroy()]); }
 }

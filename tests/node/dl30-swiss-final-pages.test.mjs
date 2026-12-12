@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
 import {cp,mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {basename,join} from 'node:path';
 import {test} from 'node:test';
-import {createDatabase} from '../../packages/db/dist/index.js';
+import {createDatabase,sql} from '../../packages/db/dist/index.js';
 import {captureSwissFinalPages,withSwissFinalRefreshSlot} from '../../tools/research/capture-dl30-swiss-final-pages.mjs';
 import {reconcileSwissPlayedMaps} from '../../tools/research/review-dl30-swiss-played-maps.mjs';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
+import {swissFinalArchiveRegistry} from '../../tools/research/swiss-final-archive-registry.mjs';
 
 const receiptSha=sha('synthetic DL30 Swiss receipt');
 const closedAt='2026-12-09T00:00:00.000Z';
@@ -53,6 +55,74 @@ async function fixture(t) {
 }
 
 const ref=result=>({manifestName:basename(result.manifestPath),manifestSha256:result.manifestSha256});
+
+test('registry-only capture stops without transport when the requested archive has not been published',async t=>{
+  const f=await fixture(t);
+  const found=[];
+  const registry={mode:'restore',find:async (...key)=>{found.push(key);return null;}};
+  const result=await f.capture(undefined,{registry});
+  assert.equal(result.status,'swiss_final_archive_registry_pending');
+  assert.deepEqual(found,[[receiptSha,null]]);
+  assert.deepEqual(f.calls,[]);
+  assert.deepEqual(f.quota,[]);
+  assert.deepEqual(await readdir(f.directory),[]);
+});
+
+test('registry restore checks every page digest before exposing a local manifest',async t=>{
+  const first=await fixture(t),second=await fixture(t);
+  const original=await first.capture();
+  const manifest=await readFile(original.manifestPath);
+  const registry={mode:'restore',find:async()=>original.manifestSha256,
+    read:async digest=>digest===original.manifestSha256 ? manifest : Buffer.from('[]')};
+  await assert.rejects(second.capture(undefined,{registry}),/swiss_final_registry_artifact_changed/);
+  assert.deepEqual(await readdir(second.directory),[]);
+  assert.deepEqual(second.calls,[]);
+  assert.deepEqual(second.quota,[]);
+});
+
+test('another operator restores both exact revisions from PostgreSQL without invoking PandaScore',{
+  skip:!process.env.H2_TEST_DATABASE_URL
+},async t=>{
+  const url=new URL(process.env.H2_TEST_DATABASE_URL);
+  assert(['127.0.0.1','localhost','[::1]'].includes(url.hostname),'expected_local_test_database');
+  const admin=createDatabase(url.toString());
+  const dbName='swiss_registry_test_'+randomUUID().replaceAll('-','');
+  let created=false,writer,reader;
+  try {
+    await sql.raw('CREATE DATABASE '+dbName).execute(admin);
+    created=true;
+    url.pathname='/'+dbName;
+    writer=createDatabase(url.toString());
+    reader=createDatabase(url.toString());
+    await sql`CREATE TABLE public.research_artifacts(sha256 text PRIMARY KEY, body bytea NOT NULL,
+      CHECK (sha256 = encode(sha256(body), 'hex')))`.execute(writer);
+    const shared=swissFinalArchiveRegistry(writer,'share');
+    const readOnly=swissFinalArchiveRegistry(reader,'restore');
+    const first=await fixture(t),second=await fixture(t);
+    const initial=await first.capture(undefined,{registry:shared});
+    first.scope.observedAt=second.scope.observedAt='2026-12-09T01:00:00.000Z';
+    first.pages.set('702',[finishedRow('702')]);
+    first.pages.set('703',[row('703','canceled')]);
+    const refreshed=await first.capture(ref(initial),{registry:shared});
+    assert.deepEqual(first.calls,['701','702','703','702','703']);
+
+    const restored=await second.capture(ref(initial),{registry:readOnly});
+    assert.equal(restored.status,'swiss_final_archive_restored');
+    assert.equal(restored.manifestSha256,refreshed.manifestSha256);
+    assert.deepEqual(await readFile(restored.manifestPath),await readFile(refreshed.manifestPath));
+    assert.equal((await second.review(JSON.parse(await readFile(restored.manifestPath)))).providerEvidenceCounts.playedMaps,2);
+    const previous=await second.capture(undefined,{registry:readOnly});
+    assert.equal(previous.manifestSha256,initial.manifestSha256);
+    assert.deepEqual(await readFile(previous.manifestPath),await readFile(initial.manifestPath));
+    assert.equal((await second.review(JSON.parse(await readFile(previous.manifestPath)))).providerEvidenceCounts.postponed,1);
+    assert.deepEqual(second.calls,[]);
+    assert.deepEqual(second.quota,[]);
+  } finally {
+    await Promise.all([writer?.destroy(),reader?.destroy()]);
+    if (created) await sql.raw('DROP DATABASE '+dbName).execute(admin);
+    await admin.destroy();
+  }
+});
 
 test('refreshes only unresolved Swiss stages, resumes after a failure and preserves both revisions',async t=>{
   const f=await fixture(t);

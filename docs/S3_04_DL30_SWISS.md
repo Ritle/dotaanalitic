@@ -290,3 +290,22 @@ $refreshed = node --env-file=.env tools/research/capture-dl30-swiss-final-pages.
 Обновление удерживает блокировку PostgreSQL по квитанции Swiss и SHA исходной версии. Для двух ПК блокировку и квоту координирует одна база `PANDASCORE_SHARED_DATABASE_URL`. При локальном запуске используется `DATABASE_URL`. Пока версия обновляется, второй запуск получает `swiss_final_archive_busy` до списания квоты. Другая исходная версия использует собственную блокировку.
 
 Блокировка освобождается при завершении транзакции. После прерывания повтор из того же каталога использует проверенные страницы уже сохранённых этапов. Этап, чьи страницы ещё не подтвердились, может потребовать нового запроса. Для повтора с другого ПК готовая версия и её страницы должны быть доступны в его каталоге архива.
+
+## Восстановление итогового архива из общего реестра
+
+На обоих ПК `RESEARCH_DATABASE_URL` должен указывать на один приватный реестр. Для проверки границ этапа через `DATABASE_URL` каждому запуску нужны зарегистрированная квитанция Swiss и архив предматчевых наблюдений. После закрытия окна первый ПК может сохранить первоначальный архив и его обновление в реестр.
+
+```powershell
+$initial = node --env-file=.env tools/research/capture-dl30-swiss-final-pages.mjs $swissReceiptSha256 $archiveDirectory --share-registry | ConvertFrom-Json
+node --env-file=.env tools/research/capture-dl30-swiss-final-pages.mjs $swissReceiptSha256 $archiveDirectory --refresh-from (Split-Path -Leaf $initial.manifestPath) $initial.manifestSha256 --share-registry
+```
+
+На втором ПК для восстановления обновлённой версии достаточно SHA исходного манифеста. В примере исходной версией служит `manifest.json`. Для восстановления самой первоначальной версии вызовите `--from-registry` без `--refresh-from`.
+
+```powershell
+node --env-file=.env tools/research/capture-dl30-swiss-final-pages.mjs $swissReceiptSha256 $archiveDirectory --refresh-from manifest.json $initialManifestSha256 --from-registry
+```
+
+Режим `--from-registry` восстанавливает манифест и страницы в выбранном каталоге, сверяет SHA-256 и границы каждой страницы. Для сверки используйте полученные `manifestPath` и `manifestSha256`. Ошибка целостности блокирует публикацию локального манифеста. Если готовой версии в реестре ещё нет, команда возвращает `swiss_final_archive_registry_pending`. Оба сценария чтения обходятся без запросов к PandaScore.
+
+Публикация страниц, манифеста и указателя выполняется в одной транзакции. Для одной квитанции и исходной версии допускается один готовый снимок. Повтор с тем же SHA безопасен. На временной PostgreSQL второй оператор восстановил первоначальную и обновлённую версии в пустой папке с совпадающими SHA и результатами сверки. Все данные этой проверки синтетические.
