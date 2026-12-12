@@ -1,0 +1,194 @@
+{
+  "format": "h3-ewc-6856-review-v1",
+  "scope": "exposed_development_only",
+  "client": {
+    "build": "6856",
+    "resource": {
+      "size": 919044,
+      "crc32": "a9227580",
+      "sha256": "6f3dfe887238aef9d40d958060e65636a7d55807aaa11ebb02bfb774506c12e4"
+    },
+    "steamTrackingRevision": "b01b5af09da91a3c44b4160898e0b8f234d4b61f",
+    "dotabuffRevision": "610dc446689a526084fd00e0dfc9cd80be5eeaad",
+    "steamTrackingCommitAt": "2026-07-10T00:40:09Z",
+    "dotabuffCommitAt": "2026-07-10T00:40:19Z",
+    "matches6852": true
+  },
+  "inputs": {
+    "docs/evidence/s3-04-h3-validation-calibration-queue.json": "5da2952effb8bfae98e41d9822dda4c14a5615f3cab763826885fcde9947e7cd",
+    "docs/evidence/s3-04-h3-dreamleague-validation-batch.json": "cd12d69d6088b93d8ec81eec9b975e1cc51b7ee8e05c744cedaed27466ea9cc1",
+    "docs/evidence/s3-04-h3-ewc-calibration-batch.json": "2ee6d875c890121cb0be8a3706f8306f342e631c5697e7b34c91a80ad9242931",
+    "docs/evidence/s3-04-h3-dreamleague-6788-batch.json": "53376d0519e314ea4d68e526f8f6f8a7b7ac752425c171b9f824080cee02da05",
+    "docs/evidence/s3-04-h3-dreamleague-6789-batch.json": "7c820d7d0f3684aa77b61991c53600db8fa5657847a6239a985c4cdc4d6d4359",
+    ".tools/h3-gqueue-brackets/19785.json": "821f99847a1dff88efbbcd796888bcbc9fa6807c6a6bf08c29e90ed194fceb45"
+  },
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "sourceFiles": {
+    "tracker-commits.json": "1b98bfe4c5caa0c1dff70af8827922b97e65fc62d8491f27c3118352db911ad6",
+    "dotabuff-commits.json": "6024f610bfd5e2aef4ec138ba1952e3e8e38f5f85d0f3a9e99382d4f202779cc",
+    "steam.inf": "609f9f80422eadaac7d20e1acacb6fbe904dc10fef6305b5d04f0b776cd6f376",
+    "pak01_dir.txt": "d953c8e59c7f6cdb326d07dc10d5a1ad9a6488aae10d2d5b86528de556ab2135",
+    "npc_heroes.txt": "6f3dfe887238aef9d40d958060e65636a7d55807aaa11ebb02bfb774506c12e4"
+  },
+  "archiveCommitDateUsedAsSearchHint": true,
+  "valveMembership": {
+    "status": "complete_map_list",
+    "valveSeriesId": "1118894",
+    "nodeId": 19,
+    "bestOf": 2,
+    "sourceMapIds": [
+      "8889615310",
+      "8889699098"
+    ],
+    "missingFromLocal": [],
+    "extraLocal": []
+  },
+  "targets": [
+    {
+      "matchId": "8889615310",
+      "cutoffAtUs": "1783683122000000",
+      "profileRadiantMinusDire": [
+        -7.0,
+        80.0
+      ],
+      "confirmedHistoryIds": [],
+      "timelyHistory": {
+        "historyIds": [],
+        "pairs": {
+          "radiantAlly": 0,
+          "direAlly": 0,
+          "opposing": 0
+        },
+        "heroesWithKills": [
+          0,
+          0
+        ],
+        "covered": false
+      },
+      "sameEventUpperBound": {
+        "maps": 31,
+        "pairs": {
+          "radiantAlly": 3,
+          "direAlly": 5,
+          "opposing": 10
+        },
+        "covered": true
+      },
+      "fullArchiveUpperBound": {
+        "maps": 508,
+        "pairs": {
+          "radiantAlly": 5,
+          "direAlly": 8,
+          "opposing": 17
+        }
+      },
+      "potentialHistoryAfterArchiveCommitIds": [
+        "8889452983",
+        "8889452921",
+        "8889468264",
+        "8889513730",
+        "8889524021"
+      ],
+      "postArchiveUpperBound": {
+        "historyIds": [
+          "8889452983",
+          "8889452921",
+          "8889468264",
+          "8889513730",
+          "8889524021"
+        ],
+        "pairs": {
+          "radiantAlly": 0,
+          "direAlly": 1,
+          "opposing": 0
+        },
+        "heroesWithKills": [
+          2,
+          2
+        ],
+        "covered": false
+      }
+    },
+    {
+      "matchId": "8889699098",
+      "cutoffAtUs": "1783686780000000",
+      "profileRadiantMinusDire": [
+        -1.0,
+        70.0
+      ],
+      "confirmedHistoryIds": [],
+      "timelyHistory": {
+        "historyIds": [],
+        "pairs": {
+          "radiantAlly": 0,
+          "direAlly": 0,
+          "opposing": 0
+        },
+        "heroesWithKills": [
+          0,
+          0
+        ],
+        "covered": false
+      },
+      "sameEventUpperBound": {
+        "maps": 33,
+        "pairs": {
+          "radiantAlly": 3,
+          "direAlly": 4,
+          "opposing": 10
+        },
+        "covered": true
+      },
+      "fullArchiveUpperBound": {
+        "maps": 510,
+        "pairs": {
+          "radiantAlly": 8,
+          "direAlly": 9,
+          "opposing": 22
+        }
+      },
+      "potentialHistoryAfterArchiveCommitIds": [
+        "8889452983",
+        "8889452921",
+        "8889468264",
+        "8889513730",
+        "8889524021",
+        "8889538949",
+        "8889621582"
+      ],
+      "postArchiveUpperBound": {
+        "historyIds": [
+          "8889452983",
+          "8889452921",
+          "8889468264",
+          "8889513730",
+          "8889524021",
+          "8889538949",
+          "8889621582"
+        ],
+        "pairs": {
+          "radiantAlly": 0,
+          "direAlly": 3,
+          "opposing": 0
+        },
+        "heroesWithKills": [
+          2,
+          4
+        ],
+        "covered": false
+      }
+    }
+  ],
+  "calibrationWholeSeries": {
+    "series": [
+      "[\"opendota\",\"1118336\"]",
+      "[\"opendota\",\"1118356\"]"
+    ],
+    "wholeSeries": 2,
+    "maps": 4
+  },
+  "trainingPerformed": false,
+  "outcomesScored": false,
+  "deployable": false,
+  "replayAndStratzRequests": 0
+}

@@ -19,3 +19,5 @@ class DreamLeagueClientTest(unittest.TestCase):
             verify_client(manifest, entry, b'fIxture')
         with self.assertRaisesRegex(ValueError, 'Expected one hero resource'):
             verify_client(manifest, entry * 2, data)
+        self.assertEqual(verify_client(manifest.replace(b'6791', b'6856'), entry, data, build='6856')['size'],
+                         len(data))

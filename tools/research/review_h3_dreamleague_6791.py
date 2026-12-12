@@ -36,9 +36,9 @@ FILES = {
 SLOTS = [0, 1, 2, 3, 4, 128, 129, 130, 131, 132]
 
 
-def verify_client(steam_inf, package_index, heroes):
+def verify_client(steam_inf, package_index, heroes, *, build=BUILD):
     fields = dict(line.split('=', 1) for line in steam_inf.decode('utf-8-sig').splitlines() if line)
-    require(fields.get('appID') == '570' and fields.get('ClientVersion') == fields.get('ServerVersion') == BUILD,
+    require(fields.get('appID') == '570' and fields.get('ClientVersion') == fields.get('ServerVersion') == build,
             'Wrong client or server build')
     matches = re.findall(rf'^{re.escape(RESOURCE)} CRC:([0-9a-fA-F]+) size:([0-9]+)\s*$',
                          package_index.decode('utf-8-sig'), re.MULTILINE)
@@ -48,40 +48,40 @@ def verify_client(steam_inf, package_index, heroes):
     return dict(size=len(heroes), crc32=f'{zlib.crc32(heroes):08x}', sha256=digest(heroes))
 
 
-def archived_profile(sources):
-    files = {name: (CACHE / name).read_bytes() for name in FILES}
-    require({name: digest(raw) for name, raw in files.items()} == FILES, 'Archived source digest differs')
-    tracker, = [r for r in json.loads(files['tracker-commits.json']) if r['sha'] == TRACKER]
-    dotabuff, = [r for r in json.loads(files['dotabuff-commits.json']) if r['sha'] == DOTABUFF]
-    require(tracker['commit']['message'].startswith(f'{BUILD} |') and dotabuff['commit']['message'] == f'Client {BUILD}',
+def read_archived_profile(sources, *, build, cache, hashes, tracker_revision, dotabuff_revision):
+    files = {name: (cache / name).read_bytes() for name in hashes}
+    require({name: digest(raw) for name, raw in files.items()} == hashes, 'Archived source digest differs')
+    tracker, = [r for r in json.loads(files['tracker-commits.json']) if r['sha'] == tracker_revision]
+    dotabuff, = [r for r in json.loads(files['dotabuff-commits.json']) if r['sha'] == dotabuff_revision]
+    require(tracker['commit']['message'].startswith(f'{build} |') and dotabuff['commit']['message'] == f'Client {build}',
             'Archived revision differs')
     heroes = files['npc_heroes.txt']
-    resource = verify_client(files['steam.inf'], files['pak01_dir.txt'], heroes)
+    resource = verify_client(files['steam.inf'], files['pak01_dir.txt'], heroes, build=build)
     names = {hero['name']: hero['id'] for key, table in sources.items()
              if key.startswith('cat-') for hero in table.values()}
-    return dict(build=BUILD, resource=resource, matches6790=heroes == sources['6790'],
-                steamTrackingRevision=TRACKER, dotabuffRevision=DOTABUFF,
+    return dict(build=build, resource=resource,
+                steamTrackingRevision=tracker_revision, dotabuffRevision=dotabuff_revision,
                 steamTrackingCommitAt=tracker['commit']['committer']['date'],
                 dotabuffCommitAt=dotabuff['commit']['committer']['date']), client_profiles(heroes.decode('utf-8-sig'), names)
 
 
-def historical_pool(maps, builds):
-    return [match for match in maps.values() if builds.get(match['matchId'], BUILD) == BUILD
+def historical_pool(maps, builds, *, build=BUILD):
+    return [match for match in maps.values() if builds.get(match['matchId'], build) == build
             and sorted(p['slot'] for p in match['players']) == SLOTS
             and len({p['heroId'] for p in match['players']}) == 10
             and all(type(p['kills']) is int and p['kills'] >= 0 for p in match['players'])]
 
 
-def inspect_target(target, pool, meta, builds, clocks, profiles, archive_at):
+def inspect_target(target, pool, meta, builds, clocks, profiles, archive_at, *, build=BUILD):
     cutoff = int(target['startedAtUs'])
-    require(archive_at < cutoff and builds[target['matchId']] == BUILD, 'Unexpected target build or archive date')
+    require(archive_at < cutoff and builds[target['matchId']] == build, 'Unexpected target build or archive date')
     players = sorted(target['players'], key=lambda p: p['slot'])
     require([p['slot'] for p in players] == SLOTS and len({p['heroId'] for p in players}) == 10, 'Invalid target draft')
     sides = [[p['heroId'] for p in five] for five in (players[:5], players[5:])]
     profile = differences(profiles, sides)
     require(profile is not None, 'Hero profile incomplete')
     _, possible = inspect_history(target, pool, clocks)
-    confirmed = [match for match in possible if builds.get(match['matchId']) == BUILD]
+    confirmed = [match for match in possible if builds.get(match['matchId']) == build]
     timely, _ = inspect_history(target, confirmed, clocks)
     league = meta[target['matchId']]['leagueId']
     same_event = [match for match in possible if meta[match['matchId']]['leagueId'] == league]
@@ -102,7 +102,9 @@ def review():
     builds, clocks, _ = prior_evidence(sources, EWC, BUILD_6788, LATEST)
     maps = index(sources['history']['maps'])
     meta = index(sources['meta'])
-    metadata, profiles = archived_profile(sources)
+    metadata, profiles = read_archived_profile(
+        sources, build=BUILD, cache=CACHE, hashes=FILES, tracker_revision=TRACKER, dotabuff_revision=DOTABUFF)
+    metadata['matches6790'] = metadata['resource']['sha256'] == digest(sources['6790'])
     archive_at = int(datetime.fromisoformat(metadata['steamTrackingCommitAt']).timestamp()) * 10**6
     bracket = BRACKETS['19696']
     bracket_sha = queue['inputs'][bracket]
