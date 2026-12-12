@@ -1,0 +1,105 @@
+{
+  "format": "dl30-qualifier-canonical-identity-readback-v1",
+  "checkedAt": "2026-12-12T14:11:48.229Z",
+  "database": "dota_analytics",
+  "readerCommit": "cf4e60e6",
+  "localEvidenceReceiptsFunctionPresent": false,
+  "plans": [
+    {
+      "accountId": "908254231",
+      "playerId": "641",
+      "alias": "hairo~~",
+      "status": "already_applied",
+      "registryRevision": "1462",
+      "sourceSha256": "d7d75fae5443ce360d75746564dd8c30433888b1b06d0211ddbeb36a964f7b0d"
+    },
+    {
+      "accountId": "323266527",
+      "playerId": "642",
+      "alias": "t10",
+      "status": "already_applied",
+      "registryRevision": "1462",
+      "sourceSha256": "41e505025679278694f84be8bd4b086556fd61212a0cce452315f349b12e489f"
+    }
+  ],
+  "maps": [
+    {
+      "mapId": "9043084375",
+      "slot": 2,
+      "accountId": "908254231",
+      "canonicalPlayerId": "641",
+      "completeCanonicalRoster": true,
+      "side": "radiant"
+    },
+    {
+      "mapId": "9044382163",
+      "slot": 1,
+      "accountId": "323266527",
+      "canonicalPlayerId": "642",
+      "completeCanonicalRoster": true,
+      "side": "radiant"
+    },
+    {
+      "mapId": "9044455481",
+      "slot": 129,
+      "accountId": "323266527",
+      "canonicalPlayerId": "642",
+      "completeCanonicalRoster": true,
+      "side": "dire"
+    },
+    {
+      "mapId": "9044540095",
+      "slot": 129,
+      "accountId": "323266527",
+      "canonicalPlayerId": "642",
+      "completeCanonicalRoster": true,
+      "side": "dire"
+    }
+  ],
+  "qualificationCoverage": {
+    "scopeSourceSha256": "a3533bf03af3253f393f74b79cfcc2b4d92c823d32d5101e65d91a59d26dd08e",
+    "checkedAt": "2026-12-12T14:11:18.986Z",
+    "changedMapCount": 4,
+    "before": {
+      "count": 161,
+      "comparison": {
+        "canonical_both_teams": 58,
+        "verified_qualifier": 103
+      },
+      "history": {
+        "all_slots": 54,
+        "isolated_only": 103,
+        "some_slots_unresolved": 4
+      },
+      "canonical": {
+        "absent": 103,
+        "completed_pro": 58
+      },
+      "isolated": {
+        "absent": 58,
+        "completed_pro": 103
+      },
+      "historySlots": 576
+    },
+    "after": {
+      "count": 161,
+      "comparison": {
+        "canonical_both_teams": 58,
+        "verified_qualifier": 103
+      },
+      "history": {
+        "all_slots": 58,
+        "isolated_only": 103
+      },
+      "canonical": {
+        "absent": 103,
+        "completed_pro": 58
+      },
+      "isolated": {
+        "absent": 58,
+        "completed_pro": 103
+      },
+      "historySlots": 580
+    }
+  }
+}
