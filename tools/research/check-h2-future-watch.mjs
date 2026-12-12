@@ -195,6 +195,8 @@ async function saveFissureReviewDraft(directory,card) {
   const receipt=JSON.parse(receiptBytes);
   assert(receipt.format==='h2-first-fissure-card-v1' && receipt.url===card.url &&
     receipt.observedAt===card.observedAt && receipt.sourceSha256===card.sourceSha256,'first_card_receipt_mismatch');
+  assert(Date.parse(receipt.observedAt)<Date.parse(receipt.cutoffAt),'fissure_card_after_cutoff');
+  assert.equal(sha(await readFile(card.sourcePath)),receipt.sourceSha256,'fissure_card_source_changed');
   const review={key:'fissure-2027-january',url:receipt.url,sourceSha256:receipt.sourceSha256,
     observedAt:receipt.observedAt,publication:null,editionId:null,tier1Reviewed:false,stages:[],fixtures:[]};
   const bytes=Buffer.from(JSON.stringify({format:'h2-fissure-review-draft-v1',receiptSha256:card.receiptSha256,

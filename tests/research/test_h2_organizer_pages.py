@@ -113,8 +113,23 @@ class OrganizerPagesTest(unittest.TestCase):
         self.pages[card] = b"first publication"
         first = check(self.pages.__getitem__)
         self.assertEqual(first["observedAt"], clock.isoformat())
-        self.assertEqual(first["sourceSha256"], digest(self.pages.pop(card)))
+        self.assertEqual(first["sourceSha256"], digest(self.pages[card]))
         self.assertEqual(check(self.pages.__getitem__), first)
+        first_receipt = Path(first["receiptPath"]).read_bytes()
+        clock += timedelta(minutes=1)
+        self.pages[card] = b"second publication with schedule"
+        second = check(self.pages.__getitem__)
+        self.assertEqual(second["observedAt"], clock.isoformat())
+        self.assertEqual(second["sourceSha256"], digest(self.pages[card]))
+        self.assertNotEqual(second["receiptSha256"], first["receiptSha256"])
+        self.assertEqual(second["firstVersion"], {k: v for k, v in first.items() if k != "url"})
+        self.assertEqual(Path(first["receiptPath"]).read_bytes(), first_receipt)
+        clock += timedelta(minutes=1)
+        self.assertEqual(check(self.pages.__getitem__), second)
+        before = sorted(archive.rglob("receipt.json"))
+        self.assertEqual(check(late)["status"], "window_closed")
+        self.assertEqual(sorted(archive.rglob("receipt.json")), before)
+        clock = earliest - timedelta(minutes=1)
         Path(first["sourcePath"]).write_bytes(b"damaged")
         self.assertEqual(check(self.pages.__getitem__)["status"], "capture_incomplete")
         self.assertEqual(Path(first["sourcePath"]).read_bytes(), b"damaged")
@@ -134,6 +149,11 @@ class OrganizerPagesTest(unittest.TestCase):
         self.assertEqual(a, b)
         self.assertEqual(a["sourceSha256"], digest(Path(a["sourcePath"]).read_bytes()))
         self.assertEqual(a["receiptSha256"], digest(Path(a["receiptPath"]).read_bytes()))
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            updates = list(pool.map(publish, [b"new schedule", b"new schedule"]))
+        self.assertEqual(updates[0], updates[1])
+        self.assertEqual(updates[0]["firstVersion"], a)
+        self.assertEqual(len(list(archive.rglob("receipt.json"))), 2)
 
     def statuses(self, fetch):
         return [row["status"] for row in compare_pages(self.directory, fetch)["pages"]]

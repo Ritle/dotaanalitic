@@ -319,7 +319,14 @@ def compare_pages(directory, fetch=fetch_page, *, keys=PAGES, read_edition=read_
         if key == "fissure-2027-january" and "catalogue" not in row:
             row["catalogue"] = check_fissure_catalogue(fetch)
         if archive is not None and "catalogue" in row:
-            row["catalogue"]["firstCards"] = capture_candidates(row["catalogue"], archive, deadline, read_card, now)
+            catalogue = row["catalogue"]
+            catalogue["firstCards"] = capture_candidates(catalogue, archive, deadline, read_card, now)
+            if catalogue["status"] == "reviewed_candidate":
+                card = catalogue["firstCards"][0]
+                if card["status"] != "archived" or card["sourceSha256"] != row["reviewedSha256"]:
+                    catalogue["status"] = "review_catalogue"
+                    if card["status"] == "archived":
+                        row.update(status="document_changed", observedSha256=card["sourceSha256"])
         row["checkedAt"] = now().isoformat()
     return {"format": "h2-organizer-page-check-v1", "pages": rows}
 

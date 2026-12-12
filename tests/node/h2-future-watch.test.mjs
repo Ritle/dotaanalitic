@@ -388,9 +388,10 @@ test('synthetic FISSURE catalogue card proceeds from dates to reviewed fixtures 
   const catalogue=join(root,'dl31.json');
   await writeFile(catalogue,JSON.stringify(input.dl31Catalogue));
   const publication='<html><main>Synthetic fixture list: '+JSON.stringify(full.fixtures)+'</main></html>';
+  const datesOnly='<html><main>Synthetic dates: January 9 to 17</main></html>';
   const bodies={
     [announce]:'<div class="News_body__test">Dota 2 tournament dates for 2027</div>',
-    [card]:publication,
+    [card]:datesOnly,
     'https://fissure.pro/events':'<script id="__NEXT_DATA__">'+JSON.stringify({page:'/events',props:{pageProps:{
       liveUpcomingEvents:[{discipline:'dota',slug:'synthetic-january',startDate:'2027-01-09',endDate:'2027-01-17'}],
     }}})+'</script>',
@@ -433,9 +434,9 @@ test('synthetic FISSURE catalogue card proceeds from dates to reviewed fixtures 
   assert.equal(archived.pages[0].catalogue.candidates[0].url,card);
   const first=found.organizerPages.pages[0].firstCards[0];
   assert.equal(first.status,'archived');
-  assert.equal(first.sourceSha256,sha(publication));
+  assert.equal(first.sourceSha256,sha(datesOnly));
   assert.equal(Date.parse(first.observedAt),input.now());
-  assert.equal(await readFile(first.sourcePath,'utf8'),publication);
+  assert.equal(await readFile(first.sourcePath,'utf8'),datesOnly);
   assert.equal(sha(await readFile(first.receiptPath)),first.receiptSha256);
   const draftBytes=await readFile(first.reviewDraft.path);
   assert.equal(sha(draftBytes),first.reviewDraft.sha256);
@@ -453,12 +454,26 @@ test('synthetic FISSURE catalogue card proceeds from dates to reviewed fixtures 
   assert.equal(damaged.organizerPages.pages[0].firstCards[0].reviewDraft.status,'draft_unavailable');
   assert.equal(await readFile(first.reviewDraft.path,'utf8'),'damaged');
   await writeFile(first.reviewDraft.path,draftBytes);
-  await saveReview(key,{...draft.review,editionId:full.editionId,tier1Reviewed:full.tier1Reviewed,
+  input.setTime('2027-01-07T22:05:00Z');
+  bodies[card]=publication;
+  const published=await cycle();
+  assert.equal(published.status,'organizer_review_required');
+  const second=published.organizerPages.pages[0].firstCards[0];
+  assert.equal(second.sourceSha256,sha(publication));
+  assert.equal(Date.parse(second.observedAt),input.now());
+  assert.notEqual(second.observedAt,first.observedAt);
+  assert.equal(second.firstVersion.receiptSha256,first.receiptSha256);
+  const secondDraft=JSON.parse(await readFile(second.reviewDraft.path));
+  assert.equal(secondDraft.receiptSha256,second.receiptSha256);
+  assert.equal(secondDraft.review.sourceSha256,second.sourceSha256);
+  assert.deepEqual((await cycle()).organizerPages.pages[0].firstCards,[second]);
+  assert.equal(sha(await readFile(first.receiptPath)),first.receiptSha256);
+  await saveReview(key,{...secondDraft.review,editionId:full.editionId,tier1Reviewed:full.tier1Reviewed,
     publication:full.publication,stages:full.stages,fixtures:full.fixtures},publication);
   bodies[card]=publication.replace('12:00','12:30');
   const rescheduled=await cycle();
   assert.equal(rescheduled.organizerPages.pages[0].status,'document_changed');
-  assert.deepEqual(rescheduled.organizerPages.pages[0].firstCards,[first]);
+  assert.equal(rescheduled.organizerPages.pages[0].firstCards[0].sourceSha256,sha(bodies[card]));
   bodies[card]=publication;
   const ready=await cycle();
   assert.equal(ready.reviews[0].organizerStatus,'schedule_matches');
