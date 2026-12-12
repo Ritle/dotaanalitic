@@ -23,6 +23,7 @@ export function createDatabase(connectionString: string) {
 export type Db = ReturnType<typeof createDatabase>;
 export const isApplicationConnection=(db:Db)=>configuredApplicationConnections.has(db);
 export type Executor = Db | import('kysely').Transaction<Database>;
+export * from './connectivity.js';
 export * from './shared-catalogue-artifact.js';
 export * from './tournament-map-coverage.js';
 export * from './shared-schedule.js';

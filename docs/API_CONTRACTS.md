@@ -149,7 +149,9 @@ S4-01 implemented: ранний router malformed URL →400 VALIDATION_ERROR, ov
 
 **S3-07 scheduled runtime:** owner CLI `forecast:v1 create|get` принимает `real_map` с `realTarget:{provider:"pandascore",bindingVersion:1,providerMatchId,mapNumber:1,targetRequestId,targetSha256}`. SHA/UUID ссылаются на сохранённую последнюю редакцию назначения. Старый OpenDota selector сохранён. `V1JournalView` дополнен этой разновидностью target и ссылкой на saved target; никаких новых HTTP create routes, сценарный endpoint остаётся what-if. Refresh такого исхода пока возвращает `forecast_schedule_binding_required`; target provider ID не подставляется в OpenDota series ID. [Полный контракт](S3_07_V1_SCHEDULED_RUNTIME.md).
 
-Все private endpoints требуют авторизованный HttpOnly session cookie. Исключение: `GET /health`, `POST /api/v1/auth/login` и CORS preflight (без приватных данных). JSON BIGINT IDs — **strings** (`"123456789"`). Времена — ISO UTC `Z`.
+Все private endpoints требуют авторизованный HttpOnly session cookie. Публичные маршруты — `GET /health`, `GET /ready`, `POST /api/v1/auth/login` и CORS preflight. JSON BIGINT IDs — **strings** (`"123456789"`). Времена — ISO UTC `Z`.
+
+`GET /health` проверяет, отвечает ли процесс API. `GET /ready` открывает соединение с основной PostgreSQL и выполняет `SELECT 1`. При успехе ответ HTTP 200 с `{"status":"ready"}`. При ошибке подключения или запроса ответ HTTP 503 с `{"status":"unavailable"}`. Ответ готовности содержит `Cache-Control: no-store`.
 
 ## Основные маршруты (auth S0-03, S1-01..06, S1-08 и S2-01/02 реализованы; остальные планируются)
 

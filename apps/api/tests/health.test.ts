@@ -12,3 +12,9 @@ test('GET /health returns a status', async () => {
 test('private endpoints fail closed without a cookie even if DB is unavailable', async () => {
   expect((await app.inject('/api/v1/auth/me')).statusCode).toBe(401);
 });
+test('GET /ready reports an unavailable database without requiring a session or exposing connection details', async () => {
+  const response = await app.inject('/ready');
+  expect(response.statusCode).toBe(503);
+  expect(response.headers['cache-control']).toBe('no-store');
+  expect(response.json()).toEqual({ status: 'unavailable' });
+});

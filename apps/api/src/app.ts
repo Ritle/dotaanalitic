@@ -18,6 +18,7 @@ import { readConfig } from './config.js';
 import { createDatabase, CatalogRepository, ProMapRepository, RosterRepository, PlayerHeroRepository, StrengthRepository, CompareRepository, ScenarioRepository, HeroMatchupRepository, type Db } from '@dota/db';
 import { AuthError, AuthService } from './modules/auth/service.js';
 import { registerAuth } from './modules/auth/http.js';
+import { registerReadiness } from './modules/ops/readiness.js';
 import { registerCatalog } from './modules/catalog/http.js';
 import {registerDisplayLabels} from './modules/catalog/display-labels-http.js';
 import {registerContextCatalog} from './modules/catalog/context-catalog-http.js';
@@ -121,6 +122,7 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   });
   app.get('/health', async () => ({ status: 'ok', service: 'dota2-pro-analytics-api' }));
   await registerAuth(app, config, new AuthService(db));
+  registerReadiness(app, config.DATABASE_URL);
   const playerHistory=new PlayerHistoryService(db,config.DATABASE_URL,options.playerHistoryProvider);
   registerPlayerHistory(app,playerHistory);
   registerComparisonHistory(app,new ComparisonHistoryService(db,playerHistory));

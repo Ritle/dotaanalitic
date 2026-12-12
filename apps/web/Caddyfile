@@ -1,6 +1,6 @@
 {$SITE_HOST} {
     encode zstd gzip
-    @api path /api/* /health
+    @api path /api/* /health /ready
     handle @api {
         reverse_proxy api:3000
     }

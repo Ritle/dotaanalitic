@@ -12,6 +12,8 @@ S4-01 implemented: request `url` — только зарегистрирован
 
 ## Debug procedures
 
+При первой неудачной проверке `/ready` API записывает событие `database_readiness_failed`. Следующая успешная проверка записывает `database_readiness_recovered`. Используйте время этих событий в журнале API для оценки периода недоступности между проверками. Подробности подключения в событиях отсутствуют.
+
 1. Upstream outage → halt fetch, retain last good data, provider freshness warning.
 2. Too many retries → manual inspect dead letter, never silently duplicate map/map label.
 3. Model drift → disable promotion, retain champion or `unavailable` if out-of-domain.

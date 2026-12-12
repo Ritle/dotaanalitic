@@ -29,7 +29,7 @@ export async function registerAuth(app: FastifyInstance, config: AppConfig, serv
 
   app.addHook('onRequest', async (request, reply) => {
     const path = request.url.split('?')[0];
-    if (request.method === 'OPTIONS' || (request.method === 'GET' && path === '/health')) return;
+    if (request.method === 'OPTIONS' || (request.method === 'GET' && (path === '/health' || path === '/ready'))) return;
     reply.header('Cache-Control', 'no-store');
     const login = request.method === 'POST' && path === '/api/v1/auth/login';
     if (!login) {

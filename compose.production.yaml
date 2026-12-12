@@ -41,6 +41,12 @@ services:
     depends_on:
       migrate: {condition: service_completed_successfully}
     expose: ['3000']
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/ready', {signal: AbortSignal.timeout(3500)}).then(r => { if (!r.ok) process.exitCode = 1 }).catch(() => { process.exitCode = 1 })"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
     networks: [internal]
   worker:
     build: {context: ., dockerfile: apps/worker/Dockerfile}
