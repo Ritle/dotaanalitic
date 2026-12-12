@@ -7,24 +7,34 @@ import {readRegisteredSwissScope} from './inspect-dl30-swiss-collection.mjs';
 
 export function summarizeSwissSchedule(pages) {
   const meetings = new Map();
+  const pagesByOperation = new Map();
   const operations = [];
   for (const page of pages) {
+    const previous = pagesByOperation.get(page.operationId);
+    if (previous) {
+      assert.deepEqual(page,previous,'swiss_schedule_operation_changed');
+      continue;
+    }
+    pagesByOperation.set(page.operationId,page);
     operations.push({operationId:page.operationId, stageId:page.stageId, status:page.status,
       observedAt:page.observedAt ?? null, bodySha256:page.bodySha256 ?? null});
     if (!['swiss_schedule_page_verified','swiss_schedule_round_evidence_required'].includes(page.status)) continue;
     for (const match of page.matches) {
       const observations = meetings.get(match.matchId) ?? [];
-      observations.push({operationId:page.operationId,stageId:page.stageId,round:match.round,
+      observations.push({operationId:page.operationId,stageId:page.stageId,round:match.round,observedAt:page.observedAt,
         scheduledAt:match.scheduledAt,teamIds:match.teamIds,opponents:match.opponents ?? []});
       meetings.set(match.matchId,observations);
     }
   }
   const roundCounts = Array(6).fill(0);
   const matches = Array.from(meetings, ([matchId,observations]) => {
+    observations.sort((a,b) => a.observedAt.localeCompare(b.observedAt,'en') ||
+      a.operationId.localeCompare(b.operationId,'en'));
     const rounds = new Set(observations.map(item => item.round));
     const round = rounds.size === 1 ? observations[0].round : null;
     if (round !== null) roundCounts[round-1]++;
-    return {matchId,round,roundConflict:rounds.size > 1,observations};
+    return {matchId,round,roundConflict:rounds.size > 1,firstObservedAt:observations[0].observedAt,
+      firstPairObservedAt:observations.find(item => item.teamIds.length === 2)?.observedAt ?? null,observations};
   }).sort((a,b) => a.matchId.localeCompare(b.matchId,'en'));
   return {operations,matches,uniqueMatchCount:matches.length,roundCounts,
     unresolvedMatchCount:matches.filter(m => m.round === null).length,
