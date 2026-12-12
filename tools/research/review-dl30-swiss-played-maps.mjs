@@ -9,7 +9,7 @@ import {createDatabase} from '../../packages/db/dist/index.js';
 import {parseBindingEvidenceJson} from './conditional-tournament-binding-v2.mjs';
 import {id,sha} from './exposure-ledger-core.mjs';
 import {reviewSwissScheduleArchive} from './review-dl30-swiss-schedule-archive.mjs';
-import {readSwissReplayScope,swissFinalArchiveRegistry} from './swiss-final-archive-registry.mjs';
+import {readSwissReplayScope,replaySwissScopeBytes,swissFinalArchiveRegistry,swissReplayScopeFile} from './swiss-final-archive-registry.mjs';
 
 const providerTime=z.iso.datetime({offset:true});
 const cancelledStatuses=new Set(['canceled','cancelled']);
@@ -194,13 +194,23 @@ export async function reconcileSwissPlayedMaps(scope,manifest,loadBody) {
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const [receipt,file,digest,...extra] = process.argv.slice(2);
   const fromRegistry=extra.length===1 && extra[0]==='--from-registry';
+  const offline=extra.length===2 && extra[0]==='--offline' && /^[a-f0-9]{64}$/.test(extra[1]);
   const databaseUrl=fromRegistry ? process.env.RESEARCH_DATABASE_URL : process.env.DATABASE_URL;
-  assert(receipt && file && /^[a-f0-9]{64}$/.test(digest) && (fromRegistry || !extra.length) && databaseUrl,
-    'usage: review-dl30-swiss-played-maps.mjs RECEIPT_SHA256 MANIFEST MANIFEST_SHA256 [--from-registry]');
-  const db = createDatabase(databaseUrl);
+  assert(receipt && file && /^[a-f0-9]{64}$/.test(digest) && (offline || ((fromRegistry || !extra.length) && databaseUrl)),
+    'usage: review-dl30-swiss-played-maps.mjs RECEIPT_SHA256 MANIFEST MANIFEST_SHA256 [--from-registry|--offline REPLAY_SCOPE_SHA256]');
+  const db=offline ? null : createDatabase(databaseUrl);
+  const loadPage=key=>readFile(join(dirname(file),key+'.json'));
   try {
-    const scope=fromRegistry ? await readSwissReplayScope(swissFinalArchiveRegistry(db,'restore'),receipt,digest) :
-      await reviewSwissScheduleArchive(db,receipt);
+    let scope;
+    if (offline) {
+      const replayDigest=extra[1];
+      const bytes=await readFile(join(dirname(file),swissReplayScopeFile(replayDigest)));
+      scope=await replaySwissScopeBytes(bytes,replayDigest,receipt,digest,loadPage);
+    } else if (fromRegistry) {
+      scope=(await readSwissReplayScope(swissFinalArchiveRegistry(db,'restore'),receipt,digest))?.scope;
+    } else {
+      scope=await reviewSwissScheduleArchive(db,receipt);
+    }
     if (!scope) {
       console.log(JSON.stringify({status:'swiss_final_replay_scope_pending',evaluationAllowed:false}));
     } else if (scope.status !== 'swiss_schedule_archive_reviewed' || scope.observedAt < scope.window.untilExclusive) {
@@ -209,10 +219,9 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
     } else {
       const bytes = await readFile(file);
       assert.equal(sha(bytes),digest,'swiss_final_manifest_changed');
-      const report = await reconcileSwissPlayedMaps(scope,parseBindingEvidenceJson(bytes.toString('utf8')),
-        key => readFile(join(dirname(file),key+'.json')));
+      const report = await reconcileSwissPlayedMaps(scope,parseBindingEvidenceJson(bytes.toString('utf8')),loadPage);
       console.log(JSON.stringify({...report,manifestSha256:digest,
         ...(scope.replayScopeSha256 && {replayScopeSha256:scope.replayScopeSha256})},null,2));
     }
-  } finally { await db.destroy(); }
+  } finally { await db?.destroy(); }
 }

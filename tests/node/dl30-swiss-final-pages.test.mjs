@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
-import {execFileSync} from 'node:child_process';
+import {execFileSync,spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
-import {cp,mkdtemp,readFile,readdir,rm,writeFile} from 'node:fs/promises';
+import {cp,mkdtemp,readFile,readdir,rm,unlink,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {basename,join} from 'node:path';
 import {test} from 'node:test';
@@ -225,6 +225,40 @@ test('another operator restores and verifies exact revisions using only the regi
       receipt,restoredByCli.manifestPath,restoredByCli.manifestSha256,'--from-registry'],{env,encoding:'utf8'}));
     assert.equal(review.providerEvidenceCounts.playedMaps,2);
     assert.equal(review.replayScopeSha256,restored.replayScopeSha256);
+
+    await t.test('replays a downloaded revision offline and rejects altered or incomplete evidence',async()=>{
+      const {manifestPath,manifestSha256,replayScopeSha256}=restoredByCli;
+      const reviewArgs=['tools/research/review-dl30-swiss-played-maps.mjs',receipt];
+      const offlineEnv={...env,RESEARCH_DATABASE_URL:''};
+      const runOffline=(archive,scopeSha)=>spawnSync(process.execPath,[...reviewArgs,
+        archive.manifestPath,archive.manifestSha256,'--offline',scopeSha],{env:offlineEnv,encoding:'utf8'});
+      const assertRejected=(run,error)=>{
+        assert.equal(run.status,1,run.stderr);
+        assert.match(run.stderr,error);
+        assert.equal(run.stdout,'');
+      };
+      const local=runOffline(restoredByCli,replayScopeSha256);
+      assert.equal(local.status,0,local.stderr);
+      assert.deepEqual(JSON.parse(local.stdout),review);
+
+      const old=runOffline(previous,previous.replayScopeSha256);
+      assert.equal(old.status,0,old.stderr);
+      assert.equal(JSON.parse(old.stdout).providerEvidenceCounts.postponed,1);
+      assertRejected(runOffline(restored,previous.replayScopeSha256),/swiss_replay_scope_binding/);
+
+      const scopePath=join(second.directory,'registry-only-cli','replay-scope-'+replayScopeSha256+'.json');
+      const scopeBytes=await readFile(scopePath);
+      assert.equal(sha(scopeBytes),replayScopeSha256);
+      await writeFile(scopePath,Buffer.concat([scopeBytes,Buffer.from(' ')]));
+      assertRejected(runOffline(restoredByCli,replayScopeSha256),/swiss_final_registry_artifact_changed/);
+      await writeFile(scopePath,scopeBytes);
+
+      const manifestBytes=await readFile(manifestPath);
+      assert.equal(sha(manifestBytes),manifestSha256);
+      const {bodySha256}=JSON.parse(manifestBytes).pages[0];
+      await unlink(join(second.directory,'registry-only-cli',bodySha256+'.json'));
+      assertRejected(runOffline(restoredByCli,replayScopeSha256),/ENOENT/);
+    });
   } finally {
     await Promise.all([writer?.destroy(),reader?.destroy()]);
     if (created) await sql.raw('DROP DATABASE '+dbName).execute(admin);

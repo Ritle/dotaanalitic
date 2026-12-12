@@ -12,7 +12,7 @@ import {readScheduleBody} from './collect-series-upcoming-stages.mjs';
 import {parseBindingEvidenceJson} from './conditional-tournament-binding-v2.mjs';
 import {freezeSwissReplayScope,replaySwissScheduleScope,reviewSwissScheduleArchive} from './review-dl30-swiss-schedule-archive.mjs';
 import {finalPageMeetingId,reconcileSwissPlayedMaps,swissFinalPageUrl} from './review-dl30-swiss-played-maps.mjs';
-import {readSwissReplayScope,swissFinalArchiveFormat,swissFinalArchiveRegistry} from './swiss-final-archive-registry.mjs';
+import {readSwissReplayScope,swissFinalArchiveFormat,swissFinalArchiveRegistry,swissReplayScopeFile} from './swiss-final-archive-registry.mjs';
 
 const jsonBytes = value => Buffer.from(JSON.stringify(value,null,2)+'\n');
 const initialRegistrySlot=sha('dl30-swiss-final-initial');
@@ -186,7 +186,8 @@ async function restoreSwissFinalArchive(receiptSha256,directory,registry,parent,
     await publish(path,page);
     return page;
   };
-  const scope=await readScope(digest,loadPage);
+  const replay=registry.mode==='restore' ? await readSwissReplayScope(registry,receiptSha256,digest,loadPage) : null;
+  const scope=replay?.scope ?? await readScope?.(receiptSha256);
   const status=finalWindowStatus(scope);
   if (status) return {status,evaluationAllowed:false};
   assert.equal(scope.receiptSha256,receiptSha256,'swiss_final_receipt_changed');
@@ -198,6 +199,7 @@ async function restoreSwissFinalArchive(receiptSha256,directory,registry,parent,
   assert(!reviewed.missingStages.length,'swiss_final_registry_stages_missing');
   await mkdir(directory,{recursive:true});
   await publish(join(directory,'scope.json'),jsonBytes({receiptSha256:scope.receiptSha256,stages:scope.stages}));
+  if (replay) await publish(join(directory,swissReplayScopeFile(scope.replayScopeSha256)),replay.bytes);
   const manifestPath=join(directory,parent ? 'manifest-after-'+parent+'.json' : 'manifest.json');
   await publish(manifestPath,bytes);
   return {status:'swiss_final_archive_restored',manifestPath,manifestSha256:digest,
@@ -239,8 +241,7 @@ export async function captureSwissFinalPages(receiptSha256,directory,options) {
   if (refreshFrom) verifyRefreshReference(refreshFrom);
   const parent=refreshFrom?.manifestSha256??null;
   if (registry?.mode==='restore') {
-    const restored=await restoreSwissFinalArchive(receiptSha256,directory,registry,parent,async (digest,loadPage)=>
-      await readSwissReplayScope(registry,receiptSha256,digest,loadPage) ?? await options.readScope?.(receiptSha256));
+    const restored=await restoreSwissFinalArchive(receiptSha256,directory,registry,parent,options.readScope);
     return restored??{status:'swiss_final_archive_registry_pending',evaluationAllowed:false};
   }
   const scope=await options.readScope(receiptSha256);

@@ -21,6 +21,11 @@ function replayName(manifestSha256) {
   return `dl30-swiss-replay-${manifestSha256}.json`;
 }
 
+export function swissReplayScopeFile(digest) {
+  assert(validSha(digest),'swiss_final_registry_reference');
+  return `replay-scope-${digest}.json`;
+}
+
 async function findArtifact(db,name,format) {
   const prefix=Buffer.from(JSON.stringify({format:catalogueFormat,name}).slice(0,-1)+',');
   const {rows}=await sql`SELECT body,sha256 FROM public.research_artifacts
@@ -100,11 +105,15 @@ export function swissFinalArchiveRegistry(db,mode) {
   };
 }
 
+export async function replaySwissScopeBytes(bytes,replayScopeSha256,receipt,digest,loadPage) {
+  verifyBytes(bytes,replayScopeSha256);
+  const scope=await replaySwissScheduleScope(parse(bytes),receipt,digest,loadPage);
+  return {...scope,replayScopeSha256};
+}
+
 export async function readSwissReplayScope(registry,receipt,digest,loadPage=key=>registry.read(key)) {
   const replayScopeSha256=await registry.findReplay?.(digest);
   if (!replayScopeSha256) return null;
   const bytes=await registry.read(replayScopeSha256);
-  verifyBytes(bytes,replayScopeSha256);
-  const scope=await replaySwissScheduleScope(parse(bytes),receipt,digest,loadPage);
-  return {...scope,replayScopeSha256};
+  return {bytes,scope:await replaySwissScopeBytes(bytes,replayScopeSha256,receipt,digest,loadPage)};
 }
