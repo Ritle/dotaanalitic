@@ -1,6 +1,7 @@
-"""Verify build 6774 hero resources and the remaining history for Wallachia 8."""
+"""Verify hero resources and the remaining history for Wallachia 8."""
 import argparse
 from datetime import datetime
+from itertools import combinations
 import json
 from pathlib import Path
 
@@ -33,6 +34,14 @@ FILES = {
     'pak01_dir.txt': 'd461769eb438595ed7025986f45b6e0b79c8b29a9ffc8b886a4e3e3220cec1fe',
     'npc_heroes.txt': 'aab2b10f7d61555583e1619bc7b6361f1784c559cacc95953f9f0084006dec26',
 }
+BUILD_6773 = '6773'
+TRACKER_6773 = '207983bf9a1f5f61ec9ef27d7f44f8a943a29f4a'
+DOTABUFF_6773 = '4b8c7fc1b494be57ee254529143fd29391239af1'
+FILES_6773 = {
+    **FILES,
+    'steam.inf': 'ddbf487485a8c0bd78cd87575fb07d86af43591c27f636fe171fe0ac98f78c18',
+    'pak01_dir.txt': 'aaed938732a740760e59dd5f088978ee7f5d4c064e6d75a92a45048bf2f1592a',
+}
 
 
 def conditional_supplements(target, known, unverified):
@@ -42,7 +51,19 @@ def conditional_supplements(target, known, unverified):
             if coverage([*known, match], target)['covered']]
 
 
-def review():
+def covering_pairs(target, known, unverified):
+    return [[dict(matchId=match['matchId'], payloadSha256=match['receiptSha256']) for match in pair]
+            for pair in combinations(unverified, 2) if coverage([*known, *pair], target)['covered']]
+
+
+def review(build=BUILD):
+    if build == BUILD_6773:
+        cache, series = Path('.tools/h3-wallachia8-6773'), ('1089026',)
+        files, tracker, dotabuff = FILES_6773, TRACKER_6773, DOTABUFF_6773
+    else:
+        require(build == BUILD, 'Unregistered Wallachia build')
+        cache, series = CACHE, SERIES
+        files, tracker, dotabuff = FILES, TRACKER, DOTABUFF
     previous = read_pinned(*HEADERS)
     sources = load_sources()
     require(digest(PINS.read_bytes()) == previous['sourcePinsSha256'], 'H3 corpus changed')
@@ -53,15 +74,15 @@ def review():
     maps = index(sources['history']['maps'])
     meta = index(sources['meta'])
     metadata, profiles = read_archived_profile(
-        sources, build=BUILD, cache=CACHE, hashes=FILES, tracker_revision=TRACKER, dotabuff_revision=DOTABUFF)
+        sources, build=build, cache=cache, hashes=files, tracker_revision=tracker, dotabuff_revision=dotabuff)
     archive_at = int(datetime.fromisoformat(metadata['steamTrackingCommitAt']).timestamp()) * 10**6
 
     valve = read_pinned(*BRACKETS)[LEAGUE]
     archive = read_pinned(valve['file'], valve['sha256'])
     require(valve['status'] == 200 and str(archive['info']['league_id']) == LEAGUE, 'Wrong league')
-    pool = historical_pool(maps, builds, build=BUILD)
+    pool = historical_pool(maps, builds, build=build)
     groups = []
-    for series_id in SERIES:
+    for series_id in series:
         group, = [g for g in previous['targetSeries'] if json.loads(g['seriesKey'])[1] == series_id]
         mids = [row['matchId'] for row in group['targets']]
         membership = source_membership(archive, set(mids), series_id, check_score=True)
@@ -70,21 +91,28 @@ def review():
         targets = []
         for mid in mids:
             target = maps[mid]
-            row = inspect_target(target, pool, meta, builds, clocks, profiles, archive_at, build=BUILD)
+            row = inspect_target(target, pool, meta, builds, clocks, profiles, archive_at, build=build)
             dated = [maps[candidate] for candidate in row['potentialHistoryAfterArchiveCommitIds']]
             known = [maps[candidate] for candidate in row['confirmedHistoryIds']]
             unknown = [match for match in dated if match['matchId'] not in builds]
             row['postArchiveUpperBound'] = coverage(dated, target)
             row['knownBuildUpperBound'] = coverage(known, target)
             row['conditionalSupplementsAfterArchiveCommit'] = conditional_supplements(target, known, unknown)
+            if build == BUILD_6773:
+                # Check pairs only where the complete candidate pool covers the target.
+                row['conditionalSupplementPairsAfterArchiveCommit'] = (
+                    covering_pairs(target, known, unknown)
+                    if row['postArchiveUpperBound']['covered'] and not row['knownBuildUpperBound']['covered']
+                    and not row['conditionalSupplementsAfterArchiveCommit'] else []
+                )
             targets.append(row)
         groups.append(dict(seriesKey=group['seriesKey'], valveMembership=membership, targets=targets))
 
     require(not any(row['timelyHistory']['covered'] for group in groups for row in group['targets']),
             'Recalculate training coverage')
-    return dict(format='h3-wallachia8-6774-review-v1', scope='exposed_development_only', client=metadata,
+    return dict(format=f'h3-wallachia8-{build}-review-v1', scope='exposed_development_only', client=metadata,
                 inputs={**previous['inputs'], str(HEADERS[0]): HEADERS[1], valve['file']: valve['sha256']},
-                sourcePinsSha256=previous['sourcePinsSha256'], sourceFiles=FILES,
+                sourcePinsSha256=previous['sourcePinsSha256'], sourceFiles=files,
                 archiveCommitDateUsedAsSearchHint=True, targetSeries=groups,
                 trainingWholeSeries=previous['trainingWholeSeries']['after'], trainingPerformed=False,
                 outcomesScored=False, deployable=False, replayAndStratzRequests=0)
@@ -93,10 +121,12 @@ def review():
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('mode', choices=('verify', 'write'))
-    mode = parser.parse_args().mode
-    result = review()
-    if mode == 'write':
-        save(REPORT, result)
+    parser.add_argument('--build', choices=(BUILD, BUILD_6773), default=BUILD)
+    args = parser.parse_args()
+    report = REPORT.with_name(f's3-04-h3-wallachia8-{args.build}.json')
+    result = review(args.build)
+    if args.mode == 'write':
+        save(report, result)
     else:
-        require(result == json.loads(REPORT.read_bytes()), 'Published Wallachia 6774 report differs')
+        require(result == json.loads(report.read_bytes()), 'Published Wallachia report differs')
     print(json.dumps(result['trainingWholeSeries']))
