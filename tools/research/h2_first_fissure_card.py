@@ -59,6 +59,9 @@ def first_card(archive, candidate, catalogue_sha, cutoff, read, now):
                 raise
             # A concurrent publisher may have installed a complete directory first.
     result = verified(destination, source_sha if first is not None else None)
+    if first is None and result["status"] == "archived" and result["sourceSha256"] != source_sha:
+        # Another poll installed the first version while this response was in flight.
+        return first_card(archive, candidate, catalogue_sha, cutoff, lambda _: (body, observed), now)
     if first is not None and result["status"] == "archived":
         result["firstVersion"] = first
     return result

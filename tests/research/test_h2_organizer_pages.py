@@ -146,14 +146,17 @@ class OrganizerPagesTest(unittest.TestCase):
             return first_card(archive, candidate, digest(b"catalogue"), now + timedelta(hours=1), read, lambda: now)
         with ThreadPoolExecutor(max_workers=2) as pool:
             a, b = pool.map(publish, [b"first", b"second"])
-        self.assertEqual(a, b)
-        self.assertEqual(a["sourceSha256"], digest(Path(a["sourcePath"]).read_bytes()))
-        self.assertEqual(a["receiptSha256"], digest(Path(a["receiptPath"]).read_bytes()))
+        original, revised = sorted([a, b], key=lambda result: "firstVersion" in result)
+        self.assertEqual(revised["firstVersion"], original)
+        self.assertEqual({a["sourceSha256"], b["sourceSha256"]}, {digest(b"first"), digest(b"second")})
+        for result in [a, b]:
+            self.assertEqual(result["sourceSha256"], digest(Path(result["sourcePath"]).read_bytes()))
+            self.assertEqual(result["receiptSha256"], digest(Path(result["receiptPath"]).read_bytes()))
         with ThreadPoolExecutor(max_workers=2) as pool:
             updates = list(pool.map(publish, [b"new schedule", b"new schedule"]))
         self.assertEqual(updates[0], updates[1])
-        self.assertEqual(updates[0]["firstVersion"], a)
-        self.assertEqual(len(list(archive.rglob("receipt.json"))), 2)
+        self.assertEqual(updates[0]["firstVersion"], original)
+        self.assertEqual(len(list(archive.rglob("receipt.json"))), 3)
 
     def statuses(self, fetch):
         return [row["status"] for row in compare_pages(self.directory, fetch)["pages"]]
