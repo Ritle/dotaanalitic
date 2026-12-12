@@ -1,0 +1,92 @@
+{
+  "format": "dl30-qualifier-slot-identity-review-v1",
+  "reviewDate": "2026-12-12",
+  "coverageSha256": "4b052cb577fa3d77dfef5f1ba1418cb5a9dcb64119c7e8c1ffc23080b27d87d0",
+  "rows": [
+    {
+      "mapId": "9043084375",
+      "stageId": "22177",
+      "seriesId": "1154159",
+      "slot": 2,
+      "teamId": "10292424",
+      "team": "Shadow Dance",
+      "accountId": "908254231",
+      "sourceFile": "s304-history-continuation-r1/map-9043084375.json",
+      "projectionSha256": "4e3b4e59fe32d306215f8217f60c7c13e099b0addf4ecc47444fee5b509d6002",
+      "fetchedAt": "2026-11-13T11:45:04.285Z"
+    },
+    {
+      "mapId": "9044382163",
+      "stageId": "22177",
+      "seriesId": "1154541",
+      "slot": 1,
+      "teamId": "10292836",
+      "team": "The Warriors",
+      "accountId": "323266527",
+      "sourceFile": "s304-history-continuation-r1/map-9044382163.json",
+      "projectionSha256": "5984d03568e36813a21d8ca099149fd7fd01bc0eb96497a2e22e8a6121f89680",
+      "fetchedAt": "2026-11-13T11:45:10.993Z"
+    },
+    {
+      "mapId": "9044455481",
+      "stageId": "22177",
+      "seriesId": "1154541",
+      "slot": 129,
+      "teamId": "10292836",
+      "team": "The Warriors",
+      "accountId": "323266527",
+      "sourceFile": "s304-history-continuation-r1/map-9044455481.json",
+      "projectionSha256": "4f90580d63ae9202efb354a667d9ce6d33ae46666c9110c52ccbb1b45f104493",
+      "fetchedAt": "2026-11-13T11:45:12.369Z"
+    },
+    {
+      "mapId": "9044540095",
+      "stageId": "22177",
+      "seriesId": "1154541",
+      "slot": 129,
+      "teamId": "10292836",
+      "team": "The Warriors",
+      "accountId": "323266527",
+      "sourceFile": "s304-history-continuation-r1/map-9044540095.json",
+      "projectionSha256": "62da4e79dee26b8e7dbb9fd7f6238d4edb32917e66bb18ee2c5169a21e000bda",
+      "fetchedAt": "2026-11-13T11:45:13.717Z"
+    }
+  ],
+  "openDotaProPlayers": [
+    {
+      "sourceFile": "s1-12-current-capture.json",
+      "payloadSha256": "4bda6e68439a39a81545dac8ec21cc60f46fa77863f4fc6b4ed58dc1e368a221",
+      "fetchedAt": "2026-11-01T01:00:35.814Z",
+      "profiles": [
+        {
+          "accountId": "908254231",
+          "steam64": "76561198868519959",
+          "name": "hairo~~"
+        }
+      ]
+    },
+    {
+      "sourceFile": "essence-account-capture.json",
+      "payloadSha256": "d7d75fae5443ce360d75746564dd8c30433888b1b06d0211ddbeb36a964f7b0d",
+      "fetchedAt": "2026-12-05T17:19:28.470Z",
+      "profiles": [
+        {
+          "accountId": "908254231",
+          "steam64": "76561198868519959",
+          "name": "hairo~~"
+        }
+      ]
+    }
+  ],
+  "valvePlayerInfos": {
+    "sourceFile": "essence-i-valve-profiles.json",
+    "fileSha256": "33fbcd9229229d1916495d484d840f8baea2a3abf94b8d305b467f2620724629",
+    "profiles": [
+      {
+        "accountId": "908254231",
+        "name": "hairo~~"
+      }
+    ]
+  },
+  "canonicalLinksApplied": 0
+}
