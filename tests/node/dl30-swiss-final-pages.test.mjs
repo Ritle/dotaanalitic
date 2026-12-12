@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {cp,mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -8,6 +9,7 @@ import {createDatabase,sql} from '../../packages/db/dist/index.js';
 import {captureSwissFinalPages,withSwissFinalRefreshSlot} from '../../tools/research/capture-dl30-swiss-final-pages.mjs';
 import {reconcileSwissPlayedMaps} from '../../tools/research/review-dl30-swiss-played-maps.mjs';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
+import {freezeSwissReplayScope,replaySwissScheduleScope,reviewSwissScheduleArchive} from '../../tools/research/review-dl30-swiss-schedule-archive.mjs';
 import {swissFinalArchiveRegistry} from '../../tools/research/swiss-final-archive-registry.mjs';
 
 const receiptSha=sha('synthetic DL30 Swiss receipt');
@@ -29,11 +31,11 @@ function finishedRow(stageId) {
       end_at:index?end:'2026-12-04T11:30:00.000Z',winner:{id:11,type:'Team'},dota_match_id:500+index}))};
 }
 
-async function fixture(t) {
+async function fixture(t,receipt=receiptSha) {
   const directory=await mkdtemp(join(tmpdir(),'dl30-swiss-final-'));
   t.after(()=>rm(directory,{recursive:true,force:true}));
   const stages=['701','702','703'].map((id,index)=>({id,round:index+1}));
-  const scope={receiptSha256:receiptSha,pandaScoreEditionId:'700',status:'swiss_schedule_archive_reviewed',
+  const scope={receiptSha256:receipt,pandaScoreEditionId:'700',status:'swiss_schedule_archive_reviewed',
     window:{fromInclusive:'2026-12-01T00:00:00.000Z',untilExclusive:closedAt},observedAt:closedAt,
     firstSeriesStartLowerBound:'2026-12-02T00:00:00.000Z',stages,matches:stages.map(({id,round})=>({matchId:id,
       round,roundConflict:false,observations:[{stageId:id,scheduledAt:start,teamIds:['11','22']}]}))};
@@ -48,7 +50,7 @@ async function fixture(t) {
       if (body===null) return new Response(null,{status:429,headers:{'retry-after':'60'}});
       return Response.json(body,{headers:{'x-page':'1','x-per-page':'100','x-total':String(body.length)}});
     }};
-  const capture=(refreshFrom,override={})=>captureSwissFinalPages(receiptSha,directory,{
+  const capture=(refreshFrom,override={})=>captureSwissFinalPages(receipt,directory,{
     ...options,refreshFrom,withRefreshSlot:(_parent,action)=>action(),...override});
   const review=manifest=>reconcileSwissPlayedMaps(scope,manifest,digest=>readFile(join(directory,digest+'.json')));
   return {directory,scope,pages,calls,quota,capture,review};
@@ -80,7 +82,39 @@ test('registry restore checks every page digest before exposing a local manifest
   assert.deepEqual(second.quota,[]);
 });
 
-test('another operator restores both exact revisions from PostgreSQL without invoking PandaScore',{
+async function seedSwissCollector(db) {
+  const proposalSha256=sha(await readFile(new URL('../../tools/research/player-hero-dl30-swiss-proposal.json',import.meta.url)));
+  const stages=['701','702','703'].map((id,index)=>({id,round:index+1}));
+  const evidence=JSON.stringify({format:'dl30-swiss-receipt-input-v1',proposalSha256,
+    packageSha256:'51183190a4710947b1135167fe52dc1c6eb0f30aca21d1c30a0fc97b53c6bd1f',
+    binding:{openDotaLeagueId:'20635',pandaScoreEditionId:'700',stages},firstSeriesStartLowerBound:'2026-12-02T00:00:00.000Z'});
+  const receipt=sha(evidence);
+  await sql`CREATE FUNCTION conditional_real_registration_clock() RETURNS timestamptz LANGUAGE sql
+    AS $$ SELECT '2026-12-09T01:00:00Z'::timestamptz $$`.execute(db);
+  await sql`CREATE TABLE app_users(id text, is_active boolean, account_role text)`.execute(db);
+  await sql`CREATE TABLE dl30_protocol_choice(singleton boolean, protocol text, owner_user_id text, proposal_sha256 text)`.execute(db);
+  await sql`CREATE TABLE dl30_swiss_plans(digest text, evidence text, owner_id text)`.execute(db);
+  await sql`CREATE TABLE dl30_swiss_receipts(singleton boolean, digest text, observed_at timestamptz)`.execute(db);
+  await sql`CREATE TABLE dl30_swiss_schedule_requests(operation_id uuid, receipt_digest text, stage_id text,
+    reserved_at timestamptz)`.execute(db);
+  await sql`CREATE TABLE dl30_swiss_schedule_responses(operation_id uuid, observed_at timestamptz, http_status int,
+    page_headers jsonb, body bytea, body_sha256 text, failure text)`.execute(db);
+  await sql`INSERT INTO app_users VALUES ('owner',true,'owner')`.execute(db);
+  await sql`INSERT INTO dl30_protocol_choice VALUES (true,'swiss_stage','owner',${proposalSha256})`.execute(db);
+  await sql`INSERT INTO dl30_swiss_plans VALUES (${receipt},${evidence},'owner')`.execute(db);
+  await sql`INSERT INTO dl30_swiss_receipts VALUES (true,${receipt},'2026-11-30T12:00:00Z')`.execute(db);
+  for (const stage of stages) {
+    const operationId=randomUUID();
+    const body=Buffer.from(JSON.stringify([row(stage.id,'not_started')]));
+    const headers=JSON.stringify({page:'1',perPage:'100',total:'1',hasNext:false});
+    await sql`INSERT INTO dl30_swiss_schedule_requests VALUES (${operationId}::uuid,${receipt},${stage.id},'2026-12-03T11:00:00Z')`.execute(db);
+    await sql`INSERT INTO dl30_swiss_schedule_responses VALUES (${operationId}::uuid,'2026-12-03T11:01:00Z',200,
+      ${headers}::jsonb,${body},${sha(body)},NULL)`.execute(db);
+  }
+  return receipt;
+}
+
+test('another operator restores and verifies exact revisions using only the registry database',{
   skip:!process.env.H2_TEST_DATABASE_URL
 },async t=>{
   const url=new URL(process.env.H2_TEST_DATABASE_URL);
@@ -96,27 +130,54 @@ test('another operator restores both exact revisions from PostgreSQL without inv
     reader=createDatabase(url.toString());
     await sql`CREATE TABLE public.research_artifacts(sha256 text PRIMARY KEY, body bytea NOT NULL,
       CHECK (sha256 = encode(sha256(body), 'hex')))`.execute(writer);
+    const receipt=await seedSwissCollector(writer);
     const shared=swissFinalArchiveRegistry(writer,'share');
     const readOnly=swissFinalArchiveRegistry(reader,'restore');
-    const first=await fixture(t),second=await fixture(t);
-    const initial=await first.capture(undefined,{registry:shared});
+    const first=await fixture(t,receipt),second=await fixture(t,receipt);
+    const collector={registry:shared,readScope:()=>reviewSwissScheduleArchive(writer,receipt)};
+    const autonomous={...collector,readReplayEvidence:(key,digest)=>freezeSwissReplayScope(writer,key,digest)};
+    const initial=await first.capture(undefined,collector);
+    const restore={registry:readOnly,readScope:undefined};
+    assert.equal((await second.capture(undefined,restore)).status,'swiss_final_replay_scope_pending');
+    assert.deepEqual(await readdir(second.directory),[]);
+    const frozen=await freezeSwissReplayScope(writer,receipt,initial.manifestSha256);
+    assert.equal(frozen.evidence.operations.length,3);
+    const mustNotLoad=()=>assert.fail('provider bytes read with invalid replay scope');
+    await assert.rejects(replaySwissScheduleScope({...frozen.evidence,receiptEvidence:'{}'},receipt,
+      initial.manifestSha256,mustNotLoad),/swiss_receipt_digest_mismatch/);
+    const [operation]=frozen.evidence.operations;
+    const late={...frozen.evidence,operations:[{...operation,observedAt:closedAt}]};
+    await assert.rejects(replaySwissScheduleScope(late,receipt,initial.manifestSha256,mustNotLoad),
+      /invalid_swiss_replay_operation_clock/);
+    assert.equal((await first.capture(undefined,autonomous)).manifestSha256,initial.manifestSha256);
     first.scope.observedAt=second.scope.observedAt='2026-12-09T01:00:00.000Z';
     first.pages.set('702',[finishedRow('702')]);
     first.pages.set('703',[row('703','canceled')]);
-    const refreshed=await first.capture(ref(initial),{registry:shared});
+    const refreshed=await first.capture(ref(initial),autonomous);
     assert.deepEqual(first.calls,['701','702','703','702','703']);
 
-    const restored=await second.capture(ref(initial),{registry:readOnly});
+    const restored=await second.capture(ref(initial),restore);
     assert.equal(restored.status,'swiss_final_archive_restored');
+    assert.match(restored.replayScopeSha256,/^[a-f0-9]{64}$/);
     assert.equal(restored.manifestSha256,refreshed.manifestSha256);
     assert.deepEqual(await readFile(restored.manifestPath),await readFile(refreshed.manifestPath));
     assert.equal((await second.review(JSON.parse(await readFile(restored.manifestPath)))).providerEvidenceCounts.playedMaps,2);
-    const previous=await second.capture(undefined,{registry:readOnly});
+    const previous=await second.capture(undefined,restore);
     assert.equal(previous.manifestSha256,initial.manifestSha256);
     assert.deepEqual(await readFile(previous.manifestPath),await readFile(initial.manifestPath));
     assert.equal((await second.review(JSON.parse(await readFile(previous.manifestPath)))).providerEvidenceCounts.postponed,1);
     assert.deepEqual(second.calls,[]);
     assert.deepEqual(second.quota,[]);
+
+    const env={...process.env,DATABASE_URL:'',PANDASCORE_API_TOKEN:'',RESEARCH_DATABASE_URL:url.toString()};
+    const restoredByCli=JSON.parse(execFileSync(process.execPath,['tools/research/capture-dl30-swiss-final-pages.mjs',
+      receipt,join(second.directory,'registry-only-cli'),'--refresh-from','manifest.json',initial.manifestSha256,'--from-registry'],
+      {env,encoding:'utf8'}));
+    assert.equal(restoredByCli.manifestSha256,restored.manifestSha256);
+    const review=JSON.parse(execFileSync(process.execPath,['tools/research/review-dl30-swiss-played-maps.mjs',
+      receipt,restoredByCli.manifestPath,restoredByCli.manifestSha256,'--from-registry'],{env,encoding:'utf8'}));
+    assert.equal(review.providerEvidenceCounts.playedMaps,2);
+    assert.equal(review.replayScopeSha256,restored.replayScopeSha256);
   } finally {
     await Promise.all([writer?.destroy(),reader?.destroy()]);
     if (created) await sql.raw('DROP DATABASE '+dbName).execute(admin);

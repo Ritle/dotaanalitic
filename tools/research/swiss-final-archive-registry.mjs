@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {sql} from '../../packages/db/dist/index.js';
 import {parseBindingEvidenceJson} from './conditional-tournament-binding-v2.mjs';
 import {sha} from './exposure-ledger-core.mjs';
+import {replaySwissScheduleScope,swissReplayScopeFormat} from './review-dl30-swiss-schedule-archive.mjs';
 
 export const swissFinalArchiveFormat='dl30-swiss-final-pages-v1';
 const catalogueFormat='shared-research-report-v1';
@@ -15,7 +16,12 @@ function nameFor(receiptSha256,parentManifestSha256) {
   return `dl30-swiss-final-${receiptSha256}-${parentManifestSha256??'initial'}.json`;
 }
 
-async function findManifest(db,name) {
+function replayName(manifestSha256) {
+  assert(validSha(manifestSha256),'swiss_final_registry_reference');
+  return `dl30-swiss-replay-${manifestSha256}.json`;
+}
+
+async function findArtifact(db,name,format) {
   const prefix=Buffer.from(JSON.stringify({format:catalogueFormat,name}).slice(0,-1)+',');
   const {rows}=await sql`SELECT body,sha256 FROM public.research_artifacts
     WHERE octet_length(body)<=4096 AND substring(body FROM 1 FOR ${prefix.length})=${prefix} LIMIT 2`.execute(db);
@@ -24,9 +30,14 @@ async function findManifest(db,name) {
   const [{body,sha256}]=rows;
   assert.equal(sha(body),sha256,'swiss_final_registry_index_changed');
   const item=parse(body);
-  assert(item.format===catalogueFormat && item.name===name && item.reportFormat===swissFinalArchiveFormat &&
+  assert(item.format===catalogueFormat && item.name===name && item.reportFormat===format &&
     validSha(item.sha256),'swiss_final_registry_index_invalid');
   return item.sha256;
+}
+
+async function storeIndex(db,name,reportFormat,digest) {
+  const entry=Buffer.from(JSON.stringify({format:catalogueFormat,name,reportFormat,sha256:digest}));
+  await store(db,sha(entry),entry);
 }
 
 function verifyBytes(bytes,digest) {
@@ -44,7 +55,8 @@ export function swissFinalArchiveRegistry(db,mode) {
   assert(['restore','share'].includes(mode),'swiss_final_registry_mode');
   return {
     mode,
-    find:(receipt,parent)=>findManifest(db,nameFor(receipt,parent)),
+    find:(receipt,parent)=>findArtifact(db,nameFor(receipt,parent),swissFinalArchiveFormat),
+    findReplay:manifest=>findArtifact(db,replayName(manifest),swissReplayScopeFormat),
     async read(digest) {
       assert(validSha(digest),'swiss_final_registry_reference');
       const {rows:[row]}=await sql`SELECT body FROM public.research_artifacts WHERE sha256=${digest}`.execute(db);
@@ -52,7 +64,7 @@ export function swissFinalArchiveRegistry(db,mode) {
       verifyBytes(row.body,digest);
       return row.body;
     },
-    async publish(receipt,parent,digest,bytes,loadBody) {
+    async publish(receipt,parent,digest,bytes,loadBody,replay) {
       assert(mode==='share' && validSha(digest),'swiss_final_registry_publish_scope');
       const name=nameFor(receipt,parent);
       verifyBytes(bytes,digest);
@@ -63,16 +75,36 @@ export function swissFinalArchiveRegistry(db,mode) {
       assert(pageDigests.every(validSha),'swiss_final_registry_page_reference');
       await db.transaction().execute(async tx=>{
         await sql`SELECT pg_advisory_xact_lock(hashtextextended(${name},0))`.execute(tx);
-        const existing=await findManifest(tx,name);
+        const existing=await findArtifact(tx,name,swissFinalArchiveFormat);
         if (existing) {
           assert.equal(existing,digest,'swiss_final_registry_publication_conflict');
-          return;
+        } else {
+          for (const pageDigest of pageDigests) await store(tx,pageDigest,await loadBody(pageDigest));
+          await store(tx,digest,bytes);
+          await storeIndex(tx,name,swissFinalArchiveFormat,digest);
         }
-        for (const pageDigest of pageDigests) await store(tx,pageDigest,await loadBody(pageDigest));
-        await store(tx,digest,bytes);
-        const entry=Buffer.from(JSON.stringify({format:catalogueFormat,name,reportFormat:swissFinalArchiveFormat,sha256:digest}));
-        await store(tx,sha(entry),entry);
+        if (replay) {
+          const {evidence,bodies}=replay;
+          assert(evidence.format===swissReplayScopeFormat && evidence.manifestSha256===digest &&
+            evidence.receiptSha256===receipt,'swiss_replay_scope_binding');
+          const scopeName=replayName(digest);
+          if (await findArtifact(tx,scopeName,swissReplayScopeFormat)) return;
+          for (const [id,body] of bodies) await store(tx,id,body);
+          const context=Buffer.from(JSON.stringify(evidence)+'\n');
+          const scopeDigest=sha(context);
+          await store(tx,scopeDigest,context);
+          await storeIndex(tx,scopeName,swissReplayScopeFormat,scopeDigest);
+        }
       });
     }
   };
+}
+
+export async function readSwissReplayScope(registry,receipt,digest) {
+  const replayScopeSha256=await registry.findReplay?.(digest);
+  if (!replayScopeSha256) return null;
+  const bytes=await registry.read(replayScopeSha256);
+  verifyBytes(bytes,replayScopeSha256);
+  const scope=await replaySwissScheduleScope(parse(bytes),receipt,digest,key=>registry.read(key));
+  return {...scope,replayScopeSha256};
 }

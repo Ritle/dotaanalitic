@@ -10,9 +10,9 @@ import {bounded} from '../../scripts/lib/evaluation-discovery-files.mjs';
 import {sha} from './exposure-ledger-core.mjs';
 import {readScheduleBody} from './collect-series-upcoming-stages.mjs';
 import {parseBindingEvidenceJson} from './conditional-tournament-binding-v2.mjs';
-import {reviewSwissScheduleArchive} from './review-dl30-swiss-schedule-archive.mjs';
+import {freezeSwissReplayScope,replaySwissScheduleScope,reviewSwissScheduleArchive} from './review-dl30-swiss-schedule-archive.mjs';
 import {finalPageMeetingId,reconcileSwissPlayedMaps,swissFinalPageUrl} from './review-dl30-swiss-played-maps.mjs';
-import {swissFinalArchiveFormat,swissFinalArchiveRegistry} from './swiss-final-archive-registry.mjs';
+import {readSwissReplayScope,swissFinalArchiveFormat,swissFinalArchiveRegistry} from './swiss-final-archive-registry.mjs';
 
 const jsonBytes = value => Buffer.from(JSON.stringify(value,null,2)+'\n');
 const initialRegistrySlot=sha('dl30-swiss-final-initial');
@@ -163,15 +163,26 @@ async function prepareSwissRefresh(scope,directory,reference,verify) {
   return {refresh:{parentManifestSha256:manifestSha256,refetchedStageIds,inheritedPages}};
 }
 
-async function restoreSwissFinalArchive(scope,directory,registry,parent,verify) {
-  const digest=await registry.find(scope.receiptSha256,parent);
+function finalWindowStatus(scope) {
+  if (!scope) return 'swiss_final_replay_scope_pending';
+  if (scope.status!=='swiss_schedule_archive_reviewed') return scope.status;
+  if (scope.observedAt<scope.window.untilExclusive) return 'swiss_stage_window_still_open';
+  return null;
+}
+
+async function restoreSwissFinalArchive(receiptSha256,directory,registry,parent,readScope) {
+  const digest=await registry.find(receiptSha256,parent);
   if (!digest) return null;
+  const scope=await readScope(digest);
+  const status=finalWindowStatus(scope);
+  if (status) return {status,evaluationAllowed:false};
+  assert.equal(scope.receiptSha256,receiptSha256,'swiss_final_receipt_changed');
   const bytes=await registry.read(digest);
   assert.equal(sha(bytes),digest,'swiss_final_registry_artifact_changed');
   const manifest=parseBindingEvidenceJson(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
   assert.equal(manifest.parentManifestSha256??null,parent,'swiss_final_registry_manifest_parent');
   await mkdir(directory,{recursive:true});
-  const reviewed=await verify(manifest,async key=>{
+  const reviewed=await reconcileSwissPlayedMaps(scope,manifest,async key=>{
     const path=join(directory,key+'.json');
     const existing=await readOptional(path);
     if (existing) return existing;
@@ -184,7 +195,24 @@ async function restoreSwissFinalArchive(scope,directory,registry,parent,verify) 
   await publish(join(directory,'scope.json'),jsonBytes({receiptSha256:scope.receiptSha256,stages:scope.stages}));
   const manifestPath=join(directory,parent ? 'manifest-after-'+parent+'.json' : 'manifest.json');
   await publish(manifestPath,bytes);
-  return {status:'swiss_final_archive_restored',manifestPath,manifestSha256:digest,evaluationAllowed:false};
+  return {status:'swiss_final_archive_restored',manifestPath,manifestSha256:digest,
+    ...(scope.replayScopeSha256 && {replayScopeSha256:scope.replayScopeSha256}),evaluationAllowed:false};
+}
+
+async function publishSwissFinalArchive(receipt,parent,directory,result,options) {
+  const {registry,readReplayEvidence}=options;
+  const {manifestPath,manifestSha256}=result;
+  const {bytes}=await bounded(manifestPath,1048576,manifestSha256);
+  const loadBody=key=>readFile(join(directory,key+'.json'));
+  let replay;
+  if (readReplayEvidence && !await registry.findReplay(manifestSha256)) {
+    replay=await readReplayEvidence(receipt,manifestSha256);
+    const scope=await replaySwissScheduleScope(replay.evidence,receipt,manifestSha256,key=>replay.bodies.get(key));
+    const manifest=parseBindingEvidenceJson(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+    const report=await reconcileSwissPlayedMaps(scope,manifest,loadBody);
+    assert(!report.missingStages.length,'swiss_replay_scope_missing_stages');
+  }
+  await registry.publish(receipt,parent,manifestSha256,bytes,loadBody,replay);
 }
 
 export async function withSwissFinalRefreshSlot(db,receiptSha256,parentManifestSha256,action) {
@@ -202,33 +230,37 @@ export async function withSwissFinalRefreshSlot(db,receiptSha256,parentManifestS
 }
 
 export async function captureSwissFinalPages(receiptSha256,directory,options) {
-  const scope = await options.readScope(receiptSha256);
-  if (scope.status !== 'swiss_schedule_archive_reviewed' || scope.observedAt < scope.window.untilExclusive)
-    return {status:scope.status === 'swiss_schedule_archive_reviewed' ? 'swiss_stage_window_still_open' : scope.status,
-      evaluationAllowed:false};
-  assert.equal(scope.receiptSha256,receiptSha256,'swiss_final_receipt_changed');
-  const verify=async (manifest,loadBody)=>reconcileSwissPlayedMaps(await options.readScope(receiptSha256),manifest,loadBody);
   const {registry,refreshFrom}=options;
   if (refreshFrom) verifyRefreshReference(refreshFrom);
   const parent=refreshFrom?.manifestSha256??null;
+  if (registry?.mode==='restore') {
+    const restored=await restoreSwissFinalArchive(receiptSha256,directory,registry,parent,async digest=>
+      await readSwissReplayScope(registry,receiptSha256,digest) ?? await options.readScope?.(receiptSha256));
+    return restored??{status:'swiss_final_archive_registry_pending',evaluationAllowed:false};
+  }
+  const scope=await options.readScope(receiptSha256);
+  const status=finalWindowStatus(scope);
+  if (status) return {status,evaluationAllowed:false};
+  assert.equal(scope.receiptSha256,receiptSha256,'swiss_final_receipt_changed');
+  const verify=async (manifest,loadBody)=>reconcileSwissPlayedMaps(await options.readScope(receiptSha256),manifest,loadBody);
   const capture=async()=>{
     if (registry) {
-      const restored=await restoreSwissFinalArchive(scope,directory,registry,parent,verify);
-      if (restored) return restored;
-      if (registry.mode==='restore') return {status:'swiss_final_archive_registry_pending',evaluationAllowed:false};
+      const restored=await restoreSwissFinalArchive(receiptSha256,directory,registry,parent,()=>options.readScope(receiptSha256));
+      if (restored) {
+        if (restored.manifestSha256 && options.readReplayEvidence)
+          await publishSwissFinalArchive(receiptSha256,parent,directory,restored,options);
+        return restored;
+      }
     }
     const preparation=refreshFrom ? await prepareSwissRefresh(scope,directory,refreshFrom,verify) : {};
     if (preparation.current) return {status:'swiss_final_archive_current',...preparation.current,evaluationAllowed:false};
     const result = await capturePandaFinalPages(scope,directory,options,{
       format:swissFinalArchiveFormat,verify,refresh:preparation.refresh
     });
-    if (registry) {
-      const {bytes}=await bounded(result.manifestPath,1048576,result.manifestSha256);
-      await registry.publish(receiptSha256,parent,result.manifestSha256,bytes,key=>readFile(join(directory,key+'.json')));
-    }
+    if (registry) await publishSwissFinalArchive(receiptSha256,parent,directory,result,options);
     return {status:'swiss_final_archive_verified',...result,evaluationAllowed:false};
   };
-  if (registry?.mode==='restore' || (!parent && !registry)) return capture();
+  if (!parent && !registry) return capture();
   return options.withRefreshSlot(parent??initialRegistrySlot,capture);
 }
 
@@ -237,24 +269,25 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const mode=extra.at(-1)==='--from-registry' ? 'restore' : extra.at(-1)==='--share-registry' ? 'share' : null;
   if (mode) extra.pop();
   assert(receipt && directory && (!extra.length || (extra.length===3 && extra[0]==='--refresh-from')) &&
-    process.env.DATABASE_URL,
+    (mode==='restore' || process.env.DATABASE_URL),
     'usage: capture-dl30-swiss-final-pages.mjs RECEIPT_SHA256 ARCHIVE_DIRECTORY [--refresh-from MANIFEST_NAME SHA256] [--from-registry|--share-registry]');
   if (mode) assert(process.env.RESEARCH_DATABASE_URL,'research_database_url_required');
-  const db = createDatabase(process.env.DATABASE_URL);
+  const db = process.env.DATABASE_URL ? createDatabase(process.env.DATABASE_URL) : null;
   const registryDb=mode ? createDatabase(process.env.RESEARCH_DATABASE_URL) : null;
   try {
     const result = await captureSwissFinalPages(receipt,directory,{
-      readScope:digest => reviewSwissScheduleArchive(db,digest),
+      readScope:db ? digest=>reviewSwissScheduleArchive(db,digest) : undefined,
+      readReplayEvidence:mode==='share' ? (receipt,digest)=>freezeSwissReplayScope(db,receipt,digest) : undefined,
       readTime:async () => {
         const {rows:[row]} = await sql`SELECT conditional_real_registration_clock() AS fetched_at`.execute(db);
         return row.fetched_at.toISOString();
       },
-      budget:new DurablePandaScoreBudget(new PandaScoreQuotaRepository(db)),fetcher:globalThis.fetch,
+      budget:db ? new DurablePandaScoreBudget(new PandaScoreQuotaRepository(db)) : undefined,fetcher:globalThis.fetch,
       apiToken:process.env.PANDASCORE_API_TOKEN,
       refreshFrom:extra.length ? {manifestName:extra[1],manifestSha256:extra[2]} : undefined,
       withRefreshSlot:(parent,action)=>withSwissFinalRefreshSlot(db,receipt,parent,action),
       registry:registryDb ? swissFinalArchiveRegistry(registryDb,mode) : undefined
     });
     console.log(JSON.stringify(result,null,2));
-  } finally { await Promise.all([db.destroy(),registryDb?.destroy()]); }
+  } finally { await Promise.all([db?.destroy(),registryDb?.destroy()]); }
 }

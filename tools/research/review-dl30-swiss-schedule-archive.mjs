@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createDatabase, sql} from '../../packages/db/dist/index.js';
-import {readSwissScheduleOperation} from './capture-dl30-swiss-schedule.mjs';
-import {readRegisteredSwissScope} from './inspect-dl30-swiss-collection.mjs';
+import {isVerifiedSwissSchedulePage,projectSwissScheduleOperation,readSwissScheduleOperation} from './capture-dl30-swiss-schedule.mjs';
+import {readRegisteredSwissScope,replayRegisteredSwissScope} from './inspect-dl30-swiss-collection.mjs';
+
+export const swissReplayScopeFormat='dl30-swiss-final-replay-scope-v1';
 
 export function summarizeSwissSchedule(pages) {
   const meetings = new Map();
@@ -18,7 +20,7 @@ export function summarizeSwissSchedule(pages) {
     pagesByOperation.set(page.operationId,page);
     operations.push({operationId:page.operationId, stageId:page.stageId, status:page.status,
       observedAt:page.observedAt ?? null, bodySha256:page.bodySha256 ?? null});
-    if (!['swiss_schedule_page_verified','swiss_schedule_round_evidence_required'].includes(page.status)) continue;
+    if (!isVerifiedSwissSchedulePage(page.status)) continue;
     for (const match of page.matches) {
       const observations = meetings.get(match.matchId) ?? [];
       observations.push({operationId:page.operationId,stageId:page.stageId,round:match.round,observedAt:page.observedAt,
@@ -41,10 +43,10 @@ export function summarizeSwissSchedule(pages) {
     playedMapsReconciled:false,denominatorVerified:false};
 }
 
-export async function reviewSwissScheduleArchive(db, receiptSha256) {
+export async function reviewSwissScheduleArchive(db, receiptSha256, {recordReplay}={}) {
   return db.transaction().setIsolationLevel('repeatable read').execute(async tx => {
     await sql`SET TRANSACTION READ ONLY`.execute(tx);
-    const scope = await readRegisteredSwissScope(tx,receiptSha256);
+    const {receiptEvidence,...scope} = await readRegisteredSwissScope(tx,receiptSha256,{includeEvidence:Boolean(recordReplay)});
     if (!scope.stages) return scope;
     let requests;
     try {
@@ -60,10 +62,51 @@ export async function reviewSwissScheduleArchive(db, receiptSha256) {
       const stage = scope.stages.find(item => item.id === request.stage_id);
       assert(stage,'swiss_archive_stage_outside_receipt');
       pages.push(await readSwissScheduleOperation(tx,{...scope,stageId:stage.id,round:stage.round,
-        perSeriesRoundEvidenceRequired:stage.round === null},request.operation_id));
+        perSeriesRoundEvidenceRequired:stage.round === null},request.operation_id,recordReplay?.recordPage));
     }
+    if (recordReplay) recordReplay.recordRegistration({receiptEvidence,registeredAt:scope.registeredAt,observedAt:scope.observedAt});
     return {...scope,status:'swiss_schedule_archive_reviewed',...summarizeSwissSchedule(pages)};
   });
+}
+
+export async function freezeSwissReplayScope(db,receiptSha256,manifestSha256) {
+  const operations=[],bodies=new Map();
+  let registration;
+  const recordReplay={
+    recordRegistration:value=>{registration=value;},
+    recordPage(page,row) {
+      const {operationId,stageId,reservedAt,observedAt,bodySha256}=page;
+      operations.push({operationId,stageId,reservedAt,observedAt,bodySha256,pageHeaders:row.page_headers});
+      bodies.set(bodySha256,row.body);
+    }
+  };
+  const scope=await reviewSwissScheduleArchive(db,receiptSha256,{recordReplay});
+  assert(scope.status==='swiss_schedule_archive_reviewed' && scope.observedAt>=scope.window.untilExclusive,
+    'swiss_replay_scope_unavailable');
+  return {evidence:{format:swissReplayScopeFormat,receiptSha256,manifestSha256,...registration,operations},bodies};
+}
+
+export async function replaySwissScheduleScope(evidence,receiptSha256,manifestSha256,loadBody) {
+  assert(evidence.format===swissReplayScopeFormat && evidence.receiptSha256===receiptSha256 &&
+    evidence.manifestSha256===manifestSha256 && Array.isArray(evidence.operations),'swiss_replay_scope_binding');
+  const scope=await replayRegisteredSwissScope(evidence);
+  assert(scope.observedAt>=scope.window.untilExclusive,'swiss_replay_window_open');
+  const pages=[];
+  for (const {operationId,stageId,reservedAt,observedAt,bodySha256,pageHeaders} of evidence.operations) {
+    const stage=scope.stages.find(entry=>entry.id===stageId);
+    assert(stage && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(operationId) &&
+      /^[a-f0-9]{64}$/.test(bodySha256),'invalid_swiss_replay_operation');
+    assert([reservedAt,observedAt].every(time=>typeof time==='string' && new Date(time).toISOString()===time) &&
+      reservedAt>=scope.window.fromInclusive && reservedAt>=scope.registeredAt && reservedAt<=observedAt &&
+      observedAt<scope.window.untilExclusive,'invalid_swiss_replay_operation_clock');
+    const page=projectSwissScheduleOperation({...scope,stageId,round:stage.round,perSeriesRoundEvidenceRequired:stage.round===null},
+      operationId,{receipt_digest:receiptSha256,stage_id:stageId,reserved_at:new Date(reservedAt),
+        observed_at:new Date(observedAt),http_status:200,page_headers:pageHeaders,body_sha256:bodySha256,
+        body:await loadBody(bodySha256)});
+    assert(isVerifiedSwissSchedulePage(page.status),'swiss_replay_schedule_page_unverified');
+    pages.push(page);
+  }
+  return {...scope,status:'swiss_schedule_archive_reviewed',...summarizeSwissSchedule(pages)};
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {

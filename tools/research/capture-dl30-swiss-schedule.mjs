@@ -45,11 +45,9 @@ function reviewPage(preview, row) {
     matchCount:rows.length, matches:rows.map(match => ({...match,round:preview.round}))};
 }
 
-export async function readSwissScheduleOperation(db, preview, operationId) {
-  const {rows:[row]} = await sql`SELECT q.receipt_digest, q.stage_id, q.reserved_at, r.observed_at,
-      r.http_status, r.page_headers, r.body, r.body_sha256, r.failure
-    FROM dl30_swiss_schedule_requests q LEFT JOIN dl30_swiss_schedule_responses r USING (operation_id)
-    WHERE q.operation_id=${operationId}::uuid`.execute(db);
+export const isVerifiedSwissSchedulePage=status=>['swiss_schedule_page_verified','swiss_schedule_round_evidence_required'].includes(status);
+
+export function projectSwissScheduleOperation(preview,operationId,row) {
   if (!row) return null;
   if (row.receipt_digest !== preview.receiptSha256 || row.stage_id !== preview.stageId)
     return {status:'swiss_schedule_operation_scope_mismatch'};
@@ -58,6 +56,16 @@ export async function readSwissScheduleOperation(db, preview, operationId) {
     reservedAt:row.reserved_at.toISOString(),outcomeCollectionAllowed:false,assessmentAllowed:false,activationAllowed:false};
   if (!row.observed_at) return {...base,status:'swiss_schedule_inflight_outcome_unknown'};
   return {...base,...reviewPage(preview,row)};
+}
+
+export async function readSwissScheduleOperation(db, preview, operationId, recordVerified) {
+  const {rows:[row]} = await sql`SELECT q.receipt_digest, q.stage_id, q.reserved_at, r.observed_at,
+      r.http_status, r.page_headers, r.body, r.body_sha256, r.failure
+    FROM dl30_swiss_schedule_requests q LEFT JOIN dl30_swiss_schedule_responses r USING (operation_id)
+    WHERE q.operation_id=${operationId}::uuid`.execute(db);
+  const page=projectSwissScheduleOperation(preview,operationId,row);
+  if (recordVerified && isVerifiedSwissSchedulePage(page?.status)) recordVerified(page,row);
+  return page;
 }
 
 async function fetchPage(db, url, operationId, token, fetcher) {

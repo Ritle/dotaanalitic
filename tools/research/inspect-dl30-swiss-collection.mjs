@@ -10,13 +10,40 @@ import {upcomingScheduleUrl} from './review-series-upcoming-stages.mjs';
 const proposalSha256 = '5d6015e97563ed366f5ec40ec3c941c3896607b29c1e0b0735431bd5be2b55f0';
 const packageSha256 = '51183190a4710947b1135167fe52dc1c6eb0f30aca21d1c30a0fc97b53c6bd1f';
 
-export async function readRegisteredSwissScope(db, receiptSha256) {
+async function registrationContext(receiptSha256) {
   assert(typeof receiptSha256 === 'string' && /^[a-f0-9]{64}$/.test(receiptSha256), 'expected_swiss_receipt_sha256');
   const bytes = await readFile(new URL('./player-hero-dl30-swiss-proposal.json', import.meta.url));
   assert.equal(sha(bytes), proposalSha256, 'swiss_proposal_changed');
   const {scope,window} = JSON.parse(bytes);
-  const result = {receiptSha256, observedAt:null, window, request:null,
-    collectionPerformed:false, outcomeCollectionAllowed:false, evaluationAllowed:false, activationAllowed:false};
+  return {excludedLeagueIds:scope.excludedLeagueIds,result:{receiptSha256, observedAt:null, window, request:null,
+    collectionPerformed:false, outcomeCollectionAllowed:false, evaluationAllowed:false, activationAllowed:false}};
+}
+
+function verifiedSwissScope(context,observedAt,registeredAt,rawEvidence) {
+  const {result,excludedLeagueIds}=context;
+  assert.equal(sha(rawEvidence),result.receiptSha256,'swiss_receipt_digest_mismatch');
+  const evidence=parseBindingEvidenceJson(rawEvidence);
+  assert.equal(evidence.format,'dl30-swiss-receipt-input-v1','unexpected_swiss_receipt');
+  assert.equal(evidence.proposalSha256,proposalSha256,'swiss_receipt_proposal_mismatch');
+  assert.equal(evidence.packageSha256,packageSha256,'swiss_receipt_package_mismatch');
+  assert(registeredAt < result.window.decisionDeadline && registeredAt < evidence.firstSeriesStartLowerBound &&
+    registeredAt <= observedAt,'invalid_swiss_receipt_clock');
+  const {openDotaLeagueId,pandaScoreEditionId,stages}=evidence.binding;
+  assert(!excludedLeagueIds.includes(id(openDotaLeagueId)),'swiss_receipt_uses_excluded_league');
+  id(pandaScoreEditionId);
+  return {...result,observedAt,registeredAt,openDotaLeagueId,pandaScoreEditionId,stages,
+    firstSeriesStartLowerBound:evidence.firstSeriesStartLowerBound,status:'swiss_scope_registered'};
+}
+
+export async function replayRegisteredSwissScope({receiptSha256,observedAt,registeredAt,receiptEvidence}) {
+  assert([observedAt,registeredAt].every(value=>typeof value==='string' &&
+    new Date(value).toISOString()===value),'invalid_swiss_replay_clock');
+  return verifiedSwissScope(await registrationContext(receiptSha256),observedAt,registeredAt,receiptEvidence);
+}
+
+export async function readRegisteredSwissScope(db, receiptSha256, {includeEvidence=false}={}) {
+  const context=await registrationContext(receiptSha256);
+  const {result}=context;
   let row;
   try {
     const {rows} = await sql`SELECT conditional_real_registration_clock() AS checked_at,
@@ -35,19 +62,8 @@ export async function readRegisteredSwissScope(db, receiptSha256) {
   }
   result.observedAt = row.checked_at.toISOString();
   if (!row.registered_at) return {...result,status:'swiss_registration_receipt_required'};
-  assert.equal(sha(row.evidence), receiptSha256, 'swiss_receipt_digest_mismatch');
-  const evidence = parseBindingEvidenceJson(row.evidence);
-  assert.equal(evidence.format, 'dl30-swiss-receipt-input-v1', 'unexpected_swiss_receipt');
-  assert.equal(evidence.proposalSha256, proposalSha256, 'swiss_receipt_proposal_mismatch');
-  assert.equal(evidence.packageSha256, packageSha256, 'swiss_receipt_package_mismatch');
-  const registeredAt = row.registered_at.toISOString();
-  assert(registeredAt < window.decisionDeadline && registeredAt < evidence.firstSeriesStartLowerBound &&
-    registeredAt <= result.observedAt, 'invalid_swiss_receipt_clock');
-  const {openDotaLeagueId,pandaScoreEditionId,stages} = evidence.binding;
-  assert(!scope.excludedLeagueIds.includes(id(openDotaLeagueId)), 'swiss_receipt_uses_excluded_league');
-  id(pandaScoreEditionId);
-  return {...result,registeredAt,openDotaLeagueId,pandaScoreEditionId,stages,
-    firstSeriesStartLowerBound:evidence.firstSeriesStartLowerBound,status:'swiss_scope_registered'};
+  const scope=verifiedSwissScope(context,result.observedAt,row.registered_at.toISOString(),row.evidence);
+  return includeEvidence ? {...scope,receiptEvidence:row.evidence} : scope;
 }
 
 export async function inspectSwissCollection(db, receiptSha256, stageId) {

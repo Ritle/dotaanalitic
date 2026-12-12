@@ -293,7 +293,7 @@ $refreshed = node --env-file=.env tools/research/capture-dl30-swiss-final-pages.
 
 ## Восстановление итогового архива из общего реестра
 
-На обоих ПК `RESEARCH_DATABASE_URL` должен указывать на один приватный реестр. Для проверки границ этапа через `DATABASE_URL` каждому запуску нужны зарегистрированная квитанция Swiss и архив предматчевых наблюдений. После закрытия окна первый ПК может сохранить первоначальный архив и его обновление в реестр.
+На обоих ПК `RESEARCH_DATABASE_URL` должен указывать на один приватный реестр. Для публикации первый ПК через `DATABASE_URL` читает зарегистрированную квитанцию Swiss и архив предматчевых наблюдений. После закрытия окна он может сохранить первоначальный архив и его обновление в реестр.
 
 ```powershell
 $initial = node --env-file=.env tools/research/capture-dl30-swiss-final-pages.mjs $swissReceiptSha256 $archiveDirectory --share-registry | ConvertFrom-Json
@@ -309,3 +309,14 @@ node --env-file=.env tools/research/capture-dl30-swiss-final-pages.mjs $swissRec
 Режим `--from-registry` восстанавливает манифест и страницы в выбранном каталоге, сверяет SHA-256 и границы каждой страницы. Для сверки используйте полученные `manifestPath` и `manifestSha256`. Ошибка целостности блокирует публикацию локального манифеста. Если готовой версии в реестре ещё нет, команда возвращает `swiss_final_archive_registry_pending`. Оба сценария чтения обходятся без запросов к PandaScore.
 
 Публикация страниц, манифеста и указателя выполняется в одной транзакции. Для одной квитанции и исходной версии допускается один готовый снимок. Повтор с тем же SHA безопасен. На временной PostgreSQL второй оператор восстановил первоначальную и обновлённую версии в пустой папке с совпадающими SHA и результатами сверки. Все данные этой проверки синтетические.
+
+## Автономная сверка по квитанции из реестра
+
+Режим `--share-registry` привязывает к SHA итогового манифеста исходную квитанцию Swiss, время регистрации, время сверки и проверенные предматчевые ответы PandaScore. При восстановлении программа проверяет SHA квитанции и каждой страницы и заново собирает список встреч. Для этого режима на ПК2 достаточно `RESEARCH_DATABASE_URL`.
+
+```powershell
+$restored = node --env-file=.env tools/research/capture-dl30-swiss-final-pages.mjs $swissReceiptSha256 $archiveDirectory --refresh-from manifest.json $initialManifestSha256 --from-registry | ConvertFrom-Json
+node --env-file=.env tools/research/review-dl30-swiss-played-maps.mjs $swissReceiptSha256 $restored.manifestPath $restored.manifestSha256 --from-registry
+```
+
+В результате `replayScopeSha256` указывает на закреплённые входы проверки. Для старого манифеста состояние `swiss_final_replay_scope_pending` означает, что контекст ещё не опубликован. Повторный запуск `--share-registry` на ПК с доступом к БД сборщика добавит его к тому же SHA. На временной PostgreSQL первоначальная и обновлённая версии прошли сверку из пустого каталога. Обе команды CLI проверены с пустыми `DATABASE_URL` и `PANDASCORE_API_TOKEN`.
