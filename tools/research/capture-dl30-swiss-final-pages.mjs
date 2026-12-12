@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {createDatabase,PandaScoreQuotaRepository,sql} from '../../packages/db/dist/index.js';
 import {retryAfterMilliseconds} from '../../packages/ingestion/dist/opendota/client.js';
 import {DurablePandaScoreBudget} from '../../apps/api/dist/modules/upcoming/service.js';
+import {bounded} from '../../scripts/lib/evaluation-discovery-files.mjs';
 import {sha} from './exposure-ledger-core.mjs';
 import {readScheduleBody} from './collect-series-upcoming-stages.mjs';
 import {parseBindingEvidenceJson} from './conditional-tournament-binding-v2.mjs';
@@ -67,27 +68,46 @@ async function fetchFinalPage(editionId,stageId,page,options) {
   } finally { await response.body?.cancel().catch(() => undefined); }
 }
 
-export async function capturePandaFinalPages(scope,directory,options,{format,verify,scopeBinding={}}) {
+export async function capturePandaFinalPages(scope,directory,options,{format,verify,scopeBinding={},refresh}) {
   const {receiptSha256} = scope;
+  const suffix = refresh ? '-after-'+refresh.parentManifestSha256 : '';
+  const lineage = refresh ? {parentManifestSha256:refresh.parentManifestSha256,refetchedStageIds:refresh.refetchedStageIds} : {};
+  const header = {format,receiptSha256,...lineage};
+  function verifyLineage(manifest) {
+    if (refresh) {
+      assert.equal(manifest.parentManifestSha256,lineage.parentManifestSha256,'swiss_final_parent_mismatch');
+      assert.deepEqual(manifest.refetchedStageIds,lineage.refetchedStageIds,'swiss_final_refresh_stages_changed');
+    }
+  }
   await mkdir(directory,{recursive:true});
   await publish(join(directory,'scope.json'),jsonBytes({receiptSha256,stages:scope.stages,...scopeBinding}));
-  const output = join(directory,'manifest.json');
+  const output = join(directory,'manifest'+suffix+'.json');
   const loadBody = key => readFile(join(directory,key+'.json'));
   const completed = await readOptional(output);
   if (completed) {
-    const reviewed = await verify(parseBindingEvidenceJson(completed.toString('utf8')),loadBody);
+    const saved = parseBindingEvidenceJson(completed.toString('utf8'));
+    verifyLineage(saved);
+    const reviewed = await verify(saved,loadBody);
     assert(!reviewed.missingStages.length,'swiss_final_stages_missing');
-    return {manifestPath:output,manifestSha256:sha(completed)};
+    for (const [stageId,pages] of refresh?.inheritedPages ?? []) {
+      assert.deepEqual(saved.pages.filter(page=>page.stageId===stageId),pages,'swiss_final_inherited_stage_changed');
+    }
+    return {manifestPath:output,manifestSha256:sha(completed),...lineage};
   }
-  const manifest = {format,receiptSha256,pages:[]};
+  const manifest = {...header,pages:[]};
   for (const stage of scope.stages) {
-    const checkpoint = join(directory,'stage-'+stage.id+'.json');
+    const checkpoint = join(directory,'stage-'+stage.id+suffix+'.json');
     const saved = await readOptional(checkpoint);
+    const inherited = refresh?.inheritedPages.get(stage.id);
     let pages = [];
     if (saved) {
       const partial = parseBindingEvidenceJson(saved.toString('utf8'));
       assert(partial.receiptSha256 === receiptSha256 && partial.format === format,'swiss_final_checkpoint_scope');
+      verifyLineage(partial);
       pages = partial.pages;
+      if (inherited) assert.deepEqual(pages,inherited,'swiss_final_inherited_stage_changed');
+    } else if (inherited) {
+      pages = inherited;
     } else {
       let last = 1, expectedTotal;
       for (let page=1; page<=last; page++) {
@@ -102,7 +122,7 @@ export async function capturePandaFinalPages(scope,directory,options,{format,ver
         pages.push(entry);
       }
     }
-    const partial = {format,receiptSha256,pages};
+    const partial = {...header,pages};
     const reviewed = await verify(partial,loadBody);
     assert.deepEqual(reviewed.checkedStages,[stage.id],'swiss_final_checkpoint_stage');
     if (!saved) await publish(checkpoint,jsonBytes(partial));
@@ -112,7 +132,29 @@ export async function capturePandaFinalPages(scope,directory,options,{format,ver
   assert(!reviewed.missingStages.length,'swiss_final_stages_missing');
   const bytes = jsonBytes(manifest);
   await publish(output,bytes);
-  return {manifestPath:output,manifestSha256:sha(bytes)};
+  return {manifestPath:output,manifestSha256:sha(bytes),...lineage};
+}
+
+async function prepareSwissRefresh(scope,directory,reference,verify) {
+  const {manifestName,manifestSha256}=reference;
+  assert(/^manifest(?:-after-[a-f0-9]{64})?\.json$/.test(manifestName) &&
+    /^[a-f0-9]{64}$/.test(manifestSha256),'swiss_final_parent_reference');
+  const manifestPath=join(directory,manifestName);
+  const {bytes}=await bounded(manifestPath,1048576,manifestSha256);
+  const parent=parseBindingEvidenceJson(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  const report=await verify(parent,key=>readFile(join(directory,key+'.json')));
+  assert(!report.missingStages.length,'swiss_final_parent_incomplete');
+
+  const pending=new Set(report.meetings.filter(row=>['not_started','running','postponed'].includes(row.providerStatus))
+    .map(row=>row.stageId));
+  const missing=new Set(report.missingFromFinalPages);
+  for (const meeting of scope.matches) {
+    if (missing.has(meeting.matchId)) for (const observation of meeting.observations) pending.add(observation.stageId);
+  }
+  if (!pending.size) return {current:{manifestPath,manifestSha256}};
+  const refetchedStageIds=scope.stages.filter(stage=>pending.has(stage.id)).map(stage=>stage.id);
+  const inheritedPages=Map.groupBy(parent.pages.filter(page=>!pending.has(page.stageId)),page=>page.stageId);
+  return {refresh:{parentManifestSha256:manifestSha256,refetchedStageIds,inheritedPages}};
 }
 
 export async function captureSwissFinalPages(receiptSha256,directory,options) {
@@ -121,17 +163,20 @@ export async function captureSwissFinalPages(receiptSha256,directory,options) {
     return {status:scope.status === 'swiss_schedule_archive_reviewed' ? 'swiss_stage_window_still_open' : scope.status,
       evaluationAllowed:false};
   assert.equal(scope.receiptSha256,receiptSha256,'swiss_final_receipt_changed');
+  const verify=async (manifest,loadBody)=>reconcileSwissPlayedMaps(await options.readScope(receiptSha256),manifest,loadBody);
+  const preparation=options.refreshFrom ? await prepareSwissRefresh(scope,directory,options.refreshFrom,verify) : {};
+  if (preparation.current) return {status:'swiss_final_archive_current',...preparation.current,evaluationAllowed:false};
   const result = await capturePandaFinalPages(scope,directory,options,{
-    format:'dl30-swiss-final-pages-v1',
-    verify:async (manifest,loadBody)=>reconcileSwissPlayedMaps(await options.readScope(receiptSha256),manifest,loadBody)
+    format:'dl30-swiss-final-pages-v1',verify,refresh:preparation.refresh
   });
   return {status:'swiss_final_archive_verified',...result,evaluationAllowed:false};
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
   const [receipt,directory,...extra] = process.argv.slice(2);
-  assert(receipt && directory && !extra.length && process.env.DATABASE_URL,
-    'usage: capture-dl30-swiss-final-pages.mjs RECEIPT_SHA256 ARCHIVE_DIRECTORY');
+  assert(receipt && directory && (!extra.length || (extra.length===3 && extra[0]==='--refresh-from')) &&
+    process.env.DATABASE_URL,
+    'usage: capture-dl30-swiss-final-pages.mjs RECEIPT_SHA256 ARCHIVE_DIRECTORY [--refresh-from MANIFEST_NAME SHA256]');
   const db = createDatabase(process.env.DATABASE_URL);
   try {
     const result = await captureSwissFinalPages(receipt,directory,{
@@ -142,6 +187,7 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
       },
       budget:new DurablePandaScoreBudget(new PandaScoreQuotaRepository(db)),fetcher:globalThis.fetch,
       apiToken:process.env.PANDASCORE_API_TOKEN,
+      refreshFrom:extra.length ? {manifestName:extra[1],manifestSha256:extra[2]} : undefined,
     });
     console.log(JSON.stringify(result,null,2));
   } finally { await db.destroy(); }

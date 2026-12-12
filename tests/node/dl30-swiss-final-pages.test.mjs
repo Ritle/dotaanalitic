@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict';
+import {mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {basename,join} from 'node:path';
+import {test} from 'node:test';
+import {captureSwissFinalPages} from '../../tools/research/capture-dl30-swiss-final-pages.mjs';
+import {reconcileSwissPlayedMaps} from '../../tools/research/review-dl30-swiss-played-maps.mjs';
+import {sha} from '../../tools/research/exposure-ledger-core.mjs';
+
+const receiptSha=sha('synthetic DL30 Swiss receipt');
+const closedAt='2026-12-09T00:00:00.000Z';
+const start='2026-12-04T11:00:00.000Z';
+const teams=[11,22].map(id=>({type:'Team',opponent:{id,name:null}}));
+
+function row(stageId,status) {
+  return {id:Number(stageId),tournament_id:Number(stageId),serie_id:700,league_id:4125,videogame:{slug:'dota-2'},
+    status,name:null,opponents:teams,number_of_games:3,match_type:'best_of',forfeit:false,scheduled_at:start,games:[]};
+}
+
+function finishedRow(stageId) {
+  const end='2026-12-04T12:30:00.000Z';
+  return {...row(stageId,'finished'),begin_at:start,end_at:end,draw:false,game_advantage:null,
+    winner_id:11,winner_type:'Team',results:[{team_id:11,score:2},{team_id:22,score:0}],
+    games:[0,1].map(index=>({id:900+index,match_id:Number(stageId),position:index+1,status:'finished',finished:true,
+      forfeit:false,begin_at:index?'2026-12-04T12:00:00.000Z':start,
+      end_at:index?end:'2026-12-04T11:30:00.000Z',winner:{id:11,type:'Team'},dota_match_id:500+index}))};
+}
+
+async function fixture(t) {
+  const directory=await mkdtemp(join(tmpdir(),'dl30-swiss-final-'));
+  t.after(()=>rm(directory,{recursive:true,force:true}));
+  const stages=['701','702','703'].map((id,index)=>({id,round:index+1}));
+  const scope={receiptSha256:receiptSha,pandaScoreEditionId:'700',status:'swiss_schedule_archive_reviewed',
+    window:{fromInclusive:'2026-12-01T00:00:00.000Z',untilExclusive:closedAt},observedAt:closedAt,
+    firstSeriesStartLowerBound:'2026-12-02T00:00:00.000Z',stages,matches:stages.map(({id,round})=>({matchId:id,
+      round,roundConflict:false,observations:[{stageId:id,scheduledAt:start,teamIds:['11','22']}]}))};
+  const pages=new Map([['701',[row('701','canceled')]],['702',[row('702','postponed')]],['703',[]]]);
+  const calls=[],quota=[];
+  const options={readScope:async()=>scope,readTime:async()=>scope.observedAt,apiToken:'synthetic-secret',
+    budget:{beforeRequest:async()=>quota.push('claim'),observe:async (status,retryAfterMs)=>quota.push({status,retryAfterMs})},
+    fetcher:async url=>{
+      const stageId=url.pathname.split('/')[2];
+      calls.push(stageId);
+      const body=pages.get(stageId);
+      if (body===null) return new Response(null,{status:429,headers:{'retry-after':'60'}});
+      return Response.json(body,{headers:{'x-page':'1','x-per-page':'100','x-total':String(body.length)}});
+    }};
+  const capture=(refreshFrom)=>captureSwissFinalPages(receiptSha,directory,{...options,refreshFrom});
+  const review=manifest=>reconcileSwissPlayedMaps(scope,manifest,digest=>readFile(join(directory,digest+'.json')));
+  return {directory,scope,pages,calls,quota,capture,review};
+}
+
+const ref=result=>({manifestName:basename(result.manifestPath),manifestSha256:result.manifestSha256});
+
+test('refreshes only unresolved Swiss stages, resumes after a failure and preserves both revisions',async t=>{
+  const f=await fixture(t);
+  const initial=await f.capture();
+  const original=await readFile(initial.manifestPath);
+  const previous=JSON.parse(original);
+  assert.deepEqual(f.calls,['701','702','703']);
+  assert.deepEqual((await f.review(previous)).missingFromFinalPages,['703']);
+  assert.equal((await f.review(previous)).providerEvidenceCounts.postponed,1);
+
+  f.scope.observedAt='2026-12-09T01:00:00.000Z';
+  f.pages.set('702',[finishedRow('702')]);
+  f.pages.set('703',null);
+  await assert.rejects(f.capture(ref(initial)),/swiss_final_http_429/);
+  assert.deepEqual(f.calls,['701','702','703','702','703']);
+  assert.deepEqual(f.quota.at(-1),{status:429,retryAfterMs:60000});
+  assert.deepEqual(await readFile(initial.manifestPath),original);
+
+  f.pages.set('703',[row('703','canceled')]);
+  const refreshed=await f.capture(ref(initial));
+  assert.deepEqual(f.calls,['701','702','703','702','703','703']);
+  const bytes=await readFile(refreshed.manifestPath),manifest=JSON.parse(bytes);
+  assert.equal(refreshed.manifestSha256,sha(bytes));
+  assert.equal(manifest.parentManifestSha256,initial.manifestSha256);
+  assert.deepEqual(manifest.refetchedStageIds,['702','703']);
+  assert.deepEqual(manifest.pages[0],previous.pages[0]);
+  assert.notEqual(manifest.pages[1].bodySha256,previous.pages[1].bodySha256);
+  assert.equal((await f.review(previous)).providerEvidenceCounts.postponed,1);
+  const current=await f.review(manifest);
+  assert.equal(current.providerEvidenceCounts.playedMaps,2);
+  assert.equal(current.providerEvidenceCounts.cancelled,2);
+  assert.deepEqual(current.missingFromFinalPages,[]);
+  assert.deepEqual(await f.capture(ref(initial)),refreshed);
+  assert.deepEqual(await f.capture(),initial);
+  assert.equal((await f.capture(ref(refreshed))).status,'swiss_final_archive_current');
+  assert.equal(f.calls.length,6);
+});
+
+test('rejects invalid parent evidence before provider requests and observes the closed-window guard',async t=>{
+  const f=await fixture(t);
+  f.scope.observedAt='2026-12-08T23:59:59.999Z';
+  const unknown={manifestName:'manifest.json',manifestSha256:sha('unknown parent')};
+  assert.equal((await f.capture(unknown)).status,'swiss_stage_window_still_open');
+  assert.deepEqual(await readdir(f.directory),[]);
+  f.scope.observedAt=closedAt;
+  const initial=await f.capture();
+  await assert.rejects(f.capture(unknown),/discovery_file_sha_mismatch/);
+  await assert.rejects(f.capture({...ref(initial),manifestName:'../manifest.json'}),/swiss_final_parent_reference/);
+  assert.deepEqual(f.calls,['701','702','703']);
+});
