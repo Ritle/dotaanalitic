@@ -6,7 +6,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vue-tsc --noEmit && vite build",
     "typecheck": "vue-tsc --noEmit",
-    "test": "vitest run --passWithNoTests --exclude tests/e2e/**",
+    "test": "vitest run --passWithNoTests --exclude \"tests/e2e/**\"",
     "test:e2e": "node --env-file-if-exists=../../.env node_modules/@playwright/test/cli.js test -c playwright.config.ts"
   },
   "dependencies": {

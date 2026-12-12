@@ -16,6 +16,10 @@
 
 ## 3. CI pipeline & quality gates
 
+Команды Vitest в `package.json` передают шаблоны `--exclude` в двойных кавычках. Это сохраняет один аргумент с шаблоном при запуске из Bash и Windows. Браузерные файлы в `apps/web/tests/e2e` запускает Playwright. Интеграционные файлы `*.integration.test.ts` собирает `scripts/test-postgres.mjs`.
+
+Задание `postgres-integration` использует Ubuntu 24.04 и сервер PostgreSQL 16. Перед тестами восстановления CI устанавливает `postgresql-client-16` и проверяет основную версию обеих утилит из `PG_BIN` — `pg_dump` и `pg_restore`. [Команды workflow](../.github/workflows/ci.yml)
+
 ```text
 pnpm install --frozen-lockfile
   -> typecheck
