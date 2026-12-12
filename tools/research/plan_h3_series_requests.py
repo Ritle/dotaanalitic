@@ -140,7 +140,8 @@ def observations_through_dreamleague(sources, latest, *later_reports):
     return builds, clocks
 
 
-def rank_events(base, catalogue, sources, builds, clocks, ready, membership=None):
+def rank_events(base, catalogue, sources, builds, clocks, ready, membership=None, *,
+                windows=('train', 'development_test')):
     maps = index(sources['history']['maps'])
     names = {hero['name']:hero['id'] for key, table in sources.items()
              if key.startswith('cat-') for hero in table.values()}
@@ -156,7 +157,7 @@ def rank_events(base, catalogue, sources, builds, clocks, ready, membership=None
     dated = {r['matchId']: versions[r['clientRevision']] for r in wall['maps']}
     event_rows = defaultdict(list)
     for row in base['maps']:
-        if row['window'] in ('train', 'development_test'):
+        if row['window'] in windows:
             event_rows[(row['window'], meta[row['id']]['leagueId'])].append(row)
     eligible_history = defaultdict(list)
     for mid, m in maps.items():

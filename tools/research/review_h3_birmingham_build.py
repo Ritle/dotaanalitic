@@ -48,10 +48,10 @@ def receipt_range(text, start):
     return (fields['etag'], int(match[3]))
 
 
-def archived_replay_url(m, league_id=19422):
+def archived_replay_url(m, league_id=19422, *, archive_root=Path('.tools')):
     mid = m['matchId']
-    for path in (Path(f'.tools/v1-retest-collection-20261106/store/outcomes/map-{mid}.1.json'),
-                 Path(f'.tools/v1-historical-collection-20261106/store/records/map-{mid}.json')):
+    for path in (archive_root / f'v1-retest-collection-20261106/store/outcomes/map-{mid}.1.json',
+                 archive_root / f'v1-historical-collection-20261106/store/records/map-{mid}.json'):
         if not path.exists():
             continue
         row = json.loads(path.read_bytes())

@@ -24,10 +24,13 @@ def digest(b):
     return hashlib.sha256(b).hexdigest()
 
 
-def load_sources():
+def load_sources(archive_root=Path('.tools')):
     sources = {}
     for key, ref in json.loads(PINS.read_bytes()).items():
-        b = Path(ref['path']).read_bytes()
+        path = Path(ref['path'])
+        if path.parts[0] == '.tools':
+            path = archive_root.joinpath(*path.parts[1:])
+        b = path.read_bytes()
         require(digest(b) == ref['sha256'], 'Source changed: '+ref['path'])
         sources[key] = b if ref['path'].endswith('.txt') else json.loads(b)
     return sources

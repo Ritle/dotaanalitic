@@ -1,0 +1,2807 @@
+{
+  "format": "h3-validation-calibration-queue-v1",
+  "inputs": {
+    "docs/evidence/s3-04-h3-expansion.json": "0f1d407b6f0806e8713ece0490829e6fda76fcca1455b33629173b0204899451",
+    "docs/evidence/s3-04-h3-event-patch-coverage.json": "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7",
+    "docs/evidence/s3-04-h3-dreamleague-two-series.json": "272c5b088c4194d9d708feebf2ef527ef8d20e30c1b5072893671c68f6affb16",
+    "docs/evidence/s3-04-h3-first-batches.json": "0e3e4c1acb1a232efe0aebea6db433abfb94ddff72f7bfdac2e1d88991c94a60",
+    "docs/evidence/s3-04-h3-second-batches.json": "983ce97da3b80a76b44e97fc6371a1e65fb9d70bdd0a95aa90ead444ecff9d62",
+    "docs/evidence/s3-04-h3-birmingham-6726.json": "06448fd509b354a45b2d7d9e7eb66b4dd89a25af9a441f59aeff84631e4423c2",
+    "docs/evidence/s3-04-h3-birmingham-evening.json": "26d1681ce1e4b3c9e0a47e1474afd8e67b35202d341c0d55141935764ca02686",
+    "docs/evidence/s3-04-h3-wallachia-three-series.json": "dd4e6a4d31e0c2691465dd32a35531abfae41ed4aed181c9c1da3e0520ae6f21",
+    "docs/evidence/s3-04-h3-bracket-request-plan.json": "36a082c5d45504ffbe1f372410f81c226ef8e43b62cfc0eb8bd49260b16f6cda",
+    ".tools/h3-6726-client.json": "f393068563e8d89c26b1a7c66513496addbe18457cff280de7c37dc83daa91b7",
+    ".tools/h2-membership-valve-20261123/19696.json": "beac74abaccc19af2e26c9870ee05e2b75ff15c99d521cb63cd5ac3d5927ba8d",
+    ".tools/h3-gqueue-brackets/19785.json": "821f99847a1dff88efbbcd796888bcbc9fa6807c6a6bf08c29e90ed194fceb45"
+  },
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "scope": "exposed_development_only",
+  "plannerLimit": "at_most_one_new_history_map_per_pending_target",
+  "coverage": {
+    "validation": {
+      "targetMaps": 175,
+      "observedSeries": 74,
+      "valveMembershipCounts": {
+        "complete_map_list": 72,
+        "different_map_list": 2
+      },
+      "alreadyCovered": {
+        "series": [
+          "[\"opendota\",\"1098185\"]",
+          "[\"opendota\",\"1098321\"]"
+        ],
+        "wholeSeries": 2,
+        "maps": 5
+      }
+    },
+    "calibration": {
+      "targetMaps": 102,
+      "observedSeries": 50,
+      "valveMembershipCounts": {
+        "ambiguous_or_missing_bracket_node": 1,
+        "complete_map_list": 45,
+        "different_map_list": 3,
+        "map_count_outside_format": 1
+      },
+      "alreadyCovered": {
+        "series": [
+          "[\"opendota\",\"1118356\"]"
+        ],
+        "wholeSeries": 1,
+        "maps": 2
+      }
+    }
+  },
+  "series": {
+    "[\"opendota\",\"1096963\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1096963",
+      "nodeId": 48,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8809158835",
+        "8809242493",
+        "8809425113"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8809158835",
+        "8809242493",
+        "8809425113"
+      ]
+    },
+    "[\"opendota\",\"1096964\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1096964",
+      "nodeId": 56,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8809158915",
+        "8809246462"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8809158915",
+        "8809246462"
+      ]
+    },
+    "[\"opendota\",\"1096969\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1096969",
+      "nodeId": 32,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8809166456",
+        "8809227928",
+        "8809303579"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8809166456",
+        "8809227928",
+        "8809303579"
+      ]
+    },
+    "[\"opendota\",\"1097034\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097034",
+      "nodeId": 11,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8809373469",
+        "8809470214"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8809373469",
+        "8809470214"
+      ]
+    },
+    "[\"opendota\",\"1097037\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097037",
+      "nodeId": 7,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8809385333",
+        "8809490207"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8809385333",
+        "8809490207"
+      ]
+    },
+    "[\"opendota\",\"1097052\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097052",
+      "nodeId": 19,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8809412954",
+        "8809504168",
+        "8809600367"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8809412954",
+        "8809504168",
+        "8809600367"
+      ]
+    },
+    "[\"opendota\",\"1097097\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097097",
+      "nodeId": 17,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8809536007",
+        "8809634682"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8809536007",
+        "8809634682"
+      ]
+    },
+    "[\"opendota\",\"1097124\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097124",
+      "nodeId": 40,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8809655926",
+        "8809726019"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8809655926",
+        "8809726019"
+      ]
+    },
+    "[\"opendota\",\"1097125\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097125",
+      "nodeId": 47,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8809656567",
+        "8809747666"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8809656567",
+        "8809747666"
+      ]
+    },
+    "[\"opendota\",\"1097137\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097137",
+      "nodeId": 55,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8809710774",
+        "8809797141"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8809710774",
+        "8809797141"
+      ]
+    },
+    "[\"opendota\",\"1097299\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097299",
+      "nodeId": 28,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8810373935",
+        "8810453731"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8810373935",
+        "8810453731"
+      ]
+    },
+    "[\"opendota\",\"1097300\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097300",
+      "nodeId": 14,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8810373959",
+        "8810452708"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8810373959",
+        "8810452708"
+      ]
+    },
+    "[\"opendota\",\"1097301\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097301",
+      "nodeId": 10,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8810373967",
+        "8810429061",
+        "8810506148"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8810373967",
+        "8810429061",
+        "8810506148"
+      ]
+    },
+    "[\"opendota\",\"1097302\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097302",
+      "nodeId": 5,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8810373970",
+        "8810441572",
+        "8810508497"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8810373970",
+        "8810441572",
+        "8810508497"
+      ]
+    },
+    "[\"opendota\",\"1097359\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097359",
+      "nodeId": 43,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8810600432",
+        "8810706519"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8810600432",
+        "8810706519"
+      ]
+    },
+    "[\"opendota\",\"1097371\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097371",
+      "nodeId": 50,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8810614945",
+        "8810753165"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8810614945",
+        "8810753165"
+      ]
+    },
+    "[\"opendota\",\"1097380\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097380",
+      "nodeId": 39,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8810636217",
+        "8810741766"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8810636217",
+        "8810741766"
+      ]
+    },
+    "[\"opendota\",\"1097382\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097382",
+      "nodeId": 34,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8810642364",
+        "8810792178"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8810642364",
+        "8810792178"
+      ]
+    },
+    "[\"opendota\",\"1097425\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097425",
+      "nodeId": 1,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8810894092",
+        "8810990695"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8810894092",
+        "8810990695"
+      ]
+    },
+    "[\"opendota\",\"1097426\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097426",
+      "nodeId": 26,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8810894132",
+        "8811000876"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8810894132",
+        "8811000876"
+      ]
+    },
+    "[\"opendota\",\"1097427\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097427",
+      "nodeId": 15,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8810894235",
+        "8810989536",
+        "8811095968"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8810894235",
+        "8810989536",
+        "8811095968"
+      ]
+    },
+    "[\"opendota\",\"1097428\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097428",
+      "nodeId": 22,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8810895940",
+        "8810991986",
+        "8811075585"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8810895940",
+        "8810991986",
+        "8811075585"
+      ]
+    },
+    "[\"opendota\",\"1097653\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097653",
+      "nodeId": 33,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8811618959",
+        "8811683230"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8811618959",
+        "8811683230"
+      ]
+    },
+    "[\"opendota\",\"1097654\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097654",
+      "nodeId": 53,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8811620119",
+        "8811680490"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8811620119",
+        "8811680490"
+      ]
+    },
+    "[\"opendota\",\"1097655\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097655",
+      "nodeId": 45,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8811618989",
+        "8811706161"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8811618989",
+        "8811706161"
+      ]
+    },
+    "[\"opendota\",\"1097656\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097656",
+      "nodeId": 37,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8811618995",
+        "8811687114"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8811618995",
+        "8811687114"
+      ]
+    },
+    "[\"opendota\",\"1097727\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097727",
+      "nodeId": 12,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8811845697",
+        "8811958377",
+        "8812041728"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8811845697",
+        "8811958377",
+        "8812041728"
+      ]
+    },
+    "[\"opendota\",\"1097728\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097728",
+      "nodeId": 18,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8811838021",
+        "8811930872"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8811838021",
+        "8811930872"
+      ]
+    },
+    "[\"opendota\",\"1097729\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097729",
+      "nodeId": 4,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8811838048",
+        "8811941658"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8811838048",
+        "8811941658"
+      ]
+    },
+    "[\"opendota\",\"1097731\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097731",
+      "nodeId": 20,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8811839782",
+        "8811974004"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8811839782",
+        "8811974004"
+      ]
+    },
+    "[\"opendota\",\"1097797\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097797",
+      "nodeId": 44,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8812138585",
+        "8812233361"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8812138585",
+        "8812233361"
+      ]
+    },
+    "[\"opendota\",\"1097798\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097798",
+      "nodeId": 41,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8812138607",
+        "8812274718"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8812138607",
+        "8812274718"
+      ]
+    },
+    "[\"opendota\",\"1097799\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097799",
+      "nodeId": 31,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8812138635",
+        "8812258249"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8812138635",
+        "8812258249"
+      ]
+    },
+    "[\"opendota\",\"1097809\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1097809",
+      "nodeId": 52,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8812155277",
+        "8812263063"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8812155277",
+        "8812263063"
+      ]
+    },
+    "[\"opendota\",\"1098052\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098052",
+      "nodeId": 25,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8812989027",
+        "8813055101"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8812989027",
+        "8813055101"
+      ]
+    },
+    "[\"opendota\",\"1098053\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098053",
+      "nodeId": 16,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8812990272",
+        "8813059358"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8812990272",
+        "8813059358"
+      ]
+    },
+    "[\"opendota\",\"1098054\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098054",
+      "nodeId": 6,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8812989097",
+        "8813051930"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8812989097",
+        "8813051930"
+      ]
+    },
+    "[\"opendota\",\"1098055\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098055",
+      "nodeId": 9,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8812989544",
+        "8813075789",
+        "8813156153"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8812989544",
+        "8813075789",
+        "8813156153"
+      ]
+    },
+    "[\"opendota\",\"1098158\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098158",
+      "nodeId": 54,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8813239180",
+        "8813352696",
+        "8813441620"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8813239180",
+        "8813352696",
+        "8813441620"
+      ]
+    },
+    "[\"opendota\",\"1098159\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098159",
+      "nodeId": 35,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8813239365",
+        "8813352678"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [
+        "8813352678"
+      ],
+      "missingInputs": [
+        "8813239365"
+      ]
+    },
+    "[\"opendota\",\"1098161\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098161",
+      "nodeId": 38,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8813240600",
+        "8813355676",
+        "8813453376"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8813240600",
+        "8813355676",
+        "8813453376"
+      ]
+    },
+    "[\"opendota\",\"1098185\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098185",
+      "nodeId": 42,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8813287573",
+        "8813398413",
+        "8813536582"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [
+        "8813287573",
+        "8813398413",
+        "8813536582"
+      ],
+      "missingInputs": []
+    },
+    "[\"opendota\",\"1098277\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098277",
+      "nodeId": 3,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8813551147",
+        "8813650766",
+        "8813745846"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8813551147",
+        "8813650766",
+        "8813745846"
+      ]
+    },
+    "[\"opendota\",\"1098281\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098281",
+      "nodeId": 27,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8813556518",
+        "8813657190"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8813556518",
+        "8813657190"
+      ]
+    },
+    "[\"opendota\",\"1098321\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098321",
+      "nodeId": 8,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8813653439",
+        "8813775647"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [
+        "8813653439",
+        "8813775647"
+      ],
+      "missingInputs": []
+    },
+    "[\"opendota\",\"1098539\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098539",
+      "nodeId": 51,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8814473618",
+        "8814558995",
+        "8814645393"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8814473618",
+        "8814558995",
+        "8814645393"
+      ]
+    },
+    "[\"opendota\",\"1098540\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098540",
+      "nodeId": 29,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8814473655",
+        "8814554021",
+        "8814642533"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8814473655",
+        "8814554021",
+        "8814642533"
+      ]
+    },
+    "[\"opendota\",\"1098541\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098541",
+      "nodeId": 46,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8814473986",
+        "8814549253"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8814473986",
+        "8814549253"
+      ]
+    },
+    "[\"opendota\",\"1098542\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098542",
+      "nodeId": 49,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8814475396",
+        "8814561483",
+        "8814673909"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8814475396",
+        "8814561483",
+        "8814673909"
+      ]
+    },
+    "[\"opendota\",\"1098646\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098646",
+      "nodeId": 23,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8814748706",
+        "8814858474",
+        "8814994202"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8814748706",
+        "8814858474",
+        "8814994202"
+      ]
+    },
+    "[\"opendota\",\"1098656\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098656",
+      "nodeId": 13,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8814771003",
+        "8814944245"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8814771003",
+        "8814944245"
+      ]
+    },
+    "[\"opendota\",\"1098659\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098659",
+      "nodeId": 21,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8814775838",
+        "8814885502",
+        "8815026096"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8814775838",
+        "8814885502",
+        "8815026096"
+      ]
+    },
+    "[\"opendota\",\"1098673\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1098673",
+      "nodeId": 2,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8814800807",
+        "8814932055"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8814800807",
+        "8814932055"
+      ]
+    },
+    "[\"opendota\",\"1099010\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1099010",
+      "nodeId": 132,
+      "bestOf": 1,
+      "sourceMapIds": [
+        "8815801127"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8815801127"
+      ]
+    },
+    "[\"opendota\",\"1099014\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1099014",
+      "nodeId": 133,
+      "bestOf": 1,
+      "sourceMapIds": [
+        "8815854223"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8815854223"
+      ]
+    },
+    "[\"opendota\",\"1099020\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1099020",
+      "nodeId": 131,
+      "bestOf": 1,
+      "sourceMapIds": [
+        "8815912139"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8815912139"
+      ]
+    },
+    "[\"opendota\",\"1099328\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1099328",
+      "nodeId": 109,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8817062805",
+        "8817145578"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8817062805",
+        "8817145578"
+      ]
+    },
+    "[\"opendota\",\"1099398\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1099398",
+      "nodeId": 111,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8817248835",
+        "8817364827",
+        "8817480844"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8817248835",
+        "8817364827",
+        "8817480844"
+      ]
+    },
+    "[\"opendota\",\"1099424\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1099424",
+      "nodeId": 110,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8817309538",
+        "8817437213"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8817309538",
+        "8817437213"
+      ]
+    },
+    "[\"opendota\",\"1099484\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1099484",
+      "nodeId": 112,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8817588541",
+        "8817670980",
+        "8817760291"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8817588541",
+        "8817670980",
+        "8817760291"
+      ]
+    },
+    "[\"opendota\",\"1099664\"]": {
+      "status": "different_map_list",
+      "valveSeriesId": "1099664",
+      "nodeId": 121,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8818236072",
+        "8818298714",
+        "8818365999"
+      ],
+      "missingFromLocal": [
+        "8818365999"
+      ],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8818236072",
+        "8818298714"
+      ]
+    },
+    "[\"opendota\",\"1099727\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1099727",
+      "nodeId": 123,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8818469042",
+        "8818592824",
+        "8818701153"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8818469042",
+        "8818592824",
+        "8818701153"
+      ]
+    },
+    "[\"opendota\",\"1099821\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1099821",
+      "nodeId": 122,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8818801707",
+        "8818882603",
+        "8818947976"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8818801707",
+        "8818882603",
+        "8818947976"
+      ]
+    },
+    "[\"opendota\",\"1099987\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1099987",
+      "nodeId": 124,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8819416362",
+        "8819488294",
+        "8819559937"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8819416362",
+        "8819488294",
+        "8819559937"
+      ]
+    },
+    "[\"opendota\",\"1100062\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1100062",
+      "nodeId": 113,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8819659855",
+        "8819762321",
+        "8819831686"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8819659855",
+        "8819762321",
+        "8819831686"
+      ]
+    },
+    "[\"opendota\",\"1100135\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1100135",
+      "nodeId": 114,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8819933287",
+        "8820011939",
+        "8820090629"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8819933287",
+        "8820011939",
+        "8820090629"
+      ]
+    },
+    "[\"opendota\",\"1100407\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1100407",
+      "nodeId": 125,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8820614299",
+        "8820696424",
+        "8820791846"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8820614299",
+        "8820696424",
+        "8820791846"
+      ]
+    },
+    "[\"opendota\",\"1100511\"]": {
+      "status": "different_map_list",
+      "valveSeriesId": "1100511",
+      "nodeId": 126,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8820939983",
+        "8821039753",
+        "8821169334"
+      ],
+      "missingFromLocal": [
+        "8821169334"
+      ],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8820939983",
+        "8821039753"
+      ]
+    },
+    "[\"opendota\",\"1100638\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1100638",
+      "nodeId": 127,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8821255705",
+        "8821342421"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8821255705",
+        "8821342421"
+      ]
+    },
+    "[\"opendota\",\"1100890\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1100890",
+      "nodeId": 128,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8821954344",
+        "8822088303"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8821954344",
+        "8822088303"
+      ]
+    },
+    "[\"opendota\",\"1101022\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1101022",
+      "nodeId": 115,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8822238357",
+        "8822330030",
+        "8822412074"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8822238357",
+        "8822330030",
+        "8822412074"
+      ]
+    },
+    "[\"opendota\",\"1101120\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1101120",
+      "nodeId": 129,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8822520406",
+        "8822593932"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8822520406",
+        "8822593932"
+      ]
+    },
+    "[\"opendota\",\"1101452\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1101452",
+      "nodeId": 130,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8823502263",
+        "8823581121"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8823502263",
+        "8823581121"
+      ]
+    },
+    "[\"opendota\",\"1101572\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1101572",
+      "nodeId": 116,
+      "bestOf": 5,
+      "sourceMapIds": [
+        "8823789680",
+        "8823904596",
+        "8824011004",
+        "8824123966",
+        "8824218541"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "validation",
+      "withInputs": [],
+      "missingInputs": [
+        "8823789680",
+        "8823904596",
+        "8824011004",
+        "8824123966",
+        "8824218541"
+      ]
+    },
+    "[\"opendota\",\"1118052\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118052",
+      "nodeId": 5,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8885195787",
+        "8885250776"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8885195787",
+        "8885250776"
+      ]
+    },
+    "[\"opendota\",\"1118085\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118085",
+      "nodeId": 20,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8885380529",
+        "8885473599"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8885380529",
+        "8885473599"
+      ]
+    },
+    "[\"opendota\",\"1118203\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118203",
+      "nodeId": 46,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8885928262",
+        "8886005043"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8885928262",
+        "8886005043"
+      ]
+    },
+    "[\"opendota\",\"1118320\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118320",
+      "nodeId": 12,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8886572854",
+        "8886641793"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8886572854",
+        "8886641793"
+      ]
+    },
+    "[\"opendota\",\"1118336\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118336",
+      "nodeId": 30,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8886728756",
+        "8886815251"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8886728756",
+        "8886815251"
+      ]
+    },
+    "[\"opendota\",\"1118356\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118356",
+      "nodeId": 25,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8886788497",
+        "8886893266"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [
+        "8886788497",
+        "8886893266"
+      ],
+      "missingInputs": []
+    },
+    "[\"opendota\",\"1118397\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118397",
+      "nodeId": 42,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8886971456",
+        "8887075626"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8886971456",
+        "8887075626"
+      ]
+    },
+    "[\"opendota\",\"1118406\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118406",
+      "nodeId": 37,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8886994890",
+        "8887114313"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8886994890",
+        "8887114313"
+      ]
+    },
+    "[\"opendota\",\"1118443\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118443",
+      "nodeId": 49,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8887218598",
+        "8887314193"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8887218598",
+        "8887314193"
+      ]
+    },
+    "[\"opendota\",\"1118459\"]": {
+      "status": "different_map_list",
+      "valveSeriesId": "1118459",
+      "nodeId": 57,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8887325211",
+        "8887432754"
+      ],
+      "missingFromLocal": [
+        "8887325211"
+      ],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8887432754"
+      ]
+    },
+    "[\"opendota\",\"1118572\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118572",
+      "nodeId": 14,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8887988797",
+        "8888083694"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8887988797",
+        "8888083694"
+      ]
+    },
+    "[\"opendota\",\"1118588\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118588",
+      "nodeId": 26,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8888160657",
+        "8888260336"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8888160657",
+        "8888260336"
+      ]
+    },
+    "[\"opendota\",\"1118650\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118650",
+      "nodeId": 40,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8888405761",
+        "8888555097"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8888405761",
+        "8888555097"
+      ]
+    },
+    "[\"opendota\",\"1118714\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118714",
+      "nodeId": 51,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8888693655",
+        "8888776689"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8888693655",
+        "8888776689"
+      ]
+    },
+    "[\"opendota\",\"1118876\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118876",
+      "nodeId": 15,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8889452921",
+        "8889538949"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8889452921",
+        "8889538949"
+      ]
+    },
+    "[\"opendota\",\"1118877\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118877",
+      "nodeId": 3,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8889452983",
+        "8889513730"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8889452983",
+        "8889513730"
+      ]
+    },
+    "[\"opendota\",\"1118878\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118878",
+      "nodeId": 6,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8889468264",
+        "8889524021"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8889468264",
+        "8889524021"
+      ]
+    },
+    "[\"opendota\",\"1118894\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118894",
+      "nodeId": 19,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8889615310",
+        "8889699098"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8889615310",
+        "8889699098"
+      ]
+    },
+    "[\"opendota\",\"1118895\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118895",
+      "nodeId": 27,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8889621582",
+        "8889733840"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8889621582",
+        "8889733840"
+      ]
+    },
+    "[\"opendota\",\"1118948\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118948",
+      "nodeId": 33,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8889871314",
+        "8890008812"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8889871314",
+        "8890008812"
+      ]
+    },
+    "[\"opendota\",\"1118962\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1118962",
+      "nodeId": 41,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8889914618",
+        "8890036748"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8889914618",
+        "8890036748"
+      ]
+    },
+    "[\"opendota\",\"1119018\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1119018",
+      "nodeId": 50,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8890162325",
+        "8890270555"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8890162325",
+        "8890270555"
+      ]
+    },
+    "[\"opendota\",\"1119025\"]": {
+      "status": "different_map_list",
+      "valveSeriesId": "1119025",
+      "nodeId": 53,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8890179830",
+        "8890268632"
+      ],
+      "missingFromLocal": [
+        "8890179830"
+      ],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8890268632"
+      ]
+    },
+    "[\"opendota\",\"1119035\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1119035",
+      "nodeId": 55,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8890206902",
+        "8890301402"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8890206902",
+        "8890301402"
+      ]
+    },
+    "[\"opendota\",\"1119240\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1119240",
+      "nodeId": 4,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8891108843",
+        "8891217710"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8891108843",
+        "8891217710"
+      ]
+    },
+    "[\"opendota\",\"1119241\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1119241",
+      "nodeId": 9,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8891108985",
+        "8891227605"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8891108985",
+        "8891227605"
+      ]
+    },
+    "[\"opendota\",\"1119304\"]": {
+      "status": "ambiguous_or_missing_bracket_node",
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8891349244"
+      ]
+    },
+    "[\"opendota\",\"1119315\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1119315",
+      "nodeId": 17,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8891371442",
+        "8891497910"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8891371442",
+        "8891497910"
+      ]
+    },
+    "[\"opendota\",\"1119374\"]": {
+      "status": "map_count_outside_format",
+      "valveSeriesId": "1119374",
+      "nodeId": 29,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8891519142"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8891519142"
+      ]
+    },
+    "[\"opendota\",\"1119680\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1119680",
+      "nodeId": 32,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8892829232",
+        "8892923329"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8892829232",
+        "8892923329"
+      ]
+    },
+    "[\"opendota\",\"1119682\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1119682",
+      "nodeId": 44,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8892835652",
+        "8892958964"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8892835652",
+        "8892958964"
+      ]
+    },
+    "[\"opendota\",\"1119683\"]": {
+      "status": "different_map_list",
+      "valveSeriesId": "1119683",
+      "nodeId": 38,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8892836635",
+        "8892914077"
+      ],
+      "missingFromLocal": [
+        "8892836635"
+      ],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8892914077"
+      ]
+    },
+    "[\"opendota\",\"1119733\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1119733",
+      "nodeId": 54,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8893070561",
+        "8893165071"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8893070561",
+        "8893165071"
+      ]
+    },
+    "[\"opendota\",\"1119737\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1119737",
+      "nodeId": 58,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8893079555",
+        "8893208737"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8893079555",
+        "8893208737"
+      ]
+    },
+    "[\"opendota\",\"1119761\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1119761",
+      "nodeId": 47,
+      "bestOf": 2,
+      "sourceMapIds": [
+        "8893106015",
+        "8893253595"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8893106015",
+        "8893253595"
+      ]
+    },
+    "[\"opendota\",\"1120368\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1120368",
+      "nodeId": 145,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8896139222",
+        "8896234088",
+        "8896380183"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8896139222",
+        "8896234088",
+        "8896380183"
+      ]
+    },
+    "[\"opendota\",\"1120370\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1120370",
+      "nodeId": 143,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8896140998",
+        "8896267691",
+        "8896486914"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8896140998",
+        "8896267691",
+        "8896486914"
+      ]
+    },
+    "[\"opendota\",\"1120473\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1120473",
+      "nodeId": 139,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8896645659",
+        "8896731473"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8896645659",
+        "8896731473"
+      ]
+    },
+    "[\"opendota\",\"1120661\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1120661",
+      "nodeId": 149,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8897585705",
+        "8897695379"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8897585705",
+        "8897695379"
+      ]
+    },
+    "[\"opendota\",\"1120662\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1120662",
+      "nodeId": 148,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8897588873",
+        "8897696869",
+        "8897831774"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8897588873",
+        "8897696869",
+        "8897831774"
+      ]
+    },
+    "[\"opendota\",\"1120721\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1120721",
+      "nodeId": 147,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8897841991",
+        "8897971312",
+        "8898084910"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8897841991",
+        "8897971312",
+        "8898084910"
+      ]
+    },
+    "[\"opendota\",\"1120748\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1120748",
+      "nodeId": 146,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8898003442",
+        "8898117600"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8898003442",
+        "8898117600"
+      ]
+    },
+    "[\"opendota\",\"1120911\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1120911",
+      "nodeId": 163,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8899028080",
+        "8899120700"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8899028080",
+        "8899120700"
+      ]
+    },
+    "[\"opendota\",\"1120991\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1120991",
+      "nodeId": 164,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8899307453",
+        "8899420575"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8899307453",
+        "8899420575"
+      ]
+    },
+    "[\"opendota\",\"1121211\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1121211",
+      "nodeId": 162,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8900508749",
+        "8900623530"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8900508749",
+        "8900623530"
+      ]
+    },
+    "[\"opendota\",\"1121275\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1121275",
+      "nodeId": 161,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8900771154",
+        "8900882416"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8900771154",
+        "8900882416"
+      ]
+    },
+    "[\"opendota\",\"1121542\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1121542",
+      "nodeId": 165,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8902107148",
+        "8902173969"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8902107148",
+        "8902173969"
+      ]
+    },
+    "[\"opendota\",\"1121633\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1121633",
+      "nodeId": 166,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8902338515",
+        "8902431810",
+        "8902610619"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8902338515",
+        "8902431810",
+        "8902610619"
+      ]
+    },
+    "[\"opendota\",\"1121968\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1121968",
+      "nodeId": 168,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8903705555",
+        "8903789784"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8903705555",
+        "8903789784"
+      ]
+    },
+    "[\"opendota\",\"1122069\"]": {
+      "status": "complete_map_list",
+      "valveSeriesId": "1122069",
+      "nodeId": 167,
+      "bestOf": 5,
+      "sourceMapIds": [
+        "8904012666",
+        "8904157676",
+        "8904322271",
+        "8904419709"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": [],
+      "window": "calibration",
+      "withInputs": [],
+      "missingInputs": [
+        "8904012666",
+        "8904157676",
+        "8904322271",
+        "8904419709"
+      ]
+    }
+  },
+  "events": [
+    {
+      "window": "calibration",
+      "leagueId": "1641",
+      "name": "Esports World Cup 2026",
+      "providerLeagueId": "19785",
+      "targetMaps": 102,
+      "observedSeries": 50,
+      "confirmedBuilds": [
+        "6852"
+      ],
+      "excluded": {
+        "alreadyCovered": 1,
+        "ambiguous_or_missing_bracket_node": 1,
+        "different_map_list": 3,
+        "map_count_outside_format": 1,
+        "missingSingleDonorOrVerifiedHistory": 21
+      },
+      "batches": [
+        {
+          "buildHypothesis": "6852",
+          "batch": [
+            {
+              "series": "[\"opendota\",\"1118336\"]",
+              "targets": [
+                "8886728756",
+                "8886815251"
+              ],
+              "pending": [
+                "8886728756",
+                "8886815251"
+              ],
+              "verifiedHistory": {
+                "8886728756": [],
+                "8886815251": [
+                  "8885473599",
+                  "8885871759"
+                ]
+              },
+              "historyToVerify": {
+                "8886728756": "8885380529"
+              },
+              "newHeaderIds": [
+                "8885380529",
+                "8886815251"
+              ],
+              "newClockIds": [
+                "8885380529"
+              ]
+            },
+            {
+              "series": "[\"opendota\",\"1118572\"]",
+              "targets": [
+                "8887988797",
+                "8888083694"
+              ],
+              "pending": [
+                "8887988797",
+                "8888083694"
+              ],
+              "verifiedHistory": {
+                "8887988797": [
+                  "8885473599",
+                  "8885871759"
+                ],
+                "8888083694": []
+              },
+              "historyToVerify": {
+                "8887988797": "8886815251",
+                "8888083694": "8886815251"
+              },
+              "newHeaderIds": [
+                "8887988797",
+                "8888083694"
+              ],
+              "newClockIds": [
+                "8886815251"
+              ]
+            },
+            {
+              "series": "[\"opendota\",\"1118894\"]",
+              "targets": [
+                "8889615310",
+                "8889699098"
+              ],
+              "pending": [
+                "8889615310",
+                "8889699098"
+              ],
+              "verifiedHistory": {
+                "8889615310": [],
+                "8889699098": [
+                  "8885473599",
+                  "8885871759"
+                ]
+              },
+              "historyToVerify": {
+                "8889615310": "8886815251"
+              },
+              "newHeaderIds": [
+                "8889615310",
+                "8889699098"
+              ],
+              "newClockIds": []
+            }
+          ],
+          "candidateSeries": 23,
+          "remainingSeries": [
+            "[\"opendota\",\"1118588\"]",
+            "[\"opendota\",\"1118650\"]",
+            "[\"opendota\",\"1118876\"]",
+            "[\"opendota\",\"1118877\"]",
+            "[\"opendota\",\"1118895\"]",
+            "[\"opendota\",\"1118948\"]",
+            "[\"opendota\",\"1119035\"]",
+            "[\"opendota\",\"1119315\"]",
+            "[\"opendota\",\"1119680\"]",
+            "[\"opendota\",\"1119733\"]",
+            "[\"opendota\",\"1119761\"]",
+            "[\"opendota\",\"1120368\"]",
+            "[\"opendota\",\"1120473\"]",
+            "[\"opendota\",\"1120661\"]",
+            "[\"opendota\",\"1120721\"]",
+            "[\"opendota\",\"1120748\"]",
+            "[\"opendota\",\"1120911\"]",
+            "[\"opendota\",\"1120991\"]",
+            "[\"opendota\",\"1121211\"]",
+            "[\"opendota\",\"1121633\"]"
+          ],
+          "headerIds": [
+            "8885380529",
+            "8886815251",
+            "8887988797",
+            "8888083694",
+            "8889615310",
+            "8889699098"
+          ],
+          "clockIds": [
+            "8885380529",
+            "8886815251"
+          ],
+          "uniqueRequests": 8,
+          "savedDuplicateRequests": 3,
+          "reusedHistory": {
+            "8885473599": [
+              "8886815251",
+              "8887988797",
+              "8889699098"
+            ],
+            "8885871759": [
+              "8886815251",
+              "8887988797",
+              "8889699098"
+            ],
+            "8886815251": [
+              "8887988797",
+              "8888083694",
+              "8889615310"
+            ]
+          },
+          "missingLocalReplayLocators": []
+        }
+      ]
+    },
+    {
+      "window": "validation",
+      "leagueId": "1533",
+      "name": "DreamLeague Season 29",
+      "providerLeagueId": "19696",
+      "targetMaps": 175,
+      "observedSeries": 74,
+      "confirmedBuilds": [
+        "6787",
+        "6788",
+        "6789",
+        "6790"
+      ],
+      "excluded": {
+        "alreadyCovered": 2,
+        "different_map_list": 2,
+        "missingSingleDonorOrVerifiedHistory": 40,
+        "multipleBuildHypotheses": 2
+      },
+      "batches": [
+        {
+          "buildHypothesis": "6788",
+          "batch": [
+            {
+              "series": "[\"opendota\",\"1097359\"]",
+              "targets": [
+                "8810600432",
+                "8810706519"
+              ],
+              "pending": [
+                "8810600432",
+                "8810706519"
+              ],
+              "verifiedHistory": {
+                "8810600432": [],
+                "8810706519": []
+              },
+              "historyToVerify": {
+                "8810600432": "8809802771",
+                "8810706519": "8810373935"
+              },
+              "newHeaderIds": [
+                "8810373935",
+                "8810600432",
+                "8810706519"
+              ],
+              "newClockIds": [
+                "8809802771",
+                "8810373935"
+              ]
+            }
+          ],
+          "candidateSeries": 1,
+          "remainingSeries": [],
+          "headerIds": [
+            "8810373935",
+            "8810600432",
+            "8810706519"
+          ],
+          "clockIds": [
+            "8809802771",
+            "8810373935"
+          ],
+          "uniqueRequests": 5,
+          "savedDuplicateRequests": 0,
+          "reusedHistory": {},
+          "missingLocalReplayLocators": []
+        },
+        {
+          "buildHypothesis": "6789",
+          "batch": [
+            {
+              "series": "[\"opendota\",\"1097809\"]",
+              "targets": [
+                "8812155277",
+                "8812263063"
+              ],
+              "pending": [
+                "8812155277",
+                "8812263063"
+              ],
+              "verifiedHistory": {
+                "8812155277": [],
+                "8812263063": []
+              },
+              "historyToVerify": {
+                "8812263063": "8811618989",
+                "8812155277": "8811845697"
+              },
+              "newHeaderIds": [
+                "8811845697",
+                "8812263063"
+              ],
+              "newClockIds": [
+                "8811618989",
+                "8811845697"
+              ]
+            },
+            {
+              "series": "[\"opendota\",\"1097727\"]",
+              "targets": [
+                "8811845697",
+                "8811958377",
+                "8812041728"
+              ],
+              "pending": [
+                "8811845697",
+                "8811958377",
+                "8812041728"
+              ],
+              "verifiedHistory": {
+                "8811845697": [],
+                "8811958377": [],
+                "8812041728": []
+              },
+              "historyToVerify": {
+                "8811958377": "8811618989",
+                "8812041728": "8811941658",
+                "8811845697": "8811687114"
+              },
+              "newHeaderIds": [
+                "8811687114",
+                "8811941658",
+                "8811958377",
+                "8812041728"
+              ],
+              "newClockIds": [
+                "8811687114",
+                "8811941658"
+              ]
+            }
+          ],
+          "candidateSeries": 2,
+          "remainingSeries": [],
+          "headerIds": [
+            "8811687114",
+            "8811845697",
+            "8811941658",
+            "8811958377",
+            "8812041728",
+            "8812263063"
+          ],
+          "clockIds": [
+            "8811618989",
+            "8811687114",
+            "8811845697",
+            "8811941658"
+          ],
+          "uniqueRequests": 10,
+          "savedDuplicateRequests": 2,
+          "reusedHistory": {
+            "8811618989": [
+              "8811958377",
+              "8812263063"
+            ]
+          },
+          "missingLocalReplayLocators": []
+        },
+        {
+          "buildHypothesis": "6790",
+          "batch": [
+            {
+              "series": "[\"opendota\",\"1099020\"]",
+              "targets": [
+                "8815912139"
+              ],
+              "pending": [
+                "8815912139"
+              ],
+              "verifiedHistory": {
+                "8815912139": [
+                  "8813441620"
+                ]
+              },
+              "historyToVerify": {},
+              "newHeaderIds": [
+                "8815912139"
+              ],
+              "newClockIds": []
+            },
+            {
+              "series": "[\"opendota\",\"1098673\"]",
+              "targets": [
+                "8814800807",
+                "8814932055"
+              ],
+              "pending": [
+                "8814800807",
+                "8814932055"
+              ],
+              "verifiedHistory": {
+                "8814800807": [
+                  "8813239180",
+                  "8813441620",
+                  "8813536582"
+                ],
+                "8814932055": [
+                  "8813441620"
+                ]
+              },
+              "historyToVerify": {},
+              "newHeaderIds": [
+                "8814800807",
+                "8814932055"
+              ],
+              "newClockIds": []
+            },
+            {
+              "series": "[\"opendota\",\"1099328\"]",
+              "targets": [
+                "8817062805",
+                "8817145578"
+              ],
+              "pending": [
+                "8817062805",
+                "8817145578"
+              ],
+              "verifiedHistory": {
+                "8817062805": [
+                  "8813352678"
+                ],
+                "8817145578": [
+                  "8813156153",
+                  "8813536582"
+                ]
+              },
+              "historyToVerify": {},
+              "newHeaderIds": [
+                "8817062805",
+                "8817145578"
+              ],
+              "newClockIds": []
+            }
+          ],
+          "candidateSeries": 25,
+          "remainingSeries": [
+            "[\"opendota\",\"1098277\"]",
+            "[\"opendota\",\"1098540\"]",
+            "[\"opendota\",\"1098542\"]",
+            "[\"opendota\",\"1098646\"]",
+            "[\"opendota\",\"1098656\"]",
+            "[\"opendota\",\"1098659\"]",
+            "[\"opendota\",\"1099010\"]",
+            "[\"opendota\",\"1099014\"]",
+            "[\"opendota\",\"1099398\"]",
+            "[\"opendota\",\"1099424\"]",
+            "[\"opendota\",\"1099727\"]",
+            "[\"opendota\",\"1099821\"]",
+            "[\"opendota\",\"1099987\"]",
+            "[\"opendota\",\"1100062\"]",
+            "[\"opendota\",\"1100135\"]",
+            "[\"opendota\",\"1100407\"]",
+            "[\"opendota\",\"1100638\"]",
+            "[\"opendota\",\"1100890\"]",
+            "[\"opendota\",\"1101022\"]",
+            "[\"opendota\",\"1101120\"]",
+            "[\"opendota\",\"1101452\"]",
+            "[\"opendota\",\"1101572\"]"
+          ],
+          "headerIds": [
+            "8814800807",
+            "8814932055",
+            "8815912139",
+            "8817062805",
+            "8817145578"
+          ],
+          "clockIds": [],
+          "uniqueRequests": 5,
+          "savedDuplicateRequests": 0,
+          "reusedHistory": {
+            "8813441620": [
+              "8814800807",
+              "8814932055",
+              "8815912139"
+            ],
+            "8813536582": [
+              "8814800807",
+              "8817145578"
+            ]
+          },
+          "missingLocalReplayLocators": []
+        }
+      ]
+    }
+  ],
+  "trainingPerformed": false,
+  "outcomesScored": false,
+  "deployable": false
+}
