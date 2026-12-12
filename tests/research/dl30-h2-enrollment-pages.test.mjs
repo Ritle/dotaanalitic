@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import {buildFromPages} from '../../tools/research/build-dl30-h2-enrollment.mjs';
 import {prepareFromRegistry} from '../../tools/research/prepare-dl30-h2-from-registry.mjs';
+import {reviewDl30} from '../../tools/research/review-dl30-h2.mjs';
 import {materializePage} from '../../tools/research/capture-dl30-h2-final-league-page.mjs';
 import {compileDl31SourceRuntime} from '../../tools/research/build-dl31-source-archive.mjs';
 import {buildSharedH2Membership,planSharedReservation} from '../../tools/research/dl30-h2-shared-membership.mjs';
@@ -61,6 +62,72 @@ test('combined preparation stops before the window and propagates missing maps a
   }
 });
 
+test('one-command review never reads the files or services before the collection window closes',async t=>{
+  t.mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-13T23:59:59.999Z')});
+  const digest='a'.repeat(64);
+  const args=['missing',digest,'missing',digest,fetchedAt,'missing',digest,'missing',digest,'missing'];
+  const unexpected=()=>assert.fail('service contacted before the window closed');
+  assert.deepEqual(await reviewDl30(args,{exportArchive:unexpected,capturePage:unexpected}),
+    {status:'window_open',availableAt:'2026-12-14T00:00:00.000Z'});
+});
+
+test('one-command review reports seven slots, replays identical bytes and preserves prior evidence',async t=>{
+  t.mock.timers.enable({apis:['Date'],now:Date.parse(fetchedAt)});
+  const dir=await mkdtemp(join(root,'.tools','dl30-h2-review-'));
+  t.after(()=>rm(dir,{recursive:true,force:true}));
+  const f=fixture();
+  f.membership.reservationSha256='bfb0d70269f2e63f23b7bad3db775502ef49cff718bafbb4bb5802ea58c766cc';
+  const slots=['1847942','1847943','1847944','1847945','1847946','1847947','1847962'];
+  f.membership.rows[0].slot=slots[0];
+  f.membership.rows.push(...slots.slice(1).map(slot=>({slot,status:'awaiting_verified_maps'})));
+  const write=async(name,value)=>{
+    const path=join(dir,name),bytes=json(value);
+    await writeFile(path,bytes);
+    return [path,sha(bytes)];
+  };
+  const membership=await write('membership.json',f.membership),graph=await write('graph.json',f.graph);
+  const exposure=await write('inventory.json',inventory),history=await write('history.json',{});
+  await write(f.graph.bodySha256+'.body',f.raw);
+  const args=[...membership,...history,fetchedAt,...graph,...exposure,dir];
+  const pending=await write('pending-membership.json',{...f.membership,series:0,mapIds:[],
+    rows:slots.map(slot=>({slot,status:'awaiting_verified_maps'}))});
+  const unexpected=()=>assert.fail('service contacted without verified maps');
+  assert.deepEqual(await reviewDl30([...pending,...args.slice(2)],{exportArchive:unexpected,capturePage:unexpected}),
+    {status:'awaiting_verified_maps',pendingSlots:slots});
+  const wait={status:'page_incomplete',missingMapIds:[f.archive.targetMapIds[0]]};
+  assert.deepEqual(await reviewDl30(args,{capturePage:async()=>wait,
+    exportArchive:()=>assert.fail('archive queried before page was ready')}),wait);
+  const deps={
+    capturePage:async input=>{
+      assert.deepEqual(input,membership);
+      return materializePage({page:f.page,status:'page_ready',replayed:true},dir);
+    },
+    exportArchive:async input=>{
+      assert.deepEqual(input,[...membership,...history,fetchedAt,join(dir,'archive.json')]);
+      const [output,sha256]=await write('archive.json',f.archive);
+      return {output,sha256};
+    }
+  };
+  const saved=await reviewDl30(args,deps);
+  const bytes=await readFile(saved.output),report=JSON.parse(bytes);
+  assert.equal(saved.sha256,sha(bytes));
+  assert.equal(saved.status,'enrollment_incomplete');
+  assert.deepEqual(saved.pendingSlots,slots.slice(1));
+  assert.deepEqual(report.slots.map(row=>row.slot),slots);
+  assert.deepEqual(report.slots[0].maps.map(row=>row.matchId),f.archive.targetMapIds);
+  assert(report.slots[0].maps.every(row=>!row.eligible));
+  assert.deepEqual(report.slots[1],{slot:slots[1],membershipStatus:'awaiting_verified_maps',
+    seriesId:null,seriesReasons:[],maps:[]});
+  assert(report.reasons.includes('EVENT_REGISTER_NOT_CLOSED'));
+  assert.equal(report.verifiedProDenominator,2);
+  assert.equal(report.syntheticOnly,true);
+  assert.equal(report.scoringAllowed,false);
+  assert.deepEqual(await reviewDl30(args,deps),saved);
+  await writeFile(join(dir,'review.json'),'different bytes');
+  await assert.rejects(reviewDl30(args,deps),/swiss_final_archive_conflict/);
+  assert.equal(await readFile(saved.output,'utf8'),'different bytes');
+});
+
 test('preserves pending slots, detects disagreement and rechecks exposure',async()=>{
   const f=fixture();
   const pending=structuredClone(f);
@@ -107,6 +174,7 @@ test('CLI replays pinned Valve and OpenDota pages into a usable enrollment file'
     assert.deepEqual(cli(),checked);
     assert.equal(checked.denominatorComplete,true);
     assert.equal(checked.eligibleMaps,2);
+    assert.deepEqual(checked.slots[0].maps,f.archive.targetMapIds.map(matchId=>({matchId,eligible:true,reasons:[]})));
     const bytes=await readFile(path);
     assert.equal(sha(bytes),checked.sha256);
     const input=JSON.parse(bytes);

@@ -62,8 +62,7 @@ export async function exportInSnapshot(tx,membership,history,recordedAt,sourceSh
   return archive;
 }
 
-async function main() {
-  const args = process.argv.slice(2);
+export async function exportArchiveFiles(args) {
   const [membershipPath,membershipSha,historyPath,historySha,recordedAt,destination] = args;
   assert(args.length===6 && [membershipSha,historySha].every(s=>/^[a-f0-9]{64}$/.test(s)),'expected_pinned_inputs');
   assert.equal(new Date(recordedAt).toISOString(),recordedAt,'expected_utc_milliseconds');
@@ -87,12 +86,12 @@ async function main() {
     const bytes = Buffer.from(JSON.stringify(archive)+'\n');
     assert(bytes.length<=limit,'archive_too_large');
     await publishArchiveBytes(output,bytes);
-    console.log(JSON.stringify({...basis,output,sha256:sha(bytes),maps:archive.targetMapIds.length}));
+    return {...basis,output,sha256:sha(bytes),maps:archive.targetMapIds.length};
   } finally { await db.destroy(); }
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
-  main().catch(error=>{
+  exportArchiveFiles(process.argv.slice(2)).then(result=>console.log(JSON.stringify(result))).catch(error=>{
     console.error(/^[a-z_0-9]+$/.test(error.message)?error.message:'dl30_archive_export_failed');
     process.exitCode=1;
   });

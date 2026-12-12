@@ -97,8 +97,19 @@ export async function buildFromPages(membership,archive,graph,bytes,rawPage,inve
     snapshotAt:[reviewedAt,archive.recordedAt].sort().at(-1),window:{fromAt:new Date(membership.registeredAt).toISOString(),until},
     scope:[{editionKey,leagueId:league}],pages:[{...page,sequence:0}],registers:[{rawBody,bodySha256:sha(rawBody),reviewedAt,
       evidenceRef:'valve:'+graph.bodySha256+'/opendota:'+page.payloadSha256}],exposure});
-  return {input,pendingSlots,status:review.status,denominatorComplete:review.denominatorComplete,
-    knownPossibleMaps:review.knownPossibleMaps,reasons:review.reasons,eligibleMaps:review.eligibleMaps};
+  const seriesById = new Map(review.series.map(item=>[item.nativeSeriesId,item]));
+  const mapsById = new Map(review.rows.map(row=>[row.matchId,row]));
+  const slots = membership.rows.map(row=>({
+    slot:row.slot,membershipStatus:row.status,seriesId:row.seriesId??null,
+    seriesReasons:seriesById.get(row.seriesId)?.reasons??[],
+    maps:(row.maps??[]).map(({matchId})=>{
+      const {eligible,reasons} = mapsById.get(matchId);
+      return {matchId,eligible,reasons};
+    })
+  }));
+  return {input,pendingSlots,slots,status:review.status,denominatorComplete:review.denominatorComplete,
+    knownPossibleMaps:review.knownPossibleMaps,verifiedProDenominator:review.verifiedProDenominator,
+    reasons:review.reasons,eligibleMaps:review.eligibleMaps};
 }
 
 export async function buildFiles(args) {
@@ -116,7 +127,8 @@ export async function buildFiles(args) {
   const bytes = Buffer.from(JSON.stringify(input)+'\n');
   assert(bytes.length<=32*1048576,'enrollment_file_too_large');
   await publishArchiveBytes(output,bytes);
-  return {output,sha256:sha(bytes),sources,maps:input.preparedTargetIds.length,...review,supplementalOnly:true,scoringAllowed:false};
+  return {output,sha256:sha(bytes),sources,maps:input.preparedTargetIds.length,...review,
+    syntheticOnly:input.syntheticOnly,supplementalOnly:true,scoringAllowed:false};
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
