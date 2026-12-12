@@ -23,23 +23,28 @@ BUILD = '6852'
 SERIES = ('1118336', '1118572', '1118894')
 
 
-def load_batch():
+def load_development_batch(league, window, build):
     queue = read_pinned(*PLAN)
     require(queue['scope'] == 'exposed_development_only' and
             digest(PINS.read_bytes()) == queue['sourcePinsSha256'], 'Unexpected H3 corpus')
-    event, = [e for e in queue['events'] if e['window'] == 'calibration' and e['providerLeagueId'] == LEAGUE]
-    batch, = [b for b in event['batches'] if b['buildHypothesis'] == BUILD]
+    event, = [e for e in queue['events'] if e['window'] == window and e['providerLeagueId'] == league]
+    batch, = [b for b in event['batches'] if b['buildHypothesis'] == build]
+    return dict(queue, events=[dict(event, batches=[batch])]), batch
+
+
+def load_batch():
+    queue, batch = load_development_batch(LEAGUE, 'calibration', BUILD)
     require(tuple(json.loads(g['series'])[1] for g in batch['batch']) == SERIES
             and len(set(batch['headerIds'])) == 6 and len(batch['clockIds']) == 2
             and not batch['missingLocalReplayLocators'], 'EWC batch changed')
     sources = load_sources()
     maps = index(sources['history']['maps'])
     locators = {mid: archived_replay_url(maps[mid], int(LEAGUE)) for mid in batch['headerIds']}
-    return dict(queue, events=[dict(event, batches=[batch])]), batch, sources, maps, locators
+    return queue, batch, sources, maps, locators
 
 
-def prior_evidence(sources):
-    reports = [read_pinned(*pin) for pin in (*BASELINE, VALIDATION)]
+def prior_evidence(sources, *additional):
+    reports = [read_pinned(*pin) for pin in (*BASELINE, VALIDATION, *additional)]
     client = read_pinned(*CLIENT)
     sources['matchingBirminghamIndices'] = {'6726': client_index(client, sources['birmSource']['indices']['6725'])}
     builds, clocks = observations_through_dreamleague(sources, *reports)
@@ -60,20 +65,30 @@ def required_clocks(batch, sources, maps, locators, receipts, builds, clocks):
     return sorted(needed)
 
 
-def review(queue, sources, maps, locators, builds, clocks, baseline, receipts, hashes):
-    bracket = BRACKETS[LEAGUE]
-    valve, = [v for v in read_pinned(*VALVE_INDEX).values() if v['key'] == LEAGUE]
+def review_development_batch(queue, sources, maps, locators, builds, clocks, baseline, receipts,
+                             *, versions, inputs, report_format):
+    event, = queue['events']
+    league = event['providerLeagueId']
+    bracket = BRACKETS[league]
+    valve = read_pinned(*VALVE_INDEX)[league]
     require(valve['file'] == bracket and valve['sha256'] == queue['inputs'][bracket], 'Valve archive differs')
     origins = {mid: dict(url=url, sourceSha256=maps[mid]['receiptSha256']) for mid, url in locators.items()}
     report, before, after = review_batches(
         queue, receipts, sources, builds, clocks, origins, [valve], baseline,
-        dict((*BASELINE, VALIDATION, CLIENT, PLAN, VALVE_INDEX, EVENTS)), report_format='h3-ewc-calibration-batch-v1',
-        check_score=True, versions={LEAGUE: {BUILD: 188}})
+        dict((*BASELINE, VALIDATION, CLIENT, PLAN, VALVE_INDEX, *inputs)), report_format=report_format,
+        check_score=True, versions={league: versions})
     for group in report['targetSeries']:
         planned = queue['series'][group['seriesKey']]
         actual = group['valveMembership']
         require(actual['status'] == 'complete_map_list' and all(planned[k] == v for k, v in actual.items()),
                 'Series membership differs from reviewed bracket')
+    return report, before, after
+
+
+def review(queue, sources, maps, locators, builds, clocks, baseline, receipts, hashes):
+    report, before, after = review_development_batch(
+        queue, sources, maps, locators, builds, clocks, baseline, receipts,
+        versions={BUILD: 188}, inputs=(EVENTS,), report_format='h3-ewc-calibration-batch-v1')
     groups = {key: set(row['withInputs']) | set(row['missingInputs'])
               for key, row in queue['series'].items() if row['window'] == 'calibration'}
 
@@ -95,6 +110,13 @@ def review(queue, sources, maps, locators, builds, clocks, baseline, receipts, h
     return report
 
 
+def load_receipts(cache, names, receipts, hashes):
+    for name in names:
+        raw = (cache / (name + '.json')).read_bytes()
+        hashes[name] = digest(raw)
+        receipts[name] = json.loads(raw)
+
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('mode', choices=('capture', 'clocks', 'write', 'verify'))
@@ -103,20 +125,13 @@ if __name__ == '__main__':
     if mode == 'capture':
         capture(maps, locators, CACHE)
     builds, clocks, baseline = prior_evidence(sources)
-    hashes = {}
-
-    def read_receipt(name):
-        raw = (CACHE / (name + '.json')).read_bytes()
-        hashes[name] = digest(raw)
-        return json.loads(raw)
-
-    receipts = {mid: read_receipt(mid) for mid in locators}
+    receipts, hashes = {}, {}
+    load_receipts(CACHE, locators, receipts, hashes)
     needed = required_clocks(batch, sources, maps, locators, receipts, builds, clocks)
     if mode in ('capture', 'clocks'):
         print(json.dumps(needed))
     else:
-        for mid in needed:
-            receipts['stratz-' + mid] = read_receipt('stratz-' + mid)
+        load_receipts(CACHE, ('stratz-' + mid for mid in needed), receipts, hashes)
         result = review(queue, sources, maps, locators, builds, clocks, baseline, receipts, hashes)
         if mode == 'write':
             save(REPORT, result)

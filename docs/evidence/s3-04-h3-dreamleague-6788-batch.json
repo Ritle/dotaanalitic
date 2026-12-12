@@ -1,0 +1,289 @@
+{
+  "format": "h3-dreamleague-6788-batch-v1",
+  "scope": "exposed_development_only",
+  "inputs": {
+    "docs/evidence/s3-04-h3-dreamleague-two-series.json": "272c5b088c4194d9d708feebf2ef527ef8d20e30c1b5072893671c68f6affb16",
+    "docs/evidence/s3-04-h3-first-batches.json": "0e3e4c1acb1a232efe0aebea6db433abfb94ddff72f7bfdac2e1d88991c94a60",
+    "docs/evidence/s3-04-h3-second-batches.json": "983ce97da3b80a76b44e97fc6371a1e65fb9d70bdd0a95aa90ead444ecff9d62",
+    "docs/evidence/s3-04-h3-birmingham-6726.json": "06448fd509b354a45b2d7d9e7eb66b4dd89a25af9a441f59aeff84631e4423c2",
+    "docs/evidence/s3-04-h3-birmingham-evening.json": "26d1681ce1e4b3c9e0a47e1474afd8e67b35202d341c0d55141935764ca02686",
+    "docs/evidence/s3-04-h3-wallachia-three-series.json": "dd4e6a4d31e0c2691465dd32a35531abfae41ed4aed181c9c1da3e0520ae6f21",
+    "docs/evidence/s3-04-h3-dreamleague-validation-batch.json": "cd12d69d6088b93d8ec81eec9b975e1cc51b7ee8e05c744cedaed27466ea9cc1",
+    ".tools/h3-6726-client.json": "f393068563e8d89c26b1a7c66513496addbe18457cff280de7c37dc83daa91b7",
+    "docs/evidence/s3-04-h3-validation-calibration-queue.json": "5da2952effb8bfae98e41d9822dda4c14a5615f3cab763826885fcde9947e7cd",
+    ".tools/h3-gqueue-brackets/sources.json": "23b0ddf9faf6b318b2ca0805a86ce25ae1f412c58c1a7069a964806f1803ea21",
+    "docs/evidence/s3-04-h3-ewc-calibration-batch.json": "2ee6d875c890121cb0be8a3706f8306f342e631c5697e7b34c91a80ad9242931",
+    ".tools/h2-membership-valve-20261123/19696.json": "beac74abaccc19af2e26c9870ee05e2b75ff15c99d521cb63cd5ac3d5927ba8d"
+  },
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "headers": {
+    "8810373935": {
+      "source": "capture",
+      "url": "http://replay274.valve.net/570/8810373935_1250337318.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-12T19:43:34.782786+00:00",
+      "attempts": [
+        {
+          "url": "http://replay274.valve.net/570/8810373935_1250337318.dem.bz2",
+          "at": "2026-12-12T19:43:33.554847+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "bf2f98ec9cc80f9c749de7ffab22c751ce821d9b54768800f53c2cab4d670a83",
+      "serverBuild": "6788"
+    },
+    "8810600432": {
+      "source": "capture",
+      "url": "http://replay272.valve.net/570/8810600432_1227096705.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-12T19:43:36.360339+00:00",
+      "attempts": [
+        {
+          "url": "http://replay272.valve.net/570/8810600432_1227096705.dem.bz2",
+          "at": "2026-12-12T19:43:34.877133+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "8a1c63493613d69e2b424667c54abdfd7508e6318e77f73af75eecf64088b579",
+      "serverBuild": "6788"
+    },
+    "8810706519": {
+      "source": "capture",
+      "url": "http://replay271.valve.net/570/8810706519_2041389727.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-12T19:43:37.754418+00:00",
+      "attempts": [
+        {
+          "url": "http://replay271.valve.net/570/8810706519_2041389727.dem.bz2",
+          "at": "2026-12-12T19:43:36.458287+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "f4368cff590efeb5ca526d1ee933224182ffd5dbe54b48dae59a63960fa8876a",
+      "serverBuild": "6788"
+    }
+  },
+  "historicalClocks": {
+    "8809802771": {
+      "parsedDateTime": 1778712390,
+      "statsDateTime": 1778712398,
+      "fetchedAt": "2026-12-12T19:44:04.212Z"
+    },
+    "8810373935": {
+      "parsedDateTime": 1778757904,
+      "statsDateTime": 1778757914,
+      "fetchedAt": "2026-12-12T19:44:06.680Z"
+    }
+  },
+  "targetSeries": [
+    {
+      "seriesKey": "[\"opendota\",\"1097359\"]",
+      "window": "validation",
+      "leagueId": "19696",
+      "drafts": [
+        {
+          "matchId": "8810600432",
+          "cutoffAtUs": "1778765133000000",
+          "build": "6788",
+          "clientDelta": [
+            1.0,
+            146.0
+          ],
+          "context": {
+            "historyIds": [
+              "8809802771",
+              "8810373935"
+            ],
+            "pairs": {
+              "radiantAlly": 3,
+              "direAlly": 1,
+              "opposing": 2
+            },
+            "heroesWithKills": [
+              4,
+              2
+            ],
+            "covered": true
+          },
+          "plannedHistoryId": "8809802771",
+          "plannedHistoryProcessedBeforeStart": true,
+          "coveredAfterHeaders": false,
+          "complete": true
+        },
+        {
+          "matchId": "8810706519",
+          "cutoffAtUs": "1778769428000000",
+          "build": "6788",
+          "clientDelta": [
+            -1.0,
+            15.0
+          ],
+          "context": {
+            "historyIds": [
+              "8809802771",
+              "8810373935"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 1,
+              "opposing": 4
+            },
+            "heroesWithKills": [
+              2,
+              2
+            ],
+            "covered": true
+          },
+          "plannedHistoryId": "8810373935",
+          "plannedHistoryProcessedBeforeStart": true,
+          "coveredAfterHeaders": false,
+          "complete": true
+        }
+      ],
+      "frozenSeriesCovered": true,
+      "valveMembership": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1097359",
+        "nodeId": 43,
+        "bestOf": 3,
+        "sourceMapIds": [
+          "8810600432",
+          "8810706519"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      }
+    }
+  ],
+  "newlyCoveredMaps": [
+    "8810600432",
+    "8810706519"
+  ],
+  "additionalMapsOutsideBatch": [],
+  "wholeByFrozenMembership": 1,
+  "coveredWithCompleteValveList": 1,
+  "windows": {
+    "train": {
+      "before": {
+        "maps": 7,
+        "wholeSeries": 3,
+        "mapsInWholeSeries": 6
+      },
+      "after": {
+        "maps": 7,
+        "wholeSeries": 3,
+        "mapsInWholeSeries": 6
+      }
+    },
+    "validation": {
+      "before": {
+        "maps": 9,
+        "wholeSeries": 4,
+        "mapsInWholeSeries": 8
+      },
+      "after": {
+        "maps": 11,
+        "wholeSeries": 5,
+        "mapsInWholeSeries": 10
+      }
+    },
+    "calibration": {
+      "before": {
+        "maps": 4,
+        "wholeSeries": 2,
+        "mapsInWholeSeries": 4
+      },
+      "after": {
+        "maps": 4,
+        "wholeSeries": 2,
+        "mapsInWholeSeries": 4
+      }
+    },
+    "development_test": {
+      "before": {
+        "maps": 18,
+        "wholeSeries": 9,
+        "mapsInWholeSeries": 18
+      },
+      "after": {
+        "maps": 18,
+        "wholeSeries": 9,
+        "mapsInWholeSeries": 18
+      }
+    }
+  },
+  "partialSeries": [
+    {
+      "series": "[\"opendota\",\"1078322\"]",
+      "alreadyCovered": [
+        "8741272513"
+      ],
+      "missing": [
+        {
+          "matchId": "8741326557",
+          "observedBuild": "6725",
+          "buildToCheck": "6725",
+          "coveredIfBuildMatches": false,
+          "singleHistoryCandidates": [
+            "8739725793",
+            "8739863882",
+            "8740037628"
+          ]
+        }
+      ]
+    },
+    {
+      "series": "[\"opendota\",\"1098159\"]",
+      "alreadyCovered": [
+        "8813352678"
+      ],
+      "missing": [
+        {
+          "matchId": "8813239365",
+          "observedBuild": "6790",
+          "buildToCheck": "6790",
+          "coveredIfBuildMatches": false,
+          "singleHistoryCandidates": [
+            "8809244962",
+            "8809373469",
+            "8809425113"
+          ]
+        }
+      ]
+    }
+  ],
+  "strictEligibleMaps": 0,
+  "scored": false,
+  "trainingPerformed": false,
+  "deployable": false,
+  "validationWholeSeries": {
+    "before": {
+      "series": [
+        "[\"opendota\",\"1098185\"]",
+        "[\"opendota\",\"1098321\"]",
+        "[\"opendota\",\"1098673\"]",
+        "[\"opendota\",\"1099020\"]"
+      ],
+      "wholeSeries": 4,
+      "maps": 8
+    },
+    "after": {
+      "series": [
+        "[\"opendota\",\"1097359\"]",
+        "[\"opendota\",\"1098185\"]",
+        "[\"opendota\",\"1098321\"]",
+        "[\"opendota\",\"1098673\"]",
+        "[\"opendota\",\"1099020\"]"
+      ],
+      "wholeSeries": 5,
+      "maps": 10
+    }
+  },
+  "receiptSha256": {
+    "8810373935": "5de8e474f849536cfb2558469c4d8e47f90c4d3a88099be9ee89472feb5282ce",
+    "8810600432": "fa758a6eede2321b62be9d6c1907733d0e8b2c4ffbbd9f4c0a19ff7e592caa22",
+    "8810706519": "c142ac643b6779e83ee85ee65c7d801c43700a4948cc31fefa029b209dec9c15",
+    "stratz-8809802771": "56f13977bbd61d854a93e0fc3f336aed6bed2c18365f57f03f33aeb0fd66efc5",
+    "stratz-8810373935": "4f88fa9af887f50441cc5bf103417993941cb44cbd1acc3ade5736b6fea63bb6"
+  }
+}
