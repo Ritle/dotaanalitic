@@ -437,7 +437,7 @@ export async function runH2ScheduleCycle(organizers,runWatch=runLocalH2Watch) {
     }
     if (pages.some(row=>['section_changed','document_changed','review_event_page','review_layout','review_redirect'].includes(row.status)
       || row.linkedPageStatus==='review_event_page' || row.editionRouteStatus==='review_event_page'
-      || ['review_catalogue','review_layout'].includes(row.catalogueStatus))) {
+      || (row.status!=='watch_deadline_reached' && ['review_catalogue','review_layout'].includes(row.catalogueStatus)))) {
       return {exitCode,report:{...report,status:'organizer_review_required',readinessStatus:report.status}};
     }
     if (pages.some(row=>row.status==='watch_deadline_reached')) {

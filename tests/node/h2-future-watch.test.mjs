@@ -343,6 +343,11 @@ test('periodic readiness reports changed, unavailable and late organizer observa
     ...(key==='fissure-2027-january' && {catalogue:{status:'review_catalogue',firstCards:[{status:'capture_incomplete'}]}})}));
   assert.equal(captureFailure.exitCode,1);
   assert.equal(captureFailure.report.status,'organizer_check_incomplete');
+  const closedCard=await run(async(_dir,key)=>key==='fissure-2027-january'
+    ? {...row(key,'watch_deadline_reached'),catalogue:{status:'review_catalogue',firstCards:[{status:'window_closed'}]}}
+    : row(key,'section_unchanged'));
+  assert.equal(closedCard.exitCode,0);
+  assert.equal(closedCard.report.status,'organizer_window_closed');
   for (const [status,expected,code] of [['no_candidate','planned_capacity_possible',0],['review_layout','organizer_review_required',0],
     ['review_catalogue','organizer_review_required',0],['source_unavailable','organizer_check_incomplete',1]]) {
     const catalogue=await run(async(_dir,key)=>({...row(key,'section_unchanged'),

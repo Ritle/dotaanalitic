@@ -231,14 +231,21 @@ def check_fissure_catalogue(fetch):
         return dict(result, status="review_layout")
 
 
-def check_reviewed_fissure_card(row, review, fetch, read_card):
-    catalogue = check_fissure_catalogue(fetch)
-    row["catalogue"] = catalogue
+def check_reviewed_fissure_card(row, review, read_card):
+    catalogue = row["catalogue"]
     if not any(card["url"] == row["url"] for card in catalogue.get("candidates", [])):
         if catalogue["status"] in {"source_unavailable", "review_layout"}:
             return catalogue["status"]
         return "review_event_page"
-    row["observedSha256"] = digest(read_card(row["url"])[0])
+    if "firstCards" in catalogue:
+        card = next(card for card in catalogue["firstCards"] if card["url"] == row["url"])
+        if card["status"] == "window_closed":
+            return "watch_deadline_reached"
+        if card["status"] != "archived":
+            return "source_unavailable"
+        row["observedSha256"] = card["sourceSha256"]
+    else:
+        row["observedSha256"] = digest(read_card(row["url"])[0])
     if row["observedSha256"] != row["reviewedSha256"]:
         return "document_changed"
     if review.get("publication") == "complete_main_event" and catalogue["candidateCount"] == 1 and catalogue["unresolvedCount"] == 0:
@@ -289,17 +296,19 @@ def compare_pages(directory, fetch=fetch_page, *, keys=PAGES, read_edition=read_
         except (OSError, KeyError, TypeError, ValueError):
             row["status"] = "invalid_reference"
             continue
-        observed_cards = {}
-
         def read_card(address):
-            if address not in observed_cards:
-                body = fetch(address)
-                observed_cards[address] = (body, now())
-            return observed_cards[address]
+            body = fetch(address)
+            return body, now()
+
+        if key == "fissure-2027-january":
+            catalogue = check_fissure_catalogue(fetch)
+            if archive is not None:
+                catalogue["firstCards"] = capture_candidates(catalogue, archive, deadline, read_card, now)
+            row["catalogue"] = catalogue
 
         try:
             if event_card:
-                row["status"] = check_reviewed_fissure_card(row, review, fetch, read_card)
+                row["status"] = check_reviewed_fissure_card(row, review, read_card)
             else:
                 body = fetch(url)
                 row["observedSha256"] = digest(body)
@@ -316,17 +325,6 @@ def compare_pages(directory, fetch=fetch_page, *, keys=PAGES, read_edition=read_
             row["status"] = "source_unavailable"
         except ValueError:
             row["status"] = "review_layout" if "observedSha256" in row else "source_unavailable"
-        if key == "fissure-2027-january" and "catalogue" not in row:
-            row["catalogue"] = check_fissure_catalogue(fetch)
-        if archive is not None and "catalogue" in row:
-            catalogue = row["catalogue"]
-            catalogue["firstCards"] = capture_candidates(catalogue, archive, deadline, read_card, now)
-            if catalogue["status"] == "reviewed_candidate":
-                card = catalogue["firstCards"][0]
-                if card["status"] != "archived" or card["sourceSha256"] != row["reviewedSha256"]:
-                    catalogue["status"] = "review_catalogue"
-                    if card["status"] == "archived":
-                        row.update(status="document_changed", observedSha256=card["sourceSha256"])
         row["checkedAt"] = now().isoformat()
     return {"format": "h2-organizer-page-check-v1", "pages": rows}
 

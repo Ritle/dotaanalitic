@@ -134,6 +134,54 @@ class OrganizerPagesTest(unittest.TestCase):
         self.assertEqual(check(self.pages.__getitem__)["status"], "capture_incomplete")
         self.assertEqual(Path(first["sourcePath"]).read_bytes(), b"damaged")
 
+    def test_reviewed_card_uses_only_the_archive_observation_before_cutoff(self):
+        key = "fissure-2027-january"
+        card = FISSURE_EVENTS + "/test-event"
+        original = b"synthetic reviewed fixtures"
+        (self.directory / (key + ".source")).write_bytes(original)
+        (self.directory / (key + ".review.json")).write_text(json.dumps({
+            "key": key, "url": card, "publication": "complete_main_event", "sourceSha256": digest(original)
+        }))
+        self.pages[FISSURE_EVENTS] = catalogue({"liveUpcomingEvents": [
+            {"slug": "test-event", "discipline": "dota", "startDate": "2027-01-09", "endDate": "2027-01-17"}]})
+        self.pages[card] = original
+        earliest = datetime(2027, 1, 8, 10, tzinfo=timezone.utc)
+        clock = earliest
+        requests = []
+        archive = self.directory / "archives"
+
+        def capture(url):
+            requests.append(url)
+            return self.pages[url]
+
+        def check(fetch):
+            return compare_pages(self.directory, fetch, keys=[key], archive=archive,
+                                 deadline=earliest + timedelta(hours=1), now=lambda: clock)["pages"][0]
+
+        self.assertEqual(check(capture)["status"], "watch_deadline_reached")
+        self.assertEqual(requests, [FISSURE_EVENTS])
+        self.assertFalse(archive.exists())
+        clock = earliest - timedelta(milliseconds=1)
+
+        def crosses_cutoff(url):
+            nonlocal clock
+            if url == card:
+                clock = earliest
+            return capture(url)
+
+        self.assertEqual(check(crosses_cutoff)["status"], "watch_deadline_reached")
+        self.assertFalse(archive.exists())
+        clock = earliest - timedelta(seconds=1)
+        requests.clear()
+        still_current = check(capture)
+        self.assertEqual(still_current["catalogue"]["status"], "reviewed_candidate")
+        self.assertEqual(still_current["observedSha256"], still_current["catalogue"]["firstCards"][0]["sourceSha256"])
+        self.assertEqual(requests, [FISSURE_EVENTS, card])
+        self.pages[card] = b"revised schedule"
+        changed = check(capture)
+        self.assertEqual(changed["status"], "document_changed")
+        self.assertEqual(changed["observedSha256"], digest(self.pages[card]))
+
     def test_concurrent_first_card_publishes_one_complete_copy(self):
         archive = self.directory / "race"
         barrier = Barrier(2)
@@ -222,7 +270,7 @@ class OrganizerPagesTest(unittest.TestCase):
             requested.append(url)
             return self.pages[url]
         self.assertEqual(self.statuses(capture), ["section_unchanged", "invalid_reference"])
-        self.assertEqual(requested, [PAGES["fissure-2027-january"], FISSURE_EVENTS])
+        self.assertCountEqual(requested, [PAGES["fissure-2027-january"], FISSURE_EVENTS])
 
     def test_failed_or_redirected_page_does_not_hide_second_edition(self):
         for error, expected in [(URLError("timeout"), "source_unavailable"),
