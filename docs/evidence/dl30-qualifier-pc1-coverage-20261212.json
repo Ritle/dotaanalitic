@@ -1,0 +1,297 @@
+{
+  "format": "dl30-qualifier-pc1-coverage-v1",
+  "checkedAt": "2026-12-12T13:42:09.585Z",
+  "sourceControlModifiedAt": "2026-12-07T18:41:14.2483723Z",
+  "proofSha256": "a3533bf03af3253f393f74b79cfcc2b4d92c823d32d5101e65d91a59d26dd08e",
+  "sourceDatabase": "dota_analytics",
+  "archiveDatabase": "dota_dl30_descriptive_isolated",
+  "summary": {
+    "count": 161,
+    "comparison": {
+      "canonical_both_teams": 58,
+      "verified_qualifier": 103
+    },
+    "history": {
+      "all_slots": 54,
+      "isolated_only": 103,
+      "some_slots_unresolved": 4
+    },
+    "canonical": {
+      "absent": 103,
+      "completed_pro": 58
+    },
+    "isolated": {
+      "absent": 58,
+      "completed_pro": 103
+    },
+    "historySlots": 576
+  },
+  "regions": {
+    "22177": {
+      "count": 33,
+      "comparison": {
+        "canonical_both_teams": 26,
+        "verified_qualifier": 7
+      },
+      "history": {
+        "all_slots": 22,
+        "isolated_only": 7,
+        "some_slots_unresolved": 4
+      },
+      "canonical": {
+        "absent": 7,
+        "completed_pro": 26
+      },
+      "isolated": {
+        "absent": 26,
+        "completed_pro": 7
+      },
+      "historySlots": 256
+    },
+    "22178": {
+      "count": 35,
+      "comparison": {
+        "canonical_both_teams": 16,
+        "verified_qualifier": 19
+      },
+      "history": {
+        "all_slots": 16,
+        "isolated_only": 19
+      },
+      "canonical": {
+        "absent": 19,
+        "completed_pro": 16
+      },
+      "isolated": {
+        "absent": 16,
+        "completed_pro": 19
+      },
+      "historySlots": 160
+    },
+    "22179": {
+      "count": 28,
+      "comparison": {
+        "canonical_both_teams": 2,
+        "verified_qualifier": 26
+      },
+      "history": {
+        "all_slots": 2,
+        "isolated_only": 26
+      },
+      "canonical": {
+        "absent": 26,
+        "completed_pro": 2
+      },
+      "isolated": {
+        "absent": 2,
+        "completed_pro": 26
+      },
+      "historySlots": 20
+    },
+    "22180": {
+      "count": 33,
+      "comparison": {
+        "canonical_both_teams": 10,
+        "verified_qualifier": 23
+      },
+      "history": {
+        "all_slots": 10,
+        "isolated_only": 23
+      },
+      "canonical": {
+        "absent": 23,
+        "completed_pro": 10
+      },
+      "isolated": {
+        "absent": 10,
+        "completed_pro": 23
+      },
+      "historySlots": 100
+    },
+    "22193": {
+      "count": 32,
+      "comparison": {
+        "canonical_both_teams": 4,
+        "verified_qualifier": 28
+      },
+      "history": {
+        "all_slots": 4,
+        "isolated_only": 28
+      },
+      "canonical": {
+        "absent": 28,
+        "completed_pro": 4
+      },
+      "isolated": {
+        "absent": 4,
+        "completed_pro": 28
+      },
+      "historySlots": 40
+    }
+  },
+  "codeRevision": "8d4de85a",
+  "exclusionSha256": "c69135dcbcf9cb5ece0b71ac8b126d634f99795d67b6fde20d1fd210a56f1f61",
+  "rows": [
+    {"mapId":"9042613258","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154059","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9042629988","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154058","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9042638644","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154059","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9042668580","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154073","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9042709331","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154073","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9042767751","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154094","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9042774151","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154097","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9042812648","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154104","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9042812804","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154105","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9042820303","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154094","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9042842399","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154097","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9042843667","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154094","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9042886394","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154105","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9042896918","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154104","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9042906782","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154119","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9042976322","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154128","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9043083889","stageId":"22177","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154157","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9043084375","stageId":"22177","comparison":"canonical_both_teams","history":"some_slots_unresolved","canonicalState":"completed_pro","historySlots":9,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"unavailableSlots":[{"slot":2,"reason":"identity_unverified"}],"openDotaSeriesId":"1154159","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9043126774","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154119","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9043167637","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154128","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9043225127","stageId":"22177","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154157","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9043257029","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154128","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9043333722","stageId":"22177","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154157","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9043490716","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154278","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9043491206","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154279","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9043505756","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154286","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9043514337","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154292","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9043626445","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154279","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9043629189","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154292","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9043640925","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154278","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9043689027","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154286","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9043770170","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154279","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9043853604","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154404","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9043861491","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154406","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9043918889","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154404","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9043932530","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154406","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9043981409","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154404","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9044026620","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154456","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9044029713","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154462","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9044069909","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154462","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9044079652","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154456","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9044120955","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154456","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9044142502","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154496","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9044179832","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154496","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9044297450","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154530","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9044310790","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154532","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9044348833","stageId":"22177","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154536","excludedByMap":false,"excludedBySeries":true},
+    {"mapId":"9044362412","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154530","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9044377282","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154532","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9044382163","stageId":"22177","comparison":"canonical_both_teams","history":"some_slots_unresolved","canonicalState":"completed_pro","historySlots":9,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"unavailableSlots":[{"slot":1,"reason":"identity_unverified"}],"openDotaSeriesId":"1154541","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9044410709","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154530","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9044415770","stageId":"22177","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154536","excludedByMap":false,"excludedBySeries":true},
+    {"mapId":"9044455481","stageId":"22177","comparison":"canonical_both_teams","history":"some_slots_unresolved","canonicalState":"completed_pro","historySlots":9,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"unavailableSlots":[{"slot":129,"reason":"identity_unverified"}],"openDotaSeriesId":"1154541","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9044485567","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154536","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9044535417","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154559","excludedByMap":false,"excludedBySeries":true},
+    {"mapId":"9044540095","stageId":"22177","comparison":"canonical_both_teams","history":"some_slots_unresolved","canonicalState":"completed_pro","historySlots":9,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"unavailableSlots":[{"slot":129,"reason":"identity_unverified"}],"openDotaSeriesId":"1154541","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9044628872","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154577","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9044653942","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154582","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9044658446","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154559","excludedByMap":false,"excludedBySeries":true},
+    {"mapId":"9044721289","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154577","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9044744629","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154605","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9044759731","stageId":"22193","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154559","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9044797513","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154582","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9044918819","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154605","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045025616","stageId":"22177","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154645","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045027883","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154647","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045033331","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154651","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045039279","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154653","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045148475","stageId":"22177","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154645","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045155539","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154651","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045156188","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154653","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045250432","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154653","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045280553","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154746","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045360397","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154761","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045363885","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154764","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045418227","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154764","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045447446","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154761","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045460761","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154764","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045519815","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154801","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045530443","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154817","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045560595","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154817","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045576832","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154801","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045614575","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154847","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045617974","stageId":"22180","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154849","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045621751","stageId":"22178","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154801","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045622182","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154848","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045648434","stageId":"22180","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154849","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045650571","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154855","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045657439","stageId":"22193","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154847","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045758806","stageId":"22193","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154870","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045759194","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154871","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045762361","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154873","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045805305","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154880","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045816971","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154871","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045817374","stageId":"22193","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154870","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045823391","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154873","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045856041","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154891","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045856713","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154892","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045865531","stageId":"22193","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154870","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045884552","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154880","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045919163","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154892","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045952586","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154891","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9045969189","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154880","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045972816","stageId":"22180","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154912","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9045977964","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154914","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9046039966","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154891","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9046063457","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154914","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9046074705","stageId":"22180","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154912","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9046093181","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154942","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9046164850","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154954","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9046201495","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154942","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9046224100","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154914","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9046246965","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154973","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9046274635","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154954","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9046321923","stageId":"22177","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1154942","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9046346019","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1154973","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9046457851","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1155008","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9046546234","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155027","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9046548181","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155030","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9046563171","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1155008","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9046647438","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155027","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9046654198","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155030","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9046771209","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1155113","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9046835253","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1155113","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9046877435","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1155113","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9046915615","stageId":"22178","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1155113","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9047023606","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155190","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047031273","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155193","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047066644","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155193","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047073684","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155190","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047104877","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155190","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047166980","stageId":"22180","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1155215","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9047167446","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155216","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047220381","stageId":"22180","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1155215","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9047247493","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155216","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047262938","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155226","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047324044","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155226","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047376255","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155239","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9047381889","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155242","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047433930","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155226","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047499867","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155239","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9047502158","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155242","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047564967","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155285","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047565942","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155286","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047626471","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155242","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047684117","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155285","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047688683","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155286","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047821557","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155286","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9047976467","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155406","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9048094693","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155406","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9048543611","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155601","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9048596388","stageId":"22180","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155601","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9048737633","stageId":"22180","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1155652","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9048823435","stageId":"22180","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1155652","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9048874387","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155711","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9048930795","stageId":"22180","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1155652","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9048996951","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155711","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9049021991","stageId":"22180","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1155652","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9049138260","stageId":"22179","comparison":"verified_qualifier","history":"isolated_only","canonicalState":"absent","historySlots":0,"canonicalTeamSides":0,"isolatedState":"completed_pro","isolatedHistorySlots":0,"openDotaSeriesId":"1155711","excludedByMap":false,"excludedBySeries":false},
+    {"mapId":"9049278561","stageId":"22179","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1155850","excludedByMap":true,"excludedBySeries":true},
+    {"mapId":"9049414927","stageId":"22179","comparison":"canonical_both_teams","history":"all_slots","canonicalState":"completed_pro","historySlots":10,"canonicalTeamSides":2,"isolatedState":"absent","isolatedHistorySlots":0,"openDotaSeriesId":"1155850","excludedByMap":true,"excludedBySeries":true}
+  ]
+}
