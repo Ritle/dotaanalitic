@@ -35,17 +35,21 @@ def follow_up_event(prior):
                 batches=[dict(buildHypothesis=BUILD, batch=[group], headerIds=[], clockIds=[HISTORY])])
 
 
+def add_observations(report, builds, clocks):
+    for mid, header in report['headers'].items():
+        if header['serverBuild'] is not None:
+            record_evidence(builds, mid, header['serverBuild'])
+    for mid, clock in report['historicalClocks'].items():
+        record_evidence(clocks, mid, {field: clock[field] for field in ('parsedDateTime', 'statsDateTime')})
+
+
 def review():
     prior = read_pinned(*PRIOR)
     state = recovery_state(Path('.tools'))
     require(prior['sourcePinsSha256'] == state['sourcePinsSha256'], 'H3 corpus changed')
     event = follow_up_event(prior)
     builds, clocks = state['builds'], state['clocks']
-    for mid, header in prior['headers'].items():
-        if header['serverBuild'] is not None:
-            record_evidence(builds, mid, header['serverBuild'])
-    for mid, clock in prior['historicalClocks'].items():
-        record_evidence(clocks, mid, {field: clock[field] for field in ('parsedDateTime', 'statsDateTime')})
+    add_observations(prior, builds, clocks)
     require(builds.get(TARGET) == builds.get(HISTORY) == BUILD and HISTORY not in clocks,
             'History build or clock already differs')
 
@@ -62,20 +66,21 @@ def review():
     membership = state['membership']
     require(reviewed['valveMembership'] == membership[SERIES]
             and reviewed['valveMembership']['status'] == 'complete_map_list', 'Birmingham series changed')
-    training = {}
-    for row in state['targets']:
-        if row['window'] == 'train':
-            training.setdefault(row['series'], set()).add(row['id'])
-
-    def totals(rows):
-        return covered_map_count(training, membership, {mid for mid, row in rows.items() if row['complete']})
-
-    previous = totals(before)
+    previous = training_whole_series(state, before)
     require(previous == prior['trainingWholeSeries']['after'], 'Training coverage baseline differs')
-    report['trainingWholeSeries'] = dict(before=previous, after=totals(after))
+    report['trainingWholeSeries'] = dict(before=previous, after=training_whole_series(state, after))
     report['receiptSha256'] = hashes
     report['nextBirmingham'] = next_birmingham_batches(state, after, read_pinned(*BIRMINGHAM_LOCATORS))
     return report
+
+
+def training_whole_series(state, rows):
+    groups = {}
+    for row in state['targets']:
+        if row['window'] == 'train':
+            groups.setdefault(row['series'], set()).add(row['id'])
+    ready = {mid for mid, row in rows.items() if row['complete']}
+    return covered_map_count(groups, state['membership'], ready)
 
 
 if __name__ == '__main__':
