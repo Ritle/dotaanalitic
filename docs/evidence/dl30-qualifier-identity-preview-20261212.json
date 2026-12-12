@@ -1,0 +1,122 @@
+{
+  "format": "dl30-qualifier-identity-preview-v1",
+  "reviewedAt": "2026-12-12T14:04:11.043Z",
+  "accounts": [
+    {
+      "policy": "reviewed-current-accounts-v1",
+      "accountId": "908254231",
+      "steam64": "76561198868519959",
+      "alias": "hairo~~",
+      "source": {
+        "reportSha256": "73293938152d9d1855117ceea892fe2469df8cdb119aace13602244480c32500",
+        "payloadSha256": "d7d75fae5443ce360d75746564dd8c30433888b1b06d0211ddbeb36a964f7b0d",
+        "url": "https://api.opendota.com/api/proPlayers",
+        "knownAt": "2026-12-05T17:19:28.470Z",
+        "fetchedAt": "2026-12-05T17:19:28.470Z"
+      }
+    },
+    {
+      "policy": "reviewed-current-profile-v1",
+      "accountId": "323266527",
+      "steam64": "76561198283532255",
+      "alias": "t10",
+      "source": {
+        "reportSha256": "593bed055022eefb745ec18ccc4347084cd7c9645bd8f4ba8f396f5f744ebc77",
+        "payloadSha256": "41e505025679278694f84be8bd4b086556fd61212a0cce452315f349b12e489f",
+        "url": "https://api.opendota.com/api/players/323266527",
+        "knownAt": "2026-12-12T14:03:11.979Z",
+        "fetchedAt": "2026-12-12T14:03:11.979Z"
+      }
+    }
+  ],
+  "profileAliasBasis": {
+    "accountId": "323266527",
+    "field": "personaname",
+    "professionalName": null
+  },
+  "sharedCatalogue": {
+    "head": {
+      "indexSha256": "31c9a228c3880e44cd284e86f4d7bc864d9c141cacbe3fa82eb72fd3bbe9da6d",
+      "name": "dota-team-player-catalogue-55bf1760f71690095feca4010f3dfe4465ddac979c975ed95838bd569a2d932b.json",
+      "sha256": "55bf1760f71690095feca4010f3dfe4465ddac979c975ed95838bd569a2d932b",
+      "publishedAt": "2026-12-10T00:01:25.144Z",
+      "originDigests": {
+        "pc1": "957d7c7ba9a54cce37649e8275377d0e03d6ed44ee3ef33faf82fa1e9a0da78e",
+        "pc2": "f7ce16149d07da228368fd47234d6bb3509d39f419abbf5c57a40ed14a8e4a7b"
+      }
+    },
+    "players": 679,
+    "sources": [
+      {
+        "origin": "pc1",
+        "observedAt": "2026-12-05T21:40:25.264Z",
+        "capturedAt": null,
+        "identityRevision": "1424"
+      },
+      {
+        "origin": "pc2",
+        "observedAt": "2026-12-10T00:01:24.208Z",
+        "capturedAt": null,
+        "identityRevision": "1477"
+      }
+    ],
+    "matches": [
+      {
+        "accountId": "908254231",
+        "observations": [],
+        "linkedAccounts": []
+      },
+      {
+        "accountId": "323266527",
+        "observations": [],
+        "linkedAccounts": []
+      }
+    ]
+  },
+  "remotePreview": {
+    "postgresCode": "42501",
+    "status": "unavailable"
+  },
+  "pc1Preview": {
+    "sourceControlModifiedAt": "2026-12-07T18:41:14.2483723Z",
+    "plans": [
+      {
+        "accountId": "908254231",
+        "status": "ready",
+        "identityRevision": "1458",
+        "fingerprint": "0c354bbaf29184e47b77b9ad09c787db9eca309b40587dbed234523b94514d7d",
+        "rows": [
+          {
+            "accountId": "908254231",
+            "steam64": "76561198868519959",
+            "alias": "hairo~~",
+            "playerId": null,
+            "action": "create",
+            "accountEvidencePresent": false,
+            "aliasEvidencePresent": false,
+            "reasons": []
+          }
+        ]
+      },
+      {
+        "accountId": "323266527",
+        "status": "ready",
+        "identityRevision": "1458",
+        "fingerprint": "e4c6224e99d7f113095b10b2a10c8327972f9d0d4f57a5b60952ebb10472c904",
+        "rows": [
+          {
+            "accountId": "323266527",
+            "steam64": "76561198283532255",
+            "alias": "t10",
+            "playerId": null,
+            "action": "create",
+            "accountEvidencePresent": false,
+            "aliasEvidencePresent": false,
+            "reasons": []
+          }
+        ]
+      }
+    ]
+  },
+  "identityWrites": 0
+}
