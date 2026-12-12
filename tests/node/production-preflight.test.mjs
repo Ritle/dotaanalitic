@@ -103,3 +103,34 @@ test('role provider configuration is validated and must be forwarded to the API 
   rendered.services.api.environment={ROLE_PROFILES_ENABLED:'true',STRATZ_API_TOKEN:selected.STRATZ_API_TOKEN};
   assert.equal(productionComposeChecks(rendered,selected).find(c=>c.name==='Compose role providers')?.ok,true);
 });
+
+test('enabled shared services use the selected URLs, separate registry readers and a common OpenDota quota', () => {
+  const shared = 'postgresql://schedule:synthetic@schedule.internal/schedule';
+  const apiRegistry = 'postgresql://api:synthetic@registry.internal/research';
+  const workerRegistry = 'postgresql://worker:synthetic@registry.internal/research';
+  const openDota = {OPENDOTA_API_KEY:'synthetic-opendota', OPENDOTA_RPM_BUDGET:'20',
+    OPENDOTA_DAILY_BUDGET:'900', OPENDOTA_MONTHLY_BUDGET:'12000'};
+  const selected = {...valid, ...openDota, PANDASCORE_SHARED_DATABASE_URL:shared, RESEARCH_DATABASE_URL:apiRegistry,
+    BO3_MONITOR_REGISTRY_URL:workerRegistry, RANKED_PRACTICE_ENABLED:'true'};
+  const api = {...openDota, PANDASCORE_SHARED_DATABASE_URL:shared, RESEARCH_DATABASE_URL:apiRegistry, RANKED_PRACTICE_ENABLED:'true'};
+  const worker = {...openDota, PANDASCORE_SHARED_DATABASE_URL:shared, RESEARCH_DATABASE_URL:workerRegistry};
+  const rendered = {services:{api:{environment:api}, worker:{environment:worker}}};
+  const result = name => productionComposeChecks(rendered,selected).find(c=>c.name===name)?.ok;
+  for (const name of ['Compose shared schedule','Compose research registry','Compose ranked practice','Compose OpenDota quota']) {
+    assert.equal(result(name),true,name);
+  }
+  delete api.PANDASCORE_SHARED_DATABASE_URL;
+  worker.RESEARCH_DATABASE_URL = apiRegistry;
+  worker.OPENDOTA_DAILY_BUDGET = '2000';
+  delete api.RANKED_PRACTICE_ENABLED;
+  for (const name of ['Compose shared schedule','Compose research registry','Compose ranked practice','Compose OpenDota quota']) {
+    assert.equal(result(name),false,name);
+  }
+  const invalidUrl = 'https://synthetic-private.example/schedule';
+  const checks = productionEnvironmentChecks({...selected, PANDASCORE_SHARED_DATABASE_URL:invalidUrl},
+    {RESEARCH_DATABASE_URL:workerRegistry});
+  assert.equal(checks.find(c=>c.name==='Env:PANDASCORE_SHARED_DATABASE_URL')?.ok,false);
+  assert.equal(checks.find(c=>c.name==='Environment overrides')?.ok,false);
+  assert(!JSON.stringify(checks).includes(invalidUrl));
+  assert.equal(productionEnvironmentChecks({...selected, RANKED_PRACTICE_ENABLED:'yes'},{}).find(c=>c.name==='Ranked practice mode')?.ok,false);
+});

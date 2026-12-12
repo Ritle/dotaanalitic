@@ -57,6 +57,7 @@ jobs:
         shell: bash
         run: |
           unset DATABASE_URL POSTGRES_DB POSTGRES_USER POSTGRES_PASSWORD SITE_HOST WEB_ORIGIN AUTH_COOKIE_SECRET PANDASCORE_API_TOKEN OPENDOTA_API_KEY OPENDOTA_RPM_BUDGET OPENDOTA_DAILY_BUDGET OPENDOTA_MONTHLY_BUDGET
+          unset PANDASCORE_SHARED_DATABASE_URL RESEARCH_DATABASE_URL BO3_MONITOR_REGISTRY_URL RANKED_PRACTICE_ENABLED ROLE_PROFILES_ENABLED STRATZ_API_TOKEN
           task_envfile=$(mktemp)
           trap 'rm -f -- "$task_envfile"' EXIT
           cat > "$task_envfile" <<'SYNTHETIC_ENV'
@@ -70,6 +71,18 @@ jobs:
           DATABASE_URL=postgresql://owner:synthetic-production-password@postgres:5432/dota
           AUTH_COOKIE_SECRET=synthetic-cookie-key-at-least-thirty-two-characters
           PANDASCORE_API_TOKEN=synthetic-provider-token
+          SYNTHETIC_ENV
+          node scripts/preflight.mjs --production --strict --env-file "$task_envfile" --json
+          cat >> "$task_envfile" <<'SYNTHETIC_ENV'
+          PANDASCORE_SHARED_DATABASE_URL=postgresql://schedule_reader:synthetic@shared-schedule.internal:5432/schedule
+          RESEARCH_DATABASE_URL=postgresql://api_reader:synthetic@shared-registry.internal:5432/research
+          BO3_MONITOR_REGISTRY_URL=postgresql://worker_reader:synthetic@shared-registry.internal:5432/research
+          RANKED_PRACTICE_ENABLED=true
+          STRATZ_API_TOKEN=synthetic-stratz-token
+          OPENDOTA_API_KEY=synthetic-opendota-key
+          OPENDOTA_RPM_BUDGET=20
+          OPENDOTA_DAILY_BUDGET=1000
+          OPENDOTA_MONTHLY_BUDGET=12000
           SYNTHETIC_ENV
           node scripts/preflight.mjs --production --strict --env-file "$task_envfile" --json
       - run: node scripts/migrate.mjs

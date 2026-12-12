@@ -22,6 +22,18 @@ Checkpoint2026-11-04: [production preflight](S4_03_V1_DEPLOYMENT_PREFLIGHT.md) �
 4. Запустить `docker compose --env-file .env.production -f compose.production.yaml up -d --build` и проверить состояние контейнеров через `docker compose ... ps`. `https://SITE_HOST/health` проверяет процесс API, `https://SITE_HOST/ready` проверяет доступность основной БД. Compose проверяет `/ready` каждые 15 секунд и отмечает API как `unhealthy` после трёх ошибок подряд за пределами периода запуска. Код 503 в `/ready` отражает сбой текущей проверки, код 200 возвращается после первого успешного запроса.
 5. Owner создаётся CLI: `docker compose --env-file .env.production -f compose.production.yaml run --rm api node apps/api/dist/modules/auth/owner-cli.js create` в интерактивном терминале; не seed-ить пароль миграцией. Аналогично `reset --login YOUR_LOGIN` отзывает все сессии. Задать случайный AUTH_COOKIE_SECRET >=32 символов и HTTPS WEB_ORIGIN; preflight проверяет оба условия.
 
+### Общие источники в production Compose
+
+| Параметр в `.env.production` | Кто получает | Назначение |
+|---|---|---|
+| `PANDASCORE_SHARED_DATABASE_URL` | API и worker | Первая страница расписания и общий счётчик квоты PandaScore. Следующие страницы и заявки турниров используют токен PandaScore. |
+| `RESEARCH_DATABASE_URL` | API | Чтение общего каталога, исследовательских отчётов и архивов истории. |
+| `BO3_MONITOR_REGISTRY_URL` | Worker как `RESEARCH_DATABASE_URL` | Отдельное подключение фонового сбора BO3 к реестру. |
+| `RANKED_PRACTICE_ENABLED` | API | Включает загрузку рейтинговой практики. Для STRATZ задайте `STRATZ_API_TOKEN`. |
+| `OPENDOTA_API_KEY` и `OPENDOTA_*_BUDGET` | API и worker | Один ключ и одинаковые бюджеты для клиентов OpenDota, использующих общую квоту. |
+
+Пустые адреса означают локальные источники по умолчанию. Загрузка рейтинговой практики по умолчанию выключена. Адреса общих БД должны быть доступны из контейнеров. Адрес `127.0.0.1` внутри контейнера указывает на сам контейнер. Preflight сверяет выбранные значения с отрисованной конфигурацией и выводит только результат проверки. [Шаблон окружения](../.env.production.example)
+
 ## Backup
 
 Для текущего Windows/localhost окружения доступен отдельный [native PostgreSQL16 drill](S4_V1_BACKUP_RESTORE.md): `pnpm backup:verify --pg-bin .tools/pgsql/bin --bundle .tools/v1-frozen-runtime`. Он восстанавливает свежую копию только в новую временную базу, сверяет данные/bundles и отзывает сессии в копии. Это не исполнение Docker-скриптов ниже и не offsite backup.

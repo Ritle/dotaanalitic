@@ -5,6 +5,9 @@ import {domainToASCII,fileURLToPath} from 'node:url';
 import {parseEnv,parseArgs} from 'node:util';
 const placeholder=value=>!value?.trim()||/replace-this|change-me|placeholder/i.test(value);
 const safeToken=value=>!value?.trim()||/^[!-~]{1,4096}$/.test(value.trim());
+const openDotaBudgets=[['OPENDOTA_RPM_BUDGET',45,45],['OPENDOTA_DAILY_BUDGET',2000,3000],['OPENDOTA_MONTHLY_BUDGET',45000,45000]];
+const sharedDatabaseKeys=['PANDASCORE_SHARED_DATABASE_URL','RESEARCH_DATABASE_URL','BO3_MONITOR_REGISTRY_URL'];
+const optionalPostgresUrl=value=>!value || (URL.canParse(value)&&['postgres:','postgresql:'].includes(new URL(value).protocol));
 export function productionEnvironmentChecks(values,ambient){
   const checks=[],add=(name,ok,detail,mandatory=true)=>checks.push({name,ok:!!ok,detail,mandatory});
   for(const key of ['DATABASE_URL','POSTGRES_DB','POSTGRES_USER','POSTGRES_PASSWORD'])
@@ -24,14 +27,18 @@ export function productionEnvironmentChecks(values,ambient){
   add('Production mode',!values.NODE_ENV||values.NODE_ENV==='production','NODE_ENV в выбранном файле должен быть production, если задан.');
   add('PandaScore token syntax',safeToken(values.PANDASCORE_API_TOKEN),'Настроенный токен должен быть допустимым server-side header.');
   add('Role profiles mode',values.ROLE_PROFILES_ENABLED===undefined||['true','false'].includes(values.ROLE_PROFILES_ENABLED),'ROLE_PROFILES_ENABLED допускает только true или false; default false.');
+  add('Ranked practice mode',['true','false'].includes(values.RANKED_PRACTICE_ENABLED||'false'),'RANKED_PRACTICE_ENABLED допускает true или false. Пустое значение выключает сбор.');
+  for(const key of sharedDatabaseKeys)
+    add('Env:'+key,optionalPostgresUrl(values[key]),'Нужен адрес PostgreSQL или пустое значение.');
   add('STRATZ token syntax',safeToken(values.STRATZ_API_TOKEN?.trim().replace(/^Bearer\s+/i,'')),'Ключ STRATZ должен быть допустимым server-side header.');
-  add('PandaScore configured',!!values.PANDASCORE_API_TOKEN?.trim(),'Без токена новое расписание недоступно; сохранённые данные продолжают читаться.',false);
+  add('PandaScore configured',!!(values.PANDASCORE_API_TOKEN?.trim()||values.PANDASCORE_SHARED_DATABASE_URL),'Для свежей первой страницы нужен общий источник расписания или токен PandaScore.',false);
   add('OpenDota key syntax',safeToken(values.OPENDOTA_API_KEY),'Настроенный ключ должен быть допустимым server-side header.');
-  for(const [key,fallback,max] of [['OPENDOTA_RPM_BUDGET',45,45],['OPENDOTA_DAILY_BUDGET',2000,3000],['OPENDOTA_MONTHLY_BUDGET',45000,45000]]){
-    const n=Number(values[key]||fallback);add('Budget:'+key,Number.isInteger(n)&&n>=1&&n<=max,'Бюджет должен соответствовать допустимому диапазону текущего worker.');
+  for(const [key,fallback,max] of openDotaBudgets){
+    const n=Number(values[key]||fallback);add('Budget:'+key,Number.isInteger(n)&&n>=1&&n<=max,'Бюджет должен соответствовать допустимому диапазону API и worker.');
   }
   const keys=['DATABASE_URL','POSTGRES_DB','POSTGRES_USER','POSTGRES_PASSWORD','SITE_HOST','WEB_ORIGIN','AUTH_COOKIE_SECRET',
-    'PANDASCORE_API_TOKEN','ROLE_PROFILES_ENABLED','STRATZ_API_TOKEN','OPENDOTA_API_KEY','OPENDOTA_RPM_BUDGET','OPENDOTA_DAILY_BUDGET','OPENDOTA_MONTHLY_BUDGET'];
+    'PANDASCORE_API_TOKEN','ROLE_PROFILES_ENABLED','RANKED_PRACTICE_ENABLED','STRATZ_API_TOKEN','OPENDOTA_API_KEY',
+    ...sharedDatabaseKeys,...openDotaBudgets.map(([key])=>key)];
   const conflicts=keys.filter(key=>values[key]!==undefined&&ambient[key]!==undefined&&ambient[key]!==values[key]);
   add('Environment overrides',conflicts.length===0,conflicts.length?'Переменные процесса отличаются от выбранного файла: '+conflicts.join(', '):'Выбранный файл не перекрыт другим окружением.');
   return checks;
@@ -50,12 +57,21 @@ export function productionComposeChecks(config,values){
   add('Compose API auth',env('api').NODE_ENV==='production'&&env('api').WEB_ORIGIN===values.WEB_ORIGIN&&env('api').AUTH_COOKIE_SECRET===values.AUTH_COOKIE_SECRET,
     'API должен получить production mode, origin и постоянный cookie secret.');
   add('Compose schedule provider',(env('api').PANDASCORE_API_TOKEN??'')===(values.PANDASCORE_API_TOKEN??''),'API должен получить выбранный PandaScore token, если настроен.');
+  const optionalValueMatches=(service,key,source=key)=>(env(service)[key]??'')===(values[source]??'');
+  add('Compose shared schedule',['api','worker'].every(service=>optionalValueMatches(service,'PANDASCORE_SHARED_DATABASE_URL')),
+    'API и worker должны получить один адрес общего расписания и квоты.');
+  add('Compose research registry',optionalValueMatches('api','RESEARCH_DATABASE_URL')&&
+    optionalValueMatches('worker','RESEARCH_DATABASE_URL','BO3_MONITOR_REGISTRY_URL'),
+    'API и worker должны получить свои подключения к общему реестру.');
+  add('Compose ranked practice',(env('api').RANKED_PRACTICE_ENABLED??'false')===(values.RANKED_PRACTICE_ENABLED||'false'),
+    'API должен получить выбранный режим рейтинговой практики.');
   add('Compose role providers',(env('api').ROLE_PROFILES_ENABLED??'false')===(values.ROLE_PROFILES_ENABLED??'false')&&
     (env('api').STRATZ_API_TOKEN??'')===(values.STRATZ_API_TOKEN??''),'API должен получить выбранные настройки профилей ролей.');
-  add('Compose worker provider',env('worker').OPENDOTA_BASE_URL==='https://api.opendota.com/api'&&
-    (env('worker').OPENDOTA_API_KEY??'')===(values.OPENDOTA_API_KEY??'')&&
-    [['OPENDOTA_RPM_BUDGET',45],['OPENDOTA_DAILY_BUDGET',2000],['OPENDOTA_MONTHLY_BUDGET',45000]].every(([k,d])=>Number(env('worker')[k]||d)===Number(values[k]||d)),
-    'Worker должен получить разрешённый OpenDota endpoint, выбранный ключ и бюджеты.');
+  add('Compose worker provider',env('worker').OPENDOTA_BASE_URL==='https://api.opendota.com/api',
+    'Worker должен получить разрешённый адрес OpenDota.');
+  add('Compose OpenDota quota',['api','worker'].every(service=>optionalValueMatches(service,'OPENDOTA_API_KEY')&&
+    openDotaBudgets.every(([key,fallback])=>Number(env(service)[key]||fallback)===Number(values[key]||fallback))),
+    'API и worker должны получить выбранный ключ и одинаковые бюджеты OpenDota.');
   add('Compose web host',env('web').SITE_HOST===values.SITE_HOST,'Caddy должен получить выбранный SITE_HOST.');
   return checks;
 }
