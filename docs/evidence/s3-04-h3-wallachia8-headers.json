@@ -1,0 +1,1053 @@
+{
+  "format": "h3-wallachia8-header-batch-v1",
+  "scope": "exposed_development_only",
+  "inputs": {
+    "docs/evidence/s3-04-h3-validation-calibration-queue.json": "5da2952effb8bfae98e41d9822dda4c14a5615f3cab763826885fcde9947e7cd",
+    "docs/evidence/s3-04-h3-bracket-request-plan.json": "36a082c5d45504ffbe1f372410f81c226ef8e43b62cfc0eb8bd49260b16f6cda",
+    "docs/evidence/s3-04-h3-event-patch-coverage.json": "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7",
+    "docs/evidence/s3-04-h3-ewc-calibration-batch.json": "2ee6d875c890121cb0be8a3706f8306f342e631c5697e7b34c91a80ad9242931",
+    "docs/evidence/s3-04-h3-dreamleague-6788-batch.json": "53376d0519e314ea4d68e526f8f6f8a7b7ac752425c171b9f824080cee02da05",
+    "docs/evidence/s3-04-h3-dreamleague-6789-batch.json": "7c820d7d0f3684aa77b61991c53600db8fa5657847a6239a985c4cdc4d6d4359",
+    "docs/evidence/s3-04-h3-dreamleague-two-series.json": "272c5b088c4194d9d708feebf2ef527ef8d20e30c1b5072893671c68f6affb16",
+    "docs/evidence/s3-04-h3-first-batches.json": "0e3e4c1acb1a232efe0aebea6db433abfb94ddff72f7bfdac2e1d88991c94a60",
+    "docs/evidence/s3-04-h3-second-batches.json": "983ce97da3b80a76b44e97fc6371a1e65fb9d70bdd0a95aa90ead444ecff9d62",
+    "docs/evidence/s3-04-h3-birmingham-6726.json": "06448fd509b354a45b2d7d9e7eb66b4dd89a25af9a441f59aeff84631e4423c2",
+    "docs/evidence/s3-04-h3-birmingham-evening.json": "26d1681ce1e4b3c9e0a47e1474afd8e67b35202d341c0d55141935764ca02686",
+    "docs/evidence/s3-04-h3-wallachia-three-series.json": "dd4e6a4d31e0c2691465dd32a35531abfae41ed4aed181c9c1da3e0520ae6f21",
+    "docs/evidence/s3-04-h3-dreamleague-validation-batch.json": "cd12d69d6088b93d8ec81eec9b975e1cc51b7ee8e05c744cedaed27466ea9cc1",
+    ".tools/h3-6726-client.json": "f393068563e8d89c26b1a7c66513496addbe18457cff280de7c37dc83daa91b7",
+    ".tools/h3-gqueue-brackets/sources.json": "23b0ddf9faf6b318b2ca0805a86ce25ae1f412c58c1a7069a964806f1803ea21",
+    ".tools/h3-6726-queue-locators.json": "8f49512ac5fdb69b8f06ab7f0d99e975cc814e2294521e5143063a8a7c6b33be",
+    ".tools/h3-gqueue-locators.json": "35a4fa23e099d597026e27f442f387c1f4ac8042df750de55531ba331a070055",
+    "docs\\evidence\\s3-04-h3-receipt-recovery.json": "e06d44fe1a94b1f7442084aca62a2fb4881dab633dd95ce6183fd273a261c7f4",
+    ".tools/h2-membership-valve-20261123/19422.json": "6f72351bda90ce451ba05f45e2743ab7354be378c2f7587d1336ee446f901b98",
+    "docs\\evidence\\s3-04-h3-birmingham-6725-batch.json": "6c889d3bb506353d7e332a0ad76c0532c57fe241d9c13b4d4b020ecb093af6a5",
+    "docs\\evidence\\s3-04-h3-birmingham-1078322.json": "0c8790f6aaf3b8d18201cff0be0a8e69c8acc152bf517bae4f22ac6a455945ab",
+    "docs\\evidence\\s3-04-h3-birmingham-1080543.json": "e8a52d897777b1fd750b141503b580c403fbe0ae24c8347f511e3738abdddb18",
+    ".tools/h3-gqueue-brackets/19543.json": "89e9b239e4d846e0a664be99bb469b8272027bc2d5f9ba93190954381e805d56"
+  },
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "receiptSha256": {
+    "8780224945": "566916bf0259d05cd06724205b3c7ae9cfa44daef912e187d4da191932f90f72",
+    "8778045350": "5287d39e5a1ffb0b12aeea777467b6eef8d205a3d4806e509c50e117a99d0f9d",
+    "8779006190": "65751711c58983e8af8a6aafcab546169999a595322f8e4a89b13c9cb75b29ac",
+    "8780159415": "65600fc8f3d3c14097d367ec85bc4a7a0e8ad41963ab1dd8d92b5ee112490a6a",
+    "8781669218": "7cfd4fe0963ad8e6617776837b12a9294819422c78c9ee0006ec94a3da12cc54",
+    "8781808385": "6936d38024c27123ca0fe6758600ed9614a8f134a2a253b166a42782d5cd7605",
+    "8782870472": "7535928e9d22d2027d38c58473cc515468e4f7478f14066f896af6711529760a",
+    "8783006717": "d4e08bff43b2a782e9d018a0dbd50f9f02e492b02239ffe093d334b45947622b"
+  },
+  "headers": {
+    "8780224945": {
+      "source": "capture",
+      "url": "http://replay191.valve.net/570/8780224945_2085050209.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-12T20:37:55.034251+00:00",
+      "attempts": [
+        {
+          "url": "http://replay191.valve.net/570/8780224945_2085050209.dem.bz2",
+          "at": "2026-12-12T20:37:52.994778+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "c2e1147dafc4cfaa3ca7416f9da00300849fefc500e8ea98c5ad7454a88923f3",
+      "serverBuild": "6773"
+    },
+    "8778045350": {
+      "source": "capture",
+      "url": "http://replay191.valve.net/570/8778045350_587344577.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-12T20:37:57.049649+00:00",
+      "attempts": [
+        {
+          "url": "http://replay191.valve.net/570/8778045350_587344577.dem.bz2",
+          "at": "2026-12-12T20:37:55.129804+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "76a7953ce261b9d871395304007c6ed6888c0410e136119736ad1ec6fd5c7331",
+      "serverBuild": "6772"
+    },
+    "8779006190": {
+      "source": "capture",
+      "url": "http://replay193.valve.net/570/8779006190_1411223926.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-12T20:37:57.880112+00:00",
+      "attempts": [
+        {
+          "url": "http://replay193.valve.net/570/8779006190_1411223926.dem.bz2",
+          "at": "2026-12-12T20:37:57.143699+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "63070d6640c61b43f468ebec1158ba532829a2f83e7d4500a8db01dfa1c887ed",
+      "serverBuild": "6772"
+    },
+    "8780159415": {
+      "source": "capture",
+      "url": "http://replay191.valve.net/570/8780159415_702194923.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-12T20:37:59.149540+00:00",
+      "attempts": [
+        {
+          "url": "http://replay191.valve.net/570/8780159415_702194923.dem.bz2",
+          "at": "2026-12-12T20:37:57.982106+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "c9c8b222cda54896952227c69383da631cda59d04c82a9b1d2b5fc97a569252f",
+      "serverBuild": "6773"
+    },
+    "8781669218": {
+      "source": "capture",
+      "url": "http://replay191.valve.net/570/8781669218_1015986943.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-12T20:37:59.906022+00:00",
+      "attempts": [
+        {
+          "url": "http://replay191.valve.net/570/8781669218_1015986943.dem.bz2",
+          "at": "2026-12-12T20:37:59.248527+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "2f4ee78dc614c63ebe998470eaf33849e9c62c1d57cab5ed4eda0c9a43158e4b",
+      "serverBuild": "6774"
+    },
+    "8781808385": {
+      "source": "capture",
+      "url": "http://replay193.valve.net/570/8781808385_1804385864.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-12T20:38:00.822103+00:00",
+      "attempts": [
+        {
+          "url": "http://replay193.valve.net/570/8781808385_1804385864.dem.bz2",
+          "at": "2026-12-12T20:38:00.004310+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "c3399e82724e08dc4be17c889f8f1ab0915a714ee197fab9d7ad3cbff21fabbc",
+      "serverBuild": "6774"
+    },
+    "8782870472": {
+      "source": "capture",
+      "url": "http://replay193.valve.net/570/8782870472_851888752.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-12T20:38:02.237490+00:00",
+      "attempts": [
+        {
+          "url": "http://replay193.valve.net/570/8782870472_851888752.dem.bz2",
+          "at": "2026-12-12T20:38:00.919741+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "02e7efaa331d67868b9722f8747b23feb15b9fd9e06abe1ece74d1c53c441504",
+      "serverBuild": "6774"
+    },
+    "8783006717": {
+      "source": "capture",
+      "url": "http://replay191.valve.net/570/8783006717_251285006.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-12T20:38:03.112484+00:00",
+      "attempts": [
+        {
+          "url": "http://replay191.valve.net/570/8783006717_251285006.dem.bz2",
+          "at": "2026-12-12T20:38:02.332538+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "5a24cd851d3c75d5dd05eccebf284162577e00bfdee70d9f5b2aef27d13ebf3c",
+      "serverBuild": "6774"
+    }
+  },
+  "targetSeries": [
+    {
+      "seriesKey": "[\"opendota\",\"1089794\"]",
+      "valveMembership": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1089794",
+        "nodeId": 11,
+        "bestOf": 3,
+        "sourceMapIds": [
+          "8782870472",
+          "8783006717"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      },
+      "targets": [
+        {
+          "matchId": "8782870472",
+          "startedAtUs": "1776950571000000",
+          "serverBuild": "6774",
+          "clientProfileAvailable": false,
+          "plannedHistoryId": "8780224945",
+          "plannedHistoryBuild": "6773",
+          "history": {
+            "timely": {
+              "historyIds": [],
+              "pairs": {
+                "radiantAlly": 0,
+                "direAlly": 0,
+                "opposing": 0
+              },
+              "heroesWithKills": [
+                0,
+                0
+              ],
+              "covered": false
+            },
+            "knownBuildUpperBound": {
+              "historyIds": [
+                "8781669218",
+                "8781808385"
+              ],
+              "pairs": {
+                "radiantAlly": 1,
+                "direAlly": 0,
+                "opposing": 2
+              },
+              "heroesWithKills": [
+                3,
+                1
+              ],
+              "covered": false
+            },
+            "sameEventUpperBound": {
+              "historyIds": [
+                "8775954888",
+                "8775954955",
+                "8776009613",
+                "8776019262",
+                "8776077999",
+                "8776094912",
+                "8776157596",
+                "8776170934",
+                "8776236178",
+                "8776238601",
+                "8776302295",
+                "8776345901",
+                "8776380784",
+                "8776432038",
+                "8776484403",
+                "8776543835",
+                "8776583882",
+                "8776664516",
+                "8776679266",
+                "8776815882",
+                "8777432261",
+                "8777439091",
+                "8777492128",
+                "8777495739",
+                "8777560892",
+                "8777570720",
+                "8777630244",
+                "8777652578",
+                "8777714725",
+                "8777738576",
+                "8777800049",
+                "8777838108",
+                "8777936470",
+                "8777955132",
+                "8778074211",
+                "8778162915",
+                "8778168822",
+                "8778252071",
+                "8778254726",
+                "8778849866",
+                "8778849893",
+                "8778896415",
+                "8778912772",
+                "8778945001",
+                "8778960929",
+                "8779004984",
+                "8779057857",
+                "8779067796",
+                "8779123262",
+                "8779155491",
+                "8779214847",
+                "8779265864",
+                "8779297009",
+                "8779372774",
+                "8779396380",
+                "8779478244",
+                "8779491334",
+                "8779574003",
+                "8779581832",
+                "8779658823",
+                "8780072726",
+                "8780072753",
+                "8780111466",
+                "8780111494",
+                "8780164509",
+                "8780212309",
+                "8780270320",
+                "8780302268",
+                "8780342142",
+                "8780381253",
+                "8780428772",
+                "8780454747",
+                "8780527869",
+                "8781318601",
+                "8781366014",
+                "8781428124",
+                "8781484100",
+                "8781560526",
+                "8781669218",
+                "8781808385",
+                "8782527726",
+                "8782581053",
+                "8782625329",
+                "8782678248",
+                "8782750796"
+              ],
+              "pairs": {
+                "radiantAlly": 7,
+                "direAlly": 6,
+                "opposing": 17
+              },
+              "heroesWithKills": [
+                5,
+                5
+              ],
+              "covered": true
+            }
+          }
+        },
+        {
+          "matchId": "8783006717",
+          "startedAtUs": "1776956158000000",
+          "serverBuild": "6774",
+          "clientProfileAvailable": false,
+          "plannedHistoryId": "8780224945",
+          "plannedHistoryBuild": "6773",
+          "history": {
+            "timely": {
+              "historyIds": [],
+              "pairs": {
+                "radiantAlly": 0,
+                "direAlly": 0,
+                "opposing": 0
+              },
+              "heroesWithKills": [
+                0,
+                0
+              ],
+              "covered": false
+            },
+            "knownBuildUpperBound": {
+              "historyIds": [
+                "8781669218",
+                "8781808385"
+              ],
+              "pairs": {
+                "radiantAlly": 0,
+                "direAlly": 1,
+                "opposing": 2
+              },
+              "heroesWithKills": [
+                2,
+                2
+              ],
+              "covered": false
+            },
+            "sameEventUpperBound": {
+              "historyIds": [
+                "8775954888",
+                "8775954955",
+                "8776009613",
+                "8776019262",
+                "8776077999",
+                "8776094912",
+                "8776157596",
+                "8776170934",
+                "8776236178",
+                "8776238601",
+                "8776302295",
+                "8776345901",
+                "8776380784",
+                "8776432038",
+                "8776484403",
+                "8776543835",
+                "8776583882",
+                "8776664516",
+                "8776679266",
+                "8776815882",
+                "8777432261",
+                "8777439091",
+                "8777492128",
+                "8777495739",
+                "8777560892",
+                "8777570720",
+                "8777630244",
+                "8777652578",
+                "8777714725",
+                "8777738576",
+                "8777800049",
+                "8777838108",
+                "8777936470",
+                "8777955132",
+                "8778074211",
+                "8778162915",
+                "8778168822",
+                "8778252071",
+                "8778254726",
+                "8778849866",
+                "8778849893",
+                "8778896415",
+                "8778912772",
+                "8778945001",
+                "8778960929",
+                "8779004984",
+                "8779057857",
+                "8779067796",
+                "8779123262",
+                "8779155491",
+                "8779214847",
+                "8779265864",
+                "8779297009",
+                "8779372774",
+                "8779396380",
+                "8779478244",
+                "8779491334",
+                "8779574003",
+                "8779581832",
+                "8779658823",
+                "8780072726",
+                "8780072753",
+                "8780111466",
+                "8780111494",
+                "8780164509",
+                "8780212309",
+                "8780270320",
+                "8780302268",
+                "8780342142",
+                "8780381253",
+                "8780428772",
+                "8780454747",
+                "8780527869",
+                "8781318601",
+                "8781366014",
+                "8781428124",
+                "8781484100",
+                "8781560526",
+                "8781669218",
+                "8781808385",
+                "8782527726",
+                "8782581053",
+                "8782625329",
+                "8782678248",
+                "8782750796"
+              ],
+              "pairs": {
+                "radiantAlly": 8,
+                "direAlly": 8,
+                "opposing": 20
+              },
+              "heroesWithKills": [
+                5,
+                5
+              ],
+              "covered": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1089448\"]",
+      "valveMembership": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1089448",
+        "nodeId": 47,
+        "bestOf": 3,
+        "sourceMapIds": [
+          "8781669218",
+          "8781808385"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      },
+      "targets": [
+        {
+          "matchId": "8781669218",
+          "startedAtUs": "1776865170000000",
+          "serverBuild": "6774",
+          "clientProfileAvailable": false,
+          "plannedHistoryId": "8780224945",
+          "plannedHistoryBuild": "6773",
+          "history": {
+            "timely": {
+              "historyIds": [],
+              "pairs": {
+                "radiantAlly": 0,
+                "direAlly": 0,
+                "opposing": 0
+              },
+              "heroesWithKills": [
+                0,
+                0
+              ],
+              "covered": false
+            },
+            "knownBuildUpperBound": {
+              "historyIds": [],
+              "pairs": {
+                "radiantAlly": 0,
+                "direAlly": 0,
+                "opposing": 0
+              },
+              "heroesWithKills": [
+                0,
+                0
+              ],
+              "covered": false
+            },
+            "sameEventUpperBound": {
+              "historyIds": [
+                "8775954888",
+                "8775954955",
+                "8776009613",
+                "8776019262",
+                "8776077999",
+                "8776094912",
+                "8776157596",
+                "8776170934",
+                "8776236178",
+                "8776238601",
+                "8776302295",
+                "8776345901",
+                "8776380784",
+                "8776432038",
+                "8776484403",
+                "8776543835",
+                "8776583882",
+                "8776664516",
+                "8776679266",
+                "8776815882",
+                "8777432261",
+                "8777439091",
+                "8777492128",
+                "8777495739",
+                "8777560892",
+                "8777570720",
+                "8777630244",
+                "8777652578",
+                "8777714725",
+                "8777738576",
+                "8777800049",
+                "8777838108",
+                "8777936470",
+                "8777955132",
+                "8778074211",
+                "8778162915",
+                "8778168822",
+                "8778252071",
+                "8778254726",
+                "8778849866",
+                "8778849893",
+                "8778896415",
+                "8778912772",
+                "8778945001",
+                "8778960929",
+                "8779004984",
+                "8779057857",
+                "8779067796",
+                "8779123262",
+                "8779155491",
+                "8779214847",
+                "8779265864",
+                "8779297009",
+                "8779372774",
+                "8779396380",
+                "8779478244",
+                "8779491334",
+                "8779574003",
+                "8779581832",
+                "8779658823",
+                "8780072726",
+                "8780072753",
+                "8780111466",
+                "8780111494",
+                "8780164509",
+                "8780212309",
+                "8780270320",
+                "8780302268",
+                "8780342142",
+                "8780381253",
+                "8780428772",
+                "8780454747",
+                "8780527869",
+                "8781318601",
+                "8781366014",
+                "8781428124",
+                "8781484100",
+                "8781560526"
+              ],
+              "pairs": {
+                "radiantAlly": 6,
+                "direAlly": 4,
+                "opposing": 16
+              },
+              "heroesWithKills": [
+                4,
+                5
+              ],
+              "covered": true
+            }
+          }
+        },
+        {
+          "matchId": "8781808385",
+          "startedAtUs": "1776871326000000",
+          "serverBuild": "6774",
+          "clientProfileAvailable": false,
+          "plannedHistoryId": "8780159415",
+          "plannedHistoryBuild": "6773",
+          "history": {
+            "timely": {
+              "historyIds": [],
+              "pairs": {
+                "radiantAlly": 0,
+                "direAlly": 0,
+                "opposing": 0
+              },
+              "heroesWithKills": [
+                0,
+                0
+              ],
+              "covered": false
+            },
+            "knownBuildUpperBound": {
+              "historyIds": [],
+              "pairs": {
+                "radiantAlly": 0,
+                "direAlly": 0,
+                "opposing": 0
+              },
+              "heroesWithKills": [
+                0,
+                0
+              ],
+              "covered": false
+            },
+            "sameEventUpperBound": {
+              "historyIds": [
+                "8775954888",
+                "8775954955",
+                "8776009613",
+                "8776019262",
+                "8776077999",
+                "8776094912",
+                "8776157596",
+                "8776170934",
+                "8776236178",
+                "8776238601",
+                "8776302295",
+                "8776345901",
+                "8776380784",
+                "8776432038",
+                "8776484403",
+                "8776543835",
+                "8776583882",
+                "8776664516",
+                "8776679266",
+                "8776815882",
+                "8777432261",
+                "8777439091",
+                "8777492128",
+                "8777495739",
+                "8777560892",
+                "8777570720",
+                "8777630244",
+                "8777652578",
+                "8777714725",
+                "8777738576",
+                "8777800049",
+                "8777838108",
+                "8777936470",
+                "8777955132",
+                "8778074211",
+                "8778162915",
+                "8778168822",
+                "8778252071",
+                "8778254726",
+                "8778849866",
+                "8778849893",
+                "8778896415",
+                "8778912772",
+                "8778945001",
+                "8778960929",
+                "8779004984",
+                "8779057857",
+                "8779067796",
+                "8779123262",
+                "8779155491",
+                "8779214847",
+                "8779265864",
+                "8779297009",
+                "8779372774",
+                "8779396380",
+                "8779478244",
+                "8779491334",
+                "8779574003",
+                "8779581832",
+                "8779658823",
+                "8780072726",
+                "8780072753",
+                "8780111466",
+                "8780111494",
+                "8780164509",
+                "8780212309",
+                "8780270320",
+                "8780302268",
+                "8780342142",
+                "8780381253",
+                "8780428772",
+                "8780454747",
+                "8780527869",
+                "8781318601",
+                "8781366014",
+                "8781428124",
+                "8781484100",
+                "8781560526"
+              ],
+              "pairs": {
+                "radiantAlly": 4,
+                "direAlly": 8,
+                "opposing": 14
+              },
+              "heroesWithKills": [
+                5,
+                5
+              ],
+              "covered": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1089026\"]",
+      "valveMembership": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1089026",
+        "nodeId": 41,
+        "bestOf": 3,
+        "sourceMapIds": [
+          "8780159415",
+          "8780224945"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      },
+      "targets": [
+        {
+          "matchId": "8780159415",
+          "startedAtUs": "1776762566000000",
+          "serverBuild": "6773",
+          "clientProfileAvailable": false,
+          "plannedHistoryId": "8778045350",
+          "plannedHistoryBuild": "6772",
+          "history": {
+            "timely": {
+              "historyIds": [],
+              "pairs": {
+                "radiantAlly": 0,
+                "direAlly": 0,
+                "opposing": 0
+              },
+              "heroesWithKills": [
+                0,
+                0
+              ],
+              "covered": false
+            },
+            "knownBuildUpperBound": {
+              "historyIds": [],
+              "pairs": {
+                "radiantAlly": 0,
+                "direAlly": 0,
+                "opposing": 0
+              },
+              "heroesWithKills": [
+                0,
+                0
+              ],
+              "covered": false
+            },
+            "sameEventUpperBound": {
+              "historyIds": [
+                "8775954888",
+                "8775954955",
+                "8776009613",
+                "8776019262",
+                "8776077999",
+                "8776094912",
+                "8776157596",
+                "8776170934",
+                "8776236178",
+                "8776238601",
+                "8776302295",
+                "8776345901",
+                "8776380784",
+                "8776432038",
+                "8776484403",
+                "8776543835",
+                "8776583882",
+                "8776664516",
+                "8776679266",
+                "8776815882",
+                "8777432261",
+                "8777439091",
+                "8777492128",
+                "8777495739",
+                "8777560892",
+                "8777570720",
+                "8777630244",
+                "8777652578",
+                "8777714725",
+                "8777738576",
+                "8777800049",
+                "8777838108",
+                "8777936470",
+                "8777955132",
+                "8778074211",
+                "8778162915",
+                "8778168822",
+                "8778252071",
+                "8778254726",
+                "8778849866",
+                "8778849893",
+                "8778896415",
+                "8778912772",
+                "8778945001",
+                "8778960929",
+                "8779004984",
+                "8779057857",
+                "8779067796",
+                "8779123262",
+                "8779155491",
+                "8779214847",
+                "8779265864",
+                "8779297009",
+                "8779372774",
+                "8779396380",
+                "8779478244",
+                "8779491334",
+                "8779574003",
+                "8779581832",
+                "8779658823",
+                "8780072726",
+                "8780072753",
+                "8780111466",
+                "8780111494"
+              ],
+              "pairs": {
+                "radiantAlly": 5,
+                "direAlly": 7,
+                "opposing": 16
+              },
+              "heroesWithKills": [
+                5,
+                5
+              ],
+              "covered": true
+            }
+          }
+        },
+        {
+          "matchId": "8780224945",
+          "startedAtUs": "1776767485000000",
+          "serverBuild": "6773",
+          "clientProfileAvailable": false,
+          "plannedHistoryId": "8779006190",
+          "plannedHistoryBuild": "6772",
+          "history": {
+            "timely": {
+              "historyIds": [],
+              "pairs": {
+                "radiantAlly": 0,
+                "direAlly": 0,
+                "opposing": 0
+              },
+              "heroesWithKills": [
+                0,
+                0
+              ],
+              "covered": false
+            },
+            "knownBuildUpperBound": {
+              "historyIds": [],
+              "pairs": {
+                "radiantAlly": 0,
+                "direAlly": 0,
+                "opposing": 0
+              },
+              "heroesWithKills": [
+                0,
+                0
+              ],
+              "covered": false
+            },
+            "sameEventUpperBound": {
+              "historyIds": [
+                "8775954888",
+                "8775954955",
+                "8776009613",
+                "8776019262",
+                "8776077999",
+                "8776094912",
+                "8776157596",
+                "8776170934",
+                "8776236178",
+                "8776238601",
+                "8776302295",
+                "8776345901",
+                "8776380784",
+                "8776432038",
+                "8776484403",
+                "8776543835",
+                "8776583882",
+                "8776664516",
+                "8776679266",
+                "8776815882",
+                "8777432261",
+                "8777439091",
+                "8777492128",
+                "8777495739",
+                "8777560892",
+                "8777570720",
+                "8777630244",
+                "8777652578",
+                "8777714725",
+                "8777738576",
+                "8777800049",
+                "8777838108",
+                "8777936470",
+                "8777955132",
+                "8778074211",
+                "8778162915",
+                "8778168822",
+                "8778252071",
+                "8778254726",
+                "8778849866",
+                "8778849893",
+                "8778896415",
+                "8778912772",
+                "8778945001",
+                "8778960929",
+                "8779004984",
+                "8779057857",
+                "8779067796",
+                "8779123262",
+                "8779155491",
+                "8779214847",
+                "8779265864",
+                "8779297009",
+                "8779372774",
+                "8779396380",
+                "8779478244",
+                "8779491334",
+                "8779574003",
+                "8779581832",
+                "8779658823",
+                "8780072726",
+                "8780072753",
+                "8780111466",
+                "8780111494",
+                "8780164509"
+              ],
+              "pairs": {
+                "radiantAlly": 6,
+                "direAlly": 10,
+                "opposing": 21
+              },
+              "heroesWithKills": [
+                5,
+                5
+              ],
+              "covered": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "newlyCoveredMaps": [],
+  "trainingWholeSeries": {
+    "before": {
+      "series": [
+        "[\"opendota\",\"1078185\"]",
+        "[\"opendota\",\"1078317\"]",
+        "[\"opendota\",\"1078318\"]"
+      ],
+      "wholeSeries": 3,
+      "maps": 6
+    },
+    "after": {
+      "series": [
+        "[\"opendota\",\"1078185\"]",
+        "[\"opendota\",\"1078317\"]",
+        "[\"opendota\",\"1078318\"]"
+      ],
+      "wholeSeries": 3,
+      "maps": 6
+    }
+  },
+  "windows": {
+    "train": {
+      "before": {
+        "maps": 7,
+        "wholeSeries": 3,
+        "mapsInWholeSeries": 6
+      },
+      "after": {
+        "maps": 7,
+        "wholeSeries": 3,
+        "mapsInWholeSeries": 6
+      }
+    },
+    "validation": {
+      "before": {
+        "maps": 12,
+        "wholeSeries": 5,
+        "mapsInWholeSeries": 10
+      },
+      "after": {
+        "maps": 12,
+        "wholeSeries": 5,
+        "mapsInWholeSeries": 10
+      }
+    },
+    "calibration": {
+      "before": {
+        "maps": 4,
+        "wholeSeries": 2,
+        "mapsInWholeSeries": 4
+      },
+      "after": {
+        "maps": 4,
+        "wholeSeries": 2,
+        "mapsInWholeSeries": 4
+      }
+    },
+    "development_test": {
+      "before": {
+        "maps": 18,
+        "wholeSeries": 9,
+        "mapsInWholeSeries": 18
+      },
+      "after": {
+        "maps": 18,
+        "wholeSeries": 9,
+        "mapsInWholeSeries": 18
+      }
+    }
+  },
+  "strictEligibleMaps": 0,
+  "sameBuildPlannedClockIds": [],
+  "stratzRequests": 0,
+  "trainingPerformed": false,
+  "outcomesScored": false,
+  "deployable": false
+}
