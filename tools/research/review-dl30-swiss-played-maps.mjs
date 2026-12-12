@@ -3,14 +3,40 @@ import {readFile} from 'node:fs/promises';
 import {dirname,join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {checkPandaSeriesResult} from '../../apps/api/dist/modules/upcoming/series-result.js';
+import {PandaResultMatchSchema} from '../../apps/api/dist/modules/scenarios/journal-result-contract.js';
+import {z} from '../../packages/contracts/node_modules/zod/index.js';
 import {createDatabase} from '../../packages/db/dist/index.js';
 import {parseBindingEvidenceJson} from './conditional-tournament-binding-v2.mjs';
 import {id,sha} from './exposure-ledger-core.mjs';
 import {reviewSwissScheduleArchive} from './review-dl30-swiss-schedule-archive.mjs';
 
+const providerTime=z.iso.datetime({offset:true});
+const cancelledStatuses=new Set(['canceled','cancelled']);
+const emptyGameStatuses=new Set([...cancelledStatuses,'not_started']);
+
 function providerId(value) {
   if (typeof value === 'number' && !Number.isSafeInteger(value)) return null;
   try { return id(String(value)); } catch { return null; }
+}
+
+function reviewSchedule(scheduled,row) {
+  const parsed=providerTime.safeParse(row.scheduled_at);
+  const finalScheduledAt=parsed.success ? new Date(parsed.data).toISOString() : null;
+  const observed=scheduled?.observations.map(entry=>entry.scheduledAt) ?? [];
+  const timestamps=[...observed,finalScheduledAt].filter(Boolean);
+  return {firstObservedScheduledAt:observed[0] ?? null,finalScheduledAt,
+    changed:timestamps.length<2 ? null : new Set(timestamps).size>1};
+}
+
+function hasExplicitUnplayedGames(row) {
+  const parsed=PandaResultMatchSchema.safeParse(row);
+  if (!parsed.success || !parsed.data.games) return false;
+  const {id,games}=parsed.data;
+  return games.length<=3 && new Set(games.map(game=>game.id)).size===games.length &&
+    new Set(games.map(game=>game.position)).size===games.length && games.every((game,index)=>
+      game.match_id===id && game.position<=3 && emptyGameStatuses.has(game.status) && game.finished!==true &&
+      !game.begin_at && !game.end_at && !game.winner?.id &&
+      row.games[index].dota_match_id==null && row.games[index].steam_match_id==null);
 }
 
 function inspectMeeting(scope,scheduled,entry) {
@@ -18,7 +44,8 @@ function inspectMeeting(scope,scheduled,entry) {
   const matchId = providerId(row.id);
   const reasons = [];
   const result = {matchId,stageId:stage.id,round:stage.round,bodySha256,fetchedAt,
-    providerStatus:row.status,forfeit:row.forfeit ?? null,
+    providerStatus:row.status,forfeit:row.forfeit ?? null,status:'requires_review',playedMapCount:null,
+    schedule:reviewSchedule(scheduled,row),startedAt:null,completedAt:null,
     reportedGames:Array.isArray(row.games) ? row.games.map(g => ({providerGameId:providerId(g?.id),
       position:g?.position ?? null,status:g?.status ?? null})) : null,maps:[],reasons};
   if (!scheduled) reasons.push('MISSING_FROM_UPCOMING_ARCHIVE');
@@ -26,6 +53,19 @@ function inspectMeeting(scope,scheduled,entry) {
   if (scheduled && (scheduled.roundConflict || scheduled.observations.some(o => o.stageId !== stage.id)))
     reasons.push('STAGE_CONFLICT');
   if (row.number_of_games !== 3) { reasons.push('NOT_BO3'); return result; }
+  if (cancelledStatuses.has(row.status) || (row.status==='finished' && row.forfeit===true)) {
+    if (!hasExplicitUnplayedGames(row)) reasons.push('ADMINISTRATIVE_MAPS_UNVERIFIED');
+    if (!reasons.length) {
+      result.status=cancelledStatuses.has(row.status) ? 'cancelled' : 'technical_no_maps';
+      result.playedMapCount=0;
+    }
+    return result;
+  }
+  if (row.status==='postponed' || ['not_started','running'].includes(row.status)) {
+    result.status=row.status==='postponed' ? 'postponed' : 'pending';
+    reasons.push(row.status==='postponed' ? 'SERIES_POSTPONED' : 'SERIES_NOT_FINISHED');
+    return result;
+  }
   const teams = Array.isArray(row.opponents) ? row.opponents.map(o => providerId(o?.opponent?.id)) : [];
   if (teams.length !== 2 || teams.includes(null) || teams[0] === teams[1]) {
     reasons.push('TEAM_IDS_UNVERIFIED'); return result;
@@ -38,8 +78,13 @@ function inspectMeeting(scope,scheduled,entry) {
       (g.finished === true || g.dota_match_id != null || g.steam_match_id != null))) {
     reasons.push('UNPLAYED_SLOT_CONFLICT'); return result;
   }
-  if (checked.startedAt < scope.firstSeriesStartLowerBound || checked.endedAt >= scope.window.untilExclusive)
+  result.startedAt=checked.startedAt;
+  result.completedAt=checked.endedAt;
+  if (checked.startedAt < scope.firstSeriesStartLowerBound || checked.startedAt < scope.window.fromInclusive ||
+      checked.endedAt >= scope.window.untilExclusive) {
+    result.status='outside_window';
     reasons.push('SERIES_OUTSIDE_WINDOW');
+  }
   const byId = new Map(row.games.map(game => [providerId(game.id),game]));
   for (const providerGameId of checked.providerGameIds) {
     const game = byId.get(providerGameId);
@@ -48,6 +93,10 @@ function inspectMeeting(scope,scheduled,entry) {
       ? nativeFields[0] : null;
     if (!native && !reasons.includes('NATIVE_MAP_ID_UNVERIFIED')) reasons.push('NATIVE_MAP_ID_UNVERIFIED');
     result.maps.push({position:game.position,providerGameId,nativeMapId:native});
+  }
+  if (!reasons.length) {
+    result.status='played';
+    result.playedMapCount=result.maps.length;
   }
   return result;
 }
@@ -120,15 +169,25 @@ export async function reconcileSwissPlayedMaps(scope,manifest,loadBody) {
         const previous = identities.get(key);
         if (previous) {
           for (const ref of new Set([previous,meeting]))
-            if (!ref.reasons.includes('DUPLICATE_MAP_ID')) ref.reasons.push('DUPLICATE_MAP_ID');
+            if (!ref.reasons.includes('DUPLICATE_MAP_ID')) {
+              ref.reasons.push('DUPLICATE_MAP_ID');
+              ref.status='requires_review';
+              ref.playedMapCount=null;
+            }
         } else identities.set(key,meeting);
       }
     }
   }
+  const providerEvidenceCounts={played:0,cancelled:0,postponed:0,technical_no_maps:0,outside_window:0,pending:0,
+    requires_review:0,playedMaps:0};
+  for (const meeting of meetings.values()) {
+    providerEvidenceCounts[meeting.status]++;
+    if (meeting.status==='played') providerEvidenceCounts.playedMaps+=meeting.playedMapCount;
+  }
   return {format:'dl30-swiss-played-map-review-v1',receiptSha256:scope.receiptSha256,checkedAt:scope.observedAt,
     checkedStages,missingStages:scope.stages.filter(s => !checkedStages.includes(s.id)).map(s => s.id),
     missingFromFinalPages:scope.matches.filter(m => !meetings.has(m.matchId)).map(m => m.matchId),
-    meetings:[...meetings.values()],denominatorVerified:false,evaluationAllowed:false,activationAllowed:false};
+    meetings:[...meetings.values()],providerEvidenceCounts,denominatorVerified:false,evaluationAllowed:false,activationAllowed:false};
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
