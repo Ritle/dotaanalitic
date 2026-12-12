@@ -1,0 +1,143 @@
+{
+  "format": "h3-dreamleague-6791-review-v1",
+  "scope": "exposed_development_only",
+  "client": {
+    "build": "6791",
+    "resource": {
+      "size": 909378,
+      "crc32": "981d29b5",
+      "sha256": "b052c9681a7ee3d943d6d38f916076b1f5b9d1ed7716fb053f5377dd66d585dd"
+    },
+    "matches6790": true,
+    "steamTrackingRevision": "d4eb78b051bcf6f96a9beae5e9ee64630225a31b",
+    "dotabuffRevision": "f955c49905fa4c6d05992546ecec9916ba60333f",
+    "steamTrackingCommitAt": "2026-05-18T21:40:04Z",
+    "dotabuffCommitAt": "2026-05-18T21:40:21Z"
+  },
+  "inputs": {
+    "docs/evidence/s3-04-h3-validation-calibration-queue.json": "5da2952effb8bfae98e41d9822dda4c14a5615f3cab763826885fcde9947e7cd",
+    "docs/evidence/s3-04-h3-dreamleague-validation-batch.json": "cd12d69d6088b93d8ec81eec9b975e1cc51b7ee8e05c744cedaed27466ea9cc1",
+    "docs/evidence/s3-04-h3-ewc-calibration-batch.json": "2ee6d875c890121cb0be8a3706f8306f342e631c5697e7b34c91a80ad9242931",
+    "docs/evidence/s3-04-h3-dreamleague-6788-batch.json": "53376d0519e314ea4d68e526f8f6f8a7b7ac752425c171b9f824080cee02da05",
+    "docs/evidence/s3-04-h3-dreamleague-6789-batch.json": "7c820d7d0f3684aa77b61991c53600db8fa5657847a6239a985c4cdc4d6d4359",
+    ".tools/h2-membership-valve-20261123/19696.json": "beac74abaccc19af2e26c9870ee05e2b75ff15c99d521cb63cd5ac3d5927ba8d"
+  },
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "sourceFiles": {
+    "tracker-commits.json": "33e10c5e9b36a31fad8ca855cc17be3882589f84c3d1228633562fc8567ea209",
+    "dotabuff-commits.json": "b3985f4c654cadf23bece0146049c1078e1ea7bd642b83af878b871c7c1a14d1",
+    "steam.inf": "a5af455068c317d28c815450ecdd3fbda62e380dcf353d992bec1f9a39bee2b5",
+    "pak01_dir.txt": "4ee15939d089e43f28edd0280864a3b89598d6751473ec255912fa445699d0ed",
+    "npc_heroes.txt": "b052c9681a7ee3d943d6d38f916076b1f5b9d1ed7716fb053f5377dd66d585dd"
+  },
+  "archiveCommitDateUsedAsSearchHint": true,
+  "valveMembership": {
+    "status": "complete_map_list",
+    "valveSeriesId": "1099328",
+    "nodeId": 109,
+    "bestOf": 3,
+    "sourceMapIds": [
+      "8817062805",
+      "8817145578"
+    ],
+    "missingFromLocal": [],
+    "extraLocal": []
+  },
+  "targets": [
+    {
+      "matchId": "8817062805",
+      "cutoffAtUs": "1779187621000000",
+      "profileRadiantMinusDire": [
+        -3.0,
+        30.0
+      ],
+      "confirmedHistoryIds": [],
+      "timelyHistory": {
+        "historyIds": [],
+        "pairs": {
+          "radiantAlly": 0,
+          "direAlly": 0,
+          "opposing": 0
+        },
+        "heroesWithKills": [
+          0,
+          0
+        ],
+        "covered": false
+      },
+      "sameEventUpperBound": {
+        "maps": 93,
+        "pairs": {
+          "radiantAlly": 7,
+          "direAlly": 6,
+          "opposing": 17
+        },
+        "covered": true
+      },
+      "fullArchiveUpperBound": {
+        "maps": 619,
+        "pairs": {
+          "radiantAlly": 10,
+          "direAlly": 7,
+          "opposing": 22
+        }
+      },
+      "potentialHistoryAfterArchiveCommitIds": []
+    },
+    {
+      "matchId": "8817145578",
+      "cutoffAtUs": "1779192479000000",
+      "profileRadiantMinusDire": [
+        -5.0,
+        160.0
+      ],
+      "confirmedHistoryIds": [],
+      "timelyHistory": {
+        "historyIds": [],
+        "pairs": {
+          "radiantAlly": 0,
+          "direAlly": 0,
+          "opposing": 0
+        },
+        "heroesWithKills": [
+          0,
+          0
+        ],
+        "covered": false
+      },
+      "sameEventUpperBound": {
+        "maps": 93,
+        "pairs": {
+          "radiantAlly": 0,
+          "direAlly": 8,
+          "opposing": 5
+        },
+        "covered": false
+      },
+      "fullArchiveUpperBound": {
+        "maps": 615,
+        "pairs": {
+          "radiantAlly": 3,
+          "direAlly": 9,
+          "opposing": 17
+        }
+      },
+      "potentialHistoryAfterArchiveCommitIds": []
+    }
+  ],
+  "validationWholeSeries": {
+    "series": [
+      "[\"opendota\",\"1097359\"]",
+      "[\"opendota\",\"1098185\"]",
+      "[\"opendota\",\"1098321\"]",
+      "[\"opendota\",\"1098673\"]",
+      "[\"opendota\",\"1099020\"]"
+    ],
+    "wholeSeries": 5,
+    "maps": 10
+  },
+  "trainingPerformed": false,
+  "outcomesScored": false,
+  "deployable": false,
+  "replayAndStratzRequests": 0
+}
