@@ -24,8 +24,10 @@ CACHE = Path('.tools/h3-wallachia7-6719-follow-up')
 REPORT = Path('docs/evidence/s3-04-h3-wallachia7-training-follow-up.json')
 THIRD = Path('docs/evidence/s3-04-h3-wallachia7-training-third.json')
 FOURTH = Path('docs/evidence/s3-04-h3-wallachia7-training-fourth.json')
+FIFTH = Path('docs/evidence/s3-04-h3-wallachia7-training-fifth.json')
 SECOND_PIN = (REPORT, '3c86d5daf98e31739097062a19a1c99ffcd3bc57f5f51fa376f6462accb481cf')
 THIRD_PIN = (THIRD, 'f103da87361b89c6edb59b6cc7916f8d82bca129af3324aa01661ace9ffa06f0')
+FOURTH_PIN = (FOURTH, 'cedbc04170da10121a5070c1c7ebdc24e56d127ef50601cca488c26d35c2ba0d')
 
 
 @dataclass(frozen=True)
@@ -51,10 +53,17 @@ PACKETS = {
         'h3-wallachia7-training-fourth-v1',
     ),
     'fifth': Packet(
-        (PLAN, SECOND_PIN, THIRD_PIN, (FOURTH, 'cedbc04170da10121a5070c1c7ebdc24e56d127ef50601cca488c26d35c2ba0d')),
+        (PLAN, SECOND_PIN, THIRD_PIN, FOURTH_PIN),
         Path('.tools/h3-wallachia7-6719-fifth'),
-        Path('docs/evidence/s3-04-h3-wallachia7-training-fifth.json'),
+        FIFTH,
         'h3-wallachia7-training-fifth-v1',
+    ),
+    'sixth': Packet(
+        (PLAN, SECOND_PIN, THIRD_PIN, FOURTH_PIN,
+         (FIFTH, 'ef02d0d475a65ce41d4b3fa698edc75381684cd52083e682e473bcd9c58f98d7')),
+        Path('.tools/h3-wallachia7-6719-sixth'),
+        Path('docs/evidence/s3-04-h3-wallachia7-training-sixth.json'),
+        'h3-wallachia7-training-sixth-v1',
     ),
 }
 
