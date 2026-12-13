@@ -25,9 +25,11 @@ REPORT = Path('docs/evidence/s3-04-h3-wallachia7-training-follow-up.json')
 THIRD = Path('docs/evidence/s3-04-h3-wallachia7-training-third.json')
 FOURTH = Path('docs/evidence/s3-04-h3-wallachia7-training-fourth.json')
 FIFTH = Path('docs/evidence/s3-04-h3-wallachia7-training-fifth.json')
+SIXTH = Path('docs/evidence/s3-04-h3-wallachia7-training-sixth.json')
 SECOND_PIN = (REPORT, '3c86d5daf98e31739097062a19a1c99ffcd3bc57f5f51fa376f6462accb481cf')
 THIRD_PIN = (THIRD, 'f103da87361b89c6edb59b6cc7916f8d82bca129af3324aa01661ace9ffa06f0')
 FOURTH_PIN = (FOURTH, 'cedbc04170da10121a5070c1c7ebdc24e56d127ef50601cca488c26d35c2ba0d')
+FIFTH_PIN = (FIFTH, 'ef02d0d475a65ce41d4b3fa698edc75381684cd52083e682e473bcd9c58f98d7')
 
 
 @dataclass(frozen=True)
@@ -36,6 +38,7 @@ class Packet:
     cache: Path
     output: Path
     format: str
+    builds: tuple[str, ...] = (BUILD,)
 
 
 PACKETS = {
@@ -59,11 +62,18 @@ PACKETS = {
         'h3-wallachia7-training-fifth-v1',
     ),
     'sixth': Packet(
-        (PLAN, SECOND_PIN, THIRD_PIN, FOURTH_PIN,
-         (FIFTH, 'ef02d0d475a65ce41d4b3fa698edc75381684cd52083e682e473bcd9c58f98d7')),
+        (PLAN, SECOND_PIN, THIRD_PIN, FOURTH_PIN, FIFTH_PIN),
         Path('.tools/h3-wallachia7-6719-sixth'),
-        Path('docs/evidence/s3-04-h3-wallachia7-training-sixth.json'),
+        SIXTH,
         'h3-wallachia7-training-sixth-v1',
+    ),
+    'seventh': Packet(
+        (PLAN, SECOND_PIN, THIRD_PIN, FOURTH_PIN, FIFTH_PIN,
+         (SIXTH, '2aaa70fddbeef6810d04033feed7ac581eb532a64c74877c567409f5d78c464a')),
+        Path('.tools/h3-wallachia7-training-seventh'),
+        Path('docs/evidence/s3-04-h3-wallachia7-training-seventh.json'),
+        'h3-wallachia7-training-seventh-v1',
+        (BUILD, '6723'),
     ),
 }
 
@@ -77,13 +87,18 @@ def run(mode, root, packet=PACKETS['second']):
                 for report in prior),
             'Training corpus changed')
     planned = previous['nextWallachiaPlan']
-    batch, = [row for row in planned['batches'] if row['buildHypothesis'] == BUILD]
-    headers = batch['headerIds']
+    batches = [row for row in planned['batches'] if row['buildHypothesis'] in packet.builds]
+    require(len(batches) == len(packet.builds) and {row['buildHypothesis'] for row in batches} == set(packet.builds),
+            'Frozen Wallachia build plan changed')
+    headers = [mid for batch in batches for mid in batch['headerIds']]
+    require(len(headers) == len(set(headers)), 'Duplicate Wallachia replay request')
     league = planned['providerLeagueId']
     maps = index(state['sources']['history']['maps'])
     locators = {mid: archived_replay_url(maps[mid], int(league), archive_root=root) for mid in headers}
     origins = {mid: dict(url=url, sourceSha256=maps[mid]['receiptSha256']) for mid, url in locators.items()}
-    require(origins == previous['next6719ReplayLocators'], 'Frozen Wallachia replay locators changed')
+    prior_locators = previous['next6719ReplayLocators']
+    headers_6719 = [mid for batch in batches if batch['buildHypothesis'] == BUILD for mid in batch['headerIds']]
+    require({mid: origins[mid] for mid in headers_6719} == prior_locators, 'Frozen Wallachia replay locators changed')
     if mode == 'capture':
         capture(maps, locators, packet.cache)
 
@@ -92,21 +107,22 @@ def run(mode, root, packet=PACKETS['second']):
     builds, clocks, profiles = training_observations(state, latest)
     for report in prior:
         add_observations(report, builds, clocks)
-    needed = required_clocks(batch, state['sources'], maps, locators, receipts, builds, clocks,
-                             verified_client_profiles=profiles)
+    needed = sorted({mid for batch in batches
+                     for mid in required_clocks(batch, state['sources'], maps, locators, receipts, builds, clocks,
+                                                verified_client_profiles=profiles)})
     if mode in ('capture', 'clocks'):
         return needed
     require({path.stem for path in packet.cache.glob('stratz-*.json')} == {'stratz-' + mid for mid in needed},
             'Unexpected STRATZ receipt')
     load_receipts(packet.cache, ('stratz-' + mid for mid in needed), receipts, hashes)
 
-    queue = dict(sourcePinsSha256=state['sourcePinsSha256'], events=[dict(planned, batches=[batch])])
+    queue = dict(sourcePinsSha256=state['sourcePinsSha256'], events=[dict(planned, batches=batches)])
     baseline = {window: value['after'] for window, value in previous['windows'].items()}
     valve = read_pinned(*BRACKETS)[league]
     report, before, after = review_batches(
         queue, receipts, state['sources'], builds, clocks, origins, [valve], baseline,
         {**previous['inputs'], **{path.as_posix(): sha for path, sha in packet.prior}}, report_format=packet.format,
-        check_score=True, versions={league: {BUILD: 183}}, verified_client_profiles=profiles)
+        check_score=True, versions={league: dict.fromkeys(packet.builds, 183)}, verified_client_profiles=profiles)
     for group in report['targetSeries']:
         require(group['valveMembership'] == state['membership'][group['seriesKey']]
                 and group['valveMembership']['status'] == 'complete_map_list', 'Wallachia series changed')
@@ -123,7 +139,8 @@ def run(mode, root, packet=PACKETS['second']):
                                sourceSha256=maps[mid]['receiptSha256'])
                      for row in next_event['batches'] if row['buildHypothesis'] == BUILD for mid in row['headerIds']}
     report.update(trainingWholeSeries=dict(before=initial, after=training_whole_series(state, after)),
-                  receiptSha256=hashes, requestPlan=batch, replayRequests=len(headers), stratzRequests=len(needed),
+                  receiptSha256=hashes, requestPlan=batches[0] if len(batches) == 1 else batches,
+                  replayRequests=len(headers), stratzRequests=len(needed),
                   nextWallachiaPlan=next_event, next6719ReplayLocators=next_locators)
     if mode == 'write':
         save(packet.output, report)
