@@ -90,9 +90,9 @@ def needed_clocks(batch, rows, builds):
 
 
 def review_batches(queue, receipts, sources, builds, clocks, locators, valve_index, baseline, inputs,
-                   *, report_format, check_score, versions=VERSIONS):
+                   *, report_format, check_score, versions=VERSIONS, verified_client_profiles=None):
     maps = index(sources['history']['maps'])
-    before, before_rows = audit_rows(sources, builds, clocks)
+    before, before_rows = audit_rows(sources, builds, clocks, verified_client_profiles=verified_client_profiles)
     require({w:s['complete'] for w,s in before['windows'].items()} == baseline, 'Baseline differs')
     batches = [(event, b) for event in queue['events'] if event['providerLeagueId'] in versions
                for b in event['batches'] if b['buildHypothesis'] is not None]
@@ -108,7 +108,7 @@ def review_batches(queue, receipts, sources, builds, clocks, locators, valve_ind
         if header['serverBuild'] is not None:
             record_evidence(builds, mid, header['serverBuild'])
 
-    _, after_headers = audit_rows(sources, builds, clocks)
+    _, after_headers = audit_rows(sources, builds, clocks, verified_client_profiles=verified_client_profiles)
     verified_clocks = {}
     for event, batch in batches:
         league = event['providerLeagueId']
@@ -120,7 +120,7 @@ def review_batches(queue, receipts, sources, builds, clocks, locators, valve_ind
             record_evidence(clocks, mid, {field:clock[field] for field in ('parsedDateTime', 'statsDateTime')})
     require(set(receipts) == header_ids | {'stratz-'+i for i in verified_clocks}, 'Unexpected receipt')
 
-    current, after = audit_rows(sources, builds, clocks)
+    current, after = audit_rows(sources, builds, clocks, verified_client_profiles=verified_client_profiles)
     gained = changed_coverage(before_rows, after)
     groups = []
     for event, batch in batches:

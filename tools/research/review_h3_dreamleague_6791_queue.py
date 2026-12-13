@@ -22,7 +22,7 @@ BASE = (PACKETS['1097371-alternate'].output, 'db553ec7f229103e1555a7b259121c5954
 REPORT = Path('docs/evidence/s3-04-h3-dreamleague-6791-queue.json')
 
 
-def review(root):
+def load_context():
     profile, baseline, queue, catalogue = (read_pinned(*pin) for pin in (PROFILE, BASE, PLAN, EVENTS))
     require(profile['sourcePinsSha256'] == baseline['sourcePinsSha256'] == queue['sourcePinsSha256']
             == digest(PINS.read_bytes()), 'H3 corpus changed')
@@ -32,15 +32,21 @@ def review(root):
     metadata['matches6790'] = metadata['resource']['sha256'] == digest(sources['6790'])
     require(profile['client'] == metadata and profile['sourceFiles'] == FILES, 'Archived client proof changed')
 
-    builds, clocks, _ = prior_evidence(sources, EWC, BUILD_6788, LATEST)
+    builds, clocks, coverage = prior_evidence(sources, EWC, BUILD_6788, LATEST)
     prior = PACKETS['1097371-alternate'].prior
     for pin in prior:
         add_observations(read_pinned(*pin), builds, clocks)
     add_observations(baseline, builds, clocks)
+    coverage['validation'] = baseline['windows']['validation']['after']
+    return queue, catalogue, sources, {BUILD: profiles}, builds, clocks, baseline, coverage
+
+
+def review(root):
+    queue, catalogue, sources, verified, builds, clocks, baseline, _ = load_context()
+    profile = read_pinned(*PROFILE)
     _, before = audit_rows(sources, builds, clocks)
     require(plan_event(before, queue, catalogue, sources, builds, clocks) == baseline['nextPlan'],
             'Archived DreamLeague queue changed')
-    verified = {BUILD: profiles}
     audit, after = audit_rows(sources, builds, clocks, verified_client_profiles=verified)
     require({mid for mid, row in after.items() if row['complete']}
             == {mid for mid, row in before.items() if row['complete']}, 'Profile changed covered maps')
@@ -51,9 +57,9 @@ def review(root):
                           sourceSha256=maps[mid]['receiptSha256'])
                 for batch in event['batches'] for mid in batch['headerIds']}
     inputs = {path.as_posix() if isinstance(path, Path) else path: sha
-              for path, sha in (*prior, PROFILE, BASE, PLAN, EVENTS)}
+              for path, sha in (*PACKETS['1097371-alternate'].prior, PROFILE, BASE, PLAN, EVENTS)}
     return dict(format='h3-dreamleague-6791-queue-v1', scope='exposed_development_only', inputs=inputs,
-                sourcePinsSha256=baseline['sourcePinsSha256'], client=metadata, sourceFiles=FILES,
+                sourcePinsSha256=baseline['sourcePinsSha256'], client=profile['client'], sourceFiles=FILES,
                 validationWholeSeries=baseline['validationWholeSeries']['after'],
                 strictEligibleMaps=audit['strictEligibleMaps'], previousExcluded=baseline['nextPlan']['excluded'],
                 nextPlan=event, replayLocators=locators, replayAndStratzRequests=0,

@@ -52,21 +52,21 @@ def prior_evidence(sources, *additional):
     return builds, clocks, baseline
 
 
-def required_clocks(batch, sources, maps, locators, receipts, builds, clocks):
+def required_clocks(batch, sources, maps, locators, receipts, builds, clocks, *, verified_client_profiles=None):
     observed = builds.copy()
     for mid, url in locators.items():
         require(receipts[mid]['url'] == url and mid not in observed, 'Replay locator or baseline differs')
         build = captured_header(mid, maps[mid], receipts[mid])['serverBuild']
         if build is not None:
             observed[mid] = build
-    _, rows = audit_rows(sources, observed, clocks)
+    _, rows = audit_rows(sources, observed, clocks, verified_client_profiles=verified_client_profiles)
     needed = needed_clocks(batch, rows, observed)
     require(not needed.intersection(clocks), 'Duplicate clock request')
     return sorted(needed)
 
 
 def review_development_batch(queue, sources, maps, locators, builds, clocks, baseline, receipts,
-                             *, versions, inputs, report_format):
+                             *, versions, inputs, report_format, verified_client_profiles=None):
     event, = queue['events']
     league = event['providerLeagueId']
     bracket = BRACKETS[league]
@@ -76,7 +76,7 @@ def review_development_batch(queue, sources, maps, locators, builds, clocks, bas
     report, before, after = review_batches(
         queue, receipts, sources, builds, clocks, origins, [valve], baseline,
         dict((*BASELINE, VALIDATION, CLIENT, PLAN, VALVE_INDEX, *inputs)), report_format=report_format,
-        check_score=True, versions={league: versions})
+        check_score=True, versions={league: versions}, verified_client_profiles=verified_client_profiles)
     for group in report['targetSeries']:
         planned = queue['series'][group['seriesKey']]
         actual = group['valveMembership']
