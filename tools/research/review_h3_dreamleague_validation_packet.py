@@ -67,11 +67,12 @@ PACKETS['1097371-alternate'] = Packet(
 )
 
 
-def plan_event(rows, queue, catalogue, sources, builds, clocks):
+def plan_event(rows, queue, catalogue, sources, builds, clocks, *, verified_client_profiles=None):
     targets = [row for row in rows.values() if row['window'] == 'validation' and row['series'] in queue['series']]
     ready = {row['id'] for row in targets if row['complete']}
     event, = [e for e in rank_events(dict(maps=targets), catalogue, sources, builds, clocks,
-                                     ready, queue['series'], windows=('validation',), batch_size=len(targets))
+                                     ready, queue['series'], windows=('validation',), batch_size=len(targets),
+                                     verified_client_profiles=verified_client_profiles)
               if e['providerLeagueId'] == LEAGUE]
     scheduled_requests([event], builds, clocks)
     return event

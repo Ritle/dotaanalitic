@@ -1,9 +1,10 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
-from plan_h3_series_requests import donor_options, event_batch, expected_build, request_set
+from plan_h3_series_requests import donor_options, event_batch, expected_build, rank_events, request_set
 
 
 def game(mid, series, start):
@@ -30,6 +31,30 @@ class SeriesRequestPlanTest(unittest.TestCase):
         self.assertEqual(donor_options(target, donors, {}, {}, None), ([], {'1'}))
         clocks['1']['statsDateTime'] = 29
         self.assertEqual(donor_options(target, donors, clocks, {'1':'A'}, 'A'), (['1'], set()))
+
+    def test_verified_profile_opens_a_batch_without_overriding_existing_builds(self):
+        games = [game('1', 'history', 10), game('2', 'target', 30)]
+        sources = {
+            'history': {'maps': games},
+            'meta': [dict(matchId=m['matchId'], leagueId='1', seriesProvider='opendota',
+                          sourceSeriesId=m['seriesId']) for m in games],
+            'wallachia-full-client': {'revisions': [], 'maps': []},
+        }
+        series = '["opendota","target"]'
+        base = {'maps': [dict(id='2', window='validation', series=series)]}
+        catalogue = {'events': [dict(leagueId='1', name='Test event', providerLeagueId='2')]}
+        builds = {'2': '6791'}
+        profile = {i: dict(move_speed=300, attack_range=150) for i in range(1, 11)}
+        args = (base, catalogue, sources, builds, {}, set())
+        with patch('plan_h3_series_requests.exact_profiles', side_effect=lambda *_: {'6788': profile}):
+            without, = rank_events(*args, windows=('validation',))
+            self.assertEqual(without['excluded'], {'missingClientProfile': 1})
+            with_profile, = rank_events(*args, windows=('validation',), verified_client_profiles={'6791': profile})
+            batch, = with_profile['batches']
+            self.assertEqual(batch['headerIds'], ['1'])
+            self.assertEqual(batch['clockIds'], ['1'])
+            with self.assertRaisesRegex(ValueError, 'Conflicting client profile evidence'):
+                rank_events(*args, windows=('validation',), verified_client_profiles={'6788': profile})
 
     def test_shared_donor_costs_one_header_and_one_clock_across_series(self):
         maps = {m['matchId']: m for m in (game('1','history',10), game('2','series2',30), game('3','series3',40))}

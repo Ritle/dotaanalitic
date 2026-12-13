@@ -1,0 +1,218 @@
+{
+  "format": "h3-dreamleague-6791-queue-v1",
+  "scope": "exposed_development_only",
+  "inputs": {
+    "docs/evidence/s3-04-h3-dreamleague-6790-next.json": "341ba94be32c680da7443d7802e6bc6026ae04c5a49325aec1260eb8f939483d",
+    "docs/evidence/s3-04-h3-dreamleague-6788-next.json": "5352ad6829ee3be0671febb5c1db801717f5da293e06b3efdc4c27994487cd36",
+    "docs/evidence/s3-04-h3-dreamleague-6788-follow-up.json": "361228c4f8161a4ffe3451f8de2340752c61071d6d601599de30eb359e67450a",
+    "docs/evidence/s3-04-h3-dreamleague-6788-alternate.json": "e0461af59ac38b0fda9c3ce3778368e4baa40e52f868656afd8dc3eb48913fe3",
+    "docs/evidence/s3-04-h3-dreamleague-validation-packet.json": "d026f28136fe57fe740e7d3adf20b24410a2ff0de92ae95092c6b92e49366610",
+    "docs/evidence/s3-04-h3-dreamleague-validation-packet-follow-up.json": "e3e0eb9a6b4723572acb77fb4f00888b72dd30128b8fbdd9fcc80ebbc411b12a",
+    "docs/evidence/s3-04-h3-dreamleague-validation-1097300.json": "2fe108a7ea3a7390b821570112b06c595dd78300508ea55c208c8b887038d130",
+    "docs/evidence/s3-04-h3-dreamleague-validation-1097371.json": "b4c7e308eb3359818fcc2759710cef82d34ccf46019c8df2716ede825383415a",
+    "docs/evidence/s3-04-h3-dreamleague-6791.json": "dfdebec1eba4e427a21b6ceb1bb6bb4ae67ae051069e7c7596316f323c157f92",
+    "docs/evidence/s3-04-h3-dreamleague-validation-1097371-alternate.json": "db553ec7f229103e1555a7b259121c5954dbc5e555b4903c5fa8a23ab91ca5c2",
+    "docs/evidence/s3-04-h3-validation-calibration-queue.json": "5da2952effb8bfae98e41d9822dda4c14a5615f3cab763826885fcde9947e7cd",
+    "docs/evidence/s3-04-h3-event-patch-coverage.json": "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7"
+  },
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "client": {
+    "build": "6791",
+    "resource": {
+      "size": 909378,
+      "crc32": "981d29b5",
+      "sha256": "b052c9681a7ee3d943d6d38f916076b1f5b9d1ed7716fb053f5377dd66d585dd"
+    },
+    "steamTrackingRevision": "d4eb78b051bcf6f96a9beae5e9ee64630225a31b",
+    "dotabuffRevision": "f955c49905fa4c6d05992546ecec9916ba60333f",
+    "steamTrackingCommitAt": "2026-05-18T21:40:04Z",
+    "dotabuffCommitAt": "2026-05-18T21:40:21Z",
+    "matches6790": true
+  },
+  "sourceFiles": {
+    "tracker-commits.json": "33e10c5e9b36a31fad8ca855cc17be3882589f84c3d1228633562fc8567ea209",
+    "dotabuff-commits.json": "b3985f4c654cadf23bece0146049c1078e1ea7bd642b83af878b871c7c1a14d1",
+    "steam.inf": "a5af455068c317d28c815450ecdd3fbda62e380dcf353d992bec1f9a39bee2b5",
+    "pak01_dir.txt": "4ee15939d089e43f28edd0280864a3b89598d6751473ec255912fa445699d0ed",
+    "npc_heroes.txt": "b052c9681a7ee3d943d6d38f916076b1f5b9d1ed7716fb053f5377dd66d585dd"
+  },
+  "validationWholeSeries": {
+    "series": [
+      "[\"opendota\",\"1097300\"]",
+      "[\"opendota\",\"1097359\"]",
+      "[\"opendota\",\"1097371\"]",
+      "[\"opendota\",\"1097425\"]",
+      "[\"opendota\",\"1097426\"]",
+      "[\"opendota\",\"1097428\"]",
+      "[\"opendota\",\"1098158\"]",
+      "[\"opendota\",\"1098185\"]",
+      "[\"opendota\",\"1098321\"]",
+      "[\"opendota\",\"1098539\"]",
+      "[\"opendota\",\"1098540\"]",
+      "[\"opendota\",\"1098541\"]",
+      "[\"opendota\",\"1098542\"]",
+      "[\"opendota\",\"1098646\"]",
+      "[\"opendota\",\"1098656\"]",
+      "[\"opendota\",\"1098659\"]",
+      "[\"opendota\",\"1098673\"]",
+      "[\"opendota\",\"1099010\"]",
+      "[\"opendota\",\"1099014\"]",
+      "[\"opendota\",\"1099020\"]"
+    ],
+    "wholeSeries": 20,
+    "maps": 45
+  },
+  "strictEligibleMaps": 0,
+  "previousExcluded": {
+    "alreadyCovered": 20,
+    "different_map_list": 2,
+    "missingClientProfile": 16,
+    "missingSingleDonorOrVerifiedHistory": 30,
+    "multipleBuildHypotheses": 6
+  },
+  "nextPlan": {
+    "window": "validation",
+    "leagueId": "1533",
+    "name": "DreamLeague Season 29",
+    "providerLeagueId": "19696",
+    "targetMaps": 175,
+    "observedSeries": 74,
+    "confirmedBuilds": [
+      "6787",
+      "6788",
+      "6789",
+      "6790",
+      "6791"
+    ],
+    "excluded": {
+      "alreadyCovered": 20,
+      "different_map_list": 2,
+      "missingSingleDonorOrVerifiedHistory": 45,
+      "multipleBuildHypotheses": 6
+    },
+    "batches": [
+      {
+        "buildHypothesis": "6791",
+        "batch": [
+          {
+            "series": "[\"opendota\",\"1101572\"]",
+            "targets": [
+              "8823789680",
+              "8823904596",
+              "8824011004",
+              "8824123966",
+              "8824218541"
+            ],
+            "pending": [
+              "8823789680",
+              "8823904596",
+              "8824011004",
+              "8824123966",
+              "8824218541"
+            ],
+            "verifiedHistory": {
+              "8823789680": [],
+              "8823904596": [],
+              "8824011004": [],
+              "8824123966": [],
+              "8824218541": []
+            },
+            "historyToVerify": {
+              "8824123966": "8820791846",
+              "8824218541": "8820791846",
+              "8823904596": "8821342421",
+              "8824011004": "8820939983",
+              "8823789680": "8817760291"
+            },
+            "newHeaderIds": [
+              "8817760291",
+              "8820791846",
+              "8820939983",
+              "8821342421",
+              "8823789680",
+              "8823904596",
+              "8824011004",
+              "8824123966",
+              "8824218541"
+            ],
+            "newClockIds": [
+              "8817760291",
+              "8820791846",
+              "8820939983",
+              "8821342421"
+            ]
+          }
+        ],
+        "candidateSeries": 1,
+        "remainingSeries": [],
+        "headerIds": [
+          "8817760291",
+          "8820791846",
+          "8820939983",
+          "8821342421",
+          "8823789680",
+          "8823904596",
+          "8824011004",
+          "8824123966",
+          "8824218541"
+        ],
+        "clockIds": [
+          "8817760291",
+          "8820791846",
+          "8820939983",
+          "8821342421"
+        ],
+        "uniqueRequests": 13,
+        "savedDuplicateRequests": 0,
+        "reusedHistory": {
+          "8820791846": [
+            "8824123966",
+            "8824218541"
+          ]
+        }
+      }
+    ]
+  },
+  "replayLocators": {
+    "8817760291": {
+      "url": "http://replay272.valve.net/570/8817760291_266517530.dem.bz2",
+      "sourceSha256": "976559c7044b549fb8b82d53ab17726d87ecd72d93f65877c325a4f63dbadc61"
+    },
+    "8820791846": {
+      "url": "http://replay271.valve.net/570/8820791846_954276111.dem.bz2",
+      "sourceSha256": "3d0a4b821ada941d2bad5a542ccb60341d8a020bd72c5fa8df646907a79e9f20"
+    },
+    "8820939983": {
+      "url": "http://replay272.valve.net/570/8820939983_216431694.dem.bz2",
+      "sourceSha256": "017ef21f23f390b392ae9743d3677730856696d41385010f266a83cdd359098f"
+    },
+    "8821342421": {
+      "url": "http://replay274.valve.net/570/8821342421_1004113320.dem.bz2",
+      "sourceSha256": "1dd91fad03ef305d5bcc91b4956e619ba980a095db93676c87fb9eac8956c68d"
+    },
+    "8823789680": {
+      "url": "http://replay271.valve.net/570/8823789680_689837934.dem.bz2",
+      "sourceSha256": "185aec2fc869b47124c57c76f81841dcf0bc1f077f491a0138e0148df4791f16"
+    },
+    "8823904596": {
+      "url": "http://replay273.valve.net/570/8823904596_1409444548.dem.bz2",
+      "sourceSha256": "c8fbe2cb5a53898ad3aea6cedb5ede6b6eb632a275e81e4433b0fc94e7c5cc0d"
+    },
+    "8824011004": {
+      "url": "http://replay271.valve.net/570/8824011004_1448581794.dem.bz2",
+      "sourceSha256": "965180efa2dd13079f27fffad5fb474c430d11bfe634c17be9d05d82cb6ba011"
+    },
+    "8824123966": {
+      "url": "http://replay274.valve.net/570/8824123966_868260315.dem.bz2",
+      "sourceSha256": "d4cf2f52d1ad73d8cdd5ba3348cb940be605e8bbbcb582da9664a7b07dccf199"
+    },
+    "8824218541": {
+      "url": "http://replay274.valve.net/570/8824218541_1897649874.dem.bz2",
+      "sourceSha256": "f0f51d392581e2b2a56c47b8c297074ff180e00b7985c62ccea4eb6b0edda19c"
+    }
+  },
+  "replayAndStratzRequests": 0,
+  "trainingPerformed": false,
+  "outcomesScored": false,
+  "deployable": false
+}

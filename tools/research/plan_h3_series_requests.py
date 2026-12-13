@@ -142,11 +142,14 @@ def observations_through_dreamleague(sources, latest, *later_reports):
 
 
 def rank_events(base, catalogue, sources, builds, clocks, ready, membership=None, *,
-                windows=('train', 'development_test'), batch_size=BATCH_SIZE):
+                windows=('train', 'development_test'), batch_size=BATCH_SIZE, verified_client_profiles=None):
     maps = index(sources['history']['maps'])
     names = {hero['name']:hero['id'] for key, table in sources.items()
              if key.startswith('cat-') for hero in table.values()}
     profiles = exact_profiles(sources, names)
+    if verified_client_profiles is not None:
+        require(profiles.keys().isdisjoint(verified_client_profiles), 'Conflicting client profile evidence')
+        profiles.update(verified_client_profiles)
     meta = index(sources['meta'])
     starts = {mid:int(m['startedAtUs']) for mid,m in maps.items()}
     members = defaultdict(set)
