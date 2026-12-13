@@ -1,4 +1,4 @@
-"""Verify the next three Birmingham training series against the pinned queue."""
+"""Verify archived H3 training batches against the pinned request queue."""
 import argparse
 from dataclasses import dataclass
 import json
@@ -13,7 +13,7 @@ from review_h3_birmingham_6725_batch import BUILD, LEAGUE
 from review_h3_birmingham_build import archived_replay_url
 from review_h3_dreamleague_validation_batch import capture
 from review_h3_ewc_calibration_batch import load_receipts, required_clocks
-from review_h3_first_batches import review_batches
+from review_h3_first_batches import audit_rows, review_batches
 from review_h3_late_pilot_builds import read_pinned, require, save
 from review_h3_wallachia7_6724 import EIGHTH, REPORT as QUEUE_PATH, training_context
 
@@ -29,6 +29,8 @@ THIRD = (Path('docs/evidence/s3-04-h3-birmingham-6725-third.json'),
          '283961a50d7c367a334eef0e201afd9e30ae78de25d0d88540302495da80d788')
 FOURTH = (Path('docs/evidence/s3-04-h3-birmingham-6725-fourth.json'),
           '4078ce43827b6d72c5daf8cfd06082e22988cd2f969cb06ee7a3cc8b36aef462')
+FIFTH = (Path('docs/evidence/s3-04-h3-birmingham-6725-fifth.json'),
+         'cf8d889505a0c38a3959a97aa2457022f8e9f002dd4651e385759435799dfc54')
 
 
 @dataclass(frozen=True)
@@ -41,6 +43,9 @@ class Packet:
     output: Path
     format: str
     older: tuple[tuple[Path, str], ...] = ()
+    league: str = LEAGUE
+    build: str = BUILD
+    next_plan_key: str = 'nextBirminghamPlan'
 
 
 PACKETS = {
@@ -60,9 +65,20 @@ PACKETS = {
                      'h3-birmingham-6725-fourth-v1', older=(FIRST, SECOND)),
     'fifth': Packet(FOURTH, ('1078249', '1078175', '1078246'), 3, ('8739563995', '8740872359', '8740943610'),
                     Path('.tools/h3-birmingham-6725-fifth'),
-                    Path('docs/evidence/s3-04-h3-birmingham-6725-fifth.json'),
+                    FIFTH[0],
                     'h3-birmingham-6725-fifth-v1', older=(FIRST, SECOND, THIRD)),
+    'blast6': Packet(FIFTH, ('1061833', '1061851', '1061902'), 5, ('8678301907', '8678680298'),
+                     Path('.tools/h3-blast6-6697-follow-up'),
+                     Path('docs/evidence/s3-04-h3-blast6-6697-follow-up.json'),
+                     'h3-blast6-6697-follow-up-v1', older=(FIRST, SECOND, THIRD, FOURTH),
+                     league='19099', build='6697', next_plan_key='nextBlast6Plan'),
 }
+
+
+def training_events(state, rows, builds, clocks, profiles):
+    ready = {mid for mid, row in rows.items() if row['complete']}
+    return rank_events(dict(maps=state['targets']), read_pinned(*EVENTS), state['sources'], builds, clocks, ready,
+                       state['membership'], windows=('train',), verified_client_profiles=profiles)
 
 
 def review(mode, root, packet=PACKETS['first']):
@@ -71,22 +87,30 @@ def review(mode, root, packet=PACKETS['first']):
     maps = index(sources['history']['maps'])
     frozen = read_pinned(*packet.plan)
     require(state['sourcePinsSha256'] == frozen['sourcePinsSha256'], 'Training corpus changed')
-    planned, = [b for b in frozen['trainingBatches'] if b['leagueId'] == LEAGUE and b['buildHypothesis'] == BUILD]
+    league, build = packet.league, packet.build
+    planned, = [b for b in frozen['trainingBatches'] if b['leagueId'] == league and b['buildHypothesis'] == build]
     header_ids = planned['headerIds']
     require(planned['window'] == 'train' and tuple(json.loads(key)[1] for key in planned['series']) == packet.series
             and len(header_ids) == len(set(header_ids)) == packet.headers and not planned['missingHeaderReceipts']
-            and tuple(planned['plannedClockIds']) == packet.clocks, 'Birmingham request budget changed')
+            and tuple(planned['plannedClockIds']) == packet.clocks, 'Training request budget changed')
     inputs = {**frozen['inputs'], packet.plan[0].as_posix(): packet.plan[1]}
-    if 'nextBirminghamPlan' in frozen:
-        prior_batch, = [b for b in frozen['nextBirminghamPlan']['batches'] if b['buildHypothesis'] == BUILD]
-        groups = prior_batch['batch']
+    if packet.plan != QUEUE:
         for pin in packet.older:
             prior = read_pinned(*pin)
             require(prior['sourcePinsSha256'] == state['sourcePinsSha256']
-                    and inputs.get(pin[0].as_posix()) == pin[1], 'Birmingham observation chain changed')
+                    and inputs.get(pin[0].as_posix()) == pin[1], 'Training observation chain changed')
             add_observations(prior, builds, clocks)
         add_observations(frozen, builds, clocks)
         last = frozen
+        next_plan = frozen.get(packet.next_plan_key)
+        if next_plan is None:
+            _, rows = audit_rows(sources, builds, clocks, verified_client_profiles=profiles)
+            require(training_whole_series(state, rows) == last['trainingWholeSeries']['after'],
+                    'Training coverage baseline changed')
+            next_plan, = [event for event in training_events(state, rows, builds, clocks, profiles)
+                          if event['providerLeagueId'] == league]
+        prior_batch, = [b for b in next_plan['batches'] if b['buildHypothesis'] == build]
+        groups = prior_batch['batch']
     else:
         prior, last = (read_pinned(*pin) for pin in (BIRMINGHAM, EIGHTH))
         require(prior['sourcePinsSha256'] == state['sourcePinsSha256'], 'Birmingham corpus changed')
@@ -97,9 +121,9 @@ def review(mode, root, packet=PACKETS['first']):
             and [group['series'] for group in groups] == planned['series']
             and all(group['targets'] == state['membership'][group['series']]['sourceMapIds']
                     and state['membership'][group['series']]['status'] == 'complete_map_list'
-                    for group in groups), 'Birmingham target membership or request plan changed')
-    batch = dict(buildHypothesis=BUILD, batch=groups, headerIds=header_ids, clockIds=list(packet.clocks))
-    locators = {mid: archived_replay_url(maps[mid], int(LEAGUE), archive_root=root) for mid in header_ids}
+                    for group in groups), 'Training target membership or request plan changed')
+    batch = dict(buildHypothesis=build, batch=groups, headerIds=header_ids, clockIds=list(packet.clocks))
+    locators = {mid: archived_replay_url(maps[mid], int(league), archive_root=root) for mid in header_ids}
     if mode == 'capture':
         capture(maps, locators, packet.cache)
     receipts, hashes = {}, {}
@@ -114,31 +138,29 @@ def review(mode, root, packet=PACKETS['first']):
 
     baseline = {window: value['after'] for window, value in last['windows'].items()}
     origins = {mid: dict(url=url, sourceSha256=maps[mid]['receiptSha256']) for mid, url in locators.items()}
-    event = dict(providerLeagueId=LEAGUE, window='train', batches=[batch])
+    event = dict(providerLeagueId=league, window='train', batches=[batch])
     report, before, after = review_batches(
         dict(events=[event], sourcePinsSha256=state['sourcePinsSha256']), receipts, sources, builds, clocks,
-        origins, [read_pinned(*BRACKETS)[LEAGUE]], baseline, inputs,
-        report_format=packet.format, check_score=True, versions={LEAGUE: {BUILD: 183}},
+        origins, [read_pinned(*BRACKETS)[league]], baseline, inputs,
+        report_format=packet.format, check_score=True, versions={league: {build: 183}},
         verified_client_profiles=profiles)
     for group in report['targetSeries']:
-        require(group['valveMembership'] == state['membership'][group['seriesKey']], 'Birmingham series changed')
+        require(group['valveMembership'] == state['membership'][group['seriesKey']], 'Training series changed')
     initial = training_whole_series(state, before)
     require(initial == frozen['trainingWholeSeries']['after'], 'Training coverage baseline changed')
     require(all(after[mid]['window'] == 'train' for mid in report['newlyCoveredMaps']),
             'Unexpected gain outside training')
 
-    ready = {mid for mid, row in after.items() if row['complete']}
-    events = rank_events(dict(maps=state['targets']), read_pinned(*EVENTS), sources, builds, clocks, ready,
-                         state['membership'], windows=('train',), verified_client_profiles=profiles)
+    events = training_events(state, after, builds, clocks, profiles)
     recovery = recovery_rows(events, maps, [], root)
     report.update(trainingWholeSeries=dict(before=initial, after=training_whole_series(state, after)),
                   requestPlan=planned, replayRequests=len(header_ids), stratzRequests=len(needed), receiptSha256=hashes,
-                  trainingBatches=describe_batches(events, recovery),
-                  nextBirminghamPlan=next(e for e in events if e['providerLeagueId'] == LEAGUE))
+                  trainingBatches=describe_batches(events, recovery))
+    report[packet.next_plan_key] = next(e for e in events if e['providerLeagueId'] == league)
     if mode == 'write':
         save(packet.output, report)
     else:
-        require(report == json.loads(packet.output.read_bytes()), 'Published Birmingham report differs')
+        require(report == json.loads(packet.output.read_bytes()), 'Published training report differs')
     return dict(trainingWholeSeries=report['trainingWholeSeries'], newlyCoveredMaps=report['newlyCoveredMaps'])
 
 

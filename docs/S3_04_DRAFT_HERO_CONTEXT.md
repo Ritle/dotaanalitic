@@ -1961,6 +1961,18 @@ python -B tools/research/review_h3_birmingham_6725_follow_up.py verify --batch f
 python -B tools/research/review_h3_birmingham_6725_follow_up.py verify --batch fifth --archive-root ../dotaanalitic/.tools
 ```
 
+### Три BO1 BLAST SLAM VI на сборке 6697
+
+Пять реплеев подтвердили 6697. Состав и результат трёх серий сверены по сетке Valve. У `8678301907` обработка завершилась до карты Team Liquid — HEROIC `8678941086`. Источник `8678680298` обработан в 20:28:46 UTC 5 февраля 2026 года, после старта GamerLegion — Team Yandex `8679012467` и до старта HEROIC — MOUZ `8679156367`. В исследовательскую выборку добавлены Team Liquid — HEROIC (`1061833`) и HEROIC — MOUZ (`1061902`).
+
+Покрытие выросло до 60 отдельных карт, из них **53 в 23 полных сериях**. До порога осталось 147 карт. SHA-256 `cbd4e7921205b69ba448bc0ba9c753935c2ed3c9cde953b6e12858a51fa2ae4a`. Семь квитанций хранятся в `.tools/h3-blast6-6697-follow-up`. [Отчёт и очередь](evidence/s3-04-h3-blast6-6697-follow-up.json)
+
+Первая партия ПК2 — GamerLegion — Team Yandex (`1061851`), REKONIX — Team Spirit (`1061871`) и Team Falcons — Tundra Esports (`1061873`). Адреса `8678464003`, `8679080712` и `8679084070` сверены по архиву. После подтверждения сборки для нужных карт потребуются до двух ответов STRATZ по `8678464003` и `8679012467`. [Передача ПК2](PC1_TO_PC2_HANDOFF_20261213.md)
+
+```powershell
+python -B tools/research/review_h3_birmingham_6725_follow_up.py verify --batch blast6 --archive-root ../dotaanalitic/.tools
+```
+
 ## Покрытие данных
 
 23 ноября один ограниченный запрос OpenDota Explorer по уже изученному BLAST IX (`20208`) подтвердил положительную длительность, наличие исхода, десять уникальных героев и десять значений убийств для **12 из 12** выбранных карт. Это проверка наличия полей на одной выборке. SHA-256 JSON с ID и флагами доступности `dd831ca5d8fd51d12b2eec808d721f4f3834e03a5e7593ed2b8a815cd5520e2d`. Штатный аудит через квоты локальной БД остановился до запросов OpenDota. Read-only подключение к PostgreSQL вернуло `EACCES`. Запрос покрытия ранними башнями через Explorer вернул HTTP 400. [Квитанция проверки](evidence/s3-04-draft-hero-context-source-coverage.json) · [Поля OpenDota](https://github.com/odota/core/blob/master/sql/create_tables.sql)
