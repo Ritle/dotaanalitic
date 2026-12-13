@@ -1,0 +1,504 @@
+{
+  "format": "h3-ewc-calibration-next-v1",
+  "scope": "exposed_development_only",
+  "inputs": {
+    "docs/evidence/s3-04-h3-dreamleague-two-series.json": "272c5b088c4194d9d708feebf2ef527ef8d20e30c1b5072893671c68f6affb16",
+    "docs/evidence/s3-04-h3-first-batches.json": "0e3e4c1acb1a232efe0aebea6db433abfb94ddff72f7bfdac2e1d88991c94a60",
+    "docs/evidence/s3-04-h3-second-batches.json": "983ce97da3b80a76b44e97fc6371a1e65fb9d70bdd0a95aa90ead444ecff9d62",
+    "docs/evidence/s3-04-h3-birmingham-6726.json": "06448fd509b354a45b2d7d9e7eb66b4dd89a25af9a441f59aeff84631e4423c2",
+    "docs/evidence/s3-04-h3-birmingham-evening.json": "26d1681ce1e4b3c9e0a47e1474afd8e67b35202d341c0d55141935764ca02686",
+    "docs/evidence/s3-04-h3-wallachia-three-series.json": "dd4e6a4d31e0c2691465dd32a35531abfae41ed4aed181c9c1da3e0520ae6f21",
+    "docs/evidence/s3-04-h3-dreamleague-validation-batch.json": "cd12d69d6088b93d8ec81eec9b975e1cc51b7ee8e05c744cedaed27466ea9cc1",
+    ".tools/h3-6726-client.json": "f393068563e8d89c26b1a7c66513496addbe18457cff280de7c37dc83daa91b7",
+    "docs/evidence/s3-04-h3-validation-calibration-queue.json": "5da2952effb8bfae98e41d9822dda4c14a5615f3cab763826885fcde9947e7cd",
+    ".tools/h3-gqueue-brackets/sources.json": "23b0ddf9faf6b318b2ca0805a86ce25ae1f412c58c1a7069a964806f1803ea21",
+    "docs/evidence/s3-04-h3-ewc-calibration-batch.json": "2ee6d875c890121cb0be8a3706f8306f342e631c5697e7b34c91a80ad9242931",
+    "docs/evidence/s3-04-h3-dreamleague-6788-batch.json": "53376d0519e314ea4d68e526f8f6f8a7b7ac752425c171b9f824080cee02da05",
+    "docs/evidence/s3-04-h3-dreamleague-6789-batch.json": "7c820d7d0f3684aa77b61991c53600db8fa5657847a6239a985c4cdc4d6d4359",
+    "docs/evidence/s3-04-h3-event-patch-coverage.json": "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7",
+    ".tools/h3-gqueue-brackets/19785.json": "821f99847a1dff88efbbcd796888bcbc9fa6807c6a6bf08c29e90ed194fceb45"
+  },
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "headers": {
+    "8885195787": {
+      "source": "capture",
+      "url": "http://replay272.valve.net/570/8885195787_607922574.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-13T06:50:49.185098+00:00",
+      "attempts": [
+        {
+          "url": "http://replay272.valve.net/570/8885195787_607922574.dem.bz2",
+          "at": "2026-12-13T06:50:48.384573+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "3df3e5c894a551f22cf3d9de73950d5525bf9beb6dbc94f17d47b6d5209d6994",
+      "serverBuild": "6852"
+    },
+    "8886641793": {
+      "source": "capture",
+      "url": "http://replay271.valve.net/570/8886641793_20638347.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-13T06:50:50.021210+00:00",
+      "attempts": [
+        {
+          "url": "http://replay271.valve.net/570/8886641793_20638347.dem.bz2",
+          "at": "2026-12-13T06:50:49.311305+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "561801474632430a593912d64966f55041e4f7c9792f81b3420c5e61a98343b3",
+      "serverBuild": "6852"
+    },
+    "8888405761": {
+      "source": "capture",
+      "url": "http://replay273.valve.net/570/8888405761_2065581542.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-13T06:50:50.950516+00:00",
+      "attempts": [
+        {
+          "url": "http://replay273.valve.net/570/8888405761_2065581542.dem.bz2",
+          "at": "2026-12-13T06:50:50.151029+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "0902e934835171044eee7e34786be288d8adead05f6bd557c777f6ad0886abec",
+      "serverBuild": "6852"
+    },
+    "8888555097": {
+      "source": "capture",
+      "url": "http://replay272.valve.net/570/8888555097_1887890444.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-13T06:50:51.908072+00:00",
+      "attempts": [
+        {
+          "url": "http://replay272.valve.net/570/8888555097_1887890444.dem.bz2",
+          "at": "2026-12-13T06:50:51.079970+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "8c1c53384a6a216a68c9aff483e2dacd645618147d26f6c33e192cb157991d2f",
+      "serverBuild": "6852"
+    },
+    "8888693655": {
+      "source": "capture",
+      "url": "http://replay273.valve.net/570/8888693655_965995874.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-13T06:50:52.975432+00:00",
+      "attempts": [
+        {
+          "url": "http://replay273.valve.net/570/8888693655_965995874.dem.bz2",
+          "at": "2026-12-13T06:50:52.050390+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "a68a29320aa1f26420fef1ac8176c8ea818a196e78186bd0378f2620ebc5c88c",
+      "serverBuild": "6852"
+    },
+    "8888776689": {
+      "source": "capture",
+      "url": "http://replay274.valve.net/570/8888776689_655507947.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-13T06:50:53.916992+00:00",
+      "attempts": [
+        {
+          "url": "http://replay274.valve.net/570/8888776689_655507947.dem.bz2",
+          "at": "2026-12-13T06:50:53.110912+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "e20c846360005eadd0fbf44921630f1ed79821a8d724a4a12f5dadf1a6201041",
+      "serverBuild": "6854"
+    }
+  },
+  "historicalClocks": {
+    "8885195787": {
+      "parsedDateTime": 1783426611,
+      "statsDateTime": 1783426614,
+      "fetchedAt": "2026-12-13T06:51:22.159Z"
+    }
+  },
+  "targetSeries": [
+    {
+      "seriesKey": "[\"opendota\",\"1118572\"]",
+      "window": "calibration",
+      "leagueId": "19785",
+      "drafts": [
+        {
+          "matchId": "8887988797",
+          "cutoffAtUs": "1783587935000000",
+          "build": "6852",
+          "clientDelta": [
+            3.0,
+            195.0
+          ],
+          "context": {
+            "historyIds": [
+              "8885195787",
+              "8885380529",
+              "8885473599",
+              "8885871759",
+              "8886728756"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 1,
+              "opposing": 3
+            },
+            "heroesWithKills": [
+              4,
+              3
+            ],
+            "covered": true
+          },
+          "plannedHistoryId": "8885195787",
+          "plannedHistoryProcessedBeforeStart": true,
+          "coveredAfterHeaders": false,
+          "complete": true
+        },
+        {
+          "matchId": "8888083694",
+          "cutoffAtUs": "1783594501000000",
+          "build": "6852",
+          "clientDelta": [
+            -1.0,
+            75.0
+          ],
+          "context": {
+            "historyIds": [
+              "8885195787",
+              "8885380529",
+              "8885473599",
+              "8885871759",
+              "8886728756"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 1,
+              "opposing": 6
+            },
+            "heroesWithKills": [
+              3,
+              3
+            ],
+            "covered": true
+          },
+          "plannedHistoryId": "8885195787",
+          "plannedHistoryProcessedBeforeStart": true,
+          "coveredAfterHeaders": false,
+          "complete": true
+        }
+      ],
+      "frozenSeriesCovered": true,
+      "valveMembership": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1118572",
+        "nodeId": 14,
+        "bestOf": 2,
+        "sourceMapIds": [
+          "8887988797",
+          "8888083694"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      }
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1118650\"]",
+      "window": "calibration",
+      "leagueId": "19785",
+      "drafts": [
+        {
+          "matchId": "8888405761",
+          "cutoffAtUs": "1783607640000000",
+          "build": "6852",
+          "clientDelta": [
+            -6.0,
+            -30.0
+          ],
+          "context": {
+            "historyIds": [
+              "8885195787",
+              "8885380529",
+              "8885473599",
+              "8885871759",
+              "8886728756"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 4,
+              "opposing": 3
+            },
+            "heroesWithKills": [
+              2,
+              5
+            ],
+            "covered": true
+          },
+          "plannedHistoryId": "8885195787",
+          "plannedHistoryProcessedBeforeStart": true,
+          "coveredAfterHeaders": false,
+          "complete": true
+        },
+        {
+          "matchId": "8888555097",
+          "cutoffAtUs": "1783613340000000",
+          "build": "6852",
+          "clientDelta": [
+            -15.0,
+            5.0
+          ],
+          "context": {
+            "historyIds": [
+              "8885195787",
+              "8885380529",
+              "8885473599",
+              "8885871759",
+              "8886728756"
+            ],
+            "pairs": {
+              "radiantAlly": 3,
+              "direAlly": 1,
+              "opposing": 3
+            },
+            "heroesWithKills": [
+              4,
+              3
+            ],
+            "covered": true
+          },
+          "plannedHistoryId": "8885195787",
+          "plannedHistoryProcessedBeforeStart": true,
+          "coveredAfterHeaders": false,
+          "complete": true
+        }
+      ],
+      "frozenSeriesCovered": true,
+      "valveMembership": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1118650",
+        "nodeId": 40,
+        "bestOf": 2,
+        "sourceMapIds": [
+          "8888405761",
+          "8888555097"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      }
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1118714\"]",
+      "window": "calibration",
+      "leagueId": "19785",
+      "drafts": [
+        {
+          "matchId": "8888693655",
+          "cutoffAtUs": "1783619282000000",
+          "build": "6852",
+          "clientDelta": [
+            -7.0,
+            5.0
+          ],
+          "context": {
+            "historyIds": [
+              "8885195787",
+              "8885380529",
+              "8885473599",
+              "8885871759",
+              "8886728756"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 1,
+              "opposing": 5
+            },
+            "heroesWithKills": [
+              3,
+              3
+            ],
+            "covered": true
+          },
+          "plannedHistoryId": null,
+          "plannedHistoryProcessedBeforeStart": null,
+          "coveredAfterHeaders": true,
+          "complete": true
+        },
+        {
+          "matchId": "8888776689",
+          "cutoffAtUs": "1783623360000000",
+          "build": "6854",
+          "clientDelta": null,
+          "context": {
+            "historyIds": [],
+            "pairs": {
+              "radiantAlly": 0,
+              "direAlly": 0,
+              "opposing": 0
+            },
+            "heroesWithKills": [
+              0,
+              0
+            ],
+            "covered": false
+          },
+          "plannedHistoryId": "8886641793",
+          "plannedHistoryProcessedBeforeStart": null,
+          "coveredAfterHeaders": false,
+          "complete": false
+        }
+      ],
+      "frozenSeriesCovered": false,
+      "valveMembership": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1118714",
+        "nodeId": 51,
+        "bestOf": 2,
+        "sourceMapIds": [
+          "8888693655",
+          "8888776689"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      }
+    }
+  ],
+  "newlyCoveredMaps": [
+    "8887988797",
+    "8888083694",
+    "8888405761",
+    "8888555097",
+    "8888693655"
+  ],
+  "additionalMapsOutsideBatch": [],
+  "wholeByFrozenMembership": 2,
+  "coveredWithCompleteValveList": 2,
+  "windows": {
+    "calibration": {
+      "before": {
+        "maps": 4,
+        "wholeSeries": 2,
+        "mapsInWholeSeries": 4
+      },
+      "after": {
+        "maps": 9,
+        "wholeSeries": 4,
+        "mapsInWholeSeries": 8
+      }
+    }
+  },
+  "partialSeries": [
+    {
+      "series": "[\"opendota\",\"1118714\"]",
+      "alreadyCovered": [
+        "8888693655"
+      ],
+      "missing": [
+        {
+          "matchId": "8888776689",
+          "observedBuild": "6854",
+          "buildToCheck": "6854",
+          "coveredIfBuildMatches": false,
+          "singleHistoryCandidates": []
+        }
+      ]
+    }
+  ],
+  "strictEligibleMaps": 0,
+  "scored": false,
+  "trainingPerformed": false,
+  "deployable": false,
+  "calibrationWholeSeries": {
+    "before": {
+      "series": [
+        "[\"opendota\",\"1118336\"]",
+        "[\"opendota\",\"1118356\"]"
+      ],
+      "wholeSeries": 2,
+      "maps": 4
+    },
+    "after": {
+      "series": [
+        "[\"opendota\",\"1118336\"]",
+        "[\"opendota\",\"1118356\"]",
+        "[\"opendota\",\"1118572\"]",
+        "[\"opendota\",\"1118650\"]"
+      ],
+      "wholeSeries": 4,
+      "maps": 8
+    }
+  },
+  "receiptSha256": {
+    "8885195787": "1ed49ea674728c0d7bc9160ff46e4bcf01443635f795178ba615c76a8cde8911",
+    "8886641793": "cac353a54f9ca8b9542c7caf057effaf33529d6bd26aaa582ab35db9d166c901",
+    "8888405761": "8f64748d9979da9b88accafd2f2e15157613dd5bac1c3deafd9bb8b38d3fff29",
+    "8888555097": "1efbcbcac6ba7d97f54a15676603f4cc278a2696229413734d72f2250195c589",
+    "8888693655": "7d0ac73698460f3062e654c9f787229c2a3e6421ad229dd03182371a38be5bc2",
+    "8888776689": "60d9b1f51776323e08ccbebe2681dd79d83fce1f1166c4ca17b459a1c84dec4b",
+    "stratz-8885195787": "18aded22076fe107734569d823e6bbb9af0b4b138988debcddc4183ec73e4baf"
+  },
+  "replayRequests": 6,
+  "stratzRequests": 1,
+  "unexpectedBuilds": {
+    "8888776689": "6854"
+  },
+  "nextBatch": {
+    "buildHypothesis": "6852",
+    "batch": [
+      {
+        "series": "[\"opendota\",\"1118588\"]",
+        "targets": [
+          "8888160657",
+          "8888260336"
+        ],
+        "pending": [
+          "8888160657",
+          "8888260336"
+        ],
+        "verifiedHistory": {
+          "8888160657": [
+            "8885195787"
+          ],
+          "8888260336": [
+            "8886728756"
+          ]
+        },
+        "historyToVerify": {
+          "8888160657": "8886893266",
+          "8888260336": "8886641793"
+        },
+        "newHeaderIds": [
+          "8888160657",
+          "8888260336"
+        ],
+        "newClockIds": [
+          "8886641793",
+          "8886893266"
+        ]
+      }
+    ],
+    "candidateSeries": 1,
+    "remainingSeries": [],
+    "headerIds": [
+      "8888160657",
+      "8888260336"
+    ],
+    "clockIds": [
+      "8886641793",
+      "8886893266"
+    ],
+    "uniqueRequests": 4,
+    "savedDuplicateRequests": 0,
+    "reusedHistory": {}
+  },
+  "nextReplayLocators": {
+    "8888160657": {
+      "url": "http://replay271.valve.net/570/8888160657_1504070733.dem.bz2",
+      "sourceSha256": "0fcdd33aa7c9e9415464f495a43744b57cc5346cd87c5382a20edb187f52971b"
+    },
+    "8888260336": {
+      "url": "http://replay272.valve.net/570/8888260336_1313701030.dem.bz2",
+      "sourceSha256": "0d8358985c05dda29d57d2c9b4219f54ada8eb3278b34fbb62036baff4e65f1f"
+    }
+  }
+}
