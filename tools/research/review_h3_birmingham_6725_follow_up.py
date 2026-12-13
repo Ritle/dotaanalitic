@@ -27,6 +27,8 @@ SECOND = (Path('docs/evidence/s3-04-h3-birmingham-6725-second.json'),
           '7b1dc84aa3d87990a5b49a4bdc60659d609d1b946517c0e0e92676d262df2070')
 THIRD = (Path('docs/evidence/s3-04-h3-birmingham-6725-third.json'),
          '283961a50d7c367a334eef0e201afd9e30ae78de25d0d88540302495da80d788')
+FOURTH = (Path('docs/evidence/s3-04-h3-birmingham-6725-fourth.json'),
+          '4078ce43827b6d72c5daf8cfd06082e22988cd2f969cb06ee7a3cc8b36aef462')
 
 
 @dataclass(frozen=True)
@@ -54,8 +56,12 @@ PACKETS = {
                     'h3-birmingham-6725-third-v1', older=(FIRST,)),
     'fourth': Packet(THIRD, ('1078321', '1078249', '1078246'), 3, ('8739662427', '8741190380'),
                      Path('.tools/h3-birmingham-6725-fourth'),
-                     Path('docs/evidence/s3-04-h3-birmingham-6725-fourth.json'),
+                     FOURTH[0],
                      'h3-birmingham-6725-fourth-v1', older=(FIRST, SECOND)),
+    'fifth': Packet(FOURTH, ('1078249', '1078175', '1078246'), 3, ('8739563995', '8740872359', '8740943610'),
+                    Path('.tools/h3-birmingham-6725-fifth'),
+                    Path('docs/evidence/s3-04-h3-birmingham-6725-fifth.json'),
+                    'h3-birmingham-6725-fifth-v1', older=(FIRST, SECOND, THIRD)),
 }
 
 

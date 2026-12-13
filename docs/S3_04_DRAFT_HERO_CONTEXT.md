@@ -1951,6 +1951,16 @@ python -B tools/research/review_h3_birmingham_6725_follow_up.py verify --batch t
 python -B tools/research/review_h3_birmingham_6725_follow_up.py verify --batch fourth --archive-root ../dotaanalitic/.tools
 ```
 
+### Пятая партия Birmingham на сборке 6725
+
+Три реплея подтвердили 6725. Обе отметки обработки `8739563995`, `8740872359` и `8740943610` пришлись на 27 марта 2026 года, после старта нужных карт Team Spirit — Team Falcons (`1078249`), REKONIX — Yakult Brothers (`1078175`) и Virtus.pro — OG (`1078246`). По итогам осталось 58 отдельных карт, из них **51 в 21 полной серии**. До порога осталось 149 карт. SHA-256 `cf8d889505a0c38a3959a97aa2457022f8e9f002dd4651e385759435799dfc54`. [Отчёт и очередь](evidence/s3-04-h3-birmingham-6725-fifth.json)
+
+Три последние партии Birmingham дали покрытие двух отдельных карт. Число целиком покрытых серий осталось прежним, поэтому следующая проверка запланирована на BLAST SLAM VI, где ранее подтверждена своевременная история для BO1 `1061789`. Для BO1 `1061833`, `1061851` и `1061902` сверены состав серий по архиву сетки Valve и адреса реплеев `8678301907`, `8678680298`, `8678941086`, `8679012467`, `8679156367`. При подтверждении сборки 6697 потребуется до двух ответов STRATZ по `8678301907` и `8678680298`. Положительная проверка может добавить до трёх карт. Квитанции текущей партии хранятся в `.tools/h3-birmingham-6725-fifth`. [Предыдущая проверка BLAST SLAM VI](#профиль-сборки-6697-для-blast-slam-vi)
+
+```powershell
+python -B tools/research/review_h3_birmingham_6725_follow_up.py verify --batch fifth --archive-root ../dotaanalitic/.tools
+```
+
 ## Покрытие данных
 
 23 ноября один ограниченный запрос OpenDota Explorer по уже изученному BLAST IX (`20208`) подтвердил положительную длительность, наличие исхода, десять уникальных героев и десять значений убийств для **12 из 12** выбранных карт. Это проверка наличия полей на одной выборке. SHA-256 JSON с ID и флагами доступности `dd831ca5d8fd51d12b2eec808d721f4f3834e03a5e7593ed2b8a815cd5520e2d`. Штатный аудит через квоты локальной БД остановился до запросов OpenDota. Read-only подключение к PostgreSQL вернуло `EACCES`. Запрос покрытия ранними башнями через Explorer вернул HTTP 400. [Квитанция проверки](evidence/s3-04-draft-hero-context-source-coverage.json) · [Поля OpenDota](https://github.com/odota/core/blob/master/sql/create_tables.sql)
