@@ -1,5 +1,6 @@
-"""Verify the second Wallachia 7 training batch against its frozen request plan."""
+"""Verify late Wallachia 7 training batches against their frozen request plans."""
 import argparse
+from dataclasses import dataclass
 import json
 from pathlib import Path
 
@@ -23,11 +24,32 @@ CACHE = Path('.tools/h3-wallachia7-6719-follow-up')
 REPORT = Path('docs/evidence/s3-04-h3-wallachia7-training-follow-up.json')
 
 
-def run(mode, root):
-    previous = read_pinned(*PLAN)
+@dataclass(frozen=True)
+class Packet:
+    prior: tuple[tuple[Path, str], ...]
+    cache: Path
+    output: Path
+    format: str
+
+
+PACKETS = {
+    'second': Packet((PLAN,), CACHE, REPORT, 'h3-wallachia7-training-follow-up-v1'),
+    'third': Packet(
+        (PLAN, (REPORT, '3c86d5daf98e31739097062a19a1c99ffcd3bc57f5f51fa376f6462accb481cf')),
+        Path('.tools/h3-wallachia7-6719-third'),
+        Path('docs/evidence/s3-04-h3-wallachia7-training-third.json'),
+        'h3-wallachia7-training-third-v1',
+    ),
+}
+
+
+def run(mode, root, packet=PACKETS['second']):
+    prior = [read_pinned(*pin) for pin in packet.prior]
+    previous = prior[-1]
     latest = read_pinned(*PINS['train'])
     state = recovery_state(Path('.tools'))
-    require(previous['sourcePinsSha256'] == state['sourcePinsSha256'] == latest['sourcePinsSha256'],
+    require(all(report['sourcePinsSha256'] == state['sourcePinsSha256'] == latest['sourcePinsSha256']
+                for report in prior),
             'Training corpus changed')
     planned = previous['nextWallachiaPlan']
     batch, = [row for row in planned['batches'] if row['buildHypothesis'] == BUILD]
@@ -38,26 +60,27 @@ def run(mode, root):
     origins = {mid: dict(url=url, sourceSha256=maps[mid]['receiptSha256']) for mid, url in locators.items()}
     require(origins == previous['next6719ReplayLocators'], 'Frozen Wallachia replay locators changed')
     if mode == 'capture':
-        capture(maps, locators, CACHE)
+        capture(maps, locators, packet.cache)
 
     receipts, hashes = {}, {}
-    load_receipts(CACHE, headers, receipts, hashes)
+    load_receipts(packet.cache, headers, receipts, hashes)
     builds, clocks, profiles = training_observations(state, latest)
-    add_observations(previous, builds, clocks)
+    for report in prior:
+        add_observations(report, builds, clocks)
     needed = required_clocks(batch, state['sources'], maps, locators, receipts, builds, clocks,
                              verified_client_profiles=profiles)
     if mode in ('capture', 'clocks'):
         return needed
-    require({path.stem for path in CACHE.glob('stratz-*.json')} == {'stratz-' + mid for mid in needed},
+    require({path.stem for path in packet.cache.glob('stratz-*.json')} == {'stratz-' + mid for mid in needed},
             'Unexpected STRATZ receipt')
-    load_receipts(CACHE, ('stratz-' + mid for mid in needed), receipts, hashes)
+    load_receipts(packet.cache, ('stratz-' + mid for mid in needed), receipts, hashes)
 
     queue = dict(sourcePinsSha256=state['sourcePinsSha256'], events=[dict(planned, batches=[batch])])
     baseline = {window: value['after'] for window, value in previous['windows'].items()}
     valve = read_pinned(*BRACKETS)[league]
     report, before, after = review_batches(
         queue, receipts, state['sources'], builds, clocks, origins, [valve], baseline,
-        {**previous['inputs'], PLAN[0].as_posix(): PLAN[1]}, report_format='h3-wallachia7-training-follow-up-v1',
+        {**previous['inputs'], **{path.as_posix(): sha for path, sha in packet.prior}}, report_format=packet.format,
         check_score=True, versions={league: {BUILD: 183}}, verified_client_profiles=profiles)
     for group in report['targetSeries']:
         require(group['valveMembership'] == state['membership'][group['seriesKey']]
@@ -78,15 +101,16 @@ def run(mode, root):
                   receiptSha256=hashes, requestPlan=batch, replayRequests=len(headers), stratzRequests=len(needed),
                   nextWallachiaPlan=next_event, next6719ReplayLocators=next_locators)
     if mode == 'write':
-        save(REPORT, report)
+        save(packet.output, report)
     else:
-        require(report == json.loads(REPORT.read_bytes()), 'Published Wallachia follow-up differs')
+        require(report == json.loads(packet.output.read_bytes()), 'Published Wallachia follow-up differs')
     return report['trainingWholeSeries']
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('mode', choices=('capture', 'clocks', 'write', 'verify'))
+    parser.add_argument('--batch', choices=PACKETS, default='second')
     parser.add_argument('--archive-root', type=Path, default=Path('.tools'))
     args = parser.parse_args()
-    print(json.dumps(run(args.mode, args.archive_root)))
+    print(json.dumps(run(args.mode, args.archive_root, PACKETS[args.batch])))
