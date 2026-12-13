@@ -41,3 +41,22 @@ class SeriesRequestPlanTest(unittest.TestCase):
         self.assertEqual(batch['savedDuplicateRequests'], 2)
         self.assertEqual(batch['reusedHistory'], {'1':['2','3']})
         self.assertEqual(request_set(['1'], ['1'], {'1':'A'}, {}), {('clock','1')})
+
+    def test_expanded_batch_keeps_the_default_order_and_deduplicates_history(self):
+        source = game('1', 'history', 10)
+        targets = [game(str(i), f'series{i}', 20 + i) for i in range(2, 7)]
+        maps = {m['matchId']: m for m in [source, *targets]}
+        starts = {mid: m['startedAtUs'] for mid, m in maps.items()}
+        groups = [dict(series=m['seriesId'], targets=[mid], pending=[mid],
+                       options={mid: {'1'}}, confirmed={mid: []})
+                  for mid, m in maps.items() if mid != '1']
+
+        default = event_batch(groups, {}, {}, starts, maps)
+        full = event_batch(groups, {}, {}, starts, maps, batch_size=len(groups))
+        self.assertEqual(len(default['batch']), 3)
+        self.assertEqual(full['batch'][:3], default['batch'])
+        self.assertEqual(full['remainingSeries'], [])
+        self.assertEqual(full['clockIds'], ['1'])
+        self.assertEqual(full['headerIds'], list(maps))
+        with self.assertRaisesRegex(ValueError, 'Invalid series batch size'):
+            event_batch(groups, {}, {}, starts, maps, batch_size=0)

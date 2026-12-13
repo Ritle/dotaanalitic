@@ -1,0 +1,113 @@
+"""Verify all currently actionable DreamLeague 29 series in one validation packet."""
+import argparse
+import json
+from pathlib import Path
+
+from audit_h3_expansion import digest, index, load_sources, PINS
+from plan_h3_bracket_requests import covered_map_count, scheduled_requests
+from plan_h3_series_requests import EVENTS, rank_events
+from review_h3_birmingham_1078322 import add_observations
+from review_h3_birmingham_build import archived_replay_url
+from review_h3_dreamleague_6788_batch import BUILD_6788, EWC, LEAGUE
+from review_h3_dreamleague_6788_next import BATCHES
+from review_h3_dreamleague_6791 import LATEST
+from review_h3_dreamleague_validation_batch import capture
+from review_h3_ewc_calibration_batch import (
+    PLAN, load_receipts, prior_evidence, required_clocks, review_development_batch,
+)
+from review_h3_first_batches import audit_rows
+from review_h3_late_pilot_builds import read_pinned, require, save
+
+
+BASE = (BATCHES['alternate'].output, 'e0461af59ac38b0fda9c3ce3778368e4baa40e52f868656afd8dc3eb48913fe3')
+PRIOR = (*BATCHES['alternate'].prior_reports, BASE)
+CACHE = Path('.tools/h3-dreamleague-validation-packet')
+REPORT = Path('docs/evidence/s3-04-h3-dreamleague-validation-packet.json')
+VERSIONS = {'6788': 187, '6790': 187}
+
+
+def plan_event(rows, queue, catalogue, sources, builds, clocks):
+    targets = [row for row in rows.values() if row['window'] == 'validation' and row['series'] in queue['series']]
+    ready = {row['id'] for row in targets if row['complete']}
+    event, = [e for e in rank_events(dict(maps=targets), catalogue, sources, builds, clocks,
+                                     ready, queue['series'], windows=('validation',), batch_size=len(targets))
+              if e['providerLeagueId'] == LEAGUE]
+    scheduled_requests([event], builds, clocks)
+    return event
+
+
+def validate_scope(event, previous):
+    prefixes = {batch['buildHypothesis']: batch['batch'] for batch in previous['nextBatches']}
+    require(len(prefixes) == len(previous['nextBatches']) and set(prefixes) == set(VERSIONS)
+            and {batch['buildHypothesis'] for batch in event['batches']} == set(prefixes),
+            'DreamLeague packet build scope changed')
+    for batch in event['batches']:
+        prefix = prefixes[batch['buildHypothesis']]
+        require(batch['batch'][:len(prefix)] == prefix and not batch['remainingSeries'],
+                'DreamLeague packet differs from the frozen queue')
+
+
+def run(mode, root):
+    prior = [read_pinned(*pin) for pin in PRIOR]
+    previous = prior[-1]
+    queue, catalogue = (read_pinned(*pin) for pin in (PLAN, EVENTS))
+    require(queue['sourcePinsSha256'] == digest(PINS.read_bytes())
+            and all(r['sourcePinsSha256'] == queue['sourcePinsSha256'] for r in prior),
+            'H3 corpus changed')
+    sources = load_sources()
+    maps = index(sources['history']['maps'])
+    builds, clocks, baseline = prior_evidence(sources, EWC, BUILD_6788, LATEST)
+    for report in prior:
+        add_observations(report, builds, clocks)
+    baseline['validation'] = previous['windows']['validation']['after']
+    _, rows = audit_rows(sources, builds, clocks)
+    event = plan_event(rows, queue, catalogue, sources, builds, clocks)
+    validate_scope(event, previous)
+    queue['events'] = [event]
+    locators = {mid: archived_replay_url(maps[mid], int(LEAGUE), archive_root=root)
+                for batch in event['batches'] for mid in batch['headerIds']}
+    if mode == 'capture':
+        capture(maps, locators, CACHE)
+
+    receipts, hashes = {}, {}
+    load_receipts(CACHE, locators, receipts, hashes)
+    needed = sorted({mid for batch in event['batches']
+                     for mid in required_clocks(batch, sources, maps, locators, receipts, builds, clocks)})
+    if mode in ('capture', 'clocks'):
+        return needed
+    require({p.stem for p in CACHE.glob('stratz-*.json')} == {'stratz-' + mid for mid in needed},
+            'Unexpected STRATZ receipt')
+    load_receipts(CACHE, ('stratz-' + mid for mid in needed), receipts, hashes)
+
+    report, before, after = review_development_batch(
+        queue, sources, maps, locators, builds, clocks, baseline, receipts, versions=VERSIONS,
+        inputs=(EWC, BUILD_6788, LATEST, EVENTS, *((path.as_posix(), sha) for path, sha in PRIOR)),
+        report_format='h3-dreamleague-validation-packet-v1')
+    require(all(after[mid]['window'] == 'validation' for mid in report['newlyCoveredMaps']),
+            'Unexpected gain outside validation')
+    groups = {key: set(row['withInputs']) | set(row['missingInputs'])
+              for key, row in queue['series'].items() if row['window'] == 'validation'}
+
+    def totals(rows):
+        return covered_map_count(groups, queue['series'], {mid for mid, row in rows.items() if row['complete']})
+
+    before_validation = totals(before)
+    require(before_validation == previous['validationWholeSeries']['after'], 'Validation baseline differs')
+    report['validationWholeSeries'] = dict(before=before_validation, after=totals(after))
+    report['windows'] = {'validation': report['windows']['validation']}
+    report['partialSeries'] = [row for row in report['partialSeries'] if row['series'] in groups]
+    report.update(receiptSha256=hashes, replayRequests=len(locators), stratzRequests=len(needed), requestPlan=event)
+    report['nextPlan'] = plan_event(after, queue, catalogue, sources, builds, clocks)
+    if mode == 'write':
+        save(REPORT, report)
+    else:
+        require(report == json.loads(REPORT.read_bytes()), 'Published validation packet differs')
+    return report['validationWholeSeries']
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('mode', choices=('capture', 'clocks', 'write', 'verify'))
+    parser.add_argument('--archive-root', type=Path, default=Path('.tools'))
+    args = parser.parse_args()
+    print(json.dumps(run(args.mode, args.archive_root)))

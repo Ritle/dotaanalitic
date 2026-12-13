@@ -91,12 +91,13 @@ def sufficient_witnesses(target, confirmed, donor, maps):
     return kept
 
 
-def event_batch(groups, builds, clocks, starts, maps):
+def event_batch(groups, builds, clocks, starts, maps, *, batch_size=BATCH_SIZE):
+    require(type(batch_size) is int and batch_size > 0, 'Invalid series batch size')
     demand = Counter(d for g in groups for d in set().union(*g['options'].values()))
     completed_requests, independent_cost = set(), 0
     queue = []
     remaining = groups.copy()
-    while remaining and len(queue) < BATCH_SIZE:
+    while remaining and len(queue) < batch_size:
         offers = []
         for g in remaining:
             selected, required = choose_donors(g, completed_requests, demand, builds, clocks, starts)
@@ -141,7 +142,7 @@ def observations_through_dreamleague(sources, latest, *later_reports):
 
 
 def rank_events(base, catalogue, sources, builds, clocks, ready, membership=None, *,
-                windows=('train', 'development_test')):
+                windows=('train', 'development_test'), batch_size=BATCH_SIZE):
     maps = index(sources['history']['maps'])
     names = {hero['name']:hero['id'] for key, table in sources.items()
              if key.startswith('cat-') for hero in table.values()}
@@ -217,7 +218,7 @@ def rank_events(base, catalogue, sources, builds, clocks, ready, membership=None
                 continue
             by_build[build].append(dict(series=key, targets=sorted(ids), pending=pending,
                                         options=options, confirmed=confirmed))
-        batches = [dict(buildHypothesis=build, **event_batch(gs, builds, clocks, starts, maps))
+        batches = [dict(buildHypothesis=build, **event_batch(gs, builds, clocks, starts, maps, batch_size=batch_size))
                    for build, gs in sorted(by_build.items(), key=lambda item: (item[0] is None, item[0]))]
         require(sum(b['candidateSeries'] for b in batches)+sum(excluded.values()) == len(groups),
                 'Series denominator differs')
