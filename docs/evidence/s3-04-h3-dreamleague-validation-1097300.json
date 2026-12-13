@@ -1,0 +1,497 @@
+{
+  "format": "h3-dreamleague-validation-1097300-v1",
+  "scope": "exposed_development_only",
+  "inputs": {
+    "docs/evidence/s3-04-h3-dreamleague-two-series.json": "272c5b088c4194d9d708feebf2ef527ef8d20e30c1b5072893671c68f6affb16",
+    "docs/evidence/s3-04-h3-first-batches.json": "0e3e4c1acb1a232efe0aebea6db433abfb94ddff72f7bfdac2e1d88991c94a60",
+    "docs/evidence/s3-04-h3-second-batches.json": "983ce97da3b80a76b44e97fc6371a1e65fb9d70bdd0a95aa90ead444ecff9d62",
+    "docs/evidence/s3-04-h3-birmingham-6726.json": "06448fd509b354a45b2d7d9e7eb66b4dd89a25af9a441f59aeff84631e4423c2",
+    "docs/evidence/s3-04-h3-birmingham-evening.json": "26d1681ce1e4b3c9e0a47e1474afd8e67b35202d341c0d55141935764ca02686",
+    "docs/evidence/s3-04-h3-wallachia-three-series.json": "dd4e6a4d31e0c2691465dd32a35531abfae41ed4aed181c9c1da3e0520ae6f21",
+    "docs/evidence/s3-04-h3-dreamleague-validation-batch.json": "cd12d69d6088b93d8ec81eec9b975e1cc51b7ee8e05c744cedaed27466ea9cc1",
+    ".tools/h3-6726-client.json": "f393068563e8d89c26b1a7c66513496addbe18457cff280de7c37dc83daa91b7",
+    "docs/evidence/s3-04-h3-validation-calibration-queue.json": "5da2952effb8bfae98e41d9822dda4c14a5615f3cab763826885fcde9947e7cd",
+    ".tools/h3-gqueue-brackets/sources.json": "23b0ddf9faf6b318b2ca0805a86ce25ae1f412c58c1a7069a964806f1803ea21",
+    "docs/evidence/s3-04-h3-ewc-calibration-batch.json": "2ee6d875c890121cb0be8a3706f8306f342e631c5697e7b34c91a80ad9242931",
+    "docs/evidence/s3-04-h3-dreamleague-6788-batch.json": "53376d0519e314ea4d68e526f8f6f8a7b7ac752425c171b9f824080cee02da05",
+    "docs/evidence/s3-04-h3-dreamleague-6789-batch.json": "7c820d7d0f3684aa77b61991c53600db8fa5657847a6239a985c4cdc4d6d4359",
+    "docs/evidence/s3-04-h3-event-patch-coverage.json": "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7",
+    "docs/evidence/s3-04-h3-dreamleague-6790-next.json": "341ba94be32c680da7443d7802e6bc6026ae04c5a49325aec1260eb8f939483d",
+    "docs/evidence/s3-04-h3-dreamleague-6788-next.json": "5352ad6829ee3be0671febb5c1db801717f5da293e06b3efdc4c27994487cd36",
+    "docs/evidence/s3-04-h3-dreamleague-6788-follow-up.json": "361228c4f8161a4ffe3451f8de2340752c61071d6d601599de30eb359e67450a",
+    "docs/evidence/s3-04-h3-dreamleague-6788-alternate.json": "e0461af59ac38b0fda9c3ce3778368e4baa40e52f868656afd8dc3eb48913fe3",
+    "docs/evidence/s3-04-h3-dreamleague-validation-packet.json": "d026f28136fe57fe740e7d3adf20b24410a2ff0de92ae95092c6b92e49366610",
+    "docs/evidence/s3-04-h3-dreamleague-validation-packet-follow-up.json": "e3e0eb9a6b4723572acb77fb4f00888b72dd30128b8fbdd9fcc80ebbc411b12a",
+    ".tools/h2-membership-valve-20261123/19696.json": "beac74abaccc19af2e26c9870ee05e2b75ff15c99d521cb63cd5ac3d5927ba8d"
+  },
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "headers": {
+    "8809888784": {
+      "source": "capture",
+      "url": "http://replay273.valve.net/570/8809888784_696574532.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-13T09:29:46.743965+00:00",
+      "attempts": [
+        {
+          "url": "http://replay273.valve.net/570/8809888784_696574532.dem.bz2",
+          "at": "2026-12-13T09:29:45.543104+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "b982e4d99104105825cefc99b6c3f8baec51772b66594b2137352635a9f89e60",
+      "serverBuild": "6788"
+    },
+    "8810373959": {
+      "source": "capture",
+      "url": "http://replay272.valve.net/570/8810373959_1167753324.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-13T09:29:47.778555+00:00",
+      "attempts": [
+        {
+          "url": "http://replay272.valve.net/570/8810373959_1167753324.dem.bz2",
+          "at": "2026-12-13T09:29:46.866282+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "7392cfa19599e4f2cb274447c69f724569e31bd1c080830f6f89e8d2f09e18ce",
+      "serverBuild": "6788"
+    }
+  },
+  "historicalClocks": {
+    "8809888784": {
+      "parsedDateTime": 1778715555,
+      "statsDateTime": 1778715561,
+      "fetchedAt": "2026-12-13T09:29:59.127Z"
+    }
+  },
+  "targetSeries": [
+    {
+      "seriesKey": "[\"opendota\",\"1097300\"]",
+      "window": "validation",
+      "leagueId": "19696",
+      "drafts": [
+        {
+          "matchId": "8810373959",
+          "cutoffAtUs": "1778752500000000",
+          "build": "6788",
+          "clientDelta": [
+            8.0,
+            -141.0
+          ],
+          "context": {
+            "historyIds": [
+              "8809696561",
+              "8809797141",
+              "8809802771",
+              "8809888784"
+            ],
+            "pairs": {
+              "radiantAlly": 2,
+              "direAlly": 3,
+              "opposing": 6
+            },
+            "heroesWithKills": [
+              4,
+              4
+            ],
+            "covered": true
+          },
+          "plannedHistoryId": null,
+          "plannedHistoryProcessedBeforeStart": null,
+          "coveredAfterHeaders": true,
+          "complete": true
+        },
+        {
+          "matchId": "8810452708",
+          "cutoffAtUs": "1778757721000000",
+          "build": "6788",
+          "clientDelta": [
+            -18.0,
+            79.0
+          ],
+          "context": {
+            "historyIds": [
+              "8809696561",
+              "8809797141",
+              "8809802771",
+              "8809888784"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 3,
+              "opposing": 2
+            },
+            "heroesWithKills": [
+              3,
+              3
+            ],
+            "covered": true
+          },
+          "plannedHistoryId": "8809888784",
+          "plannedHistoryProcessedBeforeStart": true,
+          "coveredAfterHeaders": false,
+          "complete": true
+        }
+      ],
+      "frozenSeriesCovered": true,
+      "valveMembership": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1097300",
+        "nodeId": 14,
+        "bestOf": 3,
+        "sourceMapIds": [
+          "8810373959",
+          "8810452708"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      }
+    }
+  ],
+  "newlyCoveredMaps": [
+    "8810373959",
+    "8810452708"
+  ],
+  "additionalMapsOutsideBatch": [],
+  "wholeByFrozenMembership": 1,
+  "coveredWithCompleteValveList": 1,
+  "windows": {
+    "validation": {
+      "before": {
+        "maps": 48,
+        "wholeSeries": 18,
+        "mapsInWholeSeries": 41
+      },
+      "after": {
+        "maps": 50,
+        "wholeSeries": 19,
+        "mapsInWholeSeries": 43
+      }
+    }
+  },
+  "partialSeries": [
+    {
+      "series": "[\"opendota\",\"1097299\"]",
+      "alreadyCovered": [
+        "8810453731"
+      ],
+      "missing": [
+        {
+          "matchId": "8810373935",
+          "observedBuild": "6788",
+          "buildToCheck": "6788",
+          "coveredIfBuildMatches": false,
+          "singleHistoryCandidates": [
+            "8809536007"
+          ]
+        }
+      ]
+    },
+    {
+      "series": "[\"opendota\",\"1097380\"]",
+      "alreadyCovered": [
+        "8810741766"
+      ],
+      "missing": [
+        {
+          "matchId": "8810636217",
+          "observedBuild": "6788",
+          "buildToCheck": "6788",
+          "coveredIfBuildMatches": false,
+          "singleHistoryCandidates": [
+            "8809373469",
+            "8809504168",
+            "8809600367"
+          ]
+        }
+      ]
+    },
+    {
+      "series": "[\"opendota\",\"1097382\"]",
+      "alreadyCovered": [
+        "8810642364"
+      ],
+      "missing": [
+        {
+          "matchId": "8810792178",
+          "observedBuild": "6788",
+          "buildToCheck": "6788",
+          "coveredIfBuildMatches": false,
+          "singleHistoryCandidates": [
+            "8809425113"
+          ]
+        }
+      ]
+    },
+    {
+      "series": "[\"opendota\",\"1098159\"]",
+      "alreadyCovered": [
+        "8813352678"
+      ],
+      "missing": [
+        {
+          "matchId": "8813239365",
+          "observedBuild": "6790",
+          "buildToCheck": "6790",
+          "coveredIfBuildMatches": false,
+          "singleHistoryCandidates": [
+            "8809244962",
+            "8809373469",
+            "8809425113"
+          ]
+        }
+      ]
+    },
+    {
+      "series": "[\"opendota\",\"1098277\"]",
+      "alreadyCovered": [
+        "8813650766",
+        "8813745846"
+      ],
+      "missing": [
+        {
+          "matchId": "8813551147",
+          "observedBuild": "6790",
+          "buildToCheck": "6790",
+          "coveredIfBuildMatches": false,
+          "singleHistoryCandidates": [
+            "8810441572",
+            "8812138585",
+            "8812138635"
+          ]
+        }
+      ]
+    },
+    {
+      "series": "[\"opendota\",\"1097727\"]",
+      "alreadyCovered": [
+        "8811958377"
+      ],
+      "missing": [
+        {
+          "matchId": "8811845697",
+          "observedBuild": "6789",
+          "buildToCheck": "6789",
+          "coveredIfBuildMatches": false,
+          "singleHistoryCandidates": []
+        },
+        {
+          "matchId": "8812041728",
+          "observedBuild": "6789",
+          "buildToCheck": "6789",
+          "coveredIfBuildMatches": false,
+          "singleHistoryCandidates": [
+            "8809504168",
+            "8809536007",
+            "8811838021"
+          ]
+        }
+      ]
+    }
+  ],
+  "strictEligibleMaps": 0,
+  "scored": false,
+  "trainingPerformed": false,
+  "deployable": false,
+  "validationWholeSeries": {
+    "before": {
+      "series": [
+        "[\"opendota\",\"1097359\"]",
+        "[\"opendota\",\"1097425\"]",
+        "[\"opendota\",\"1097426\"]",
+        "[\"opendota\",\"1097428\"]",
+        "[\"opendota\",\"1098158\"]",
+        "[\"opendota\",\"1098185\"]",
+        "[\"opendota\",\"1098321\"]",
+        "[\"opendota\",\"1098539\"]",
+        "[\"opendota\",\"1098540\"]",
+        "[\"opendota\",\"1098541\"]",
+        "[\"opendota\",\"1098542\"]",
+        "[\"opendota\",\"1098646\"]",
+        "[\"opendota\",\"1098656\"]",
+        "[\"opendota\",\"1098659\"]",
+        "[\"opendota\",\"1098673\"]",
+        "[\"opendota\",\"1099010\"]",
+        "[\"opendota\",\"1099014\"]",
+        "[\"opendota\",\"1099020\"]"
+      ],
+      "wholeSeries": 18,
+      "maps": 41
+    },
+    "after": {
+      "series": [
+        "[\"opendota\",\"1097300\"]",
+        "[\"opendota\",\"1097359\"]",
+        "[\"opendota\",\"1097425\"]",
+        "[\"opendota\",\"1097426\"]",
+        "[\"opendota\",\"1097428\"]",
+        "[\"opendota\",\"1098158\"]",
+        "[\"opendota\",\"1098185\"]",
+        "[\"opendota\",\"1098321\"]",
+        "[\"opendota\",\"1098539\"]",
+        "[\"opendota\",\"1098540\"]",
+        "[\"opendota\",\"1098541\"]",
+        "[\"opendota\",\"1098542\"]",
+        "[\"opendota\",\"1098646\"]",
+        "[\"opendota\",\"1098656\"]",
+        "[\"opendota\",\"1098659\"]",
+        "[\"opendota\",\"1098673\"]",
+        "[\"opendota\",\"1099010\"]",
+        "[\"opendota\",\"1099014\"]",
+        "[\"opendota\",\"1099020\"]"
+      ],
+      "wholeSeries": 19,
+      "maps": 43
+    }
+  },
+  "receiptSha256": {
+    "8809888784": "6237a3757f8b32d90aa292a4a716b0fac434e0b8a5fa5a3ac3d17b6a13fc87b1",
+    "8810373959": "c7a0ad1d03eaeda6127458eb46fc469320c03b7879aaba9ce77d8e90ab4d3e77",
+    "stratz-8809888784": "c94e943d2b60d79d9fdb0fc5974fefbccd47465666c83dbc85752b4a4b2b179f"
+  },
+  "replayRequests": 2,
+  "stratzRequests": 1,
+  "requestPlan": {
+    "window": "validation",
+    "leagueId": "1533",
+    "name": "DreamLeague Season 29",
+    "providerLeagueId": "19696",
+    "targetMaps": 175,
+    "observedSeries": 74,
+    "confirmedBuilds": [
+      "6787",
+      "6788",
+      "6789",
+      "6790",
+      "6791"
+    ],
+    "excluded": {
+      "alreadyCovered": 18,
+      "different_map_list": 2,
+      "missingClientProfile": 16,
+      "missingSingleDonorOrVerifiedHistory": 31,
+      "multipleBuildHypotheses": 6
+    },
+    "batches": [
+      {
+        "buildHypothesis": "6788",
+        "batch": [
+          {
+            "series": "[\"opendota\",\"1097300\"]",
+            "targets": [
+              "8810373959",
+              "8810452708"
+            ],
+            "pending": [
+              "8810373959",
+              "8810452708"
+            ],
+            "verifiedHistory": {
+              "8810373959": [
+                "8809802771"
+              ],
+              "8810452708": [
+                "8809696561"
+              ]
+            },
+            "historyToVerify": {
+              "8810452708": "8809888784"
+            },
+            "newHeaderIds": [
+              "8809888784",
+              "8810373959"
+            ],
+            "newClockIds": [
+              "8809888784"
+            ]
+          }
+        ],
+        "candidateSeries": 1,
+        "remainingSeries": [],
+        "headerIds": [
+          "8809888784",
+          "8810373959"
+        ],
+        "clockIds": [
+          "8809888784"
+        ],
+        "uniqueRequests": 3,
+        "savedDuplicateRequests": 0,
+        "reusedHistory": {}
+      }
+    ]
+  },
+  "nextPlan": {
+    "window": "validation",
+    "leagueId": "1533",
+    "name": "DreamLeague Season 29",
+    "providerLeagueId": "19696",
+    "targetMaps": 175,
+    "observedSeries": 74,
+    "confirmedBuilds": [
+      "6787",
+      "6788",
+      "6789",
+      "6790",
+      "6791"
+    ],
+    "excluded": {
+      "alreadyCovered": 19,
+      "different_map_list": 2,
+      "missingClientProfile": 16,
+      "missingSingleDonorOrVerifiedHistory": 30,
+      "multipleBuildHypotheses": 6
+    },
+    "batches": [
+      {
+        "buildHypothesis": "6788",
+        "batch": [
+          {
+            "series": "[\"opendota\",\"1097371\"]",
+            "targets": [
+              "8810614945",
+              "8810753165"
+            ],
+            "pending": [
+              "8810614945",
+              "8810753165"
+            ],
+            "verifiedHistory": {
+              "8810614945": [
+                "8809797141",
+                "8810373935"
+              ],
+              "8810753165": [
+                "8809888784"
+              ]
+            },
+            "historyToVerify": {
+              "8810753165": "8810506148"
+            },
+            "newHeaderIds": [
+              "8810506148",
+              "8810614945",
+              "8810753165"
+            ],
+            "newClockIds": [
+              "8810506148"
+            ]
+          }
+        ],
+        "candidateSeries": 1,
+        "remainingSeries": [],
+        "headerIds": [
+          "8810506148",
+          "8810614945",
+          "8810753165"
+        ],
+        "clockIds": [
+          "8810506148"
+        ],
+        "uniqueRequests": 4,
+        "savedDuplicateRequests": 0,
+        "reusedHistory": {}
+      }
+    ]
+  }
+}

@@ -24,6 +24,7 @@ BASE = (BATCHES['alternate'].output, 'e0461af59ac38b0fda9c3ce3778368e4baa40e52f8
 PRIOR = (*BATCHES['alternate'].prior_reports, BASE)
 CACHE = Path('.tools/h3-dreamleague-validation-packet')
 REPORT = Path('docs/evidence/s3-04-h3-dreamleague-validation-packet.json')
+FOLLOW_UP = Path('docs/evidence/s3-04-h3-dreamleague-validation-packet-follow-up.json')
 VERSIONS = {'6788': 187, '6790': 187}
 
 
@@ -40,10 +41,16 @@ PACKETS = {
     'follow-up': Packet(
         (*PRIOR, (REPORT, 'd026f28136fe57fe740e7d3adf20b24410a2ff0de92ae95092c6b92e49366610')),
         Path('.tools/h3-dreamleague-validation-packet-follow-up'),
-        Path('docs/evidence/s3-04-h3-dreamleague-validation-packet-follow-up.json'),
+        FOLLOW_UP,
         'h3-dreamleague-validation-packet-follow-up-v1',
     ),
 }
+PACKETS['1097300'] = Packet(
+    (*PACKETS['follow-up'].prior, (FOLLOW_UP, 'e3e0eb9a6b4723572acb77fb4f00888b72dd30128b8fbdd9fcc80ebbc411b12a')),
+    Path('.tools/h3-dreamleague-validation-1097300'),
+    Path('docs/evidence/s3-04-h3-dreamleague-validation-1097300.json'),
+    'h3-dreamleague-validation-1097300-v1',
+)
 
 
 def plan_event(rows, queue, catalogue, sources, builds, clocks):
