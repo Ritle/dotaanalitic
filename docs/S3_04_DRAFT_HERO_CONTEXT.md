@@ -1939,6 +1939,18 @@ python -B tools/research/review_h3_birmingham_6725_follow_up.py verify --batch s
 python -B tools/research/review_h3_birmingham_6725_follow_up.py verify --batch third --archive-root ../dotaanalitic/.tools
 ```
 
+### Четвёртая партия Birmingham на сборке 6725
+
+Три реплея подтвердили 6725. У `8739662427`, кандидата для первых карт Team Spirit — Team Falcons (`1078249`) и Virtus.pro — OG (`1078246`), обе отметки STRATZ датированы 28 марта, после старта обеих целей. У `8741190380`, кандидата для первой карты paiN Gaming — Virtus.pro (`1078321`), поле `statsDateTime` датировано 24 марта в 00:11:14 UTC, а `parsedDateTime` — 28 марта в 00:25:32 UTC. Для использования источника обе отметки должны предшествовать старту целевой карты.
+
+Вторая карта paiN Gaming — Virtus.pro (`8741331131`) покрылась по уже проверенным ранним источникам после подтверждения её сборки. Покрытие выросло до 58 отдельных карт. В обучающей выборке по полным сериям **51 карта в 21 серии**, до порога осталось 149 карт. SHA-256 `4078ce43827b6d72c5daf8cfd06082e22988cd2f969cb06ee7a3cc8b36aef462`. [Отчёт и следующая очередь](evidence/s3-04-h3-birmingham-6725-fourth.json)
+
+Следующая партия 6725 включает Team Spirit — Team Falcons (`1078249`), REKONIX — Yakult Brothers (`1078175`) и Virtus.pro — OG (`1078246`). Сверены адреса реплеев `8739563995`, `8740834081` и `8740943610`. После подтверждения сборки потребуются до трёх ответов STRATZ по `8739563995`, `8740872359` и `8740943610`. При выполнении всех условий добавится до шести карт в полных сериях, включая две карты, уже покрытые отдельно. Квитанции текущей партии сохранены в `.tools/h3-birmingham-6725-fourth`.
+
+```powershell
+python -B tools/research/review_h3_birmingham_6725_follow_up.py verify --batch fourth --archive-root ../dotaanalitic/.tools
+```
+
 ## Покрытие данных
 
 23 ноября один ограниченный запрос OpenDota Explorer по уже изученному BLAST IX (`20208`) подтвердил положительную длительность, наличие исхода, десять уникальных героев и десять значений убийств для **12 из 12** выбранных карт. Это проверка наличия полей на одной выборке. SHA-256 JSON с ID и флагами доступности `dd831ca5d8fd51d12b2eec808d721f4f3834e03a5e7593ed2b8a815cd5520e2d`. Штатный аудит через квоты локальной БД остановился до запросов OpenDota. Read-only подключение к PostgreSQL вернуло `EACCES`. Запрос покрытия ранними башнями через Explorer вернул HTTP 400. [Квитанция проверки](evidence/s3-04-draft-hero-context-source-coverage.json) · [Поля OpenDota](https://github.com/odota/core/blob/master/sql/create_tables.sql)
