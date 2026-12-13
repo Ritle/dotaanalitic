@@ -1,5 +1,6 @@
 """Verify the next three Birmingham training series against the pinned queue."""
 import argparse
+from dataclasses import dataclass
 import json
 from pathlib import Path
 
@@ -7,7 +8,7 @@ from audit_h3_expansion import index
 from plan_h3_bracket_requests import BRACKETS
 from plan_h3_receipt_recovery import describe_batches, recovery_rows
 from plan_h3_series_requests import EVENTS, rank_events
-from review_h3_birmingham_1078322 import REPORT as BIRMINGHAM_PATH, training_whole_series
+from review_h3_birmingham_1078322 import REPORT as BIRMINGHAM_PATH, add_observations, training_whole_series
 from review_h3_birmingham_6725_batch import BUILD, LEAGUE
 from review_h3_birmingham_build import archived_replay_url
 from review_h3_dreamleague_validation_batch import capture
@@ -21,50 +22,79 @@ QUEUE = (QUEUE_PATH, 'bae8a829df9f421f8fdbbd99f967931b2edee92125000ee1ab9dad49b8
 BIRMINGHAM = (BIRMINGHAM_PATH, '0c8790f6aaf3b8d18201cff0be0a8e69c8acc152bf517bae4f22ac6a455945ab')
 CACHE = Path('.tools/h3-birmingham-6725-follow-up')
 REPORT = Path('docs/evidence/s3-04-h3-birmingham-6725-follow-up.json')
-SERIES = ('1078096', '1078098', '1078247')
-DONOR = '8739952615'
+FIRST = (REPORT, '781557a0e9df5a32d6ed8e8691c18969e9d13ada03272b0d735f5d8f9ea5d2eb')
 
 
-def review(mode, root):
+@dataclass(frozen=True)
+class Packet:
+    plan: tuple[Path, str]
+    series: tuple[str, ...]
+    headers: int
+    clocks: tuple[str, ...]
+    cache: Path
+    output: Path
+    format: str
+
+
+PACKETS = {
+    'first': Packet(QUEUE, ('1078096', '1078098', '1078247'), 5, ('8739952615',), CACHE, REPORT,
+                    'h3-birmingham-6725-follow-up-v1'),
+    'second': Packet(FIRST, ('1078098', '1078246', '1078322'), 3, ('8739610783', '8740958775', '8741100481'),
+                     Path('.tools/h3-birmingham-6725-second'),
+                     Path('docs/evidence/s3-04-h3-birmingham-6725-second.json'),
+                     'h3-birmingham-6725-second-v1'),
+}
+
+
+def review(mode, root, packet=PACKETS['first']):
     state, builds, clocks, profiles, _ = training_context()
     sources = state['sources']
     maps = index(sources['history']['maps'])
-    frozen, prior, last = (read_pinned(*pin) for pin in (QUEUE, BIRMINGHAM, EIGHTH))
-    require(state['sourcePinsSha256'] == frozen['sourcePinsSha256'] == prior['sourcePinsSha256'],
-            'Training corpus changed')
+    frozen = read_pinned(*packet.plan)
+    require(state['sourcePinsSha256'] == frozen['sourcePinsSha256'], 'Training corpus changed')
     planned, = [b for b in frozen['trainingBatches'] if b['leagueId'] == LEAGUE and b['buildHypothesis'] == BUILD]
     header_ids = planned['headerIds']
-    require(planned['window'] == 'train' and tuple(json.loads(key)[1] for key in planned['series']) == SERIES
-            and len(header_ids) == len(set(header_ids)) == 5 and not planned['missingHeaderReceipts']
-            and planned['plannedClockIds'] == [DONOR], 'Birmingham request budget changed')
-    groups = [prior['nextBirmingham']['seriesPlans'][key] for key in planned['series']]
+    require(planned['window'] == 'train' and tuple(json.loads(key)[1] for key in planned['series']) == packet.series
+            and len(header_ids) == len(set(header_ids)) == packet.headers and not planned['missingHeaderReceipts']
+            and tuple(planned['plannedClockIds']) == packet.clocks, 'Birmingham request budget changed')
+    inputs = {**frozen['inputs'], packet.plan[0].as_posix(): packet.plan[1]}
+    if 'nextBirminghamPlan' in frozen:
+        prior_batch, = [b for b in frozen['nextBirminghamPlan']['batches'] if b['buildHypothesis'] == BUILD]
+        groups = prior_batch['batch']
+        add_observations(frozen, builds, clocks)
+        last = frozen
+    else:
+        prior, last = (read_pinned(*pin) for pin in (BIRMINGHAM, EIGHTH))
+        require(prior['sourcePinsSha256'] == state['sourcePinsSha256'], 'Birmingham corpus changed')
+        groups = [prior['nextBirmingham']['seriesPlans'][key] for key in planned['series']]
+        inputs[BIRMINGHAM[0].as_posix()] = BIRMINGHAM[1]
     require({mid for group in groups for mid in group['newHeaderIds']} == set(header_ids)
-            and {mid for group in groups for mid in group['historyToVerify'].values()} == {DONOR}
+            and {mid for group in groups for mid in group['historyToVerify'].values()} == set(packet.clocks)
+            and [group['series'] for group in groups] == planned['series']
             and all(group['targets'] == state['membership'][group['series']]['sourceMapIds']
                     and state['membership'][group['series']]['status'] == 'complete_map_list'
                     for group in groups), 'Birmingham target membership or request plan changed')
-    batch = dict(buildHypothesis=BUILD, batch=groups, headerIds=header_ids, clockIds=[DONOR])
+    batch = dict(buildHypothesis=BUILD, batch=groups, headerIds=header_ids, clockIds=list(packet.clocks))
     locators = {mid: archived_replay_url(maps[mid], int(LEAGUE), archive_root=root) for mid in header_ids}
     if mode == 'capture':
-        capture(maps, locators, CACHE)
+        capture(maps, locators, packet.cache)
     receipts, hashes = {}, {}
-    load_receipts(CACHE, header_ids, receipts, hashes)
+    load_receipts(packet.cache, header_ids, receipts, hashes)
     needed = required_clocks(batch, sources, maps, locators, receipts, builds, clocks,
                              verified_client_profiles=profiles)
     if mode in ('capture', 'clocks'):
         return needed
-    require({path.stem for path in CACHE.glob('stratz-*.json')} == {'stratz-' + mid for mid in needed},
+    require({path.stem for path in packet.cache.glob('stratz-*.json')} == {'stratz-' + mid for mid in needed},
             'Unexpected STRATZ receipt')
-    load_receipts(CACHE, ('stratz-' + mid for mid in needed), receipts, hashes)
+    load_receipts(packet.cache, ('stratz-' + mid for mid in needed), receipts, hashes)
 
     baseline = {window: value['after'] for window, value in last['windows'].items()}
     origins = {mid: dict(url=url, sourceSha256=maps[mid]['receiptSha256']) for mid, url in locators.items()}
     event = dict(providerLeagueId=LEAGUE, window='train', batches=[batch])
-    inputs = {**frozen['inputs'], **{path.as_posix(): sha for path, sha in (QUEUE, BIRMINGHAM)}}
     report, before, after = review_batches(
         dict(events=[event], sourcePinsSha256=state['sourcePinsSha256']), receipts, sources, builds, clocks,
         origins, [read_pinned(*BRACKETS)[LEAGUE]], baseline, inputs,
-        report_format='h3-birmingham-6725-follow-up-v1', check_score=True, versions={LEAGUE: {BUILD: 183}},
+        report_format=packet.format, check_score=True, versions={LEAGUE: {BUILD: 183}},
         verified_client_profiles=profiles)
     for group in report['targetSeries']:
         require(group['valveMembership'] == state['membership'][group['seriesKey']], 'Birmingham series changed')
@@ -82,15 +112,16 @@ def review(mode, root):
                   trainingBatches=describe_batches(events, recovery),
                   nextBirminghamPlan=next(e for e in events if e['providerLeagueId'] == LEAGUE))
     if mode == 'write':
-        save(REPORT, report)
+        save(packet.output, report)
     else:
-        require(report == json.loads(REPORT.read_bytes()), 'Published Birmingham report differs')
+        require(report == json.loads(packet.output.read_bytes()), 'Published Birmingham report differs')
     return dict(trainingWholeSeries=report['trainingWholeSeries'], newlyCoveredMaps=report['newlyCoveredMaps'])
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('mode', choices=('capture', 'clocks', 'write', 'verify'))
+    parser.add_argument('--batch', choices=PACKETS, default='first')
     parser.add_argument('--archive-root', type=Path, default=Path('.tools'))
     args = parser.parse_args()
-    print(json.dumps(review(args.mode, args.archive_root)))
+    print(json.dumps(review(args.mode, args.archive_root, PACKETS[args.batch])))
