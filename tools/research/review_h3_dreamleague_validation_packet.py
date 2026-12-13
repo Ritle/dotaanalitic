@@ -26,6 +26,7 @@ CACHE = Path('.tools/h3-dreamleague-validation-packet')
 REPORT = Path('docs/evidence/s3-04-h3-dreamleague-validation-packet.json')
 FOLLOW_UP = Path('docs/evidence/s3-04-h3-dreamleague-validation-packet-follow-up.json')
 SERIES_1097300 = Path('docs/evidence/s3-04-h3-dreamleague-validation-1097300.json')
+SERIES_1097371 = Path('docs/evidence/s3-04-h3-dreamleague-validation-1097371.json')
 VERSIONS = {'6788': 187, '6790': 187}
 
 
@@ -55,8 +56,14 @@ PACKETS['1097300'] = Packet(
 PACKETS['1097371'] = Packet(
     (*PACKETS['1097300'].prior, (SERIES_1097300, '2fe108a7ea3a7390b821570112b06c595dd78300508ea55c208c8b887038d130')),
     Path('.tools/h3-dreamleague-validation-1097371'),
-    Path('docs/evidence/s3-04-h3-dreamleague-validation-1097371.json'),
+    SERIES_1097371,
     'h3-dreamleague-validation-1097371-v1',
+)
+PACKETS['1097371-alternate'] = Packet(
+    (*PACKETS['1097371'].prior, (SERIES_1097371, 'b4c7e308eb3359818fcc2759710cef82d34ccf46019c8df2716ede825383415a')),
+    Path('.tools/h3-dreamleague-validation-1097371-alternate'),
+    Path('docs/evidence/s3-04-h3-dreamleague-validation-1097371-alternate.json'),
+    'h3-dreamleague-validation-1097371-alternate-v1',
 )
 
 
