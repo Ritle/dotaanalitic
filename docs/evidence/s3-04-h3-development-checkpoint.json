@@ -1,0 +1,285 @@
+{
+  "format": "h3-development-checkpoint-v1",
+  "scope": "exposed_development_only",
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "inputs": {
+    "docs/evidence/s3-04-h3-validation-calibration-queue.json": "5da2952effb8bfae98e41d9822dda4c14a5615f3cab763826885fcde9947e7cd",
+    "docs/evidence/s3-04-h3-bracket-request-plan.json": "36a082c5d45504ffbe1f372410f81c226ef8e43b62cfc0eb8bd49260b16f6cda",
+    "docs/evidence/s3-04-h3-event-patch-coverage.json": "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7",
+    "docs/evidence/s3-04-h3-ewc-calibration-batch.json": "2ee6d875c890121cb0be8a3706f8306f342e631c5697e7b34c91a80ad9242931",
+    "docs/evidence/s3-04-h3-dreamleague-6788-batch.json": "53376d0519e314ea4d68e526f8f6f8a7b7ac752425c171b9f824080cee02da05",
+    "docs/evidence/s3-04-h3-dreamleague-6789-batch.json": "7c820d7d0f3684aa77b61991c53600db8fa5657847a6239a985c4cdc4d6d4359",
+    ".tools/h3-gqueue-locators.json": "35a4fa23e099d597026e27f442f387c1f4ac8042df750de55531ba331a070055",
+    ".tools/h3-6726-queue-locators.json": "8f49512ac5fdb69b8f06ab7f0d99e975cc814e2294521e5143063a8a7c6b33be",
+    "docs/evidence/s3-04-h3-wallachia7-6723.json": "2903ab4d93fa1d027711db47f178ae4f871291fa7747b198048ced8923a56b7d",
+    "docs/evidence/s3-04-h3-dreamleague-6792-history.json": "f1d4a0e038e23908c44c38031ec451c22ba93cb9501bfb088aa7c967261823e1",
+    "docs/evidence/s3-04-h3-ewc-6854.json": "609c3f5b37270d8e168552350816023f6b93dbf5df812875aa9eb4de481222d0",
+    "docs/evidence/s3-04-h3-wallachia-three-series.json": "dd4e6a4d31e0c2691465dd32a35531abfae41ed4aed181c9c1da3e0520ae6f21"
+  },
+  "windows": {
+    "train": {
+      "bracketAfter": {
+        "series": [
+          "[\"opendota\",\"1061789\"]",
+          "[\"opendota\",\"1072558\"]",
+          "[\"opendota\",\"1072619\"]",
+          "[\"opendota\",\"1072693\"]",
+          "[\"opendota\",\"1073989\"]",
+          "[\"opendota\",\"1078185\"]",
+          "[\"opendota\",\"1078317\"]",
+          "[\"opendota\",\"1078318\"]"
+        ],
+        "wholeSeries": 8,
+        "maps": 17
+      }
+    },
+    "validation": {
+      "bracketAfter": {
+        "series": [
+          "[\"opendota\",\"1097300\"]",
+          "[\"opendota\",\"1097359\"]",
+          "[\"opendota\",\"1097371\"]",
+          "[\"opendota\",\"1097425\"]",
+          "[\"opendota\",\"1097426\"]",
+          "[\"opendota\",\"1097428\"]",
+          "[\"opendota\",\"1098158\"]",
+          "[\"opendota\",\"1098185\"]",
+          "[\"opendota\",\"1098321\"]",
+          "[\"opendota\",\"1098539\"]",
+          "[\"opendota\",\"1098540\"]",
+          "[\"opendota\",\"1098541\"]",
+          "[\"opendota\",\"1098542\"]",
+          "[\"opendota\",\"1098646\"]",
+          "[\"opendota\",\"1098656\"]",
+          "[\"opendota\",\"1098659\"]",
+          "[\"opendota\",\"1098673\"]",
+          "[\"opendota\",\"1099010\"]",
+          "[\"opendota\",\"1099014\"]",
+          "[\"opendota\",\"1099020\"]",
+          "[\"opendota\",\"1101572\"]"
+        ],
+        "wholeSeries": 21,
+        "maps": 50
+      }
+    },
+    "calibration": {
+      "bracketAfter": {
+        "series": [
+          "[\"opendota\",\"1118336\"]",
+          "[\"opendota\",\"1118356\"]",
+          "[\"opendota\",\"1118572\"]",
+          "[\"opendota\",\"1118588\"]",
+          "[\"opendota\",\"1118650\"]"
+        ],
+        "wholeSeries": 5,
+        "maps": 10
+      }
+    },
+    "development_test": {
+      "bracketAfter": {
+        "series": [
+          "[\"opendota\",\"1144525\"]",
+          "[\"opendota\",\"1144540\"]",
+          "[\"opendota\",\"1144646\"]",
+          "[\"opendota\",\"1144978\"]",
+          "[\"opendota\",\"1144979\"]",
+          "[\"opendota\",\"1144999\"]",
+          "[\"opendota\",\"1145136\"]"
+        ],
+        "wholeSeries": 7,
+        "maps": 15
+      }
+    }
+  },
+  "shortfalls": {
+    "train": {
+      "requiredMaps": 200,
+      "verifiedMaps": 17,
+      "missingMaps": 183
+    },
+    "validation": {
+      "requiredMaps": 50,
+      "verifiedMaps": 50,
+      "missingMaps": 0
+    },
+    "calibration": {
+      "requiredMaps": 50,
+      "verifiedMaps": 10,
+      "missingMaps": 40
+    },
+    "development_test": {
+      "requiredMaps": 50,
+      "verifiedMaps": 15,
+      "missingMaps": 35,
+      "requiredSeries": 25,
+      "verifiedSeries": 7,
+      "missingSeries": 18
+    }
+  },
+  "lateMembershipExclusions": [
+    {
+      "series": "[\"opendota\",\"1144747\"]",
+      "membershipStatus": "map_count_outside_format",
+      "observedMaps": [
+        "9008436237"
+      ],
+      "valveMaps": [
+        "9008436237"
+      ]
+    },
+    {
+      "series": "[\"opendota\",\"1145377\"]",
+      "membershipStatus": "different_map_list",
+      "observedMaps": [
+        "9010847796",
+        "9010913001"
+      ],
+      "valveMaps": [
+        "9010847796",
+        "9010913001",
+        "9010993339"
+      ]
+    }
+  ],
+  "strictEligibleMaps": 0,
+  "priorityWindow": "train",
+  "nextBatch": {
+    "window": "train",
+    "leagueId": "19435",
+    "event": "PGL Wallachia 2026 Season 7",
+    "buildHypothesis": "6719",
+    "series": [
+      "[\"opendota\",\"1072579\"]",
+      "[\"opendota\",\"1072880\"]",
+      "[\"opendota\",\"1073226\"]"
+    ],
+    "headerIds": [
+      "8722121500",
+      "8722211166",
+      "8723196697",
+      "8723242140",
+      "8724530876",
+      "8724596548"
+    ],
+    "plannedClockIds": [],
+    "missingHeaderReceipts": [],
+    "mapsIfVerified": 6,
+    "targets": [
+      {
+        "series": "[\"opendota\",\"1072579\"]",
+        "targets": [
+          "8722121500",
+          "8722211166"
+        ],
+        "pending": [
+          "8722121500",
+          "8722211166"
+        ],
+        "verifiedHistory": {
+          "8722121500": [
+            "8720605628",
+            "8720834598"
+          ],
+          "8722211166": [
+            "8720605628",
+            "8720834598"
+          ]
+        },
+        "historyToVerify": {},
+        "newHeaderIds": [
+          "8722121500",
+          "8722211166"
+        ],
+        "newClockIds": []
+      },
+      {
+        "series": "[\"opendota\",\"1072880\"]",
+        "targets": [
+          "8723196697",
+          "8723242140"
+        ],
+        "pending": [
+          "8723196697",
+          "8723242140"
+        ],
+        "verifiedHistory": {
+          "8723196697": [
+            "8720777640",
+            "8722041512"
+          ],
+          "8723242140": [
+            "8719372411",
+            "8722413679"
+          ]
+        },
+        "historyToVerify": {},
+        "newHeaderIds": [
+          "8723196697",
+          "8723242140"
+        ],
+        "newClockIds": []
+      },
+      {
+        "series": "[\"opendota\",\"1073226\"]",
+        "targets": [
+          "8724530876",
+          "8724596548"
+        ],
+        "pending": [
+          "8724530876",
+          "8724596548"
+        ],
+        "verifiedHistory": {
+          "8724530876": [
+            "8720605628",
+            "8722413679"
+          ],
+          "8724596548": [
+            "8720834598",
+            "8722413679"
+          ]
+        },
+        "historyToVerify": {},
+        "newHeaderIds": [
+          "8724530876",
+          "8724596548"
+        ],
+        "newClockIds": []
+      }
+    ],
+    "replayReceipts": {
+      "8722121500": {
+        "status": "verified_local_receipt",
+        "payloadSha256": "4d16062305c44e4e1d30f0c58d6a65dd7ea8205c5eec032df07759ba229861e4"
+      },
+      "8722211166": {
+        "status": "verified_local_receipt",
+        "payloadSha256": "84ef5af51676e6e3baa45c0deca683639973d9b25248e64c927f5b4fb568a97f"
+      },
+      "8723196697": {
+        "status": "verified_local_receipt",
+        "payloadSha256": "60af5c68d6576eff3eae4172fafa7d3c554382edfb99f6f328828bddd7d2bd2c"
+      },
+      "8723242140": {
+        "status": "verified_local_receipt",
+        "payloadSha256": "0e1ca129a8fb432a841c23189c571c8e9558e8a5e6bcad6aec8e80992cbb5cf8"
+      },
+      "8724530876": {
+        "status": "verified_local_receipt",
+        "payloadSha256": "9f42dd7cb71c6ed0bdd6a201efa9588d720180a1022d83a2ca4e30047710b7ea"
+      },
+      "8724596548": {
+        "status": "verified_local_receipt",
+        "payloadSha256": "3b17f08c5e63dc52f3dc8de13e95d684bcb7e4bf01ae1570a95dd2ca9d481ea4"
+      }
+    }
+  },
+  "trainingQueueWithBuildHypothesis": {
+    "candidateSeries": 29,
+    "mapsIfAllVerified": 61
+  },
+  "replayAndStratzRequests": 0,
+  "trainingPerformed": false,
+  "outcomesScored": false,
+  "deployable": false
+}
