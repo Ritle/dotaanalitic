@@ -22,6 +22,8 @@ PLAN = (PREVIOUS, '7ce580ebf5bb5799e82990cb973ff7ae7565ba4f464cf2f60a0dd666c9fa6
 BUILD = '6719'
 CACHE = Path('.tools/h3-wallachia7-6719-follow-up')
 REPORT = Path('docs/evidence/s3-04-h3-wallachia7-training-follow-up.json')
+THIRD = Path('docs/evidence/s3-04-h3-wallachia7-training-third.json')
+SECOND_PIN = (REPORT, '3c86d5daf98e31739097062a19a1c99ffcd3bc57f5f51fa376f6462accb481cf')
 
 
 @dataclass(frozen=True)
@@ -35,10 +37,16 @@ class Packet:
 PACKETS = {
     'second': Packet((PLAN,), CACHE, REPORT, 'h3-wallachia7-training-follow-up-v1'),
     'third': Packet(
-        (PLAN, (REPORT, '3c86d5daf98e31739097062a19a1c99ffcd3bc57f5f51fa376f6462accb481cf')),
+        (PLAN, SECOND_PIN),
         Path('.tools/h3-wallachia7-6719-third'),
-        Path('docs/evidence/s3-04-h3-wallachia7-training-third.json'),
+        THIRD,
         'h3-wallachia7-training-third-v1',
+    ),
+    'fourth': Packet(
+        (PLAN, SECOND_PIN, (THIRD, 'f103da87361b89c6edb59b6cc7916f8d82bca129af3324aa01661ace9ffa06f0')),
+        Path('.tools/h3-wallachia7-6719-fourth'),
+        Path('docs/evidence/s3-04-h3-wallachia7-training-fourth.json'),
+        'h3-wallachia7-training-fourth-v1',
     ),
 }
 
