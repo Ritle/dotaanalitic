@@ -1,0 +1,301 @@
+{
+  "format": "h3-wallachia7-6723-review-v1",
+  "scope": "exposed_development_only",
+  "client": {
+    "build": "6723",
+    "resource": {
+      "size": 901640,
+      "crc32": "1960fe07",
+      "sha256": "2cdaa0a34b39d05be14b0dd1c2f4a84cce6e56185f2045d33b77a14b07bfdd53"
+    },
+    "dotabuffRevision": "e1b07d23aa36fa6062ea18a54490ae02fc555839",
+    "gitBlobs": {
+      "dota/steam.inf": "e9aedf4e90bb2e37292b5bc5ec0e7a829e48d744",
+      "dota/scripts/npc/npc_heroes.txt": "556c9ad0dfc75f7e88246e7dfd3fb8a60a5b779f"
+    },
+    "archiveCommitAt": "2026-03-12T22:40:17Z",
+    "identicalHeroResourceBuild": "6719"
+  },
+  "inputSha256": {
+    "docs/evidence/s3-04-h3-wallachia7-1072558.json": "7049bbe83f8fda8b7532438b9265427b17fc8cbfa10abae8446077a1a7c80653",
+    "docs/evidence/s3-04-h3-wallachia7-history.json": "7de8a76600743724e4bc13eafb4502e032601aadc41f40813b2aac60d6a9649a",
+    "docs/evidence/s3-04-h3-wallachia7-6719.json": "34cbc1704985474d947c795e8fcf9d6f00b47a77d864e8aa04bc23f91e0b15de",
+    ".tools/h3-wallachia7-6723/tree.json": "0e5f9329c2594422029a12b08891f25dbc50f2804cde887a126e8196c8b6090c",
+    ".tools/h3-wallachia7-6723/steam.inf": "d465328a200fa9de167d7dc3288a873e59f7cbd0e5a99b41139461b21152ad59"
+  },
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "receiptSha256": {
+    "8726823865": "e66a2c554ff6ebddff49cfd8b0e192743c2822a9c4153937bf5db35a41453796",
+    "8726866965": "075e170d0a4d4b501b91df5559b7fcd510f5fb31990227446af76b656b3b2c4d",
+    "8727000120": "cede4cca6540e318d63e5b6c1892d63d418032e145167ec62ca0e3fb159be91d",
+    "8727085868": "e3d073a4ef54f82e8107d18552a310bd8309ed8aadb4bf923ad5be4f52241d2c",
+    "stratz-8726823865": "ce5a59c5c4ddb233754fd4df4e4e5e6731f8a97aa4e0c0e3c31011daf4ff71af",
+    "stratz-8726866965": "fab57679fabe1b771098c8d8e88130292c054782b61bd3471b348d5a6ad06f44",
+    "stratz-8727000120": "53feed03cd1ede0e0cb1ad836ad45a0a2c1bb599c1a235288cd2b135f9edb8f6",
+    "stratz-8727085868": "296fa3cd488e075652f636f8af97327a1612c68e031bfcee88cbc390f71a556d"
+  },
+  "archivedOpenDota": {
+    "8726823865": {
+      "path": "v1-retest-collection-20261106/store/outcomes/map-8726823865.1.json",
+      "payloadSha256": "f3174eb3fa7ff903420dda283ed0efb438dd7aa50396692d1a23807b3e971cf7",
+      "valveSeriesId": "1073826"
+    },
+    "8726866965": {
+      "path": "v1-retest-collection-20261106/store/outcomes/map-8726866965.1.json",
+      "payloadSha256": "01d45980ee6784b88e7722e91b7dc52ddced33a463e5af0703fb58e92558b795",
+      "valveSeriesId": "1073826"
+    },
+    "8727000120": {
+      "path": "v1-retest-collection-20261106/store/outcomes/map-8727000120.1.json",
+      "payloadSha256": "962d8bc789f804aa92ae25f1c61e666b0fba57bb20804fe03f788ddfb5a24630",
+      "valveSeriesId": "1073855"
+    },
+    "8727085868": {
+      "path": "v1-retest-collection-20261106/store/outcomes/map-8727085868.1.json",
+      "payloadSha256": "d95e9ff51ecf188fa0268e46a3200b0615e827e4b97173fc90d109851fe3cace",
+      "valveSeriesId": "1073855"
+    }
+  },
+  "initialPlan": {
+    "minimumCombinations": 5,
+    "candidates": [
+      "8726823865",
+      "8726866965",
+      "8727000120"
+    ],
+    "reserve": "8727085868"
+  },
+  "archiveCommitDateUsedAsSearchHint": true,
+  "targetMembership": {
+    "status": "complete_map_list",
+    "valveSeriesId": "1073989",
+    "nodeId": 14,
+    "bestOf": 3,
+    "sourceMapIds": [
+      "8727561000",
+      "8727651209"
+    ],
+    "missingFromLocal": [],
+    "extraLocal": []
+  },
+  "targets": [
+    {
+      "matchId": "8727561000",
+      "startedAtUs": "1773426407000000",
+      "completeBefore": false,
+      "completeAfter": true,
+      "history": {
+        "historyIds": [
+          "8726823865",
+          "8726866965",
+          "8727085868"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 2
+        },
+        "heroesWithKills": [
+          3,
+          3
+        ],
+        "covered": true
+      }
+    },
+    {
+      "matchId": "8727651209",
+      "startedAtUs": "1773430581000000",
+      "completeBefore": false,
+      "completeAfter": true,
+      "history": {
+        "historyIds": [
+          "8726823865",
+          "8726866965",
+          "8727000120",
+          "8727085868"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 3,
+          "opposing": 7
+        },
+        "heroesWithKills": [
+          3,
+          4
+        ],
+        "covered": true
+      }
+    }
+  ],
+  "headers": {
+    "8726823865": {
+      "source": "capture",
+      "url": "http://replay191.valve.net/570/8726823865_1658812499.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-13T06:36:37.218569+00:00",
+      "attempts": [
+        {
+          "url": "http://replay191.valve.net/570/8726823865_1658812499.dem.bz2",
+          "at": "2026-12-13T06:36:36.215657+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "7cd9b0f7c71631621b6b8b2b7a012613326752720eee5b10ef48ac63f63a0fd2",
+      "serverBuild": "6723"
+    },
+    "8726866965": {
+      "source": "capture",
+      "url": "http://replay193.valve.net/570/8726866965_1423630216.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-13T06:36:38.262043+00:00",
+      "attempts": [
+        {
+          "url": "http://replay193.valve.net/570/8726866965_1423630216.dem.bz2",
+          "at": "2026-12-13T06:36:37.342901+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "d039e17ca05e8365b082cbfe603c42db9df1c2c8d709fcd98881f6d66d93a606",
+      "serverBuild": "6723"
+    },
+    "8727000120": {
+      "source": "capture",
+      "url": "http://replay191.valve.net/570/8727000120_501491314.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-13T06:36:39.170732+00:00",
+      "attempts": [
+        {
+          "url": "http://replay191.valve.net/570/8727000120_501491314.dem.bz2",
+          "at": "2026-12-13T06:36:38.386084+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "5595591caea42955a3e0cd2ff196e9330d1bc44cc1b76f99a7549dbe08529779",
+      "serverBuild": "6723"
+    },
+    "8727085868": {
+      "source": "capture",
+      "url": "http://replay192.valve.net/570/8727085868_2044044305.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-13T06:37:06.742017+00:00",
+      "attempts": [
+        {
+          "url": "http://replay192.valve.net/570/8727085868_2044044305.dem.bz2",
+          "at": "2026-12-13T06:37:05.908009+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "7daaf0b53e47defb1915432479c5e92898e0cfd55fa40e33adc785b6a1583ab4",
+      "serverBuild": "6723"
+    }
+  },
+  "historicalClocks": {
+    "8726823865": {
+      "parsedDateTime": 1773401814,
+      "statsDateTime": 1773401817,
+      "fetchedAt": "2026-12-13T06:36:50.285Z"
+    },
+    "8726866965": {
+      "parsedDateTime": 1773402979,
+      "statsDateTime": 1773402984,
+      "fetchedAt": "2026-12-13T06:36:52.195Z"
+    },
+    "8727000120": {
+      "parsedDateTime": 1773427006,
+      "statsDateTime": 1773427010,
+      "fetchedAt": "2026-12-13T06:36:54.007Z"
+    },
+    "8727085868": {
+      "parsedDateTime": 1773412387,
+      "statsDateTime": 1773412391,
+      "fetchedAt": "2026-12-13T06:37:16.842Z"
+    }
+  },
+  "newlyCoveredMaps": [
+    "8727561000",
+    "8727651209"
+  ],
+  "trainingWholeSeries": {
+    "before": {
+      "series": [
+        "[\"opendota\",\"1061789\"]",
+        "[\"opendota\",\"1072558\"]",
+        "[\"opendota\",\"1072619\"]",
+        "[\"opendota\",\"1072693\"]",
+        "[\"opendota\",\"1078185\"]",
+        "[\"opendota\",\"1078317\"]",
+        "[\"opendota\",\"1078318\"]"
+      ],
+      "wholeSeries": 7,
+      "maps": 15
+    },
+    "after": {
+      "series": [
+        "[\"opendota\",\"1061789\"]",
+        "[\"opendota\",\"1072558\"]",
+        "[\"opendota\",\"1072619\"]",
+        "[\"opendota\",\"1072693\"]",
+        "[\"opendota\",\"1073989\"]",
+        "[\"opendota\",\"1078185\"]",
+        "[\"opendota\",\"1078317\"]",
+        "[\"opendota\",\"1078318\"]"
+      ],
+      "wholeSeries": 8,
+      "maps": 17
+    }
+  },
+  "windows": {
+    "train": {
+      "before": {
+        "maps": 16,
+        "wholeSeries": 7,
+        "mapsInWholeSeries": 15
+      },
+      "after": {
+        "maps": 18,
+        "wholeSeries": 8,
+        "mapsInWholeSeries": 17
+      }
+    },
+    "validation": {
+      "before": {
+        "maps": 12,
+        "wholeSeries": 5,
+        "mapsInWholeSeries": 10
+      },
+      "after": {
+        "maps": 12,
+        "wholeSeries": 5,
+        "mapsInWholeSeries": 10
+      }
+    },
+    "calibration": {
+      "before": {
+        "maps": 4,
+        "wholeSeries": 2,
+        "mapsInWholeSeries": 4
+      },
+      "after": {
+        "maps": 4,
+        "wholeSeries": 2,
+        "mapsInWholeSeries": 4
+      }
+    },
+    "development_test": {
+      "before": {
+        "maps": 18,
+        "wholeSeries": 9,
+        "mapsInWholeSeries": 18
+      },
+      "after": {
+        "maps": 18,
+        "wholeSeries": 9,
+        "mapsInWholeSeries": 18
+      }
+    }
+  },
+  "strictEligibleMaps": 0,
+  "trainingPerformed": false,
+  "outcomesScored": false,
+  "deployable": false
+}
