@@ -23,7 +23,9 @@ BUILD = '6719'
 CACHE = Path('.tools/h3-wallachia7-6719-follow-up')
 REPORT = Path('docs/evidence/s3-04-h3-wallachia7-training-follow-up.json')
 THIRD = Path('docs/evidence/s3-04-h3-wallachia7-training-third.json')
+FOURTH = Path('docs/evidence/s3-04-h3-wallachia7-training-fourth.json')
 SECOND_PIN = (REPORT, '3c86d5daf98e31739097062a19a1c99ffcd3bc57f5f51fa376f6462accb481cf')
+THIRD_PIN = (THIRD, 'f103da87361b89c6edb59b6cc7916f8d82bca129af3324aa01661ace9ffa06f0')
 
 
 @dataclass(frozen=True)
@@ -43,10 +45,16 @@ PACKETS = {
         'h3-wallachia7-training-third-v1',
     ),
     'fourth': Packet(
-        (PLAN, SECOND_PIN, (THIRD, 'f103da87361b89c6edb59b6cc7916f8d82bca129af3324aa01661ace9ffa06f0')),
+        (PLAN, SECOND_PIN, THIRD_PIN),
         Path('.tools/h3-wallachia7-6719-fourth'),
-        Path('docs/evidence/s3-04-h3-wallachia7-training-fourth.json'),
+        FOURTH,
         'h3-wallachia7-training-fourth-v1',
+    ),
+    'fifth': Packet(
+        (PLAN, SECOND_PIN, THIRD_PIN, (FOURTH, 'cedbc04170da10121a5070c1c7ebdc24e56d127ef50601cca488c26d35c2ba0d')),
+        Path('.tools/h3-wallachia7-6719-fifth'),
+        Path('docs/evidence/s3-04-h3-wallachia7-training-fifth.json'),
+        'h3-wallachia7-training-fifth-v1',
     ),
 }
 
@@ -102,9 +110,9 @@ def run(mode, root, packet=PACKETS['second']):
     events = rank_events(dict(maps=state['targets']), read_pinned(*EVENTS), state['sources'], builds, clocks, ready,
                          state['membership'], windows=('train',), verified_client_profiles=profiles)
     next_event, = [event for event in events if event['providerLeagueId'] == league]
-    next_batch, = [row for row in next_event['batches'] if row['buildHypothesis'] == BUILD]
     next_locators = {mid: dict(url=archived_replay_url(maps[mid], int(league), archive_root=root),
-                               sourceSha256=maps[mid]['receiptSha256']) for mid in next_batch['headerIds']}
+                               sourceSha256=maps[mid]['receiptSha256'])
+                     for row in next_event['batches'] if row['buildHypothesis'] == BUILD for mid in row['headerIds']}
     report.update(trainingWholeSeries=dict(before=initial, after=training_whole_series(state, after)),
                   receiptSha256=hashes, requestPlan=batch, replayRequests=len(headers), stratzRequests=len(needed),
                   nextWallachiaPlan=next_event, next6719ReplayLocators=next_locators)
