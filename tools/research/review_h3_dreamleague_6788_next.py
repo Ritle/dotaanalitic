@@ -24,6 +24,10 @@ BASE = (PREVIOUS, '341ba94be32c680da7443d7802e6bc6026ae04c5a49325aec1260eb8f9394
 CACHE = Path('.tools/h3-dreamleague-6788-next')
 REPORT = Path('docs/evidence/s3-04-h3-dreamleague-6788-next.json')
 FOLLOW_UP = (REPORT, '5352ad6829ee3be0671febb5c1db801717f5da293e06b3efdc4c27994487cd36')
+ALTERNATE_BASE = (
+    Path('docs/evidence/s3-04-h3-dreamleague-6788-follow-up.json'),
+    '361228c4f8161a4ffe3451f8de2340752c61071d6d601599de30eb359e67450a',
+)
 
 
 @dataclass(frozen=True)
@@ -31,18 +35,25 @@ class ValidationBatch:
     prior_reports: tuple[tuple[Path, str], ...]
     series: tuple[str, ...]
     header_count: int
+    clock_count: int
     cache: Path
     output: Path
     report_format: str
 
 
 BATCHES = {
-    'next': ValidationBatch((BASE,), SERIES, 7, CACHE, REPORT, 'h3-dreamleague-6788-next-v1'),
+    'next': ValidationBatch((BASE,), SERIES, 7, 3, CACHE, REPORT, 'h3-dreamleague-6788-next-v1'),
     'follow-up': ValidationBatch(
-        (BASE, FOLLOW_UP), ('1097382', '1097380', '1097426'), 5,
+        (BASE, FOLLOW_UP), ('1097382', '1097380', '1097426'), 5, 3,
         Path('.tools/h3-dreamleague-6788-follow-up'),
         Path('docs/evidence/s3-04-h3-dreamleague-6788-follow-up.json'),
         'h3-dreamleague-6788-follow-up-v1',
+    ),
+    'alternate': ValidationBatch(
+        (BASE, FOLLOW_UP, ALTERNATE_BASE), ('1097426', '1097380', '1097428'), 2, 4,
+        Path('.tools/h3-dreamleague-6788-alternate'),
+        Path('docs/evidence/s3-04-h3-dreamleague-6788-alternate.json'),
+        'h3-dreamleague-6788-alternate-v1',
     ),
 }
 
@@ -52,7 +63,7 @@ def select_batch(previous, queue, spec=BATCHES['next']):
     require(tuple(json.loads(g['series'])[1] for g in batch['batch']) == spec.series
             and all(queue['series'][g['series']]['window'] == 'validation' for g in batch['batch'])
             and len(batch['headerIds']) == len(set(batch['headerIds'])) == spec.header_count
-            and len(batch['clockIds']) == len(set(batch['clockIds'])) == 3,
+            and len(batch['clockIds']) == len(set(batch['clockIds'])) == spec.clock_count,
             'DreamLeague 6788 follow-up differs from plan')
     return batch
 
