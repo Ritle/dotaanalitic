@@ -18,6 +18,9 @@ class BlastLocatorTest(unittest.TestCase):
                            dict(player_slot=p['slot'], hero_id=p['heroId'], kills=p['kills']) for p in players
                        ])
         self.assertEqual(verify_locator(match, payload), url)
+        with self.assertRaisesRegex(ValueError, 'Locator identity differs'):
+            verify_locator(match, payload, league='19435')
+        self.assertEqual(verify_locator(match, dict(payload, leagueid=19435), league='19435'), url)
         with self.assertRaisesRegex(ValueError, 'Replay locator differs'):
             verify_locator(match, dict(payload, replay_url='http://replay5.valve.net/570/9_6.dem.bz2'))
         payload['players'][0]['kills'] = 2

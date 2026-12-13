@@ -1,0 +1,299 @@
+{
+  "format": "h3-wallachia7-history-v1",
+  "scope": "exposed_development_only",
+  "inputs": {
+    "docs/evidence/s3-04-h3-validation-calibration-queue.json": "5da2952effb8bfae98e41d9822dda4c14a5615f3cab763826885fcde9947e7cd",
+    "docs/evidence/s3-04-h3-bracket-request-plan.json": "36a082c5d45504ffbe1f372410f81c226ef8e43b62cfc0eb8bd49260b16f6cda",
+    "docs/evidence/s3-04-h3-event-patch-coverage.json": "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7",
+    "docs/evidence/s3-04-h3-ewc-calibration-batch.json": "2ee6d875c890121cb0be8a3706f8306f342e631c5697e7b34c91a80ad9242931",
+    "docs/evidence/s3-04-h3-dreamleague-6788-batch.json": "53376d0519e314ea4d68e526f8f6f8a7b7ac752425c171b9f824080cee02da05",
+    "docs/evidence/s3-04-h3-dreamleague-6789-batch.json": "7c820d7d0f3684aa77b61991c53600db8fa5657847a6239a985c4cdc4d6d4359",
+    "docs/evidence/s3-04-h3-dreamleague-two-series.json": "272c5b088c4194d9d708feebf2ef527ef8d20e30c1b5072893671c68f6affb16",
+    "docs/evidence/s3-04-h3-first-batches.json": "0e3e4c1acb1a232efe0aebea6db433abfb94ddff72f7bfdac2e1d88991c94a60",
+    "docs/evidence/s3-04-h3-second-batches.json": "983ce97da3b80a76b44e97fc6371a1e65fb9d70bdd0a95aa90ead444ecff9d62",
+    "docs/evidence/s3-04-h3-birmingham-6726.json": "06448fd509b354a45b2d7d9e7eb66b4dd89a25af9a441f59aeff84631e4423c2",
+    "docs/evidence/s3-04-h3-birmingham-evening.json": "26d1681ce1e4b3c9e0a47e1474afd8e67b35202d341c0d55141935764ca02686",
+    "docs/evidence/s3-04-h3-wallachia-three-series.json": "dd4e6a4d31e0c2691465dd32a35531abfae41ed4aed181c9c1da3e0520ae6f21",
+    "docs/evidence/s3-04-h3-dreamleague-validation-batch.json": "cd12d69d6088b93d8ec81eec9b975e1cc51b7ee8e05c744cedaed27466ea9cc1",
+    ".tools/h3-6726-client.json": "f393068563e8d89c26b1a7c66513496addbe18457cff280de7c37dc83daa91b7",
+    ".tools/h3-gqueue-brackets/sources.json": "23b0ddf9faf6b318b2ca0805a86ce25ae1f412c58c1a7069a964806f1803ea21",
+    ".tools/h3-6726-queue-locators.json": "8f49512ac5fdb69b8f06ab7f0d99e975cc814e2294521e5143063a8a7c6b33be",
+    ".tools/h3-gqueue-locators.json": "35a4fa23e099d597026e27f442f387c1f4ac8042df750de55531ba331a070055",
+    "docs\\evidence\\s3-04-h3-receipt-recovery.json": "e06d44fe1a94b1f7442084aca62a2fb4881dab633dd95ce6183fd273a261c7f4",
+    ".tools/h2-membership-valve-20261123/19422.json": "6f72351bda90ce451ba05f45e2743ab7354be378c2f7587d1336ee446f901b98",
+    "docs\\evidence\\s3-04-h3-birmingham-6725-batch.json": "6c889d3bb506353d7e332a0ad76c0532c57fe241d9c13b4d4b020ecb093af6a5",
+    "docs\\evidence\\s3-04-h3-birmingham-1078322.json": "0c8790f6aaf3b8d18201cff0be0a8e69c8acc152bf517bae4f22ac6a455945ab",
+    "docs\\evidence\\s3-04-h3-birmingham-1080543.json": "e8a52d897777b1fd750b141503b580c403fbe0ae24c8347f511e3738abdddb18",
+    ".tools/h3-gqueue-brackets/19543.json": "89e9b239e4d846e0a664be99bb469b8272027bc2d5f9ba93190954381e805d56",
+    "docs\\evidence\\s3-04-h3-wallachia8-headers.json": "35b61952fd0eaf45277071ea1558420ddbf8e9d78fdebfc2bbb996768f750b75",
+    ".tools/h3-gqueue-brackets/19099.json": "6a55cf032acfd6580ea0c7c85ae120f9ad5446f77d74503e52c8da781b065400",
+    "docs\\evidence\\s3-04-h3-blast6-headers.json": "d89f9a0ed52b5a42a785675017b7188dd6078547d80b8376087b303a0fe691c4",
+    ".tools\\h3-blast6-6694\\opendota-8675934481.json": "e5b9da4f4657125001d246b9150fb28301862caa8c29091dfe2c69d3a6ba6422",
+    "docs\\evidence\\s3-04-h3-blast6-6694.json": "a58ff62fc0a4445838a29035d884fcf569ee17fc8f5a84c83ccdd25e6b89755e",
+    ".tools\\h3-blast6-6697\\opendota-8678359390.json": "683a7c06dd70f788559d0569f1c08a06c3d130a950cbe20c0362153b706ef435",
+    ".tools\\h3-blast6-6697\\opendota-8678479418.json": "4b7090d6a668ca6dbca752ae6b3843915b8f3dbd26664a85fe5757a9d8f49e8f",
+    "docs\\evidence\\s3-04-h3-blast6-6697.json": "6f5395682edf5dc9761ec2bb5c62d0434ecdbe139683ff724c02cc5931a95421",
+    ".tools/h3-gqueue-brackets/19435.json": "effd9ca2c5d9336b12fb819fde78333043685a20007c5b412d68b51fe2556892",
+    "docs\\evidence\\s3-04-h3-wallachia7.json": "1a9a05ded1103a7b1be15a20d0a9a0dbf8e365cc8299e5346752f68b5a21fe02",
+    "docs\\evidence\\s3-04-h3-wallachia7-6719.json": "34cbc1704985474d947c795e8fcf9d6f00b47a77d864e8aa04bc23f91e0b15de"
+  },
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "openDotaArchivePath": "v1-retest-collection-20261106/store/outcomes/map-8720777640.1.json",
+  "openDotaPayloadSha256": "dce0e1a0e34e0e657cb1a98674baf735247ddc041a92f8d05f179757434b2925",
+  "receiptSha256": {
+    "8720777640": "35b210b30c5cb4cebef159a14c8129ec5f08ff3461a8909bbcf018e64d788ae4",
+    "stratz-8720777640": "3e9633a05b99450f3ba229caca7ba7c7f932c9ce5d90cff5abec53e9c24195bd"
+  },
+  "headers": {
+    "8720777640": {
+      "source": "capture",
+      "url": "http://replay191.valve.net/570/8720777640_1481995636.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-13T04:58:17.985578+00:00",
+      "attempts": [
+        {
+          "url": "http://replay191.valve.net/570/8720777640_1481995636.dem.bz2",
+          "at": "2026-12-13T04:58:16.920484+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "d44435e7d27c403edd54a3149c0a3b1a88eca6d62b153095a977e94a6d6f4c4d",
+      "serverBuild": "6719"
+    }
+  },
+  "historicalClocks": {
+    "8720777640": {
+      "parsedDateTime": 1772993913,
+      "statsDateTime": 1772993917,
+      "fetchedAt": "2026-12-13T04:58:34.621Z"
+    }
+  },
+  "sharedCandidates": [
+    "8720777640",
+    "8721082163",
+    "8721978320"
+  ],
+  "donorMembership": {
+    "status": "complete_map_list",
+    "valveSeriesId": "1072217",
+    "nodeId": 25,
+    "bestOf": 3,
+    "sourceMapIds": [
+      "8720685171",
+      "8720777640",
+      "8720864986"
+    ],
+    "missingFromLocal": [],
+    "extraLocal": []
+  },
+  "targetMembership": {
+    "status": "complete_map_list",
+    "valveSeriesId": "1072693",
+    "nodeId": 37,
+    "bestOf": 3,
+    "sourceMapIds": [
+      "8722621723",
+      "8722703843",
+      "8722783850"
+    ],
+    "missingFromLocal": [],
+    "extraLocal": []
+  },
+  "targets": [
+    {
+      "matchId": "8722621723",
+      "startedAtUs": "1773078483000000",
+      "timelyDonor": true,
+      "before": {
+        "historyIds": [
+          "8720605628"
+        ],
+        "pairs": {
+          "radiantAlly": 0,
+          "direAlly": 1,
+          "opposing": 3
+        },
+        "heroesWithKills": [
+          2,
+          3
+        ],
+        "covered": false
+      },
+      "after": {
+        "historyIds": [
+          "8720605628",
+          "8720777640"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 2,
+          "opposing": 6
+        },
+        "heroesWithKills": [
+          3,
+          4
+        ],
+        "covered": true
+      },
+      "complete": true
+    },
+    {
+      "matchId": "8722703843",
+      "startedAtUs": "1773082491000000",
+      "timelyDonor": true,
+      "before": {
+        "historyIds": [
+          "8720605628"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 2
+        },
+        "heroesWithKills": [
+          2,
+          3
+        ],
+        "covered": true
+      },
+      "after": {
+        "historyIds": [
+          "8720605628",
+          "8720777640"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 2,
+          "opposing": 4
+        },
+        "heroesWithKills": [
+          3,
+          3
+        ],
+        "covered": true
+      },
+      "complete": true
+    },
+    {
+      "matchId": "8722783850",
+      "startedAtUs": "1773086952000000",
+      "timelyDonor": true,
+      "before": {
+        "historyIds": [
+          "8720605628"
+        ],
+        "pairs": {
+          "radiantAlly": 0,
+          "direAlly": 1,
+          "opposing": 2
+        },
+        "heroesWithKills": [
+          1,
+          2
+        ],
+        "covered": false
+      },
+      "after": {
+        "historyIds": [
+          "8720605628",
+          "8720777640"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 3
+        },
+        "heroesWithKills": [
+          2,
+          2
+        ],
+        "covered": true
+      },
+      "complete": true
+    }
+  ],
+  "newlyCoveredMaps": [
+    "8722621723",
+    "8722783850"
+  ],
+  "otherGains": [],
+  "trainingWholeSeries": {
+    "before": {
+      "series": [
+        "[\"opendota\",\"1061789\"]",
+        "[\"opendota\",\"1072619\"]",
+        "[\"opendota\",\"1078185\"]",
+        "[\"opendota\",\"1078317\"]",
+        "[\"opendota\",\"1078318\"]"
+      ],
+      "wholeSeries": 5,
+      "maps": 9
+    },
+    "after": {
+      "series": [
+        "[\"opendota\",\"1061789\"]",
+        "[\"opendota\",\"1072619\"]",
+        "[\"opendota\",\"1072693\"]",
+        "[\"opendota\",\"1078185\"]",
+        "[\"opendota\",\"1078317\"]",
+        "[\"opendota\",\"1078318\"]"
+      ],
+      "wholeSeries": 6,
+      "maps": 12
+    }
+  },
+  "windows": {
+    "train": {
+      "before": {
+        "maps": 12,
+        "wholeSeries": 5,
+        "mapsInWholeSeries": 9
+      },
+      "after": {
+        "maps": 14,
+        "wholeSeries": 6,
+        "mapsInWholeSeries": 12
+      }
+    },
+    "validation": {
+      "before": {
+        "maps": 12,
+        "wholeSeries": 5,
+        "mapsInWholeSeries": 10
+      },
+      "after": {
+        "maps": 12,
+        "wholeSeries": 5,
+        "mapsInWholeSeries": 10
+      }
+    },
+    "calibration": {
+      "before": {
+        "maps": 4,
+        "wholeSeries": 2,
+        "mapsInWholeSeries": 4
+      },
+      "after": {
+        "maps": 4,
+        "wholeSeries": 2,
+        "mapsInWholeSeries": 4
+      }
+    },
+    "development_test": {
+      "before": {
+        "maps": 18,
+        "wholeSeries": 9,
+        "mapsInWholeSeries": 18
+      },
+      "after": {
+        "maps": 18,
+        "wholeSeries": 9,
+        "mapsInWholeSeries": 18
+      }
+    }
+  },
+  "strictEligibleMaps": 0,
+  "trainingPerformed": false,
+  "outcomesScored": false,
+  "deployable": false
+}

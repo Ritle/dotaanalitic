@@ -35,11 +35,11 @@ NEW_RECEIPT = (CACHE / f'opendota-{DONOR}.json',
                'e5b9da4f4657125001d246b9150fb28301862caa8c29091dfe2c69d3a6ba6422')
 
 
-def verify_locator(match, payload):
+def verify_locator(match, payload, *, league=LEAGUE):
     mid = match['matchId']
     start = payload['start_time']
     require(match['isPro'] is True and str(payload['match_id']) == mid
-            and str(payload['series_id']) == match['seriesId'] and str(payload['leagueid']) == LEAGUE
+            and str(payload['series_id']) == match['seriesId'] and str(payload['leagueid']) == league
             and start * 10**6 == int(match['startedAtUs'])
             and (start + payload['duration']) * 10**6 == int(match['completedAtUs']), 'Locator identity differs')
     expected = sorted((p['slot'], p['heroId'], p['kills']) for p in match['players'])

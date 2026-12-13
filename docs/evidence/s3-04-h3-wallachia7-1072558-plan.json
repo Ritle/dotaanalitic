@@ -1,0 +1,65 @@
+{
+  "format": "h3-wallachia7-shared-request-v1",
+  "scope": "exposed_development_only",
+  "previousReportSha256": "7de8a76600743724e4bc13eafb4502e032601aadc41f40813b2aac60d6a9649a",
+  "targetMembership": {
+    "status": "complete_map_list",
+    "valveSeriesId": "1072558",
+    "nodeId": 32,
+    "bestOf": 3,
+    "sourceMapIds": [
+      "8721924004",
+      "8721978320",
+      "8722041512"
+    ],
+    "missingFromLocal": [],
+    "extraLocal": []
+  },
+  "targetHeaderIds": [
+    "8721924004",
+    "8721978320"
+  ],
+  "buildHypothesis": "6719",
+  "knownHistoryIds": [
+    "8720605628",
+    "8720777640"
+  ],
+  "minimumCombinations": 69,
+  "additionalHeaderIds": [
+    "8719042091",
+    "8719372411",
+    "8720834598"
+  ],
+  "maximumClockRequestsAfterBuildCheck": 3,
+  "archivedReceipts": {
+    "8721924004": {
+      "seriesId": "1072558",
+      "path": "v1-retest-collection-20261106/store/outcomes/map-8721924004.1.json",
+      "payloadSha256": "cc97c5775d5a6de8a174d9c45f0505981c7ec30a0f9d768b8ff7d50e709dafe0"
+    },
+    "8721978320": {
+      "seriesId": "1072558",
+      "path": "v1-retest-collection-20261106/store/outcomes/map-8721978320.1.json",
+      "payloadSha256": "310969c48ab890e7840a35471d4d375d34b6bbef0e0c26fd1b9834f9399c5b86"
+    },
+    "8719042091": {
+      "seriesId": "1071776",
+      "path": "v1-retest-collection-20261106/store/outcomes/map-8719042091.1.json",
+      "payloadSha256": "8cbfdf4f14adaf6ab770ac82ad4988154939c251f625428c0543d6d97e7a0e34"
+    },
+    "8719372411": {
+      "seriesId": "1071844",
+      "path": "v1-retest-collection-20261106/store/outcomes/map-8719372411.1.json",
+      "payloadSha256": "962a3621dc18e57811dde0d392139f570f6f68377c383988bda9e7ca3917126c"
+    },
+    "8720834598": {
+      "seriesId": "1072247",
+      "path": "v1-retest-collection-20261106/store/outcomes/map-8720834598.1.json",
+      "payloadSha256": "7f5095adb51ca67da64f12305e51b9a74b94397f8d979ffad09e911340586a7c"
+    }
+  },
+  "providerRequests": 0,
+  "trainingPerformed": false,
+  "outcomesScored": false,
+  "deployable": false
+}
