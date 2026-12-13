@@ -1,5 +1,6 @@
 """Verify the frozen follow-up DreamLeague 29 validation batch on build 6788."""
 import argparse
+from dataclasses import dataclass
 import json
 from pathlib import Path
 
@@ -22,23 +23,48 @@ SERIES = ('1097425', '1097380', '1097428')
 BASE = (PREVIOUS, '341ba94be32c680da7443d7802e6bc6026ae04c5a49325aec1260eb8f939483d')
 CACHE = Path('.tools/h3-dreamleague-6788-next')
 REPORT = Path('docs/evidence/s3-04-h3-dreamleague-6788-next.json')
+FOLLOW_UP = (REPORT, '5352ad6829ee3be0671febb5c1db801717f5da293e06b3efdc4c27994487cd36')
 
 
-def select_batch(previous, queue):
+@dataclass(frozen=True)
+class ValidationBatch:
+    prior_reports: tuple[tuple[Path, str], ...]
+    series: tuple[str, ...]
+    header_count: int
+    cache: Path
+    output: Path
+    report_format: str
+
+
+BATCHES = {
+    'next': ValidationBatch((BASE,), SERIES, 7, CACHE, REPORT, 'h3-dreamleague-6788-next-v1'),
+    'follow-up': ValidationBatch(
+        (BASE, FOLLOW_UP), ('1097382', '1097380', '1097426'), 5,
+        Path('.tools/h3-dreamleague-6788-follow-up'),
+        Path('docs/evidence/s3-04-h3-dreamleague-6788-follow-up.json'),
+        'h3-dreamleague-6788-follow-up-v1',
+    ),
+}
+
+
+def select_batch(previous, queue, spec=BATCHES['next']):
     batch, = [b for b in previous['nextBatches'] if b['buildHypothesis'] == BUILD]
-    require(tuple(json.loads(g['series'])[1] for g in batch['batch']) == SERIES
+    require(tuple(json.loads(g['series'])[1] for g in batch['batch']) == spec.series
             and all(queue['series'][g['series']]['window'] == 'validation' for g in batch['batch'])
-            and len(batch['headerIds']) == len(set(batch['headerIds'])) == 7
+            and len(batch['headerIds']) == len(set(batch['headerIds'])) == spec.header_count
             and len(batch['clockIds']) == len(set(batch['clockIds'])) == 3,
             'DreamLeague 6788 follow-up differs from plan')
     return batch
 
 
-def run(mode, root):
-    previous, queue = (read_pinned(*pin) for pin in (BASE, PLAN))
-    require(queue['sourcePinsSha256'] == previous['sourcePinsSha256'] == digest(PINS.read_bytes()),
+def run(mode, root, spec=BATCHES['next']):
+    prior_reports = [read_pinned(*pin) for pin in spec.prior_reports]
+    previous = prior_reports[-1]
+    queue = read_pinned(*PLAN)
+    require(queue['sourcePinsSha256'] == digest(PINS.read_bytes())
+            and all(r['sourcePinsSha256'] == queue['sourcePinsSha256'] for r in prior_reports),
             'H3 corpus changed')
-    batch = select_batch(previous, queue)
+    batch = select_batch(previous, queue, spec)
     original, = [event for event in queue['events'] if event['providerLeagueId'] == LEAGUE
                  and event['window'] == 'validation']
     queue['events'] = [dict(original, batches=[batch])]
@@ -46,21 +72,22 @@ def run(mode, root):
     maps = index(sources['history']['maps'])
     locators = {mid: archived_replay_url(maps[mid], int(LEAGUE), archive_root=root) for mid in batch['headerIds']}
     builds, clocks, baseline = prior_evidence(sources, EWC, BUILD_6788, LATEST)
-    add_observations(previous, builds, clocks)
+    for report in prior_reports:
+        add_observations(report, builds, clocks)
     baseline['validation'] = previous['windows']['validation']['after']
     receipts, hashes = {}, {}
-    load_receipts(CACHE, locators, receipts, hashes)
+    load_receipts(spec.cache, locators, receipts, hashes)
     needed = required_clocks(batch, sources, maps, locators, receipts, builds, clocks)
     if mode == 'clocks':
         return needed
-    require({p.stem for p in CACHE.glob('stratz-*.json')} == {'stratz-' + mid for mid in needed},
+    require({p.stem for p in spec.cache.glob('stratz-*.json')} == {'stratz-' + mid for mid in needed},
             'Unexpected STRATZ receipt')
-    load_receipts(CACHE, ('stratz-' + mid for mid in needed), receipts, hashes)
+    load_receipts(spec.cache, ('stratz-' + mid for mid in needed), receipts, hashes)
 
     report, before, after = review_development_batch(
         queue, sources, maps, locators, builds, clocks, baseline, receipts, versions={BUILD: 187},
-        inputs=(EWC, BUILD_6788, LATEST, EVENTS, (BASE[0].as_posix(), BASE[1])),
-        report_format='h3-dreamleague-6788-next-v1')
+        inputs=(EWC, BUILD_6788, LATEST, EVENTS, *((path.as_posix(), sha) for path, sha in spec.prior_reports)),
+        report_format=spec.report_format)
     require(all(after[mid]['window'] == 'validation' for mid in report['newlyCoveredMaps']),
             'Unexpected gain outside validation')
     groups = {key: set(row['withInputs']) | set(row['missingInputs'])
@@ -84,15 +111,16 @@ def run(mode, root):
     scheduled_requests([event], builds, clocks)
     report['nextBatches'] = event['batches']
     if mode == 'write':
-        save(REPORT, report)
+        save(spec.output, report)
     else:
-        require(report == json.loads(REPORT.read_bytes()), 'Published validation report differs')
+        require(report == json.loads(spec.output.read_bytes()), 'Published validation report differs')
     return report['validationWholeSeries']
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('mode', choices=('clocks', 'write', 'verify'))
+    parser.add_argument('--batch', choices=BATCHES, default='next')
     parser.add_argument('--archive-root', type=Path, default=Path('.tools'))
     args = parser.parse_args()
-    print(json.dumps(run(args.mode, args.archive_root)))
+    print(json.dumps(run(args.mode, args.archive_root, BATCHES[args.batch])))
