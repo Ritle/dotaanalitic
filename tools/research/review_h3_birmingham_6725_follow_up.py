@@ -23,6 +23,8 @@ BIRMINGHAM = (BIRMINGHAM_PATH, '0c8790f6aaf3b8d18201cff0be0a8e69c8acc152bf517bae
 CACHE = Path('.tools/h3-birmingham-6725-follow-up')
 REPORT = Path('docs/evidence/s3-04-h3-birmingham-6725-follow-up.json')
 FIRST = (REPORT, '781557a0e9df5a32d6ed8e8691c18969e9d13ada03272b0d735f5d8f9ea5d2eb')
+SECOND = (Path('docs/evidence/s3-04-h3-birmingham-6725-second.json'),
+          '7b1dc84aa3d87990a5b49a4bdc60659d609d1b946517c0e0e92676d262df2070')
 
 
 @dataclass(frozen=True)
@@ -34,6 +36,7 @@ class Packet:
     cache: Path
     output: Path
     format: str
+    older: tuple[tuple[Path, str], ...] = ()
 
 
 PACKETS = {
@@ -41,8 +44,12 @@ PACKETS = {
                     'h3-birmingham-6725-follow-up-v1'),
     'second': Packet(FIRST, ('1078098', '1078246', '1078322'), 3, ('8739610783', '8740958775', '8741100481'),
                      Path('.tools/h3-birmingham-6725-second'),
-                     Path('docs/evidence/s3-04-h3-birmingham-6725-second.json'),
+                     SECOND[0],
                      'h3-birmingham-6725-second-v1'),
+    'third': Packet(SECOND, ('1078246', '1078184', '1078249'), 2, ('8739958658', '8740113631', '8740635173'),
+                    Path('.tools/h3-birmingham-6725-third'),
+                    Path('docs/evidence/s3-04-h3-birmingham-6725-third.json'),
+                    'h3-birmingham-6725-third-v1', older=(FIRST,)),
 }
 
 
@@ -61,6 +68,11 @@ def review(mode, root, packet=PACKETS['first']):
     if 'nextBirminghamPlan' in frozen:
         prior_batch, = [b for b in frozen['nextBirminghamPlan']['batches'] if b['buildHypothesis'] == BUILD]
         groups = prior_batch['batch']
+        for pin in packet.older:
+            prior = read_pinned(*pin)
+            require(prior['sourcePinsSha256'] == state['sourcePinsSha256']
+                    and inputs.get(pin[0].as_posix()) == pin[1], 'Birmingham observation chain changed')
+            add_observations(prior, builds, clocks)
         add_observations(frozen, builds, clocks)
         last = frozen
     else:
