@@ -4,7 +4,7 @@ from datetime import datetime
 import json
 from pathlib import Path
 
-from audit_h3_expansion import digest, index, inspect_history
+from audit_h3_expansion import index, inspect_history
 from plan_h3_receipt_recovery import recovery_state, recovery_rows, describe_batches
 from plan_h3_series_requests import EVENTS, rank_events
 from review_h3_birmingham_1078322 import add_observations, training_whole_series
@@ -28,6 +28,7 @@ FILES = dict(FILES_6719, **{
     'pak01_dir.txt': 'cd9822c0b5e3a1d164f332c5e3e6f17b9f911e08306afa70116411f0b123bf59',
 })
 EIGHTH = (PACKETS['eighth'].output, '7bf9ebecada7466f2c80842eebe0af63d28382cf1ad34cfbe7cc898896e89e9f')
+TRAINING_HISTORY = (*PACKETS['eighth'].prior, EIGHTH)
 
 
 def confirmed_target_search(maps, league_maps, builds, clocks, targets, metadata):
@@ -50,13 +51,10 @@ def confirmed_target_search(maps, league_maps, builds, clocks, targets, metadata
     return result
 
 
-def review(root):
+def training_context():
     state = recovery_state(Path('.tools'))
     sources = state['sources']
-    maps = index(sources['history']['maps'])
-    prior = (*PACKETS['eighth'].prior, EIGHTH)
-    reports = [read_pinned(*pin) for pin in prior]
-    last = reports[-1]
+    reports = [read_pinned(*pin) for pin in TRAINING_HISTORY]
     latest = read_pinned(*PINS['train'])
     require(all(report['sourcePinsSha256'] == state['sourcePinsSha256'] for report in (*reports, latest)),
             'Training corpus changed')
@@ -68,6 +66,14 @@ def review(root):
     require(client['resource']['sha256'] == FILES_6719['npc_heroes.txt'] and BUILD not in profiles,
             'Unexpected archive profile')
     profiles[BUILD] = values
+    return state, builds, clocks, profiles, client
+
+
+def review(root):
+    state, builds, clocks, profiles, client = training_context()
+    last = read_pinned(*EIGHTH)
+    sources = state['sources']
+    maps = index(sources['history']['maps'])
     audit, rows = audit_rows(sources, builds, clocks, verified_client_profiles=profiles)
     training = training_whole_series(state, rows)
     require(audit['strictEligibleMaps'] == last['strictEligibleMaps'], 'Strict cohort changed')
@@ -82,7 +88,7 @@ def review(root):
     diagnostics = confirmed_target_search(maps, league_maps, builds, clocks, targets, client)
     recovery = recovery_rows(events, maps, [], root)
     return dict(format='h3-wallachia7-6724-queue-v1', scope='exposed_development_only',
-                inputs={**last['inputs'], **{path.as_posix(): sha for path, sha in prior}},
+                inputs={**last['inputs'], **{path.as_posix(): sha for path, sha in TRAINING_HISTORY}},
                 sourcePinsSha256=state['sourcePinsSha256'], sourceFiles=FILES, client=client,
                 strictEligibleMaps=audit['strictEligibleMaps'],
                 trainingWholeSeries=dict(before=last['trainingWholeSeries']['after'], after=training),
