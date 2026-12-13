@@ -1,5 +1,6 @@
 """Verify all currently actionable DreamLeague 29 series in one validation packet."""
 import argparse
+from dataclasses import dataclass
 import json
 from pathlib import Path
 
@@ -26,6 +27,25 @@ REPORT = Path('docs/evidence/s3-04-h3-dreamleague-validation-packet.json')
 VERSIONS = {'6788': 187, '6790': 187}
 
 
+@dataclass(frozen=True)
+class Packet:
+    prior: tuple[tuple[Path, str], ...]
+    cache: Path
+    output: Path
+    format: str
+
+
+PACKETS = {
+    'initial': Packet(PRIOR, CACHE, REPORT, 'h3-dreamleague-validation-packet-v1'),
+    'follow-up': Packet(
+        (*PRIOR, (REPORT, 'd026f28136fe57fe740e7d3adf20b24410a2ff0de92ae95092c6b92e49366610')),
+        Path('.tools/h3-dreamleague-validation-packet-follow-up'),
+        Path('docs/evidence/s3-04-h3-dreamleague-validation-packet-follow-up.json'),
+        'h3-dreamleague-validation-packet-follow-up-v1',
+    ),
+}
+
+
 def plan_event(rows, queue, catalogue, sources, builds, clocks):
     targets = [row for row in rows.values() if row['window'] == 'validation' and row['series'] in queue['series']]
     ready = {row['id'] for row in targets if row['complete']}
@@ -37,6 +57,11 @@ def plan_event(rows, queue, catalogue, sources, builds, clocks):
 
 
 def validate_scope(event, previous):
+    if 'nextPlan' in previous:
+        require(event == previous['nextPlan'] and bool(event['batches'])
+                and all(b['buildHypothesis'] in VERSIONS and not b['remainingSeries'] for b in event['batches']),
+                'DreamLeague packet differs from the frozen follow-up queue')
+        return
     prefixes = {batch['buildHypothesis']: batch['batch'] for batch in previous['nextBatches']}
     require(len(prefixes) == len(previous['nextBatches']) and set(prefixes) == set(VERSIONS)
             and {batch['buildHypothesis'] for batch in event['batches']} == set(prefixes),
@@ -47,8 +72,8 @@ def validate_scope(event, previous):
                 'DreamLeague packet differs from the frozen queue')
 
 
-def run(mode, root):
-    prior = [read_pinned(*pin) for pin in PRIOR]
+def run(mode, root, packet=PACKETS['initial']):
+    prior = [read_pinned(*pin) for pin in packet.prior]
     previous = prior[-1]
     queue, catalogue = (read_pinned(*pin) for pin in (PLAN, EVENTS))
     require(queue['sourcePinsSha256'] == digest(PINS.read_bytes())
@@ -67,22 +92,22 @@ def run(mode, root):
     locators = {mid: archived_replay_url(maps[mid], int(LEAGUE), archive_root=root)
                 for batch in event['batches'] for mid in batch['headerIds']}
     if mode == 'capture':
-        capture(maps, locators, CACHE)
+        capture(maps, locators, packet.cache)
 
     receipts, hashes = {}, {}
-    load_receipts(CACHE, locators, receipts, hashes)
+    load_receipts(packet.cache, locators, receipts, hashes)
     needed = sorted({mid for batch in event['batches']
                      for mid in required_clocks(batch, sources, maps, locators, receipts, builds, clocks)})
     if mode in ('capture', 'clocks'):
         return needed
-    require({p.stem for p in CACHE.glob('stratz-*.json')} == {'stratz-' + mid for mid in needed},
+    require({p.stem for p in packet.cache.glob('stratz-*.json')} == {'stratz-' + mid for mid in needed},
             'Unexpected STRATZ receipt')
-    load_receipts(CACHE, ('stratz-' + mid for mid in needed), receipts, hashes)
+    load_receipts(packet.cache, ('stratz-' + mid for mid in needed), receipts, hashes)
 
     report, before, after = review_development_batch(
         queue, sources, maps, locators, builds, clocks, baseline, receipts, versions=VERSIONS,
-        inputs=(EWC, BUILD_6788, LATEST, EVENTS, *((path.as_posix(), sha) for path, sha in PRIOR)),
-        report_format='h3-dreamleague-validation-packet-v1')
+        inputs=(EWC, BUILD_6788, LATEST, EVENTS, *((path.as_posix(), sha) for path, sha in packet.prior)),
+        report_format=packet.format)
     require(all(after[mid]['window'] == 'validation' for mid in report['newlyCoveredMaps']),
             'Unexpected gain outside validation')
     groups = {key: set(row['withInputs']) | set(row['missingInputs'])
@@ -99,15 +124,16 @@ def run(mode, root):
     report.update(receiptSha256=hashes, replayRequests=len(locators), stratzRequests=len(needed), requestPlan=event)
     report['nextPlan'] = plan_event(after, queue, catalogue, sources, builds, clocks)
     if mode == 'write':
-        save(REPORT, report)
+        save(packet.output, report)
     else:
-        require(report == json.loads(REPORT.read_bytes()), 'Published validation packet differs')
+        require(report == json.loads(packet.output.read_bytes()), 'Published validation packet differs')
     return report['validationWholeSeries']
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('mode', choices=('capture', 'clocks', 'write', 'verify'))
+    parser.add_argument('--batch', choices=PACKETS, default='initial')
     parser.add_argument('--archive-root', type=Path, default=Path('.tools'))
     args = parser.parse_args()
-    print(json.dumps(run(args.mode, args.archive_root)))
+    print(json.dumps(run(args.mode, args.archive_root, PACKETS[args.batch])))

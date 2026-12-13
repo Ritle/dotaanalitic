@@ -23,3 +23,14 @@ class DreamLeaguePacketScopeTest(unittest.TestCase):
             validate_scope(dict(batches=[batches[0], dict(batches[1], remainingSeries=['fourth'])]), previous)
         with self.assertRaisesRegex(ValueError, 'scope changed'):
             validate_scope(dict(batches=batches[:1]), previous)
+
+    def test_follow_up_must_equal_the_entire_pinned_plan(self):
+        batches = [dict(buildHypothesis='6790', remainingSeries=[], headerIds=['1'], clockIds=[])]
+        event = dict(batches=batches, observedSeries=74)
+        validate_scope(event, dict(nextPlan=event))
+
+        with self.assertRaisesRegex(ValueError, 'differs from the frozen follow-up queue'):
+            validate_scope(dict(event, observedSeries=73), dict(nextPlan=event))
+        unsupported = dict(event, batches=[dict(batches[0], buildHypothesis='6791')])
+        with self.assertRaisesRegex(ValueError, 'differs from the frozen follow-up queue'):
+            validate_scope(unsupported, dict(nextPlan=unsupported))
