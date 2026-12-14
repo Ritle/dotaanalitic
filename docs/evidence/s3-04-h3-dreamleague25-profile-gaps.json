@@ -1,0 +1,954 @@
+{
+  "format": "h3-dreamleague25-profile-gap-plan-v1",
+  "scope": "exposed_development_only",
+  "window": "train",
+  "inputs": {
+    "docs/evidence/s3-04-h3-dreamleague25-build-discovery.json": "47926f25483df16faa0f70c858dcd987ba35b32e8f2356001174a76844411081",
+    "docs/evidence/s3-04-h3-dreamleague25-6336.json": "a7b51464e1387d1f08d01cc0e87902711e14978bee3c2c01f20683135da26a13",
+    "docs/evidence/s3-04-h3-event-patch-coverage.json": "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7"
+  },
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "providerLeagueId": "17765",
+  "observedSeries": 67,
+  "excluded": {
+    "alreadyCovered": 23,
+    "noCommonBuildHypothesis": 5,
+    "profileCoversDrafts": 17,
+    "unverifiedWholeSeries": 3
+  },
+  "missingProfileSeries": 19,
+  "possibleWholeSeries": 3,
+  "rankedSeries": [
+    {
+      "seriesId": "952582",
+      "buildHypothesis": "6332",
+      "maps": [
+        {
+          "matchId": "8189149640",
+          "observedBuild": null,
+          "potentialHistoryMaps": 16,
+          "pairs": {
+            "radiantAlly": 6,
+            "direAlly": 2,
+            "opposing": 8
+          },
+          "heroesWithKills": [
+            5,
+            5
+          ],
+          "covered": true
+        },
+        {
+          "matchId": "8189233392",
+          "observedBuild": "6332",
+          "potentialHistoryMaps": 16,
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 3,
+            "opposing": 1
+          },
+          "heroesWithKills": [
+            4,
+            4
+          ],
+          "covered": true
+        }
+      ],
+      "coveredMaps": 2,
+      "sharedTrial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8185744704",
+          "8187313774",
+          "8188122665"
+        ],
+        "alternativesWithSameMapCount": 1,
+        "headerIds": [
+          "8185744704",
+          "8187313774",
+          "8188122665",
+          "8189149640"
+        ],
+        "possibleClockIds": [
+          "8185744704",
+          "8187313774",
+          "8188122665"
+        ]
+      }
+    },
+    {
+      "seriesId": "952377",
+      "buildHypothesis": "6332",
+      "maps": [
+        {
+          "matchId": "8188051616",
+          "observedBuild": null,
+          "potentialHistoryMaps": 9,
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 3,
+            "opposing": 7
+          },
+          "heroesWithKills": [
+            5,
+            5
+          ],
+          "covered": true
+        },
+        {
+          "matchId": "8188122665",
+          "observedBuild": null,
+          "potentialHistoryMaps": 9,
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 3
+          },
+          "heroesWithKills": [
+            4,
+            3
+          ],
+          "covered": true
+        }
+      ],
+      "coveredMaps": 2,
+      "sharedTrial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8186454260",
+          "8187522475",
+          "8187923027"
+        ],
+        "alternativesWithSameMapCount": 3,
+        "headerIds": [
+          "8186454260",
+          "8187522475",
+          "8187923027",
+          "8188051616",
+          "8188122665"
+        ],
+        "possibleClockIds": [
+          "8186454260",
+          "8187522475",
+          "8187923027"
+        ]
+      }
+    },
+    {
+      "seriesId": "952663",
+      "buildHypothesis": "6332",
+      "maps": [
+        {
+          "matchId": "8189432866",
+          "observedBuild": null,
+          "potentialHistoryMaps": 18,
+          "pairs": {
+            "radiantAlly": 3,
+            "direAlly": 1,
+            "opposing": 5
+          },
+          "heroesWithKills": [
+            4,
+            4
+          ],
+          "covered": true
+        },
+        {
+          "matchId": "8189491576",
+          "observedBuild": "6332",
+          "potentialHistoryMaps": 18,
+          "pairs": {
+            "radiantAlly": 2,
+            "direAlly": 2,
+            "opposing": 9
+          },
+          "heroesWithKills": [
+            4,
+            4
+          ],
+          "covered": true
+        },
+        {
+          "matchId": "8189554620",
+          "observedBuild": null,
+          "potentialHistoryMaps": 18,
+          "pairs": {
+            "radiantAlly": 4,
+            "direAlly": 3,
+            "opposing": 6
+          },
+          "heroesWithKills": [
+            5,
+            5
+          ],
+          "covered": true
+        }
+      ],
+      "coveredMaps": 3,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "953894",
+      "buildHypothesis": "6339",
+      "maps": [
+        {
+          "matchId": "8195843134",
+          "observedBuild": "6339",
+          "potentialHistoryMaps": 0,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            0
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8196015197",
+          "observedBuild": "6339",
+          "potentialHistoryMaps": 0,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            0
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8196103081",
+          "observedBuild": "6339",
+          "potentialHistoryMaps": 0,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            0
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 0,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "954165",
+      "buildHypothesis": "6339",
+      "maps": [
+        {
+          "matchId": "8197311299",
+          "observedBuild": "6339",
+          "potentialHistoryMaps": 6,
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 2,
+            "opposing": 6
+          },
+          "heroesWithKills": [
+            4,
+            4
+          ],
+          "covered": true
+        },
+        {
+          "matchId": "8197456312",
+          "observedBuild": "6339",
+          "potentialHistoryMaps": 6,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 1,
+            "opposing": 1
+          },
+          "heroesWithKills": [
+            2,
+            3
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 1,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "952554",
+      "buildHypothesis": "6332",
+      "maps": [
+        {
+          "matchId": "8188913379",
+          "observedBuild": "6332",
+          "potentialHistoryMaps": 14,
+          "pairs": {
+            "radiantAlly": 2,
+            "direAlly": 0,
+            "opposing": 5
+          },
+          "heroesWithKills": [
+            5,
+            3
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8189005792",
+          "observedBuild": "6332",
+          "potentialHistoryMaps": 14,
+          "pairs": {
+            "radiantAlly": 2,
+            "direAlly": 0,
+            "opposing": 3
+          },
+          "heroesWithKills": [
+            5,
+            3
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 0,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "952776",
+      "buildHypothesis": "6334",
+      "maps": [
+        {
+          "matchId": "8189952576",
+          "observedBuild": "6334",
+          "potentialHistoryMaps": 0,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            0
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8190011384",
+          "observedBuild": "6334",
+          "potentialHistoryMaps": 0,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            0
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 0,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "953019",
+      "buildHypothesis": "6335",
+      "maps": [
+        {
+          "matchId": "8191296542",
+          "observedBuild": null,
+          "potentialHistoryMaps": 0,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            0
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8191350491",
+          "observedBuild": "6335",
+          "potentialHistoryMaps": 0,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            0
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 0,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "953044",
+      "buildHypothesis": "6335",
+      "maps": [
+        {
+          "matchId": "8191531686",
+          "observedBuild": null,
+          "potentialHistoryMaps": 2,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 1
+          },
+          "heroesWithKills": [
+            3,
+            1
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8191660167",
+          "observedBuild": "6335",
+          "potentialHistoryMaps": 2,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            1
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 0,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "952506",
+      "buildHypothesis": "6332",
+      "maps": [
+        {
+          "matchId": "8188590279",
+          "observedBuild": null,
+          "potentialHistoryMaps": 11,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 1,
+            "opposing": 4
+          },
+          "heroesWithKills": [
+            4,
+            4
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8188655840",
+          "observedBuild": null,
+          "potentialHistoryMaps": 11,
+          "pairs": {
+            "radiantAlly": 2,
+            "direAlly": 2,
+            "opposing": 4
+          },
+          "heroesWithKills": [
+            5,
+            4
+          ],
+          "covered": true
+        },
+        {
+          "matchId": "8188734692",
+          "observedBuild": null,
+          "potentialHistoryMaps": 11,
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 2,
+            "opposing": 7
+          },
+          "heroesWithKills": [
+            5,
+            5
+          ],
+          "covered": true
+        }
+      ],
+      "coveredMaps": 2,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "953172",
+      "buildHypothesis": "6335",
+      "maps": [
+        {
+          "matchId": "8192113171",
+          "observedBuild": null,
+          "potentialHistoryMaps": 6,
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 3,
+            "opposing": 1
+          },
+          "heroesWithKills": [
+            3,
+            3
+          ],
+          "covered": true
+        },
+        {
+          "matchId": "8192174540",
+          "observedBuild": null,
+          "potentialHistoryMaps": 6,
+          "pairs": {
+            "radiantAlly": 2,
+            "direAlly": 0,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            5,
+            3
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 1,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "952017",
+      "buildHypothesis": "6332",
+      "maps": [
+        {
+          "matchId": "8186332629",
+          "observedBuild": null,
+          "potentialHistoryMaps": 1,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            0
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8186454260",
+          "observedBuild": null,
+          "potentialHistoryMaps": 1,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            1,
+            0
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8186524440",
+          "observedBuild": null,
+          "potentialHistoryMaps": 1,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            1
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 0,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "952161",
+      "buildHypothesis": "6332",
+      "maps": [
+        {
+          "matchId": "8187313774",
+          "observedBuild": null,
+          "potentialHistoryMaps": 4,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 1,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            1,
+            3
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8187522475",
+          "observedBuild": null,
+          "potentialHistoryMaps": 4,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 1
+          },
+          "heroesWithKills": [
+            1,
+            1
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8187668360",
+          "observedBuild": null,
+          "potentialHistoryMaps": 4,
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 0,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            3,
+            4
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 0,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "952273",
+      "buildHypothesis": "6332",
+      "maps": [
+        {
+          "matchId": "8187804922",
+          "observedBuild": null,
+          "potentialHistoryMaps": 7,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 1,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            2,
+            5
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8187923027",
+          "observedBuild": null,
+          "potentialHistoryMaps": 7,
+          "pairs": {
+            "radiantAlly": 3,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            4,
+            1
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 0,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "952804",
+      "buildHypothesis": "6334",
+      "maps": [
+        {
+          "matchId": "8190194573",
+          "observedBuild": null,
+          "potentialHistoryMaps": 2,
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            2,
+            2
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8190294076",
+          "observedBuild": null,
+          "potentialHistoryMaps": 2,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            1
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8190432750",
+          "observedBuild": null,
+          "potentialHistoryMaps": 2,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            0
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 0,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "952856",
+      "buildHypothesis": "6334",
+      "maps": [
+        {
+          "matchId": "8190531017",
+          "observedBuild": null,
+          "potentialHistoryMaps": 5,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 1,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            2,
+            4
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8190630231",
+          "observedBuild": null,
+          "potentialHistoryMaps": 5,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 2,
+            "opposing": 1
+          },
+          "heroesWithKills": [
+            4,
+            5
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 0,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "952910",
+      "buildHypothesis": "6334",
+      "maps": [
+        {
+          "matchId": "8190784614",
+          "observedBuild": null,
+          "potentialHistoryMaps": 7,
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 0,
+            "opposing": 4
+          },
+          "heroesWithKills": [
+            4,
+            4
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8190845902",
+          "observedBuild": null,
+          "potentialHistoryMaps": 7,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            4,
+            3
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 0,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "953101",
+      "buildHypothesis": "6335",
+      "maps": [
+        {
+          "matchId": "8191838350",
+          "observedBuild": null,
+          "potentialHistoryMaps": 4,
+          "pairs": {
+            "radiantAlly": 4,
+            "direAlly": 0,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            4,
+            2
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8191952054",
+          "observedBuild": null,
+          "potentialHistoryMaps": 4,
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 0,
+            "opposing": 1
+          },
+          "heroesWithKills": [
+            5,
+            1
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 0,
+      "sharedTrial": null
+    },
+    {
+      "seriesId": "953997",
+      "buildHypothesis": "6339",
+      "maps": [
+        {
+          "matchId": "8196288391",
+          "observedBuild": null,
+          "potentialHistoryMaps": 3,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 1,
+            "opposing": 3
+          },
+          "heroesWithKills": [
+            3,
+            3
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8196380751",
+          "observedBuild": null,
+          "potentialHistoryMaps": 3,
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 1,
+            "opposing": 1
+          },
+          "heroesWithKills": [
+            2,
+            3
+          ],
+          "covered": false
+        },
+        {
+          "matchId": "8196485303",
+          "observedBuild": null,
+          "potentialHistoryMaps": 3,
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 0,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            3,
+            2
+          ],
+          "covered": false
+        }
+      ],
+      "coveredMaps": 0,
+      "sharedTrial": null
+    }
+  ],
+  "firstTrial": {
+    "seriesId": "952582",
+    "buildHypothesis": "6332",
+    "maps": [
+      {
+        "matchId": "8189149640",
+        "observedBuild": null,
+        "potentialHistoryMaps": 16,
+        "pairs": {
+          "radiantAlly": 6,
+          "direAlly": 2,
+          "opposing": 8
+        },
+        "heroesWithKills": [
+          5,
+          5
+        ],
+        "covered": true
+      },
+      {
+        "matchId": "8189233392",
+        "observedBuild": "6332",
+        "potentialHistoryMaps": 16,
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 3,
+          "opposing": 1
+        },
+        "heroesWithKills": [
+          4,
+          4
+        ],
+        "covered": true
+      }
+    ],
+    "coveredMaps": 2,
+    "sharedTrial": {
+      "confirmedEarlyIds": [],
+      "candidateEarlyIds": [
+        "8185744704",
+        "8187313774",
+        "8188122665"
+      ],
+      "alternativesWithSameMapCount": 1,
+      "headerIds": [
+        "8185744704",
+        "8187313774",
+        "8188122665",
+        "8189149640"
+      ],
+      "possibleClockIds": [
+        "8185744704",
+        "8187313774",
+        "8188122665"
+      ]
+    }
+  },
+  "trainingWholeSeries": {
+    "maps": 108,
+    "wholeSeries": 51
+  },
+  "strictEligibleMaps": 0,
+  "providerRequests": 0,
+  "trainingPerformed": false,
+  "deployable": false
+}

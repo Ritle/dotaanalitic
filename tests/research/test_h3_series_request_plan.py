@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
 from plan_h3_series_requests import donor_options, event_batch, expected_build, rank_events, request_set
+from plan_h3_dreamleague25_profile_gaps import series_trial
 
 
 def game(mid, series, start):
@@ -15,6 +16,39 @@ def game(mid, series, start):
 
 
 class SeriesRequestPlanTest(unittest.TestCase):
+    def test_profile_gap_trial_can_combine_two_donors_without_using_late_history(self):
+        earliest = game('9', 'target', 30)
+        later = game('10', 'target', 40)
+        radiant = game('1', 'history1', 10)
+        dire_and_opposing = game('2', 'history2', 20)
+        after_cutoff = game('3', 'history3', 25)
+        clock_at_cutoff = game('4', 'history4', 15)
+        after_cutoff['completedAtUs'] = earliest['startedAtUs']
+        for row, heroes in (
+            (radiant, [1, 2, 11, 12, 13, 14, 15, 16, 17, 18]),
+            (dire_and_opposing, [3, 11, 12, 13, 14, 6, 7, 15, 16, 17]),
+        ):
+            for player, hero in zip(row['players'], heroes, strict=True):
+                player['heroId'] = hero
+        bounds, trial = series_trial(
+            [earliest, later], [radiant, dire_and_opposing, after_cutoff, clock_at_cutoff],
+            {'4': dict(parsedDateTime=29, statsDateTime=30)}, {'2': 'A', '10': 'A'}, 'A',
+        )
+        self.assertEqual(bounds[0]['historyIds'], ['1', '2'])
+        self.assertTrue(all(bound['covered'] for bound in bounds))
+        self.assertEqual(trial['candidateEarlyIds'], ['1', '2'])
+        self.assertEqual(trial['headerIds'], ['1', '9'])
+        self.assertEqual(trial['possibleClockIds'], ['1', '2'])
+
+    def test_profile_gap_trial_requires_coverage_for_every_pending_map(self):
+        earliest = game('9', 'target', 30)
+        later = game('10', 'target', 40)
+        for player in later['players']:
+            player['heroId'] += 10
+        bounds, trial = series_trial([earliest, later], [game('1', 'history', 10)], {}, {}, 'A')
+        self.assertEqual([bound['covered'] for bound in bounds], [True, False])
+        self.assertIsNone(trial)
+
     def test_headers_override_dated_and_nearest_hypotheses(self):
         starts = {'1':10, '2':20, '3':30}
         builds = {'1':'A', '3':'B'}
