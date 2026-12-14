@@ -10,7 +10,7 @@ import tarfile
 from run_h3_replay_queue import digest_file, require
 
 
-def prepare_archive(series, after):
+def trace_inputs(read_inputs):
     root = Path.cwd()
     files = set()
 
@@ -27,20 +27,45 @@ def prepare_archive(series, after):
 
     loaded = set(sys.modules)
     sys.addaudithook(trace)
-    from collect_h3_replay_batch import CLOCK_SCRIPT, digest, prepare
-
-    plan, *_ = prepare(series, after)
+    result = read_inputs()
     for name in sys.modules.keys() - loaded:
         filename = getattr(sys.modules[name], '__file__', None)
         if filename:
             path = Path(filename)
             if path.is_relative_to(root / 'tools' / 'research') and path.suffix == '.py':
                 files.add(path.relative_to(root))
+    from collect_h3_replay_batch import CLOCK_SCRIPT
+
     files.update(Path(name) for name in (
         CLOCK_SCRIPT, 'tools/research/collect_h3_replay_batch.py',
         '.tools/h3-stratz-pilot-patch-receipts-r1.json',
     ))
-    return plan, digest(plan), files
+    return result, files
+
+
+def prepare_archive(series, after):
+    def read_inputs():
+        from collect_h3_replay_batch import digest, prepare
+
+        plan, *_ = prepare(series, after)
+        return plan, digest(plan)
+
+    (plan, checksum), files = trace_inputs(read_inputs)
+    return plan, checksum, files
+
+
+def write_snapshot(output, files):
+    root = Path.cwd().resolve()
+    require(all(path.is_file() and (root / path).resolve() == root / path for path in files),
+            'Source file missing or redirected')
+    with output.open('xb') as raw, gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0, compresslevel=2) as compressed:
+        with tarfile.open(fileobj=compressed, mode='w') as archive:
+            for path in sorted(files):
+                entry = tarfile.TarInfo(path.as_posix())
+                entry.size = path.stat().st_size
+                entry.mode = 0o644
+                with path.open('rb') as source:
+                    archive.addfile(entry, source)
 
 
 def main():
@@ -72,17 +97,7 @@ def main():
         mid, = plan['possibleClockIds'][:1]
         files.remove(cache / f'stratz-{mid}.json')
 
-    root = Path.cwd().resolve()
-    require(all(path.is_file() and (root / path).resolve() == root / path for path in files),
-            'Source file missing or redirected')
-    with args.output.open('xb') as raw, gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0, compresslevel=2) as compressed:
-        with tarfile.open(fileobj=compressed, mode='w') as archive:
-            for path in sorted(files):
-                entry = tarfile.TarInfo(path.as_posix())
-                entry.size = path.stat().st_size
-                entry.mode = 0o644
-                with path.open('rb') as source:
-                    archive.addfile(entry, source)
+    write_snapshot(args.output, files)
     print(json.dumps({'archiveSha256': digest_file(args.output), 'planSha256': expected, 'files': len(files)}))
 
 

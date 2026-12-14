@@ -1,0 +1,10 @@
+[Unit]
+Description=Run approved H3 training coverage campaigns once per minute
+
+[Timer]
+OnCalendar=*-*-* *:*:45
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

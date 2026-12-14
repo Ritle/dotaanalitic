@@ -80,7 +80,8 @@ def profile_search_intervals(sources, latest):
     return intervals
 
 
-def rank(state, rows, builds, clocks, profiles, intervals, catalogue, archive_root, *, profile_gaps=None):
+def rank(state, rows, builds, clocks, profiles, intervals, catalogue, archive_root, *,
+         profile_gaps=None, league_scope=None, frozen_locators=None):
     sources = state['sources']
     maps = index(sources['history']['maps'])
     meta = index(sources['meta'])
@@ -103,11 +104,14 @@ def rank(state, rows, builds, clocks, profiles, intervals, catalogue, archive_ro
     def pool(build):
         return [row for row in historical_pool(maps, builds, build=build)
                 if row['isPro'] is True and hypothesis(row['matchId']) == build
+                and (league_scope is None or meta[row['matchId']]['leagueId'] == league_scope)
                 and starts[row['matchId']] >= intervals.get(build, (0,))[0]
                 and verified_donor(membership, row, None)]
 
     @cache
     def locator_missing(mid):
+        if frozen_locators is not None:
+            return mid not in frozen_locators
         league = int(events[meta[mid]['leagueId']]['providerLeagueId'])
         try:
             archived_replay_url(maps[mid], league, archive_root=archive_root)
@@ -119,7 +123,7 @@ def rank(state, rows, builds, clocks, profiles, intervals, catalogue, archive_ro
 
     groups = defaultdict(list)
     for row in state['targets']:
-        if row['window'] == 'train':
+        if row['window'] == 'train' and (league_scope is None or meta[row['id']]['leagueId'] == league_scope):
             groups[row['series']].append(row['id'])
     candidates, excluded = [], Counter()
     for key, ids in sorted(groups.items()):

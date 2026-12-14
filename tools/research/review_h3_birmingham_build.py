@@ -48,7 +48,7 @@ def receipt_range(text, start):
     return (fields['etag'], int(match[3]))
 
 
-def archived_replay_url(m, league_id=19422, *, archive_root=Path('.tools')):
+def archived_replay_receipt(m, league_id=19422, *, archive_root=Path('.tools')):
     mid = m['matchId']
     for path in (archive_root / f'v1-retest-collection-20261106/store/outcomes/map-{mid}.1.json',
                  archive_root / f'v1-historical-collection-20261106/store/records/map-{mid}.json'):
@@ -70,8 +70,12 @@ def archived_replay_url(m, league_id=19422, *, archive_root=Path('.tools')):
         require(type(cluster) is int and type(salt) is int and cluster > 0 and salt > 0, 'Invalid replay locator')
         allowed = [f'http://replay{cluster}.{domain}/570/{mid}_{salt}.dem.bz2' for domain in ('valve.net','dota2.com.cn')]
         require(payload['replay_url'] in allowed, 'Replay identity differs')
-        return payload['replay_url']
+        return obs['rawBody'].encode(), payload['replay_url']
     raise ValueError('Missing pinned map receipt: '+mid)
+
+
+def archived_replay_url(m, league_id=19422, *, archive_root=Path('.tools')):
+    return archived_replay_receipt(m, league_id, archive_root=archive_root)[1]
 
 
 def capture(maps):

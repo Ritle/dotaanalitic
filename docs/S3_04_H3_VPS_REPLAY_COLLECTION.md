@@ -133,3 +133,36 @@ python -B tools/research/plan_h3_training_follow_up.py verify --after 1065959 --
 python -B tools/research/review_h3_training_collection.py verify .tools/h3-dreamleague28-1065903-vps --series 1065903
 python -B tools/research/plan_h3_training_follow_up.py verify --after 1065903 --archive-root ../dotaanalitic/.tools
 ```
+
+## Автоматическое пополнение учебной выборки
+
+Таймер `dota-h3-training-campaign.timer` обрабатывает одну серию за запуск. Для каждой кампании оператор один раз регистрирует зафиксированные профиль героев, исходный срез, турнир и бюджет. VPS сам выбирает следующую полную серию, проверяет реплеи и запрашивает STRATZ только для подходящей ранней истории. После автономного повтора VPS записывает решение и пересчитывает покрытие. ПК1 и ПК2 могут быть выключены.
+
+В кампании `wallachia8-6772` участвует только открытая учебная часть PGL Wallachia Season 8. Бюджет — до 12 серий и 70 плановых проверок источников. Время готовности ранней истории сравнивается со стартом первой карты серии. Обработанные карты засчитываются только после проверки всех драфтов целой серии. [Политика кампании](evidence/h3-training-campaigns/wallachia8-6772.json) · [Закреплённое задание](evidence/h3-training-campaign-jobs/wallachia8-6772.json)
+
+Состояние и исходные квитанции сохраняются в `/var/lib/dota-h3-training-campaign` между запусками. При ограничении провайдера сохраняется его срок ожидания. При сбое публикации VPS повторяет отправку готового отчёта, а затем выбирает следующую серию. После исчерпания кандидатов или бюджета кампания фиксирует итоговый статус. Для публикации учётная запись службы вызывает выделенную функцию PostgreSQL, которая принимает отчёты кампаний с ограниченным форматом и размером. [Документация PostgreSQL о правах функции](https://www.postgresql.org/docs/16/sql-createfunction.html#SQL-CREATEFUNCTION-SECURITY)
+
+Первый снимок восстанавливается из архивов в `.tools/h3-wallachia8-6772` и исходных квитанций в локальном архиве OpenDota. Сборка профиля проверяет номера клиента и сервера, размер и CRC файла героев по индексу. [Манифест 6772](https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/72e33206397a3dcac2a19f4c48c3a2c8e90eb892/game/dota/steam.inf) · [Ревизия ресурса героев](https://github.com/dotabuff/d2vpkr/tree/901343fd7b1bad9c2d26789818c59121d1fbff58/dota/scripts/npc)
+
+```powershell
+python -B tools/research/pack_h3_training_campaign.py --campaign wallachia8-6772 --archive-root ../dotaanalitic/.tools .tools/h3-wallachia8-6772-campaign.tar.gz
+$report = ".tools/h3-coverage-wallachia8-6772-$([DateTimeOffset]::UtcNow.ToString('yyyyMMddTHHmmssfff')).json"
+node --env-file=.env tools/research/shared-research-artifact.mjs get-report h3-coverage-wallachia8-6772.json $report
+```
+
+На VPS однократно запустите `install-campaign.sh` из каталога `h3-replay-collection-systemd`. Рядом нужен `run_h3_training_campaign_queue.py`. Публикуйте закреплённый JSON задания в `/etc/dota-h3-replay-collection/campaigns.d` атомарно, по той же схеме, что и отдельные задания. Права файла — `root:dota-h3-collection`, режим `0640`.
+
+```bash
+systemctl list-timers dota-h3-training-campaign.timer --no-pager
+sudo journalctl -u dota-h3-training-campaign.service -n 25 --no-pager
+```
+
+### Проверка кампании 6772 на VPS
+
+Архивы подтвердили профиль 127 героев, размер ресурса 909 462 байта и CRC32 `6000ac77`. Интервал поиска по ревизиям — с 17 апреля 2026 года 23:40:16 МСК до 21 апреля 02:32:58 МСК. В снимок включены 62 адреса реплеев из исходных квитанций OpenDota.
+
+15 декабря в 02:34:21 МСК таймер закончил первую серию `1088700` и опубликовал 120 карт в 57 полных сериях. В 02:35:15 МСК он самостоятельно выбрал и завершил `1088822`. После второй публикации в учебной выборке было 123 карты в 58 полных сериях. Последнюю версию отчёта удалось получить из реестра по имени `h3-coverage-wallachia8-6772.json`. [Регистрация кампании и хеш снимка](evidence/h3-training-campaign-jobs/wallachia8-6772.json)
+
+Кампания завершилась в **02:46:02 МСК** со статусом `exhausted`. Из 12 проверенных серий приняты семь, добавлены 18 карт. Итоговое покрытие **136 из 200 карт в 63 полных сериях**, строгое — 0. За кампанию проведены 39 проверок Valve и 21 проверка STRATZ с переиспользованием исходных квитанций OpenDota. Срабатывание в 02:46:45 МСК завершилось без новой обработки. [Итоговый отчёт](evidence/s3-04-h3-wallachia8-6772-campaign-result.json)
+
+На ПК1 все 12 решений воспроизведены автономно по архиву квитанций и закреплённому снимку. Архив проверен скачиванием из приватного реестра. SHA-256 архива `2584af17c48fd8cda83bdc31e4564bfce432def530007d581c4a72a4c7c38d78`, манифеста `1efcd9aeb8eafcb46910ad996b225bff05247fd556c1a0fa64083eb6885811bf`.
