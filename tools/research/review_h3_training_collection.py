@@ -20,6 +20,7 @@ REPORTS = {
     '1078668': ('birmingham', '6726'),
     '951274': ('dreamleague25', '6327'),
     '1065857': ('dreamleague28', BUILD_6709),
+    '1065959': ('dreamleague28', BUILD_6709),
 }
 
 
@@ -38,7 +39,7 @@ def review(root, series_id):
     client = None
     if build == BUILD_6709:
         client, archived = load_profile(state['sources'])
-        require(archived == profile and build not in profiles, 'Archived profile differs from plan or prior context')
+        require(archived == profile == profiles.get(build, profile), 'Archived profile differs from plan or prior context')
         profiles[build] = profile
     collection = Collection(root, offline=True)
     replayed = collect(plan, maps, builds, clocks, profile, collection)

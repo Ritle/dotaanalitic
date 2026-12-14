@@ -1,0 +1,296 @@
+{
+  "format": "h3-dreamleague28-1065959-collection-review-v1",
+  "scope": "exposed_development_only",
+  "window": "train",
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "job": {
+    "format": "h3-replay-collection-job-v1",
+    "batch": "dreamleague28-1065959",
+    "archiveSha256": "2ba02473bb9d7268186b10d1532b25cf0dd492c555a1b6bcd6e4af609c3a96f3",
+    "manifestSha256": "f1f050a521cf18552ee15bd2576ca952b1c60188bd3c2527d1e1a59bf0bee567",
+    "seriesId": "1065959",
+    "afterSeriesId": "1065857",
+    "planSha256": "9a83c0bac6e14662c469d67a594b56c0cbba461f7916f770698a62daafae9ae5"
+  },
+  "completion": {
+    "jobSha256": "b75c827cbe4c5912a1966b922bf8300b0467d26f5ca1f180075dd66babd8626a",
+    "planSha256": "9a83c0bac6e14662c469d67a594b56c0cbba461f7916f770698a62daafae9ae5",
+    "ready": true,
+    "reportSha256": "d2580dff6d51a155950d6c093fc08acc3e7b90f5646756a57914ec5b2e79512b",
+    "providerAttempts": {
+      "valve": 4,
+      "stratz": 2
+    }
+  },
+  "headers": {
+    "8696122466": {
+      "serverBuild": "6709"
+    },
+    "8696218051": {
+      "serverBuild": "6709"
+    },
+    "8696400188": {
+      "serverBuild": "6709"
+    },
+    "8696466009": {
+      "serverBuild": "6709"
+    }
+  },
+  "historicalClocks": {
+    "8696122466": {
+      "parsedDateTime": 1771429834,
+      "statsDateTime": 1771429836,
+      "fetchedAt": "2026-12-14T22:56:38.950Z"
+    },
+    "8696218051": {
+      "parsedDateTime": 1771437004,
+      "statsDateTime": 1771437009,
+      "fetchedAt": "2026-12-14T22:56:40.531Z"
+    }
+  },
+  "processedBeforeTarget": {
+    "8696122466": true,
+    "8696218051": true
+  },
+  "collection": {
+    "format": "h3-training-collection-report-v1",
+    "planSha256": "9a83c0bac6e14662c469d67a594b56c0cbba461f7916f770698a62daafae9ae5",
+    "ready": true,
+    "evidence": {
+      "8696122466": {
+        "opendotaSha256": "ed8e4fc15b6f047bc13254181c5b0bc0ba3ccd485a0bdcf9970a40f68331472f",
+        "replaySha256": "608e837fbabaaf69a021e6150252336ed75075f25a786209a6ea08655fb1c058",
+        "build": "6709",
+        "stratzSha256": "b170a97f23310b965b251e2be4220d54c8bdb2c17bf5211b08eb62dc81b208c2"
+      },
+      "8696218051": {
+        "opendotaSha256": "0233d86465086b65fe75e0ed37ba807c29c4fb5c6483c1ee828a7d1aa85fa535",
+        "replaySha256": "8f06ce8ddb65141133ed13194e51dce705d465e53eaf3192a211f8b040bdbd3b",
+        "build": "6709",
+        "stratzSha256": "74f571611fadbb6f08e4af15020cfcf7112b20237b5464a1b2fd7585e336d224"
+      },
+      "8696400188": {
+        "opendotaSha256": "6429c0ed4cf063230bb207cc6bce7a074ce75c3958ff571595ae9d42657ce7bc",
+        "replaySha256": "f606d8f416236d35ea53928825987db582a478e51b2dcc56837c3faecea70b9b",
+        "build": "6709"
+      },
+      "8696466009": {
+        "opendotaSha256": "40903c30e92347a32cb5213bfe69aea07145e76932657c31a5832a1fca75ba90",
+        "replaySha256": "562a92199c812ebea3414032bf58f2748b2b44a28e85aee84c42fe8504340869",
+        "build": "6709"
+      }
+    },
+    "targets": [
+      {
+        "matchId": "8696400188",
+        "build": "6709",
+        "profile": [
+          6.0,
+          32.0
+        ],
+        "history": {
+          "historyIds": [
+            "8696122466",
+            "8696218051"
+          ],
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            3,
+            3
+          ],
+          "covered": true
+        }
+      },
+      {
+        "matchId": "8696466009",
+        "build": "6709",
+        "profile": [
+          8.0,
+          -104.0
+        ],
+        "history": {
+          "historyIds": [
+            "8696122466",
+            "8696218051"
+          ],
+          "pairs": {
+            "radiantAlly": 2,
+            "direAlly": 3,
+            "opposing": 3
+          },
+          "heroesWithKills": [
+            5,
+            3
+          ],
+          "covered": true
+        }
+      }
+    ],
+    "activated": false
+  },
+  "trainingWholeSeries": {
+    "before": {
+      "series": [
+        "[\"opendota\",\"1061789\"]",
+        "[\"opendota\",\"1061833\"]",
+        "[\"opendota\",\"1061851\"]",
+        "[\"opendota\",\"1061902\"]",
+        "[\"opendota\",\"1069583\"]",
+        "[\"opendota\",\"1072557\"]",
+        "[\"opendota\",\"1072558\"]",
+        "[\"opendota\",\"1072572\"]",
+        "[\"opendota\",\"1072579\"]",
+        "[\"opendota\",\"1072619\"]",
+        "[\"opendota\",\"1072657\"]",
+        "[\"opendota\",\"1072693\"]",
+        "[\"opendota\",\"1072879\"]",
+        "[\"opendota\",\"1072880\"]",
+        "[\"opendota\",\"1072891\"]",
+        "[\"opendota\",\"1072899\"]",
+        "[\"opendota\",\"1072933\"]",
+        "[\"opendota\",\"1072963\"]",
+        "[\"opendota\",\"1073989\"]",
+        "[\"opendota\",\"1078096\"]",
+        "[\"opendota\",\"1078098\"]",
+        "[\"opendota\",\"1078185\"]",
+        "[\"opendota\",\"1078246\"]",
+        "[\"opendota\",\"1078247\"]",
+        "[\"opendota\",\"1078249\"]",
+        "[\"opendota\",\"1078317\"]",
+        "[\"opendota\",\"1078318\"]",
+        "[\"opendota\",\"1078322\"]",
+        "[\"opendota\",\"950460\"]",
+        "[\"opendota\",\"950462\"]",
+        "[\"opendota\",\"950463\"]",
+        "[\"opendota\",\"950465\"]",
+        "[\"opendota\",\"950497\"]",
+        "[\"opendota\",\"950506\"]",
+        "[\"opendota\",\"950508\"]",
+        "[\"opendota\",\"950657\"]",
+        "[\"opendota\",\"950658\"]",
+        "[\"opendota\",\"950661\"]",
+        "[\"opendota\",\"950662\"]",
+        "[\"opendota\",\"950690\"]",
+        "[\"opendota\",\"950696\"]",
+        "[\"opendota\",\"950697\"]",
+        "[\"opendota\",\"950706\"]",
+        "[\"opendota\",\"950734\"]",
+        "[\"opendota\",\"950735\"]",
+        "[\"opendota\",\"950739\"]",
+        "[\"opendota\",\"950754\"]",
+        "[\"opendota\",\"950777\"]",
+        "[\"opendota\",\"950780\"]",
+        "[\"opendota\",\"950781\"]",
+        "[\"opendota\",\"950804\"]",
+        "[\"opendota\",\"951274\"]",
+        "[\"opendota\",\"952377\"]",
+        "[\"opendota\",\"952582\"]",
+        "[\"opendota\",\"952663\"]"
+      ],
+      "wholeSeries": 55,
+      "maps": 116
+    },
+    "after": {
+      "series": [
+        "[\"opendota\",\"1061789\"]",
+        "[\"opendota\",\"1061833\"]",
+        "[\"opendota\",\"1061851\"]",
+        "[\"opendota\",\"1061902\"]",
+        "[\"opendota\",\"1065959\"]",
+        "[\"opendota\",\"1069583\"]",
+        "[\"opendota\",\"1072557\"]",
+        "[\"opendota\",\"1072558\"]",
+        "[\"opendota\",\"1072572\"]",
+        "[\"opendota\",\"1072579\"]",
+        "[\"opendota\",\"1072619\"]",
+        "[\"opendota\",\"1072657\"]",
+        "[\"opendota\",\"1072693\"]",
+        "[\"opendota\",\"1072879\"]",
+        "[\"opendota\",\"1072880\"]",
+        "[\"opendota\",\"1072891\"]",
+        "[\"opendota\",\"1072899\"]",
+        "[\"opendota\",\"1072933\"]",
+        "[\"opendota\",\"1072963\"]",
+        "[\"opendota\",\"1073989\"]",
+        "[\"opendota\",\"1078096\"]",
+        "[\"opendota\",\"1078098\"]",
+        "[\"opendota\",\"1078185\"]",
+        "[\"opendota\",\"1078246\"]",
+        "[\"opendota\",\"1078247\"]",
+        "[\"opendota\",\"1078249\"]",
+        "[\"opendota\",\"1078317\"]",
+        "[\"opendota\",\"1078318\"]",
+        "[\"opendota\",\"1078322\"]",
+        "[\"opendota\",\"950460\"]",
+        "[\"opendota\",\"950462\"]",
+        "[\"opendota\",\"950463\"]",
+        "[\"opendota\",\"950465\"]",
+        "[\"opendota\",\"950497\"]",
+        "[\"opendota\",\"950506\"]",
+        "[\"opendota\",\"950508\"]",
+        "[\"opendota\",\"950657\"]",
+        "[\"opendota\",\"950658\"]",
+        "[\"opendota\",\"950661\"]",
+        "[\"opendota\",\"950662\"]",
+        "[\"opendota\",\"950690\"]",
+        "[\"opendota\",\"950696\"]",
+        "[\"opendota\",\"950697\"]",
+        "[\"opendota\",\"950706\"]",
+        "[\"opendota\",\"950734\"]",
+        "[\"opendota\",\"950735\"]",
+        "[\"opendota\",\"950739\"]",
+        "[\"opendota\",\"950754\"]",
+        "[\"opendota\",\"950777\"]",
+        "[\"opendota\",\"950780\"]",
+        "[\"opendota\",\"950781\"]",
+        "[\"opendota\",\"950804\"]",
+        "[\"opendota\",\"951274\"]",
+        "[\"opendota\",\"952377\"]",
+        "[\"opendota\",\"952582\"]",
+        "[\"opendota\",\"952663\"]"
+      ],
+      "wholeSeries": 56,
+      "maps": 118
+    }
+  },
+  "newlyCoveredMapsByWindow": {
+    "train": [
+      "8696400188",
+      "8696466009"
+    ],
+    "validation": [],
+    "calibration": [],
+    "development_test": []
+  },
+  "strictEligibleMaps": 0,
+  "trainingPerformed": false,
+  "deployable": false,
+  "archiveProfile": {
+    "build": "6709",
+    "resource": {
+      "size": 901640,
+      "crc32": "1960fe07",
+      "sha256": "2cdaa0a34b39d05be14b0dd1c2f4a84cce6e56185f2045d33b77a14b07bfdd53"
+    },
+    "steamTrackingRevision": "993b9af11a52cbc56eb243684019ffb505de4727",
+    "dotabuffRevision": "c04d0accb935d78335611b3657d5a9604f6a9dcb",
+    "steamTrackingCommitAt": "2026-02-17T23:49:56Z",
+    "dotabuffCommitAt": "2026-02-18T00:00:20Z",
+    "requestSearchWindow": {
+      "startAt": "2026-02-18T00:00:20Z",
+      "endAt": "2026-02-18T21:17:49Z"
+    },
+    "heroes": 127,
+    "sourceFiles": {
+      "tracker-commits.json": "bee8f420a8e7158c9ec80eb3eba19e3cd359bbb5f7b690e4b15e3d5009cad576",
+      "dotabuff-commits.json": "7e79f2897ed97bb840ab135c0a72385aea6f97cbc32ab75ea4e1c2f990b268c6",
+      "steam.inf": "cbfab0c8f083df555b22d9211b4bb0d322720d8cffc48b6d750c56ebbd7a4835",
+      "pak01_dir.txt": "3f7c34cdc1b6f732c8a06c0c1645f5aa4554b325608ac533cdcac0a3b02eb936",
+      "npc_heroes.txt": "2cdaa0a34b39d05be14b0dd1c2f4a84cce6e56185f2045d33b77a14b07bfdd53"
+    }
+  }
+}

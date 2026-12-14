@@ -111,3 +111,14 @@ python -B tools/research/plan_h3_training_follow_up.py verify --after 951274 --a
 python -B tools/research/review_h3_training_collection.py verify .tools/h3-dreamleague28-1065857-vps --series 1065857
 python -B tools/research/plan_h3_training_follow_up.py verify --after 1065857 --archive-root ../dotaanalitic/.tools
 ```
+
+## Партия DreamLeague Season 28 1065959
+
+Таймер завершил задание 15 декабря в 01:56:42 МСК. Все четыре адреса восстановлены из закреплённых квитанций OpenDota. Четыре заголовка Valve подтвердили 6709, а STRATZ подтвердил обработку двух ранних карт до старта серии. Отчёт `ready: true`, SHA-256 `d2580dff6d51a155950d6c093fc08acc3e7b90f5646756a57914ec5b2e79512b`. Повтор в 01:58 МСК сохранил хеш и время записи. [Описание задания](evidence/h3-replay-vps-jobs/dreamleague28-1065959.json)
+
+Архив квитанций Valve и STRATZ вместе с отчётом и записью о завершении доступен в приватном реестре по SHA-256 `272a450de676abf434ea48345fca3d090efe1a6c081080c571cfe3218b893b95`. Распакуйте его в `.tools/h3-dreamleague28-1065959-vps` рядом с входами из зафиксированного снимка задания. [Разбор результата](S3_04_DRAFT_HERO_CONTEXT.md#проверка-dreamleague-season-28-1065959)
+
+```powershell
+python -B tools/research/review_h3_training_collection.py verify .tools/h3-dreamleague28-1065959-vps --series 1065959
+python -B tools/research/plan_h3_training_follow_up.py verify --after 1065959 --archive-root ../dotaanalitic/.tools
+```
