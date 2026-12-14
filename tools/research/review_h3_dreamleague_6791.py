@@ -48,8 +48,12 @@ def verify_client(steam_inf, package_index, heroes, *, build=BUILD):
     return dict(size=len(heroes), crc32=f'{zlib.crc32(heroes):08x}', sha256=digest(heroes))
 
 
-def read_archived_profile(sources, *, build, cache, hashes, tracker_revision, dotabuff_revision):
-    files = {name: (cache / name).read_bytes() for name in hashes}
+def read_archived_profile(sources, *, build, cache, hashes, tracker_revision, dotabuff_revision, logs_cache=None):
+    files = {
+        name: ((logs_cache if logs_cache is not None and name in ('tracker-commits.json', 'dotabuff-commits.json')
+                else cache) / name).read_bytes()
+        for name in hashes
+    }
     require({name: digest(raw) for name, raw in files.items()} == hashes, 'Archived source digest differs')
     tracker, = [r for r in json.loads(files['tracker-commits.json']) if r['sha'] == tracker_revision]
     dotabuff, = [r for r in json.loads(files['dotabuff-commits.json']) if r['sha'] == dotabuff_revision]

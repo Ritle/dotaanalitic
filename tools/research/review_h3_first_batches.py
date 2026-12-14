@@ -83,19 +83,27 @@ def run():
 
 
 def needed_clocks(batch, rows, builds):
-    needed = {donor for group in batch['batch'] for mid, donor in group['historyToVerify'].items()
-              if not rows[mid]['complete'] and builds.get(mid) == builds.get(donor) == batch['buildHypothesis']}
+    build = batch['buildHypothesis']
+    if build is None:
+        return set()
+    needed = set()
+    for group in batch['batch']:
+        for mid, history in group['historyToVerify'].items():
+            donors = [history] if isinstance(history, str) else history
+            if not rows[mid]['complete'] and builds.get(mid) == build and all(builds.get(d) == build for d in donors):
+                needed.update(donors)
     require(needed <= set(batch['clockIds']), 'Unplanned provider request')
     return needed
 
 
 def review_batches(queue, receipts, sources, builds, clocks, locators, valve_index, baseline, inputs,
-                   *, report_format, check_score, versions=VERSIONS, verified_client_profiles=None):
+                   *, report_format, check_score, versions=VERSIONS, verified_client_profiles=None,
+                   include_build_discovery=False):
     maps = index(sources['history']['maps'])
     before, before_rows = audit_rows(sources, builds, clocks, verified_client_profiles=verified_client_profiles)
     require({w:s['complete'] for w,s in before['windows'].items()} == baseline, 'Baseline differs')
     batches = [(event, b) for event in queue['events'] if event['providerLeagueId'] in versions
-               for b in event['batches'] if b['buildHypothesis'] is not None]
+               for b in event['batches'] if b['buildHypothesis'] is not None or include_build_discovery]
     header_ids = {mid for _, b in batches for mid in b['headerIds']}
     require({k for k in receipts if k.isdecimal()} == header_ids, 'Replay requests differ from plan')
     headers = {}
@@ -141,11 +149,17 @@ def review_batches(queue, receipts, sources, builds, clocks, locators, valve_ind
                 t = maps[mid]
                 donor = g['historyToVerify'].get(mid)
                 context = coverage([maps[i] for i in row['timely']], t)
-                drafts.append(dict(matchId=mid, cutoffAtUs=t['startedAtUs'], build=row['build'],
-                                   clientDelta=row['client'], context=context, plannedHistoryId=donor,
-                                   plannedHistoryProcessedBeforeStart=processed_before(clocks[donor], int(t['startedAtUs']))
-                                   if donor in clocks else None, coveredAfterHeaders=after_headers[mid]['complete'],
-                                   complete=row['complete']))
+                draft = dict(matchId=mid, cutoffAtUs=t['startedAtUs'], build=row['build'],
+                             clientDelta=row['client'], context=context)
+                if isinstance(donor, list):
+                    draft.update(plannedHistoryIds=donor, plannedHistoryProcessedBeforeStartByMap={
+                        d: processed_before(clocks[d], int(t['startedAtUs'])) if d in clocks else None for d in donor})
+                else:
+                    draft.update(plannedHistoryId=donor,
+                                 plannedHistoryProcessedBeforeStart=processed_before(clocks[donor], int(t['startedAtUs']))
+                                 if donor in clocks else None)
+                draft.update(coveredAfterHeaders=after_headers[mid]['complete'], complete=row['complete'])
+                drafts.append(draft)
             groups.append(dict(seriesKey=key, window=event['window'], leagueId=league, drafts=drafts,
                                frozenSeriesCovered=all(d['complete'] for d in drafts),
                                valveMembership=source_membership(archive, members, sid, check_score=check_score)))

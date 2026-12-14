@@ -2,7 +2,9 @@
 import argparse
 from datetime import datetime, timezone
 import json
+from os import link
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from audit_h3_expansion import PINS, digest, index, load_sources
 from plan_h3_bracket_requests import FIRST, covered_map_count
@@ -45,7 +47,7 @@ def load_batch(archive_root):
     return queue, batch, sources, maps, locators
 
 
-def capture(maps, locators, cache=CACHE):
+def capture(maps, locators, cache=CACHE, *, retry_transport=False):
     cache.mkdir(exist_ok=True)
     for mid, url in locators.items():
         path = cache / (mid + '.json')
@@ -54,7 +56,14 @@ def capture(maps, locators, cache=CACHE):
             receipt = dict(url=url, discoveryReceiptSha256=maps[mid]['receiptSha256'],
                            fetchedAt=datetime.now(timezone.utc).isoformat(), **response)
             captured_header(mid, maps[mid], receipt)
-            save(path, receipt)
+            if retry_transport:
+                require(receipt['status'] is not None, f'Replay transport failed for {mid}')
+                with TemporaryDirectory(dir=cache) as directory:
+                    staged = Path(directory) / path.name
+                    save(staged, receipt)
+                    link(staged, path)
+            else:
+                save(path, receipt)
         row = json.loads(path.read_bytes())
         require(row['url'] == url, 'Replay locator changed')
         result = captured_header(mid, maps[mid], row)
