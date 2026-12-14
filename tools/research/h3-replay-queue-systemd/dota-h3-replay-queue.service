@@ -1,0 +1,21 @@
+[Unit]
+Description=Verify approved Draft Lab replay batches from the private registry
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=dota-h3-replay
+Group=dota-h3-replay
+StateDirectory=dota-h3-replay-queue
+StateDirectoryMode=0700
+ExecStart=/opt/dota-h3-runtime/bin/python3.14 -I -B /opt/dota-h3-replay-queue/run_h3_replay_queue.py --queue /etc/dota-h3-replay-queue/queue.d --state /var/lib/dota-h3-replay-queue
+TimeoutStartSec=10min
+MemoryMax=1G
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateNetwork=true
+RestrictAddressFamilies=AF_UNIX
+ProtectSystem=strict
+ProtectHome=true

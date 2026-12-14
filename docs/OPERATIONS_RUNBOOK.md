@@ -1,5 +1,7 @@
 # Personal VPS deployment / emergency runbook
 
+Для автоматической проверки подготовленных реплеев Draft Lab используйте [очередь H3 на VPS](S3_04_H3_VPS_REPLAY_QUEUE.md).
+
 ## Исследовательский реестр
 
 Для выделенной PostgreSQL общего реестра, доступа с двух ПК и восстановления файлов используйте [руководство общего реестра](SHARED_RESEARCH_REGISTRY.md).
