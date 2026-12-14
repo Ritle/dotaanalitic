@@ -24,6 +24,7 @@ class SeriesRequestPlanTest(unittest.TestCase):
         self.assertEqual(clock_scope(targets, donors, builds, {}), ['1', '2'])
         self.assertEqual(clock_scope(targets, donors, {**builds, '1': '6331'}, {}), [])
         self.assertEqual(clock_scope(targets, donors, {**builds, '10': '6331'}, {}), [])
+        self.assertEqual(clock_scope(targets, [game('1', 'target', 10)], builds, {}), [])
         self.assertEqual(clock_scope(
             targets, donors, builds, {'1': dict(parsedDateTime=29, statsDateTime=30)}), [])
 

@@ -45,12 +45,12 @@ LOCATORS = {
 }
 
 
-def verified_locators(state, maps):
+def verified_locators(state, maps, *, target_ids=TARGETS, locator_pins=LOCATORS, cache=CACHE):
     valve = read_pinned(*BRACKETS)[LEAGUE]
     archive = read_pinned(valve['file'], valve['sha256'])
     require(valve['status'] == 200 and str(archive['info']['league_id']) == LEAGUE, 'Unexpected Valve archive')
     urls, evidence = {}, {}
-    for mid in (*LOCATORS, TARGETS[1]):
+    for mid in dict.fromkeys((*locator_pins, *target_ids)):
         match = maps[mid]
         sid = match['seriesId']
         membership = state['membership'][json.dumps(['opendota', sid], separators=(',', ':'))]
@@ -58,13 +58,15 @@ def verified_locators(state, maps):
                 and source_membership(archive, set(membership['sourceMapIds']), sid, check_score=True) == membership,
                 'Series membership differs')
         evidence[mid] = {'valveMembership': membership}
-        if mid in LOCATORS:
-            path = CACHE / f'opendota-{mid}.json'
-            digest = LOCATORS[mid]
+        if mid in locator_pins:
+            path = cache / f'opendota-{mid}.json'
+            digest = locator_pins[mid]
             urls[mid] = verify_locator(match, read_pinned(path, digest), league=LEAGUE)
             evidence[mid].update(path=path.as_posix(), sha256=digest, corpusSha256=match['receiptSha256'])
-    require(all(tuple(evidence[mid]['valveMembership']['sourceMapIds']) == TARGETS for mid in TARGETS)
-            and all(maps[mid]['seriesId'] != SERIES for mid in DONORS), 'Frozen target series differs')
+    series = maps[target_ids[0]]['seriesId']
+    require(all(tuple(evidence[mid]['valveMembership']['sourceMapIds']) == target_ids for mid in target_ids)
+            and all(maps[mid]['seriesId'] != series for mid in locator_pins.keys() - set(target_ids)),
+            'Frozen target series differs')
     return urls, evidence
 
 
@@ -76,6 +78,14 @@ def clock_scope(targets, donors, builds, clocks):
     if not all(coverage(history, target)['covered'] for target, history in zip(targets, eligible, strict=True)):
         return []
     return sorted({row['matchId'] for history in eligible for row in history if row['matchId'] not in clocks})
+
+
+def stratz_version():
+    receipt = read_pinned(*VERSION_CATALOGUE)['catalog']
+    require(sha(receipt['body'].encode()) == receipt['sha256'], 'STRATZ version catalogue digest differs')
+    catalogue = json.loads(receipt['body'])['data']['constants']['gameVersions']
+    version, = [row['id'] for row in catalogue if row['name'] == '7.38']
+    return version
 
 
 def review(mode):
@@ -104,10 +114,7 @@ def review(mode):
     if mode == 'clocks':
         return {'clockIds': needed}
 
-    receipt = read_pinned(*VERSION_CATALOGUE)['catalog']
-    require(sha(receipt['body'].encode()) == receipt['sha256'], 'STRATZ version catalogue digest differs')
-    catalogue = json.loads(receipt['body'])['data']['constants']['gameVersions']
-    version, = [row['id'] for row in catalogue if row['name'] == '7.38']
+    version = stratz_version()
     receipts, verified = {}, {}
     load_receipts(CACHE, ['stratz-' + mid for mid in needed], receipts, hashes)
     for mid in needed:
