@@ -1,0 +1,135 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import Mock, patch
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
+import collect_h3_replay_batch as collector
+
+
+def match(mid, series, start):
+    return dict(matchId=mid, seriesId=series, isPro=True, startedAtUs=start * 10**6,
+                completedAtUs=(start + 1) * 10**6,
+                players=[dict(slot=slot, heroId=hero, kills=0)
+                         for hero, slot in enumerate([0, 1, 2, 3, 4, 128, 129, 130, 131, 132], start=1)])
+
+
+class CollectionTest(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.cache = Path(directory.name)
+
+    def test_retry_resumes_from_validated_cache(self):
+        fetch = Mock(side_effect=[collector.TemporaryFailure('transport'), b'{"value":1}'])
+        check = Mock(side_effect=lambda row: row['value'])
+        with patch.object(collector.time, 'sleep') as sleep:
+            collection = collector.Collection(self.cache)
+            saved = collection.receipt('opendota-1', 'opendota', fetch, check)
+        self.assertEqual(fetch.call_count, 2)
+        sleep.assert_called_once_with(1)
+        resumed = collector.Collection(self.cache, offline=True)
+        self.assertEqual(resumed.receipt('opendota-1', 'opendota', fetch, check), saved)
+        self.assertEqual(resumed.requests, {})
+        self.assertEqual(fetch.call_count, 2)
+
+    def test_provider_retry_after_persists_across_attempts(self):
+        limited = Mock(side_effect=collector.TemporaryFailure('HTTP 429', '60'))
+        with patch.object(collector.time, 'time', return_value=1000):
+            with self.assertRaisesRegex(ValueError, 'HTTP 429'):
+                collector.Collection(self.cache).receipt('opendota-1', 'opendota', limited, lambda row: row)
+        self.assertFalse((self.cache / 'opendota-1.json').exists())
+        second = Mock(return_value=b'{"value":2}')
+        with patch.object(collector.time, 'time', return_value=1020):
+            with self.assertRaisesRegex(ValueError, 'cooldown active'):
+                collector.Collection(self.cache).receipt('opendota-2', 'opendota', second, lambda row: row)
+        second.assert_not_called()
+        with patch.object(collector.time, 'time', return_value=1061):
+            collector.Collection(self.cache).receipt('opendota-2', 'opendota', second, lambda row: row)
+        second.assert_called_once()
+
+    def test_bad_receipts_are_rejected_before_publication_and_not_retried(self):
+        fetch = Mock(return_value=b'{}')
+        check = Mock(side_effect=ValueError('Source identity differs'))
+        with self.assertRaisesRegex(ValueError, 'Source identity differs'):
+            collector.Collection(self.cache).receipt('opendota-1', 'opendota', fetch, check)
+        fetch.assert_called_once()
+        self.assertFalse((self.cache / 'opendota-1.json').exists())
+        with self.assertRaisesRegex(ValueError, 'Offline cache miss'):
+            collector.Collection(self.cache, offline=True).receipt('opendota-1', 'opendota', fetch, check)
+        fetch.assert_called_once()
+
+    def test_stratz_failed_receipt_is_retried_from_a_fresh_staging_directory(self):
+        response = [(503, {'retryAfter': '0'}), (200, {'body': '{}'})]
+        staging = []
+
+        def capture(command, **_):
+            folder = Path(command[2])
+            staging.append(folder)
+            status, details = response.pop(0)
+            (folder / 'stratz-1.json').write_text(json.dumps({'status': status, **details}), encoding='utf-8')
+            return subprocess.CompletedProcess(command, 0 if status == 200 else 1)
+
+        with patch.object(collector.subprocess, 'run', side_effect=capture):
+            collection = collector.Collection(self.cache)
+            row, _ = collection.receipt('stratz-1', 'stratz',
+                                        lambda: collector.fetch_clock('1', self.cache, 'node', None),
+                                        lambda receipt: receipt)
+        self.assertEqual(row['status'], 200)
+        self.assertEqual(len(set(staging)), 2)
+        self.assertTrue(all(not path.exists() for path in staging))
+        self.assertEqual(collection.requests, {'stratz': 2})
+
+    def test_collect_skips_stratz_on_mismatch_and_keeps_good_receipts(self):
+        maps = {row['matchId']: row for row in (match('1', '9', 10), match('2', '10', 100))}
+        profile = {i: dict(move_speed=300, attack_range=150) for i in range(1, 11)}
+        plan = dict(headerIds=['2'], possibleClockIds=['1'], group={'pending': ['2']}, donors=['1'])
+        opendota = Mock(return_value=b'{"url":"verified"}')
+        replay = Mock(return_value=b'{"url":"verified","build":"6331"}')
+        clock = Mock()
+        with patch.multiple(collector, fetch_opendota=opendota, fetch_replay=replay, fetch_clock=clock,
+                            verify_locator=lambda _, row, **kw: row['url'],
+                            captured_header=lambda _mid, _map, row: {'serverBuild': row['build']}):
+            first = collector.collect(plan, maps, {'1': '6332'}, {}, profile, collector.Collection(self.cache))
+            second = collector.collect(plan, maps, {'1': '6332'}, {}, profile,
+                                       collector.Collection(self.cache, offline=True))
+        self.assertFalse(first['ready'])
+        self.assertEqual(first, second)
+        opendota.assert_called_once_with('2')
+        replay.assert_called_once()
+        clock.assert_not_called()
+
+    def test_collect_checks_history_only_after_replay_and_reuses_clocks(self):
+        maps = {row['matchId']: row for row in (match('1', '9', 10), match('2', '10', 100))}
+        profile = {i: dict(move_speed=300, attack_range=150) for i in range(1, 11)}
+        plan = dict(headerIds=['2'], possibleClockIds=['1'], group={'pending': ['2']}, donors=['1'])
+        order = []
+
+        def replay(*_):
+            order.append('valve')
+            return b'{"url":"verified","build":"6332"}'
+
+        def clock(mid, *_):
+            order.append(mid)
+            return json.dumps(dict(parsedDateTime=15, statsDateTime=20)).encode()
+
+        with patch.multiple(collector, fetch_opendota=lambda _: b'{"url":"verified"}',
+                            fetch_replay=replay, fetch_clock=clock, stratz_version=lambda: 179,
+                            verify_locator=lambda _, row, **kw: row['url'],
+                            captured_header=lambda _mid, _map, row: {'serverBuild': row['build']},
+                            clock_row=lambda _map, row, *_args, **_kw: row):
+            first = collector.collect(plan, maps, {'1': '6332'}, {}, profile, collector.Collection(self.cache))
+            self.assertEqual(order, ['valve', '1'])
+            self.assertTrue(first['ready'])
+            second = collector.collect(plan, maps, {'1': '6332'}, {}, profile,
+                                       collector.Collection(self.cache, offline=True))
+            self.assertEqual(first, second)
+            self.assertEqual(order, ['valve', '1'])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -27,6 +27,10 @@ async function capture(name, url, options = {}) {
   try {
     const response = await fetch(url, {...options, redirect:'error', signal:AbortSignal.timeout(18000)});
     receipt.status = response.status;
+    if (!response.ok) {
+      const retryAfter = response.headers.get('retry-after');
+      if (retryAfter !== null) receipt.retryAfter = retryAfter;
+    }
     const body = Buffer.from(await response.arrayBuffer());
     assert(body.length <= 1024*1024, 'Oversize metadata receipt');
     receipt.sha256 = createHash('sha256').update(body).digest('hex');
