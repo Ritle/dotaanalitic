@@ -1,0 +1,560 @@
+{
+  "format": "h3-dreamleague25-build-discovery-v1",
+  "scope": "exposed_development_only",
+  "inputs": {
+    "docs/evidence/s3-04-h3-dreamleague25-6327-profiles.json": "fab7b76af532ff83c3fea927fc09ed38a1b4ac732dedeeaae9cb4e29a57bdb52",
+    ".tools/h3-dreamleague25-build-discovery/verified-locators.json": "c35cacf2188317d3fe8c11ca9e1707e55c9e8ca0a1c56da85eaa416cc613fcac"
+  },
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "headers": {
+    "8188913379": {
+      "source": "capture",
+      "url": "http://replay271.valve.net/570/8188913379_796554560.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-14T17:01:56.882953+00:00",
+      "attempts": [
+        {
+          "url": "http://replay271.valve.net/570/8188913379_796554560.dem.bz2",
+          "at": "2026-12-14T17:01:55.772920+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "8973dc4a84bc8e0eec59a97f5e27e154dd392c9e4e9c9d6e04aa401f648e2cf1",
+      "serverBuild": "6332"
+    },
+    "8189233392": {
+      "source": "capture",
+      "url": "http://replay274.valve.net/570/8189233392_503999007.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-14T17:01:57.725440+00:00",
+      "attempts": [
+        {
+          "url": "http://replay274.valve.net/570/8189233392_503999007.dem.bz2",
+          "at": "2026-12-14T17:01:56.981123+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "63cb675697d56b093ca5e9c4685835f560a62fd3145859b78914349b45150dd0",
+      "serverBuild": "6332"
+    },
+    "8189491576": {
+      "source": "capture",
+      "url": "http://replay274.valve.net/570/8189491576_1342509068.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-14T17:01:58.625533+00:00",
+      "attempts": [
+        {
+          "url": "http://replay274.valve.net/570/8189491576_1342509068.dem.bz2",
+          "at": "2026-12-14T17:01:57.827716+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "e7c5b906a824533fec821d77ab458c12fe1268bf65c043bc0abeaa4340b9a4fc",
+      "serverBuild": "6332"
+    },
+    "8189952576": {
+      "source": "capture",
+      "url": "http://replay272.valve.net/570/8189952576_847886075.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-14T17:01:59.495605+00:00",
+      "attempts": [
+        {
+          "url": "http://replay272.valve.net/570/8189952576_847886075.dem.bz2",
+          "at": "2026-12-14T17:01:58.730687+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "d668cef3d840b1215cac227103e678304d80cdb120e502dca60cfde177ace2fc",
+      "serverBuild": "6334"
+    },
+    "8190011384": {
+      "source": "capture",
+      "url": "http://replay271.valve.net/570/8190011384_528615890.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-14T17:02:00.436774+00:00",
+      "attempts": [
+        {
+          "url": "http://replay271.valve.net/570/8190011384_528615890.dem.bz2",
+          "at": "2026-12-14T17:01:59.601506+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "b60ad088c806117197d9bb4a9a1f6a7ee8fde99f9de3661034a551f84f03b059",
+      "serverBuild": "6334"
+    },
+    "8191660167": {
+      "source": "capture",
+      "url": "http://replay273.valve.net/570/8191660167_2137173555.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-14T17:02:01.477554+00:00",
+      "attempts": [
+        {
+          "url": "http://replay273.valve.net/570/8191660167_2137173555.dem.bz2",
+          "at": "2026-12-14T17:02:00.538164+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "e94219f3a75d3df8b10a16a4c975910d4808be9314bcfb1b7cff4aca31de8fa4",
+      "serverBuild": "6335"
+    },
+    "8192617618": {
+      "source": "capture",
+      "url": "http://replay272.valve.net/570/8192617618_104575069.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-14T17:02:02.433774+00:00",
+      "attempts": [
+        {
+          "url": "http://replay272.valve.net/570/8192617618_104575069.dem.bz2",
+          "at": "2026-12-14T17:02:01.623485+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "cf2fb9e760441ac5050fbb65031e2cc5dd877272b3cc0b052893a9d5695bf6b0",
+      "serverBuild": "6336"
+    },
+    "8195843134": {
+      "source": "capture",
+      "url": "http://replay273.valve.net/570/8195843134_2105346497.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-14T17:02:03.384265+00:00",
+      "attempts": [
+        {
+          "url": "http://replay273.valve.net/570/8195843134_2105346497.dem.bz2",
+          "at": "2026-12-14T17:02:02.536963+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "c6818f77c533554498c5494641f88eaf9e66ff543d9554ebe67c2fda407a6d55",
+      "serverBuild": "6339"
+    },
+    "8196015197": {
+      "source": "capture",
+      "url": "http://replay271.valve.net/570/8196015197_1430165541.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-14T17:02:04.284781+00:00",
+      "attempts": [
+        {
+          "url": "http://replay271.valve.net/570/8196015197_1430165541.dem.bz2",
+          "at": "2026-12-14T17:02:03.483921+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "78a4905ff8a42d7a7fc58a4bb1b19007ed9713809965f3663c6a26c981292fa2",
+      "serverBuild": "6339"
+    },
+    "8196103081": {
+      "source": "capture",
+      "url": "http://replay271.valve.net/570/8196103081_7360673.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-14T17:02:05.239263+00:00",
+      "attempts": [
+        {
+          "url": "http://replay271.valve.net/570/8196103081_7360673.dem.bz2",
+          "at": "2026-12-14T17:02:04.387808+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "217b456e1bcc76cf9ea06df8fc33f0c6139a1a641a1ab745068612b69bdd0301",
+      "serverBuild": "6339"
+    },
+    "8197311299": {
+      "source": "capture",
+      "url": "http://replay272.valve.net/570/8197311299_1264828109.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-14T17:02:06.154267+00:00",
+      "attempts": [
+        {
+          "url": "http://replay272.valve.net/570/8197311299_1264828109.dem.bz2",
+          "at": "2026-12-14T17:02:05.360480+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "ae74381ff9b79cb65b82f8b523169e49983c244066e16059d22dcb2216a4c476",
+      "serverBuild": "6339"
+    },
+    "8197456312": {
+      "source": "capture",
+      "url": "http://replay273.valve.net/570/8197456312_1821739049.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-14T17:02:07.066392+00:00",
+      "attempts": [
+        {
+          "url": "http://replay273.valve.net/570/8197456312_1821739049.dem.bz2",
+          "at": "2026-12-14T17:02:06.258108+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "53e97721de005e3a211fae7b787ac22d379e5f6403f7cbee84b4b6a6523f1098",
+      "serverBuild": "6339"
+    },
+    "8192853077": {
+      "source": "capture",
+      "url": "http://replay271.valve.net/570/8192853077_1540802092.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-14T17:06:05.977547+00:00",
+      "attempts": [
+        {
+          "url": "http://replay271.valve.net/570/8192853077_1540802092.dem.bz2",
+          "at": "2026-12-14T17:06:05.144545+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "adbd2d73603cde9477845e088a499687649a68c62b58aba41b8291a078ad7846",
+      "serverBuild": "6336"
+    },
+    "8192947707": {
+      "source": "capture",
+      "url": "http://replay273.valve.net/570/8192947707_2118857975.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-14T17:06:06.900985+00:00",
+      "attempts": [
+        {
+          "url": "http://replay273.valve.net/570/8192947707_2118857975.dem.bz2",
+          "at": "2026-12-14T17:06:06.117755+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "6f63838fd8c11ef74641b712fca29107c31d52b24ec7148b6a263b1401797db8",
+      "serverBuild": "6336"
+    }
+  },
+  "receiptSha256": {
+    "8188913379": "4d93dd10ba6f86236aafda77e34c47305b32eebb43a591d10a6e48044a55eae2",
+    "8189233392": "2d61b1a5057e877e235f4122b0fe11510d52a6d6b1553066484d39814a3baa6a",
+    "8189491576": "abf7d6e67f51702aab0442764ea15f7476c3c98b0aec8817e46e901d68c18190",
+    "8189952576": "5dee09af86caecdad1cc7e607d67de5c9ed7ce000b97db9cf97fcc9927f16d43",
+    "8190011384": "48187bbc8aa55e28c3fb54318b500967201aa346451fc35664b07ab405e8901b",
+    "8191660167": "ae48aba8b2549851692c623e0fdf7945023026df8ba153059f49e0c9c762f0f2",
+    "8192617618": "0e6af28b6cb583abbc787d34985611f9aae279300c8624a69b1089d8f2b0420f",
+    "8195843134": "50bc74c954c8e9d545018317513202be47a25fb582b1370f0f8a2b8634043f56",
+    "8196015197": "0cc33171369ec7ef36ab06f336716c0547baf00456165d445393ac2b51f3b085",
+    "8196103081": "f9b911d31fda13396583c37175020e721d94ae7a99d666d947d887fa839a621e",
+    "8197311299": "c57ee9db42aa638644c5a7b08618edeb09be89cb3c7e3dc0daf527018b96c98c",
+    "8197456312": "3781d430c747ccc582a042d493d086e6bda38f5d8be1c9ab6d4709f77d3142e0",
+    "8192853077": "7ea43b5db471d007a9e354169bbcfa7a310a75bc54c6763fe85a50436cb93884",
+    "8192947707": "a80b1fb8937b361ff0bbe20f6aa4c02d64719d68556e1ebd6d26808bb2298b1d"
+  },
+  "comparisons": [
+    {
+      "matchId": "8195843134",
+      "seriesId": "953894",
+      "historyId": "8192617618",
+      "targetBuild": "6339",
+      "historyBuild": "6336",
+      "sameBuild": false
+    },
+    {
+      "matchId": "8196015197",
+      "seriesId": "953894",
+      "historyId": "8189491576",
+      "targetBuild": "6339",
+      "historyBuild": "6332",
+      "sameBuild": false
+    },
+    {
+      "matchId": "8196103081",
+      "seriesId": "953894",
+      "historyId": "8189491576",
+      "targetBuild": "6339",
+      "historyBuild": "6332",
+      "sameBuild": false
+    },
+    {
+      "matchId": "8197311299",
+      "seriesId": "954165",
+      "historyId": "8191660167",
+      "targetBuild": "6339",
+      "historyBuild": "6335",
+      "sameBuild": false
+    },
+    {
+      "matchId": "8197456312",
+      "seriesId": "954165",
+      "historyId": "8192617618",
+      "targetBuild": "6339",
+      "historyBuild": "6336",
+      "sameBuild": false
+    },
+    {
+      "matchId": "8189952576",
+      "seriesId": "952776",
+      "historyId": "8189233392",
+      "targetBuild": "6334",
+      "historyBuild": "6332",
+      "sameBuild": false
+    },
+    {
+      "matchId": "8190011384",
+      "seriesId": "952776",
+      "historyId": "8188913379",
+      "targetBuild": "6334",
+      "historyBuild": "6332",
+      "sameBuild": false
+    }
+  ],
+  "replayRequests": 14,
+  "stratzRequests": 0,
+  "followUp": {
+    "seriesId": "953308",
+    "valveMembership": {
+      "status": "complete_map_list",
+      "valveSeriesId": "953308",
+      "nodeId": 107,
+      "bestOf": 3,
+      "sourceMapIds": [
+        "8192853077",
+        "8192947707"
+      ],
+      "missingFromLocal": [],
+      "extraLocal": []
+    },
+    "serverBuild": "6336",
+    "archiveProfileAvailable": false,
+    "openDotaReceiptSha256": {
+      "8192853077": "91dae82061c4b07b26a74e08704bf709a81f0193ca3d130229ba9805441d0cd3",
+      "8192947707": "a85bb74a07f70d6b49d03494e7a6554357a6cd3586b7e0a88e7899874f68e33d"
+    },
+    "targets": [
+      {
+        "matchId": "8192853077",
+        "confirmedBuildPotential": {
+          "historyIds": [
+            "8192617618"
+          ],
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            2,
+            0
+          ],
+          "covered": false
+        },
+        "singleHistoryCandidates": [
+          "8189005792"
+        ]
+      },
+      {
+        "matchId": "8192947707",
+        "confirmedBuildPotential": {
+          "historyIds": [
+            "8192617618"
+          ],
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            1
+          ],
+          "covered": false
+        },
+        "singleHistoryCandidates": [
+          "8187040217",
+          "8191350491"
+        ]
+      }
+    ]
+  },
+  "windows": {
+    "train": {
+      "before": {
+        "maps": 117,
+        "wholeSeries": 51,
+        "mapsInWholeSeries": 108
+      },
+      "after": {
+        "maps": 117,
+        "wholeSeries": 51,
+        "mapsInWholeSeries": 108
+      }
+    },
+    "validation": {
+      "before": {
+        "maps": 12,
+        "wholeSeries": 5,
+        "mapsInWholeSeries": 10
+      },
+      "after": {
+        "maps": 12,
+        "wholeSeries": 5,
+        "mapsInWholeSeries": 10
+      }
+    },
+    "calibration": {
+      "before": {
+        "maps": 4,
+        "wholeSeries": 2,
+        "mapsInWholeSeries": 4
+      },
+      "after": {
+        "maps": 4,
+        "wholeSeries": 2,
+        "mapsInWholeSeries": 4
+      }
+    },
+    "development_test": {
+      "before": {
+        "maps": 18,
+        "wholeSeries": 9,
+        "mapsInWholeSeries": 18
+      },
+      "after": {
+        "maps": 18,
+        "wholeSeries": 9,
+        "mapsInWholeSeries": 18
+      }
+    }
+  },
+  "trainingWholeSeries": {
+    "before": {
+      "series": [
+        "[\"opendota\",\"1061789\"]",
+        "[\"opendota\",\"1061833\"]",
+        "[\"opendota\",\"1061851\"]",
+        "[\"opendota\",\"1061902\"]",
+        "[\"opendota\",\"1069583\"]",
+        "[\"opendota\",\"1072557\"]",
+        "[\"opendota\",\"1072558\"]",
+        "[\"opendota\",\"1072572\"]",
+        "[\"opendota\",\"1072579\"]",
+        "[\"opendota\",\"1072619\"]",
+        "[\"opendota\",\"1072657\"]",
+        "[\"opendota\",\"1072693\"]",
+        "[\"opendota\",\"1072879\"]",
+        "[\"opendota\",\"1072880\"]",
+        "[\"opendota\",\"1072891\"]",
+        "[\"opendota\",\"1072899\"]",
+        "[\"opendota\",\"1072933\"]",
+        "[\"opendota\",\"1072963\"]",
+        "[\"opendota\",\"1073989\"]",
+        "[\"opendota\",\"1078096\"]",
+        "[\"opendota\",\"1078098\"]",
+        "[\"opendota\",\"1078185\"]",
+        "[\"opendota\",\"1078246\"]",
+        "[\"opendota\",\"1078247\"]",
+        "[\"opendota\",\"1078249\"]",
+        "[\"opendota\",\"1078317\"]",
+        "[\"opendota\",\"1078318\"]",
+        "[\"opendota\",\"1078322\"]",
+        "[\"opendota\",\"950460\"]",
+        "[\"opendota\",\"950462\"]",
+        "[\"opendota\",\"950463\"]",
+        "[\"opendota\",\"950465\"]",
+        "[\"opendota\",\"950497\"]",
+        "[\"opendota\",\"950506\"]",
+        "[\"opendota\",\"950508\"]",
+        "[\"opendota\",\"950657\"]",
+        "[\"opendota\",\"950658\"]",
+        "[\"opendota\",\"950661\"]",
+        "[\"opendota\",\"950662\"]",
+        "[\"opendota\",\"950690\"]",
+        "[\"opendota\",\"950696\"]",
+        "[\"opendota\",\"950697\"]",
+        "[\"opendota\",\"950706\"]",
+        "[\"opendota\",\"950734\"]",
+        "[\"opendota\",\"950735\"]",
+        "[\"opendota\",\"950739\"]",
+        "[\"opendota\",\"950754\"]",
+        "[\"opendota\",\"950777\"]",
+        "[\"opendota\",\"950780\"]",
+        "[\"opendota\",\"950781\"]",
+        "[\"opendota\",\"950804\"]"
+      ],
+      "wholeSeries": 51,
+      "maps": 108
+    },
+    "after": {
+      "series": [
+        "[\"opendota\",\"1061789\"]",
+        "[\"opendota\",\"1061833\"]",
+        "[\"opendota\",\"1061851\"]",
+        "[\"opendota\",\"1061902\"]",
+        "[\"opendota\",\"1069583\"]",
+        "[\"opendota\",\"1072557\"]",
+        "[\"opendota\",\"1072558\"]",
+        "[\"opendota\",\"1072572\"]",
+        "[\"opendota\",\"1072579\"]",
+        "[\"opendota\",\"1072619\"]",
+        "[\"opendota\",\"1072657\"]",
+        "[\"opendota\",\"1072693\"]",
+        "[\"opendota\",\"1072879\"]",
+        "[\"opendota\",\"1072880\"]",
+        "[\"opendota\",\"1072891\"]",
+        "[\"opendota\",\"1072899\"]",
+        "[\"opendota\",\"1072933\"]",
+        "[\"opendota\",\"1072963\"]",
+        "[\"opendota\",\"1073989\"]",
+        "[\"opendota\",\"1078096\"]",
+        "[\"opendota\",\"1078098\"]",
+        "[\"opendota\",\"1078185\"]",
+        "[\"opendota\",\"1078246\"]",
+        "[\"opendota\",\"1078247\"]",
+        "[\"opendota\",\"1078249\"]",
+        "[\"opendota\",\"1078317\"]",
+        "[\"opendota\",\"1078318\"]",
+        "[\"opendota\",\"1078322\"]",
+        "[\"opendota\",\"950460\"]",
+        "[\"opendota\",\"950462\"]",
+        "[\"opendota\",\"950463\"]",
+        "[\"opendota\",\"950465\"]",
+        "[\"opendota\",\"950497\"]",
+        "[\"opendota\",\"950506\"]",
+        "[\"opendota\",\"950508\"]",
+        "[\"opendota\",\"950657\"]",
+        "[\"opendota\",\"950658\"]",
+        "[\"opendota\",\"950661\"]",
+        "[\"opendota\",\"950662\"]",
+        "[\"opendota\",\"950690\"]",
+        "[\"opendota\",\"950696\"]",
+        "[\"opendota\",\"950697\"]",
+        "[\"opendota\",\"950706\"]",
+        "[\"opendota\",\"950734\"]",
+        "[\"opendota\",\"950735\"]",
+        "[\"opendota\",\"950739\"]",
+        "[\"opendota\",\"950754\"]",
+        "[\"opendota\",\"950777\"]",
+        "[\"opendota\",\"950780\"]",
+        "[\"opendota\",\"950781\"]",
+        "[\"opendota\",\"950804\"]"
+      ],
+      "wholeSeries": 51,
+      "maps": 108
+    }
+  },
+  "trainingBatches": [],
+  "nextDreamLeague25Plan": {
+    "window": "train",
+    "leagueId": "303",
+    "name": "DreamLeague Season 25 powered by Intel",
+    "providerLeagueId": "17765",
+    "targetMaps": 141,
+    "observedSeries": 67,
+    "confirmedBuilds": [
+      "6312",
+      "6324",
+      "6327",
+      "6332",
+      "6334",
+      "6335",
+      "6336",
+      "6339"
+    ],
+    "excluded": {
+      "alreadyCovered": 23,
+      "ambiguous_or_missing_bracket_node": 1,
+      "map_count_outside_format": 2,
+      "missingClientProfile": 23,
+      "missingSingleDonorOrVerifiedHistory": 17,
+      "multipleBuildHypotheses": 1
+    },
+    "batches": []
+  },
+  "strictEligibleMaps": 0,
+  "trainingPerformed": false,
+  "deployable": false
+}

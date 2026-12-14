@@ -55,7 +55,7 @@ def archive_time(value):
     return int(datetime.fromisoformat(value).timestamp()) * 1_000_000
 
 
-def review(root):
+def profile_context():
     state, builds, clocks, profiles, _ = training_context()
     sources = state['sources']
     maps = index(sources['history']['maps'])
@@ -106,21 +106,27 @@ def review(root):
 
     # Archive timestamps bound the search only. Coverage still needs replay and clock evidence.
     ranked_sources = {**sources, 'requestBuildIntervals': intervals}
-    after_audit, after = audit_rows(sources, builds, clocks, verified_client_profiles=profiles)
     ranked_state = {**state, 'sources': ranked_sources}
+    return ranked_state, builds, clocks, profiles, archive_evidence, baseline, before_audit, before
+
+
+def review(root):
+    ranked_state, builds, clocks, profiles, archive_evidence, baseline, before_audit, before = profile_context()
+    sources = ranked_state['sources']
+    after_audit, after = audit_rows(sources, builds, clocks, verified_client_profiles=profiles)
     events = training_events(ranked_state, after, builds, clocks, profiles)
-    recovery = recovery_rows(events, maps, [], root)
+    recovery = recovery_rows(events, index(sources['history']['maps']), [], root)
     return {
         'format': 'h3-dreamleague25-archived-client-review-v1',
         'baseline': {'path': LATEST[0].as_posix(), 'sha256': LATEST[1]},
-        'sourcePinsSha256': state['sourcePinsSha256'],
+        'sourcePinsSha256': ranked_state['sourcePinsSha256'],
         'archiveProfiles': archive_evidence,
         'before': baseline['nextDreamLeague25Plan'],
         'after': next(event for event in events if event['providerLeagueId'] == '17765'),
         'trainingBatches': describe_batches(events, recovery),
         'trainingWholeSeries': {
-            'before': training_whole_series(state, before),
-            'after': training_whole_series(state, after),
+            'before': training_whole_series(ranked_state, before),
+            'after': training_whole_series(ranked_state, after),
         },
         'newlyCoveredMaps': sorted(mid for mid, row in after.items() if row['complete'] and not before[mid]['complete']),
         'strictEligibleMaps': {'before': before_audit['strictEligibleMaps'], 'after': after_audit['strictEligibleMaps']},
