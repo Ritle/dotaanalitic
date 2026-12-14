@@ -6,6 +6,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
 from plan_h3_series_requests import donor_options, event_batch, expected_build, rank_events, request_set
 from plan_h3_dreamleague25_profile_gaps import series_trial
+from review_h3_dreamleague25_6332 import clock_scope
 
 
 def game(mid, series, start):
@@ -16,6 +17,16 @@ def game(mid, series, start):
 
 
 class SeriesRequestPlanTest(unittest.TestCase):
+    def test_stratz_scope_requires_matching_targets_and_early_draft_coverage(self):
+        targets = [game('9', 'target', 30), game('10', 'target', 40)]
+        donors = [game('1', 'history1', 10), game('2', 'history2', 30)]
+        builds = {'9': '6332', '10': '6332', '1': '6332', '2': '6332'}
+        self.assertEqual(clock_scope(targets, donors, builds, {}), ['1', '2'])
+        self.assertEqual(clock_scope(targets, donors, {**builds, '1': '6331'}, {}), [])
+        self.assertEqual(clock_scope(targets, donors, {**builds, '10': '6331'}, {}), [])
+        self.assertEqual(clock_scope(
+            targets, donors, builds, {'1': dict(parsedDateTime=29, statsDateTime=30)}), [])
+
     def test_profile_gap_trial_can_combine_two_donors_without_using_late_history(self):
         earliest = game('9', 'target', 30)
         later = game('10', 'target', 40)

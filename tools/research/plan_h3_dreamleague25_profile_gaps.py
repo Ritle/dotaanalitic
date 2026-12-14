@@ -112,7 +112,7 @@ def rank_profile_gaps(state, rows, builds, clocks, profiles, league):
     return len(groups), dict(sorted(skipped.items())), sorted(gaps, key=priority)
 
 
-def plan():
+def profile_gap_context():
     state, builds, clocks, profiles, *_ = profile_context()
     sources = state['sources']
     discovery, last = read_pinned(*DISCOVERY), read_pinned(*LAST)
@@ -127,6 +127,11 @@ def plan():
     coverage_before = training_whole_series(state, rows)
     require(coverage_before == last['trainingWholeSeries']['after']
             and audit['strictEligibleMaps'] == last['strictEligibleMaps']['after'], 'Prior coverage differs')
+    return state, builds, clocks, profiles, audit, rows, coverage_before
+
+
+def plan():
+    state, builds, clocks, profiles, audit, rows, coverage_before = profile_gap_context()
     event, = [e for e in read_pinned(*EVENTS)['events'] if e['providerLeagueId'] == LEAGUE]
     total, skipped, gaps = rank_profile_gaps(state, rows, builds, clocks, profiles, event['leagueId'])
     possible = [gap for gap in gaps if gap['coveredMaps'] == len(gap['maps'])]
