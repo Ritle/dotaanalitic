@@ -1,0 +1,7289 @@
+{
+  "format": "h3-training-profile-gaps-v1",
+  "scope": "exposed_development_only",
+  "window": "train",
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "closedQueueSha256": "cb265b1a60875bf11810c6c9cf28604f4b4d714139b25f5ea7aa6c4d74bfe527",
+  "observedSeries": 421,
+  "missingProfileSeries": 198,
+  "potentialWholeSeries": 73,
+  "wholeSeriesWithinBudget": 65,
+  "maxSupplementalMaps": 3,
+  "buildRanking": [
+    {
+      "build": "6709",
+      "missingProfileSeries": 30,
+      "potentialWholeSeries": 19,
+      "wholeSeriesWithinBudget": 19,
+      "possibleAdditionalMaps": 38,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [
+        "1065556",
+        "1065583",
+        "1065602",
+        "1065638",
+        "1065668",
+        "1065831",
+        "1065832",
+        "1065835",
+        "1065852",
+        "1065855",
+        "1065857",
+        "1065858",
+        "1065902",
+        "1065903",
+        "1065906",
+        "1065958",
+        "1065959",
+        "1065960",
+        "1065970"
+      ],
+      "requests": {
+        "headerIds": [
+          "8693354840",
+          "8693417171",
+          "8693504706",
+          "8693593278",
+          "8693723587",
+          "8693833533",
+          "8693948351",
+          "8694016846",
+          "8694627572",
+          "8694692688",
+          "8694745868",
+          "8694753345",
+          "8694763191",
+          "8694827368",
+          "8694844159",
+          "8694931163",
+          "8694940772",
+          "8695029034",
+          "8695096621",
+          "8695145808",
+          "8695177931",
+          "8695219250",
+          "8695261608",
+          "8695299239",
+          "8695336368",
+          "8695864051",
+          "8695867426",
+          "8695879068",
+          "8695931537",
+          "8695931779",
+          "8695942998",
+          "8696007524",
+          "8696016706",
+          "8696025726",
+          "8696032319",
+          "8696088640",
+          "8696105036",
+          "8696122466",
+          "8696216369",
+          "8696218051",
+          "8696228605",
+          "8696295052",
+          "8696315160",
+          "8696317708",
+          "8696399585",
+          "8696400188",
+          "8696407511",
+          "8696428864",
+          "8696466009",
+          "8696474752",
+          "8696528491"
+        ],
+        "possibleClockIds": [
+          "8693354840",
+          "8693417171",
+          "8693504706",
+          "8693593278",
+          "8693723587",
+          "8693833533",
+          "8693948351",
+          "8694016846",
+          "8694627572",
+          "8694692688",
+          "8694745868",
+          "8694753345",
+          "8694763191",
+          "8694827368",
+          "8694844159",
+          "8694931163",
+          "8694940772",
+          "8695029034",
+          "8695096621",
+          "8695145808",
+          "8695177931",
+          "8695261608",
+          "8695299239",
+          "8696105036"
+        ],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 75
+    },
+    {
+      "build": "6772",
+      "missingProfileSeries": 22,
+      "potentialWholeSeries": 13,
+      "wholeSeriesWithinBudget": 11,
+      "possibleAdditionalMaps": 27,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [
+        "1087846",
+        "1088181",
+        "1088261",
+        "1088332",
+        "1088448",
+        "1088689",
+        "1088690",
+        "1088700",
+        "1088764",
+        "1088795",
+        "1088822"
+      ],
+      "requests": {
+        "headerIds": [
+          "8776019262",
+          "8776077999",
+          "8776157596",
+          "8776170934",
+          "8776236178",
+          "8776302295",
+          "8776345901",
+          "8776380784",
+          "8776432038",
+          "8776484403",
+          "8776543835",
+          "8776583882",
+          "8776664516",
+          "8776679266",
+          "8777432261",
+          "8777439091",
+          "8777495739",
+          "8777560892",
+          "8777630244",
+          "8777652578",
+          "8777738576",
+          "8777838108",
+          "8777955132",
+          "8778162915",
+          "8778254726",
+          "8778849866",
+          "8778849893",
+          "8778896415",
+          "8778912772",
+          "8778945001",
+          "8778960929",
+          "8779214847",
+          "8779297009",
+          "8779372774",
+          "8779396380",
+          "8779478244",
+          "8779491334",
+          "8779574003",
+          "8779581832",
+          "8779658823"
+        ],
+        "possibleClockIds": [
+          "8776019262",
+          "8776077999",
+          "8776157596",
+          "8776170934",
+          "8776236178",
+          "8776302295",
+          "8776345901",
+          "8776432038",
+          "8776484403",
+          "8776543835",
+          "8776583882",
+          "8776664516",
+          "8776679266",
+          "8777439091",
+          "8777495739",
+          "8777630244",
+          "8777652578",
+          "8778945001",
+          "8779006190"
+        ],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 59
+    },
+    {
+      "build": "6774",
+      "missingProfileSeries": 17,
+      "potentialWholeSeries": 11,
+      "wholeSeriesWithinBudget": 9,
+      "possibleAdditionalMaps": 22,
+      "verifiedBuildSeries": 1,
+      "trialSeries": [
+        "1089794",
+        "1090031",
+        "1090061",
+        "1090410",
+        "1090483",
+        "1090580",
+        "1090780",
+        "1091104",
+        "1091202"
+      ],
+      "requests": {
+        "headerIds": [
+          "8781318601",
+          "8781366014",
+          "8781484100",
+          "8782678248",
+          "8782750796",
+          "8783810675",
+          "8783863589",
+          "8783919534",
+          "8783980542",
+          "8784047386",
+          "8784255815",
+          "8785243904",
+          "8785317017",
+          "8785399798",
+          "8785463098",
+          "8785561247",
+          "8785712176",
+          "8785812275",
+          "8785918300",
+          "8786038067",
+          "8786127499",
+          "8786827560",
+          "8786902529",
+          "8787054928",
+          "8787185127",
+          "8787299097"
+        ],
+        "possibleClockIds": [
+          "8781318601",
+          "8781366014",
+          "8781484100",
+          "8781669218",
+          "8781808385",
+          "8782678248",
+          "8782750796",
+          "8782870472",
+          "8783006717",
+          "8784047386",
+          "8784255815",
+          "8785463098",
+          "8785561247"
+        ],
+        "missingLocatorIds": [
+          "8783810675"
+        ]
+      },
+      "sourceChecks": 40
+    },
+    {
+      "build": "6696",
+      "missingProfileSeries": 22,
+      "potentialWholeSeries": 8,
+      "wholeSeriesWithinBudget": 8,
+      "possibleAdditionalMaps": 8,
+      "verifiedBuildSeries": 1,
+      "trialSeries": [
+        "1061443",
+        "1061525",
+        "1061543",
+        "1061573",
+        "1061580",
+        "1061592",
+        "1061606",
+        "1061621"
+      ],
+      "requests": {
+        "headerIds": [
+          "8677045357",
+          "8677092883",
+          "8677172021",
+          "8677212065",
+          "8677265480",
+          "8677493033",
+          "8677505029",
+          "8677589717",
+          "8677590159",
+          "8677667228",
+          "8677673569",
+          "8677741097",
+          "8677761527",
+          "8677811159",
+          "8677905488"
+        ],
+        "possibleClockIds": [
+          "8677045357",
+          "8677092883",
+          "8677212065",
+          "8677265480",
+          "8677493033",
+          "8677505029",
+          "8677589717",
+          "8677590159",
+          "8677673569"
+        ],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 24
+    },
+    {
+      "build": "6694",
+      "missingProfileSeries": 20,
+      "potentialWholeSeries": 7,
+      "wholeSeriesWithinBudget": 7,
+      "possibleAdditionalMaps": 7,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [
+        "1061197",
+        "1061215",
+        "1061237",
+        "1061259",
+        "1061279",
+        "1061307",
+        "1061308"
+      ],
+      "requests": {
+        "headerIds": [
+          "8675766030",
+          "8675768384",
+          "8675821146",
+          "8675848583",
+          "8675882674",
+          "8675957583",
+          "8676043517",
+          "8676144334",
+          "8676235420",
+          "8676399865",
+          "8676474878",
+          "8676531668",
+          "8676606186",
+          "8676614175"
+        ],
+        "possibleClockIds": [
+          "8675766030",
+          "8675768384",
+          "8675821146",
+          "8675848583",
+          "8675882674",
+          "8675957583",
+          "8676043517",
+          "8676144334",
+          "8676235420"
+        ],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 23
+    },
+    {
+      "build": "6714",
+      "missingProfileSeries": 13,
+      "potentialWholeSeries": 8,
+      "wholeSeriesWithinBudget": 6,
+      "possibleAdditionalMaps": 13,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [
+        "1067120",
+        "1067405",
+        "1067597",
+        "1067829",
+        "1067901",
+        "1067962"
+      ],
+      "requests": {
+        "headerIds": [
+          "8698613744",
+          "8698630441",
+          "8698660679",
+          "8698668899",
+          "8698904895",
+          "8699819713",
+          "8700166436",
+          "8700287136",
+          "8700643559",
+          "8700717009",
+          "8701415358",
+          "8701495156",
+          "8701666212",
+          "8701817219",
+          "8701978003",
+          "8702232936",
+          "8702331491",
+          "8702997623",
+          "8703101544",
+          "8703518862",
+          "8703596234",
+          "8703682176",
+          "8703811606"
+        ],
+        "possibleClockIds": [
+          "8698613744",
+          "8698630441",
+          "8698660679",
+          "8698668899",
+          "8698904895",
+          "8699819713",
+          "8700062110",
+          "8700166436",
+          "8700287136",
+          "8701415358",
+          "8701495156",
+          "8701978003",
+          "8702232936"
+        ],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 36
+    },
+    {
+      "build": "6711",
+      "missingProfileSeries": 18,
+      "potentialWholeSeries": 5,
+      "wholeSeriesWithinBudget": 4,
+      "possibleAdditionalMaps": 8,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [
+        "1066214",
+        "1066267",
+        "1066269",
+        "1066507"
+      ],
+      "requests": {
+        "headerIds": [
+          "8697090294",
+          "8697151353",
+          "8697154213",
+          "8697171723",
+          "8697255100",
+          "8697269393",
+          "8697361675",
+          "8697450883",
+          "8697485006",
+          "8697596107",
+          "8697666126",
+          "8697681037",
+          "8697750242",
+          "8697754563",
+          "8698371110",
+          "8698438568"
+        ],
+        "possibleClockIds": [
+          "8697090294",
+          "8697151353",
+          "8697154213",
+          "8697171723",
+          "8697255100",
+          "8697269393",
+          "8697361675",
+          "8697450883"
+        ],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 24
+    },
+    {
+      "build": "6734",
+      "missingProfileSeries": 12,
+      "potentialWholeSeries": 1,
+      "wholeSeriesWithinBudget": 1,
+      "possibleAdditionalMaps": 1,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [
+        "1078975"
+      ],
+      "requests": {
+        "headerIds": [
+          "8743150168",
+          "8743150184",
+          "8743239684",
+          "8743688613"
+        ],
+        "possibleClockIds": [
+          "8743150168",
+          "8743150184",
+          "8743239684"
+        ],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 7
+    },
+    {
+      "build": "6699",
+      "missingProfileSeries": 9,
+      "potentialWholeSeries": 1,
+      "wholeSeriesWithinBudget": 0,
+      "possibleAdditionalMaps": 0,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [],
+      "requests": {
+        "headerIds": [],
+        "possibleClockIds": [],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 0
+    },
+    {
+      "build": "6334",
+      "missingProfileSeries": 4,
+      "potentialWholeSeries": 0,
+      "wholeSeriesWithinBudget": 0,
+      "possibleAdditionalMaps": 0,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [],
+      "requests": {
+        "headerIds": [],
+        "possibleClockIds": [],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 0
+    },
+    {
+      "build": "6335",
+      "missingProfileSeries": 4,
+      "potentialWholeSeries": 0,
+      "wholeSeriesWithinBudget": 0,
+      "possibleAdditionalMaps": 0,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [],
+      "requests": {
+        "headerIds": [],
+        "possibleClockIds": [],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 0
+    },
+    {
+      "build": "6339",
+      "missingProfileSeries": 3,
+      "potentialWholeSeries": 0,
+      "wholeSeriesWithinBudget": 0,
+      "possibleAdditionalMaps": 0,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [],
+      "requests": {
+        "headerIds": [],
+        "possibleClockIds": [],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 0
+    },
+    {
+      "build": "6716",
+      "missingProfileSeries": 4,
+      "potentialWholeSeries": 0,
+      "wholeSeriesWithinBudget": 0,
+      "possibleAdditionalMaps": 0,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [],
+      "requests": {
+        "headerIds": [],
+        "possibleClockIds": [],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 0
+    },
+    {
+      "build": "6721",
+      "missingProfileSeries": 3,
+      "potentialWholeSeries": 0,
+      "wholeSeriesWithinBudget": 0,
+      "possibleAdditionalMaps": 0,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [],
+      "requests": {
+        "headerIds": [],
+        "possibleClockIds": [],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 0
+    },
+    {
+      "build": "6722",
+      "missingProfileSeries": 4,
+      "potentialWholeSeries": 0,
+      "wholeSeriesWithinBudget": 0,
+      "possibleAdditionalMaps": 0,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [],
+      "requests": {
+        "headerIds": [],
+        "possibleClockIds": [],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 0
+    },
+    {
+      "build": "6744",
+      "missingProfileSeries": 5,
+      "potentialWholeSeries": 0,
+      "wholeSeriesWithinBudget": 0,
+      "possibleAdditionalMaps": 0,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [],
+      "requests": {
+        "headerIds": [],
+        "possibleClockIds": [],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 0
+    },
+    {
+      "build": "6747",
+      "missingProfileSeries": 2,
+      "potentialWholeSeries": 0,
+      "wholeSeriesWithinBudget": 0,
+      "possibleAdditionalMaps": 0,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [],
+      "requests": {
+        "headerIds": [],
+        "possibleClockIds": [],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 0
+    },
+    {
+      "build": "6773",
+      "missingProfileSeries": 6,
+      "potentialWholeSeries": 0,
+      "wholeSeriesWithinBudget": 0,
+      "possibleAdditionalMaps": 0,
+      "verifiedBuildSeries": 0,
+      "trialSeries": [],
+      "requests": {
+        "headerIds": [],
+        "possibleClockIds": [],
+        "missingLocatorIds": []
+      },
+      "sourceChecks": 0
+    }
+  ],
+  "firstBuild": {
+    "build": "6709",
+    "missingProfileSeries": 30,
+    "potentialWholeSeries": 19,
+    "wholeSeriesWithinBudget": 19,
+    "possibleAdditionalMaps": 38,
+    "verifiedBuildSeries": 0,
+    "trialSeries": [
+      "1065556",
+      "1065583",
+      "1065602",
+      "1065638",
+      "1065668",
+      "1065831",
+      "1065832",
+      "1065835",
+      "1065852",
+      "1065855",
+      "1065857",
+      "1065858",
+      "1065902",
+      "1065903",
+      "1065906",
+      "1065958",
+      "1065959",
+      "1065960",
+      "1065970"
+    ],
+    "requests": {
+      "headerIds": [
+        "8693354840",
+        "8693417171",
+        "8693504706",
+        "8693593278",
+        "8693723587",
+        "8693833533",
+        "8693948351",
+        "8694016846",
+        "8694627572",
+        "8694692688",
+        "8694745868",
+        "8694753345",
+        "8694763191",
+        "8694827368",
+        "8694844159",
+        "8694931163",
+        "8694940772",
+        "8695029034",
+        "8695096621",
+        "8695145808",
+        "8695177931",
+        "8695219250",
+        "8695261608",
+        "8695299239",
+        "8695336368",
+        "8695864051",
+        "8695867426",
+        "8695879068",
+        "8695931537",
+        "8695931779",
+        "8695942998",
+        "8696007524",
+        "8696016706",
+        "8696025726",
+        "8696032319",
+        "8696088640",
+        "8696105036",
+        "8696122466",
+        "8696216369",
+        "8696218051",
+        "8696228605",
+        "8696295052",
+        "8696315160",
+        "8696317708",
+        "8696399585",
+        "8696400188",
+        "8696407511",
+        "8696428864",
+        "8696466009",
+        "8696474752",
+        "8696528491"
+      ],
+      "possibleClockIds": [
+        "8693354840",
+        "8693417171",
+        "8693504706",
+        "8693593278",
+        "8693723587",
+        "8693833533",
+        "8693948351",
+        "8694016846",
+        "8694627572",
+        "8694692688",
+        "8694745868",
+        "8694753345",
+        "8694763191",
+        "8694827368",
+        "8694844159",
+        "8694931163",
+        "8694940772",
+        "8695029034",
+        "8695096621",
+        "8695145808",
+        "8695177931",
+        "8695261608",
+        "8695299239",
+        "8696105036"
+      ],
+      "missingLocatorIds": []
+    },
+    "sourceChecks": 75
+  },
+  "series": [
+    {
+      "seriesId": "1061158",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8675766030"
+      ],
+      "pending": [
+        "8675766030"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8675766030": null
+      },
+      "earliestTargetAtUs": "1770109054000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1061159",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8675768384"
+      ],
+      "pending": [
+        "8675768384"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8675768384": null
+      },
+      "earliestTargetAtUs": "1770109234000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1061164",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8675821146"
+      ],
+      "pending": [
+        "8675821146"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8675821146": null
+      },
+      "earliestTargetAtUs": "1770113347000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 1,
+      "trial": null
+    },
+    {
+      "seriesId": "1061166",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8675848583"
+      ],
+      "pending": [
+        "8675848583"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8675848583": null
+      },
+      "earliestTargetAtUs": "1770115260000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 2,
+      "trial": null
+    },
+    {
+      "seriesId": "1061169",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8675882674"
+      ],
+      "pending": [
+        "8675882674"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8675882674": null
+      },
+      "earliestTargetAtUs": "1770117425000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 4,
+      "trial": null
+    },
+    {
+      "seriesId": "1061182",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8675957583"
+      ],
+      "pending": [
+        "8675957583"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8675957583": null
+      },
+      "earliestTargetAtUs": "1770121452000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 5,
+      "trial": null
+    },
+    {
+      "seriesId": "1061186",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8676004943"
+      ],
+      "pending": [
+        "8676004943"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8676004943": null
+      },
+      "earliestTargetAtUs": "1770123606000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 6,
+      "trial": null
+    },
+    {
+      "seriesId": "1061197",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8676043517"
+      ],
+      "pending": [
+        "8676043517"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8676043517": null
+      },
+      "earliestTargetAtUs": "1770125192000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8676043517"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 6,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8675821146",
+          "8675957583"
+        ],
+        "headerIds": [
+          "8675821146",
+          "8675957583",
+          "8676043517"
+        ],
+        "possibleClockIds": [
+          "8675821146",
+          "8675957583"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 5
+      }
+    },
+    {
+      "seriesId": "1061206",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8676144334"
+      ],
+      "pending": [
+        "8676144334"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8676144334": null
+      },
+      "earliestTargetAtUs": "1770129171000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 8,
+      "trial": null
+    },
+    {
+      "seriesId": "1061213",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8676214148"
+      ],
+      "pending": [
+        "8676214148"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8676214148": null
+      },
+      "earliestTargetAtUs": "1770132090000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 9,
+      "trial": null
+    },
+    {
+      "seriesId": "1061215",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8676235420"
+      ],
+      "pending": [
+        "8676235420"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8676235420": null
+      },
+      "earliestTargetAtUs": "1770132999000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8676235420"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 9,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8675768384",
+          "8675957583"
+        ],
+        "headerIds": [
+          "8675768384",
+          "8675957583",
+          "8676235420"
+        ],
+        "possibleClockIds": [
+          "8675768384",
+          "8675957583"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 5
+      }
+    },
+    {
+      "seriesId": "1061222",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8676297509"
+      ],
+      "pending": [
+        "8676297509"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8676297509": null
+      },
+      "earliestTargetAtUs": "1770135744000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 11,
+      "trial": null
+    },
+    {
+      "seriesId": "1061227",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8676333293"
+      ],
+      "pending": [
+        "8676333293"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8676333293": "6694"
+      },
+      "earliestTargetAtUs": "1770137376000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 11,
+      "trial": null
+    },
+    {
+      "seriesId": "1061237",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8676399865"
+      ],
+      "pending": [
+        "8676399865"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8676399865": null
+      },
+      "earliestTargetAtUs": "1770140520000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8676399865"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 12,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8675957583"
+        ],
+        "headerIds": [
+          "8675957583",
+          "8676399865"
+        ],
+        "possibleClockIds": [
+          "8675957583"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 3
+      }
+    },
+    {
+      "seriesId": "1061250",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8676439835"
+      ],
+      "pending": [
+        "8676439835"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8676439835": null
+      },
+      "earliestTargetAtUs": "1770142498000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 13,
+      "trial": null
+    },
+    {
+      "seriesId": "1061259",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8676474878"
+      ],
+      "pending": [
+        "8676474878"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8676474878": null
+      },
+      "earliestTargetAtUs": "1770144240000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8676474878"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 14,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8675882674",
+          "8676235420"
+        ],
+        "headerIds": [
+          "8675882674",
+          "8676235420",
+          "8676474878"
+        ],
+        "possibleClockIds": [
+          "8675882674",
+          "8676235420"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 5
+      }
+    },
+    {
+      "seriesId": "1061279",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8676531668"
+      ],
+      "pending": [
+        "8676531668"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8676531668": null
+      },
+      "earliestTargetAtUs": "1770147239000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8676531668"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 16,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8675766030",
+          "8675821146",
+          "8675848583"
+        ],
+        "headerIds": [
+          "8675766030",
+          "8675821146",
+          "8675848583",
+          "8676531668"
+        ],
+        "possibleClockIds": [
+          "8675766030",
+          "8675821146",
+          "8675848583"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 7
+      }
+    },
+    {
+      "seriesId": "1061280",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8676532526"
+      ],
+      "pending": [
+        "8676532526"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8676532526": null
+      },
+      "earliestTargetAtUs": "1770147284000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 16,
+      "trial": null
+    },
+    {
+      "seriesId": "1061307",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8676606186"
+      ],
+      "pending": [
+        "8676606186"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8676606186": null
+      },
+      "earliestTargetAtUs": "1770151740000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8676606186"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 18,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8675766030",
+          "8676043517"
+        ],
+        "headerIds": [
+          "8675766030",
+          "8676043517",
+          "8676606186"
+        ],
+        "possibleClockIds": [
+          "8675766030",
+          "8676043517"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 5
+      }
+    },
+    {
+      "seriesId": "1061308",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8676614175"
+      ],
+      "pending": [
+        "8676614175"
+      ],
+      "buildHypothesis": "6694",
+      "observedTargetBuilds": {
+        "8676614175": null
+      },
+      "earliestTargetAtUs": "1770152283000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8676614175"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 18,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8676144334"
+        ],
+        "headerIds": [
+          "8676144334",
+          "8676614175"
+        ],
+        "possibleClockIds": [
+          "8676144334"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 3
+      }
+    },
+    {
+      "seriesId": "1061428",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677045158"
+      ],
+      "pending": [
+        "8677045158"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677045158": null
+      },
+      "earliestTargetAtUs": "1770195428000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1061429",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677045357"
+      ],
+      "pending": [
+        "8677045357"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677045357": null
+      },
+      "earliestTargetAtUs": "1770195444000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1061434",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677092883"
+      ],
+      "pending": [
+        "8677092883"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677092883": null
+      },
+      "earliestTargetAtUs": "1770199224000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 2,
+      "trial": null
+    },
+    {
+      "seriesId": "1061436",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677094950"
+      ],
+      "pending": [
+        "8677094950"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677094950": null
+      },
+      "earliestTargetAtUs": "1770199384000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 2,
+      "trial": null
+    },
+    {
+      "seriesId": "1061443",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677172021"
+      ],
+      "pending": [
+        "8677172021"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677172021": null
+      },
+      "earliestTargetAtUs": "1770204607000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8677172021"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 4,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8677092883"
+        ],
+        "headerIds": [
+          "8677092883",
+          "8677172021"
+        ],
+        "possibleClockIds": [
+          "8677092883"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 3
+      }
+    },
+    {
+      "seriesId": "1061449",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677212065"
+      ],
+      "pending": [
+        "8677212065"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677212065": null
+      },
+      "earliestTargetAtUs": "1770206830000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 4,
+      "trial": null
+    },
+    {
+      "seriesId": "1061461",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677265480"
+      ],
+      "pending": [
+        "8677265480"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677265480": null
+      },
+      "earliestTargetAtUs": "1770209450000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 6,
+      "trial": null
+    },
+    {
+      "seriesId": "1061471",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677298233"
+      ],
+      "pending": [
+        "8677298233"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677298233": null
+      },
+      "earliestTargetAtUs": "1770210919000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 6,
+      "trial": null
+    },
+    {
+      "seriesId": "1061481",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677377717"
+      ],
+      "pending": [
+        "8677377717"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677377717": null
+      },
+      "earliestTargetAtUs": "1770214226000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 8,
+      "trial": null
+    },
+    {
+      "seriesId": "1061486",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677394706"
+      ],
+      "pending": [
+        "8677394706"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677394706": null
+      },
+      "earliestTargetAtUs": "1770214922000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 8,
+      "trial": null
+    },
+    {
+      "seriesId": "1061508",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677493033"
+      ],
+      "pending": [
+        "8677493033"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677493033": null
+      },
+      "earliestTargetAtUs": "1770219081000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 10,
+      "trial": null
+    },
+    {
+      "seriesId": "1061510",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677505029"
+      ],
+      "pending": [
+        "8677505029"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677505029": null
+      },
+      "earliestTargetAtUs": "1770219598000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 10,
+      "trial": null
+    },
+    {
+      "seriesId": "1061525",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677589717"
+      ],
+      "pending": [
+        "8677589717"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677589717": null
+      },
+      "earliestTargetAtUs": "1770223406000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8677589717"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 12,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8677045357",
+          "8677092883",
+          "8677265480"
+        ],
+        "headerIds": [
+          "8677045357",
+          "8677092883",
+          "8677265480",
+          "8677589717"
+        ],
+        "possibleClockIds": [
+          "8677045357",
+          "8677092883",
+          "8677265480"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 7
+      }
+    },
+    {
+      "seriesId": "1061526",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677590159"
+      ],
+      "pending": [
+        "8677590159"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677590159": null
+      },
+      "earliestTargetAtUs": "1770223428000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 12,
+      "trial": null
+    },
+    {
+      "seriesId": "1061543",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677667228"
+      ],
+      "pending": [
+        "8677667228"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677667228": null
+      },
+      "earliestTargetAtUs": "1770227076000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8677667228"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 14,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8677590159",
+          "8677589717"
+        ],
+        "headerIds": [
+          "8677589717",
+          "8677590159",
+          "8677667228"
+        ],
+        "possibleClockIds": [
+          "8677589717",
+          "8677590159"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 5
+      }
+    },
+    {
+      "seriesId": "1061545",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677673569"
+      ],
+      "pending": [
+        "8677673569"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677673569": null
+      },
+      "earliestTargetAtUs": "1770227384000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 14,
+      "trial": null
+    },
+    {
+      "seriesId": "1061573",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677741097"
+      ],
+      "pending": [
+        "8677741097"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677741097": null
+      },
+      "earliestTargetAtUs": "1770230745000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8677741097"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 16,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8677505029"
+        ],
+        "headerIds": [
+          "8677505029",
+          "8677741097"
+        ],
+        "possibleClockIds": [
+          "8677505029"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 3
+      }
+    },
+    {
+      "seriesId": "1061580",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677761527"
+      ],
+      "pending": [
+        "8677761527"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677761527": null
+      },
+      "earliestTargetAtUs": "1770231824000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8677761527"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 16,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8677673569"
+        ],
+        "headerIds": [
+          "8677673569",
+          "8677761527"
+        ],
+        "possibleClockIds": [
+          "8677673569"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 3
+      }
+    },
+    {
+      "seriesId": "1061592",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677811159"
+      ],
+      "pending": [
+        "8677811159"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677811159": null
+      },
+      "earliestTargetAtUs": "1770234541000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8677811159"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 18,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8677493033"
+        ],
+        "headerIds": [
+          "8677493033",
+          "8677811159"
+        ],
+        "possibleClockIds": [
+          "8677493033"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 3
+      }
+    },
+    {
+      "seriesId": "1061602",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677839869"
+      ],
+      "pending": [
+        "8677839869"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677839869": null
+      },
+      "earliestTargetAtUs": "1770236156000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 19,
+      "trial": null
+    },
+    {
+      "seriesId": "1061606",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677862485"
+      ],
+      "pending": [
+        "8677862485"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677862485": "6696"
+      },
+      "earliestTargetAtUs": "1770237531000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8677862485"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 19,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8677590159"
+        ],
+        "headerIds": [
+          "8677590159"
+        ],
+        "possibleClockIds": [
+          "8677590159"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 2
+      }
+    },
+    {
+      "seriesId": "1061621",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 1,
+      "targets": [
+        "8677905488"
+      ],
+      "pending": [
+        "8677905488"
+      ],
+      "buildHypothesis": "6696",
+      "observedTargetBuilds": {
+        "8677905488": null
+      },
+      "earliestTargetAtUs": "1770240634000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8677905488"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 20,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8677212065",
+          "8677493033"
+        ],
+        "headerIds": [
+          "8677212065",
+          "8677493033",
+          "8677905488"
+        ],
+        "possibleClockIds": [
+          "8677212065",
+          "8677493033"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 5
+      }
+    },
+    {
+      "seriesId": "1062103",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 3,
+      "targets": [
+        "8679911370",
+        "8680063852"
+      ],
+      "pending": [
+        "8679911370",
+        "8680063852"
+      ],
+      "buildHypothesis": "6699",
+      "observedTargetBuilds": {
+        "8679911370": "6699",
+        "8680063852": "6699"
+      },
+      "earliestTargetAtUs": "1770386155000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1062162",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 3,
+      "targets": [
+        "8680195641",
+        "8680299422",
+        "8680386178"
+      ],
+      "pending": [
+        "8680195641",
+        "8680299422",
+        "8680386178"
+      ],
+      "buildHypothesis": "6699",
+      "observedTargetBuilds": {
+        "8680195641": null,
+        "8680299422": null,
+        "8680386178": null
+      },
+      "earliestTargetAtUs": "1770397338000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8680195641"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 2,
+      "trial": null
+    },
+    {
+      "seriesId": "1062437",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 3,
+      "targets": [
+        "8681420176",
+        "8681524068"
+      ],
+      "pending": [
+        "8681420176",
+        "8681524068"
+      ],
+      "buildHypothesis": "6699",
+      "observedTargetBuilds": {
+        "8681420176": null,
+        "8681524068": null
+      },
+      "earliestTargetAtUs": "1770472548000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8681524068"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 5,
+      "trial": null
+    },
+    {
+      "seriesId": "1062499",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 3,
+      "targets": [
+        "8681659188",
+        "8681759092"
+      ],
+      "pending": [
+        "8681659188",
+        "8681759092"
+      ],
+      "buildHypothesis": "6699",
+      "observedTargetBuilds": {
+        "8681659188": null,
+        "8681759092": null
+      },
+      "earliestTargetAtUs": "1770481846000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8681759092"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 7,
+      "trial": null
+    },
+    {
+      "seriesId": "1062830",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 3,
+      "targets": [
+        "8682972538",
+        "8683127512"
+      ],
+      "pending": [
+        "8682972538",
+        "8683127512"
+      ],
+      "buildHypothesis": "6699",
+      "observedTargetBuilds": {
+        "8682972538": null,
+        "8683127512": null
+      },
+      "earliestTargetAtUs": "1770559010000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8682972538"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 9,
+      "trial": null
+    },
+    {
+      "seriesId": "1062892",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 3,
+      "targets": [
+        "8683239884",
+        "8683333901"
+      ],
+      "pending": [
+        "8683239884",
+        "8683333901"
+      ],
+      "buildHypothesis": "6699",
+      "observedTargetBuilds": {
+        "8683239884": null,
+        "8683333901": null
+      },
+      "earliestTargetAtUs": "1770569139000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 11,
+      "trial": null
+    },
+    {
+      "seriesId": "1064245",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 5,
+      "targets": [
+        "8689312274",
+        "8689410743",
+        "8689505222",
+        "8689610128",
+        "8689716934"
+      ],
+      "pending": [
+        "8689312274",
+        "8689410743",
+        "8689505222",
+        "8689610128",
+        "8689716934"
+      ],
+      "buildHypothesis": "6699",
+      "observedTargetBuilds": {
+        "8689312274": null,
+        "8689410743": null,
+        "8689505222": null,
+        "8689610128": null,
+        "8689716934": null
+      },
+      "earliestTargetAtUs": "1770987833000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8689312274",
+        "8689610128"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 13,
+      "trial": null
+    },
+    {
+      "seriesId": "1064569",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 5,
+      "targets": [
+        "8690685211",
+        "8690770904",
+        "8690871387"
+      ],
+      "pending": [
+        "8690685211",
+        "8690770904",
+        "8690871387"
+      ],
+      "buildHypothesis": "6699",
+      "observedTargetBuilds": {
+        "8690685211": null,
+        "8690770904": null,
+        "8690871387": null
+      },
+      "earliestTargetAtUs": "1771074038000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8690685211",
+        "8690770904",
+        "8690871387"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 18,
+      "trial": null
+    },
+    {
+      "seriesId": "1064645",
+      "providerLeagueId": "19099",
+      "event": "BLAST SLAM VI",
+      "bestOf": 5,
+      "targets": [
+        "8691060575",
+        "8691152810",
+        "8691221504",
+        "8691341665",
+        "8691428241"
+      ],
+      "pending": [
+        "8691060575",
+        "8691152810",
+        "8691221504",
+        "8691341665",
+        "8691428241"
+      ],
+      "buildHypothesis": "6699",
+      "observedTargetBuilds": {
+        "8691060575": null,
+        "8691152810": null,
+        "8691221504": null,
+        "8691341665": null,
+        "8691428241": null
+      },
+      "earliestTargetAtUs": "1771089661000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8691060575",
+        "8691221504",
+        "8691341665",
+        "8691428241"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 21,
+      "trial": null
+    },
+    {
+      "seriesId": "1065226",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8693354840",
+        "8693417171"
+      ],
+      "pending": [
+        "8693354840",
+        "8693417171"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8693354840": null,
+        "8693417171": null
+      },
+      "earliestTargetAtUs": "1771239343000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1065245",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8693504706",
+        "8693593278"
+      ],
+      "pending": [
+        "8693504706",
+        "8693593278"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8693504706": null,
+        "8693593278": null
+      },
+      "earliestTargetAtUs": "1771248544000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 2,
+      "trial": null
+    },
+    {
+      "seriesId": "1065279",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8693723587",
+        "8693833533"
+      ],
+      "pending": [
+        "8693723587",
+        "8693833533"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8693723587": null,
+        "8693833533": null
+      },
+      "earliestTargetAtUs": "1771259027000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 4,
+      "trial": null
+    },
+    {
+      "seriesId": "1065356",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8693948351",
+        "8694016846"
+      ],
+      "pending": [
+        "8693948351",
+        "8694016846"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8693948351": null,
+        "8694016846": null
+      },
+      "earliestTargetAtUs": "1771269062000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8694016846"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 6,
+      "trial": null
+    },
+    {
+      "seriesId": "1065529",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8694620579",
+        "8694753345"
+      ],
+      "pending": [
+        "8694620579",
+        "8694753345"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8694620579": null,
+        "8694753345": null
+      },
+      "earliestTargetAtUs": "1771329299000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8694753345"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 8,
+      "trial": null
+    },
+    {
+      "seriesId": "1065530",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8694692688",
+        "8694745868"
+      ],
+      "pending": [
+        "8694692688",
+        "8694745868"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8694692688": null,
+        "8694745868": null
+      },
+      "earliestTargetAtUs": "1771329615000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8694745868"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 8,
+      "trial": null
+    },
+    {
+      "seriesId": "1065531",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8694627572",
+        "8694763191"
+      ],
+      "pending": [
+        "8694627572",
+        "8694763191"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8694627572": null,
+        "8694763191": null
+      },
+      "earliestTargetAtUs": "1771329302000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 8,
+      "trial": null
+    },
+    {
+      "seriesId": "1065552",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8694827368",
+        "8694940772"
+      ],
+      "pending": [
+        "8694827368",
+        "8694940772"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8694827368": null,
+        "8694940772": null
+      },
+      "earliestTargetAtUs": "1771336954000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8694827368"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 13,
+      "trial": null
+    },
+    {
+      "seriesId": "1065556",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8694844159",
+        "8694931163"
+      ],
+      "pending": [
+        "8694844159",
+        "8694931163"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8694844159": null,
+        "8694931163": null
+      },
+      "earliestTargetAtUs": "1771337429000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8694844159",
+        "8694931163"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 14,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8694692688",
+          "8694763191"
+        ],
+        "headerIds": [
+          "8694692688",
+          "8694763191",
+          "8694844159",
+          "8694931163"
+        ],
+        "possibleClockIds": [
+          "8694692688",
+          "8694763191"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1065561",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8694893418",
+        "8694987925"
+      ],
+      "pending": [
+        "8694893418",
+        "8694987925"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8694893418": null,
+        "8694987925": null
+      },
+      "earliestTargetAtUs": "1771339891000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8694987925"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 16,
+      "trial": null
+    },
+    {
+      "seriesId": "1065583",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8695029034",
+        "8695145808"
+      ],
+      "pending": [
+        "8695029034",
+        "8695145808"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8695029034": null,
+        "8695145808": null
+      },
+      "earliestTargetAtUs": "1771345981000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8695029034",
+        "8695145808"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 19,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8694692688",
+          "8694745868"
+        ],
+        "headerIds": [
+          "8694692688",
+          "8694745868",
+          "8695029034",
+          "8695145808"
+        ],
+        "possibleClockIds": [
+          "8694692688",
+          "8694745868"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1065588",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8695048813",
+        "8695126869"
+      ],
+      "pending": [
+        "8695048813",
+        "8695126869"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8695048813": null,
+        "8695126869": null
+      },
+      "earliestTargetAtUs": "1771346663000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8695126869"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 20,
+      "trial": null
+    },
+    {
+      "seriesId": "1065602",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8695096621",
+        "8695177931"
+      ],
+      "pending": [
+        "8695096621",
+        "8695177931"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8695096621": null,
+        "8695177931": null
+      },
+      "earliestTargetAtUs": "1771348861000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8695096621",
+        "8695177931"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 21,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8693504706",
+          "8693593278",
+          "8694931163"
+        ],
+        "headerIds": [
+          "8693504706",
+          "8693593278",
+          "8694931163",
+          "8695096621",
+          "8695177931"
+        ],
+        "possibleClockIds": [
+          "8693504706",
+          "8693593278",
+          "8694931163"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1065638",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8695219250",
+        "8695299239"
+      ],
+      "pending": [
+        "8695219250",
+        "8695299239"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8695219250": null,
+        "8695299239": null
+      },
+      "earliestTargetAtUs": "1771354929000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8695219250",
+        "8695299239"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 26,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8693833533",
+          "8694940772"
+        ],
+        "headerIds": [
+          "8693833533",
+          "8694940772",
+          "8695219250",
+          "8695299239"
+        ],
+        "possibleClockIds": [
+          "8693833533",
+          "8694940772"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1065653",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8695241710",
+        "8695317896"
+      ],
+      "pending": [
+        "8695241710",
+        "8695317896"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8695241710": null,
+        "8695317896": null
+      },
+      "earliestTargetAtUs": "1771355760000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8695241710"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 26,
+      "trial": null
+    },
+    {
+      "seriesId": "1065668",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8695261608",
+        "8695336368"
+      ],
+      "pending": [
+        "8695261608",
+        "8695336368"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8695261608": null,
+        "8695336368": null
+      },
+      "earliestTargetAtUs": "1771357215000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8695261608",
+        "8695336368"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 26,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8694745868",
+          "8694753345"
+        ],
+        "headerIds": [
+          "8694745868",
+          "8694753345",
+          "8695261608",
+          "8695336368"
+        ],
+        "possibleClockIds": [
+          "8694745868",
+          "8694753345"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1065831",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8695864051",
+        "8695931537"
+      ],
+      "pending": [
+        "8695864051",
+        "8695931537"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8695864051": null,
+        "8695931537": null
+      },
+      "earliestTargetAtUs": "1771412100000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8695864051",
+        "8695931537"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 32,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8693593278",
+          "8693723587"
+        ],
+        "headerIds": [
+          "8693593278",
+          "8693723587",
+          "8695864051",
+          "8695931537"
+        ],
+        "possibleClockIds": [
+          "8693593278",
+          "8693723587"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1065832",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8695867426",
+        "8695931779"
+      ],
+      "pending": [
+        "8695867426",
+        "8695931779"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8695867426": null,
+        "8695931779": null
+      },
+      "earliestTargetAtUs": "1771412100000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8695867426",
+        "8695931779"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 32,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8693354840",
+          "8693504706",
+          "8694745868"
+        ],
+        "headerIds": [
+          "8693354840",
+          "8693504706",
+          "8694745868",
+          "8695867426",
+          "8695931779"
+        ],
+        "possibleClockIds": [
+          "8693354840",
+          "8693504706",
+          "8694745868"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1065835",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8695879068",
+        "8695942998"
+      ],
+      "pending": [
+        "8695879068",
+        "8695942998"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8695879068": null,
+        "8695942998": null
+      },
+      "earliestTargetAtUs": "1771412504000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8695879068",
+        "8695942998"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 32,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8693417171",
+          "8695029034"
+        ],
+        "headerIds": [
+          "8693417171",
+          "8695029034",
+          "8695879068",
+          "8695942998"
+        ],
+        "possibleClockIds": [
+          "8693417171",
+          "8695029034"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1065852",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8696007524",
+        "8696088640"
+      ],
+      "pending": [
+        "8696007524",
+        "8696088640"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8696007524": null,
+        "8696088640": null
+      },
+      "earliestTargetAtUs": "1771421221000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8696007524",
+        "8696088640"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 38,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8693417171",
+          "8694016846",
+          "8694827368"
+        ],
+        "headerIds": [
+          "8693417171",
+          "8694016846",
+          "8694827368",
+          "8696007524",
+          "8696088640"
+        ],
+        "possibleClockIds": [
+          "8693417171",
+          "8694016846",
+          "8694827368"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1065855",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8696016706",
+        "8696105036"
+      ],
+      "pending": [
+        "8696016706",
+        "8696105036"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8696016706": null,
+        "8696105036": null
+      },
+      "earliestTargetAtUs": "1771421286000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8696016706",
+        "8696105036"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 38,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8693504706",
+          "8694753345",
+          "8694931163"
+        ],
+        "headerIds": [
+          "8693504706",
+          "8694753345",
+          "8694931163",
+          "8696016706",
+          "8696105036"
+        ],
+        "possibleClockIds": [
+          "8693504706",
+          "8694753345",
+          "8694931163"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1065857",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8696025726",
+        "8696116685"
+      ],
+      "pending": [
+        "8696025726",
+        "8696116685"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8696025726": null,
+        "8696116685": "6709"
+      },
+      "earliestTargetAtUs": "1771421219000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8696025726",
+        "8696116685"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 38,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8693417171",
+          "8695029034"
+        ],
+        "headerIds": [
+          "8693417171",
+          "8695029034",
+          "8696025726"
+        ],
+        "possibleClockIds": [
+          "8693417171",
+          "8695029034"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 5
+      }
+    },
+    {
+      "seriesId": "1065858",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8696032319",
+        "8696122466"
+      ],
+      "pending": [
+        "8696032319",
+        "8696122466"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8696032319": null,
+        "8696122466": null
+      },
+      "earliestTargetAtUs": "1771422120000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8696032319",
+        "8696122466"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 38,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8693948351",
+          "8694627572"
+        ],
+        "headerIds": [
+          "8693948351",
+          "8694627572",
+          "8696032319",
+          "8696122466"
+        ],
+        "possibleClockIds": [
+          "8693948351",
+          "8694627572"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1065902",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8696216369",
+        "8696295052"
+      ],
+      "pending": [
+        "8696216369",
+        "8696295052"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8696216369": null,
+        "8696295052": null
+      },
+      "earliestTargetAtUs": "1771430282000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8696216369",
+        "8696295052"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 46,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8694844159",
+          "8694931163",
+          "8694940772"
+        ],
+        "headerIds": [
+          "8694844159",
+          "8694931163",
+          "8694940772",
+          "8696216369",
+          "8696295052"
+        ],
+        "possibleClockIds": [
+          "8694844159",
+          "8694931163",
+          "8694940772"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1065903",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8696218051",
+        "8696315160"
+      ],
+      "pending": [
+        "8696218051",
+        "8696315160"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8696218051": null,
+        "8696315160": null
+      },
+      "earliestTargetAtUs": "1771430635000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8696218051",
+        "8696315160"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 46,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8694745868",
+          "8695299239"
+        ],
+        "headerIds": [
+          "8694745868",
+          "8695299239",
+          "8696218051",
+          "8696315160"
+        ],
+        "possibleClockIds": [
+          "8694745868",
+          "8695299239"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1065906",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8696228605",
+        "8696317708"
+      ],
+      "pending": [
+        "8696228605",
+        "8696317708"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8696228605": null,
+        "8696317708": null
+      },
+      "earliestTargetAtUs": "1771430988000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8696228605",
+        "8696317708"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 46,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8694627572",
+          "8694763191",
+          "8695096621"
+        ],
+        "headerIds": [
+          "8694627572",
+          "8694763191",
+          "8695096621",
+          "8696228605",
+          "8696317708"
+        ],
+        "possibleClockIds": [
+          "8694627572",
+          "8694763191",
+          "8695096621"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1065958",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8696399585",
+        "8696474752"
+      ],
+      "pending": [
+        "8696399585",
+        "8696474752"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8696399585": null,
+        "8696474752": null
+      },
+      "earliestTargetAtUs": "1771439102000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8696399585",
+        "8696474752"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 52,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8693833533",
+          "8693948351",
+          "8695177931"
+        ],
+        "headerIds": [
+          "8693833533",
+          "8693948351",
+          "8695177931",
+          "8696399585",
+          "8696474752"
+        ],
+        "possibleClockIds": [
+          "8693833533",
+          "8693948351",
+          "8695177931"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1065959",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8696400188",
+        "8696466009"
+      ],
+      "pending": [
+        "8696400188",
+        "8696466009"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8696400188": null,
+        "8696466009": null
+      },
+      "earliestTargetAtUs": "1771439101000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8696400188",
+        "8696466009"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 52,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8693948351",
+          "8694931163"
+        ],
+        "headerIds": [
+          "8693948351",
+          "8694931163",
+          "8696400188",
+          "8696466009"
+        ],
+        "possibleClockIds": [
+          "8693948351",
+          "8694931163"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1065960",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8696407511",
+        "8696488308"
+      ],
+      "pending": [
+        "8696407511",
+        "8696488308"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8696407511": null,
+        "8696488308": "6709"
+      },
+      "earliestTargetAtUs": "1771439340000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8696407511",
+        "8696488308"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 52,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8694627572",
+          "8695145808",
+          "8695261608"
+        ],
+        "headerIds": [
+          "8694627572",
+          "8695145808",
+          "8695261608",
+          "8696407511"
+        ],
+        "possibleClockIds": [
+          "8694627572",
+          "8695145808",
+          "8695261608"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 7
+      }
+    },
+    {
+      "seriesId": "1065970",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8696428864",
+        "8696528491"
+      ],
+      "pending": [
+        "8696428864",
+        "8696528491"
+      ],
+      "buildHypothesis": "6709",
+      "observedTargetBuilds": {
+        "8696428864": null,
+        "8696528491": null
+      },
+      "earliestTargetAtUs": "1771440475000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8696428864",
+        "8696528491"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 52,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8693504706",
+          "8695261608",
+          "8696105036"
+        ],
+        "headerIds": [
+          "8693504706",
+          "8695261608",
+          "8696105036",
+          "8696428864",
+          "8696528491"
+        ],
+        "possibleClockIds": [
+          "8693504706",
+          "8695261608",
+          "8696105036"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1066149",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8697088694",
+        "8697151353"
+      ],
+      "pending": [
+        "8697088694",
+        "8697151353"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8697088694": null,
+        "8697151353": null
+      },
+      "earliestTargetAtUs": "1771498499000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1066151",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8697090294",
+        "8697154213"
+      ],
+      "pending": [
+        "8697090294",
+        "8697154213"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8697090294": null,
+        "8697154213": null
+      },
+      "earliestTargetAtUs": "1771498501000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1066153",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8697096074",
+        "8697171723"
+      ],
+      "pending": [
+        "8697096074",
+        "8697171723"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8697096074": null,
+        "8697171723": null
+      },
+      "earliestTargetAtUs": "1771498619000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1066167",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8697249030",
+        "8697341660"
+      ],
+      "pending": [
+        "8697249030",
+        "8697341660"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8697249030": "6711",
+        "8697341660": "6711"
+      },
+      "earliestTargetAtUs": "1771507498000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8697249030"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 6,
+      "trial": null
+    },
+    {
+      "seriesId": "1066168",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8697255100",
+        "8697361675"
+      ],
+      "pending": [
+        "8697255100",
+        "8697361675"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8697255100": null,
+        "8697361675": null
+      },
+      "earliestTargetAtUs": "1771507517000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 6,
+      "trial": null
+    },
+    {
+      "seriesId": "1066169",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8697256357",
+        "8697328519"
+      ],
+      "pending": [
+        "8697256357",
+        "8697328519"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8697256357": null,
+        "8697328519": null
+      },
+      "earliestTargetAtUs": "1771507799000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8697256357"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 6,
+      "trial": null
+    },
+    {
+      "seriesId": "1066171",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8697269393",
+        "8697344540"
+      ],
+      "pending": [
+        "8697269393",
+        "8697344540"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8697269393": null,
+        "8697344540": null
+      },
+      "earliestTargetAtUs": "1771508520000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 6,
+      "trial": null
+    },
+    {
+      "seriesId": "1066205",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8697450883",
+        "8697542120"
+      ],
+      "pending": [
+        "8697450883",
+        "8697542120"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8697450883": null,
+        "8697542120": null
+      },
+      "earliestTargetAtUs": "1771516799000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8697542120"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 14,
+      "trial": null
+    },
+    {
+      "seriesId": "1066207",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8697468814",
+        "8697564182"
+      ],
+      "pending": [
+        "8697468814",
+        "8697564182"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8697468814": null,
+        "8697564182": null
+      },
+      "earliestTargetAtUs": "1771517517000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8697468814",
+        "8697564182"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 14,
+      "trial": null
+    },
+    {
+      "seriesId": "1066213",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8697483686",
+        "8697576851"
+      ],
+      "pending": [
+        "8697483686",
+        "8697576851"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8697483686": null,
+        "8697576851": null
+      },
+      "earliestTargetAtUs": "1771518000000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8697576851"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 14,
+      "trial": null
+    },
+    {
+      "seriesId": "1066214",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8697485006",
+        "8697596107"
+      ],
+      "pending": [
+        "8697485006",
+        "8697596107"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8697485006": null,
+        "8697596107": null
+      },
+      "earliestTargetAtUs": "1771518184000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8697485006",
+        "8697596107"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 14,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8697151353",
+          "8697269393",
+          "8697255100"
+        ],
+        "headerIds": [
+          "8697151353",
+          "8697255100",
+          "8697269393",
+          "8697485006",
+          "8697596107"
+        ],
+        "possibleClockIds": [
+          "8697151353",
+          "8697255100",
+          "8697269393"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1066267",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8697681037",
+        "8697750242"
+      ],
+      "pending": [
+        "8697681037",
+        "8697750242"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8697681037": null,
+        "8697750242": null
+      },
+      "earliestTargetAtUs": "1771526518000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8697681037",
+        "8697750242"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 22,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8697171723",
+          "8697255100",
+          "8697361675"
+        ],
+        "headerIds": [
+          "8697171723",
+          "8697255100",
+          "8697361675",
+          "8697681037",
+          "8697750242"
+        ],
+        "possibleClockIds": [
+          "8697171723",
+          "8697255100",
+          "8697361675"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1066269",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8697666126",
+        "8697754563"
+      ],
+      "pending": [
+        "8697666126",
+        "8697754563"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8697666126": null,
+        "8697754563": null
+      },
+      "earliestTargetAtUs": "1771526396000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8697666126",
+        "8697754563"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 22,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8697090294",
+          "8697154213"
+        ],
+        "headerIds": [
+          "8697090294",
+          "8697154213",
+          "8697666126",
+          "8697754563"
+        ],
+        "possibleClockIds": [
+          "8697090294",
+          "8697154213"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1066280",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8697698749",
+        "8697789792"
+      ],
+      "pending": [
+        "8697698749",
+        "8697789792"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8697698749": null,
+        "8697789792": null
+      },
+      "earliestTargetAtUs": "1771528137000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8697698749"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 22,
+      "trial": null
+    },
+    {
+      "seriesId": "1066504",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8698367105",
+        "8698436662"
+      ],
+      "pending": [
+        "8698367105",
+        "8698436662"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8698367105": null,
+        "8698436662": null
+      },
+      "earliestTargetAtUs": "1771584898000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8698436662"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 28,
+      "trial": null
+    },
+    {
+      "seriesId": "1066505",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8698367627",
+        "8698428156"
+      ],
+      "pending": [
+        "8698367627",
+        "8698428156"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8698367627": null,
+        "8698428156": null
+      },
+      "earliestTargetAtUs": "1771584900000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8698428156"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 28,
+      "trial": null
+    },
+    {
+      "seriesId": "1066507",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8698371110",
+        "8698438568"
+      ],
+      "pending": [
+        "8698371110",
+        "8698438568"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8698371110": null,
+        "8698438568": null
+      },
+      "earliestTargetAtUs": "1771584939000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8698371110",
+        "8698438568"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 28,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8697151353",
+          "8697450883"
+        ],
+        "headerIds": [
+          "8697151353",
+          "8697450883",
+          "8698371110",
+          "8698438568"
+        ],
+        "possibleClockIds": [
+          "8697151353",
+          "8697450883"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1066508",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 2,
+      "targets": [
+        "8698371604",
+        "8698437169"
+      ],
+      "pending": [
+        "8698371604",
+        "8698437169"
+      ],
+      "buildHypothesis": "6711",
+      "observedTargetBuilds": {
+        "8698371604": null,
+        "8698437169": null
+      },
+      "earliestTargetAtUs": "1771585098000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8698437169"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 28,
+      "trial": null
+    },
+    {
+      "seriesId": "1066585",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8698782516",
+        "8698904895",
+        "8698996024"
+      ],
+      "pending": [
+        "8698782516",
+        "8698904895",
+        "8698996024"
+      ],
+      "buildHypothesis": "6714",
+      "observedTargetBuilds": {
+        "8698782516": null,
+        "8698904895": null,
+        "8698996024": null
+      },
+      "earliestTargetAtUs": "1771604996000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 4,
+      "trial": null
+    },
+    {
+      "seriesId": "1066888",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8699819713",
+        "8699897894"
+      ],
+      "pending": [
+        "8699819713",
+        "8699897894"
+      ],
+      "buildHypothesis": "6714",
+      "observedTargetBuilds": {
+        "8699819713": null,
+        "8699897894": null
+      },
+      "earliestTargetAtUs": "1771669515000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8699819713",
+        "8699897894"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 7,
+      "trial": null
+    },
+    {
+      "seriesId": "1066938",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8700062110",
+        "8700166436",
+        "8700287136"
+      ],
+      "pending": [
+        "8700062110",
+        "8700166436",
+        "8700287136"
+      ],
+      "buildHypothesis": "6714",
+      "observedTargetBuilds": {
+        "8700062110": "6714",
+        "8700166436": null,
+        "8700287136": null
+      },
+      "earliestTargetAtUs": "1771680778000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8700062110",
+        "8700166436",
+        "8700287136"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 9,
+      "trial": null
+    },
+    {
+      "seriesId": "1067050",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8700405044",
+        "8700519354"
+      ],
+      "pending": [
+        "8700405044",
+        "8700519354"
+      ],
+      "buildHypothesis": "6714",
+      "observedTargetBuilds": {
+        "8700405044": null,
+        "8700519354": null
+      },
+      "earliestTargetAtUs": "1771693740000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 12,
+      "trial": null
+    },
+    {
+      "seriesId": "1067120",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8700643559",
+        "8700717009"
+      ],
+      "pending": [
+        "8700643559",
+        "8700717009"
+      ],
+      "buildHypothesis": "6714",
+      "observedTargetBuilds": {
+        "8700643559": null,
+        "8700717009": null
+      },
+      "earliestTargetAtUs": "1771703520000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8700643559",
+        "8700717009"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 14,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8699819713",
+          "8700062110",
+          "8700287136"
+        ],
+        "headerIds": [
+          "8699819713",
+          "8700287136",
+          "8700643559",
+          "8700717009"
+        ],
+        "possibleClockIds": [
+          "8699819713",
+          "8700062110",
+          "8700287136"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 7
+      }
+    },
+    {
+      "seriesId": "1067332",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8701415358",
+        "8701495156"
+      ],
+      "pending": [
+        "8701415358",
+        "8701495156"
+      ],
+      "buildHypothesis": "6714",
+      "observedTargetBuilds": {
+        "8701415358": null,
+        "8701495156": null
+      },
+      "earliestTargetAtUs": "1771755934000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8701495156"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 16,
+      "trial": null
+    },
+    {
+      "seriesId": "1067405",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8701666212",
+        "8701817219"
+      ],
+      "pending": [
+        "8701666212",
+        "8701817219"
+      ],
+      "buildHypothesis": "6714",
+      "observedTargetBuilds": {
+        "8701666212": null,
+        "8701817219": null
+      },
+      "earliestTargetAtUs": "1771766698000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8701666212",
+        "8701817219"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 18,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8700062110",
+          "8701495156"
+        ],
+        "headerIds": [
+          "8701495156",
+          "8701666212",
+          "8701817219"
+        ],
+        "possibleClockIds": [
+          "8700062110",
+          "8701495156"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 5
+      }
+    },
+    {
+      "seriesId": "1067502",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8701978003",
+        "8702081221"
+      ],
+      "pending": [
+        "8701978003",
+        "8702081221"
+      ],
+      "buildHypothesis": "6714",
+      "observedTargetBuilds": {
+        "8701978003": null,
+        "8702081221": null
+      },
+      "earliestTargetAtUs": "1771777800000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8702081221"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 20,
+      "trial": null
+    },
+    {
+      "seriesId": "1067597",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8702232936",
+        "8702331491"
+      ],
+      "pending": [
+        "8702232936",
+        "8702331491"
+      ],
+      "buildHypothesis": "6714",
+      "observedTargetBuilds": {
+        "8702232936": null,
+        "8702331491": null
+      },
+      "earliestTargetAtUs": "1771788304000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8702232936",
+        "8702331491"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 22,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8698660679",
+          "8698904895",
+          "8700166436"
+        ],
+        "headerIds": [
+          "8698660679",
+          "8698904895",
+          "8700166436",
+          "8702232936",
+          "8702331491"
+        ],
+        "possibleClockIds": [
+          "8698660679",
+          "8698904895",
+          "8700166436"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1067829",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8702997623",
+        "8703101544"
+      ],
+      "pending": [
+        "8702997623",
+        "8703101544"
+      ],
+      "buildHypothesis": "6714",
+      "observedTargetBuilds": {
+        "8702997623": null,
+        "8703101544": null
+      },
+      "earliestTargetAtUs": "1771842851000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8702997623",
+        "8703101544"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 24,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8698613744",
+          "8698668899",
+          "8701978003"
+        ],
+        "headerIds": [
+          "8698613744",
+          "8698668899",
+          "8701978003",
+          "8702997623",
+          "8703101544"
+        ],
+        "possibleClockIds": [
+          "8698613744",
+          "8698668899",
+          "8701978003"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1067856",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8703243107",
+        "8703354577"
+      ],
+      "pending": [
+        "8703243107",
+        "8703354577"
+      ],
+      "buildHypothesis": "6714",
+      "observedTargetBuilds": {
+        "8703243107": null,
+        "8703354577": null
+      },
+      "earliestTargetAtUs": "1771853095000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8703243107"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 26,
+      "trial": null
+    },
+    {
+      "seriesId": "1067901",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8703518862",
+        "8703596234",
+        "8703682176"
+      ],
+      "pending": [
+        "8703518862",
+        "8703596234",
+        "8703682176"
+      ],
+      "buildHypothesis": "6714",
+      "observedTargetBuilds": {
+        "8703518862": null,
+        "8703596234": null,
+        "8703682176": null
+      },
+      "earliestTargetAtUs": "1771863986000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8703518862",
+        "8703596234",
+        "8703682176"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 28,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8698630441",
+          "8698904895",
+          "8700062110"
+        ],
+        "headerIds": [
+          "8698630441",
+          "8698904895",
+          "8703518862",
+          "8703596234",
+          "8703682176"
+        ],
+        "possibleClockIds": [
+          "8698630441",
+          "8698904895",
+          "8700062110"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1067962",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8703811606",
+        "8703862527"
+      ],
+      "pending": [
+        "8703811606",
+        "8703862527"
+      ],
+      "buildHypothesis": "6714",
+      "observedTargetBuilds": {
+        "8703811606": null,
+        "8703862527": "6714"
+      },
+      "earliestTargetAtUs": "1771878120000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8703811606",
+        "8703862527"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 31,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8701415358",
+          "8702232936"
+        ],
+        "headerIds": [
+          "8701415358",
+          "8702232936",
+          "8703811606"
+        ],
+        "possibleClockIds": [
+          "8701415358",
+          "8702232936"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 5
+      }
+    },
+    {
+      "seriesId": "1068571",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8706467498",
+        "8706520721",
+        "8706561733"
+      ],
+      "pending": [
+        "8706467498",
+        "8706520721",
+        "8706561733"
+      ],
+      "buildHypothesis": "6716",
+      "observedTargetBuilds": {
+        "8706467498": null,
+        "8706520721": null,
+        "8706561733": null
+      },
+      "earliestTargetAtUs": "1772052841000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1068706",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8706982309",
+        "8707039268",
+        "8707134142"
+      ],
+      "pending": [
+        "8706982309",
+        "8707039268",
+        "8707134142"
+      ],
+      "buildHypothesis": "6716",
+      "observedTargetBuilds": {
+        "8706982309": null,
+        "8707039268": null,
+        "8707134142": null
+      },
+      "earliestTargetAtUs": "1772101496000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8707039268"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 3,
+      "trial": null
+    },
+    {
+      "seriesId": "1068739",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8707250597",
+        "8707360093",
+        "8707467954"
+      ],
+      "pending": [
+        "8707250597",
+        "8707360093",
+        "8707467954"
+      ],
+      "buildHypothesis": "6716",
+      "observedTargetBuilds": {
+        "8707250597": null,
+        "8707360093": null,
+        "8707467954": null
+      },
+      "earliestTargetAtUs": "1772114637000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8707467954"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 6,
+      "trial": null
+    },
+    {
+      "seriesId": "1068888",
+      "providerLeagueId": "19269",
+      "event": "DreamLeague Season 28",
+      "bestOf": 3,
+      "targets": [
+        "8707822522",
+        "8707867898",
+        "8707906607"
+      ],
+      "pending": [
+        "8707822522",
+        "8707867898",
+        "8707906607"
+      ],
+      "buildHypothesis": "6716",
+      "observedTargetBuilds": {
+        "8707822522": null,
+        "8707867898": null,
+        "8707906607": null
+      },
+      "earliestTargetAtUs": "1772142720000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8707867898"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 9,
+      "trial": null
+    },
+    {
+      "seriesId": "1073207",
+      "providerLeagueId": "19435",
+      "event": "PGL Wallachia 2026 Season 7",
+      "bestOf": 3,
+      "targets": [
+        "8724376776",
+        "8724410677",
+        "8724456836"
+      ],
+      "pending": [
+        "8724376776",
+        "8724410677",
+        "8724456836"
+      ],
+      "buildHypothesis": "6721",
+      "observedTargetBuilds": {
+        "8724376776": null,
+        "8724410677": null,
+        "8724456836": null
+      },
+      "earliestTargetAtUs": "1773216037000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1073226",
+      "providerLeagueId": "19435",
+      "event": "PGL Wallachia 2026 Season 7",
+      "bestOf": 3,
+      "targets": [
+        "8724530876",
+        "8724596548"
+      ],
+      "pending": [
+        "8724530876",
+        "8724596548"
+      ],
+      "buildHypothesis": "6721",
+      "observedTargetBuilds": {
+        "8724530876": "6721",
+        "8724596548": "6721"
+      },
+      "earliestTargetAtUs": "1773228509000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 3,
+      "trial": null
+    },
+    {
+      "seriesId": "1073262",
+      "providerLeagueId": "19435",
+      "event": "PGL Wallachia 2026 Season 7",
+      "bestOf": 3,
+      "targets": [
+        "8724677097",
+        "8724788453",
+        "8724909631"
+      ],
+      "pending": [
+        "8724677097",
+        "8724788453",
+        "8724909631"
+      ],
+      "buildHypothesis": "6721",
+      "observedTargetBuilds": {
+        "8724677097": null,
+        "8724788453": null,
+        "8724909631": null
+      },
+      "earliestTargetAtUs": "1773236182000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 5,
+      "trial": null
+    },
+    {
+      "seriesId": "1073495",
+      "providerLeagueId": "19435",
+      "event": "PGL Wallachia 2026 Season 7",
+      "bestOf": 3,
+      "targets": [
+        "8725587289",
+        "8725631999"
+      ],
+      "pending": [
+        "8725587289",
+        "8725631999"
+      ],
+      "buildHypothesis": "6722",
+      "observedTargetBuilds": {
+        "8725587289": null,
+        "8725631999": null
+      },
+      "earliestTargetAtUs": "1773302513000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1073507",
+      "providerLeagueId": "19435",
+      "event": "PGL Wallachia 2026 Season 7",
+      "bestOf": 3,
+      "targets": [
+        "8725691886",
+        "8725754719"
+      ],
+      "pending": [
+        "8725691886",
+        "8725754719"
+      ],
+      "buildHypothesis": "6722",
+      "observedTargetBuilds": {
+        "8725691886": "6722",
+        "8725754719": null
+      },
+      "earliestTargetAtUs": "1773311072000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 2,
+      "trial": null
+    },
+    {
+      "seriesId": "1073540",
+      "providerLeagueId": "19435",
+      "event": "PGL Wallachia 2026 Season 7",
+      "bestOf": 3,
+      "targets": [
+        "8725859222",
+        "8725948543",
+        "8726072029"
+      ],
+      "pending": [
+        "8725859222",
+        "8725948543",
+        "8726072029"
+      ],
+      "buildHypothesis": "6722",
+      "observedTargetBuilds": {
+        "8725859222": null,
+        "8725948543": null,
+        "8726072029": null
+      },
+      "earliestTargetAtUs": "1773320996000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 4,
+      "trial": null
+    },
+    {
+      "seriesId": "1073594",
+      "providerLeagueId": "19435",
+      "event": "PGL Wallachia 2026 Season 7",
+      "bestOf": 3,
+      "targets": [
+        "8726165528",
+        "8726240884",
+        "8726310679"
+      ],
+      "pending": [
+        "8726165528",
+        "8726240884",
+        "8726310679"
+      ],
+      "buildHypothesis": "6722",
+      "observedTargetBuilds": {
+        "8726165528": null,
+        "8726240884": null,
+        "8726310679": null
+      },
+      "earliestTargetAtUs": "1773334491000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 7,
+      "trial": null
+    },
+    {
+      "seriesId": "1078867",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 2,
+      "targets": [
+        "8743150101",
+        "8743239684"
+      ],
+      "pending": [
+        "8743150101",
+        "8743239684"
+      ],
+      "buildHypothesis": "6734",
+      "observedTargetBuilds": {
+        "8743150101": null,
+        "8743239684": null
+      },
+      "earliestTargetAtUs": "1774440000000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1078868",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 2,
+      "targets": [
+        "8743150103",
+        "8743259155"
+      ],
+      "pending": [
+        "8743150103",
+        "8743259155"
+      ],
+      "buildHypothesis": "6734",
+      "observedTargetBuilds": {
+        "8743150103": null,
+        "8743259155": null
+      },
+      "earliestTargetAtUs": "1774439995000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1078869",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 2,
+      "targets": [
+        "8743150168",
+        "8743236667"
+      ],
+      "pending": [
+        "8743150168",
+        "8743236667"
+      ],
+      "buildHypothesis": "6734",
+      "observedTargetBuilds": {
+        "8743150168": null,
+        "8743236667": null
+      },
+      "earliestTargetAtUs": "1774440000000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1078870",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 2,
+      "targets": [
+        "8743150184",
+        "8743235152"
+      ],
+      "pending": [
+        "8743150184",
+        "8743235152"
+      ],
+      "buildHypothesis": "6734",
+      "observedTargetBuilds": {
+        "8743150184": null,
+        "8743235152": null
+      },
+      "earliestTargetAtUs": "1774440000000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1078930",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 2,
+      "targets": [
+        "8743439140",
+        "8743545122"
+      ],
+      "pending": [
+        "8743439140",
+        "8743545122"
+      ],
+      "buildHypothesis": "6734",
+      "observedTargetBuilds": {
+        "8743439140": null,
+        "8743545122": null
+      },
+      "earliestTargetAtUs": "1774451334000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 8,
+      "trial": null
+    },
+    {
+      "seriesId": "1078931",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 2,
+      "targets": [
+        "8743439271",
+        "8743555498"
+      ],
+      "pending": [
+        "8743439271",
+        "8743555498"
+      ],
+      "buildHypothesis": "6734",
+      "observedTargetBuilds": {
+        "8743439271": null,
+        "8743555498": null
+      },
+      "earliestTargetAtUs": "1774451339000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8743555498"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 8,
+      "trial": null
+    },
+    {
+      "seriesId": "1078932",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 2,
+      "targets": [
+        "8743439281",
+        "8743542356"
+      ],
+      "pending": [
+        "8743439281",
+        "8743542356"
+      ],
+      "buildHypothesis": "6734",
+      "observedTargetBuilds": {
+        "8743439281": null,
+        "8743542356": null
+      },
+      "earliestTargetAtUs": "1774451340000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8743439281"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 8,
+      "trial": null
+    },
+    {
+      "seriesId": "1078933",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 2,
+      "targets": [
+        "8743439283",
+        "8743561222"
+      ],
+      "pending": [
+        "8743439283",
+        "8743561222"
+      ],
+      "buildHypothesis": "6734",
+      "observedTargetBuilds": {
+        "8743439283": null,
+        "8743561222": null
+      },
+      "earliestTargetAtUs": "1774451340000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 8,
+      "trial": null
+    },
+    {
+      "seriesId": "1078975",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 1,
+      "targets": [
+        "8743688613"
+      ],
+      "pending": [
+        "8743688613"
+      ],
+      "buildHypothesis": "6734",
+      "observedTargetBuilds": {
+        "8743688613": null
+      },
+      "earliestTargetAtUs": "1774461837000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8743688613"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 16,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8743150184",
+          "8743150168",
+          "8743239684"
+        ],
+        "headerIds": [
+          "8743150168",
+          "8743150184",
+          "8743239684",
+          "8743688613"
+        ],
+        "possibleClockIds": [
+          "8743150168",
+          "8743150184",
+          "8743239684"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 7
+      }
+    },
+    {
+      "seriesId": "1079023",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 1,
+      "targets": [
+        "8743783853"
+      ],
+      "pending": [
+        "8743783853"
+      ],
+      "buildHypothesis": "6734",
+      "observedTargetBuilds": {
+        "8743783853": "6734"
+      },
+      "earliestTargetAtUs": "1774466574000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 17,
+      "trial": null
+    },
+    {
+      "seriesId": "1079210",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 3,
+      "targets": [
+        "8744516025",
+        "8744628933",
+        "8744743926"
+      ],
+      "pending": [
+        "8744516025",
+        "8744628933",
+        "8744743926"
+      ],
+      "buildHypothesis": "6734",
+      "observedTargetBuilds": {
+        "8744516025": null,
+        "8744628933": null,
+        "8744743926": null
+      },
+      "earliestTargetAtUs": "1774526400000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8744516025",
+        "8744743926"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 18,
+      "trial": null
+    },
+    {
+      "seriesId": "1079294",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 3,
+      "targets": [
+        "8744876410",
+        "8744971178",
+        "8745090204"
+      ],
+      "pending": [
+        "8744876410",
+        "8744971178",
+        "8745090204"
+      ],
+      "buildHypothesis": "6734",
+      "observedTargetBuilds": {
+        "8744876410": null,
+        "8744971178": null,
+        "8745090204": null
+      },
+      "earliestTargetAtUs": "1774541280000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8744876410",
+        "8745090204"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 21,
+      "trial": null
+    },
+    {
+      "seriesId": "1079559",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 3,
+      "targets": [
+        "8745834843",
+        "8745947296",
+        "8746052384"
+      ],
+      "pending": [
+        "8745834843",
+        "8745947296",
+        "8746052384"
+      ],
+      "buildHypothesis": "6744",
+      "observedTargetBuilds": {
+        "8745834843": null,
+        "8745947296": null,
+        "8746052384": null
+      },
+      "earliestTargetAtUs": "1774612799000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1079664",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 3,
+      "targets": [
+        "8746216605",
+        "8746313247"
+      ],
+      "pending": [
+        "8746216605",
+        "8746313247"
+      ],
+      "buildHypothesis": "6744",
+      "observedTargetBuilds": {
+        "8746216605": null,
+        "8746313247": null
+      },
+      "earliestTargetAtUs": "1774627300000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 3,
+      "trial": null
+    },
+    {
+      "seriesId": "1079736",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 3,
+      "targets": [
+        "8746446635",
+        "8746557862",
+        "8746649774"
+      ],
+      "pending": [
+        "8746446635",
+        "8746557862",
+        "8746649774"
+      ],
+      "buildHypothesis": "6744",
+      "observedTargetBuilds": {
+        "8746446635": null,
+        "8746557862": null,
+        "8746649774": null
+      },
+      "earliestTargetAtUs": "1774638306000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8746649774"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 5,
+      "trial": null
+    },
+    {
+      "seriesId": "1079981",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 3,
+      "targets": [
+        "8747354565",
+        "8747486863"
+      ],
+      "pending": [
+        "8747354565",
+        "8747486863"
+      ],
+      "buildHypothesis": "6744",
+      "observedTargetBuilds": {
+        "8747354565": null,
+        "8747486863": null
+      },
+      "earliestTargetAtUs": "1774699178000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 8,
+      "trial": null
+    },
+    {
+      "seriesId": "1080194",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 3,
+      "targets": [
+        "8748008577",
+        "8748080084",
+        "8748176080"
+      ],
+      "pending": [
+        "8748008577",
+        "8748080084",
+        "8748176080"
+      ],
+      "buildHypothesis": "6744",
+      "observedTargetBuilds": {
+        "8748008577": null,
+        "8748080084": "6744",
+        "8748176080": null
+      },
+      "earliestTargetAtUs": "1774724358000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8748008577",
+        "8748080084"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 10,
+      "trial": null
+    },
+    {
+      "seriesId": "1080439",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 3,
+      "targets": [
+        "8748904227",
+        "8748993377",
+        "8749102310"
+      ],
+      "pending": [
+        "8748904227",
+        "8748993377",
+        "8749102310"
+      ],
+      "buildHypothesis": "6747",
+      "observedTargetBuilds": {
+        "8748904227": null,
+        "8748993377": null,
+        "8749102310": null
+      },
+      "earliestTargetAtUs": "1774782280000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1080543",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 5,
+      "targets": [
+        "8749290937",
+        "8749401157",
+        "8749533801",
+        "8749655300"
+      ],
+      "pending": [
+        "8749290937",
+        "8749401157",
+        "8749533801",
+        "8749655300"
+      ],
+      "buildHypothesis": "6747",
+      "observedTargetBuilds": {
+        "8749290937": "6747",
+        "8749401157": "6747",
+        "8749533801": "6747",
+        "8749655300": "6747"
+      },
+      "earliestTargetAtUs": "1774797535000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8749533801"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 3,
+      "trial": null
+    },
+    {
+      "seriesId": "1087647",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8775954888",
+        "8776019262"
+      ],
+      "pending": [
+        "8775954888",
+        "8776019262"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8775954888": null,
+        "8776019262": null
+      },
+      "earliestTargetAtUs": "1776495608000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1087705",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8776077999",
+        "8776157596",
+        "8776236178"
+      ],
+      "pending": [
+        "8776077999",
+        "8776157596",
+        "8776236178"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8776077999": null,
+        "8776157596": null,
+        "8776236178": null
+      },
+      "earliestTargetAtUs": "1776503726000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 2,
+      "trial": null
+    },
+    {
+      "seriesId": "1087742",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8776170934",
+        "8776238601",
+        "8776302295"
+      ],
+      "pending": [
+        "8776170934",
+        "8776238601",
+        "8776302295"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8776170934": null,
+        "8776238601": null,
+        "8776302295": null
+      },
+      "earliestTargetAtUs": "1776508741000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8776238601"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 3,
+      "trial": null
+    },
+    {
+      "seriesId": "1087835",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8776345901",
+        "8776432038"
+      ],
+      "pending": [
+        "8776345901",
+        "8776432038"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8776345901": null,
+        "8776432038": null
+      },
+      "earliestTargetAtUs": "1776517824000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 8,
+      "trial": null
+    },
+    {
+      "seriesId": "1087846",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8776380784",
+        "8776484403"
+      ],
+      "pending": [
+        "8776380784",
+        "8776484403"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8776380784": null,
+        "8776484403": null
+      },
+      "earliestTargetAtUs": "1776519291000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8776380784",
+        "8776484403"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 8,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8776157596",
+          "8776170934"
+        ],
+        "headerIds": [
+          "8776157596",
+          "8776170934",
+          "8776380784",
+          "8776484403"
+        ],
+        "possibleClockIds": [
+          "8776157596",
+          "8776170934"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1087903",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8776543835",
+        "8776664516"
+      ],
+      "pending": [
+        "8776543835",
+        "8776664516"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8776543835": null,
+        "8776664516": null
+      },
+      "earliestTargetAtUs": "1776525300000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8776664516"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 11,
+      "trial": null
+    },
+    {
+      "seriesId": "1087922",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8776583882",
+        "8776679266",
+        "8776815882"
+      ],
+      "pending": [
+        "8776583882",
+        "8776679266",
+        "8776815882"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8776583882": null,
+        "8776679266": null,
+        "8776815882": null
+      },
+      "earliestTargetAtUs": "1776526928000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 12,
+      "trial": null
+    },
+    {
+      "seriesId": "1088181",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8777432261",
+        "8777495739",
+        "8777560892"
+      ],
+      "pending": [
+        "8777432261",
+        "8777495739",
+        "8777560892"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8777432261": null,
+        "8777495739": null,
+        "8777560892": null
+      },
+      "earliestTargetAtUs": "1776582002000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8777432261",
+        "8777495739",
+        "8777560892"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 17,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8776170934",
+          "8776664516"
+        ],
+        "headerIds": [
+          "8776170934",
+          "8776664516",
+          "8777432261",
+          "8777495739",
+          "8777560892"
+        ],
+        "possibleClockIds": [
+          "8776170934",
+          "8776664516"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 7
+      }
+    },
+    {
+      "seriesId": "1088182",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8777439091",
+        "8777492128",
+        "8777570720"
+      ],
+      "pending": [
+        "8777439091",
+        "8777492128",
+        "8777570720"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8777439091": null,
+        "8777492128": null,
+        "8777570720": null
+      },
+      "earliestTargetAtUs": "1776582163000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8777439091",
+        "8777492128",
+        "8777570720"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 17,
+      "trial": null
+    },
+    {
+      "seriesId": "1088250",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8777630244",
+        "8777714725"
+      ],
+      "pending": [
+        "8777630244",
+        "8777714725"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8777630244": null,
+        "8777714725": null
+      },
+      "earliestTargetAtUs": "1776593291000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 23,
+      "trial": null
+    },
+    {
+      "seriesId": "1088261",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8777652578",
+        "8777738576"
+      ],
+      "pending": [
+        "8777652578",
+        "8777738576"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8777652578": null,
+        "8777738576": null
+      },
+      "earliestTargetAtUs": "1776594356000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8777652578",
+        "8777738576"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 23,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8776170934",
+          "8776302295",
+          "8776679266"
+        ],
+        "headerIds": [
+          "8776170934",
+          "8776302295",
+          "8776679266",
+          "8777652578",
+          "8777738576"
+        ],
+        "possibleClockIds": [
+          "8776170934",
+          "8776302295",
+          "8776679266"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1088332",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8777838108",
+        "8777955132"
+      ],
+      "pending": [
+        "8777838108",
+        "8777955132"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8777838108": null,
+        "8777955132": null
+      },
+      "earliestTargetAtUs": "1776602595000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8777838108",
+        "8777955132"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 27,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8776077999",
+          "8776583882",
+          "8777652578"
+        ],
+        "headerIds": [
+          "8776077999",
+          "8776583882",
+          "8777652578",
+          "8777838108",
+          "8777955132"
+        ],
+        "possibleClockIds": [
+          "8776077999",
+          "8776583882",
+          "8777652578"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1088426",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8778074211",
+        "8778168822",
+        "8778252071"
+      ],
+      "pending": [
+        "8778074211",
+        "8778168822",
+        "8778252071"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8778074211": null,
+        "8778168822": null,
+        "8778252071": null
+      },
+      "earliestTargetAtUs": "1776611521000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8778168822",
+        "8778252071"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 29,
+      "trial": null
+    },
+    {
+      "seriesId": "1088448",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8778162915",
+        "8778254726"
+      ],
+      "pending": [
+        "8778162915",
+        "8778254726"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8778162915": null,
+        "8778254726": null
+      },
+      "earliestTargetAtUs": "1776615058000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8778162915",
+        "8778254726"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 30,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8776302295",
+          "8776345901",
+          "8777630244"
+        ],
+        "headerIds": [
+          "8776302295",
+          "8776345901",
+          "8777630244",
+          "8778162915",
+          "8778254726"
+        ],
+        "possibleClockIds": [
+          "8776302295",
+          "8776345901",
+          "8777630244"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1088689",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8778849866",
+        "8778896415"
+      ],
+      "pending": [
+        "8778849866",
+        "8778896415"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8778849866": null,
+        "8778896415": null
+      },
+      "earliestTargetAtUs": "1776668409000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8778849866",
+        "8778896415"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 34,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8776484403",
+          "8776543835"
+        ],
+        "headerIds": [
+          "8776484403",
+          "8776543835",
+          "8778849866",
+          "8778896415"
+        ],
+        "possibleClockIds": [
+          "8776484403",
+          "8776543835"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1088690",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8778849893",
+        "8778912772",
+        "8778960929"
+      ],
+      "pending": [
+        "8778849893",
+        "8778912772",
+        "8778960929"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8778849893": null,
+        "8778912772": null,
+        "8778960929": null
+      },
+      "earliestTargetAtUs": "1776668469000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8778849893",
+        "8778912772",
+        "8778960929"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 34,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8776019262",
+          "8776583882",
+          "8777439091"
+        ],
+        "headerIds": [
+          "8776019262",
+          "8776583882",
+          "8777439091",
+          "8778849893",
+          "8778912772",
+          "8778960929"
+        ],
+        "possibleClockIds": [
+          "8776019262",
+          "8776583882",
+          "8777439091"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 9
+      }
+    },
+    {
+      "seriesId": "1088700",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8778945001",
+        "8779006190"
+      ],
+      "pending": [
+        "8778945001",
+        "8779006190"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8778945001": null,
+        "8779006190": "6772"
+      },
+      "earliestTargetAtUs": "1776677162000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8778945001",
+        "8779006190"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 38,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8776077999",
+          "8776236178"
+        ],
+        "headerIds": [
+          "8776077999",
+          "8776236178",
+          "8778945001"
+        ],
+        "possibleClockIds": [
+          "8776077999",
+          "8776236178"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 5
+      }
+    },
+    {
+      "seriesId": "1088705",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8779004984",
+        "8779057857",
+        "8779123262"
+      ],
+      "pending": [
+        "8779004984",
+        "8779057857",
+        "8779123262"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8779004984": null,
+        "8779057857": null,
+        "8779123262": null
+      },
+      "earliestTargetAtUs": "1776681667000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8779004984",
+        "8779057857",
+        "8779123262"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 40,
+      "trial": null
+    },
+    {
+      "seriesId": "1088713",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8779067796",
+        "8779155491",
+        "8779265864"
+      ],
+      "pending": [
+        "8779067796",
+        "8779155491",
+        "8779265864"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8779067796": null,
+        "8779155491": null,
+        "8779265864": null
+      },
+      "earliestTargetAtUs": "1776685722000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8779155491",
+        "8779265864"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 42,
+      "trial": null
+    },
+    {
+      "seriesId": "1088764",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8779214847",
+        "8779297009",
+        "8779396380"
+      ],
+      "pending": [
+        "8779214847",
+        "8779297009",
+        "8779396380"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8779214847": null,
+        "8779297009": null,
+        "8779396380": null
+      },
+      "earliestTargetAtUs": "1776692838000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8779214847",
+        "8779297009",
+        "8779396380"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 45,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8776302295",
+          "8776432038",
+          "8777495739"
+        ],
+        "headerIds": [
+          "8776302295",
+          "8776432038",
+          "8777495739",
+          "8779214847",
+          "8779297009",
+          "8779396380"
+        ],
+        "possibleClockIds": [
+          "8776302295",
+          "8776432038",
+          "8777495739"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 9
+      }
+    },
+    {
+      "seriesId": "1088795",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8779372774",
+        "8779478244",
+        "8779581832"
+      ],
+      "pending": [
+        "8779372774",
+        "8779478244",
+        "8779581832"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8779372774": null,
+        "8779478244": null,
+        "8779581832": null
+      },
+      "earliestTargetAtUs": "1776699363000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8779372774",
+        "8779478244",
+        "8779581832"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 49,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8776345901",
+          "8777630244",
+          "8778945001"
+        ],
+        "headerIds": [
+          "8776345901",
+          "8777630244",
+          "8778945001",
+          "8779372774",
+          "8779478244",
+          "8779581832"
+        ],
+        "possibleClockIds": [
+          "8776345901",
+          "8777630244",
+          "8778945001"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 9
+      }
+    },
+    {
+      "seriesId": "1088822",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8779491334",
+        "8779574003",
+        "8779658823"
+      ],
+      "pending": [
+        "8779491334",
+        "8779574003",
+        "8779658823"
+      ],
+      "buildHypothesis": "6772",
+      "observedTargetBuilds": {
+        "8779491334": null,
+        "8779574003": null,
+        "8779658823": null
+      },
+      "earliestTargetAtUs": "1776704839000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8779491334",
+        "8779574003",
+        "8779658823"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 51,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8776019262",
+          "8776157596",
+          "8779006190"
+        ],
+        "headerIds": [
+          "8776019262",
+          "8776157596",
+          "8779491334",
+          "8779574003",
+          "8779658823"
+        ],
+        "possibleClockIds": [
+          "8776019262",
+          "8776157596",
+          "8779006190"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1089008",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8780072726",
+        "8780111494"
+      ],
+      "pending": [
+        "8780072726",
+        "8780111494"
+      ],
+      "buildHypothesis": "6773",
+      "observedTargetBuilds": {
+        "8780072726": null,
+        "8780111494": null
+      },
+      "earliestTargetAtUs": "1776754804000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1089009",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8780072753",
+        "8780111466",
+        "8780164509"
+      ],
+      "pending": [
+        "8780072753",
+        "8780111466",
+        "8780164509"
+      ],
+      "buildHypothesis": "6773",
+      "observedTargetBuilds": {
+        "8780072753": null,
+        "8780111466": null,
+        "8780164509": null
+      },
+      "earliestTargetAtUs": "1776754815000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1089026",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8780159415",
+        "8780224945"
+      ],
+      "pending": [
+        "8780159415",
+        "8780224945"
+      ],
+      "buildHypothesis": "6773",
+      "observedTargetBuilds": {
+        "8780159415": "6773",
+        "8780224945": "6773"
+      },
+      "earliestTargetAtUs": "1776762566000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8780224945"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 4,
+      "trial": null
+    },
+    {
+      "seriesId": "1089031",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8780212309",
+        "8780270320"
+      ],
+      "pending": [
+        "8780212309",
+        "8780270320"
+      ],
+      "buildHypothesis": "6773",
+      "observedTargetBuilds": {
+        "8780212309": null,
+        "8780270320": null
+      },
+      "earliestTargetAtUs": "1776766835000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 6,
+      "trial": null
+    },
+    {
+      "seriesId": "1089042",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8780302268",
+        "8780381253",
+        "8780454747"
+      ],
+      "pending": [
+        "8780302268",
+        "8780381253",
+        "8780454747"
+      ],
+      "buildHypothesis": "6773",
+      "observedTargetBuilds": {
+        "8780302268": null,
+        "8780381253": null,
+        "8780454747": null
+      },
+      "earliestTargetAtUs": "1776772324000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8780381253"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 8,
+      "trial": null
+    },
+    {
+      "seriesId": "1089057",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8780342142",
+        "8780428772",
+        "8780527869"
+      ],
+      "pending": [
+        "8780342142",
+        "8780428772",
+        "8780527869"
+      ],
+      "buildHypothesis": "6773",
+      "observedTargetBuilds": {
+        "8780342142": null,
+        "8780428772": null,
+        "8780527869": null
+      },
+      "earliestTargetAtUs": "1776774388000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8780428772",
+        "8780527869"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 9,
+      "trial": null
+    },
+    {
+      "seriesId": "1089356",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8781318601",
+        "8781366014"
+      ],
+      "pending": [
+        "8781318601",
+        "8781366014"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8781318601": null,
+        "8781366014": null
+      },
+      "earliestTargetAtUs": "1776841306000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "1089375",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8781428124",
+        "8781484100",
+        "8781560526"
+      ],
+      "pending": [
+        "8781428124",
+        "8781484100",
+        "8781560526"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8781428124": null,
+        "8781484100": null,
+        "8781560526": null
+      },
+      "earliestTargetAtUs": "1776850978000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8781428124"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 2,
+      "trial": null
+    },
+    {
+      "seriesId": "1089448",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8781669218",
+        "8781808385"
+      ],
+      "pending": [
+        "8781669218",
+        "8781808385"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8781669218": "6774",
+        "8781808385": "6774"
+      },
+      "earliestTargetAtUs": "1776865170000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 5,
+      "trial": null
+    },
+    {
+      "seriesId": "1089710",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8782527726",
+        "8782581053",
+        "8782625329"
+      ],
+      "pending": [
+        "8782527726",
+        "8782581053",
+        "8782625329"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8782527726": null,
+        "8782581053": null,
+        "8782625329": null
+      },
+      "earliestTargetAtUs": "1776927601000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8782625329"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 7,
+      "trial": null
+    },
+    {
+      "seriesId": "1089731",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8782678248",
+        "8782750796"
+      ],
+      "pending": [
+        "8782678248",
+        "8782750796"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8782678248": null,
+        "8782750796": null
+      },
+      "earliestTargetAtUs": "1776939930000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8782750796"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 10,
+      "trial": null
+    },
+    {
+      "seriesId": "1089794",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8782870472",
+        "8783006717"
+      ],
+      "pending": [
+        "8782870472",
+        "8783006717"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8782870472": "6774",
+        "8783006717": "6774"
+      },
+      "earliestTargetAtUs": "1776950571000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8782870472",
+        "8783006717"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 12,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8781318601",
+          "8781366014",
+          "8781808385"
+        ],
+        "headerIds": [
+          "8781318601",
+          "8781366014"
+        ],
+        "possibleClockIds": [
+          "8781318601",
+          "8781366014",
+          "8781808385"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 5
+      }
+    },
+    {
+      "seriesId": "1089841",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8783105237",
+        "8783198427"
+      ],
+      "pending": [
+        "8783105237",
+        "8783198427"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8783105237": null,
+        "8783198427": null
+      },
+      "earliestTargetAtUs": "1776960308000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8783105237"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 14,
+      "trial": null
+    },
+    {
+      "seriesId": "1090031",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8783810675",
+        "8783863589",
+        "8783919534"
+      ],
+      "pending": [
+        "8783810675",
+        "8783863589",
+        "8783919534"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8783810675": null,
+        "8783863589": null,
+        "8783919534": null
+      },
+      "earliestTargetAtUs": "1777014036000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8783810675",
+        "8783863589",
+        "8783919534"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 16,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8782678248",
+          "8783006717"
+        ],
+        "headerIds": [
+          "8782678248",
+          "8783810675",
+          "8783863589",
+          "8783919534"
+        ],
+        "possibleClockIds": [
+          "8782678248",
+          "8783006717"
+        ],
+        "missingLocatorIds": [
+          "8783810675"
+        ],
+        "sourceChecks": 7
+      }
+    },
+    {
+      "seriesId": "1090061",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8783980542",
+        "8784047386"
+      ],
+      "pending": [
+        "8783980542",
+        "8784047386"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8783980542": null,
+        "8784047386": null
+      },
+      "earliestTargetAtUs": "1777027521000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8783980542",
+        "8784047386"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 19,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8781669218",
+          "8782870472"
+        ],
+        "headerIds": [
+          "8783980542",
+          "8784047386"
+        ],
+        "possibleClockIds": [
+          "8781669218",
+          "8782870472"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 4
+      }
+    },
+    {
+      "seriesId": "1090104",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8784176993",
+        "8784255815",
+        "8784373796"
+      ],
+      "pending": [
+        "8784176993",
+        "8784255815",
+        "8784373796"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8784176993": null,
+        "8784255815": null,
+        "8784373796": null
+      },
+      "earliestTargetAtUs": "1777037977000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8784176993",
+        "8784255815",
+        "8784373796"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 21,
+      "trial": null
+    },
+    {
+      "seriesId": "1090197",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8784508335",
+        "8784597508",
+        "8784700248"
+      ],
+      "pending": [
+        "8784508335",
+        "8784597508",
+        "8784700248"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8784508335": null,
+        "8784597508": null,
+        "8784700248": null
+      },
+      "earliestTargetAtUs": "1777051226000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8784508335",
+        "8784597508",
+        "8784700248"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 24,
+      "trial": null
+    },
+    {
+      "seriesId": "1090410",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8785243904",
+        "8785317017"
+      ],
+      "pending": [
+        "8785243904",
+        "8785317017"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8785243904": null,
+        "8785317017": null
+      },
+      "earliestTargetAtUs": "1777100408000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8785243904",
+        "8785317017"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 27,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8781366014"
+        ],
+        "headerIds": [
+          "8781366014",
+          "8785243904",
+          "8785317017"
+        ],
+        "possibleClockIds": [
+          "8781366014"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 4
+      }
+    },
+    {
+      "seriesId": "1090483",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8785399798",
+        "8785463098"
+      ],
+      "pending": [
+        "8785399798",
+        "8785463098"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8785399798": null,
+        "8785463098": null
+      },
+      "earliestTargetAtUs": "1777109627000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8785399798",
+        "8785463098"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 29,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8781366014",
+          "8781484100"
+        ],
+        "headerIds": [
+          "8781366014",
+          "8781484100",
+          "8785399798",
+          "8785463098"
+        ],
+        "possibleClockIds": [
+          "8781366014",
+          "8781484100"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1090580",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8785561247",
+        "8785712176",
+        "8785812275"
+      ],
+      "pending": [
+        "8785561247",
+        "8785712176",
+        "8785812275"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8785561247": null,
+        "8785712176": null,
+        "8785812275": null
+      },
+      "earliestTargetAtUs": "1777118800000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8785561247",
+        "8785712176",
+        "8785812275"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 31,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8781366014",
+          "8782750796",
+          "8782870472"
+        ],
+        "headerIds": [
+          "8781366014",
+          "8782750796",
+          "8785561247",
+          "8785712176",
+          "8785812275"
+        ],
+        "possibleClockIds": [
+          "8781366014",
+          "8782750796",
+          "8782870472"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 8
+      }
+    },
+    {
+      "seriesId": "1090780",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8785918300",
+        "8786038067",
+        "8786127499"
+      ],
+      "pending": [
+        "8785918300",
+        "8786038067",
+        "8786127499"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8785918300": null,
+        "8786038067": null,
+        "8786127499": null
+      },
+      "earliestTargetAtUs": "1777133418000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8785918300",
+        "8786038067",
+        "8786127499"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 34,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8781808385",
+          "8784047386"
+        ],
+        "headerIds": [
+          "8784047386",
+          "8785918300",
+          "8786038067",
+          "8786127499"
+        ],
+        "possibleClockIds": [
+          "8781808385",
+          "8784047386"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    },
+    {
+      "seriesId": "1091104",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 3,
+      "targets": [
+        "8786827560",
+        "8786902529"
+      ],
+      "pending": [
+        "8786827560",
+        "8786902529"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8786827560": null,
+        "8786902529": null
+      },
+      "earliestTargetAtUs": "1777191775000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8786827560",
+        "8786902529"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 37,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8781808385",
+          "8784255815"
+        ],
+        "headerIds": [
+          "8784255815",
+          "8786827560",
+          "8786902529"
+        ],
+        "possibleClockIds": [
+          "8781808385",
+          "8784255815"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 5
+      }
+    },
+    {
+      "seriesId": "1091202",
+      "providerLeagueId": "19543",
+      "event": "PGL Wallachia 2026 Season 8",
+      "bestOf": 5,
+      "targets": [
+        "8787054928",
+        "8787185127",
+        "8787299097"
+      ],
+      "pending": [
+        "8787054928",
+        "8787185127",
+        "8787299097"
+      ],
+      "buildHypothesis": "6774",
+      "observedTargetBuilds": {
+        "8787054928": null,
+        "8787185127": null,
+        "8787299097": null
+      },
+      "earliestTargetAtUs": "1777203256000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8787054928",
+        "8787185127",
+        "8787299097"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 39,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8785463098",
+          "8785561247"
+        ],
+        "headerIds": [
+          "8785463098",
+          "8785561247",
+          "8787054928",
+          "8787185127",
+          "8787299097"
+        ],
+        "possibleClockIds": [
+          "8785463098",
+          "8785561247"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 7
+      }
+    },
+    {
+      "seriesId": "952776",
+      "providerLeagueId": "17765",
+      "event": "DreamLeague Season 25 powered by Intel",
+      "bestOf": 3,
+      "targets": [
+        "8189952576",
+        "8190011384"
+      ],
+      "pending": [
+        "8189952576",
+        "8190011384"
+      ],
+      "buildHypothesis": "6334",
+      "observedTargetBuilds": {
+        "8189952576": "6334",
+        "8190011384": "6334"
+      },
+      "earliestTargetAtUs": "1740477334000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "952804",
+      "providerLeagueId": "17765",
+      "event": "DreamLeague Season 25 powered by Intel",
+      "bestOf": 3,
+      "targets": [
+        "8190194573",
+        "8190294076",
+        "8190432750"
+      ],
+      "pending": [
+        "8190194573",
+        "8190294076",
+        "8190432750"
+      ],
+      "buildHypothesis": "6334",
+      "observedTargetBuilds": {
+        "8190194573": null,
+        "8190294076": null,
+        "8190432750": null
+      },
+      "earliestTargetAtUs": "1740489901000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 2,
+      "trial": null
+    },
+    {
+      "seriesId": "952856",
+      "providerLeagueId": "17765",
+      "event": "DreamLeague Season 25 powered by Intel",
+      "bestOf": 3,
+      "targets": [
+        "8190531017",
+        "8190630231"
+      ],
+      "pending": [
+        "8190531017",
+        "8190630231"
+      ],
+      "buildHypothesis": "6334",
+      "observedTargetBuilds": {
+        "8190531017": null,
+        "8190630231": null
+      },
+      "earliestTargetAtUs": "1740503700000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 5,
+      "trial": null
+    },
+    {
+      "seriesId": "952910",
+      "providerLeagueId": "17765",
+      "event": "DreamLeague Season 25 powered by Intel",
+      "bestOf": 3,
+      "targets": [
+        "8190784614",
+        "8190845902"
+      ],
+      "pending": [
+        "8190784614",
+        "8190845902"
+      ],
+      "buildHypothesis": "6334",
+      "observedTargetBuilds": {
+        "8190784614": null,
+        "8190845902": null
+      },
+      "earliestTargetAtUs": "1740515100000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 7,
+      "trial": null
+    },
+    {
+      "seriesId": "953019",
+      "providerLeagueId": "17765",
+      "event": "DreamLeague Season 25 powered by Intel",
+      "bestOf": 3,
+      "targets": [
+        "8191296542",
+        "8191350491"
+      ],
+      "pending": [
+        "8191296542",
+        "8191350491"
+      ],
+      "buildHypothesis": "6335",
+      "observedTargetBuilds": {
+        "8191296542": null,
+        "8191350491": "6335"
+      },
+      "earliestTargetAtUs": "1740563700000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "953044",
+      "providerLeagueId": "17765",
+      "event": "DreamLeague Season 25 powered by Intel",
+      "bestOf": 3,
+      "targets": [
+        "8191531686",
+        "8191660167"
+      ],
+      "pending": [
+        "8191531686",
+        "8191660167"
+      ],
+      "buildHypothesis": "6335",
+      "observedTargetBuilds": {
+        "8191531686": null,
+        "8191660167": "6335"
+      },
+      "earliestTargetAtUs": "1740576300000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 2,
+      "trial": null
+    },
+    {
+      "seriesId": "953101",
+      "providerLeagueId": "17765",
+      "event": "DreamLeague Season 25 powered by Intel",
+      "bestOf": 3,
+      "targets": [
+        "8191838350",
+        "8191952054"
+      ],
+      "pending": [
+        "8191838350",
+        "8191952054"
+      ],
+      "buildHypothesis": "6335",
+      "observedTargetBuilds": {
+        "8191838350": null,
+        "8191952054": null
+      },
+      "earliestTargetAtUs": "1740588900000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 4,
+      "trial": null
+    },
+    {
+      "seriesId": "953172",
+      "providerLeagueId": "17765",
+      "event": "DreamLeague Season 25 powered by Intel",
+      "bestOf": 3,
+      "targets": [
+        "8192113171",
+        "8192174540"
+      ],
+      "pending": [
+        "8192113171",
+        "8192174540"
+      ],
+      "buildHypothesis": "6335",
+      "observedTargetBuilds": {
+        "8192113171": null,
+        "8192174540": null
+      },
+      "earliestTargetAtUs": "1740601501000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8192113171"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 6,
+      "trial": null
+    },
+    {
+      "seriesId": "953894",
+      "providerLeagueId": "17765",
+      "event": "DreamLeague Season 25 powered by Intel",
+      "bestOf": 3,
+      "targets": [
+        "8195843134",
+        "8196015197",
+        "8196103081"
+      ],
+      "pending": [
+        "8195843134",
+        "8196015197",
+        "8196103081"
+      ],
+      "buildHypothesis": "6339",
+      "observedTargetBuilds": {
+        "8195843134": "6339",
+        "8196015197": "6339",
+        "8196103081": "6339"
+      },
+      "earliestTargetAtUs": "1740837370000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 0,
+      "trial": null
+    },
+    {
+      "seriesId": "953997",
+      "providerLeagueId": "17765",
+      "event": "DreamLeague Season 25 powered by Intel",
+      "bestOf": 3,
+      "targets": [
+        "8196288391",
+        "8196380751",
+        "8196485303"
+      ],
+      "pending": [
+        "8196288391",
+        "8196380751",
+        "8196485303"
+      ],
+      "buildHypothesis": "6339",
+      "observedTargetBuilds": {
+        "8196288391": null,
+        "8196380751": null,
+        "8196485303": null
+      },
+      "earliestTargetAtUs": "1740854760000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 3,
+      "trial": null
+    },
+    {
+      "seriesId": "954165",
+      "providerLeagueId": "17765",
+      "event": "DreamLeague Season 25 powered by Intel",
+      "bestOf": 3,
+      "targets": [
+        "8197311299",
+        "8197456312"
+      ],
+      "pending": [
+        "8197311299",
+        "8197456312"
+      ],
+      "buildHypothesis": "6339",
+      "observedTargetBuilds": {
+        "8197311299": "6339",
+        "8197456312": "6339"
+      },
+      "earliestTargetAtUs": "1740916506000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8197311299"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 6,
+      "trial": null
+    }
+  ],
+  "trainingWholeSeries": {
+    "maps": 116,
+    "wholeSeries": 55
+  },
+  "strictEligibleMaps": 0,
+  "providerRequests": 0,
+  "trainingPerformed": false,
+  "deployable": false
+}

@@ -76,7 +76,7 @@ def profile_search_intervals(sources, latest):
     return intervals
 
 
-def rank(state, rows, builds, clocks, profiles, intervals, catalogue, archive_root):
+def rank(state, rows, builds, clocks, profiles, intervals, catalogue, archive_root, *, profile_gaps=None):
     sources = state['sources']
     maps = index(sources['history']['maps'])
     meta = index(sources['meta'])
@@ -138,25 +138,34 @@ def rank(state, rows, builds, clocks, profiles, intervals, catalogue, archive_ro
             continue
         sides = [[[p['heroId'] for p in row['players'] if (p['slot'] >= 128) == dire]
                   for dire in (False, True)] for row in pending]
-        if any(differences(profiles.get(build, {}), draft) is None for draft in sides):
+        profile_missing = any(differences(profiles.get(build, {}), draft) is None for draft in sides)
+        if profile_missing:
             excluded['missingClientProfile'] += 1
-            continue
+            if profile_gaps is None:
+                continue
         oldest = starts[ids[-1]] - lookback_us
         early_pool = (row for row in pool(build) if starts[row['matchId']] >= oldest)
         known, possible = possible_history(maps[ids[0]], early_pool, clocks, builds, build)
-        if not all(coverage(possible, target)['covered'] for target in pending):
-            excluded['insufficientPotentialHistory'] += 1
-            continue
-        trial = minimum_request_plan(pending, known, possible, builds, clocks, locator_missing)
-        if trial is None:
-            excluded['needsMoreSupplementalMaps'] += 1
-            continue
+        covered = [target['matchId'] for target in pending if coverage(possible, target)['covered']]
+        whole_history_possible = len(covered) == len(pending)
+        trial = (minimum_request_plan(pending, known, possible, builds, clocks, locator_missing)
+                 if whole_history_possible else None)
         event = events[meta[ids[0]]['leagueId']]
-        candidates.append(dict(seriesId=series['valveSeriesId'], providerLeagueId=event['providerLeagueId'],
-                               event=event['name'].strip(), bestOf=series['bestOf'], targets=ids,
-                               pending=[row['matchId'] for row in pending], buildHypothesis=build,
-                               observedTargetBuilds={mid: builds.get(mid) for mid in ids},
-                               earliestTargetAtUs=maps[ids[0]]['startedAtUs'], **trial))
+        series_row = dict(seriesId=series['valveSeriesId'], providerLeagueId=event['providerLeagueId'],
+                          event=event['name'].strip(), bestOf=series['bestOf'], targets=ids,
+                          pending=[row['matchId'] for row in pending], buildHypothesis=build,
+                          observedTargetBuilds={mid: builds.get(mid) for mid in ids},
+                          earliestTargetAtUs=maps[ids[0]]['startedAtUs'])
+        if profile_missing:
+            profile_gaps.append(dict(series_row, profileStatus='incompleteHeroes' if build in profiles else 'missingBuild',
+                                     potentialCoveredMaps=covered, confirmedHistoryCount=len(known),
+                                     potentialHistoryCount=len(possible), trial=trial))
+            continue
+        if trial is None:
+            reason = 'needsMoreSupplementalMaps' if whole_history_possible else 'insufficientPotentialHistory'
+            excluded[reason] += 1
+            continue
+        candidates.append(dict(series_row, **trial))
     require(len(groups) == sum(excluded.values()) + len(candidates), 'Training series denominator differs')
     candidates.sort(key=lambda row: (row['sourceChecks'], -len(row['pending']), int(row['earliestTargetAtUs']),
                                      row['providerLeagueId'], row['seriesId']))

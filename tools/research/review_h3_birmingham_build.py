@@ -55,7 +55,10 @@ def archived_replay_url(m, league_id=19422, *, archive_root=Path('.tools')):
         if not path.exists():
             continue
         row = json.loads(path.read_bytes())
-        obs = row.get('record',row)['observation']
+        record = row.get('record', row)
+        if record is None:
+            continue
+        obs = record['observation']
         if obs['source']['payloadSha256'] != m['receiptSha256']:
             continue
         source, payload = obs['source'], json.loads(obs['rawBody'])

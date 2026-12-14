@@ -9,7 +9,8 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
 import collect_h3_replay_batch as collector
-from plan_h3_training_follow_up import minimum_request_plan
+from plan_h3_training_follow_up import minimum_request_plan, rank
+from review_h3_birmingham_build import archived_replay_url, sha
 
 
 def match(mid, series, start):
@@ -222,6 +223,53 @@ class CollectionTest(unittest.TestCase):
 
 
 class TrainingPlanTest(unittest.TestCase):
+    def test_receipt_lookup_falls_back_when_collection_attempt_has_no_record(self):
+        url = 'http://replay1.valve.net/570/9_2.dem.bz2'
+        body = json.dumps(dict(match_id=9, series_id=7, leagueid=1, cluster=1, replay_salt=2, replay_url=url))
+        digest = sha(body.encode())
+        target = dict(matchId='9', seriesId='7', receiptSha256=digest)
+        source = dict(endpoint='/matches/9', provider='opendota', payloadSha256=digest)
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            attempt = root / 'v1-retest-collection-20261106/store/outcomes/map-9.1.json'
+            attempt.parent.mkdir(parents=True)
+            attempt.write_text('{"record":null}', encoding='utf8')
+            with self.assertRaisesRegex(ValueError, 'Missing pinned map receipt: 9'):
+                archived_replay_url(target, 1, archive_root=root)
+            saved = root / 'v1-historical-collection-20261106/store/records/map-9.json'
+            saved.parent.mkdir(parents=True)
+            saved.write_text(json.dumps(dict(observation=dict(source=source, rawBody=body))), encoding='utf8')
+            self.assertEqual(archived_replay_url(target, 1, archive_root=root), url)
+
+    def test_profile_gap_audit_requires_history_before_first_map_of_whole_series(self):
+        games = [match('1', 'history', 10), match('8', 'target', 30), match('9', 'target', 40)]
+        target_key = '["opendota","target"]'
+        state = dict(
+            sources=dict(history={'maps': games},
+                         meta=[dict(matchId=row['matchId'], leagueId='event') for row in games],
+                         rules={'history': {'lookbackDays': 90}},
+                         **{'wallachia-full-client': {'revisions': [], 'maps': []}}),
+            targets=[dict(window='train', series=target_key, id=mid) for mid in ['8', '9']],
+            membership={
+                '["opendota","history"]': dict(status='complete_map_list', sourceMapIds=['1']),
+                target_key: dict(status='complete_map_list', sourceMapIds=['8', '9'],
+                                 valveSeriesId='target', bestOf=2),
+            },
+        )
+        catalogue = {'events': [dict(leagueId='event', providerLeagueId='1', name='Fixture')]}
+        rows = {mid: {'complete': False} for mid in ['8', '9']}
+        builds = dict.fromkeys(['1', '8', '9'], '6727')
+        for stats_time, expected in [(35, []), (20, ['8', '9'])]:
+            with self.subTest(stats_time=stats_time):
+                gaps = []
+                result = rank(state, rows, builds, {'1': dict(parsedDateTime=15, statsDateTime=stats_time)},
+                              {}, {}, catalogue, Path('.tools'), profile_gaps=gaps)
+                self.assertEqual(result, (1, {'missingClientProfile': 1}, []))
+                gap, = gaps
+                self.assertEqual(gap['potentialCoveredMaps'], expected)
+                self.assertEqual(gap['profileStatus'], 'missingBuild')
+                self.assertEqual(gap['trial'] is not None, bool(expected))
+
     def test_prefers_fewer_source_checks_even_when_history_uses_more_maps(self):
         target = match('9', 'target', 30)
         one_map = match('1', 'full', 10)
