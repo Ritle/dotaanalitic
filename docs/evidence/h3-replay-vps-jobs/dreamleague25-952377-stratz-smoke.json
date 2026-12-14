@@ -1,0 +1,9 @@
+{
+  "format": "h3-replay-collection-job-v1",
+  "batch": "dreamleague25-952377-stratz-smoke",
+  "archiveSha256": "134311a16c1b9ad2f7d44d18ef9dda5409fb776411952a2bda817611ce23733e",
+  "manifestSha256": "ffcbd1a3d9309971828b1984973490b96e1f8f655da4aeaf61c5fa8c5e3cbcdb",
+  "seriesId": "952377",
+  "afterSeriesId": "952582",
+  "planSha256": "fb35b87970d67f01264e6d9bcf58decc9256a76739e239ea40d43b1cdbaf1de1"
+}
