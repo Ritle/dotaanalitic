@@ -28,6 +28,10 @@ BIRMINGHAM_6726 = (Path('docs/evidence/s3-04-h3-birmingham-6726.json'),
                    '06448fd509b354a45b2d7d9e7eb66b4dd89a25af9a441f59aeff84631e4423c2')
 REPORT = Path('docs/evidence/s3-04-h3-training-follow-up-20261215.json')
 REPORT_AFTER_BIRMINGHAM = Path('docs/evidence/s3-04-h3-training-follow-up-after-1078602.json')
+REPORT_AFTER_1078668 = Path('docs/evidence/s3-04-h3-training-follow-up-after-1078668.json')
+REPORT_AFTER_951274 = Path('docs/evidence/s3-04-h3-training-follow-up-after-951274.json')
+REPORTS_BY_AFTER = {'1078602': REPORT_AFTER_BIRMINGHAM, '1078668': REPORT_AFTER_1078668,
+                    '951274': REPORT_AFTER_951274}
 MAX_SUPPLEMENTS = 3
 
 
@@ -207,10 +211,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('write', 'verify'))
     parser.add_argument('--archive-root', type=Path, default=Path('.tools'))
-    parser.add_argument('--after', choices=('1078602',))
+    parser.add_argument('--after', choices=REPORTS_BY_AFTER)
     args = parser.parse_args()
     result = plan(args.archive_root, args.after)
-    report = REPORT_AFTER_BIRMINGHAM if args.after else REPORT
+    report = REPORTS_BY_AFTER.get(args.after, REPORT)
     if args.mode == 'write':
         save(report, result)
     else:

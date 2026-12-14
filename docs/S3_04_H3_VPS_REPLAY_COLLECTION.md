@@ -87,3 +87,16 @@ python -B tools/research/review_h3_training_collection.py verify .tools/h3-birmi
 ```bash
 python -B tools/research/review_h3_training_collection.py verify .tools/h3-birmingham-1078668-vps --series 1078668
 ```
+
+## Партия DreamLeague 25 951274
+
+Все три адреса найдены в кэше OpenDota от E1 и в кэше повторного исторического сбора. SHA-256 исходных тел совпали с хешами исторического корпуса. Квитанции включены в снимок задания. Свежих обращений к OpenDota для этой партии не потребовалось. [Описание задания](evidence/h3-replay-vps-jobs/dreamleague25-951274.json)
+
+Таймер запустил задание 15 декабря в 01:14:15 МСК. VPS подтвердил сборку 6327 по трём заголовкам Valve и получил две квитанции STRATZ с обработкой обоих источников до старта целевой карты. Отчёт `ready: true` сохранён в 01:14:40 МСК. Повтор в 01:15 МСК сохранил время записи и SHA-256 `b4f5f87e35f802747289b6de784ccdcb8dafa9bdeab91a66291b294218fd6ae9`. [Результат и покрытие](evidence/s3-04-h3-dreamleague25-6327-951274.json)
+
+Архив квитанций из приватного реестра имеет SHA-256 `134a714b49c2a9085fb26b2be0344fd6b51cc97bfb0f3da49cbe76c9e683c701`. Распакуйте его в `.tools/h3-dreamleague25-951274-vps` в корне снимка входов, указанного в задании. Из ветки разработки с теми же входами выполните:
+
+```bash
+python -B tools/research/review_h3_training_collection.py verify .tools/h3-dreamleague25-951274-vps --series 951274
+python -B tools/research/plan_h3_training_follow_up.py verify --after 951274 --archive-root ../dotaanalitic/.tools
+```

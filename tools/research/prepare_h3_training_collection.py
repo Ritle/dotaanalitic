@@ -7,12 +7,14 @@ from audit_h3_expansion import differences, exact_profiles, index, inspect_histo
 from collect_h3_replay_batch import COLLECTION_FORMAT, FROZEN_LOCATORS, verified_donor
 from plan_h3_series_requests import EVENTS, request_set
 from plan_h3_training_follow_up import (
-    BIRMINGHAM_6726, BLAST_6697, REPORT, REPORT_AFTER_BIRMINGHAM, training_follow_up_context,
+    BIRMINGHAM_6726, BLAST_6697, REPORT, REPORT_AFTER_BIRMINGHAM, REPORT_AFTER_1078668,
+    training_follow_up_context,
 )
 from review_h3_birmingham_1078322 import add_observations, training_whole_series
 from review_h3_birmingham_6725_follow_up import TRAINING_VERSIONS
 from review_h3_birmingham_6726 import CLIENT as BIRMINGHAM_CLIENT, client_index
 from review_h3_blast6_6694 import verify_locator
+from review_h3_dreamleague25_6332 import VERSION_CATALOGUE, stratz_version
 from review_h3_dreamleague25_profiles import archive_time
 from review_h3_ewc_clocks import coverage
 from review_h3_first_batches import audit_rows
@@ -21,19 +23,30 @@ from review_h3_late_pilot_builds import read_pinned, require
 
 QUEUE = (REPORT, 'c14f1ef076a07975490e82928f65c548c1b68308c8a0e31bcfaa613ad3210692')
 QUEUE_AFTER_BIRMINGHAM = (REPORT_AFTER_BIRMINGHAM, '476038384383bdbe7bc38413bab6bd8bbe9d17bc677d374056624385fa967cd3')
+QUEUE_AFTER_1078668 = (REPORT_AFTER_1078668, '596d7ed35a6f1ce8087094ab37a3e34b6cf88189a4e79b33e55c70c8ce524f92')
+QUEUES_BY_AFTER = {'1078602': QUEUE_AFTER_BIRMINGHAM, '1078668': QUEUE_AFTER_1078668}
 CHECKED_BLAST = (Path('docs/evidence/s3-04-h3-blast6-6697-1061873.json'),
                  'ef170ae6bea0e555e30b0f106fd0d90a442731bde69ad3f14dc09aedc8c3181a')
 CHECKED_BIRMINGHAM = (Path('docs/evidence/s3-04-h3-birmingham-6726-1078602.json'),
                       '6a65029b8892cce3cfc112d46cccc1d32bbfff0b05e69ceaa84eb335cf79e19f')
+CHECKED_1078668 = (Path('docs/evidence/s3-04-h3-birmingham-6726-1078668.json'),
+                    '0afe3630deb8dd8ecd51a5b169b3c6613f9280ef9ded5a0882c5e214cc3273b4')
+CHECKED_951274 = (Path('docs/evidence/s3-04-h3-dreamleague25-6327-951274.json'),
+                  '248263d0d9099d79e2a783d3238598e4bf665f870dcd85d6d5c1c282ba698b86')
+DREAMLEAGUE_6327 = (Path('docs/evidence/s3-04-h3-dreamleague25-6327-profiles.json'),
+                   'fab7b76af532ff83c3fea927fc09ed38a1b4ac732dedeeaae9cb4e29a57bdb52')
 CHECKPOINTS = {
     '952663': (),
     '1061873': (CHECKED_BLAST,),
     '1078602': (CHECKED_BLAST, CHECKED_BIRMINGHAM),
+    '1078668': (CHECKED_BLAST, CHECKED_BIRMINGHAM, CHECKED_1078668),
+    '951274': (CHECKED_BLAST, CHECKED_BIRMINGHAM, CHECKED_1078668, CHECKED_951274),
 }
 APPROVED = {
     ('1061873', '952663'): ('19099', '6697', BLAST_6697),
     ('1078602', '1061873'): ('19422', '6726', BIRMINGHAM_6726),
     ('1078668', '1078602'): ('19422', '6726', BIRMINGHAM_6726),
+    ('951274', '1078668'): ('17765', '6327', DREAMLEAGUE_6327),
 }
 
 
@@ -57,7 +70,7 @@ def collection_context(after):
 def prepare_training(series_id, after):
     require((series_id, after) in APPROVED, 'Series is absent from the approved training request plan')
     league, build, client_pin = APPROVED[(series_id, after)]
-    queue_pin = QUEUE_AFTER_BIRMINGHAM if after == '1078602' else QUEUE
+    queue_pin = QUEUES_BY_AFTER.get(after, QUEUE)
     queue, client_report, catalogue = (read_pinned(*pin) for pin in (queue_pin, client_pin, EVENTS))
     state, builds, clocks, profiles, audit, rows, baseline, pins = collection_context(after)
     trial, = [trial for trial in queue['rankedSeries'] if trial['seriesId'] == series_id]
@@ -65,8 +78,8 @@ def prepare_training(series_id, after):
             and queue['scope'] == 'exposed_development_only' and queue['window'] == 'train'
             and queue['trainingWholeSeries'] == {key: baseline[key] for key in ('maps', 'wholeSeries')}
             and queue['strictEligibleMaps'] == audit['strictEligibleMaps']
-            and trial['providerLeagueId'] == league and trial['buildHypothesis'] == build
-            and not trial['missingLocatorIds'], 'Frozen collection plan differs')
+            and trial['providerLeagueId'] == league and trial['buildHypothesis'] == build,
+            'Frozen collection plan differs')
 
     sources = state['sources']
     maps = index(sources['history']['maps'])
@@ -100,6 +113,17 @@ def prepare_training(series_id, after):
                  if key.startswith('cat-') for hero in table.values()}
         profile = exact_profiles(sources, names)[build]
         pins = (*pins, (Path(BIRMINGHAM_CLIENT[0]), BIRMINGHAM_CLIENT[1]))
+    elif build == '6327':
+        client = client_report['archiveProfiles'][build]
+        window = client['requestSearchWindow']
+        lower = archive_time(window['startAt'])
+        upper = archive_time(window['endAt'])
+        require(client['build'] == build
+                and all(lower <= int(maps[mid]['startedAtUs']) < upper for mid in [*targets, *donors]),
+                'DreamLeague archived client or search interval differs')
+        profile = profiles[build]
+        version = stratz_version()
+        pins = (*pins, VERSION_CATALOGUE)
     else:
         client = client_report['client']
         lower = archive_time(max(client['steamTrackingCommitAt'], client['dotabuffCommitAt']))
