@@ -7,6 +7,7 @@ from pathlib import Path
 from collect_h3_replay_batch import Collection, canonical, collect, digest, prepare
 from prepare_h3_training_collection import collection_context
 from review_h3_birmingham_1078322 import training_whole_series
+from review_h3_dreamleague28_6709 import BUILD as BUILD_6709, FILES as FILES_6709, load_profile
 from review_h3_ewc_clocks import clock_row, processed_before
 from review_h3_first_batches import audit_rows
 from review_h3_late_pilot_builds import read_pinned, require, save
@@ -18,6 +19,7 @@ REPORTS = {
     '1078602': ('birmingham', '6726'),
     '1078668': ('birmingham', '6726'),
     '951274': ('dreamleague25', '6327'),
+    '1065857': ('dreamleague28', BUILD_6709),
 }
 
 
@@ -33,6 +35,11 @@ def review(root, series_id):
     require(digest(plan) == job['planSha256'] == completion['planSha256'] == report['planSha256'],
             'Different VPS plan')
     state, _, _, profiles, initial, before, totals, _ = collection_context(job['afterSeriesId'])
+    client = None
+    if build == BUILD_6709:
+        client, archived = load_profile(state['sources'])
+        require(archived == profile and build not in profiles, 'Archived profile differs from plan or prior context')
+        profiles[build] = profile
     collection = Collection(root, offline=True)
     replayed = collect(plan, maps, builds, clocks, profile, collection)
     require(canonical(replayed) == (root / 'report.json').read_bytes() and not collection.requests
@@ -53,12 +60,15 @@ def review(root, series_id):
               for window in initial['windows']}
     require(initial['strictEligibleMaps'] == final['strictEligibleMaps'], 'Strict coverage changed')
     require(plan['build'] == build, 'Unexpected review build')
-    return dict(format=f'h3-{event}-{series_id}-collection-review-v1', scope='exposed_development_only', window='train',
+    result = dict(format=f'h3-{event}-{series_id}-collection-review-v1', scope='exposed_development_only', window='train',
                 sourcePinsSha256=state['sourcePinsSha256'], job=job, completion=completion,
                 headers=headers, historicalClocks=receipts, processedBeforeTarget=timing, collection=replayed,
                 trainingWholeSeries=dict(before=totals, after=training_whole_series(state, after)),
                 newlyCoveredMapsByWindow=gained, strictEligibleMaps=final['strictEligibleMaps'],
                 trainingPerformed=False, deployable=False)
+    if client is not None:
+        result['archiveProfile'] = {**client, 'heroes': len(profile), 'sourceFiles': FILES_6709}
+    return result
 
 
 def main(default_series=None):

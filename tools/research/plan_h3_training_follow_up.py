@@ -30,8 +30,9 @@ REPORT = Path('docs/evidence/s3-04-h3-training-follow-up-20261215.json')
 REPORT_AFTER_BIRMINGHAM = Path('docs/evidence/s3-04-h3-training-follow-up-after-1078602.json')
 REPORT_AFTER_1078668 = Path('docs/evidence/s3-04-h3-training-follow-up-after-1078668.json')
 REPORT_AFTER_951274 = Path('docs/evidence/s3-04-h3-training-follow-up-after-951274.json')
+REPORT_AFTER_1065857 = Path('docs/evidence/s3-04-h3-training-follow-up-after-1065857.json')
 REPORTS_BY_AFTER = {'1078602': REPORT_AFTER_BIRMINGHAM, '1078668': REPORT_AFTER_1078668,
-                    '951274': REPORT_AFTER_951274}
+                    '951274': REPORT_AFTER_951274, '1065857': REPORT_AFTER_1065857}
 MAX_SUPPLEMENTS = 3
 
 
@@ -196,6 +197,7 @@ def plan(archive_root, after=None):
         state, builds, clocks, profiles, audit, rows, baseline, latest, pins = training_follow_up_context()
     else:
         from prepare_h3_training_collection import collection_context
+
         state, builds, clocks, profiles, audit, rows, baseline, pins = collection_context(after)
         latest = read_pinned(*LAST)
     sources = state['sources']
@@ -203,6 +205,12 @@ def plan(archive_root, after=None):
              if key.startswith('cat-') for hero in table.values()}
     profiles = {**exact_profiles(sources, names), **profiles}
     intervals = profile_search_intervals(sources, latest)
+    if after == '1065857':
+        from prepare_h3_training_collection import CHECKED_1065857
+
+        client = read_pinned(*CHECKED_1065857)['archiveProfile']
+        window = client['requestSearchWindow']
+        intervals[client['build']] = (archive_time(window['startAt']), archive_time(window['endAt']))
     total, excluded, candidates = rank(state, rows, builds, clocks, profiles, intervals,
                                        read_pinned(*EVENTS), archive_root)
     inputs = {Path(path).as_posix(): checksum for path, checksum

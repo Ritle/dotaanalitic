@@ -9,6 +9,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
 import collect_h3_replay_batch as collector
+import review_h3_dreamleague28_6709 as client_6709
 from plan_h3_training_follow_up import minimum_request_plan, rank
 from review_h3_birmingham_build import archived_replay_url, sha
 
@@ -223,6 +224,18 @@ class CollectionTest(unittest.TestCase):
 
 
 class TrainingPlanTest(unittest.TestCase):
+    def test_stratz_version_uses_only_versions_effective_at_target_start(self):
+        body = json.dumps({'data': {'constants': {'gameVersions': [
+            {'id': 185, 'name': '7.41a', 'asOfDateTime': 25},
+            {'id': 183, 'name': '7.40c', 'asOfDateTime': 10},
+            {'id': 184, 'name': '7.41', 'asOfDateTime': 20},
+        ]}}})
+        receipt = {'catalog': {'body': body, 'sha256': sha(body.encode())}}
+        with patch.object(client_6709, 'read_pinned', return_value=receipt):
+            self.assertEqual(client_6709.provider_version_at(19_999_999), 183)
+            with self.assertRaisesRegex(ValueError, 'Unexpected STRATZ request version'):
+                client_6709.provider_version_at(20_000_000)
+
     def test_receipt_lookup_falls_back_when_collection_attempt_has_no_record(self):
         url = 'http://replay1.valve.net/570/9_2.dem.bz2'
         body = json.dumps(dict(match_id=9, series_id=7, leagueid=1, cluster=1, replay_salt=2, replay_url=url))
