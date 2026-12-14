@@ -130,6 +130,24 @@ class CollectionTest(unittest.TestCase):
             self.assertEqual(first, second)
             self.assertEqual(order, ['valve', '1'])
 
+    def test_joint_fallback_prefers_existing_header_and_requires_verified_earlier_series(self):
+        games = [match('1', 'unverified', 12), match('2', 'before-archive', 8),
+                 match('3', 'verified-a', 14), match('4', 'verified-b', 16),
+                 match('8', 'target', 30), match('9', 'target', 40)]
+        maps = {row['matchId']: row for row in games}
+        membership = {json.dumps(['opendota', row['seriesId']], separators=(',', ':')):
+                      dict(status='complete_map_list', sourceMapIds=[row['matchId']])
+                      for row in games[1:4]}
+        state = dict(membership=membership,
+                     sources={'meta': [dict(matchId=row['matchId'], leagueId='1') for row in games]})
+        group = dict(targets=['8', '9'], pending=['8', '9'], historyToVerify={'8': '1'}, verifiedHistory={})
+        builds = {'4': collector.BUILD, '9': collector.BUILD}
+        plan = collector.jointly_supported_group(group, maps, state, builds, {}, 10 * 10**6)
+        self.assertEqual(plan['historyToVerify'], {'8': ['4'], '9': ['4']})
+        self.assertEqual(collector.history_ids(plan), ['4'])
+        self.assertEqual(collector.request_set(plan['pending'], collector.history_ids(plan), builds, {}),
+                         {('header', '8'), ('clock', '4')})
+
 
 if __name__ == '__main__':
     unittest.main()

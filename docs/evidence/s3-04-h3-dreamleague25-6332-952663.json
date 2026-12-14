@@ -1,0 +1,320 @@
+{
+  "collection": {
+    "activated": false,
+    "evidence": {
+      "8188051616": {
+        "stratzSha256": "5543904712fbd288690c27801d0f8036e3bf1450585c4b452bb2c7fe8d60cf9b"
+      },
+      "8188734692": {
+        "build": "6332",
+        "opendotaSha256": "7471dd2bfee785fc68959ac62b0cf0bd635dd49b655effa0ae5dc2d7b30164c2",
+        "replaySha256": "cdc7f6e1e01a5fff49c6d28a29f89bd8a4b261b6fcca9cc51dfa1f9e7597b818",
+        "stratzSha256": "cd1f54ab79a9573b3b9ca213b9e648dd331d2c9e724337301347226cf57b36ef"
+      },
+      "8189149640": {
+        "stratzSha256": "02d8fa6266567219ec99435d0c1e59fc1c72b732ce2151bd39c97f08439782e5"
+      },
+      "8189432866": {
+        "build": "6332",
+        "opendotaSha256": "175b79fda0eaf8852be29719407ddf237f6b4cd48c3d54d5e0ee0913a6b2e15b",
+        "replaySha256": "4357cda1a55373df8930f4bb4670a3ee9b6d8f836fdefed414ee152abb8b818d"
+      },
+      "8189554620": {
+        "build": "6332",
+        "opendotaSha256": "bbf5649a00cf992f8a7a65f25327291ef18788a76bf48c9a9d48b0e05c42b76b",
+        "replaySha256": "c5964734f13cdc9ab5f0ca4b8f89bb6cedc8e14e94c738d14f3552fae0248140"
+      }
+    },
+    "format": "h3-dreamleague25-collection-report-v1",
+    "planSha256": "2eb3a2275236da20bbd5e219f58bd2deed3dd4a9688eaf34548ba2b4adbf04d0",
+    "ready": true,
+    "targets": [
+      {
+        "build": "6332",
+        "history": {
+          "covered": true,
+          "heroesWithKills": [
+            4,
+            3
+          ],
+          "historyIds": [
+            "8185744704",
+            "8187313774",
+            "8187668360",
+            "8187923027",
+            "8188051616",
+            "8188122665",
+            "8188734692",
+            "8189149640"
+          ],
+          "pairs": {
+            "direAlly": 1,
+            "opposing": 4,
+            "radiantAlly": 3
+          }
+        },
+        "matchId": "8189432866",
+        "profile": [
+          -7.0,
+          134.0
+        ]
+      },
+      {
+        "build": "6332",
+        "history": {
+          "covered": true,
+          "heroesWithKills": [
+            4,
+            4
+          ],
+          "historyIds": [
+            "8185744704",
+            "8187313774",
+            "8187668360",
+            "8187923027",
+            "8188051616",
+            "8188122665",
+            "8188734692",
+            "8189149640"
+          ],
+          "pairs": {
+            "direAlly": 1,
+            "opposing": 6,
+            "radiantAlly": 1
+          }
+        },
+        "matchId": "8189491576",
+        "profile": [
+          3.0,
+          -105.0
+        ]
+      },
+      {
+        "build": "6332",
+        "history": {
+          "covered": true,
+          "heroesWithKills": [
+            5,
+            3
+          ],
+          "historyIds": [
+            "8185744704",
+            "8187313774",
+            "8187668360",
+            "8187923027",
+            "8188051616",
+            "8188122665",
+            "8188734692",
+            "8189149640"
+          ],
+          "pairs": {
+            "direAlly": 1,
+            "opposing": 2,
+            "radiantAlly": 3
+          }
+        },
+        "matchId": "8189554620",
+        "profile": [
+          -15.0,
+          -10.0
+        ]
+      }
+    ]
+  },
+  "completedAt": "2026-12-14T20:54:45Z",
+  "completion": {
+    "jobSha256": "b4aa1f7dcdf6c47229e03bf79751aebf7b463f1d00281290931a2cb58f6addfc",
+    "planSha256": "2eb3a2275236da20bbd5e219f58bd2deed3dd4a9688eaf34548ba2b4adbf04d0",
+    "providerAttempts": {
+      "opendota": 3,
+      "stratz": 3,
+      "valve": 3
+    },
+    "ready": true,
+    "reportSha256": "034fb7d84a5b60ba3197a662014a8170b388936b53b4731ac267e9692a22d539"
+  },
+  "deployable": false,
+  "format": "h3-dreamleague25-6332-952663-review-v1",
+  "headers": {
+    "8188734692": {
+      "serverBuild": "6332"
+    },
+    "8189432866": {
+      "serverBuild": "6332"
+    },
+    "8189554620": {
+      "serverBuild": "6332"
+    }
+  },
+  "historicalClocks": {
+    "8188051616": {
+      "fetchedAt": "2026-12-14T20:54:40.765Z",
+      "parsedDateTime": 1740346877,
+      "statsDateTime": 1740346884
+    },
+    "8188734692": {
+      "fetchedAt": "2026-12-14T20:54:42.638Z",
+      "parsedDateTime": 1740406474,
+      "statsDateTime": 1740406869
+    },
+    "8189149640": {
+      "fetchedAt": "2026-12-14T20:54:44.279Z",
+      "parsedDateTime": 1740419698,
+      "statsDateTime": 1740419703
+    }
+  },
+  "job": {
+    "afterSeriesId": "952377",
+    "archiveSha256": "044bdfd170dc8b558c2a7c3ca0bfb2cd2166abd24792f43f515a130f78d5379f",
+    "batch": "dreamleague25-952663",
+    "format": "h3-replay-collection-job-v1",
+    "manifestSha256": "3f6ece8bd080ca5bc7e2e85006cb80cc09c9453d84b3bb3e0344f22fbef3d0bd",
+    "planSha256": "2eb3a2275236da20bbd5e219f58bd2deed3dd4a9688eaf34548ba2b4adbf04d0",
+    "seriesId": "952663"
+  },
+  "newlyCoveredMaps": [
+    "8189432866",
+    "8189491576",
+    "8189554620"
+  ],
+  "profile": {
+    "build": "6332",
+    "dotabuffCommitAt": "2025-02-22T04:20:41Z",
+    "dotabuffRevision": "749eee4a61c1d91ea1e0c6bb3a29c570fd4e5b9d",
+    "heroes": 126,
+    "resource": {
+      "crc32": "fc17187c",
+      "sha256": "87d6bacc4a0ab09f94da1427c929d2183ebf20c7a4d8104c4937bccb4e95d0da",
+      "size": 890878
+    },
+    "steamTrackingCommitAt": "2025-02-22T04:10:53Z",
+    "steamTrackingRevision": "a426f66dd2616dcc79c2c623f54e91119d1b55ff"
+  },
+  "providerGameVersionId": 179,
+  "scope": "exposed_development_only",
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "strictEligibleMaps": 0,
+  "trainingPerformed": false,
+  "trainingWholeSeries": {
+    "after": {
+      "maps": 115,
+      "series": [
+        "[\"opendota\",\"1061789\"]",
+        "[\"opendota\",\"1061833\"]",
+        "[\"opendota\",\"1061851\"]",
+        "[\"opendota\",\"1061902\"]",
+        "[\"opendota\",\"1069583\"]",
+        "[\"opendota\",\"1072557\"]",
+        "[\"opendota\",\"1072558\"]",
+        "[\"opendota\",\"1072572\"]",
+        "[\"opendota\",\"1072579\"]",
+        "[\"opendota\",\"1072619\"]",
+        "[\"opendota\",\"1072657\"]",
+        "[\"opendota\",\"1072693\"]",
+        "[\"opendota\",\"1072879\"]",
+        "[\"opendota\",\"1072880\"]",
+        "[\"opendota\",\"1072891\"]",
+        "[\"opendota\",\"1072899\"]",
+        "[\"opendota\",\"1072933\"]",
+        "[\"opendota\",\"1072963\"]",
+        "[\"opendota\",\"1073989\"]",
+        "[\"opendota\",\"1078096\"]",
+        "[\"opendota\",\"1078098\"]",
+        "[\"opendota\",\"1078185\"]",
+        "[\"opendota\",\"1078246\"]",
+        "[\"opendota\",\"1078247\"]",
+        "[\"opendota\",\"1078249\"]",
+        "[\"opendota\",\"1078317\"]",
+        "[\"opendota\",\"1078318\"]",
+        "[\"opendota\",\"1078322\"]",
+        "[\"opendota\",\"950460\"]",
+        "[\"opendota\",\"950462\"]",
+        "[\"opendota\",\"950463\"]",
+        "[\"opendota\",\"950465\"]",
+        "[\"opendota\",\"950497\"]",
+        "[\"opendota\",\"950506\"]",
+        "[\"opendota\",\"950508\"]",
+        "[\"opendota\",\"950657\"]",
+        "[\"opendota\",\"950658\"]",
+        "[\"opendota\",\"950661\"]",
+        "[\"opendota\",\"950662\"]",
+        "[\"opendota\",\"950690\"]",
+        "[\"opendota\",\"950696\"]",
+        "[\"opendota\",\"950697\"]",
+        "[\"opendota\",\"950706\"]",
+        "[\"opendota\",\"950734\"]",
+        "[\"opendota\",\"950735\"]",
+        "[\"opendota\",\"950739\"]",
+        "[\"opendota\",\"950754\"]",
+        "[\"opendota\",\"950777\"]",
+        "[\"opendota\",\"950780\"]",
+        "[\"opendota\",\"950781\"]",
+        "[\"opendota\",\"950804\"]",
+        "[\"opendota\",\"952377\"]",
+        "[\"opendota\",\"952582\"]",
+        "[\"opendota\",\"952663\"]"
+      ],
+      "wholeSeries": 54
+    },
+    "before": {
+      "maps": 112,
+      "series": [
+        "[\"opendota\",\"1061789\"]",
+        "[\"opendota\",\"1061833\"]",
+        "[\"opendota\",\"1061851\"]",
+        "[\"opendota\",\"1061902\"]",
+        "[\"opendota\",\"1069583\"]",
+        "[\"opendota\",\"1072557\"]",
+        "[\"opendota\",\"1072558\"]",
+        "[\"opendota\",\"1072572\"]",
+        "[\"opendota\",\"1072579\"]",
+        "[\"opendota\",\"1072619\"]",
+        "[\"opendota\",\"1072657\"]",
+        "[\"opendota\",\"1072693\"]",
+        "[\"opendota\",\"1072879\"]",
+        "[\"opendota\",\"1072880\"]",
+        "[\"opendota\",\"1072891\"]",
+        "[\"opendota\",\"1072899\"]",
+        "[\"opendota\",\"1072933\"]",
+        "[\"opendota\",\"1072963\"]",
+        "[\"opendota\",\"1073989\"]",
+        "[\"opendota\",\"1078096\"]",
+        "[\"opendota\",\"1078098\"]",
+        "[\"opendota\",\"1078185\"]",
+        "[\"opendota\",\"1078246\"]",
+        "[\"opendota\",\"1078247\"]",
+        "[\"opendota\",\"1078249\"]",
+        "[\"opendota\",\"1078317\"]",
+        "[\"opendota\",\"1078318\"]",
+        "[\"opendota\",\"1078322\"]",
+        "[\"opendota\",\"950460\"]",
+        "[\"opendota\",\"950462\"]",
+        "[\"opendota\",\"950463\"]",
+        "[\"opendota\",\"950465\"]",
+        "[\"opendota\",\"950497\"]",
+        "[\"opendota\",\"950506\"]",
+        "[\"opendota\",\"950508\"]",
+        "[\"opendota\",\"950657\"]",
+        "[\"opendota\",\"950658\"]",
+        "[\"opendota\",\"950661\"]",
+        "[\"opendota\",\"950662\"]",
+        "[\"opendota\",\"950690\"]",
+        "[\"opendota\",\"950696\"]",
+        "[\"opendota\",\"950697\"]",
+        "[\"opendota\",\"950706\"]",
+        "[\"opendota\",\"950734\"]",
+        "[\"opendota\",\"950735\"]",
+        "[\"opendota\",\"950739\"]",
+        "[\"opendota\",\"950754\"]",
+        "[\"opendota\",\"950777\"]",
+        "[\"opendota\",\"950780\"]",
+        "[\"opendota\",\"950781\"]",
+        "[\"opendota\",\"950804\"]",
+        "[\"opendota\",\"952377\"]",
+        "[\"opendota\",\"952582\"]"
+      ],
+      "wholeSeries": 53
+    }
+  },
+  "window": "train"
+}

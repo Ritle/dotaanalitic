@@ -19,7 +19,7 @@ LAST = (OUTPUT, '7de8a76600743724e4bc13eafb4502e032601aadc41f40813b2aac60d6a9649
 PLAN = Path('docs/evidence/s3-04-h3-wallachia7-1072558-plan.json')
 
 
-def joint_request(targets, known, candidates):
+def joint_request(targets, known, candidates, *, request_cost=None):
     # All supplemental maps must precede the earliest target. Resolve ties by completion time and ID.
     ordered = sorted(candidates, key=lambda m: (int(m['completedAtUs']), m['matchId']))
     require(len({m['matchId'] for m in ordered}) == len(ordered), 'Duplicate candidate')
@@ -27,7 +27,8 @@ def joint_request(targets, known, candidates):
         options = [group for group in combinations(ordered, count)
                    if all(coverage([*known, *group], target)['covered'] for target in targets)]
         if options:
-            best = min(options, key=lambda g: tuple((int(m['completedAtUs']), m['matchId']) for m in reversed(g)))
+            best = min(options, key=lambda g: (request_cost(g) if request_cost else 0,
+                                               tuple((int(m['completedAtUs']), m['matchId']) for m in reversed(g))))
             return len(options), [m['matchId'] for m in best]
     return 0, None
 

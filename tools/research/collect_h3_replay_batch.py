@@ -16,8 +16,9 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from audit_h3_expansion import differences, index, inspect_history
-from plan_h3_dreamleague25_profile_gaps import profile_gap_context
+from plan_h3_dreamleague25_profile_gaps import possible_history, profile_gap_context
 from plan_h3_series_requests import request_set
+from plan_h3_wallachia7_history import joint_request
 from review_h3_birmingham_1078322 import add_observations, training_whole_series
 from review_h3_birmingham_6725_follow_up import training_events
 from review_h3_blast6_6694 import verify_locator
@@ -26,7 +27,7 @@ from review_h3_dreamleague25_6332 import (
 )
 from review_h3_dreamleague25_952377 import BASELINE, REPORT as LATEST
 from review_h3_dreamleague25_profiles import archive_time
-from review_h3_dreamleague_6791 import read_archived_profile
+from review_h3_dreamleague_6791 import historical_pool, read_archived_profile
 from review_h3_ewc_clocks import clock_row, coverage
 from review_h3_first_batches import audit_rows
 from review_h3_late_pilot_builds import capture_url, captured_header, read_pinned, require
@@ -190,6 +191,40 @@ def fetch_clock(mid, cache, node, env_file):
         return raw
 
 
+def verified_donor(membership, row, series_id):
+    source_key = json.dumps(['opendota', row['seriesId']], separators=(',', ':'))
+    source = membership.get(source_key, {})
+    return (row['seriesId'] != series_id and source.get('status') == 'complete_map_list'
+            and row['matchId'] in source['sourceMapIds'])
+
+
+def jointly_supported_group(group, maps, state, builds, clocks, archive_at):
+    targets = sorted((maps[mid] for mid in group['pending']),
+                     key=lambda row: (int(row['startedAtUs']), row['matchId']))
+    earliest = targets[0]
+    meta = index(state['sources']['meta'])
+    event = meta[earliest['matchId']]['leagueId']
+    membership = state['membership']
+    pool = [row for row in historical_pool(maps, builds, build=BUILD)
+            if row['isPro'] is True and meta[row['matchId']]['leagueId'] == event
+            and int(row['startedAtUs']) >= archive_at
+            and verified_donor(membership, row, earliest['seriesId'])]
+    known, possible = possible_history(earliest, pool, clocks, builds, BUILD)
+    known_ids = sorted(row['matchId'] for row in known)
+    _, selected = joint_request(
+        targets, known, [row for row in possible if row['matchId'] not in known_ids],
+        request_cost=lambda rows: len(request_set([], [row['matchId'] for row in rows], builds, clocks)))
+    require(selected is not None, 'No joint history with verified series covers the pending maps')
+    return dict(group, historyToVerify={mid: selected for mid in group['pending']},
+                verifiedHistory={mid: known_ids for mid in group['pending']})
+
+
+def history_ids(group):
+    return sorted({mid for witness in group['historyToVerify'].values()
+                   for mid in ([witness] if isinstance(witness, str) else witness)}
+                  | {mid for ids in group['verifiedHistory'].values() for mid in ids})
+
+
 def prepare(series_id, after):
     state, builds, clocks, profiles, *_ = profile_gap_context()
     sources = state['sources']
@@ -215,14 +250,10 @@ def prepare(series_id, after):
     require(set(state['membership'][key]['sourceMapIds']) == set(group['targets'])
             and all(rows[mid]['window'] == 'train' and archive_at < int(maps[mid]['startedAtUs'])
                     for mid in group['targets']), 'Unexpected target series, window or archive date')
-    donors = sorted(set(group['historyToVerify'].values())
-                    | {mid for ids in group['verifiedHistory'].values() for mid in ids})
-    for mid in donors:
-        match = maps[mid]
-        donor_key = json.dumps(['opendota', match['seriesId']], separators=(',', ':'))
-        membership = state['membership'].get(donor_key, {})
-        require(match['seriesId'] != series_id and membership.get('status') == 'complete_map_list'
-                and mid in membership['sourceMapIds'], f"Unverified historical series {match['seriesId']} for map {mid}")
+    donors = history_ids(group)
+    if any(not verified_donor(state['membership'], maps[mid], series_id) for mid in donors):
+        group = jointly_supported_group(group, maps, state, builds, clocks, archive_at)
+        donors = history_ids(group)
     requests = request_set(group['pending'], donors, builds, clocks)
     plan = dict(format='h3-dreamleague25-collection-v1', inputs=dict(
         (path.as_posix(), fingerprint) for path, fingerprint in BASELINES[after]),
