@@ -28,7 +28,7 @@ from review_h3_dreamleague25_6332 import (
 from review_h3_dreamleague25_952377 import BASELINE, REPORT as LATEST
 from review_h3_dreamleague25_profiles import archive_time
 from review_h3_dreamleague_6791 import historical_pool, read_archived_profile
-from review_h3_ewc_clocks import clock_row, coverage
+from review_h3_ewc_clocks import clock_row, coverage, processed_before
 from review_h3_first_batches import audit_rows
 from review_h3_late_pilot_builds import capture_url, captured_header, read_pinned, require
 
@@ -229,9 +229,9 @@ def history_ids(group):
 
 
 def prepare(series_id, after):
-    if after == '952663':
-        from prepare_h3_blast6_collection import prepare_blast6
-        return prepare_blast6(series_id)
+    if after in ('952663', '1061873'):
+        from prepare_h3_training_collection import prepare_training
+        return prepare_training(series_id, after)
     state, builds, clocks, profiles, *_ = profile_gap_context()
     sources = state['sources']
     maps = index(sources['history']['maps'])
@@ -298,6 +298,7 @@ def collect(plan, maps, builds, clocks, profile, collection, *, node='node', env
 
     targets = [maps[mid] for mid in plan['group']['pending']]
     donors = [maps[mid] for mid in plan['donors']]
+    cutoff = plan.get('historyCutoffAtUs')
     needed = clock_scope(targets, donors, builds, clocks, build=build)
     require(set(needed) <= set(plan['possibleClockIds']), 'Unplanned STRATZ request')
     version = (plan.get('providerGameVersionId') or stratz_version()) if needed else None
@@ -308,7 +309,9 @@ def collect(plan, maps, builds, clocks, profile, collection, *, node='node', env
         clocks[mid] = {field: clock[field] for field in ('parsedDateTime', 'statsDateTime')}
         evidence.setdefault(mid, {})['stratzSha256'] = fingerprint
 
-    same = [row for row in donors if builds.get(row['matchId']) == build]
+    same = [row for row in donors if builds.get(row['matchId']) == build
+            and (cutoff is None or
+                 (row['matchId'] in clocks and processed_before(clocks[row['matchId']], int(cutoff))))]
     readiness = []
     for target in targets:
         mid = target['matchId']
@@ -329,7 +332,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('plan', 'collect'))
     parser.add_argument('--series', required=True)
-    parser.add_argument('--after', choices=(*BASELINES, '952663'), default='952377')
+    parser.add_argument('--after', choices=(*BASELINES, '952663', '1061873'), default='952377')
     parser.add_argument('--plan-sha256')
     parser.add_argument('--cache-directory', type=Path)
     parser.add_argument('--offline', action='store_true')

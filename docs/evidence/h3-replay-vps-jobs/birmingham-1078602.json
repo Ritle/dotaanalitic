@@ -1,0 +1,9 @@
+{
+  "format": "h3-replay-collection-job-v1",
+  "batch": "birmingham-1078602",
+  "archiveSha256": "6e3ee7fe44297e60911cfe7f03e3bc66ed3db8fa5b0fc75668f4285b9f1733e5",
+  "manifestSha256": "8a841686b1314c0c6d91472dabfd424c7cf2719a6ced4d0b435df873cf1e803c",
+  "seriesId": "1078602",
+  "afterSeriesId": "1061873",
+  "planSha256": "de35058628f2888799b7772d99462c245ad491d948d2f83eb1a7d03e113846d6"
+}

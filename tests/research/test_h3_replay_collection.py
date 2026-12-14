@@ -188,6 +188,22 @@ class CollectionTest(unittest.TestCase):
         open_dota.assert_not_called()
 
 
+    def test_whole_series_excludes_history_processed_at_first_map_start(self):
+        maps = {row['matchId']: row for row in (match('1', 'history', 10),
+                                                match('2', 'target', 30), match('3', 'target', 45))}
+        profile = {i: dict(move_speed=300, attack_range=150) for i in range(1, 11)}
+        plan = dict(format=collector.COLLECTION_FORMAT, leagueId='19422', build='6726',
+                    providerGameVersionId=184, historyCutoffAtUs='30000000', headerIds=[],
+                    possibleClockIds=['1'], group={'pending': ['2', '3']}, donors=['1'])
+        clock = Mock(return_value=b'{"parsedDateTime":29,"statsDateTime":30}')
+        with patch.multiple(collector, fetch_clock=clock, clock_row=lambda _map, row, *args, **kwargs: row):
+            report = collector.collect(plan, maps, dict.fromkeys(maps, '6726'), {}, profile,
+                                       collector.Collection(self.cache))
+        clock.assert_called_once()
+        self.assertFalse(report['ready'])
+        self.assertEqual([row['history']['historyIds'] for row in report['targets']], [[], []])
+
+
 class TrainingPlanTest(unittest.TestCase):
     def test_prefers_fewer_source_checks_even_when_history_uses_more_maps(self):
         target = match('9', 'target', 30)

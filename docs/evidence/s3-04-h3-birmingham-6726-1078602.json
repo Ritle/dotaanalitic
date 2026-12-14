@@ -1,0 +1,258 @@
+{
+  "format": "h3-birmingham-1078602-collection-review-v1",
+  "scope": "exposed_development_only",
+  "window": "train",
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "job": {
+    "format": "h3-replay-collection-job-v1",
+    "batch": "birmingham-1078602",
+    "archiveSha256": "6e3ee7fe44297e60911cfe7f03e3bc66ed3db8fa5b0fc75668f4285b9f1733e5",
+    "manifestSha256": "8a841686b1314c0c6d91472dabfd424c7cf2719a6ced4d0b435df873cf1e803c",
+    "seriesId": "1078602",
+    "afterSeriesId": "1061873",
+    "planSha256": "de35058628f2888799b7772d99462c245ad491d948d2f83eb1a7d03e113846d6"
+  },
+  "completion": {
+    "jobSha256": "15228d5be8807c268243c04d72970b662221aaa602e7bf81662792a65bb9a4e0",
+    "planSha256": "de35058628f2888799b7772d99462c245ad491d948d2f83eb1a7d03e113846d6",
+    "ready": false,
+    "reportSha256": "1e96e2f06588a4232dfdb780697d0959d982070b28c8240a74049a4738ec666d",
+    "providerAttempts": {
+      "valve": 3,
+      "stratz": 2
+    }
+  },
+  "headers": {
+    "8742051676": {
+      "serverBuild": "6726"
+    },
+    "8742266886": {
+      "serverBuild": "6726"
+    },
+    "8742334442": {
+      "serverBuild": "6726"
+    }
+  },
+  "historicalClocks": {
+    "8742051676": {
+      "parsedDateTime": 1774366727,
+      "statsDateTime": 1774366730,
+      "fetchedAt": "2026-12-14T21:41:40.184Z"
+    },
+    "8741845565": {
+      "parsedDateTime": 1774576675,
+      "statsDateTime": 1774576677,
+      "fetchedAt": "2026-12-14T21:41:38.598Z"
+    }
+  },
+  "processedBeforeTarget": {
+    "8742051676": true,
+    "8741845565": false
+  },
+  "collection": {
+    "format": "h3-training-collection-report-v1",
+    "planSha256": "de35058628f2888799b7772d99462c245ad491d948d2f83eb1a7d03e113846d6",
+    "ready": false,
+    "evidence": {
+      "8742051676": {
+        "opendotaSha256": "d0de33f61d18ca96dbe444ea03c73eff88ac8cd90acac5e34aa4e29ba6542d74",
+        "replaySha256": "4fcdd4c583f48d6858514e55db9242fdaaed0a56df379e29025febcbcc755afb",
+        "build": "6726",
+        "stratzSha256": "2c8dfa66f9d0a0ee4301eb6055ae2b3063347e183c52e5f8fb0b654ae09f1d7a"
+      },
+      "8742266886": {
+        "opendotaSha256": "ed50e569d8c03865a18739a2b34f1331d413ed211b58e74dffef198fd759306b",
+        "replaySha256": "52b9cf9990953510c5cbf9e0ea4cf1e0a0391771c6c4d40a878e053a29c9b8ce",
+        "build": "6726"
+      },
+      "8742334442": {
+        "opendotaSha256": "9093f8e1bd859d32f70e8f6d7fdcf85245ca0bb8108ff6c33e03ad8606ceed46",
+        "replaySha256": "0b3d221cbcc52ea7f2a6a0c4672fc06a630e097445e6e9b878d988acbabf7bb7",
+        "build": "6726"
+      },
+      "8741845565": {
+        "stratzSha256": "02272d62f1faf54f28cae9632ef647f71849b612387745611896ef742dcc678a"
+      }
+    },
+    "targets": [
+      {
+        "matchId": "8742266886",
+        "build": "6726",
+        "profile": [
+          -6.0,
+          -37.0
+        ],
+        "history": {
+          "historyIds": [
+            "8742051676"
+          ],
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 0,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            2,
+            1
+          ],
+          "covered": false
+        }
+      },
+      {
+        "matchId": "8742334442",
+        "build": "6726",
+        "profile": [
+          -5.0,
+          40.0
+        ],
+        "history": {
+          "historyIds": [
+            "8742051676"
+          ],
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            2,
+            2
+          ],
+          "covered": false
+        }
+      }
+    ],
+    "activated": false
+  },
+  "trainingWholeSeries": {
+    "before": {
+      "series": [
+        "[\"opendota\",\"1061789\"]",
+        "[\"opendota\",\"1061833\"]",
+        "[\"opendota\",\"1061851\"]",
+        "[\"opendota\",\"1061902\"]",
+        "[\"opendota\",\"1069583\"]",
+        "[\"opendota\",\"1072557\"]",
+        "[\"opendota\",\"1072558\"]",
+        "[\"opendota\",\"1072572\"]",
+        "[\"opendota\",\"1072579\"]",
+        "[\"opendota\",\"1072619\"]",
+        "[\"opendota\",\"1072657\"]",
+        "[\"opendota\",\"1072693\"]",
+        "[\"opendota\",\"1072879\"]",
+        "[\"opendota\",\"1072880\"]",
+        "[\"opendota\",\"1072891\"]",
+        "[\"opendota\",\"1072899\"]",
+        "[\"opendota\",\"1072933\"]",
+        "[\"opendota\",\"1072963\"]",
+        "[\"opendota\",\"1073989\"]",
+        "[\"opendota\",\"1078096\"]",
+        "[\"opendota\",\"1078098\"]",
+        "[\"opendota\",\"1078185\"]",
+        "[\"opendota\",\"1078246\"]",
+        "[\"opendota\",\"1078247\"]",
+        "[\"opendota\",\"1078249\"]",
+        "[\"opendota\",\"1078317\"]",
+        "[\"opendota\",\"1078318\"]",
+        "[\"opendota\",\"1078322\"]",
+        "[\"opendota\",\"950460\"]",
+        "[\"opendota\",\"950462\"]",
+        "[\"opendota\",\"950463\"]",
+        "[\"opendota\",\"950465\"]",
+        "[\"opendota\",\"950497\"]",
+        "[\"opendota\",\"950506\"]",
+        "[\"opendota\",\"950508\"]",
+        "[\"opendota\",\"950657\"]",
+        "[\"opendota\",\"950658\"]",
+        "[\"opendota\",\"950661\"]",
+        "[\"opendota\",\"950662\"]",
+        "[\"opendota\",\"950690\"]",
+        "[\"opendota\",\"950696\"]",
+        "[\"opendota\",\"950697\"]",
+        "[\"opendota\",\"950706\"]",
+        "[\"opendota\",\"950734\"]",
+        "[\"opendota\",\"950735\"]",
+        "[\"opendota\",\"950739\"]",
+        "[\"opendota\",\"950754\"]",
+        "[\"opendota\",\"950777\"]",
+        "[\"opendota\",\"950780\"]",
+        "[\"opendota\",\"950781\"]",
+        "[\"opendota\",\"950804\"]",
+        "[\"opendota\",\"952377\"]",
+        "[\"opendota\",\"952582\"]",
+        "[\"opendota\",\"952663\"]"
+      ],
+      "wholeSeries": 54,
+      "maps": 115
+    },
+    "after": {
+      "series": [
+        "[\"opendota\",\"1061789\"]",
+        "[\"opendota\",\"1061833\"]",
+        "[\"opendota\",\"1061851\"]",
+        "[\"opendota\",\"1061902\"]",
+        "[\"opendota\",\"1069583\"]",
+        "[\"opendota\",\"1072557\"]",
+        "[\"opendota\",\"1072558\"]",
+        "[\"opendota\",\"1072572\"]",
+        "[\"opendota\",\"1072579\"]",
+        "[\"opendota\",\"1072619\"]",
+        "[\"opendota\",\"1072657\"]",
+        "[\"opendota\",\"1072693\"]",
+        "[\"opendota\",\"1072879\"]",
+        "[\"opendota\",\"1072880\"]",
+        "[\"opendota\",\"1072891\"]",
+        "[\"opendota\",\"1072899\"]",
+        "[\"opendota\",\"1072933\"]",
+        "[\"opendota\",\"1072963\"]",
+        "[\"opendota\",\"1073989\"]",
+        "[\"opendota\",\"1078096\"]",
+        "[\"opendota\",\"1078098\"]",
+        "[\"opendota\",\"1078185\"]",
+        "[\"opendota\",\"1078246\"]",
+        "[\"opendota\",\"1078247\"]",
+        "[\"opendota\",\"1078249\"]",
+        "[\"opendota\",\"1078317\"]",
+        "[\"opendota\",\"1078318\"]",
+        "[\"opendota\",\"1078322\"]",
+        "[\"opendota\",\"950460\"]",
+        "[\"opendota\",\"950462\"]",
+        "[\"opendota\",\"950463\"]",
+        "[\"opendota\",\"950465\"]",
+        "[\"opendota\",\"950497\"]",
+        "[\"opendota\",\"950506\"]",
+        "[\"opendota\",\"950508\"]",
+        "[\"opendota\",\"950657\"]",
+        "[\"opendota\",\"950658\"]",
+        "[\"opendota\",\"950661\"]",
+        "[\"opendota\",\"950662\"]",
+        "[\"opendota\",\"950690\"]",
+        "[\"opendota\",\"950696\"]",
+        "[\"opendota\",\"950697\"]",
+        "[\"opendota\",\"950706\"]",
+        "[\"opendota\",\"950734\"]",
+        "[\"opendota\",\"950735\"]",
+        "[\"opendota\",\"950739\"]",
+        "[\"opendota\",\"950754\"]",
+        "[\"opendota\",\"950777\"]",
+        "[\"opendota\",\"950780\"]",
+        "[\"opendota\",\"950781\"]",
+        "[\"opendota\",\"950804\"]",
+        "[\"opendota\",\"952377\"]",
+        "[\"opendota\",\"952582\"]",
+        "[\"opendota\",\"952663\"]"
+      ],
+      "wholeSeries": 54,
+      "maps": 115
+    }
+  },
+  "newlyCoveredMapsByWindow": {
+    "train": [],
+    "validation": [],
+    "calibration": [],
+    "development_test": []
+  },
+  "strictEligibleMaps": 0,
+  "trainingPerformed": false,
+  "deployable": false
+}
