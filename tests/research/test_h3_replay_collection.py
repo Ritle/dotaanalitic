@@ -9,6 +9,7 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
 import collect_h3_replay_batch as collector
+from plan_h3_training_follow_up import minimum_request_plan
 
 
 def match(mid, series, start):
@@ -147,6 +148,33 @@ class CollectionTest(unittest.TestCase):
         self.assertEqual(collector.history_ids(plan), ['4'])
         self.assertEqual(collector.request_set(plan['pending'], collector.history_ids(plan), builds, {}),
                          {('header', '8'), ('clock', '4')})
+
+
+class TrainingPlanTest(unittest.TestCase):
+    def test_prefers_fewer_source_checks_even_when_history_uses_more_maps(self):
+        target = match('9', 'target', 30)
+        one_map = match('1', 'full', 10)
+        first = match('2', 'radiant', 12)
+        second = match('3', 'dire', 14)
+        for row, hero_ids in [(first, [1, 2, 11, 12, 13, 6, 14, 15, 16, 17]),
+                              (second, [3, 20, 21, 22, 23, 7, 8, 24, 25, 26])]:
+            for player, hero_id in zip(row['players'], hero_ids, strict=True):
+                player['heroId'] = hero_id
+
+        trial = minimum_request_plan([target], [], [one_map, first, second],
+                                     {'2': '6697', '3': '6697', '9': '6697'}, {}, lambda mid: mid == '1')
+        self.assertEqual(trial['candidateEarlyIds'], ['2', '3'])
+        self.assertEqual(trial['possibleClockIds'], ['2', '3'])
+        self.assertEqual(trial['headerIds'], [])
+        self.assertEqual(trial['sourceChecks'], 2)
+
+    def test_never_selects_history_that_covers_only_one_target(self):
+        history = match('1', 'earlier', 10)
+        first = match('8', 'target', 30)
+        second = match('9', 'target', 40)
+        for player in second['players']:
+            player['heroId'] += 10
+        self.assertIsNone(minimum_request_plan([first, second], [], [history], {}, {}, lambda _: False))
 
 
 if __name__ == '__main__':
