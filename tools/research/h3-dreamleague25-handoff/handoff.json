@@ -1,0 +1,33 @@
+{
+  "format": "h3-dreamleague25-6327-handoff-v1",
+  "sender": "PC 2",
+  "recipient": "PC 1",
+  "sourceCommit": "5f29b76bb50a3e42fa3a93bb812aed0ea2474a4e",
+  "name": "h3-dreamleague25-6327-pc2-20261214.json",
+  "archive": {
+    "sha256": "33cab164b4f5031fae8bcb606c7bde39008e3e1d12c97dfcbf2bb8066b307536",
+    "bytes": 73648763,
+    "manifestSha256": "7ac72b37ba185299162ae5d83fb548a598da89575608f9bfc3794a26888604f3"
+  },
+  "reportSha256": "fab7b76af532ff83c3fea927fc09ed38a1b4ac732dedeeaae9cb4e29a57bdb52",
+  "locatorsSha256": "c35cacf2188317d3fe8c11ca9e1707e55c9e8ca0a1c56da85eaa416cc613fcac",
+  "coverage": {
+    "mapsInCompleteSeries": 108,
+    "requiredMaps": 200,
+    "completeSeries": 51
+  },
+  "next": {
+    "series": [
+      "953894",
+      "954165",
+      "952776"
+    ],
+    "replayHeaders": 12,
+    "remainingSeries": [
+      "953308"
+    ],
+    "priority": "P0",
+    "parent": "S3-04",
+    "codexModel": "GPT-6.2 Sol High"
+  }
+}
