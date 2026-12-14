@@ -77,3 +77,13 @@ python -B tools/research/collect_h3_replay_batch.py collect --series 1061873 --a
 ```bash
 python -B tools/research/review_h3_training_collection.py verify .tools/h3-birmingham-1078602-vps --series 1078602
 ```
+
+## Партия ESL One Birmingham 1078668
+
+Таймер запустил задание 15 декабря в 00:53:15 МСК. VPS подтвердил сборку 6726 на двух дополнительных реплеях и переиспользовал ранее проверенный источник `8742051676`. Для двух запросов STRATZ отсечкой стал старт первой карты, 24 марта в 22:45 МСК. Оба новых источника обработаны позже. Отчёт `ready: false` записан в 00:53:40 МСК. Следующий запуск в 00:54 МСК сохранил время записи и SHA-256 `da82efb111fdbc1bfeb49f2afa2ac8c01be1e69248bf925de104d43092a9f46e`. [Описание задания](evidence/h3-replay-vps-jobs/birmingham-1078668.json)
+
+Скачайте архив квитанций SHA-256 `9e183c0f5676e537f579af6c4326049a2284a108cda51792794b607bcadb995f` из приватного реестра и распакуйте в `.tools/h3-birmingham-1078668-vps` в корне снимка входов, указанного в задании. Из ветки разработки с теми же входами выполните:
+
+```bash
+python -B tools/research/review_h3_training_collection.py verify .tools/h3-birmingham-1078668-vps --series 1078668
+```

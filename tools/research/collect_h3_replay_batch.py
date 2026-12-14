@@ -229,7 +229,7 @@ def history_ids(group):
 
 
 def prepare(series_id, after):
-    if after in ('952663', '1061873'):
+    if after in ('952663', '1061873', '1078602'):
         from prepare_h3_training_collection import prepare_training
         return prepare_training(series_id, after)
     state, builds, clocks, profiles, *_ = profile_gap_context()
@@ -332,7 +332,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('plan', 'collect'))
     parser.add_argument('--series', required=True)
-    parser.add_argument('--after', choices=(*BASELINES, '952663', '1061873'), default='952377')
+    parser.add_argument('--after', choices=(*BASELINES, '952663', '1061873', '1078602'), default='952377')
     parser.add_argument('--plan-sha256')
     parser.add_argument('--cache-directory', type=Path)
     parser.add_argument('--offline', action='store_true')

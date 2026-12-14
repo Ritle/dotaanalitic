@@ -6,7 +6,9 @@ from pathlib import Path
 from audit_h3_expansion import differences, exact_profiles, index, inspect_history
 from collect_h3_replay_batch import COLLECTION_FORMAT, FROZEN_LOCATORS, verified_donor
 from plan_h3_series_requests import EVENTS, request_set
-from plan_h3_training_follow_up import BIRMINGHAM_6726, BLAST_6697, REPORT, training_follow_up_context
+from plan_h3_training_follow_up import (
+    BIRMINGHAM_6726, BLAST_6697, REPORT, REPORT_AFTER_BIRMINGHAM, training_follow_up_context,
+)
 from review_h3_birmingham_1078322 import add_observations, training_whole_series
 from review_h3_birmingham_6725_follow_up import TRAINING_VERSIONS
 from review_h3_birmingham_6726 import CLIENT as BIRMINGHAM_CLIENT, client_index
@@ -18,33 +20,45 @@ from review_h3_late_pilot_builds import read_pinned, require
 
 
 QUEUE = (REPORT, 'c14f1ef076a07975490e82928f65c548c1b68308c8a0e31bcfaa613ad3210692')
+QUEUE_AFTER_BIRMINGHAM = (REPORT_AFTER_BIRMINGHAM, '476038384383bdbe7bc38413bab6bd8bbe9d17bc677d374056624385fa967cd3')
 CHECKED_BLAST = (Path('docs/evidence/s3-04-h3-blast6-6697-1061873.json'),
                  'ef170ae6bea0e555e30b0f106fd0d90a442731bde69ad3f14dc09aedc8c3181a')
+CHECKED_BIRMINGHAM = (Path('docs/evidence/s3-04-h3-birmingham-6726-1078602.json'),
+                      '6a65029b8892cce3cfc112d46cccc1d32bbfff0b05e69ceaa84eb335cf79e19f')
+CHECKPOINTS = {
+    '952663': (),
+    '1061873': (CHECKED_BLAST,),
+    '1078602': (CHECKED_BLAST, CHECKED_BIRMINGHAM),
+}
 APPROVED = {
     ('1061873', '952663'): ('19099', '6697', BLAST_6697),
     ('1078602', '1061873'): ('19422', '6726', BIRMINGHAM_6726),
+    ('1078668', '1078602'): ('19422', '6726', BIRMINGHAM_6726),
 }
 
 
 def collection_context(after):
     state, builds, clocks, profiles, audit, rows, baseline, _, pins = training_follow_up_context()
-    if after == '1061873':
-        previous = read_pinned(*CHECKED_BLAST)
+    checkpoints = CHECKPOINTS[after]
+    for pin in checkpoints:
+        previous = read_pinned(*pin)
         require(previous['sourcePinsSha256'] == state['sourcePinsSha256']
-                and previous['trainingWholeSeries']['after'] == baseline
-                and previous['strictEligibleMaps'] == audit['strictEligibleMaps'], 'Prior BLAST coverage differs')
+                and previous['trainingWholeSeries']['before'] == baseline
+                and previous['strictEligibleMaps'] == audit['strictEligibleMaps'], 'Prior collection coverage differs')
         add_observations(previous, builds, clocks)
+        baseline = previous['trainingWholeSeries']['after']
+    if checkpoints:
         audit, rows = audit_rows(state['sources'], builds, clocks, verified_client_profiles=profiles)
         require(training_whole_series(state, rows) == baseline
                 and audit['strictEligibleMaps'] == previous['strictEligibleMaps'], 'Training coverage changed')
-        pins = (*pins, CHECKED_BLAST)
-    return state, builds, clocks, profiles, audit, rows, baseline, pins
+    return state, builds, clocks, profiles, audit, rows, baseline, (*pins, *checkpoints)
 
 
 def prepare_training(series_id, after):
     require((series_id, after) in APPROVED, 'Series is absent from the approved training request plan')
     league, build, client_pin = APPROVED[(series_id, after)]
-    queue, client_report, catalogue = (read_pinned(*pin) for pin in (QUEUE, client_pin, EVENTS))
+    queue_pin = QUEUE_AFTER_BIRMINGHAM if after == '1078602' else QUEUE
+    queue, client_report, catalogue = (read_pinned(*pin) for pin in (queue_pin, client_pin, EVENTS))
     state, builds, clocks, profiles, audit, rows, baseline, pins = collection_context(after)
     trial, = [trial for trial in queue['rankedSeries'] if trial['seriesId'] == series_id]
     require(queue['sourcePinsSha256'] == state['sourcePinsSha256']
@@ -122,7 +136,7 @@ def prepare_training(series_id, after):
     group = dict(targets=targets, pending=pending, historyToVerify=dict.fromkeys(pending, candidates),
                  verifiedHistory=dict.fromkeys(pending, known))
     plan = dict(format=COLLECTION_FORMAT, inputs={Path(path).as_posix(): checksum
-                                                 for path, checksum in (*pins, QUEUE, client_pin, EVENTS)},
+                                                 for path, checksum in (*pins, queue_pin, client_pin, EVENTS)},
                 sourcePinsSha256=state['sourcePinsSha256'], window='train', leagueId=league,
                 seriesId=series_id, build=build, providerGameVersionId=version,
                 group=group, donors=donors, headerIds=headers, possibleClockIds=possible_clocks,

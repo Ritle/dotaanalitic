@@ -1,0 +1,191 @@
+{
+  "format": "h3-training-follow-up-plan-v1",
+  "inputs": {
+    "docs/evidence/s3-04-h3-dreamleague25-6332.json": "fe31dbf3ccb8d1c60482c64a96b493fefb4434639f54da3bdf1e4901502df438",
+    "docs/evidence/s3-04-h3-dreamleague25-6332-952377.json": "2f08c684070207b12c7b3f17c165412241cf432a9e8eb2afed3ef2ef694423fc",
+    "docs/evidence/s3-04-h3-dreamleague25-6332-952663.json": "7aa00bdd4181552a5ec49cd76eb55b519a23da09f09a6d6d193c4aa7f038d266",
+    "docs/evidence/s3-04-h3-blast6-6697-1061873.json": "ef170ae6bea0e555e30b0f106fd0d90a442731bde69ad3f14dc09aedc8c3181a",
+    "docs/evidence/s3-04-h3-birmingham-6726-1078602.json": "6a65029b8892cce3cfc112d46cccc1d32bbfff0b05e69ceaa84eb335cf79e19f",
+    "docs/evidence/s3-04-h3-event-patch-coverage.json": "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7",
+    "docs/evidence/s3-04-h3-dreamleague25-6312-tenth.json": "16f6cb5e93c92ae99d3da366cab38038d9906f40a1f4d1bfa6ef41b41fc419af",
+    "docs/evidence/s3-04-h3-dreamleague25-6336.json": "a7b51464e1387d1f08d01cc0e87902711e14978bee3c2c01f20683135da26a13",
+    "docs/evidence/s3-04-h3-blast6-6697.json": "6f5395682edf5dc9761ec2bb5c62d0434ecdbe139683ff724c02cc5931a95421",
+    "docs/evidence/s3-04-h3-birmingham-6726.json": "06448fd509b354a45b2d7d9e7eb66b4dd89a25af9a441f59aeff84631e4423c2"
+  },
+  "scope": "exposed_development_only",
+  "window": "train",
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "observedSeries": 421,
+  "excluded": {
+    "alreadyCovered": 54,
+    "insufficientPotentialHistory": 102,
+    "missingClientProfile": 198,
+    "needsMoreSupplementalMaps": 2,
+    "noCommonBuildHypothesis": 31,
+    "previousBuild": 7,
+    "unverifiedWholeSeries": 24
+  },
+  "maxSupplementalMaps": 3,
+  "rankedSeries": [
+    {
+      "seriesId": "1078668",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 2,
+      "targets": [
+        "8742422808",
+        "8742477122"
+      ],
+      "pending": [
+        "8742422808",
+        "8742477122"
+      ],
+      "buildHypothesis": "6726",
+      "observedTargetBuilds": {
+        "8742422808": "6726",
+        "8742477122": null
+      },
+      "earliestTargetAtUs": "1774381500000000",
+      "confirmedEarlyIds": [
+        "8742051676"
+      ],
+      "candidateEarlyIds": [
+        "8742039319",
+        "8742051677"
+      ],
+      "headerIds": [
+        "8742039319",
+        "8742477122"
+      ],
+      "possibleClockIds": [
+        "8742039319",
+        "8742051677"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 4
+    },
+    {
+      "seriesId": "1078603",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 2,
+      "targets": [
+        "8742267022",
+        "8742349256"
+      ],
+      "pending": [
+        "8742267022",
+        "8742349256"
+      ],
+      "buildHypothesis": "6726",
+      "observedTargetBuilds": {
+        "8742267022": null,
+        "8742349256": null
+      },
+      "earliestTargetAtUs": "1774373220000000",
+      "confirmedEarlyIds": [
+        "8742051676"
+      ],
+      "candidateEarlyIds": [
+        "8741845584",
+        "8742051677",
+        "8742118850"
+      ],
+      "headerIds": [
+        "8741845584",
+        "8742118850",
+        "8742267022",
+        "8742349256"
+      ],
+      "possibleClockIds": [
+        "8741845584",
+        "8742051677",
+        "8742118850"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 7
+    },
+    {
+      "seriesId": "951274",
+      "providerLeagueId": "17765",
+      "event": "DreamLeague Season 25 powered by Intel",
+      "bestOf": 1,
+      "targets": [
+        "8182791788"
+      ],
+      "pending": [
+        "8182791788"
+      ],
+      "buildHypothesis": "6327",
+      "observedTargetBuilds": {
+        "8182791788": null
+      },
+      "earliestTargetAtUs": "1740070681000000",
+      "confirmedEarlyIds": [],
+      "candidateEarlyIds": [
+        "8182423670",
+        "8182654920"
+      ],
+      "headerIds": [
+        "8182423670",
+        "8182654920",
+        "8182791788"
+      ],
+      "possibleClockIds": [
+        "8182423670",
+        "8182654920"
+      ],
+      "missingLocatorIds": [
+        "8182423670",
+        "8182654920",
+        "8182791788"
+      ],
+      "sourceChecks": 8
+    }
+  ],
+  "firstTrial": {
+    "seriesId": "1078668",
+    "providerLeagueId": "19422",
+    "event": "ESL One Birmingham 2026",
+    "bestOf": 2,
+    "targets": [
+      "8742422808",
+      "8742477122"
+    ],
+    "pending": [
+      "8742422808",
+      "8742477122"
+    ],
+    "buildHypothesis": "6726",
+    "observedTargetBuilds": {
+      "8742422808": "6726",
+      "8742477122": null
+    },
+    "earliestTargetAtUs": "1774381500000000",
+    "confirmedEarlyIds": [
+      "8742051676"
+    ],
+    "candidateEarlyIds": [
+      "8742039319",
+      "8742051677"
+    ],
+    "headerIds": [
+      "8742039319",
+      "8742477122"
+    ],
+    "possibleClockIds": [
+      "8742039319",
+      "8742051677"
+    ],
+    "missingLocatorIds": [],
+    "sourceChecks": 4
+  },
+  "trainingWholeSeries": {
+    "maps": 115,
+    "wholeSeries": 54
+  },
+  "strictEligibleMaps": 0,
+  "providerRequests": 0,
+  "trainingPerformed": false,
+  "deployable": false
+}

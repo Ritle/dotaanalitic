@@ -27,6 +27,7 @@ BLAST_6697 = (Path('docs/evidence/s3-04-h3-blast6-6697.json'),
 BIRMINGHAM_6726 = (Path('docs/evidence/s3-04-h3-birmingham-6726.json'),
                    '06448fd509b354a45b2d7d9e7eb66b4dd89a25af9a441f59aeff84631e4423c2')
 REPORT = Path('docs/evidence/s3-04-h3-training-follow-up-20261215.json')
+REPORT_AFTER_BIRMINGHAM = Path('docs/evidence/s3-04-h3-training-follow-up-after-1078602.json')
 MAX_SUPPLEMENTS = 3
 
 
@@ -177,8 +178,13 @@ def training_follow_up_context():
     return state, builds, clocks, profiles, audit, rows, baseline, latest, pins
 
 
-def plan(archive_root):
-    state, builds, clocks, profiles, audit, rows, baseline, latest, pins = training_follow_up_context()
+def plan(archive_root, after=None):
+    if after is None:
+        state, builds, clocks, profiles, audit, rows, baseline, latest, pins = training_follow_up_context()
+    else:
+        from prepare_h3_training_collection import collection_context
+        state, builds, clocks, profiles, audit, rows, baseline, pins = collection_context(after)
+        latest = read_pinned(*LAST)
     sources = state['sources']
     names = {hero['name']: hero['id'] for key, table in sources.items()
              if key.startswith('cat-') for hero in table.values()}
@@ -201,10 +207,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('write', 'verify'))
     parser.add_argument('--archive-root', type=Path, default=Path('.tools'))
+    parser.add_argument('--after', choices=('1078602',))
     args = parser.parse_args()
-    result = plan(args.archive_root)
+    result = plan(args.archive_root, args.after)
+    report = REPORT_AFTER_BIRMINGHAM if args.after else REPORT
     if args.mode == 'write':
-        save(REPORT, result)
+        save(report, result)
     else:
-        require(result == json.loads(REPORT.read_bytes()), 'Published follow-up queue differs')
+        require(result == json.loads(report.read_bytes()), 'Published follow-up queue differs')
     print(json.dumps({key: result[key] for key in ('observedSeries', 'excluded', 'firstTrial')}))

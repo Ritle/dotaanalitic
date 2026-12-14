@@ -204,6 +204,23 @@ class CollectionTest(unittest.TestCase):
         self.assertEqual([row['history']['historyIds'] for row in report['targets']], [[], []])
 
 
+    def test_collection_reuses_confirmed_history_across_series(self):
+        maps = {row['matchId']: row for row in (match('1', 'confirmed', 10), match('2', 'new', 15),
+                                                match('8', 'target', 30), match('9', 'target', 35))}
+        profile = {i: dict(move_speed=300, attack_range=150) for i in range(1, 11)}
+        plan = dict(format=collector.COLLECTION_FORMAT, leagueId='19422', build='6726',
+                    providerGameVersionId=184, historyCutoffAtUs='30000000', headerIds=[],
+                    possibleClockIds=['2'], group={'pending': ['8', '9']}, donors=['1', '2'])
+        clock = Mock(return_value=b'{"parsedDateTime":20,"statsDateTime":22}')
+        clocks = {'1': dict(parsedDateTime=12, statsDateTime=13)}
+        with patch.multiple(collector, fetch_clock=clock, clock_row=lambda _map, row, *args, **kwargs: row):
+            report = collector.collect(plan, maps, dict.fromkeys(maps, '6726'), clocks, profile,
+                                       collector.Collection(self.cache))
+        clock.assert_called_once_with('2', self.cache, 'node', None)
+        self.assertTrue(report['ready'])
+        self.assertEqual([row['history']['historyIds'] for row in report['targets']], [['1', '2'], ['1', '2']])
+
+
 class TrainingPlanTest(unittest.TestCase):
     def test_prefers_fewer_source_checks_even_when_history_uses_more_maps(self):
         target = match('9', 'target', 30)

@@ -16,6 +16,7 @@ from run_h3_replay_collection_queue import job_digest, read_job, valid_digest
 REPORTS = {
     '1061873': ('blast6', '6697'),
     '1078602': ('birmingham', '6726'),
+    '1078668': ('birmingham', '6726'),
 }
 
 
