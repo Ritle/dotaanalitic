@@ -4,7 +4,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $workspace = (Get-Location).Path
-$registryTool = Join-Path $workspace 'tools/research/shared-research-artifact.mjs'
+$registryTool = Join-Path $PSScriptRoot '../shared-research-artifact.mjs'
 $config = Join-Path $workspace '.env'
 if (!(Test-Path -LiteralPath $registryTool -PathType Leaf) -or !(Test-Path -LiteralPath $config -PathType Leaf)) {
     throw 'Run this script from the PC 1 project root with the configured shared registry.'
