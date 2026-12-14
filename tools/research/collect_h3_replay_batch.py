@@ -1,4 +1,4 @@
-"""Collect one digest-approved DreamLeague 25 development batch on build 6332."""
+"""Collect sources for one digest-approved H3 development batch."""
 
 import argparse
 from contextlib import contextmanager
@@ -41,6 +41,9 @@ MAX_ATTEMPTS = 3
 MAX_INLINE_WAIT = 8
 TRANSIENT = {408, 425, 429, 500, 502, 503, 504}
 CLOCK_SCRIPT = 'tools/research/capture-h3-ewc-clocks.mjs'
+FROZEN_LOCATORS = Path('.tools/h3-replay-locators')
+COLLECTION_FORMAT = 'h3-training-collection-v1'
+REPORT_FORMAT = 'h3-training-collection-report-v1'
 
 
 class TemporaryFailure(Exception):
@@ -226,6 +229,9 @@ def history_ids(group):
 
 
 def prepare(series_id, after):
+    if after == '952663':
+        from prepare_h3_blast6_collection import prepare_blast6
+        return prepare_blast6(series_id)
     state, builds, clocks, profiles, *_ = profile_gap_context()
     sources = state['sources']
     maps = index(sources['history']['maps'])
@@ -266,12 +272,20 @@ def prepare(series_id, after):
 
 
 def collect(plan, maps, builds, clocks, profile, collection, *, node='node', env_file=None):
+    build = plan.get('build', BUILD)
+    league = plan.get('leagueId', LEAGUE)
+    frozen = plan.get('frozenLocators', {})
     evidence = {}
     for mid in plan['headerIds']:
         match = maps[mid]
-        url, locator_sha = collection.receipt(
-            'opendota-' + mid, 'opendota', lambda: fetch_opendota(mid),
-            lambda payload: verify_locator(match, payload, league=LEAGUE))
+        if mid in frozen:
+            locator_sha = frozen[mid]
+            payload = read_pinned(FROZEN_LOCATORS / f'opendota-{mid}.json', locator_sha)
+            url = verify_locator(match, payload, league=league)
+        else:
+            url, locator_sha = collection.receipt(
+                'opendota-' + mid, 'opendota', lambda: fetch_opendota(mid),
+                lambda payload: verify_locator(match, payload, league=league))
 
         def verify_header(receipt):
             require(receipt['url'] == url, 'Replay locator differs')
@@ -284,28 +298,29 @@ def collect(plan, maps, builds, clocks, profile, collection, *, node='node', env
 
     targets = [maps[mid] for mid in plan['group']['pending']]
     donors = [maps[mid] for mid in plan['donors']]
-    needed = clock_scope(targets, donors, builds, clocks)
+    needed = clock_scope(targets, donors, builds, clocks, build=build)
     require(set(needed) <= set(plan['possibleClockIds']), 'Unplanned STRATZ request')
-    version = stratz_version() if needed else None
+    version = (plan.get('providerGameVersionId') or stratz_version()) if needed else None
     for mid in needed:
         clock, fingerprint = collection.receipt(
             'stratz-' + mid, 'stratz', lambda: fetch_clock(mid, collection.cache, node, env_file),
-            lambda receipt: clock_row(maps[mid], receipt, True, league=int(LEAGUE), version=version))
+            lambda receipt: clock_row(maps[mid], receipt, True, league=int(league), version=version))
         clocks[mid] = {field: clock[field] for field in ('parsedDateTime', 'statsDateTime')}
         evidence.setdefault(mid, {})['stratzSha256'] = fingerprint
 
-    same = [row for row in donors if builds.get(row['matchId']) == BUILD]
+    same = [row for row in donors if builds.get(row['matchId']) == build]
     readiness = []
     for target in targets:
         mid = target['matchId']
         sides = [[player['heroId'] for player in target['players'] if (player['slot'] >= 128) == dire]
                  for dire in (False, True)]
         timely, _ = inspect_history(target, same, clocks)
-        verified = builds.get(mid) == BUILD
+        verified = builds.get(mid) == build
         readiness.append(dict(matchId=mid, build=builds.get(mid),
                               profile=differences(profile, sides) if verified else None,
                               history=coverage(timely if verified else [], target)))
-    return dict(format='h3-dreamleague25-collection-report-v1', planSha256=digest(plan),
+    report_format = REPORT_FORMAT if plan.get('format') == COLLECTION_FORMAT else 'h3-dreamleague25-collection-report-v1'
+    return dict(format=report_format, planSha256=digest(plan),
                 ready=all(row['profile'] is not None and row['history']['covered'] for row in readiness),
                 evidence=evidence, targets=readiness, activated=False)
 
@@ -314,7 +329,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('plan', 'collect'))
     parser.add_argument('--series', required=True)
-    parser.add_argument('--after', choices=BASELINES, default='952377')
+    parser.add_argument('--after', choices=(*BASELINES, '952663'), default='952377')
     parser.add_argument('--plan-sha256')
     parser.add_argument('--cache-directory', type=Path)
     parser.add_argument('--offline', action='store_true')

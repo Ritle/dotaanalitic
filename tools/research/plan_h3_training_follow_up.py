@@ -158,7 +158,7 @@ def rank(state, rows, builds, clocks, profiles, intervals, catalogue, archive_ro
     return len(groups), dict(sorted(excluded.items())), candidates
 
 
-def plan(archive_root):
+def training_follow_up_context():
     state, builds, clocks, profiles, *_ = profile_gap_context()
     sources = state['sources']
     pins = (*BASELINES['952377'], LAST)
@@ -174,6 +174,12 @@ def plan(archive_root):
     baseline = training_whole_series(state, rows)
     require(baseline == latest['trainingWholeSeries']['after']
             and audit['strictEligibleMaps'] == latest['strictEligibleMaps'], 'Prior coverage differs')
+    return state, builds, clocks, profiles, audit, rows, baseline, latest, pins
+
+
+def plan(archive_root):
+    state, builds, clocks, profiles, audit, rows, baseline, latest, pins = training_follow_up_context()
+    sources = state['sources']
     names = {hero['name']: hero['id'] for key, table in sources.items()
              if key.startswith('cat-') for hero in table.values()}
     profiles = {**exact_profiles(sources, names), **profiles}

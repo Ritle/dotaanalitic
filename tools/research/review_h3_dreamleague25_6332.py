@@ -70,10 +70,10 @@ def verified_locators(state, maps, *, target_ids=TARGETS, locator_pins=LOCATORS,
     return urls, evidence
 
 
-def clock_scope(targets, donors, builds, clocks):
-    if any(builds.get(row['matchId']) != BUILD for row in targets):
+def clock_scope(targets, donors, builds, clocks, *, build=BUILD):
+    if any(builds.get(row['matchId']) != build for row in targets):
         return []
-    same = [row for row in donors if builds.get(row['matchId']) == BUILD]
+    same = [row for row in donors if builds.get(row['matchId']) == build]
     eligible = [inspect_history(target, same, clocks)[1] for target in targets]
     if not all(coverage(history, target)['covered'] for target, history in zip(targets, eligible, strict=True)):
         return []

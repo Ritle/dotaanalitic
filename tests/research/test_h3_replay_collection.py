@@ -149,6 +149,44 @@ class CollectionTest(unittest.TestCase):
         self.assertEqual(collector.request_set(plan['pending'], collector.history_ids(plan), builds, {}),
                          {('header', '8'), ('clock', '4')})
 
+    def test_blast_collection_reuses_pinned_locator_and_fetches_clocks_only_after_build_check(self):
+        maps = {row['matchId']: row for row in (match('1', 'history', 10), match('2', 'target', 30))}
+        profile = {i: dict(move_speed=300, attack_range=150) for i in range(1, 11)}
+        raw = b'{"url":"archive"}'
+        locator = self.cache / 'opendota-1.json'
+        locator.write_bytes(raw)
+        plan = dict(format=collector.COLLECTION_FORMAT, leagueId='19099', build='6697',
+                    providerGameVersionId=183, frozenLocators={'1': collector.sha256(raw).hexdigest()},
+                    headerIds=['1'], possibleClockIds=['1'], group={'pending': ['2']}, donors=['1'])
+        open_dota = Mock(side_effect=AssertionError('Frozen locator must replace the network request'))
+        clock = Mock(return_value=b'{"parsedDateTime":15,"statsDateTime":20}')
+        parse_clock = Mock(side_effect=lambda _, row, *args, **kwargs: row)
+        for expected_build in ('6694', '6697'):
+            with self.subTest(build=expected_build), TemporaryDirectory() as directory:
+                replay = Mock(return_value=collector.canonical(dict(url='archive', build=expected_build)))
+                collection = collector.Collection(Path(directory))
+                with patch.multiple(collector, FROZEN_LOCATORS=self.cache, fetch_opendota=open_dota,
+                                    fetch_replay=replay, fetch_clock=clock, clock_row=parse_clock,
+                                    verify_locator=lambda _, row, **kw: row['url'],
+                                    captured_header=lambda _mid, _map, row: {'serverBuild': row['build']}):
+                    report = collector.collect(plan, maps, {'2': '6697'}, {}, profile, collection)
+                self.assertEqual(report['ready'], expected_build == '6697')
+                self.assertEqual(report['format'], collector.REPORT_FORMAT)
+                self.assertEqual(collection.requests, {'valve': 1, 'stratz': 1}
+                                 if expected_build == '6697' else {'valve': 1})
+        open_dota.assert_not_called()
+        clock.assert_called_once()
+        self.assertEqual(parse_clock.call_args.kwargs, {'league': 19099, 'version': 183})
+
+        locator.write_bytes(b'{}')
+        invalid_replay = Mock()
+        with patch.multiple(collector, FROZEN_LOCATORS=self.cache, fetch_opendota=open_dota,
+                            fetch_replay=invalid_replay):
+            with self.assertRaisesRegex(ValueError, '(?i)digest|sha|hash|source'):
+                collector.collect(plan, maps, {'2': '6697'}, {}, profile, collector.Collection(self.cache))
+        invalid_replay.assert_not_called()
+        open_dota.assert_not_called()
+
 
 class TrainingPlanTest(unittest.TestCase):
     def test_prefers_fewer_source_checks_even_when_history_uses_more_maps(self):

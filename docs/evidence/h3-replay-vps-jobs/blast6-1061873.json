@@ -1,0 +1,9 @@
+{
+  "format": "h3-replay-collection-job-v1",
+  "batch": "blast6-1061873",
+  "archiveSha256": "d1335001da51650289623624eab4baf713926f62748b8d76cef7084a2f8baa73",
+  "manifestSha256": "4aa221ce7c25c7248905fa98b41986b3d139b6f400f2504108bfe6596f46a95d",
+  "seriesId": "1061873",
+  "afterSeriesId": "952663",
+  "planSha256": "989fe6d586c9a42341897b6502f0e1d699928a846a5f742ab9fcf64d3e0e5636"
+}

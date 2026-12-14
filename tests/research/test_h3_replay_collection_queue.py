@@ -101,6 +101,19 @@ class CollectionQueueTest(unittest.TestCase):
         self.assertEqual(queue.run_queue(self.inbox, self.state, None, self.fetch, wrong), 1)
         self.assertFalse((self.state / 'reports' / 'first').exists())
 
+    def test_publishes_training_collection_report_for_blast(self):
+        self.add_job('blast6', seriesId='1061873', afterSeriesId='952663')
+
+        def finish(job, worktree, cache, credential):
+            report = dict(format='h3-training-collection-report-v1', planSha256=job['planSha256'], ready=False)
+            (cache / f"collection-{job['planSha256']}.json").write_text(json.dumps(report), encoding='utf-8')
+            return {'valve': 1}
+
+        self.assertEqual(queue.run_queue(self.inbox, self.state, None, self.fetch, finish), 0)
+        completion = json.loads((self.state / 'reports' / 'blast6' / 'completion.json').read_bytes())
+        self.assertFalse(completion['ready'])
+        self.assertEqual(completion['providerAttempts'], {'valve': 1})
+
     def test_credential_is_passed_as_a_file_to_the_trusted_command(self):
         job = self.add_job('first')
         credential = self.state / 'stratz.env'

@@ -18,6 +18,7 @@ from run_h3_replay_queue import BATCH, MAX_ATTEMPTS, digest_file, download, read
 
 JOB_FORMAT = 'h3-replay-collection-job-v1'
 REPORT_FORMAT = 'h3-dreamleague25-collection-report-v1'
+REPORT_FORMATS = (REPORT_FORMAT, 'h3-training-collection-report-v1')
 SERIES_ID = re.compile(r'[1-9][0-9]{0,18}')
 NODE = '/opt/dota-h3-runtime/bin/node'
 COLLECTOR = 'tools/research/collect_h3_replay_batch.py'
@@ -98,7 +99,7 @@ def publish(job, state, cache, attempts):
     destination = state / 'reports' / job['batch']
     produced = cache / f"collection-{job['planSha256']}.json"
     report = json.loads(produced.read_bytes())
-    require(report.get('format') == REPORT_FORMAT and report.get('planSha256') == job['planSha256']
+    require(report.get('format') in REPORT_FORMATS and report.get('planSha256') == job['planSha256']
             and type(report.get('ready')) is bool, 'Unapproved collection report')
     with TemporaryDirectory(prefix='.report-', dir=destination.parent) as directory:
         stage = Path(directory) / 'result'
