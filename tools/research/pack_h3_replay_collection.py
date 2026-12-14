@@ -25,12 +25,13 @@ def prepare_archive(series, after):
                 or relative.parts[0] == '.tools' and relative.parts[1].startswith(('h3-', 's3-04-', 's304-'))):
             files.add(relative)
 
+    loaded = set(sys.modules)
     sys.addaudithook(trace)
     from collect_h3_replay_batch import CLOCK_SCRIPT, digest, prepare
 
     plan, *_ = prepare(series, after)
-    for module in list(sys.modules.values()):
-        filename = getattr(module, '__file__', None)
+    for name in sys.modules.keys() - loaded:
+        filename = getattr(sys.modules[name], '__file__', None)
         if filename:
             path = Path(filename)
             if path.is_relative_to(root / 'tools' / 'research') and path.suffix == '.py':
