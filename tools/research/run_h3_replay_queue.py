@@ -48,10 +48,11 @@ def read_job(path):
     return job
 
 
-def read_registry(digest):
+def read_registry(digest, *, role='dota-h3-replay'):
     require(valid_digest(digest), 'Invalid registry digest')
+    require(role in {'dota-h3-replay', 'dota-h3-collection'}, 'Invalid registry reader role')
     result = subprocess.run(
-        ['/usr/bin/psql', '-XAtq', '-w', '-h', '/run/postgresql', '-U', 'dota-h3-replay',
+        ['/usr/bin/psql', '-XAtq', '-w', '-h', '/run/postgresql', '-U', role,
          '-d', 'dota_registry', '-v', 'ON_ERROR_STOP=1', '-c',
          f"SELECT encode(body, 'hex') FROM public.research_artifacts WHERE sha256 = '{digest}' "
          f'AND octet_length(body) BETWEEN 1 AND {MAX_ARTIFACT}'],

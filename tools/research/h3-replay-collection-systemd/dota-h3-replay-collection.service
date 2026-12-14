@@ -1,0 +1,22 @@
+[Unit]
+Description=Collect sources for approved Draft Lab replay batches
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=dota-h3-collection
+Group=dota-h3-collection
+StateDirectory=dota-h3-replay-collection
+StateDirectoryMode=0700
+LoadCredentialEncrypted=stratz.env:/etc/credstore.encrypted/dota-h3-replay-collection.stratz.env
+ExecStart=/opt/dota-h3-runtime/bin/python3.14 -I -B -c "import runpy,sys; sys.path.insert(0,'/opt/dota-h3-replay-collection'); runpy.run_module('run_h3_replay_collection_queue',run_name='__main__')" --queue /etc/dota-h3-replay-collection/queue.d --state /var/lib/dota-h3-replay-collection --credential %d/stratz.env
+TimeoutStartSec=12min
+MemoryMax=1G
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ProtectSystem=strict
+ProtectHome=true

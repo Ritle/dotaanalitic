@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the approved H3 collection queue each minute
+
+[Timer]
+OnCalendar=*-*-* *:*:15
+AccuracySec=5s
+Persistent=true
+
+[Install]
+WantedBy=timers.target
