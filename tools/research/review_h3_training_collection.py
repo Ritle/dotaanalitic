@@ -21,6 +21,7 @@ REPORTS = {
     '951274': ('dreamleague25', '6327'),
     '1065857': ('dreamleague28', BUILD_6709),
     '1065959': ('dreamleague28', BUILD_6709),
+    '1065903': ('dreamleague28', BUILD_6709),
 }
 
 

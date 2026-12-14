@@ -1,0 +1,49 @@
+{
+  "format": "h3-training-follow-up-plan-v1",
+  "inputs": {
+    "docs/evidence/s3-04-h3-dreamleague25-6332.json": "fe31dbf3ccb8d1c60482c64a96b493fefb4434639f54da3bdf1e4901502df438",
+    "docs/evidence/s3-04-h3-dreamleague25-6332-952377.json": "2f08c684070207b12c7b3f17c165412241cf432a9e8eb2afed3ef2ef694423fc",
+    "docs/evidence/s3-04-h3-dreamleague25-6332-952663.json": "7aa00bdd4181552a5ec49cd76eb55b519a23da09f09a6d6d193c4aa7f038d266",
+    ".tools/h3-dreamleague28-6709/tracker-commits.json": "bee8f420a8e7158c9ec80eb3eba19e3cd359bbb5f7b690e4b15e3d5009cad576",
+    ".tools/h3-dreamleague28-6709/dotabuff-commits.json": "7e79f2897ed97bb840ab135c0a72385aea6f97cbc32ab75ea4e1c2f990b268c6",
+    ".tools/h3-dreamleague28-6709/steam.inf": "cbfab0c8f083df555b22d9211b4bb0d322720d8cffc48b6d750c56ebbd7a4835",
+    ".tools/h3-dreamleague28-6709/pak01_dir.txt": "3f7c34cdc1b6f732c8a06c0c1645f5aa4554b325608ac533cdcac0a3b02eb936",
+    ".tools/h3-dreamleague28-6709/npc_heroes.txt": "2cdaa0a34b39d05be14b0dd1c2f4a84cce6e56185f2045d33b77a14b07bfdd53",
+    "docs/evidence/s3-04-h3-blast6-6697-1061873.json": "ef170ae6bea0e555e30b0f106fd0d90a442731bde69ad3f14dc09aedc8c3181a",
+    "docs/evidence/s3-04-h3-birmingham-6726-1078602.json": "6a65029b8892cce3cfc112d46cccc1d32bbfff0b05e69ceaa84eb335cf79e19f",
+    "docs/evidence/s3-04-h3-birmingham-6726-1078668.json": "0afe3630deb8dd8ecd51a5b169b3c6613f9280ef9ded5a0882c5e214cc3273b4",
+    "docs/evidence/s3-04-h3-dreamleague25-6327-951274.json": "248263d0d9099d79e2a783d3238598e4bf665f870dcd85d6d5c1c282ba698b86",
+    "docs/evidence/s3-04-h3-dreamleague28-6709-1065857.json": "2cae868b8bd33443738bda18ae056a60132210c86b2b5d0c1140e8e79c4ccedf",
+    "docs/evidence/s3-04-h3-dreamleague28-6709-1065959.json": "e580ce57b04b508e4a9643ce8ff4e64c0c534d6c02078b362e434a7dcede7d79",
+    "docs/evidence/s3-04-h3-dreamleague28-6709-1065903.json": "f1cb4dd9902cbd655ccf3cedef0a84dcfa58763bd0aedcd4119bc79c4ddd2acf",
+    "docs/evidence/s3-04-h3-event-patch-coverage.json": "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7",
+    "docs/evidence/s3-04-h3-dreamleague25-6312-tenth.json": "16f6cb5e93c92ae99d3da366cab38038d9906f40a1f4d1bfa6ef41b41fc419af",
+    "docs/evidence/s3-04-h3-dreamleague25-6336.json": "a7b51464e1387d1f08d01cc0e87902711e14978bee3c2c01f20683135da26a13",
+    "docs/evidence/s3-04-h3-blast6-6697.json": "6f5395682edf5dc9761ec2bb5c62d0434ecdbe139683ff724c02cc5931a95421",
+    "docs/evidence/s3-04-h3-birmingham-6726.json": "06448fd509b354a45b2d7d9e7eb66b4dd89a25af9a441f59aeff84631e4423c2"
+  },
+  "scope": "exposed_development_only",
+  "window": "train",
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "observedSeries": 421,
+  "excluded": {
+    "alreadyCovered": 56,
+    "insufficientPotentialHistory": 116,
+    "missingClientProfile": 184,
+    "needsMoreSupplementalMaps": 3,
+    "noCommonBuildHypothesis": 31,
+    "previousBuild": 7,
+    "unverifiedWholeSeries": 24
+  },
+  "maxSupplementalMaps": 3,
+  "rankedSeries": [],
+  "firstTrial": null,
+  "trainingWholeSeries": {
+    "maps": 118,
+    "wholeSeries": 56
+  },
+  "strictEligibleMaps": 0,
+  "providerRequests": 0,
+  "trainingPerformed": false,
+  "deployable": false
+}

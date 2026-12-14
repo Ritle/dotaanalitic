@@ -1,0 +1,9 @@
+{
+  "format": "h3-replay-collection-job-v1",
+  "batch": "dreamleague28-1065903",
+  "archiveSha256": "792efb4f10085db54397c6ac97edbe073a3eb1af739edf8b683fcf8d20202ded",
+  "manifestSha256": "8a033a319a2c453211b0ea1deed5de64c0a4ec82886d0046677c5d7607547bdb",
+  "seriesId": "1065903",
+  "afterSeriesId": "1065959",
+  "planSha256": "d1dd5d845b0c4aed584d97ae6dab3ff34a068a50dc473e996eb1ec8d694eae2b"
+}
