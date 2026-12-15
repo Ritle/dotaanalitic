@@ -63,7 +63,7 @@ def accepted_sources(proof, builds, clocks, cutoff):
     return membership
 
 
-def build(archive_root):
+def wallachia8_context():
     context, parent, rows, builds, clocks, profiles, intervals = load_revision_context()
     proof = read_pinned(*PROOF)
     state, maps = context['state'], context['maps']
@@ -119,11 +119,17 @@ def build(archive_root):
                     featureSourceOnly=[*parent['featureSourceOnly'], DONOR], excludedLateSource=parent['excludedLateSource'],
                     independentBoundaries=boundaries, strictEligibleMaps=0, providerRequests=0,
                     trainingPerformed=False, independentTestPerformed=False, deployable=False)
+    return manifest, context, admitted, builds, clocks, profiles, intervals
+
+
+def build(archive_root):
+    manifest, context, admitted, builds, clocks, profiles, intervals = wallachia8_context()
+    totals = manifest['after']
     queue = audit_queue(archive_root, context, admitted, builds, clocks, profiles, intervals, totals['wholeSeries'])
     manifest_sha = digest((json.dumps(manifest, indent=2, allow_nan=False) + '\n').encode())
     return {'revision': manifest, 'queue': dict(format='h3-after-1088795-archive-plan-v1',
-            scope='exposed_development_only', window='train', inputs=pins, trainingRevisionSha256=manifest_sha,
-            sourcePinsSha256=parent['sourcePinsSha256'], trainingWholeSeries=totals, **queue,
+            scope='exposed_development_only', window='train', inputs=manifest['inputs'], trainingRevisionSha256=manifest_sha,
+            sourcePinsSha256=manifest['sourcePinsSha256'], trainingWholeSeries=totals, **queue,
             providerRequests=0, strictEligibleMaps=0, deployable=False)}
 
 

@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
 from plan_h3_after_1065960 import exact_archive
+from plan_h3_after_1072323 import pair_candidates
 
 
 class ArchiveQueueTest(unittest.TestCase):
@@ -52,3 +53,20 @@ class ArchiveQueueTest(unittest.TestCase):
         found, = self.audit()['covered']
         self.assertTrue(all(result['covered'] for result in found['allVerifiedLeagues']))
         self.assertFalse(any(result['covered'] for result in found['sameLeague']))
+
+    def test_external_pair_scan_excludes_late_maps_scoped_sources_and_enemy_pairs(self):
+        target = self.map_row('100', '10', 100)
+        ally = [
+            {'slot': slot, 'heroId': hero}
+            for slot, hero in zip((0, 1, 2, 3, 4, 128, 129, 130, 131, 132),
+                                  (12, 13, 14, 15, 16, 1, 2, 17, 18, 19), strict=True)
+        ]
+        enemy = [dict(player, heroId={2: 12, 12: 2}.get(player['heroId'], player['heroId'])) for player in ally]
+        entries = {
+            mid: {'start_time': start, 'duration': 20, 'leagueid': 17909,
+                  'league_name': 'WBT', 'tier': 'professional'}
+            for mid, start in [('1', 79), ('2', 80), ('3', 77), ('4', 78)]
+        }
+        found, = pair_candidates(entries, {'1': ally, '2': ally, '3': ally, '4': enemy}, target, 100, {'3'})
+        self.assertEqual(found['matchId'], '1')
+        self.assertEqual(found['radiantAllyPairs'], [(1, 2)])
