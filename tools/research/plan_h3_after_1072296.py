@@ -113,7 +113,7 @@ def next_history_check(recovery):
                          for row in rows], maximumAdditionalTrainingMaps=sum(len(row['targetIds']) for row in rows))
 
 
-def build(archive_root):
+def wallachia_cct_context():
     parent, _, context, rows, builds, clocks, profiles, intervals = wallachia7_context()
     revision, previous_queue, proof = read_pinned(*REVISION), read_pinned(*QUEUE), read_pinned(*PROOF)
     state, sources = context['state'], context['sources']
@@ -138,7 +138,12 @@ def build(archive_root):
     require(set(totals['series']) == set(series)
             and {key: totals[key] for key in ('maps', 'wholeSeries')} == revision['after'],
             'Queue baseline differs from the frozen revision')
-    queue = audit_queue(archive_root, context, rows, builds, clocks, profiles, intervals, totals['wholeSeries'])
+    return revision, previous_queue, context, rows, builds, clocks, profiles, intervals, scoped_ids
+
+
+def build(archive_root):
+    revision, previous_queue, context, rows, builds, clocks, profiles, intervals, scoped_ids = wallachia_cct_context()
+    queue = audit_queue(archive_root, context, rows, builds, clocks, profiles, intervals, revision['after']['wholeSeries'])
     require(queue['exact']['observedSeries'] == previous_queue['exact']['observedSeries'],
             'Training series denominator differs from the previous queue')
     recovery = recovery_scan(context, queue['exact'], builds, clocks, intervals, scoped_ids)

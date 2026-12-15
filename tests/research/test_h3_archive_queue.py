@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research
 from plan_h3_after_1065960 import exact_archive
 from plan_h3_after_1072296 import screen_history
 from plan_h3_after_1072323 import pair_candidates
+from plan_h3_after_birmingham_6725 import prioritize_recovery
 from review_h3_birmingham_6725_cross_event import pair_hits
 
 
@@ -100,3 +101,22 @@ class ArchiveQueueTest(unittest.TestCase):
         self.assertEqual(pair_hits(entries, drafts, needs, set()),
                          {'1': {'second': [(1, 2)]}, '2': {'first': [(1, 2)], 'second': [(1, 2)]}})
         self.assertNotIn('2', pair_hits(entries, drafts, needs, {'2'}))
+
+    def test_final_recovery_prefers_single_gaps_and_keeps_a_reserve(self):
+        recovery, exact = [], []
+        for sid, cutoff, pair_counts in [
+            ('1', '04:00:00', {'radiantAlly': 0, 'direAlly': 0, 'opposing': 1}),
+            ('2', '03:00:00', {'radiantAlly': 0, 'direAlly': 1, 'opposing': 1}),
+            ('3', '02:00:00', {'radiantAlly': 1, 'direAlly': 1, 'opposing': 0}),
+            ('4', '01:00:00', {'radiantAlly': 1, 'direAlly': 0, 'opposing': 1}),
+        ]:
+            target, other = sid + '1', sid + '2'
+            recovery.append(dict(seriesId=sid, targetIds=[target, other], missingTargets=[target],
+                                 leagueId='1', serverBuild='6711', candidates=[],
+                                 searchFrom='2026-02-19T00:00:00Z', cutoffAt=f'2026-02-19T{cutoff}Z'))
+            missing = dict(covered=False, pairs=pair_counts, heroesWithKills=[1, 1])
+            exact.append(dict(seriesId=sid, targetIds=[target, other], allVerifiedLeagues=[missing, {'covered': True}]))
+        priority = prioritize_recovery(recovery, exact, 6)
+        self.assertEqual([row['seriesId'] for row in priority['primary']], ['4', '3', '2'])
+        self.assertEqual([row['seriesId'] for row in priority['reserve']], ['1'])
+        self.assertEqual(priority['maximumPrimaryAdditionalMaps'], 6)

@@ -1,0 +1,561 @@
+{
+  "format": "h3-after-birmingham-6725-archive-plan-v1",
+  "scope": "exposed_development_only",
+  "window": "train",
+  "inputs": {
+    "s3-04-h3-birmingham-6725-training-revision.json": "2d5991af1470be6726a5056e6303bd37208ce8aa5cb4f17b415a39fdbfecff66",
+    "s3-04-h3-training-follow-up-after-1072296.json": "fe6ef55f42abbc15b5a961441f2127c4ab8ea7361c7874b396122c657698f96d",
+    "s3-04-h3-birmingham-6725-cross-event-source-review.json": "b09fc51740c9cee84aa1e6888ca8b6e464bbd529eac94bcfde581f19e09ad71e"
+  },
+  "trainingRevisionSha256": "2d5991af1470be6726a5056e6303bd37208ce8aa5cb4f17b415a39fdbfecff66",
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "trainingWholeSeries": {
+    "maps": 194,
+    "wholeSeries": 92
+  },
+  "exact": {
+    "observedSeries": 421,
+    "counts": {
+      "alreadyCovered": 92,
+      "missingHeroProfile": 8,
+      "missingTimelyHistory": 88,
+      "noConfirmedCommonBuild": 209,
+      "unverifiedWholeSeries": 24
+    },
+    "covered": [],
+    "partlyCovered": [
+      {
+        "seriesId": "1066267",
+        "targetIds": [
+          "8697681037",
+          "8697750242"
+        ],
+        "build": "6711",
+        "cutoffAtUs": "1771526518000000",
+        "sameLeague": [
+          {
+            "historyIds": [
+              "8697151353",
+              "8697154213",
+              "8697171723",
+              "8697361675"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 1,
+              "opposing": 4
+            },
+            "heroesWithKills": [
+              3,
+              2
+            ],
+            "covered": true
+          },
+          {
+            "historyIds": [
+              "8697151353",
+              "8697154213",
+              "8697171723",
+              "8697361675"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 3,
+              "opposing": 0
+            },
+            "heroesWithKills": [
+              2,
+              3
+            ],
+            "covered": false
+          }
+        ],
+        "allVerifiedLeagues": [
+          {
+            "historyIds": [
+              "8697151353",
+              "8697154213",
+              "8697171723",
+              "8697361675"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 1,
+              "opposing": 4
+            },
+            "heroesWithKills": [
+              3,
+              2
+            ],
+            "covered": true
+          },
+          {
+            "historyIds": [
+              "8697151353",
+              "8697154213",
+              "8697171723",
+              "8697361675"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 3,
+              "opposing": 0
+            },
+            "heroesWithKills": [
+              2,
+              3
+            ],
+            "covered": false
+          }
+        ]
+      },
+      {
+        "seriesId": "1067332",
+        "targetIds": [
+          "8701415358",
+          "8701495156"
+        ],
+        "build": "6714",
+        "cutoffAtUs": "1771755934000000",
+        "sameLeague": [
+          {
+            "historyIds": [
+              "8699819713",
+              "8699897894",
+              "8700062110",
+              "8700287136",
+              "8700717009"
+            ],
+            "pairs": {
+              "radiantAlly": 0,
+              "direAlly": 1,
+              "opposing": 3
+            },
+            "heroesWithKills": [
+              3,
+              3
+            ],
+            "covered": false
+          },
+          {
+            "historyIds": [
+              "8699819713",
+              "8699897894",
+              "8700062110",
+              "8700287136",
+              "8700717009"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 2,
+              "opposing": 4
+            },
+            "heroesWithKills": [
+              2,
+              5
+            ],
+            "covered": true
+          }
+        ],
+        "allVerifiedLeagues": [
+          {
+            "historyIds": [
+              "8699819713",
+              "8699897894",
+              "8700062110",
+              "8700287136",
+              "8700717009"
+            ],
+            "pairs": {
+              "radiantAlly": 0,
+              "direAlly": 1,
+              "opposing": 3
+            },
+            "heroesWithKills": [
+              3,
+              3
+            ],
+            "covered": false
+          },
+          {
+            "historyIds": [
+              "8699819713",
+              "8699897894",
+              "8700062110",
+              "8700287136",
+              "8700717009"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 2,
+              "opposing": 4
+            },
+            "heroesWithKills": [
+              2,
+              5
+            ],
+            "covered": true
+          }
+        ]
+      },
+      {
+        "seriesId": "1068145",
+        "targetIds": [
+          "8704911047",
+          "8704994010"
+        ],
+        "build": "6715",
+        "cutoffAtUs": "1771953000000000",
+        "sameLeague": [
+          {
+            "historyIds": [
+              "8704372110"
+            ],
+            "pairs": {
+              "radiantAlly": 0,
+              "direAlly": 0,
+              "opposing": 1
+            },
+            "heroesWithKills": [
+              1,
+              1
+            ],
+            "covered": false
+          },
+          {
+            "historyIds": [
+              "8704372110"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 1,
+              "opposing": 4
+            },
+            "heroesWithKills": [
+              2,
+              2
+            ],
+            "covered": true
+          }
+        ],
+        "allVerifiedLeagues": [
+          {
+            "historyIds": [
+              "8704372110"
+            ],
+            "pairs": {
+              "radiantAlly": 0,
+              "direAlly": 0,
+              "opposing": 1
+            },
+            "heroesWithKills": [
+              1,
+              1
+            ],
+            "covered": false
+          },
+          {
+            "historyIds": [
+              "8704372110"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 1,
+              "opposing": 4
+            },
+            "heroesWithKills": [
+              2,
+              2
+            ],
+            "covered": true
+          }
+        ]
+      },
+      {
+        "seriesId": "1088332",
+        "targetIds": [
+          "8777838108",
+          "8777955132"
+        ],
+        "build": "6772",
+        "cutoffAtUs": "1776602595000000",
+        "sameLeague": [
+          {
+            "historyIds": [
+              "8776094912",
+              "8776170934",
+              "8776236178",
+              "8776238601",
+              "8776302295",
+              "8776345901",
+              "8776484403",
+              "8776583882",
+              "8776664516",
+              "8776679266"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 1,
+              "opposing": 3
+            },
+            "heroesWithKills": [
+              3,
+              4
+            ],
+            "covered": true
+          },
+          {
+            "historyIds": [
+              "8776094912",
+              "8776170934",
+              "8776236178",
+              "8776238601",
+              "8776302295",
+              "8776345901",
+              "8776484403",
+              "8776583882",
+              "8776664516",
+              "8776679266"
+            ],
+            "pairs": {
+              "radiantAlly": 5,
+              "direAlly": 0,
+              "opposing": 5
+            },
+            "heroesWithKills": [
+              5,
+              4
+            ],
+            "covered": false
+          }
+        ],
+        "allVerifiedLeagues": [
+          {
+            "historyIds": [
+              "8776094912",
+              "8776170934",
+              "8776236178",
+              "8776238601",
+              "8776302295",
+              "8776345901",
+              "8776484403",
+              "8776583882",
+              "8776664516",
+              "8776679266"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 1,
+              "opposing": 3
+            },
+            "heroesWithKills": [
+              3,
+              4
+            ],
+            "covered": true
+          },
+          {
+            "historyIds": [
+              "8776094912",
+              "8776170934",
+              "8776236178",
+              "8776238601",
+              "8776302295",
+              "8776345901",
+              "8776484403",
+              "8776583882",
+              "8776664516",
+              "8776679266"
+            ],
+            "pairs": {
+              "radiantAlly": 5,
+              "direAlly": 0,
+              "opposing": 5
+            },
+            "heroesWithKills": [
+              5,
+              4
+            ],
+            "covered": false
+          }
+        ]
+      }
+    ]
+  },
+  "queueExclusions": {
+    "alreadyCovered": 92,
+    "insufficientPotentialHistory": 190,
+    "missingClientProfile": 47,
+    "noCommonBuildHypothesis": 61,
+    "previousBuild": 7,
+    "unverifiedWholeSeries": 24
+  },
+  "hypothesesToCheck": [],
+  "sameEventTrials": [],
+  "missingProfileTrials": [],
+  "singleMapRecovery": [
+    {
+      "seriesId": "1066267",
+      "targetIds": [
+        "8697681037",
+        "8697750242"
+      ],
+      "missingTargets": [
+        "8697750242"
+      ],
+      "leagueId": "3717",
+      "serverBuild": "6711",
+      "searchFrom": "2026-02-19T01:20:18+00:00",
+      "cutoffAt": "2026-02-19T18:41:58+00:00",
+      "candidates": [],
+      "blocked": {
+        "lateProcessing": [
+          "8697255100",
+          "8697344540",
+          "8697483686",
+          "8697576851"
+        ]
+      }
+    },
+    {
+      "seriesId": "1067332",
+      "targetIds": [
+        "8701415358",
+        "8701495156"
+      ],
+      "missingTargets": [
+        "8701415358"
+      ],
+      "leagueId": "3717",
+      "serverBuild": "6714",
+      "searchFrom": "2026-02-21T00:20:25+00:00",
+      "cutoffAt": "2026-02-22T10:25:34+00:00",
+      "candidates": [],
+      "blocked": {}
+    },
+    {
+      "seriesId": "1068145",
+      "targetIds": [
+        "8704911047",
+        "8704994010"
+      ],
+      "missingTargets": [
+        "8704911047"
+      ],
+      "leagueId": "3717",
+      "serverBuild": "6715",
+      "searchFrom": "2026-02-24T01:20:19+00:00",
+      "cutoffAt": "2026-02-24T17:10:00+00:00",
+      "candidates": [],
+      "blocked": {
+        "lateProcessing": [
+          "8704672982"
+        ]
+      }
+    },
+    {
+      "seriesId": "1088332",
+      "targetIds": [
+        "8777838108",
+        "8777955132"
+      ],
+      "missingTargets": [
+        "8777955132"
+      ],
+      "leagueId": "4178",
+      "serverBuild": "6772",
+      "searchFrom": "2026-04-17T20:40:16+00:00",
+      "cutoffAt": "2026-04-19T12:43:15+00:00",
+      "candidates": [],
+      "blocked": {
+        "lateProcessing": [
+          "8776077999",
+          "8777560892",
+          "8777714725"
+        ]
+      }
+    }
+  ],
+  "recoveryPriority": {
+    "mapsNeeded": 6,
+    "maximumPrimaryAdditionalMaps": 6,
+    "primary": [
+      {
+        "seriesId": "1066267",
+        "leagueId": "3717",
+        "serverBuild": "6711",
+        "searchFrom": "2026-02-19T01:20:18+00:00",
+        "cutoffAt": "2026-02-19T18:41:58+00:00",
+        "missingSignals": {
+          "8697750242": [
+            "opposing"
+          ]
+        },
+        "maximumAdditionalTrainingMaps": 2,
+        "archivedCandidates": []
+      },
+      {
+        "seriesId": "1067332",
+        "leagueId": "3717",
+        "serverBuild": "6714",
+        "searchFrom": "2026-02-21T00:20:25+00:00",
+        "cutoffAt": "2026-02-22T10:25:34+00:00",
+        "missingSignals": {
+          "8701415358": [
+            "radiantAlly"
+          ]
+        },
+        "maximumAdditionalTrainingMaps": 2,
+        "archivedCandidates": []
+      },
+      {
+        "seriesId": "1088332",
+        "leagueId": "4178",
+        "serverBuild": "6772",
+        "searchFrom": "2026-04-17T20:40:16+00:00",
+        "cutoffAt": "2026-04-19T12:43:15+00:00",
+        "missingSignals": {
+          "8777955132": [
+            "direAlly"
+          ]
+        },
+        "maximumAdditionalTrainingMaps": 2,
+        "archivedCandidates": []
+      }
+    ],
+    "reserve": [
+      {
+        "seriesId": "1068145",
+        "leagueId": "3717",
+        "serverBuild": "6715",
+        "searchFrom": "2026-02-24T01:20:19+00:00",
+        "cutoffAt": "2026-02-24T17:10:00+00:00",
+        "missingSignals": {
+          "8704911047": [
+            "radiantAlly",
+            "direAlly"
+          ]
+        },
+        "maximumAdditionalTrainingMaps": 2,
+        "archivedCandidates": []
+      }
+    ]
+  },
+  "excludedFromSharedHistory": [
+    "8718859309",
+    "8718909166",
+    "8719654720",
+    "8719745157",
+    "8719890458",
+    "8719983202",
+    "8720047149",
+    "8732455100",
+    "8732516516",
+    "8736603299",
+    "8736709181"
+  ],
+  "providerRequests": 0,
+  "strictEligibleMaps": 0,
+  "trainingPerformed": false,
+  "deployable": false
+}
