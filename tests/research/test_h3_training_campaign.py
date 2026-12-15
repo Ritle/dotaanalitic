@@ -1,5 +1,5 @@
 from contextlib import chdir
-from hashlib import sha256
+from hashlib import sha1, sha256
 import json
 from pathlib import Path
 import sys
@@ -11,6 +11,60 @@ from unittest.mock import Mock, patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
 import run_h3_training_campaign as campaign
 import run_h3_training_campaign_queue as queue
+
+
+class ArchiveContinuityTest(unittest.TestCase):
+    def test_only_verified_identical_tracker_revisions_extend_the_window(self):
+        primary, mirrored, next_tracker, next_dotabuff = ('a' * 40, 'b' * 40, 'c' * 40, 'd' * 40)
+        tracker_log = [
+            {'sha': primary, 'commit': {'message': '6324 | release', 'committer': {'date': '2025-02-19T05:55:07Z'}}},
+            {'sha': mirrored, 'commit': {'message': '6324 | rescan', 'committer': {'date': '2025-02-19T17:14:16Z'}}},
+            {'sha': next_tracker, 'commit': {'message': '6325 | release', 'committer': {'date': '2025-02-19T20:21:38Z'}}},
+        ]
+        dotabuff_log = [
+            {'sha': next_dotabuff, 'commit': {'message': 'Client 6325', 'committer': {'date': '2025-02-19T20:20:31Z'}}},
+        ]
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            archive = {'directory': str(root), 'trackerRevision': primary, 'dotabuffRevision': 'e' * 40,
+                       'nextTrackerRevision': next_tracker, 'files': {}}
+            receipt_files = {}
+            for name, raw in (('steam.inf', b'client'), ('pak01_dir.txt', b'index')):
+                (root / name).write_bytes(raw)
+                archive['files'][name] = sha256(raw).hexdigest()
+                path = f'game/dota/{name}'
+                receipt_files[name] = {
+                    'path': path, 'size': len(raw), 'type': 'file',
+                    'sha': sha1(f'blob {len(raw)}\0'.encode() + raw).hexdigest(),
+                    'download_url': f'https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/{mirrored}/{path}',
+                }
+            for name, data in (('tracker-commits.json', tracker_log), ('dotabuff-commits.json', dotabuff_log)):
+                raw = json.dumps(data).encode()
+                (root / name).write_bytes(raw)
+                archive['files'][name] = sha256(raw).hexdigest()
+            client = {'steamTrackingCommitAt': '2025-02-19T05:55:07Z', 'dotabuffCommitAt': '2025-02-19T06:00:29Z'}
+            policy = {'build': '6324', 'archive': archive}
+            proof_path = root / 'tracker-continuity.json'
+            proof = {'equivalentRevisions': [{'revision': mirrored, 'files': receipt_files}],
+                     'nextDotabuffRevision': next_dotabuff}
+            with patch.object(campaign, 'read_archived_profile', return_value=(client, {})):
+                with self.assertRaisesRegex(ValueError, 'Invalid archive search window'):
+                    campaign.load_profile(policy, {})
+                proof_raw = json.dumps(proof).encode()
+                proof_path.write_bytes(proof_raw)
+                archive['continuitySha256'] = sha256(proof_raw).hexdigest()
+                metadata, _, _ = campaign.load_profile(policy, {})
+                self.assertEqual(metadata['requestSearchWindow'],
+                                 {'startAt': '2025-02-19T06:00:29Z', 'endAt': '2025-02-19T20:20:31Z'})
+                self.assertEqual(metadata['equivalentTrackerRevisions'], [mirrored])
+                with self.assertRaisesRegex(ValueError, 'Invalid archive search window'):
+                    campaign.load_profile({**policy, 'archive': {**archive, 'nextTrackerRevision': mirrored}}, {})
+                receipt_files['pak01_dir.txt']['sha'] = '0' * 40
+                proof_raw = json.dumps(proof).encode()
+                proof_path.write_bytes(proof_raw)
+                archive['continuitySha256'] = sha256(proof_raw).hexdigest()
+                with self.assertRaisesRegex(ValueError, 'Archived Tracker resource differs'):
+                    campaign.load_profile(policy, {})
 
 
 class CoverageCampaignTest(unittest.TestCase):

@@ -1,0 +1,48 @@
+{
+  "format": "h3-training-campaign-v1",
+  "name": "dreamleague25-6324-951038-verified",
+  "scope": "exposed_development_only",
+  "afterSeriesId": "1065903",
+  "previousCampaign": {
+    "name": "birmingham-6725-1077862-recovery",
+    "reportSha256": "f06bf7b9411b1ba6729077e75d0b15c8b9471081f9b26a89452e642a52f971e7"
+  },
+  "providerLeagueId": "17765",
+  "build": "6324",
+  "providerGameVersionId": 179,
+  "targetSeriesId": "951038",
+  "maxSeries": 1,
+  "maxSupplementalMaps": 4,
+  "maxPlannedSourceChecks": 12,
+  "archive": {
+    "directory": ".tools/h3-dreamleague25-6324-sources",
+    "trackerRevision": "496d563013815d825c23235acbc94f2c4cde6879",
+    "dotabuffRevision": "a11d97da7c908c42ace2ec897f5d555168ccfd01",
+    "nextTrackerRevision": "136a03537dd886ca05750b95df56440e72164789",
+    "files": {
+      "tracker-commits.json": "db68c0e9d2fc3e22971f6ef744a694930448b1fa267188a2c738cd99f4628772",
+      "dotabuff-commits.json": "4cd39614207db2640e5c41ab888f411a732f15d5ac2042d3cc2e75caa445fb0d",
+      "steam.inf": "ab8e5be7a5e976924aa74a150180c6b7d92d555df9182f7698e5add52f7583fb",
+      "pak01_dir.txt": "7f8ec830f93aeeb231ef3db1e9b983b75a363640ba20a6cd1005258fc3aac226",
+      "npc_heroes.txt": "87d6bacc4a0ab09f94da1427c929d2183ebf20c7a4d8104c4937bccb4e95d0da"
+    },
+    "continuitySha256": "a90eef194480f527dc6c1524c685f0c3b567afb4ee4d11e8453a71eb220c0231"
+  },
+  "receiptSeed": {
+    "directory": ".tools/h3-dreamleague25-6324-951038-receipts",
+    "files": {
+      "8181154673.json": "f2eb397e2c8329b688a7cdd43010ab05034d4fa0c73c702fce8d5db905b1d75c",
+      "8181284015.json": "615891eafa7e4a2999e642283e8cf2e91f6ea1648db4214f2567cad7a1f87ea6",
+      "8181400323.json": "f471d47374330527b08c70e010e82c57eb8aafcb7f69662b37923f3b07ad2baf",
+      "8181522405.json": "8f6e16e9ffe51a5464414f4c3e3a379988baf2b845c3d103af0fd14ce52972bb",
+      "opendota-8181154673.json": "eea203f9859c8e3092b605a94bdbe21b7cc0663fe4a3e4d684645ccd5a523091",
+      "opendota-8181284015.json": "bec3236253d317ff7564a1af31f3398f506b4767373612ae9514702dba716f32",
+      "opendota-8181400323.json": "c8414bb77060f981912314fee08ca7bf32e6101ec9508791c3fc30ed9d303095",
+      "opendota-8181522405.json": "8ecc71f7a77f51ec08dec92dee18fd599b0b7e42dd02197a1e066d4360c7f933",
+      "stratz-8181154673.json": "392d57ec02cf51de7ddfc83d3ab9740e05595d8117b0da537e2214b20738ac81",
+      "stratz-8181185346.json": "fe71d967d72951e5076bca84da5e95150d14741ed0bff714b4bf8e39315878f5",
+      "stratz-8181273873.json": "cac2b68519a97acef21700081e5c78baeefb2f22315d04490b776842e8776b4c",
+      "stratz-8181284015.json": "d4529c3eca8b19f926a35fec8666306082f1490fafc682687ad9b500e793066a"
+    }
+  }
+}

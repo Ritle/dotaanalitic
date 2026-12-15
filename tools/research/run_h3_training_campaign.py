@@ -1,7 +1,7 @@
 """Advance an approved H3 development collection by one series per invocation."""
 
 import argparse
-from hashlib import sha256
+from hashlib import sha1, sha256
 import json
 from pathlib import Path
 import re
@@ -52,8 +52,55 @@ def read_policy(name):
     require(archive['directory'].startswith('.tools/h3-') and len(Path(archive['directory']).parts) == 2
             and set(archive['files']) == {'tracker-commits.json', 'dotabuff-commits.json', 'steam.inf',
                                          'pak01_dir.txt', 'npc_heroes.txt'}
-            and all(valid_digest(value) for value in archive['files'].values()), 'Invalid archived inputs')
+            and all(valid_digest(value) for value in archive['files'].values())
+            and ('continuitySha256' not in archive or valid_digest(archive['continuitySha256'])),
+            'Invalid archived inputs')
     return policy, sha256(raw).hexdigest()
+
+
+def revision_time(row):
+    return row['commit']['committer']['date']
+
+
+def verified_archive_end(archive, root, client, build):
+    log = read_pinned(root / 'tracker-commits.json', archive['files']['tracker-commits.json'])
+    following = sorted((row for row in log if revision_time(row) > client['steamTrackingCommitAt']),
+                       key=revision_time)
+    if 'continuitySha256' not in archive:
+        require(following and following[0]['sha'] == archive['nextTrackerRevision'],
+                'Invalid archive search window')
+        return revision_time(following[0]), {}
+
+    proof = read_pinned(root / 'tracker-continuity.json', archive['continuitySha256'])
+    equivalent = proof['equivalentRevisions']
+    revisions = [entry['revision'] for entry in equivalent]
+    require(revisions and len(following) > len(revisions)
+            and [row['sha'] for row in following[:len(revisions) + 1]] == [*revisions, archive['nextTrackerRevision']]
+            and all(row['commit']['message'].startswith(f'{build} |') for row in following[:len(revisions)]),
+            'Invalid archive search window')
+
+    resources = {}
+    for name in ('steam.inf', 'pak01_dir.txt'):
+        raw = (root / name).read_bytes()
+        require(sha256(raw).hexdigest() == archive['files'][name], 'Archived source digest differs')
+        resources[name] = len(raw), sha1(f'blob {len(raw)}\0'.encode() + raw, usedforsecurity=False).hexdigest()
+    for entry in equivalent:
+        require(entry['files'].keys() == resources.keys(), 'Archived Tracker resource differs')
+        for name, (size, blob) in resources.items():
+            path = f'game/dota/{name}'
+            source = entry['files'][name]
+            origin = f"https://raw.githubusercontent.com/SteamTracking/GameTracking-Dota2/{entry['revision']}/{path}"
+            require(source['type'] == 'file' and source['path'] == path and source['size'] == size
+                    and source['sha'] == blob and source['download_url'] == origin, 'Archived Tracker resource differs')
+
+    dotabuff = read_pinned(root / 'dotabuff-commits.json', archive['files']['dotabuff-commits.json'])
+    next_dotabuff = min((row for row in dotabuff if revision_time(row) > client['dotabuffCommitAt']),
+                        key=revision_time, default=None)
+    require(next_dotabuff is not None and next_dotabuff['sha'] == proof['nextDotabuffRevision'],
+            'Invalid archive search window')
+    end = min(revision_time(following[len(revisions)]), revision_time(next_dotabuff))
+    return end, dict(equivalentTrackerRevisions=revisions, nextDotabuffRevision=next_dotabuff['sha'],
+                     trackerContinuitySha256=archive['continuitySha256'])
 
 
 def load_profile(policy, sources):
@@ -62,14 +109,10 @@ def load_profile(policy, sources):
     client, profile = read_archived_profile(
         sources, build=policy['build'], cache=root, hashes=archive['files'],
         tracker_revision=archive['trackerRevision'], dotabuff_revision=archive['dotabuffRevision'])
-    log = read_pinned(root / 'tracker-commits.json', archive['files']['tracker-commits.json'])
-    following = min((row for row in log if row['commit']['committer']['date'] > client['steamTrackingCommitAt']),
-                    key=lambda row: row['commit']['committer']['date'])
     start = max(client['steamTrackingCommitAt'], client['dotabuffCommitAt'])
-    end = following['commit']['committer']['date']
-    require(following['sha'] == archive['nextTrackerRevision'] and archive_time(start) < archive_time(end),
-            'Invalid archive search window')
-    client = {**client, 'requestSearchWindow': {'startAt': start, 'endAt': end}, 'heroes': len(profile)}
+    end, continuity = verified_archive_end(archive, root, client, policy['build'])
+    require(archive_time(start) < archive_time(end), 'Invalid archive search window')
+    client = {**client, **continuity, 'requestSearchWindow': {'startAt': start, 'endAt': end}, 'heroes': len(profile)}
     return client, profile, (archive_time(start), archive_time(end))
 
 
