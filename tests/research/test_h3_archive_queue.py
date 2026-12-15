@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research
 from plan_h3_after_1065960 import exact_archive
 from plan_h3_after_1072296 import screen_history
 from plan_h3_after_1072323 import pair_candidates
+from review_h3_birmingham_6725_cross_event import pair_hits
 
 
 class ArchiveQueueTest(unittest.TestCase):
@@ -87,3 +88,15 @@ class ArchiveQueueTest(unittest.TestCase):
         found, = pair_candidates(entries, {'1': ally, '2': ally, '3': ally, '4': enemy}, target, 100, {'3'})
         self.assertEqual(found['matchId'], '1')
         self.assertEqual(found['radiantAllyPairs'], [(1, 2)])
+
+    def test_external_pair_scan_handles_different_series_cutoffs(self):
+        on_first_cutoff = self.map_row('1', '10', 100)
+        early = self.map_row('2', '20', 99)
+        after_both = self.map_row('3', '30', 101)
+        entries = {row['matchId']: dict(series_id=row['seriesId'], start_time=int(row['startedAtUs']) // 10**6,
+                                      duration=15) for row in (on_first_cutoff, early, after_both)}
+        drafts = {row['matchId']: row['players'] for row in (on_first_cutoff, early, after_both)}
+        needs = {'first': (115 * 10**6, {(1, 2)}), 'second': (116 * 10**6, {(1, 2)})}
+        self.assertEqual(pair_hits(entries, drafts, needs, set()),
+                         {'1': {'second': [(1, 2)]}, '2': {'first': [(1, 2)], 'second': [(1, 2)]}})
+        self.assertNotIn('2', pair_hits(entries, drafts, needs, {'2'}))

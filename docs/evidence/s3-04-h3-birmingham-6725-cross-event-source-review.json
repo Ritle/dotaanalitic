@@ -1,0 +1,328 @@
+{
+  "format": "h3-birmingham-6725-cross-event-v1",
+  "scope": "previously_exposed_train_only",
+  "queueSha256": "fe6ef55f42abbc15b5a961441f2127c4ab8ea7361c7874b396122c657698f96d",
+  "trainingRevisionSha256": "90ee734f4fce39892bebfdaf73642b932e0a78d9f116fa371c580827bbf0016d",
+  "trainingWholeSeries": {
+    "maps": 188,
+    "wholeSeries": 89
+  },
+  "strictEligibleMaps": 0,
+  "searchWindow": [
+    "2026-03-16T23:39:06+00:00",
+    "2026-03-23T18:02:00+00:00"
+  ],
+  "archiveCoverage": {
+    "indexedMaps": 629,
+    "birminghamControl": 48,
+    "externalDrafts": 581,
+    "matchingExternalMaps": 122,
+    "matchesByTier": {
+      "professional": 27,
+      "excluded": 95
+    }
+  },
+  "clockScreen": {
+    "8732455100": {
+      "readyAt": "2026-03-17T20:56:29+00:00",
+      "timelyForTargets": [
+        "8740715038",
+        "8741100540"
+      ]
+    },
+    "8737018987": {
+      "readyAt": "2026-03-21T00:22:44+00:00",
+      "timelyForTargets": [
+        "8740715038",
+        "8741100540"
+      ]
+    },
+    "8738165947": {
+      "readyAt": "2026-04-13T19:25:07+00:00",
+      "timelyForTargets": []
+    },
+    "8736709181": {
+      "readyAt": "2026-03-22T03:19:33+00:00",
+      "timelyForTargets": [
+        "8740943610"
+      ]
+    },
+    "8737736483": {
+      "readyAt": "2026-03-27T13:36:14+00:00",
+      "timelyForTargets": []
+    },
+    "8738243757": {
+      "readyAt": "2026-03-27T13:33:34+00:00",
+      "timelyForTargets": []
+    }
+  },
+  "verifiedSources": {
+    "8732455100": {
+      "series": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1075535",
+        "nodeId": 20,
+        "bestOf": 3,
+        "sourceMapIds": [
+          "8732455100",
+          "8732516516"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      },
+      "serverBuild": "6725",
+      "openDotaTier": "professional",
+      "processing": {
+        "parsedDateTime": 1773780986,
+        "statsDateTime": 1773780989,
+        "fetchedAt": "2026-12-15T22:46:34.778Z"
+      },
+      "completedAt": "2026-03-17T08:35:22+00:00",
+      "sourceReceiptSha256": "f30c26d4007e103db4895a14f8a689238f9658051ec18ce1e81c329fb3eecf8d"
+    },
+    "8736709181": {
+      "series": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1076722",
+        "nodeId": 18,
+        "bestOf": 3,
+        "sourceMapIds": [
+          "8736603299",
+          "8736709181"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      },
+      "serverBuild": "6725",
+      "openDotaTier": "professional",
+      "processing": {
+        "parsedDateTime": 1774149573,
+        "statsDateTime": 1774034695,
+        "fetchedAt": "2026-12-15T22:46:34.778Z"
+      },
+      "completedAt": "2026-03-20T16:32:57+00:00",
+      "sourceReceiptSha256": "f7bd9e17a0a41b891991bee63ecf98e98006a0265d2d93f8458642918c4fbb3f"
+    }
+  },
+  "targetSeries": {
+    "1078097": {
+      "targetSeriesKey": "[\"opendota\",\"1078097\"]",
+      "membership": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1078097",
+        "nodeId": 14,
+        "bestOf": 2,
+        "sourceMapIds": [
+          "8740634750",
+          "8740715038"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      },
+      "cutoffAt": "2026-03-23T12:00:00+00:00",
+      "historySource": "8732455100",
+      "targetCoverage": {
+        "8740634750": {
+          "historyIds": [
+            "8739610783",
+            "8739850995",
+            "8740039531",
+            "8740093861",
+            "8740094561",
+            "8732455100"
+          ],
+          "pairs": {
+            "radiantAlly": 2,
+            "direAlly": 2,
+            "opposing": 5
+          },
+          "heroesWithKills": [
+            4,
+            5
+          ],
+          "covered": true
+        },
+        "8740715038": {
+          "historyIds": [
+            "8739610783",
+            "8739850995",
+            "8740039531",
+            "8740093861",
+            "8740094561",
+            "8732455100"
+          ],
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 1
+          },
+          "heroesWithKills": [
+            2,
+            3
+          ],
+          "covered": true
+        }
+      }
+    },
+    "1078175": {
+      "targetSeriesKey": "[\"opendota\",\"1078175\"]",
+      "membership": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1078175",
+        "nodeId": 21,
+        "bestOf": 2,
+        "sourceMapIds": [
+          "8740834081",
+          "8740943610"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      },
+      "cutoffAt": "2026-03-23T14:32:01+00:00",
+      "historySource": "8736709181",
+      "targetCoverage": {
+        "8740834081": {
+          "historyIds": [
+            "8739610783",
+            "8739850995",
+            "8740039531",
+            "8740093861",
+            "8740094561",
+            "8736709181"
+          ],
+          "pairs": {
+            "radiantAlly": 2,
+            "direAlly": 1,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            3,
+            3
+          ],
+          "covered": true
+        },
+        "8740943610": {
+          "historyIds": [
+            "8739610783",
+            "8739850995",
+            "8740039531",
+            "8740093861",
+            "8740094561",
+            "8736709181"
+          ],
+          "pairs": {
+            "radiantAlly": 2,
+            "direAlly": 1,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            4,
+            3
+          ],
+          "covered": true
+        }
+      }
+    },
+    "1078248": {
+      "targetSeriesKey": "[\"opendota\",\"1078248\"]",
+      "membership": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1078248",
+        "nodeId": 32,
+        "bestOf": 2,
+        "sourceMapIds": [
+          "8741100540",
+          "8741192577"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      },
+      "cutoffAt": "2026-03-23T18:02:00+00:00",
+      "historySource": "8732455100",
+      "targetCoverage": {
+        "8741100540": {
+          "historyIds": [
+            "8739610783",
+            "8739850995",
+            "8739952615",
+            "8740039531",
+            "8740093861",
+            "8740094561",
+            "8732455100"
+          ],
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 3
+          },
+          "heroesWithKills": [
+            3,
+            3
+          ],
+          "covered": true
+        },
+        "8741192577": {
+          "historyIds": [
+            "8739610783",
+            "8739850995",
+            "8739952615",
+            "8740039531",
+            "8740093861",
+            "8740094561",
+            "8732455100"
+          ],
+          "pairs": {
+            "radiantAlly": 5,
+            "direAlly": 2,
+            "opposing": 10
+          },
+          "heroesWithKills": [
+            5,
+            3
+          ],
+          "covered": true
+        }
+      }
+    }
+  },
+  "independentBoundaries": {
+    "protectedDevelopmentMapCount": 959,
+    "protectedDevelopmentMembershipSha256": "fdb73dbf259a7f67a6109eae3ab63bdad58025a17ab56a36125af2a27a9c9f2a",
+    "mapOverlap": 0,
+    "seriesOverlap": 0,
+    "lastTrainingTargetAt": "2026-04-23T14:55:58+00:00",
+    "checkedIndependentWindows": {
+      "legacyProposal": {
+        "fromInclusive": "2026-11-20T00:00:00.000Z",
+        "untilExclusive": "2026-12-18T00:00:00.000Z"
+      },
+      "januaryProposal": {
+        "fromInclusive": "2027-01-08T00:00:00.000Z",
+        "untilExclusive": "2027-02-02T00:00:00.000Z"
+      }
+    },
+    "independentTargetsAdded": 0
+  },
+  "publishedSources": {
+    "premierPlayIn": "https://liquipedia.net/dota2/NarodCast/PREMIER_SERIES/1/Play-In",
+    "premierSchedule": "https://dotafuel.com/tournaments/premier-series-2026/matches"
+  },
+  "receiptSha256": {
+    "explorer-6725-index.json": "38783ca73319cc3689ef47ff896148364c9104e0a95e3e4b916c94c00b5893f4",
+    "explorer-6725-drafts.json": "322eb3353ca3591ff1c476d251339f8c86fe03f95a8d12a2531dd9b27e359a50",
+    "stratz-clocks-01.json": "aa02433bde60bf0c2dee04498ced1d4808933735cc4590dc5d4ed76875df8035",
+    "valve-league-19255.json": "03708a892c9991a7e767455b5741027274dc7c8c3d5107a034071bd26edce0d3",
+    "od-8732455100.json": "f30c26d4007e103db4895a14f8a689238f9658051ec18ce1e81c329fb3eecf8d",
+    "od-8736709181.json": "f7bd9e17a0a41b891991bee63ecf98e98006a0265d2d93f8458642918c4fbb3f",
+    "replay-8732455100.json": "f788f7bdf3d26e0b3b4c028952355d6c9b41b61f120736e5b3c9fabf0a3075fc",
+    "replay-8736709181.json": "b9f5b182d37bb9322a1fda8ebb95b52bb317d8d7e529cc5d3257690763b8e118",
+    "19422.json": "6f72351bda90ce451ba05f45e2743ab7354be378c2f7587d1336ee446f901b98"
+  },
+  "possibleTrainingRevision": {
+    "maps": 194,
+    "wholeSeries": 92
+  },
+  "trainingRevisionCandidate": true,
+  "trainingPerformed": false,
+  "deployable": false
+}
