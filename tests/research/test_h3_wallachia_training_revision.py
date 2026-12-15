@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
 from freeze_h3_1072323_training_revision import BASE_FEATURES, training_addition
+from freeze_h3_birmingham_6725_training_revision import verify_history
 from plan_h3_after_1088795 import (
     BUILD, DONOR, DONOR_SERIES, DONOR_SERIES_MAPS, SERIES_KEY, TARGETS,
     accepted_sources, canonical, digest, verify_boundaries,
@@ -78,7 +79,7 @@ class WallachiaRevisionTest(unittest.TestCase):
         self.assertEqual(builds, {DONOR: BUILD})
         self.assertEqual(clocks, {DONOR: {'parsedDateTime': 0, 'statsDateTime': 1}})
 
-    def test_build_6719_profiles_follow_the_h2_team_a_side(self):
+    def test_profile_inputs_follow_the_h2_team_a_side_and_build(self):
         slots = [0, 1, 2, 3, 4, 128, 129, 130, 131, 132]
         target = dict(matchId='1', players=[dict(slot=slot, heroId=hero) for hero, slot in enumerate(slots, 1)])
         profile = {hero: {'move_speed': 300 if hero <= 5 else 290, 'attack_range': 600 if hero <= 5 else 200}
@@ -88,7 +89,18 @@ class WallachiaRevisionTest(unittest.TestCase):
         for side, sign in [('radiant', 1), ('dire', -1)]:
             with self.subTest(side=side):
                 h2 = dict(startedAt='2026-03-08T15:19:33Z', teamASide=side, inputs=inputs)
-                row = training_addition(h2, target, profile, history, SERIES_KEY, h2['startedAt'])
+                row = training_addition(h2, target, profile, history, SERIES_KEY, h2['startedAt'], build='6725')
                 self.assertEqual(row['h2Inputs'], inputs)
                 self.assertEqual(row['historyCoverage'], history)
+                self.assertEqual(row['serverBuild'], '6725')
                 self.assertEqual(row['profileInputs'], {'moveSpeedDeltaPer10': sign, 'attackRangeDeltaPer100': 4 * sign})
+
+    def test_birmingham_history_refuses_wrong_scoped_source_and_late_maps(self):
+        chosen, other = '8732455100', '8736709181'
+        history = {'covered': True, 'historyIds': ['7', chosen]}
+        maps = {'7': {'completedAtUs': '15'}, '8': {'completedAtUs': '20'}}
+        verify_history(history, chosen, {other}, maps, 20)
+        for ids in (['7', chosen, other], ['8', chosen], ['7', other]):
+            with self.subTest(ids=ids):
+                with self.assertRaisesRegex(ValueError, 'Invalid or untimely'):
+                    verify_history({**history, 'historyIds': ids}, chosen, {other}, maps, 20)

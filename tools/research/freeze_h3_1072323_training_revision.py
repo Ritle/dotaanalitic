@@ -27,7 +27,7 @@ PROOF = (
 SERIES_KEY = json.dumps(['opendota', TARGET_SERIES], separators=(',', ':'))
 
 
-def training_addition(h2, target, profile, history, series_key, cutoff_at):
+def training_addition(h2, target, profile, history, series_key, cutoff_at, *, build=BUILD):
     side, features = h2['teamASide'], h2['inputs']
     require(side in ('radiant', 'dire') and set(features) == set(BASE_FEATURES)
             and all(isfinite(x) for x in features.values()), 'Invalid target H2 features')
@@ -37,7 +37,7 @@ def training_addition(h2, target, profile, history, series_key, cutoff_at):
     require(values is not None, 'Incomplete build profile')
     speed, attack_range = values
     return dict(matchId=target['matchId'], seriesKey=series_key, startedAt=h2['startedAt'],
-                featureHistoryCutoffAt=cutoff_at, serverBuild=BUILD, teamASide=side,
+                featureHistoryCutoffAt=cutoff_at, serverBuild=build, teamASide=side,
                 h2Inputs=features, historyCoverage=history,
                 profileInputs={'moveSpeedDeltaPer10': speed / 10, 'attackRangeDeltaPer100': attack_range / 100})
 
