@@ -9,7 +9,10 @@ from review_h3_ewc_clocks import clock_row, coverage, processed_before, sha
 
 class EwcClockTest(unittest.TestCase):
     def test_both_clocks_must_be_strictly_earlier(self):
-        for parsed, stats, expected in [(9,8,True),(10,9,False),(9,10,False),(8,11,False),(None,8,False),(8,None,False)]:
+        for parsed, stats, expected in [
+            (9,8,True), (10,9,False), (9,10,False), (8,11,False),
+            (None,8,False), (8,None,False), (None,None,False),
+        ]:
             with self.subTest(parsed=parsed, stats=stats):
                 self.assertEqual(processed_before({'parsedDateTime':parsed,'statsDateTime':stats},10_000_000),expected)
 

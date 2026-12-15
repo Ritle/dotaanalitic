@@ -1,0 +1,100 @@
+{
+  "format": "h3-wallachia7-wbt-8719768511-source-review-v1",
+  "scope": "previously_exposed_train_only",
+  "queueSha256": "0ed26ac04bf73816d05c5d02977582118e2b1b1950ac6e578b70ee2fc36c102b",
+  "trainingWholeSeries": {
+    "maps": 186,
+    "wholeSeries": 88
+  },
+  "strictEligibleMaps": 0,
+  "targetSeriesId": "1072296",
+  "targetMatchId": "8721082163",
+  "cutoffAt": "2026-03-08T15:19:33+00:00",
+  "sourceMatchId": "8719768511",
+  "sourceCompletedAt": "2026-03-07T17:38:24+00:00",
+  "sourceBuild": "6719",
+  "sourceSeries": {
+    "publisher": "https://fr.dotabuff.com/esports/teams/9948273",
+    "publishedFormat": "BO2",
+    "publishedResult": "loodowolfs 2:0 \u041c\u044f\u0441\u043d\u044b\u0435 \u043a\u043e\u043b\u0431\u0430\u0441\u043a\u0438",
+    "sameFiveAccountsPerTeam": true,
+    "valveBracketStatus": "ambiguous_or_missing_bracket_node",
+    "valveSeriesType": 1,
+    "maps": [
+      {
+        "matchId": "8719768511",
+        "nativeSeriesId": "1071969",
+        "startedAt": "2026-03-07T17:23:53+00:00",
+        "durationSeconds": 871,
+        "radiantTeamId": "9948273",
+        "direTeamId": "9949210",
+        "radiantKills": 4,
+        "direKills": 16,
+        "winnerTeamId": "9949210"
+      },
+      {
+        "matchId": "8719816242",
+        "nativeSeriesId": "1071984",
+        "startedAt": "2026-03-07T17:59:59+00:00",
+        "durationSeconds": 791,
+        "radiantTeamId": "9949210",
+        "direTeamId": "9948273",
+        "radiantKills": 27,
+        "direKills": 4,
+        "winnerTeamId": "9949210"
+      }
+    ]
+  },
+  "processing": {
+    "parsedDateTime": null,
+    "statsDateTime": null,
+    "fetchedAt": "2026-12-15T21:37:45.069Z"
+  },
+  "availableBeforeCutoff": null,
+  "eligibleHistory": false,
+  "priorCoverage": {
+    "historyIds": [
+      "8719372411",
+      "8719471475",
+      "8720527708"
+    ],
+    "pairs": {
+      "radiantAlly": 0,
+      "direAlly": 3,
+      "opposing": 1
+    },
+    "heroesWithKills": [
+      2,
+      4
+    ],
+    "covered": false
+  },
+  "hypotheticalCoverage": {
+    "historyIds": [
+      "8719372411",
+      "8719471475",
+      "8720527708",
+      "8719768511"
+    ],
+    "pairs": {
+      "radiantAlly": 1,
+      "direAlly": 3,
+      "opposing": 3
+    },
+    "heroesWithKills": [
+      3,
+      5
+    ],
+    "covered": true
+  },
+  "receiptSha256": {
+    "od-8719768511.json": "9f34d9da06f24f6c4446e45068f18569d68f3e48579905163d50637e03c53821",
+    "od-8719816242.json": "6d340e5b868a111546f595861f2f850cee3737182ff89daba259192d1dd48d2c",
+    "replay-8719768511.json": "414d538c387f515e60f332e6428c3df27afbdc343ce4ed4524dfacaa95a33806",
+    "stratz-8719768511.json": "49cee82c10db2e26185f4d1663eaec5d39f4bad624d0e7fed20c9bcb3eacbbb6",
+    "valveLeague": "3bab488770c0e159731381afe51a088b7f7c9cd599653fa68aea571b0effa7cc"
+  },
+  "decision": "processing_times_unconfirmed",
+  "trainingRevisionCandidate": false,
+  "deployable": false
+}
