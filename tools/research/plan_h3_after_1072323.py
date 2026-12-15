@@ -50,7 +50,7 @@ def scan_follow_up(archive_root, context, exact, scoped_source_ids):
                 candidates=candidates, status='pair_matches_only')
 
 
-def build(archive_root):
+def wallachia7_context():
     parent, context, rows, builds, clocks, profiles, intervals = wallachia8_context()
     revision = read_pinned(*REVISION)
     previous_queue = read_pinned(*QUEUE)
@@ -74,7 +74,13 @@ def build(archive_root):
     require(set(totals['series']) == set(series)
             and {key: totals[key] for key in ('maps', 'wholeSeries')} == revision['after'],
             'Queue baseline differs from the frozen revision')
-    queue = audit_queue(archive_root, context, rows, builds, clocks, profiles, intervals, totals['wholeSeries'])
+    return revision, previous_queue, context, rows, builds, clocks, profiles, intervals
+
+
+def build(archive_root):
+    revision, previous_queue, context, rows, builds, clocks, profiles, intervals = wallachia7_context()
+    source_ids = set(EPL_MAPS)
+    queue = audit_queue(archive_root, context, rows, builds, clocks, profiles, intervals, revision['after']['wholeSeries'])
     require(queue['exact']['observedSeries'] == previous_queue['exact']['observedSeries'],
             'Training series denominator differs from the previous queue')
     return dict(format='h3-after-1072323-archive-plan-v1', scope='exposed_development_only', window='train',

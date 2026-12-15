@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
 from plan_h3_after_1065960 import exact_archive
+from plan_h3_after_1072296 import screen_history
 from plan_h3_after_1072323 import pair_candidates
 
 
@@ -53,6 +54,22 @@ class ArchiveQueueTest(unittest.TestCase):
         found, = self.audit()['covered']
         self.assertTrue(all(result['covered'] for result in found['allVerifiedLeagues']))
         self.assertFalse(any(result['covered'] for result in found['sameLeague']))
+
+    def test_single_map_recovery_respects_builds_and_first_map_cutoff(self):
+        first, target, donor = self.state['sources']['history']['maps']
+        late = self.map_row('4', '21', 55)
+        wrong_build = self.map_row('5', '22', 56)
+        incomplete = self.map_row('6', '23', 57)
+        sibling = self.map_row('7', '10', 58)
+        builds = {**self.builds, '4': '6709', '5': '6711'}
+        clocks = {**self.clocks, '4': {'parsedDateTime': 99, 'statsDateTime': 100},
+                  '5': {'parsedDateTime': 75, 'statsDateTime': 80}}
+        candidates, blocked = screen_history(first, [(target, [], set())],
+                                             [donor, late, wrong_build, incomplete, sibling], builds, clocks,
+                                             self.state['membership'], '6709', 0)
+        self.assertEqual([(row['matchId'], row['missingEvidence']) for row in candidates],
+                         [('3', []), ('6', ['serverBuild', 'processingTimes', 'wholeSeries'])])
+        self.assertEqual(blocked, {'differentBuild': ['5'], 'lateProcessing': ['4']})
 
     def test_external_pair_scan_excludes_late_maps_scoped_sources_and_enemy_pairs(self):
         target = self.map_row('100', '10', 100)
