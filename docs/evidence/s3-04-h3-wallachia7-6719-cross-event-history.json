@@ -1,0 +1,583 @@
+{
+  "format": "h3-wallachia7-cross-event-6719-v1",
+  "scope": "previously_exposed_train_only",
+  "queueSha256": "c5ddd5fc7c570e66f7b622a94a94408c95b409d002ca34615ee5373cb61417db",
+  "trainingWholeSeries": {
+    "maps": 183,
+    "wholeSeries": 87
+  },
+  "strictEligibleMaps": 0,
+  "window": [
+    "2026-03-07T00:40:21+00:00",
+    "2026-03-08T17:17:07+00:00"
+  ],
+  "targetSeriesId": "1072323",
+  "archiveSha256": {
+    "index": "ed95841cf8feb967a3400e5084d2db451d2dc5ffec42a55d44bdf566a42d455e",
+    "otherDrafts": "fadf9258601910266e641b5d3db89c0a1d57f680de3a04fdb889802ba34268f1",
+    "valveLeagues": {
+      "18865": "3b545890d4e4d137308e72643c742945aec86bf5b0ab05794d6b8574b772baa2",
+      "17909": "3bab488770c0e159731381afe51a088b7f7c9cd599653fa68aea571b0effa7cc"
+    }
+  },
+  "tournamentMapCounts": [
+    {
+      "leagueId": 16251,
+      "name": "Party To Play league",
+      "tier": "professional",
+      "maps": 1
+    },
+    {
+      "leagueId": 17909,
+      "name": "WBT CYBER CLUB #1",
+      "tier": "professional",
+      "maps": 18
+    },
+    {
+      "leagueId": 18865,
+      "name": "EPL World Series: Southeast Asia 2025-2026 Season",
+      "tier": "excluded",
+      "maps": 2
+    },
+    {
+      "leagueId": 18867,
+      "name": "Ultras Dota Pro League  2025-26",
+      "tier": "excluded",
+      "maps": 26
+    },
+    {
+      "leagueId": 18959,
+      "name": "Destiny League",
+      "tier": "excluded",
+      "maps": 22
+    },
+    {
+      "leagueId": 19176,
+      "name": "SIVVIT League",
+      "tier": "excluded",
+      "maps": 22
+    },
+    {
+      "leagueId": 19201,
+      "name": "Dota 2 Space League",
+      "tier": "excluded",
+      "maps": 4
+    },
+    {
+      "leagueId": 19361,
+      "name": "CCT Dota 2 Season 2 South America Series 3",
+      "tier": "excluded",
+      "maps": 7
+    },
+    {
+      "leagueId": 19434,
+      "name": "Americas Open Premier Cup",
+      "tier": "excluded",
+      "maps": 1
+    },
+    {
+      "leagueId": 19435,
+      "name": "PGL Wallachia 2026 Season 7",
+      "tier": "professional",
+      "maps": 34
+    }
+  ],
+  "externalPairHits": {
+    "8718771743": {
+      "leagueId": 19201,
+      "pairs": [
+        [
+          15,
+          37
+        ]
+      ]
+    },
+    "8718909166": {
+      "leagueId": 18865,
+      "pairs": [
+        [
+          15,
+          145
+        ]
+      ]
+    },
+    "8719011116": {
+      "leagueId": 18959,
+      "pairs": [
+        [
+          37,
+          129
+        ]
+      ]
+    },
+    "8719267543": {
+      "leagueId": 18867,
+      "pairs": [
+        [
+          37,
+          129
+        ]
+      ]
+    },
+    "8719664235": {
+      "leagueId": 17909,
+      "pairs": [
+        [
+          37,
+          145
+        ]
+      ]
+    },
+    "8719665627": {
+      "leagueId": 17909,
+      "pairs": [
+        [
+          15,
+          37
+        ],
+        [
+          26,
+          129
+        ]
+      ]
+    },
+    "8719677615": {
+      "leagueId": 17909,
+      "pairs": [
+        [
+          37,
+          129
+        ],
+        [
+          37,
+          145
+        ],
+        [
+          129,
+          145
+        ]
+      ]
+    },
+    "8719820216": {
+      "leagueId": 17909,
+      "pairs": [
+        [
+          15,
+          37
+        ]
+      ]
+    },
+    "8720352099": {
+      "leagueId": 18959,
+      "pairs": [
+        [
+          15,
+          37
+        ],
+        [
+          15,
+          129
+        ],
+        [
+          37,
+          129
+        ]
+      ]
+    },
+    "8720544346": {
+      "leagueId": 18867,
+      "pairs": [
+        [
+          37,
+          129
+        ]
+      ]
+    },
+    "8720655526": {
+      "leagueId": 18867,
+      "pairs": [
+        [
+          37,
+          145
+        ]
+      ]
+    },
+    "8720805650": {
+      "leagueId": 19176,
+      "pairs": [
+        [
+          37,
+          129
+        ]
+      ]
+    },
+    "8720900100": {
+      "leagueId": 19176,
+      "pairs": [
+        [
+          15,
+          37
+        ]
+      ]
+    },
+    "8720900807": {
+      "leagueId": 19176,
+      "pairs": [
+        [
+          26,
+          129
+        ]
+      ]
+    },
+    "8720910606": {
+      "leagueId": 19176,
+      "pairs": [
+        [
+          26,
+          37
+        ]
+      ]
+    },
+    "8721005700": {
+      "leagueId": 19176,
+      "pairs": [
+        [
+          15,
+          37
+        ],
+        [
+          15,
+          129
+        ],
+        [
+          15,
+          145
+        ],
+        [
+          37,
+          129
+        ],
+        [
+          37,
+          145
+        ],
+        [
+          129,
+          145
+        ]
+      ]
+    },
+    "8721094278": {
+      "leagueId": 19176,
+      "pairs": [
+        [
+          15,
+          26
+        ]
+      ]
+    },
+    "8721146403": {
+      "leagueId": 17909,
+      "pairs": [
+        [
+          26,
+          37
+        ],
+        [
+          26,
+          129
+        ],
+        [
+          37,
+          129
+        ]
+      ]
+    }
+  },
+  "verifiedSources": {
+    "8718909166": {
+      "pairsForTarget": [
+        [
+          15,
+          145
+        ]
+      ],
+      "leagueId": 18865,
+      "openDotaTier": "excluded",
+      "nativeSeriesId": "1071757",
+      "seriesType": 1,
+      "valveMapIds": [
+        "8718909166"
+      ],
+      "serverBuild": "6719",
+      "readyAt": "2026-03-07T06:58:17+00:00",
+      "timely": true,
+      "opendotaSha256": "32c7bc606493263a56fe2d3ad22ccae5ea8c4bb9bf84e6ed9204838b8d2a3dc9",
+      "replaySha256": "89ed4a9b94c00201aca7984140d554986bf8e077858563c03dd3f7c77c850bae",
+      "stratzSha256": "2569d0e580f6d8fafc3cf93014439b7bfc879d5df85633de686dc47aec0366b7"
+    },
+    "8719664235": {
+      "pairsForTarget": [
+        [
+          37,
+          145
+        ]
+      ],
+      "leagueId": 17909,
+      "openDotaTier": "professional",
+      "nativeSeriesId": "1071935",
+      "seriesType": 0,
+      "valveMapIds": [
+        "8719664235"
+      ],
+      "serverBuild": "6719",
+      "readyAt": "2026-03-07T17:15:46+00:00",
+      "timely": true,
+      "opendotaSha256": "9aa650590f0eaab570775dac5f5ac8c175baffd60158e6484f395d995889e7ae",
+      "replaySha256": "88b5b02f6c3fbb93653e26250ad04f85dcec580231f4c69a5ed5a0828f3f59c8",
+      "stratzSha256": "a06e717713642e7c3f8b58346973c9468085b2243b0a5dd28c6102f2e5374447"
+    },
+    "8719665627": {
+      "pairsForTarget": [
+        [
+          15,
+          37
+        ],
+        [
+          26,
+          129
+        ]
+      ],
+      "leagueId": 17909,
+      "openDotaTier": "professional",
+      "nativeSeriesId": "1071936",
+      "seriesType": 0,
+      "valveMapIds": [
+        "8719665627"
+      ],
+      "serverBuild": "6719",
+      "readyAt": "2026-03-07T17:34:03+00:00",
+      "timely": true,
+      "opendotaSha256": "a7a51f1d837b285b1b6267d0d39d97b1c9ca882f77b7bcf0a60524a886aba8d7",
+      "replaySha256": "9dd7e1ef9fb906790e2cd2057d14deadd9773b00b27e4cf13ad9267a1a7ec02c",
+      "stratzSha256": "0974849b3ea0f3d9d02eab5bf71863b5a0ea144fa9a7ecf25fa1f6b52ea54f4c"
+    },
+    "8719677615": {
+      "pairsForTarget": [
+        [
+          37,
+          129
+        ],
+        [
+          37,
+          145
+        ],
+        [
+          129,
+          145
+        ]
+      ],
+      "leagueId": 17909,
+      "openDotaTier": "professional",
+      "nativeSeriesId": "1071940",
+      "seriesType": 0,
+      "valveMapIds": [
+        "8719677615"
+      ],
+      "serverBuild": "6719",
+      "readyAt": null,
+      "timely": false,
+      "opendotaSha256": "90b175fa84bc7b9735c3b1c50cada2a81ee7f2dc9e5c1703b2ae7fb81cc8fd59",
+      "replaySha256": "add6abd24a0dcb8630d48003144705278d8c9301ac120b88eba2e44269f3a05a",
+      "stratzSha256": "5028ed311100f1644c45370099187b1a454c0b2ad43690db928218c33432cff5"
+    },
+    "8719820216": {
+      "pairsForTarget": [
+        [
+          15,
+          37
+        ]
+      ],
+      "leagueId": 17909,
+      "openDotaTier": "professional",
+      "nativeSeriesId": "1071986",
+      "seriesType": 0,
+      "valveMapIds": [
+        "8719820216"
+      ],
+      "serverBuild": "6719",
+      "readyAt": "2026-03-07T18:41:39+00:00",
+      "timely": true,
+      "opendotaSha256": "ef271096428f085f8ff7c2e1336a4a663ce2a8a52145283df6a139a4b2928ade",
+      "replaySha256": "fbd25f2f1bfbd92cd28007a71bfa9ff0b74805043521748b35200f4622d3f45f",
+      "stratzSha256": "1330d7d89301c550e4bdcbcbec72cdabaf76cf7923670e9a44ebcecbe5d5859a"
+    },
+    "8721146403": {
+      "pairsForTarget": [
+        [
+          26,
+          37
+        ],
+        [
+          26,
+          129
+        ],
+        [
+          37,
+          129
+        ]
+      ],
+      "leagueId": 17909,
+      "openDotaTier": "professional",
+      "nativeSeriesId": "1072305",
+      "seriesType": 1,
+      "valveMapIds": [
+        "8721146403"
+      ],
+      "serverBuild": "6719",
+      "readyAt": "2026-03-09T07:33:33+00:00",
+      "timely": false,
+      "opendotaSha256": "478098e11b79e3a87093015086583d9090bb6ee252933f39ad670cc76e4a9990",
+      "replaySha256": "d4ea10d1677d85e5b87ddb8441733a49ff80c38aad839d28a37c4fac7a08cd52",
+      "stratzSha256": "260e4ca5f14496dc0ccebf2af3c526b5dbb282224370f86f4286f2577f0244d3"
+    }
+  },
+  "eplSeries": {
+    "mapIds": [
+      "8718859309",
+      "8718909166"
+    ],
+    "nativeSeriesIds": [
+      "1071746",
+      "1071757"
+    ],
+    "sameFiveAccountsPerTeam": true,
+    "bestOf": 3,
+    "winner": "Yangon Galacticos",
+    "score": [
+      2,
+      0
+    ],
+    "firstMapOpenDotaSha256": "d457224b2842af5cc9ed299f635b17bf58881632b93d2e48a854a8c46b88430f",
+    "publicSources": {
+      "editions": "https://eplesports.com/events/dota-2?division=6",
+      "mapIds": "https://scangoal.ru/dota2/match/yangon-galacticos-vs-cloud-rising-112766",
+      "mapResults": "https://esportsresults.com/match/dota2/1384116/yangon-galacticos-vs-cloud-rising"
+    }
+  },
+  "draftCoverage": {
+    "8721243604": {
+      "before": {
+        "historyIds": [
+          "8719372411",
+          "8719471475",
+          "8720527708"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 3
+        },
+        "heroesWithKills": [
+          2,
+          4
+        ],
+        "covered": true
+      },
+      "withEplHistory": {
+        "historyIds": [
+          "8719372411",
+          "8719471475",
+          "8720527708",
+          "8718909166"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 3,
+          "opposing": 6
+        },
+        "heroesWithKills": [
+          3,
+          4
+        ],
+        "covered": true
+      }
+    },
+    "8721340466": {
+      "before": {
+        "historyIds": [
+          "8719372411",
+          "8719471475",
+          "8720527708"
+        ],
+        "pairs": {
+          "radiantAlly": 3,
+          "direAlly": 0,
+          "opposing": 3
+        },
+        "heroesWithKills": [
+          4,
+          2
+        ],
+        "covered": false
+      },
+      "withEplHistory": {
+        "historyIds": [
+          "8719372411",
+          "8719471475",
+          "8720527708",
+          "8718909166"
+        ],
+        "pairs": {
+          "radiantAlly": 3,
+          "direAlly": 1,
+          "opposing": 7
+        },
+        "heroesWithKills": [
+          4,
+          4
+        ],
+        "covered": true
+      }
+    },
+    "8721437198": {
+      "before": {
+        "historyIds": [
+          "8719372411",
+          "8719471475",
+          "8720527708"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 1
+        },
+        "heroesWithKills": [
+          3,
+          3
+        ],
+        "covered": true
+      },
+      "withEplHistory": {
+        "historyIds": [
+          "8719372411",
+          "8719471475",
+          "8720527708",
+          "8718909166"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 1
+        },
+        "heroesWithKills": [
+          4,
+          3
+        ],
+        "covered": true
+      }
+    }
+  },
+  "trainingRevisionCandidate": true,
+  "deployable": false
+}
