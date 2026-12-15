@@ -28,6 +28,10 @@ PREVIOUS = (
     ROOT / 'docs/evidence/s3-04-h3-dreamleague28-6709-cross-event-history.json',
     'c63879fb144afecece08f7ff11c388a1fdde6761c568318362da2cfcbcb01ef9',
 )
+CHECKPOINT = (
+    Path(f'docs/evidence/s3-04-h3-{CAMPAIGN}-campaign-result.json'),
+    '18d95f7e45c2e58a7b7d789c0b419fdcaa981f181b0c0544fed3ec7f4615336d',
+)
 # Manually corroborated public results. Values are ordered by map and then by side.
 PUBLIC_SOURCES = {
     'exactMapIds': 'https://dltv.org/matches/425062/yangon-galacticos-vs-atlantis-lunar-snake-trophy-6',
@@ -101,13 +105,13 @@ def verify_external(archive, prior, cutoff):
     return donors[0], observations
 
 
-def report(archive, dreamleague_valve):
+def report(archive, dreamleague_valve, *, context=None):
     prior = read_pinned(*PREVIOUS)
-    checkpoint = read_pinned(Path(f'docs/evidence/s3-04-h3-{CAMPAIGN}-campaign-result.json'),
-                             '18d95f7e45c2e58a7b7d789c0b419fdcaa981f181b0c0544fed3ec7f4615336d')
+    checkpoint = read_pinned(*CHECKPOINT)
     require(checkpoint['trainingWholeSeries'] == BASELINE and checkpoint['strictEligibleMaps'] == 0,
             'Coverage checkpoint differs')
-    context = load_campaign(CAMPAIGN)
+    if context is None:
+        context = load_campaign(CAMPAIGN)
     maps = context['maps']
     targets = [maps[mid] for mid in TARGET_IDS]
     cutoff = int(targets[0]['startedAtUs'])
