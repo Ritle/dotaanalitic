@@ -110,6 +110,30 @@ class CoverageCampaignTest(unittest.TestCase):
 
 
 class CampaignQueueTest(unittest.TestCase):
+    def test_signed_registry_job_keeps_first_binding_and_respects_local_job(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            inbox, state = root / 'inbox', root / 'state'
+            inbox.mkdir()
+            state.mkdir()
+            job = {'format': 'h3-training-campaign-job-v1', 'campaign': 'sample',
+                   'archiveSha256': '1' * 64, 'manifestSha256': None, 'policySha256': '2' * 64}
+            original = json.dumps(job).encode()
+            replacement = json.dumps({**job, 'archiveSha256': '3' * 64}).encode()
+            allowed = root / 'allowed-signers'
+            allowed.touch()
+
+            with patch.object(queue, 'verify_submission', side_effect=[ValueError('bad signature'),
+                                                                        original, replacement, replacement]):
+                jobs = list(queue.campaign_jobs(inbox, state, allowed, lambda: [b'bad', b'first', b'other']))
+                self.assertEqual(jobs, [(job, sha256(original).hexdigest())])
+                self.assertEqual(list(queue.campaign_jobs(inbox, state, allowed, lambda: [b'other'])), [])
+
+            (inbox / 'sample.json').write_bytes(replacement)
+            with patch.object(queue, 'verify_submission', return_value=original):
+                jobs = list(queue.campaign_jobs(inbox, state, allowed, lambda: [b'first']))
+                self.assertEqual([digest for _, digest in jobs], [sha256(replacement).hexdigest()])
+
     def test_keeps_publication_outbox_and_leaves_terminal_job_idle(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)

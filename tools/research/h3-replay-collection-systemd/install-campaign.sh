@@ -11,7 +11,7 @@ test -r "$target/run_h3_replay_collection_queue.py"
 test -r /etc/credstore.encrypted/dota-h3-replay-collection.stratz.env
 getent passwd "$account" >/dev/null
 install -d -m 0750 -o root -g "$account" /etc/dota-h3-replay-collection/campaigns.d
-install -m 0644 ../run_h3_training_campaign_queue.py "$target/"
+install -m 0644 ../run_h3_training_campaign_queue.py ../h3_training_campaign_submissions.py "$target/"
 runuser -u postgres -- psql -X -v ON_ERROR_STOP=1 -d dota_registry < campaign-publisher.sql
 for unit in dota-h3-training-campaign.service dota-h3-training-campaign.timer; do
     install -m 0644 "$unit" "/etc/systemd/system/$unit"

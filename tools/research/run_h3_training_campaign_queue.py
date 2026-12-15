@@ -1,4 +1,4 @@
-"""Run named, pinned H3 coverage campaigns from the VPS administrator's inbox."""
+"""Run named, pinned H3 coverage campaigns from the local or signed registry inbox."""
 
 import argparse
 from functools import partial
@@ -10,6 +10,7 @@ import sys
 import tarfile
 from tempfile import TemporaryDirectory
 
+from h3_training_campaign_submissions import registry_submissions, verify_submission
 from run_h3_replay_collection_queue import worktree_for
 from run_h3_replay_queue import BATCH, MAX_ATTEMPTS, digest_file, read_registry, require, valid_digest
 
@@ -18,16 +19,22 @@ TERMINAL = {'exhausted', 'budgetReached'}
 FORMAT = 'h3-training-campaign-progress-v1'
 
 
-def read_campaign_job(path):
-    require(path.stat().st_size <= 4096, 'Oversized campaign description')
-    job = json.loads(path.read_bytes())
+def decode_campaign_job(raw, expected_name=None):
+    require(len(raw) <= 4096, 'Oversized campaign description')
+    job = json.loads(raw)
     require(isinstance(job, dict) and job.keys() == {'format', 'campaign', 'archiveSha256', 'manifestSha256', 'policySha256'}
             and job['format'] == 'h3-training-campaign-job-v1'
-            and job['campaign'] == path.stem and len(path.stem) <= 63 and BATCH.fullmatch(path.stem),
+            and isinstance(job['campaign'], str) and len(job['campaign']) <= 63 and BATCH.fullmatch(job['campaign'])
+            and (expected_name is None or job['campaign'] == expected_name),
             'Invalid campaign description')
     require(valid_digest(job['archiveSha256']) and valid_digest(job['policySha256'])
             and (job['manifestSha256'] is None or valid_digest(job['manifestSha256'])), 'Invalid campaign digest')
     return job
+
+
+def read_campaign_job(path):
+    require(path.stat().st_size <= 4096, 'Oversized campaign description')
+    return decode_campaign_job(path.read_bytes(), path.stem)
 
 
 def save(path, data):
@@ -70,13 +77,44 @@ def publish_report(report):
     return expected
 
 
-def run_queue(queue, state, credential, fetch=None, worker=run_worker, publish=publish_report):
+def campaign_jobs(queue, state, allowed_signers, submissions):
+    local_names = set()
+    for path in sorted(queue.glob('*.json')):
+        with path.open('rb') as source:
+            raw = source.read(4097)
+        job = decode_campaign_job(raw, path.stem)
+        local_names.add(job['campaign'])
+        yield job, sha256(raw).hexdigest()
+
+    if allowed_signers is None or not allowed_signers.is_file():
+        return
+    bindings = state / 'registry-jobs'
+    bindings.mkdir(exist_ok=True)
+    for envelope in submissions():
+        try:
+            raw = verify_submission(envelope, allowed_signers)
+            job = decode_campaign_job(raw)
+        except ValueError:
+            continue
+        campaign = job['campaign']
+        if campaign in local_names:
+            continue
+        key = sha256(raw).hexdigest()
+        binding = bindings / f'{campaign}.json'
+        if binding.exists():
+            if json.loads(binding.read_bytes())['sha256'] != key:
+                continue
+        else:
+            save(binding, {'sha256': key})
+        yield job, key
+
+
+def run_queue(queue, state, credential, fetch=None, worker=run_worker, publish=publish_report, *,
+              allowed_signers=None, submissions=registry_submissions):
     fetch = fetch or partial(read_registry, role='dota-h3-collection')
     for subdir in ('snapshots', 'campaigns', 'failures'):
         (state / subdir).mkdir(exist_ok=True)
-    for path in sorted(queue.glob('*.json')):
-        job = read_campaign_job(path)
-        key = sha256(path.read_bytes()).hexdigest()
+    for job, key in campaign_jobs(queue, state, allowed_signers, submissions):
         dest = state / 'campaigns' / key
         dest.mkdir(exist_ok=True)
         failure = state / 'failures' / f'{key}.json'
@@ -118,5 +156,6 @@ if __name__ == '__main__':
     parser.add_argument('--queue', type=Path, required=True)
     parser.add_argument('--state', type=Path, required=True)
     parser.add_argument('--credential', type=Path)
+    parser.add_argument('--allowed-signers', type=Path)
     args = parser.parse_args()
-    sys.exit(run_queue(args.queue, args.state, args.credential))
+    sys.exit(run_queue(args.queue, args.state, args.credential, allowed_signers=args.allowed_signers))
