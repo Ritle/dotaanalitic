@@ -1,0 +1,79 @@
+{
+  "format": "h3-birmingham-6733-series-review-v1",
+  "scope": "exposed_development_only",
+  "baselineCampaign": {
+    "name": "dreamleague28-6712",
+    "reportSha256": "c4fee61b5819b1f1f063e259e0b4fc9037a79382276c3bb887bc9d42e7791860"
+  },
+  "baseline": {
+    "maps": 159,
+    "wholeSeries": 76
+  },
+  "strictEligibleMaps": 0,
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "previousBuildHypothesis": "6734",
+  "client": {
+    "build": "6733",
+    "resource": {
+      "size": 909497,
+      "crc32": "2d8fb125",
+      "sha256": "38d05995101c4dbbc6923375b40cd51d8bc3575b02e02fa8c930925c814e8967"
+    },
+    "steamTrackingRevision": "e359d4256623273ce1db0dce738cb2183a360121",
+    "dotabuffRevision": "723045e20d45e258bf400a6ae9d9ac0b752aec3a",
+    "steamTrackingCommitAt": "2026-03-25T15:03:04Z",
+    "dotabuffCommitAt": "2026-03-25T05:20:18Z",
+    "requestSearchWindow": {
+      "startAt": "2026-03-25T15:03:04Z",
+      "endAt": "2026-03-25T18:32:00Z"
+    },
+    "heroes": 127
+  },
+  "archive": {
+    "directory": ".tools/h3-birmingham-6733",
+    "trackerRevision": "e359d4256623273ce1db0dce738cb2183a360121",
+    "dotabuffRevision": "723045e20d45e258bf400a6ae9d9ac0b752aec3a",
+    "nextTrackerRevision": "9ac6ae1fa41f25c51ede621806941ba46874c664",
+    "files": {
+      "tracker-commits.json": "26e13b86126ee14e2bc893cb2cfb79e7679420a06cab126dd2dcb7636a868a9a",
+      "dotabuff-commits.json": "93153f6e1a888ada346c84ef0c1299009a11ea2e5faedb21878e5bfbd665d206",
+      "steam.inf": "b932f4d92bc82005dc807d16aeaa3f385d571472555b85f571715fb060b0366c",
+      "pak01_dir.txt": "495c33a3afc705cfdbb447809c238641c1af3a9d4338abafd9f3bca8b1557fed",
+      "npc_heroes.txt": "38d05995101c4dbbc6923375b40cd51d8bc3575b02e02fa8c930925c814e8967"
+    }
+  },
+  "valveMembership": {
+    "status": "complete_map_list",
+    "valveSeriesId": "1078975",
+    "nodeId": 69,
+    "bestOf": 1,
+    "sourceMapIds": [
+      "8743688613"
+    ],
+    "missingFromLocal": [],
+    "extraLocal": []
+  },
+  "valveSha256": "6f72351bda90ce451ba05f45e2743ab7354be378c2f7587d1336ee446f901b98",
+  "header": {
+    "matchId": "8743688613",
+    "serverBuild": "6733",
+    "startedAtUs": "1774461837000000",
+    "locatorSha256": "fb614abe81555de37625a119c9c16cc43e4e33e2789a6b1462779ca8588b0ae9",
+    "replaySha256": "c0c77581161f1623dd69fc8d07265653d2babe12f030f412e3156f2c998d9d24"
+  },
+  "eligibleMaps": 9,
+  "earlierCompletedMaps": [
+    "8743439140",
+    "8743439271",
+    "8743439281",
+    "8743439283",
+    "8743542356",
+    "8743545122",
+    "8743555498",
+    "8743561222"
+  ],
+  "exclusions": {
+    "insufficientPotentialHistory": 1
+  },
+  "candidates": []
+}
