@@ -7,6 +7,8 @@ packages/db/migrations/*.sql text eol=lf
 docs/evidence/*.json text eol=lf
 # The original H2 reference is bound by its CRLF SHA-256 in the H3 evaluators.
 docs/evidence/s3-04-player-hero-experiment-fit.json text eol=crlf
+# Preserve the exact bytes of the 6712 policy registered on the VPS.
+docs/evidence/h3-training-campaigns/dreamleague28-6712.json -text
 reports/s1-07-valve-source-*.json text eol=lf
 pnpm-lock.yaml text eol=lf
 *.sh text eol=lf
