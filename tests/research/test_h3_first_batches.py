@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
+from review_h3_cct_1072296 import published_membership
 from review_h3_first_batches import needed_clocks, source_membership
 
 
@@ -42,3 +43,14 @@ class FirstBatchMembershipTest(unittest.TestCase):
         self.assertEqual(source_membership(data, {'8'}, '4')['status'], 'ambiguous_or_missing_bracket_node')
         data['series_infos'][0]['match_ids'] = [2,3,4]
         self.assertEqual(source_membership(data, {'2','3'}, '4')['status'], 'bracket_and_series_info_disagree')
+
+    def test_published_series_must_match_the_complete_valve_score(self):
+        data = league([1, 2])
+        node = data['node_groups'][0]['node_groups'][0]['nodes'][0]
+        node.update(team_1_wins=2, team_2_wins=0)
+        for game in node['matches']:
+            game['winning_team_id'] = 20
+        published = dict(seriesId='4', maps=['1', '2'], team1=20, team2=21, score=[2, 0])
+        self.assertEqual(published_membership(data, published)['sourceMapIds'], ['1', '2'])
+        with self.assertRaisesRegex(ValueError, 'score differ'):
+            published_membership(data, {**published, 'score': [0, 2]})
