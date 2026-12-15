@@ -23,18 +23,18 @@ SERIES_KEY = json.dumps(['opendota', SERIES], separators=(',', ':'))
 DONOR_KEY = json.dumps(['opendota', DONOR_SERIES], separators=(',', ':'))
 
 
-def verify_boundaries(dataset, parent, series):
+def verify_boundaries(dataset, parent, series, *, target_series=SERIES_KEY, source_ids=(DONOR,)):
     rows = index(dataset['rows'])
     require(dataset['syntheticOnly'] is False and dataset['independentTest'] is False,
             'Expected the frozen development dataset')
     maps = [mid for members in series.values() for mid in members]
-    source_only = {*parent['featureSourceOnly'], *parent['excludedLateSource'], DONOR}
+    source_only = {*parent['featureSourceOnly'], *parent['excludedLateSource'], *source_ids}
     require(len(maps) == len(set(maps)) and set(maps).isdisjoint(source_only),
             'Training maps overlap or include a history-only source')
     for key, members in series.items():
         require(all(rows[mid]['nominalWindow'] == 'train' and rows[mid]['pairedEligible'] is True
                     and rows[mid]['seriesKey'] == key for mid in members), 'Training membership differs from H2')
-    require({mid for mid, row in rows.items() if row['seriesKey'] == SERIES_KEY} == set(series[SERIES_KEY]),
+    require({mid for mid, row in rows.items() if row['seriesKey'] == target_series} == set(series[target_series]),
             'Wallachia targets must contain the entire known series')
     protected = {mid: [row['nominalWindow'], row['seriesKey']] for mid, row in rows.items()
                  if row['nominalWindow'] in ('validation', 'calibration', 'development_test')}

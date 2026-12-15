@@ -46,6 +46,22 @@ class WallachiaRevisionTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'crosses an independent'):
             verify_boundaries(self.dataset, self.parent, self.series)
 
+    def test_scoped_revision_excludes_both_maps_from_the_external_series(self):
+        target = '["opendota","1072323"]'
+        sources = ('8718859309', '8718909166')
+        self.series[target] = self.series.pop(SERIES_KEY)
+        for row in self.dataset['rows']:
+            if row['seriesKey'] == SERIES_KEY:
+                row['seriesKey'] = target
+        self.assertEqual(verify_boundaries(
+            self.dataset, self.parent, self.series, target_series=target, source_ids=sources,
+        )['protectedDevelopmentMapCount'], 1)
+        for source in sources:
+            with self.subTest(source=source):
+                series = {**self.series, target: [*self.series[target], source]}
+                with self.assertRaisesRegex(ValueError, 'history-only source'):
+                    verify_boundaries(self.dataset, self.parent, series, target_series=target, source_ids=sources)
+
     def test_donor_clocks_must_both_precede_series(self):
         proof = {'source': {
             'matchId': DONOR, 'use': 'history_features', 'build': BUILD,
