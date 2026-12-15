@@ -93,7 +93,7 @@ def exact_archive(state, rows, builds, clocks, profiles):
     return dict(observedSeries=len(groups), counts=dict(sorted(counts.items())), covered=covered, partlyCovered=closest)
 
 
-def build(archive_root):
+def load_revision_context():
     revision = read_pinned(*REVISION)
     proof = read_pinned(*PROOF)
     checkpoint = read_pinned(*CHECKPOINT)
@@ -131,7 +131,6 @@ def build(archive_root):
              for hero in catalogue.values()}
     profiles = merge_verified_profiles(exact_profiles(sources, names), context['profiles'])
     profiles = merge_verified_profiles(profiles, {'6733': profile})
-    confirmed = exact_archive(state, rows, builds, clocks, profiles)
     intervals = profile_search_intervals(sources, read_pinned(*LAST))
     predecessor = {'name': CAMPAIGN, 'reportSha256': CHECKPOINT[1]}
     successor = {'name': 'h3-after-1065960', 'afterSeriesId': context['policy']['afterSeriesId'],
@@ -140,6 +139,12 @@ def build(archive_root):
         window = terminal['archiveProfile']['requestSearchWindow']
         intervals[policy['build']] = tuple(archive_time(window[key]) for key in ('startAt', 'endAt'))
     intervals['6733'] = bounds
+    return context, revision, rows, builds, clocks, profiles, intervals
+
+
+def audit_queue(archive_root, context, rows, builds, clocks, profiles, intervals, training_series):
+    state, sources = context['state'], context['sources']
+    confirmed = exact_archive(state, rows, builds, clocks, profiles)
     profile_gaps = []
     total, excluded, trial = rank(state, rows, builds, clocks, profiles, intervals, context['events'], archive_root,
                                   profile_gaps=profile_gaps)
@@ -152,13 +157,18 @@ def build(archive_root):
         _, _, same_event = rank(subset, rows, builds, clocks, profiles, intervals, context['events'], archive_root,
                                 league_scope=meta[candidate['targets'][0]]['leagueId'])
         scoped.extend(same_event)
-    require(total == confirmed['observedSeries'] and confirmed['counts']['alreadyCovered'] == baseline['wholeSeries'],
+    require(total == confirmed['observedSeries'] and confirmed['counts']['alreadyCovered'] == training_series,
             'Archive and request plans cover different training targets')
+    return dict(exact=confirmed, queueExclusions=excluded, hypothesesToCheck=trial, sameEventTrials=scoped,
+                missingProfileTrials=[item for item in profile_gaps if item['trial']])
+
+
+def build(archive_root):
+    context, revision, rows, builds, clocks, profiles, intervals = load_revision_context()
+    queue = audit_queue(archive_root, context, rows, builds, clocks, profiles, intervals, revision['after']['wholeSeries'])
     return dict(format='h3-after-1065960-archive-plan-v1', scope='exposed_development_only', window='train',
                 inputs={path.name: sha for path, sha in (REVISION, PROOF, CHECKPOINT, BIRMINGHAM, SOURCE_AUDIT)},
-                sourcePinsSha256=revision['sourcePinsSha256'], trainingWholeSeries=revision['after'], exact=confirmed,
-                queueExclusions=excluded, hypothesesToCheck=trial, sameEventTrials=scoped,
-                missingProfileTrials=[item for item in profile_gaps if item['trial']], providerRequests=0,
+                sourcePinsSha256=revision['sourcePinsSha256'], trainingWholeSeries=revision['after'], **queue, providerRequests=0,
                 strictEligibleMaps=0, deployable=False)
 
 
