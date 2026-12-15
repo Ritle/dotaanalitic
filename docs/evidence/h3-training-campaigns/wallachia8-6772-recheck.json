@@ -1,0 +1,42 @@
+{
+  "format": "h3-training-campaign-v1",
+  "name": "wallachia8-6772-recheck",
+  "scope": "exposed_development_only",
+  "afterSeriesId": "1065903",
+  "providerLeagueId": "19543",
+  "build": "6772",
+  "providerGameVersionId": 186,
+  "maxSeries": 12,
+  "maxPlannedSourceChecks": 70,
+  "archive": {
+    "directory": ".tools/h3-wallachia8-6772",
+    "trackerRevision": "72e33206397a3dcac2a19f4c48c3a2c8e90eb892",
+    "dotabuffRevision": "901343fd7b1bad9c2d26789818c59121d1fbff58",
+    "nextTrackerRevision": "207983bf9a1f5f61ec9ef27d7f44f8a943a29f4a",
+    "files": {
+      "tracker-commits.json": "10aeb21c433373a79ad5b998c39b0d336942be055b4009a147cef9b73f22237a",
+      "dotabuff-commits.json": "d74a8ffc07aed41b00c3ac571bf6dcfaf846a378b47d7f61f029979cd99f7b42",
+      "steam.inf": "f08bc7c8ca824f3501f82923ce11c4e6a0b18414662b58f8b4507c143efd0f3e",
+      "pak01_dir.txt": "f296ca2d11cf23e023432aafb89d9a1c5393cce43bc770da6ffb772419bec8da",
+      "npc_heroes.txt": "aab2b10f7d61555583e1619bc7b6361f1784c559cacc95953f9f0084006dec26"
+    }
+  },
+  "receiptSeed": {
+    "directory": ".tools/h3-wallachia8-6772-recheck-seed",
+    "files": {
+      "8776238601.json": "8da58ebf9dee03ffcc2fd84290c23c3a8b30cdb59c26c227f07ed109330ec8c5",
+      "8776583882.json": "db72525c9ecc97425246b33f46792565d7722cf37fdbf58a6ba314916962e78e",
+      "8777714725.json": "44f2c552119c50aab0cd78d2717f8ad1e6a458256d2f9fd33fcb69ed74ef71aa",
+      "opendota-8776238601.json": "d3afa9afd3c5da7c1e645d82b44c03f1d0bbcc69449dca205890ab04bf299f72",
+      "opendota-8776583882.json": "770e305578ee0c4b94847bc818c3807e6c6d54f1ed335362cca90c00381cee0f",
+      "opendota-8777714725.json": "10ceeebc7b13c0b430585cfb40f373ad0be6a45d1ad5f4511027201023b32456",
+      "stratz-8776238601.json": "9ef91b5ced800d6262ae3375154a7cf410ea4794f31cd82c43547ff5207ad6a5",
+      "stratz-8776583882.json": "044710754c5f7fa3a1806ab743c19ac94590458b1fb6c1e93990cb6a1b365113",
+      "stratz-8777714725.json": "252ce30a9728821e7bff6316247c2ecd11c8f14d38ac8c5c1b468367bdd60c91"
+    }
+  },
+  "previousCampaign": {
+    "name": "dreamleague28-6711-followup",
+    "reportSha256": "d47feff4e40722c84a8e347d98a14d4bbfaec36b8a6cd623ca43528a4d7be7b3"
+  }
+}
