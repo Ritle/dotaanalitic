@@ -1,3 +1,5 @@
+from contextlib import chdir
+from hashlib import sha256
 import json
 from pathlib import Path
 import sys
@@ -60,6 +62,51 @@ class CoverageCampaignTest(unittest.TestCase):
                 campaign.advance(self.context, self.progress, self.state)
         saved = json.loads((self.state / 'progress.json').read_bytes())
         self.assertEqual(saved['rounds'], [])
+
+    def test_seeded_receipts_reach_both_passes_without_provider_calls(self):
+        primary = b'{"build":"6772"}'
+        extra = b'{"differentSeries":true}'
+        self.context['seedReceipts'] = {'1.json': primary, '3.json': extra}
+        self.plan.update(headerIds=['1'], possibleClockIds=[])
+
+        def replay(plan, maps, builds, clocks, profile, collector, **kwargs):
+            fetched = Mock(side_effect=AssertionError('Provider should not be called for a seed'))
+            receipt, digest = collector.receipt('1', 'valve', fetched, lambda raw: raw)
+            self.assertEqual(receipt, {'build': '6772'})
+            self.assertEqual(digest, sha256(primary).hexdigest())
+            fetched.assert_not_called()
+            builds['1'] = receipt['build']
+            return {'ready': True}
+
+        with patch.object(campaign, 'select_plan', return_value=(self.plan, 'running')), \
+                patch.object(campaign, 'collect', side_effect=replay), \
+                patch.object(campaign, 'audit_rows',
+                             return_value=({'strictEligibleMaps': 0}, {'1': {'complete': True}, '2': {'complete': True}})), \
+                patch.object(campaign, 'training_whole_series', return_value={'series': ['["opendota","10"]']}):
+            result = campaign.advance(self.context, self.progress, self.state)
+
+        self.assertEqual(result['rounds'][0]['decision'], 'accepted')
+        self.assertEqual(result['rounds'][0]['providerAttempts'], {})
+        self.assertEqual((self.state / 'receipts' / '1.json').read_bytes(), primary)
+        self.assertFalse((self.state / 'receipts' / '3.json').exists())
+
+    def test_rejects_out_of_scope_corrupt_or_conflicting_receipts(self):
+        with chdir(self.state):
+            root = Path('.tools/h3-seed')
+            root.mkdir(parents=True)
+            path = root / 'opendota-12.json'
+            raw = b'{"match_id":12}'
+            path.write_bytes(raw)
+            policy = {'receiptSeed': {'directory': root.as_posix(),
+                                      'files': {path.name: sha256(raw).hexdigest()}}}
+            receipt = campaign.load_receipt_seed(policy, {'12'})
+            with self.assertRaisesRegex(ValueError, 'Invalid seeded campaign receipt'):
+                campaign.load_receipt_seed(policy, {'13'})
+            with self.assertRaisesRegex(ValueError, 'Cached campaign receipt differs'):
+                path.write_bytes(b'{"match_id":13}')
+                campaign.seed_series_receipts(root, receipt, dict(headerIds=['12'], possibleClockIds=[]))
+            with self.assertRaisesRegex(ValueError, 'checksum differs'):
+                campaign.load_receipt_seed(policy, {'12'})
 
 
 class CampaignQueueTest(unittest.TestCase):

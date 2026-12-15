@@ -19,7 +19,7 @@ from review_h3_dreamleague25_6332 import VERSION_CATALOGUE
 from review_h3_dreamleague_6791 import read_archived_profile
 from review_h3_ewc_clocks import processed_before
 from review_h3_first_batches import audit_rows
-from review_h3_late_pilot_builds import read_pinned, require
+from review_h3_late_pilot_builds import captured_header, read_pinned, require
 from run_h3_replay_collection_queue import MAX_ATTEMPTS, NODE, cooldown_active
 from run_h3_replay_queue import BATCH, valid_digest
 
@@ -63,6 +63,52 @@ def load_profile(policy, sources):
             'Invalid archive search window')
     client = {**client, 'requestSearchWindow': {'startAt': start, 'endAt': end}, 'heroes': len(profile)}
     return client, profile, (archive_time(start), archive_time(end))
+
+
+def load_receipt_seed(policy, eligible):
+    seed = policy.get('receiptSeed')
+    if seed is None:
+        return {}
+    require(isinstance(seed, dict) and seed.keys() == {'directory', 'files'}
+            and isinstance(seed['directory'], str)
+            and re.fullmatch(r'\.tools/h3-[a-z0-9][a-z0-9-]*', seed['directory'])
+            and isinstance(seed['files'], dict), 'Invalid campaign receipt seed')
+    root = Path(seed['directory'])
+    receipts = {}
+    for name, checksum in seed['files'].items():
+        match = re.fullmatch(r'(?:(?:opendota|stratz)-)?([0-9]+)\.json', name)
+        require(match and match[1] in eligible and valid_digest(checksum), 'Invalid seeded campaign receipt')
+        raw = (root / name).read_bytes()
+        require(sha256(raw).hexdigest() == checksum, f'Seeded campaign receipt checksum differs: {name}')
+        receipts[name] = raw
+    return receipts
+
+
+def seed_series_receipts(cache, receipts, plan):
+    if not receipts:
+        return
+    names = {f'{prefix}{mid}.json' for mid in plan['headerIds'] for prefix in ('', 'opendota-')}
+    names.update(f'stratz-{mid}.json' for mid in plan['possibleClockIds'])
+    for name in sorted(names & receipts.keys()):
+        path = cache / name
+        raw = receipts[name]
+        if path.exists():
+            require(path.read_bytes() == raw, f'Cached campaign receipt differs from seed: {name}')
+        else:
+            write_atomic(path, raw)
+
+
+def seeded_replay_builds(receipts, maps, builds):
+    observed = {}
+    for name, raw in receipts.items():
+        mid = Path(name).stem
+        if mid in maps:
+            header = captured_header(mid, maps[mid], json.loads(raw))
+            build = header['serverBuild']
+            if build is not None:
+                require(builds.get(mid, build) == build, f'Seeded build conflicts with previous campaign: {mid}')
+                observed[mid] = build
+    return observed
 
 
 def campaign_predecessors(policy):
@@ -159,6 +205,7 @@ def load_campaign(name):
     maps = index(sources['history']['maps'])
     eligible = {mid for mid, row in maps.items()
                 if meta[mid]['leagueId'] == event['leagueId'] and bounds[0] <= int(row['startedAtUs']) < bounds[1]}
+    seed_receipts = load_receipt_seed(policy, eligible)
     locators = {mid: maps[mid]['receiptSha256'] for mid in sorted(eligible)
                 if (FROZEN_LOCATORS / f'opendota-{mid}.json').is_file()}
     for mid, checksum in locators.items():
@@ -169,7 +216,8 @@ def load_campaign(name):
     return dict(policy=policy, policySha256=policy_sha, state=state, sources=sources,
                 builds=builds, clocks=clocks, profile=profile, profiles={**profiles, policy['build']: profile},
                 initial=initial, rows=rows, baseline=baseline, maps=maps, eligible=eligible, locators=locators,
-                bounds=bounds, events=events, event=event, client=client, versions=versions)
+                bounds=bounds, events=events, event=event, client=client, versions=versions,
+                seedReceipts=seed_receipts, seedBuilds=seeded_replay_builds(seed_receipts, maps, builds))
 
 
 def new_progress(context):
@@ -197,7 +245,8 @@ def select_plan(context, progress, builds, clocks):
     state = {**context['state'], 'targets': targets}
     _, _, candidates = rank(state, context['rows'], builds, clocks, {build: context['profile']},
                             {build: context['bounds']}, context['events'], Path('.tools'),
-                            league_scope=context['event']['leagueId'], frozen_locators=context['locators'])
+                            league_scope=context['event']['leagueId'], frozen_locators=context['locators'],
+                            receipt_builds=context.get('seedBuilds'))
     candidates = [row for row in candidates
                   if set(row['targets'] + row['confirmedEarlyIds'] + row['candidateEarlyIds']) <= context['eligible']]
     if not candidates:
@@ -246,6 +295,7 @@ def advance(context, progress, state_dir, credential=None, *, node=NODE):
     record = dict(seriesId=plan['seriesId'], targets=plan['group']['targets'], sourceChecks=plan['sourceChecks'],
                   headers={}, historicalClocks={}, plan=plan, planSha256=digest(plan))
     if pending['attempts'] < MAX_ATTEMPTS:
+        seed_series_receipts(cache, context.get('seedReceipts', {}), plan)
         pending['attempts'] += 1
         write_atomic(path, canonical(progress))
         online_builds, online_clocks = builds.copy(), clocks.copy()

@@ -81,7 +81,7 @@ def profile_search_intervals(sources, latest):
 
 
 def rank(state, rows, builds, clocks, profiles, intervals, catalogue, archive_root, *,
-         profile_gaps=None, league_scope=None, frozen_locators=None):
+         profile_gaps=None, league_scope=None, frozen_locators=None, receipt_builds=None):
     sources = state['sources']
     maps = index(sources['history']['maps'])
     meta = index(sources['meta'])
@@ -91,14 +91,15 @@ def rank(state, rows, builds, clocks, profiles, intervals, catalogue, archive_ro
     wall = sources['wallachia-full-client']
     versions = {row['revision']: row['name'].removeprefix('Client ') for row in wall['revisions']}
     dated = {row['matchId']: versions[row['clientRevision']] for row in wall['maps']}
+    planning_builds = {**(receipt_builds or {}), **builds}
     anchors = defaultdict(list)
-    for mid in builds:
+    for mid in planning_builds:
         anchors[meta[mid]['leagueId']].append(mid)
     membership = state['membership']
 
     @cache
     def hypothesis(mid):
-        return expected_build(mid, starts, builds, anchors[meta[mid]['leagueId']], dated, intervals)
+        return expected_build(mid, starts, planning_builds, anchors[meta[mid]['leagueId']], dated, intervals)
 
     @cache
     def pool(build):
