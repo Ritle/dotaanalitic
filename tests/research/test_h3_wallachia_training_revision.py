@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
+from freeze_h3_1072323_training_revision import BASE_FEATURES, training_addition
 from plan_h3_after_1088795 import (
     BUILD, DONOR, DONOR_SERIES, DONOR_SERIES_MAPS, SERIES_KEY, TARGETS,
     accepted_sources, canonical, digest, verify_boundaries,
@@ -76,3 +77,18 @@ class WallachiaRevisionTest(unittest.TestCase):
         accepted_sources(proof, builds, clocks, 2 * 10**6)
         self.assertEqual(builds, {DONOR: BUILD})
         self.assertEqual(clocks, {DONOR: {'parsedDateTime': 0, 'statsDateTime': 1}})
+
+    def test_build_6719_profiles_follow_the_h2_team_a_side(self):
+        slots = [0, 1, 2, 3, 4, 128, 129, 130, 131, 132]
+        target = dict(matchId='1', players=[dict(slot=slot, heroId=hero) for hero, slot in enumerate(slots, 1)])
+        profile = {hero: {'move_speed': 300 if hero <= 5 else 290, 'attack_range': 600 if hero <= 5 else 200}
+                   for hero in range(1, 11)}
+        history = {'covered': True, 'historyIds': ['8719745157']}
+        inputs = {field: 0.125 for field in BASE_FEATURES}
+        for side, sign in [('radiant', 1), ('dire', -1)]:
+            with self.subTest(side=side):
+                h2 = dict(startedAt='2026-03-08T15:19:33Z', teamASide=side, inputs=inputs)
+                row = training_addition(h2, target, profile, history, SERIES_KEY, h2['startedAt'])
+                self.assertEqual(row['h2Inputs'], inputs)
+                self.assertEqual(row['historyCoverage'], history)
+                self.assertEqual(row['profileInputs'], {'moveSpeedDeltaPer10': sign, 'attackRangeDeltaPer100': 4 * sign})

@@ -27,6 +27,21 @@ PROOF = (
 SERIES_KEY = json.dumps(['opendota', TARGET_SERIES], separators=(',', ':'))
 
 
+def training_addition(h2, target, profile, history, series_key, cutoff_at):
+    side, features = h2['teamASide'], h2['inputs']
+    require(side in ('radiant', 'dire') and set(features) == set(BASE_FEATURES)
+            and all(isfinite(x) for x in features.values()), 'Invalid target H2 features')
+    draft = [[row['heroId'] for row in target['players'] if (row['slot'] >= 128) == dire]
+             for dire in (side == 'dire', side == 'radiant')]
+    values = differences(profile, draft)
+    require(values is not None, 'Incomplete build profile')
+    speed, attack_range = values
+    return dict(matchId=target['matchId'], seriesKey=series_key, startedAt=h2['startedAt'],
+                featureHistoryCutoffAt=cutoff_at, serverBuild=BUILD, teamASide=side,
+                h2Inputs=features, historyCoverage=history,
+                profileInputs={'moveSpeedDeltaPer10': speed / 10, 'attackRangeDeltaPer100': attack_range / 100})
+
+
 def build(archive_root, target_bracket):
     parent = read_pinned(*PARENT)
     queue = read_pinned(*QUEUE)
@@ -66,22 +81,10 @@ def build(archive_root, target_bracket):
         target = maps[mid]
         history = proof['draftCoverage'][mid]['withEplHistory']
         ids = history['historyIds']
-        side, features = h2[mid]['teamASide'], h2[mid]['inputs']
         require(target['isPro'] is True and target['seriesId'] == TARGET_SERIES
                 and history['covered'] is True and ids.count(DONOR) == 1 and len(ids) == len(set(ids))
-                and set(ids).isdisjoint((*TARGETS, EPL_MAPS[0]))
-                and side in ('radiant', 'dire') and set(features) == set(BASE_FEATURES)
-                and all(isfinite(x) for x in features.values()), 'Invalid target history or H2 features')
-        draft = [[row['heroId'] for row in target['players'] if (row['slot'] >= 128) == dire]
-                 for dire in (side == 'dire', side == 'radiant')]
-        values = differences(profile, draft)
-        require(values is not None, 'Incomplete build profile')
-        speed, attack_range = values
-        additions.append(dict(matchId=mid, seriesKey=SERIES_KEY, startedAt=h2[mid]['startedAt'],
-                              featureHistoryCutoffAt=proof['window'][1], serverBuild=BUILD, teamASide=side,
-                              h2Inputs=features, historyCoverage=history,
-                              profileInputs={'moveSpeedDeltaPer10': speed / 10,
-                                             'attackRangeDeltaPer100': attack_range / 100}))
+                and set(ids).isdisjoint((*TARGETS, EPL_MAPS[0])), 'Invalid target history')
+        additions.append(training_addition(h2[mid], target, profile, history, SERIES_KEY, proof['window'][1]))
     totals = {'maps': sum(map(len, series.values())), 'wholeSeries': len(series)}
     require(totals == {'maps': 186, 'wholeSeries': 88}, 'Revision must add exactly one whole three-map series')
     binding = {'targetSeriesKey': SERIES_KEY, 'availableAt': donor['readyAt'], 'serverBuild': BUILD,
