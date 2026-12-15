@@ -39,13 +39,14 @@ REPORTS_BY_AFTER = {'1078602': REPORT_AFTER_BIRMINGHAM, '1078668': REPORT_AFTER_
 MAX_SUPPLEMENTS = 3
 
 
-def minimum_request_plan(targets, known, possible, builds, clocks, locator_missing):
+def minimum_request_plan(targets, known, possible, builds, clocks, locator_missing, *,
+                         max_supplements=MAX_SUPPLEMENTS):
     target_ids = [row['matchId'] for row in targets]
     known_ids = {row['matchId'] for row in known}
     optional = [row for row in possible if row['matchId'] not in known_ids]
     optional.sort(key=lambda row: (int(row['completedAtUs']), row['matchId']))
     best, best_score = None, None
-    for count in range(MAX_SUPPLEMENTS + 1):
+    for count in range(max_supplements + 1):
         for selected in combinations(optional, count):
             ids = [row['matchId'] for row in selected]
             requests = request_set(target_ids, ids, builds, clocks)
@@ -81,7 +82,8 @@ def profile_search_intervals(sources, latest):
 
 
 def rank(state, rows, builds, clocks, profiles, intervals, catalogue, archive_root, *,
-         profile_gaps=None, league_scope=None, frozen_locators=None, receipt_builds=None):
+         profile_gaps=None, league_scope=None, frozen_locators=None, receipt_builds=None,
+         max_supplements=MAX_SUPPLEMENTS):
     sources = state['sources']
     maps = index(sources['history']['maps'])
     meta = index(sources['meta'])
@@ -157,7 +159,8 @@ def rank(state, rows, builds, clocks, profiles, intervals, catalogue, archive_ro
         known, possible = possible_history(maps[ids[0]], early_pool, clocks, builds, build)
         covered = [target['matchId'] for target in pending if coverage(possible, target)['covered']]
         whole_history_possible = len(covered) == len(pending)
-        trial = (minimum_request_plan(pending, known, possible, builds, clocks, locator_missing)
+        trial = (minimum_request_plan(pending, known, possible, builds, clocks, locator_missing,
+                                      max_supplements=max_supplements)
                  if whole_history_possible else None)
         event = events[meta[ids[0]]['leagueId']]
         series_row = dict(seriesId=series['valveSeriesId'], providerLeagueId=event['providerLeagueId'],

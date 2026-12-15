@@ -23,6 +23,40 @@ class CoverageCampaignTest(unittest.TestCase):
                              rounds=[], pending=None)
         self.plan = dict(seriesId='10', group={'targets': ['1', '2']}, sourceChecks=5)
 
+    def test_four_map_history_budget_requires_one_pinned_series(self):
+        policy = dict(format='h3-training-campaign-v1', name='pilot',
+                      scope='exposed_development_only', build='6725', providerLeagueId='19422',
+                      maxSeries=1, maxPlannedSourceChecks=12,
+                      archive={'directory': '.tools/h3-birmingham-6725',
+                               'files': dict.fromkeys(('tracker-commits.json', 'dotabuff-commits.json',
+                                                       'steam.inf', 'pak01_dir.txt', 'npc_heroes.txt'), 'a' * 64)})
+        path = self.state / 'pilot.json'
+        with patch.object(campaign, 'POLICIES', self.state):
+            path.write_text(json.dumps(policy), encoding='utf8')
+            self.assertEqual(campaign.read_policy('pilot')[0], policy)
+            for change in (
+                {'maxSupplementalMaps': 4},
+                {'maxSupplementalMaps': 5, 'targetSeriesId': '1077862'},
+                {'maxSupplementalMaps': 4, 'targetSeriesId': '1077862', 'maxSeries': 2},
+            ):
+                with self.subTest(change=change):
+                    path.write_text(json.dumps({**policy, **change}), encoding='utf8')
+                    with self.assertRaises(ValueError):
+                        campaign.read_policy('pilot')
+            pinned = {**policy, 'maxSupplementalMaps': 4, 'targetSeriesId': '1077862'}
+            path.write_text(json.dumps(pinned), encoding='utf8')
+            self.assertEqual(campaign.read_policy('pilot')[0], pinned)
+
+    def test_pilot_ranks_only_the_named_series(self):
+        self.context.update(
+            policy={'build': '6725', 'targetSeriesId': '1077862', 'maxSupplementalMaps': 4},
+            state={'targets': [{'series': '["opendota","1077861"]'}, {'series': '["opendota","1077862"]'}]},
+            rows={}, bounds=(1, 2), events={}, event={'leagueId': 'birmingham'}, locators={}, eligible=set())
+        with patch.object(campaign, 'rank', return_value=(0, {}, [])) as rank:
+            self.assertEqual(campaign.select_plan(self.context, self.progress, {}, {}), (None, 'exhausted'))
+        self.assertEqual(rank.call_args.args[0]['targets'], [{'series': '["opendota","1077862"]'}])
+        self.assertEqual(rank.call_args.kwargs['max_supplements'], 4)
+
     def test_advances_only_after_matching_offline_evidence(self):
         def replay(plan, maps, builds, clocks, profile, collector, **kwargs):
             builds['1'] = '6772'

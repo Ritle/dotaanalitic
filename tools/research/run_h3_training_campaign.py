@@ -6,12 +6,12 @@ import json
 from pathlib import Path
 import re
 
-from audit_h3_expansion import index
+from audit_h3_expansion import index, merge_verified_profiles
 from collect_h3_replay_batch import (
     COLLECTION_FORMAT, FROZEN_LOCATORS, Collection, canonical, collect, digest, locked, write_atomic,
 )
 from plan_h3_series_requests import EVENTS
-from plan_h3_training_follow_up import rank
+from plan_h3_training_follow_up import MAX_SUPPLEMENTS, rank
 from prepare_h3_training_collection import collection_context
 from review_h3_birmingham_1078322 import add_observations, training_whole_series
 from review_h3_dreamleague25_profiles import archive_time
@@ -40,6 +40,14 @@ def read_policy(name):
             and type(policy['maxSeries']) is int and 1 <= policy['maxSeries'] <= 30
             and type(policy['maxPlannedSourceChecks']) is int and 1 <= policy['maxPlannedSourceChecks'] <= 200,
             'Invalid campaign policy')
+    if 'targetSeriesId' in policy:
+        require(isinstance(policy['targetSeriesId'], str)
+                and re.fullmatch(r'[1-9][0-9]{0,18}', policy['targetSeriesId']) and policy['maxSeries'] == 1,
+                'Invalid single-series campaign scope')
+    max_supplements = policy.get('maxSupplementalMaps', MAX_SUPPLEMENTS)
+    require(type(max_supplements) is int and MAX_SUPPLEMENTS <= max_supplements <= 4
+            and (max_supplements == MAX_SUPPLEMENTS or 'targetSeriesId' in policy),
+            'Invalid campaign history budget')
     archive = policy['archive']
     require(archive['directory'].startswith('.tools/h3-') and len(Path(archive['directory']).parts) == 2
             and set(archive['files']) == {'tracker-commits.json', 'dotabuff-commits.json', 'steam.inf',
@@ -146,7 +154,7 @@ def inherit_campaigns(policy, state, builds, clocks, profiles, initial, rows, ba
         client, profile, _ = load_profile(previous, sources)
         require(client == report['archiveProfile'], 'Predecessor client archive differs')
         build, league = previous['build'], previous['providerLeagueId']
-        profiles[build] = profile
+        profiles.update(merge_verified_profiles(profiles, {build: profile}))
         accepted, seen = set(), set()
         for record in report['rounds']:
             series, targets, plan = record['seriesId'], record['targets'], record['plan']
@@ -214,7 +222,7 @@ def load_campaign(name):
     require(sha256(catalogue['body'].encode()).hexdigest() == catalogue['sha256'], 'Version catalogue differs')
     versions = json.loads(catalogue['body'])['data']['constants']['gameVersions']
     return dict(policy=policy, policySha256=policy_sha, state=state, sources=sources,
-                builds=builds, clocks=clocks, profile=profile, profiles={**profiles, policy['build']: profile},
+                builds=builds, clocks=clocks, profile=profile, profiles=merge_verified_profiles(profiles, {policy['build']: profile}),
                 initial=initial, rows=rows, baseline=baseline, maps=maps, eligible=eligible, locators=locators,
                 bounds=bounds, events=events, event=event, client=client, versions=versions,
                 seedReceipts=seed_receipts, seedBuilds=seeded_replay_builds(seed_receipts, maps, builds))
@@ -241,12 +249,18 @@ def coverage(progress):
 def select_plan(context, progress, builds, clocks):
     policy, build = context['policy'], context['policy']['build']
     seen = {record['seriesId'] for record in progress['rounds']}
-    targets = [row for row in context['state']['targets'] if json.loads(row['series'])[1] not in seen]
+    target_series = policy.get('targetSeriesId')
+    targets = []
+    for row in context['state']['targets']:
+        series = json.loads(row['series'])[1]
+        if series not in seen and (target_series is None or series == target_series):
+            targets.append(row)
     state = {**context['state'], 'targets': targets}
     _, _, candidates = rank(state, context['rows'], builds, clocks, {build: context['profile']},
                             {build: context['bounds']}, context['events'], Path('.tools'),
                             league_scope=context['event']['leagueId'], frozen_locators=context['locators'],
-                            receipt_builds=context.get('seedBuilds'))
+                            receipt_builds=context.get('seedBuilds'),
+                            max_supplements=policy.get('maxSupplementalMaps', MAX_SUPPLEMENTS))
     candidates = [row for row in candidates
                   if set(row['targets'] + row['confirmedEarlyIds'] + row['candidateEarlyIds']) <= context['eligible']]
     if not candidates:

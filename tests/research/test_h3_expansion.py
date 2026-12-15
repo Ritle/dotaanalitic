@@ -3,10 +3,21 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'tools'/'research'))
-from audit_h3_expansion import counts, differences, inspect_history
+from audit_h3_expansion import counts, differences, inspect_history, merge_verified_profiles
 
 
 class ExpansionTest(unittest.TestCase):
+    def test_merge_accepts_equal_profile_and_preserves_conflict_gate(self):
+        baseline = {'6725': {1: {'move_speed': 300, 'attack_range': 175}}}
+        duplicates = {'6725': {1: {'move_speed': 300, 'attack_range': 175}}}
+        new_profile = {1: {'move_speed': 295, 'attack_range': 175}}
+        merged = merge_verified_profiles(baseline, {**duplicates, '6726': new_profile})
+        self.assertIs(merged['6725'], baseline['6725'])
+        self.assertEqual(merged['6726'], new_profile)
+        self.assertNotIn('6726', baseline)
+        with self.assertRaisesRegex(ValueError, 'Conflicting client profile evidence'):
+            merge_verified_profiles(baseline, {'6725': new_profile})
+
     def test_history_only_member_prevents_complete_series(self):
         rows = [dict(id='3',series='one')]
         members = {'one':{'3','4'}}

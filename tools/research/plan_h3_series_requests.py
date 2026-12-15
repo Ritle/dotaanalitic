@@ -6,7 +6,10 @@ import json
 from pathlib import Path
 import re
 
-from audit_h3_expansion import PINS, differences, digest, exact_profiles, index, inspect_history, load_sources, observations
+from audit_h3_expansion import (
+    PINS, differences, digest, exact_profiles, index, inspect_history, load_sources, merge_verified_profiles,
+    observations,
+)
 from review_h3_dreamleague_two_series import BASE, record_evidence
 from review_h3_ewc_clocks import coverage
 from review_h3_late_pilot_builds import read_pinned, require
@@ -148,8 +151,7 @@ def rank_events(base, catalogue, sources, builds, clocks, ready, membership=None
              if key.startswith('cat-') for hero in table.values()}
     profiles = exact_profiles(sources, names)
     if verified_client_profiles is not None:
-        require(profiles.keys().isdisjoint(verified_client_profiles), 'Conflicting client profile evidence')
-        profiles.update(verified_client_profiles)
+        profiles = merge_verified_profiles(profiles, verified_client_profiles)
     meta = index(sources['meta'])
     starts = {mid:int(m['startedAtUs']) for mid,m in maps.items()}
     members = defaultdict(set)

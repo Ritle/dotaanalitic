@@ -99,8 +99,11 @@ class SeriesRequestPlanTest(unittest.TestCase):
             batch, = with_profile['batches']
             self.assertEqual(batch['headerIds'], ['1'])
             self.assertEqual(batch['clockIds'], ['1'])
+            with_duplicate, = rank_events(*args, windows=('validation',),
+                                          verified_client_profiles={'6788': profile.copy(), '6791': profile})
+            self.assertEqual(with_duplicate, with_profile)
             with self.assertRaisesRegex(ValueError, 'Conflicting client profile evidence'):
-                rank_events(*args, windows=('validation',), verified_client_profiles={'6788': profile})
+                rank_events(*args, windows=('validation',), verified_client_profiles={'6788': {}})
 
     def test_shared_donor_costs_one_header_and_one_clock_across_series(self):
         maps = {m['matchId']: m for m in (game('1','history',10), game('2','series2',30), game('3','series3',40))}

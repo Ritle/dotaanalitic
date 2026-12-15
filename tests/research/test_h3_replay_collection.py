@@ -308,6 +308,27 @@ class TrainingPlanTest(unittest.TestCase):
             player['heroId'] += 10
         self.assertIsNone(minimum_request_plan([first, second], [], [history], {}, {}, lambda _: False))
 
+    def test_explicit_four_map_budget_can_cover_two_disjoint_drafts(self):
+        first = match('8', 'target', 30)
+        second = match('9', 'target', 40)
+        for player in second['players']:
+            player['heroId'] += 20
+        drafts = (
+            [1, 2, 51, 52, 53, 6, 54, 55, 56, 57],
+            [3, 60, 61, 62, 63, 7, 8, 64, 65, 66],
+            [21, 22, 71, 72, 73, 26, 74, 75, 76, 77],
+            [23, 80, 81, 82, 83, 27, 28, 84, 85, 86],
+        )
+        history = [match(str(index), 'earlier', index + 10) for index in range(1, 5)]
+        for row, hero_ids in zip(history, drafts, strict=True):
+            for player, hero_id in zip(row['players'], hero_ids, strict=True):
+                player['heroId'] = hero_id
+
+        args = ([first, second], [], history, {}, {}, lambda _: True)
+        self.assertIsNone(minimum_request_plan(*args))
+        self.assertEqual(minimum_request_plan(*args, max_supplements=4)['candidateEarlyIds'],
+                         ['1', '2', '3', '4'])
+
 
 if __name__ == '__main__':
     unittest.main()
