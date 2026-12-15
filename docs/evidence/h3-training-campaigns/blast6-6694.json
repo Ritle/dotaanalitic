@@ -1,0 +1,28 @@
+{
+  "format": "h3-training-campaign-v1",
+  "name": "blast6-6694",
+  "scope": "exposed_development_only",
+  "afterSeriesId": "1065903",
+  "previousCampaign": {
+    "name": "blast6-6696",
+    "reportSha256": "267952573f36132344dfd6d45882cb6e60c66048a350448055c88a37501dbe0d"
+  },
+  "providerLeagueId": "19099",
+  "build": "6694",
+  "providerGameVersionId": 183,
+  "maxSeries": 12,
+  "maxPlannedSourceChecks": 70,
+  "archive": {
+    "directory": ".tools/h3-blast6-6694",
+    "trackerRevision": "dc5b918bc7631b9bd75dfa440ac0239ad37ec143",
+    "dotabuffRevision": "9a1c5fed2f54a2dbad9efd0d7ee6faed76bd8c38",
+    "nextTrackerRevision": "b31f31c7e5efa4b373ccef2bfe035c440d852445",
+    "files": {
+      "tracker-commits.json": "226c45045cca508c65d952d64d272b9c4467389d4d2ff92693d658d24758bbed",
+      "dotabuff-commits.json": "55779311beda3e339237fc9ace2780d2708900d4e50f451e1f843921991d079e",
+      "steam.inf": "b0bb48a3bf7980323fa629ade605c6e996dfba91cf344a2d95ac982c6a8d71de",
+      "pak01_dir.txt": "7452d25c8b30c6044bc39aa2c03117e131e06ad29d818a3add44f13169d22368",
+      "npc_heroes.txt": "2cdaa0a34b39d05be14b0dd1c2f4a84cce6e56185f2045d33b77a14b07bfdd53"
+    }
+  }
+}
