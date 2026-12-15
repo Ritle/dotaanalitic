@@ -1,0 +1,28 @@
+{
+  "format": "h3-training-campaign-v1",
+  "name": "dreamleague28-6711",
+  "scope": "exposed_development_only",
+  "afterSeriesId": "1065903",
+  "previousCampaign": {
+    "name": "dreamleague28-6714",
+    "reportSha256": "30d4bc8168acc2fe566f83eaa7bff43bf4676027a277b4698cbc4b276c7ad3f7"
+  },
+  "providerLeagueId": "19269",
+  "build": "6711",
+  "providerGameVersionId": 183,
+  "maxSeries": 12,
+  "maxPlannedSourceChecks": 70,
+  "archive": {
+    "directory": ".tools/h3-dreamleague28-6711",
+    "trackerRevision": "2baabfc5f63a35d1c0847ca149144579f12b3a1e",
+    "dotabuffRevision": "472739eda6545e4c231aea64d7b978310c6ab3c9",
+    "nextTrackerRevision": "bc0a8c5120a834f8aca01519f44154a1b86745d9",
+    "files": {
+      "tracker-commits.json": "bee8f420a8e7158c9ec80eb3eba19e3cd359bbb5f7b690e4b15e3d5009cad576",
+      "dotabuff-commits.json": "7e79f2897ed97bb840ab135c0a72385aea6f97cbc32ab75ea4e1c2f990b268c6",
+      "steam.inf": "2815a96801bf24dd09a17d3ab70ef5a30a6092923d4445ea0f195f532006ef90",
+      "pak01_dir.txt": "d30c7a9dbca6928549ed61a35103175f555df4da8b155582f9b3834656fa32ef",
+      "npc_heroes.txt": "2cdaa0a34b39d05be14b0dd1c2f4a84cce6e56185f2045d33b77a14b07bfdd53"
+    }
+  }
+}
