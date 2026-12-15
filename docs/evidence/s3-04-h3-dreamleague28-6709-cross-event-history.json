@@ -1,0 +1,685 @@
+{
+  "format": "h3-dreamleague-6709-cross-event-history-v1",
+  "scope": "exposed_development_only",
+  "window": {
+    "startAt": "2026-02-18T00:00:20Z",
+    "endAt": "2026-02-18T21:17:49Z"
+  },
+  "inputSha256": {
+    "dreamleagueInventory": "ee52974a2291aba0227efdf1372c77f44c2b16d0397ef443033b87a543e7e58d",
+    "vpsTerminal": "18d95f7e45c2e58a7b7d789c0b419fdcaa981f181b0c0544fed3ec7f4615336d",
+    "matchIndex": "aed74535a0e542a0898fdcca93aaa96993d50fa1dfa6c58b3837f36c3b1f30de",
+    "externalDrafts": "f5a2386635afb598475a63a2e35792075c1fd5f3bd78599c4c083017d08940ea"
+  },
+  "indexedTournamentMaps": 89,
+  "checkedOtherDrafts": 58,
+  "otherProfessionalIds": [
+    "8695676577",
+    "8695719737",
+    "8696340518",
+    "8696499528"
+  ],
+  "observedExternalSources": {
+    "8695676577": {
+      "leagueId": "19054",
+      "providerTier": "professional",
+      "seriesId": "1065813",
+      "opendotaSha256": "8d54f9fae663dbcd64e5a9b4e2b6dfdedf302a05589a40be20de0fb0463f9276",
+      "replaySha256": "776ddf938a96abc19a3e1c013425e7956e40ca1d6ff165b3e98900310ad923eb",
+      "serverBuild": "6709",
+      "replayHttpStatus": 206,
+      "parsedDateTime": 1771399677,
+      "statsDateTime": 1771399680,
+      "clockReceiptSha256": "3a8f2730fb0b4d9d8b9f1b31594de42be65c3b8a7ac922dd31b947dae61293bd",
+      "valveLeagueSha256": "fe949a29a8b2f34477dac569762f21d4103fc6a90fb8959c68ab0e4b7d25b61a",
+      "valveSeriesMatchIds": [
+        "8695676577"
+      ],
+      "valveBracketStatus": "ambiguous_or_missing_bracket_node",
+      "readyAtUtc": "2026-02-18T07:28:00+00:00"
+    },
+    "8695719737": {
+      "leagueId": "19054",
+      "providerTier": "professional",
+      "seriesId": "1065817",
+      "opendotaSha256": "772877e4b039602e84036e64837b0a1dbdf8ebd8ece5f5652f8b89734d7a3eb4",
+      "replaySha256": "798882f04b7bf845bc86d68ab5d00a7cd0be8e39f11ddeca09daaf26b559d0d9",
+      "serverBuild": "6709",
+      "replayHttpStatus": 206,
+      "parsedDateTime": 1771463633,
+      "statsDateTime": 1771463637,
+      "clockReceiptSha256": "10118130d573e008c6d4010aa5c8381310d8404f577b8f5947dd11e09d10927f",
+      "valveLeagueSha256": "fe949a29a8b2f34477dac569762f21d4103fc6a90fb8959c68ab0e4b7d25b61a",
+      "valveSeriesMatchIds": [
+        "8695719737"
+      ],
+      "valveBracketStatus": "ambiguous_or_missing_bracket_node",
+      "readyAtUtc": "2026-02-19T01:13:57+00:00"
+    },
+    "8695753068": {
+      "leagueId": "18865",
+      "providerTier": "excluded",
+      "seriesId": "1065816",
+      "opendotaSha256": "a4ec5628f4248f6d681e097ad6a23b85adb823998686efdfa9cf484f04e48e54",
+      "replaySha256": "92482a58d6c0db30003a2ccf78533f865d942953c3d734a2099a6f3c55c7f624",
+      "serverBuild": "6709",
+      "replayHttpStatus": 206,
+      "parsedDateTime": 1771469984,
+      "statsDateTime": 1771469986,
+      "clockReceiptSha256": "5be948a2f6baec719e31893d5423027f262089ddec5bd9b6f590d1e96ad73b0d",
+      "valveLeagueSha256": "3b545890d4e4d137308e72643c742945aec86bf5b0ab05794d6b8574b772baa2",
+      "valveSeriesMatchIds": [
+        "8695708668",
+        "8695753068",
+        "8695791669"
+      ],
+      "valveBracketStatus": "ambiguous_or_missing_bracket_node",
+      "readyAtUtc": "2026-02-19T02:59:46+00:00"
+    },
+    "8695931059": {
+      "leagueId": "19322",
+      "providerTier": "excluded",
+      "seriesId": "1065841",
+      "opendotaSha256": "93cc81ef353492aa23a3ab3e2a29b149b09c237d070e086e35ace7fbe21fc80a",
+      "replaySha256": "5d7c87e2489cb94141256c6a216e17194c963ec29f96ca638a0e60d4e50f9e6d",
+      "serverBuild": "6709",
+      "replayHttpStatus": 206,
+      "parsedDateTime": 1771469869,
+      "statsDateTime": 1771469872,
+      "clockReceiptSha256": "253e34986f39fa4c9f13e14744540c6195eb929eb17b51952cb25651e5753544",
+      "valveLeagueSha256": "5cbf3b49d96d401d051cdb9556a915ecb3fe838f49f1f68bab9233069189939e",
+      "valveSeriesMatchIds": [
+        "8695931059",
+        "8696010931"
+      ],
+      "valveBracketStatus": "complete_map_list",
+      "readyAtUtc": "2026-02-19T02:57:52+00:00"
+    }
+  },
+  "series": {
+    "1065960": {
+      "cutoffAtUs": "1771439340000000",
+      "missingAllySide": "dire",
+      "timelyExternalIds": [
+        "8695676577"
+      ],
+      "projectionsByTarget": {
+        "8696407511": {
+          "withinDreamLeague": {
+            "historyIds": [
+              "8695864051",
+              "8695867426",
+              "8696016706",
+              "8696088640",
+              "8696116685",
+              "8696122466",
+              "8696216369",
+              "8696218051"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 0,
+              "opposing": 3
+            },
+            "heroesWithKills": [
+              4,
+              2
+            ],
+            "covered": false
+          },
+          "includingTimelyExternal": {
+            "historyIds": [
+              "8695864051",
+              "8695867426",
+              "8696016706",
+              "8696088640",
+              "8696116685",
+              "8696122466",
+              "8696216369",
+              "8696218051",
+              "8695676577"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 1,
+              "opposing": 3
+            },
+            "heroesWithKills": [
+              4,
+              3
+            ],
+            "covered": true
+          }
+        },
+        "8696488308": {
+          "withinDreamLeague": {
+            "historyIds": [
+              "8695864051",
+              "8695867426",
+              "8696016706",
+              "8696088640",
+              "8696116685",
+              "8696122466",
+              "8696216369",
+              "8696218051"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 0,
+              "opposing": 2
+            },
+            "heroesWithKills": [
+              2,
+              3
+            ],
+            "covered": false
+          },
+          "includingTimelyExternal": {
+            "historyIds": [
+              "8695864051",
+              "8695867426",
+              "8696016706",
+              "8696088640",
+              "8696116685",
+              "8696122466",
+              "8696216369",
+              "8696218051",
+              "8695676577"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 0,
+              "opposing": 2
+            },
+            "heroesWithKills": [
+              3,
+              3
+            ],
+            "covered": false
+          }
+        }
+      },
+      "matchingOtherMaps": {
+        "8696407511": [
+          {
+            "matchId": "8695676577",
+            "leagueId": 19054,
+            "leagueName": "Snake Trophy",
+            "sourceTier": "professional",
+            "allyPairs": [
+              [
+                38,
+                78
+              ]
+            ],
+            "verifiedBuild": "6709",
+            "readyBeforeTarget": true
+          }
+        ],
+        "8696488308": [
+          {
+            "matchId": "8695636178",
+            "leagueId": 18959,
+            "leagueName": "Destiny League",
+            "sourceTier": "excluded",
+            "allyPairs": [
+              [
+                11,
+                106
+              ]
+            ],
+            "verifiedBuild": null,
+            "readyBeforeTarget": null
+          },
+          {
+            "matchId": "8695719737",
+            "leagueId": 19054,
+            "leagueName": "Snake Trophy",
+            "sourceTier": "professional",
+            "allyPairs": [
+              [
+                87,
+                106
+              ]
+            ],
+            "verifiedBuild": "6709",
+            "readyBeforeTarget": false
+          },
+          {
+            "matchId": "8695753068",
+            "leagueId": 18865,
+            "leagueName": "EPL World Series: Southeast Asia 2025-2026 Season",
+            "sourceTier": "excluded",
+            "allyPairs": [
+              [
+                87,
+                107
+              ],
+              [
+                106,
+                108
+              ]
+            ],
+            "verifiedBuild": "6709",
+            "readyBeforeTarget": false
+          },
+          {
+            "matchId": "8695961911",
+            "leagueId": 18867,
+            "leagueName": "Ultras Dota Pro League  2025-26",
+            "sourceTier": "excluded",
+            "allyPairs": [
+              [
+                11,
+                106
+              ]
+            ],
+            "verifiedBuild": null,
+            "readyBeforeTarget": null
+          },
+          {
+            "matchId": "8696023911",
+            "leagueId": 18959,
+            "leagueName": "Destiny League",
+            "sourceTier": "excluded",
+            "allyPairs": [
+              [
+                11,
+                87
+              ]
+            ],
+            "verifiedBuild": null,
+            "readyBeforeTarget": null
+          },
+          {
+            "matchId": "8696295077",
+            "leagueId": 18959,
+            "leagueName": "Destiny League",
+            "sourceTier": "excluded",
+            "allyPairs": [
+              [
+                11,
+                108
+              ]
+            ],
+            "verifiedBuild": null,
+            "readyBeforeTarget": null
+          }
+        ]
+      },
+      "targetReplayBuilds": {
+        "8696407511": "6709",
+        "8696488308": "6709"
+      },
+      "additionalDreamLeagueEvidence": {
+        "seriesId": "1065832",
+        "relevantPairs": [
+          [
+            11,
+            108
+          ],
+          [
+            87,
+            106
+          ]
+        ],
+        "sourceMembership": {
+          "status": "complete_map_list",
+          "valveSeriesId": "1065832",
+          "nodeId": 26,
+          "bestOf": 2,
+          "sourceMapIds": [
+            "8695867426",
+            "8695931779"
+          ],
+          "missingFromLocal": [],
+          "extraLocal": []
+        },
+        "opendotaSha256": "161fd4379a52848c0266a7d1f5a36134185ab6bd4b53be91d09834ace1e3dfcc",
+        "serverBuild": "6709",
+        "replaySha256": "eb72086def4261e2b73cddf0f4454c617126c15bb6e9c99c4107ded315c2ae87",
+        "parsedDateTime": 1771436141,
+        "statsDateTime": 1771436145,
+        "fetchedAt": "2026-12-15T18:26:30.271Z",
+        "clockReceiptSha256": "4946f5c68349d14d8a4eb5532f2b48a65e19e95a5942aaad34a221cde162ee0b",
+        "readyBeforeTarget": true,
+        "readyAtUtc": "2026-02-18T17:35:45+00:00"
+      },
+      "newTargetReplaySha256": {
+        "8696407511": "a479f72207a81177f2833b8d732a801eeffb9c6aa05bf486db01f8ca23e7c07f"
+      },
+      "coverageIncludingBothNewSources": {
+        "8696407511": {
+          "build": "6709",
+          "history": {
+            "historyIds": [
+              "8695864051",
+              "8695867426",
+              "8696016706",
+              "8696088640",
+              "8696116685",
+              "8696122466",
+              "8696216369",
+              "8696218051",
+              "8695676577",
+              "8695931779"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 1,
+              "opposing": 3
+            },
+            "heroesWithKills": [
+              4,
+              3
+            ],
+            "covered": true
+          },
+          "profile": [
+            -7.0,
+            85.0
+          ]
+        },
+        "8696488308": {
+          "build": "6709",
+          "history": {
+            "historyIds": [
+              "8695864051",
+              "8695867426",
+              "8696016706",
+              "8696088640",
+              "8696116685",
+              "8696122466",
+              "8696216369",
+              "8696218051",
+              "8695676577",
+              "8695931779"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 2,
+              "opposing": 2
+            },
+            "heroesWithKills": [
+              3,
+              4
+            ],
+            "covered": true
+          },
+          "profile": [
+            6.0,
+            -10.0
+          ]
+        }
+      },
+      "wouldCoverWholeSeriesWithCrossEventHistory": true,
+      "externalMembershipStatus": "public_match_listing_verified_valve_bracket_unbound",
+      "externalMembershipSource": "https://dltv.org/matches/425062/yangon-galacticos-vs-atlantis-lunar-snake-trophy-6",
+      "externalMembershipProviderSeriesIds": {
+        "8695676577": "1065813",
+        "8695719737": "1065817"
+      }
+    },
+    "1065970": {
+      "cutoffAtUs": "1771440475000000",
+      "missingAllySide": "radiant",
+      "timelyExternalIds": [],
+      "projectionsByTarget": {
+        "8696428864": {
+          "withinDreamLeague": {
+            "historyIds": [
+              "8695864051",
+              "8695867426",
+              "8696016706",
+              "8696088640",
+              "8696116685",
+              "8696122466",
+              "8696216369",
+              "8696218051"
+            ],
+            "pairs": {
+              "radiantAlly": 0,
+              "direAlly": 1,
+              "opposing": 2
+            },
+            "heroesWithKills": [
+              2,
+              3
+            ],
+            "covered": false
+          },
+          "includingTimelyExternal": {
+            "historyIds": [
+              "8695864051",
+              "8695867426",
+              "8696016706",
+              "8696088640",
+              "8696116685",
+              "8696122466",
+              "8696216369",
+              "8696218051"
+            ],
+            "pairs": {
+              "radiantAlly": 0,
+              "direAlly": 1,
+              "opposing": 2
+            },
+            "heroesWithKills": [
+              2,
+              3
+            ],
+            "covered": false
+          }
+        },
+        "8696528491": {
+          "withinDreamLeague": {
+            "historyIds": [
+              "8695864051",
+              "8695867426",
+              "8696016706",
+              "8696088640",
+              "8696116685",
+              "8696122466",
+              "8696216369",
+              "8696218051"
+            ],
+            "pairs": {
+              "radiantAlly": 0,
+              "direAlly": 1,
+              "opposing": 2
+            },
+            "heroesWithKills": [
+              4,
+              4
+            ],
+            "covered": false
+          },
+          "includingTimelyExternal": {
+            "historyIds": [
+              "8695864051",
+              "8695867426",
+              "8696016706",
+              "8696088640",
+              "8696116685",
+              "8696122466",
+              "8696216369",
+              "8696218051"
+            ],
+            "pairs": {
+              "radiantAlly": 0,
+              "direAlly": 1,
+              "opposing": 2
+            },
+            "heroesWithKills": [
+              4,
+              4
+            ],
+            "covered": false
+          }
+        }
+      },
+      "matchingOtherMaps": {
+        "8696428864": [
+          {
+            "matchId": "8695931059",
+            "leagueId": 19322,
+            "leagueName": "CCT Dota 2 Season 2 Series 7",
+            "sourceTier": "excluded",
+            "allyPairs": [
+              [
+                27,
+                74
+              ]
+            ],
+            "verifiedBuild": "6709",
+            "readyBeforeTarget": false
+          },
+          {
+            "matchId": "8696013808",
+            "leagueId": 18867,
+            "leagueName": "Ultras Dota Pro League  2025-26",
+            "sourceTier": "excluded",
+            "allyPairs": [
+              [
+                73,
+                74
+              ]
+            ],
+            "verifiedBuild": null,
+            "readyBeforeTarget": null
+          },
+          {
+            "matchId": "8696119773",
+            "leagueId": 18959,
+            "leagueName": "Destiny League",
+            "sourceTier": "excluded",
+            "allyPairs": [
+              [
+                27,
+                74
+              ]
+            ],
+            "verifiedBuild": null,
+            "readyBeforeTarget": null
+          }
+        ],
+        "8696528491": [
+          {
+            "matchId": "8695546623",
+            "leagueId": 19201,
+            "leagueName": "Dota 2 Space League",
+            "sourceTier": "excluded",
+            "allyPairs": [
+              [
+                15,
+                63
+              ]
+            ],
+            "verifiedBuild": null,
+            "readyBeforeTarget": null
+          },
+          {
+            "matchId": "8695753068",
+            "leagueId": 18865,
+            "leagueName": "EPL World Series: Southeast Asia 2025-2026 Season",
+            "sourceTier": "excluded",
+            "allyPairs": [
+              [
+                15,
+                106
+              ]
+            ],
+            "verifiedBuild": "6709",
+            "readyBeforeTarget": false
+          },
+          {
+            "matchId": "8695829072",
+            "leagueId": 18867,
+            "leagueName": "Ultras Dota Pro League  2025-26",
+            "sourceTier": "excluded",
+            "allyPairs": [
+              [
+                15,
+                79
+              ]
+            ],
+            "verifiedBuild": null,
+            "readyBeforeTarget": null
+          },
+          {
+            "matchId": "8695867324",
+            "leagueId": 18867,
+            "leagueName": "Ultras Dota Pro League  2025-26",
+            "sourceTier": "excluded",
+            "allyPairs": [
+              [
+                15,
+                79
+              ],
+              [
+                15,
+                106
+              ],
+              [
+                79,
+                106
+              ]
+            ],
+            "verifiedBuild": null,
+            "readyBeforeTarget": null
+          },
+          {
+            "matchId": "8695961911",
+            "leagueId": 18867,
+            "leagueName": "Ultras Dota Pro League  2025-26",
+            "sourceTier": "excluded",
+            "allyPairs": [
+              [
+                79,
+                106
+              ]
+            ],
+            "verifiedBuild": null,
+            "readyBeforeTarget": null
+          }
+        ]
+      },
+      "remainingTrial": null,
+      "targetReplayBuilds": {
+        "8696428864": null,
+        "8696528491": null
+      }
+    }
+  },
+  "trainingWholeSeries": {
+    "maps": 178,
+    "wholeSeries": 85
+  },
+  "strictEligibleMaps": 0,
+  "candidateOnly": true,
+  "deployable": false,
+  "requests": {
+    "opendotaExplorer": 2,
+    "opendotaMatchDetails": 4,
+    "valveLeagueData": 3,
+    "valveReplayChecks": 10,
+    "stratzMatchClocks": 5
+  },
+  "replayChecksReissuedAfterLocalSerializationError": 4,
+  "archiveProfile": {
+    "build": "6709",
+    "resource": {
+      "size": 901640,
+      "crc32": "1960fe07",
+      "sha256": "2cdaa0a34b39d05be14b0dd1c2f4a84cce6e56185f2045d33b77a14b07bfdd53"
+    },
+    "steamTrackingRevision": "993b9af11a52cbc56eb243684019ffb505de4727",
+    "dotabuffRevision": "c04d0accb935d78335611b3657d5a9604f6a9dcb",
+    "steamTrackingCommitAt": "2026-02-17T23:49:56Z",
+    "dotabuffCommitAt": "2026-02-18T00:00:20Z",
+    "requestSearchWindow": {
+      "startAt": "2026-02-18T00:00:20Z",
+      "endAt": "2026-02-18T21:17:49Z"
+    }
+  }
+}
