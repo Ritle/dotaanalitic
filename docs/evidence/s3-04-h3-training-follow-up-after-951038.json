@@ -1,0 +1,289 @@
+{
+  "format": "h3-campaign-successor-plan-v1",
+  "previousCampaign": {
+    "name": "dreamleague25-6324-951038-verified",
+    "reportSha256": "c5fc7db6ff4bda4d1d9f161f6f105223399cf3d35fc65fb464473369974f9be3"
+  },
+  "scope": "exposed_development_only",
+  "window": "train",
+  "trainingWholeSeries": {
+    "maps": 176,
+    "wholeSeries": 84
+  },
+  "strictEligibleMaps": 0,
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "observedSeries": 421,
+  "excluded": {
+    "alreadyCovered": 84,
+    "insufficientPotentialHistory": 192,
+    "missingClientProfile": 56,
+    "needsMoreSupplementalMaps": 1,
+    "noCommonBuildHypothesis": 57,
+    "previousBuild": 7,
+    "unverifiedWholeSeries": 24
+  },
+  "rankedSeries": [],
+  "missingProfileTrials": [
+    {
+      "seriesId": "1078975",
+      "providerLeagueId": "19422",
+      "event": "ESL One Birmingham 2026",
+      "bestOf": 1,
+      "targets": [
+        "8743688613"
+      ],
+      "pending": [
+        "8743688613"
+      ],
+      "buildHypothesis": "6734",
+      "observedTargetBuilds": {
+        "8743688613": null
+      },
+      "earliestTargetAtUs": "1774461837000000",
+      "profileStatus": "missingBuild",
+      "potentialCoveredMaps": [
+        "8743688613"
+      ],
+      "confirmedHistoryCount": 0,
+      "potentialHistoryCount": 16,
+      "trial": {
+        "confirmedEarlyIds": [],
+        "candidateEarlyIds": [
+          "8743150184",
+          "8743150168",
+          "8743239684"
+        ],
+        "headerIds": [
+          "8743150168",
+          "8743150184",
+          "8743239684",
+          "8743688613"
+        ],
+        "possibleClockIds": [
+          "8743150168",
+          "8743150184",
+          "8743239684"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 7
+      }
+    }
+  ],
+  "pinnedTrial1065958": {
+    "3": {
+      "total": 1,
+      "excluded": {
+        "needsMoreSupplementalMaps": 1
+      },
+      "candidates": []
+    },
+    "4": {
+      "total": 1,
+      "excluded": {},
+      "candidates": [
+        {
+          "seriesId": "1065958",
+          "providerLeagueId": "19269",
+          "event": "DreamLeague Season 28",
+          "bestOf": 2,
+          "targets": [
+            "8696399585",
+            "8696474752"
+          ],
+          "pending": [
+            "8696399585",
+            "8696474752"
+          ],
+          "buildHypothesis": "6709",
+          "observedTargetBuilds": {
+            "8696399585": null,
+            "8696474752": null
+          },
+          "earliestTargetAtUs": "1771439102000000",
+          "confirmedEarlyIds": [
+            "8695867426",
+            "8696016706",
+            "8696122466",
+            "8696218051"
+          ],
+          "candidateEarlyIds": [
+            "8695864051",
+            "8696088640",
+            "8696116685",
+            "8696216369"
+          ],
+          "headerIds": [
+            "8695864051",
+            "8696088640",
+            "8696216369",
+            "8696399585",
+            "8696474752"
+          ],
+          "possibleClockIds": [
+            "8695864051",
+            "8696088640",
+            "8696116685",
+            "8696216369"
+          ],
+          "missingLocatorIds": [],
+          "sourceChecks": 9
+        }
+      ]
+    }
+  },
+  "knownProfiles": [
+    "6312",
+    "6324",
+    "6327",
+    "6332",
+    "6336",
+    "6694",
+    "6696",
+    "6697",
+    "6708",
+    "6709",
+    "6711",
+    "6712",
+    "6714",
+    "6715",
+    "6717",
+    "6719",
+    "6723",
+    "6724",
+    "6725",
+    "6726",
+    "6772",
+    "6774",
+    "6787",
+    "6788",
+    "6789",
+    "6790",
+    "6852",
+    "6934",
+    "6937",
+    "6938",
+    "6939",
+    "6940",
+    "6941"
+  ],
+  "priorSeries": {
+    "1088700": "accepted",
+    "1088822": "accepted",
+    "1088689": "accepted",
+    "1088181": "accepted",
+    "1087846": "insufficientEvidence",
+    "1088261": "accepted",
+    "1088690": "accepted",
+    "1088764": "accepted",
+    "1088332": "insufficientEvidence",
+    "1088448": "accepted",
+    "1088795": "insufficientEvidence",
+    "1088705": "accepted",
+    "1089794": "accepted",
+    "1061237": "accepted",
+    "1061215": "accepted",
+    "1061308": "accepted",
+    "1061307": "accepted",
+    "1061259": "insufficientEvidence",
+    "1061279": "accepted",
+    "1067405": "accepted",
+    "1067962": "accepted",
+    "1067597": "accepted",
+    "1067120": "accepted",
+    "1067829": "accepted",
+    "1067901": "accepted",
+    "1066269": "accepted",
+    "1066207": "insufficientEvidence",
+    "1066214": "insufficientEvidence",
+    "1066267": "insufficientEvidence",
+    "1066585": "accepted",
+    "1065583": "accepted",
+    "1065668": "accepted",
+    "1065638": "accepted",
+    "1065602": "accepted",
+    "1077862": "insufficientEvidence",
+    "951038": "accepted"
+  },
+  "providerRequests": 0,
+  "deployable": false,
+  "preparedCampaign": "dreamleague28-6709-1065958",
+  "policySha256": "2b07bb66c3941b0558032dacb5f1035206e13f0fe3dbfc8204c47747dfa36538",
+  "archiveSha256": "0e398108fd0481fb72d89bce35156848f12614a883866e5e00dde437cd997805",
+  "archiveBytes": 149470435,
+  "archiveProfile": {
+    "build": "6709",
+    "resource": {
+      "size": 901640,
+      "crc32": "1960fe07",
+      "sha256": "2cdaa0a34b39d05be14b0dd1c2f4a84cce6e56185f2045d33b77a14b07bfdd53"
+    },
+    "steamTrackingRevision": "993b9af11a52cbc56eb243684019ffb505de4727",
+    "dotabuffRevision": "c04d0accb935d78335611b3657d5a9604f6a9dcb",
+    "steamTrackingCommitAt": "2026-02-17T23:49:56Z",
+    "dotabuffCommitAt": "2026-02-18T00:00:20Z",
+    "requestSearchWindow": {
+      "startAt": "2026-02-18T00:00:20Z",
+      "endAt": "2026-02-18T21:17:49Z"
+    },
+    "heroes": 127
+  },
+  "planSha256": "2f07cde3153e322bd8991a320e8c74bcfed2bd3b8fc19981af51ac4fcbf3feea",
+  "frozenPlan": {
+    "format": "h3-training-collection-v1",
+    "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+    "policySha256": "2b07bb66c3941b0558032dacb5f1035206e13f0fe3dbfc8204c47747dfa36538",
+    "window": "train",
+    "leagueId": "19269",
+    "seriesId": "1065958",
+    "build": "6709",
+    "providerGameVersionId": 183,
+    "group": {
+      "targets": [
+        "8696399585",
+        "8696474752"
+      ],
+      "pending": [
+        "8696399585",
+        "8696474752"
+      ]
+    },
+    "historyCutoffAtUs": "1771439102000000",
+    "donors": [
+      "8695864051",
+      "8695867426",
+      "8696016706",
+      "8696088640",
+      "8696116685",
+      "8696122466",
+      "8696216369",
+      "8696218051"
+    ],
+    "headerIds": [
+      "8695864051",
+      "8696088640",
+      "8696216369",
+      "8696399585",
+      "8696474752"
+    ],
+    "possibleClockIds": [
+      "8695864051",
+      "8696088640",
+      "8696116685",
+      "8696216369"
+    ],
+    "frozenLocators": {
+      "8695864051": "f9c8820d87f0ee5979b6194b1e133bebc14b08da530a9584f43285b143ed3a71",
+      "8696088640": "c9ed239c785a1441fbd7eb16ca8ab16ea4ef3c613168fb9793b5084d3b32be73",
+      "8696216369": "beb6fff859a4f5b8f14b535e9d928192e4dda468d306778b220dd299fb3ed3f1",
+      "8696399585": "66baca6930aef9ee66e51d1cb493c763453dbed07844392ae6499c154fb69308",
+      "8696474752": "470bfdff2b4131789b002ada284b40640144d3f6aaf23e5079c155a920585731"
+    },
+    "sourceChecks": 9
+  },
+  "historyCutoffUtc": "2026-02-18T18:25:02+00:00",
+  "plannedSourceChecks": {
+    "valve": 5,
+    "stratz": 4,
+    "opendota": 0
+  }
+}
