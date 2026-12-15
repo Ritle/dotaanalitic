@@ -1,0 +1,117 @@
+{
+  "format": "h3-wallachia7-8719282248-source-review-v1",
+  "scope": "previously_exposed_train_only",
+  "queueSha256": "c5ddd5fc7c570e66f7b622a94a94408c95b409d002ca34615ee5373cb61417db",
+  "trainingWholeSeries": {
+    "maps": 183,
+    "wholeSeries": 87
+  },
+  "strictEligibleMaps": 0,
+  "targetSeries": {
+    "status": "complete_map_list",
+    "valveSeriesId": "1072323",
+    "nodeId": 29,
+    "bestOf": 3,
+    "sourceMapIds": [
+      "8721243604",
+      "8721340466",
+      "8721437198"
+    ],
+    "missingFromLocal": [],
+    "extraLocal": []
+  },
+  "firstMapCutoffAt": "2026-03-08T17:17:07+00:00",
+  "targetCoverage": {
+    "8721243604": {
+      "historyIds": [
+        "8719372411",
+        "8719471475",
+        "8720527708"
+      ],
+      "pairs": {
+        "radiantAlly": 1,
+        "direAlly": 1,
+        "opposing": 3
+      },
+      "heroesWithKills": [
+        2,
+        4
+      ],
+      "covered": true
+    },
+    "8721340466": {
+      "historyIds": [
+        "8719372411",
+        "8719471475",
+        "8720527708"
+      ],
+      "pairs": {
+        "radiantAlly": 3,
+        "direAlly": 0,
+        "opposing": 3
+      },
+      "heroesWithKills": [
+        4,
+        2
+      ],
+      "covered": false
+    },
+    "8721437198": {
+      "historyIds": [
+        "8719372411",
+        "8719471475",
+        "8720527708"
+      ],
+      "pairs": {
+        "radiantAlly": 1,
+        "direAlly": 1,
+        "opposing": 1
+      },
+      "heroesWithKills": [
+        3,
+        3
+      ],
+      "covered": true
+    }
+  },
+  "missingTarget": "8721340466",
+  "matchingDirePairs": [
+    [
+      26,
+      129
+    ]
+  ],
+  "sourceMapId": "8719282248",
+  "sourceSeries": {
+    "status": "complete_map_list",
+    "valveSeriesId": "1071797",
+    "nodeId": 4,
+    "bestOf": 3,
+    "sourceMapIds": [
+      "8719206511",
+      "8719282248"
+    ],
+    "missingFromLocal": [],
+    "extraLocal": []
+  },
+  "sourceBuild": "6719",
+  "corroboratedStat": {
+    "slot": 3,
+    "heroId": 51,
+    "previousKills": null,
+    "opendotaKills": 1,
+    "stratzKills": 1
+  },
+  "sourceParsedAt": "2026-03-09T00:42:46+00:00",
+  "sourceStatsAt": "2026-03-09T00:42:50+00:00",
+  "receiptFetchedAt": "2026-12-15T20:34:00.582Z",
+  "secondsAfterCutoff": 26743,
+  "evidenceSha256": {
+    "valveBracket": "effd9ca2c5d9336b12fb819fde78333043685a20007c5b412d68b51fe2556892",
+    "opendota": "d92a3da833e0b52eeecfde7cf5a557072c37b6ca5609a04ca9254efd3ec62b23",
+    "valveReplay": "d9341864bbdb906287e0353343d636ab615f64708a1f3bc25a2e6d66c14b539b",
+    "stratz": "ae743ad5b2c30222f98cebf3964cfa7d13e5ea5d5912b3995b95f69beee5948b"
+  },
+  "decision": "stats_ready_after_series_cutoff",
+  "deployable": false
+}
