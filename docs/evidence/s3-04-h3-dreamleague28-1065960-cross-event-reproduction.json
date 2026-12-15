@@ -1,0 +1,175 @@
+{
+  "format": "h3-1065960-cross-event-reproduction-v1",
+  "seriesId": "1065960",
+  "build": "6709",
+  "cutoffAt": "2026-02-18T18:29:00+00:00",
+  "publicSources": {
+    "exactMapIds": "https://dltv.org/matches/425062/yangon-galacticos-vs-atlantis-lunar-snake-trophy-6",
+    "mapOne": "https://cyberscore.live/en/matches/atlantis-2-0-vs-yangon-galacticos-164688/",
+    "mapTwo": "https://cyberscore.live/en/matches/yangon-galacticos-vs-atlantis-2-0-165860/",
+    "seriesResult": "https://www.sofascore.com/esports/match/atlantis-20-yangon-galacticos/lFYcseppj"
+  },
+  "publicSeriesBestOf": 3,
+  "publicSeriesScore": [
+    0,
+    2
+  ],
+  "externalMaps": [
+    {
+      "matchId": "8695676577",
+      "nativeSeriesId": "1065813",
+      "teamIdsBySide": [
+        10048511,
+        8944230
+      ],
+      "teamsBySide": [
+        "Atlantis 2.0",
+        "Yangon Galacticos"
+      ],
+      "durationSeconds": 1708,
+      "killsBySide": [
+        34,
+        14
+      ],
+      "radiantWin": true,
+      "readyAt": "2026-02-18T07:28:00+00:00",
+      "timely": true
+    },
+    {
+      "matchId": "8695719737",
+      "nativeSeriesId": "1065817",
+      "teamIdsBySide": [
+        7653080,
+        10048511
+      ],
+      "teamsBySide": [
+        "Yangon Galacticos",
+        "Atlantis 2.0"
+      ],
+      "durationSeconds": 2045,
+      "killsBySide": [
+        19,
+        34
+      ],
+      "radiantWin": false,
+      "readyAt": "2026-02-19T01:13:57+00:00",
+      "timely": false
+    }
+  ],
+  "sameSteamAccountsByTeam": 5,
+  "scope": "conditional_training_diagnostic",
+  "sharedTrainingCoverage": {
+    "maps": 178,
+    "wholeSeries": 85
+  },
+  "strictEligibleMaps": 0,
+  "addedTrainingMaps": 0,
+  "results": {
+    "8696407511": {
+      "sameEventWithNewDonor": {
+        "historyIds": [
+          "8695864051",
+          "8695867426",
+          "8696016706",
+          "8696088640",
+          "8696116685",
+          "8696122466",
+          "8696216369",
+          "8696218051",
+          "8695931779"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 0,
+          "opposing": 3
+        },
+        "heroesWithKills": [
+          4,
+          2
+        ],
+        "covered": false
+      },
+      "crossEventWithNewDonor": {
+        "historyIds": [
+          "8695864051",
+          "8695867426",
+          "8696016706",
+          "8696088640",
+          "8696116685",
+          "8696122466",
+          "8696216369",
+          "8696218051",
+          "8695676577",
+          "8695931779"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 3
+        },
+        "heroesWithKills": [
+          4,
+          3
+        ],
+        "covered": true
+      },
+      "profile": [
+        -7.0,
+        85.0
+      ]
+    },
+    "8696488308": {
+      "sameEventWithNewDonor": {
+        "historyIds": [
+          "8695864051",
+          "8695867426",
+          "8696016706",
+          "8696088640",
+          "8696116685",
+          "8696122466",
+          "8696216369",
+          "8696218051",
+          "8695931779"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 2,
+          "opposing": 2
+        },
+        "heroesWithKills": [
+          2,
+          4
+        ],
+        "covered": true
+      },
+      "crossEventWithNewDonor": {
+        "historyIds": [
+          "8695864051",
+          "8695867426",
+          "8696016706",
+          "8696088640",
+          "8696116685",
+          "8696122466",
+          "8696216369",
+          "8696218051",
+          "8695676577",
+          "8695931779"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 2,
+          "opposing": 2
+        },
+        "heroesWithKills": [
+          3,
+          4
+        ],
+        "covered": true
+      },
+      "profile": [
+        6.0,
+        -10.0
+      ]
+    }
+  }
+}
