@@ -1,0 +1,28 @@
+{
+  "format": "h3-training-campaign-v1",
+  "name": "wallachia8-6774",
+  "scope": "exposed_development_only",
+  "afterSeriesId": "1065903",
+  "previousCampaign": {
+    "name": "wallachia8-6772",
+    "reportSha256": "935bf9f6797f8efa000da447ad12f204d4f1f3ead25cf22dc28e9a6a804e5224"
+  },
+  "providerLeagueId": "19543",
+  "build": "6774",
+  "providerGameVersionId": 186,
+  "maxSeries": 12,
+  "maxPlannedSourceChecks": 70,
+  "archive": {
+    "directory": ".tools/h3-wallachia8-6774",
+    "trackerRevision": "90f91383386526c9cb9f1d53bda26d9446cdd276",
+    "dotabuffRevision": "b34063d33b38979eb7778b70453314614c726a2e",
+    "nextTrackerRevision": "bf5ea707baeb5d5622b26dd597fb26bd3ec91d88",
+    "files": {
+      "tracker-commits.json": "10aeb21c433373a79ad5b998c39b0d336942be055b4009a147cef9b73f22237a",
+      "dotabuff-commits.json": "d74a8ffc07aed41b00c3ac571bf6dcfaf846a378b47d7f61f029979cd99f7b42",
+      "steam.inf": "7fe7074e0c75401a095602da7d95d5014c33f3479410779ac57835ddc405f5c0",
+      "pak01_dir.txt": "d461769eb438595ed7025986f45b6e0b79c8b29a9ffc8b886a4e3e3220cec1fe",
+      "npc_heroes.txt": "aab2b10f7d61555583e1619bc7b6361f1784c559cacc95953f9f0084006dec26"
+    }
+  }
+}

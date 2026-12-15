@@ -84,5 +84,52 @@ class CampaignQueueTest(unittest.TestCase):
             self.assertEqual(publish.call_count, 2)
 
 
+class CampaignHandoffTest(unittest.TestCase):
+    def test_inherits_only_complete_accepted_series_with_timely_history(self):
+        key, other = '["opendota","10"]', '["opendota","11"]'
+        mids = ['1', '2']
+        state = dict(
+            sourcePinsSha256='1' * 64,
+            sources={'history': {'maps': [{'matchId': mid, 'startedAtUs': '200000000'} for mid in mids]},
+                     'meta': [{'matchId': mid, 'leagueId': 'wallachia'} for mid in ('1', '2', '3')]},
+            targets=[dict(id=mid, series=key, window='train') for mid in mids]
+                    + [dict(id='3', series=other, window='train')],
+            membership={
+                key: {'status': 'complete_map_list', 'valveSeriesId': '10', 'sourceMapIds': mids},
+                other: {'status': 'complete_map_list', 'valveSeriesId': '11', 'sourceMapIds': ['3']},
+            },
+        )
+        rows = {r['id']: {**r, 'complete': False} for r in state['targets']}
+        verified_rows = {mid: {**row, 'complete': True} for mid, row in rows.items()}
+        client = {'build': '6772'}
+        previous = {'build': '6772', 'providerLeagueId': '19543'}
+        plan = dict(seriesId='10', group={'targets': mids, 'pending': mids}, build='6772', leagueId='19543',
+                    policySha256='2' * 64, sourcePinsSha256=state['sourcePinsSha256'], window='train',
+                    headerIds=['1', '2', '3'], possibleClockIds=['3'], donors=['3'], historyCutoffAtUs='200000000')
+        checksum = campaign.digest(plan)
+        observation = dict(seriesId='10', targets=mids, plan=plan, planSha256=checksum, decision='accepted',
+                           headers={mid: {'serverBuild': '6772'} for mid in ('1', '2', '3')},
+                           historicalClocks={'3': {'parsedDateTime': 100, 'statsDateTime': 120}},
+                           result={'ready': True, 'planSha256': checksum, 'targets': [
+                               {'matchId': mid, 'build': '6772', 'profile': {},
+                                'history': {'covered': True, 'historyIds': ['3']}} for mid in mids]})
+        report = dict(sourcePinsSha256=state['sourcePinsSha256'], policySha256=plan['policySha256'],
+                      strictEligibleMaps=0, baseline={'maps': 0, 'wholeSeries': 0}, archiveProfile=client,
+                      rounds=[observation], trainingWholeSeries={'maps': 2, 'wholeSeries': 1})
+        initial = {'strictEligibleMaps': 0}
+        baseline = {**report['baseline'], 'series': []}
+        with patch.object(campaign, 'campaign_predecessors', return_value=[(previous, report)]), \
+                patch.object(campaign, 'read_pinned', return_value={'events': [
+                    {'providerLeagueId': '19543', 'leagueId': 'wallachia'}]}), \
+                patch.object(campaign, 'load_profile', return_value=(client, {}, (0, 1))), \
+                patch.object(campaign, 'audit_rows', return_value=(initial, verified_rows)):
+            inherited, totals = campaign.inherit_campaigns({}, state, {}, {}, {}, initial, rows, baseline)
+            self.assertEqual(totals, {'maps': 2, 'wholeSeries': 1, 'series': [key]})
+            self.assertFalse(inherited['3']['complete'])
+            observation['historicalClocks']['3']['statsDateTime'] = 200
+            with self.assertRaisesRegex(ValueError, 'lacks timely evidence'):
+                campaign.inherit_campaigns({}, state, {}, {}, {}, initial, rows, baseline)
+
+
 if __name__ == '__main__':
     unittest.main()

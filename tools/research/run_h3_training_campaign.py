@@ -17,6 +17,7 @@ from review_h3_birmingham_1078322 import add_observations, training_whole_series
 from review_h3_dreamleague25_profiles import archive_time
 from review_h3_dreamleague25_6332 import VERSION_CATALOGUE
 from review_h3_dreamleague_6791 import read_archived_profile
+from review_h3_ewc_clocks import processed_before
 from review_h3_first_batches import audit_rows
 from review_h3_late_pilot_builds import read_pinned, require
 from run_h3_replay_collection_queue import MAX_ATTEMPTS, NODE, cooldown_active
@@ -28,7 +29,7 @@ FORMAT = 'h3-training-campaign-progress-v1'
 TERMINAL = {'exhausted', 'budgetReached'}
 
 
-def load_campaign(name):
+def read_policy(name):
     require(len(name) <= 63 and BATCH.fullmatch(name), 'Invalid campaign name')
     raw = (POLICIES / f'{name}.json').read_bytes()
     policy = json.loads(raw)
@@ -44,8 +45,11 @@ def load_campaign(name):
             and set(archive['files']) == {'tracker-commits.json', 'dotabuff-commits.json', 'steam.inf',
                                          'pak01_dir.txt', 'npc_heroes.txt'}
             and all(valid_digest(value) for value in archive['files'].values()), 'Invalid archived inputs')
-    state, builds, clocks, profiles, initial, rows, baseline, _ = collection_context(policy['afterSeriesId'])
-    sources = state['sources']
+    return policy, sha256(raw).hexdigest()
+
+
+def load_profile(policy, sources):
+    archive = policy['archive']
     root = Path(archive['directory'])
     client, profile = read_archived_profile(
         sources, build=policy['build'], cache=root, hashes=archive['files'],
@@ -58,11 +62,101 @@ def load_campaign(name):
     require(following['sha'] == archive['nextTrackerRevision'] and archive_time(start) < archive_time(end),
             'Invalid archive search window')
     client = {**client, 'requestSearchWindow': {'startAt': start, 'endAt': end}, 'heroes': len(profile)}
+    return client, profile, (archive_time(start), archive_time(end))
+
+
+def campaign_predecessors(policy):
+    chain = []
+    seen = {policy['name']}
+    reference = policy.get('previousCampaign')
+    while reference is not None:
+        require(set(reference) == {'name', 'reportSha256'} and reference['name'] not in seen
+                and valid_digest(reference['reportSha256']), 'Invalid campaign predecessor')
+        name, checksum = reference['name'], reference['reportSha256']
+        previous, policy_sha = read_policy(name)
+        report_path = POLICIES.parent / f's3-04-h3-{name}-campaign-result.json'
+        report = read_pinned(report_path, checksum)
+        require(previous['afterSeriesId'] == policy['afterSeriesId'] and report['format'] == FORMAT
+                and report['campaign'] == name and report['scope'] == previous['scope']
+                and report['policySha256'] == policy_sha and report['status'] in TERMINAL
+                and report['pending'] is None, 'Predecessor is not a completed campaign on the same corpus')
+        seen.add(name)
+        chain.append((previous, report))
+        reference = previous.get('previousCampaign')
+    return reversed(chain)
+
+
+def inherit_campaigns(policy, state, builds, clocks, profiles, initial, rows, baseline):
+    sources = state['sources']
+    maps = index(sources['history']['maps'])
+    meta = index(sources['meta'])
+    catalogue = read_pinned(*EVENTS)
+    leagues = {row['providerLeagueId']: row['leagueId'] for row in catalogue['events']}
+    counts = ('maps', 'wholeSeries')
+    for previous, report in campaign_predecessors(policy):
+        require(report['sourcePinsSha256'] == state['sourcePinsSha256']
+                and report['strictEligibleMaps'] == initial['strictEligibleMaps']
+                and report['baseline'] == {key: baseline[key] for key in counts}, 'Predecessor baseline differs')
+        client, profile, _ = load_profile(previous, sources)
+        require(client == report['archiveProfile'], 'Predecessor client archive differs')
+        build, league = previous['build'], previous['providerLeagueId']
+        profiles[build] = profile
+        accepted, seen = set(), set()
+        for record in report['rounds']:
+            series, targets, plan = record['seriesId'], record['targets'], record['plan']
+            key = json.dumps(['opendota', series], separators=(',', ':'))
+            membership = state['membership'][key]
+            require(series not in seen and membership['status'] == 'complete_map_list'
+                    and membership['valveSeriesId'] == series and set(membership['sourceMapIds']) == set(targets)
+                    and len(targets) == len(set(targets)) and all(rows[mid]['window'] == 'train'
+                    and rows[mid]['series'] == key for mid in targets), 'Predecessor series membership differs')
+            seen.add(series)
+            require(plan['group']['targets'] == targets and plan['group']['pending'] == targets
+                    and plan['seriesId'] == series and plan['build'] == build and plan['leagueId'] == league
+                    and plan['policySha256'] == report['policySha256']
+                    and plan['sourcePinsSha256'] == state['sourcePinsSha256']
+                    and plan['window'] == 'train' and digest(plan) == record['planSha256']
+                    and set(record['headers']) <= set(plan['headerIds'])
+                    and set(record['historicalClocks']) <= set(plan['possibleClockIds'])
+                    and all(meta[mid]['leagueId'] == leagues[league] for mid in targets + plan['donors']),
+                    'Predecessor observation scope differs')
+            cutoff = min(int(maps[mid]['startedAtUs']) for mid in targets)
+            require(int(plan['historyCutoffAtUs']) == cutoff, 'Predecessor cutoff differs')
+            add_observations(record, builds, clocks)
+            if record['decision'] == 'accepted':
+                result = record['result']
+                require(result['ready'] is True and result['planSha256'] == record['planSha256']
+                        and [row['matchId'] for row in result['targets']] == targets and key not in baseline['series']
+                        and all(row['build'] == builds.get(row['matchId']) == build and row['profile'] is not None
+                                and row['history']['covered'] is True and row['history']['historyIds']
+                                and all(mid in plan['donors'] and builds.get(mid) == build and mid in clocks
+                                        and processed_before(clocks[mid], cutoff) for mid in row['history']['historyIds'])
+                                for row in result['targets']), 'Predecessor accepted series lacks timely evidence')
+                accepted.update(targets)
+            else:
+                require(record['decision'] in {'insufficientEvidence', 'collectionFailed'},
+                        'Invalid predecessor decision')
+        audited, verified_rows = audit_rows(sources, builds, clocks, verified_client_profiles=profiles)
+        require(audited['strictEligibleMaps'] == initial['strictEligibleMaps']
+                and all(verified_rows[mid]['complete'] for mid in accepted), 'Predecessor coverage audit differs')
+        rows = {**rows, **{mid: verified_rows[mid] for mid in accepted}}
+        baseline = training_whole_series(state, rows)
+        require(report['trainingWholeSeries'] == {key: baseline[key] for key in counts},
+                'Predecessor reported coverage differs')
+    return rows, baseline
+
+
+def load_campaign(name):
+    policy, policy_sha = read_policy(name)
+    state, builds, clocks, profiles, initial, rows, baseline, _ = collection_context(policy['afterSeriesId'])
+    sources = state['sources']
+    client, profile, bounds = load_profile(policy, sources)
+    if policy.get('previousCampaign'):
+        rows, baseline = inherit_campaigns(policy, state, builds, clocks, profiles, initial, rows, baseline)
     events = read_pinned(*EVENTS)
     event, = [row for row in events['events'] if row['providerLeagueId'] == policy['providerLeagueId']]
     meta = index(sources['meta'])
     maps = index(sources['history']['maps'])
-    bounds = (archive_time(start), archive_time(end))
     eligible = {mid for mid, row in maps.items()
                 if meta[mid]['leagueId'] == event['leagueId'] and bounds[0] <= int(row['startedAtUs']) < bounds[1]}
     locators = {mid: maps[mid]['receiptSha256'] for mid in sorted(eligible)
@@ -72,19 +166,22 @@ def load_campaign(name):
     catalogue = read_pinned(*VERSION_CATALOGUE)['catalog']
     require(sha256(catalogue['body'].encode()).hexdigest() == catalogue['sha256'], 'Version catalogue differs')
     versions = json.loads(catalogue['body'])['data']['constants']['gameVersions']
-    return dict(policy=policy, policySha256=sha256(raw).hexdigest(), state=state, sources=sources,
+    return dict(policy=policy, policySha256=policy_sha, state=state, sources=sources,
                 builds=builds, clocks=clocks, profile=profile, profiles={**profiles, policy['build']: profile},
                 initial=initial, rows=rows, baseline=baseline, maps=maps, eligible=eligible, locators=locators,
                 bounds=bounds, events=events, event=event, client=client, versions=versions)
 
 
 def new_progress(context):
-    return dict(format=FORMAT, name=f"h3-coverage-{context['policy']['name']}.json",
+    result = dict(format=FORMAT, name=f"h3-coverage-{context['policy']['name']}.json",
                 campaign=context['policy']['name'], scope=context['policy']['scope'],
                 policySha256=context['policySha256'], sourcePinsSha256=context['state']['sourcePinsSha256'],
                 archiveProfile=context['client'], strictEligibleMaps=context['initial']['strictEligibleMaps'],
                 baseline={key: context['baseline'][key] for key in ('maps', 'wholeSeries')},
                 status='running', rounds=[], pending=None)
+    if previous := context['policy'].get('previousCampaign'):
+        result['previousCampaign'] = previous
+    return result
 
 
 def coverage(progress):
