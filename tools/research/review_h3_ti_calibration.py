@@ -44,11 +44,11 @@ def revision_hint(cache, build):
     return dict(**refs, earliestArchiveAt=min(ref['recordedAt'] for ref in refs.values()))
 
 
-def replay_checks(ids, cache, direct_cache, maps, provider_root):
+def replay_checks(ids, cache, direct_cache, maps, provider_root, *, league=LEAGUE):
     results = {}
     for mid in sorted(ids):
         match = maps[mid]
-        url = archived_replay_url(match, int(LEAGUE), archive_root=provider_root)
+        url = archived_replay_url(match, int(league), archive_root=provider_root)
         raw = (cache / (mid + '.json')).read_bytes()
         receipt = json.loads(raw)
         header = captured_header(mid, match, receipt)

@@ -1,0 +1,745 @@
+{
+  "format": "h3-1win-essence-ii-calibration-inventory-v1",
+  "scope": "previously_exposed_development_only",
+  "valveLeagueId": "20009",
+  "observedSeries": 8,
+  "observedMaps": 16,
+  "completedNativeBo2Series": 7,
+  "completeBracketSeries": 0,
+  "series": [
+    {
+      "seriesId": "1125715",
+      "targetMapIds": [
+        "8920584549",
+        "8920668670"
+      ],
+      "valveSeriesInfoMapIds": [
+        "8920584549",
+        "8920668670"
+      ],
+      "missingFromH2": [],
+      "extraInH2": [],
+      "existingMembership": {
+        "status": "ambiguous_or_missing_bracket_node"
+      },
+      "optimisticSameEventCoverage": {
+        "8920584549": {
+          "historyIds": [],
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            0
+          ],
+          "covered": false
+        },
+        "8920668670": {
+          "historyIds": [],
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            0
+          ],
+          "covered": false
+        }
+      },
+      "nativeSeriesCompletion": {
+        "status": "completed_native_bo2",
+        "openDotaPayloadSha256": {
+          "8920584549": "63a0cc5f598900a0c417ec73013cbee947dca7227ade5f379a88b69bcade0460",
+          "8920668670": "02f22166585590eeb7a0dd255fc568517015628a5a9fe23099601a2fd60135ed"
+        }
+      }
+    },
+    {
+      "seriesId": "1125809",
+      "targetMapIds": [
+        "8921021224",
+        "8921134590"
+      ],
+      "valveSeriesInfoMapIds": [
+        "8921021224",
+        "8921134590"
+      ],
+      "missingFromH2": [],
+      "extraInH2": [],
+      "existingMembership": {
+        "status": "ambiguous_or_missing_bracket_node"
+      },
+      "optimisticSameEventCoverage": {
+        "8921021224": {
+          "historyIds": [
+            "8920584549",
+            "8920668670",
+            "8920770467",
+            "8920872222"
+          ],
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 4
+          },
+          "heroesWithKills": [
+            3,
+            3
+          ],
+          "covered": true
+        },
+        "8921134590": {
+          "historyIds": [
+            "8920584549",
+            "8920668670",
+            "8920770467",
+            "8920872222"
+          ],
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 1,
+            "opposing": 3
+          },
+          "heroesWithKills": [
+            2,
+            4
+          ],
+          "covered": false
+        }
+      },
+      "nativeSeriesCompletion": {
+        "status": "completed_native_bo2",
+        "openDotaPayloadSha256": {
+          "8921021224": "43f96deb907f03992fabe5f51211351232c184a67944fd5b90ef92365d6e73d3",
+          "8921134590": "30d91e624febc53c4536ce183bb2ad56c8bc0188123b573c99d4d5e28d5df5ce"
+        }
+      }
+    },
+    {
+      "seriesId": "1125861",
+      "targetMapIds": [
+        "8921245123",
+        "8921343589"
+      ],
+      "valveSeriesInfoMapIds": [
+        "8921245123",
+        "8921343589"
+      ],
+      "missingFromH2": [],
+      "extraInH2": [],
+      "existingMembership": {
+        "status": "ambiguous_or_missing_bracket_node"
+      },
+      "optimisticSameEventCoverage": {
+        "8921245123": {
+          "historyIds": [
+            "8920584549",
+            "8920668670",
+            "8920770467",
+            "8920872222",
+            "8921021224",
+            "8921134590"
+          ],
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            3,
+            3
+          ],
+          "covered": true
+        },
+        "8921343589": {
+          "historyIds": [
+            "8920584549",
+            "8920668670",
+            "8920770467",
+            "8920872222",
+            "8921021224",
+            "8921134590"
+          ],
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 2,
+            "opposing": 3
+          },
+          "heroesWithKills": [
+            2,
+            4
+          ],
+          "covered": false
+        }
+      },
+      "nativeSeriesCompletion": {
+        "status": "completed_native_bo2",
+        "openDotaPayloadSha256": {
+          "8921245123": "cd709e319a319eff1a206c58b77baf795a207b19b457abbbd62120efeb585019",
+          "8921343589": "832e0fccf6322f9a49e6f5c14c3b7334636b8bb0e3b24b6da55f509035071482"
+        }
+      }
+    },
+    {
+      "seriesId": "1125905",
+      "targetMapIds": [
+        "8921416387",
+        "8921496603"
+      ],
+      "valveSeriesInfoMapIds": [
+        "8921416387",
+        "8921496603"
+      ],
+      "missingFromH2": [],
+      "extraInH2": [],
+      "existingMembership": {
+        "status": "ambiguous_or_missing_bracket_node"
+      },
+      "optimisticSameEventCoverage": {
+        "8921416387": {
+          "historyIds": [
+            "8920584549",
+            "8920668670",
+            "8920770467",
+            "8920872222",
+            "8921021224",
+            "8921134590",
+            "8921245123",
+            "8921343589"
+          ],
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 4,
+            "opposing": 6
+          },
+          "heroesWithKills": [
+            4,
+            4
+          ],
+          "covered": false
+        },
+        "8921496603": {
+          "historyIds": [
+            "8920584549",
+            "8920668670",
+            "8920770467",
+            "8920872222",
+            "8921021224",
+            "8921134590",
+            "8921245123",
+            "8921343589"
+          ],
+          "pairs": {
+            "radiantAlly": 2,
+            "direAlly": 1,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            4,
+            3
+          ],
+          "covered": true
+        }
+      },
+      "nativeSeriesCompletion": {
+        "status": "completed_native_bo2",
+        "openDotaPayloadSha256": {
+          "8921416387": "c3dc8b87e6d9c419585a2c89b2ef5c0126843df1cd9b2951d39e8b9fd3d7ae22",
+          "8921496603": "959b2a2dafd71a327b732064d40dac561ce5fa7aafa5e84cc0c5fd404ee78e63"
+        }
+      }
+    },
+    {
+      "seriesId": "1126058",
+      "targetMapIds": [
+        "8922223454",
+        "8922327423"
+      ],
+      "valveSeriesInfoMapIds": [
+        "8922223454",
+        "8922327423"
+      ],
+      "missingFromH2": [],
+      "extraInH2": [],
+      "existingMembership": {
+        "status": "ambiguous_or_missing_bracket_node"
+      },
+      "optimisticSameEventCoverage": {
+        "8922223454": {
+          "historyIds": [
+            "8920584549",
+            "8920668670",
+            "8920770467",
+            "8920872222",
+            "8921021224",
+            "8921134590",
+            "8921245123",
+            "8921343589",
+            "8921416387",
+            "8921496603"
+          ],
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 4,
+            "opposing": 9
+          },
+          "heroesWithKills": [
+            4,
+            5
+          ],
+          "covered": true
+        },
+        "8922327423": {
+          "historyIds": [
+            "8920584549",
+            "8920668670",
+            "8920770467",
+            "8920872222",
+            "8921021224",
+            "8921134590",
+            "8921245123",
+            "8921343589",
+            "8921416387",
+            "8921496603"
+          ],
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            2,
+            1
+          ],
+          "covered": false
+        }
+      },
+      "nativeSeriesCompletion": {
+        "status": "completed_native_bo2",
+        "openDotaPayloadSha256": {
+          "8922223454": "b6bb04e4e124833ce48f5a78cf725fac8571d5c2e64a2eecbdb4d70bf8a330f7",
+          "8922327423": "4e779bd38535b991ee0498d30554dc1df3563ca9237c2be85c77f2baac8c1903"
+        }
+      }
+    },
+    {
+      "seriesId": "1126100",
+      "targetMapIds": [
+        "8922444358",
+        "8922569208"
+      ],
+      "valveSeriesInfoMapIds": [
+        "8922444358",
+        "8922569208"
+      ],
+      "missingFromH2": [],
+      "extraInH2": [],
+      "existingMembership": {
+        "status": "ambiguous_or_missing_bracket_node"
+      },
+      "optimisticSameEventCoverage": {
+        "8922444358": {
+          "historyIds": [
+            "8920584549",
+            "8920668670",
+            "8920770467",
+            "8920872222",
+            "8921021224",
+            "8921134590",
+            "8921245123",
+            "8921343589",
+            "8921416387",
+            "8921496603",
+            "8922223454",
+            "8922327423"
+          ],
+          "pairs": {
+            "radiantAlly": 2,
+            "direAlly": 1,
+            "opposing": 4
+          },
+          "heroesWithKills": [
+            5,
+            5
+          ],
+          "covered": true
+        },
+        "8922569208": {
+          "historyIds": [
+            "8920584549",
+            "8920668670",
+            "8920770467",
+            "8920872222",
+            "8921021224",
+            "8921134590",
+            "8921245123",
+            "8921343589",
+            "8921416387",
+            "8921496603",
+            "8922223454",
+            "8922327423"
+          ],
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 3
+          },
+          "heroesWithKills": [
+            4,
+            4
+          ],
+          "covered": false
+        }
+      },
+      "nativeSeriesCompletion": {
+        "status": "completed_native_bo2",
+        "openDotaPayloadSha256": {
+          "8922444358": "e05ec37643e0622154db12e3b8bc563c8d88d1c8a54fd5725eaf31f6fc0ae0da",
+          "8922569208": "23cf0b2217918a2dcd8e1fc8e065f159aa22a83ba780e08c2a0754829d88188b"
+        }
+      }
+    },
+    {
+      "seriesId": "1126129",
+      "targetMapIds": [
+        "8922693443",
+        "8922795717"
+      ],
+      "valveSeriesInfoMapIds": [
+        "8922693443",
+        "8922789420",
+        "8922795717"
+      ],
+      "missingFromH2": [
+        "8922789420"
+      ],
+      "extraInH2": [],
+      "existingMembership": {
+        "status": "ambiguous_or_missing_bracket_node"
+      },
+      "optimisticSameEventCoverage": {
+        "8922693443": {
+          "historyIds": [
+            "8920584549",
+            "8920668670",
+            "8920770467",
+            "8920872222",
+            "8921021224",
+            "8921134590",
+            "8921245123",
+            "8921343589",
+            "8921416387",
+            "8921496603",
+            "8922223454",
+            "8922327423",
+            "8922444358",
+            "8922569208"
+          ],
+          "pairs": {
+            "radiantAlly": 3,
+            "direAlly": 2,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            4,
+            3
+          ],
+          "covered": true
+        },
+        "8922795717": {
+          "historyIds": [
+            "8920584549",
+            "8920668670",
+            "8920770467",
+            "8920872222",
+            "8921021224",
+            "8921134590",
+            "8921245123",
+            "8921343589",
+            "8921416387",
+            "8921496603",
+            "8922223454",
+            "8922327423",
+            "8922444358",
+            "8922569208"
+          ],
+          "pairs": {
+            "radiantAlly": 3,
+            "direAlly": 2,
+            "opposing": 7
+          },
+          "heroesWithKills": [
+            5,
+            5
+          ],
+          "covered": true
+        }
+      }
+    },
+    {
+      "seriesId": "1126175",
+      "targetMapIds": [
+        "8922914090",
+        "8923000652"
+      ],
+      "valveSeriesInfoMapIds": [
+        "8922914090",
+        "8923000652"
+      ],
+      "missingFromH2": [],
+      "extraInH2": [],
+      "existingMembership": {
+        "status": "ambiguous_or_missing_bracket_node"
+      },
+      "optimisticSameEventCoverage": {
+        "8922914090": {
+          "historyIds": [
+            "8920584549",
+            "8920668670",
+            "8920770467",
+            "8920872222",
+            "8921021224",
+            "8921134590",
+            "8921245123",
+            "8921343589",
+            "8921416387",
+            "8921496603",
+            "8922223454",
+            "8922327423",
+            "8922444358",
+            "8922569208"
+          ],
+          "pairs": {
+            "radiantAlly": 4,
+            "direAlly": 1,
+            "opposing": 9
+          },
+          "heroesWithKills": [
+            5,
+            4
+          ],
+          "covered": true
+        },
+        "8923000652": {
+          "historyIds": [
+            "8920584549",
+            "8920668670",
+            "8920770467",
+            "8920872222",
+            "8921021224",
+            "8921134590",
+            "8921245123",
+            "8921343589",
+            "8921416387",
+            "8921496603",
+            "8922223454",
+            "8922327423",
+            "8922444358",
+            "8922569208"
+          ],
+          "pairs": {
+            "radiantAlly": 2,
+            "direAlly": 1,
+            "opposing": 3
+          },
+          "heroesWithKills": [
+            4,
+            4
+          ],
+          "covered": true
+        }
+      },
+      "nativeSeriesCompletion": {
+        "status": "completed_native_bo2",
+        "openDotaPayloadSha256": {
+          "8922914090": "23e392f192ffd137e88fee83f22ffd1b2c1f9bf7907bfafd2e5cd0e955f7172f",
+          "8923000652": "9d54009cae7195ad312121f7b9bff13ea8c9decd6fb363ecd483469ce7ba89f1"
+        }
+      }
+    }
+  ],
+  "replayPilot": {
+    "seriesId": "1126175",
+    "minimumHistoryIds": [
+      "8921245123",
+      "8921343589"
+    ],
+    "headers": {
+      "8921245123": {
+        "seriesId": "1125861",
+        "locatorSha256": "cd709e319a319eff1a206c58b77baf795a207b19b457abbbd62120efeb585019",
+        "receiptSha256": "d44d1d49702950d81f552a373cf45993f6e2738bd01d1b95e5451db0edd0f20b",
+        "compressedPrefixSha256": "019669594228c7e1cbcaba16e91e8a2e9952778927c96ac75ea6e5c47920d00b",
+        "directEvidence": null,
+        "source": "capture",
+        "url": "http://replay271.valve.net/570/8921245123_1337543747.dem.bz2",
+        "httpStatus": 206,
+        "fetchedAt": "2026-12-16T20:16:16.576419+00:00",
+        "attempts": [
+          {
+            "url": "http://replay271.valve.net/570/8921245123_1337543747.dem.bz2",
+            "at": "2026-12-16T20:16:14.481323+00:00",
+            "httpStatus": 206
+          }
+        ],
+        "headerSha256": "ab6e64a0e1dee3b468a62cf4de1109de026ac0cecefb8dac016cbe9b2c77a86a",
+        "serverBuild": "6872"
+      },
+      "8921343589": {
+        "seriesId": "1125861",
+        "locatorSha256": "832e0fccf6322f9a49e6f5c14c3b7334636b8bb0e3b24b6da55f509035071482",
+        "receiptSha256": "39e0f36da8aea50dcf62c917ae2f8d43c0be484f96adcd6359053f7d4c90bdb0",
+        "compressedPrefixSha256": "365f66ccb658cce55109d1acc07ad296196f2eb8fcdf02e921fb670b94e8e550",
+        "directEvidence": null,
+        "source": "capture",
+        "url": "http://replay271.valve.net/570/8921343589_1305631218.dem.bz2",
+        "httpStatus": 206,
+        "fetchedAt": "2026-12-16T20:16:14.313307+00:00",
+        "attempts": [
+          {
+            "url": "http://replay271.valve.net/570/8921343589_1305631218.dem.bz2",
+            "at": "2026-12-16T20:16:12.836917+00:00",
+            "httpStatus": 206
+          }
+        ],
+        "headerSha256": "4a38aa378279d0fd0b3a2316b5fb2ccb113143f86c1027bd782234a23aeb0ac2",
+        "serverBuild": "6872"
+      },
+      "8922914090": {
+        "seriesId": "1126175",
+        "locatorSha256": "23e392f192ffd137e88fee83f22ffd1b2c1f9bf7907bfafd2e5cd0e955f7172f",
+        "receiptSha256": "ff45b980d52d1e56ea901e01c87386d6aa6420c0a4216ca43c24ca31eb9f5cf4",
+        "compressedPrefixSha256": "1a7dc4012470190c37bfd52719994494b5d4bc4b5e7b153a8b94e190c0f53574",
+        "directEvidence": null,
+        "source": "capture",
+        "url": "http://replay273.valve.net/570/8922914090_1082822321.dem.bz2",
+        "httpStatus": 206,
+        "fetchedAt": "2026-12-16T20:16:15.566867+00:00",
+        "attempts": [
+          {
+            "url": "http://replay273.valve.net/570/8922914090_1082822321.dem.bz2",
+            "at": "2026-12-16T20:16:14.011781+00:00",
+            "httpStatus": 206
+          }
+        ],
+        "headerSha256": "cfcdca96963d9ee60e3c2eb2bfae330443ed08769b34f4b0a65ac5fd57d925af",
+        "serverBuild": "6878"
+      },
+      "8923000652": {
+        "seriesId": "1126175",
+        "locatorSha256": "9d54009cae7195ad312121f7b9bff13ea8c9decd6fb363ecd483469ce7ba89f1",
+        "receiptSha256": "ca002aa151b67b806e82cba18936433ea7ada13c08fc9f519da88e31f30f5bf9",
+        "compressedPrefixSha256": "e5acba51fb4e6f1aac5c33ba349a9c381447ef6ecd38bf9737cb738823a5f479",
+        "directEvidence": null,
+        "source": "capture",
+        "url": "http://replay272.valve.net/570/8923000652_930683460.dem.bz2",
+        "httpStatus": 206,
+        "fetchedAt": "2026-12-16T20:16:15.564605+00:00",
+        "attempts": [
+          {
+            "url": "http://replay272.valve.net/570/8923000652_930683460.dem.bz2",
+            "at": "2026-12-16T20:16:13.666090+00:00",
+            "httpStatus": 206
+          }
+        ],
+        "headerSha256": "5f21ccd5b723ed625c9385ed1a7fef4551115d320791781c476c364d54be6d60",
+        "serverBuild": "6878"
+      }
+    },
+    "optimisticCoverageAfterBuildCheck": {
+      "8922914090": {
+        "historyIds": [
+          "8920584549",
+          "8920668670",
+          "8920770467",
+          "8920872222",
+          "8921021224",
+          "8921134590",
+          "8921416387",
+          "8921496603",
+          "8922223454",
+          "8922327423",
+          "8922444358",
+          "8922569208"
+        ],
+        "pairs": {
+          "radiantAlly": 2,
+          "direAlly": 0,
+          "opposing": 3
+        },
+        "heroesWithKills": [
+          5,
+          3
+        ],
+        "covered": false
+      },
+      "8923000652": {
+        "historyIds": [
+          "8920584549",
+          "8920668670",
+          "8920770467",
+          "8920872222",
+          "8921021224",
+          "8921134590",
+          "8921416387",
+          "8921496603",
+          "8922223454",
+          "8922327423",
+          "8922444358",
+          "8922569208"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 0,
+          "opposing": 3
+        },
+        "heroesWithKills": [
+          4,
+          3
+        ],
+        "covered": false
+      }
+    }
+  },
+  "missingMap": {
+    "seriesId": "1126129",
+    "missingMapId": "8922789420",
+    "comparedMapId": "8922795717",
+    "overlapSeconds": 2402,
+    "intervals": [
+      {
+        "matchId": "8922789420",
+        "startedAt": "2026-07-31T17:07:18+00:00",
+        "endedAt": "2026-07-31T17:55:35+00:00"
+      },
+      {
+        "matchId": "8922795717",
+        "startedAt": "2026-07-31T17:15:33+00:00",
+        "endedAt": "2026-07-31T17:58:03+00:00"
+      }
+    ],
+    "openDotaReceiptSha256": "9024c1ee53fea14e70988f96f0c6e9fceff0a46094f5d8a3b2c3d71057856540",
+    "comparedOpenDotaPayloadSha256": "f7d539f3459e4d061cf006cfd5aaf2391e7a24768fec2955b997e07e6667ba61",
+    "stratzReceiptSha256": "6682e913001052913d565cb332cb34221e15a564071c7a6f3cf1c415eafe9779",
+    "stratzMatchFound": false
+  },
+  "verifiedCommon": {
+    "maps": 12,
+    "wholeSeries": 6
+  },
+  "calibrationMapsAdded": 0,
+  "strictEligibleMaps": 0,
+  "trainingPerformed": false,
+  "deployable": false,
+  "inputs": {
+    "s3-04-h3-ti-1132426.json": "e7cb3b0ec6e4ab6397e036aa76e71c5cbc828bf58d45f0b30bc3151496501528",
+    "h3-expansion-source-pins.json": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+    "s3-04-h3-event-patch-coverage.json": "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7",
+    "pc2-essence-ii-recovered-exposure-20261123.json": "b827efee1f27a83877161a4000054889df027202c514f4c46a16a0c2c936611d",
+    "pc2-essence-ii-valve-original-20261123.raw": "b714b2d48808a362fb7b78d0fe37c19ae4011d9f1f5ffb81a487026ae8e9d4b2"
+  }
+}
