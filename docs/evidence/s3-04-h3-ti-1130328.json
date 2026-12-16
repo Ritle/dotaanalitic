@@ -1,0 +1,186 @@
+{
+  "format": "h3-ti-1130328-calibration-review-v1",
+  "scope": "previously_exposed_development_only",
+  "seriesId": "1130328",
+  "cutoffAt": "2026-08-14T10:24:53+00:00",
+  "targetMapIds": [
+    "8944841068",
+    "8944931337",
+    "8945052416"
+  ],
+  "requiredSourceId": "8944680063",
+  "requiredSourceReplay": {
+    "receiptSha256": "7a183c3bb7cb9e971a7d9b2b2c042f80b724f404dadf81836bb73441e89d2a49",
+    "source": "capture",
+    "url": "http://replay413.dota2.com.cn/570/8944680063_88636131.dem.bz2",
+    "httpStatus": null,
+    "fetchedAt": "2026-12-16T18:28:17.266721+00:00",
+    "attempts": [
+      {
+        "url": "http://replay413.dota2.com.cn/570/8944680063_88636131.dem.bz2",
+        "at": "2026-12-16T18:28:17.266770+00:00",
+        "transportError": "TimeoutError"
+      },
+      {
+        "url": "https://replay413.dota2.com.cn/570/8944680063_88636131.dem.bz2",
+        "at": "2026-12-16T18:28:48.040907+00:00",
+        "transportError": "TimeoutError"
+      }
+    ],
+    "headerSha256": null,
+    "serverBuild": null
+  },
+  "historicalClock": {
+    "receiptSha256": "940866af5fce9e725190956a7457c140a89d24d9f73ba2e46956a41a80498714",
+    "eligibleBeforeSeries": false,
+    "parsedDateTime": 1786736070,
+    "statsDateTime": 1786736078,
+    "fetchedAt": "2026-12-16T18:28:17.664Z"
+  },
+  "providerGameVersion": {
+    "id": 189,
+    "name": "7.41e"
+  },
+  "candidateHistoryIdsBefore": [
+    "8944475884",
+    "8944506550",
+    "8944521792",
+    "8944521919",
+    "8944553935",
+    "8944602781",
+    "8944611964",
+    "8944612322",
+    "8944628326",
+    "8944676424",
+    "8944680063",
+    "8944692094",
+    "8944695348",
+    "8944738770",
+    "8944742846",
+    "8944752572",
+    "8944764687"
+  ],
+  "candidateHistoryIdsAfter": [
+    "8944475884",
+    "8944506550",
+    "8944521792",
+    "8944521919",
+    "8944553935",
+    "8944602781",
+    "8944611964",
+    "8944612322",
+    "8944628326",
+    "8944676424",
+    "8944692094",
+    "8944695348",
+    "8944738770",
+    "8944742846",
+    "8944752572",
+    "8944764687"
+  ],
+  "remainingPotentialCoverage": {
+    "8944841068": {
+      "historyIds": [
+        "8944475884",
+        "8944506550",
+        "8944521792",
+        "8944521919",
+        "8944553935",
+        "8944602781",
+        "8944612322",
+        "8944611964",
+        "8944628326",
+        "8944676424",
+        "8944692094",
+        "8944695348",
+        "8944738770",
+        "8944742846",
+        "8944752572",
+        "8944764687"
+      ],
+      "pairs": {
+        "radiantAlly": 0,
+        "direAlly": 4,
+        "opposing": 10
+      },
+      "heroesWithKills": [
+        4,
+        5
+      ],
+      "covered": false
+    },
+    "8944931337": {
+      "historyIds": [
+        "8944475884",
+        "8944506550",
+        "8944521792",
+        "8944521919",
+        "8944553935",
+        "8944602781",
+        "8944612322",
+        "8944611964",
+        "8944628326",
+        "8944676424",
+        "8944692094",
+        "8944695348",
+        "8944738770",
+        "8944742846",
+        "8944752572",
+        "8944764687"
+      ],
+      "pairs": {
+        "radiantAlly": 5,
+        "direAlly": 6,
+        "opposing": 10
+      },
+      "heroesWithKills": [
+        5,
+        5
+      ],
+      "covered": true
+    },
+    "8945052416": {
+      "historyIds": [
+        "8944475884",
+        "8944506550",
+        "8944521792",
+        "8944521919",
+        "8944553935",
+        "8944602781",
+        "8944612322",
+        "8944611964",
+        "8944628326",
+        "8944676424",
+        "8944692094",
+        "8944695348",
+        "8944738770",
+        "8944742846",
+        "8944752572",
+        "8944764687"
+      ],
+      "pairs": {
+        "radiantAlly": 4,
+        "direAlly": 3,
+        "opposing": 10
+      },
+      "heroesWithKills": [
+        5,
+        4
+      ],
+      "covered": true
+    }
+  },
+  "targetBuildsChecked": 0,
+  "verifiedCommon": {
+    "maps": 12,
+    "wholeSeries": 6
+  },
+  "calibrationMapsAdded": 0,
+  "strictEligibleMaps": 0,
+  "trainingPerformed": false,
+  "deployable": false,
+  "inputs": {
+    "s3-04-h3-ti-6901-shared-history.json": "888aa65f0a7408a7e05bdf9f11c16d5051b5ba347083d5269797f645b49e29fa",
+    "h3-expansion-source-pins.json": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d"
+  }
+}
