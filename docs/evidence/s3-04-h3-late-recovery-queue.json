@@ -1,0 +1,885 @@
+{
+  "format": "h3-late-recovery-queue-v1",
+  "scope": "previously_exposed_development_only",
+  "window": "development_test",
+  "observed": {
+    "maps": 186,
+    "wholeSeries": 86
+  },
+  "completeBracket": {
+    "maps": 125,
+    "wholeSeries": 52
+  },
+  "common": {
+    "maps": 15,
+    "wholeSeries": 7
+  },
+  "newVerifiedMapIds": [],
+  "verifiedSeries": {
+    "[\"opendota\",\"1144525\"]": [
+      "9007874144",
+      "9007989894"
+    ],
+    "[\"opendota\",\"1144540\"]": [
+      "9007918871",
+      "9008041645"
+    ],
+    "[\"opendota\",\"1144646\"]": [
+      "9008160103",
+      "9008297395"
+    ],
+    "[\"opendota\",\"1144978\"]": [
+      "9009267022",
+      "9009315261"
+    ],
+    "[\"opendota\",\"1144979\"]": [
+      "9009267070",
+      "9009316435",
+      "9009369303"
+    ],
+    "[\"opendota\",\"1144999\"]": [
+      "9009429875",
+      "9009517003"
+    ],
+    "[\"opendota\",\"1145136\"]": [
+      "9009924057",
+      "9010014985"
+    ]
+  },
+  "membershipExclusions": [
+    {
+      "seriesKey": "[\"opendota\",\"1137457\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "8980769413",
+        "8980878142",
+        "8980994942"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1138731\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "8985721401",
+        "8985886048"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1144631\"]",
+      "leagueId": "1973",
+      "observedMapIds": [
+        "9008125103",
+        "9008292090"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1144747\"]",
+      "leagueId": "1973",
+      "observedMapIds": [
+        "9008436237"
+      ],
+      "sourceMapIds": [
+        "9008436237"
+      ],
+      "status": "map_count_outside_format"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1145355\"]",
+      "leagueId": "1973",
+      "observedMapIds": [
+        "9010744805",
+        "9010797995"
+      ],
+      "sourceMapIds": [
+        "9010695250",
+        "9010744805",
+        "9010797995"
+      ],
+      "status": "different_map_list"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1145377\"]",
+      "leagueId": "1973",
+      "observedMapIds": [
+        "9010847796",
+        "9010913001"
+      ],
+      "sourceMapIds": [
+        "9010847796",
+        "9010913001",
+        "9010993339"
+      ],
+      "status": "different_map_list"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1145411\"]",
+      "leagueId": "1973",
+      "observedMapIds": [
+        "9011114952"
+      ],
+      "sourceMapIds": [
+        "9011023151",
+        "9011114952"
+      ],
+      "status": "different_map_list"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1151186\"]",
+      "leagueId": "1205",
+      "observedMapIds": [
+        "9031755269",
+        "9031849890"
+      ],
+      "sourceMapIds": [
+        "9031679372",
+        "9031755269",
+        "9031849890"
+      ],
+      "status": "complete_map_list"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1152244\"]",
+      "leagueId": "1093",
+      "observedMapIds": [
+        "9036525071"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1154105\"]",
+      "leagueId": "1093",
+      "observedMapIds": [
+        "9042812804",
+        "9042886394"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1154158\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9043084117",
+        "9043219852"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1154278\"]",
+      "leagueId": "1093",
+      "observedMapIds": [
+        "9043490716",
+        "9043640925"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1154647\"]",
+      "leagueId": "1093",
+      "observedMapIds": [
+        "9045027883"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1154746\"]",
+      "leagueId": "1093",
+      "observedMapIds": [
+        "9045280553"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1155264\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9047488648",
+        "9047583318"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1155824\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9049197742",
+        "9049361938",
+        "9049486027"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1155982\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9049625281",
+        "9049716220"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1156918\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9052687571"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1157594\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9055405538",
+        "9055504238"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1157637\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9055602259",
+        "9055723516"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1157834\"]",
+      "leagueId": "1",
+      "observedMapIds": [
+        "9056271057"
+      ],
+      "sourceMapIds": [
+        "9056215433",
+        "9056271057"
+      ],
+      "status": "different_map_list"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1157928\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9056685103",
+        "9056844521"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1158184\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9057674435"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1158194\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9057739307"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1159021\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9059876335",
+        "9060001403"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1159662\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9061631640",
+        "9061735400"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1163385\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9072857576"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1163420\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9073061913",
+        "9073151566"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1163541\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9073589444",
+        "9073699287"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1163854\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9074841991",
+        "9074943566",
+        "9075057224"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1163983\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9075145620",
+        "9075218521"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1164132\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9075703595",
+        "9075797859"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1164182\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9075909731",
+        "9076056982"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1164341\"]",
+      "leagueId": "24",
+      "observedMapIds": [
+        "9076387949",
+        "9076476183"
+      ],
+      "sourceMapIds": [],
+      "status": "ambiguous_or_missing_bracket_node"
+    }
+  ],
+  "unplanned": {
+    "insufficientPossibleHistory": 25,
+    "moreThanTwoAdditionalHistoryMaps": 1,
+    "noSharedBuildHypothesis": 9
+  },
+  "events": {
+    "20395": {
+      "name": "PARI UNIVERSE by FISSURE",
+      "observed": {
+        "maps": 23,
+        "wholeSeries": 10
+      },
+      "completeBracket": {
+        "maps": 22,
+        "wholeSeries": 9
+      },
+      "verified": {
+        "maps": 0,
+        "wholeSeries": 0
+      }
+    },
+    "20359": {
+      "name": "DreamLeague Season 30 Qualifiers",
+      "observed": {
+        "maps": 7,
+        "wholeSeries": 5
+      },
+      "completeBracket": {
+        "maps": 0,
+        "wholeSeries": 0
+      },
+      "verified": {
+        "maps": 0,
+        "wholeSeries": 0
+      }
+    },
+    "20393": {
+      "name": "PARI Universe by FISSURE Closed Qualifiers",
+      "observed": {
+        "maps": 2,
+        "wholeSeries": 1
+      },
+      "completeBracket": {
+        "maps": 0,
+        "wholeSeries": 0
+      },
+      "verified": {
+        "maps": 0,
+        "wholeSeries": 0
+      }
+    },
+    "20279": {
+      "name": "PGL Wallachia 2026 Season 9",
+      "observed": {
+        "maps": 111,
+        "wholeSeries": 48
+      },
+      "completeBracket": {
+        "maps": 103,
+        "wholeSeries": 43
+      },
+      "verified": {
+        "maps": 15,
+        "wholeSeries": 7
+      }
+    },
+    "19944": {
+      "name": "EPL Masters 2026",
+      "observed": {
+        "maps": 43,
+        "wholeSeries": 22
+      },
+      "completeBracket": {
+        "maps": 0,
+        "wholeSeries": 0
+      },
+      "verified": {
+        "maps": 0,
+        "wholeSeries": 0
+      }
+    }
+  },
+  "queue": [
+    {
+      "seriesKey": "[\"opendota\",\"1144740\"]",
+      "providerLeagueId": "20279",
+      "buildHypothesis": "6934",
+      "targetMapIds": [
+        "9008413867",
+        "9008510292"
+      ],
+      "cutoffAtUs": "1789919542000000",
+      "confirmedEarlyIds": [
+        "9005874165",
+        "9005981988",
+        "9006097685",
+        "9006604405",
+        "9007028187",
+        "9008160103"
+      ],
+      "candidateEarlyIds": [
+        "9006147431"
+      ],
+      "headerIds": [
+        "9006147431",
+        "9008413867",
+        "9008510292"
+      ],
+      "possibleClockIds": [
+        "9006147431"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 4,
+      "archivedLocatorSha256": {
+        "9006147431": "78dc4f367305ac95cc056b2374296736e52a472cf56ed403e03fe362db4645a6",
+        "9008413867": "178cdd2204ddbe700c6b4fb3867f15566754c2467b37f6d53efe6402456bd7f2",
+        "9008510292": "37625de2dfad8b2d17f82265b0fc3dc833a442043c5c54e88224b51fbba088ae"
+      }
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1144805\"]",
+      "providerLeagueId": "20279",
+      "buildHypothesis": "6934",
+      "targetMapIds": [
+        "9008635677",
+        "9008730653"
+      ],
+      "cutoffAtUs": "1789927432000000",
+      "confirmedEarlyIds": [
+        "9005874165",
+        "9005981988",
+        "9006097685",
+        "9006604405",
+        "9007028187",
+        "9008160103"
+      ],
+      "candidateEarlyIds": [
+        "9005944925"
+      ],
+      "headerIds": [
+        "9005944925",
+        "9008635677",
+        "9008730653"
+      ],
+      "possibleClockIds": [
+        "9005944925"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 4,
+      "archivedLocatorSha256": {
+        "9005944925": "a00b3b1982c20d8d294e90c7ed41b14948aef69a914624b31ac3a8adb3678bd2",
+        "9008635677": "4ed4ce5671c17900e9b128fcecd96ba4f68fd72e74026e30f206ba3f49515738",
+        "9008730653": "8977b5bf96f8fe50b43f77442cc35cce0615bdb7ac9d58066f94bd5d78a08da1"
+      }
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1145064\"]",
+      "providerLeagueId": "20279",
+      "buildHypothesis": "6934",
+      "targetMapIds": [
+        "9009679500",
+        "9009814362"
+      ],
+      "cutoffAtUs": "1789997967000000",
+      "confirmedEarlyIds": [
+        "9005874165",
+        "9005981988",
+        "9006097685",
+        "9006604405",
+        "9007028187",
+        "9008160103",
+        "9009267070"
+      ],
+      "candidateEarlyIds": [
+        "9006060043"
+      ],
+      "headerIds": [
+        "9006060043",
+        "9009679500",
+        "9009814362"
+      ],
+      "possibleClockIds": [
+        "9006060043"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 4,
+      "archivedLocatorSha256": {
+        "9006060043": "e785f27be70663a4d125fd49df8264917509c8a0ff4c83a224c8dc5b9424e320",
+        "9009679500": "f1a7aeff9a4715a8034747b7107bf3cef20401a7b9ad4eb1783ad450c0b83268",
+        "9009814362": "af6c11684303bd125572d83081725c2fa5529a1d1295b3526812e58e1c742083"
+      }
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1145039\"]",
+      "providerLeagueId": "20279",
+      "buildHypothesis": "6934",
+      "targetMapIds": [
+        "9009607812",
+        "9009747865"
+      ],
+      "cutoffAtUs": "1789995366000000",
+      "confirmedEarlyIds": [
+        "9005874165",
+        "9005981988",
+        "9006097685",
+        "9006604405",
+        "9007028187",
+        "9008160103",
+        "9009267070"
+      ],
+      "candidateEarlyIds": [
+        "9007874144",
+        "9008041645"
+      ],
+      "headerIds": [
+        "9009607812",
+        "9009747865"
+      ],
+      "possibleClockIds": [
+        "9007874144",
+        "9008041645"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 4,
+      "archivedLocatorSha256": {
+        "9009607812": "7b4bf00d4aa79e5ef0f6820fb83e594cfd0f6d0ff1f072dae4b5e22e81682266",
+        "9009747865": "3794ba3db3790065d67d6bcb166a570b805136696617009c218a62df90cf9b1c"
+      }
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1145115\"]",
+      "providerLeagueId": "20279",
+      "buildHypothesis": "6934",
+      "targetMapIds": [
+        "9009863450",
+        "9010021798"
+      ],
+      "cutoffAtUs": "1790004857000000",
+      "confirmedEarlyIds": [
+        "9005874165",
+        "9005981988",
+        "9006097685",
+        "9006604405",
+        "9007028187",
+        "9008160103",
+        "9009267070"
+      ],
+      "candidateEarlyIds": [
+        "9008041645",
+        "9009316435"
+      ],
+      "headerIds": [
+        "9009863450",
+        "9010021798"
+      ],
+      "possibleClockIds": [
+        "9008041645",
+        "9009316435"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 4,
+      "archivedLocatorSha256": {
+        "9009863450": "630506e092562cfa01878d3e06c2227d7c1a08e6ae1aea882b6c3f020c14d590",
+        "9010021798": "99554276cdb42517c758a0332a6833421aab6ac8f4421f472effd70bf615de04"
+      }
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1145356\"]",
+      "providerLeagueId": "20279",
+      "buildHypothesis": "6934",
+      "targetMapIds": [
+        "9010695310",
+        "9010740459"
+      ],
+      "cutoffAtUs": "1790060657000000",
+      "confirmedEarlyIds": [
+        "9005874165",
+        "9005981988",
+        "9006097685",
+        "9006604405",
+        "9007028187",
+        "9008160103",
+        "9009267070"
+      ],
+      "candidateEarlyIds": [
+        "9007989894",
+        "9008297395"
+      ],
+      "headerIds": [
+        "9010695310",
+        "9010740459"
+      ],
+      "possibleClockIds": [
+        "9007989894",
+        "9008297395"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 4,
+      "archivedLocatorSha256": {
+        "9010695310": "ff4201c049d4b33e9141da89c32671e40754ba8c6261bf3f6490b3ab32ee3562",
+        "9010740459": "4d9e776ac72eefd88833f7e3c025b54483507e3384fc3104bdb5fb6dc9da950b"
+      }
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1145441\"]",
+      "providerLeagueId": "20279",
+      "buildHypothesis": "6934",
+      "targetMapIds": [
+        "9011102813",
+        "9011229961"
+      ],
+      "cutoffAtUs": "1790084545000000",
+      "confirmedEarlyIds": [
+        "9005874165",
+        "9005981988",
+        "9006097685",
+        "9006604405",
+        "9007028187",
+        "9008160103",
+        "9009267070"
+      ],
+      "candidateEarlyIds": [
+        "9007918871",
+        "9009924057"
+      ],
+      "headerIds": [
+        "9011102813",
+        "9011229961"
+      ],
+      "possibleClockIds": [
+        "9007918871",
+        "9009924057"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 4,
+      "archivedLocatorSha256": {
+        "9011102813": "82f108093c43eae532da2e513be24ed6d8649699ceaf404d141270bf140af691",
+        "9011229961": "a0a0fb773af75de2d756d27d5318ab71fe5ba7522bbbe322ad516c8ff6bc2d7a"
+      }
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1144467\"]",
+      "providerLeagueId": "20279",
+      "buildHypothesis": "6934",
+      "targetMapIds": [
+        "9007618767",
+        "9007720090",
+        "9007800408"
+      ],
+      "cutoffAtUs": "1789887632000000",
+      "confirmedEarlyIds": [
+        "9005874165",
+        "9005981988",
+        "9006097685",
+        "9006604405",
+        "9007028187"
+      ],
+      "candidateEarlyIds": [
+        "9005944925"
+      ],
+      "headerIds": [
+        "9005944925",
+        "9007618767",
+        "9007720090",
+        "9007800408"
+      ],
+      "possibleClockIds": [
+        "9005944925"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 5,
+      "archivedLocatorSha256": {
+        "9005944925": "a00b3b1982c20d8d294e90c7ed41b14948aef69a914624b31ac3a8adb3678bd2",
+        "9007618767": "b3927182b58ce3a9f0e754e44229351a8e13af2af0da030d9d2e2d968e8394e9",
+        "9007720090": "47fce64785a74d4fe9ed7635e4f1904e2f58f7cdd53ada8ce55b74f281643b96",
+        "9007800408": "5ec3b9c0d7cb86fdefc34a201b3c39f3a51c833f6574c35ed2957a73bff2dcbb"
+      }
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1145366\"]",
+      "providerLeagueId": "20279",
+      "buildHypothesis": "6934",
+      "targetMapIds": [
+        "9010793762",
+        "9010850705",
+        "9010940591"
+      ],
+      "cutoffAtUs": "1790068484000000",
+      "confirmedEarlyIds": [
+        "9005874165",
+        "9005981988",
+        "9006097685",
+        "9006604405",
+        "9007028187",
+        "9008160103",
+        "9009267070"
+      ],
+      "candidateEarlyIds": [
+        "9006010487"
+      ],
+      "headerIds": [
+        "9006010487",
+        "9010793762",
+        "9010850705",
+        "9010940591"
+      ],
+      "possibleClockIds": [
+        "9006010487"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 5,
+      "archivedLocatorSha256": {
+        "9006010487": "06dd2482aedd24f933356995d78b465a407cd3223b05dbbcd19c6cde086b2401",
+        "9010793762": "a269fc8195919cfae23fa9a7512acae8a462a04c67d8aa7bc88d3b3a9da3b13e",
+        "9010850705": "c8fc887e181a23a750f0e6769c090e56b1aacaa389bf0028f45708a46d0be383",
+        "9010940591": "fc5cbf1282d0e4115bbb4d5da3ecf9de8ce51343e761ec627de69b6dd2612b7b"
+      }
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1144990\"]",
+      "providerLeagueId": "20279",
+      "buildHypothesis": "6934",
+      "targetMapIds": [
+        "9009368871",
+        "9009436210",
+        "9009540955"
+      ],
+      "cutoffAtUs": "1789982416000000",
+      "confirmedEarlyIds": [
+        "9005874165",
+        "9005981988",
+        "9006097685",
+        "9006604405",
+        "9007028187",
+        "9008160103"
+      ],
+      "candidateEarlyIds": [
+        "9007618767",
+        "9007800408"
+      ],
+      "headerIds": [
+        "9007618767",
+        "9007800408",
+        "9009368871",
+        "9009436210",
+        "9009540955"
+      ],
+      "possibleClockIds": [
+        "9007618767",
+        "9007800408"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 7,
+      "archivedLocatorSha256": {
+        "9007618767": "b3927182b58ce3a9f0e754e44229351a8e13af2af0da030d9d2e2d968e8394e9",
+        "9007800408": "5ec3b9c0d7cb86fdefc34a201b3c39f3a51c833f6574c35ed2957a73bff2dcbb",
+        "9009368871": "09cdb1563baee653435657b5d55d08af197cea430349b8f1b01651629491e925",
+        "9009436210": "ee7f405f38de46b33bb2ca50caff7a2fe0ec525e42ce2779d36bc055bd67bd09",
+        "9009540955": "540114989705fb594998ce41a759afce0591c33a77c65c4eff9b8446c9d5e9a7"
+      }
+    }
+  ],
+  "twoDonorQueuePotential": {
+    "maps": 23,
+    "wholeSeries": 10
+  },
+  "nextSeries": "[\"opendota\",\"1144740\"]",
+  "missingMaps": 35,
+  "missingSeries": 18,
+  "strictEligibleMaps": 0,
+  "providerRequests": 0,
+  "trainingPerformed": false,
+  "independentTestPerformed": false,
+  "deployable": false,
+  "inputs": {
+    "s3-04-h3-common-development-tables.json": "dc0066c18bfe743e4b379384a9b954e40dd914b2b01d1b8481497778c7bf1f49",
+    "s3-04-h3-wallachia-three-series.json": "dd4e6a4d31e0c2691465dd32a35531abfae41ed4aed181c9c1da3e0520ae6f21",
+    "s3-04-h3-event-patch-coverage.json": "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7",
+    "s3-04-h3-wallachia7-1072296-training-revision.json": "90ee734f4fce39892bebfdaf73642b932e0a78d9f116fa371c580827bbf0016d",
+    "h3-expansion-source-pins.json": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d"
+  }
+}
