@@ -73,3 +73,14 @@ class CalibrationRecoveryTest(unittest.TestCase):
         self.assertEqual(result['possible'], ['21', '22'])
         self.assertTrue(result['targets']['11']['timely']['covered'])
         self.assertNotIn('20', result['targets']['11']['optimistic']['historyIds'])
+
+    def test_ti_missing_pair_can_make_a_whole_series_unrecoverable(self):
+        timely = game('21', '3', [1, 21, 22, 23, 24, 6, 7, 25, 26, 27], 65)
+        donors = [timely, self.donor]
+        evidence = {'21': {'parsedDateTime': 92, 'statsDateTime': 95}}
+        possible = history_coverage([self.first, self.second], donors, evidence)
+        self.assertTrue(all(row['optimistic']['covered'] for row in possible['targets'].values()))
+        evidence['20'] = {'parsedDateTime': 99, 'statsDateTime': 101}
+        verified = history_coverage([self.first, self.second], donors, evidence)
+        self.assertEqual(verified['possible'], ['21'])
+        self.assertFalse(verified['targets']['10']['optimistic']['covered'])
