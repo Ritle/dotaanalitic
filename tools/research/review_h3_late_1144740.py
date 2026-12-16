@@ -32,11 +32,12 @@ def load_maps(prior):
     return index(read_pinned(history['path'], history['sha256'])['maps'])
 
 
-def verify_headers(maps, candidate, provider_root, receipt_root, header_pins):
+def verify_headers(maps, candidate, provider_root, receipt_root, header_pins, *, receipt_filenames=None):
     headers = {}
     for mid, sha in header_pins.items():
         raw, url = archived_replay_receipt(maps[mid], int(candidate['providerLeagueId']), archive_root=provider_root)
-        receipt = read_pinned(receipt_root / 'direct-replays' / f'{mid}.json', sha)
+        filename = (receipt_filenames or {}).get(mid, f'{mid}.json')
+        receipt = read_pinned(receipt_root / 'direct-replays' / filename, sha)
         checked = captured_header(mid, maps[mid], receipt)
         response_range = re.fullmatch(rf'bytes 0-{LIMIT - 1}/(\d+)', receipt.get('contentRange', ''))
         require(checked['url'] == url and digest(raw) == candidate['archivedLocatorSha256'][mid]
