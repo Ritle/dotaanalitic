@@ -54,6 +54,13 @@ def review_blocked_series(archive_root, provider_root, replay_cache, client_cach
     require(plan['inputs'][PINS.name] == digest(source_pins) and parent['inputs'][QUEUE[0].name] == QUEUE[1]
             and plan['verifiedCommon'] == parent.get('previousCommon', parent['verifiedCommon'])
             and plan['strictEligibleMaps'] == parent['strictEligibleMaps'] == 0, 'Calibration baseline differs')
+    additional_evidence = [read_pinned(*pin) for pin in other_clock_reports]
+    prior_headers = dict(parent['headers'])
+    for extra in additional_evidence:
+        require(extra['inputs'][QUEUE[0].name] == QUEUE[1] and extra['scope'] == plan['scope'],
+                'Archive clock evidence belongs to another cohort')
+        for mid, header in extra['headers'].items():
+            require(prior_headers.setdefault(mid, header) == header, 'Archive replay receipt differs')
     pins = json.loads(source_pins)
     sources = {key: read_pinned(archive_root / entry['path'], entry['sha256']) for key, entry in pins.items()
                if key in ('history', 'meta', 'h2', 'refs') or key.startswith('cat-')}
@@ -83,10 +90,10 @@ def review_blocked_series(archive_root, provider_root, replay_cache, client_cach
     require(all(int(first['startedAtUs']) <= int(row['startedAtUs']) for row in targets), 'Series cutoff differs')
 
     headers = replay_checks(target_ids + donor_ids, replay_cache, direct_cache, maps, provider_root)
-    reused = [mid for mid in target_ids + donor_ids if mid in parent['headers']]
-    require(all(parent['headers'][mid] == headers[mid] for mid in reused)
+    reused = [mid for mid in target_ids + donor_ids if mid in prior_headers]
+    require(all(prior_headers[mid] == headers[mid] for mid in reused)
             and all(row['serverBuild'] == server_build for row in headers.values()), 'Observed build or reused receipt differs')
-    builds = {mid: row['serverBuild'] for mid, row in {**parent['headers'], **headers}.items()}
+    builds = {mid: row['serverBuild'] for mid, row in {**prior_headers, **headers}.items()}
     hint = revision_hint(replay_cache, server_build)
     client, profile = read_archived_profile(
         sources, build=server_build, cache=client_cache, logs_cache=replay_cache, hashes={**ARCHIVES, **profile_files},
@@ -124,10 +131,7 @@ def review_blocked_series(archive_root, provider_root, replay_cache, client_cach
     _, comparable = inspect_history(first, pool, {})
     same_event = [row for row in comparable if meta[row['matchId']]['leagueId'] == meta[first['matchId']]['leagueId']]
     archive_clocks = dict(clock_evidence)
-    for pin in other_clock_reports:
-        extra = read_pinned(*pin)
-        require(extra['inputs'][QUEUE[0].name] == QUEUE[1] and extra['scope'] == plan['scope'],
-                'Archive clock evidence belongs to another cohort')
+    for extra in additional_evidence:
         for mid, clock in extra['historicalClocks'].items():
             require(archive_clocks.setdefault(mid, clock)['receiptSha256'] == clock['receiptSha256'],
                     'Archive clock receipt differs')
