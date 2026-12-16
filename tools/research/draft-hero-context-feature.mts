@@ -53,7 +53,8 @@ export function prepareDraftHeroHistory(input: unknown) {
 }
 
 // The caller supplies maps already selected by its provenance and cutoff rules.
-export function summarizeDraftHeroHistory(eligible: ReturnType<typeof prepareDraftHeroHistory>['maps'],
+export function summarizeDraftHeroHistory(eligible: readonly Pick<
+  ReturnType<typeof prepareDraftHeroHistory>['maps'][number], 'matchId' | 'radiantWin' | 'heroes' | 'minutes'>[],
                                           teamA: number[], teamB: number[]) {
   const referenceMass = DRAFT_HERO_CONTEXT_POLICY.referenceMass;
   const heroStats = new Map([...teamA, ...teamB].map(heroId => {
