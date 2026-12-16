@@ -54,13 +54,21 @@ def review_blocked_series(archive_root, provider_root, replay_cache, client_cach
     require(plan['inputs'][PINS.name] == digest(source_pins) and parent['inputs'][QUEUE[0].name] == QUEUE[1]
             and plan['verifiedCommon'] == parent.get('previousCommon', parent['verifiedCommon'])
             and plan['strictEligibleMaps'] == parent['strictEligibleMaps'] == 0, 'Calibration baseline differs')
-    additional_evidence = [read_pinned(*pin) for pin in other_clock_reports]
     prior_headers = dict(parent['headers'])
-    for extra in additional_evidence:
+    additional_clocks = []
+    for pin in other_clock_reports:
+        extra = read_pinned(*pin)
         require(extra['inputs'][QUEUE[0].name] == QUEUE[1] and extra['scope'] == plan['scope'],
                 'Archive clock evidence belongs to another cohort')
-        for mid, header in extra['headers'].items():
+        if 'requiredSourceId' in extra:
+            mid = extra['requiredSourceId']
+            extra_headers = {mid: extra['requiredSource']}
+            extra_clocks = {mid: extra['historicalClock']}
+        else:
+            extra_headers, extra_clocks = extra['headers'], extra['historicalClocks']
+        for mid, header in extra_headers.items():
             require(prior_headers.setdefault(mid, header) == header, 'Archive replay receipt differs')
+        additional_clocks.append(extra_clocks)
     pins = json.loads(source_pins)
     sources = {key: read_pinned(archive_root / entry['path'], entry['sha256']) for key, entry in pins.items()
                if key in ('history', 'meta', 'h2', 'refs') or key.startswith('cat-')}
@@ -131,8 +139,8 @@ def review_blocked_series(archive_root, provider_root, replay_cache, client_cach
     _, comparable = inspect_history(first, pool, {})
     same_event = [row for row in comparable if meta[row['matchId']]['leagueId'] == meta[first['matchId']]['leagueId']]
     archive_clocks = dict(clock_evidence)
-    for extra in additional_evidence:
-        for mid, clock in extra['historicalClocks'].items():
+    for extra_clocks in additional_clocks:
+        for mid, clock in extra_clocks.items():
             require(archive_clocks.setdefault(mid, clock)['receiptSha256'] == clock['receiptSha256'],
                     'Archive clock receipt differs')
     all_possible = history_coverage(targets, same_event, archive_clocks)
