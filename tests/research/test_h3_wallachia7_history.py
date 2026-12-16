@@ -61,3 +61,13 @@ class SharedHistoryTest(unittest.TestCase):
             self.assertEqual(joint_request('ab', [], [one]), (0, None))
             with self.assertRaisesRegex(ValueError, 'Duplicate'):
                 joint_request('ab', [], [one, one])
+
+    def test_explicit_limit_can_find_four_required_sources(self):
+        def covers(history, target):
+            return {'covered': any(row['matchId'] == target for row in history)}
+
+        candidates = [dict(matchId=str(i), completedAtUs=str(i)) for i in range(1, 5)]
+        targets = ['1', '2', '3', '4']
+        with patch('plan_h3_wallachia7_history.coverage', side_effect=covers):
+            self.assertEqual(joint_request(targets, [], candidates), (0, None))
+            self.assertEqual(joint_request(targets, [], candidates, max_sources=4), (1, targets))
