@@ -1,0 +1,520 @@
+{
+  "format": "h3-ti-calibration-replay-review-v1",
+  "scope": "previously_exposed_development_only",
+  "inputs": {
+    "s3-04-h3-calibration-recovery-plan.json": "7fb0be002092c05578eb5d91d35a3449d75dbd4d7de9fc7ac5b6297b15ef67d0",
+    "h2-membership-valve-20261123/19719.json": "098fe6681a4ccffd05e45083eaa74a6bf592803b16c94980802718f3918ac206",
+    "history": "3f7e05b7f05eae22f605971de1dfe978e7c87f414d4d71426c0e55bcffbd5e1d",
+    "h2": "51d07fc0531a07f004a41598f195efd31b1222a25b663f1a8f78af74f8a8856a",
+    "tracker-commits.json": "5146ddb807a79de95840ca6b469c03402ca979c176f1d39b42dd60c774199a60",
+    "dotabuff-commits.json": "ac11e1b9b8bbc281bd076dca4da76b6a48b7f72951932d73a892bca8c3760236"
+  },
+  "headers": {
+    "8946285985": {
+      "seriesId": "1130534",
+      "locatorSha256": "18de0f3275674d76155f72223685c69f6d6b2c2aae319ac8c719b2e533e30a9b",
+      "receiptSha256": "93d2d5da4421a7868da7eac3a636995f7ab2c84ee5a6da3abaf9c7ddf2d8e7e6",
+      "compressedPrefixSha256": "26b0364970328b0fedfef75f9058aaed677194b6209dfd93c121a7c11c80a945",
+      "directEvidence": {
+        "sha256": "4bb8afb80756a8ee5404ca4ead49cc32dce305bba627c9299ffd5f664151628c",
+        "attempts": [
+          {
+            "url": "http://replay413.dota2.com.cn/570/8946285985_1919366207.dem.bz2",
+            "at": "2026-12-16T01:31:36.062007+00:00",
+            "transportError": "TimeoutError"
+          },
+          {
+            "url": "https://replay413.dota2.com.cn/570/8946285985_1919366207.dem.bz2",
+            "at": "2026-12-16T01:32:06.115325+00:00",
+            "transportError": "TimeoutError"
+          }
+        ]
+      },
+      "source": "capture",
+      "url": "http://replay413.dota2.com.cn/570/8946285985_1919366207.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-16T01:33:37.955174+00:00",
+      "attempts": [
+        {
+          "url": "http://replay413.dota2.com.cn/570/8946285985_1919366207.dem.bz2",
+          "at": "2026-12-16T01:33:35.705542+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "9f7de63e7e99046d6e16006146cf3e1fcaabe7d5704e1695f8880cada8415327",
+      "serverBuild": "6902"
+    },
+    "8946860406": {
+      "seriesId": "1130669",
+      "locatorSha256": "5c70b7b9d3f4466e1fe2676a6fe4059ca5b3d53c21653b78376a779a82c4d10d",
+      "receiptSha256": "9f0c919a414bf6a9d8aa424597e6080465ee5e2aac61acb9c6397bd35538a599",
+      "compressedPrefixSha256": "e10e987f9df070dac0cfd7926ce26606748ab4a1a9feb3be66b4aae97ff44473",
+      "directEvidence": null,
+      "source": "capture",
+      "url": "http://replay413.dota2.com.cn/570/8946860406_775780604.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-16T01:34:57.826369+00:00",
+      "attempts": [
+        {
+          "url": "http://replay413.dota2.com.cn/570/8946860406_775780604.dem.bz2",
+          "at": "2026-12-16T01:34:55.199905+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "5e1bb47ae9c7f807925733e68ded241fe92211b463730f95815e2668f31cd373",
+      "serverBuild": "6902"
+    },
+    "8948094346": {
+      "seriesId": "1130941",
+      "locatorSha256": "fc3f93094c522ff05eb147f5f4f6ef4eee2798c97afaaf2e4d270f2a69f66106",
+      "receiptSha256": "94bcbb437803e03c975aa40cd73287397d423ffc31b8d27a752daf2f080cd8ca",
+      "compressedPrefixSha256": "79e4ce9393396ab3f32812e02aad8441794f1658e33ca43730a2d2ee6ba5001e",
+      "directEvidence": null,
+      "source": "capture",
+      "url": "http://replay413.dota2.com.cn/570/8948094346_1987195211.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-16T01:34:58.657365+00:00",
+      "attempts": [
+        {
+          "url": "http://replay413.dota2.com.cn/570/8948094346_1987195211.dem.bz2",
+          "at": "2026-12-16T01:34:55.201261+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "ac06d44c6fea4e7e3f2d6c9c0ca59bafe8a173ed29053158f4982681bff08a6d",
+      "serverBuild": "6903"
+    },
+    "8948155771": {
+      "seriesId": "1130950",
+      "locatorSha256": "daf1535131c8e1fc2c5c8f294ed81fb07192c7466a85d3d86f5855699a19ad17",
+      "receiptSha256": "fd4623e769a1d4c2cc25b9c5e9b1c8e795f0e7085ab0d484cd1317ebb087f06f",
+      "compressedPrefixSha256": "fe8c7d1af40fc9cf7fa3ec33a9760d174ed40ca2af0917a18e39826fd907fc55",
+      "directEvidence": {
+        "sha256": "200307b74033597def27d0cb967f5f237a23ee34302a45d0c31fccef5e2a1bec",
+        "attempts": [
+          {
+            "url": "http://replay413.dota2.com.cn/570/8948155771_6282590.dem.bz2",
+            "at": "2026-12-16T01:30:35.780006+00:00",
+            "transportError": "TimeoutError"
+          },
+          {
+            "url": "https://replay413.dota2.com.cn/570/8948155771_6282590.dem.bz2",
+            "at": "2026-12-16T01:31:06.027546+00:00",
+            "transportError": "TimeoutError"
+          }
+        ]
+      },
+      "source": "capture",
+      "url": "http://replay413.dota2.com.cn/570/8948155771_6282590.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-16T01:33:36.482924+00:00",
+      "attempts": [
+        {
+          "url": "http://replay413.dota2.com.cn/570/8948155771_6282590.dem.bz2",
+          "at": "2026-12-16T01:33:33.059563+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "a60c9f49b4007ad54d1617291b6f7f2156d996bce01975aeda0f9dc070647671",
+      "serverBuild": "6903"
+    },
+    "8948244379": {
+      "seriesId": "1130950",
+      "locatorSha256": "b2023b21bb9a01eb0f1e0153d0ef5018526e4faad72fc2058d850ae70dae962b",
+      "receiptSha256": "5cb425f90c6bad7c9702244de7c1f7fe9775fe5f87cf810ea95bf760030977e0",
+      "compressedPrefixSha256": "4b30054b84d654e3caa2fa82a870cfa42af3140e80361ff700504e325ae9e746",
+      "directEvidence": {
+        "sha256": "887d5f36d8983f03966c52be0889a13c83796dc74a1f4a5176bb8dfe06831179",
+        "attempts": [
+          {
+            "url": "http://replay413.dota2.com.cn/570/8948244379_1437379576.dem.bz2",
+            "at": "2026-12-16T01:30:35.783066+00:00",
+            "transportError": "TimeoutError"
+          },
+          {
+            "url": "https://replay413.dota2.com.cn/570/8948244379_1437379576.dem.bz2",
+            "at": "2026-12-16T01:31:06.012174+00:00",
+            "transportError": "TimeoutError"
+          }
+        ]
+      },
+      "source": "capture",
+      "url": "http://replay413.dota2.com.cn/570/8948244379_1437379576.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-16T01:33:35.653271+00:00",
+      "attempts": [
+        {
+          "url": "http://replay413.dota2.com.cn/570/8948244379_1437379576.dem.bz2",
+          "at": "2026-12-16T01:33:33.060041+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "e27b04c6e9ca651443abd8e75643591cddb30cd77ef0294b4fc18ae764dc14d7",
+      "serverBuild": "6903"
+    },
+    "8958478716": {
+      "seriesId": "1132622",
+      "locatorSha256": "ca38edfeee5d2a7a21055aeb8c97a3b00d7deb251a6f8ce04d91635cb0a3cf01",
+      "receiptSha256": "794d86fdb879073256b6afe561b8660acc35c52797d84fe626bd8eff3d40e71e",
+      "compressedPrefixSha256": "09c18deb9b6c60104b777c597dc13e1c5fcf81ab7513359dac628754fa7945de",
+      "directEvidence": {
+        "sha256": "1e1aeb70e7d00a35651fe28e2143ad21535b8bb225e143d9349458f8d457214c",
+        "attempts": [
+          {
+            "url": "http://replay413.dota2.com.cn/570/8958478716_1714171763.dem.bz2",
+            "at": "2026-12-16T01:32:36.159174+00:00",
+            "transportError": "TimeoutError"
+          },
+          {
+            "url": "https://replay413.dota2.com.cn/570/8958478716_1714171763.dem.bz2",
+            "at": "2026-12-16T01:33:06.200388+00:00",
+            "transportError": "TimeoutError"
+          }
+        ]
+      },
+      "source": "capture",
+      "url": "http://replay413.dota2.com.cn/570/8958478716_1714171763.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-16T01:33:42.108579+00:00",
+      "attempts": [
+        {
+          "url": "http://replay413.dota2.com.cn/570/8958478716_1714171763.dem.bz2",
+          "at": "2026-12-16T01:33:39.829337+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "2ac471dc28cc2e9beb061e5a6531eadc5d9d6c0e0df9fb563f1844e9dc3c952a",
+      "serverBuild": "6908"
+    },
+    "8958607830": {
+      "seriesId": "1132647",
+      "locatorSha256": "a27646a3561835fa38089741d71a9b3305e9d2197dc2194799106c0b3c59e968",
+      "receiptSha256": "64d2ce6cd0223a8e0ee33511f409a7dde25f3f8febe9ad1aa76802cbb72a8c60",
+      "compressedPrefixSha256": "c091b72dcf090e813179eb5268fb7034957e274362e2e72a7a4fe59e501213b2",
+      "directEvidence": null,
+      "source": "capture",
+      "url": "http://replay413.dota2.com.cn/570/8958607830_1830843718.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-16T01:35:00.113032+00:00",
+      "attempts": [
+        {
+          "url": "http://replay413.dota2.com.cn/570/8958607830_1830843718.dem.bz2",
+          "at": "2026-12-16T01:34:57.848058+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "2775e57d2f2695e86c1b94521a221566cba9444f69c859cffd93fda1f5d5136a",
+      "serverBuild": "6908"
+    },
+    "8958842370": {
+      "seriesId": "1132678",
+      "locatorSha256": "9ef3240646c969d4baa9a878282907851215784a64e78207021786bfd6e0e043",
+      "receiptSha256": "20b99274ca3498cb0cc6939faf106bc63596053e46f04a0a1e47c43a810f019f",
+      "compressedPrefixSha256": "7e30be2b787b4bb75398e45d8c40ffd16e754e0c5cd359444d5f274a32c9f88d",
+      "directEvidence": null,
+      "source": "capture",
+      "url": "http://replay413.dota2.com.cn/570/8958842370_1066646719.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-16T01:35:01.006084+00:00",
+      "attempts": [
+        {
+          "url": "http://replay413.dota2.com.cn/570/8958842370_1066646719.dem.bz2",
+          "at": "2026-12-16T01:34:58.677974+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "ee967ebf948f9f45dc8da1a9e60111f19ae304719fe0459f68d463895e66482d",
+      "serverBuild": "6908"
+    },
+    "8959067169": {
+      "seriesId": "1132678",
+      "locatorSha256": "5ee710f9e1167f7392003629b4a8eb4f7e79212b2e6170d5142fb8d80dc04118",
+      "receiptSha256": "89a755f5d87d7031292f24258149d669f6b3be786b1d6b3be5edc0603193dbf1",
+      "compressedPrefixSha256": "507fc79662ee9c7ca5ab8d2776f06b176d5f8e646c3c48307ca387899cbf4deb",
+      "directEvidence": null,
+      "source": "capture",
+      "url": "http://replay413.dota2.com.cn/570/8959067169_1922975976.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-16T01:35:02.352064+00:00",
+      "attempts": [
+        {
+          "url": "http://replay413.dota2.com.cn/570/8959067169_1922975976.dem.bz2",
+          "at": "2026-12-16T01:35:00.132611+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "98eeb5a39370e2d6704733fe0913613f2e39fb6ae557faabcd9c6cbbe4fc359f",
+      "serverBuild": "6908"
+    },
+    "8960365292": {
+      "seriesId": "1132977",
+      "locatorSha256": "f6f982b57800801a3fa4d749434534a6354a56ff6f5cf16a2f3cefef377503bb",
+      "receiptSha256": "056494b569ec32629e8c525b7cccd91a9792dff4e359a861d0ee3dd67a5119cc",
+      "compressedPrefixSha256": "600c2a09f17d7e642e367d4c6c9f22aa431940cd251d4b761cfabb2357ae9ade",
+      "directEvidence": {
+        "sha256": "c3ba404ca70f76e7b3da05644ff567cdac6932a5ba10223a043c7c55d51d03ad",
+        "attempts": [
+          {
+            "url": "http://replay413.dota2.com.cn/570/8960365292_419672841.dem.bz2",
+            "at": "2026-12-16T01:31:36.062290+00:00",
+            "transportError": "TimeoutError"
+          },
+          {
+            "url": "https://replay413.dota2.com.cn/570/8960365292_419672841.dem.bz2",
+            "at": "2026-12-16T01:32:06.115924+00:00",
+            "transportError": "TimeoutError"
+          }
+        ]
+      },
+      "source": "capture",
+      "url": "http://replay413.dota2.com.cn/570/8960365292_419672841.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-16T01:33:39.807241+00:00",
+      "attempts": [
+        {
+          "url": "http://replay413.dota2.com.cn/570/8960365292_419672841.dem.bz2",
+          "at": "2026-12-16T01:33:36.509886+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "a1771d9953e05012a45480b43b691416a8d107819fffeb5e3172b739943a225c",
+      "serverBuild": "6909"
+    },
+    "8960411225": {
+      "seriesId": "1132977",
+      "locatorSha256": "9b649d7a63def160ad17d81817095e032d0aac249c6da187984909ece7209c12",
+      "receiptSha256": "0ba63ef61f8beea33b7dc6a59acdaa61aed89445ca282a0cb22613db1cacd6b9",
+      "compressedPrefixSha256": "73cbdb7859332d807b48b6f520f5d796ef40879e1280e4914433c9db69b2ed85",
+      "directEvidence": {
+        "sha256": "84a9419630d4a3d381b200567543a5b11da776773b10859e3b5ec5d960cac7a4",
+        "attempts": [
+          {
+            "url": "http://replay413.dota2.com.cn/570/8960411225_1875344302.dem.bz2",
+            "at": "2026-12-16T01:32:36.158188+00:00",
+            "transportError": "TimeoutError"
+          },
+          {
+            "url": "https://replay413.dota2.com.cn/570/8960411225_1875344302.dem.bz2",
+            "at": "2026-12-16T01:33:06.199856+00:00",
+            "transportError": "TimeoutError"
+          }
+        ]
+      },
+      "source": "capture",
+      "url": "http://replay413.dota2.com.cn/570/8960411225_1875344302.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-16T01:33:40.383071+00:00",
+      "attempts": [
+        {
+          "url": "http://replay413.dota2.com.cn/570/8960411225_1875344302.dem.bz2",
+          "at": "2026-12-16T01:33:38.006575+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "59cf8b1f8d4cf88c467234a18fb4975f15d8ed1ca41262b22594633b774ba040",
+      "serverBuild": "6909"
+    }
+  },
+  "series": [
+    {
+      "seriesKey": "[\"opendota\",\"1130950\"]",
+      "targetMapIds": [
+        "8948155771",
+        "8948244379"
+      ],
+      "cutoffAt": "2026-08-16T05:46:32+00:00",
+      "targetBuild": "6903",
+      "rejectedOriginalMapId": "8946285985",
+      "alternatives": [
+        "8946860406",
+        "8948094346"
+      ],
+      "sameBuildHistory": {
+        "8948155771": {
+          "historyIds": [
+            "8948094346"
+          ],
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 1,
+            "opposing": 2
+          },
+          "heroesWithKills": [
+            1,
+            2
+          ],
+          "covered": false
+        },
+        "8948244379": {
+          "historyIds": [
+            "8948094346"
+          ],
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            2,
+            1
+          ],
+          "covered": false
+        }
+      },
+      "clientArchiveHint": {
+        "steamTracking": {
+          "revision": "785a32108dc6c147bd2630f9b239e81d5f047747",
+          "recordedAt": "2026-08-15T19:28:09Z"
+        },
+        "dotabuff": {
+          "revision": "fe5d385b3a81e8fba31a20b6bc378b71e810ddaa",
+          "recordedAt": "2026-08-15T19:40:21Z"
+        },
+        "earliestArchiveAt": "2026-08-15T19:28:09Z"
+      },
+      "afterArchiveHint": {
+        "candidateIds": [
+          "8947983249",
+          "8948026518",
+          "8948040486",
+          "8948094765",
+          "8948094346"
+        ],
+        "potentialCoverage": {
+          "8948155771": {
+            "historyIds": [
+              "8947983249",
+              "8948026518",
+              "8948040486",
+              "8948094765",
+              "8948094346"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 3,
+              "opposing": 5
+            },
+            "heroesWithKills": [
+              4,
+              4
+            ],
+            "covered": true
+          },
+          "8948244379": {
+            "historyIds": [
+              "8947983249",
+              "8948026518",
+              "8948040486",
+              "8948094765",
+              "8948094346"
+            ],
+            "pairs": {
+              "radiantAlly": 1,
+              "direAlly": 0,
+              "opposing": 0
+            },
+            "heroesWithKills": [
+              3,
+              2
+            ],
+            "covered": false
+          }
+        }
+      }
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1132977\"]",
+      "targetMapIds": [
+        "8960365292",
+        "8960411225"
+      ],
+      "cutoffAt": "2026-08-23T02:11:08+00:00",
+      "targetBuild": "6909",
+      "rejectedOriginalMapId": "8958478716",
+      "alternatives": [
+        "8958607830",
+        "8958842370",
+        "8959067169"
+      ],
+      "sameBuildHistory": {
+        "8960365292": {
+          "historyIds": [],
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            0
+          ],
+          "covered": false
+        },
+        "8960411225": {
+          "historyIds": [],
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 0,
+            "opposing": 0
+          },
+          "heroesWithKills": [
+            0,
+            0
+          ],
+          "covered": false
+        }
+      },
+      "clientArchiveHint": {
+        "steamTracking": {
+          "revision": "a3b0705b81816f474ad1a8f8f5b3bac48cbc8597",
+          "recordedAt": "2026-08-23T00:59:42Z"
+        },
+        "dotabuff": {
+          "revision": "9623685798909f2c21972e7ba06007fd2e9aafb4",
+          "recordedAt": "2026-08-23T01:00:21Z"
+        },
+        "earliestArchiveAt": "2026-08-23T00:59:42Z"
+      },
+      "afterArchiveHint": {
+        "candidateIds": [],
+        "potentialCoverage": {
+          "8960365292": {
+            "historyIds": [],
+            "pairs": {
+              "radiantAlly": 0,
+              "direAlly": 0,
+              "opposing": 0
+            },
+            "heroesWithKills": [
+              0,
+              0
+            ],
+            "covered": false
+          },
+          "8960411225": {
+            "historyIds": [],
+            "pairs": {
+              "radiantAlly": 0,
+              "direAlly": 0,
+              "opposing": 0
+            },
+            "heroesWithKills": [
+              0,
+              0
+            ],
+            "covered": false
+          }
+        }
+      }
+    }
+  ],
+  "verifiedCommon": {
+    "maps": 10,
+    "wholeSeries": 5
+  },
+  "calibrationMapsAdded": 0,
+  "stratzRequests": 0,
+  "strictEligibleMaps": 0,
+  "trainingPerformed": false,
+  "deployable": false
+}

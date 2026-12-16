@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research'))
 from audit_h3_expansion import inspect_history
 from plan_h3_calibration_recovery import matching_single_sources
+from review_h3_ti_calibration import matching_history
 
 
 def game(mid, series, heroes, start):
@@ -52,3 +53,10 @@ class CalibrationRecoveryTest(unittest.TestCase):
         known, = matching_single_sources(self.gaps, [self.donor], {'20': '6852'}, clocks, self.cutoff, before_archive)
         self.assertFalse(known['beforeArchiveHint'])
         self.assertEqual(known['missingEvidence'], [])
+
+    def test_ti_history_requires_the_exact_observed_target_build(self):
+        headers = {'1': {'serverBuild': '6902'}, '2': {'serverBuild': '6903'}, '3': {'serverBuild': None}}
+        self.assertEqual(matching_history(['1', '2', '3'], headers, '6903'), ['2'])
+        self.assertEqual(matching_history(['1', '2', '3'], headers, '6909'), [])
+        with self.assertRaisesRegex(ValueError, 'Target build is unresolved'):
+            matching_history(['3'], headers, None)
