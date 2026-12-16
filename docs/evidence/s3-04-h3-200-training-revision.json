@@ -1,0 +1,785 @@
+{
+  "format": "h3-development-training-membership-v1",
+  "scope": "previously_exposed_train_only",
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+  "inputs": {
+    "s3-04-h3-birmingham-6725-training-revision.json": "2d5991af1470be6726a5056e6303bd37208ce8aa5cb4f17b415a39fdbfecff66",
+    "s3-04-h3-training-follow-up-after-birmingham-6725.json": "fea823fa4344fef9b1c752e4fc27b465dcf4fa978eea09353b7fe1a22cc14857",
+    "s3-04-h3-final-external-history.json": "0e581ec3901faa365575b836097ba8f260feb21a8091c16e47333122deabc1eb",
+    "dreamleague28-6711-1066267.json": "c1e8682f3ca5629b0d101bbdfc510c30aada25b9f839f74ba548d31991c02760",
+    "s3-04-h3-dreamleague28-6711-1066267-campaign-result.json": "e0121be5f480015af8f0a2a18b34c8b816c54d3b14c35013d805fd795b7cee27",
+    "dreamleague28-6714.json": "38691d3b053f67ce2d814b93f81742ff86e01e930ee208a20501d5353c460e2f",
+    "s3-04-h3-dreamleague28-6714-campaign-result.json": "30d4bc8168acc2fe566f83eaa7bff43bf4676027a277b4698cbc4b276c7ad3f7",
+    "wallachia8-6772-recheck.json": "504379a044fc4df60664835e4e2753cc45fd17187e8f4b4540ff72cbe915cb4a",
+    "s3-04-h3-wallachia8-6772-recheck-campaign-result.json": "1b3478de14255cf4e0792643ae884e9878763e686dd01b1506d2989c4b450805"
+  },
+  "before": {
+    "maps": 194,
+    "wholeSeries": 92
+  },
+  "after": {
+    "maps": 200,
+    "wholeSeries": 95
+  },
+  "series": {
+    "[\"opendota\",\"1061215\"]": [
+      "8676235420"
+    ],
+    "[\"opendota\",\"1061237\"]": [
+      "8676399865"
+    ],
+    "[\"opendota\",\"1061279\"]": [
+      "8676531668"
+    ],
+    "[\"opendota\",\"1061307\"]": [
+      "8676606186"
+    ],
+    "[\"opendota\",\"1061308\"]": [
+      "8676614175"
+    ],
+    "[\"opendota\",\"1061789\"]": [
+      "8678737586"
+    ],
+    "[\"opendota\",\"1061833\"]": [
+      "8678941086"
+    ],
+    "[\"opendota\",\"1061851\"]": [
+      "8679012467"
+    ],
+    "[\"opendota\",\"1061902\"]": [
+      "8679156367"
+    ],
+    "[\"opendota\",\"1065583\"]": [
+      "8695029034",
+      "8695145808"
+    ],
+    "[\"opendota\",\"1065602\"]": [
+      "8695096621",
+      "8695177931"
+    ],
+    "[\"opendota\",\"1065638\"]": [
+      "8695219250",
+      "8695299239"
+    ],
+    "[\"opendota\",\"1065668\"]": [
+      "8695261608",
+      "8695336368"
+    ],
+    "[\"opendota\",\"1065958\"]": [
+      "8696399585",
+      "8696474752"
+    ],
+    "[\"opendota\",\"1065959\"]": [
+      "8696400188",
+      "8696466009"
+    ],
+    "[\"opendota\",\"1065960\"]": [
+      "8696407511",
+      "8696488308"
+    ],
+    "[\"opendota\",\"1066267\"]": [
+      "8697681037",
+      "8697750242"
+    ],
+    "[\"opendota\",\"1066269\"]": [
+      "8697666126",
+      "8697754563"
+    ],
+    "[\"opendota\",\"1066585\"]": [
+      "8698782516",
+      "8698904895",
+      "8698996024"
+    ],
+    "[\"opendota\",\"1067120\"]": [
+      "8700643559",
+      "8700717009"
+    ],
+    "[\"opendota\",\"1067332\"]": [
+      "8701415358",
+      "8701495156"
+    ],
+    "[\"opendota\",\"1067405\"]": [
+      "8701666212",
+      "8701817219"
+    ],
+    "[\"opendota\",\"1067597\"]": [
+      "8702232936",
+      "8702331491"
+    ],
+    "[\"opendota\",\"1067829\"]": [
+      "8702997623",
+      "8703101544"
+    ],
+    "[\"opendota\",\"1067901\"]": [
+      "8703518862",
+      "8703596234",
+      "8703682176"
+    ],
+    "[\"opendota\",\"1067962\"]": [
+      "8703811606",
+      "8703862527"
+    ],
+    "[\"opendota\",\"1069583\"]": [
+      "8710371476",
+      "8710481024"
+    ],
+    "[\"opendota\",\"1072296\"]": [
+      "8721082163",
+      "8721178344"
+    ],
+    "[\"opendota\",\"1072323\"]": [
+      "8721243604",
+      "8721340466",
+      "8721437198"
+    ],
+    "[\"opendota\",\"1072557\"]": [
+      "8721929300",
+      "8721978267",
+      "8722020996"
+    ],
+    "[\"opendota\",\"1072558\"]": [
+      "8721924004",
+      "8721978320",
+      "8722041512"
+    ],
+    "[\"opendota\",\"1072572\"]": [
+      "8722088275",
+      "8722174800",
+      "8722265503"
+    ],
+    "[\"opendota\",\"1072579\"]": [
+      "8722121500",
+      "8722211166"
+    ],
+    "[\"opendota\",\"1072619\"]": [
+      "8722308255",
+      "8722413679"
+    ],
+    "[\"opendota\",\"1072657\"]": [
+      "8722516483",
+      "8722615864",
+      "8722692770"
+    ],
+    "[\"opendota\",\"1072693\"]": [
+      "8722621723",
+      "8722703843",
+      "8722783850"
+    ],
+    "[\"opendota\",\"1072879\"]": [
+      "8723196309",
+      "8723248847",
+      "8723300566"
+    ],
+    "[\"opendota\",\"1072880\"]": [
+      "8723196697",
+      "8723242140"
+    ],
+    "[\"opendota\",\"1072891\"]": [
+      "8723283424",
+      "8723337453",
+      "8723405985"
+    ],
+    "[\"opendota\",\"1072899\"]": [
+      "8723375013",
+      "8723443986",
+      "8723528740"
+    ],
+    "[\"opendota\",\"1072933\"]": [
+      "8723481092",
+      "8723594304",
+      "8723682107"
+    ],
+    "[\"opendota\",\"1072963\"]": [
+      "8723608534",
+      "8723689693",
+      "8723788376"
+    ],
+    "[\"opendota\",\"1073989\"]": [
+      "8727561000",
+      "8727651209"
+    ],
+    "[\"opendota\",\"1078096\"]": [
+      "8740634695",
+      "8740715037"
+    ],
+    "[\"opendota\",\"1078097\"]": [
+      "8740634750",
+      "8740715038"
+    ],
+    "[\"opendota\",\"1078098\"]": [
+      "8740635173",
+      "8740724446"
+    ],
+    "[\"opendota\",\"1078175\"]": [
+      "8740834081",
+      "8740943610"
+    ],
+    "[\"opendota\",\"1078185\"]": [
+      "8740873838",
+      "8740958775"
+    ],
+    "[\"opendota\",\"1078246\"]": [
+      "8741100481",
+      "8741195818"
+    ],
+    "[\"opendota\",\"1078247\"]": [
+      "8741100522",
+      "8741190380"
+    ],
+    "[\"opendota\",\"1078248\"]": [
+      "8741100540",
+      "8741192577"
+    ],
+    "[\"opendota\",\"1078249\"]": [
+      "8741101264",
+      "8741191435"
+    ],
+    "[\"opendota\",\"1078317\"]": [
+      "8741280965",
+      "8741330468"
+    ],
+    "[\"opendota\",\"1078318\"]": [
+      "8741269915",
+      "8741336264"
+    ],
+    "[\"opendota\",\"1078322\"]": [
+      "8741272513",
+      "8741326557"
+    ],
+    "[\"opendota\",\"1088181\"]": [
+      "8777432261",
+      "8777495739",
+      "8777560892"
+    ],
+    "[\"opendota\",\"1088261\"]": [
+      "8777652578",
+      "8777738576"
+    ],
+    "[\"opendota\",\"1088332\"]": [
+      "8777838108",
+      "8777955132"
+    ],
+    "[\"opendota\",\"1088448\"]": [
+      "8778162915",
+      "8778254726"
+    ],
+    "[\"opendota\",\"1088689\"]": [
+      "8778849866",
+      "8778896415"
+    ],
+    "[\"opendota\",\"1088690\"]": [
+      "8778849893",
+      "8778912772",
+      "8778960929"
+    ],
+    "[\"opendota\",\"1088700\"]": [
+      "8778945001",
+      "8779006190"
+    ],
+    "[\"opendota\",\"1088705\"]": [
+      "8779004984",
+      "8779057857",
+      "8779123262"
+    ],
+    "[\"opendota\",\"1088764\"]": [
+      "8779214847",
+      "8779297009",
+      "8779396380"
+    ],
+    "[\"opendota\",\"1088795\"]": [
+      "8779372774",
+      "8779478244",
+      "8779581832"
+    ],
+    "[\"opendota\",\"1088822\"]": [
+      "8779491334",
+      "8779574003",
+      "8779658823"
+    ],
+    "[\"opendota\",\"1089794\"]": [
+      "8782870472",
+      "8783006717"
+    ],
+    "[\"opendota\",\"950460\"]": [
+      "8178198896",
+      "8178287873"
+    ],
+    "[\"opendota\",\"950462\"]": [
+      "8178209050",
+      "8178293395"
+    ],
+    "[\"opendota\",\"950463\"]": [
+      "8178217730",
+      "8178336438"
+    ],
+    "[\"opendota\",\"950465\"]": [
+      "8178223689",
+      "8178331701"
+    ],
+    "[\"opendota\",\"950497\"]": [
+      "8178396014",
+      "8178503846"
+    ],
+    "[\"opendota\",\"950506\"]": [
+      "8178416582",
+      "8178495419"
+    ],
+    "[\"opendota\",\"950508\"]": [
+      "8178427331",
+      "8178521185"
+    ],
+    "[\"opendota\",\"950657\"]": [
+      "8179123839",
+      "8179191377"
+    ],
+    "[\"opendota\",\"950658\"]": [
+      "8179125294",
+      "8179198444"
+    ],
+    "[\"opendota\",\"950661\"]": [
+      "8179129689",
+      "8179201399"
+    ],
+    "[\"opendota\",\"950662\"]": [
+      "8179129826",
+      "8179215784"
+    ],
+    "[\"opendota\",\"950690\"]": [
+      "8179295960",
+      "8179388679"
+    ],
+    "[\"opendota\",\"950696\"]": [
+      "8179312828",
+      "8179420583"
+    ],
+    "[\"opendota\",\"950697\"]": [
+      "8179315610",
+      "8179426172"
+    ],
+    "[\"opendota\",\"950706\"]": [
+      "8179356848",
+      "8179504218"
+    ],
+    "[\"opendota\",\"950734\"]": [
+      "8179526188",
+      "8179644342"
+    ],
+    "[\"opendota\",\"950735\"]": [
+      "8179529448",
+      "8179639324"
+    ],
+    "[\"opendota\",\"950739\"]": [
+      "8179557618",
+      "8179680428"
+    ],
+    "[\"opendota\",\"950754\"]": [
+      "8179632650",
+      "8179727963"
+    ],
+    "[\"opendota\",\"950777\"]": [
+      "8179735864",
+      "8179825453"
+    ],
+    "[\"opendota\",\"950780\"]": [
+      "8179747680",
+      "8179818758"
+    ],
+    "[\"opendota\",\"950781\"]": [
+      "8179754432",
+      "8179852572"
+    ],
+    "[\"opendota\",\"950804\"]": [
+      "8179820296",
+      "8179905694"
+    ],
+    "[\"opendota\",\"951038\"]": [
+      "8181400323",
+      "8181522405"
+    ],
+    "[\"opendota\",\"951274\"]": [
+      "8182791788"
+    ],
+    "[\"opendota\",\"952377\"]": [
+      "8188051616",
+      "8188122665"
+    ],
+    "[\"opendota\",\"952582\"]": [
+      "8189149640",
+      "8189233392"
+    ],
+    "[\"opendota\",\"952663\"]": [
+      "8189432866",
+      "8189491576",
+      "8189554620"
+    ]
+  },
+  "additions": [
+    {
+      "matchId": "8697681037",
+      "seriesKey": "[\"opendota\",\"1066267\"]",
+      "startedAt": "2026-02-19T18:41:58.000Z",
+      "featureHistoryCutoffAt": "2026-02-19T18:41:58+00:00",
+      "serverBuild": "6711",
+      "teamASide": "radiant",
+      "h2Inputs": {
+        "eloLogit": 0.3007284494088835,
+        "observedHeroPracticeLog90Delta": 0.38866187347105097
+      },
+      "historyCoverage": {
+        "historyIds": [
+          "8697151353",
+          "8697154213",
+          "8697171723",
+          "8697361675",
+          "8696922169"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 4
+        },
+        "heroesWithKills": [
+          3,
+          2
+        ],
+        "covered": true
+      },
+      "profileInputs": {
+        "moveSpeedDeltaPer10": -1.0,
+        "attackRangeDeltaPer100": 0.7
+      }
+    },
+    {
+      "matchId": "8697750242",
+      "seriesKey": "[\"opendota\",\"1066267\"]",
+      "startedAt": "2026-02-19T19:47:00.000Z",
+      "featureHistoryCutoffAt": "2026-02-19T18:41:58+00:00",
+      "serverBuild": "6711",
+      "teamASide": "dire",
+      "h2Inputs": {
+        "eloLogit": 0.45744401824612896,
+        "observedHeroPracticeLog90Delta": -0.054386743096728196
+      },
+      "historyCoverage": {
+        "historyIds": [
+          "8697151353",
+          "8697154213",
+          "8697171723",
+          "8697361675",
+          "8696922169"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 3,
+          "opposing": 1
+        },
+        "heroesWithKills": [
+          3,
+          4
+        ],
+        "covered": true
+      },
+      "profileInputs": {
+        "moveSpeedDeltaPer10": 0.9,
+        "attackRangeDeltaPer100": -0.1
+      }
+    },
+    {
+      "matchId": "8701415358",
+      "seriesKey": "[\"opendota\",\"1067332\"]",
+      "startedAt": "2026-02-22T10:25:34.000Z",
+      "featureHistoryCutoffAt": "2026-02-22T10:25:34+00:00",
+      "serverBuild": "6714",
+      "teamASide": "radiant",
+      "h2Inputs": {
+        "eloLogit": -0.1328578557291466,
+        "observedHeroPracticeLog90Delta": -0.3218875824868199
+      },
+      "historyCoverage": {
+        "historyIds": [
+          "8699819713",
+          "8699897894",
+          "8700062110",
+          "8700287136",
+          "8700717009",
+          "8699805664"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 3
+        },
+        "heroesWithKills": [
+          4,
+          3
+        ],
+        "covered": true
+      },
+      "profileInputs": {
+        "moveSpeedDeltaPer10": -0.1,
+        "attackRangeDeltaPer100": -1.66
+      }
+    },
+    {
+      "matchId": "8701495156",
+      "seriesKey": "[\"opendota\",\"1067332\"]",
+      "startedAt": "2026-02-22T11:29:59.000Z",
+      "featureHistoryCutoffAt": "2026-02-22T10:25:34+00:00",
+      "serverBuild": "6714",
+      "teamASide": "dire",
+      "h2Inputs": {
+        "eloLogit": 0.0635676448261056,
+        "observedHeroPracticeLog90Delta": -0.5371154690500304
+      },
+      "historyCoverage": {
+        "historyIds": [
+          "8699819713",
+          "8699897894",
+          "8700062110",
+          "8700287136",
+          "8700717009",
+          "8699805664"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 2,
+          "opposing": 4
+        },
+        "heroesWithKills": [
+          2,
+          5
+        ],
+        "covered": true
+      },
+      "profileInputs": {
+        "moveSpeedDeltaPer10": -1.3,
+        "attackRangeDeltaPer100": 0.8
+      }
+    },
+    {
+      "matchId": "8777838108",
+      "seriesKey": "[\"opendota\",\"1088332\"]",
+      "startedAt": "2026-04-19T12:43:15.000Z",
+      "featureHistoryCutoffAt": "2026-04-19T12:43:15+00:00",
+      "serverBuild": "6772",
+      "teamASide": "radiant",
+      "h2Inputs": {
+        "eloLogit": 1.3353285098767287,
+        "observedHeroPracticeLog90Delta": 0.7337353493592835
+      },
+      "historyCoverage": {
+        "historyIds": [
+          "8776094912",
+          "8776170934",
+          "8776236178",
+          "8776238601",
+          "8776302295",
+          "8776345901",
+          "8776484403",
+          "8776583882",
+          "8776664516",
+          "8776679266",
+          "8777437242"
+        ],
+        "pairs": {
+          "radiantAlly": 1,
+          "direAlly": 1,
+          "opposing": 4
+        },
+        "heroesWithKills": [
+          3,
+          4
+        ],
+        "covered": true
+      },
+      "profileInputs": {
+        "moveSpeedDeltaPer10": 0.4,
+        "attackRangeDeltaPer100": 0.45
+      }
+    },
+    {
+      "matchId": "8777955132",
+      "seriesKey": "[\"opendota\",\"1088332\"]",
+      "startedAt": "2026-04-19T13:58:32.000Z",
+      "featureHistoryCutoffAt": "2026-04-19T12:43:15+00:00",
+      "serverBuild": "6772",
+      "teamASide": "dire",
+      "h2Inputs": {
+        "eloLogit": 1.043647837013832,
+        "observedHeroPracticeLog90Delta": 0.21522788656321024
+      },
+      "historyCoverage": {
+        "historyIds": [
+          "8776094912",
+          "8776170934",
+          "8776236178",
+          "8776238601",
+          "8776302295",
+          "8776345901",
+          "8776484403",
+          "8776583882",
+          "8776664516",
+          "8776679266",
+          "8777437242"
+        ],
+        "pairs": {
+          "radiantAlly": 5,
+          "direAlly": 1,
+          "opposing": 5
+        },
+        "heroesWithKills": [
+          5,
+          4
+        ],
+        "covered": true
+      },
+      "profileInputs": {
+        "moveSpeedDeltaPer10": -0.3,
+        "attackRangeDeltaPer100": 0.8
+      }
+    }
+  ],
+  "featureSourceOnly": [
+    "8695676577",
+    "8776094912",
+    "8718909166",
+    "8719745157",
+    "8732455100",
+    "8736709181",
+    "8696922169",
+    "8699805664",
+    "8777437242"
+  ],
+  "featureSourceBindings": {
+    "8718909166": {
+      "targetSeriesKey": "[\"opendota\",\"1072323\"]",
+      "availableAt": "2026-03-07T06:58:17+00:00",
+      "serverBuild": "6719",
+      "reviewedSourceSeriesMaps": [
+        "8718859309",
+        "8718909166"
+      ],
+      "nativeSourceSeriesIds": [
+        "1071746",
+        "1071757"
+      ],
+      "sourceReceiptSha256": "32c7bc606493263a56fe2d3ad22ccae5ea8c4bb9bf84e6ed9204838b8d2a3dc9"
+    },
+    "8719745157": {
+      "targetSeriesKey": "[\"opendota\",\"1072296\"]",
+      "availableAt": "2026-03-08T03:44:15+00:00",
+      "serverBuild": "6719",
+      "reviewedSourceSeriesMaps": [
+        "8719654720",
+        "8719745157"
+      ],
+      "nativeSourceSeriesIds": [
+        "1071931"
+      ],
+      "sourceReceiptSha256": "fa651116d462d19ee6df98b397acdc48c6b0627ba56e1f5772ff71edb715a031"
+    },
+    "8732455100": {
+      "targetSeriesKeys": [
+        "[\"opendota\",\"1078097\"]",
+        "[\"opendota\",\"1078248\"]"
+      ],
+      "availableAt": "2026-03-17T20:56:29+00:00",
+      "serverBuild": "6725",
+      "reviewedSourceSeriesMaps": [
+        "8732455100",
+        "8732516516"
+      ],
+      "nativeSourceSeriesIds": [
+        "1075535"
+      ],
+      "sourceReceiptSha256": "f30c26d4007e103db4895a14f8a689238f9658051ec18ce1e81c329fb3eecf8d"
+    },
+    "8736709181": {
+      "targetSeriesKeys": [
+        "[\"opendota\",\"1078175\"]"
+      ],
+      "availableAt": "2026-03-22T03:19:33+00:00",
+      "serverBuild": "6725",
+      "reviewedSourceSeriesMaps": [
+        "8736603299",
+        "8736709181"
+      ],
+      "nativeSourceSeriesIds": [
+        "1076722"
+      ],
+      "sourceReceiptSha256": "f7bd9e17a0a41b891991bee63ecf98e98006a0265d2d93f8458642918c4fbb3f"
+    },
+    "8696922169": {
+      "targetSeriesKeys": [
+        "[\"opendota\",\"1066267\"]"
+      ],
+      "availableAt": "2026-02-19T07:45:38+00:00",
+      "serverBuild": "6711",
+      "reviewedSourceSeriesMaps": [
+        "8696899517",
+        "8696922169"
+      ],
+      "nativeSourceSeriesIds": [
+        "1066131"
+      ],
+      "sourceReceiptSha256": "7f80ded9c21c55cb124f3c0373e87a8dfcfeb9e8ec615795330d6683082603ae"
+    },
+    "8699805664": {
+      "targetSeriesKeys": [
+        "[\"opendota\",\"1067332\"]"
+      ],
+      "availableAt": "2026-02-21T10:57:58+00:00",
+      "serverBuild": "6714",
+      "reviewedSourceSeriesMaps": [
+        "8699805664",
+        "8699878726"
+      ],
+      "nativeSourceSeriesIds": [
+        "1066882"
+      ],
+      "sourceReceiptSha256": "bb106c9c6b581a057bc6659426224b826af48a5f17d46e1a37deb85d5a8ca47b"
+    },
+    "8777437242": {
+      "targetSeriesKeys": [
+        "[\"opendota\",\"1088332\"]"
+      ],
+      "availableAt": "2026-04-19T08:13:54+00:00",
+      "serverBuild": "6772",
+      "reviewedSourceSeriesMaps": [
+        "8777377390",
+        "8777437242",
+        "8777501479"
+      ],
+      "nativeSourceSeriesIds": [
+        "1088165"
+      ],
+      "sourceReceiptSha256": "f6d75de584436dd80065f14fcb3bbefc5aa22659682a31cae80055eced3e3f29"
+    }
+  },
+  "excludedLateSource": [
+    "8695719737"
+  ],
+  "independentBoundaries": {
+    "protectedDevelopmentMapCount": 959,
+    "protectedDevelopmentMembershipSha256": "fdb73dbf259a7f67a6109eae3ab63bdad58025a17ab56a36125af2a27a9c9f2a",
+    "mapOverlap": 0,
+    "seriesOverlap": 0,
+    "lastTrainingTargetAt": "2026-04-23T14:55:58+00:00",
+    "checkedIndependentWindows": {
+      "legacyProposal": {
+        "fromInclusive": "2026-11-20T00:00:00.000Z",
+        "untilExclusive": "2026-12-18T00:00:00.000Z"
+      },
+      "januaryProposal": {
+        "fromInclusive": "2027-01-08T00:00:00.000Z",
+        "untilExclusive": "2027-02-02T00:00:00.000Z"
+      }
+    },
+    "independentTargetsAdded": 0
+  },
+  "strictEligibleMaps": 0,
+  "providerRequests": 0,
+  "trainingPerformed": false,
+  "independentTestPerformed": false,
+  "deployable": false
+}

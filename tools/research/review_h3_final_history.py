@@ -243,13 +243,13 @@ def verify_training(read, hashes, queue, revision, result, observations, clocks,
         target_membership = context['state']['membership'][series_key]
         require(series_key not in proposed and target_membership['status'] == 'complete_map_list'
                 and target_membership['sourceMapIds'] == target_ids and len(target_ids) == 2,
-                'Target BO2 is incomplete or already in training')
+                'Target series is incomplete or already in training')
         results = {}
         for target, prior in zip(target_ids, part['allVerifiedLeagues'], strict=True):
             history = [maps[hid] for hid in prior['historyIds']]
             require(coverage(history, maps[target]) == prior, 'Prior map coverage differs')
             updated = coverage([*history, donor], maps[target])
-            require(updated['covered'], 'Candidate does not cover the whole target BO2')
+            require(updated['covered'], 'Candidate does not cover the whole target series')
             results[target] = updated
         selected[sid] = dict(targetSeriesKey=series_key, membership=target_membership,
                              cutoffAt=report['window'][1], historySource=mid, targetCoverage=results)
