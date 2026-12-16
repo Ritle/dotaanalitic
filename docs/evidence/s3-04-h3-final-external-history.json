@@ -1,0 +1,1120 @@
+{
+  "format": "h3-final-external-history-v1",
+  "scope": "previously_exposed_train_only",
+  "queueSha256": "fea823fa4344fef9b1c752e4fc27b465dcf4fa978eea09353b7fe1a22cc14857",
+  "trainingRevisionSha256": "2d5991af1470be6726a5056e6303bd37208ce8aa5cb4f17b415a39fdbfecff66",
+  "trainingWholeSeries": {
+    "maps": 194,
+    "wholeSeries": 92
+  },
+  "series": {
+    "1066267": {
+      "serverBuild": "6711",
+      "window": [
+        "2026-02-19T01:20:18+00:00",
+        "2026-02-19T18:41:58+00:00"
+      ],
+      "missingMap": "8697750242",
+      "missingSignals": [
+        "opposing"
+      ],
+      "indexedMaps": 74,
+      "targetLeagueControls": 24,
+      "externalDrafts": 50,
+      "matchesByTier": {
+        "professional": 4,
+        "excluded": 9
+      },
+      "candidates": [
+        {
+          "matchId": "8696885190",
+          "sourceSeriesId": "1066126",
+          "leagueId": 19054,
+          "leagueName": "Snake Trophy ",
+          "tier": "professional",
+          "matchingPairs": {
+            "opposing": 1
+          },
+          "completedAtUs": "1771482641000000"
+        },
+        {
+          "matchId": "8696893896",
+          "sourceSeriesId": "1066128",
+          "leagueId": 18867,
+          "leagueName": "Ultras Dota Pro League  2025-26",
+          "tier": "excluded",
+          "matchingPairs": {
+            "opposing": 1
+          },
+          "completedAtUs": "1771485388000000"
+        },
+        {
+          "matchId": "8696914213",
+          "sourceSeriesId": "1066126",
+          "leagueId": 19054,
+          "leagueName": "Snake Trophy ",
+          "tier": "professional",
+          "matchingPairs": {
+            "opposing": 1
+          },
+          "completedAtUs": "1771486250000000"
+        },
+        {
+          "matchId": "8696922169",
+          "sourceSeriesId": "1066131",
+          "leagueId": 18959,
+          "leagueName": "Destiny League",
+          "tier": "excluded",
+          "matchingPairs": {
+            "opposing": 1
+          },
+          "completedAtUs": "1771486424000000"
+        },
+        {
+          "matchId": "8696929364",
+          "sourceSeriesId": "1066134",
+          "leagueId": 18865,
+          "leagueName": "EPL World Series: Southeast Asia 2025-2026 Season ",
+          "tier": "excluded",
+          "matchingPairs": {
+            "opposing": 1
+          },
+          "completedAtUs": "1771487889000000"
+        },
+        {
+          "matchId": "8696959871",
+          "sourceSeriesId": "1066137",
+          "leagueId": 18959,
+          "leagueName": "Destiny League",
+          "tier": "excluded",
+          "matchingPairs": {
+            "opposing": 1
+          },
+          "completedAtUs": "1771489638000000"
+        },
+        {
+          "matchId": "8696952844",
+          "sourceSeriesId": "1066126",
+          "leagueId": 19054,
+          "leagueName": "Snake Trophy ",
+          "tier": "professional",
+          "matchingPairs": {
+            "opposing": 1
+          },
+          "completedAtUs": "1771490221000000"
+        },
+        {
+          "matchId": "8697168954",
+          "sourceSeriesId": "1066157",
+          "leagueId": 19322,
+          "leagueName": "CCT Dota 2 Season 2 Series 7",
+          "tier": "excluded",
+          "matchingPairs": {
+            "opposing": 1
+          },
+          "completedAtUs": "1771504393000000"
+        },
+        {
+          "matchId": "8697212339",
+          "sourceSeriesId": "1066158",
+          "leagueId": 18959,
+          "leagueName": "Destiny League",
+          "tier": "excluded",
+          "matchingPairs": {
+            "opposing": 1
+          },
+          "completedAtUs": "1771506847000000"
+        },
+        {
+          "matchId": "8697226822",
+          "sourceSeriesId": "1066166",
+          "leagueId": 18941,
+          "leagueName": "EPL Championship 2025-2026",
+          "tier": "professional",
+          "matchingPairs": {
+            "opposing": 1
+          },
+          "completedAtUs": "1771508486000000"
+        },
+        {
+          "matchId": "8697425941",
+          "sourceSeriesId": "1066200",
+          "leagueId": 18959,
+          "leagueName": "Destiny League",
+          "tier": "excluded",
+          "matchingPairs": {
+            "opposing": 1
+          },
+          "completedAtUs": "1771516521000000"
+        },
+        {
+          "matchId": "8697389555",
+          "sourceSeriesId": "1066190",
+          "leagueId": 19322,
+          "leagueName": "CCT Dota 2 Season 2 Series 7",
+          "tier": "excluded",
+          "matchingPairs": {
+            "opposing": 1
+          },
+          "completedAtUs": "1771517513000000"
+        },
+        {
+          "matchId": "8697522678",
+          "sourceSeriesId": "1066200",
+          "leagueId": 18959,
+          "leagueName": "Destiny League",
+          "tier": "excluded",
+          "matchingPairs": {
+            "opposing": 2
+          },
+          "completedAtUs": "1771520618000000"
+        }
+      ],
+      "clockScreen": {
+        "8696885190": {
+          "status": "late",
+          "readyAt": "2026-02-20T04:17:30+00:00",
+          "parsedDateTime": 1771561048,
+          "statsDateTime": 1771561050,
+          "fetchedAt": "2026-12-15T23:58:00.210Z"
+        },
+        "8696914213": {
+          "status": "late",
+          "readyAt": "2026-02-20T04:17:46+00:00",
+          "parsedDateTime": 1771561062,
+          "statsDateTime": 1771561066,
+          "fetchedAt": "2026-12-15T23:58:00.210Z"
+        },
+        "8696952844": {
+          "status": "late",
+          "readyAt": "2026-02-20T04:16:01+00:00",
+          "parsedDateTime": 1771560957,
+          "statsDateTime": 1771560961,
+          "fetchedAt": "2026-12-15T23:58:00.210Z"
+        },
+        "8697226822": {
+          "status": "late",
+          "readyAt": "2026-02-21T04:17:27+00:00",
+          "parsedDateTime": 1771647443,
+          "statsDateTime": 1771647447,
+          "fetchedAt": "2026-12-15T23:58:00.210Z"
+        },
+        "8696929364": {
+          "status": "late",
+          "readyAt": "2026-02-20T04:17:48+00:00",
+          "parsedDateTime": 1771561064,
+          "statsDateTime": 1771561068,
+          "fetchedAt": "2026-12-15T23:59:46.735Z"
+        },
+        "8697168954": {
+          "status": "late",
+          "readyAt": "2026-02-20T02:04:52+00:00",
+          "parsedDateTime": 1771553089,
+          "statsDateTime": 1771553092,
+          "fetchedAt": "2026-12-15T23:59:46.735Z"
+        },
+        "8697389555": {
+          "status": "late",
+          "readyAt": "2026-02-20T02:05:32+00:00",
+          "parsedDateTime": 1771553126,
+          "statsDateTime": 1771553132,
+          "fetchedAt": "2026-12-15T23:59:46.735Z"
+        },
+        "8696893896": {
+          "status": "timely",
+          "readyAt": "2026-02-19T07:39:12+00:00",
+          "parsedDateTime": 1771486747,
+          "statsDateTime": 1771486752,
+          "fetchedAt": "2026-12-16T00:02:50.661Z"
+        },
+        "8696922169": {
+          "status": "timely",
+          "readyAt": "2026-02-19T07:45:38+00:00",
+          "parsedDateTime": 1771487135,
+          "statsDateTime": 1771487138,
+          "fetchedAt": "2026-12-16T00:02:50.661Z"
+        },
+        "8696959871": {
+          "status": "timely",
+          "readyAt": "2026-02-19T08:43:17+00:00",
+          "parsedDateTime": 1771490595,
+          "statsDateTime": 1771490597,
+          "fetchedAt": "2026-12-16T00:02:50.661Z"
+        },
+        "8697212339": {
+          "status": "missing",
+          "readyAt": null,
+          "parsedDateTime": null,
+          "statsDateTime": null,
+          "fetchedAt": "2026-12-16T00:02:50.661Z"
+        },
+        "8697425941": {
+          "status": "timely",
+          "readyAt": "2026-02-19T16:10:42+00:00",
+          "parsedDateTime": 1771517441,
+          "statsDateTime": 1771517442,
+          "fetchedAt": "2026-12-16T00:02:50.661Z"
+        },
+        "8697522678": {
+          "status": "timely",
+          "readyAt": "2026-02-19T17:14:19+00:00",
+          "parsedDateTime": 1771521258,
+          "statsDateTime": 1771521259,
+          "fetchedAt": "2026-12-16T00:02:50.661Z"
+        }
+      },
+      "clockCounts": {
+        "late": 7,
+        "timely": 5,
+        "missing": 1
+      }
+    },
+    "1067332": {
+      "serverBuild": "6714",
+      "window": [
+        "2026-02-21T00:20:25+00:00",
+        "2026-02-22T10:25:34+00:00"
+      ],
+      "missingMap": "8701415358",
+      "missingSignals": [
+        "radiantAlly"
+      ],
+      "indexedMaps": 97,
+      "targetLeagueControls": 9,
+      "externalDrafts": 88,
+      "matchesByTier": {
+        "excluded": 2,
+        "professional": 4
+      },
+      "candidates": [
+        {
+          "matchId": "8699514492",
+          "sourceSeriesId": "1066832",
+          "leagueId": 18865,
+          "leagueName": "EPL World Series: Southeast Asia 2025-2026 Season ",
+          "tier": "excluded",
+          "matchingPairs": {
+            "radiantAlly": 1
+          },
+          "completedAtUs": "1771654009000000"
+        },
+        {
+          "matchId": "8699805664",
+          "sourceSeriesId": "1066882",
+          "leagueId": 18941,
+          "leagueName": "EPL Championship 2025-2026",
+          "tier": "professional",
+          "matchingPairs": {
+            "radiantAlly": 1
+          },
+          "completedAtUs": "1771669978000000"
+        },
+        {
+          "matchId": "8700030497",
+          "sourceSeriesId": "1066933",
+          "leagueId": 18867,
+          "leagueName": "Ultras Dota Pro League  2025-26",
+          "tier": "excluded",
+          "matchingPairs": {
+            "radiantAlly": 3
+          },
+          "completedAtUs": "1771682601000000"
+        },
+        {
+          "matchId": "8700143736",
+          "sourceSeriesId": "1066968",
+          "leagueId": 16251,
+          "leagueName": "Party To Play league",
+          "tier": "professional",
+          "matchingPairs": {
+            "radiantAlly": 1
+          },
+          "completedAtUs": "1771684570000000"
+        },
+        {
+          "matchId": "8700226427",
+          "sourceSeriesId": "1066995",
+          "leagueId": 16251,
+          "leagueName": "Party To Play league",
+          "tier": "professional",
+          "matchingPairs": {
+            "radiantAlly": 1
+          },
+          "completedAtUs": "1771687843000000"
+        },
+        {
+          "matchId": "8700448186",
+          "sourceSeriesId": "1067017",
+          "leagueId": 18941,
+          "leagueName": "EPL Championship 2025-2026",
+          "tier": "professional",
+          "matchingPairs": {
+            "radiantAlly": 1
+          },
+          "completedAtUs": "1771696372000000"
+        }
+      ],
+      "clockScreen": {
+        "8699805664": {
+          "status": "timely",
+          "readyAt": "2026-02-21T10:57:58+00:00",
+          "parsedDateTime": 1771671474,
+          "statsDateTime": 1771671478,
+          "fetchedAt": "2026-12-15T23:58:02.086Z"
+        },
+        "8700143736": {
+          "status": "late",
+          "readyAt": "2026-02-27T18:11:59+00:00",
+          "parsedDateTime": 1772215917,
+          "statsDateTime": 1772215919,
+          "fetchedAt": "2026-12-15T23:58:02.086Z"
+        },
+        "8700226427": {
+          "status": "late",
+          "readyAt": "2026-02-27T18:05:58+00:00",
+          "parsedDateTime": 1772215555,
+          "statsDateTime": 1772215558,
+          "fetchedAt": "2026-12-15T23:58:02.086Z"
+        },
+        "8700448186": {
+          "status": "timely",
+          "readyAt": "2026-02-21T18:17:50+00:00",
+          "parsedDateTime": 1771697867,
+          "statsDateTime": 1771697870,
+          "fetchedAt": "2026-12-15T23:58:02.086Z"
+        }
+      },
+      "clockCounts": {
+        "timely": 2,
+        "late": 2
+      }
+    },
+    "1088332": {
+      "serverBuild": "6772",
+      "window": [
+        "2026-04-17T20:40:16+00:00",
+        "2026-04-19T12:43:15+00:00"
+      ],
+      "missingMap": "8777955132",
+      "missingSignals": [
+        "direAlly"
+      ],
+      "indexedMaps": 123,
+      "targetLeagueControls": 30,
+      "externalDrafts": 93,
+      "matchesByTier": {
+        "excluded": 3,
+        "professional": 5
+      },
+      "candidates": [
+        {
+          "matchId": "8776550821",
+          "sourceSeriesId": "1087908",
+          "leagueId": 18867,
+          "leagueName": "Ultras Dota Pro League  2025-26",
+          "tier": "excluded",
+          "matchingPairs": {
+            "direAlly": 1
+          },
+          "completedAtUs": "1776527387000000"
+        },
+        {
+          "matchId": "8776734370",
+          "sourceSeriesId": "1086982",
+          "leagueId": 18866,
+          "leagueName": "European Pro League  2025-2026 Season",
+          "tier": "excluded",
+          "matchingPairs": {
+            "direAlly": 1
+          },
+          "completedAtUs": "1776534773000000"
+        },
+        {
+          "matchId": "8777437242",
+          "sourceSeriesId": "1088165",
+          "leagueId": 19575,
+          "leagueName": "ESL challenger China powered By ACL",
+          "tier": "professional",
+          "matchingPairs": {
+            "direAlly": 1
+          },
+          "completedAtUs": "1776584452000000"
+        },
+        {
+          "matchId": "8777501479",
+          "sourceSeriesId": "1088165",
+          "leagueId": 19575,
+          "leagueName": "ESL challenger China powered By ACL",
+          "tier": "professional",
+          "matchingPairs": {
+            "direAlly": 1
+          },
+          "completedAtUs": "1776587229000000"
+        },
+        {
+          "matchId": "8777547487",
+          "sourceSeriesId": "1088218",
+          "leagueId": 18867,
+          "leagueName": "Ultras Dota Pro League  2025-26",
+          "tier": "excluded",
+          "matchingPairs": {
+            "direAlly": 1
+          },
+          "completedAtUs": "1776590720000000"
+        },
+        {
+          "matchId": "8777641706",
+          "sourceSeriesId": "1088219",
+          "leagueId": 19532,
+          "leagueName": "DreamLeague Division 2 Season 4",
+          "tier": "professional",
+          "matchingPairs": {
+            "direAlly": 1
+          },
+          "completedAtUs": "1776594354000000"
+        },
+        {
+          "matchId": "8777683026",
+          "sourceSeriesId": "1088217",
+          "leagueId": 19532,
+          "leagueName": "DreamLeague Division 2 Season 4",
+          "tier": "professional",
+          "matchingPairs": {
+            "direAlly": 1
+          },
+          "completedAtUs": "1776597757000000"
+        },
+        {
+          "matchId": "8777767528",
+          "sourceSeriesId": "1088298",
+          "leagueId": 19532,
+          "leagueName": "DreamLeague Division 2 Season 4",
+          "tier": "professional",
+          "matchingPairs": {
+            "direAlly": 1
+          },
+          "completedAtUs": "1776601890000000"
+        }
+      ],
+      "clockScreen": {
+        "8777437242": {
+          "status": "timely",
+          "readyAt": "2026-04-19T08:13:54+00:00",
+          "parsedDateTime": 1776586430,
+          "statsDateTime": 1776586434,
+          "fetchedAt": "2026-12-15T23:58:03.992Z"
+        },
+        "8777501479": {
+          "status": "timely",
+          "readyAt": "2026-04-19T08:58:01+00:00",
+          "parsedDateTime": 1776589079,
+          "statsDateTime": 1776589081,
+          "fetchedAt": "2026-12-15T23:58:03.992Z"
+        },
+        "8777641706": {
+          "status": "late",
+          "readyAt": "2026-04-19T14:56:26+00:00",
+          "parsedDateTime": 1776610584,
+          "statsDateTime": 1776610586,
+          "fetchedAt": "2026-12-15T23:58:03.992Z"
+        },
+        "8777683026": {
+          "status": "late",
+          "readyAt": "2026-04-19T17:44:37+00:00",
+          "parsedDateTime": 1776620674,
+          "statsDateTime": 1776620677,
+          "fetchedAt": "2026-12-15T23:58:03.992Z"
+        },
+        "8777767528": {
+          "status": "late",
+          "readyAt": "2026-04-19T17:44:45+00:00",
+          "parsedDateTime": 1776620681,
+          "statsDateTime": 1776620685,
+          "fetchedAt": "2026-12-15T23:58:03.992Z"
+        }
+      },
+      "clockCounts": {
+        "timely": 2,
+        "late": 3
+      }
+    },
+    "1068145": {
+      "serverBuild": "6715",
+      "window": [
+        "2026-02-24T01:20:19+00:00",
+        "2026-02-24T17:10:00+00:00"
+      ],
+      "missingMap": "8704911047",
+      "missingSignals": [
+        "radiantAlly",
+        "direAlly"
+      ],
+      "indexedMaps": 52,
+      "targetLeagueControls": 5,
+      "externalDrafts": 47,
+      "matchesByTier": {
+        "professional": 5,
+        "excluded": 5
+      },
+      "candidates": [
+        {
+          "matchId": "8704114762",
+          "sourceSeriesId": "1068048",
+          "leagueId": 19054,
+          "leagueName": "Snake Trophy ",
+          "tier": "professional",
+          "matchingPairs": {
+            "radiantAlly": 1
+          },
+          "completedAtUs": "1771908806000000"
+        },
+        {
+          "matchId": "8704266720",
+          "sourceSeriesId": "1068062",
+          "leagueId": 18959,
+          "leagueName": "Destiny League",
+          "tier": "excluded",
+          "matchingPairs": {
+            "radiantAlly": 1
+          },
+          "completedAtUs": "1771922606000000"
+        },
+        {
+          "matchId": "8704294662",
+          "sourceSeriesId": "1063861",
+          "leagueId": 19054,
+          "leagueName": "Snake Trophy ",
+          "tier": "professional",
+          "matchingPairs": {
+            "radiantAlly": 1
+          },
+          "completedAtUs": "1771924895000000"
+        },
+        {
+          "matchId": "8704381351",
+          "sourceSeriesId": "1068083",
+          "leagueId": 18867,
+          "leagueName": "Ultras Dota Pro League  2025-26",
+          "tier": "excluded",
+          "matchingPairs": {
+            "direAlly": 1
+          },
+          "completedAtUs": "1771931744000000"
+        },
+        {
+          "matchId": "8704407765",
+          "sourceSeriesId": "1068088",
+          "leagueId": 18959,
+          "leagueName": "Destiny League",
+          "tier": "excluded",
+          "matchingPairs": {
+            "direAlly": 1
+          },
+          "completedAtUs": "1771932228000000"
+        },
+        {
+          "matchId": "8704491204",
+          "sourceSeriesId": "1068088",
+          "leagueId": 18959,
+          "leagueName": "Destiny League",
+          "tier": "excluded",
+          "matchingPairs": {
+            "direAlly": 1
+          },
+          "completedAtUs": "1771936928000000"
+        },
+        {
+          "matchId": "8704474292",
+          "sourceSeriesId": "1068092",
+          "leagueId": 16251,
+          "leagueName": "Party To Play league",
+          "tier": "professional",
+          "matchingPairs": {
+            "direAlly": 1
+          },
+          "completedAtUs": "1771937161000000"
+        },
+        {
+          "matchId": "8704551175",
+          "sourceSeriesId": "1068100",
+          "leagueId": 18941,
+          "leagueName": "EPL Championship 2025-2026",
+          "tier": "professional",
+          "matchingPairs": {
+            "radiantAlly": 1
+          },
+          "completedAtUs": "1771940557000000"
+        },
+        {
+          "matchId": "8704626671",
+          "sourceSeriesId": "1068098",
+          "leagueId": 18867,
+          "leagueName": "Ultras Dota Pro League  2025-26",
+          "tier": "excluded",
+          "matchingPairs": {
+            "radiantAlly": 1
+          },
+          "completedAtUs": "1771941834000000"
+        },
+        {
+          "matchId": "8704824373",
+          "sourceSeriesId": "1068136",
+          "leagueId": 18941,
+          "leagueName": "EPL Championship 2025-2026",
+          "tier": "professional",
+          "matchingPairs": {
+            "radiantAlly": 1
+          },
+          "completedAtUs": "1771950766000000"
+        }
+      ],
+      "clockScreen": {
+        "8704114762": {
+          "status": "timely",
+          "readyAt": "2026-02-24T08:12:21+00:00",
+          "parsedDateTime": 1771920737,
+          "statsDateTime": 1771920741,
+          "fetchedAt": "2026-12-16T00:00:56.649Z"
+        },
+        "8704294662": {
+          "status": "late",
+          "readyAt": "2026-02-25T08:10:44+00:00",
+          "parsedDateTime": 1772007040,
+          "statsDateTime": 1772007044,
+          "fetchedAt": "2026-12-16T00:00:56.649Z"
+        },
+        "8704474292": {
+          "status": "late",
+          "readyAt": "2026-02-27T03:19:12+00:00",
+          "parsedDateTime": 1772162348,
+          "statsDateTime": 1772162352,
+          "fetchedAt": "2026-12-16T00:00:56.649Z"
+        },
+        "8704551175": {
+          "status": "late",
+          "readyAt": "2026-02-25T08:07:32+00:00",
+          "parsedDateTime": 1772006847,
+          "statsDateTime": 1772006852,
+          "fetchedAt": "2026-12-16T00:00:56.649Z"
+        },
+        "8704824373": {
+          "status": "late",
+          "readyAt": "2026-02-25T08:08:15+00:00",
+          "parsedDateTime": 1772006893,
+          "statsDateTime": 1772006895,
+          "fetchedAt": "2026-12-16T00:00:56.649Z"
+        },
+        "8704381351": {
+          "status": "timely",
+          "readyAt": "2026-02-24T11:38:18+00:00",
+          "parsedDateTime": 1771933093,
+          "statsDateTime": 1771933098,
+          "fetchedAt": "2026-12-16T00:00:58.690Z"
+        },
+        "8704407765": {
+          "status": "timely",
+          "readyAt": "2026-02-24T11:37:32+00:00",
+          "parsedDateTime": 1771933050,
+          "statsDateTime": 1771933052,
+          "fetchedAt": "2026-12-16T00:00:58.690Z"
+        },
+        "8704491204": {
+          "status": "timely",
+          "readyAt": "2026-02-24T12:53:38+00:00",
+          "parsedDateTime": 1771937617,
+          "statsDateTime": 1771937618,
+          "fetchedAt": "2026-12-16T00:00:58.690Z"
+        }
+      },
+      "clockCounts": {
+        "timely": 4,
+        "late": 4
+      }
+    }
+  },
+  "targetSeries": {
+    "1066267": {
+      "targetSeriesKey": "[\"opendota\",\"1066267\"]",
+      "membership": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1066267",
+        "nodeId": 36,
+        "bestOf": 2,
+        "sourceMapIds": [
+          "8697681037",
+          "8697750242"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      },
+      "cutoffAt": "2026-02-19T18:41:58+00:00",
+      "historySource": "8696922169",
+      "targetCoverage": {
+        "8697681037": {
+          "historyIds": [
+            "8697151353",
+            "8697154213",
+            "8697171723",
+            "8697361675",
+            "8696922169"
+          ],
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 4
+          },
+          "heroesWithKills": [
+            3,
+            2
+          ],
+          "covered": true
+        },
+        "8697750242": {
+          "historyIds": [
+            "8697151353",
+            "8697154213",
+            "8697171723",
+            "8697361675",
+            "8696922169"
+          ],
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 3,
+            "opposing": 1
+          },
+          "heroesWithKills": [
+            3,
+            4
+          ],
+          "covered": true
+        }
+      }
+    },
+    "1067332": {
+      "targetSeriesKey": "[\"opendota\",\"1067332\"]",
+      "membership": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1067332",
+        "nodeId": 76,
+        "bestOf": 3,
+        "sourceMapIds": [
+          "8701415358",
+          "8701495156"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      },
+      "cutoffAt": "2026-02-22T10:25:34+00:00",
+      "historySource": "8699805664",
+      "targetCoverage": {
+        "8701415358": {
+          "historyIds": [
+            "8699819713",
+            "8699897894",
+            "8700062110",
+            "8700287136",
+            "8700717009",
+            "8699805664"
+          ],
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 3
+          },
+          "heroesWithKills": [
+            4,
+            3
+          ],
+          "covered": true
+        },
+        "8701495156": {
+          "historyIds": [
+            "8699819713",
+            "8699897894",
+            "8700062110",
+            "8700287136",
+            "8700717009",
+            "8699805664"
+          ],
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 2,
+            "opposing": 4
+          },
+          "heroesWithKills": [
+            2,
+            5
+          ],
+          "covered": true
+        }
+      }
+    },
+    "1088332": {
+      "targetSeriesKey": "[\"opendota\",\"1088332\"]",
+      "membership": {
+        "status": "complete_map_list",
+        "valveSeriesId": "1088332",
+        "nodeId": 28,
+        "bestOf": 3,
+        "sourceMapIds": [
+          "8777838108",
+          "8777955132"
+        ],
+        "missingFromLocal": [],
+        "extraLocal": []
+      },
+      "cutoffAt": "2026-04-19T12:43:15+00:00",
+      "historySource": "8777437242",
+      "targetCoverage": {
+        "8777838108": {
+          "historyIds": [
+            "8776094912",
+            "8776170934",
+            "8776236178",
+            "8776238601",
+            "8776302295",
+            "8776345901",
+            "8776484403",
+            "8776583882",
+            "8776664516",
+            "8776679266",
+            "8777437242"
+          ],
+          "pairs": {
+            "radiantAlly": 1,
+            "direAlly": 1,
+            "opposing": 4
+          },
+          "heroesWithKills": [
+            3,
+            4
+          ],
+          "covered": true
+        },
+        "8777955132": {
+          "historyIds": [
+            "8776094912",
+            "8776170934",
+            "8776236178",
+            "8776238601",
+            "8776302295",
+            "8776345901",
+            "8776484403",
+            "8776583882",
+            "8776664516",
+            "8776679266",
+            "8777437242"
+          ],
+          "pairs": {
+            "radiantAlly": 5,
+            "direAlly": 1,
+            "opposing": 5
+          },
+          "heroesWithKills": [
+            5,
+            4
+          ],
+          "covered": true
+        }
+      }
+    }
+  },
+  "verifiedSources": {
+    "8696922169": {
+      "membership": {
+        "status": "complete_map_list",
+        "verification": "valve_series_info_map_results_and_published_score",
+        "valveSeriesId": "1066131",
+        "bestOf": 3,
+        "sourceMapIds": [
+          "8696899517",
+          "8696922169"
+        ],
+        "teamIds": [
+          9768002,
+          9425656
+        ],
+        "score": [
+          2,
+          0
+        ],
+        "publishedSources": [
+          "https://destiny-league.com/match/108/",
+          "https://hawk.live/dota-2/matches/destiny-league-2026-season-36/lsg-vs-lunar-vibes"
+        ]
+      },
+      "serverBuild": "6711",
+      "openDotaTier": "excluded",
+      "processing": {
+        "status": "timely",
+        "readyAt": "2026-02-19T07:45:38+00:00",
+        "parsedDateTime": 1771487135,
+        "statsDateTime": 1771487138,
+        "fetchedAt": "2026-12-16T00:02:50.661Z"
+      },
+      "receiptSha256": "7f80ded9c21c55cb124f3c0373e87a8dfcfeb9e8ec615795330d6683082603ae",
+      "use": "history_features"
+    },
+    "8699805664": {
+      "membership": {
+        "status": "complete_map_list",
+        "verification": "valve_series_info_map_results_and_published_score",
+        "valveSeriesId": "1066882",
+        "bestOf": 3,
+        "sourceMapIds": [
+          "8699805664",
+          "8699878726"
+        ],
+        "teamIds": [
+          9928636,
+          10028056
+        ],
+        "score": [
+          2,
+          0
+        ],
+        "publishedSources": [
+          "https://liquipedia.net/dota2/EPL/Championship/2",
+          "https://www.sofascore.com/esports/match/alohasquad-team-lynx/vkFisDUpj"
+        ]
+      },
+      "serverBuild": "6714",
+      "openDotaTier": "professional",
+      "processing": {
+        "status": "timely",
+        "readyAt": "2026-02-21T10:57:58+00:00",
+        "parsedDateTime": 1771671474,
+        "statsDateTime": 1771671478,
+        "fetchedAt": "2026-12-15T23:58:02.086Z"
+      },
+      "receiptSha256": "bb106c9c6b581a057bc6659426224b826af48a5f17d46e1a37deb85d5a8ca47b",
+      "use": "history_features"
+    },
+    "8777437242": {
+      "membership": {
+        "status": "complete_map_list",
+        "verification": "valve_series_info_map_results_and_published_score",
+        "valveSeriesId": "1088165",
+        "bestOf": 3,
+        "sourceMapIds": [
+          "8777377390",
+          "8777437242",
+          "8777501479"
+        ],
+        "teamIds": [
+          5017210,
+          10108166
+        ],
+        "score": [
+          2,
+          1
+        ],
+        "publishedSources": [
+          "https://liquipedia.net/dota2/Team_Resilience/Played_Matches",
+          "https://zum.gg/en/dota2/matches/esl-challenger-china-powered-by-acl/mideng-dreamer-vs-team-resilience"
+        ]
+      },
+      "serverBuild": "6772",
+      "openDotaTier": "professional",
+      "processing": {
+        "status": "timely",
+        "readyAt": "2026-04-19T08:13:54+00:00",
+        "parsedDateTime": 1776586430,
+        "statsDateTime": 1776586434,
+        "fetchedAt": "2026-12-15T23:58:03.992Z"
+      },
+      "receiptSha256": "f6d75de584436dd80065f14fcb3bbefc5aa22659682a31cae80055eced3e3f29",
+      "use": "history_features"
+    }
+  },
+  "reserveConflicts": {
+    "8704114762": {
+      "serverBuild": "6715",
+      "sourceMapIds": [
+        "8704087144",
+        "8704114762"
+      ],
+      "publishedScore": [
+        1,
+        2
+      ],
+      "publishedResult": "https://axioma.gg/en/event/9158/matches",
+      "reason": "incomplete_source_map_list"
+    },
+    "8704381351": {
+      "serverBuild": "6715",
+      "sourceMapIds": [
+        "8704381351",
+        "8704444184"
+      ],
+      "publishedScore": [
+        1,
+        2
+      ],
+      "publishedResult": "https://hawk.live/dota-2/matches/ultras-dota-pro-league-2025-2026-season-51/la-passion-vs-eye-gaming-3",
+      "reason": "incomplete_source_map_list"
+    }
+  },
+  "possibleTrainingRevision": {
+    "maps": 200,
+    "wholeSeries": 95
+  },
+  "independentBoundaries": {
+    "protectedDevelopmentMapCount": 959,
+    "protectedDevelopmentMembershipSha256": "fdb73dbf259a7f67a6109eae3ab63bdad58025a17ab56a36125af2a27a9c9f2a",
+    "mapOverlap": 0,
+    "seriesOverlap": 0,
+    "lastTrainingTargetAt": "2026-04-23T14:55:58+00:00",
+    "checkedIndependentWindows": {
+      "legacyProposal": {
+        "fromInclusive": "2026-11-20T00:00:00.000Z",
+        "untilExclusive": "2026-12-18T00:00:00.000Z"
+      },
+      "januaryProposal": {
+        "fromInclusive": "2027-01-08T00:00:00.000Z",
+        "untilExclusive": "2027-02-02T00:00:00.000Z"
+      }
+    },
+    "independentTargetsAdded": 0
+  },
+  "receiptSha256": {
+    "explorer-6711-index.json": "2cb4cde1190941c3e8827aa455516c3fe1e9bf1f908fc91c7eac78ca0d85fe68",
+    "explorer-6711-drafts.json": "9ab788334fae9f8251741f0c618b6b7f4d7f4bc1bd9207f7aea76602d91fcd69",
+    "explorer-6714-index.json": "db0592166be57ca28f4140eb8d33deda11f664141b76f482a8ba4dc892a3e070",
+    "explorer-6714-drafts.json": "652a23d00b9bead2e75d95bb1668bd18d7a6f0f2e232696dfd2367810577471a",
+    "explorer-6772-index.json": "97ee6332f59ef31d32c300c01662f29b4c430ce5923dbc58b7c97e78ce0bdab2",
+    "explorer-6772-drafts.json": "16c7bfcc3c05225a6be7dd33cc11b029a4228216fb62dd40989be1f6c2735ad8",
+    "explorer-6715-index.json": "ce7b61b7cc1f56ef0441b4bea90121d18bc30d2c2d651a8f11b6a20ce3abf87b",
+    "explorer-6715-drafts.json": "5ccfadf48bd895ae30631c86c30013cf996212266d81f4724b7861d2b5f8235f",
+    "stratz-6711.json": "d35bd229c5bb4c5f6882b292d63dfddf2e587e582676cfe2a54e58bac782aa05",
+    "stratz-6711-verified-events.json": "884f03f334e7f157d99a176b98f41740659ab2e7d0c1be7cbd04c1ce3c957114",
+    "stratz-6711-other.json": "846bc4ce5cb25407a5e6ce9abf0a591d371c029fb39ed58897a81f4f6a98d112",
+    "stratz-6714.json": "e667532efc6edbd4be28a7693a658229899d10ca343200d5ed041c79350c81ce",
+    "stratz-6772.json": "e82ada6c7ed7ea9065a1c75774cc10a3faf61b19daace9b2d98cd455403f0042",
+    "stratz-6715.json": "93a8474d38a61749bc7adac921091cff402f893b2066ebfc8d15b8277cd3b63b",
+    "stratz-6715-other-dire.json": "e7fd4e3f7ff0e1de17dfcb8fdba2bc87a37f5511086620afef75a2656a362aea",
+    "explorer-reserve-members.json": "18535e57d6500d896af87a85067fda32eceb39735211d6309a8913b3fad85548",
+    "od-8704114762.json": "e8c412450a4a4950698196ff1837d39d6a43cc4c354adc2e5da25feaecb60024",
+    "replay-8704114762.json": "71598477dca17e1c5fb8901ee747eddb45474fbf3e0e94cb40324763356ad986",
+    "valve-19054.json": "e845f52cd45a88ec7daa3a824d09aa966ff5480b34f9f13135d0fda34432a44d",
+    "od-8704381351.json": "b0d3068bb9b778b715ceb6ebf7a4093eac8fae202e100db0cd1d841094fd2467",
+    "replay-8704381351.json": "41d68b6f0d73361511a70fefa810d518f38ae5aff30b4b7c098259c83fbfca14",
+    "valve-18867.json": "dd3f55aca0359325626acbc267a74f8b5fef6acba748a1dfd44746f5b969caf0",
+    "od-8696922169.json": "7f80ded9c21c55cb124f3c0373e87a8dfcfeb9e8ec615795330d6683082603ae",
+    "replay-8696922169.json": "51eca0482b5499a075324162fb81a5a6b40ad28cd0889a0b86c0356a61d0983c",
+    "valve-18959.json": "3a72692ad7780fcd6b20c724b42bc86da6a8c3c6b1fb4b2c7a24d1e93a580e94",
+    "od-8696899517.json": "c9ee4c77bceaab1ea4e741bdce18edc61abdf221fde969407e0888c6aa169ae7",
+    "od-8699805664.json": "bb106c9c6b581a057bc6659426224b826af48a5f17d46e1a37deb85d5a8ca47b",
+    "replay-8699805664.json": "a9b7fdde3d6e979b2b0f82a1bc0543570ce4e3887208ee3d05a1989befd4904b",
+    "valve-18941.json": "4ff752bc42eca73b66ad01d642e46827c581350ee6dda6ccb53e19952a4e08f5",
+    "od-8699878726.json": "fc22c786cfffb1bb299e5da1615582b0788ce56d4a00ea878e1aa8fd69d3016e",
+    "od-8777437242.json": "f6d75de584436dd80065f14fcb3bbefc5aa22659682a31cae80055eced3e3f29",
+    "replay-8777437242.json": "d35b90d7fc038d4aa25f85679d830016ed02c0193121113c8c232b95d8ea33ea",
+    "valve-19575.json": "c813592329553f43daaf6704f43a2032800f9d98361b4949111b09ac11d1964c",
+    "od-8777377390.json": "81902bb324dda664d9ede13a368a2f394d291d84ce6f4404bf113827e3952758",
+    "od-8777501479.json": "5cb17bb9d44a3324ad57420274f4cbe6e6ca252183446266c8cca98d9ac5e490"
+  },
+  "strictEligibleMaps": 0,
+  "trainingPerformed": false,
+  "deployable": false
+}
