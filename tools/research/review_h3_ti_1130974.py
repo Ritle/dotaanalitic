@@ -46,20 +46,25 @@ def history_coverage(targets, donors, clock_evidence):
 
 
 def review_blocked_series(archive_root, provider_root, replay_cache, client_cache, direct_cache, *,
-                          series_id, server_build, target_ids, donor_ids, profile_files, clock_files):
+                          series_id, server_build, target_ids, donor_ids, profile_files, clock_files,
+                          previous=PARENT, clock_roots=None, other_clock_reports=()):
     series_key = json.dumps(['opendota', series_id], separators=(',', ':'))
-    parent, plan, frozen = (read_pinned(*pin) for pin in (PARENT, QUEUE, TABLE))
+    parent, plan, frozen = (read_pinned(*pin) for pin in (previous, QUEUE, TABLE))
     source_pins = PINS.read_bytes()
     require(plan['inputs'][PINS.name] == digest(source_pins) and parent['inputs'][QUEUE[0].name] == QUEUE[1]
-            and plan['verifiedCommon'] == parent['verifiedCommon']
+            and plan['verifiedCommon'] == parent.get('previousCommon', parent['verifiedCommon'])
             and plan['strictEligibleMaps'] == parent['strictEligibleMaps'] == 0, 'Calibration baseline differs')
     pins = json.loads(source_pins)
     sources = {key: read_pinned(archive_root / entry['path'], entry['sha256']) for key, entry in pins.items()
                if key in ('history', 'meta', 'h2', 'refs') or key.startswith('cat-')}
     maps, baseline = index(sources['history']['maps']), index(sources['h2']['rows'])
     meta = index(sources['meta'])
-    frozen_rows = [*frozen['rows'], *plan['addedCalibrationRows']]
+    frozen_rows = [*frozen['rows'], *plan['addedCalibrationRows'], *parent.get('addedCalibrationRows', [])]
+    calibration = [row for row in frozen_rows if row['window'] == 'calibration']
+    verified_common = dict(maps=len(calibration), wholeSeries=len({row['seriesKey'] for row in calibration}))
     require(sources['h2']['independentTest'] is False and sources['h2']['syntheticOnly'] is False
+            and len({row['matchId'] for row in calibration}) == len(calibration)
+            and verified_common == parent['verifiedCommon']
             and all(row['matchId'] not in target_ids and row['seriesKey'] != series_key for row in frozen_rows)
             and all(baseline[mid]['seriesKey'] == series_key and baseline[mid]['nominalWindow'] == 'calibration'
                     and baseline[mid]['pairedEligible'] for mid in target_ids), 'Target cohort differs')
@@ -79,7 +84,7 @@ def review_blocked_series(archive_root, provider_root, replay_cache, client_cach
 
     headers = replay_checks(target_ids + donor_ids, replay_cache, direct_cache, maps, provider_root)
     reused = [mid for mid in target_ids + donor_ids if mid in parent['headers']]
-    require(len(reused) == 2 and all(parent['headers'][mid] == headers[mid] for mid in reused)
+    require(all(parent['headers'][mid] == headers[mid] for mid in reused)
             and all(row['serverBuild'] == server_build for row in headers.values()), 'Observed build or reused receipt differs')
     builds = {mid: row['serverBuild'] for mid, row in {**parent['headers'], **headers}.items()}
     hint = revision_hint(replay_cache, server_build)
@@ -107,17 +112,26 @@ def review_blocked_series(archive_root, provider_root, replay_cache, client_cach
         proof = source_membership(bracket, members[donor['seriesId']], donor['seriesId'], check_score=True)
         require(proof['status'] == 'complete_map_list' and mid in proof['sourceMapIds'] and donor['seriesId'] != series_id
                 and int(donor['completedAtUs']) < cutoff, 'History membership or cutoff differs')
-        receipt = read_pinned(client_cache / f'stratz-{mid}.json', clock_files[mid])
+        root = (clock_roots or {}).get(mid, client_cache)
+        receipt = read_pinned(root / f'stratz-{mid}.json', clock_files[mid])
         clock = clock_row(donor, receipt, earlier=True, league=int(LEAGUE), version=VERSION)
         clock_evidence[mid] = dict(receiptSha256=clock_files[mid], eligibleBeforeSeries=processed_before(clock, cutoff), **clock)
 
-    verified = [maps[mid] for mid in donor_ids]
-    chosen = history_coverage(targets, verified, clock_evidence)
+    donors = [maps[mid] for mid in donor_ids]
+    chosen = history_coverage(targets, donors, clock_evidence)
     start = micros(hint['earliestArchiveAt'])
     pool = [row for row in historical_pool(maps, builds, build=server_build) if start <= int(row['startedAtUs'])]
     _, comparable = inspect_history(first, pool, {})
     same_event = [row for row in comparable if meta[row['matchId']]['leagueId'] == meta[first['matchId']]['leagueId']]
-    all_possible = history_coverage(targets, same_event, clock_evidence)
+    archive_clocks = dict(clock_evidence)
+    for pin in other_clock_reports:
+        extra = read_pinned(*pin)
+        require(extra['inputs'][QUEUE[0].name] == QUEUE[1] and extra['scope'] == plan['scope'],
+                'Archive clock evidence belongs to another cohort')
+        for mid, clock in extra['historicalClocks'].items():
+            require(archive_clocks.setdefault(mid, clock)['receiptSha256'] == clock['receiptSha256'],
+                    'Archive clock receipt differs')
+    all_possible = history_coverage(targets, same_event, archive_clocks)
     require(not all(item['optimistic']['covered'] for item in all_possible['targets'].values()),
             'Archive now supports a whole-series follow-up')
     return dict(format=f'h3-ti-{series_id}-calibration-review-v1', scope=plan['scope'], seriesKey=series_key,
@@ -125,11 +139,11 @@ def review_blocked_series(archive_root, provider_root, replay_cache, client_cach
                 serverBuild=server_build, headers=headers, reusedHeaders=reused, client=client, profileInputs=inputs,
                 providerGameVersion=dict(id=VERSION, name=version['name']), historicalClocks=clock_evidence,
                 chosenHistory=chosen, archiveSearchHint=hint, afterArchiveHint=all_possible,
-                otherEventMapsInArchiveWindow=len(comparable) - len(same_event), verifiedCommon=plan['verifiedCommon'],
+                otherEventMapsInArchiveWindow=len(comparable) - len(same_event), verifiedCommon=verified_common,
                 calibrationMapsAdded=0, strictEligibleMaps=0, trainingPerformed=False, deployable=False,
-                inputs={PARENT[0].name: PARENT[1], QUEUE[0].name: QUEUE[1], TABLE[0].name: TABLE[1],
+                inputs={previous[0].name: previous[1], QUEUE[0].name: QUEUE[1], TABLE[0].name: TABLE[1],
                         name: sha, PINS.name: digest(source_pins), VERSION_SOURCE: VERSION_PINS[VERSION_SOURCE],
-                        **ARCHIVES, **profile_files})
+                        **ARCHIVES, **profile_files, **{path.name: sha for path, sha in other_clock_reports}})
 
 
 def build(archive_root, provider_root, replay_cache, client_cache, direct_cache):
