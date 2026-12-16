@@ -1,0 +1,2760 @@
+{
+  "format": "h3-dreamleague29-validation-extension-v1",
+  "scope": "previously_exposed_development_only",
+  "replacesWindow": "validation",
+  "previousCommon": {
+    "maps": 10,
+    "wholeSeries": 5
+  },
+  "observedSeries": 74,
+  "observedMaps": 175,
+  "completeBracketSeries": 72,
+  "beforeClock": {
+    "maps": 47,
+    "wholeSeries": 20,
+    "queue": [
+      {
+        "seriesKey": "[\"opendota\",\"1097428\"]",
+        "buildHypothesis": "6788",
+        "targetMapIds": [
+          "8810895940",
+          "8810991986",
+          "8811075585"
+        ],
+        "cutoffAtUs": "1778777790000000",
+        "confirmedEarlyIds": [
+          "8809710774",
+          "8809726019",
+          "8809797141",
+          "8810373935"
+        ],
+        "candidateEarlyIds": [
+          "8810452708"
+        ],
+        "headerIds": [],
+        "possibleClockIds": [
+          "8810452708"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 1
+      },
+      {
+        "seriesKey": "[\"opendota\",\"1100890\"]",
+        "buildHypothesis": "6792",
+        "targetMapIds": [
+          "8821954344",
+          "8822088303"
+        ],
+        "cutoffAtUs": "1779530122000000",
+        "confirmedEarlyIds": [
+          "8820791846",
+          "8821342421"
+        ],
+        "candidateEarlyIds": [
+          "8819488294"
+        ],
+        "headerIds": [
+          "8819488294",
+          "8821954344",
+          "8822088303"
+        ],
+        "possibleClockIds": [
+          "8819488294"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 4
+      },
+      {
+        "seriesKey": "[\"opendota\",\"1101120\"]",
+        "buildHypothesis": "6792",
+        "targetMapIds": [
+          "8822520406",
+          "8822593932"
+        ],
+        "cutoffAtUs": "1779555661000000",
+        "confirmedEarlyIds": [
+          "8820791846",
+          "8821342421"
+        ],
+        "candidateEarlyIds": [
+          "8819762321"
+        ],
+        "headerIds": [
+          "8819762321",
+          "8822520406",
+          "8822593932"
+        ],
+        "possibleClockIds": [
+          "8819762321"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 4
+      },
+      {
+        "seriesKey": "[\"opendota\",\"1097797\"]",
+        "buildHypothesis": "6789",
+        "targetMapIds": [
+          "8812138585",
+          "8812233361"
+        ],
+        "cutoffAtUs": "1778864100000000",
+        "confirmedEarlyIds": [
+          "8811618989",
+          "8811687114"
+        ],
+        "candidateEarlyIds": [
+          "8811680490",
+          "8811958377"
+        ],
+        "headerIds": [
+          "8812138585",
+          "8812233361"
+        ],
+        "possibleClockIds": [
+          "8811680490",
+          "8811958377"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 4
+      },
+      {
+        "seriesKey": "[\"opendota\",\"1097097\"]",
+        "buildHypothesis": "6787",
+        "targetMapIds": [
+          "8809536007",
+          "8809634682"
+        ],
+        "cutoffAtUs": "1778685611000000",
+        "confirmedEarlyIds": [
+          "8809303579"
+        ],
+        "candidateEarlyIds": [
+          "8809227928",
+          "8809242493"
+        ],
+        "headerIds": [
+          "8809227928",
+          "8809242493",
+          "8809536007",
+          "8809634682"
+        ],
+        "possibleClockIds": [
+          "8809227928",
+          "8809242493"
+        ],
+        "missingLocatorIds": [],
+        "sourceChecks": 6
+      }
+    ],
+    "exclusions": {
+      "sameEventCoverageGap": 40,
+      "noSingleBuildHypothesis": 5,
+      "aboveTwoDonors": 2
+    },
+    "restoredSeriesGap": {
+      "8811075585": {
+        "reason": "insufficient_history_before_series",
+        "coverage": {
+          "historyIds": [
+            "8809802771",
+            "8810373935",
+            "8809726019",
+            "8809797141",
+            "8809696561",
+            "8809888784",
+            "8809710774"
+          ],
+          "pairs": {
+            "radiantAlly": 0,
+            "direAlly": 3,
+            "opposing": 3
+          },
+          "heroesWithKills": [
+            2,
+            4
+          ],
+          "covered": false
+        }
+      }
+    }
+  },
+  "restoredSeries": {
+    "seriesKey": "[\"opendota\",\"1097428\"]",
+    "historyCutoffAtUs": "1778777790000000",
+    "addedSourceId": "8810452708",
+    "sourceClock": {
+      "receiptSha256": "954fad120d3e591f57a592f8a4d21be6edbf36f58fb94ee73e3a8eb5580bd46e",
+      "parsedDateTime": 1778769959,
+      "statsDateTime": 1778769969,
+      "fetchedAt": "2026-12-16T20:34:45.263Z"
+    },
+    "targetMapIds": [
+      "8810895940",
+      "8810991986",
+      "8811075585"
+    ]
+  },
+  "common": {
+    "maps": 50,
+    "wholeSeries": 21
+  },
+  "newCommonMapIds": [
+    "8810373959",
+    "8810452708",
+    "8810614945",
+    "8810753165",
+    "8810894092",
+    "8810894132",
+    "8810895940",
+    "8810990695",
+    "8810991986",
+    "8811000876",
+    "8811075585",
+    "8813239180",
+    "8813352696",
+    "8813441620",
+    "8814473618",
+    "8814473655",
+    "8814473986",
+    "8814475396",
+    "8814549253",
+    "8814554021",
+    "8814558995",
+    "8814561483",
+    "8814642533",
+    "8814645393",
+    "8814673909",
+    "8814748706",
+    "8814771003",
+    "8814775838",
+    "8814858474",
+    "8814885502",
+    "8814944245",
+    "8814994202",
+    "8815026096",
+    "8815801127",
+    "8815854223",
+    "8823789680",
+    "8823904596",
+    "8824011004",
+    "8824123966",
+    "8824218541"
+  ],
+  "previousCommonInputsChanged": [
+    "8810600432",
+    "8810706519",
+    "8813287573",
+    "8813398413",
+    "8813536582",
+    "8813653439",
+    "8813775647",
+    "8814800807",
+    "8814932055",
+    "8815912139"
+  ],
+  "queue": [
+    {
+      "seriesKey": "[\"opendota\",\"1100890\"]",
+      "buildHypothesis": "6792",
+      "targetMapIds": [
+        "8821954344",
+        "8822088303"
+      ],
+      "cutoffAtUs": "1779530122000000",
+      "confirmedEarlyIds": [
+        "8820791846",
+        "8821342421"
+      ],
+      "candidateEarlyIds": [
+        "8819488294"
+      ],
+      "headerIds": [
+        "8819488294",
+        "8821954344",
+        "8822088303"
+      ],
+      "possibleClockIds": [
+        "8819488294"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 4
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1101120\"]",
+      "buildHypothesis": "6792",
+      "targetMapIds": [
+        "8822520406",
+        "8822593932"
+      ],
+      "cutoffAtUs": "1779555661000000",
+      "confirmedEarlyIds": [
+        "8820791846",
+        "8821342421"
+      ],
+      "candidateEarlyIds": [
+        "8819762321"
+      ],
+      "headerIds": [
+        "8819762321",
+        "8822520406",
+        "8822593932"
+      ],
+      "possibleClockIds": [
+        "8819762321"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 4
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1097797\"]",
+      "buildHypothesis": "6789",
+      "targetMapIds": [
+        "8812138585",
+        "8812233361"
+      ],
+      "cutoffAtUs": "1778864100000000",
+      "confirmedEarlyIds": [
+        "8811618989",
+        "8811687114"
+      ],
+      "candidateEarlyIds": [
+        "8811680490",
+        "8811958377"
+      ],
+      "headerIds": [
+        "8812138585",
+        "8812233361"
+      ],
+      "possibleClockIds": [
+        "8811680490",
+        "8811958377"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 4
+    },
+    {
+      "seriesKey": "[\"opendota\",\"1097097\"]",
+      "buildHypothesis": "6787",
+      "targetMapIds": [
+        "8809536007",
+        "8809634682"
+      ],
+      "cutoffAtUs": "1778685611000000",
+      "confirmedEarlyIds": [
+        "8809303579"
+      ],
+      "candidateEarlyIds": [
+        "8809227928",
+        "8809242493"
+      ],
+      "headerIds": [
+        "8809227928",
+        "8809242493",
+        "8809536007",
+        "8809634682"
+      ],
+      "possibleClockIds": [
+        "8809227928",
+        "8809242493"
+      ],
+      "missingLocatorIds": [],
+      "sourceChecks": 6
+    }
+  ],
+  "queueExclusions": {
+    "sameEventCoverageGap": 40,
+    "noSingleBuildHypothesis": 5,
+    "aboveTwoDonors": 2
+  },
+  "clientProfiles": {
+    "6791": {
+      "build": "6791",
+      "resource": {
+        "size": 909378,
+        "crc32": "981d29b5",
+        "sha256": "b052c9681a7ee3d943d6d38f916076b1f5b9d1ed7716fb053f5377dd66d585dd"
+      },
+      "steamTrackingRevision": "d4eb78b051bcf6f96a9beae5e9ee64630225a31b",
+      "dotabuffRevision": "f955c49905fa4c6d05992546ecec9916ba60333f",
+      "steamTrackingCommitAt": "2026-05-18T21:40:04Z",
+      "dotabuffCommitAt": "2026-05-18T21:40:21Z",
+      "matches6790": true
+    },
+    "6792": {
+      "build": "6792",
+      "resource": {
+        "size": 909378,
+        "crc32": "981d29b5",
+        "sha256": "b052c9681a7ee3d943d6d38f916076b1f5b9d1ed7716fb053f5377dd66d585dd"
+      },
+      "steamTrackingRevision": "7cc9eba9fda14ec5da96873c088dd084f7e51ad4",
+      "dotabuffRevision": "c879921869fe3d584399d74b0a8c20c61bbc2df7",
+      "steamTrackingCommitAt": "2026-05-20T22:31:47Z",
+      "dotabuffCommitAt": "2026-05-20T22:40:22Z",
+      "matches6790": true
+    }
+  },
+  "featureOrder": {
+    "H2": [
+      "eloLogit",
+      "observedHeroPracticeLog90Delta"
+    ],
+    "H3": [
+      "eloLogit",
+      "observedHeroPracticeLog90Delta",
+      "allySynergyDelta",
+      "enemyMatchupDelta",
+      "shorterGameMinutesDelta",
+      "killsPer10MinutesDelta"
+    ],
+    "H3WithProfiles": [
+      "eloLogit",
+      "observedHeroPracticeLog90Delta",
+      "allySynergyDelta",
+      "enemyMatchupDelta",
+      "shorterGameMinutesDelta",
+      "killsPer10MinutesDelta",
+      "moveSpeedDeltaPer10",
+      "attackRangeDeltaPer100",
+      "controlHeroCountDelta",
+      "initiationHeroCountDelta",
+      "burstHeroCountDelta",
+      "durabilityHeroCountDelta",
+      "escapeHeroCountDelta",
+      "pushHeroCountDelta"
+    ]
+  },
+  "rows": [
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778752500000000",
+      "matchId": "8810373959",
+      "seriesKey": "[\"opendota\",\"1097300\"]",
+      "serverBuild": "6788",
+      "startedAt": "2026-05-14T09:55:00.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8809802771",
+        "8809797141",
+        "8809696561",
+        "8809888784",
+        "8809710774"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 3,
+        "alliesB": 2,
+        "enemies": 6
+      },
+      "inputs": [
+        0.33814171794195225,
+        -0.3594914980685391,
+        -0.015888700671309368,
+        -0.004702429996777772,
+        -0.7722222222222257,
+        -0.19370527686151728,
+        0.8,
+        -1.41,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        -1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778752500000000",
+      "matchId": "8810452708",
+      "seriesKey": "[\"opendota\",\"1097300\"]",
+      "serverBuild": "6788",
+      "startedAt": "2026-05-14T11:22:01.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8809802771",
+        "8809797141",
+        "8809696561",
+        "8809888784",
+        "8809710774"
+      ],
+      "historyCoverage": {
+        "heroes": 6,
+        "heroesWithKills": 6,
+        "alliesA": 1,
+        "alliesB": 3,
+        "enemies": 2
+      },
+      "inputs": [
+        0.12308430309453905,
+        0.08109302162163279,
+        -0.037892231991610875,
+        0.024327122153209108,
+        3.329629629629622,
+        -0.6530042732604253,
+        -1.8,
+        0.79,
+        -1,
+        -2,
+        1,
+        -1,
+        -1,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778765133000000",
+      "matchId": "8810600432",
+      "seriesKey": "[\"opendota\",\"1097359\"]",
+      "serverBuild": "6788",
+      "startedAt": "2026-05-14T13:25:33.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8809802771",
+        "8810373935",
+        "8809726019",
+        "8809797141",
+        "8809696561",
+        "8809888784",
+        "8809710774"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 3,
+        "alliesB": 2,
+        "enemies": 4
+      },
+      "inputs": [
+        0.12589258203094433,
+        0.7953123053131435,
+        0.014802528389484914,
+        -0.005665415503984866,
+        -3.5756944444444443,
+        0.3530754748829563,
+        0.1,
+        1.46,
+        0,
+        -4,
+        -2,
+        -1,
+        1,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778765760000000",
+      "matchId": "8810614945",
+      "seriesKey": "[\"opendota\",\"1097371\"]",
+      "serverBuild": "6788",
+      "startedAt": "2026-05-14T13:36:00.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8809802771",
+        "8810373935",
+        "8809726019",
+        "8809797141",
+        "8809696561",
+        "8809888784",
+        "8809710774"
+      ],
+      "historyCoverage": {
+        "heroes": 7,
+        "heroesWithKills": 7,
+        "alliesA": 1,
+        "alliesB": 1,
+        "enemies": 2
+      },
+      "inputs": [
+        0.9105352600551353,
+        0.1930161792087175,
+        -0.0005153576582148031,
+        0.021036265965272048,
+        -3.9149305555555642,
+        -0.8335606307523918,
+        -0.9,
+        2.45,
+        -1,
+        0,
+        1,
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778765133000000",
+      "matchId": "8810706519",
+      "seriesKey": "[\"opendota\",\"1097359\"]",
+      "serverBuild": "6788",
+      "startedAt": "2026-05-14T14:37:08.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8809802771",
+        "8810373935",
+        "8809726019",
+        "8809797141",
+        "8809696561",
+        "8809888784",
+        "8809710774"
+      ],
+      "historyCoverage": {
+        "heroes": 6,
+        "heroesWithKills": 6,
+        "alliesA": 1,
+        "alliesB": 2,
+        "enemies": 4
+      },
+      "inputs": [
+        0.29851954414891074,
+        -1.2680718607455506,
+        0.02244158532978409,
+        0.02216054152480897,
+        -1.4993055555555515,
+        -0.2204499233362207,
+        -0.1,
+        0.15,
+        0,
+        -1,
+        0,
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778765760000000",
+      "matchId": "8810753165",
+      "seriesKey": "[\"opendota\",\"1097371\"]",
+      "serverBuild": "6788",
+      "startedAt": "2026-05-14T15:09:03.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8809802771",
+        "8810373935",
+        "8809726019",
+        "8809797141",
+        "8809696561",
+        "8809888784",
+        "8809710774"
+      ],
+      "historyCoverage": {
+        "heroes": 7,
+        "heroesWithKills": 7,
+        "alliesA": 1,
+        "alliesB": 1,
+        "enemies": 3
+      },
+      "inputs": [
+        1.016229559541907,
+        0.31372318358276885,
+        -0.04398577612863327,
+        -0.00661375661375661,
+        1.1118055555555486,
+        -0.45858351665555064,
+        -1.5,
+        -0.05,
+        0,
+        -1,
+        -2,
+        1,
+        2,
+        -1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778777700000000",
+      "matchId": "8810894092",
+      "seriesKey": "[\"opendota\",\"1097425\"]",
+      "serverBuild": "6788",
+      "startedAt": "2026-05-14T16:55:00.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8810452708",
+        "8809802771",
+        "8810373935",
+        "8809726019",
+        "8809797141",
+        "8809696561",
+        "8809888784",
+        "8809710774"
+      ],
+      "historyCoverage": {
+        "heroes": 6,
+        "heroesWithKills": 6,
+        "alliesA": 1,
+        "alliesB": 1,
+        "enemies": 3
+      },
+      "inputs": [
+        1.1012426757417886,
+        -0.14022307004182433,
+        0.001984126984126984,
+        0.00230201272488348,
+        3.857638888888893,
+        -1.2554378508052797,
+        0.5,
+        0.6,
+        0,
+        -2,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778777702000000",
+      "matchId": "8810894132",
+      "seriesKey": "[\"opendota\",\"1097426\"]",
+      "serverBuild": "6788",
+      "startedAt": "2026-05-14T16:55:02.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8810452708",
+        "8809802771",
+        "8810373935",
+        "8809726019",
+        "8809797141",
+        "8809696561",
+        "8809888784",
+        "8809710774"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 1,
+        "alliesB": 3,
+        "enemies": 8
+      },
+      "inputs": [
+        -1.1052298438630763,
+        -0.35835189384561106,
+        -0.04542747050511026,
+        -0.015152912989138206,
+        1.5536111111111168,
+        0.16577648981569615,
+        0,
+        -0.21,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778777790000000",
+      "matchId": "8810895940",
+      "seriesKey": "[\"opendota\",\"1097428\"]",
+      "serverBuild": "6788",
+      "startedAt": "2026-05-14T16:56:30.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8810452708",
+        "8809802771",
+        "8810373935",
+        "8809726019",
+        "8809797141",
+        "8809696561",
+        "8809888784",
+        "8809710774"
+      ],
+      "historyCoverage": {
+        "heroes": 7,
+        "heroesWithKills": 7,
+        "alliesA": 6,
+        "alliesB": 1,
+        "enemies": 5
+      },
+      "inputs": [
+        1.412452477687319,
+        1.0761110929570017,
+        0.02300735841108512,
+        0.005319076171948401,
+        -11.445023148148145,
+        0.5407987359737684,
+        -0.5,
+        -0.26,
+        2,
+        1,
+        1,
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778777700000000",
+      "matchId": "8810990695",
+      "seriesKey": "[\"opendota\",\"1097425\"]",
+      "serverBuild": "6788",
+      "startedAt": "2026-05-14T18:15:59.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8810452708",
+        "8809802771",
+        "8810373935",
+        "8809726019",
+        "8809797141",
+        "8809696561",
+        "8809888784",
+        "8809710774"
+      ],
+      "historyCoverage": {
+        "heroes": 6,
+        "heroesWithKills": 6,
+        "alliesA": 1,
+        "alliesB": 3,
+        "enemies": 4
+      },
+      "inputs": [
+        0.8247508833924629,
+        0.6628372009345054,
+        -0.013716356107660456,
+        0.015882014884986417,
+        -4.286111111111104,
+        -0.32081904065271405,
+        -0.6,
+        0.31,
+        -1,
+        -3,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778777790000000",
+      "matchId": "8810991986",
+      "seriesKey": "[\"opendota\",\"1097428\"]",
+      "serverBuild": "6788",
+      "startedAt": "2026-05-14T18:17:02.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8810452708",
+        "8809802771",
+        "8810373935",
+        "8809726019",
+        "8809797141",
+        "8809696561",
+        "8809888784",
+        "8809710774"
+      ],
+      "historyCoverage": {
+        "heroes": 9,
+        "heroesWithKills": 9,
+        "alliesA": 1,
+        "alliesB": 5,
+        "enemies": 9
+      },
+      "inputs": [
+        1.48460537211859,
+        1.3349122783628848,
+        0.042053184910327765,
+        0.01911076534008917,
+        -22.140347222222225,
+        -0.09010674672072194,
+        0,
+        0.3,
+        0,
+        -3,
+        -2,
+        -2,
+        0,
+        -1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778777702000000",
+      "matchId": "8811000876",
+      "seriesKey": "[\"opendota\",\"1097426\"]",
+      "serverBuild": "6788",
+      "startedAt": "2026-05-14T18:24:35.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8810452708",
+        "8809802771",
+        "8810373935",
+        "8809726019",
+        "8809797141",
+        "8809696561",
+        "8809888784",
+        "8809710774"
+      ],
+      "historyCoverage": {
+        "heroes": 7,
+        "heroesWithKills": 7,
+        "alliesA": 3,
+        "alliesB": 3,
+        "enemies": 6
+      },
+      "inputs": [
+        -1.1968768797398082,
+        -1.146019956594715,
+        0.04422067465545726,
+        0.014465975308717106,
+        3.395254629629626,
+        0.1549061440535353,
+        -1.1,
+        -0.04,
+        -1,
+        0,
+        1,
+        -1,
+        -1,
+        1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778777790000000",
+      "matchId": "8811075585",
+      "seriesKey": "[\"opendota\",\"1097428\"]",
+      "serverBuild": "6788",
+      "startedAt": "2026-05-14T19:32:00.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8810452708",
+        "8809802771",
+        "8810373935",
+        "8809726019",
+        "8809797141",
+        "8809696561",
+        "8809888784",
+        "8809710774"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 1,
+        "alliesB": 3,
+        "enemies": 3
+      },
+      "inputs": [
+        1.1842498405039188,
+        0.874731677000673,
+        0.005544949644328525,
+        0.031553900141872614,
+        -36.97291666666667,
+        -0.37647183367964454,
+        0.2,
+        0.95,
+        0,
+        -2,
+        -1,
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778937901000000",
+      "matchId": "8813239180",
+      "seriesKey": "[\"opendota\",\"1098158\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-16T13:25:01.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8813059358",
+        "8813055101",
+        "8812263063",
+        "8812258249",
+        "8813051930"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 1,
+        "alliesB": 6,
+        "enemies": 6
+      },
+      "inputs": [
+        -0.49286635121837014,
+        0.3583518938456113,
+        0.00028120602654763474,
+        -0.01460180031608603,
+        -0.2979166666666657,
+        -0.4624660095961366,
+        -0.3,
+        0.56,
+        1,
+        -2,
+        -2,
+        -1,
+        2,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778939824000000",
+      "matchId": "8813287573",
+      "seriesKey": "[\"opendota\",\"1098185\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-16T13:57:04.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8813059358",
+        "8813156153",
+        "8813055101",
+        "8812263063",
+        "8812258249",
+        "8813051930"
+      ],
+      "historyCoverage": {
+        "heroes": 7,
+        "heroesWithKills": 7,
+        "alliesA": 1,
+        "alliesB": 1,
+        "enemies": 5
+      },
+      "inputs": [
+        -0.14245159880206992,
+        -0.4296868826333575,
+        -0.0010329560019001031,
+        0.021853111786716416,
+        -5.544444444444437,
+        0.7819767181669491,
+        0.5,
+        -2.15,
+        1,
+        -1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778937901000000",
+      "matchId": "8813352696",
+      "seriesKey": "[\"opendota\",\"1098158\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-16T14:40:01.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813059358",
+        "8813055101",
+        "8812263063",
+        "8812258249",
+        "8813051930"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 1,
+        "alliesB": 1,
+        "enemies": 3
+      },
+      "inputs": [
+        -0.6325756322545972,
+        -0.43944491546724396,
+        0,
+        -0.020562158775838824,
+        -5.454166666666666,
+        0.29105612575717865,
+        1.5,
+        -1.1,
+        1,
+        3,
+        -2,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778939824000000",
+      "matchId": "8813398413",
+      "seriesKey": "[\"opendota\",\"1098185\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-16T15:09:59.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813059358",
+        "8813156153",
+        "8813055101",
+        "8812263063",
+        "8812258249",
+        "8813051930"
+      ],
+      "historyCoverage": {
+        "heroes": 7,
+        "heroesWithKills": 7,
+        "alliesA": 3,
+        "alliesB": 2,
+        "enemies": 3
+      },
+      "inputs": [
+        0.05485334379347342,
+        -0.16166588690325434,
+        0.0007592189269207891,
+        -0.007936507936507936,
+        2.106481481481481,
+        0.6454285726170157,
+        1.6,
+        -0.84,
+        0,
+        0,
+        -1,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778937901000000",
+      "matchId": "8813441620",
+      "seriesKey": "[\"opendota\",\"1098158\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-16T15:39:01.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813059358",
+        "8813055101",
+        "8812263063",
+        "8812258249",
+        "8813051930"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 1,
+        "alliesB": 1,
+        "enemies": 4
+      },
+      "inputs": [
+        -0.39197455567061146,
+        -0.6720750774283801,
+        -0.04488765203050917,
+        -0.025526008577369315,
+        -2.0479166666666657,
+        -0.10654246532696798,
+        0.9,
+        -0.15,
+        0,
+        -2,
+        1,
+        -1,
+        0,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778939824000000",
+      "matchId": "8813536582",
+      "seriesKey": "[\"opendota\",\"1098185\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-16T16:46:04.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8813059358",
+        "8813156153",
+        "8813055101",
+        "8812263063",
+        "8812258249",
+        "8813051930"
+      ],
+      "historyCoverage": {
+        "heroes": 7,
+        "heroesWithKills": 7,
+        "alliesA": 1,
+        "alliesB": 1,
+        "enemies": 4
+      },
+      "inputs": [
+        -0.13440437690842935,
+        -0.710615582590975,
+        0.0005153576582148031,
+        -0.02111276701440636,
+        -5.161111111111111,
+        0.9405897563156111,
+        1.4,
+        0.75,
+        0,
+        -2,
+        -2,
+        -2,
+        -1,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778955300000000",
+      "matchId": "8813653439",
+      "seriesKey": "[\"opendota\",\"1098321\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-16T18:15:00.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813059358",
+        "8813156153",
+        "8812989544",
+        "8813055101",
+        "8812263063",
+        "8812258249",
+        "8813051930"
+      ],
+      "historyCoverage": {
+        "heroes": 9,
+        "heroesWithKills": 9,
+        "alliesA": 3,
+        "alliesB": 1,
+        "enemies": 7
+      },
+      "inputs": [
+        -0.31344937142472507,
+        -0.17736984134120037,
+        0.0052327474687723155,
+        0.0019960100389851657,
+        -0.6748611111111131,
+        -0.5679175486525312,
+        -0.4,
+        -0.61,
+        0,
+        3,
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1778955300000000",
+      "matchId": "8813775647",
+      "seriesKey": "[\"opendota\",\"1098321\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-16T19:55:01.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8813059358",
+        "8813156153",
+        "8812989544",
+        "8813055101",
+        "8812263063",
+        "8812258249",
+        "8813051930"
+      ],
+      "historyCoverage": {
+        "heroes": 7,
+        "heroesWithKills": 7,
+        "alliesA": 1,
+        "alliesB": 1,
+        "enemies": 6
+      },
+      "inputs": [
+        -0.4690204976876183,
+        0.06107632991023659,
+        0.04446640316205533,
+        0.016231495140989153,
+        1.9372685185185219,
+        -1.0007616565432624,
+        -0.8,
+        -0.2,
+        -3,
+        0,
+        2,
+        0,
+        2,
+        1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779011702000000",
+      "matchId": "8814473618",
+      "seriesKey": "[\"opendota\",\"1098539\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T09:55:02.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 9,
+        "heroesWithKills": 9,
+        "alliesA": 4,
+        "alliesB": 6,
+        "enemies": 13
+      },
+      "inputs": [
+        1.0820195856325538,
+        0.4537367082636732,
+        -0.01245802852713683,
+        -0.007817379285457716,
+        -4.217760582010584,
+        0.12199016834059129,
+        -1.5,
+        0.7,
+        -1,
+        0,
+        1,
+        -1,
+        -1,
+        1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779011705000000",
+      "matchId": "8814473655",
+      "seriesKey": "[\"opendota\",\"1098540\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T09:55:05.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 9,
+        "heroesWithKills": 9,
+        "alliesA": 1,
+        "alliesB": 4,
+        "enemies": 13
+      },
+      "inputs": [
+        1.1045582215850014,
+        0.680239476332431,
+        0.034948728137133935,
+        -0.0016845869004932326,
+        -2.0602407407407313,
+        -0.0631121414139213,
+        -1,
+        0.61,
+        1,
+        0,
+        -2,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779011723000000",
+      "matchId": "8814473986",
+      "seriesKey": "[\"opendota\",\"1098541\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T09:55:23.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 1,
+        "alliesB": 1,
+        "enemies": 4
+      },
+      "inputs": [
+        1.5277005150728107,
+        0.012907704227514305,
+        0.0018403496664366227,
+        0.0001527359915159468,
+        -0.3876488095238102,
+        -0.1551405286573,
+        0.7,
+        -0.14,
+        -2,
+        0,
+        -1,
+        -1,
+        2,
+        1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779011798000000",
+      "matchId": "8814475396",
+      "seriesKey": "[\"opendota\",\"1098542\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T09:56:38.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 9,
+        "heroesWithKills": 9,
+        "alliesA": 1,
+        "alliesB": 3,
+        "enemies": 4
+      },
+      "inputs": [
+        -1.88612673591047,
+        -0.309748768752369,
+        -0.006854007889204577,
+        -0.0163819162193466,
+        1.016269841269839,
+        -0.5465723758014729,
+        -0.7,
+        1.8,
+        0,
+        -1,
+        -1,
+        -2,
+        0,
+        2
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779011723000000",
+      "matchId": "8814549253",
+      "seriesKey": "[\"opendota\",\"1098541\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T11:00:01.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 7,
+        "heroesWithKills": 7,
+        "alliesA": 6,
+        "alliesB": 1,
+        "enemies": 6
+      },
+      "inputs": [
+        1.5933998539158758,
+        0.18686184747536694,
+        -0.020625838389813543,
+        0.006048116925309907,
+        -0.9328968253968242,
+        -0.17892994733846845,
+        0.1,
+        -0.8,
+        1,
+        0,
+        -1,
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779011705000000",
+      "matchId": "8814554021",
+      "seriesKey": "[\"opendota\",\"1098540\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T11:04:00.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 10,
+        "heroesWithKills": 10,
+        "alliesA": 1,
+        "alliesB": 1,
+        "enemies": 4
+      },
+      "inputs": [
+        0.827837890775029,
+        0.3996052300388655,
+        0.0486128364389234,
+        -0.019535154525268217,
+        1.0733888888888856,
+        -0.4091294172158202,
+        -0.5,
+        -1.45,
+        1,
+        -1,
+        1,
+        2,
+        -2,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779011702000000",
+      "matchId": "8814558995",
+      "seriesKey": "[\"opendota\",\"1098539\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T11:08:02.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 9,
+        "heroesWithKills": 9,
+        "alliesA": 3,
+        "alliesB": 1,
+        "enemies": 5
+      },
+      "inputs": [
+        1.1752739205311316,
+        0.7449195073432029,
+        -0.0018001965828052767,
+        0.009016541676989382,
+        -0.6356706349206362,
+        0.13171117434580282,
+        -1.7,
+        0.85,
+        1,
+        2,
+        0,
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779011798000000",
+      "matchId": "8814561483",
+      "seriesKey": "[\"opendota\",\"1098542\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T11:10:00.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 9,
+        "heroesWithKills": 9,
+        "alliesA": 1,
+        "alliesB": 1,
+        "enemies": 5
+      },
+      "inputs": [
+        -1.5662283043947087,
+        -0.7613324979540634,
+        -0.022779973649538862,
+        -0.004471198724574631,
+        -0.061111111111110006,
+        0.21542198442165428,
+        -1.3,
+        1.94,
+        0,
+        -1,
+        -2,
+        -2,
+        2,
+        2
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779011705000000",
+      "matchId": "8814642533",
+      "seriesKey": "[\"opendota\",\"1098540\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T12:13:01.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 9,
+        "heroesWithKills": 9,
+        "alliesA": 3,
+        "alliesB": 5,
+        "enemies": 10
+      },
+      "inputs": [
+        0.9398733665967941,
+        0.7203736154248612,
+        0.002620221738234162,
+        0.009633563254968221,
+        -1.5101805555555572,
+        0.2394785265574817,
+        1.4,
+        0.26,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779011702000000",
+      "matchId": "8814645393",
+      "seriesKey": "[\"opendota\",\"1098539\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T12:15:03.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 10,
+        "heroesWithKills": 10,
+        "alliesA": 4,
+        "alliesB": 2,
+        "enemies": 7
+      },
+      "inputs": [
+        0.8937701906344614,
+        0.6860381930760633,
+        -0.023333803877282143,
+        0.0031397700978895685,
+        2.608111111111107,
+        -0.23208866478453705,
+        -0.7,
+        0.45,
+        -1,
+        1,
+        -2,
+        1,
+        -1,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779011798000000",
+      "matchId": "8814673909",
+      "seriesKey": "[\"opendota\",\"1098542\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T12:35:00.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 9,
+        "heroesWithKills": 9,
+        "alliesA": 3,
+        "alliesB": 2,
+        "enemies": 7
+      },
+      "inputs": [
+        -1.6298735032666927,
+        -0.42683328827381684,
+        -0.009240987284822508,
+        -0.007800692911479722,
+        0.8772407407407457,
+        0.2982786658568801,
+        -1.5,
+        1.69,
+        1,
+        -1,
+        0,
+        -2,
+        1,
+        1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779024300000000",
+      "matchId": "8814748706",
+      "seriesKey": "[\"opendota\",\"1098646\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T13:25:00.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 4,
+        "alliesB": 3,
+        "enemies": 11
+      },
+      "inputs": [
+        1.9585014780341878,
+        1.2470454771249855,
+        -0.04120272195151422,
+        -0.019359069530746835,
+        0.5956250000000054,
+        -0.1531377422500355,
+        -0.3,
+        -0.6,
+        3,
+        0,
+        2,
+        1,
+        2,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779025144000000",
+      "matchId": "8814771003",
+      "seriesKey": "[\"opendota\",\"1098656\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T13:39:04.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 1,
+        "alliesB": 4,
+        "enemies": 4
+      },
+      "inputs": [
+        1.2425352858203544,
+        0.541610040220442,
+        -0.02279063486964001,
+        0.00016063396872992124,
+        -8.086111111111116,
+        0.24311059107432342,
+        0,
+        0.4,
+        1,
+        -1,
+        0,
+        0,
+        1,
+        -1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779025321000000",
+      "matchId": "8814775838",
+      "seriesKey": "[\"opendota\",\"1098659\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T13:42:01.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 9,
+        "heroesWithKills": 9,
+        "alliesA": 2,
+        "alliesB": 2,
+        "enemies": 5
+      },
+      "inputs": [
+        0.13165071107652468,
+        0.41355522629020736,
+        0.0005193012646428786,
+        -0.010520778657251028,
+        -5.754750000000001,
+        -0.5764456647380392,
+        -0.3,
+        1.1,
+        0,
+        -1,
+        -2,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779026220000000",
+      "matchId": "8814800807",
+      "seriesKey": "[\"opendota\",\"1098673\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T13:57:00.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 9,
+        "heroesWithKills": 9,
+        "alliesA": 2,
+        "alliesB": 3,
+        "enemies": 8
+      },
+      "inputs": [
+        -0.18570572450639894,
+        0.33005198139087066,
+        -0.01649685361400932,
+        0.005236839411619492,
+        0.16053240740740193,
+        -0.6842500241938416,
+        0.1,
+        1.46,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779024300000000",
+      "matchId": "8814858474",
+      "seriesKey": "[\"opendota\",\"1098646\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T14:33:02.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 2,
+        "alliesB": 3,
+        "enemies": 5
+      },
+      "inputs": [
+        2.0040482003399878,
+        1.1121363262031059,
+        -0.004338609400721204,
+        0.0035362318840579713,
+        1.9486805555555549,
+        0.41505174763077335,
+        -0.4,
+        0.55,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779025321000000",
+      "matchId": "8814885502",
+      "seriesKey": "[\"opendota\",\"1098659\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T14:50:00.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 10,
+        "heroesWithKills": 10,
+        "alliesA": 5,
+        "alliesB": 2,
+        "enemies": 6
+      },
+      "inputs": [
+        -0.06466409211405151,
+        0.15153714033950338,
+        0.03236478982730857,
+        0.003984543453433506,
+        -6.783415343915344,
+        -0.39272751720934185,
+        0.8,
+        -0.55,
+        0,
+        1,
+        2,
+        -1,
+        1,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779026220000000",
+      "matchId": "8814932055",
+      "seriesKey": "[\"opendota\",\"1098673\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T15:20:00.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 4,
+        "alliesB": 3,
+        "enemies": 8
+      },
+      "inputs": [
+        -0.3528573889933202,
+        0.758799159867918,
+        -0.026716222988622505,
+        -0.009352148367570007,
+        -1.3372354497354593,
+        0.3090737982224758,
+        1.6,
+        0.11,
+        0,
+        -1,
+        -2,
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779025144000000",
+      "matchId": "8814944245",
+      "seriesKey": "[\"opendota\",\"1098656\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T15:28:00.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 7,
+        "heroesWithKills": 7,
+        "alliesA": 1,
+        "alliesB": 1,
+        "enemies": 3
+      },
+      "inputs": [
+        1.325058090120861,
+        1.2198394493821727,
+        0.046583850931677016,
+        0.011536778454071682,
+        1.4509259259259224,
+        -0.7896064990064362,
+        0.5,
+        -0.45,
+        0,
+        0,
+        1,
+        -2,
+        -2,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779024300000000",
+      "matchId": "8814994202",
+      "seriesKey": "[\"opendota\",\"1098646\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T16:03:01.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 4,
+        "alliesB": 1,
+        "enemies": 8
+      },
+      "inputs": [
+        1.6793942173912075,
+        1.3408828709928213,
+        -0.013236098787341014,
+        -0.01574254026224625,
+        -4.1625000000000085,
+        1.0236068919751202,
+        0.7,
+        -1.15,
+        0,
+        -1,
+        -3,
+        -1,
+        3,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779025321000000",
+      "matchId": "8815026096",
+      "seriesKey": "[\"opendota\",\"1098659\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-17T16:26:02.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766"
+      ],
+      "historyCoverage": {
+        "heroes": 9,
+        "heroesWithKills": 9,
+        "alliesA": 2,
+        "alliesB": 2,
+        "enemies": 8
+      },
+      "inputs": [
+        0.12549642386021825,
+        -0.06794507712499209,
+        0.0004837490551776319,
+        0.006505859775251366,
+        0.3639682539682525,
+        0.5945447679024074,
+        -0.8,
+        -0.89,
+        -1,
+        0,
+        0,
+        -1,
+        1,
+        -1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779098103000000",
+      "matchId": "8815801127",
+      "seriesKey": "[\"opendota\",\"1099010\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-18T09:55:03.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8814642533",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766",
+        "8814944245"
+      ],
+      "historyCoverage": {
+        "heroes": 7,
+        "heroesWithKills": 7,
+        "alliesA": 5,
+        "alliesB": 1,
+        "enemies": 6
+      },
+      "inputs": [
+        0.002138997819300694,
+        -0.5061687489950053,
+        0.03500604212426872,
+        -0.009276722679737502,
+        -2.345767195767195,
+        -0.5563647718769724,
+        -0.5,
+        -0.4,
+        -1,
+        0,
+        0,
+        -2,
+        0,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779102057000000",
+      "matchId": "8815854223",
+      "seriesKey": "[\"opendota\",\"1099014\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-18T11:00:57.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8814642533",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766",
+        "8814944245"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 6,
+        "alliesB": 1,
+        "enemies": 2
+      },
+      "inputs": [
+        0.20595782158303536,
+        0.031400749761932856,
+        -0.02549985128487544,
+        -0.006534049538636697,
+        1.7258432539682502,
+        -0.3639700121708742,
+        -0.4,
+        -0.14,
+        0,
+        -2,
+        -2,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779105538000000",
+      "matchId": "8815912139",
+      "seriesKey": "[\"opendota\",\"1099020\"]",
+      "serverBuild": "6790",
+      "startedAt": "2026-05-18T11:58:58.000Z",
+      "teamASide": "radiant",
+      "window": "validation",
+      "historyIds": [
+        "8813536582",
+        "8812989097",
+        "8813059358",
+        "8813075789",
+        "8813156153",
+        "8813352678",
+        "8813352696",
+        "8813441620",
+        "8812989544",
+        "8813055101",
+        "8813239180",
+        "8812263063",
+        "8814642533",
+        "8812258249",
+        "8813051930",
+        "8813355676",
+        "8813650766",
+        "8814944245"
+      ],
+      "historyCoverage": {
+        "heroes": 9,
+        "heroesWithKills": 9,
+        "alliesA": 5,
+        "alliesB": 4,
+        "enemies": 14
+      },
+      "inputs": [
+        0.47087472137787356,
+        0.7132795795351998,
+        -0.03043860014437226,
+        -0.011448777772870589,
+        0.8593716931216875,
+        -0.17587875999500113,
+        -0.7,
+        1.45,
+        0,
+        1,
+        0,
+        -2,
+        0,
+        -1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779631805000000",
+      "matchId": "8823789680",
+      "seriesKey": "[\"opendota\",\"1101572\"]",
+      "serverBuild": "6792",
+      "startedAt": "2026-05-24T14:10:05.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8820791846",
+        "8820939983",
+        "8821342421"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 2,
+        "alliesB": 1,
+        "enemies": 5
+      },
+      "inputs": [
+        0.09494305166238877,
+        0.8066301736516823,
+        0.02298495155638013,
+        0.02158989148267618,
+        0.8272222222222254,
+        0.4057979389912979,
+        -1.3,
+        -0.4,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779631805000000",
+      "matchId": "8823904596",
+      "seriesKey": "[\"opendota\",\"1101572\"]",
+      "serverBuild": "6792",
+      "startedAt": "2026-05-24T15:23:00.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8820791846",
+        "8820939983",
+        "8821342421"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 4,
+        "alliesB": 1,
+        "enemies": 3
+      },
+      "inputs": [
+        -0.09800177114152424,
+        0.8500697621397364,
+        -0.011634199134199136,
+        0.021923299234223603,
+        1.7277777777777814,
+        1.0752539373299306,
+        -1.3,
+        -0.5,
+        -1,
+        -2,
+        1,
+        2,
+        1,
+        1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779631805000000",
+      "matchId": "8824011004",
+      "seriesKey": "[\"opendota\",\"1101572\"]",
+      "serverBuild": "6792",
+      "startedAt": "2026-05-24T16:38:04.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8820791846",
+        "8820939983",
+        "8821342421"
+      ],
+      "historyCoverage": {
+        "heroes": 6,
+        "heroesWithKills": 6,
+        "alliesA": 1,
+        "alliesB": 1,
+        "enemies": 3
+      },
+      "inputs": [
+        0.0952241156151965,
+        0.7804907108823995,
+        -0.0005668934240362841,
+        0.020865994496826138,
+        -3.78958333333334,
+        -0.015159386450605883,
+        -1.5,
+        -0.3,
+        2,
+        2,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779631805000000",
+      "matchId": "8824123966",
+      "seriesKey": "[\"opendota\",\"1101572\"]",
+      "serverBuild": "6792",
+      "startedAt": "2026-05-24T18:05:23.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8820791846",
+        "8820939983",
+        "8821342421"
+      ],
+      "historyCoverage": {
+        "heroes": 5,
+        "heroesWithKills": 5,
+        "alliesA": 1,
+        "alliesB": 1,
+        "enemies": 4
+      },
+      "inputs": [
+        -0.09774653571319793,
+        0.8358012431503865,
+        0.04648526077097506,
+        0.02267701952575902,
+        7.579166666666666,
+        0.6385549622576087,
+        0.1,
+        0.5,
+        1,
+        -1,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "catalogueRevision": "37eff36be952e536d0c370712fa6be8ccc287ccd",
+      "featureHistoryCutoffAtUs": "1779631805000000",
+      "matchId": "8824218541",
+      "seriesKey": "[\"opendota\",\"1101572\"]",
+      "serverBuild": "6792",
+      "startedAt": "2026-05-24T19:22:34.000Z",
+      "teamASide": "dire",
+      "window": "validation",
+      "historyIds": [
+        "8820791846",
+        "8820939983",
+        "8821342421"
+      ],
+      "historyCoverage": {
+        "heroes": 8,
+        "heroesWithKills": 8,
+        "alliesA": 6,
+        "alliesB": 1,
+        "enemies": 9
+      },
+      "inputs": [
+        0.09545589920005684,
+        1.0944221193668497,
+        0.022332165189308046,
+        0.0070797281750628605,
+        -3.1416666666666657,
+        -0.14093826583957514,
+        -1.8,
+        1.37,
+        0,
+        0,
+        0,
+        -1,
+        1,
+        0
+      ]
+    }
+  ],
+  "strictEligibleMaps": 0,
+  "providerRequests": 1,
+  "trainingPerformed": false,
+  "independentTestPerformed": false,
+  "deployable": false,
+  "inputs": {
+    "s3-04-h3-dreamleague-two-series.json": "272c5b088c4194d9d708feebf2ef527ef8d20e30c1b5072893671c68f6affb16",
+    "s3-04-h3-first-batches.json": "0e3e4c1acb1a232efe0aebea6db433abfb94ddff72f7bfdac2e1d88991c94a60",
+    "s3-04-h3-second-batches.json": "983ce97da3b80a76b44e97fc6371a1e65fb9d70bdd0a95aa90ead444ecff9d62",
+    "s3-04-h3-birmingham-6726.json": "06448fd509b354a45b2d7d9e7eb66b4dd89a25af9a441f59aeff84631e4423c2",
+    "s3-04-h3-birmingham-evening.json": "26d1681ce1e4b3c9e0a47e1474afd8e67b35202d341c0d55141935764ca02686",
+    "s3-04-h3-wallachia-three-series.json": "dd4e6a4d31e0c2691465dd32a35531abfae41ed4aed181c9c1da3e0520ae6f21",
+    "s3-04-h3-dreamleague-validation-batch.json": "cd12d69d6088b93d8ec81eec9b975e1cc51b7ee8e05c744cedaed27466ea9cc1",
+    "h3-6726-client.json": "f393068563e8d89c26b1a7c66513496addbe18457cff280de7c37dc83daa91b7",
+    "s3-04-h3-ewc-calibration-batch.json": "2ee6d875c890121cb0be8a3706f8306f342e631c5697e7b34c91a80ad9242931",
+    "s3-04-h3-dreamleague-6788-batch.json": "53376d0519e314ea4d68e526f8f6f8a7b7ac752425c171b9f824080cee02da05",
+    "s3-04-h3-dreamleague-6789-batch.json": "7c820d7d0f3684aa77b61991c53600db8fa5657847a6239a985c4cdc4d6d4359",
+    "s3-04-h3-dreamleague-6790-next.json": "341ba94be32c680da7443d7802e6bc6026ae04c5a49325aec1260eb8f939483d",
+    "s3-04-h3-dreamleague-6788-next.json": "5352ad6829ee3be0671febb5c1db801717f5da293e06b3efdc4c27994487cd36",
+    "s3-04-h3-dreamleague-6788-follow-up.json": "361228c4f8161a4ffe3451f8de2340752c61071d6d601599de30eb359e67450a",
+    "s3-04-h3-dreamleague-6788-alternate.json": "e0461af59ac38b0fda9c3ce3778368e4baa40e52f868656afd8dc3eb48913fe3",
+    "s3-04-h3-dreamleague-validation-packet.json": "d026f28136fe57fe740e7d3adf20b24410a2ff0de92ae95092c6b92e49366610",
+    "s3-04-h3-dreamleague-validation-packet-follow-up.json": "e3e0eb9a6b4723572acb77fb4f00888b72dd30128b8fbdd9fcc80ebbc411b12a",
+    "s3-04-h3-dreamleague-validation-1097300.json": "2fe108a7ea3a7390b821570112b06c595dd78300508ea55c208c8b887038d130",
+    "s3-04-h3-dreamleague-validation-1097371.json": "b4c7e308eb3359818fcc2759710cef82d34ccf46019c8df2716ede825383415a",
+    "s3-04-h3-dreamleague-validation-1097371-alternate.json": "db553ec7f229103e1555a7b259121c5954dbc5e555b4903c5fa8a23ab91ca5c2",
+    "s3-04-h3-dreamleague-1101572.json": "09f6863562b293d6cc3bc4d1907f0b24606b518dffb4582e19acc043dedce08f",
+    "s3-04-h3-dreamleague-6791.json": "dfdebec1eba4e427a21b6ceb1bb6bb4ae67ae051069e7c7596316f323c157f92",
+    "s3-04-h3-common-development-tables.json": "dc0066c18bfe743e4b379384a9b954e40dd914b2b01d1b8481497778c7bf1f49",
+    "s3-04-h3-dreamleague-6792-history.json": "f1d4a0e038e23908c44c38031ec451c22ba93cb9501bfb088aa7c967261823e1",
+    "s3-04-h3-event-patch-coverage.json": "7f17708a68e09addad002e3579c197af30ce7ae922e3cd2d420db2e47bcbb6e7",
+    "h3-expansion-source-pins.json": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+    "h2-membership-valve-20261123/19696.json": "beac74abaccc19af2e26c9870ee05e2b75ff15c99d521cb63cd5ac3d5927ba8d",
+    "materialize-h3-development-inputs.mts": "1b6c90a378c69ddcebdd98c0c8671019593613bd733530e2b7a8e4c6523f091f"
+  }
+}
