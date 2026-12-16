@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools' / 'research
 from audit_h3_expansion import inspect_history
 from plan_h3_calibration_recovery import matching_single_sources
 from review_h3_ti_calibration import matching_history
+from review_h3_ti_1130974 import history_coverage
 
 
 def game(mid, series, heroes, start):
@@ -60,3 +61,15 @@ class CalibrationRecoveryTest(unittest.TestCase):
         self.assertEqual(matching_history(['1', '2', '3'], headers, '6909'), [])
         with self.assertRaisesRegex(ValueError, 'Target build is unresolved'):
             matching_history(['3'], headers, None)
+
+    def test_ti_history_drops_late_processing_even_if_draft_would_cover(self):
+        others = [game(mid, '3', list(range(1, 11)), 65) for mid in ['21', '22']]
+        evidence = {
+            '20': {'parsedDateTime': 99, 'statsDateTime': 101, 'fetchedAt': 'later'},
+            '21': {'parsedDateTime': 98, 'statsDateTime': 99, 'fetchedAt': 'later'},
+        }
+        result = history_coverage([self.first, self.second], [self.donor, *others], evidence)
+        self.assertEqual(result['observed'], ['21'])
+        self.assertEqual(result['possible'], ['21', '22'])
+        self.assertTrue(result['targets']['11']['timely']['covered'])
+        self.assertNotIn('20', result['targets']['11']['optimistic']['historyIds'])
