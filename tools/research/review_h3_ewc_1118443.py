@@ -28,9 +28,9 @@ TI = (EVIDENCE / 's3-04-h3-ti-1130710.json',
       'd82b169b2553f3999413cd0840d1139d693df783db083cf488fb74a88e8d6f9a')
 
 
-def unpack(packet, expected):
-    require(packet['format'] == 'h3-pc2-ewc-1118443-receipts-v1' and packet['seriesId'] == SERIES
-            and packet['pilotReportSha256'] == PILOT_SHA and packet['encoding'] == 'base64_original_json_bytes',
+def unpack(packet, expected, *, series_id=SERIES, pilot_sha=PILOT_SHA):
+    require(packet['format'] == f'h3-pc2-ewc-{series_id}-receipts-v1' and packet['seriesId'] == series_id
+            and packet['pilotReportSha256'] == pilot_sha and packet['encoding'] == 'base64_original_json_bytes',
             'Receipt pack identity differs')
     require(len(packet['files']) == len(expected) and {row['name'] for row in packet['files']} == expected.keys(),
             'Receipt file inventory differs')
@@ -43,7 +43,7 @@ def unpack(packet, expected):
     return receipts
 
 
-def replay_check(mid, match, receipt, declared, provider_root):
+def replay_check(mid, match, receipt, declared, provider_root, *, build=BUILD):
     archive_payload, archive_url = archived_replay_receipt(match, int(LEAGUE), archive_root=provider_root)
     require(receipt['url'] == archive_url and receipt['discoveryReceiptSha256'] == digest(archive_payload),
             'Replay URL differs from the frozen OpenDota receipt')
@@ -53,10 +53,10 @@ def replay_check(mid, match, receipt, declared, provider_root):
     require(response_range and int(response_range[1]) >= LIMIT and receipt.get('etag')
             and proof['httpStatus'] == declared['httpStatus'] == 206
             and proof['headerSha256'] == declared['headerSha256']
-            and proof['serverBuild'] == declared['serverBuild'] == BUILD
+            and proof['serverBuild'] == declared['serverBuild'] == build
             and proof['fetchedAt'] == declared['observedAt']
             and len(proof['attempts']) == declared['transportAttempts'], 'Replay header differs')
-    return dict(mapId=mid, serverBuild=BUILD, headerSha256=proof['headerSha256'],
+    return dict(mapId=mid, serverBuild=build, headerSha256=proof['headerSha256'],
                 frozenLocatorSha256=digest(archive_payload), receiptSha256=declared['replayReceiptSha256'])
 
 
