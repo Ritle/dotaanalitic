@@ -52,7 +52,7 @@ def partition(baseline, maps, membership, leagues):
     return groups, complete, exclusions
 
 
-def plan(provider_root, observations=None):
+def plan(provider_root, observations=None, *, inspect_series=None):
     _, _, context, _, builds, clocks, profiles, _, scoped = wallachia_cct_context()
     sources, maps = context['sources'], context['maps']
     membership = context['state']['membership']
@@ -104,6 +104,7 @@ def plan(provider_root, observations=None):
         return revision, sides, profile_values(profiles, build, sides, sources['cat-' + revision])
 
     verified, queue, unplanned = {}, [], Counter()
+    diagnostic = None
     recovery_checks = {}
     for key, targets in groups.items():
         first = targets[0]
@@ -137,7 +138,16 @@ def plan(provider_root, observations=None):
                       and (builds.get(row['matchId']) == build and row['matchId'] in clocks
                            or verified_donor(membership, row, first['seriesId']))]
         known, possible = possible_history(first, candidates, clocks, builds, build)
-        if not all(coverage(possible, target)['covered'] for target in targets):
+        potential = {target['matchId']: coverage(possible, target) for target in targets}
+        if key == inspect_series:
+            _, completed = inspect_history(first, candidates, {})
+            possible_ids = {row['matchId'] for row in possible}
+            diagnostic = dict(seriesKey=key, cutoffAtUs=cutoff, build=build,
+                              confirmed={target['matchId']: coverage(known, target) for target in targets},
+                              potential=potential,
+                              rejectedClockIds=sorted(row['matchId'] for row in completed
+                                                      if row['matchId'] in clocks and row['matchId'] not in possible_ids))
+        if not all(row['covered'] for row in potential.values()):
             unplanned['insufficientPossibleHistory'] += 1
             continue
         requests = minimum_request_plan(targets, known, possible, builds, clocks,
@@ -177,6 +187,8 @@ def plan(provider_root, observations=None):
                 strictEligibleMaps=0, providerRequests=0, trainingPerformed=False,
                 independentTestPerformed=False, deployable=False,
                 inputs={**{Path(path).name: sha for path, sha in (TABLE, LATE, EVENTS, REVISION)}, PINS.name: pins})
+    if diagnostic is not None:
+        result['seriesDiagnostic'] = diagnostic
     if observations is not None:
         prepared = {}
         for key, ids in verified.items():

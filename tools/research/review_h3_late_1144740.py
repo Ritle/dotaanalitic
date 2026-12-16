@@ -25,6 +25,31 @@ HEADERS = {
 }
 
 
+def load_maps(prior):
+    pins = PINS.read_bytes()
+    require(digest(pins) == prior['inputs'][PINS.name], 'Different history source pins')
+    history = json.loads(pins)['history']
+    return index(read_pinned(history['path'], history['sha256'])['maps'])
+
+
+def verify_headers(maps, candidate, provider_root, receipt_root, header_pins):
+    headers = {}
+    for mid, sha in header_pins.items():
+        raw, url = archived_replay_receipt(maps[mid], int(candidate['providerLeagueId']), archive_root=provider_root)
+        receipt = read_pinned(receipt_root / 'direct-replays' / f'{mid}.json', sha)
+        checked = captured_header(mid, maps[mid], receipt)
+        response_range = re.fullmatch(rf'bytes 0-{LIMIT - 1}/(\d+)', receipt.get('contentRange', ''))
+        require(checked['url'] == url and digest(raw) == candidate['archivedLocatorSha256'][mid]
+                and checked['httpStatus'] == 206 and receipt['etag'] and response_range
+                and int(response_range[1]) >= LIMIT and checked['serverBuild'] == candidate['buildHypothesis'],
+                'Replay proof differs from the pilot')
+        headers[mid] = dict(seriesId=maps[mid]['seriesId'], locatorSha256=digest(raw), receiptSha256=sha,
+                            compressedPrefixSha256=receipt['sha256'], serverBuild=checked['serverBuild'],
+                            headerSha256=checked['headerSha256'], httpStatus=checked['httpStatus'],
+                            fetchedAt=checked['fetchedAt'])
+    return headers
+
+
 def build(provider_root, receipt_root):
     prior = read_pinned(*PRIOR)
     candidate = prior['queue'][0]
@@ -32,24 +57,8 @@ def build(provider_root, receipt_root):
             and candidate['providerLeagueId'] == LEAGUE and candidate['buildHypothesis'] == BUILD
             and set(candidate['headerIds']) == HEADERS.keys() and candidate['possibleClockIds'] == [DONOR],
             'Pinned Wallachia pilot differs')
-    pins = PINS.read_bytes()
-    require(digest(pins) == prior['inputs'][PINS.name], 'Different history source pins')
-    history = json.loads(pins)['history']
-    maps = index(read_pinned(history['path'], history['sha256'])['maps'])
-    headers = {}
-    for mid, sha in HEADERS.items():
-        raw, url = archived_replay_receipt(maps[mid], int(LEAGUE), archive_root=provider_root)
-        receipt = read_pinned(receipt_root / 'direct-replays' / f'{mid}.json', sha)
-        checked = captured_header(mid, maps[mid], receipt)
-        response_range = re.fullmatch(rf'bytes 0-{LIMIT - 1}/(\d+)', receipt.get('contentRange', ''))
-        require(checked['url'] == url and digest(raw) == candidate['archivedLocatorSha256'][mid]
-                and checked['httpStatus'] == 206 and receipt['etag'] and response_range
-                and int(response_range[1]) >= LIMIT and checked['serverBuild'] == BUILD,
-                'Replay proof differs from the pilot')
-        headers[mid] = dict(seriesId=maps[mid]['seriesId'], locatorSha256=digest(raw), receiptSha256=sha,
-                            compressedPrefixSha256=receipt['sha256'], serverBuild=checked['serverBuild'],
-                            headerSha256=checked['headerSha256'], httpStatus=checked['httpStatus'],
-                            fetchedAt=checked['fetchedAt'])
+    maps = load_maps(prior)
+    headers = verify_headers(maps, candidate, provider_root, receipt_root, HEADERS)
     cutoff = int(candidate['cutoffAtUs'])
     require(int(maps[DONOR]['completedAtUs']) < cutoff
             and all(maps[mid]['seriesId'] == '1144740' for mid in candidate['targetMapIds'])
