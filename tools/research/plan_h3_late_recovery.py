@@ -7,14 +7,15 @@ import json
 from pathlib import Path
 
 from audit_h3_expansion import PINS, digest, index, inspect_history
-from build_h3_development_tables import DAY_US, EVIDENCE, micros, profile_values, validate_history
+from build_h3_development_tables import BASE_FEATURES, DAY_US, EVIDENCE, micros, profile_values, validate_history
 from collect_h3_replay_batch import verified_donor
 from plan_h3_after_1072296 import REVISION, wallachia_cct_context
 from plan_h3_dreamleague25_profile_gaps import possible_history
 from plan_h3_series_requests import EVENTS
 from plan_h3_training_follow_up import minimum_request_plan
+from review_h3_birmingham_1078322 import add_observations
 from review_h3_birmingham_build import archived_replay_receipt
-from review_h3_dreamleague29_validation import TABLE, draft_sides
+from review_h3_dreamleague29_validation import TABLE, draft_sides, materialize
 from review_h3_dreamleague_6791 import historical_pool
 from review_h3_ewc_clocks import coverage
 from review_h3_late_pilot_builds import read_pinned, require
@@ -51,7 +52,7 @@ def partition(baseline, maps, membership, leagues):
     return groups, complete, exclusions
 
 
-def plan(provider_root):
+def plan(provider_root, observations=None):
     _, _, context, _, builds, clocks, profiles, _, scoped = wallachia_cct_context()
     sources, maps = context['sources'], context['maps']
     membership = context['state']['membership']
@@ -62,6 +63,8 @@ def plan(provider_root):
             and common['strictEligibleMaps'] == late['strictEligibleMaps'] == 0,
             'Late source scope differs')
     baseline = index(sources['h2']['rows'])
+    if observations is not None:
+        add_observations(observations, builds, clocks)
     leagues = {row['matchId']: row['leagueId'] for row in sources['meta']}
     events = {row['leagueId']: row for row in catalogue['events']}
     observed, groups, exclusions = partition(baseline, maps, membership, leagues)
@@ -93,10 +96,12 @@ def plan(provider_root):
             return None
         return digest(raw)
 
-    def has_profile(target, build):
-        h2 = baseline[target['matchId']]
-        ref = next(sha for at, sha in refs if at < int(target['startedAtUs']))
-        return profile_values(profiles, build, draft_sides(target, h2['teamASide']), sources['cat-' + ref]) is not None
+    @cache
+    def profile_at(mid, build):
+        target, h2 = maps[mid], baseline[mid]
+        revision = next(sha for at, sha in refs if at < int(target['startedAtUs']))
+        sides = draft_sides(target, h2['teamASide'])
+        return revision, sides, profile_values(profiles, build, sides, sources['cat-' + revision])
 
     verified, queue, unplanned = {}, [], Counter()
     recovery_checks = {}
@@ -109,7 +114,7 @@ def plan(provider_root):
         for target in targets:
             mid = target['matchId']
             build = builds.get(mid)
-            if build and has_profile(target, build):
+            if build and profile_at(mid, build)[2] is not None:
                 exact, _ = inspect_history(first, (row for row in pool(build)
                                                     if int(row['startedAtUs']) >= oldest
                                                     and builds.get(row['matchId']) == build), clocks)
@@ -125,7 +130,7 @@ def plan(provider_root):
             unplanned['noSharedBuildHypothesis'] += 1
             continue
         build, = planned_builds
-        if not all(has_profile(target, build) for target in targets):
+        if any(profile_at(mid, build)[2] is None for mid in ids):
             unplanned['missingClientProfile'] += 1
             continue
         candidates = [row for row in pool(build) if int(row['startedAtUs']) >= oldest
@@ -160,7 +165,7 @@ def plan(provider_root):
             completeBracket=count({key: groups[key] for key in observed_here if key in groups}),
             verified=count({key: verified[key] for key in observed_here if key in verified}))
     floors = sources['floors']['sampleFloors']
-    return dict(format='h3-late-recovery-queue-v1', scope=common['scope'], window=WINDOW,
+    result = dict(format='h3-late-recovery-queue-v1', scope=common['scope'], window=WINDOW,
                 observed=count(observed), completeBracket=count(groups), common=count(verified),
                 newVerifiedMapIds=sorted(verified_ids - previous.keys()),
                 verifiedSeries=verified, membershipExclusions=exclusions, unplanned=dict(sorted(unplanned.items())),
@@ -172,6 +177,23 @@ def plan(provider_root):
                 strictEligibleMaps=0, providerRequests=0, trainingPerformed=False,
                 independentTestPerformed=False, deployable=False,
                 inputs={**{Path(path).name: sha for path, sha in (TABLE, LATE, EVENTS, REVISION)}, PINS.name: pins})
+    if observations is not None:
+        prepared = {}
+        for key, ids in verified.items():
+            cutoff = maps[ids[0]]['startedAtUs']
+            prepared[key] = []
+            for mid in ids:
+                h2, build = baseline[mid], builds[mid]
+                revision, sides, profile = profile_at(mid, build)
+                prepared[key].append(dict(matchId=mid, seriesKey=key, window=WINDOW, startedAt=h2['startedAt'],
+                                          teamASide=h2['teamASide'], featureHistoryCutoffAtUs=cutoff,
+                                          serverBuild=build, catalogueRevision=revision,
+                                          teamA=sorted(sides[0]), teamB=sorted(sides[1]), historyIds=recovery_checks[mid],
+                                          h2=[h2['inputs'][name] for name in BASE_FEATURES], profiles=profile))
+        table = materialize(prepared, maps)
+        require(table['orders'] == common['featureOrder'], 'Late feature order changed')
+        result['table'] = table
+    return result
 
 
 if __name__ == '__main__':
