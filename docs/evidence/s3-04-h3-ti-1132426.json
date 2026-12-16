@@ -1,0 +1,232 @@
+{
+  "format": "h3-ti-1132426-calibration-review-v1",
+  "scope": "previously_exposed_development_only",
+  "seriesId": "1132426",
+  "cutoffAt": "2026-08-21T14:12:01+00:00",
+  "targetMapIds": [
+    "8957527957",
+    "8957749452",
+    "8957890399"
+  ],
+  "requiredSourceIds": [
+    "8955934230",
+    "8957364447"
+  ],
+  "headers": {
+    "8955934230": {
+      "seriesId": "1132197",
+      "locatorSha256": "962198934d93ad85a065e64aa8de971e409cb359f9614a93d16cf1d86cd6e19f",
+      "receiptSha256": "ee842058955daf1200e1f81a316dcb3566f54c4edb1e15fdcedd6b64d4e87a4c",
+      "compressedPrefixSha256": "b0b50fee1347aabcb16ce672f14ecc8d3365404a0f100fe4e1b64a5e6d0891f3",
+      "directEvidence": null,
+      "source": "capture",
+      "url": "http://replay413.dota2.com.cn/570/8955934230_1336950299.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-16T19:49:39.120735+00:00",
+      "attempts": [
+        {
+          "url": "http://replay413.dota2.com.cn/570/8955934230_1336950299.dem.bz2",
+          "at": "2026-12-16T19:49:36.440199+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "d9f513ff6f0c488f0f516bbb8e9f512d60c6c67ab4814e26850641e1400b03f1",
+      "serverBuild": "6907"
+    },
+    "8957364447": {
+      "seriesId": "1132388",
+      "locatorSha256": "831d3a58614c0b4b10d3aca340a1a2dc9043b0559a59ccbb0a02a8a81ad5bb20",
+      "receiptSha256": "95021017b7090e58cf9615cfc7384b9fda24ca34cff70fe2d2d0d50b47a704be",
+      "compressedPrefixSha256": "52ff417452114968f2402eccac0f4da2339a154577cda952b2f9c7bbb494eb42",
+      "directEvidence": null,
+      "source": "capture",
+      "url": "http://replay413.dota2.com.cn/570/8957364447_1397310541.dem.bz2",
+      "httpStatus": 206,
+      "fetchedAt": "2026-12-16T19:49:38.151964+00:00",
+      "attempts": [
+        {
+          "url": "http://replay413.dota2.com.cn/570/8957364447_1397310541.dem.bz2",
+          "at": "2026-12-16T19:49:34.872605+00:00",
+          "httpStatus": 206
+        }
+      ],
+      "headerSha256": "a61c9cad3a8843a2d0a9e4d59198db0dd11aeee5149144277f8a8076f12e1d03",
+      "serverBuild": "6907"
+    }
+  },
+  "historicalClocks": {
+    "8955934230": {
+      "receiptSha256": "0032202ba02ee1a3233d527083c25a056dd90f79a59e9c979d80f37554bf275a",
+      "eligibleBeforeSeries": false,
+      "parsedDateTime": 1790480540,
+      "statsDateTime": 1790480545,
+      "fetchedAt": "2026-12-16T19:49:35.437Z"
+    },
+    "8957364447": {
+      "receiptSha256": "c5f24efc5478551202fd814dea4eddbd0d6bc2fe660d1f49a9f70f353878ee07",
+      "eligibleBeforeSeries": true,
+      "parsedDateTime": 1787320143,
+      "statsDateTime": 1787320151,
+      "fetchedAt": "2026-12-16T19:49:37.547Z"
+    }
+  },
+  "providerGameVersion": {
+    "id": 189,
+    "label": "7.41e"
+  },
+  "candidateHistoryIdsBefore": [
+    "8955383956",
+    "8955456108",
+    "8955653541",
+    "8955796155",
+    "8955934230",
+    "8956096810",
+    "8956780728",
+    "8956821666",
+    "8956877335",
+    "8956943534",
+    "8957013760",
+    "8957086928",
+    "8957180942",
+    "8957272720",
+    "8957364447"
+  ],
+  "candidateHistoryIdsAfter": [
+    "8955383956",
+    "8955456108",
+    "8955653541",
+    "8955796155",
+    "8956096810",
+    "8956780728",
+    "8956821666",
+    "8956877335",
+    "8956943534",
+    "8957013760",
+    "8957086928",
+    "8957180942",
+    "8957272720",
+    "8957364447"
+  ],
+  "remainingPotentialCoverage": {
+    "8957527957": {
+      "historyIds": [
+        "8955383956",
+        "8955456108",
+        "8955653541",
+        "8955796155",
+        "8956096810",
+        "8956780728",
+        "8956821666",
+        "8956877335",
+        "8956943534",
+        "8957013760",
+        "8957086928",
+        "8957180942",
+        "8957272720",
+        "8957364447"
+      ],
+      "pairs": {
+        "radiantAlly": 5,
+        "direAlly": 0,
+        "opposing": 2
+      },
+      "heroesWithKills": [
+        5,
+        3
+      ],
+      "covered": false
+    },
+    "8957749452": {
+      "historyIds": [
+        "8955383956",
+        "8955456108",
+        "8955653541",
+        "8955796155",
+        "8956096810",
+        "8956780728",
+        "8956821666",
+        "8956877335",
+        "8956943534",
+        "8957013760",
+        "8957086928",
+        "8957180942",
+        "8957272720",
+        "8957364447"
+      ],
+      "pairs": {
+        "radiantAlly": 1,
+        "direAlly": 5,
+        "opposing": 7
+      },
+      "heroesWithKills": [
+        3,
+        5
+      ],
+      "covered": true
+    },
+    "8957890399": {
+      "historyIds": [
+        "8955383956",
+        "8955456108",
+        "8955653541",
+        "8955796155",
+        "8956096810",
+        "8956780728",
+        "8956821666",
+        "8956877335",
+        "8956943534",
+        "8957013760",
+        "8957086928",
+        "8957180942",
+        "8957272720",
+        "8957364447"
+      ],
+      "pairs": {
+        "radiantAlly": 1,
+        "direAlly": 2,
+        "opposing": 4
+      },
+      "heroesWithKills": [
+        3,
+        4
+      ],
+      "covered": true
+    }
+  },
+  "timelyHistoryIds": [
+    "8955653541",
+    "8957364447"
+  ],
+  "calibrationLeaguesMissingBracket": {
+    "20009": {
+      "pairedMaps": 16,
+      "observedSeries": 8,
+      "membership": {
+        "missingBracketReceipt": 8
+      },
+      "completeSeriesMaps": 0
+    },
+    "19917": {
+      "pairedMaps": 15,
+      "observedSeries": 6,
+      "membership": {
+        "missingBracketReceipt": 6
+      },
+      "completeSeriesMaps": 0
+    }
+  },
+  "targetBuildsChecked": 0,
+  "verifiedCommon": {
+    "maps": 12,
+    "wholeSeries": 6
+  },
+  "calibrationMapsAdded": 0,
+  "strictEligibleMaps": 0,
+  "trainingPerformed": false,
+  "deployable": false,
+  "inputs": {
+    "s3-04-h3-ti-1132374.json": "0eb96b32ea948c9911e2a197e35af737b6d582c64a38371be277f9a981f91cf1",
+    "s3-04-h3-calibration-recovery-plan.json": "7fb0be002092c05578eb5d91d35a3449d75dbd4d7de9fc7ac5b6297b15ef67d0",
+    "h3-expansion-source-pins.json": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d"
+  }
+}
