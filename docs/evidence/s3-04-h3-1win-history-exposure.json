@@ -1,0 +1,83 @@
+{
+  "format": "h3-1win-history-exposure-receipt-v1",
+  "revision": "3070b64ae080af02fc315f755a7524e962dea890351b48a1d515c063aee84a20",
+  "snapshot": {
+    "format": "research-exposure-snapshot-v1",
+    "producer": "series-review",
+    "codeSha256": "be3f064dbbd80681490e94ed8ca54950d18eb16f787cd8293155e3ed97b760f0",
+    "inputs": {
+      "adapter": "0a5a8a7f7e49c7a1dea27df092a567ac433c7cf5d052b4756d95735c35f35cc5",
+      "pc2_1127063": "b380fde3560ac250ad65d14171b0d19aa17614507b93dd22993e0de309ce49d7",
+      "pc2_1127136": "ccc615c8cc595998ca919ce187c3ce3f7f8c858f832e1d383aea149efa59112e"
+    },
+    "inventory": {
+      "mapIds": [
+        "8923499263",
+        "8923722728",
+        "8923806812",
+        "8923975844",
+        "8926090488",
+        "8926374487"
+      ],
+      "openDotaSeriesIds": [
+        "1126273",
+        "1126309",
+        "1126385",
+        "1126853"
+      ],
+      "pandaScoreMeetingIds": []
+    }
+  },
+  "historyBySeries": {
+    "1126273": [
+      "8923499263"
+    ],
+    "1126309": [
+      "8923722728",
+      "8923806812"
+    ],
+    "1126385": [
+      "8923975844"
+    ],
+    "1126853": [
+      "8926090488",
+      "8926374487"
+    ]
+  },
+  "before": {
+    "observedAt": "2026-12-17T13:44:26.497Z",
+    "revisions": 45,
+    "revisionListSha256": "116be35eefacc3b8d15ade320cda90bf050c03a34e2ac1639106c119e0260e56",
+    "counts": {
+      "mapIds": 18209,
+      "openDotaSeriesIds": 8221,
+      "pandaScoreMeetingIds": 610
+    }
+  },
+  "after": {
+    "observedAt": "2026-12-17T13:47:18.753Z",
+    "revisions": 46,
+    "revisionListSha256": "1860faff52cbc38a5f29fe9e51ed1187c971d6f07a741d69fff6c66425b5d2ff",
+    "counts": {
+      "mapIds": 18215,
+      "openDotaSeriesIds": 8225,
+      "pandaScoreMeetingIds": 610
+    }
+  },
+  "unrelatedChanges": 0,
+  "conditionalExclusionProbes": {
+    "syntheticMetadata": true,
+    "draft_lab_h2": {
+      "mapOnlyExcluded": 6,
+      "seriesOnlyExcluded": 4
+    },
+    "bo3": {
+      "mapOnlyExcluded": 6,
+      "seriesOnlyExcluded": 4
+    }
+  },
+  "cohortRegistered": false,
+  "calibrationMapsAdded": 0,
+  "trainingPerformed": false,
+  "deployable": false
+}
