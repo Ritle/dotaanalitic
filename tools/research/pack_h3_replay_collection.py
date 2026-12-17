@@ -54,7 +54,7 @@ def prepare_archive(series, after):
     return plan, checksum, files
 
 
-def write_snapshot(output, files):
+def write_snapshot(output, files, generated=None):
     root = Path.cwd().resolve()
     require(all(path.is_file() and (root / path).resolve() == root / path for path in files),
             'Source file missing or redirected')
@@ -66,6 +66,14 @@ def write_snapshot(output, files):
                 entry.mode = 0o644
                 with path.open('rb') as source:
                     archive.addfile(entry, source)
+            for name, data in sorted((generated or {}).items()):
+                from io import BytesIO
+                require(name in ('tools/research/h3-kernel.mjs', 'tools/research/h3-late-inputs.json'),
+                        'Unexpected generated file')
+                entry = tarfile.TarInfo(name)
+                entry.size = len(data)
+                entry.mode = 0o644
+                archive.addfile(entry, BytesIO(data))
 
 
 def main():

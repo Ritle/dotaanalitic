@@ -7,6 +7,9 @@ install -d -m 0755 "$base"
 release=$(mktemp -d "$base/release.XXXXXXXX")
 chmod 0755 "$release"
 install -m 0644 ../*.py ../*.json ../capture-h3-ewc-clocks.mjs "$release/"
+install -m 0644 ../h3-kernel.mjs "$release/"
+chgrp dota-h3-collection "$release/h3-late-inputs.json"
+chmod 0640 "$release/h3-late-inputs.json"
 test -x /opt/dota-h3-runtime/bin/node
 test -s /etc/credstore.encrypted/dota-h3-replay-collection.stratz.env
 install -m 0644 ../../../docs/evidence/h2-january-joint-window-owner-selection-20261211.json "$release/"

@@ -20,6 +20,7 @@ from review_h3_late_pilot_builds import captured_header
 from review_h3_ewc_clocks import coverage
 from run_h3_replay_collection_queue import cooldown_active
 from h3_discovery_context import process_context
+from h3_discovery_admission import publish_revision
 
 ID = re.compile(r'[1-9][0-9]{0,17}')
 SLOTS = {*range(5), *range(128, 133)}
@@ -246,7 +247,7 @@ def publish_changes(state, queue):
     write_atomic(marker, canonical(dict(fingerprint=fingerprint, sha256=checksum)))
 
 
-def tick(state, policy, *, guard_fn=registry_guard, collect=collect_map, now=None, credential=None):
+def tick(state, policy, *, guard_fn=registry_guard, collect=collect_map, now=None, credential=None, late=False):
     now = time.time() if now is None else now
     cache = Collection(state)
     if cooldown_active(state):
@@ -280,6 +281,8 @@ def tick(state, policy, *, guard_fn=registry_guard, collect=collect_map, now=Non
     summarize(queue, results)
     if credential:
         cache.requests.update(process_context(state, queue, results, credential, now))
+        if late:
+            publish_revision(state, queue, results)
     write_atomic(state / 'queue.json', canonical(queue))
     if not pending:
         return dict(status='context' if cache.requests else 'idle', requests=cache.requests, **queue['counts'])
@@ -292,9 +295,10 @@ if __name__ == '__main__':
     parser.add_argument('--config', required=True, type=Path)
     parser.add_argument('--state', required=True, type=Path)
     parser.add_argument('--credential', type=Path)
+    parser.add_argument('--late-development', action='store_true')
     args = parser.parse_args()
     with locked(args.state):
-        outcome = tick(args.state, read_config(args.config), credential=args.credential)
+        outcome = tick(args.state, read_config(args.config), credential=args.credential, late=args.late_development)
         if outcome['status'] != 'cooldown':
             publish_changes(args.state, json.loads((args.state / 'queue.json').read_bytes()))
         print(json.dumps(outcome))
