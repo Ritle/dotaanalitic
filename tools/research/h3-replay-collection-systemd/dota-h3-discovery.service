@@ -1,0 +1,21 @@
+[Unit]
+Description=Discover completed Draft Lab series and verify replay headers
+Wants=network-online.target
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=dota-h3-collection
+Group=dota-h3-collection
+StateDirectory=dota-h3-discovery
+StateDirectoryMode=0700
+ExecStart=/opt/dota-h3-runtime/bin/python3.14 -I -B -c "import runpy,sys; sys.path.insert(0,'/opt/dota-h3-discovery/current'); runpy.run_module('run_h3_discovery',run_name='__main__')" --config /etc/dota-h3-replay-collection/discovery.json --state /var/lib/dota-h3-discovery
+TimeoutStartSec=6min
+MemoryMax=512M
+Nice=10
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ProtectSystem=strict
+ProtectHome=true

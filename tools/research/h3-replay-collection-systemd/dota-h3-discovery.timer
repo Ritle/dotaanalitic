@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the Draft Lab discovery queue once per minute
+
+[Timer]
+OnCalendar=*-*-* *:*:30
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target
