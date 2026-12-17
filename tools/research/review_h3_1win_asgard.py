@@ -1,6 +1,7 @@
 """Recheck the eight deferred 1win groups with individually verified Asgard history."""
 import argparse
 from collections import Counter
+from dataclasses import dataclass
 import json
 from pathlib import Path
 import re
@@ -214,7 +215,7 @@ def verify_new_clocks(pool, times, lower):
     return latest
 
 
-def rolling_window(sid, ids, original, history, donors, games, leagues, times, builds):
+def rolling_screen(sid, ids, original, history, donors, games, leagues, times, builds):
     """Diagnostic only. Use the same 96 hours relative to each first map, including the lower bound."""
     cutoff = games[ids[0]]['start']
     lower = cutoff - aug.LOOKBACK
@@ -233,8 +234,13 @@ def rolling_window(sid, ids, original, history, donors, games, leagues, times, b
                            require_build=True,include_gaps=True)
     require(review['cutoffAtUs'] == original['cutoffAtUs']
             and review['earlierMaps'] == len(expected) + len(timely), 'Changed rolling boundary')
+    return review, lower, timely
+
+
+def rolling_window(sid, ids, original, history, donors, games, leagues, times, builds):
+    review, lower, timely = rolling_screen(sid, ids, original, history, donors, games, leagues, times, builds)
     previous = {(g['mapId'],g['kind']) for g in original['blockingGaps']}
-    return dict(fromInclusiveUs=str(lower*10**6), proDrafts=len(expected), timelyAsgardIds=timely,
+    return dict(fromInclusiveUs=str(lower*10**6), proDrafts=review['earlierMaps']-len(timely), timelyAsgardIds=timely,
                 status=review['status'], firstGap=review['firstGap'],
                 previousBlockers=[g for g in review['gaps'] if (g['mapId'],g['kind']) in previous])
 
@@ -252,7 +258,19 @@ def sensitivity(groups, series, pool, donors, games, leagues, times, builds):
                 needsMetadata=sorted(s for s,row in rows.items() if row['status'] == 'needs_metadata'))
 
 
-def build(provider=Path('../dotaanalitic/.tools')):
+@dataclass(frozen=True)
+class RollingInputs:
+    history: dict
+    donors: dict
+    games: dict
+    leagues: dict
+    times: dict
+    builds: dict
+    baseline: dict
+
+
+def reconstruct(provider):
+    """Keep the original report separate from the private inputs used for a follow-up screen."""
     guard = read_pinned(WORK/'guard.json',GUARD)
     last = read_pinned(aug.WORK/'guard.json',aug.GUARD)
     parent = read_pinned(EVIDENCE/'s3-04-h3-1win-aug01.json',aug.REPORT_SHA)
@@ -324,7 +342,7 @@ def build(provider=Path('../dotaanalitic/.tools')):
               for s,ids in groups.items()}
     require(all(v['blockedEvenWithAlternatives'] for v in series.values()), 'Reassess the outstanding series')
     rolling = sensitivity(groups, series, {**raw,**pool3}, verified, games, leagues, times, builds)
-    return dict(format='h3-1win-asgard-coverage-v1',scope='retrospective_1win_pair_screen',
+    report = dict(format='h3-1win-asgard-coverage-v1',scope='retrospective_1win_pair_screen',
                 rollingWindow=rolling,
                 selectedAt=SELECTED, exposureObservedAt=guard['observedAt'], receipts=receipts,
                 fromInclusiveUs=str(since*10**6),untilExclusiveUs=str(prior.CUTOFF*10**6),
@@ -337,6 +355,12 @@ def build(provider=Path('../dotaanalitic/.tools')):
                 queueChanged=False, verifiedCommon=parent['verifiedCommon'], calibrationMapsAdded=0,
                 remainingMaps=parent['remainingMaps'], trainingPerformed=False, independentEvaluation=False,
                 targetOutcomesIncluded=False, scoringPerformed=False, deployable=False)
+    return report, RollingInputs({**raw,**pool3}, verified, games, leagues, times,
+                                 {**builds, **rolling['olderBuilds']}, baseline)
+
+
+def build(provider=Path('../dotaanalitic/.tools')):
+    return reconstruct(provider)[0]
 
 
 if __name__ == '__main__':
