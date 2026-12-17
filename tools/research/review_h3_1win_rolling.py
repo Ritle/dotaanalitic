@@ -208,7 +208,7 @@ def secondary_leads(series, games, known):
                 usedAsHistory=False)
 
 
-def build(provider=Path('../dotaanalitic/.tools')):
+def reconstruct(provider):
     guard = read_pinned(WORK/'guard.json', GUARD)
     last = read_pinned(previous.WORK/'guard.json', previous.GUARD)
     observed = micros(guard['observedAt'])
@@ -249,7 +249,7 @@ def build(provider=Path('../dotaanalitic/.tools')):
     candidates = {k:dict(**clocks_added[k], startedAtUs=ctx.history[k]['startedAtUs'], build=versions[k],
                          headerSha256=headers[k], registered=exposed(known,ctx.history[k]['seriesId'],[k]))
                   for k in CHECKS}
-    return dict(format='h3-1win-rolling-coverage-v1',scope='retrospective_1win_pair_screen',
+    report = dict(format='h3-1win-rolling-coverage-v1',scope='retrospective_1win_pair_screen',
                 selectedAt=SELECTED, exposureObservedAt=guard['observedAt'], lookbackHours=rolling['lookbackHours'],
                 candidates=candidates, series=series, statusCounts=Counter(r['status'] for r in series.values()),
                 secondaryInventory=secondary_leads(series,ctx.games,known),
@@ -259,6 +259,11 @@ def build(provider=Path('../dotaanalitic/.tools')):
                 queueChanged=False, verifiedCommon=parent['verifiedCommon'], calibrationMapsAdded=0,
                 remainingMaps=parent['remainingMaps'], trainingPerformed=False, independentEvaluation=False,
                 targetOutcomesIncluded=False, scoringPerformed=False, deployable=False)
+    return report, parent, ctx, times, versions
+
+
+def build(provider=Path('../dotaanalitic/.tools')):
+    return reconstruct(provider)[0]
 
 
 if __name__ == '__main__':
