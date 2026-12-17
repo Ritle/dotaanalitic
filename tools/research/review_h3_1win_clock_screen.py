@@ -49,7 +49,7 @@ def check_draft(m, mid):
             and len({p['heroId'] for p in m['players']}) == 10, 'Invalid professional draft')
 
 
-def screen(pool, sid, ids, clocks, builds, *, best_of=3, require_build=False):
+def screen(pool, sid, ids, clocks, builds, *, best_of=3, require_build=False, include_gaps=False):
     """A missing mandatory pair anywhere defers the whole series, never just one map."""
     require(best_of in (3, 5) and best_of // 2 < len(ids) <= best_of and len(ids) == len(set(ids))
             and set(ids) == {k for k, m in pool.items() if m['seriesId'] == sid}, 'Partial best-of series')
@@ -90,8 +90,11 @@ def screen(pool, sid, ids, clocks, builds, *, best_of=3, require_build=False):
     priority = ('draft_gap', 'processing_gap', 'build_or_processing_gap', 'needs_metadata')
     first = min(gaps, key=lambda g: (priority.index(g['status']), len(g['unverified']), len(g['late'])),
                 default=None)
-    return dict(leagueId=league, mapIds=ids, cutoffAtUs=str(cutoff), earlierMaps=len(history),
-                status=first['status'] if first else 'ready_for_replay_review', firstGap=first)
+    result = dict(leagueId=league, mapIds=ids, cutoffAtUs=str(cutoff), earlierMaps=len(history),
+                  status=first['status'] if first else 'ready_for_replay_review', firstGap=first)
+    if include_gaps:
+        result['gaps'] = gaps
+    return result
 
 
 def peer_clocks(pool, lookup, store):
