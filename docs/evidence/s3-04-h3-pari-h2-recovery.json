@@ -1,0 +1,231 @@
+{
+  "format": "h3-pari-h2-recovery-v1",
+  "scope": "conditional_previously_exposed_development",
+  "window": "development_test",
+  "sources": {
+    "queueSha": "e6a71903e616684a973f2b27f4af2c0497dbc79aa16b0dde8f238ea1a6357ce8",
+    "projectionSha": "566ddcbeb9105f3332c7b6424e1aa9d501cdae9da851d63f6c72cfa21480f89a",
+    "bracket": "5a113c681e31c3e04963fa626a3530a705bffb0f274db42505848ec28f1cc04a",
+    "h2": "51d07fc0531a07f004a41598f195efd31b1222a25b663f1a8f78af74f8a8856a",
+    "history": "4ebad584fa29c3bd2c0a3a0ba9be665f701fdcf5d559992616ca9d831454de7b",
+    "practiceRuntime": "937c43efc29997b6f979f961ac5fb2f577966a1ec6a0233c5683277cd2cea20b",
+    "manifest": "ccedcf2d8a1cd15e636e69caca47e46fcf349692605179e8ba1d214414636529",
+    "features": "cf90f79e27efda760848e2bfa47f5a081cc0c5c9c282b24e9bc58dd53832e934"
+  },
+  "guard": {
+    "claimsInstalled": false,
+    "eligible": [
+      "1161529",
+      "1161737",
+      "1161826",
+      "1161942",
+      "1162416",
+      "1162593",
+      "1162953"
+    ],
+    "inventorySha256": "c13aa793c8159aac7c1e1374615a39ffcb2905079547aaf7c425d87b9e4427aa",
+    "revisions": 42
+  },
+  "historyAsOf": "2026-11-13T16:08:56.576Z",
+  "selectedAt": "2026-12-17T02:27:20.969255+00:00",
+  "featureOrder": [
+    "eloLogit",
+    "observedHeroPracticeLog90Delta"
+  ],
+  "controlMaps": [
+    "9067529830",
+    "9067617648",
+    "9068795274",
+    "9068910292",
+    "9069021061",
+    "9069952836",
+    "9070062078",
+    "9070392472",
+    "9070527945"
+  ],
+  "additions": {
+    "1161737": {
+      "league": "20395",
+      "seriesKey": "[\"opendota\",\"1161737\"]",
+      "maps": [
+        {
+          "matchId": "9068183471",
+          "startedAt": "2026-10-30T10:04:13.000Z",
+          "teamASide": "dire",
+          "lineupSha256": "470685c50de4cffbaea5f5df78b113a543e09d1cb7b8b4eeafc5d29d32b577b9",
+          "h2": [
+            -0.6529194377045741,
+            -0.32188758248682003
+          ],
+          "openDota": "4e62233abae0bc8ffc0ce333fb58b3b7a371408fa61a71ebaee01273cedd3d37",
+          "replay": "cb48a8ad6d0b1322b1ab40cc276bd9b546fa1427ebc05624a204770cb958dffc",
+          "build": "6969",
+          "minimumPlayerMaps": 34,
+          "historyMaps": 2163,
+          "eloHistorySha256": "efdc8a6da5723f41255a7b0029d1735e5c9836441c42c071010dc62f079ca552",
+          "practiceHistorySha256": "27bde01e0279dff5b341551eb6fd9b5694dcdab60bcfd673a5092f10f904d7a5",
+          "practiceMaps": 18,
+          "zeroObservedPractice": 5,
+          "unknownHeroObservations": 0
+        },
+        {
+          "matchId": "9068257334",
+          "startedAt": "2026-10-30T11:17:29.000Z",
+          "teamASide": "dire",
+          "lineupSha256": "5cff3088fa7c8723d48002e4d281f8a654baded0f2331f09b2e12d4973bd7eb8",
+          "h2": [
+            -0.6529194377045741,
+            0
+          ],
+          "openDota": "ae79a68db0a54d7dc7653a34f917bc0dbebf0f446f3cffbc1d102c326dd3cff2",
+          "replay": "327f9efca5f4b995dfc46ea218c1742544e224d1ecafb86ab5e3544527f03af6",
+          "build": "6969",
+          "minimumPlayerMaps": 34,
+          "historyMaps": 2163,
+          "eloHistorySha256": "efdc8a6da5723f41255a7b0029d1735e5c9836441c42c071010dc62f079ca552",
+          "practiceHistorySha256": "bcb656c4f557ad036a7a9068f67ebced98e4d93b13112229aeb021ea89c61a04",
+          "practiceMaps": 9,
+          "zeroObservedPractice": 6,
+          "unknownHeroObservations": 0
+        },
+        {
+          "matchId": "9068332041",
+          "startedAt": "2026-10-30T12:23:15.000Z",
+          "teamASide": "dire",
+          "lineupSha256": "d5edf9cd66ebd49dfece41b1fb9c708504ecdfbb9fba473d4da2e97b0a93ec16",
+          "h2": [
+            -0.6529194377045741,
+            -0.2721953106271201
+          ],
+          "openDota": "9091af6df3b6a208bbb6964fa99f271652354802095f6c00f46acce670f029de",
+          "replay": "b366fa239a4893da6566515b4e5541bd4537f5be6367b5e387cc737f3cfe97a1",
+          "build": "6969",
+          "minimumPlayerMaps": 34,
+          "historyMaps": 2163,
+          "eloHistorySha256": "efdc8a6da5723f41255a7b0029d1735e5c9836441c42c071010dc62f079ca552",
+          "practiceHistorySha256": "d11ad4b638deb95fc2d30bb9f4f5b8b17989364c1554bb5603ee008b3e5ea24f",
+          "practiceMaps": 18,
+          "zeroObservedPractice": 6,
+          "unknownHeroObservations": 0
+        }
+      ]
+    },
+    "1161826": {
+      "league": "20395",
+      "seriesKey": "[\"opendota\",\"1161826\"]",
+      "maps": [
+        {
+          "matchId": "9068455299",
+          "startedAt": "2026-10-30T13:48:26.000Z",
+          "teamASide": "dire",
+          "lineupSha256": "e42a3b6b786bd88afa2cf6d0b6287b483f4b874211c2f7a9a5c01d438c8d7ecb",
+          "h2": [
+            1.2060149176078305,
+            1.0385913701780418
+          ],
+          "openDota": "9b2e6ea04b3947b6d42434edd28cdc65feedc849860624a43026e4dd8b2a2715",
+          "replay": "392ef77c74614fe0f4d18d1634f96b5c0b1dc6eea0c50976b566b233bb702fdd",
+          "build": "6969",
+          "minimumPlayerMaps": 32,
+          "historyMaps": 2163,
+          "eloHistorySha256": "efdc8a6da5723f41255a7b0029d1735e5c9836441c42c071010dc62f079ca552",
+          "practiceHistorySha256": "69bdda72fa29644b4871a9c15aaccad6d91874efd8dfc8ed777fc373844bfeab",
+          "practiceMaps": 15,
+          "zeroObservedPractice": 3,
+          "unknownHeroObservations": 0
+        },
+        {
+          "matchId": "9068605888",
+          "startedAt": "2026-10-30T15:25:46.000Z",
+          "teamASide": "radiant",
+          "lineupSha256": "22f1934e45b410027518b584c2aab96990450fa76b699b8fc899b419c382b87f",
+          "h2": [
+            1.2060149176078305,
+            -0.057536414490356236
+          ],
+          "openDota": "a9e5e5282edf84862b6d1f494c7a5f7d6f13e95fe66e1f6ac3f87f530c66c1ca",
+          "replay": "502ffabb37edaa3811aca105e040126dd9e4ac0a7452a4f91209fa8119c492f0",
+          "build": "6969",
+          "minimumPlayerMaps": 32,
+          "historyMaps": 2163,
+          "eloHistorySha256": "efdc8a6da5723f41255a7b0029d1735e5c9836441c42c071010dc62f079ca552",
+          "practiceHistorySha256": "a20cd6e95f43a4169473fc4c1010f1f8bccab9fd4dabebb885b28eea1b4f7068",
+          "practiceMaps": 9,
+          "zeroObservedPractice": 4,
+          "unknownHeroObservations": 0
+        }
+      ]
+    },
+    "1162953": {
+      "league": "20395",
+      "seriesKey": "[\"opendota\",\"1162953\"]",
+      "maps": [
+        {
+          "matchId": "9071596005",
+          "startedAt": "2026-11-01T13:00:43.000Z",
+          "teamASide": "radiant",
+          "lineupSha256": "10823a02b402ad94c9fce5905c4c4a2a7924f32634a47a4a9e89fd54026fbd7f",
+          "h2": [
+            -0.6814173493017996,
+            -0.46051701859880945
+          ],
+          "openDota": "acf15d23809370f59c4037065d6d778087437dc18d4164503ea150694f933ad8",
+          "replay": "2d997a3f21bdd1deacd4f883697b120c0c10a34565f706c880bb872ad5153299",
+          "build": "6969",
+          "minimumPlayerMaps": 39,
+          "historyMaps": 2170,
+          "eloHistorySha256": "364e2d5b426e6dd515f60f9a9593e9b8f5d7053fbc7eadb776ebc0001ef55c1d",
+          "practiceHistorySha256": "287da2bd07c25213d09f7c922f25c520562c2507ce076b308ebfbca752df0f2a",
+          "practiceMaps": 30,
+          "zeroObservedPractice": 2,
+          "unknownHeroObservations": 0
+        },
+        {
+          "matchId": "9071689576",
+          "startedAt": "2026-11-01T14:02:24.000Z",
+          "teamASide": "dire",
+          "lineupSha256": "bcc15314e49138bcc21b6d305a6b70e5cda1a6d2219d8b202756f5c8e4dfc808",
+          "h2": [
+            -0.6814173493017996,
+            -0.585347880413408
+          ],
+          "openDota": "8fbb516290f198730f16e7e640781728c66435d62dbaac78aa07218bb2ea3667",
+          "replay": "81ab88b51a55e6932073fc4da929cac0137bd08f779f51a4022a5c560841cde1",
+          "build": "6969",
+          "minimumPlayerMaps": 39,
+          "historyMaps": 2170,
+          "eloHistorySha256": "364e2d5b426e6dd515f60f9a9593e9b8f5d7053fbc7eadb776ebc0001ef55c1d",
+          "practiceHistorySha256": "139bfad3a4912232766faa25cb1a616ad49b6583bd3e435a0e21d12a5c3a46b4",
+          "practiceMaps": 32,
+          "zeroObservedPractice": 2,
+          "unknownHeroObservations": 0
+        },
+        {
+          "matchId": "9071885340",
+          "startedAt": "2026-11-01T15:49:50.000Z",
+          "teamASide": "radiant",
+          "lineupSha256": "bcd9552b518881dfa344e0efa239a353f0fc12dcc561663668584a538dca2092",
+          "h2": [
+            -0.6814173493017996,
+            -0.899961934066053
+          ],
+          "openDota": "b4e3c8805e7b03f00bd5f055df1c318714343c32e6a87122c7b44e956e9d6152",
+          "replay": "cb01cd78f4dacee4cc880df8c5c014fefcf71262789bf5520f2dfbee7555808f",
+          "build": "6969",
+          "minimumPlayerMaps": 39,
+          "historyMaps": 2170,
+          "eloHistorySha256": "364e2d5b426e6dd515f60f9a9593e9b8f5d7053fbc7eadb776ebc0001ef55c1d",
+          "practiceHistorySha256": "41f4363d9359dcaf961a7ee72391fbc25922860ce06e9bbe7b090f82cc49856f",
+          "practiceMaps": 31,
+          "zeroObservedPractice": 2,
+          "unknownHeroObservations": 0
+        }
+      ]
+    }
+  },
+  "historyPolicy": "frozen_R2_per_map_no_extra_targets_in_history",
+  "strictEligibleMaps": 0,
+  "trainingPerformed": false,
+  "independentTestPerformed": false,
+  "deployable": false
+}
