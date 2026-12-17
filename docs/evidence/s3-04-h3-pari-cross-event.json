@@ -1,0 +1,1004 @@
+{
+  "admittedMaps": 0,
+  "build": "6969",
+  "deployable": false,
+  "format": "h3-pari-cross-event-screen-v1",
+  "independentTestPerformed": false,
+  "inputs": {
+    "outside": {
+      "9064215798": {
+        "end": 1793108101,
+        "league": "20395",
+        "series": "1160441",
+        "source": "proMatches",
+        "start": 1793106060,
+        "teams": 2
+      },
+      "9064337890": {
+        "end": 1793114521,
+        "league": "20395",
+        "series": "1160481",
+        "source": "proMatches",
+        "start": 1793111409,
+        "teams": 2
+      },
+      "9064490683": {
+        "end": 1793119272,
+        "league": "20395",
+        "series": "1160517",
+        "source": "proMatches",
+        "start": 1793116814,
+        "teams": 2
+      },
+      "9064682750": {
+        "end": 1793127113,
+        "league": "20212",
+        "lobby": 1,
+        "mode": 2,
+        "receiptSha256": "137da794e094d8bd25889e015ef59c0f8e6867f66986bd0cef9925821246fb67",
+        "series": "1160580",
+        "source": "matches",
+        "start": 1793124061,
+        "teams": 2,
+        "tier": "excluded"
+      },
+      "9064729742": {
+        "end": 1793127864,
+        "league": "20212",
+        "lobby": 1,
+        "mode": 1,
+        "receiptSha256": "e64971eda12674c63d236507f4aee1094aabf3a8fd5b9e2559f1486e99312d7b",
+        "series": "1160612",
+        "source": "matches",
+        "start": 1793125817,
+        "teams": 2,
+        "tier": "excluded"
+      },
+      "9064799451": {
+        "end": 1793130344,
+        "league": "20212",
+        "lobby": 1,
+        "mode": 2,
+        "receiptSha256": "a11b13c4a53c4574788ada2cd87a55a7e481214a6955f6e749b7260be357469a",
+        "series": "1160612",
+        "source": "matches",
+        "start": 1793128745,
+        "teams": 2,
+        "tier": "excluded"
+      },
+      "9065555160": {
+        "end": 1793190756,
+        "league": "20212",
+        "lobby": 1,
+        "mode": 2,
+        "receiptSha256": "b38866becc3649a748574a4a0ea3dddea595c15c23c022f5fdcb29c1ca5f555f",
+        "series": "1160878",
+        "source": "matches",
+        "start": 1793189209,
+        "teams": 2,
+        "tier": "excluded"
+      },
+      "9065559054": {
+        "end": 1793191761,
+        "league": "18631",
+        "lobby": 1,
+        "mode": 22,
+        "receiptSha256": "26ebc7fc80a028cb4d24bf96a910b0efa9f4ec5c311415e4bf5c2b945bdc5b6d",
+        "series": "0",
+        "source": "matches",
+        "start": 1793189357,
+        "teams": 0,
+        "tier": "professional"
+      },
+      "9065623984": {
+        "end": 1793194835,
+        "league": "20212",
+        "lobby": 1,
+        "mode": 2,
+        "receiptSha256": "9bd17a05912fc591adf648f890ecc461d9c5543ecd4be7afd9feaad1b0c3f816",
+        "series": "1160878",
+        "source": "matches",
+        "start": 1793192403,
+        "teams": 2,
+        "tier": "excluded"
+      },
+      "9065633656": {
+        "end": 1793194990,
+        "league": "18631",
+        "lobby": 1,
+        "mode": 22,
+        "receiptSha256": "59bbb4fff7660db7ad73a1daefee22eac6f1bdb1c7d50c3617cb1f1aaffc65fe",
+        "series": "0",
+        "source": "matches",
+        "start": 1793192763,
+        "teams": 0,
+        "tier": "professional"
+      },
+      "9065710147": {
+        "end": 1793197921,
+        "league": "18631",
+        "lobby": 1,
+        "mode": 22,
+        "receiptSha256": "64efb475c40b2e455e70e796dde612c077f7f2cad60f1cf3bb4f98d73d9448ee",
+        "series": "0",
+        "source": "matches",
+        "start": 1793195874,
+        "teams": 0,
+        "tier": "professional"
+      },
+      "9065730644": {
+        "end": 1793198752,
+        "league": "20212",
+        "lobby": 1,
+        "mode": 2,
+        "receiptSha256": "737deb9a64d30e1f682e80071b3d8d0ba31ebdddf4662f2b95a1ca0f18e4ed8d",
+        "series": "1160878",
+        "source": "matches",
+        "start": 1793196734,
+        "teams": 2,
+        "tier": "excluded"
+      },
+      "9065785447": {
+        "end": 1793200956,
+        "league": "18631",
+        "lobby": 1,
+        "mode": 22,
+        "receiptSha256": "eec436ae4445769c87dacc333dad3ccd521c9756b606e3c932b7ec9d31fad0c7",
+        "series": "0",
+        "source": "matches",
+        "start": 1793198804,
+        "teams": 0,
+        "tier": "professional"
+      },
+      "9066936100": {
+        "end": 1793278095,
+        "league": "18631",
+        "lobby": 1,
+        "mode": 22,
+        "receiptSha256": "33ac4caf1a50d0134c5af39778416421fadbdf7635275e43eac487f1bc69a4f6",
+        "series": "0",
+        "source": "matches",
+        "start": 1793275749,
+        "teams": 0,
+        "tier": "professional"
+      },
+      "9067007060": {
+        "end": 1793280723,
+        "league": "18631",
+        "lobby": 1,
+        "mode": 22,
+        "receiptSha256": "3d76b577a4dfc67fe9d443de9daf895bd1a219670af9432b5c5043ee968c38a2",
+        "series": "0",
+        "source": "matches",
+        "start": 1793279003,
+        "teams": 1,
+        "tier": "professional"
+      },
+      "9067078024": {
+        "end": 1793283960,
+        "league": "18631",
+        "lobby": 1,
+        "mode": 22,
+        "receiptSha256": "23ad081f13bf02e86ec1cc221ab5a19bd00f7c75491f03c99b8eeaaa071fbccf",
+        "series": "0",
+        "source": "matches",
+        "start": 1793281933,
+        "teams": 1,
+        "tier": "professional"
+      },
+      "9067149165": {
+        "end": 1793286731,
+        "league": "18631",
+        "series": "0",
+        "source": "proMatches",
+        "start": 1793284722,
+        "teams": 0
+      }
+    },
+    "pari": {
+      "bracket": "5a113c681e31c3e04963fa626a3530a705bffb0f274db42505848ec28f1cc04a",
+      "guard": {
+        "claimsInstalled": false,
+        "eligible": [
+          "1157834",
+          "1157860",
+          "1157917",
+          "1157965",
+          "1158181",
+          "1158196",
+          "1158262",
+          "1158345",
+          "1158638",
+          "1158753",
+          "1158959",
+          "1159090",
+          "1159398",
+          "1159531",
+          "1159640",
+          "1159750",
+          "1160003",
+          "1160053",
+          "1160125",
+          "1160235",
+          "1160851",
+          "1160918",
+          "1161013",
+          "1161145",
+          "1161293",
+          "1161319",
+          "1161402",
+          "1161529",
+          "1161737",
+          "1161826",
+          "1161942",
+          "1162416",
+          "1162593",
+          "1162953"
+        ],
+        "inventorySha256": "c13aa793c8159aac7c1e1374615a39ffcb2905079547aaf7c425d87b9e4427aa",
+        "revisions": 42
+      },
+      "maps": {
+        "9063495955": {
+          "build": "6968",
+          "openDota": "b83a365be81d52af731fd483f801a6fc218099663f31db2faa082cbc6ee29df3",
+          "replay": "ff5ed6a2b085f57b6f0f5fd56fff30afaecf5129654402897db569513df08140",
+          "series": "1160235",
+          "start": "1793048167000000"
+        },
+        "9065380598": {
+          "build": "6969",
+          "clock": {
+            "fetchedAt": "2026-12-17T02:17:33.169Z",
+            "gameVersionId": 190,
+            "parsedDateTime": 1793289164,
+            "sha256": "2409820a281bc548441826b75523e3345eb348ea7c1ae0e2f13cd6b5a32b77f2",
+            "statsDateTime": 1793290088
+          },
+          "end": "1793181432000000",
+          "heroes": [
+            30,
+            120,
+            33,
+            119,
+            54,
+            145,
+            78,
+            106,
+            90,
+            123
+          ],
+          "openDota": "204e61e5d49713c69d9322b4550f417f732a62e56ac019d956b8b88b365fe79f",
+          "replay": "808de6f5d886a29910adf6441a7af95b36b6017d61f4a851b3eb499bb8473ba7",
+          "series": "1160851",
+          "start": "1793178411000000"
+        },
+        "9065451128": {
+          "build": "6969",
+          "clock": {
+            "fetchedAt": "2026-12-17T02:19:32.978Z",
+            "gameVersionId": 190,
+            "parsedDateTime": 1793288501,
+            "sha256": "7c9ae2d3bebf1d7f75b3a3f1d700479b68cf635afad599fb396def2b546ba609",
+            "statsDateTime": 1793288692
+          },
+          "end": "1793185491000000",
+          "heroes": [
+            46,
+            29,
+            28,
+            86,
+            50,
+            105,
+            120,
+            2,
+            21,
+            48
+          ],
+          "openDota": "afe26e4b30af471ff7885557e0f946f49c380e481b4b9e3c2c2d05e345aa57ab",
+          "replay": "2905997504850aecb9ab8e3844237a3325242231add748ca8a5f5c12bfd591c3",
+          "series": "1160851",
+          "start": "1793183422000000"
+        },
+        "9065511384": {
+          "build": "6969",
+          "clock": {
+            "fetchedAt": "2026-12-17T02:18:34.451Z",
+            "gameVersionId": 190,
+            "parsedDateTime": 1793195571,
+            "sha256": "a5028c317f46bf8cd13a1493bcda0024aed7ab2aca68dcf62438994d3acc0d43",
+            "statsDateTime": 1793195577
+          },
+          "end": "1793191054000000",
+          "heroes": [
+            53,
+            96,
+            28,
+            119,
+            3,
+            50,
+            49,
+            55,
+            123,
+            21
+          ],
+          "openDota": "011c0e1579173831a5abb243ece03b8b4660d77aeff85db687cb2fcc7362c1a0",
+          "replay": "809dd7804c34c969ebe6c2b138c15694764ecfd3e68f8e30ce41aa8beb36f9b8",
+          "series": "1160851",
+          "start": "1793187196000000"
+        },
+        "9065653541": {
+          "build": "6969",
+          "end": "1793197593000000",
+          "heroes": [
+            56,
+            119,
+            49,
+            50,
+            93,
+            109,
+            7,
+            36,
+            121,
+            123
+          ],
+          "openDota": "c5ceadadf5d3b91f666a2c56b9f69fa5c383985026a33033424671501fe5bde1",
+          "replay": "31243f5a24d7071191a5d22c4b8c62183065d332428e784053e371e4ff751bde",
+          "series": "1160918",
+          "start": "1793193742000000"
+        },
+        "9065794389": {
+          "build": "6969",
+          "end": "1793201079000000",
+          "heroes": [
+            36,
+            21,
+            77,
+            112,
+            107,
+            80,
+            74,
+            98,
+            123,
+            119
+          ],
+          "openDota": "177d01aa90f43857d753a2cfef4c95e3a655a385f47cc0f57b889fb6148c5182",
+          "replay": "5b2f20df7b29d6de85d803aa249b073077d1715155e2cba353dd9bb8a0a17b01",
+          "series": "1160918",
+          "start": "1793199539000000"
+        },
+        "9065883621": {
+          "build": "6969",
+          "end": "1793204914000000",
+          "heroes": [
+            80,
+            123,
+            2,
+            90,
+            47,
+            19,
+            16,
+            59,
+            105,
+            21
+          ],
+          "openDota": "ee4f74445be26bb504655ecd4ed0ba0b9bfc9d138b38dc9b69caf9f9b10824e8",
+          "replay": "593a4aa9d68362dfcdbce587766679f6ff574d88b847054cc7c351b2299350a5",
+          "series": "1160918",
+          "start": "1793202919000000"
+        },
+        "9065986613": {
+          "build": "6969",
+          "end": "1793209030000000",
+          "heroes": [
+            43,
+            98,
+            90,
+            49,
+            18,
+            105,
+            145,
+            106,
+            119,
+            155
+          ],
+          "openDota": "dc9fa4a917f8661d973c623883871f864e03a7879aedf9f146efb8ba9937ab26",
+          "replay": "238bad62afa1f7fed6374c00be616782703d1d65950b19988d600376c8442cf7",
+          "series": "1161013",
+          "start": "1793207010000000"
+        },
+        "9066084051": {
+          "build": "6969",
+          "clock": {
+            "fetchedAt": "2026-12-17T02:11:33.636Z",
+            "gameVersionId": 190,
+            "parsedDateTime": 1793289170,
+            "sha256": "2583f08f599aafc4fb092ebbdcfefe760eea87ad2bd136b841aff09f0bde77e4",
+            "statsDateTime": 1793290092
+          },
+          "end": "1793213666000000",
+          "heroes": [
+            50,
+            98,
+            79,
+            97,
+            18,
+            105,
+            1,
+            17,
+            123,
+            155
+          ],
+          "openDota": "674779d5183f5989bdbacba5e2dc981817a6bb30adefde474723ceef440eca88",
+          "replay": "1f097c07a3a8241f9455940d996ee0ab2d659c0644082dc55c7ea1e27eb0dbc4",
+          "series": "1161013",
+          "start": "1793210899000000"
+        },
+        "9066180509": {
+          "build": "6969",
+          "end": "1793217619000000",
+          "heroes": [
+            50,
+            99,
+            86,
+            97,
+            109,
+            30,
+            76,
+            120,
+            71,
+            33
+          ],
+          "openDota": "ae2cb349580a6bb50f9afa1e1f40046250dfcab09b0c2ab3bb0b9a8510c3ec68",
+          "replay": "8f3170b50c07ec8f783cb99cb3b79a6c57842fdd9e2e19a335a69a490b6046ba",
+          "series": "1161013",
+          "start": "1793215427000000"
+        },
+        "9066273901": {
+          "build": "6969",
+          "clock": {
+            "fetchedAt": "2026-12-17T02:13:33.165Z",
+            "gameVersionId": 190,
+            "parsedDateTime": 1793289149,
+            "sha256": "075a271a8c209d955fbfb0a32c048b9295bb5d415e631b59684389516cb0be95",
+            "statsDateTime": 1793290056
+          },
+          "end": "1793222048000000",
+          "heroes": [
+            93,
+            107,
+            119,
+            2,
+            75,
+            109,
+            123,
+            78,
+            21,
+            7
+          ],
+          "openDota": "cca33f4b44613bf65edbe5e9c09644a454f344fd3a25cd0c84f2d23bf0a963ba",
+          "replay": "994e1339e9c5a6561d6ba592e5f4ae848ee4ce7eef4f61d109fc16e4812da0af",
+          "series": "1161145",
+          "start": "1793219505000000"
+        },
+        "9066349307": {
+          "build": "6969",
+          "end": "1793225772000000",
+          "heroes": [
+            18,
+            74,
+            119,
+            60,
+            112,
+            12,
+            30,
+            155,
+            123,
+            126
+          ],
+          "openDota": "0f75bb54caec7e3ed06c242077c304e8182e4fb22baf4d2b983fe410c69ba881",
+          "replay": "9d75067ccf5a14cc0bd86cdd8ec20583da57fdd1804e97a6590b4c53726de957",
+          "series": "1161145",
+          "start": "1793223997000000"
+        },
+        "9066391707": {
+          "build": "6969",
+          "end": "1793230185000000",
+          "heroes": [
+            70,
+            13,
+            49,
+            40,
+            21,
+            54,
+            30,
+            98,
+            119,
+            17
+          ],
+          "openDota": "da916767be22430918954687cdf326665645fa7c42276b7ef2f4fdc73a25ee57",
+          "replay": "8a5bc1ca1dd4e785617f8b455a33ebfded166c16d4b68aee962c93cb28fef64f",
+          "series": "1161145",
+          "start": "1793227760000000"
+        },
+        "9066750920": {
+          "build": "6969",
+          "clock": {
+            "fetchedAt": "2026-12-17T02:06:53.215Z",
+            "gameVersionId": 190,
+            "parsedDateTime": 1793289213,
+            "sha256": "312bd8dfc4d8f3438abe5df0e08abddf3f6c3b4eab171c3c5f79b24e36ad6e6e",
+            "statsDateTime": 1793290199
+          },
+          "end": "1793268308000000",
+          "heroes": [
+            93,
+            21,
+            55,
+            112,
+            120,
+            50,
+            43,
+            129,
+            105,
+            53
+          ],
+          "openDota": "86967ad8802fa87dc8f63a3858e4613b564d802493429cb49bb865a60700d536",
+          "replay": "23ac5647c750afc443bea10800e88fb520e8b9b91aad18f2dc433a7303cc6ff0",
+          "series": "1161293",
+          "start": "1793264460000000"
+        },
+        "9066833957": {
+          "build": "6969",
+          "clock": {
+            "fetchedAt": "2026-12-17T02:08:33.073Z",
+            "gameVersionId": 190,
+            "parsedDateTime": 1794816289,
+            "sha256": "de22c94d0ba99cc8871fd83262ef80229d9edb9d000e21e5503e39f6db82f529",
+            "statsDateTime": 1794816296
+          },
+          "end": "1793272764000000",
+          "heroes": [
+            30,
+            114,
+            98,
+            119,
+            145,
+            80,
+            123,
+            43,
+            50,
+            106
+          ],
+          "openDota": "02747c5054f5e6dc32d638bf448dd48e5efe8cd4ad57272c95866fc0f05705f7",
+          "replay": "d7eb664c1aa4e74af8b88bad56a8dbc7c8569d9ab66935af9604d69fc77711de",
+          "series": "1161293",
+          "start": "1793270184000000"
+        },
+        "9066926114": {
+          "build": "6969",
+          "clock": {
+            "fetchedAt": "2026-12-17T02:01:32.797Z",
+            "gameVersionId": 190,
+            "parsedDateTime": 1793289336,
+            "sha256": "083f4ffab67978960ed0842e9e88c204ddcb70a41cf28d7b457ed8dbdcf0160c",
+            "statsDateTime": 1793290435
+          },
+          "end": "1793277938000000",
+          "heroes": [
+            54,
+            123,
+            78,
+            88,
+            25,
+            105,
+            145,
+            7,
+            119,
+            129
+          ],
+          "openDota": "615c3358b9b3e50280cbc81f7544a41d9154573c4d8e43351cf7197717e27be0",
+          "replay": "7764cc89c00a132813b65e53b812a3abdb22b84538ab794ba56cb0ab1e4b5813",
+          "series": "1161319",
+          "start": "1793275409000000"
+        },
+        "9067019772": {
+          "build": "6969",
+          "clock": {
+            "fetchedAt": "2026-12-17T02:00:19.556Z",
+            "gameVersionId": 190,
+            "parsedDateTime": 1793289345,
+            "sha256": "db078de3c6ff2a28df5ef44e0633f84a9d8483ee826572fc8ccb5dd915a4fb8b",
+            "statsDateTime": 1793290444
+          },
+          "end": "1793283488000000",
+          "heroes": [
+            21,
+            50,
+            155,
+            119,
+            106,
+            30,
+            145,
+            16,
+            123,
+            29
+          ],
+          "openDota": "8dbd06edecfa8f81304f9afe17cd1db14de7fcb8061cf81014fa6fc045f2faa6",
+          "replay": "a1e7910f0617dbff7a2025c1ea8a5a99cffd4bbac9939cbd23310a3c65055dc7",
+          "series": "1161319",
+          "start": "1793279698000000"
+        },
+        "9067177642": {
+          "build": "6969",
+          "heroes": [
+            145,
+            69,
+            7,
+            119,
+            87,
+            93,
+            74,
+            120,
+            37,
+            21
+          ],
+          "openDota": "e517501b6711379f7a78d39b41b968a91c09554bc2567b3be2a8bae1a52178d6",
+          "replay": "30d06605f234d20c22d3caf482d5ff2d416b8086606a67aa1438ab10d9580065",
+          "series": "1161402",
+          "start": "1793286508000000"
+        },
+        "9067346550": {
+          "build": "6969",
+          "heroes": [
+            53,
+            78,
+            49,
+            119,
+            112,
+            80,
+            28,
+            135,
+            105,
+            21
+          ],
+          "openDota": "800f6ffc1f9d54c42ac9fe33e4f14af1cc29609986738a1643d362ee5540a9a7",
+          "replay": "4754607e2b401b461efbf4c347ca1035e2f15a546d6127315712b6cb32d5ed71",
+          "series": "1161402",
+          "start": "1793292852000000"
+        },
+        "9067412106": {
+          "build": "6969",
+          "heroes": [
+            46,
+            55,
+            7,
+            119,
+            105,
+            93,
+            120,
+            98,
+            50,
+            53
+          ],
+          "openDota": "88c8371cee9edb49a5b2a399a75320c2bb174b3d60299a0f6662b4062a07103a",
+          "replay": "6a455dfcf31eba70695df6a47b7f0a163be24cf99a3e469f3227c9c9dc12cb7b",
+          "series": "1161402",
+          "start": "1793295577000000"
+        }
+      },
+      "targets": {
+        "1161145": [
+          "9066273901",
+          "9066349307",
+          "9066391707"
+        ],
+        "1161402": [
+          "9067177642",
+          "9067346550",
+          "9067412106"
+        ]
+      },
+      "trackerPublishedAt": "2026-10-27T21:15:59Z"
+    },
+    "proPageSha256": "6448c88c449068e2906f83b791305467ca3e91c01ec793f42a605d993ca5a2d0",
+    "projectionSha256": "2f1357d9d613866f4203d1b59cf22f559d894cba345ff87372862d2dd03fd8c6"
+  },
+  "inventoryRangeInclusive": [
+    "9063495955",
+    "9067177642"
+  ],
+  "proPage": "https://api.opendota.com/api/proMatches?less_than_match_id=9067177642",
+  "reviewedInventoryIds": 35,
+  "scope": "previously_exposed_development_only",
+  "series": {
+    "1161145": {
+      "blockedByAllyCoverage": true,
+      "cutoffAt": "2026-10-28T20:31:45+00:00",
+      "history": {
+        "late": [
+          "9065380598",
+          "9065451128",
+          "9066084051"
+        ],
+        "timely": [
+          "9065511384"
+        ],
+        "unchecked": [
+          "9065653541",
+          "9065794389",
+          "9065883621",
+          "9065986613",
+          "9066180509"
+        ]
+      },
+      "missingAllyPairs": [
+        {
+          "blockedEvenIfUncheckedTimely": false,
+          "late": [],
+          "matchId": "9066273901",
+          "side": "radiant",
+          "uncheckedCandidates": [
+            "9065653541"
+          ]
+        },
+        {
+          "blockedEvenIfUncheckedTimely": false,
+          "late": [],
+          "matchId": "9066349307",
+          "side": "radiant",
+          "uncheckedCandidates": [
+            "9065794389"
+          ]
+        },
+        {
+          "blockedEvenIfUncheckedTimely": true,
+          "late": [
+            {
+              "delaySeconds": 70587,
+              "heroPairs": [
+                [
+                  123,
+                  155
+                ]
+              ],
+              "matchId": "9066084051"
+            }
+          ],
+          "matchId": "9066349307",
+          "side": "dire",
+          "uncheckedCandidates": []
+        },
+        {
+          "blockedEvenIfUncheckedTimely": false,
+          "late": [
+            {
+              "delaySeconds": 70583,
+              "heroPairs": [
+                [
+                  30,
+                  54
+                ],
+                [
+                  30,
+                  119
+                ],
+                [
+                  54,
+                  119
+                ]
+              ],
+              "matchId": "9065380598"
+            }
+          ],
+          "matchId": "9066391707",
+          "side": "dire",
+          "uncheckedCandidates": [
+            "9065794389"
+          ]
+        }
+      ],
+      "outsideCounts": {
+        "missingSeriesOrTeams": 4,
+        "notCompletedBeforeSeries": 4,
+        "notVerifiedPro": 6,
+        "sameEventOutsideVerifiedQueue": 3
+      },
+      "possibleExternal": []
+    },
+    "1161402": {
+      "blockedByAllyCoverage": true,
+      "cutoffAt": "2026-10-29T15:08:28+00:00",
+      "history": {
+        "late": [
+          "9065380598",
+          "9065451128",
+          "9066084051",
+          "9066273901",
+          "9066750920",
+          "9066833957",
+          "9066926114",
+          "9067019772"
+        ],
+        "timely": [
+          "9065511384"
+        ],
+        "unchecked": [
+          "9065653541",
+          "9065794389",
+          "9065883621",
+          "9065986613",
+          "9066180509",
+          "9066349307",
+          "9066391707"
+        ]
+      },
+      "missingAllyPairs": [
+        {
+          "blockedEvenIfUncheckedTimely": false,
+          "late": [
+            {
+              "delaySeconds": 1529788,
+              "heroPairs": [
+                [
+                  119,
+                  145
+                ]
+              ],
+              "matchId": "9066833957"
+            },
+            {
+              "delaySeconds": 3927,
+              "heroPairs": [
+                [
+                  7,
+                  119
+                ],
+                [
+                  7,
+                  145
+                ],
+                [
+                  119,
+                  145
+                ]
+              ],
+              "matchId": "9066926114"
+            }
+          ],
+          "matchId": "9067177642",
+          "side": "radiant",
+          "uncheckedCandidates": [
+            "9065986613"
+          ]
+        },
+        {
+          "blockedEvenIfUncheckedTimely": true,
+          "late": [
+            {
+              "delaySeconds": 2184,
+              "heroPairs": [
+                [
+                  21,
+                  120
+                ]
+              ],
+              "matchId": "9065451128"
+            },
+            {
+              "delaySeconds": 3691,
+              "heroPairs": [
+                [
+                  21,
+                  93
+                ],
+                [
+                  21,
+                  120
+                ],
+                [
+                  93,
+                  120
+                ]
+              ],
+              "matchId": "9066750920"
+            }
+          ],
+          "matchId": "9067177642",
+          "side": "dire",
+          "uncheckedCandidates": []
+        },
+        {
+          "blockedEvenIfUncheckedTimely": false,
+          "late": [
+            {
+              "delaySeconds": 2184,
+              "heroPairs": [
+                [
+                  21,
+                  105
+                ]
+              ],
+              "matchId": "9065451128"
+            }
+          ],
+          "matchId": "9067346550",
+          "side": "dire",
+          "uncheckedCandidates": [
+            "9065883621"
+          ]
+        },
+        {
+          "blockedEvenIfUncheckedTimely": false,
+          "late": [
+            {
+              "delaySeconds": 3927,
+              "heroPairs": [
+                [
+                  7,
+                  105
+                ],
+                [
+                  7,
+                  119
+                ],
+                [
+                  105,
+                  119
+                ]
+              ],
+              "matchId": "9066926114"
+            }
+          ],
+          "matchId": "9067412106",
+          "side": "radiant",
+          "uncheckedCandidates": [
+            "9065986613"
+          ]
+        },
+        {
+          "blockedEvenIfUncheckedTimely": false,
+          "late": [
+            {
+              "delaySeconds": 3584,
+              "heroPairs": [
+                [
+                  50,
+                  98
+                ]
+              ],
+              "matchId": "9066084051"
+            },
+            {
+              "delaySeconds": 3691,
+              "heroPairs": [
+                [
+                  50,
+                  53
+                ],
+                [
+                  93,
+                  120
+                ]
+              ],
+              "matchId": "9066750920"
+            }
+          ],
+          "matchId": "9067412106",
+          "side": "dire",
+          "uncheckedCandidates": [
+            "9065653541"
+          ]
+        }
+      ],
+      "outsideCounts": {
+        "missingSeriesOrTeams": 7,
+        "notCompletedBeforeSeries": 1,
+        "notVerifiedPro": 6,
+        "sameEventOutsideVerifiedQueue": 3
+      },
+      "possibleExternal": []
+    }
+  },
+  "trainingPerformed": false
+}
