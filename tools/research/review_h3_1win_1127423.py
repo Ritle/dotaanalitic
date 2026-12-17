@@ -50,14 +50,14 @@ def history_and_witnesses(pool):
     return earlier, matches
 
 
-def metadata(r, mids, pool, *, discovery=False):
+def metadata(r, mids, pool, *, discovery=False, selected=SELECTED):
     data = body(r)
     fields = 'id seriesId leagueId startDateTime ' + (
         'clusterId replaySalt' if discovery else 'parsedDateTime statsDateTime gameVersionId')
     query = 'query H3Replay' if discovery else 'query H3Processing'
     query += ' { ' + ' '.join(f'm{k}:match(id:{k}) {{ {fields} }}' for k in mids) + ' }'
     require(r['url'] == 'https://api.stratz.com/graphql' and r['query'] == query and not data.get('errors')
-            and micros(r['fetchedAt']) <= micros(SELECTED) and len(mids) == len(set(mids))
+            and micros(r['fetchedAt']) <= micros(selected) and len(mids) == len(set(mids))
             and set(data['data']) == {'m' + k for k in mids}, 'Invalid metadata batch')
     rows = {}
     for mid in mids:

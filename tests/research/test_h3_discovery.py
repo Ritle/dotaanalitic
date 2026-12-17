@@ -40,6 +40,63 @@ class DiscoveryTest(unittest.TestCase):
     def queue(self):
         return json.loads((self.root / 'queue.json').read_bytes())
 
+    def install_history_screen(self, status='processing_gap', **changes):
+        item = dict(dict(leagueId='10', mapIds=['101', '102'], cutoffAtUs='200000000',
+                         status=status), **changes)
+        report = dict(format='h3-archive-clock-screen-v1', deployable=False,
+                      targetOutcomesIncluded=False, series={'11': item})
+        pin = discovery.digest(report)
+        path = self.root / f'history-screen-{pin}.json'
+        path.write_bytes(discovery.canonical(report))
+        self.policy['historyScreenSha256'] = pin
+        return path
+
+    def test_defers_before_first_download_and_still_rechecks_registry(self):
+        for reason in ('draft_gap', 'processing_gap', 'build_or_processing_gap', 'needs_metadata'):
+            self.install_history_screen(reason)
+            self.assertEqual(self.tick()['deferredHistory'], 1)
+            self.assertEqual(self.queue()['series'][0]['historyReason'], reason)
+            self.assertEqual(self.queue()['historyScreenSha256'], self.policy['historyScreenSha256'])
+        self.collect.assert_not_called()
+        self.assertEqual(self.guard.call_count, 4)
+        self.install_history_screen('ready_for_replay_review')
+        self.guard.return_value['eligible'] = []
+        self.assertEqual(self.tick()['status'], 'idle')
+        self.collect.assert_not_called()
+
+    def test_changed_screen_or_series_cannot_trigger_collection(self):
+        path = self.install_history_screen()
+        path.write_bytes(b'{}')
+        with self.assertRaisesRegex(ValueError, 'digest'):
+            self.tick()
+        for bad in (dict(mapIds=['102', '101']), dict(cutoffAtUs='201000000'),
+                    dict(leagueId='20'), dict(status='unexpected')):
+            self.install_history_screen(**bad)
+            with self.assertRaises(ValueError):
+                self.tick()
+        self.collect.assert_not_called()
+
+    def test_new_screen_continues_from_previously_downloaded_first_map(self):
+        self.assertEqual(self.tick()['mapId'], '101')
+        self.install_history_screen()
+        self.assertEqual(self.tick()['status'], 'idle')
+        self.collect.assert_called_once()
+        self.install_history_screen('ready_for_replay_review')
+        self.assertEqual(self.tick()['mapId'], '102')
+        self.assertEqual(self.collect.call_count, 2)
+
+    def test_deferred_target_can_still_provide_complete_cached_history(self):
+        series, results = [], {}
+        for sid, ids, start in [('11', ['101', '102'], 200), ('12', ['103', '104'], 500)]:
+            series.append(dict(series=sid, maps=ids, start=start))
+            for i, mid in enumerate(ids):
+                at = start + i * 100
+                results[mid] = dict(serverBuild='7000', match=dict(
+                    seriesId=sid, matchId=mid, startedAtUs=at * 10**6, completedAtUs=(at+50) * 10**6, players=[]))
+        discovery.summarize(dict(series=series), results, {'11': 'processing_gap'})
+        self.assertNotIn('possibleHistory', series[0])
+        self.assertEqual(series[1]['possibleHistory']['103']['historyIds'], ['101', '102'])
+
     def test_consumes_whole_series_once_without_sibling_history(self):
         self.assertEqual(self.tick()['mapId'], '101')
         self.assertEqual(self.tick()['headersVerified'], 1)

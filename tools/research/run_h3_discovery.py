@@ -196,7 +196,38 @@ def collect_map(cache, row, mid, scope, now):
                 headerSha256=header['headerSha256'], replaySha256=replay_sha)
 
 
-def summarize(queue, results):
+def history_deferrals(state, policy, queue):
+    """A pinned review may withhold targets. It never authorizes or adds any map."""
+    if 'historyScreenSha256' not in policy:
+        return {}
+    pin = policy['historyScreenSha256']
+    require(isinstance(pin, str) and re.fullmatch('[a-f0-9]{64}', pin), 'Invalid history screen pin')
+    raw = (state / f'history-screen-{pin}.json').read_bytes()
+    require(sha256(raw).hexdigest() == pin, 'History screen digest mismatch')
+    report = json.loads(raw)
+    require(report['format'] == 'h3-archive-clock-screen-v1' and report['deployable'] is False
+            and report['targetOutcomesIncluded'] is False, 'Different history screen')
+    decisions = report['series']
+    bound = {mid for item in decisions.values() for mid in item['mapIds']}
+    require(len(bound) == sum(len(item['mapIds']) for item in decisions.values()), 'Repeated screened map')
+    deferred = {}
+    for row in queue['series']:
+        sid = row['series']
+        if sid not in decisions:
+            require(bound.isdisjoint(row['maps']), 'Screened map changed series')
+            continue
+        item = decisions[sid]
+        require(item['mapIds'] == row['maps'] and item['leagueId'] == row['league']
+                and item['cutoffAtUs'] == str(row['start'] * 10**6), 'Screened series changed')
+        status = item['status']
+        require(status in ('draft_gap', 'processing_gap', 'build_or_processing_gap',
+                           'needs_metadata', 'ready_for_replay_review'), 'Unknown history decision')
+        if status != 'ready_for_replay_review':
+            deferred[sid] = status
+    return deferred
+
+
+def summarize(queue, results, deferred=None):
     complete, counts = [], Counter()
     for row in queue['series']:
         row['builds'] = {mid: results[mid].get('serverBuild') for mid in row['maps'] if mid in results}
@@ -212,6 +243,10 @@ def summarize(queue, results):
         else:
             status = 'headersVerified'
             complete.extend(maps)
+        # A complete cached series can still supply earlier maps to another target.
+        if deferred and row['series'] in deferred:
+            row['historyReason'] = deferred[row['series']]
+            status = 'deferredHistory'
         row['status'] = status
         counts[status] += 1
     for row in queue['series']:
@@ -253,6 +288,9 @@ def tick(state, policy, *, guard_fn=registry_guard, collect=collect_map, now=Non
     if cooldown_active(state):
         return {'status': 'cooldown'}
     queue = discover(cache, policy, now, guard_fn)
+    deferred = history_deferrals(state, policy, queue)
+    if 'historyScreenSha256' in policy:
+        queue['historyScreenSha256'] = policy['historyScreenSha256']
     progress_path = state / 'progress.json'
     progress = json.loads(progress_path.read_bytes()) if progress_path.exists() else {}
     results, pending = {}, []
@@ -263,7 +301,7 @@ def tick(state, policy, *, guard_fn=registry_guard, collect=collect_map, now=Non
             item = record.get(mid)
             if item and (item.get('failed') or 'match' in item):
                 results[mid] = item
-            elif not item or item['retryAt'] <= now:
+            elif row['series'] not in deferred and (not item or item['retryAt'] <= now):
                 pending.append((row, mid, record))
     if pending:
         row, mid, record = pending[0]
@@ -278,7 +316,7 @@ def tick(state, policy, *, guard_fn=registry_guard, collect=collect_map, now=Non
         write_atomic(progress_path, canonical(progress))
         if 'match' in result or result.get('failed'):
             results[mid] = result
-    summarize(queue, results)
+    summarize(queue, results, deferred)
     if credential:
         cache.requests.update(process_context(state, queue, results, credential, now))
         if late:
