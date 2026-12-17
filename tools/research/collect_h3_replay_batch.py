@@ -171,10 +171,10 @@ def fetch_replay(mid, match, url):
     return canonical(dict(url=url, fetchedAt=utc_now(), discoveryReceiptSha256=match['receiptSha256'], **response))
 
 
-def fetch_clock(mid, cache, node, env_file):
+def fetch_clock(mid, cache, node, env_file, *, script=CLOCK_SCRIPT):
     with TemporaryDirectory(prefix='.stratz-', dir=cache) as directory:
         command = [node, *([f'--env-file={env_file}'] if env_file else []),
-                   CLOCK_SCRIPT, directory, '--history-map', mid]
+                   script, directory, '--history-map', mid]
         try:
             completed = subprocess.run(command, timeout=30, check=False, capture_output=True)
         except subprocess.TimeoutExpired as error:

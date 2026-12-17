@@ -14,7 +14,7 @@ def pack(output):
     research = Path('tools/research')
     systemd = research / 'h3-replay-collection-systemd'
     discovery.read_config(systemd / 'discovery.json')
-    files = {Path('docs/evidence') / discovery.JOINT_WINDOW}
+    files = {Path('docs/evidence') / discovery.JOINT_WINDOW, research / 'capture-h3-ewc-clocks.mjs'}
     for module in list(sys.modules.values()):
         source = getattr(module, '__file__', None)
         if source and Path(source).parent == root / research and Path(source).suffix == '.py':

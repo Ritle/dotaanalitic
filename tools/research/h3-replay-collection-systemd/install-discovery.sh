@@ -6,7 +6,9 @@ config=/etc/dota-h3-replay-collection/discovery.json
 install -d -m 0755 "$base"
 release=$(mktemp -d "$base/release.XXXXXXXX")
 chmod 0755 "$release"
-install -m 0644 ../*.py ../*.json "$release/"
+install -m 0644 ../*.py ../*.json ../capture-h3-ewc-clocks.mjs "$release/"
+test -x /opt/dota-h3-runtime/bin/node
+test -s /etc/credstore.encrypted/dota-h3-replay-collection.stratz.env
 install -m 0644 ../../../docs/evidence/h2-january-joint-window-owner-selection-20261211.json "$release/"
 if [[ ! -e "$config" ]]; then
     install -o root -g dota-h3-collection -m 0640 discovery.json "$config"

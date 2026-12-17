@@ -19,6 +19,7 @@ from review_h3_first_batches import source_membership
 from review_h3_late_pilot_builds import captured_header
 from review_h3_ewc_clocks import coverage
 from run_h3_replay_collection_queue import cooldown_active
+from h3_discovery_context import process_context
 
 ID = re.compile(r'[1-9][0-9]{0,17}')
 SLOTS = {*range(5), *range(128, 133)}
@@ -245,7 +246,7 @@ def publish_changes(state, queue):
     write_atomic(marker, canonical(dict(fingerprint=fingerprint, sha256=checksum)))
 
 
-def tick(state, policy, *, guard_fn=registry_guard, collect=collect_map, now=None):
+def tick(state, policy, *, guard_fn=registry_guard, collect=collect_map, now=None, credential=None):
     now = time.time() if now is None else now
     cache = Collection(state)
     if cooldown_active(state):
@@ -263,24 +264,25 @@ def tick(state, policy, *, guard_fn=registry_guard, collect=collect_map, now=Non
                 results[mid] = item
             elif not item or item['retryAt'] <= now:
                 pending.append((row, mid, record))
+    if pending:
+        row, mid, record = pending[0]
+        try:
+            result = collect(cache, row, mid, policy['leagues'][row['league']], now)
+        except (ValueError, KeyError, TypeError, OSError, EOFError) as exc:
+            previous = record.get(mid, {})
+            attempts = previous.get('attempts', 0) + 1
+            result = dict(attempts=attempts, error=type(exc).__name__, retryAt=now + 900 * attempts,
+                          failed=attempts >= 3)
+        record[mid] = result
+        write_atomic(progress_path, canonical(progress))
+        if 'match' in result or result.get('failed'):
+            results[mid] = result
     summarize(queue, results)
+    if credential:
+        cache.requests.update(process_context(state, queue, results, credential, now))
     write_atomic(state / 'queue.json', canonical(queue))
     if not pending:
-        return {'status': 'idle', **queue['counts']}
-    row, mid, record = pending[0]
-    try:
-        result = collect(cache, row, mid, policy['leagues'][row['league']], now)
-    except (ValueError, KeyError, TypeError, OSError, EOFError) as exc:
-        previous = record.get(mid, {})
-        attempts = previous.get('attempts', 0) + 1
-        result = dict(attempts=attempts, error=type(exc).__name__, retryAt=now + 900 * attempts,
-                      failed=attempts >= 3)
-    record[mid] = result
-    write_atomic(progress_path, canonical(progress))
-    if 'match' in result or result.get('failed'):
-        results[mid] = result
-    summarize(queue, results)
-    write_atomic(state / 'queue.json', canonical(queue))
+        return dict(status='context' if cache.requests else 'idle', requests=cache.requests, **queue['counts'])
     return dict(series=row['series'], mapId=mid, status=row['status'], build=result.get('serverBuild'),
                 error=result.get('error'), requests=cache.requests, **queue['counts'])
 
@@ -289,9 +291,10 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--config', required=True, type=Path)
     parser.add_argument('--state', required=True, type=Path)
+    parser.add_argument('--credential', type=Path)
     args = parser.parse_args()
     with locked(args.state):
-        outcome = tick(args.state, read_config(args.config))
+        outcome = tick(args.state, read_config(args.config), credential=args.credential)
         if outcome['status'] != 'cooldown':
             publish_changes(args.state, json.loads((args.state / 'queue.json').read_bytes()))
         print(json.dumps(outcome))
