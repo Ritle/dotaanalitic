@@ -74,6 +74,11 @@ def replay(root, inputs):
     verified = json.loads(checks.read_bytes())
     require(verified == json.loads((root / 'protection-recheck-r1.json').read_bytes())
             and len(verified['checks']) == 11 and verified['noHitsInCheckedSnapshots'] is True, 'Exclusion check')
+    return replay_paired(root), verified
+
+
+def replay_paired(root):
+    work = root.parent
     expected = (root / 'paired-inputs-final.json').read_bytes()
     # The current context module widened a TS parameter type. Use the original kernel for byte parity.
     original = work / 'original'
@@ -90,7 +95,7 @@ def replay(root, inputs):
     subprocess.run(['node', '--experimental-strip-types', str(root / 'assemble-paired.mjs'), '.', str(original),
                     str(root), str(out)], check=True, capture_output=True, timeout=120)
     require(out.read_bytes() == expected, 'Paired H2/H3 replay differs')
-    return json.loads(expected), verified
+    return json.loads(expected)
 
 
 def check_history(rows, targets, series):
