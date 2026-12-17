@@ -51,7 +51,7 @@ def check_draft(m, mid):
 
 def screen(pool, sid, ids, clocks, builds, *, best_of=3, require_build=False, include_gaps=False):
     """A missing mandatory pair anywhere defers the whole series, never just one map."""
-    require(best_of in (3, 5) and best_of // 2 < len(ids) <= best_of and len(ids) == len(set(ids))
+    require(best_of in (2, 3, 5) and best_of // 2 < len(ids) <= best_of and len(ids) == len(set(ids))
             and set(ids) == {k for k, m in pool.items() if m['seriesId'] == sid}, 'Partial best-of series')
     for mid, m in pool.items():
         check_draft(m, mid)

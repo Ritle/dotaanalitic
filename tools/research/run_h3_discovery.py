@@ -24,6 +24,7 @@ from h3_discovery_admission import publish_revision
 
 ID = re.compile(r'[1-9][0-9]{0,17}')
 SLOTS = {*range(5), *range(128, 133)}
+EXCLUDED_HISTORY = {'previous_study', 'peer_owned', 'unconfirmed_exposure', 'outside_mode'}
 ROOT = Path(__file__).resolve().parent
 JOINT_WINDOW = 'h2-january-joint-window-owner-selection-20261211.json'
 
@@ -218,13 +219,14 @@ def history_deferrals(state, policy, queue):
             continue
         item = decisions[sid]
         if 'bestOf' in item:
-            require(item['bestOf'] in (3, 5) and {3: 1, 5: 2}[item['bestOf']] == row['seriesType'],
+            require(item['bestOf'] in (2, 3, 5) and {2: 3, 3: 1, 5: 2}[item['bestOf']] == row['seriesType'],
                     'Screened format changed')
         require(item['mapIds'] == row['maps'] and item['leagueId'] == row['league']
                 and item['cutoffAtUs'] == str(row['start'] * 10**6), 'Screened series changed')
         status = item['status']
-        require(status in ('previous_study', 'already_calibrated', 'draft_gap', 'processing_gap', 'build_or_processing_gap',
-                           'needs_metadata', 'ready_for_replay_review'), 'Unknown history decision')
+        require(status in EXCLUDED_HISTORY or status in (
+            'already_calibrated', 'draft_gap', 'processing_gap', 'build_or_processing_gap',
+            'needs_metadata', 'ready_for_replay_review'), 'Unknown history decision')
         if status != 'ready_for_replay_review':
             deferred[sid] = status
     return deferred
@@ -245,8 +247,9 @@ def summarize(queue, results, deferred=None):
             status = 'timeConflict'
         else:
             status = 'headersVerified'
-            complete.extend(maps)
-        # A complete cached series can still supply earlier maps to another target.
+            # A missing input on a target differs from an exclusion of the series itself.
+            if not deferred or deferred.get(row['series']) not in EXCLUDED_HISTORY:
+                complete.extend(maps)
         if deferred and row['series'] in deferred:
             row['historyReason'] = deferred[row['series']]
             status = 'deferredHistory'

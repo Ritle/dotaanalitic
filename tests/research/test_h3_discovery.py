@@ -77,6 +77,32 @@ class DiscoveryTest(unittest.TestCase):
                 self.tick()
         self.collect.assert_not_called()
 
+    def test_ewc_bo2_draw_respects_ownership_and_mode_before_download(self):
+        self.row['series_type'] = 3
+        self.node.update(node_type=4, team_1_wins=1, team_2_wins=1)
+        self.node['matches'][1]['winning_team_id'] = 1
+        for reason in ('peer_owned', 'unconfirmed_exposure', 'outside_mode', 'needs_metadata'):
+            self.install_history_screen(reason, bestOf=2)
+            self.assertEqual(self.tick()['deferredHistory'], 1)
+            self.assertEqual(self.queue()['series'][0]['historyReason'], reason)
+        self.install_history_screen(bestOf=3)
+        with self.assertRaisesRegex(ValueError, 'format'):
+            self.tick()
+        self.collect.assert_not_called()
+
+    def test_reserved_cached_series_cannot_supply_history(self):
+        results = {'101': self.receipt(None, {}, '101', {}, 0),
+                   '102': self.receipt(None, {}, '102', {}, 0)}
+        results['102']['match']['seriesId'] = '12'
+        for reason in ('previous_study', 'peer_owned', 'unconfirmed_exposure', 'outside_mode',
+                       'already_calibrated', 'processing_gap'):
+            queue = dict(series=[dict(series='11', maps=['101'], start=200),
+                                 dict(series='12', maps=['102'], start=300)])
+            with self.subTest(reason=reason), patch.object(discovery, 'coverage', return_value={}) as check:
+                discovery.summarize(queue, results, {'11': reason})
+                expected = [results['101']['match']] if reason in ('already_calibrated', 'processing_gap') else []
+                check.assert_called_once_with(expected, results['102']['match'])
+
     def test_new_screen_continues_from_previously_downloaded_first_map(self):
         self.assertEqual(self.tick()['mapId'], '101')
         self.install_history_screen()
