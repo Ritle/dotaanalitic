@@ -1,0 +1,49 @@
+{
+  "format": "h3-ewc-openers-receipts-v1",
+  "guardRequest": {
+    "1118876": [
+      "8889452921",
+      "8889538949"
+    ],
+    "1118877": [
+      "8889452983",
+      "8889513730"
+    ],
+    "1118878": [
+      "8889524021"
+    ],
+    "1119025": [
+      "8890179830",
+      "8890268632"
+    ],
+    "1119683": [
+      "8892836635",
+      "8892914077"
+    ]
+  },
+  "guard": {
+    "eligible": [
+      "1118876",
+      "1118877",
+      "1118878",
+      "1119025",
+      "1119683"
+    ],
+    "checkedAt": "2026-12-17T10:55:27Z",
+    "revisions": 43,
+    "claimsInstalled": false,
+    "inventorySha256": "e66d50cd104960c8395704837dc85fbc16c3e15739b1712de73c9b1363ba3996"
+  },
+  "receipts": {
+    "8889538949.json": "7bb0aeadddba35e6439eb55195c0c756d5a91f54500ce1fe11012b1c89abd577",
+    "8890179830.json": "c1f47aa7d88717d782e204e4bc022b354d367a8026286aa0a3a19ff8bfcd88f0",
+    "8890268632.json": "3dc36869f55ee7044f69fbdcadab183781214bfbd4a12d8a1842e1550d4dc937",
+    "8892836635.json": "2a1044f6e531c9496d6ffb5f25ad91c43ef135448b33f089ff6e7524a9c4b615",
+    "8892914077.json": "e9470c12faa7e708478440ced83f3d2d59279c64f9217dd843a03cca1acf1b9a",
+    "opendota-8890179830.json": "fa4a3df08adb892b75b00027c00081ab7647d163bc247359e7e0c0cfd3a790e4",
+    "opendota-8892836635.json": "2126aa0e450cd9c98fceeaf29dc7f30bdf55c729c40d452c6b1e23c0905c9fd6",
+    "pro-drafts-week.json": "fe60eb00b60e1b402a8a53236c27988f65c8f717590a24ad19a1a502212984b9",
+    "stratz-8889538949.json": "dcf833319bbe4140ea6fa574ebc93b284befaef5370d251ac0bd124f19e6a5e9"
+  },
+  "sourcePinsSha256": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d"
+}
