@@ -337,7 +337,7 @@ def assess(groups, held, pool, builds, clocks, windows, margins):
                 possibleMetadataLeadsByMarginHours=leads)
 
 
-def build(provider=Path('../dotaanalitic/.tools')):
+def reconstruct(provider):
     plan, guard = read_pinned(*PLAN), read_pinned(WORK / 'guard.json', GUARD_SHA)
     parent = read_pinned(EVIDENCE / 's3-04-h3-1win-calibration.json', PARENT)
     require(guard['inventory'] == read_pinned(*GUARD)['inventory']
@@ -378,7 +378,7 @@ def build(provider=Path('../dotaanalitic/.tools')):
     require(repeated['mapIds'] == control['targetMapIds'] and repeated['status'] == 'processing_gap'
             and repeated['firstGap']['mapId'] == control['unresolvedTargetMapId']
             and repeated['firstGap']['kind'] == 'direAlly', 'Earlier peer control changed')
-    return dict(format='h3-archive-clock-screen-v1', scope='retrospective_ewc_replay_planning_only',
+    report = dict(format='h3-archive-clock-screen-v1', scope='retrospective_ewc_replay_planning_only',
                 **result, historyRows=len(pool), draftSources=origins, verifiedBuilds=builds, processing=clocks,
                 archiveDatesUsedForPlanningOnly=True, originCounts=Counter(v['origin'] for v in groups.values()),
                 outsidePeerArchive=outside, incompleteBracketRows=incomplete,
@@ -389,6 +389,11 @@ def build(provider=Path('../dotaanalitic/.tools')):
                 verifiedCommon=parent['verifiedCommon'], calibrationMapsAdded=0, remainingMaps=parent['remainingMaps'],
                 liveIndependentClaimsVerified=False, targetOutcomesIncluded=False, scoringPerformed=False,
                 trainingPerformed=False, independentEvaluation=False, deployable=False)
+    return report, pool, windows
+
+
+def build(provider=Path('../dotaanalitic/.tools')):
+    return reconstruct(provider)[0]
 
 
 if __name__ == '__main__':

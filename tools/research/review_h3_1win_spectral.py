@@ -73,21 +73,21 @@ def inventory(parent, ctx, known, provider):
     return leads, groups, counts
 
 
-def check_absence(ids, observed):
-    lookup = read_pinned(WORK/'lookup.json',LOOKUP)
+def check_absence(ids, observed, *, work=WORK, lookup_sha=LOOKUP, index_sha=INDEX, selected=SELECTED):
+    lookup = read_pinned(work/'lookup.json',lookup_sha)
     query = f"""SELECT m.match_id::text,m.series_id::text,m.leagueid::text,m.start_time,m.duration,m.game_mode,m.lobby_type,l.tier,m.cluster,m.replay_salt,
 array_agg(p.player_slot ORDER BY p.player_slot) AS slots,array_agg(p.hero_id ORDER BY p.player_slot) AS heroes,
 (count(*) over())::int AS total
 FROM matches m LEFT JOIN leagues l ON l.leagueid=m.leagueid LEFT JOIN player_matches p ON p.match_id=m.match_id
 WHERE m.match_id IN ({','.join(ids)})
 GROUP BY m.match_id,m.series_id,m.leagueid,m.start_time,m.duration,m.game_mode,m.lobby_type,l.tier,m.cluster,m.replay_salt
-ORDER BY m.match_id LIMIT 39"""
+ORDER BY m.match_id LIMIT {len(ids)+1}"""
     page = json.loads(lookup['body'])
     require(lookup['query'] == query and digest(lookup['body'].encode()) == lookup['sha256']
             and page['err'] is None and page['command'] == 'SELECT' and page['rowCount'] == 0 and page['rows'] == []
             and observed <= micros(lookup['fetchedAt']), 'Reconcile new OpenDota metadata')
-    idx = read_pinned(WORK/'index.json',INDEX)
-    require(idx['ids'] == ids and idx['found'] == [] and observed <= micros(idx['observedAt']) <= micros(SELECTED),
+    idx = read_pinned(work/'index.json',index_sha)
+    require(idx['ids'] == ids and idx['found'] == [] and observed <= micros(idx['observedAt']) <= micros(selected),
             'Recheck shared map index')
     return micros(lookup['fetchedAt'])
 
@@ -119,15 +119,15 @@ def project(k, row, lead, fetched):
                 players=sorted([dict(slot=p['playerSlot'],heroId=p['heroId']) for p in players],key=lambda p:p['slot']))
 
 
-def drafts(leads, groups, games, lower):
+def drafts(leads, groups, games, lower, *, work=WORK, batches=BATCHES, selected=SELECTED):
     result = {}
-    for n,pin in enumerate(BATCHES):
-        receipt = read_pinned(WORK/f'batch-{n+1}.json',pin)
+    for n,pin in enumerate(batches):
+        receipt = read_pinned(work/f'batch-{n+1}.json',pin)
         data = body(receipt)
         ids = sorted(leads)[10*n:10*(n+1)]
         query = 'query H3Spectral { ' + ' '.join(f'm{k}:match(id:{k}) {{ {FIELDS} }}' for k in ids) + ' }'
         require(receipt['url'] == 'https://api.stratz.com/graphql' and receipt['query'] == query
-                and lower <= micros(receipt['fetchedAt']) <= micros(SELECTED) and not data.get('errors')
+                and lower <= micros(receipt['fetchedAt']) <= micros(selected) and not data.get('errors')
                 and set(data['data']) == {'m'+k for k in ids}, 'Changed STRATZ batch')
         lower = micros(receipt['fetchedAt'])
         for k in ids:
