@@ -25,7 +25,7 @@ async function pinned(path, checksum) {
 }
 
 // Only the originally admitted history is used, including the 28 history-only additions.
-async function historyBuilders(base, h2, selectedAt) {
+export async function historyBuilders(base, h2, selectedAt) {
   const manifest = await pinned(join(base, '.tools/s304-hero-dataset-r1/manifest.json'), h2.manifestSha256);
   const load = key => pinned(join(base, manifest.inputs[key].path), manifest.inputs[key].sha256);
   const {source} = await load('source');
@@ -66,10 +66,15 @@ async function historyBuilders(base, h2, selectedAt) {
     if (!accounts.has(key)) accounts.set(key, new Set());
     accounts.get(key).add(i.playerId);
   }
+  const build = excluded => ({
+    elo:createV1FeatureBuilder({...prepared, snapshotAtUs:us(selectedAt),
+      maps:prepared.maps.filter(m => !excluded.has(m.matchId))}),
+    practice:createPlayerHeroFeatureBuilder({...practiceHistory,
+      maps:practiceHistory.maps.filter(m => !excluded.has(m.matchId))})
+  });
   return {accounts, candidates, history:index(prepared.maps), historyAsOf:source.request.snapshotAt,
     historySha256:manifest.inputs.source.sha256, runtimeSha256:manifest.runtimeSha256,
-    elo:createV1FeatureBuilder({...prepared, snapshotAtUs:us(selectedAt)}),
-    practice:createPlayerHeroFeatureBuilder(practiceHistory)};
+    ...build(new Set()), excluding:build};
 }
 
 export function sidesFromReceipt(players, accounts, teamASide) {
@@ -98,13 +103,13 @@ export function checkHistory(ids, maps, target, series, extraIds) {
   }
 }
 
-function compute(target, sides, selectedAt, builders) {
+export function compute(target, sides, selectedAt, builders, revision = lineupDigest) {
   const [teamA,teamB] = sides;
   const members = side => side.map(({accountId,playerId}) => ({accountId,playerId}));
   const scenario = {targetMatchId:target.matchId, cutoffAtUs:target.startedAtUs};
   const selectedAtUs = us(selectedAt);
   const elo = builders.elo({...scenario, schemaVersion:1, teamA:members(teamA), teamB:members(teamB),
-    lineup:{basis:'actual_lineup_reconstructed', source:'opendota-sha256:' + target.receipt, selectedAtUs, revision:lineupDigest}});
+    lineup:{basis:'actual_lineup_reconstructed', source:'opendota-sha256:' + target.receipt, selectedAtUs, revision}});
   const practice = builders.practice({...scenario, teamA, teamB, selectedAtUs, sourceSha256:target.receipt,
     canonicalPatchId:null, heroBasis:'reconstructed_final_receipt'});
   assert.equal(elo.status, 'ready', elo.reasons.join(','));
@@ -112,6 +117,16 @@ function compute(target, sides, selectedAt, builders) {
   const values = [Math.log(10)*elo.features.eloDifference/V1_FEATURE_POLICY.scale, practice.feature];
   assert(values.every(Number.isFinite));
   return {elo, practice, values};
+}
+
+export async function frozenInputs(base) {
+  const {h2:ref} = (await boundedJson('tools/research/h3-expansion-source-pins.json')).value;
+  const h2 = await pinned(join(base,ref.path), ref.sha256);
+  const frozen = index(h2.rows);
+  const features = index((await pinned(join(base,h2.artifacts.features.path),h2.artifacts.features.sha256)).rows);
+  assert(!h2.deployable && !h2.syntheticOnly && !h2.independentTest && h2.targetLedger.count === 2232);
+  assert.deepEqual(h2.featureOrder, ['eloLogit','observedHeroPracticeLog90Delta']);
+  return {ref,h2,frozen,features};
 }
 
 export async function recover(base, queuePath, projectionPath) {
@@ -123,12 +138,7 @@ export async function recover(base, queuePath, projectionPath) {
   assert(typeof projection.guard.claimsInstalled === 'boolean' && /^[a-f0-9]{64}$/.test(projection.guard.inventorySha256));
   assert(Number.isSafeInteger(projection.guard.revisions) && projection.guard.revisions >= queue.protection.revisions);
   assert(Date.parse(projection.selectedAt) >= Date.parse(queue.checkedAt) && Date.parse(projection.selectedAt) <= Date.now());
-  const {h2:ref} = (await boundedJson('tools/research/h3-expansion-source-pins.json')).value;
-  const h2 = await pinned(join(base,ref.path), ref.sha256);
-  const frozen = index(h2.rows);
-  const features = index((await pinned(join(base,h2.artifacts.features.path),h2.artifacts.features.sha256)).rows);
-  assert(!h2.deployable && !h2.syntheticOnly && !h2.independentTest && h2.targetLedger.count === 2232);
-  assert.deepEqual(h2.featureOrder, ['eloLogit','observedHeroPracticeLog90Delta']);
+  const {ref,h2,frozen,features} = await frozenInputs(base);
   assert.equal(projection.format,'h3-pari-lineups-v1');
   assert.equal(projection.league,'20395');
   assert.equal(projection.bracketSha256,queue.sources['20395'].bracketSha256);
