@@ -1,0 +1,59 @@
+{
+  "format": "h3-ewc-1118590-history-sources-v1",
+  "scopeSha256": "3e98bd115363eacfbb69b7310a1c4ced0ed6d0bf243d38d58574c4d4d48b4fd1",
+  "registryAfter": {
+    "eligible": [
+      "1105046",
+      "1105355",
+      "1118100",
+      "1118338",
+      "1118590"
+    ],
+    "checkedAt": "2026-12-17T11:44:16Z",
+    "revisions": 44,
+    "claimsInstalled": false,
+    "inventorySha256": "9143904abb4261479579db4f268812fb1f39903ab48ef340d58b64f178c2fec7"
+  },
+  "receipts": {
+    "8834134219": {
+      "openDota": "fec1da1e3635c5f2c41864b8477eca85969f59186974e547fc78f6712a42a933",
+      "savedAt": "2026-12-17T11:44:42.643Z",
+      "stratz": "703d4fb870ff2ba6018d15201f3470c1dfd201644ce9fc4bbb7f75a9a02c628d"
+    },
+    "8834199052": {
+      "openDota": "d5d339cf5de1322f626f235a97b8fd26d8ef1ab3f12c7642cd6ecfc3f51bca18",
+      "savedAt": "2026-12-17T11:44:46.013Z",
+      "stratz": "676f075c38efc78e5a3acf1c95e7ba11bf018672570ac230e4b9dc71fbb608fc"
+    },
+    "8835373075": {
+      "openDota": "a7e7debbb2c8d1c1af77a6ee8a8f0c1f502261bddc63be9a0e529f86854e7bc0",
+      "savedAt": "2026-12-17T11:44:54.887Z",
+      "stratz": "296c7abb59de4bfeaf287fb51d7c68168105655a6cab1e85ed5b0b94c9990763"
+    },
+    "8835460923": {
+      "openDota": "3fc011844eeb7d98289935f97db9b276e31f89c1012e2fe83a21fc48dc1ea22b",
+      "savedAt": "2026-12-17T11:44:57.571Z",
+      "stratz": "6b0721ac1d9550f15d5f02087a1ebd659ae4fd8136fe37e9ac0fbbe3a0c9a107"
+    },
+    "8885411801": {
+      "openDota": "d1e667439dac93cdf39a87ffb97ee9233031158e0af99e0ed9f577da91ed4fa8",
+      "savedAt": "2026-12-17T11:45:00.508Z",
+      "stratz": "bb1732ea85ad32b147e57f1d05da6e716ec34c4e457b962f0952844946f8700d"
+    },
+    "8885529711": {
+      "openDota": "8d6c7599f5d903d69aa03e3c962dd6cf30f6bf3c6126fe6651a5ad3cc1ac1da1",
+      "savedAt": "2026-12-17T11:45:02.970Z",
+      "stratz": "8b048a5d0e389b71d905b585e43a45601d8ec8c86c45b4be13df827a8f7cc50b"
+    },
+    "8886736772": {
+      "openDota": "6879d70cca2b4190a23236efa44ee471392f6414a511f78ffaddc84db2399404",
+      "savedAt": "2026-12-17T11:45:07.712Z",
+      "stratz": "78408de1f6627eef60f90ce258e8724c4f053eba89a5582cda8760e9a48202c5"
+    },
+    "8886862310": {
+      "openDota": "9625b767fbb0217706cae5626b4b35678d1cc1bbee45754c47ccefb49def2b0f",
+      "savedAt": "2026-12-17T11:45:10.386Z",
+      "stratz": "286c3b084df67a8aff330c43b1595bed8ccf3d648f33fd7f025bba831e514031"
+    }
+  }
+}

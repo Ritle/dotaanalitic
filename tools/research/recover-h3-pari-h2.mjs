@@ -66,13 +66,27 @@ export async function historyBuilders(base, h2, selectedAt) {
     if (!accounts.has(key)) accounts.set(key, new Set());
     accounts.get(key).add(i.playerId);
   }
-  const build = excluded => ({
-    elo:createV1FeatureBuilder({...prepared, snapshotAtUs:us(selectedAt),
-      maps:prepared.maps.filter(m => !excluded.has(m.matchId))}),
-    practice:createPlayerHeroFeatureBuilder({...practiceHistory,
-      maps:practiceHistory.maps.filter(m => !excluded.has(m.matchId))})
-  });
-  return {accounts, candidates, history:index(prepared.maps), historyAsOf:source.request.snapshotAt,
+  const build = (excluded, supplement) => {
+    const snapshotAtUs = us(selectedAt);
+    const maps = prepared.maps.filter(m => !excluded.has(m.matchId));
+    const practice = practiceHistory.maps.filter(m => !excluded.has(m.matchId));
+    let revision = {};
+    if (supplement) {
+      // Private, separately verified replay only. Never modify R2 or its identity catalogue.
+      assert.deepEqual(supplement.maps.map(m => m.matchId), supplement.practice.map(m => m.matchId));
+      assert(supplement.maps.every(m => !candidates.has(m.matchId) && !excluded.has(m.matchId)));
+      maps.push(...supplement.maps);
+      practice.push(...supplement.practice);
+      revision = {snapshotAtUs, sourceSha256:digest({base:practiceHistory.sourceSha256, supplement})};
+    }
+    return {
+      elo:createV1FeatureBuilder({...prepared, snapshotAtUs, maps,
+        sourceFingerprint:supplement ? digest({base:prepared.sourceFingerprint, supplement}) : prepared.sourceFingerprint}),
+      practice:createPlayerHeroFeatureBuilder({...practiceHistory, ...revision, maps:practice}),
+      history:index(maps)
+    };
+  };
+  return {accounts, candidates, historyAsOf:source.request.snapshotAt,
     historySha256:manifest.inputs.source.sha256, runtimeSha256:manifest.runtimeSha256,
     ...build(new Set()), excluding:build};
 }

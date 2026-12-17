@@ -1,0 +1,47 @@
+{
+  "format": "h3-ewc-1118590-history-only-v1",
+  "purpose": "exclude_from_future_independent_evaluations",
+  "target": {
+    "1118590": [
+      "8888173515",
+      "8888279558"
+    ]
+  },
+  "cutoffAt": "2026-07-09T12:06:28.000Z",
+  "history": {
+    "1105046": [
+      "8834134219",
+      "8834199052"
+    ],
+    "1105355": [
+      "8835373075",
+      "8835460923"
+    ],
+    "1118100": [
+      "8885411801",
+      "8885529711"
+    ],
+    "1118338": [
+      "8886736772",
+      "8886862310"
+    ]
+  },
+  "registryBefore": {
+    "eligible": [
+      "1118590"
+    ],
+    "checkedAt": "2026-12-17T11:43:08Z",
+    "revisions": 43,
+    "claimsInstalled": false,
+    "inventorySha256": "e66d50cd104960c8395704837dc85fbc16c3e15739b1712de73c9b1363ba3996"
+  },
+  "earlyIndexSha256": "263a7aff3b714952432bcf6b8038d890fa7f597cbf46c359c9b6f403d3109721",
+  "reservedReviewSha256": "934f17e507ca0bc1d3f5ee857b46729ac633f65bc89c78922a69153e1d8b1ec1",
+  "catalogueSha256": "4ebad584fa29c3bd2c0a3a0ba9be665f701fdcf5d559992616ca9d831454de7b",
+  "brackets": {
+    "19699": "869e074956582f3d3c89700a05f5d91f95ecdd145e3b41e058fa899f630711ed",
+    "19785": "821f99847a1dff88efbbcd796888bcbc9fa6807c6a6bf08c29e90ed194fceb45"
+  },
+  "independentEvaluation": false,
+  "trainingPerformed": false
+}
