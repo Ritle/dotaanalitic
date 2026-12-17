@@ -70,15 +70,15 @@ def checked_page(page):
     return pool
 
 
-def observed(mid, archived, history):
-    od = receipt(f'od-{mid}.json')
+def observed(mid, archived, history, *, targets=IDS, series=SID, selected=SELECTED, read=receipt):
+    od = read(f'od-{mid}.json')
     source, raw = od['source'], od['rawBody']
     game = json.loads(raw)
     start, league = game['start_time'], str(game['leagueid'])
     players = sorted(game['players'], key=lambda p: p['player_slot'])
     require(source['provider'] == 'opendota' and source['endpoint'] == '/matches/' + mid
             and source['payloadSha256'] == digest(raw.encode()) and str(game['match_id']) == mid
-            and micros(source['fetchedAt']) <= micros(SELECTED) and game['lobby_type'] == 1 and game['game_mode'] == 2
+            and micros(source['fetchedAt']) <= micros(selected) and game['lobby_type'] == 1 and game['game_mode'] == 2
             and archived['id'] == mid and archived['league'] == league and archived['tier'] == 'professional'
             and archived['start_time'] == start and archived['duration'] == game['duration'] > 0
             and [archived['radiant'], archived['dire']] == [str(game[k + '_team_id']) for k in ('radiant', 'dire')]
@@ -88,24 +88,24 @@ def observed(mid, archived, history):
     m = dict(matchId=mid, seriesId=str(game['series_id']), leagueId=league, isPro=True,
              startedAtUs=str(start * 10**6), completedAtUs=str((start + game['duration']) * 10**6),
              players=[dict(slot=p['player_slot'], heroId=p['hero_id']) for p in players])
-    if mid in IDS:
-        require(m['seriesId'] == SID and league == LEAGUE and game['series_type'] == 1
+    if mid in targets:
+        require(m['seriesId'] == series and league == LEAGUE and game['series_type'] == 1
                 and all(type(p['account_id']) is int and 0 < p['account_id'] < 4294967295 for p in players)
                 and len({p['account_id'] for p in players}) == 10, 'Wrong target lineup')
     else:
         require(m == history[mid], 'Earlier draft differs from Explorer')
-    replay = receipt(f'valve-{mid}.json')
+    replay = read(f'valve-{mid}.json')
     proof = captured_header(mid, dict(receiptSha256=source['payloadSha256']), replay)
     span = re.fullmatch(rf'bytes 0-{LIMIT-1}/(\d+)', replay['contentRange'])
     locator = f"http://replay{game['cluster']}.valve.net/570/{mid}_{game['replay_salt']}.dem.bz2"
     require(span and int(span[1]) >= LIMIT and proof['httpStatus'] == 206 and proof['url'] == game['replay_url'] == locator
-            and micros(source['fetchedAt']) <= micros(proof['fetchedAt']) <= micros(SELECTED), 'Unbound replay')
+            and micros(source['fetchedAt']) <= micros(proof['fetchedAt']) <= micros(selected), 'Unbound replay')
     clock = None
-    if mid not in IDS and proof['serverBuild'] == BUILD:
-        stats = receipt(f'stratz-{mid}.json')
+    if mid not in targets and proof['serverBuild'] == BUILD:
+        stats = read(f'stratz-{mid}.json')
         kills = [dict(p, kills=g['kills']) for p, g in zip(m['players'], players, strict=True)]
         clock = clock_row(dict(m, players=kills), stats, earlier=True, league=int(league), version=189)
-        require(micros(clock['fetchedAt']) <= micros(SELECTED), 'Future processing receipt')
+        require(micros(clock['fetchedAt']) <= micros(selected), 'Future processing receipt')
     return m, proof['serverBuild'], clock
 
 

@@ -98,6 +98,11 @@ def boundaries(provider, receipt, parent, sources):
             and digest(''.join(registry['revisions']).encode()) == receipt['after']['revisionListSha256']
             and set(groups) <= set(known['openDotaSeriesIds'])
             and {m for ids in groups.values() for m in ids} <= set(known['mapIds']), 'Missing exposure')
+    check_protected_groups(provider, parent, sources, groups)
+
+
+def check_protected_groups(provider, parent, sources, groups):
+    """Check frozen splits and local reservations independently of registry exposure."""
     guard = read_pinned(provider / 'dl30-round2-input-audit-r2.json', PROTECTION)
     path, sha = guard['inputs']['reserved']
     reserved = read_pinned(provider.parent / path, sha)
