@@ -49,10 +49,10 @@ def check_draft(m, mid):
             and len({p['heroId'] for p in m['players']}) == 10, 'Invalid professional draft')
 
 
-def screen(pool, sid, ids, clocks, builds):
+def screen(pool, sid, ids, clocks, builds, *, best_of=3, require_build=False):
     """A missing mandatory pair anywhere defers the whole series, never just one map."""
-    require(len(ids) in (2, 3) and len(ids) == len(set(ids))
-            and set(ids) == {k for k, m in pool.items() if m['seriesId'] == sid}, 'Partial BO3')
+    require(best_of in (3, 5) and best_of // 2 < len(ids) <= best_of and len(ids) == len(set(ids))
+            and set(ids) == {k for k, m in pool.items() if m['seriesId'] == sid}, 'Partial best-of series')
     for mid, m in pool.items():
         check_draft(m, mid)
     league = pool[ids[0]]['leagueId']
@@ -76,7 +76,7 @@ def screen(pool, sid, ids, clocks, builds):
                     unknown.append(mid)
                 elif not processed_before(clock, cutoff):
                     late.append(mid)
-                elif clock['fetchedAt'] is None:
+                elif clock['fetchedAt'] is None or (require_build and (not builds.get(t) or not builds.get(mid))):
                     unknown.append(mid)
                 else:
                     timely.append(mid)

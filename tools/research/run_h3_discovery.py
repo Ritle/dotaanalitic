@@ -217,10 +217,13 @@ def history_deferrals(state, policy, queue):
             require(bound.isdisjoint(row['maps']), 'Screened map changed series')
             continue
         item = decisions[sid]
+        if 'bestOf' in item:
+            require(item['bestOf'] in (3, 5) and {3: 1, 5: 2}[item['bestOf']] == row['seriesType'],
+                    'Screened format changed')
         require(item['mapIds'] == row['maps'] and item['leagueId'] == row['league']
                 and item['cutoffAtUs'] == str(row['start'] * 10**6), 'Screened series changed')
         status = item['status']
-        require(status in ('draft_gap', 'processing_gap', 'build_or_processing_gap',
+        require(status in ('previous_study', 'already_calibrated', 'draft_gap', 'processing_gap', 'build_or_processing_gap',
                            'needs_metadata', 'ready_for_replay_review'), 'Unknown history decision')
         if status != 'ready_for_replay_review':
             deferred[sid] = status

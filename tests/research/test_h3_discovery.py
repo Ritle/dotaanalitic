@@ -52,13 +52,14 @@ class DiscoveryTest(unittest.TestCase):
         return path
 
     def test_defers_before_first_download_and_still_rechecks_registry(self):
-        for reason in ('draft_gap', 'processing_gap', 'build_or_processing_gap', 'needs_metadata'):
+        for reason in ('draft_gap', 'processing_gap', 'build_or_processing_gap', 'needs_metadata',
+                       'previous_study', 'already_calibrated'):
             self.install_history_screen(reason)
             self.assertEqual(self.tick()['deferredHistory'], 1)
             self.assertEqual(self.queue()['series'][0]['historyReason'], reason)
             self.assertEqual(self.queue()['historyScreenSha256'], self.policy['historyScreenSha256'])
         self.collect.assert_not_called()
-        self.assertEqual(self.guard.call_count, 4)
+        self.assertEqual(self.guard.call_count, 6)
         self.install_history_screen('ready_for_replay_review')
         self.guard.return_value['eligible'] = []
         self.assertEqual(self.tick()['status'], 'idle')
@@ -70,7 +71,7 @@ class DiscoveryTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'digest'):
             self.tick()
         for bad in (dict(mapIds=['102', '101']), dict(cutoffAtUs='201000000'),
-                    dict(leagueId='20'), dict(status='unexpected')):
+                    dict(leagueId='20'), dict(bestOf=5), dict(status='unexpected')):
             self.install_history_screen(**bad)
             with self.assertRaises(ValueError):
                 self.tick()

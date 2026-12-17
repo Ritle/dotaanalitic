@@ -101,28 +101,38 @@ def boundaries(provider, receipt, parent, sources):
     check_protected_groups(provider, parent, sources, groups)
 
 
-def check_protected_groups(provider, parent, sources, groups):
-    """Check frozen splits and local reservations independently of registry exposure."""
+def protected_splits(provider, sources, leagues):
+    """Keep earlier study memberships distinct from present calibration usage."""
     guard = read_pinned(provider / 'dl30-round2-input-audit-r2.json', PROTECTION)
+    require(not set(leagues).intersection(guard['historyReview']['protectedLeagues']), 'Reserved league')
     path, sha = guard['inputs']['reserved']
     reserved = read_pinned(provider.parent / path, sha)
     name = 's3-04-h3-dreamleague29-validation-extension.json'
-    blocked, series = other_windows(sources, read_pinned(EVIDENCE / name, read_pinned(*MANIFEST)['receipts'][name]))
-    blocked.update(reserved['excludedIds'])
-    series.update(reserved['excludedSeries'])
+    splits = dict(otherWindows=other_windows(sources, read_pinned(EVIDENCE / name, read_pinned(*MANIFEST)['receipts'][name])),
+                  reserved=(set(reserved['excludedIds']), set(reserved['excludedSeries'])))
     for k in ('originalMapTest','repeatMapTest','localTests'):
+        blocked, series = set(), set()
         path, sha = guard['historyReview']['sources'][k]
         audit = read_pinned(provider.parent / path, sha)
         for v in audit['rows'] if k == 'localTests' else audit['ledger']:
             blocked.add(v['mapId'] if k == 'localTests' else v['matchId'])
             series.add('opendota:' + str(v['seriesId']) if k == 'localTests' else v['seriesKey'])
-    for r in parent['rows']:
-        blocked.add(r['matchId'])
-        series.add(r['seriesKey'])
-    require(not {LEAGUE,'19917','20026'}.intersection(guard['historyReview']['protectedLeagues']), 'Reserved league')
+        splits[k] = (blocked, series)
+    return splits
+
+
+def memberships(splits, sid, ids):
+    keys = {series_key(sid), 'opendota:' + sid, sid}
+    return sorted(name for name, (maps, series) in splits.items()
+                  if maps.intersection(ids) or series.intersection(keys))
+
+
+def check_protected_groups(provider, parent, sources, groups):
+    """Check frozen splits and local reservations independently of registry exposure."""
+    splits = protected_splits(provider, sources, {LEAGUE, '19917', '20026'})
+    splits['calibration'] = ({r['matchId'] for r in parent['rows']}, {r['seriesKey'] for r in parent['rows']})
     for sid, ids in groups.items():
-        require(not blocked.intersection(ids) and not series.intersection({series_key(sid),'opendota:'+sid}),
-                'Reserved or duplicate series')
+        require(not memberships(splits, sid, ids), 'Reserved or duplicate series')
 
 
 def check_header(receipt):
