@@ -1,0 +1,25 @@
+{
+  "format": "h3-feature-scale-sensitivity-plan-v1",
+  "scope": "post_hoc_development_diagnostic_after_raw_ablation",
+  "rawPlanSha256": "01ca89d66802e7ee2c4ff0e328793d2e92bd19104a9032f729a0b89fee857428",
+  "rawReportSha256": "a55ef93f2c5b247893095e6f024d8310acbe2ebb962d97471e359ae760b8a093",
+  "purpose": "check dependence of matched L2 fits on units without changing H2 or selecting a model",
+  "design": "identical three C values, twelve subsets, six chronological folds and labels as the frozen raw ablation",
+  "preprocessing": "fit once per fold from earlier complete training leagues only, preserve zero and side reversal",
+  "columnMultipliers": [
+    "1",
+    "1",
+    "H2_RMS/ally_RMS",
+    "H2_RMS/enemy_RMS",
+    "H2_RMS/tempo_RMS",
+    "H2_RMS/kills_RMS"
+  ],
+  "H2_RMS": "sqrt(mean of squares across the two H2 training columns together)",
+  "failure": "reject zero or nonfinite RMS, leakage, H2 metric drift or parity drift",
+  "reported": "untuned log loss, Brier and flips vs raw H2 for validation and pooled rolling, paired whole-series interval for full H3, mean absolute change per variant",
+  "selection": false,
+  "calibration": false,
+  "lateScoring": false,
+  "independentTest": false,
+  "deployable": false
+}

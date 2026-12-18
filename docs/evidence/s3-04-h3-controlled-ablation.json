@@ -1,0 +1,2048 @@
+{
+  "format": "h3-controlled-ablation-v1",
+  "scope": "conditional_previously_exposed_development",
+  "planSha256": "01ca89d66802e7ee2c4ff0e328793d2e92bd19104a9032f729a0b89fee857428",
+  "cohorts": {
+    "train": {
+      "maps": 200,
+      "series": 95,
+      "orderedIdsSha256": "1030adbe1b047ae66e09b83f83027df837ff258bf3198b00e2fbf560e61e11a3"
+    },
+    "validation": {
+      "maps": 50,
+      "series": 21,
+      "orderedIdsSha256": "19ac5fd992efdb52b65db9e7c4d9971d2ea04223f0044ee7e1f189461479f570"
+    }
+  },
+  "trainingPerformed": true,
+  "selectedModel": null,
+  "calibration": false,
+  "lateScoring": false,
+  "independentTest": false,
+  "deployable": false,
+  "officialGateEvaluated": false,
+  "regularizationCheck": [
+    {
+      "candidate": "H2_C0.1",
+      "reference": "H2_C1",
+      "corrected": 1,
+      "lost": 0,
+      "logLoss": {
+        "delta": 0.0001770153603938518,
+        "lower": -0.012819147387376151,
+        "upper": 0.015013181071326584
+      },
+      "brier": {
+        "delta": 0.00012808575092193935,
+        "lower": -0.006056110877495896,
+        "upper": 0.007065740137189332
+      },
+      "meanAbsoluteChange": 0.029740697723678745
+    },
+    {
+      "candidate": "H3_C0.1",
+      "reference": "H2_C0.1",
+      "corrected": 0,
+      "lost": 0,
+      "logLoss": {
+        "delta": -0.0016806006838760502,
+        "lower": -0.004787590593442835,
+        "upper": 0.0014428107530160433
+      },
+      "brier": {
+        "delta": -0.0008586586022072951,
+        "lower": -0.0023849400991209978,
+        "upper": 0.0006946997840083354
+      },
+      "meanAbsoluteChange": 0.0073338411355299195
+    },
+    {
+      "candidate": "H3_C0.1",
+      "reference": "H2_C1",
+      "corrected": 1,
+      "lost": 0,
+      "logLoss": {
+        "delta": -0.0015035853234821983,
+        "lower": -0.015573020486056277,
+        "upper": 0.013789876748403644
+      },
+      "brier": {
+        "delta": -0.0007305728512853557,
+        "lower": -0.007442617042119456,
+        "upper": 0.0064212179968695365
+      },
+      "meanAbsoluteChange": 0.029334823911713985
+    }
+  ],
+  "matched": [
+    {
+      "C": 0.01,
+      "validation": {
+        "maps": 50,
+        "series": 21,
+        "metrics": {
+          "H2": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6822242969687676,
+            "brier": 0.24454637790660164,
+            "ece": 0.11955770872546198
+          },
+          "ally": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6822259629851993,
+            "brier": 0.24454720535362356,
+            "ece": 0.11955785239244959
+          },
+          "enemy": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6822250735899833,
+            "brier": 0.24454676015896645,
+            "ece": 0.11955453622888101
+          },
+          "tempo": {
+            "correct": 29,
+            "accuracy": 0.58,
+            "logLoss": 0.6790252480277242,
+            "brier": 0.2429763793431582,
+            "ece": 0.06406693710296939
+          },
+          "kills": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6822198151872808,
+            "brier": 0.24454413417007748,
+            "ece": 0.1195586933855215
+          },
+          "pairs": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.682226739379538,
+            "brier": 0.2445475874953308,
+            "ece": 0.11955468004301242
+          },
+          "pace": {
+            "correct": 30,
+            "accuracy": 0.6,
+            "logLoss": 0.6789217674004062,
+            "brier": 0.2429248225392409,
+            "ece": 0.08403729514669973
+          },
+          "noAlly": {
+            "correct": 30,
+            "accuracy": 0.6,
+            "logLoss": 0.6789230327889514,
+            "brier": 0.24292545239258292,
+            "ece": 0.08403676390332515
+          },
+          "noEnemy": {
+            "correct": 30,
+            "accuracy": 0.6,
+            "logLoss": 0.6789236593049448,
+            "brier": 0.24292575087577797,
+            "ece": 0.08403809789015157
+          },
+          "noTempo": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6822225011882265,
+            "brier": 0.24454546570397465,
+            "ece": 0.11955561064657155
+          },
+          "noKills": {
+            "correct": 29,
+            "accuracy": 0.58,
+            "logLoss": 0.6790281405583128,
+            "brier": 0.2429778058406957,
+            "ece": 0.0640672781856018
+          },
+          "H3": {
+            "correct": 30,
+            "accuracy": 0.6,
+            "logLoss": 0.6789249210663444,
+            "brier": 0.24292637893600008,
+            "ece": 0.08403756304549792
+          }
+        },
+        "vsH2": [
+          {
+            "candidate": "H3",
+            "reference": "H2",
+            "corrected": 2,
+            "lost": 4,
+            "logLoss": {
+              "delta": -0.0032993759024231785,
+              "lower": -0.008928352613888748,
+              "upper": 0.002310716396343613
+            },
+            "brier": {
+              "delta": -0.0016199989706015073,
+              "lower": -0.004393632990393509,
+              "upper": 0.0011581086602116403
+            },
+            "meanAbsoluteChange": 0.010509976637429717
+          },
+          {
+            "candidate": "ally",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 1.6660164317716663e-06,
+              "lower": -2.229527756769558e-06,
+              "upper": 5.630608208026969e-06
+            },
+            "brier": {
+              "delta": 8.274470219082896e-07,
+              "lower": -1.1141471336064915e-06,
+              "upper": 2.8028629852693156e-06
+            },
+            "meanAbsoluteChange": 6.738433699938762e-06
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 7.76621215745621e-07,
+              "lower": -3.909974355827598e-06,
+              "upper": 5.311845655056181e-06
+            },
+            "brier": {
+              "delta": 3.822523648100429e-07,
+              "lower": -1.956654320852926e-06,
+              "upper": 2.6446558309666725e-06
+            },
+            "meanAbsoluteChange": 8.169384790360778e-06
+          },
+          {
+            "candidate": "tempo",
+            "reference": "H2",
+            "corrected": 2,
+            "lost": 5,
+            "logLoss": {
+              "delta": -0.0031990489410431942,
+              "lower": -0.008814015789627415,
+              "upper": 0.0024144473118911246
+            },
+            "brier": {
+              "delta": -0.0015699985634434388,
+              "lower": -0.004339155719825378,
+              "upper": 0.00122099130114929
+            },
+            "meanAbsoluteChange": 0.01043861568857909
+          },
+          {
+            "candidate": "kills",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -4.481781486656011e-06,
+              "lower": -1.301814639580177e-05,
+              "upper": 3.925403408539546e-06
+            },
+            "brier": {
+              "delta": -2.2437365241806397e-06,
+              "lower": -6.5108646453114085e-06,
+              "upper": 1.9563024987562752e-06
+            },
+            "meanAbsoluteChange": 1.3398019376749115e-05
+          },
+          {
+            "candidate": "pairs",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 2.442410770544523e-06,
+              "lower": -4.247239147267666e-06,
+              "upper": 9.427289994717042e-06
+            },
+            "brier": {
+              "delta": 1.2095887291818653e-06,
+              "lower": -2.1333560858934377e-06,
+              "upper": 4.689276043894072e-06
+            },
+            "meanAbsoluteChange": 1.2517789159972593e-05
+          },
+          {
+            "candidate": "pace",
+            "reference": "H2",
+            "corrected": 2,
+            "lost": 4,
+            "logLoss": {
+              "delta": -0.0033025295683612476,
+              "lower": -0.008930454338344489,
+              "upper": 0.002307685972242319
+            },
+            "brier": {
+              "delta": -0.0016215553673607653,
+              "lower": -0.0043964294498862145,
+              "upper": 0.0011569904044908918
+            },
+            "meanAbsoluteChange": 0.010510633574555193
+          }
+        ],
+        "returnToFull": [
+          {
+            "candidate": "H3",
+            "reference": "noAlly",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 1.8882773929163043e-06,
+              "lower": -1.9039657491215664e-06,
+              "upper": 5.77525222582702e-06
+            },
+            "brier": {
+              "delta": 9.265434172184284e-07,
+              "lower": -9.62698021011234e-07,
+              "upper": 2.86781934683196e-06
+            },
+            "meanAbsoluteChange": 6.595821410959601e-06
+          },
+          {
+            "candidate": "H3",
+            "reference": "noEnemy",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 1.261761399544703e-06,
+              "lower": -3.3125588333885593e-06,
+              "upper": 5.697003600302529e-06
+            },
+            "brier": {
+              "delta": 6.280602221386821e-07,
+              "lower": -1.6547585389031541e-06,
+              "upper": 2.8393633372765725e-06
+            },
+            "meanAbsoluteChange": 7.836278328222646e-06
+          },
+          {
+            "candidate": "H3",
+            "reference": "noTempo",
+            "corrected": 2,
+            "lost": 4,
+            "logLoss": {
+              "delta": -0.0032975801218821064,
+              "lower": -0.008927627196095116,
+              "upper": 0.0023098964025171824
+            },
+            "brier": {
+              "delta": -0.0016190867679745607,
+              "lower": -0.0043931329800964685,
+              "upper": 0.0011590319612243207
+            },
+            "meanAbsoluteChange": 0.010507985415844657
+          },
+          {
+            "candidate": "H3",
+            "reference": "noKills",
+            "corrected": 1,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.00010321949196866465,
+              "lower": -0.0002794635228057662,
+              "upper": 7.151671300272053e-05
+            },
+            "brier": {
+              "delta": -5.142690469559341e-05,
+              "lower": -0.00013937917628294386,
+              "upper": 3.585486549179197e-05
+            },
+            "meanAbsoluteChange": 0.00028608904009166046
+          }
+        ]
+      },
+      "rolling": {
+        "maps": 144,
+        "series": 67,
+        "metrics": {
+          "H2": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.6919766846583705,
+            "brier": 0.2494145938117048,
+            "ece": 0.038715544338356125
+          },
+          "ally": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.691978273451507,
+            "brier": 0.24941538315260342,
+            "ece": 0.03871632433979108
+          },
+          "enemy": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.6919749847606919,
+            "brier": 0.24941374271746458,
+            "ece": 0.03871579861966267
+          },
+          "tempo": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.6942824938064304,
+            "brier": 0.25055815541742643,
+            "ece": 0.025894211883184748
+          },
+          "kills": {
+            "correct": 77,
+            "accuracy": 0.5347222222222222,
+            "logLoss": 0.6922371639703216,
+            "brier": 0.24954465666357237,
+            "ece": 0.025050608306030075
+          },
+          "pairs": {
+            "correct": 78,
+            "accuracy": 0.5416666666666666,
+            "logLoss": 0.6919765737382715,
+            "brier": 0.2494145321491225,
+            "ece": 0.03177210479671688
+          },
+          "pace": {
+            "correct": 76,
+            "accuracy": 0.5277777777777778,
+            "logLoss": 0.6945507173106084,
+            "brier": 0.25069158361842847,
+            "ece": 0.00816471423392404
+          },
+          "noAlly": {
+            "correct": 76,
+            "accuracy": 0.5277777777777778,
+            "logLoss": 0.6945490849679467,
+            "brier": 0.2506907675870252,
+            "ece": 0.00816460990906873
+          },
+          "noEnemy": {
+            "correct": 76,
+            "accuracy": 0.5277777777777778,
+            "logLoss": 0.694552319654968,
+            "brier": 0.25069236753800733,
+            "ece": 0.008163669264867827
+          },
+          "noTempo": {
+            "correct": 77,
+            "accuracy": 0.5347222222222222,
+            "logLoss": 0.6922370242628297,
+            "brier": 0.24954458082272524,
+            "ece": 0.025051043859381616
+          },
+          "noKills": {
+            "correct": 78,
+            "accuracy": 0.5416666666666666,
+            "logLoss": 0.694282468815056,
+            "brier": 0.25055812603038263,
+            "ece": 0.0189502250346159
+          },
+          "H3": {
+            "correct": 76,
+            "accuracy": 0.5277777777777778,
+            "logLoss": 0.6945506842896748,
+            "brier": 0.2506915500044451,
+            "ece": 0.008163565064702184
+          }
+        },
+        "vsH2": [
+          {
+            "candidate": "H3",
+            "reference": "H2",
+            "corrected": 20,
+            "lost": 23,
+            "logLoss": {
+              "delta": 0.0025739996313043556,
+              "lower": -0.0038344501410151575,
+              "upper": 0.009465733792116857
+            },
+            "brier": {
+              "delta": 0.0012769561927403411,
+              "lower": -0.0019178265378592145,
+              "upper": 0.004706517136329023
+            },
+            "meanAbsoluteChange": 0.01774931943253759
+          },
+          {
+            "candidate": "ally",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 1.5887931365224063e-06,
+              "lower": -3.5726288983815476e-06,
+              "upper": 6.577304234922927e-06
+            },
+            "brier": {
+              "delta": 7.893408986035954e-07,
+              "lower": -1.7879722555239129e-06,
+              "upper": 3.2798616151063546e-06
+            },
+            "meanAbsoluteChange": 1.1854863958571922e-05
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -1.6998976787161508e-06,
+              "lower": -4.058082600514267e-06,
+              "upper": 4.768524489736341e-07
+            },
+            "brier": {
+              "delta": -8.510942401712376e-07,
+              "lower": -2.0304892409636e-06,
+              "upper": 2.3546217400561034e-07
+            },
+            "meanAbsoluteChange": 5.720629538535453e-06
+          },
+          {
+            "candidate": "tempo",
+            "reference": "H2",
+            "corrected": 20,
+            "lost": 20,
+            "logLoss": {
+              "delta": 0.0023058091480598806,
+              "lower": -0.004160892655868404,
+              "upper": 0.009178293661547604
+            },
+            "brier": {
+              "delta": 0.0011435616057216334,
+              "lower": -0.002083317339482349,
+              "upper": 0.004573107638942202
+            },
+            "meanAbsoluteChange": 0.017785467698130344
+          },
+          {
+            "candidate": "kills",
+            "reference": "H2",
+            "corrected": 3,
+            "lost": 5,
+            "logLoss": {
+              "delta": 0.00026047931195103617,
+              "lower": -0.0002892994150490443,
+              "upper": 0.0007811185845712262
+            },
+            "brier": {
+              "delta": 0.00013006285186758595,
+              "lower": -0.00014451554177812508,
+              "upper": 0.0003902074750818712
+            },
+            "meanAbsoluteChange": 0.0011829145218872324
+          },
+          {
+            "candidate": "pairs",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 1,
+            "logLoss": {
+              "delta": -1.1092009900231452e-07,
+              "lower": -6.353958210778157e-06,
+              "upper": 5.8900717376002575e-06
+            },
+            "brier": {
+              "delta": -6.166258232145894e-08,
+              "lower": -3.178501339192119e-06,
+              "upper": 2.935228533734892e-06
+            },
+            "meanAbsoluteChange": 1.5251750344061651e-05
+          },
+          {
+            "candidate": "pace",
+            "reference": "H2",
+            "corrected": 20,
+            "lost": 23,
+            "logLoss": {
+              "delta": 0.002574032652237864,
+              "lower": -0.003835750849509852,
+              "upper": 0.009466653270665319
+            },
+            "brier": {
+              "delta": 0.0012769898067236832,
+              "lower": -0.001916376823642563,
+              "upper": 0.004706960088857184
+            },
+            "meanAbsoluteChange": 0.017747908777647783
+          }
+        ],
+        "returnToFull": [
+          {
+            "candidate": "H3",
+            "reference": "noAlly",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 1.5993217282400046e-06,
+              "lower": -3.392184580368163e-06,
+              "upper": 6.363049212668249e-06
+            },
+            "brier": {
+              "delta": 7.824174199754184e-07,
+              "lower": -1.7078981618393133e-06,
+              "upper": 3.152269251921795e-06
+            },
+            "meanAbsoluteChange": 1.1573216305866799e-05
+          },
+          {
+            "candidate": "H3",
+            "reference": "noEnemy",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -1.6353652931412455e-06,
+              "lower": -3.947989174538731e-06,
+              "upper": 4.661373311829139e-07
+            },
+            "brier": {
+              "delta": -8.1753356227209e-07,
+              "lower": -1.9735386419779378e-06,
+              "upper": 2.304382594587433e-07
+            },
+            "meanAbsoluteChange": 5.456427399741504e-06
+          },
+          {
+            "candidate": "H3",
+            "reference": "noTempo",
+            "corrected": 19,
+            "lost": 20,
+            "logLoss": {
+              "delta": 0.002313660026845187,
+              "lower": -0.004216995230140427,
+              "upper": 0.009257547408543962
+            },
+            "brier": {
+              "delta": 0.001146969181719923,
+              "lower": -0.0021009063315446707,
+              "upper": 0.004614691267976931
+            },
+            "meanAbsoluteChange": 0.017912961241581964
+          },
+          {
+            "candidate": "H3",
+            "reference": "noKills",
+            "corrected": 0,
+            "lost": 2,
+            "logLoss": {
+              "delta": 0.0002682154746188873,
+              "lower": -0.0003295245155210376,
+              "upper": 0.0008489819006573326
+            },
+            "brier": {
+              "delta": 0.00013342397406247553,
+              "lower": -0.0001654121437697422,
+              "upper": 0.0004231245796963998
+            },
+            "meanAbsoluteChange": 0.0012335637584938808
+          }
+        ]
+      }
+    },
+    {
+      "C": 0.1,
+      "validation": {
+        "maps": 50,
+        "series": 21,
+        "metrics": {
+          "H2": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6653359690948022,
+            "brier": 0.23626820305205423,
+            "ece": 0.06547580878315147
+          },
+          "ally": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.665353857954523,
+            "brier": 0.23627642352482592,
+            "ece": 0.06548539795988594
+          },
+          "enemy": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6653508215104984,
+            "brier": 0.23627473131314367,
+            "ece": 0.06545783216240413
+          },
+          "tempo": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.664353481184208,
+            "brier": 0.23576765412325912,
+            "ece": 0.08987701421744053
+          },
+          "kills": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6648804996119009,
+            "brier": 0.23603562369872924,
+            "ece": 0.06570860910639932
+          },
+          "pairs": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6653686777965869,
+            "brier": 0.23628293707865555,
+            "ece": 0.06546740933269563
+          },
+          "pace": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6636108153148037,
+            "brier": 0.23538897988875476,
+            "ece": 0.08990447789738185
+          },
+          "noAlly": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6636327565105872,
+            "brier": 0.2353990650462914,
+            "ece": 0.08987502097589153
+          },
+          "noEnemy": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.663633452059877,
+            "brier": 0.2353994697043863,
+            "ece": 0.08991201358504779
+          },
+          "noTempo": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6649228263562015,
+            "brier": 0.23605528213123328,
+            "ece": 0.06569474916126022
+          },
+          "noKills": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6643882941243267,
+            "brier": 0.23578323661501321,
+            "ece": 0.0898556693932351
+          },
+          "H3": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6636553684109262,
+            "brier": 0.235409544449847,
+            "ece": 0.0898825935380492
+          }
+        },
+        "vsH2": [
+          {
+            "candidate": "H3",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.0016806006838760502,
+              "lower": -0.004787590593442835,
+              "upper": 0.0014428107530160433
+            },
+            "brier": {
+              "delta": -0.0008586586022072951,
+              "lower": -0.0023849400991209978,
+              "upper": 0.0006946997840083354
+            },
+            "meanAbsoluteChange": 0.0073338411355299195
+          },
+          {
+            "candidate": "ally",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 1.7888859720789353e-05,
+              "lower": -1.7766036321851406e-05,
+              "upper": 5.4211002239522824e-05
+            },
+            "brier": {
+              "delta": 8.220472771642562e-06,
+              "lower": -9.28427831605429e-06,
+              "upper": 2.599992797249315e-05
+            },
+            "meanAbsoluteChange": 6.128880014464434e-05
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 1.4852415696100519e-05,
+              "lower": -3.4068561033482665e-05,
+              "upper": 5.995000464763364e-05
+            },
+            "brier": {
+              "delta": 6.528261089382426e-06,
+              "lower": -1.7250304050988257e-05,
+              "upper": 2.8536850778647994e-05
+            },
+            "meanAbsoluteChange": 8.224831996627158e-05
+          },
+          {
+            "candidate": "tempo",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.0009824879105942085,
+              "lower": -0.00379524152616655,
+              "upper": 0.0020865647618331764
+            },
+            "brier": {
+              "delta": -0.0005005489287951196,
+              "lower": -0.0018852263660598793,
+              "upper": 0.001018767172576691
+            },
+            "meanAbsoluteChange": 0.006569664322798978
+          },
+          {
+            "candidate": "kills",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.0004554694829015793,
+              "lower": -0.0012655571892188308,
+              "upper": 0.00031026021518250785
+            },
+            "brier": {
+              "delta": -0.0002325793533249812,
+              "lower": -0.0006312009779411702,
+              "upper": 0.00014277489142938314
+            },
+            "meanAbsoluteChange": 0.0012536118638069394
+          },
+          {
+            "candidate": "pairs",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 3.270870178455621e-05,
+              "lower": -3.421787320835327e-05,
+              "upper": 9.791071429940492e-05
+            },
+            "brier": {
+              "delta": 1.4734026601288253e-05,
+              "lower": -1.7835302432995833e-05,
+              "upper": 4.648139154346268e-05
+            },
+            "meanAbsoluteChange": 0.00011918368194619111
+          },
+          {
+            "candidate": "pace",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.0017251537799986816,
+              "lower": -0.004857801653310591,
+              "upper": 0.0014020466517942907
+            },
+            "brier": {
+              "delta": -0.0008792231632995504,
+              "lower": -0.0024198412994303055,
+              "upper": 0.000680289402376651
+            },
+            "meanAbsoluteChange": 0.007349784884017968
+          }
+        ],
+        "returnToFull": [
+          {
+            "candidate": "H3",
+            "reference": "noAlly",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 2.261190033901572e-05,
+              "lower": -1.0492529799883623e-05,
+              "upper": 5.6697102549903746e-05
+            },
+            "brier": {
+              "delta": 1.0479403555528066e-05,
+              "lower": -5.530593981603781e-06,
+              "upper": 2.7049730604733665e-05
+            },
+            "meanAbsoluteChange": 6.28027682326926e-05
+          },
+          {
+            "candidate": "H3",
+            "reference": "noEnemy",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 2.1916351049322547e-05,
+              "lower": -2.937290224736276e-05,
+              "upper": 7.10262800672008e-05
+            },
+            "brier": {
+              "delta": 1.007474546066367e-05,
+              "lower": -1.5018567628170903e-05,
+              "upper": 3.402546416494672e-05
+            },
+            "meanAbsoluteChange": 8.056528072540203e-05
+          },
+          {
+            "candidate": "H3",
+            "reference": "noTempo",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.0012674579452752299,
+              "lower": -0.004185993171756117,
+              "upper": 0.0018862095941636669
+            },
+            "brier": {
+              "delta": -0.0006457376813862984,
+              "lower": -0.0020836349749441788,
+              "upper": 0.0009071766308885598
+            },
+            "meanAbsoluteChange": 0.006941237708821208
+          },
+          {
+            "candidate": "H3",
+            "reference": "noKills",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.000732925713400523,
+              "lower": -0.0019991529090221676,
+              "upper": 0.00045560873418551813
+            },
+            "brier": {
+              "delta": -0.0003736921651662375,
+              "lower": -0.0009982989553438632,
+              "upper": 0.0002095083495263005
+            },
+            "meanAbsoluteChange": 0.002013610465459782
+          }
+        ]
+      },
+      "rolling": {
+        "maps": 144,
+        "series": 67,
+        "metrics": {
+          "H2": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.6932629303698449,
+            "brier": 0.2500210139546244,
+            "ece": 0.013857443694856005
+          },
+          "ally": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.6932776208515997,
+            "brier": 0.25002741526675937,
+            "ece": 0.013851884087505779
+          },
+          "enemy": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.6932444349175372,
+            "brier": 0.2500115558872565,
+            "ece": 0.01385645533228415
+          },
+          "tempo": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.6967772453031478,
+            "brier": 0.2517306250679221,
+            "ece": 0.03603671998057785
+          },
+          "kills": {
+            "correct": 78,
+            "accuracy": 0.5416666666666666,
+            "logLoss": 0.6945231088110217,
+            "brier": 0.2506283048692088,
+            "ece": 0.012083651978133065
+          },
+          "pairs": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.6932591416898239,
+            "brier": 0.2500179649801211,
+            "ece": 0.013850897973926905
+          },
+          "pace": {
+            "correct": 81,
+            "accuracy": 0.5625,
+            "logLoss": 0.6980998936742276,
+            "brier": 0.2523644202077867,
+            "ece": 0.03964375106388178
+          },
+          "noAlly": {
+            "correct": 81,
+            "accuracy": 0.5625,
+            "logLoss": 0.6980821979934274,
+            "brier": 0.2523554216116813,
+            "ece": 0.039643157205463714
+          },
+          "noEnemy": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.6981148269304925,
+            "brier": 0.2523707826496307,
+            "ece": 0.04797761774244567
+          },
+          "noTempo": {
+            "correct": 78,
+            "accuracy": 0.5416666666666666,
+            "logLoss": 0.694519187881954,
+            "brier": 0.25062528462604616,
+            "ece": 0.012077023256346565
+          },
+          "noKills": {
+            "correct": 78,
+            "accuracy": 0.5416666666666666,
+            "logLoss": 0.6967737484430425,
+            "brier": 0.2517275517965313,
+            "ece": 0.03603470520036767
+          },
+          "H3": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.6980971485935392,
+            "brier": 0.2523617927185602,
+            "ece": 0.04797769967061457
+          }
+        },
+        "vsH2": [
+          {
+            "candidate": "H3",
+            "reference": "H2",
+            "corrected": 11,
+            "lost": 10,
+            "logLoss": {
+              "delta": 0.0048342182236943395,
+              "lower": -0.002761297770709304,
+              "upper": 0.012979962865926108
+            },
+            "brier": {
+              "delta": 0.002340778763935785,
+              "lower": -0.0013817610763026847,
+              "upper": 0.0063230004935741985
+            },
+            "meanAbsoluteChange": 0.02013645010940328
+          },
+          {
+            "candidate": "ally",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 1.469048175484982e-05,
+              "lower": -3.424590815087625e-05,
+              "upper": 6.116708145246495e-05
+            },
+            "brier": {
+              "delta": 6.401312134997069e-06,
+              "lower": -1.7508226466655913e-05,
+              "upper": 2.9155409854317725e-05
+            },
+            "meanAbsoluteChange": 0.00010903597152219718
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -1.849545230762223e-05,
+              "lower": -4.281785755652944e-05,
+              "upper": 3.9203766104586635e-06
+            },
+            "brier": {
+              "delta": -9.458067367914388e-06,
+              "lower": -2.141794044431294e-05,
+              "upper": 1.5318887900067164e-06
+            },
+            "meanAbsoluteChange": 5.6897504929384383e-05
+          },
+          {
+            "candidate": "tempo",
+            "reference": "H2",
+            "corrected": 8,
+            "lost": 8,
+            "logLoss": {
+              "delta": 0.0035143149333029047,
+              "lower": -0.0036970339409273085,
+              "upper": 0.01133099688976344
+            },
+            "brier": {
+              "delta": 0.00170961111329774,
+              "lower": -0.0018221938763968203,
+              "upper": 0.00553759536383305
+            },
+            "meanAbsoluteChange": 0.01871696393084761
+          },
+          {
+            "candidate": "kills",
+            "reference": "H2",
+            "corrected": 1,
+            "lost": 2,
+            "logLoss": {
+              "delta": 0.0012601784411768759,
+              "lower": -0.0016384677583054965,
+              "upper": 0.003995501327344999
+            },
+            "brier": {
+              "delta": 0.0006072909145843726,
+              "lower": -0.0008086149462787339,
+              "upper": 0.0019500855350420422
+            },
+            "meanAbsoluteChange": 0.006042296996633649
+          },
+          {
+            "candidate": "pairs",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -3.788680020954224e-06,
+              "lower": -6.511532927548275e-05,
+              "upper": 5.441149718093544e-05
+            },
+            "brier": {
+              "delta": -3.048974503263672e-06,
+              "lower": -3.290451206047254e-05,
+              "upper": 2.5408774166295073e-05
+            },
+            "meanAbsoluteChange": 0.00014370012433060877
+          },
+          {
+            "candidate": "pace",
+            "reference": "H2",
+            "corrected": 11,
+            "lost": 9,
+            "logLoss": {
+              "delta": 0.0048369633043827635,
+              "lower": -0.0027538938967427884,
+              "upper": 0.012971489416441412
+            },
+            "brier": {
+              "delta": 0.0023434062531623137,
+              "lower": -0.001374467276510872,
+              "upper": 0.00631492211958584
+            },
+            "meanAbsoluteChange": 0.020116446478663348
+          }
+        ],
+        "returnToFull": [
+          {
+            "candidate": "H3",
+            "reference": "noAlly",
+            "corrected": 0,
+            "lost": 1,
+            "logLoss": {
+              "delta": 1.495060011177169e-05,
+              "lower": -2.7000126363669334e-05,
+              "upper": 5.477471690199324e-05
+            },
+            "brier": {
+              "delta": 6.371106878918235e-06,
+              "lower": -1.4111125621956875e-05,
+              "upper": 2.586362638004662e-05
+            },
+            "meanAbsoluteChange": 9.652652624346812e-05
+          },
+          {
+            "candidate": "H3",
+            "reference": "noEnemy",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -1.7678336953383543e-05,
+              "lower": -3.9620786217755935e-05,
+              "upper": 2.233059998495437e-06
+            },
+            "brier": {
+              "delta": -8.98993107052252e-06,
+              "lower": -1.9715190605237435e-05,
+              "upper": 7.202236618619375e-07
+            },
+            "meanAbsoluteChange": 5.0481965024858614e-05
+          },
+          {
+            "candidate": "H3",
+            "reference": "noTempo",
+            "corrected": 10,
+            "lost": 8,
+            "logLoss": {
+              "delta": 0.003577960711585164,
+              "lower": -0.003967966237126793,
+              "upper": 0.011748498610217662
+            },
+            "brier": {
+              "delta": 0.0017365080925140235,
+              "lower": -0.001949270178306441,
+              "upper": 0.0057293381362752685
+            },
+            "meanAbsoluteChange": 0.019582155542164276
+          },
+          {
+            "candidate": "H3",
+            "reference": "noKills",
+            "corrected": 4,
+            "lost": 2,
+            "logLoss": {
+              "delta": 0.0013234001504966045,
+              "lower": -0.0018707519569703024,
+              "upper": 0.0043872607559997095
+            },
+            "brier": {
+              "delta": 0.000634240922028893,
+              "lower": -0.0009311357289952188,
+              "upper": 0.002122731098569986
+            },
+            "meanAbsoluteChange": 0.006094814080367004
+          }
+        ]
+      }
+    },
+    {
+      "C": 1,
+      "validation": {
+        "maps": 50,
+        "series": 21,
+        "metrics": {
+          "H2": {
+            "correct": 31,
+            "accuracy": 0.62,
+            "logLoss": 0.6651589537344086,
+            "brier": 0.23614011730113232,
+            "ece": 0.06262501943102802
+          },
+          "ally": {
+            "correct": 31,
+            "accuracy": 0.62,
+            "logLoss": 0.6653392211624276,
+            "brier": 0.2362177080052094,
+            "ece": 0.07872875994984822
+          },
+          "enemy": {
+            "correct": 31,
+            "accuracy": 0.62,
+            "logLoss": 0.6653626036737799,
+            "brier": 0.23622403968826067,
+            "ece": 0.0626008117970886
+          },
+          "tempo": {
+            "correct": 31,
+            "accuracy": 0.62,
+            "logLoss": 0.6647108972311851,
+            "brier": 0.23587500116618432,
+            "ece": 0.051035686573082356
+          },
+          "kills": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6641660931815158,
+            "brier": 0.23561897901723275,
+            "ece": 0.06252451169611246
+          },
+          "pairs": {
+            "correct": 31,
+            "accuracy": 0.62,
+            "logLoss": 0.6655393066563079,
+            "brier": 0.23630009233471733,
+            "ece": 0.08350792722130197
+          },
+          "pace": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.663420503735431,
+            "brier": 0.23519389994757853,
+            "ece": 0.04939998661125186
+          },
+          "noAlly": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6637103745320306,
+            "brier": 0.235323165486597,
+            "ece": 0.037085789881108736
+          },
+          "noEnemy": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6636559150642388,
+            "brier": 0.23530061037738575,
+            "ece": 0.03743442087492997
+          },
+          "noTempo": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6646730297761324,
+            "brier": 0.23584627831996452,
+            "ece": 0.06927015260010226
+          },
+          "noKills": {
+            "correct": 31,
+            "accuracy": 0.62,
+            "logLoss": 0.6651038187893914,
+            "brier": 0.23604030890324904,
+            "ece": 0.03515360286041952
+          },
+          "H3": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6639424264199717,
+            "brier": 0.2354284165454052,
+            "ece": 0.037126021755103676
+          }
+        },
+        "vsH2": [
+          {
+            "candidate": "H3",
+            "reference": "H2",
+            "corrected": 1,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.001216527314436837,
+              "lower": -0.004063361966859513,
+              "upper": 0.0014337418452522617
+            },
+            "brier": {
+              "delta": -0.0007117007557271071,
+              "lower": -0.002081163072836885,
+              "upper": 0.0005703631892201677
+            },
+            "meanAbsoluteChange": 0.006099104112532494
+          },
+          {
+            "candidate": "ally",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 0.00018026742801929396,
+              "lower": -0.00015783900347724427,
+              "upper": 0.0005220428590750062
+            },
+            "brier": {
+              "delta": 7.759070407706737e-05,
+              "lower": -8.584786303084889e-05,
+              "upper": 0.00024160095835392477
+            },
+            "meanAbsoluteChange": 0.0005612710799929832
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 0.00020364993937147747,
+              "lower": -0.0003052810404145891,
+              "upper": 0.0006642979300063359
+            },
+            "brier": {
+              "delta": 8.392238712834593e-05,
+              "lower": -0.00015874423891183717,
+              "upper": 0.00030466659556567
+            },
+            "meanAbsoluteChange": 0.000807427446426473
+          },
+          {
+            "candidate": "tempo",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.00044805650322336853,
+              "lower": -0.0024362465086128536,
+              "upper": 0.001592903168064536
+            },
+            "brier": {
+              "delta": -0.0002651161349480366,
+              "lower": -0.0011993786874966517,
+              "upper": 0.0007136427667005045
+            },
+            "meanAbsoluteChange": 0.004353133876052028
+          },
+          {
+            "candidate": "kills",
+            "reference": "H2",
+            "corrected": 1,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.0009928605528928313,
+              "lower": -0.0027789029413970013,
+              "upper": 0.0006812093920978552
+            },
+            "brier": {
+              "delta": -0.0005211382838995973,
+              "lower": -0.0013954073865627464,
+              "upper": 0.0002846199201455654
+            },
+            "meanAbsoluteChange": 0.002719693968926373
+          },
+          {
+            "candidate": "pairs",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 0.0003803529218993218,
+              "lower": -0.0002869176285439351,
+              "upper": 0.0010167016457267052
+            },
+            "brier": {
+              "delta": 0.00015997503358500503,
+              "lower": -0.00016010708741196218,
+              "upper": 0.0004647180753233091
+            },
+            "meanAbsoluteChange": 0.0011179294213675872
+          },
+          {
+            "candidate": "pace",
+            "reference": "H2",
+            "corrected": 1,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.0017384499989774437,
+              "lower": -0.004880331550030069,
+              "upper": 0.0010969111205531854
+            },
+            "brier": {
+              "delta": -0.0009462173535537871,
+              "lower": -0.002453566878993787,
+              "upper": 0.00042116882890584504
+            },
+            "meanAbsoluteChange": 0.006368901149360718
+          }
+        ],
+        "returnToFull": [
+          {
+            "candidate": "H3",
+            "reference": "noAlly",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 0.000232051887940945,
+              "lower": -7.33597714988688e-05,
+              "upper": 0.0005442837477255854
+            },
+            "brier": {
+              "delta": 0.00010525105880821616,
+              "lower": -3.9836061490882864e-05,
+              "upper": 0.0002561057928831356
+            },
+            "meanAbsoluteChange": 0.0005804796757038977
+          },
+          {
+            "candidate": "H3",
+            "reference": "noEnemy",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 0.00028651135573276696,
+              "lower": -0.000263328528054051,
+              "upper": 0.0008182031334598398
+            },
+            "brier": {
+              "delta": 0.00012780616801945726,
+              "lower": -0.00014050780610073662,
+              "upper": 0.0003857777736388457
+            },
+            "meanAbsoluteChange": 0.0007974568000559723
+          },
+          {
+            "candidate": "H3",
+            "reference": "noTempo",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.0007306033561607383,
+              "lower": -0.0029290309815519565,
+              "upper": 0.0014330954994668432
+            },
+            "brier": {
+              "delta": -0.000417861774559356,
+              "lower": -0.0014687623788779806,
+              "upper": 0.0006157651208280827
+            },
+            "meanAbsoluteChange": 0.00478564125625535
+          },
+          {
+            "candidate": "H3",
+            "reference": "noKills",
+            "corrected": 1,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.001161392369419848,
+              "lower": -0.003204969039259502,
+              "upper": 0.0007191564817780348
+            },
+            "brier": {
+              "delta": -0.0006118923578437643,
+              "lower": -0.0016049812058165497,
+              "upper": 0.0002933396533677019
+            },
+            "meanAbsoluteChange": 0.0031600892857560313
+          }
+        ]
+      },
+      "rolling": {
+        "maps": 144,
+        "series": 67,
+        "metrics": {
+          "H2": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.7127626602898699,
+            "brier": 0.2585836685148125,
+            "ece": 0.0984231918870545
+          },
+          "ally": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.7128797410449207,
+            "brier": 0.25862751163533604,
+            "ece": 0.10962078666090272
+          },
+          "enemy": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.7125603124635528,
+            "brier": 0.2584812532486813,
+            "ece": 0.09842932548254488
+          },
+          "tempo": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.7172771396832088,
+            "brier": 0.2608067130105248,
+            "ece": 0.12753445054168608
+          },
+          "kills": {
+            "correct": 81,
+            "accuracy": 0.5625,
+            "logLoss": 0.7141359988800559,
+            "brier": 0.25920288270671243,
+            "ece": 0.13564429596245145
+          },
+          "pairs": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.7126793219723113,
+            "brier": 0.2585259432718767,
+            "ece": 0.09852032426816239
+          },
+          "pace": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.7186640557527323,
+            "brier": 0.2614612492820656,
+            "ece": 0.1333081792263717
+          },
+          "noAlly": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.7184813976779103,
+            "brier": 0.2613685203608316,
+            "ece": 0.1332154731090129
+          },
+          "noEnemy": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.7188002324679276,
+            "brier": 0.2615117959488585,
+            "ece": 0.13342397670418427
+          },
+          "noTempo": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.714072877014538,
+            "brier": 0.25915424306939977,
+            "ece": 0.1287910680364483
+          },
+          "noKills": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.7171983672094573,
+            "brier": 0.26075118594532987,
+            "ece": 0.1330314246158168
+          },
+          "H3": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.718618823634456,
+            "brier": 0.26141966229447344,
+            "ece": 0.12638594318488752
+          }
+        },
+        "vsH2": [
+          {
+            "candidate": "H3",
+            "reference": "H2",
+            "corrected": 3,
+            "lost": 4,
+            "logLoss": {
+              "delta": 0.005856163344586181,
+              "lower": -0.004030198494990963,
+              "upper": 0.016166313313688906
+            },
+            "brier": {
+              "delta": 0.0028359937796609007,
+              "lower": -0.001647528924694126,
+              "upper": 0.0075245881462497125
+            },
+            "meanAbsoluteChange": 0.02268860942019188
+          },
+          {
+            "candidate": "ally",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 1,
+            "logLoss": {
+              "delta": 0.00011708075505082348,
+              "lower": -0.0003323153855698958,
+              "upper": 0.0005434885174320642
+            },
+            "brier": {
+              "delta": 4.384312052350105e-05,
+              "lower": -0.00016626118591448583,
+              "upper": 0.00024251771076811947
+            },
+            "meanAbsoluteChange": 0.000933381535665911
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.0002023478263170369,
+              "lower": -0.0004599046091954688,
+              "upper": 3.255729933053641e-05
+            },
+            "brier": {
+              "delta": -0.00010241526613119885,
+              "lower": -0.00022145137015366554,
+              "upper": 6.41364166112269e-06
+            },
+            "meanAbsoluteChange": 0.000548231783985041
+          },
+          {
+            "candidate": "tempo",
+            "reference": "H2",
+            "corrected": 4,
+            "lost": 4,
+            "logLoss": {
+              "delta": 0.004514479393338919,
+              "lower": -0.003470821246590688,
+              "upper": 0.01309719501331006
+            },
+            "brier": {
+              "delta": 0.002223044495712292,
+              "lower": -0.0014840818026875219,
+              "upper": 0.006214937523118177
+            },
+            "meanAbsoluteChange": 0.0185331881820974
+          },
+          {
+            "candidate": "kills",
+            "reference": "H2",
+            "corrected": 1,
+            "lost": 0,
+            "logLoss": {
+              "delta": 0.0013733385901860753,
+              "lower": -0.0037885805952501024,
+              "upper": 0.006141856471397376
+            },
+            "brier": {
+              "delta": 0.0006192141918999058,
+              "lower": -0.0016878114604975522,
+              "upper": 0.002786745934377602
+            },
+            "meanAbsoluteChange": 0.00885890504114251
+          },
+          {
+            "candidate": "pairs",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 1,
+            "logLoss": {
+              "delta": -8.333831755857332e-05,
+              "lower": -0.000674956174016443,
+              "upper": 0.0004683690518364905
+            },
+            "brier": {
+              "delta": -5.772524293579381e-05,
+              "lower": -0.00033003752428151733,
+              "upper": 0.00019631715119414466
+            },
+            "meanAbsoluteChange": 0.0012687801226664486
+          },
+          {
+            "candidate": "pace",
+            "reference": "H2",
+            "corrected": 4,
+            "lost": 4,
+            "logLoss": {
+              "delta": 0.005901395462862466,
+              "lower": -0.003850499349395596,
+              "upper": 0.01615746231786156
+            },
+            "brier": {
+              "delta": 0.0028775807672530808,
+              "lower": -0.0015642984309178288,
+              "upper": 0.007546825134264479
+            },
+            "meanAbsoluteChange": 0.022652003167496857
+          }
+        ],
+        "returnToFull": [
+          {
+            "candidate": "H3",
+            "reference": "noAlly",
+            "corrected": 0,
+            "lost": 1,
+            "logLoss": {
+              "delta": 0.00013742595654572326,
+              "lower": -0.0002095510910093749,
+              "upper": 0.00046378000376326694
+            },
+            "brier": {
+              "delta": 5.114193364182874e-05,
+              "lower": -0.00011032761654033494,
+              "upper": 0.0002046071133283831
+            },
+            "meanAbsoluteChange": 0.0007551967466429703
+          },
+          {
+            "candidate": "H3",
+            "reference": "noEnemy",
+            "corrected": 0,
+            "lost": 1,
+            "logLoss": {
+              "delta": -0.00018140883347145291,
+              "lower": -0.0003934322607872444,
+              "upper": 1.669939617040514e-05
+            },
+            "brier": {
+              "delta": -9.213365438506102e-05,
+              "lower": -0.0001913899517816422,
+              "upper": -9.625285742897634e-07
+            },
+            "meanAbsoluteChange": 0.0004549724015771876
+          },
+          {
+            "candidate": "H3",
+            "reference": "noTempo",
+            "corrected": 3,
+            "lost": 4,
+            "logLoss": {
+              "delta": 0.0045459466199179585,
+              "lower": -0.0041551980427246135,
+              "upper": 0.014013492339991385
+            },
+            "brier": {
+              "delta": 0.0022654192250736757,
+              "lower": -0.0017651779822563968,
+              "upper": 0.0066481900888374365
+            },
+            "meanAbsoluteChange": 0.02020179373091778
+          },
+          {
+            "candidate": "H3",
+            "reference": "noKills",
+            "corrected": 2,
+            "lost": 3,
+            "logLoss": {
+              "delta": 0.001420456424998748,
+              "lower": -0.00422333071768945,
+              "upper": 0.006765495299455139
+            },
+            "brier": {
+              "delta": 0.0006684763491435757,
+              "lower": -0.001838415512247808,
+              "upper": 0.003095265187609639
+            },
+            "meanAbsoluteChange": 0.010258115103171705
+          }
+        ]
+      }
+    }
+  ],
+  "rollingEvents": [
+    {
+      "leagueId": "3617",
+      "trained": 56,
+      "scored": 9,
+      "series": 9,
+      "matched": [
+        {
+          "C": 0.01,
+          "h2Correct": 3,
+          "h3Correct": 2,
+          "logLossDelta": {
+            "ally": 1.2137467070294505e-06,
+            "enemy": -1.4742518885668687e-06,
+            "tempo": 0.029730929265964656,
+            "kills": 8.090723513409781e-05,
+            "pairs": -2.603233821840689e-07,
+            "pace": 0.030191266126098237,
+            "H3": 0.03019015556020299
+          }
+        },
+        {
+          "C": 0.1,
+          "h2Correct": 3,
+          "h3Correct": 2,
+          "logLossDelta": {
+            "ally": 5.877938905163305e-06,
+            "enemy": -1.4197481118749522e-05,
+            "tempo": 0.03532403067801482,
+            "kills": 0.0007034243882638735,
+            "pairs": -8.300940824601533e-06,
+            "pace": 0.039106418990983105,
+            "H3": 0.03910219307308327
+          }
+        },
+        {
+          "C": 1,
+          "h2Correct": 3,
+          "h3Correct": 3,
+          "logLossDelta": {
+            "ally": -6.643593694910521e-05,
+            "enemy": -0.0001090369505969413,
+            "tempo": 0.03896252846263948,
+            "kills": 0.0017202296493503688,
+            "pairs": -0.00017349784508424726,
+            "pace": 0.04607797579306472,
+            "H3": 0.046223415091578124
+          }
+        }
+      ]
+    },
+    {
+      "leagueId": "3717",
+      "trained": 65,
+      "scored": 38,
+      "series": 18,
+      "matched": [
+        {
+          "C": 0.01,
+          "h2Correct": 24,
+          "h3Correct": 23,
+          "logLossDelta": {
+            "ally": -2.2895418216872798e-07,
+            "enemy": -2.94624316676817e-06,
+            "tempo": -0.00013062469698654766,
+            "kills": 0.00025408813659499874,
+            "pairs": -3.174859408372477e-06,
+            "pace": -3.068903478375962e-05,
+            "H3": -3.3150668846348985e-05
+          }
+        },
+        {
+          "C": 0.1,
+          "h2Correct": 24,
+          "h3Correct": 23,
+          "logLossDelta": {
+            "ally": 2.3051313855493305e-06,
+            "enemy": -2.985053540360827e-05,
+            "tempo": 0.00048200592709946033,
+            "kills": 0.001200522417533323,
+            "pairs": -2.751545941148681e-05,
+            "pace": 0.0005776390712982638,
+            "H3": 0.0005674880095385415
+          }
+        },
+        {
+          "C": 1,
+          "h2Correct": 25,
+          "h3Correct": 25,
+          "logLossDelta": {
+            "ally": 7.299415732697767e-05,
+            "enemy": -0.00030190186675216335,
+            "tempo": 0.0014784857984375677,
+            "kills": 0.00045705548824925835,
+            "pairs": -0.00022644280090566848,
+            "pace": -0.00014457849138638235,
+            "H3": -0.00012747529314138806
+          }
+        }
+      ]
+    },
+    {
+      "leagueId": "3912",
+      "trained": 103,
+      "scored": 43,
+      "series": 16,
+      "matched": [
+        {
+          "C": 0.01,
+          "h2Correct": 21,
+          "h3Correct": 21,
+          "logLossDelta": {
+            "ally": -1.726162597082137e-06,
+            "enemy": -1.2899405852362378e-06,
+            "tempo": -0.0002077647642326763,
+            "kills": 0.00022220510121973014,
+            "pairs": -3.0157925194895796e-06,
+            "pace": 5.786685812769754e-05,
+            "H3": 5.5138037691859765e-05
+          }
+        },
+        {
+          "C": 0.1,
+          "h2Correct": 21,
+          "h3Correct": 22,
+          "logLossDelta": {
+            "ally": -2.43779713032799e-05,
+            "enemy": -1.571478893880318e-05,
+            "tempo": 0.0007080736460752801,
+            "kills": 0.0006929168088740667,
+            "pairs": -4.005521209204943e-05,
+            "pace": 0.0016843726594319985,
+            "H3": 0.0016498644825316822
+          }
+        },
+        {
+          "C": 1,
+          "h2Correct": 21,
+          "h3Correct": 21,
+          "logLossDelta": {
+            "ally": -0.00032173000877722124,
+            "enemy": -0.00021092654904031338,
+            "tempo": 0.002093328300937669,
+            "kills": -0.0004716152842778598,
+            "pairs": -0.0005275036047651671,
+            "pace": 0.001917570950564662,
+            "H3": 0.0015109728064579553
+          }
+        }
+      ]
+    },
+    {
+      "leagueId": "1514",
+      "trained": 146,
+      "scored": 24,
+      "series": 12,
+      "matched": [
+        {
+          "C": 0.01,
+          "h2Correct": 14,
+          "h3Correct": 15,
+          "logLossDelta": {
+            "ally": -6.3128196247097534e-06,
+            "enemy": -1.1287614787303113e-06,
+            "tempo": -0.0003450206451853788,
+            "kills": 2.8884676610552162e-05,
+            "pairs": -7.440762625043895e-06,
+            "pace": -0.0003459144651104529,
+            "H3": -0.00035320336518718243
+          }
+        },
+        {
+          "C": 0.1,
+          "h2Correct": 14,
+          "h3Correct": 16,
+          "logLossDelta": {
+            "ally": -5.9853421150668495e-05,
+            "enemy": -1.711783673419287e-05,
+            "tempo": 0.0010412889733522057,
+            "kills": -0.00045789847013999463,
+            "pairs": -7.689000793242862e-05,
+            "pace": 0.00046474233620408256,
+            "H3": 0.00039758269271283897
+          }
+        },
+        {
+          "C": 1,
+          "h2Correct": 14,
+          "h3Correct": 14,
+          "logLossDelta": {
+            "ally": -0.0005806552388886166,
+            "enemy": -0.00021175362367742423,
+            "tempo": 0.0015180472944127388,
+            "kills": -0.0017602307651142235,
+            "pairs": -0.0007844622201633733,
+            "pace": -0.0004375147746157326,
+            "H3": -0.0010394270388554006
+          }
+        }
+      ]
+    },
+    {
+      "leagueId": "4178",
+      "trained": 170,
+      "scored": 30,
+      "series": 12,
+      "matched": [
+        {
+          "C": 0.01,
+          "h2Correct": 17,
+          "h3Correct": 15,
+          "logLossDelta": {
+            "ally": 1.5076513762757315e-05,
+            "enemy": -1.233401258793343e-06,
+            "tempo": 0.0028878757586290327,
+            "kills": 0.0005625818341008504,
+            "pairs": 1.3842415167886202e-05,
+            "pace": 0.003530638745743553,
+            "H3": 0.003543673914196188
+          }
+        },
+        {
+          "C": 0.1,
+          "h2Correct": 17,
+          "h3Correct": 17,
+          "logLossDelta": {
+            "ally": 0.0001486555934520073,
+            "enemy": -1.0489448363237841e-05,
+            "tempo": 0.003813024897400763,
+            "kills": 0.0036903054890201625,
+            "pairs": 0.00013808201041265455,
+            "pace": 0.007967760659282064,
+            "H3": 0.008071899493926726
+          }
+        },
+        {
+          "C": 1,
+          "h2Correct": 17,
+          "h3Correct": 16,
+          "logLossDelta": {
+            "ally": 0.0014151296764056687,
+            "enemy": -8.441849735696394e-05,
+            "tempo": 0.0038931188043394016,
+            "kills": 0.007581185905861543,
+            "pairs": 0.0013225112533515881,
+            "pace": 0.012287931696792764,
+            "H3": 0.013069842173013435
+          }
+        }
+      ]
+    }
+  ],
+  "parity": {
+    "comparisons": 67464,
+    "tolerance": 1e-12,
+    "passed": true
+  },
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "threads": 1
+  },
+  "codeSha256": {
+    "ablate_h3_inputs.py": "bd67b90c5758babb70c7f1c812779e4e54275b6bcb9bd8a2714b89b24b38f803",
+    "h3-ablation-parity.mts": "bc2ca349c06449fdfb8c32a1fc79cf54b3d822b0b4b38dabf826f293dd159c03",
+    "post_draft_fit.py": "b46144d5df8a92f0b5343fdf0e5d17e62bee40468bf2b073041d4f449e0440eb",
+    "post_draft_evaluate.py": "ead7998ea98970598ccece4681b9eaef5c4018f9e1101183d0872299d0889520",
+    "evaluate_h3_profiles.py": "b79ae385bdd554033163a7b366880d026c18d073d5a05ebd86448dbe07f06ad7",
+    "compare_h3_preliminary.py": "55cddeb990ef37452b0260af10b7fe2f863b5459dfa228e51f28c819c17b9b71",
+    "player-hero-inference.mts": "8ef4bc51d05c1967540d37990da9f16cb05ea4c7cf26a07cc1c4b6bed2c954cb",
+    "audit_wallachia_client_stats.py": "1ce37d108c689b1754a9ed97e16bf0772d50353f72f4d891a014b27e03fd9fac"
+  }
+}
