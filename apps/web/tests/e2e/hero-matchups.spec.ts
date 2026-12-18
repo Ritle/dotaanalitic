@@ -21,10 +21,17 @@ test('pair tables and directed matrix keep filters, raw/prior/weight states and 
   const section=page.getByRole('region',{name:'Пары героев',exact:true}),report=section.getByTestId('pair-report'),run=section.getByRole('button',{name:'Рассчитать пары',exact:true});
   await section.getByLabel('Пары: начало периода UTC').fill('2024-01-01T00:00');await run.click();await expect(report).toBeVisible();
   await expect(section.getByRole('table')).toHaveCount(3);
+  const pairCoverage=report.getByTestId('pair-coverage');
+  await expect(pairCoverage).toContainText('Драфт неполный');
+  await expect(pairCoverage).toContainText('Союзные пары A с историей — 1 из 1');
+  await expect(pairCoverage).toContainText('Союзные пары B с историей — 1 из 1');
+  await expect(pairCoverage).toContainText('Противостояния A → B с историей — 4 из 4');
   await expect(section.getByLabel('Матрица контрматчапов')).toContainText('WR 50.0%');await expect(report).toContainText('N=2');await expect(section).toContainText('Прогноз недоступен');
   await section.screenshot({path:'test-results/pairs-desktop.png'});await page.setViewportSize({width:360,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await section.screenshot({path:'test-results/pairs-mobile.png'});
   await section.getByLabel('Пары: начало периода UTC').fill('2024-01-02T23:00');await expect(report).toHaveCount(0);await run.click();await expect(report).toContainText('N=0; наблюдаемый WR неизвестен');
+  await expect(pairCoverage).toContainText('Союзные пары A с историей — 0 из 1');
+  await expect(pairCoverage).toContainText('Противостояния A → B с историей — 0 из 4');
   await section.getByLabel('Эксперимент с весами',{exact:true}).check();await run.click();await expect(section.getByRole('alert')).toContainText('заполните все коэффициенты');
   await section.getByLabel('Название политики',{exact:true}).fill('synthetic-browser');await section.getByLabel('Полупериод, дней',{exact:true}).fill('30');
   for(const label of ['Штраф minor','Штраф moderate','Штраф major'])await section.getByLabel(label,{exact:true}).fill('0.1');

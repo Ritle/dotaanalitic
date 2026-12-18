@@ -8,6 +8,7 @@ import {readCatalog,dateLabel} from '../catalog';
 import {ownerAuth} from '../auth';
 import AnalyticDisplayLabels from './AnalyticDisplayLabels.vue';
 import HeroPairValue from './HeroPairValue.vue';
+import {heroPairCoverage} from '../hero-pair-coverage';
 const props=defineProps<{scenario:ScenarioSnapshot}>();
 const filters=reactive({from:'',patchScope:'all',patchId:'',leagueId:'',weighted:false,version:'',halfLifeDays:'',minorPenalty:'',moderatePenalty:'',majorPenalty:'',minorFactor:'',moderateFactor:'',majorFactor:'',reworkFactor:''});
 const applied=ref<HeroMatchupQuery|null>(null),error=ref('');
@@ -15,6 +16,7 @@ watch(filters,()=>{applied.value=null;error.value='';});
 const request=useQuery({queryKey:computed(()=>['hero-matchups',props.scenario.id,props.scenario.revision,applied.value]),enabled:computed(()=>applied.value!==null),retry:false,
   queryFn:({signal})=>readCatalog(`scenarios/${props.scenario.id}/hero-matchups`,HeroMatchupResponseSchema,signal,{method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(applied.value)})});
 const report=computed(()=>applied.value&&request.data.value&&request.data.value.status!=='unavailable'?request.data.value:null);
+const pairCoverage=computed(()=>report.value?heroPairCoverage(report.value):null);
 const number=(s:string|number)=>String(s).trim()===''?NaN:Number(s);
 function run(){
   const from=filters.from?new Date(filters.from+'Z'):null;
@@ -49,6 +51,16 @@ const coefficientFields=[['minorPenalty','Штраф minor'],['moderatePenalty',
     <p v-if="error" role="alert" class="error">{{error}}</p><p v-if="applied&&request.error.value" role="alert" class="error">{{request.error.value.message}}</p>
     <p v-if="applied&&request.data.value?.status==='unavailable'" role="status" class="warning">{{request.data.value.message}}</p>
     <div v-if="report" data-testid="pair-report"><AnalyticDisplayLabels :patch-ids="[...report.allies,...report.enemies].flatMap(p=>p.patchDistribution.map(d=>d.patchId))" v-slot="{labels:analyticLabels}">
+      <section v-if="pairCoverage" aria-label="Покрытие истории сочетаний" data-testid="pair-coverage">
+        <h3>Покрытие истории сочетаний</h3>
+        <p v-if="!pairCoverage.complete" class="warning">Драфт неполный. Выбрано героев A {{pairCoverage.heroesA}} / 5, B {{pairCoverage.heroesB}} / 5. Охват рассчитан для выбранных героев.</p>
+        <ul>
+          <li>Союзные пары A с историей — {{pairCoverage.alliesA.known}} из {{pairCoverage.alliesA.possible}}</li>
+          <li>Союзные пары B с историей — {{pairCoverage.alliesB.known}} из {{pairCoverage.alliesB.possible}}</li>
+          <li>Противостояния A → B с историей — {{pairCoverage.enemies.known}} из {{pairCoverage.enemies.possible}}</li>
+        </ul>
+        <p class="hint">Полный драфт содержит по 10 союзных пар и 25 противостояний. Учитываются сочетания хотя бы с одной картой после выбранных фильтров. Повторные игры одной пары не увеличивают охват. Отсутствие истории означает, что оценка неизвестна.</p>
+      </section>
       <p v-if="report.status==='insufficient_data'" class="warning">В выборке нет подходящих пар. N=0; наблюдаемый WR неизвестен.</p>
       <div>Период: {{dateLabel(report.fromAt)}} ≤ начало карты &lt; {{dateLabel(report.cutoffAt)}}. Патч: <ContextFilterLabel kind="patches" :id="report.effectivePatchId" empty-label="все, включая неизвестные" />; исторический турнир: <ContextFilterLabel kind="leagues" :id="report.query.leagueId" />.</div>
       <p class="hint">Данные обновлены: {{dateLabel(report.dataUpdatedAt)}}. Отчёт: {{dateLabel(report.snapshotAt)}}. Использованы завершённые карты и сведения, доступные сейчас; историческая доступность до драфта не подтверждается.</p>
