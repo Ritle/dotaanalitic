@@ -1,0 +1,138 @@
+{
+  "format": "h3-controlled-ablation-plan-v1",
+  "scope": "conditional_previously_exposed_development",
+  "priorPlanSha256": "6a39e95bf7179c7599673c6723fb5c2d28035fdff02d11c88d854ebf8410df8a",
+  "cohorts": {
+    "train": {
+      "maps": 200,
+      "series": 95,
+      "orderedIdsSha256": "1030adbe1b047ae66e09b83f83027df837ff258bf3198b00e2fbf560e61e11a3"
+    },
+    "validation": {
+      "maps": 50,
+      "series": 21,
+      "orderedIdsSha256": "19ac5fd992efdb52b65db9e7c4d9971d2ea04223f0044ee7e1f189461479f570"
+    }
+  },
+  "allowedWindows": [
+    "train",
+    "validation"
+  ],
+  "eligibility": "exact prior frozen R2 sequences, whole pro series only; no imputation, exclusion or relabelling",
+  "featureOrder": [
+    "eloLogit",
+    "observedHeroPracticeLog90Delta",
+    "allySynergyDelta",
+    "enemyMatchupDelta",
+    "shorterGameMinutesDelta",
+    "killsPer10MinutesDelta"
+  ],
+  "extraColumns": {
+    "H2": [],
+    "ally": [
+      2
+    ],
+    "enemy": [
+      3
+    ],
+    "tempo": [
+      4
+    ],
+    "kills": [
+      5
+    ],
+    "pairs": [
+      2,
+      3
+    ],
+    "pace": [
+      4,
+      5
+    ],
+    "noAlly": [
+      3,
+      4,
+      5
+    ],
+    "noEnemy": [
+      2,
+      4,
+      5
+    ],
+    "noTempo": [
+      2,
+      3,
+      5
+    ],
+    "noKills": [
+      2,
+      3,
+      4
+    ],
+    "H3": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "fit": "always include columns 0 and 1, same raw unscaled L2 without intercept per pinned H2 policy, refit each subset solely on earlier rows",
+  "grid": [
+    0.01,
+    0.1,
+    1
+  ],
+  "selection": "none, report all C; previously seen validation is exploratory",
+  "primary": "paired log loss difference versus H2 at each identical C on 50 validation maps after fitting 200 train maps",
+  "secondary": [
+    "single additions vs H2",
+    "two pairs of additions vs H2",
+    "full H3 vs each feature omission",
+    "Brier",
+    "accuracy inclusive 0.5 for team A",
+    "corrected and lost calls",
+    "mean absolute probability change",
+    "ECE ten bins",
+    "H2 at C=1 to H2 at 0.1 to H3 at 0.1 on validation only"
+  ],
+  "rollingDiagnostic": {
+    "mode": "expanding earlier complete training leagues, pooled out-of-fold predictions on each subsequent training league once; no parameter selection",
+    "leagueOrder": [
+      "303",
+      "3617",
+      "3717",
+      "3912",
+      "1514",
+      "4178"
+    ],
+    "trainSizes": [
+      56,
+      65,
+      103,
+      146,
+      170
+    ],
+    "scoredSizes": [
+      9,
+      38,
+      43,
+      24,
+      30
+    ],
+    "validationLeague": "1533",
+    "pooledMaps": 144,
+    "pooledSeries": 67
+  },
+  "logLossClip": 1e-15,
+  "bootstrap": {
+    "unit": "whole_series",
+    "replicates": 10000,
+    "seed": 42,
+    "interval": "percentile_95_linear",
+    "weight": "one_per_map"
+  },
+  "calibration": false,
+  "lateScoring": false,
+  "independentTest": false,
+  "deployable": false
+}
