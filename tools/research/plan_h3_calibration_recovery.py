@@ -11,6 +11,7 @@ from build_h3_development_tables import (
     BASE_FEATURES, BRIDGE, EVIDENCE, PROFILE_ORDER, micros, profile_values, project_history, validate_history,
 )
 from freeze_h3_1065960_training_revision import canonical
+import h3_calibration_sources as evidence
 from plan_h3_after_1072296 import wallachia_cct_context
 from plan_h3_series_requests import EVENTS
 from review_h3_birmingham_1078322 import add_observations
@@ -141,6 +142,16 @@ def target_profile(target, baseline, builds, profiles, refs, sources):
 
 
 def calibration_rows(candidates, previous, baseline, maps, builds, clocks, profiles, sources, pool):
+    leagues, games = evidence.source_calendar()
+
+    def verify(rows, packets):
+        evidence.check_series(rows, packets, leagues, games)
+
+    return _assemble_rows(candidates, previous, baseline, maps, builds, clocks, profiles, sources, pool,
+                          verify=verify)
+
+
+def _assemble_rows(candidates, previous, baseline, maps, builds, clocks, profiles, sources, pool, *, verify):
     refs = [(micros(row['commit']['committer']['date']), row['sha']) for row in sources['refs']]
     ready, known_gaps, unknown, bridge_history, additions = {}, {}, [], {}, []
     for key, series in sorted(candidates.items()):
@@ -167,6 +178,7 @@ def calibration_rows(candidates, previous, baseline, maps, builds, clocks, profi
                 earlier for earlier in timely if builds.get(earlier['matchId']) == build
             ]
             validate_history(history, first, key, build, builds, clocks, {})
+            require(all(maps[h['matchId']] == h for h in history), 'Conflicting history payload')
             measured = coverage(history, target)
             if not measured['covered']:
                 gaps.append((target, build, history))
@@ -179,6 +191,7 @@ def calibration_rows(candidates, previous, baseline, maps, builds, clocks, profi
         if gaps:
             known_gaps[key] = (gaps, possible, cutoff)
             continue
+        verify(rows, maps)
         ready[key] = series['maps']
         for row in rows:
             additions.append(row)

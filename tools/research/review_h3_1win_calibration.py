@@ -13,7 +13,7 @@ from audit_h3_expansion import digest, index, load_sources
 from audit_h3_training_profiles import client_profiles
 from build_h3_development_tables import EVIDENCE, SLOTS, micros
 from collect_h3_replay_batch import canonical, digest as fingerprint, require
-from plan_h3_calibration_recovery import calibration_rows
+from plan_h3_calibration_recovery import _assemble_rows
 from review_h3_1win_essence_ii import BRACKET, LEAGUE
 from review_h3_ewc_1118590 import REPORT_SHA as PREVIOUS
 from review_h3_ewc_clocks import body, clock_row, processed_before
@@ -223,15 +223,26 @@ def check_series(sid, bracket, games, projection, context, paired, profiles, sou
     return games_by_id, baseline, proof
 
 
+def check_frozen_history(rows, maps):
+    """Reproduce only the two withdrawn packets. Never use these rows for new additions."""
+    hashes = {'1127063':'2fe35f5dfa9b65acef267d1058d6fa59cd1663572b373005c10ca5de670ea4bb',
+              '1127136':'fff999a986c3470eb2cce6313617d3d9e45798a192838a57512ef07b8bc114f7'}
+    sid = next((k for k, ids in TARGETS.items() if [r['matchId'] for r in rows] == ids), None)
+    require(sid in hashes and all(row['seriesKey'] == series_key(sid)
+            and fingerprint([maps[mid] for mid in row['historyIds']]) == hashes[sid] for row in rows),
+            'Only frozen 1win history may be replayed')
+
+
 def compute(sid, targets, baseline, context, paired, profiles, sources, clocks, replay):
     donors = context['donors']
     pool = [donors[mid] for mid in context['targets'][0]['donorIds']]
     maps = {**targets, **donors}
     key = series_key(sid)
     def run(rows):
-        ready, gaps, unknown, table = calibration_rows({key:dict(maps=TARGETS[sid])}, {}, rows, maps,
+        ready, gaps, unknown, table = _assemble_rows({key:dict(maps=TARGETS[sid])}, {}, rows, maps,
             dict.fromkeys(maps, BUILD), {mid:{k:c[k] for k in ('parsedDateTime','statsDateTime')}
-                                         for mid,c in clocks.items()}, {BUILD:profiles}, sources, pool)
+                                         for mid,c in clocks.items()}, {BUILD:profiles}, sources, pool,
+            verify=check_frozen_history)
         require(not gaps and not unknown and ready == {key:TARGETS[sid]}, 'Incomplete H3')
         return table
     table = run(baseline)
@@ -300,7 +311,7 @@ def build(provider=Path('../dotaanalitic/.tools'), packets=Path('.tools/pc2-chec
         evidence[sid] = dict(targets=proof, historyIds=context['targets'][0]['donorIds'], historyEvidence=clocks,
                              historySnapshotAtUs=context['snapshotAtUs'], captureSha256=pairs[sid]['captureSha256'])
     rows = join(parent,tables,evidence)
-    return dict(format='h3-1win-essence-ii-calibration-v1', scope=parent['scope'], selectedAt=SELECTED,
+    result = dict(format='h3-1win-essence-ii-calibration-v1', scope=parent['scope'], selectedAt=SELECTED,
                 inputs=dict(parent=PREVIOUS, exposure=RECEIPT[1], bracket=BRACKET[1], explorer=EXPLORER,
                             explorerPage=page['sha256'], explorerFetchedAt=page['fetchedAt'], client=CLIENT,
                             snapshots=zip_sha, card=CARD, protection=PROTECTION, sourcePins=digest(
@@ -314,6 +325,8 @@ def build(provider=Path('../dotaanalitic/.tools'), packets=Path('.tools/pc2-chec
                 independentDisposition='excluded_as_previously_exposed', targetOutcomesIncluded=False,
                 strictEligibleMaps=0, frozenH2Changed=False, trainingPerformed=False, scoringPerformed=False,
                 independentEvaluation=False, labelBalanceChecked=False, deployable=False)
+    require(fingerprint(result) == REPORT_SHA, 'Unexpected calibration revision')
+    return result
 
 
 if __name__ == '__main__':
@@ -321,7 +334,6 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     result = build()
-    require(fingerprint(result) == REPORT_SHA, 'Unexpected calibration revision')
     with args.output.open('xb') as f:
         f.write(canonical(result))
     print(json.dumps(dict(**result['verifiedCommon'],sha256=fingerprint(result))))
