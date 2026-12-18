@@ -1,0 +1,98 @@
+{
+  "format": "h3-pair-coverage-effect-plan-v1",
+  "scope": "previously_exposed_development_only",
+  "pins": {
+    "rawPlan": "01ca89d66802e7ee2c4ff0e328793d2e92bd19104a9032f729a0b89fee857428",
+    "rawReport": "a55ef93f2c5b247893095e6f024d8310acbe2ebb962d97471e359ae760b8a093",
+    "scalePlan": "b8f857d2e257fe52c8cd77b42d00b0a6c144655ec8cb9004b8d0ac4ed9e87544",
+    "scaleReport": "cf0ce382a33d6c6874da7b3086d590b87cfef4214981fb6e569497170640f7d0"
+  },
+  "windows": [
+    "train",
+    "validation"
+  ],
+  "history": "only frozen row historyIds; replay all four H3 columns with original team side and verify reversed orientation before fitting",
+  "cohorts": {
+    "train": {
+      "maps": 200,
+      "series": 95,
+      "orderedIdsSha256": "1030adbe1b047ae66e09b83f83027df837ff258bf3198b00e2fbf560e61e11a3"
+    },
+    "validation": {
+      "maps": 50,
+      "series": 21,
+      "orderedIdsSha256": "19ac5fd992efdb52b65db9e7c4d9971d2ea04223f0044ee7e1f189461479f570"
+    }
+  },
+  "folds": {
+    "mode": "expanding earlier complete training leagues, pooled out-of-fold predictions on each subsequent training league once; no parameter selection",
+    "leagueOrder": [
+      "303",
+      "3617",
+      "3717",
+      "3912",
+      "1514",
+      "4178"
+    ],
+    "trainSizes": [
+      56,
+      65,
+      103,
+      146,
+      170
+    ],
+    "scoredSizes": [
+      9,
+      38,
+      43,
+      24,
+      30
+    ],
+    "validationLeague": "1533",
+    "pooledMaps": 144,
+    "pooledSeries": 67
+  },
+  "models": {
+    "H2": "unchanged two original inputs",
+    "H3": "original six inputs",
+    "ally": "H3 with ally coverage only",
+    "enemy": "H3 with matchup coverage only",
+    "both": "H3 with both coverage adjustments"
+  },
+  "rules": {
+    "ally": "meanKnownAdjustedEdgeA * distinctKnownA / 10 - meanKnownAdjustedEdgeB * distinctKnownB / 10",
+    "enemy": "meanKnownDirectedEdgeAB * distinctKnownAB / 25",
+    "empty": "null for no observed pairs on either required side or no matchup; halt on missing data, never impute or drop a row",
+    "referenceMass": 20
+  },
+  "fit": "same frozen L2 fitting policy for all five models per fold, no intercept, no refit on evaluation",
+  "grid": [
+    0.01,
+    0.1,
+    1
+  ],
+  "primary": "raw both versus raw H3 paired map log loss on 50 validation maps at each matched C; no selection",
+  "secondary": [
+    "single-block vs H3",
+    "both vs H2",
+    "rolling diagnostic on 144 of the 200 training maps",
+    "matched scale sensitivity",
+    "Brier",
+    "accuracy inclusive 0.5 for team A",
+    "ECE ten bins",
+    "corrected and lost calls",
+    "mean absolute change"
+  ],
+  "scaleSensitivity": "match RMS of each non-H2 column separately to the pooled H2 RMS from the same training fold only, using the previous method; no centering",
+  "bootstrap": {
+    "unit": "whole_series",
+    "replicates": 10000,
+    "seed": 42,
+    "interval": "percentile_95_linear",
+    "weight": "one_per_map"
+  },
+  "calibration": false,
+  "lateScoring": false,
+  "independentTest": false,
+  "deployable": false
+}
