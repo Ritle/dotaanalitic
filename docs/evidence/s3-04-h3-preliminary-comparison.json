@@ -1,0 +1,361 @@
+{
+  "format": "h3-preliminary-development-comparison-v1",
+  "scope": "conditional_previously_exposed_development",
+  "planSha256": "6a39e95bf7179c7599673c6723fb5c2d28035fdff02d11c88d854ebf8410df8a",
+  "officialGateEvaluated": false,
+  "independentTest": false,
+  "deployable": false,
+  "calibration": {
+    "inventory": 42,
+    "required": 50,
+    "used": 0,
+    "method": "none_raw_scores_only"
+  },
+  "trainingPerformed": true,
+  "featureOrder": {
+    "H2": [
+      "eloLogit",
+      "observedHeroPracticeLog90Delta"
+    ],
+    "H3": [
+      "eloLogit",
+      "observedHeroPracticeLog90Delta",
+      "allySynergyDelta",
+      "enemyMatchupDelta",
+      "shorterGameMinutesDelta",
+      "killsPer10MinutesDelta"
+    ],
+    "H3WithProfiles": [
+      "eloLogit",
+      "observedHeroPracticeLog90Delta",
+      "allySynergyDelta",
+      "enemyMatchupDelta",
+      "shorterGameMinutesDelta",
+      "killsPer10MinutesDelta",
+      "moveSpeedDeltaPer10",
+      "attackRangeDeltaPer100",
+      "controlHeroCountDelta",
+      "initiationHeroCountDelta",
+      "burstHeroCountDelta",
+      "durabilityHeroCountDelta",
+      "escapeHeroCountDelta",
+      "pushHeroCountDelta"
+    ]
+  },
+  "selection": {
+    "H2": {
+      "selectedC": 1,
+      "candidates": [
+        {
+          "C": 0.01,
+          "status": "valid",
+          "validationLogLoss": 0.6822242969687676,
+          "iterations": 4
+        },
+        {
+          "C": 0.1,
+          "status": "valid",
+          "validationLogLoss": 0.6653359690948022,
+          "iterations": 5
+        },
+        {
+          "C": 1,
+          "status": "valid",
+          "validationLogLoss": 0.6651589537344086,
+          "iterations": 6
+        }
+      ]
+    },
+    "H3": {
+      "selectedC": 0.1,
+      "candidates": [
+        {
+          "C": 0.01,
+          "status": "valid",
+          "validationLogLoss": 0.6789249210663444,
+          "iterations": 16
+        },
+        {
+          "C": 0.1,
+          "status": "valid",
+          "validationLogLoss": 0.6636553684109262,
+          "iterations": 28
+        },
+        {
+          "C": 1,
+          "status": "valid",
+          "validationLogLoss": 0.6639424264199717,
+          "iterations": 41
+        }
+      ]
+    },
+    "H3WithProfiles": {
+      "selectedC": 0.01,
+      "candidates": [
+        {
+          "C": 0.01,
+          "status": "valid",
+          "validationLogLoss": 0.7002546463839673,
+          "iterations": 12
+        },
+        {
+          "C": 0.1,
+          "status": "valid",
+          "validationLogLoss": 0.7297449024395543,
+          "iterations": 30
+        },
+        {
+          "C": 1,
+          "status": "valid",
+          "validationLogLoss": 0.7578839174966866,
+          "iterations": 62
+        }
+      ]
+    }
+  },
+  "parity": {
+    "fixed": {
+      "comparisons": 1767,
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    "selected": {
+      "comparisons": 1767,
+      "tolerance": 1e-12,
+      "passed": true
+    }
+  },
+  "cohorts": {
+    "train": {
+      "maps": 200,
+      "series": 95,
+      "orderedIdsSha256": "1030adbe1b047ae66e09b83f83027df837ff258bf3198b00e2fbf560e61e11a3"
+    },
+    "validation": {
+      "maps": 50,
+      "series": 21,
+      "orderedIdsSha256": "19ac5fd992efdb52b65db9e7c4d9971d2ea04223f0044ee7e1f189461479f570"
+    },
+    "development_test": {
+      "maps": 44,
+      "series": 20,
+      "orderedIdsSha256": "78288fddb307f4b2c3215b1adae1e896fd1caf62baa1c0e011bbeac644a65e24"
+    }
+  },
+  "excludedLateSeriesWithoutFullR2": [
+    "1145377",
+    "1145411",
+    "1161737",
+    "1161826",
+    "1162953"
+  ],
+  "validationFixedC1": {
+    "maps": 50,
+    "series": 21,
+    "metrics": {
+      "H2": {
+        "correct": 31,
+        "accuracy": 0.62,
+        "logLoss": 0.6651589537344086,
+        "brier": 0.23614011730113238,
+        "ece": 0.06262501943102805
+      },
+      "H3": {
+        "correct": 32,
+        "accuracy": 0.64,
+        "logLoss": 0.6639424264199717,
+        "brier": 0.2354284165454052,
+        "ece": 0.037126021755103676
+      },
+      "H3WithProfiles": {
+        "correct": 29,
+        "accuracy": 0.58,
+        "logLoss": 0.7578839174966866,
+        "brier": 0.27378160985533556,
+        "ece": 0.16789590696609413
+      }
+    }
+  },
+  "development": {
+    "maps": 44,
+    "series": 20,
+    "metrics": {
+      "H2": {
+        "correct": 29,
+        "accuracy": 0.6590909090909091,
+        "logLoss": 0.6219179238597765,
+        "brier": 0.21576286671956527,
+        "ece": 0.1589757604754977
+      },
+      "H3": {
+        "correct": 32,
+        "accuracy": 0.7272727272727273,
+        "logLoss": 0.6389532656808451,
+        "brier": 0.2233740013555342,
+        "ece": 0.1760752193900094
+      },
+      "H3WithProfiles": {
+        "correct": 28,
+        "accuracy": 0.6363636363636364,
+        "logLoss": 0.6609728880855424,
+        "brier": 0.23403841983415746,
+        "ece": 0.12811097589698237
+      }
+    }
+  },
+  "differences": [
+    {
+      "candidate": "H3",
+      "reference": "H2",
+      "corrected": 3,
+      "lost": 0,
+      "logLoss": {
+        "delta": 0.017035341821068736,
+        "lower": -0.002473366140537776,
+        "upper": 0.03881744074975199
+      },
+      "brier": {
+        "delta": 0.007611134635968913,
+        "lower": -0.0015113074236038095,
+        "upper": 0.017641607716732354
+      }
+    },
+    {
+      "candidate": "H3WithProfiles",
+      "reference": "H2",
+      "corrected": 6,
+      "lost": 7,
+      "logLoss": {
+        "delta": 0.039054964225766,
+        "lower": -0.011003538286411176,
+        "upper": 0.09553949119054227
+      },
+      "brier": {
+        "delta": 0.018275553114592166,
+        "lower": -0.005821372290184139,
+        "upper": 0.04544117931940338
+      }
+    },
+    {
+      "candidate": "H3WithProfiles",
+      "reference": "H3",
+      "corrected": 5,
+      "lost": 9,
+      "logLoss": {
+        "delta": 0.022019622404697268,
+        "lower": -0.011739807237322174,
+        "upper": 0.058836928385316574
+      },
+      "brier": {
+        "delta": 0.010664418478623249,
+        "lower": -0.005960168600008262,
+        "upper": 0.02873498201786846
+      }
+    }
+  ],
+  "bootstrap": {
+    "unit": "whole_series",
+    "replicates": 10000,
+    "seed": 42,
+    "interval": "percentile_95_linear",
+    "weight": "one_per_map"
+  },
+  "developmentOpeners": {
+    "maps": 20,
+    "series": 20,
+    "metrics": {
+      "H2": {
+        "correct": 13,
+        "accuracy": 0.65,
+        "logLoss": 0.6173263816443202,
+        "brier": 0.21364702475587852,
+        "ece": 0.2031869633146814
+      },
+      "H3": {
+        "correct": 15,
+        "accuracy": 0.75,
+        "logLoss": 0.6288575951703658,
+        "brier": 0.21842200197453926,
+        "ece": 0.19599523423221651
+      },
+      "H3WithProfiles": {
+        "correct": 15,
+        "accuracy": 0.75,
+        "logLoss": 0.6283475443030652,
+        "brier": 0.21785575928777132,
+        "ece": 0.2033305309337371
+      }
+    }
+  },
+  "developmentByLeague": {
+    "1": {
+      "maps": 9,
+      "series": 4,
+      "metrics": {
+        "H2": {
+          "correct": 5,
+          "accuracy": 0.5555555555555556,
+          "logLoss": 0.621886356128857,
+          "brier": 0.21652328813275365,
+          "ece": 0.3320038052109332
+        },
+        "H3": {
+          "correct": 7,
+          "accuracy": 0.7777777777777778,
+          "logLoss": 0.6368749481185976,
+          "brier": 0.22237298022698995,
+          "ece": 0.3480693600249525
+        },
+        "H3WithProfiles": {
+          "correct": 5,
+          "accuracy": 0.5555555555555556,
+          "logLoss": 0.6864148024682473,
+          "brier": 0.24663634457292463,
+          "ece": 0.3743055680188472
+        }
+      }
+    },
+    "1973": {
+      "maps": 35,
+      "series": 16,
+      "metrics": {
+        "H2": {
+          "correct": 24,
+          "accuracy": 0.6857142857142857,
+          "logLoss": 0.6219260412762985,
+          "brier": 0.2155673297847454,
+          "ece": 0.11448283468638569
+        },
+        "H3": {
+          "correct": 25,
+          "accuracy": 0.7142857142857143,
+          "logLoss": 0.6394876901968517,
+          "brier": 0.22363140678858837,
+          "ece": 0.16340925318779545
+        },
+        "H3WithProfiles": {
+          "correct": 23,
+          "accuracy": 0.6571428571428571,
+          "logLoss": 0.6544306815299897,
+          "brier": 0.2307989534727601,
+          "ece": 0.11538587802946446
+        }
+      }
+    }
+  },
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "threads": 1
+  },
+  "codeSha256": {
+    "compare_h3_preliminary.py": "55cddeb990ef37452b0260af10b7fe2f863b5459dfa228e51f28c819c17b9b71",
+    "h3-preliminary-parity.mts": "dcd21c125af9ffaf96876c761497faed069641d11e9bd3048dc1afc10bc4c690",
+    "post_draft_fit.py": "b46144d5df8a92f0b5343fdf0e5d17e62bee40468bf2b073041d4f449e0440eb",
+    "post_draft_evaluate.py": "ead7998ea98970598ccece4681b9eaef5c4018f9e1101183d0872299d0889520",
+    "evaluate_h3_profiles.py": "b79ae385bdd554033163a7b366880d026c18d073d5a05ebd86448dbe07f06ad7",
+    "player-hero-inference.mts": "8ef4bc51d05c1967540d37990da9f16cb05ea4c7cf26a07cc1c4b6bed2c954cb"
+  }
+}
