@@ -1,0 +1,1603 @@
+{
+  "format": "h3-pair-coverage-effect-v1",
+  "scope": "previously_exposed_development_only",
+  "planSha256": "d9645b4eaebb546ed92b202f914bcc4f70891b56fcd87743cff91bfc697d7c39",
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "sklearn": "1.8.0",
+    "threads": 1
+  },
+  "support": {
+    "train": {
+      "maps": 200,
+      "smallestSideOnePair": 128,
+      "median": {
+        "alliesA": 2.0,
+        "alliesB": 2.0,
+        "enemies": 6.0
+      },
+      "distinctCombinationsSummed": {
+        "alliesA": 448,
+        "alliesB": 466,
+        "enemies": 1204
+      }
+    },
+    "validation": {
+      "maps": 50,
+      "smallestSideOnePair": 34,
+      "median": {
+        "alliesA": 2.0,
+        "alliesB": 2.0,
+        "enemies": 5.0
+      },
+      "distinctCombinationsSummed": {
+        "alliesA": 121,
+        "alliesB": 106,
+        "enemies": 287
+      }
+    }
+  },
+  "historyMaps": 182,
+  "scopedHistoryMaps": 8,
+  "parity": {
+    "inputMaps": 250,
+    "rawReplay": true,
+    "swappedSides": true,
+    "probabilityChecks": 11820,
+    "tolerance": 1e-12
+  },
+  "matched": [
+    {
+      "mode": "raw",
+      "C": 0.01,
+      "validation": {
+        "maps": 50,
+        "series": 21,
+        "metrics": {
+          "H2": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6822242969687676,
+            "brier": 0.24454637790660164,
+            "ece": 0.11955770872546198
+          },
+          "H3": {
+            "correct": 30,
+            "accuracy": 0.6,
+            "logLoss": 0.6789249210663444,
+            "brier": 0.24292637893600008,
+            "ece": 0.08403756304549792
+          },
+          "ally": {
+            "correct": 30,
+            "accuracy": 0.6,
+            "logLoss": 0.6789230646551789,
+            "brier": 0.2429254672369616,
+            "ece": 0.08403677260839008
+          },
+          "enemy": {
+            "correct": 30,
+            "accuracy": 0.6,
+            "logLoss": 0.6789237145302074,
+            "brier": 0.24292577794957892,
+            "ece": 0.08403810522266794
+          },
+          "both": {
+            "correct": 30,
+            "accuracy": 0.6,
+            "logLoss": 0.6789218551465744,
+            "brier": 0.24292486478096145,
+            "ece": 0.08403731180004052
+          }
+        },
+        "differences": [
+          {
+            "candidate": "ally",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -1.856411165592764e-06,
+              "lower": -5.592334382233731e-06,
+              "upper": 1.7806762172535976e-06
+            },
+            "brier": {
+              "delta": -9.116990385366064e-07,
+              "lower": -2.7730712990478497e-06,
+              "upper": 8.998100844919822e-07
+            },
+            "meanAbsoluteChange": 6.334165741330722e-06
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -1.2065361369573147e-06,
+              "lower": -5.539661306022824e-06,
+              "upper": 3.2490262897119898e-06
+            },
+            "brier": {
+              "delta": -6.009864211498072e-07,
+              "lower": -2.75897299894248e-06,
+              "upper": 1.627241111409271e-06
+            },
+            "meanAbsoluteChange": 7.644623483034075e-06
+          },
+          {
+            "candidate": "both",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -3.0659197698135186e-06,
+              "lower": -9.814001389335657e-06,
+              "upper": 3.431703969723947e-06
+            },
+            "brier": {
+              "delta": -1.5141550386810198e-06,
+              "lower": -4.878951624544442e-06,
+              "upper": 1.7251627749735385e-06
+            },
+            "meanAbsoluteChange": 1.1476895330347903e-05
+          },
+          {
+            "candidate": "both",
+            "reference": "H2",
+            "corrected": 2,
+            "lost": 4,
+            "logLoss": {
+              "delta": -0.003302441822192992,
+              "lower": -0.008930410816064506,
+              "upper": 0.0023078632880791194
+            },
+            "brier": {
+              "delta": -0.0016215131256401881,
+              "lower": -0.004396293387030499,
+              "upper": 0.0011569799446077278
+            },
+            "meanAbsoluteChange": 0.010510705870334099
+          }
+        ]
+      },
+      "rolling": {
+        "maps": 144,
+        "series": 67,
+        "metrics": {
+          "H2": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.6919766846583705,
+            "brier": 0.2494145938117048,
+            "ece": 0.038715544338356125
+          },
+          "H3": {
+            "correct": 76,
+            "accuracy": 0.5277777777777778,
+            "logLoss": 0.6945506842896748,
+            "brier": 0.2506915500044451,
+            "ece": 0.008163565064702184
+          },
+          "ally": {
+            "correct": 76,
+            "accuracy": 0.5277777777777778,
+            "logLoss": 0.694549082983704,
+            "brier": 0.25069076609364704,
+            "ece": 0.0081645737295005
+          },
+          "enemy": {
+            "correct": 76,
+            "accuracy": 0.5277777777777778,
+            "logLoss": 0.694552317145539,
+            "brier": 0.25069236614011847,
+            "ece": 0.008163655592076016
+          },
+          "both": {
+            "correct": 76,
+            "accuracy": 0.5277777777777778,
+            "logLoss": 0.6945507148350637,
+            "brier": 0.2506915817314147,
+            "ece": 0.008164664676967328
+          }
+        },
+        "differences": [
+          {
+            "candidate": "ally",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -1.60130597087209e-06,
+              "lower": -6.250707544672449e-06,
+              "upper": 3.250609620215794e-06
+            },
+            "brier": {
+              "delta": -7.839107981033677e-07,
+              "lower": -3.102946619559412e-06,
+              "upper": 1.6324583315079781e-06
+            },
+            "meanAbsoluteChange": 1.1220794175166659e-05
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 1.6328558641687561e-06,
+              "lower": -4.0486188833075917e-07,
+              "upper": 3.876980785157101e-06
+            },
+            "brier": {
+              "delta": 8.161356733590555e-07,
+              "lower": -1.9993337573817064e-07,
+              "upper": 1.9344159359361547e-06
+            },
+            "meanAbsoluteChange": 5.251141018777001e-06
+          },
+          {
+            "candidate": "both",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 3.054538883788692e-08,
+              "lower": -5.46539582770482e-06,
+              "upper": 5.788935986959084e-06
+            },
+            "brier": {
+              "delta": 3.1726969620948786e-08,
+              "lower": -2.7117961805787278e-06,
+              "upper": 2.8976533530286038e-06
+            },
+            "meanAbsoluteChange": 1.4249847795617789e-05
+          },
+          {
+            "candidate": "both",
+            "reference": "H2",
+            "corrected": 20,
+            "lost": 23,
+            "logLoss": {
+              "delta": 0.0025740301766931937,
+              "lower": -0.003835822936093972,
+              "upper": 0.009466557971287625
+            },
+            "brier": {
+              "delta": 0.001276987919709962,
+              "lower": -0.001916380027495129,
+              "upper": 0.004706912140982692
+            },
+            "meanAbsoluteChange": 0.01774790281466649
+          }
+        ]
+      }
+    },
+    {
+      "mode": "raw",
+      "C": 0.1,
+      "validation": {
+        "maps": 50,
+        "series": 21,
+        "metrics": {
+          "H2": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6653359690948022,
+            "brier": 0.23626820305205423,
+            "ece": 0.06547580878315147
+          },
+          "H3": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6636553684109262,
+            "brier": 0.235409544449847,
+            "ece": 0.0898825935380492
+          },
+          "ally": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6636333861263474,
+            "brier": 0.23539930789837504,
+            "ece": 0.08987497060251941
+          },
+          "enemy": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6636341894114453,
+            "brier": 0.235399794278401,
+            "ece": 0.08991167381395677
+          },
+          "both": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6636121840133491,
+            "brier": 0.23538954794433653,
+            "ece": 0.08990408947299937
+          }
+        },
+        "differences": [
+          {
+            "candidate": "ally",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -2.1982284578858648e-05,
+              "lower": -5.475898553222162e-05,
+              "upper": 9.839284822035842e-06
+            },
+            "brier": {
+              "delta": -1.0236551471882738e-05,
+              "lower": -2.6243429596269713e-05,
+              "upper": 5.19952452060992e-06
+            },
+            "meanAbsoluteChange": 6.014866279437259e-05
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -2.1178999481118453e-05,
+              "lower": -6.91452293820367e-05,
+              "upper": 2.902544661121094e-05
+            },
+            "brier": {
+              "delta": -9.750171445980783e-06,
+              "lower": -3.332304631343047e-05,
+              "upper": 1.4773269157243776e-05
+            },
+            "meanAbsoluteChange": 7.858109951323744e-05
+          },
+          {
+            "candidate": "both",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -4.318439757714288e-05,
+              "lower": -0.00011222151850492721,
+              "upper": 2.460437535990966e-05
+            },
+            "brier": {
+              "delta": -1.999650551046117e-05,
+              "lower": -5.374332192818228e-05,
+              "upper": 1.3279312444654926e-05
+            },
+            "meanAbsoluteChange": 0.00011189150125275327
+          },
+          {
+            "candidate": "both",
+            "reference": "H2",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.001723785081453193,
+              "lower": -0.004857378331354019,
+              "upper": 0.0014029200101090336
+            },
+            "brier": {
+              "delta": -0.0008786551077177563,
+              "lower": -0.0024205072355680075,
+              "upper": 0.000681892792454843
+            },
+            "meanAbsoluteChange": 0.007350325135386829
+          }
+        ]
+      },
+      "rolling": {
+        "maps": 144,
+        "series": 67,
+        "metrics": {
+          "H2": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.6932629303698449,
+            "brier": 0.2500210139546244,
+            "ece": 0.013857443694856005
+          },
+          "H3": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.6980971485935392,
+            "brier": 0.2523617927185602,
+            "ece": 0.04797769967061457
+          },
+          "ally": {
+            "correct": 81,
+            "accuracy": 0.5625,
+            "logLoss": 0.6980822464845835,
+            "brier": 0.25235541537810313,
+            "ece": 0.03964306554772984
+          },
+          "enemy": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.6981147529499139,
+            "brier": 0.2523707325686072,
+            "ece": 0.047977666333779354
+          },
+          "both": {
+            "correct": 81,
+            "accuracy": 0.5625,
+            "logLoss": 0.6980998655325648,
+            "brier": 0.2523643625787458,
+            "ece": 0.039643680257194835
+          }
+        },
+        "differences": [
+          {
+            "candidate": "ally",
+            "reference": "H3",
+            "corrected": 1,
+            "lost": 0,
+            "logLoss": {
+              "delta": -1.4902108955712402e-05,
+              "lower": -5.399043599549669e-05,
+              "upper": 2.607091879435072e-05
+            },
+            "brier": {
+              "delta": -6.3773404570263084e-06,
+              "lower": -2.5500508289883893e-05,
+              "upper": 1.3556409667701418e-05
+            },
+            "meanAbsoluteChange": 9.363480796930281e-05
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 1.760435637467298e-05,
+              "lower": -1.6196332857032051e-06,
+              "upper": 3.8944836973351e-05
+            },
+            "brier": {
+              "delta": 8.939850046986461e-06,
+              "lower": -4.564085982035536e-07,
+              "upper": 1.937444615511405e-05
+            },
+            "meanAbsoluteChange": 4.8606165504758466e-05
+          },
+          {
+            "candidate": "both",
+            "reference": "H3",
+            "corrected": 1,
+            "lost": 0,
+            "logLoss": {
+              "delta": 2.716939025608258e-06,
+              "lower": -4.399823089074262e-05,
+              "upper": 5.218374656695038e-05
+            },
+            "brier": {
+              "delta": 2.5698601855726638e-06,
+              "lower": -1.9982992060815637e-05,
+              "upper": 2.6584013114699544e-05
+            },
+            "meanAbsoluteChange": 0.00012008177449182319
+          },
+          {
+            "candidate": "both",
+            "reference": "H2",
+            "corrected": 11,
+            "lost": 9,
+            "logLoss": {
+              "delta": 0.0048369351627199466,
+              "lower": -0.002753690675145329,
+              "upper": 0.012971627195076572
+            },
+            "brier": {
+              "delta": 0.0023433486241213573,
+              "lower": -0.0013744312729746585,
+              "upper": 0.006314426175665658
+            },
+            "meanAbsoluteChange": 0.020117012006558875
+          }
+        ]
+      }
+    },
+    {
+      "mode": "raw",
+      "C": 1,
+      "validation": {
+        "maps": 50,
+        "series": 21,
+        "metrics": {
+          "H2": {
+            "correct": 31,
+            "accuracy": 0.62,
+            "logLoss": 0.6651589537344086,
+            "brier": 0.23614011730113232,
+            "ece": 0.06262501943102802
+          },
+          "H3": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6639424264199717,
+            "brier": 0.2354284165454052,
+            "ece": 0.037126021755103676
+          },
+          "ally": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.663717589113028,
+            "brier": 0.23532571160597945,
+            "ece": 0.03708453366784075
+          },
+          "enemy": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6636647555424081,
+            "brier": 0.23530429477361559,
+            "ece": 0.03742841606436476
+          },
+          "both": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6634367873264089,
+            "brier": 0.23520021648416475,
+            "ece": 0.04938987657046946
+          }
+        },
+        "differences": [
+          {
+            "candidate": "ally",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.00022483730694350612,
+              "lower": -0.0005245867485247999,
+              "upper": 6.662931632770654e-05
+            },
+            "brier": {
+              "delta": -0.00010270493942574622,
+              "lower": -0.0002482457397928076,
+              "upper": 3.651066337892792e-05
+            },
+            "meanAbsoluteChange": 0.0005550097041293999
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.00027767087756361053,
+              "lower": -0.0008000646688153751,
+              "upper": 0.0002612519975124297
+            },
+            "brier": {
+              "delta": -0.00012412177178967033,
+              "lower": -0.0003774424583478242,
+              "upper": 0.00013806956934728896
+            },
+            "meanAbsoluteChange": 0.0007776784776197631
+          },
+          {
+            "candidate": "both",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.0005056390935628052,
+              "lower": -0.0012167165313056376,
+              "upper": 0.00019893622062115414
+            },
+            "brier": {
+              "delta": -0.00022820006124044085,
+              "lower": -0.0005748105649582176,
+              "upper": 0.00011002207629622384
+            },
+            "meanAbsoluteChange": 0.0010751837922850572
+          },
+          {
+            "candidate": "both",
+            "reference": "H2",
+            "corrected": 1,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.0017221664079996423,
+              "lower": -0.004858247918799653,
+              "upper": 0.0011141529367903263
+            },
+            "brier": {
+              "delta": -0.000939900816967548,
+              "lower": -0.002446571541770896,
+              "upper": 0.00042633717619272815
+            },
+            "meanAbsoluteChange": 0.006366123463020539
+          }
+        ]
+      },
+      "rolling": {
+        "maps": 144,
+        "series": 67,
+        "metrics": {
+          "H2": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.7127626602898699,
+            "brier": 0.2585836685148125,
+            "ece": 0.0984231918870545
+          },
+          "H3": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.718618823634456,
+            "brier": 0.26141966229447344,
+            "ece": 0.12638594318488752
+          },
+          "ally": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.7184822877140474,
+            "brier": 0.2613683577073902,
+            "ece": 0.13321577800009182
+          },
+          "enemy": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.7187989420348543,
+            "brier": 0.261510883861576,
+            "ece": 0.13342272845809597
+          },
+          "both": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.7186635497991364,
+            "brier": 0.2614601226371051,
+            "ece": 0.13330725294193368
+          }
+        },
+        "differences": [
+          {
+            "candidate": "ally",
+            "reference": "H3",
+            "corrected": 1,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.00013653592040861713,
+              "lower": -0.00045726376597077993,
+              "upper": 0.00020353060724796442
+            },
+            "brier": {
+              "delta": -5.1304587083290824e-05,
+              "lower": -0.00020086279608405377,
+              "upper": 0.00010697839465468451
+            },
+            "meanAbsoluteChange": 0.0007326289883679074
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H3",
+            "corrected": 1,
+            "lost": 0,
+            "logLoss": {
+              "delta": 0.00018011840039816287,
+              "lower": -1.1720686374392765e-05,
+              "upper": 0.00038668163586059014
+            },
+            "brier": {
+              "delta": 9.12215671025407e-05,
+              "lower": 2.459255956773452e-06,
+              "upper": 0.0001879862112082523
+            },
+            "meanAbsoluteChange": 0.0004387156106393233
+          },
+          {
+            "candidate": "both",
+            "reference": "H3",
+            "corrected": 1,
+            "lost": 0,
+            "logLoss": {
+              "delta": 4.472616468040121e-05,
+              "lower": -0.00035668448426841147,
+              "upper": 0.0004625544126039004
+            },
+            "brier": {
+              "delta": 4.0460342631642604e-05,
+              "lower": -0.00014483931885062091,
+              "upper": 0.00023310125393499027
+            },
+            "meanAbsoluteChange": 0.0009660705823861127
+          },
+          {
+            "candidate": "both",
+            "reference": "H2",
+            "corrected": 4,
+            "lost": 4,
+            "logLoss": {
+              "delta": 0.005900889509266583,
+              "lower": -0.0038377947704240686,
+              "upper": 0.016146492145933725
+            },
+            "brier": {
+              "delta": 0.0028764541222925425,
+              "lower": -0.0015656996361839836,
+              "upper": 0.007544713304670327
+            },
+            "meanAbsoluteChange": 0.022651888541199976
+          }
+        ]
+      }
+    },
+    {
+      "mode": "scaled",
+      "C": 0.01,
+      "validation": {
+        "maps": 50,
+        "series": 21,
+        "metrics": {
+          "H2": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6822242969687676,
+            "brier": 0.24454637790660164,
+            "ece": 0.11955770872546198
+          },
+          "H3": {
+            "correct": 33,
+            "accuracy": 0.66,
+            "logLoss": 0.6836058286410921,
+            "brier": 0.24523178055379077,
+            "ece": 0.1339108905545588
+          },
+          "ally": {
+            "correct": 33,
+            "accuracy": 0.66,
+            "logLoss": 0.6832702952604559,
+            "brier": 0.24506336026624007,
+            "ece": 0.1336096330307388
+          },
+          "enemy": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6834810684185445,
+            "brier": 0.24516751559088676,
+            "ece": 0.11776497528968358
+          },
+          "both": {
+            "correct": 33,
+            "accuracy": 0.66,
+            "logLoss": 0.683087690497731,
+            "brier": 0.24496974291849224,
+            "ece": 0.13739785179372044
+          }
+        },
+        "differences": [
+          {
+            "candidate": "ally",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": -0.0003355333806362948,
+              "lower": -0.0012951087386158754,
+              "upper": 0.0005745834369522691
+            },
+            "brier": {
+              "delta": -0.00016842028755074568,
+              "lower": -0.0006469657476660447,
+              "upper": 0.0002859410751771608
+            },
+            "meanAbsoluteChange": 0.0013606950648068715
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 1,
+            "logLoss": {
+              "delta": -0.000124760222547744,
+              "lower": -0.0038567434044701515,
+              "upper": 0.003611916948294066
+            },
+            "brier": {
+              "delta": -6.426496290399098e-05,
+              "lower": -0.0019247646224147708,
+              "upper": 0.0017958018438808479
+            },
+            "meanAbsoluteChange": 0.005432810298457166
+          },
+          {
+            "candidate": "both",
+            "reference": "H3",
+            "corrected": 1,
+            "lost": 1,
+            "logLoss": {
+              "delta": -0.0005181381433613019,
+              "lower": -0.004750917640447728,
+              "upper": 0.003544730657100794
+            },
+            "brier": {
+              "delta": -0.00026203763529850153,
+              "lower": -0.0023701968160113546,
+              "upper": 0.00176220599213628
+            },
+            "meanAbsoluteChange": 0.0056396354214624834
+          },
+          {
+            "candidate": "both",
+            "reference": "H2",
+            "corrected": 2,
+            "lost": 1,
+            "logLoss": {
+              "delta": 0.0008633935289633765,
+              "lower": -0.0028264318855126713,
+              "upper": 0.0046228691886290064
+            },
+            "brier": {
+              "delta": 0.0004233650118906229,
+              "lower": -0.0014190843934920436,
+              "upper": 0.0023024313333465
+            },
+            "meanAbsoluteChange": 0.006614942239410338
+          }
+        ]
+      },
+      "rolling": {
+        "maps": 144,
+        "series": 67,
+        "metrics": {
+          "H2": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.6919766846583705,
+            "brier": 0.2494145938117048,
+            "ece": 0.038715544338356125
+          },
+          "H3": {
+            "correct": 81,
+            "accuracy": 0.5625,
+            "logLoss": 0.6913977411040917,
+            "brier": 0.2491204545372304,
+            "ece": 0.05089114356341934
+          },
+          "ally": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.690842974908917,
+            "brier": 0.24884430257248408,
+            "ece": 0.04418608213724198
+          },
+          "enemy": {
+            "correct": 78,
+            "accuracy": 0.5416666666666666,
+            "logLoss": 0.6928868475382799,
+            "brier": 0.24986555346280306,
+            "ece": 0.030496109284796645
+          },
+          "both": {
+            "correct": 81,
+            "accuracy": 0.5625,
+            "logLoss": 0.6923166647179625,
+            "brier": 0.24958148327613808,
+            "ece": 0.05150949000147817
+          }
+        },
+        "differences": [
+          {
+            "candidate": "ally",
+            "reference": "H3",
+            "corrected": 3,
+            "lost": 4,
+            "logLoss": {
+              "delta": -0.0005547661951748321,
+              "lower": -0.0013810096122375743,
+              "upper": 0.00020969511887601342
+            },
+            "brier": {
+              "delta": -0.00027615196474635933,
+              "lower": -0.0006886591151029374,
+              "upper": 0.00010585169279293915
+            },
+            "meanAbsoluteChange": 0.0015215262407586613
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H3",
+            "corrected": 5,
+            "lost": 8,
+            "logLoss": {
+              "delta": 0.0014891064341881676,
+              "lower": 0.00021854558244440038,
+              "upper": 0.0030023828033852585
+            },
+            "brier": {
+              "delta": 0.0007450989255726862,
+              "lower": 0.00011130053601908827,
+              "upper": 0.0015001192240916672
+            },
+            "meanAbsoluteChange": 0.0024790819303635836
+          },
+          {
+            "candidate": "both",
+            "reference": "H3",
+            "corrected": 8,
+            "lost": 8,
+            "logLoss": {
+              "delta": 0.0009189236138706917,
+              "lower": -0.0006028910241805984,
+              "upper": 0.002543951308452008
+            },
+            "brier": {
+              "delta": 0.0004610287389077042,
+              "lower": -0.00029754058600994424,
+              "upper": 0.001271206864628383
+            },
+            "meanAbsoluteChange": 0.0031329317318716902
+          },
+          {
+            "candidate": "both",
+            "reference": "H2",
+            "corrected": 13,
+            "lost": 11,
+            "logLoss": {
+              "delta": 0.00033998005959192605,
+              "lower": -0.0019548904425976807,
+              "upper": 0.002595859155144811
+            },
+            "brier": {
+              "delta": 0.0001668894644333264,
+              "lower": -0.0009785871920004233,
+              "upper": 0.001294911339301462
+            },
+            "meanAbsoluteChange": 0.0057618622000257
+          }
+        ]
+      }
+    },
+    {
+      "mode": "scaled",
+      "C": 0.1,
+      "validation": {
+        "maps": 50,
+        "series": 21,
+        "metrics": {
+          "H2": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6653359690948022,
+            "brier": 0.23626820305205423,
+            "ece": 0.06547580878315147
+          },
+          "H3": {
+            "correct": 33,
+            "accuracy": 0.66,
+            "logLoss": 0.6834673237159339,
+            "brier": 0.24458128915158248,
+            "ece": 0.14654391803343964
+          },
+          "ally": {
+            "correct": 33,
+            "accuracy": 0.66,
+            "logLoss": 0.6836691679067595,
+            "brier": 0.24466839852137873,
+            "ece": 0.14647443331668725
+          },
+          "enemy": {
+            "correct": 31,
+            "accuracy": 0.62,
+            "logLoss": 0.675348041123753,
+            "brier": 0.2407234967457735,
+            "ece": 0.09999336340731337
+          },
+          "both": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.674606217761529,
+            "brier": 0.24032003961416024,
+            "ece": 0.08514886022866454
+          }
+        },
+        "differences": [
+          {
+            "candidate": "ally",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 0,
+            "logLoss": {
+              "delta": 0.0002018441908254187,
+              "lower": -0.0005791723538763066,
+              "upper": 0.0010205326109353895
+            },
+            "brier": {
+              "delta": 8.710936979627908e-05,
+              "lower": -0.0002816821317826516,
+              "upper": 0.0004613075558752339
+            },
+            "meanAbsoluteChange": 0.0011983377267905527
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H3",
+            "corrected": 1,
+            "lost": 3,
+            "logLoss": {
+              "delta": -0.008119282592181013,
+              "lower": -0.02832259550619198,
+              "upper": 0.011615819241307723
+            },
+            "brier": {
+              "delta": -0.0038577924058089633,
+              "lower": -0.013461297211806611,
+              "upper": 0.005442110246630838
+            },
+            "meanAbsoluteChange": 0.025728276479480373
+          },
+          {
+            "candidate": "both",
+            "reference": "H3",
+            "corrected": 1,
+            "lost": 2,
+            "logLoss": {
+              "delta": -0.008861105954405086,
+              "lower": -0.030193652983297205,
+              "upper": 0.011645717126980953
+            },
+            "brier": {
+              "delta": -0.004261249537422227,
+              "lower": -0.014343310444379139,
+              "upper": 0.005410158285291204
+            },
+            "meanAbsoluteChange": 0.026519275591640065
+          },
+          {
+            "candidate": "both",
+            "reference": "H2",
+            "corrected": 1,
+            "lost": 1,
+            "logLoss": {
+              "delta": 0.009270248666726502,
+              "lower": -0.006536788204633158,
+              "upper": 0.024290920308547917
+            },
+            "brier": {
+              "delta": 0.004051836562105983,
+              "lower": -0.003469012595895971,
+              "upper": 0.011192838580712397
+            },
+            "meanAbsoluteChange": 0.02533806280263777
+          }
+        ]
+      },
+      "rolling": {
+        "maps": 144,
+        "series": 67,
+        "metrics": {
+          "H2": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.6932629303698449,
+            "brier": 0.2500210139546244,
+            "ece": 0.013857443694856005
+          },
+          "H3": {
+            "correct": 78,
+            "accuracy": 0.5416666666666666,
+            "logLoss": 0.6899301768493502,
+            "brier": 0.24794480955224169,
+            "ece": 0.03196940854176538
+          },
+          "ally": {
+            "correct": 78,
+            "accuracy": 0.5416666666666666,
+            "logLoss": 0.6877504593406918,
+            "brier": 0.24694250773030232,
+            "ece": 0.03290821511120493
+          },
+          "enemy": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.6993294225794471,
+            "brier": 0.25263201388163814,
+            "ece": 0.04802325806327611
+          },
+          "both": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.6968388177596001,
+            "brier": 0.25146737733633656,
+            "ece": 0.025341364103056978
+          }
+        },
+        "differences": [
+          {
+            "candidate": "ally",
+            "reference": "H3",
+            "corrected": 2,
+            "lost": 2,
+            "logLoss": {
+              "delta": -0.002179717508658226,
+              "lower": -0.005358811880593563,
+              "upper": 0.0010450856866469481
+            },
+            "brier": {
+              "delta": -0.001002301821939402,
+              "lower": -0.0025362525830679153,
+              "upper": 0.000562920965222942
+            },
+            "meanAbsoluteChange": 0.006651079065173431
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H3",
+            "corrected": 8,
+            "lost": 6,
+            "logLoss": {
+              "delta": 0.009399245730097018,
+              "lower": 0.002124151599190369,
+              "upper": 0.01736354883665183
+            },
+            "brier": {
+              "delta": 0.00468720432939646,
+              "lower": 0.0011364112151998312,
+              "upper": 0.00858528105321196
+            },
+            "meanAbsoluteChange": 0.014872704043931293
+          },
+          {
+            "candidate": "both",
+            "reference": "H3",
+            "corrected": 6,
+            "lost": 5,
+            "logLoss": {
+              "delta": 0.006908640910250044,
+              "lower": -0.0008996148289747308,
+              "upper": 0.015151829230180647
+            },
+            "brier": {
+              "delta": 0.0035225677840949243,
+              "lower": -0.00020656862567245017,
+              "upper": 0.007535371402700169
+            },
+            "meanAbsoluteChange": 0.016855720738547356
+          },
+          {
+            "candidate": "both",
+            "reference": "H2",
+            "corrected": 11,
+            "lost": 11,
+            "logLoss": {
+              "delta": 0.0035758873897552865,
+              "lower": -0.00924322268599252,
+              "upper": 0.015991173464444862
+            },
+            "brier": {
+              "delta": 0.0014463633817122124,
+              "lower": -0.004811432256064307,
+              "upper": 0.007531095105800484
+            },
+            "meanAbsoluteChange": 0.030961862894304852
+          }
+        ]
+      }
+    },
+    {
+      "mode": "scaled",
+      "C": 1,
+      "validation": {
+        "maps": 50,
+        "series": 21,
+        "metrics": {
+          "H2": {
+            "correct": 31,
+            "accuracy": 0.62,
+            "logLoss": 0.6651589537344086,
+            "brier": 0.23614011730113232,
+            "ece": 0.06262501943102802
+          },
+          "H3": {
+            "correct": 34,
+            "accuracy": 0.68,
+            "logLoss": 0.7126325690954354,
+            "brier": 0.25616832635373316,
+            "ece": 0.23871451140334585
+          },
+          "ally": {
+            "correct": 31,
+            "accuracy": 0.62,
+            "logLoss": 0.7153284153547184,
+            "brier": 0.25754416360366306,
+            "ece": 0.21053077661684638
+          },
+          "enemy": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6863748768976314,
+            "brier": 0.24492567390330336,
+            "ece": 0.07936059554440486
+          },
+          "both": {
+            "correct": 32,
+            "accuracy": 0.64,
+            "logLoss": 0.6867516108343442,
+            "brier": 0.2451285292859195,
+            "ece": 0.07961668684476589
+          }
+        },
+        "differences": [
+          {
+            "candidate": "ally",
+            "reference": "H3",
+            "corrected": 0,
+            "lost": 3,
+            "logLoss": {
+              "delta": 0.002695846259282987,
+              "lower": -0.002934850813520684,
+              "upper": 0.008626187136468342
+            },
+            "brier": {
+              "delta": 0.0013758372499299131,
+              "lower": -0.0011586062667292378,
+              "upper": 0.0040203982642551366
+            },
+            "meanAbsoluteChange": 0.006839322594894292
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H3",
+            "corrected": 1,
+            "lost": 3,
+            "logLoss": {
+              "delta": -0.02625769219780383,
+              "lower": -0.06809691035772274,
+              "upper": 0.012878170771542975
+            },
+            "brier": {
+              "delta": -0.011242652450429743,
+              "lower": -0.029168816770256723,
+              "upper": 0.005708525901147003
+            },
+            "meanAbsoluteChange": 0.04568145307668815
+          },
+          {
+            "candidate": "both",
+            "reference": "H3",
+            "corrected": 1,
+            "lost": 3,
+            "logLoss": {
+              "delta": -0.025880958261091155,
+              "lower": -0.06722071945199379,
+              "upper": 0.012654170336363365
+            },
+            "brier": {
+              "delta": -0.01103979706781359,
+              "lower": -0.028797683343079836,
+              "upper": 0.005702894873752461
+            },
+            "meanAbsoluteChange": 0.045306225814573435
+          },
+          {
+            "candidate": "both",
+            "reference": "H2",
+            "corrected": 2,
+            "lost": 1,
+            "logLoss": {
+              "delta": 0.0215926570999358,
+              "lower": -0.0066905135667162715,
+              "upper": 0.04775304654159187
+            },
+            "brier": {
+              "delta": 0.008988411984787212,
+              "lower": -0.0039781158067628474,
+              "upper": 0.02101029061581132
+            },
+            "meanAbsoluteChange": 0.040639143633565994
+          }
+        ]
+      },
+      "rolling": {
+        "maps": 144,
+        "series": 67,
+        "metrics": {
+          "H2": {
+            "correct": 80,
+            "accuracy": 0.5555555555555556,
+            "logLoss": 0.7127626602898699,
+            "brier": 0.2585836685148125,
+            "ece": 0.0984231918870545
+          },
+          "H3": {
+            "correct": 76,
+            "accuracy": 0.5277777777777778,
+            "logLoss": 0.7147811770445246,
+            "brier": 0.2572353812813919,
+            "ece": 0.13218243799111598
+          },
+          "ally": {
+            "correct": 78,
+            "accuracy": 0.5416666666666666,
+            "logLoss": 0.7088513503276235,
+            "brier": 0.25487171938941466,
+            "ece": 0.09530477728282752
+          },
+          "enemy": {
+            "correct": 79,
+            "accuracy": 0.5486111111111112,
+            "logLoss": 0.7362561296125443,
+            "brier": 0.26746737194022857,
+            "ece": 0.10700297381029472
+          },
+          "both": {
+            "correct": 77,
+            "accuracy": 0.5347222222222222,
+            "logLoss": 0.7317152296406265,
+            "brier": 0.2655834670956147,
+            "ece": 0.09570140826826169
+          }
+        },
+        "differences": [
+          {
+            "candidate": "ally",
+            "reference": "H3",
+            "corrected": 3,
+            "lost": 1,
+            "logLoss": {
+              "delta": -0.005929826716901128,
+              "lower": -0.011919273023210683,
+              "upper": 0.0003917861233255
+            },
+            "brier": {
+              "delta": -0.0023636618919772433,
+              "lower": -0.005122766704882497,
+              "upper": 0.00058151030636523
+            },
+            "meanAbsoluteChange": 0.015804259869974316
+          },
+          {
+            "candidate": "enemy",
+            "reference": "H3",
+            "corrected": 10,
+            "lost": 7,
+            "logLoss": {
+              "delta": 0.021474952568019637,
+              "lower": 0.0012846614138236354,
+              "upper": 0.041907690235603236
+            },
+            "brier": {
+              "delta": 0.01023199065883669,
+              "lower": 0.0012932291363248643,
+              "upper": 0.019502194124332958
+            },
+            "meanAbsoluteChange": 0.038508402888313115
+          },
+          {
+            "candidate": "both",
+            "reference": "H3",
+            "corrected": 9,
+            "lost": 8,
+            "logLoss": {
+              "delta": 0.016934052596101857,
+              "lower": -0.005839265716566017,
+              "upper": 0.04034959262856486
+            },
+            "brier": {
+              "delta": 0.008348085814222726,
+              "lower": -0.0018101193176377252,
+              "upper": 0.018982914078957625
+            },
+            "meanAbsoluteChange": 0.04206332375052281
+          },
+          {
+            "candidate": "both",
+            "reference": "H2",
+            "corrected": 12,
+            "lost": 15,
+            "logLoss": {
+              "delta": 0.01895256935075667,
+              "lower": -0.01613930813132716,
+              "upper": 0.05487851834582608
+            },
+            "brier": {
+              "delta": 0.0069997985808021084,
+              "lower": -0.009265010297808367,
+              "upper": 0.02351718015910619
+            },
+            "meanAbsoluteChange": 0.07235678326512529
+          }
+        ]
+      }
+    }
+  ],
+  "rollingEvents": [
+    {
+      "leagueId": "3617",
+      "maps": 9,
+      "pairedLossDelta": [
+        {
+          "mode": "raw",
+          "C": 0.01,
+          "bothVsH3": 1.0140493249544136e-06
+        },
+        {
+          "mode": "raw",
+          "C": 0.1,
+          "bothVsH3": 3.5553140323996146e-06
+        },
+        {
+          "mode": "raw",
+          "C": 1,
+          "bothVsH3": -0.0001452667054326895
+        },
+        {
+          "mode": "scaled",
+          "C": 0.01,
+          "bothVsH3": -0.00043669563588089044
+        },
+        {
+          "mode": "scaled",
+          "C": 0.1,
+          "bothVsH3": -0.005770080195926508
+        },
+        {
+          "mode": "scaled",
+          "C": 1,
+          "bothVsH3": -0.06024737600073893
+        }
+      ]
+    },
+    {
+      "leagueId": "3717",
+      "maps": 38,
+      "pairedLossDelta": [
+        {
+          "mode": "raw",
+          "C": 0.01,
+          "bothVsH3": 2.468429145197071e-06
+        },
+        {
+          "mode": "raw",
+          "C": 0.1,
+          "bothVsH3": 1.0629590740274253e-05
+        },
+        {
+          "mode": "raw",
+          "C": 1,
+          "bothVsH3": -9.775134369394145e-06
+        },
+        {
+          "mode": "scaled",
+          "C": 0.01,
+          "bothVsH3": 0.002021610780748806
+        },
+        {
+          "mode": "scaled",
+          "C": 0.1,
+          "bothVsH3": 0.012343239148971619
+        },
+        {
+          "mode": "scaled",
+          "C": 1,
+          "bothVsH3": 0.022318506272409055
+        }
+      ]
+    },
+    {
+      "leagueId": "3912",
+      "maps": 43,
+      "pairedLossDelta": [
+        {
+          "mode": "raw",
+          "C": 0.01,
+          "bothVsH3": 2.7001326987630137e-06
+        },
+        {
+          "mode": "raw",
+          "C": 0.1,
+          "bothVsH3": 3.406994522625606e-05
+        },
+        {
+          "mode": "raw",
+          "C": 1,
+          "bothVsH3": 0.00039996507439421514
+        },
+        {
+          "mode": "scaled",
+          "C": 0.01,
+          "bothVsH3": 0.001536279199486068
+        },
+        {
+          "mode": "scaled",
+          "C": 0.1,
+          "bothVsH3": 0.011089231825678558
+        },
+        {
+          "mode": "scaled",
+          "C": 1,
+          "bothVsH3": 0.04149075761547616
+        }
+      ]
+    },
+    {
+      "leagueId": "1514",
+      "maps": 24,
+      "pairedLossDelta": [
+        {
+          "mode": "raw",
+          "C": 0.01,
+          "bothVsH3": 7.218972656986011e-06
+        },
+        {
+          "mode": "raw",
+          "C": 0.1,
+          "bothVsH3": 6.647628921863102e-05
+        },
+        {
+          "mode": "raw",
+          "C": 1,
+          "bothVsH3": 0.0005952696298680005
+        },
+        {
+          "mode": "scaled",
+          "C": 0.01,
+          "bothVsH3": 0.002420703373429811
+        },
+        {
+          "mode": "scaled",
+          "C": 0.1,
+          "bothVsH3": 0.01143673351619523
+        },
+        {
+          "mode": "scaled",
+          "C": 1,
+          "bothVsH3": 0.016464489363745893
+        }
+      ]
+    },
+    {
+      "leagueId": "4178",
+      "maps": 30,
+      "pairedLossDelta": [
+        {
+          "mode": "raw",
+          "C": 0.01,
+          "bothVsH3": -1.292964217491921e-05
+        },
+        {
+          "mode": "raw",
+          "C": 0.1,
+          "bothVsH3": -0.00010350405469028434
+        },
+        {
+          "mode": "raw",
+          "C": 1,
+          "bothVsH3": -0.0007788515382288752
+        },
+        {
+          "mode": "scaled",
+          "C": 0.01,
+          "bothVsH3": -0.0021574278362790356
+        },
+        {
+          "mode": "scaled",
+          "C": 0.1,
+          "bothVsH3": -0.005786221590481588
+        },
+        {
+          "mode": "scaled",
+          "C": 1,
+          "bothVsH3": -0.0015541200900535124
+        }
+      ]
+    }
+  ],
+  "trainingPerformed": true,
+  "calibration": false,
+  "lateScoring": false,
+  "independentTest": false,
+  "deployable": false,
+  "selectedModel": null,
+  "officialGateEvaluated": false,
+  "codeSha256": {
+    "evaluate_h3_pair_coverage.py": "8db197dd199989053392d9c9d21d5d2e3dabb736422903c1c0a8f55e58ac8461",
+    "project_h3_pair_history.py": "204d635354c7d8cb098e91a08288621675837b22b176a1471e1edb2a5e1a2eb3",
+    "h3-pair-coverage.mts": "4e94d94bde1f4b11ce7590a48d92efec26e22fe95a5e933557d70a95d3f4f311"
+  }
+}
