@@ -1,0 +1,90 @@
+{
+  "format": "h3-preliminary-development-plan-v1",
+  "scope": "conditional_previously_exposed_development",
+  "purpose": "diagnostic_only_no_selection_on_late_no_activation",
+  "inputs": {
+    "pins": "1304b07791b2e03849df633cd5a5cc7e62fc54d48c51132d6126ca827f82483d",
+    "training": "dc0066c18bfe743e4b379384a9b954e40dd914b2b01d1b8481497778c7bf1f49",
+    "validation": "07c58fd207bd3540a98f8c03250485573d4a022ae8d942ab1c4cd2f0c05560c0",
+    "calibrationInventoryCanonical": "5449f0c6073bd96239913a5783fee3bb9533d1d10837a8754feacf11ef5a587b",
+    "developmentCanonical": "89184e26f3917cfbd0ffbd0281f529bc9ce33c470d709a4f86d5837f69a70163",
+    "originalR2Labels": "2a373fad2379142364dd66838852e8e0803989ea3b65454eebbb5517b2bc5b63"
+  },
+  "selection": "all complete R2 series with paired H2 vectors identical to the first two columns, chronological by startedAt then matchId; fail on missing labels, no outcome-based exclusions",
+  "excludedLateSeriesWithoutFullR2": [
+    "1145377",
+    "1145411",
+    "1161737",
+    "1161826",
+    "1162953"
+  ],
+  "cohorts": {
+    "train": {
+      "maps": 200,
+      "series": 95,
+      "orderedIdsSha256": "1030adbe1b047ae66e09b83f83027df837ff258bf3198b00e2fbf560e61e11a3"
+    },
+    "validation": {
+      "maps": 50,
+      "series": 21,
+      "orderedIdsSha256": "19ac5fd992efdb52b65db9e7c4d9971d2ea04223f0044ee7e1f189461479f570"
+    },
+    "development_test": {
+      "maps": 44,
+      "series": 20,
+      "orderedIdsSha256": "78288fddb307f4b2c3215b1adae1e896fd1caf62baa1c0e011bbeac644a65e24"
+    }
+  },
+  "calibration": {
+    "inventory": 42,
+    "required": 50,
+    "used": 0,
+    "method": "none_raw_scores_only"
+  },
+  "models": {
+    "H2": 2,
+    "H3": 6,
+    "H3WithProfiles": 14
+  },
+  "fit": "pinned player-hero-experiment-policy fitting block for each feature prefix; unscaled L2, no intercept, no refit",
+  "grid": [
+    0.01,
+    0.1,
+    1
+  ],
+  "selectionCriterion": "validation_log_loss_tie_1e-12_smaller_C",
+  "primary": "development_test raw paired log loss, candidate minus reference",
+  "pairs": [
+    [
+      "H3",
+      "H2"
+    ],
+    [
+      "H3WithProfiles",
+      "H2"
+    ],
+    [
+      "H3WithProfiles",
+      "H3"
+    ]
+  ],
+  "secondary": [
+    "brier",
+    "accuracy_at_0.5_inclusive_A",
+    "corrected_and_lost",
+    "ece_10_equal_width",
+    "late_by_league",
+    "late_series_openers_same_estimators",
+    "validation_at_fixed_C_1_before_selection"
+  ],
+  "logLossClip": 1e-15,
+  "bootstrap": {
+    "unit": "whole_series",
+    "replicates": 10000,
+    "seed": 42,
+    "interval": "percentile_95_linear",
+    "weight": "one_per_map"
+  },
+  "independentTest": false,
+  "deployable": false
+}
