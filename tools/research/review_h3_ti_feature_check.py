@@ -46,7 +46,7 @@ def history_window(ids, bounds, cutoff):
     return {k for k in ids if cutoff - 90*tables.DAY_US <= bounds[k][0] < bounds[k][1] < cutoff}
 
 
-def snapshots(base, sources):
+def snapshots(base, sources, *, target_ids=IDS):
     h2 = sources['h2']
     manifest = read_pinned(base/'.tools/s304-hero-dataset-r1/manifest.json', h2['manifestSha256'])
     pins = {k:manifest['inputs'][k] for k in ('dataset','audit','metadata')}
@@ -58,9 +58,9 @@ def snapshots(base, sources):
         ref = pins[key]
         return index(read_pinned(base/ref['path'],ref['sha256'])['rows'])
     # The R2 archive also has a label section. Only feature snapshots from rows are projected.
-    ratings = {k:r['featureSnapshot']['elo'] for k,r in rows('dataset').items() if k in IDS}
-    practice = {k:r['feature'] for k,r in rows('features').items() if k in IDS}
-    audit = {k:r for k,r in rows('audit').items() if k in IDS}
+    ratings = {k:r['featureSnapshot']['elo'] for k,r in rows('dataset').items() if k in target_ids}
+    practice = {k:r['feature'] for k,r in rows('features').items() if k in target_ids}
+    audit = {k:r for k,r in rows('audit').items() if k in target_ids}
     proofs = {k:r['sha256'] for k,r in pins.items()}
     return ratings, practice, audit, dict(manifest=h2['manifestSha256'], **proofs)
 
@@ -79,7 +79,7 @@ def validate_elo(mid, elo, cutoff, bounds):
     return set(used)
 
 
-def baseline(mid, first, row, draft, bounds, ratings, practice, audit):
+def baseline(mid, first, row, draft, bounds, ratings, practice, audit, *, series=TARGETS):
     start, boundary = bounds[mid][0], bounds[first][0]
     elo, opening, practice_row, review = ratings[mid], ratings[first], practice[mid], audit[mid]
     used = validate_elo(mid,elo,start,bounds)
@@ -121,7 +121,8 @@ def baseline(mid, first, row, draft, bounds, ratings, practice, audit):
             and close(values[0], row['eloLogit']) and set(row['inputs'])==set(tables.BASE_FEATURES)
             and all(close(v,row['inputs'][k]) for k,v in zip(tables.BASE_FEATURES,values,strict=True)),
             'Frozen H2 values differ')
-    group = set(TARGETS[json.loads(row['seriesKey'])[1]])
+    group = set(series[json.loads(row['seriesKey'])[1]])
+    require({first,mid}<=group and boundary==min(bounds[k][0] for k in group), 'Wrong opening cutoff')
     require(initial.isdisjoint(group) and (used & group)=={k for k in group if bounds[k][1]<start},
             'Inconsistent earlier series maps')
     summary = dict(eloHistoryMaps=len(used), minPlayerMaps=min(p['maps'] for s in SIDES for p in elo[s]),
@@ -136,8 +137,8 @@ def baseline(mid, first, row, draft, bounds, ratings, practice, audit):
                                                h2_values(frozen[::-1])), summary
 
 
-def target_draft(mid, sid, row, raw, start):
-    require(mid in IDS and row['matchId']==raw['matchId']==mid and row['pairedEligible'] is True
+def target_draft(mid, sid, row, raw, start, *, target_ids=IDS):
+    require(mid in target_ids and row['matchId']==raw['matchId']==mid and row['pairedEligible'] is True
             and row['baselineEligible'] is True and row['nominalWindow']=='calibration'
             and json.loads(row['seriesKey'])==['opendota',sid] and raw['seriesId']==sid
             and row['teamASide'] in ('radiant','dire') and raw['isPro'] is True
