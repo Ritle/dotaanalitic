@@ -10,6 +10,11 @@ import {recoverBatch,scan} from './recover-slots-8482.mjs';
 const digest=x=>sha(JSON.stringify(x));
 const selectionSha='c0ea29e04877e6d837f3bd89f21f4f22bc08a9717cfaf23b56ef88fad81250a9';
 const followupSha='344a91343655a3ef5afe52fe78fc6b2045289e58288dbf852c417089982698b5';
+const selections=[
+  {key:'original',file:'accounts',sha:selectionSha},
+  {key:'followup',file:'followup',sha:followupSha},
+  {key:'qualifiers',file:'qualifiers',sha:'fc28180ba2c503c1a1dc88ba1f7d527df038983540aa46287c08337731be7ac3'}
+];
 
 // A numeric profile identifies only its own account. Never join two accounts by display name.
 export function profileReview(entry,observation,role,reviewedAt) {
@@ -29,18 +34,21 @@ export function profileReview(entry,observation,role,reviewedAt) {
   return prepareCurrentProfile(capture,digest(capture),{accountIds:[accountId],reviewedAt}).review;
 }
 
-export async function selection(followup=false) {
-  const doc=JSON.parse(await readFile(new URL('../../../docs/evidence/s3-09-priority-accounts-8482.json',import.meta.url)));
-  assert.equal(digest(doc),selectionSha);
-  if(!followup)return doc;
-  const next=JSON.parse(await readFile(new URL('../../../docs/evidence/s3-09-priority-followup-8482.json',import.meta.url)));
-  assert.equal(digest(next),followupSha);
-  assert.equal(next.parentSha,selectionSha);
-  return next;
+export async function selection(scope=false) {
+  const key=scope===true?'followup':scope===false?'original':scope;
+  for(const [index,item] of selections.entries()) {
+    const path=new URL(`../../../docs/evidence/s3-09-priority-${item.file}-8482.json`,import.meta.url);
+    const doc=JSON.parse(await readFile(path));
+    assert.equal(digest(doc),item.sha);
+    if(index)assert.equal(doc.parentSha,selections[index-1].sha);
+    if(item.key===key)return doc;
+  }
+  throw new Error('unknown review scope');
 }
 
-export async function prepareReviews(dir,followup=false) {
-  const {source,reviewedAt}=await selection(followup);
+export async function prepareReviews(dir,scope=false) {
+  const doc=await selection(scope);
+  const {source,reviewedAt}=doc;
   const read=async name=>JSON.parse(await readFile(join(dir,name+'.json')));
   const registry=await read('lookup13-pro');
   const {reviews}=historyAccountReviews(registry,source.map(s=>s.account),reviewedAt);
@@ -53,7 +61,7 @@ export async function prepareReviews(dir,followup=false) {
     assert.equal(review.source.payloadSha256,entry.openDotaSha);
     if(entry.decision==='separate_account')prepared.push(review);
   }
-  return {source,prepared};
+  return {source,prepared,reviewSha:digest(doc)};
 }
 
 export function checkScope(source,plans,rows) {
@@ -82,8 +90,20 @@ export function checkPositions(source,rows) {
   assert.deepEqual(actual.sort(compare),expected.sort(compare),'reviewed positions changed');
 }
 
-export async function runReview(db,dir,approval=null,followup=false) {
-  const {source,prepared}=await prepareReviews(dir,followup);
+// This batch is intended to close every gap on each of its maps, including shared maps.
+export function checkCompleteMaps(rows,counts,done) {
+  const byMap=Map.groupBy(rows,row=>row.map);
+  assert.equal(counts.length,byMap.size);
+  for(const {map,slots,known} of counts) {
+    const targets=byMap.get(map);
+    assert(targets && slots===10 && known===(done?10:10-targets.length),'unexpected remaining players');
+    byMap.delete(map);
+  }
+}
+
+export async function runReview(db,dir,approval=null,scope=false) {
+  const {source,prepared,reviewSha}=await prepareReviews(dir,scope);
+  const followup=reviewSha!==selectionSha;
   const accounts=prepared.map(p=>p.accounts[0].accountId);
   const result=await db.transaction().setIsolationLevel('serializable').execute(async tx=>{
     if(approval===null)await sql`SET TRANSACTION READ ONLY`.execute(tx);
@@ -114,7 +134,15 @@ export async function runReview(db,dir,approval=null,followup=false) {
     const rows=followup?observed.rows:observed.rows.map(({team,hero,...row})=>row);
     const done=checkScope(source,plans,rows);
     if(followup)checkPositions(source,rows);
-    const fingerprint=digest({selectionSha:followup?followupSha:selectionSha,plans:plans.map(p=>p.fingerprint),rows});
+    const checkMaps=async complete=>{
+      if(scope!=='qualifiers')return;
+      const ids=[...new Set(rows.map(r=>r.map))];
+      const counts=await sql`SELECT match_id AS map,count(*)::int AS slots,count(DISTINCT player_id)::int AS known
+        FROM match_players WHERE match_id=ANY(${ids}::bigint[]) GROUP BY match_id`.execute(tx);
+      checkCompleteMaps(rows,counts.rows,complete);
+    };
+    await checkMaps(done);
+    const fingerprint=digest({selectionSha:reviewSha,plans:plans.map(p=>p.fingerprint),rows});
     const summary={fingerprint,accounts:accounts.length,slots:rows.length,created:0,changed:0};
     if(done || approval===null)return {...summary,status:done?'already_applied':'ready'};
     assert.equal(fingerprint,approval,'stale review');
@@ -128,6 +156,8 @@ export async function runReview(db,dir,approval=null,followup=false) {
     assert(batch.planDigest && batch.blockedMaps.length===0 && batch.candidates.length===rows.length);
     const applied=await recoverBatch(tx,batch,batch.planDigest);
     assert.equal(applied.changed,rows.length);
+    assert.equal(applied.revisedMaps,new Set(rows.map(r=>r.map)).size);
+    await checkMaps(true);
     return {...summary,status:'applied',created:accounts.length,changed:applied.changed,
       revisedMaps:applied.revisedMaps,slotDigest:applied.before};
   });
@@ -145,11 +175,12 @@ export async function runReview(db,dir,approval=null,followup=false) {
 
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [mode,dir,approval]=process.argv.slice(2);
-  assert((['check','followup-check'].includes(mode) && process.argv.length===4) ||
-    (['apply','followup-apply'].includes(mode) && process.argv.length===5 && /^[a-f0-9]{64}$/.test(approval)));
+  const match=/^(?:(followup|qualifiers)-)?(check|apply)$/.exec(mode);
+  assert(match && ((match[2]==='check' && process.argv.length===4) ||
+    (match[2]==='apply' && process.argv.length===5 && /^[a-f0-9]{64}$/.test(approval))));
   const url=new URL(process.env.DATABASE_URL);
   assert(url.hostname==='127.0.0.1' && url.port==='55440' && !url.search);
   const db=createDatabase(url.href);
-  try {console.log(JSON.stringify(await runReview(db,dir,approval,mode.startsWith('followup-'))));}
+  try {console.log(JSON.stringify(await runReview(db,dir,approval,match[1])));}
   finally {await db.destroy();}
 }

@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "parentSha": "344a91343655a3ef5afe52fe78fc6b2045289e58288dbf852c417089982698b5",
+  "reviewedAt": "2026-12-19T14:46:14.969Z",
+  "source": [
+    {
+      "account": "107746371",
+      "maps": 5,
+      "singleGaps": 1,
+      "decision": "separate_account",
+      "openDota": "attack hero",
+      "openDotaSha": "6009e52c65c6d72e4f121b984f5d060424104792292c4139b9f821aa5b9cefb1",
+      "stratz": "Atoufix",
+      "stratzObservationSha": "fe9318d4e921da1b085a1a68ab5c4254ed022ecdf87a977c5367b08af6ae441e",
+      "basis": "STRATZ numeric profile. CyberScore lists Atoufix on Dark Willow against Pasika UA.",
+      "links": [
+        "https://cyberscore.live/ua/matches/pasika-ua-vs-level-up-161911/",
+        "https://dltv.org/matches/424284/pasika-ua-vs-lvlup-dreamleague-season-28-western-europe-open-qualifier-1",
+        "https://ggscore.com/en/dota-2/pgl-wallachia-season-7/western-europe/virtus-pro-vs-no-logo-just-mmr-629885",
+        "https://bo3.gg/dota2/matches/pipsqueak4-vs-nologojustmmr-28-01-2026"
+      ],
+      "positions": [
+        {
+          "map": "8636823174",
+          "slot": 130,
+          "team": null,
+          "hero": "Windranger"
+        },
+        {
+          "map": "8649048004",
+          "slot": 131,
+          "team": "9256405",
+          "hero": "Dark Willow"
+        },
+        {
+          "map": "8665729375",
+          "slot": 3,
+          "team": "10020128",
+          "hero": "Tiny"
+        },
+        {
+          "map": "8665790480",
+          "slot": 3,
+          "team": "10020128",
+          "hero": "Tusk"
+        },
+        {
+          "map": "8667787406",
+          "slot": 4,
+          "team": "10020128",
+          "hero": "Muerta"
+        }
+      ]
+    },
+    {
+      "account": "195516068",
+      "maps": 1,
+      "singleGaps": 1,
+      "decision": "separate_account",
+      "openDota": "muteallchat✓✓✓",
+      "openDotaSha": "6acb06b725787030d8e477250f6cd83f50c68f13fa54d83c7d069ecad8b182f5",
+      "stratz": null,
+      "stratzObservationSha": "dad32b2dd4522bea2239728ae83c75c0ebbb5e09d24366e7f9caa4b82f0e1c67",
+      "basis": "Liquipedia links the account to disgardium. CyberScore lists disgardium on Pugna. Retain the OpenDota display name.",
+      "links": [
+        "https://liquipedia.net/dota2/Module%3AIngameID/data",
+        "https://cyberscore.live/ua/matches/team-lynx-vs-pasika-ua-161921/"
+      ],
+      "positions": [
+        {
+          "map": "8649226240",
+          "slot": 4,
+          "team": "9928636",
+          "hero": "Pugna"
+        }
+      ]
+    },
+    {
+      "account": "972243573",
+      "maps": 2,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "Matty",
+      "openDotaSha": "5276f13f50b9a37d327b701dcbc1d2c302bd3ae2e84acb8d262cf11e7c1747ee",
+      "stratz": null,
+      "stratzObservationSha": "848596cf43fef687893987f7da7c25b4eef9f2951a831efc894a84c9e96ec12f",
+      "basis": "BO3.gg lists matson on Lina. DLTV lists matson on map 8636823174. Use only the observed Steam account and OpenDota display name. No cross-account link.",
+      "links": [
+        "https://bo3.gg/dota2/matches/9pandas-dota2-vs-mouz-dota2-24-12-2024/map-2",
+        "https://dltv.org/matches/424284/pasika-ua-vs-lvlup-dreamleague-season-28-western-europe-open-qualifier-1",
+        "https://dota2protracker.com/player/972243573"
+      ],
+      "positions": [
+        {
+          "map": "8096674843",
+          "slot": 131,
+          "team": "9338413",
+          "hero": "Lina"
+        },
+        {
+          "map": "8636823174",
+          "slot": 132,
+          "team": null,
+          "hero": "Primal Beast"
+        }
+      ]
+    },
+    {
+      "account": "321554723",
+      "maps": 1,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "kalatay",
+      "openDotaSha": "642640a8c5890cfeec8df0c66d2dab1f22d3d959a05cf1c2e2de0268da9a118e",
+      "stratz": "jesv",
+      "stratzObservationSha": "bc4b88057552b6b999ba0f51dc58cce24472b6ebd7b54b74d15f5615d086e543",
+      "basis": "STRATZ numeric profile. BO3.gg lists Jesv on Hoodwink.",
+      "links": [
+        "https://bo3.gg/dota2/matches/9pandas-dota2-vs-mouz-dota2-24-12-2024/map-2"
+      ],
+      "positions": [
+        {
+          "map": "8096674843",
+          "slot": 2,
+          "team": "7422789",
+          "hero": "Hoodwink"
+        }
+      ]
+    },
+    {
+      "account": "162812365",
+      "maps": 3,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "all the fire all for burning",
+      "openDotaSha": "839839aba900c2a3742126448a047e4ca38b78b8b8ba7c2eee0f4c87a06d63af",
+      "stratz": null,
+      "stratzObservationSha": "0c436eb35e3303ea0015422c1939ea1bf9f2feb13486a33d313e87cf037d078e",
+      "basis": "GGScore lists Lurker_xd on Dark Seer. Tournament name is contextual only. Retain the OpenDota display name.",
+      "links": [
+        "https://ggscore.com/en/dota-2/pgl-wallachia-season-7/western-europe/virtus-pro-vs-no-logo-just-mmr-629885",
+        "https://bo3.gg/dota2/matches/pipsqueak4-vs-nologojustmmr-28-01-2026"
+      ],
+      "positions": [
+        {
+          "map": "8665729375",
+          "slot": 2,
+          "team": "10020128",
+          "hero": "Dark Seer"
+        },
+        {
+          "map": "8665790480",
+          "slot": 2,
+          "team": "10020128",
+          "hero": "Dark Seer"
+        },
+        {
+          "map": "8667787406",
+          "slot": 2,
+          "team": "10020128",
+          "hero": "Centaur Warrunner"
+        }
+      ]
+    },
+    {
+      "account": "92028391",
+      "maps": 3,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "memento mori",
+      "openDotaSha": "b7a2b9eb3352b8b483381a8a007486950725ed7e5690ee118a680753d22835d1",
+      "stratz": "Flash",
+      "stratzObservationSha": "ba12abc27a3ff817aaeb49bdd8cc23f5ac12fda1b4ca0cbb530f0a2020275438",
+      "basis": "STRATZ numeric profile and Liquipedia ID. GGScore lists Flash on Undying.",
+      "links": [
+        "https://liquipedia.net/dota2/Module%3AIngameID/data",
+        "https://ggscore.com/en/dota-2/pgl-wallachia-season-7/western-europe/virtus-pro-vs-no-logo-just-mmr-629885",
+        "https://bo3.gg/dota2/matches/pipsqueak4-vs-nologojustmmr-28-01-2026"
+      ],
+      "positions": [
+        {
+          "map": "8665729375",
+          "slot": 4,
+          "team": "10020128",
+          "hero": "Undying"
+        },
+        {
+          "map": "8665790480",
+          "slot": 4,
+          "team": "10020128",
+          "hero": "Jakiro"
+        },
+        {
+          "map": "8667787406",
+          "slot": 3,
+          "team": "10020128",
+          "hero": "Shadow Demon"
+        }
+      ]
+    }
+  ]
+}

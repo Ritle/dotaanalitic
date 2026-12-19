@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {sha} from '../../tools/research/research-inputs.mjs';
-import {profileReview,checkScope,checkPositions,selection} from '../../tools/research/bo3-vps/priority-accounts-8482.mjs';
+import {profileReview,checkScope,checkPositions,checkCompleteMaps,selection} from '../../tools/research/bo3-vps/priority-accounts-8482.mjs';
 
 function example() {
   const account='101',fetchedAt='2026-01-01T00:00:00.000Z';
@@ -88,4 +88,34 @@ test('equal counts cannot hide a swapped account, map, slot, team or hero',()=>{
   }
   assert.throws(()=>checkPositions(source,[rows[0],rows[0]]));
   assert.throws(()=>checkPositions(source,[...rows,{...rows[0],account:'2'}]));
+});
+
+test('qualifier review is separate from previous decisions and covers each slot once',async()=>{
+  const prev=await selection(true),current=await selection('qualifiers');
+  assert.deepEqual(prev,await selection('followup'));
+  assert.deepEqual(await selection(),await selection('original'));
+  await assert.rejects(selection('unknown'),/unknown review scope/);
+  assert(current.reviewedAt>prev.reviewedAt);
+  const positions=current.source.flatMap(s=>s.positions);
+  assert.equal(positions.length,15);
+  assert.equal(new Set(positions.map(p=>p.map+'/'+p.slot)).size,15);
+  assert.equal(new Set(positions.map(p=>p.map)).size,7);
+  assert.equal(new Set(current.source.map(s=>s.account)).size,6);
+  for(const s of current.source) {
+    assert(!prev.source.some(p=>p.account===s.account));
+    assert.equal(s.decision,'separate_account');
+    assert.equal(s.positions.length,s.maps);
+  }
+});
+
+test('a shared map must have exactly the reviewed gaps before and ten distinct players after',()=>{
+  const rows=[{map:'7'},{map:'8'},{map:'7'},{map:'7'}];
+  const first={map:'7',slots:10,known:7},second={map:'8',slots:10,known:9};
+  checkCompleteMaps(rows,[second,first],false);
+  checkCompleteMaps(rows,[{...first,known:10},{...second,known:10}],true);
+  for(const bad of [{slots:9},{known:6},{known:8},{map:'8'},{map:'9'}]) {
+    assert.throws(()=>checkCompleteMaps(rows,[second,{...first,...bad}],false));
+  }
+  assert.throws(()=>checkCompleteMaps(rows,[first],false));
+  assert.throws(()=>checkCompleteMaps(rows,[{...first,known:10},second],true));
 });
