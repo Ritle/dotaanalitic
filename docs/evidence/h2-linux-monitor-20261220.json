@@ -1,0 +1,98 @@
+{
+  "format": "h2-linux-publication-monitor-v1",
+  "checkedAt": "2026-12-19T22:48:16.173598Z",
+  "package": {
+    "name": "h2-publication-20261220-r3.tar.gz",
+    "archiveSha256": "964ee2690fe90b1285e3a71e88ab35bb78df485a3b5d7d62c4e4af72b3e43029",
+    "installedAt": "2026-12-19T22:46:17.736174Z",
+    "manifestSha256": "fd68f3c7b4462bcd6407a4e8e08a8ec335abe8326d3eaf6c54f0f9ce7bb3da4f",
+    "files": 17,
+    "organizerFiles": 4
+  },
+  "runtime": {
+    "node": "v22.23.5",
+    "python": "3.12.3",
+    "systemd": "systemd 255 (255.4-1ubuntu8.18)",
+    "postgresVersionNum": "160016"
+  },
+  "poll": {
+    "sha256": "98acdd2cd3d509fe2f8c4b64ae09efd240b7af684c0cbed8de12b9c43f54f138",
+    "status": "unchanged",
+    "editions": [
+      {
+        "key": "fissure-2027-january",
+        "health": "ok",
+        "provider": "no_provider_stage_candidates",
+        "organizer": "section_unchanged",
+        "catalogue": "no_candidate",
+        "linkedPage": null,
+        "editionRoute": null,
+        "cardCount": 0,
+        "stageIds": [],
+        "meetingCount": null,
+        "pairedMeetingIds": null,
+        "changes": []
+      },
+      {
+        "key": "dreamleague-31",
+        "health": "ok",
+        "provider": "no_provider_stage_candidates",
+        "organizer": "section_unchanged",
+        "catalogue": null,
+        "linkedPage": "previous_edition",
+        "editionRoute": "generic_redirect",
+        "cardCount": null,
+        "stageIds": [],
+        "meetingCount": null,
+        "pairedMeetingIds": null,
+        "changes": []
+      }
+    ],
+    "checkedAt": "2026-12-19T22:46:37.482Z",
+    "registrationPerformed": false,
+    "targetOutcomesRequested": false,
+    "scoringPerformed": false,
+    "activationAllowed": false
+  },
+  "sources": {
+    "fissure-2027-january": [
+      {
+        "items": 0,
+        "fetchedAt": "2026-12-19T22:46:31.384Z",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "dreamleague-31": [
+      {
+        "items": 0,
+        "fetchedAt": "2026-12-19T22:46:35.214Z",
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ]
+  },
+  "verification": {
+    "checkedBeforeEnableAt": "2026-12-19T22:47:01.952428Z",
+    "serviceResult": "success",
+    "exitStatus": 0,
+    "statusMatches": true,
+    "journalMatches": true,
+    "firstPoll": true,
+    "receiptCount": 1,
+    "initialTimerTriggerReusedPoll": true,
+    "observedJournalStatuses": [
+      "unchanged",
+      "cached"
+    ]
+  },
+  "timer": {
+    "name": "dota-h2-publications.timer",
+    "service": "dota-h2-publications.service",
+    "enabled": true,
+    "activeState": "active",
+    "subState": "waiting",
+    "firstTriggerAt": "2026-12-19T22:47:19.183Z",
+    "nextTriggerAtCheck": "2026-12-19T23:47:19.728Z",
+    "afterCompletionSeconds": 3600,
+    "accuracySeconds": 30
+  }
+}
