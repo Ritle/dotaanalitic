@@ -1,5 +1,5 @@
 #!/bin/bash
-# First installation or a guarded upgrade from the original two timers.
+# First installation or a guarded upgrade from a two- or three-timer release.
 set -euo pipefail
 cd "$(dirname "$0")"
 test "$(id -u)" = 0
@@ -22,7 +22,14 @@ else
   test ! -e "$base/current"
   for name in dota-bo3-{watch,alert}.{service,timer}; do test ! -e "/etc/systemd/system/$name"; done
 fi
-for name in dota-bo3-rosters.{service,timer}; do test ! -e "/etc/systemd/system/$name"; done
+for name in dota-bo3-rosters.{service,timer}; do
+  if test -n "$previous" && test -f "$previous/dota-bo3-rosters.timer"; then
+    cmp "$previous/$name" "$name"
+    cmp "$name" "/etc/systemd/system/$name"
+  else
+    test ! -e "/etc/systemd/system/$name"
+  fi
+done
 if ! id dota-bo3-watch >/dev/null 2>&1; then
   useradd --system --user-group --no-create-home --shell /usr/sbin/nologin dota-bo3-watch
 fi

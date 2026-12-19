@@ -15,7 +15,7 @@ const reasons=new Map([
 ]);
 
 // Display only. The monitor never writes or scores with a link from another team.
-export function peerHints(missing,publication) {
+export function peerLinks(missing,publication) {
   if(!publication || !Array.isArray(publication.lineups))return [];
   const valid=value=>typeof value==='string' && /^[1-9]\d{0,18}$/.test(value);
   const hints=[];
@@ -30,9 +30,14 @@ export function peerHints(missing,publication) {
        new Set(team.players.map(p=>p?.accountId)).size!==5 ||
        !team.players.every(p=>valid(p?.providerPlayerId)&&valid(p.accountId)&&BigInt(p.accountId)<=4294967295n))continue;
     const player=team.players.find(p=>p.providerPlayerId===id);
-    hints.push(`  Подсказка ПК2 от ${new Date(team.boundAt).toISOString().slice(0,10)} · PandaScore ${id} → Steam32 ${player.accountId} · команда ${team.providerTeamId} · нужна проверка`);
+    hints.push({id,account:player.accountId,team:team.providerTeamId,date:new Date(team.boundAt).toISOString().slice(0,10)});
   }
   return hints;
+}
+
+export function peerHints(missing,publication) {
+  return peerLinks(missing,publication).map(({id,account,team,date})=>
+    `  Подсказка ПК2 от ${date} · PandaScore ${id} → Steam32 ${account} · команда ${team} · нужна проверка`);
 }
 
 export function lineupReport(slots,names,publication=null) {

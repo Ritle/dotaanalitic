@@ -60,9 +60,10 @@ export async function stageSides(tx,obs,teams,bindings,owners,details) {
       FROM provider_player_links WHERE owner_user_id=${owner} AND provider='pandascore'
         AND external_player_id=ANY(${ids}::bigint[]) ORDER BY external_player_id,id DESC)
     SELECT l.external_player_id::text AS "providerPlayerId",l.player_id::text AS "playerId",
-      l.account_id AS "accountId",l.id::text AS decision
-    FROM current_links l JOIN players p ON p.id=l.player_id AND p.opendota_account_id::text=l.account_id
-    WHERE l.recorded_at<${obs.fetched} AND p.created_at<${obs.fetched}`.execute(tx);
+      l.account_id AS "accountId",l.id::text AS decision,
+      (l.recorded_at<${obs.fetched} AND p.created_at<${obs.fetched}) AS usable
+    FROM current_links l LEFT JOIN players p ON p.id=l.player_id AND p.opendota_account_id::text=l.account_id`.execute(tx);
+  const usable=links.filter(l=>l.usable).map(({usable,...link})=>link);
   const candidates=[];
   for(const team of absent) {
     const row=data.find(t=>t.providerTeamId===team);
@@ -71,16 +72,21 @@ export async function stageSides(tx,obs,teams,bindings,owners,details) {
       continue;
     }
     const memberIds=row.players.map(p=>p.providerPlayerId);
-    const players=links.filter(l=>memberIds.includes(l.providerPlayerId) && owners.get(l.accountId)===l.playerId)
+    const players=usable.filter(l=>memberIds.includes(l.providerPlayerId) && owners.get(l.accountId)===l.playerId)
       .sort((a,b)=>memberIds.indexOf(a.providerPlayerId)-memberIds.indexOf(b.providerPlayerId))
       .map(l=>({...l,identityStatus:'verified'}));
     const missing=memberIds.filter(id=>!players.some(p=>p.providerPlayerId===id));
     if(missing.length) {
-      details.push({team,reason:'missing_links',missing});
+      // Operator review only. Never pass suggested accounts back to prepareBo3.
+      const review=row.players.map(({providerPlayerId:id,name})=>({
+        id,name,anchor:players.find(p=>p.providerPlayerId===id)?.accountId??null,
+        blocked:missing.includes(id)&&links.some(l=>l.providerPlayerId===id)
+      }));
+      details.push({team,reason:'missing_links',missing,review,rosterSha:receipt.digest});
       continue;
     }
     if(new Set(players.map(p=>p.playerId)).size!==5 ||
-       links.some(l=>!memberIds.includes(l.providerPlayerId) && players.some(p=>p.playerId===l.playerId || p.accountId===l.accountId))) {
+       usable.some(l=>!memberIds.includes(l.providerPlayerId) && players.some(p=>p.playerId===l.playerId || p.accountId===l.accountId))) {
       details.push({team,reason:'roster_conflict'});
       continue;
     }
