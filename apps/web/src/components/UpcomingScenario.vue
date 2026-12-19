@@ -6,6 +6,7 @@ import {ScenarioInputSchema,ScenarioSnapshotSchema,type DraftInput,type Upcoming
 import {CatalogRequestError,readCatalog,dateLabel} from '../catalog';
 import {ownerAuth,accountAccess} from '../auth';
 import {createScenario,unknownSaveOutcome} from '../scenario-creation';
+import {rememberPendingLiveDraft,forgetPendingLiveDraft,liveDraftTabStorage} from '../live-draft-recovery';
 import CatalogPicker from './CatalogPicker.vue';
 import OwnerLineupTemplate from './OwnerLineupTemplate.vue';
 import UpcomingTeamSummary from './UpcomingTeamSummary.vue';
@@ -52,6 +53,7 @@ const form=reactive({title:(props.match.name??'Сценарий встречи')
 const draft=ref<DraftInput>({assignments:[],bans:[]});
 const liveCreation=ref<{id:string;cutoffAt:string}|null>(null);
 const liveCreationConflict=ref(false);
+const recoveryWarning=ref('');
 const mapNumber=ref<number|null>(null);
 const mapNumbers=computed(()=>Array.from({length:Math.min(props.match.seriesBestOf??5,5)},(_,i)=>i+1));
 const draftLineup=(rows:typeof form.lineupA)=>lineupForRequest(rows).map(p=>({...p,playerId:p.playerId||null}));
@@ -160,6 +162,7 @@ const comparisonInput=computed(()=>{const q=input.value;return q.success?{
   teamAId:q.data.teamAId,teamBId:q.data.teamBId,lineupA:q.data.lineupA,lineupB:q.data.lineupB}:null;});
 async function create(){
   error.value='';
+  const creator=ownerAuth.value?.owner.id;
   if(busy.value||!canManageLineups.value||props.live&&!props.liveDraft)return;
   liveCreationConflict.value=false;
   if(!props.live&&props.match.scheduledAt&&props.match.scheduledAt<=new Date().toISOString()){
@@ -175,6 +178,8 @@ async function create(){
     if(!parsed.success){error.value='Проверьте драфт: герой может быть выбран или забанен только один раз.';return;}
     scenario=parsed.data;
     liveCreation.value??={id:crypto.randomUUID(),cutoffAt:scenario.cutoffAt};
+    recoveryWarning.value=creator&&rememberPendingLiveDraft(liveDraftTabStorage(),creator,props.match.providerMatchId,liveCreation.value.id,scenario)
+      ?'':'Восстановление после перезагрузки недоступно в этой вкладке. Дождитесь подтверждения сохранения перед закрытием страницы.';
   }
   busy.value=true;
   try{
@@ -182,9 +187,12 @@ async function create(){
     const s=liveCreation.value?await createScenario(liveCreation.value.id,scenario,csrf):
       await readCatalog('scenarios',ScenarioSnapshotSchema,new AbortController().signal,{method:'POST',
         headers:{'content-type':'application/json','x-csrf-token':csrf},body:JSON.stringify(scenario)});
+    if(disposed||ownerAuth.value?.owner.id!==creator)return;
     cache.setQueryData(['scenario',s.id],s);await cache.invalidateQueries({queryKey:['scenarios']});
     if(disposed)return;
     await router.push(props.liveDraft?{path:`/scenarios/${s.id}/draft`,query:{from:'live'}}:`/scenarios/${s.id}`);
+    if(creator&&ownerAuth.value?.owner.id===creator&&liveCreation.value&&router.currentRoute.value.path===`/scenarios/${s.id}/draft`)
+      forgetPendingLiveDraft(liveDraftTabStorage(),creator,props.match.providerMatchId,liveCreation.value.id);
   }catch(e){
     liveCreationConflict.value=!!liveCreation.value&&e instanceof CatalogRequestError&&e.status===409;
     error.value=liveCreation.value&&unknownSaveOutcome(e)?'Не удалось подтвердить создание карты. Повторите сохранение.':
@@ -200,6 +208,7 @@ async function create(){
     <template v-if="canManageLineups"><button type="button" :disabled="busy||!confirmed||!complete" @click="create">Сохранить карту</button>
       <p v-if="!confirmed" class="hint">Героев уже можно выбирать. Для сохранения проверьте обе пятёрки и роли ниже.</p>
       <p v-if="error" role="alert" class="error">{{error}}</p>
+      <p v-if="recoveryWarning" role="status" class="warning">{{recoveryWarning}}</p>
       <RouterLink v-if="liveCreationConflict&&liveCreation" :to="{path:`/scenarios/${liveCreation.id}/draft`,query:{from:'live'}}">Открыть созданный сценарий</RouterLink>
     </template>
     <p v-else class="hint">Сохранение карты доступно владельцу.</p>

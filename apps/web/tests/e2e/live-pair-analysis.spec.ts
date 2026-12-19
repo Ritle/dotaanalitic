@@ -61,10 +61,12 @@ test('Live recovers a committed draft after two lost responses without duplicati
  expect(saved!.input.draft!.assignments).toEqual(assignments);
  expect(saved!.input.context.mapNumber).toBe(2);
  const before=await repository.history(ownerId,id,0);
+ expect(await page.evaluate(()=>Object.keys(sessionStorage).filter(k=>k.startsWith('dota-live-draft-pending-v1:')))).toHaveLength(1);
  expect(before.items).toHaveLength(1);
  expect((await sql`SELECT id FROM scenarios`.execute(database.db)).rows).toHaveLength(1);
  await save.click();
  await expect(page).toHaveURL(new RegExp('/scenarios/'+id+'/draft\\?from=live$'));
+ await expect.poll(()=>page.evaluate(()=>Object.keys(sessionStorage).filter(k=>k.startsWith('dota-live-draft-pending-v1:')))).toEqual([]);
  expect(requests).toHaveLength(3);
  expect(requests[1]).toEqual(requests[0]);expect(requests[2]).toEqual(requests[0]);
  expect(new Set(replies)).toEqual(new Set([id]));
@@ -117,6 +119,7 @@ test('Live saves ten heroes and a map number, then reopens pair coverage without
  expect(saved!.input.context.mapNumber).toBe(2);
  const before=await repository.history(ownerId,id,0);
  const mapUrl=page.url();
+ await expect.poll(()=>page.evaluate(()=>Object.keys(sessionStorage).filter(k=>k.startsWith('dota-live-draft-pending-v1:')))).toEqual([]);
  const section=page.getByRole('region',{name:'Пары героев',exact:true});
  const coverage=section.getByTestId('pair-coverage');
  let requests=0;page.on('request',r=>{if(new URL(r.url()).pathname.endsWith('/hero-matchups'))requests++;});
@@ -170,4 +173,71 @@ test('Live saves ten heroes and a map number, then reopens pair coverage without
  expect((await sql`SELECT id FROM scenarios`.execute(database.db)).rows).toHaveLength(1);
  await coverage.screenshot({path:test.info().outputPath('revised-coverage.png')});
  expect(errors).toEqual([]);
+});
+
+for(const kind of ['committed','not_committed','schedule_unavailable'] as const){
+ test('Live restores a pending draft after reload: '+kind,async({page})=>{
+  const assignments=await prepareLiveDraft(page);
+  const bodies:unknown[]=[];let operationId='',attempts=0;
+  await page.route('**/api/v1/scenarios',async route=>{
+   if(route.request().method()!=='POST'){await route.continue();return;}
+   const body=route.request().postDataJSON();bodies.push(body);operationId=body.requestId;attempts++;
+   if(attempts<=2){
+    if(kind!=='not_committed'){
+     const response=await route.fetch();expect([200,201]).toContain(response.status());
+     expect(ScenarioSnapshotSchema.parse(await response.json()).id).toBe(operationId);
+    }
+    await route.abort('failed');return;
+   }
+   await route.continue();
+  });
+  const save=page.getByRole('region',{name:'Драфт Live-карты',exact:true}).getByRole('button',{name:'Сохранить карту',exact:true});
+  await save.click();
+  await expect(page.getByRole('region',{name:'Драфт Live-карты',exact:true}).getByRole('alert')).toContainText('Повторите сохранение');
+  expect(attempts).toBe(2);
+  expect((await sql`SELECT id FROM scenarios`.execute(database.db)).rows).toHaveLength(kind==='not_committed'?0:1);
+  if(kind==='schedule_unavailable')await page.route('**/api/v1/live',route=>route.fulfill({status:503,json:{error:{code:'SYNTHETIC_OFFLINE',message:'Синтетический источник недоступен'}}}));
+  await page.reload();
+  const recovery=page.getByRole('region',{name:'Восстановление Live-карты',exact:true});
+  await expect(recovery).toBeVisible();
+  await expect(recovery).toContainText('Номер карты — 2');
+  await recovery.screenshot({path:test.info().outputPath('recovery-panel.png')});
+  await expect(page.getByRole('region',{name:'Драфт Live-карты',exact:true})).toHaveCount(0);
+  await recovery.getByRole('button',{name:'Восстановить карту',exact:true}).click();
+  await expect(page).toHaveURL(new RegExp('/scenarios/'+operationId+'/draft\\?from=live$'));
+  const repository=new ScenarioRepository(database.db),saved=await repository.get(ownerId,operationId);
+  expect(saved!.input.draft!.assignments).toEqual(assignments);
+  expect(saved!.input.context.mapNumber).toBe(2);
+  expect(attempts).toBe(kind==='not_committed'?3:2);
+  for(const body of bodies)expect(body).toEqual(bodies[0]);
+  expect((await sql`SELECT id FROM scenarios`.execute(database.db)).rows).toHaveLength(1);
+  expect((await repository.history(ownerId,operationId,0)).items).toHaveLength(1);
+  await expect.poll(()=>page.evaluate(()=>Object.keys(sessionStorage).filter(k=>k.startsWith('dota-live-draft-pending-v1:')))).toEqual([]);
+  await page.getByText('Статистика пар героев',{exact:true}).click();
+  const pairs=page.getByRole('region',{name:'Пары героев',exact:true});
+  await pairs.getByLabel('Пары: начало периода UTC').fill('2024-01-01T00:00');
+  await pairs.getByRole('button',{name:'Рассчитать пары',exact:true}).click();
+  await expect(pairs.getByTestId('pair-coverage')).toContainText('Противостояния A → B с историей — 25 из 25');
+  await pairs.getByTestId('pair-coverage').screenshot({path:test.info().outputPath('reload-coverage.png')});
+ });
+}
+
+test('Live saves when recovery storage is unavailable',async({page})=>{
+ await page.addInitScript(()=>Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Denied','SecurityError');}}));
+ const assignments=await prepareLiveDraft(page);
+ let release!:()=>void,started!:()=>void;
+ const gate=new Promise<void>(resolve=>{release=resolve;}),entered=new Promise<void>(resolve=>{started=resolve;});
+ await page.route('**/api/v1/scenarios',async route=>{
+  if(route.request().method()!=='POST'){await route.continue();return;}
+  const response=await route.fetch();started();await gate;await route.fulfill({response});
+ });
+ try{
+  await page.getByRole('region',{name:'Драфт Live-карты',exact:true}).getByRole('button',{name:'Сохранить карту',exact:true}).click();
+  await entered;
+  await expect(page.getByRole('region',{name:'Драфт Live-карты',exact:true}).getByText('Восстановление после перезагрузки недоступно в этой вкладке. Дождитесь подтверждения сохранения перед закрытием страницы.',{exact:true})).toBeVisible();
+ }finally{release();}
+ await expect(page).toHaveURL(/\/scenarios\/[a-f0-9-]+\/draft\?from=live$/);
+ const id=page.url().match(/\/scenarios\/([^/]+)/)![1]!;
+ expect((await new ScenarioRepository(database.db).get(ownerId,id))!.input.draft!.assignments).toEqual(assignments);
+ expect((await sql`SELECT id FROM scenarios`.execute(database.db)).rows).toHaveLength(1);
 });
