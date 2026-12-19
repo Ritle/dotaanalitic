@@ -1,0 +1,20 @@
+{
+  "format": "h2-first-hour-check-scheduled-v1",
+  "scheduledAt": "2026-12-19T22:54:13.366961+00:00",
+  "sourceSha256": "911cbd936bc6d48b49d8ea74124aa92c55dc3326045f69bc06e9f795aafb1172",
+  "timer": {
+    "next": 1797724200000000,
+    "left": 1797724200000000,
+    "last": 0,
+    "passed": 0,
+    "unit": "dota-h2-first-cycle-check.timer",
+    "activates": "dota-h2-first-cycle-check.service"
+  },
+  "cycleState": "waiting",
+  "output": "/var/lib/dota-h2-check/first-cycle.json",
+  "persistentTimer": true,
+  "transientUnit": true,
+  "scheduledFor": "2026-12-19T23:50:00.000Z",
+  "firstPollSha256": "98acdd2cd3d509fe2f8c4b64ae09efd240b7af684c0cbed8de12b9c43f54f138",
+  "cycleAccepted": false
+}
