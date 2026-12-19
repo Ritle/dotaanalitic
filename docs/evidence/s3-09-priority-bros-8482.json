@@ -1,0 +1,103 @@
+{
+  "version": 1,
+  "parentSha": "8ea3ddf17fcd7ae18482569e9af556ecdb324110c27263e667bc72c1a5654fb6",
+  "reviewedAt": "2026-12-19T15:39:00.041Z",
+  "source": [
+    {
+      "account": "222983091",
+      "maps": 1,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "😀👀😀👀😀👀😀👀",
+      "openDotaSha": "f8fa9958ed67f724b38201b74bab99c24643d2ae5e488bb8a33cd09c22a8b76b",
+      "stratz": null,
+      "stratzObservationSha": "c58bb8c050b76c5d1bd9c1d6c078ce416b501431736c3feeac8b9fb6bc08a4d8",
+      "basis": "Spectral Stats lists OFC.Naruto under OSESNOS FC. The OpenDota receipt places this Steam32 on Tiny for The Bros on this map only.",
+      "links": [
+        "https://stats.ru.spectral.gg/lrg2/?league=dreamleague_s30_quali&mod=participants-players",
+        "https://dota2protracker.com/series/1153671",
+        "https://dota2protracker.com/matches/9040938853"
+      ],
+      "positions": [
+        {
+          "map": "9040938853",
+          "slot": 128,
+          "team": "9866035",
+          "hero": "Tiny"
+        }
+      ]
+    },
+    {
+      "account": "1063987281",
+      "maps": 1,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "ShakaBoss",
+      "openDotaSha": "3dac3e9b109afa7f191e08986f740ce8a778b9ade9ff9f395613c1a437652888",
+      "stratz": null,
+      "stratzObservationSha": "818a2b43b3322948ca3377d6120ae3f27b8a902ff2357f8bb34a480bc03ffbd4",
+      "basis": "Spectral Stats lists TB.kick/cabroboss. The OpenDota receipt places this Steam32 on Ember Spirit for The Bros.",
+      "links": [
+        "https://stats.ru.spectral.gg/lrg2/?league=dreamleague_s30_quali&mod=participants-players",
+        "https://dota2protracker.com/series/1153671",
+        "https://dota2protracker.com/matches/9040938853"
+      ],
+      "positions": [
+        {
+          "map": "9040938853",
+          "slot": 129,
+          "team": "9866035",
+          "hero": "Ember Spirit"
+        }
+      ]
+    },
+    {
+      "account": "334637539",
+      "maps": 1,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "xopeth",
+      "openDotaSha": "f73fee6b7edea4868c2acd1737deb52f941b33ee18a5c7afd4fa2048e120167e",
+      "stratz": null,
+      "stratzObservationSha": "4c8e6424159d8493f596cb10b21aeb2b54c0e8a3b3da1094afc5fac868bf07e6",
+      "basis": "Spectral Stats lists TB.kintegka eres tu ?. The OpenDota receipt places this Steam32 on Winter Wyvern for The Bros.",
+      "links": [
+        "https://stats.ru.spectral.gg/lrg2/?league=dreamleague_s30_quali&mod=participants-players",
+        "https://dota2protracker.com/series/1153671",
+        "https://dota2protracker.com/matches/9040938853"
+      ],
+      "positions": [
+        {
+          "map": "9040938853",
+          "slot": 130,
+          "team": "9866035",
+          "hero": "Winter Wyvern"
+        }
+      ]
+    },
+    {
+      "account": "856901739",
+      "maps": 1,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "Yuki",
+      "openDotaSha": "09563b303d9c8626bba60d6d962b921b955bc46b5153359b62a892aa0ec82b57",
+      "stratz": null,
+      "stratzObservationSha": "04d44830b1f4fdf278b424b1f42a9d59b6dad3b5a16cd012f45f43efa958de56",
+      "basis": "Spectral Stats lists OFC.Kai under OSESNOS FC. The OpenDota receipt places this Steam32 on Dark Seer for The Bros on this map only.",
+      "links": [
+        "https://stats.ru.spectral.gg/lrg2/?league=dreamleague_s30_quali&mod=participants-players",
+        "https://dota2protracker.com/series/1153671",
+        "https://dota2protracker.com/matches/9040938853"
+      ],
+      "positions": [
+        {
+          "map": "9040938853",
+          "slot": 132,
+          "team": "9866035",
+          "hero": "Dark Seer"
+        }
+      ]
+    }
+  ]
+}

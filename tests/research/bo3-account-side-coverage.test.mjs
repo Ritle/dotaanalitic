@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {summarizeSides} from '../../tools/research/bo3-vps/account-side-coverage.mjs';
-import {selection} from '../../tools/research/bo3-vps/priority-accounts-8482.mjs';
+import {checkMapReceipts,selection} from '../../tools/research/bo3-vps/priority-accounts-8482.mjs';
 
 function example(map,swap=false) {
   return Array.from({length:10},(_,i)=>{
@@ -63,4 +63,29 @@ test('CDUB review follows the two accounts that exchange Dire slots across maps'
   const order=map=>rows.filter(r=>r.map===map).sort((a,b)=>a.slot-b.slot).map(r=>r.account);
   assert.deepEqual(order('9042361915'),['167291622','70540189','83871693','250375405']);
   assert.deepEqual(order('9042407280'),['70540189','167291622','83871693','250375405']);
+});
+
+test('The Bros review keeps the existing Dire slot 131 outside the batch',async()=>{
+  const group=await selection('bros');
+  assert(group.reviewedAt>(await selection('cdub')).reviewedAt);
+  const rows=group.source.flatMap(s=>s.positions.map(p=>({...p,account:s.account})));
+  assert(rows.every(r=>r.map==='9040938853' && r.team==='9866035'));
+  assert.deepEqual(rows.map(r=>[r.slot,r.account,r.hero]),[
+    [128,'222983091','Tiny'],[129,'1063987281','Ember Spirit'],
+    [130,'334637539','Winter Wyvern'],[132,'856901739','Dark Seer']
+  ]);
+});
+
+test('every receipt must agree on team, hero and unique slot for both sides',()=>{
+  const rows=[{map:'7',slot:1,account:'21',team:'8',hero:'Tiny'},
+    {map:'7',slot:128,account:'22',team:'9',hero:'Puck'}];
+  const players=rows.map(({slot,account,hero})=>({slot:String(slot),account,hero})).reverse();
+  const record={map:'7',sourceMap:'7',accepted:true,radiant:'8',dire:'9',players};
+  checkMapReceipts(rows,[record,record]);
+  assert.throws(()=>checkMapReceipts(rows,[]));
+  for(const delta of [{sourceMap:'8'},{accepted:false},{dire:'8'},{radiant:null},{players:[]},
+    {players:[...players,{...players[0],slot:'129'}]},{players:[...players,{...players[1],account:'23'}]},
+    {players:[players[0],{...players[1],hero:'Puck'}]}]) {
+    assert.throws(()=>checkMapReceipts(rows,[record,{...record,...delta}]),/mismatch/);
+  }
 });

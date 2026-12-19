@@ -15,7 +15,8 @@ const selections=[
   {key:'followup',file:'followup',sha:followupSha},
   {key:'qualifiers',file:'qualifiers',sha:'fc28180ba2c503c1a1dc88ba1f7d527df038983540aa46287c08337731be7ac3',complete:true},
   {key:'asia',file:'asia',sha:'4abe332f17d2628ddf10dd80affa9127f90b67136931735903b3ef08d5e35ee4',complete:true},
-  {key:'cdub',file:'cdub',sha:'8ea3ddf17fcd7ae18482569e9af556ecdb324110c27263e667bc72c1a5654fb6',complete:true}
+  {key:'cdub',file:'cdub',sha:'8ea3ddf17fcd7ae18482569e9af556ecdb324110c27263e667bc72c1a5654fb6',complete:true},
+  {key:'bros',file:'bros',sha:'5e0e979014c7033ebcabe21f8d46de77f683fbf387cdce410d237e5b96967bd2',complete:true,verifyMap:true}
 ];
 
 // A numeric profile identifies only its own account. Never join two accounts by display name.
@@ -106,6 +107,21 @@ export function checkPositions(source,rows) {
   assert.deepEqual(actual.sort(compare),expected.sort(compare),'reviewed positions changed');
 }
 
+// A tournament directory can show a different team. Check each original map instead.
+export function checkMapReceipts(rows,receipts) {
+  const byMap=Map.groupBy(receipts,r=>r.map);
+  for(const {map,slot,account,team,hero} of rows) {
+    const records=byMap.get(map);
+    assert(records?.length && hero && (slot>=0 && slot<=4 || slot>=128 && slot<=132),'missing map evidence');
+    for(const r of records) {
+      const side=slot<5?'radiant':'dire';
+      assert(r.accepted && r.sourceMap===map && r[side]===team,'map or team mismatch');
+      const players=r.players.filter(p=>p.slot===String(slot) || p.account===account);
+      assert.deepEqual(players,[{slot:String(slot),account,hero}],'map player or hero mismatch');
+    }
+  }
+}
+
 // This batch is intended to close every gap on each of its maps, including shared maps.
 export function checkCompleteMaps(rows,counts,done) {
   const byMap=Map.groupBy(rows,row=>row.map);
@@ -120,7 +136,7 @@ export function checkCompleteMaps(rows,counts,done) {
 export async function runReview(db,dir,approval=null,scope=false) {
   const {source,prepared,reviewSha}=await prepareReviews(dir,scope);
   const followup=reviewSha!==selectionSha;
-  const requireComplete=selections.find(item=>item.sha===reviewSha).complete;
+  const {complete:requireComplete,verifyMap}=selections.find(item=>item.sha===reviewSha);
   const accounts=prepared.map(p=>p.accounts[0].accountId);
   const result=await db.transaction().setIsolationLevel('serializable').execute(async tx=>{
     if(approval===null)await sql`SET TRANSACTION READ ONLY`.execute(tx);
@@ -151,6 +167,17 @@ export async function runReview(db,dir,approval=null,scope=false) {
     const rows=followup?observed.rows:observed.rows.map(({team,hero,...row})=>row);
     const done=checkScope(source,plans,rows);
     if(followup)checkPositions(source,rows);
+    if(verifyMap) {
+      const ids=[...new Set(rows.map(r=>r.map))];
+      const receipts=await sql`SELECT canonical_match_id AS map,status='accepted' AS accepted,
+          source_payload->>'match_id' AS "sourceMap",source_payload->>'radiant_team_id' AS radiant,
+          source_payload->>'dire_team_id' AS dire,
+          (SELECT jsonb_agg(jsonb_build_object('slot',p->>'player_slot','account',p->>'account_id',
+            'hero',h.localized_name)) FROM jsonb_array_elements(source_payload->'players') p
+            LEFT JOIN heroes h ON h.id::text=p->>'hero_id') AS players
+        FROM provider_ingest_receipts WHERE canonical_match_id=ANY(${ids}::bigint[]) AND provider='opendota'`.execute(tx);
+      checkMapReceipts(rows,receipts.rows);
+    }
     const checkMaps=async complete=>{
       if(!requireComplete)return;
       const ids=[...new Set(rows.map(r=>r.map))];
