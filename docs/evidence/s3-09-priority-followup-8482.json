@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "parentSha": "c0ea29e04877e6d837f3bd89f21f4f22bc08a9717cfaf23b56ef88fad81250a9",
+  "reviewedAt": "2026-12-19T14:35:30.575Z",
+  "source": [
+    {
+      "account": "103812784",
+      "maps": 9,
+      "singleGaps": 8,
+      "decision": "separate_account",
+      "openDota": "ImmortalFaith",
+      "openDotaSha": "323b24d3445a3b7ab53984aa17fa4ae50b031239789dee47eb6553f55b6c0b31",
+      "stratz": null,
+      "stratzObservationSha": "09b2cb93addc558bfb081d801a1834b739af63661f828d3638002ae85b0165c9",
+      "basis": "MOUZ player results, all six series dates and opponents, numeric match history against Aurora and Zero Tenacity",
+      "links": [
+        "https://liquipedia.net/dota2/ImmortalFaith/Results",
+        "https://dltv.org/players/immortalfaith/matches",
+        "https://trito.to/dota2/players/steam-103812784"
+      ],
+      "positions": [
+        {
+          "map": "8096674843",
+          "slot": 128,
+          "team": "9338413",
+          "hero": "Clockwerk"
+        },
+        {
+          "map": "8169168507",
+          "slot": 132,
+          "team": "9338413",
+          "hero": "Io"
+        },
+        {
+          "map": "8175424964",
+          "slot": 132,
+          "team": "9338413",
+          "hero": "Warlock"
+        },
+        {
+          "map": "8175514043",
+          "slot": 4,
+          "team": "9338413",
+          "hero": "Enchantress"
+        },
+        {
+          "map": "8204141419",
+          "slot": 4,
+          "team": "9338413",
+          "hero": "Shadow Shaman"
+        },
+        {
+          "map": "8494659393",
+          "slot": 0,
+          "team": "9338413",
+          "hero": "Techies"
+        },
+        {
+          "map": "8494785261",
+          "slot": 0,
+          "team": "9338413",
+          "hero": "Shadow Demon"
+        },
+        {
+          "map": "8719206511",
+          "slot": 131,
+          "team": "9338413",
+          "hero": "Techies"
+        },
+        {
+          "map": "8719282248",
+          "slot": 3,
+          "team": "9338413",
+          "hero": "Clockwerk"
+        }
+      ]
+    },
+    {
+      "account": "997587648",
+      "maps": 6,
+      "singleGaps": 3,
+      "decision": "separate_account",
+      "openDota": "Malin",
+      "openDotaSha": "1f501efc90c962bb998254a5fd274fe6f2ef725bd5e56ac9201a040a7a3b408a",
+      "stratz": null,
+      "stratzObservationSha": "904290a391e3a08890edc84a90a483ea6bb0de41c18a635df5538f20545ec248",
+      "basis": "Numeric Pasika UA profile and both heroes against Zero Tenacity. No organization assigned to the four other maps.",
+      "links": [
+        "https://trito.to/dota2/players/steam-997587648"
+      ],
+      "positions": [
+        {
+          "map": "8646576759",
+          "slot": 1,
+          "team": null,
+          "hero": "Void Spirit"
+        },
+        {
+          "map": "8649048004",
+          "slot": 0,
+          "team": null,
+          "hero": "Slardar"
+        },
+        {
+          "map": "8649133389",
+          "slot": 0,
+          "team": null,
+          "hero": "Slardar"
+        },
+        {
+          "map": "8649226240",
+          "slot": 130,
+          "team": null,
+          "hero": "Void Spirit"
+        },
+        {
+          "map": "8650276696",
+          "slot": 128,
+          "team": "10020033",
+          "hero": "Ember Spirit"
+        },
+        {
+          "map": "8650393600",
+          "slot": 1,
+          "team": "10020033",
+          "hero": "Void Spirit"
+        }
+      ]
+    },
+    {
+      "account": "1433323770",
+      "maps": 3,
+      "singleGaps": 3,
+      "decision": "separate_account",
+      "openDota": "林ﻡ",
+      "openDotaSha": "805a5cbeee46744bac2be635d7ec88d3aaaa67738701b35d507f389d26ba915d",
+      "stratz": null,
+      "stratzObservationSha": "213f80c15c16fa329537b6e3346b6dd42fd437b7941d68afb3b48d80827870cd",
+      "basis": "D2PT numeric profile and Clown Crew roster",
+      "links": [
+        "https://dota2protracker.com/player/%E6%9E%97%EF%BB%A1",
+        "https://dota2protracker.com/teams/clown-crew-10108600"
+      ],
+      "positions": [
+        {
+          "map": "8771661539",
+          "slot": 2,
+          "team": "10108600",
+          "hero": "Ember Spirit"
+        },
+        {
+          "map": "8771720467",
+          "slot": 2,
+          "team": "10108600",
+          "hero": "Brewmaster"
+        },
+        {
+          "map": "8771808831",
+          "slot": 2,
+          "team": "10108600",
+          "hero": "Ember Spirit"
+        }
+      ]
+    },
+    {
+      "account": "115296681",
+      "maps": 2,
+      "singleGaps": 2,
+      "decision": "separate_account",
+      "openDota": "aura farming",
+      "openDotaSha": "d90514793b6ffe30ffa2995b089fe5f9c067110d5edc2b25ec020c880e28f47f",
+      "stratz": null,
+      "stratzObservationSha": "91853b5be0fd61f01e822ecad3f7592dccbe04c066dbb04df57fa1a31d4897ff",
+      "basis": "Both map IDs and Crystal Maiden alias on Team by_Owl. Keep only the display name.",
+      "links": [
+        "https://dotascore.org/matches/by-owl-team-1wsl-vs-korb3n-team-1wsl-1win-streamers-league-3-2026-10-14-2023"
+      ],
+      "positions": [
+        {
+          "map": "9045134920",
+          "slot": 4,
+          "team": "10183170",
+          "hero": "Crystal Maiden"
+        },
+        {
+          "map": "9045222694",
+          "slot": 4,
+          "team": "10183170",
+          "hero": "Crystal Maiden"
+        }
+      ]
+    },
+    {
+      "account": "893135754",
+      "maps": 2,
+      "singleGaps": 2,
+      "decision": "separate_account",
+      "openDota": "111",
+      "openDotaSha": "b2c0a1105ae798d4e9d9b0fe3dc793022276a7e98063d25fb4b0d52beb03a642",
+      "stratz": null,
+      "stratzObservationSha": "84d4b7918921e012cbb0ce6d4cdde149bca095a4c616846530ca8675d769d5d5",
+      "basis": "Numeric profile and both heroes against South America Rejects",
+      "links": [
+        "https://trito.to/dota2/players/steam-893135754"
+      ],
+      "positions": [
+        {
+          "map": "8781904566",
+          "slot": 128,
+          "team": "8680909",
+          "hero": "Alchemist"
+        },
+        {
+          "map": "8781981503",
+          "slot": 128,
+          "team": "8680909",
+          "hero": "Faceless Void"
+        }
+      ]
+    },
+    {
+      "account": "910028605",
+      "maps": 2,
+      "singleGaps": 2,
+      "decision": "separate_account",
+      "openDota": "Drug-free policy",
+      "openDotaSha": "a6de48fad08e3ab6059117447ac0924de4ef67f82048a0479803e7569aa1a92c",
+      "stratz": "Moonlight",
+      "stratzObservationSha": "79fe4d4b08a292a65fa17a65b3dd383500933a239d47f58439345f72877d3436",
+      "basis": "STRATZ numeric profile and DreamLeague 27 match roster. No inference from current team.",
+      "links": [
+        "https://www.offstage.gg/dota2/matches/yakult-brothers-vs-passion-ua-2-2025-12-15"
+      ],
+      "positions": [
+        {
+          "map": "8606298412",
+          "slot": 0,
+          "team": "9247798",
+          "hero": "Pangolier"
+        },
+        {
+          "map": "8606379791",
+          "slot": 0,
+          "team": "9247798",
+          "hero": "Viper"
+        }
+      ]
+    },
+    {
+      "account": "122797059",
+      "maps": 1,
+      "singleGaps": 1,
+      "decision": "hold",
+      "openDota": "Puneet Sufferingstar",
+      "openDotaSha": "4cea91e61a58ed68cba103db8600c5622e8676cf5e06a3dac56f76d54ce6eee1",
+      "stratz": null,
+      "stratzObservationSha": "fbbd2ea3f1ff77669f579a7fdd5e4076655a2e45e9b1f41cd4daeb13b6535979",
+      "basis": "Veroja match lists Pota2. Different profile name and another numeric account for Pota2. No verified link.",
+      "links": [
+        "https://bo3.gg/ru/dota2/matches/veroja-vs-myth-avenue-gaming-dota2-07-01-2026/map-1",
+        "https://www.dotabuff.com/players/1108169941"
+      ],
+      "positions": [
+        {
+          "map": "8638799999",
+          "slot": 1,
+          "team": "9865903",
+          "hero": "Ember Spirit"
+        }
+      ]
+    }
+  ]
+}

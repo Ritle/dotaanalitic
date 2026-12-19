@@ -9,6 +9,7 @@ import {recoverBatch,scan} from './recover-slots-8482.mjs';
 
 const digest=x=>sha(JSON.stringify(x));
 const selectionSha='c0ea29e04877e6d837f3bd89f21f4f22bc08a9717cfaf23b56ef88fad81250a9';
+const followupSha='344a91343655a3ef5afe52fe78fc6b2045289e58288dbf852c417089982698b5';
 
 // A numeric profile identifies only its own account. Never join two accounts by display name.
 export function profileReview(entry,observation,role,reviewedAt) {
@@ -28,10 +29,18 @@ export function profileReview(entry,observation,role,reviewedAt) {
   return prepareCurrentProfile(capture,digest(capture),{accountIds:[accountId],reviewedAt}).review;
 }
 
-export async function prepareReviews(dir) {
+export async function selection(followup=false) {
   const doc=JSON.parse(await readFile(new URL('../../../docs/evidence/s3-09-priority-accounts-8482.json',import.meta.url)));
   assert.equal(digest(doc),selectionSha);
-  const {source,reviewedAt}=doc;
+  if(!followup)return doc;
+  const next=JSON.parse(await readFile(new URL('../../../docs/evidence/s3-09-priority-followup-8482.json',import.meta.url)));
+  assert.equal(digest(next),followupSha);
+  assert.equal(next.parentSha,selectionSha);
+  return next;
+}
+
+export async function prepareReviews(dir,followup=false) {
+  const {source,reviewedAt}=await selection(followup);
   const read=async name=>JSON.parse(await readFile(join(dir,name+'.json')));
   const registry=await read('lookup13-pro');
   const {reviews}=historyAccountReviews(registry,source.map(s=>s.account),reviewedAt);
@@ -64,8 +73,17 @@ export function checkScope(source,plans,rows) {
   return done;
 }
 
-export async function runReview(db,dir,approval=null) {
-  const {source,prepared}=await prepareReviews(dir);
+// Guard the reviewed maps even when aggregate counts have not changed.
+export function checkPositions(source,rows) {
+  const expected=source.filter(s=>s.decision==='separate_account')
+    .flatMap(s=>s.positions.map(p=>({account:s.account,...p})));
+  const actual=rows.map(({account,map,slot,team,hero})=>({account,map,slot,team,hero}));
+  const compare=(a,b)=>a.map.localeCompare(b.map)||a.slot-b.slot;
+  assert.deepEqual(actual.sort(compare),expected.sort(compare),'reviewed positions changed');
+}
+
+export async function runReview(db,dir,approval=null,followup=false) {
+  const {source,prepared}=await prepareReviews(dir,followup);
   const accounts=prepared.map(p=>p.accounts[0].accountId);
   const result=await db.transaction().setIsolationLevel('serializable').execute(async tx=>{
     if(approval===null)await sql`SET TRANSACTION READ ONLY`.execute(tx);
@@ -82,17 +100,21 @@ export async function runReview(db,dir,approval=null) {
     assert(schema.rows[0].ready,'migration 103 required before identity review');
     const provision=new IdentityProvisioner(tx),plans=[];
     for(const review of prepared)plans.push(await provision.preview(review));
-    const {rows}=await sql`SELECT mp.match_id AS map,mp.player_slot AS slot,mp.player_id AS player,
+    const observed=await sql`SELECT mp.match_id AS map,mp.player_slot AS slot,mp.player_id AS player,
       mp.source_account_id::text AS account,m.data_revision AS revision,
       (m.is_pro IS TRUE AND m.detail_status='complete' AND m.ingest_state='accepted' AND NOT EXISTS
         (SELECT 1 FROM training_dataset_maps d WHERE d.match_id=m.id)) AS ready,
       (SELECT count(*)=10 AND count(DISTINCT p.player_id)=9 FROM match_players p WHERE p.match_id=m.id) AS single,
       (SELECT jsonb_agg(jsonb_build_array(r.id::text,r.payload_sha256) ORDER BY r.id)
-        FROM provider_ingest_receipts r WHERE r.canonical_match_id=m.id AND r.provider='opendota') AS receipts
+        FROM provider_ingest_receipts r WHERE r.canonical_match_id=m.id AND r.provider='opendota') AS receipts,
+      t.opendota_team_id::text AS team,h.localized_name AS hero
       FROM match_players mp JOIN matches m ON mp.match_id=m.id
+      LEFT JOIN teams t ON t.id=mp.team_id LEFT JOIN heroes h ON h.id=mp.hero_id
       WHERE mp.source_account_id::text=ANY(${accounts}::text[]) ORDER BY mp.match_id,mp.player_slot`.execute(tx);
+    const rows=followup?observed.rows:observed.rows.map(({team,hero,...row})=>row);
     const done=checkScope(source,plans,rows);
-    const fingerprint=digest({selectionSha,plans:plans.map(p=>p.fingerprint),rows});
+    if(followup)checkPositions(source,rows);
+    const fingerprint=digest({selectionSha:followup?followupSha:selectionSha,plans:plans.map(p=>p.fingerprint),rows});
     const summary={fingerprint,accounts:accounts.length,slots:rows.length,created:0,changed:0};
     if(done || approval===null)return {...summary,status:done?'already_applied':'ready'};
     assert.equal(fingerprint,approval,'stale review');
@@ -123,11 +145,11 @@ export async function runReview(db,dir,approval=null) {
 
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [mode,dir,approval]=process.argv.slice(2);
-  assert((mode==='check' && process.argv.length===4) ||
-    (mode==='apply' && process.argv.length===5 && /^[a-f0-9]{64}$/.test(approval)));
+  assert((['check','followup-check'].includes(mode) && process.argv.length===4) ||
+    (['apply','followup-apply'].includes(mode) && process.argv.length===5 && /^[a-f0-9]{64}$/.test(approval)));
   const url=new URL(process.env.DATABASE_URL);
   assert(url.hostname==='127.0.0.1' && url.port==='55440' && !url.search);
   const db=createDatabase(url.href);
-  try {console.log(JSON.stringify(await runReview(db,dir,approval)));}
+  try {console.log(JSON.stringify(await runReview(db,dir,approval,mode.startsWith('followup-'))));}
   finally {await db.destroy();}
 }

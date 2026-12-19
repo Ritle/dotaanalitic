@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {sha} from '../../tools/research/research-inputs.mjs';
-import {profileReview,checkScope} from '../../tools/research/bo3-vps/priority-accounts-8482.mjs';
+import {profileReview,checkScope,checkPositions,selection} from '../../tools/research/bo3-vps/priority-accounts-8482.mjs';
 
 function example() {
   const account='101',fetchedAt='2026-01-01T00:00:00.000Z';
@@ -62,4 +62,30 @@ test('review covers each priority account exactly once and does not expand beyon
     review.filter(r=>r.singleGaps).map(({status,...r})=>r));
   assert.deepEqual(source.filter(s=>s.decision==='hold').map(s=>s.account),
     ['103812784','1433323770','115296681','893135754']);
+});
+
+test('supplement keeps the original holds intact and reuses the same provider captures',async()=>{
+  const original=await selection(),next=await selection(true);
+  assert(next.reviewedAt>original.reviewedAt);
+  for(const entry of original.source.filter(s=>s.decision==='hold')) {
+    const {basis,links,positions,decision,...same}=next.source.find(s=>s.account===entry.account);
+    assert.deepEqual({...same,decision:'hold'},entry);
+  }
+  assert.deepEqual(next.source.filter(s=>s.decision==='hold').map(s=>s.account),['122797059']);
+  const selected=next.source.filter(s=>s.decision==='separate_account');
+  assert.equal(selected.length,6);
+  assert.equal(new Set(selected.flatMap(s=>s.positions.map(p=>p.map))).size,24);
+  for(const s of selected)assert.equal(s.positions.length,s.maps);
+});
+
+test('equal counts cannot hide a swapped account, map, slot, team or hero',()=>{
+  const positions=[{map:'7',slot:128,team:'20',hero:'Io'},{map:'8',slot:0,team:null,hero:'Puck'}];
+  const source=[{account:'1',decision:'separate_account',positions},{account:'2',decision:'hold',positions}];
+  const rows=positions.map(p=>({account:'1',...p}));
+  checkPositions(source,[rows[1],rows[0]]);
+  for(const change of [{account:'2'},{map:'6'},{slot:1},{team:null},{hero:'Puck'}]) {
+    assert.throws(()=>checkPositions(source,[{...rows[0],...change},rows[1]]),/reviewed positions changed/);
+  }
+  assert.throws(()=>checkPositions(source,[rows[0],rows[0]]));
+  assert.throws(()=>checkPositions(source,[...rows,{...rows[0],account:'2'}]));
 });
