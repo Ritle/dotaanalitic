@@ -1,0 +1,89 @@
+{
+  "purpose": "account_history_discovery_only",
+  "accountId": "428953965",
+  "teamId": "10185617",
+  "source": "https://api.opendota.com/api/explorer",
+  "query": "SELECT m.match_id::text AS map,m.leagueid::text AS league,l.name,l.tier,m.start_time,m.series_id::text AS series,p.player_slot,CASE WHEN p.player_slot<5 THEN m.radiant_team_id ELSE m.dire_team_id END::text AS team FROM player_matches p JOIN matches m ON m.match_id=p.match_id LEFT JOIN leagues l ON l.leagueid=m.leagueid WHERE p.account_id=428953965 AND m.leagueid>0 AND m.lobby_type=1 AND m.duration>0 AND m.radiant_win IS NOT NULL AND p.player_slot IN (0,1,2,3,4,128,129,130,131,132) AND m.start_time+m.duration<extract(epoch from now()) ORDER BY m.match_id LIMIT 500",
+  "fetchedAt": "2026-12-19T12:37:29.201Z",
+  "sha256": "d935a5bae99cb55a0ac8daacb3aed0874d8acd5c68a7b1c1d66ffcfbd4d91e9e",
+  "groups": [
+    {
+      "leagueId": "20406",
+      "sourceSeriesId": "1153808",
+      "matchIds": [
+        "9041676066",
+        "9041817840",
+        "9041940952"
+      ]
+    },
+    {
+      "leagueId": "20406",
+      "sourceSeriesId": "1154160",
+      "matchIds": [
+        "9043086319",
+        "9043188001"
+      ]
+    },
+    {
+      "leagueId": "20406",
+      "sourceSeriesId": "1154930",
+      "matchIds": [
+        "9046062021",
+        "9046143590",
+        "9046267088"
+      ]
+    },
+    {
+      "leagueId": "20406",
+      "sourceSeriesId": "1155319",
+      "matchIds": [
+        "9047735107",
+        "9047812728"
+      ]
+    },
+    {
+      "leagueId": "20406",
+      "sourceSeriesId": "1155722",
+      "matchIds": [
+        "9048916911",
+        "9049003291",
+        "9049087000"
+      ]
+    },
+    {
+      "leagueId": "20406",
+      "sourceSeriesId": "1156544",
+      "matchIds": [
+        "9051296105",
+        "9051420742",
+        "9051544982",
+        "9051664847",
+        "9051776535"
+      ]
+    },
+    {
+      "leagueId": "20667",
+      "sourceSeriesId": "1179875",
+      "matchIds": [
+        "9150338705",
+        "9150483359"
+      ]
+    },
+    {
+      "leagueId": "20667",
+      "sourceSeriesId": "1180038",
+      "matchIds": [
+        "9151856665"
+      ]
+    },
+    {
+      "leagueId": "20667",
+      "sourceSeriesId": "1180051",
+      "matchIds": [
+        "9151900019",
+        "9152025410",
+        "9152161865"
+      ]
+    }
+  ]
+}
