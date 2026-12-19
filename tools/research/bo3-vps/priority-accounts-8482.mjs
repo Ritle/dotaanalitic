@@ -1,0 +1,133 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {createDatabase,IdentityProvisioner,observeLocalAccountEvidence,sql} from '../../../packages/db/dist/index.js';
+import {historyAccountReviews,prepareCurrentProfile} from '../../../packages/ingestion/dist/index.js';
+import {sha} from '../research-inputs.mjs';
+import {recoverBatch,scan} from './recover-slots-8482.mjs';
+
+const digest=x=>sha(JSON.stringify(x));
+const selectionSha='c0ea29e04877e6d837f3bd89f21f4f22bc08a9717cfaf23b56ef88fad81250a9';
+
+// A numeric profile identifies only its own account. Never join two accounts by display name.
+export function profileReview(entry,observation,role,reviewedAt) {
+  const accountId=entry.account;
+  assert.equal(sha(observation.rawBody),entry.openDotaSha);
+  assert.equal(observation.source.payloadSha256,entry.openDotaSha);
+  assert.equal(digest(role),entry.stratzObservationSha);
+  assert.equal(role.sourceKey,'stratz:player:'+accountId);
+  assert.equal(role.provider,'stratz');
+  assert(role.players.length<=1 && role.fetchedAt<=reviewedAt);
+  const name=role.players[0]?.name??null;
+  assert.equal(name,entry.stratz);
+  const profile=JSON.parse(observation.rawBody).profile;
+  assert.equal(profile.name?.trim()||profile.personaname?.trim(),entry.openDota);
+  const capture={schemaVersion:1,mode:'current_profile_capture',accountId,observation,
+    ...(name?{stratzProfile:role}:{})};
+  return prepareCurrentProfile(capture,digest(capture),{accountIds:[accountId],reviewedAt}).review;
+}
+
+export async function prepareReviews(dir) {
+  const doc=JSON.parse(await readFile(new URL('../../../docs/evidence/s3-09-priority-accounts-8482.json',import.meta.url)));
+  assert.equal(digest(doc),selectionSha);
+  const {source,reviewedAt}=doc;
+  const read=async name=>JSON.parse(await readFile(join(dir,name+'.json')));
+  const registry=await read('lookup13-pro');
+  const {reviews}=historyAccountReviews(registry,source.map(s=>s.account),reviewedAt);
+  const prepared=[];
+  for(const entry of source) {
+    const id=entry.account;
+    const directory=reviews.find(r=>r.accounts[0].accountId===id);
+    const review=directory??profileReview(entry,await read('lookup13-'+id),await read('stratz13-'+id),reviewedAt);
+    assert.equal(review.accounts[0].alias,entry.stratz??entry.openDota);
+    assert.equal(review.source.payloadSha256,entry.openDotaSha);
+    if(entry.decision==='separate_account')prepared.push(review);
+  }
+  return {source,prepared};
+}
+
+export function checkScope(source,plans,rows) {
+  const selected=source.filter(s=>s.decision==='separate_account');
+  const accounts=selected.map(s=>s.account);
+  assert(accounts.length && new Set(accounts).size===accounts.length);
+  assert.deepEqual(plans.map(p=>p.rows[0].accountId),accounts);
+  const done=plans.every(p=>p.status==='already_applied');
+  assert(done || plans.every(p=>p.status==='ready' && p.rows[0].action==='create'),'existing claim or partial batch');
+  assert.equal(rows.length,selected.reduce((sum,s)=>sum+s.maps,0));
+  for(const [i,s] of selected.entries()) {
+    const matches=rows.filter(r=>r.account===s.account);
+    assert(matches.length===s.maps && new Set(matches.map(r=>r.map)).size===s.maps);
+    assert(matches.every(r=>r.ready && (done?r.player===plans[i].rows[0].playerId:r.player===null)),'ineligible or occupied slot');
+    if(!done)assert.equal(matches.filter(r=>r.single).length,s.singleGaps);
+  }
+  return done;
+}
+
+export async function runReview(db,dir,approval=null) {
+  const {source,prepared}=await prepareReviews(dir);
+  const accounts=prepared.map(p=>p.accounts[0].accountId);
+  const result=await db.transaction().setIsolationLevel('serializable').execute(async tx=>{
+    if(approval===null)await sql`SET TRANSACTION READ ONLY`.execute(tx);
+    else {
+      await sql`SET LOCAL lock_timeout='3s'`.execute(tx);
+      await sql`LOCK TABLE teams,players,player_external_accounts,player_account_evidence,player_alias_history,
+        matches,match_players IN SHARE ROW EXCLUSIVE MODE`.execute(tx);
+      await sql`LOCK TABLE provider_ingest_receipts,training_dataset_maps IN SHARE MODE`.execute(tx);
+    }
+    // Detect a pre-103 operator DB before making any identity or map changes.
+    const schema=await sql`SELECT to_regprocedure('public.observe_local_account_evidence()') IS NOT NULL
+      AND to_regclass('public.account_evidence_local_receipts') IS NOT NULL
+      AND to_regprocedure('public.account_evidence_database_key()') IS NOT NULL AS ready`.execute(tx);
+    assert(schema.rows[0].ready,'migration 103 required before identity review');
+    const provision=new IdentityProvisioner(tx),plans=[];
+    for(const review of prepared)plans.push(await provision.preview(review));
+    const {rows}=await sql`SELECT mp.match_id AS map,mp.player_slot AS slot,mp.player_id AS player,
+      mp.source_account_id::text AS account,m.data_revision AS revision,
+      (m.is_pro IS TRUE AND m.detail_status='complete' AND m.ingest_state='accepted' AND NOT EXISTS
+        (SELECT 1 FROM training_dataset_maps d WHERE d.match_id=m.id)) AS ready,
+      (SELECT count(*)=10 AND count(DISTINCT p.player_id)=9 FROM match_players p WHERE p.match_id=m.id) AS single,
+      (SELECT jsonb_agg(jsonb_build_array(r.id::text,r.payload_sha256) ORDER BY r.id)
+        FROM provider_ingest_receipts r WHERE r.canonical_match_id=m.id AND r.provider='opendota') AS receipts
+      FROM match_players mp JOIN matches m ON mp.match_id=m.id
+      WHERE mp.source_account_id::text=ANY(${accounts}::text[]) ORDER BY mp.match_id,mp.player_slot`.execute(tx);
+    const done=checkScope(source,plans,rows);
+    const fingerprint=digest({selectionSha,plans:plans.map(p=>p.fingerprint),rows});
+    const summary={fingerprint,accounts:accounts.length,slots:rows.length,created:0,changed:0};
+    if(done || approval===null)return {...summary,status:done?'already_applied':'ready'};
+    assert.equal(fingerprint,approval,'stale review');
+    for(const review of prepared) {
+      // The registry revision advances after each insert in this transaction.
+      const plan=await provision.preview(review);
+      const applied=await provision.apply(review,plan.fingerprint);
+      assert(applied.playersCreated===1 && applied.accountProofsAdded===1 && applied.aliasesAdded===1);
+    }
+    const batch=await scan(tx,accounts);
+    assert(batch.planDigest && batch.blockedMaps.length===0 && batch.candidates.length===rows.length);
+    const applied=await recoverBatch(tx,batch,batch.planDigest);
+    assert.equal(applied.changed,rows.length);
+    return {...summary,status:'applied',created:accounts.length,changed:applied.changed,
+      revisedMaps:applied.revisedMaps,slotDigest:applied.before};
+  });
+  // The local observation trigger requires a separate transaction after commit.
+  if(approval!==null) {
+    await observeLocalAccountEvidence(db);
+    const receipts=await sql`SELECT count(DISTINCT p.external_account_id)::int AS n
+      FROM player_account_evidence p JOIN account_evidence_local_receipts r ON r.evidence_id=p.id
+      WHERE r.database_key=account_evidence_database_key() AND p.external_account_id=ANY(${accounts}::text[])
+        AND p.link_status='verified' AND r.observed_at>=p.fetched_at`.execute(db);
+    assert.equal(receipts.rows[0].n,accounts.length,'missing post-commit receipts');
+  }
+  return {...result,checkedAt:new Date().toISOString()};
+}
+
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
+  const [mode,dir,approval]=process.argv.slice(2);
+  assert((mode==='check' && process.argv.length===4) ||
+    (mode==='apply' && process.argv.length===5 && /^[a-f0-9]{64}$/.test(approval)));
+  const url=new URL(process.env.DATABASE_URL);
+  assert(url.hostname==='127.0.0.1' && url.port==='55440' && !url.search);
+  const db=createDatabase(url.href);
+  try {console.log(JSON.stringify(await runReview(db,dir,approval)));}
+  finally {await db.destroy();}
+}

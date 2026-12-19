@@ -82,15 +82,15 @@ export function reviewQueue(rows,statuses) {
 }
 
 // The scanner never writes. A separate transaction must reproduce the reviewed plan.
-export async function scan(db) {
-  return db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
-    await sql`SET TRANSACTION READ ONLY`.execute(tx);
+export async function scan(db,onlyAccounts=null) {
+  const read=async tx=>{
     const {rows}=await sql`SELECT mp.match_id AS map,mp.player_slot AS slot,mp.source_account_id::text AS account,
         (SELECT count(*)=10 AND count(DISTINCT p.player_id)=9
           FROM match_players p WHERE p.match_id=mp.match_id) AS "singleGap"
       FROM match_players mp JOIN matches m ON mp.match_id=m.id
       WHERE m.is_pro IS TRUE AND m.detail_status='complete' AND m.ingest_state='accepted'
         AND mp.player_id IS NULL AND mp.source_account_id IS NOT NULL
+        ${onlyAccounts===null?sql``:sql`AND mp.source_account_id::text=ANY(${onlyAccounts}::text[])`}
       ORDER BY mp.match_id,mp.player_slot`.execute(tx);
     const accounts=[...new Set(rows.map(r=>r.account))];
     const evidence=await readAccountEvidence(tx,accounts);
@@ -104,6 +104,11 @@ export async function scan(db) {
     return {checkedAt:new Date().toISOString(),purpose:'review_only',empty:rows.length,
       accounts:accounts.length,verified:owners.size,blockedMaps:[...blockedMaps],review:reviewQueue(rows,statuses),
       planDigest:candidates.length && !blockedMaps.size?digest(candidates):null,candidates};
+  };
+  if(db.isTransaction)return read(db);
+  return db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
+    await sql`SET TRANSACTION READ ONLY`.execute(tx);
+    return read(tx);
   });
 }
 
@@ -139,13 +144,13 @@ export function recoverBatch(db,scan,expected=null) {
 }
 
 async function recoverLinks(db,links,expected,pin=null) {
-  return db.transaction().setIsolationLevel('serializable').execute(async tx=>{
+  const execute=async tx=>{
     await sql`SET LOCAL lock_timeout='3s'`.execute(tx);
     if(expected!==null) {
       await sql`LOCK TABLE player_account_evidence,player_external_accounts,players,provider_ingest_receipts,
         training_dataset_maps IN SHARE MODE`.execute(tx);
       await sql`LOCK TABLE matches,match_players IN SHARE ROW EXCLUSIVE MODE`.execute(tx);
-    } else await sql`SET TRANSACTION READ ONLY`.execute(tx);
+    } else if(!db.isTransaction)await sql`SET TRANSACTION READ ONLY`.execute(tx);
     const plan=await inspect(tx,links),groups=groupUpdates(plan);
     const pending=groups.flatMap(g=>g.changes);
     const before=digest(plan);
@@ -170,7 +175,8 @@ async function recoverLinks(db,links,expected,pin=null) {
     }
     return {checkedAt:new Date().toISOString(),before,checked:plan.length,pending:pending.length,
       changed:expected===null?0:pending.length,revisedMaps:expected===null?0:groups.length,plan};
-  });
+  };
+  return db.isTransaction?execute(db):db.transaction().setIsolationLevel('serializable').execute(execute);
 }
 
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {

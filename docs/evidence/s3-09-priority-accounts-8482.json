@@ -1,0 +1,136 @@
+{
+  "version": "priority-accounts-8482-v1",
+  "reviewedAt": "2026-12-19T14:09:24.419Z",
+  "source": [
+    {
+      "account": "103812784",
+      "maps": 9,
+      "singleGaps": 8,
+      "decision": "hold",
+      "openDota": "ImmortalFaith",
+      "openDotaSha": "323b24d3445a3b7ab53984aa17fa4ae50b031239789dee47eb6553f55b6c0b31",
+      "stratz": null,
+      "stratzObservationSha": "09b2cb93addc558bfb081d801a1834b739af63661f828d3638002ae85b0165c9"
+    },
+    {
+      "account": "219950601",
+      "maps": 9,
+      "singleGaps": 8,
+      "decision": "separate_account",
+      "openDota": "xxdd",
+      "openDotaSha": "042b09a87e9f186b06db3969e2449de986c2fbd44f6a1d70b78d3a3dae092171",
+      "stratz": "LChucky",
+      "stratzObservationSha": "27131d6dfca013b4afb3d3ca4b2cd06eef33b7ab041a19178add50b614794ae3"
+    },
+    {
+      "account": "307173570",
+      "maps": 5,
+      "singleGaps": 5,
+      "decision": "separate_account",
+      "openDota": "bashka",
+      "openDotaSha": "ecf48c253ded1c1c3943e970dd0af5e0f1fa95ac92be55bbae043cf862ca2a1c",
+      "stratz": null,
+      "stratzObservationSha": "3c018eb04daedf819a2abb9aeb8a700e88711d236c5b3eaa9f7508b60323da4f"
+    },
+    {
+      "account": "1433323770",
+      "maps": 3,
+      "singleGaps": 3,
+      "decision": "hold",
+      "openDota": "林ﻡ",
+      "openDotaSha": "805a5cbeee46744bac2be635d7ec88d3aaaa67738701b35d507f389d26ba915d",
+      "stratz": null,
+      "stratzObservationSha": "213f80c15c16fa329537b6e3346b6dd42fd437b7941d68afb3b48d80827870cd"
+    },
+    {
+      "account": "114619230",
+      "maps": 12,
+      "singleGaps": 2,
+      "decision": "separate_account",
+      "openDota": "Crystallize",
+      "openDotaSha": "3133e7655dc2527c7116d282dce4c1937d0a0cc1e4f3716ae14256ad97d58515",
+      "stratz": "Crystallize",
+      "stratzObservationSha": "ff2ed74ea0f7ed2bf87c51c978dbb5b95a9cb97ef89820376f0ad9c5f1af648c"
+    },
+    {
+      "account": "115296681",
+      "maps": 2,
+      "singleGaps": 2,
+      "decision": "hold",
+      "openDota": "aura farming",
+      "openDotaSha": "d90514793b6ffe30ffa2995b089fe5f9c067110d5edc2b25ec020c880e28f47f",
+      "stratz": null,
+      "stratzObservationSha": "91853b5be0fd61f01e822ecad3f7592dccbe04c066dbb04df57fa1a31d4897ff"
+    },
+    {
+      "account": "116080282",
+      "maps": 2,
+      "singleGaps": 2,
+      "decision": "separate_account",
+      "openDota": "Argius",
+      "openDotaSha": "9d8d97ffea87fc96f3911932966e1a0eb0495deb73d593c367a423cfa3b44185",
+      "stratz": null,
+      "stratzObservationSha": null
+    },
+    {
+      "account": "135709988",
+      "maps": 2,
+      "singleGaps": 2,
+      "decision": "separate_account",
+      "openDota": "Akamu",
+      "openDotaSha": "9d8d97ffea87fc96f3911932966e1a0eb0495deb73d593c367a423cfa3b44185",
+      "stratz": null,
+      "stratzObservationSha": null
+    },
+    {
+      "account": "349569834",
+      "maps": 2,
+      "singleGaps": 2,
+      "decision": "separate_account",
+      "openDota": "999",
+      "openDotaSha": "d043d136ba34316bbc8b72b3b13cf0c7a953cbea1923eb446aafa458e85a773e",
+      "stratz": null,
+      "stratzObservationSha": "96ca8d7966044e71016f8e7e8a9dcd9ca92f52d28a6d4d43100864513c63fac5"
+    },
+    {
+      "account": "361794356",
+      "maps": 2,
+      "singleGaps": 2,
+      "decision": "separate_account",
+      "openDota": "Chanok",
+      "openDotaSha": "85c1356e0529862869182c46d6e376654884902ee3a346773e8346682e7cbb1d",
+      "stratz": "MYN",
+      "stratzObservationSha": "80d9153d2bf75103dd9900b52491aa98779d1c5773f8ed6bf5d0bb7a9acf6f51"
+    },
+    {
+      "account": "792250022",
+      "maps": 2,
+      "singleGaps": 2,
+      "decision": "separate_account",
+      "openDota": "Kingtekaboss",
+      "openDotaSha": "04afaf315c03b05eb534211e9e701a1fb8e678bc1f7792db9de4ab6b4dc33a0d",
+      "stratz": null,
+      "stratzObservationSha": "c11db41a99b771899ecd1ea3cdfeed2321d54b5f84b265b7e7b6c07fb4e2f0e3"
+    },
+    {
+      "account": "893135754",
+      "maps": 2,
+      "singleGaps": 2,
+      "decision": "hold",
+      "openDota": "111",
+      "openDotaSha": "b2c0a1105ae798d4e9d9b0fe3dc793022276a7e98063d25fb4b0d52beb03a642",
+      "stratz": null,
+      "stratzObservationSha": "84d4b7918921e012cbb0ce6d4cdde149bca095a4c616846530ca8675d769d5d5"
+    },
+    {
+      "account": "1123091097",
+      "maps": 3,
+      "singleGaps": 1,
+      "decision": "separate_account",
+      "openDota": "hairo",
+      "openDotaSha": "e15b92fcd8df545c56020ddf3bf2b87f9d32494a5e6b8dfcb648836d7cac8e6d",
+      "stratz": null,
+      "stratzObservationSha": "f6f7fcc784d5095b1c3739426b36a451b50e2ddcf7604cae4a6acb3fdc6b45f8"
+    }
+  ]
+}
