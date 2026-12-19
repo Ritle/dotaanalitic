@@ -1,5 +1,15 @@
 # Журнал разработки
 
+### 19 декабря 2026 · ПК1 · S3-09 · PGL Wallachia 7 Asia и BLAST Slam IX SEA
+
+[Сверка составов и остаток](S3_09_HISTORY_8482.md), [источники и позиции](evidence/s3-09-priority-asia-8482.json). В tools/research/bo3-vps/priority-accounts-8482.mjs добавлены asia-check и asia-apply. Если для записи proPlayers зафиксирован ответ STRATZ, его ID, время и SHA-256 теперь проверяются. В tests/research/bo3-priority-accounts.test.mjs добавлены проверки подмены ответа и смены сторон между картами.
+
+На копии и основной БД совпали план и результат. Восстановлены четыре аккаунта и восемь позиций на четырёх картах. Контрольные суммы остальных 32 позиций, шести квитанций карт, исходных данных карт, выборок, сценариев и сохранённых прогнозов не изменились. Каждая карта получила одну ревизию. Повтор записи на копии ничего не изменил. Там же все три предыдущие группы вернули already_applied. Временная копия удалена. API, схема, VPS и модель без изменений.
+
+Пройдены pnpm install --offline --frozen-lockfile --lockfile-only, pnpm typecheck, pnpm build, pnpm --recursive --workspace-concurrency=2 --if-present test --pool=threads --maxWorkers=2 --testTimeout=180000 (1 146 тестов пакетов), node --test для шести наборов BO3 (46 тестов), node scripts/check-doc-links.mjs и git diff --check. Отдельные интеграционные и браузерные наборы не запускались.
+
+Далее сверить 167291622, 70540189, 83871693 и 250375405 на двух картах CDUB против The Bot^$ в квалификации DreamLeague 30 и проверить, как обрабатывались профили обеих сторон. В тесте со сменой сторон historyParticipantAccounts сохранил все 39 оставшихся ID.
+
 ### 19 декабря 2026 · ПК1 · S3-09 · Семь карт с общими пропусками
 
 [Результаты по игрокам и турнирам](S3_09_HISTORY_8482.md) и [проверенные позиции](evidence/s3-09-priority-qualifiers-8482.json). В tools/research/bo3-vps/priority-accounts-8482.mjs добавлены qualifiers-check и qualifiers-apply. В tests/research/bo3-priority-accounts.test.mjs проверены отдельный список решений, совпадение групп карт, дубликаты и неполные составы.

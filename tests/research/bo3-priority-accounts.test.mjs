@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {sha} from '../../tools/research/research-inputs.mjs';
-import {profileReview,checkScope,checkPositions,checkCompleteMaps,selection} from '../../tools/research/bo3-vps/priority-accounts-8482.mjs';
+import {profileReview,verifyStratzProfile,checkScope,checkPositions,checkCompleteMaps,selection} from '../../tools/research/bo3-vps/priority-accounts-8482.mjs';
 
 function example() {
   const account='101',fetchedAt='2026-01-01T00:00:00.000Z';
@@ -24,6 +24,38 @@ test('pro name requires the same numeric owner and keeps its observation clock',
   args[0].stratz=null;
   args[0].stratzObservationSha=sha(JSON.stringify(args[2]));
   assert.equal(profileReview(...args).accounts[0].alias,'Display');
+});
+
+test('a second source on a proPlayers entry must match both numeric IDs and its pinned observation',()=>{
+  const [entry,,role,reviewedAt]=example();
+  assert.equal(verifyStratzProfile(entry,role,reviewedAt),'Pro');
+  for(const key of ['accountId','providerPlayerId']) {
+    const other={...role,players:[{...role.players[0],[key]:'102'}]};
+    const pinned={...entry,stratzObservationSha:sha(JSON.stringify(other))};
+    assert.throws(()=>verifyStratzProfile(pinned,other,reviewedAt));
+  }
+  assert.throws(()=>verifyStratzProfile(entry,{...role,payloadSha256:'c'.repeat(64)},reviewedAt));
+  assert.throws(()=>verifyStratzProfile(entry,role,'2025-12-31T23:59:59.000Z'));
+});
+
+test('Asian qualifiers pin four accounts across two pairs of maps, including the side switches',async()=>{
+  const prev=await selection('qualifiers'),current=await selection('asia');
+  assert(current.reviewedAt>prev.reviewedAt);
+  const groups=Map.groupBy(current.source.flatMap(s=>s.positions.map(p=>({...p,account:s.account}))),p=>p.map);
+  assert.deepEqual([...groups.keys()].sort(),['8664915379','8664960655','8994513206','8994571666']);
+  assert.equal(new Set(current.source.map(s=>s.account)).size,4);
+  for(const s of current.source) {
+    assert.equal(s.decision,'separate_account');
+    assert.equal(s.maps,2);
+    assert.equal(s.positions.length,s.maps);
+    assert.equal(new Set(s.positions.map(p=>p.slot<5)).size,2);
+  }
+  for(const pair of groups.values()) {
+    assert.equal(pair.length,2);
+    assert.equal(pair[0].team,pair[1].team);
+    assert.notEqual(pair[0].slot,pair[1].slot);
+    assert.notEqual(pair[0].account,pair[1].account);
+  }
 });
 
 test('rejects source substitution, wrong account, edited proof and a future observation',()=>{

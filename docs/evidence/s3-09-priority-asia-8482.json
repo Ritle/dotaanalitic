@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "parentSha": "fc28180ba2c503c1a1dc88ba1f7d527df038983540aa46287c08337731be7ac3",
+  "reviewedAt": "2026-12-19T14:55:57.148Z",
+  "source": [
+    {
+      "account": "353498499",
+      "maps": 2,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "userr19peru_200ping",
+      "openDotaSha": "1a648c44286080f95732b58187ee153e2c7fe846aa05b77a69be91aeb52d30cb",
+      "stratz": null,
+      "stratzObservationSha": "40f68d215f46b507e90fd377433c1c915d0d8716dabe2ea3f9bd2b3f2920a44c",
+      "basis": "Liquipedia maps the ID to gohan. Gyrocopter on both maps against Execration. Keep the OpenDota display name.",
+      "links": [
+        "https://liquipedia.net/dota2/Module%3AIngameID/data",
+        "https://liquipedia.net/dota2/Match%3AID_jQqmG5eRGh_R01-M002",
+        "https://cyberscore.live/en/matches/execration-vs-kukuysv2-162937/summary/",
+        "https://cyberscore.live/en/matches/kukuysv2-vs-execration-163302/"
+      ],
+      "positions": [
+        {
+          "map": "8664915379",
+          "slot": 128,
+          "team": "9917087",
+          "hero": "Gyrocopter"
+        },
+        {
+          "map": "8664960655",
+          "slot": 0,
+          "team": "9917087",
+          "hero": "Gyrocopter"
+        }
+      ]
+    },
+    {
+      "account": "341678201",
+      "maps": 2,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "goattouz0",
+      "openDotaSha": "13b23d4ff133c7b4f3f8ea41c9192e2487781cf8bf9c3643d9a404526297d917",
+      "stratz": null,
+      "stratzObservationSha": "9b8dc51e16b4422f37b0b6ba10c895b467a212821501464481a71a49d6cc7e49",
+      "basis": "Liquipedia maps the ID to jwl. CyberScore lists JuweL on Warlock and Witch Doctor. Keep the OpenDota display name.",
+      "links": [
+        "https://liquipedia.net/dota2/Module%3AIngameID/data",
+        "https://liquipedia.net/dota2/Match%3AID_jQqmG5eRGh_R01-M002",
+        "https://cyberscore.live/en/matches/execration-vs-kukuysv2-162937/summary/",
+        "https://cyberscore.live/en/matches/kukuysv2-vs-execration-163302/"
+      ],
+      "positions": [
+        {
+          "map": "8664915379",
+          "slot": 132,
+          "team": "9917087",
+          "hero": "Warlock"
+        },
+        {
+          "map": "8664960655",
+          "slot": 1,
+          "team": "9917087",
+          "hero": "Witch Doctor"
+        }
+      ]
+    },
+    {
+      "account": "285319482",
+      "maps": 2,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "Tsukimoto",
+      "openDotaSha": "9d8d97ffea87fc96f3911932966e1a0eb0495deb73d593c367a423cfa3b44185",
+      "stratz": "Tsukimoto",
+      "stratzObservationSha": "dcef2420ec54d6ebfbf1920fd2772f8f055dfd5ffe682beff4014e56ffb440ff",
+      "basis": "OpenDota proPlayers, STRATZ and Liquipedia agree on Tsukimoto. No current organization used for the historic team.",
+      "links": [
+        "https://liquipedia.net/dota2/Module%3AIngameID/data",
+        "https://liquipedia.net/dota2/Match%3AID_WWmhoZERN1_R01-M002",
+        "https://cyberscore.live/en/matches/direborn-vs-yache123-185712/summary/",
+        "https://dota2protracker.com/series/1140959"
+      ],
+      "positions": [
+        {
+          "map": "8994513206",
+          "slot": 0,
+          "team": "9722899",
+          "hero": "Windranger"
+        },
+        {
+          "map": "8994571666",
+          "slot": 130,
+          "team": "9722899",
+          "hero": "Spirit Breaker"
+        }
+      ]
+    },
+    {
+      "account": "248388120",
+      "maps": 2,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "Duruk MMR",
+      "openDotaSha": "994a199558413fa878bd403f2ad2e2292ef68b947d34ad2dca381fc6cb994ee9",
+      "stratz": "MamangDaya",
+      "stratzObservationSha": "698557f72d1e75cdfe970b76716d259bf83f526cc68ac377842758fe0352a6ab",
+      "basis": "STRATZ and Liquipedia agree on MamangDaya. Both map receipts identify the numeric account.",
+      "links": [
+        "https://liquipedia.net/dota2/Module%3AIngameID/data",
+        "https://liquipedia.net/dota2/Match%3AID_WWmhoZERN1_R01-M002",
+        "https://cyberscore.live/en/matches/direborn-vs-yache123-185712/summary/",
+        "https://dota2protracker.com/series/1140959"
+      ],
+      "positions": [
+        {
+          "map": "8994513206",
+          "slot": 1,
+          "team": "9722899",
+          "hero": "Puck"
+        },
+        {
+          "map": "8994571666",
+          "slot": 129,
+          "team": "9722899",
+          "hero": "Snapfire"
+        }
+      ]
+    }
+  ]
+}

@@ -13,20 +13,32 @@ const followupSha='344a91343655a3ef5afe52fe78fc6b2045289e58288dbf852c41708998269
 const selections=[
   {key:'original',file:'accounts',sha:selectionSha},
   {key:'followup',file:'followup',sha:followupSha},
-  {key:'qualifiers',file:'qualifiers',sha:'fc28180ba2c503c1a1dc88ba1f7d527df038983540aa46287c08337731be7ac3'}
+  {key:'qualifiers',file:'qualifiers',sha:'fc28180ba2c503c1a1dc88ba1f7d527df038983540aa46287c08337731be7ac3',complete:true},
+  {key:'asia',file:'asia',sha:'4abe332f17d2628ddf10dd80affa9127f90b67136931735903b3ef08d5e35ee4',complete:true}
 ];
 
 // A numeric profile identifies only its own account. Never join two accounts by display name.
+export function verifyStratzProfile(entry,role,reviewedAt) {
+  const accountId=entry.account;
+  assert.equal(digest(role),entry.stratzObservationSha);
+  assert.equal(role.sourceKey,'stratz:player:'+accountId);
+  assert.equal(role.provider,'stratz');
+  assert(Array.isArray(role.players) && role.players.length<=1 && role.fetchedAt<=reviewedAt);
+  const [player]=role.players;
+  if(role.players.length) {
+    assert.equal(player.accountId,accountId);
+    assert.equal(player.providerPlayerId,accountId);
+  }
+  const name=player?.name??null;
+  assert.equal(name,entry.stratz);
+  return name;
+}
+
 export function profileReview(entry,observation,role,reviewedAt) {
   const accountId=entry.account;
   assert.equal(sha(observation.rawBody),entry.openDotaSha);
   assert.equal(observation.source.payloadSha256,entry.openDotaSha);
-  assert.equal(digest(role),entry.stratzObservationSha);
-  assert.equal(role.sourceKey,'stratz:player:'+accountId);
-  assert.equal(role.provider,'stratz');
-  assert(role.players.length<=1 && role.fetchedAt<=reviewedAt);
-  const name=role.players[0]?.name??null;
-  assert.equal(name,entry.stratz);
+  const name=verifyStratzProfile(entry,role,reviewedAt);
   const profile=JSON.parse(observation.rawBody).profile;
   assert.equal(profile.name?.trim()||profile.personaname?.trim(),entry.openDota);
   const capture={schemaVersion:1,mode:'current_profile_capture',accountId,observation,
@@ -56,6 +68,9 @@ export async function prepareReviews(dir,scope=false) {
   for(const entry of source) {
     const id=entry.account;
     const directory=reviews.find(r=>r.accounts[0].accountId===id);
+    if(directory && entry.stratzObservationSha) {
+      verifyStratzProfile(entry,await read('stratz13-'+id),reviewedAt);
+    }
     const review=directory??profileReview(entry,await read('lookup13-'+id),await read('stratz13-'+id),reviewedAt);
     assert.equal(review.accounts[0].alias,entry.stratz??entry.openDota);
     assert.equal(review.source.payloadSha256,entry.openDotaSha);
@@ -104,6 +119,7 @@ export function checkCompleteMaps(rows,counts,done) {
 export async function runReview(db,dir,approval=null,scope=false) {
   const {source,prepared,reviewSha}=await prepareReviews(dir,scope);
   const followup=reviewSha!==selectionSha;
+  const requireComplete=selections.find(item=>item.sha===reviewSha).complete;
   const accounts=prepared.map(p=>p.accounts[0].accountId);
   const result=await db.transaction().setIsolationLevel('serializable').execute(async tx=>{
     if(approval===null)await sql`SET TRANSACTION READ ONLY`.execute(tx);
@@ -135,7 +151,7 @@ export async function runReview(db,dir,approval=null,scope=false) {
     const done=checkScope(source,plans,rows);
     if(followup)checkPositions(source,rows);
     const checkMaps=async complete=>{
-      if(scope!=='qualifiers')return;
+      if(!requireComplete)return;
       const ids=[...new Set(rows.map(r=>r.map))];
       const counts=await sql`SELECT match_id AS map,count(*)::int AS slots,count(DISTINCT player_id)::int AS known
         FROM match_players WHERE match_id=ANY(${ids}::bigint[]) GROUP BY match_id`.execute(tx);
@@ -175,8 +191,9 @@ export async function runReview(db,dir,approval=null,scope=false) {
 
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [mode,dir,approval]=process.argv.slice(2);
-  const match=/^(?:(followup|qualifiers)-)?(check|apply)$/.exec(mode);
-  assert(match && ((match[2]==='check' && process.argv.length===4) ||
+  const match=/^(?:([a-z]+)-)?(check|apply)$/.exec(mode);
+  assert(match && (!match[1] || selections.some(item=>item.key===match[1])) &&
+    ((match[2]==='check' && process.argv.length===4) ||
     (match[2]==='apply' && process.argv.length===5 && /^[a-f0-9]{64}$/.test(approval))));
   const url=new URL(process.env.DATABASE_URL);
   assert(url.hostname==='127.0.0.1' && url.port==='55440' && !url.search);
