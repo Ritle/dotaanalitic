@@ -1,0 +1,58 @@
+{
+  "format": "h2-synthetic-swiss-groups-v1",
+  "syntheticOnly": true,
+  "layouts": [
+    {
+      "sizes": [
+        4
+      ],
+      "digest": "42c38aad1b95b8212ec6bf55239566314e6147cc628acd5b0daf982459900882",
+      "assignments": 24,
+      "scheduledSeries": 30,
+      "excludedSeries": 3,
+      "candidateSeries": 27,
+      "candidateMaps": 81,
+      "excludedMeetingIds": [
+        "1010",
+        "1011",
+        "1012"
+      ],
+      "unverifiedFirstSetWithReplacement": {
+        "scheduledSeries": 30,
+        "excludedSeries": 2,
+        "candidateSeries": 28
+      },
+      "pendingWithOneMissingBinding": 1,
+      "selectionSha256": "fd07d2e25d51d0111db1d91d8f30545ecb0ec2be7e2c8241a65be7ea9061b5ee"
+    },
+    {
+      "sizes": [
+        2,
+        2
+      ],
+      "digest": "f79ec0d677031754764101c30632908e18966f4e75f92c194523cfac9d5ca5f7",
+      "assignments": 4,
+      "scheduledSeries": 30,
+      "excludedSeries": 3,
+      "candidateSeries": 27,
+      "candidateMaps": 81,
+      "excludedMeetingIds": [
+        "1010",
+        "1011",
+        "1012"
+      ],
+      "unverifiedFirstSetWithReplacement": {
+        "scheduledSeries": 30,
+        "excludedSeries": 2,
+        "candidateSeries": 28
+      },
+      "pendingWithOneMissingBinding": 1,
+      "selectionSha256": "fd07d2e25d51d0111db1d91d8f30545ecb0ec2be7e2c8241a65be7ea9061b5ee"
+    }
+  ],
+  "firstObservationProvesIdentity": false,
+  "registrationPerformed": false,
+  "collectionAllowed": false,
+  "scoringAllowed": false,
+  "activationAllowed": false
+}
