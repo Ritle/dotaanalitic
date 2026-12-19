@@ -165,7 +165,8 @@ export function projectSwissPage(snapshot,recordedAt) {
   const matches=(view?.matches ?? []).map((r,i)=>{
     const teams=selected[i].opponents.map(t=>t.providerTeamId).sort();
     // Compare unordered pairs locally. No team identifiers or names in the exported evidence.
-    return {...r,pair:r.paired ? teams.join('/') : null,teamCount:teams.length};
+    return {...r,pair:r.paired ? teams.join('/') : null,teamCount:teams.length,
+      ...(teams.length===1 ? {singleTeamId:teams[0]} : {})};
   });
   return {fetchedAt,recordedAt:stamp,pageRows:data.length,matches};
 }
@@ -275,7 +276,7 @@ export function swissContinuity({views,inspected,receiptSetSha256}) {
 
 // The server and PC1 can record the same PandaScore response at different times.
 // Use the original server receipt on overlap. Compare all relevant rows first.
-export function mergeSwissFeed(archive,records) {
+function combineSwissPages(archive,records) {
   const local=new Map(archive.views.map(p=>[p.fetchedAt,p]));
   assert(local.size===archive.views.length,'duplicate_local_capture');
   const pages=new Map(),receipts=[];
@@ -304,9 +305,13 @@ export function mergeSwissFeed(archive,records) {
     receipts.push([id.parse(pageId),time,recordedAt,z.string().regex(/^[a-f0-9]{64}$/).parse(digest)]);
   }
   const combined=new Map([...local,...pages]);
-  const report=swissContinuity({...archive,views:[...combined.values()]});
-  return {...report,localPages:local.size,serverPages:pages.size,overlap,lateServerRowsRemoved:lateRows,
-    serverReceiptsSha256:sha(JSON.stringify(receipts.sort())),localOnlyCounts:swissContinuity(archive).counts};
+  return {views:[...combined.values()],localPages:local.size,serverPages:pages.size,overlap,
+    lateServerRowsRemoved:lateRows,serverReceiptsSha256:sha(JSON.stringify(receipts.sort()))};
+}
+
+export function mergeSwissFeed(archive,records) {
+  const {views,...metadata}=combineSwissPages(archive,records);
+  return {...swissContinuity({...archive,views}),...metadata,localOnlyCounts:swissContinuity(archive).counts};
 }
 
 // Explicit operator-only replay. Read normalized upcoming pages, never request provider data.
@@ -345,21 +350,35 @@ async function readSharedSwissFeed() {
   } finally { await db.end(); }
 }
 
-if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
-  const [dump,mode,feed,...extra] = process.argv.slice(2);
-  assert(dump && !extra.length && (mode===undefined || mode==='--swiss') && feed!=='',
-    'usage: audit-h2-schedule-archive.mjs PATH_TO_DUMP [--swiss [SERVER_PROJECTION | --server]]');
+function loadCache(dump,swiss) {
   // No restore or SQL execution. Restrict the COPY stream to two schedule tables.
   const copy = execFileSync('pg_restore',['--data-only','--schema=public','-t','upcoming_source_observations',
     '-t','upcoming_page_observations','-f','-',resolve(dump)],{encoding:'utf8',windowsHide:true,maxBuffer:64*1024*1024});
-  const swiss=mode==='--swiss';
   const archive=readCacheCopy(copy,swiss ? projectSwissPage : projectCache);
   const expected=swiss ? '2df42b512120447c3dd3f3cf8916c1a8429431fb1e73bb3b9687049cb7c2a84c'
     : '23c549d0d8d22f9ef94c03bd5f2c0f02ac2330e19d81ad485510e583d61f671c';
   assert.equal(archive.receiptSetSha256,expected,'wrong_archive');
+  return archive;
+}
+
+function pinnedFeed(bytes) {
+  assert.equal(sha(bytes),'a2ee3ae99be39e3efb8dbf29386ba07f472691756511f46086a3c51e90aa7e1f','wrong_server_projection');
+  return JSON.parse(bytes);
+}
+
+export function readOfflineSwissPages(dump,feed) {
+  const archive=loadCache(dump,true);
+  return {receiptSetSha256:archive.receiptSetSha256,...combineSwissPages(archive,pinnedFeed(readFileSync(feed)))};
+}
+
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
+  const [dump,mode,feed,...extra] = process.argv.slice(2);
+  assert(dump && !extra.length && (mode===undefined || mode==='--swiss') && feed!=='',
+    'usage: audit-h2-schedule-archive.mjs PATH_TO_DUMP [--swiss [SERVER_PROJECTION | --server]]');
+  const swiss=mode==='--swiss';
+  const archive=loadCache(dump,swiss);
   if (feed) {
     const bytes=feed==='--server' ? await readSharedSwissFeed() : readFileSync(feed);
-    assert.equal(sha(bytes),'a2ee3ae99be39e3efb8dbf29386ba07f472691756511f46086a3c51e90aa7e1f','wrong_server_projection');
-    console.log(JSON.stringify(mergeSwissFeed(archive,JSON.parse(bytes)),null,2));
+    console.log(JSON.stringify(mergeSwissFeed(archive,pinnedFeed(bytes)),null,2));
   } else console.log(JSON.stringify(swiss ? swissContinuity(archive) : auditArchive(archive),null,2));
 }

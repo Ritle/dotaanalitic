@@ -1,0 +1,196 @@
+{
+  "format": "h2-swiss-round-replay-v1",
+  "plan": {
+    "editionId": "11243",
+    "stageId": "22545",
+    "bestOf": 3,
+    "expectedMeetings": 12,
+    "rounds": [
+      {
+        "round": 1
+      },
+      {
+        "round": 2
+      },
+      {
+        "round": 3
+      },
+      {
+        "round": 4
+      },
+      {
+        "round": 5
+      },
+      {
+        "round": 6
+      }
+    ]
+  },
+  "pageCount": 2112,
+  "lastRecordedAt": "2026-12-07T23:58:01.393Z",
+  "frozenMeetings": 60,
+  "rounds": [
+    {
+      "round": 1,
+      "cutoffAt": null,
+      "observedPages": 0,
+      "waitingPages": 0,
+      "waitingWithPairs": 0,
+      "frozen": null,
+      "subsequentPagesBeforeCutoff": 0,
+      "incompletePagesBeforeCutoff": 0,
+      "changes": [],
+      "status": "not_observed"
+    },
+    {
+      "round": 2,
+      "cutoffAt": "2026-12-03T11:00:00.000Z",
+      "observedPages": 31,
+      "waitingPages": 15,
+      "waitingWithPairs": 0,
+      "frozen": {
+        "fetchedAt": "2026-12-02T23:50:02.502Z",
+        "recordedAt": "2026-12-02T23:50:02.509Z",
+        "meetingCount": 12,
+        "sha256": "0e6f4f571943561c30cee38d105b006a67e798696127d9f5042b7b4e52318a16"
+      },
+      "subsequentPagesBeforeCutoff": 15,
+      "incompletePagesBeforeCutoff": 0,
+      "changes": [],
+      "pairsPreviouslySeenUnderOtherIds": 0,
+      "status": "frozen"
+    },
+    {
+      "round": 3,
+      "cutoffAt": "2026-12-04T11:00:00.000Z",
+      "observedPages": 323,
+      "waitingPages": 35,
+      "waitingWithPairs": 1,
+      "frozen": {
+        "fetchedAt": "2026-12-03T22:25:38.902Z",
+        "recordedAt": "2026-12-03T22:25:38.913Z",
+        "meetingCount": 12,
+        "sha256": "d5d69fede17958e2ba858b2934fb4568f71f04a9383bb9a8efa633ec9d84c6c1"
+      },
+      "subsequentPagesBeforeCutoff": 113,
+      "incompletePagesBeforeCutoff": 1,
+      "changes": [
+        {
+          "matchId": "1847892",
+          "reason": "time_changed",
+          "firstRecordedAt": "2026-12-04T14:28:01.489Z",
+          "beforeCutoff": false
+        },
+        {
+          "matchId": "1847899",
+          "reason": "time_changed",
+          "firstRecordedAt": "2026-12-04T17:52:01.617Z",
+          "beforeCutoff": false
+        }
+      ],
+      "pairsPreviouslySeenUnderOtherIds": 0,
+      "status": "review_required"
+    },
+    {
+      "round": 4,
+      "cutoffAt": "2026-12-05T11:00:00.000Z",
+      "observedPages": 846,
+      "waitingPages": 387,
+      "waitingWithPairs": 2,
+      "frozen": {
+        "fetchedAt": "2026-12-04T22:33:01.421Z",
+        "recordedAt": "2026-12-04T22:33:01.433Z",
+        "meetingCount": 12,
+        "sha256": "cb645ff8995632fc9555180de91a0c111d27b136fc59b99a6d1f7538cd9154f9"
+      },
+      "subsequentPagesBeforeCutoff": 289,
+      "incompletePagesBeforeCutoff": 2,
+      "changes": [
+        {
+          "matchId": "1847911",
+          "reason": "time_changed",
+          "firstRecordedAt": "2026-12-05T18:07:01.758Z",
+          "beforeCutoff": false
+        }
+      ],
+      "pairsPreviouslySeenUnderOtherIds": 0,
+      "status": "review_required"
+    },
+    {
+      "round": 5,
+      "cutoffAt": "2026-12-06T11:00:00.000Z",
+      "observedPages": 1234,
+      "waitingPages": 808,
+      "waitingWithPairs": 6,
+      "frozen": {
+        "fetchedAt": "2026-12-06T00:53:01.451Z",
+        "recordedAt": "2026-12-06T00:53:01.464Z",
+        "meetingCount": 12,
+        "sha256": "ceba4721e6a1b86d100a4b621e0462e17b767318a07dbf7cd2e6ade9cc193c3c"
+      },
+      "subsequentPagesBeforeCutoff": 239,
+      "incompletePagesBeforeCutoff": 1,
+      "changes": [
+        {
+          "matchId": "1847923",
+          "reason": "time_changed",
+          "firstRecordedAt": "2026-12-06T17:33:01.127Z",
+          "beforeCutoff": false
+        },
+        {
+          "matchId": "1847921",
+          "reason": "time_changed",
+          "firstRecordedAt": "2026-12-06T18:09:01.499Z",
+          "beforeCutoff": false
+        }
+      ],
+      "pairsPreviouslySeenUnderOtherIds": 5,
+      "status": "review_required"
+    },
+    {
+      "round": 6,
+      "cutoffAt": "2026-12-07T11:00:00.000Z",
+      "observedPages": 1188,
+      "waitingPages": 725,
+      "waitingWithPairs": 1,
+      "frozen": {
+        "fetchedAt": "2026-12-06T21:17:01.471Z",
+        "recordedAt": "2026-12-06T21:17:01.488Z",
+        "meetingCount": 12,
+        "sha256": "8e5d5e404e8c22dc34fb478069fa02d6e57b4fc3473c2fb3b12e9dfea6722891"
+      },
+      "subsequentPagesBeforeCutoff": 321,
+      "incompletePagesBeforeCutoff": 1,
+      "changes": [
+        {
+          "matchId": "1847932",
+          "reason": "time_changed",
+          "firstRecordedAt": "2026-12-07T17:52:01.682Z",
+          "beforeCutoff": false
+        },
+        {
+          "matchId": "1847934",
+          "reason": "time_changed",
+          "firstRecordedAt": "2026-12-07T17:55:01.039Z",
+          "beforeCutoff": false
+        }
+      ],
+      "pairsPreviouslySeenUnderOtherIds": 0,
+      "status": "review_required"
+    }
+  ],
+  "identityIndependentlyVerified": false,
+  "registrationPerformed": false,
+  "collectionAllowed": false,
+  "scoringAllowed": false,
+  "activationAllowed": false,
+  "proposalSha256": "5d6015e97563ed366f5ec40ec3c941c3896607b29c1e0b0735431bd5be2b55f0",
+  "archive": {
+    "receiptSetSha256": "2df42b512120447c3dd3f3cf8916c1a8429431fb1e73bb3b9687049cb7c2a84c",
+    "localPages": 255,
+    "serverPages": 2059,
+    "overlap": 202,
+    "lateServerRowsRemoved": 16,
+    "serverReceiptsSha256": "42b634d04c18e6f0a09ee059849bbcfae3c75e941566fd1a032bd8bc57d12aa5"
+  }
+}
