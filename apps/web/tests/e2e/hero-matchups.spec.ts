@@ -26,12 +26,15 @@ test('pair tables and directed matrix keep filters, raw/prior/weight states and 
   await expect(pairCoverage).toContainText('Союзные пары A с историей — 1 из 1');
   await expect(pairCoverage).toContainText('Союзные пары B с историей — 1 из 1');
   await expect(pairCoverage).toContainText('Противостояния A → B с историей — 4 из 4');
+  await expect(pairCoverage.getByRole('listitem').nth(0)).toContainText('Минимум карт на известное сочетание — 2');
+  await expect(pairCoverage.getByRole('listitem').nth(2)).toContainText('Минимум карт на известное сочетание — 2');
   await expect(section.getByLabel('Матрица контрматчапов')).toContainText('WR 50.0%');await expect(report).toContainText('N=2');await expect(section).toContainText('Прогноз недоступен');
   await section.screenshot({path:'test-results/pairs-desktop.png'});await page.setViewportSize({width:360,height:800});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await section.screenshot({path:'test-results/pairs-mobile.png'});
   await section.getByLabel('Пары: начало периода UTC').fill('2024-01-02T23:00');await expect(report).toHaveCount(0);await run.click();await expect(report).toContainText('N=0; наблюдаемый WR неизвестен');
   await expect(pairCoverage).toContainText('Союзные пары A с историей — 0 из 1');
   await expect(pairCoverage).toContainText('Противостояния A → B с историей — 0 из 4');
+  await expect(pairCoverage.getByText('Минимум карт неизвестен.',{exact:true})).toHaveCount(3);
   await section.getByLabel('Эксперимент с весами',{exact:true}).check();await run.click();await expect(section.getByRole('alert')).toContainText('заполните все коэффициенты');
   await section.getByLabel('Название политики',{exact:true}).fill('synthetic-browser');await section.getByLabel('Полупериод, дней',{exact:true}).fill('30');
   for(const label of ['Штраф minor','Штраф moderate','Штраф major'])await section.getByLabel(label,{exact:true}).fill('0.1');

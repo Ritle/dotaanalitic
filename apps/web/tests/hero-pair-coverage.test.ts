@@ -15,6 +15,25 @@ const input=(a:number,b:number)=>({
   allies:[] as HeroPairStat[],enemies:[] as HeroPairStat[],
 });
 describe('observed combination coverage',()=>{
+ it('reports the smallest observed sample per side and direction without summing overlaps',()=>{
+  const report=input(5,5);
+  report.allies=[pair('A',1,2,70),pair('A',1,3,3),pair('B',6,7,9),pair('A',2,3,0)];
+  report.enemies=[pair(null,1,6,12),pair(null,2,7,2),pair(null,1,7,0)];
+  expect(heroPairCoverage(report)).toMatchObject({alliesA:{minMaps:3},alliesB:{minMaps:9},enemies:{minMaps:2}});
+ });
+ it('keeps an absent sample unknown and distinguishes one observed loss from no games',()=>{
+  expect(heroPairCoverage(input(0,0))).toMatchObject({alliesA:{minMaps:null},alliesB:{minMaps:null},enemies:{minMaps:null}});
+  const report=input(5,5);report.allies=[pair('A',1,2,1)];report.enemies=[pair(null,1,6,0)];
+  expect(heroPairCoverage(report)).toMatchObject({alliesA:{minMaps:1},alliesB:{minMaps:null},enemies:{minMaps:null}});
+ });
+ it('uses the smaller duplicate sample regardless of row order or ally orientation',()=>{
+  const report=input(5,5);
+  report.allies=[pair('A',1,2,70),pair('A',2,1,1)];
+  report.enemies=[pair(null,1,6,12),pair(null,1,6,2)];
+  expect(heroPairCoverage(report)).toMatchObject({alliesA:{known:1,minMaps:1},enemies:{known:1,minMaps:2}});
+  const before=heroPairCoverage(report);report.allies.reverse();report.enemies.reverse();
+  expect(heroPairCoverage(report)).toEqual(before);
+ });
  it('uses the full draft denominators and counts combinations once instead of summing maps',()=>{
   const report=input(5,5);
   report.allies=[pair('A',1,2,70),pair('A',2,1,1),pair('B',6,7,2),pair('A',1,3,0)];

@@ -55,11 +55,20 @@ const coefficientFields=[['minorPenalty','Штраф minor'],['moderatePenalty',
         <h3>Покрытие истории сочетаний</h3>
         <p v-if="!pairCoverage.complete" class="warning">Драфт неполный. Выбрано героев A {{pairCoverage.heroesA}} / 5, B {{pairCoverage.heroesB}} / 5. Охват рассчитан для выбранных героев.</p>
         <ul>
-          <li>Союзные пары A с историей — {{pairCoverage.alliesA.known}} из {{pairCoverage.alliesA.possible}}</li>
-          <li>Союзные пары B с историей — {{pairCoverage.alliesB.known}} из {{pairCoverage.alliesB.possible}}</li>
-          <li>Противостояния A → B с историей — {{pairCoverage.enemies.known}} из {{pairCoverage.enemies.possible}}</li>
+          <li>Союзные пары A с историей — {{pairCoverage.alliesA.known}} из {{pairCoverage.alliesA.possible}}.
+            <span v-if="pairCoverage.alliesA.minMaps!==null">Минимум карт на известное сочетание — {{pairCoverage.alliesA.minMaps}}.</span>
+            <span v-else>Минимум карт неизвестен.</span>
+          </li>
+          <li>Союзные пары B с историей — {{pairCoverage.alliesB.known}} из {{pairCoverage.alliesB.possible}}.
+            <span v-if="pairCoverage.alliesB.minMaps!==null">Минимум карт на известное сочетание — {{pairCoverage.alliesB.minMaps}}.</span>
+            <span v-else>Минимум карт неизвестен.</span>
+          </li>
+          <li>Противостояния A → B с историей — {{pairCoverage.enemies.known}} из {{pairCoverage.enemies.possible}}.
+            <span v-if="pairCoverage.enemies.minMaps!==null">Минимум карт на известное сочетание — {{pairCoverage.enemies.minMaps}}.</span>
+            <span v-else>Минимум карт неизвестен.</span>
+          </li>
         </ul>
-        <p class="hint">Полный драфт содержит по 10 союзных пар и 25 противостояний. Учитываются сочетания хотя бы с одной картой после выбранных фильтров. Повторные игры одной пары не увеличивают охват. Отсутствие истории означает, что оценка неизвестна.</p>
+        <p class="hint">Полный драфт содержит по 10 союзных пар и 25 противостояний. Учитываются сочетания хотя бы с одной картой после выбранных фильтров. Повторные игры одной пары не увеличивают охват. Минимум берётся среди сочетаний с историей, без суммирования карт разных пар. Отсутствие истории означает, что оценка неизвестна.</p>
       </section>
       <p v-if="report.status==='insufficient_data'" class="warning">В выборке нет подходящих пар. N=0; наблюдаемый WR неизвестен.</p>
       <div>Период: {{dateLabel(report.fromAt)}} ≤ начало карты &lt; {{dateLabel(report.cutoffAt)}}. Патч: <ContextFilterLabel kind="patches" :id="report.effectivePatchId" empty-label="все, включая неизвестные" />; исторический турнир: <ContextFilterLabel kind="leagues" :id="report.query.leagueId" />.</div>
