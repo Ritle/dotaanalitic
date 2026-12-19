@@ -135,7 +135,109 @@ export function rehearseGroups() {
     scoringAllowed:false,activationAllowed:false};
 }
 
+// Independent synthetic feeds use the same verified team-ID namespace.
+// Neither a matching pair nor the order of the rows proves a provider meeting ID.
+const externalId=z.string().regex(/^[1-9]\d{0,18}$/).refine(v=>BigInt(v)<=9223372036854775807n);
+const snapshot={
+  syntheticOnly:z.literal(true), editionId:externalId, stageId:externalId, round:z.literal(1),
+  bestOf:z.literal([1,2,3,5]), observedAt:clock, publishedAt:clock.nullable(),
+};
+const pair={scheduledAt:clock,teamIds:z.array(externalId).max(2)};
+const organizerPage=z.strictObject({...snapshot,source:z.literal('organizer'),
+  fixtures:z.array(z.strictObject({...pair,position:z.int().positive(),meetingId:externalId.nullable()})).max(300)});
+const providerPage=z.strictObject({...snapshot,source:z.literal('provider'),
+  meetings:z.array(z.strictObject({...pair,matchId:externalId,status:z.literal('not_started')})).max(300)});
+
+export function compareFirstSwissPairs(initial,organizerInput,providerInput,recordedAt) {
+  const organizer=organizerPage.parse(organizerInput), provider=providerPage.parse(providerInput);
+  const {editionId,stageId,round,bestOf}=organizer;
+  assert(editionId===provider.editionId && stageId===provider.stageId && bestOf===provider.bestOf,
+    'source_scope_mismatch');
+  for (const page of [organizer,provider]) {
+    assert(initial.frozenAt<=page.observedAt && page.observedAt<=recordedAt,'outside_binding_window');
+    assert(page.publishedAt===null || page.publishedAt<=page.observedAt,'publication_after_observation');
+  }
+  const observedAt=organizer.observedAt>provider.observedAt ? organizer.observedAt : provider.observedAt;
+  // Validate times, denominator and set of IDs independently of any claimed cross-references.
+  const batch={syntheticOnly:true,editionId,stageId,round,bestOf,observedAt,
+    slots:organizer.fixtures.map(({position,scheduledAt,meetingId})=>({position,scheduledAt,meetingId})),
+    meetings:provider.meetings.map(({matchId,scheduledAt})=>({editionId,stageId,bestOf,matchId,scheduledAt}))};
+  const grouped=groupFirstSwiss(initial,withoutLinks(batch),recordedAt);
+  const links=organizer.fixtures.map(r=>r.meetingId).filter(v=>v!==null);
+  assert(new Set(links).size===links.length,'duplicate_organizer_reference');
+  for (const rows of [organizer.fixtures,provider.meetings]) {
+    const teams=rows.flatMap(r=>r.teamIds);
+    assert(new Set(teams).size===teams.length,'team_repeated_in_swiss_round');
+  }
+  const result={syntheticOnly:true,recordedAt,expectedPairs:organizer.fixtures.length,
+    sources:[organizer,provider].map(page=>({source:page.source,observedAt:page.observedAt,
+      publishedAt:page.publishedAt,sha256:registrationDigest(page)})),
+    pairsMatch:null,meetingIdsConfirmed:false,confirmedLinks:0,bindingSha256:null,evidenceSha256:null,
+    registrationPerformed:false,collectionAllowed:false,scoringAllowed:false,activationAllowed:false};
+  const key=r=>JSON.stringify([r.scheduledAt,[...r.teamIds].sort()]);
+  const complete=new Map(provider.meetings.filter(r=>r.teamIds.length===2).map(r=>[key(r),r.matchId]));
+  const pairs=organizer.fixtures.map(key).sort();
+  if ([...organizer.fixtures,...provider.meetings].every(r=>r.teamIds.length===2))
+    result.pairsMatch=pairs.every(k=>complete.has(k));
+  // Check known links even if an unrelated meeting is still missing an opponent.
+  const byId=new Map(provider.meetings.map(m=>[m.matchId,m]));
+  for (const fixture of organizer.fixtures) {
+    if (fixture.meetingId===null) continue;
+    const listed=byId.get(fixture.meetingId);
+    if (!listed || listed.scheduledAt!==fixture.scheduledAt ||
+        new Set([...listed.teamIds,...fixture.teamIds]).size>2)
+      return {...result,status:'meeting_id_conflict'};
+  }
+  if (result.pairsMatch===null) return {...result,status:'participants_pending'};
+  if (!result.pairsMatch) return {...result,status:'pairs_disagree'};
+  const matched={...result,confirmedLinks:links.length,
+    groupSha256:grouped.digest,pairingSha256:registrationDigest(pairs),
+    observedMappingSha256:registrationDigest(pairs.map(k=>[k,complete.get(k)]))};
+  if (links.length!==pairs.length) return {...matched,status:'pairs_only'};
+  // Preserve the actual references, not ones inferred from pair equality.
+  const strict=bindRound(initial,initial.fingerprint,batch,recordedAt);
+  // Strict schedule receipts intentionally omit teams. Pin the two source snapshots separately.
+  const evidenceSha256=registrationDigest({format:'h2-synthetic-pair-evidence-v1',
+    sources:matched.sources,bindingSha256:strict.fingerprint,observedMappingSha256:matched.observedMappingSha256});
+  return {...matched,status:'explicit_links_match',meetingIdsConfirmed:true,bindingSha256:strict.fingerprint,evidenceSha256};
+}
+
+export function syntheticPairPages() {
+  const scope={syntheticOnly:true,editionId:'11',stageId:'101',round:1,bestOf:3,publishedAt:null};
+  const scheduledAt='2027-01-09T12:00:00.000Z';
+  // The organizer data are not derived from the provider response.
+  const organizer={...scope,source:'organizer',observedAt:'2027-01-09T09:00:00.000Z',
+    fixtures:[['1','2'],['3','4'],['5','6'],['7','8']].map((teamIds,i)=>({
+      position:i+1,scheduledAt,teamIds,meetingId:null}))};
+  const provider={...scope,source:'provider',observedAt:'2027-01-09T10:00:00.000Z',
+    meetings:[['1012','6','5'],['1010','2','1'],['1013','8','7'],['1011','4','3']].map(([matchId,...teamIds])=>({
+      scheduledAt,matchId,teamIds,status:'not_started'}))};
+  return {organizer,provider,recordedAt:'2027-01-09T10:01:00.000Z'};
+}
+
+export function rehearsePairs() {
+  const initial=freezeRounds(roundFixture(),freezeAt);
+  const {organizer,provider,recordedAt}=syntheticPairPages();
+  const review=(o,p)=>compareFirstSwissPairs(initial,o,p,recordedAt);
+  const direct=structuredClone(organizer);
+  direct.fixtures.forEach((f,i)=>f.meetingId=['1010','1011','1012','1013'][i]);
+  const replacement=structuredClone(provider);
+  replacement.meetings[1].matchId='9999';
+  const swap=structuredClone(provider);
+  [swap.meetings[0].matchId,swap.meetings[1].matchId]=[swap.meetings[1].matchId,swap.meetings[0].matchId];
+  const changed=structuredClone(provider);
+  [changed.meetings[0].teamIds[0],changed.meetings[1].teamIds[0]]=['2','6'];
+  const pending=structuredClone(provider);
+  pending.meetings[0].teamIds.pop();
+  return {format:'h2-synthetic-first-swiss-pairs-v1',syntheticOnly:true,
+    original:review(organizer,provider),changedOpponents:review(organizer,changed),
+    missingOpponent:review(organizer,pending),replacedId:review(organizer,replacement),
+    swappedIds:review(organizer,swap),withReferences:review(direct,provider),
+    replacedWithReferences:review(direct,replacement),swappedWithReferences:review(direct,swap)};
+}
+
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
-  assert.equal(process.argv.length,2,'synthetic_demo_only');
-  console.log(JSON.stringify(rehearseGroups(),null,2));
+  const [mode,...extra]=process.argv.slice(2);
+  assert(!extra.length && (mode===undefined || mode==='--pairs'),'synthetic_demo_only');
+  console.log(JSON.stringify(mode==='--pairs' ? rehearsePairs() : rehearseGroups(),null,2));
 }

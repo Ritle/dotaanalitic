@@ -3,7 +3,8 @@ import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {freezeAt,publication,roundFixture} from '../fixtures/h2-rounds.mjs';
 import {freezeRounds,bindRound} from '../../tools/research/rehearse-h2-rounds.mjs';
-import {groupFirstSwiss,rehearseGroups} from '../../tools/research/rehearse-h2-groups.mjs';
+import {groupFirstSwiss,rehearseGroups,compareFirstSwissPairs,syntheticPairPages,rehearsePairs}
+  from '../../tools/research/rehearse-h2-groups.mjs';
 
 const initial=freezeRounds(roundFixture(),freezeAt);
 function unlinked() {
@@ -95,4 +96,184 @@ test('preserve the frozen scope and enforce both clocks strictly before round op
   const tampered=structuredClone(initial);
   tampered.plan.exclusions.shared.mapIds.push('9');
   assert.throws(()=>groupFirstSwiss(tampered,b,b.observedAt),/initial_rehearsal_required/);
+});
+
+const checkPairs=({organizer,provider,recordedAt})=>compareFirstSwissPairs(initial,organizer,provider,recordedAt);
+
+test('team order and page order do not change the observed pairing or its ID mapping',()=>{
+  const input=syntheticPairPages(),base=checkPairs(input);
+  assert.equal(base.status,'pairs_only');
+  assert.equal(base.meetingIdsConfirmed,false);
+  assert.equal(base.bindingSha256,null);
+  assert.deepEqual(base.sources.map(r=>r.publishedAt),[null,null]);
+  for (const rows of [input.organizer.fixtures,input.provider.meetings]) {
+    rows.reverse();
+    for (const r of rows) r.teamIds.reverse();
+  }
+  const reordered=checkPairs(input);
+  for (const k of ['groupSha256','pairingSha256','observedMappingSha256']) assert.equal(reordered[k],base[k]);
+  assert.notDeepEqual(reordered.sources,base.sources);
+});
+
+test('only the original pairing among all 105 partitions of eight teams agrees',()=>{
+  function* pairings(teams) {
+    if (!teams.length) yield [];
+    for (let i=1;i<teams.length;i++) {
+      const remaining=teams.filter((_,j)=>j!==0 && j!==i);
+      for (const rest of pairings(remaining)) yield [[teams[0],teams[i]],...rest];
+    }
+  }
+  const input=syntheticPairPages(),counts={pairs_only:0,pairs_disagree:0};
+  for (const pairs of pairings(['1','2','3','4','5','6','7','8'])) {
+    input.provider.meetings.forEach((m,i)=>m.teamIds=pairs[i]);
+    const result=checkPairs(input);
+    counts[result.status]++;
+    assert.equal(result.meetingIdsConfirmed,false);
+    assert.equal(result.bindingSha256,null);
+  }
+  assert.deepEqual(counts,{pairs_only:1,pairs_disagree:104});
+});
+
+test('all 24 ID permutations keep the pairs but only one satisfies independent references',()=>{
+  const input=syntheticPairPages(), ids=['1010','1011','1012','1013'];
+  const original=checkPairs(input),mappings=new Set();
+  const linked=structuredClone(input.organizer);
+  linked.fixtures.forEach((f,i)=>f.meetingId=ids[i]);
+  let verified=0;
+  for (const a of ids) for (const b of ids) for (const c of ids) {
+    if (new Set([a,b,c]).size!==3) continue;
+    const assignment=[a,b,c,ids.find(id=>![a,b,c].includes(id))];
+    input.provider.meetings.forEach((m,i)=>m.matchId=assignment[i]);
+    const observation=checkPairs(input);
+    assert.equal(observation.groupSha256,original.groupSha256);
+    assert.equal(observation.pairingSha256,original.pairingSha256);
+    assert.equal(observation.status,'pairs_only');
+    mappings.add(observation.observedMappingSha256);
+    const result=checkPairs({...input,organizer:linked});
+    assert.equal(result.pairsMatch,true);
+    if (result.meetingIdsConfirmed) {
+      verified++;
+      assert.equal(observation.observedMappingSha256,original.observedMappingSha256);
+      assert.match(result.bindingSha256,/^[a-f0-9]{64}$/);
+    } else {
+      assert.equal(result.status,'meeting_id_conflict');
+      assert.equal(result.bindingSha256,null);
+    }
+  }
+  assert.equal(mappings.size,24);
+  assert.equal(verified,1);
+});
+
+test('an entirely new ID passes pair comparison only, explicit references detect the substitution',()=>{
+  const demo=rehearsePairs();
+  assert.equal(demo.original.pairingSha256,demo.replacedId.pairingSha256);
+  assert.notEqual(demo.original.groupSha256,demo.replacedId.groupSha256);
+  assert.equal(demo.replacedId.status,'pairs_only');
+  assert.equal(demo.replacedWithReferences.status,'meeting_id_conflict');
+  assert.equal(demo.changedOpponents.status,'pairs_disagree');
+  assert.equal(demo.withReferences.confirmedLinks,4);
+  for (const result of Object.values(demo).filter(r=>r.status)) {
+    for (const flag of ['registrationPerformed','collectionAllowed','scoringAllowed','activationAllowed'])
+      assert.equal(result[flag],false);
+  }
+});
+
+test('three direct links do not turn an inferred fourth into independent confirmation',()=>{
+  const input=syntheticPairPages();
+  input.organizer.fixtures.slice(0,3).forEach((f,i)=>f.meetingId=String(1010+i));
+  const result=checkPairs(input);
+  assert.equal(result.confirmedLinks,3);
+  assert.equal(result.pairsMatch,true);
+  assert.equal(result.meetingIdsConfirmed,false);
+  assert.equal(result.evidenceSha256,null);
+  input.provider.meetings.find(m=>m.matchId==='1013').matchId='9999';
+  const changed=checkPairs(input);
+  assert.equal(changed.status,'pairs_only');
+  assert.notEqual(changed.observedMappingSha256,result.observedMappingSha256);
+  input.organizer.fixtures[3].meetingId='1013';
+  assert.equal(checkPairs(input).status,'meeting_id_conflict');
+});
+
+test('corrected participants in both sources change the evidence even for identical schedule IDs',()=>{
+  const input=syntheticPairPages();
+  input.organizer.fixtures.forEach((f,i)=>f.meetingId=String(1010+i));
+  const first=checkPairs(input);
+  assert.match(first.evidenceSha256,/^[a-f0-9]{64}$/);
+  assert.deepEqual(checkPairs(structuredClone(input)),first);
+  input.organizer.fixtures[0].teamIds=['9','2'];
+  input.provider.meetings[1].teamIds=['2','9'];
+  const revised=checkPairs(input);
+  assert.equal(revised.bindingSha256,first.bindingSha256);
+  assert.notEqual(revised.observedMappingSha256,first.observedMappingSha256);
+  assert.notEqual(revised.evidenceSha256,first.evidenceSha256);
+});
+
+test('incomplete participants and partial or conflicting links never yield an initial binding',()=>{
+  const input=syntheticPairPages();
+  input.organizer.fixtures[0].meetingId='1010';
+  const partial=checkPairs(input);
+  assert.equal(partial.confirmedLinks,1);
+  assert.equal(partial.meetingIdsConfirmed,false);
+  assert.equal(partial.bindingSha256,null);
+  for (const row of [input.organizer.fixtures[2],input.provider.meetings[0]]) {
+    const saved=row.teamIds;
+    for (const unknown of [[],[saved[0]]]) {
+      row.teamIds=unknown;
+      const result=checkPairs(input);
+      assert.equal(result.status,'participants_pending');
+      assert.equal(result.pairsMatch,null);
+      assert.equal(result.bindingSha256,null);
+    }
+    row.teamIds=saved;
+  }
+  input.provider.meetings[0].teamIds=[];
+  input.organizer.fixtures[0].meetingId='9999';
+  assert.equal(checkPairs(input).status,'meeting_id_conflict');
+});
+
+test('malformed, incomplete and duplicated Swiss observations cannot establish a full round',()=>{
+  for (const change of [
+    o=>o.fixtures.pop(), (_,p)=>p.meetings.pop(), o=>o.fixtures[1].position=1,
+    o=>o.fixtures[0].teamIds=['1','1'], (_,p)=>p.meetings[1].teamIds=p.meetings[0].teamIds,
+    o=>o.fixtures[0].meetingId=o.fixtures[1].meetingId='1010',
+    (_,p)=>p.meetings[0].matchId=p.meetings[1].matchId,
+    o=>o.fixtures[0].teamIds=['0','2'], o=>o.fixtures[0].teamIds=[1,'2'],
+    o=>o.syntheticOnly=false, (_,p)=>p.source='organizer', o=>o.stageId='202',
+    (_,p)=>p.round=2, (_,p)=>p.meetings[0].status='running',
+    (_,p)=>p.meetings[0].winnerId='4', o=>o.fixtures[0].duration=1,
+  ]) {
+    const input=syntheticPairPages();
+    change(input.organizer,input.provider);
+    assert.throws(()=>checkPairs(input));
+  }
+});
+
+test('a provider reschedule or an exchange between starts is detected even if all teams remain',()=>{
+  const input=syntheticPairPages();
+  const later='2027-01-09T15:00:00.000Z';
+  input.provider.meetings[0].scheduledAt=later;
+  assert.throws(()=>checkPairs(input),/time_counts_disagree/);
+  input.organizer.fixtures[0].scheduledAt=later;
+  assert.equal(checkPairs(input).status,'pairs_disagree');
+  input.organizer.fixtures[0].scheduledAt=input.organizer.fixtures[2].scheduledAt;
+  input.organizer.fixtures[2].scheduledAt=later;
+  assert.equal(checkPairs(input).status,'pairs_only');
+});
+
+test('both captures and local recording must precede the deadline, publication is not backdated',()=>{
+  const edge='2027-01-09T12:00:00.000Z',before='2027-01-09T11:59:59.999Z';
+  for (const source of ['organizer','provider']) {
+    const input=syntheticPairPages();
+    input[source].observedAt=input.recordedAt=before;
+    assert.equal(checkPairs(input).status,'pairs_only');
+    input[source].publishedAt=edge;
+    assert.throws(()=>checkPairs(input),/publication_after_observation/);
+    input[source].publishedAt=null;
+    input[source].observedAt=edge;
+    assert.throws(()=>checkPairs(input),/outside_binding_window/);
+    input.recordedAt=edge;
+    assert.throws(()=>checkPairs(input),/outside_binding_window/);
+    input[source].observedAt='2027-01-07T10:00:00.000Z';
+    assert.throws(()=>checkPairs(input),/outside_binding_window/);
+  }
 });
