@@ -17,6 +17,7 @@ import {buildReadinessSnapshot} from './summarize-h2-joint-readiness.mjs';
 import {readUpcomingExclusionInputs} from './screen-h2-joint-exclusions.mjs';
 import {h2SourceArchivePath,loadScreenSources} from './h2-screen-sources.mjs';
 import {prepareCardLinks,readArchivedCard} from './prepare-h2-card-links.mjs';
+import {archiveFissureLinks,meetingDigest} from './review-h2-card-links.mjs';
 
 const windows = [
   {key:'fissure-2027-january', from:'2027-01-08T00:00:00Z', until:'2027-01-19T00:00:00Z',
@@ -291,9 +292,11 @@ export async function checkH2FutureWatch({read, dl31Catalogue, documents={}, now
       for (const event of comparison.editions) {
         const row=reviews.find(review=>review.key===event.key);
         row.organizerComparison={status:event.status,...(event.differences && {differences:event.differences})};
-        // Only identifiers for the offline checklist survive invalidation, never selectable slots.
-        if (row.key==='fissure-2027-january' && row.slots.length)
+        // Keep only IDs and per-meeting digests for the checklist, never selectable slots.
+        if (row.key==='fissure-2027-january' && row.slots.length) {
           row.reviewOnlyMeetingIds=row.slots.map(slot=>slot.matchId);
+          row.reviewOnlyMeetingHashes=Object.fromEntries(row.slots.map(slot=>[slot.matchId,meetingDigest(slot)]));
+        }
       }
       invalidate('organizer_schedule_uncorroborated');
     }
@@ -374,6 +377,15 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
         try {card.reviewDraft=await saveFissureReviewDraft(directory,card);}
         catch {card.reviewDraft={status:'draft_unavailable'};}
       }
+    }
+    if (observation.pages.some(p=>p.catalogue?.firstCards?.some(c=>c.status==='archived'))) {
+      try {
+        const digest=await archiveFissureLinks(organizerDirectory,directory,summary.reviewFileSha256['fissure-2027-january']);
+        if (digest) {
+          observation.linkReviewSha256=digest;
+          observation.linkCheckedAt=new Date(now()).toISOString();
+        }
+      } catch {observation.linkReviewInvalid=true;}
     }
     const evidence=Buffer.from(JSON.stringify({...observation,summarySha256},null,2)+'\n');
     const sha256=sha(evidence);

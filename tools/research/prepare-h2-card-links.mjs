@@ -7,6 +7,7 @@ import {z} from '../../packages/contracts/node_modules/zod/index.js';
 import {sha} from './exposure-ledger-core.mjs';
 import {publishArchiveBytes} from './capture-dl30-swiss-final-pages.mjs';
 import {reviewJointWindow} from './check-h2-joint-window.mjs';
+import {applyFissureLinks,archiveFissureLinks} from './review-h2-card-links.mjs';
 
 const key='fissure-2027-january';
 const hash=z.string().regex(/^[a-f0-9]{64}$/);
@@ -82,9 +83,29 @@ function providerChecklist(provider) {
 
 // A single pinned cycle fixes both source observations. Do not mix the newest
 // file in each directory with the cards of an earlier watch.
-export async function prepareCardLinks(directory,cycleSha256) {
+export async function prepareCardLinks(directory,cycleSha256,{organizers,now=Date.now}={}) {
   const read=(name,digest)=>checkedJson(join(directory,name+'-'+hash.parse(digest)+'.json'),digest);
+  const load=pin=>readCardCycle(directory,pin,read);
+  const current=await load(cycleSha256);
+  const {draft}=current;
+  if (organizers) {
+    current.linkReviewSha256=await archiveFissureLinks(organizers,directory,current.reviewFileSha256);
+    assert(current.linkReviewSha256,'missing_fissure_links');
+    current.linkCheckedAt=new Date(now()).toISOString();
+  }
+  if (current.linkReviewSha256) await applyFissureLinks(current,read,load);
+  const bytes=Buffer.from(JSON.stringify(draft,null,2)+'\n');
+  const sha256=sha(bytes);
+  const path=join(directory,'fissure-links-draft-'+sha256+'.json');
+  await publishArchiveBytes(path,bytes);
+  return {path,sha256,status:draft.status,cards:draft.cards.length,
+    needsExplicitLink:draft.providerChecklist?.needsExplicitLink ?? null,
+    ...(draft.linkReview && {linkReview:draft.linkReview})};
+}
+
+async function readCardCycle(directory,cycleSha256,read) {
   const cycle=await read('organizers',cycleSha256);
+  assert(!cycle.linkReviewInvalid,'invalid_fissure_link_input');
   const summary=await read('summary',cycle.summarySha256);
   const watch=await read('watch',summary.watchSha256);
   const checkedAt=Date.parse(clock.parse(cycle.checkedAt));
@@ -109,15 +130,17 @@ export async function prepareCardLinks(directory,cycleSha256) {
     summarySha256:cycle.summarySha256,watchSha256:summary.watchSha256,providerStatus:provider.status,
     providerChecklist:checklist,cards:drafts,identityIndependentlyVerified:false,registrationPerformed:false,
     collectionAllowed:false,scoringAllowed:false,activationAllowed:false};
-  const bytes=Buffer.from(JSON.stringify(draft,null,2)+'\n');
-  const sha256=sha(bytes);
-  const path=join(directory,'fissure-links-draft-'+sha256+'.json');
-  await publishArchiveBytes(path,bytes);
-  return {path,sha256,status,cards:drafts.length,needsExplicitLink:checklist?.needsExplicitLink ?? null};
+  return {draft,linkReviewSha256:cycle.linkReviewSha256,linkCheckedAt:cycle.linkCheckedAt,
+    watchCheckedAt:watch.checkedAt,reviewFileSha256:summary.reviewFileSha256?.[key],
+    reviewOnlyHashes:provider.reviewOnlyMeetingHashes,
+    reviewedCard:pages[0].status==='document_unchanged' && catalogue?.status==='reviewed_candidate' &&
+      drafts.length===1 && pages[0].reviewedSha256===drafts[0].document.sourceSha256 &&
+      pages[0].url===drafts[0].document.url};
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
-  const [directory,cycleSha,...extra]=process.argv.slice(2);
-  assert(directory && cycleSha && !extra.length,'usage: prepare-h2-card-links.mjs DIRECTORY ORGANIZERS_SHA256');
-  console.log(JSON.stringify(await prepareCardLinks(directory,cycleSha),null,2));
+  const [directory,cycleSha,...args]=process.argv.slice(2);
+  assert(directory && cycleSha && (!args.length || (args.length===2 && args[0]==='--review' && args[1])),
+    'usage: prepare-h2-card-links.mjs DIRECTORY ORGANIZERS_SHA256 [--review ORGANIZERS]');
+  console.log(JSON.stringify(await prepareCardLinks(directory,cycleSha,{organizers:args[1]}),null,2));
 }

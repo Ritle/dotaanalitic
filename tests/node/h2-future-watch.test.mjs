@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {execFileSync} from 'node:child_process';
-import {cp,mkdir,mkdtemp,readFile,readdir,rm,writeFile} from 'node:fs/promises';
+import {cp,mkdir,mkdtemp,readFile,readdir,rm,unlink,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {checkDl31EditionRoute,checkH2FutureWatch,runH2WatchCommand,runH2ScheduleCycle} from '../../tools/research/check-h2-future-watch.mjs';
@@ -543,6 +543,56 @@ test('synthetic FISSURE catalogue card proceeds from dates to reviewed fixtures 
   assert.equal(ready.organizerPages.pages[0].catalogueStatus,'reviewed_candidate');
   assert.equal(ready.status,'planned_capacity_possible');
   const baseline=structuredClone(input.watch.reviews[0]);
+  await t.test('explicit links survive polling, expire per meeting and replay without the live review',async()=>{
+    const linkPath=join(root,key+'.links.json');
+    const approval={format:'h2-fissure-reviewed-links-v1',key,cycleSha256:ready.organizerPages.sha256,
+      reviewedAt:'2027-01-07T22:06:00.000Z',
+      links:pendingIds.slice(0,2).map((meetingId,i)=>({meetingId,slot:full.fixtures[i].slot}))};
+    await writeFile(linkPath,JSON.stringify(approval));
+    input.setTime('2027-01-07T22:07:00Z');
+    const callsBefore=input.calls.length;
+    const local=await prepareCardLinks(reports,ready.organizerPages.sha256,{organizers:root,now:input.now});
+    assert.deepEqual(local.needsExplicitLink,pendingIds.slice(2));
+    assert.equal(local.linkReview.checkedAt,'2027-01-07T22:07:00.000Z');
+    assert.equal(input.calls.length,callsBefore);
+    const confirmed=await cycle();
+    const links=confirmed.organizerPages.linkDraft;
+    assert.notEqual(ready.sha256,confirmed.sha256);
+    assert.deepEqual(links.linkReview.confirmedMeetingIds,pendingIds.slice(0,2));
+    assert.equal(links.linkReview.watchSha256,ready.sha256);
+    assert.deepEqual(links.needsExplicitLink,pendingIds.slice(2));
+    assert.deepEqual(confirmed.remaining,ready.remaining);
+    assert.deepEqual(confirmed.mapBudget,ready.mapBudget);
+    input.setTime('2027-01-07T22:08:00Z');
+    for (const change of [{scheduledAt:'2027-01-09T12:30:00Z'},{teamIds:['3','4']}]) {
+      input.watch.reviews[0]=structuredClone(baseline);
+      Object.assign(input.watch.reviews[0].slots[0],change);
+      const changed=await cycle();
+      assert.equal(changed.remaining,null);
+      assert.equal(changed.reviews[0].slots,0);
+      assert.deepEqual(changed.organizerPages.linkDraft.linkReview.confirmedMeetingIds,[pendingIds[1]]);
+      assert.deepEqual(changed.organizerPages.linkDraft.needsExplicitLink,[pendingIds[0],...pendingIds.slice(2)]);
+    }
+    input.watch.reviews[0]=structuredClone(baseline);
+    bodies[card]=publication+' changed';
+    const revised=await cycle();
+    assert.deepEqual(revised.organizerPages.linkDraft.needsExplicitLink,pendingIds);
+    assert.deepEqual(revised.organizerPages.linkDraft.linkReview.confirmedMeetingIds,[]);
+    bodies[card]=publication;
+    await writeFile(linkPath,JSON.stringify({...approval,links:[approval.links[0],approval.links[0]]}));
+    assert.equal((await cycle(1)).status,'organizer_check_incomplete');
+    await unlink(linkPath);
+    const calls=input.calls.length;
+    const replay=()=>prepareCardLinks(reports,confirmed.organizerPages.sha256);
+    assert.deepEqual(await replay(),links);
+    assert.equal(input.calls.length,calls);
+    const archivedLinks=join(reports,'fissure-reviewed-links-'+links.linkReview.sha256+'.json');
+    const bytes=await readFile(archivedLinks);
+    await writeFile(archivedLinks,'changed');
+    await assert.rejects(replay,/h2_archive_digest_mismatch/);
+    await writeFile(archivedLinks,bytes);
+    assert.deepEqual((await prepareCardLinks(reports,ready.organizerPages.sha256)).needsExplicitLink,pendingIds);
+  });
   for (const kind of ['stage','teams','time']) {
     const provider=structuredClone(baseline);
     if (kind==='stage') {
