@@ -55,7 +55,8 @@ export async function auditPlayoffCommitments(args){
       if(receipt){
         assert(receipt.storedAt>=registration.storedAt && beforeScheduledStart(slot,receipt),'commitment outside registered schedule');
       }
-      results.push({slot,verifiedCommitment:result.hasForecast,storedAt:receipt?.storedAt??null});
+      results.push({slot,verifiedCommitment:result.status==='pending',storedAt:receipt?.storedAt??null,
+        ...(result.status==='clock_conflict'?{reason:result.reason}:{})});
       if(args.length)inputs.push({slot,receipt,snapshot,owners});
     }
     const h2=args.length ? await readSharedH2Reservation(db) : null;

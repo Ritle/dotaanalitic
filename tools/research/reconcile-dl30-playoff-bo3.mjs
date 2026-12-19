@@ -32,7 +32,6 @@ function committedFive(slot,receipt,snapshot,owners){
     frozen.source===record.providerSha256 && BigInt(frozen.cutoffAtUs)===micros(record.observedAt));
   assert(same(frozen.current.teams.map(t=>String(t.id)),record.teamIds) && new Set(record.teamIds).size===2);
   assert(/\.\d{6}Z$/.test(receipt.storedAt),'registry stored_at must retain six digits');
-  assert(micros(receipt.storedAt)>=micros(record.observedAt),'witness precedes input');
   assert(hasBothFives(frozen.features.map(five=>five.map(p=>p.accountId))));
   const rows=frozen.features.flat();
   assert(rows.every(p=>id(p.playerId)&&owners.get(p.accountId)===p.playerId) && new Set(rows.map(p=>p.playerId)).size===10);
@@ -64,6 +63,7 @@ export function reconcilePlayoffSlot({slot,receipt,snapshot,owners,match,fetched
   const state=(status,reason)=>({...base,status,reason});
   if(!receipt)return state('no_forecast','NO_PRESTART_COMMITMENT');
   const expected=committedFive(slot,receipt,snapshot,owners),r=receipt.data;
+  if(micros(receipt.storedAt)<micros(r.observedAt))return state('clock_conflict','WITNESS_BEFORE_INPUT');
   if(!match)return state('pending','MEETING_MISSING');
   if(String(match.id)!==slot||String(match.serie_id)!==policy.edition||String(match.tournament_id)!==policy.stage||
     String(match.league_id)!=='4125'||match.videogame?.slug!=='dota-2')return state('fixture_changed','MEETING_SCOPE_CHANGED');

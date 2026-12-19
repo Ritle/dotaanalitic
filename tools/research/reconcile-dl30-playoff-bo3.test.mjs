@@ -4,6 +4,21 @@ import {example} from '../../tests/fixtures/dl30-playoff-series.mjs';
 import {reconcilePlayoffSlot} from './reconcile-dl30-playoff-bo3.mjs';
 
 
+test('registry time before observation excludes just that slot and still verifies the snapshot',()=>{
+  const input=example();
+  input.receipt.storedAt='2026-12-09T08:59:59.999999Z';
+  for(const match of [null,input.match]){
+    const row=reconcilePlayoffSlot({...input,match});
+    assert.equal(row.status,'clock_conflict');
+    assert.equal(row.reason,'WITNESS_BEFORE_INPUT');
+    assert.equal(row.hasForecast,true);
+    assert.equal(row.teamAWon,undefined);
+  }
+  assert.throws(()=>reconcilePlayoffSlot({...input,snapshot:Buffer.from('{}')}),/digest mismatch/);
+  input.receipt.storedAt='2026-12-09T09:00:00.000000Z';
+  assert.equal(reconcilePlayoffSlot(input).status,'eligible');
+});
+
 test('complete 2:1, reversed teams and slots, earlier-than-scheduled start',()=>{
   const input=example();const r=reconcilePlayoffSlot(input);
   assert.equal(r.status,'eligible');assert.equal(r.opening,'matched');assert.equal(r.laterLineup,'unchanged');

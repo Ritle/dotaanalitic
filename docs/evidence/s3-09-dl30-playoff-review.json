@@ -1,0 +1,430 @@
+{
+  "study": "11f9c1efd6ce0b633d32fae1d855ef2a71b039c6a46ec7a1ae1da82a43e9097c",
+  "model": "player-history-weighted-elo-bo3-v1",
+  "slots": 13,
+  "restored": 10,
+  "maps": 30,
+  "firstListedWins": 8,
+  "favoriteChanges": 0,
+  "scope": "offline_source_crosscheck",
+  "deployable": false,
+  "results": [
+    {
+      "slot": "1847936",
+      "seriesId": "1177465",
+      "teams": [
+        "1w Team",
+        "Xtreme Gaming"
+      ],
+      "score": [
+        2,
+        0
+      ],
+      "mapIds": [
+        "9129898322",
+        "9129991147"
+      ],
+      "firstAt": "2026-12-09T10:55:00.000Z",
+      "storedAt": "2026-12-08T13:22:23.087341Z",
+      "observedAt": "2026-12-08T13:22:22.469Z",
+      "status": "matched",
+      "sameLineups": [
+        true,
+        true
+      ],
+      "correct": true
+    },
+    {
+      "slot": "1847937",
+      "seriesId": "1177537",
+      "teams": [
+        "Team Yandex",
+        "DO KONCA"
+      ],
+      "score": [
+        2,
+        0
+      ],
+      "mapIds": [
+        "9130280389",
+        "9130452857"
+      ],
+      "firstAt": "2026-12-09T14:24:58.000Z",
+      "storedAt": "2026-12-08T13:22:24.602521Z",
+      "observedAt": "2026-12-08T13:22:22.469Z",
+      "status": "matched",
+      "sameLineups": [
+        true,
+        true
+      ],
+      "correct": true
+    },
+    {
+      "slot": "1847938",
+      "seriesId": "1177592",
+      "teams": [
+        "Natus Vincere",
+        "Team Spirit"
+      ],
+      "score": [
+        2,
+        0
+      ],
+      "mapIds": [
+        "9130729806",
+        "9130856547"
+      ],
+      "firstAt": "2026-12-09T17:54:59.000Z",
+      "storedAt": "2026-12-08T13:22:26.061260Z",
+      "observedAt": "2026-12-08T13:22:22.469Z",
+      "status": "matched",
+      "sameLineups": [
+        true,
+        true
+      ],
+      "correct": false
+    },
+    {
+      "slot": "1847939",
+      "seriesId": "1177735",
+      "teams": [
+        "Team Liquid",
+        "LGD Gaming"
+      ],
+      "score": [
+        2,
+        0
+      ],
+      "mapIds": [
+        "9132046920",
+        "9132217349"
+      ],
+      "firstAt": "2026-12-10T10:54:59.000Z",
+      "storedAt": "2026-12-08T13:22:27.903639Z",
+      "observedAt": "2026-12-08T13:22:22.469Z",
+      "status": "matched",
+      "sameLineups": [
+        true,
+        true
+      ],
+      "correct": true
+    },
+    {
+      "slot": "1847940",
+      "seriesId": "1177802",
+      "teams": [
+        "Team Yandex",
+        "1w Team"
+      ],
+      "score": [
+        2,
+        0
+      ],
+      "mapIds": [
+        "9132553079",
+        "9132708155"
+      ],
+      "firstAt": "2026-12-10T14:25:05.000Z",
+      "storedAt": null,
+      "observedAt": null,
+      "status": "no_forecast",
+      "sameLineups": [],
+      "correct": null
+    },
+    {
+      "slot": "1847941",
+      "seriesId": "1177864",
+      "teams": [
+        "Natus Vincere",
+        "Team Liquid"
+      ],
+      "score": [
+        1,
+        2
+      ],
+      "mapIds": [
+        "9133148857",
+        "9133317760",
+        "9133506103"
+      ],
+      "firstAt": "2026-12-10T17:55:12.000Z",
+      "storedAt": null,
+      "observedAt": null,
+      "status": "no_forecast",
+      "sameLineups": [],
+      "correct": null
+    },
+    {
+      "slot": "1847942",
+      "seriesId": "1178030",
+      "teams": [
+        "DO KONCA",
+        "Xtreme Gaming"
+      ],
+      "score": [
+        2,
+        0
+      ],
+      "mapIds": [
+        "9134593509",
+        "9134784614"
+      ],
+      "firstAt": "2026-12-11T10:54:59.000Z",
+      "storedAt": "2026-12-11T02:51:13.360911Z",
+      "observedAt": "2026-12-11T02:51:12.513Z",
+      "status": "matched",
+      "sameLineups": [
+        true,
+        true
+      ],
+      "correct": true
+    },
+    {
+      "slot": "1847943",
+      "seriesId": "1178096",
+      "teams": [
+        "Team Spirit",
+        "LGD Gaming"
+      ],
+      "score": [
+        2,
+        1
+      ],
+      "mapIds": [
+        "9135075814",
+        "9135350364",
+        "9135527782"
+      ],
+      "firstAt": "2026-12-11T14:24:57.000Z",
+      "storedAt": "2026-12-11T02:51:14.750299Z",
+      "observedAt": "2026-12-11T02:51:12.513Z",
+      "status": "matched",
+      "sameLineups": [
+        true,
+        true,
+        true
+      ],
+      "correct": true
+    },
+    {
+      "slot": "1847944",
+      "seriesId": "1178148",
+      "teams": [
+        "Natus Vincere",
+        "DO KONCA"
+      ],
+      "score": [
+        0,
+        2
+      ],
+      "mapIds": [
+        "9135754133",
+        "9135950304"
+      ],
+      "firstAt": "2026-12-11T18:26:59.000Z",
+      "storedAt": "2026-12-11T13:38:57.811018Z",
+      "observedAt": "2026-12-11T13:38:56.814Z",
+      "status": "matched",
+      "sameLineups": [
+        true,
+        true
+      ],
+      "correct": false
+    },
+    {
+      "slot": "1847945",
+      "seriesId": "1178347",
+      "teams": [
+        "1w Team",
+        "Team Spirit"
+      ],
+      "score": [
+        2,
+        1
+      ],
+      "mapIds": [
+        "9137319567",
+        "9137528548",
+        "9137721536"
+      ],
+      "firstAt": "2026-12-12T11:05:50.000Z",
+      "storedAt": "2026-12-11T18:08:52.346401Z",
+      "observedAt": "2026-12-11T18:08:52.447Z",
+      "status": "clock_conflict",
+      "sameLineups": [
+        true,
+        true,
+        true
+      ],
+      "correct": null
+    },
+    {
+      "slot": "1847946",
+      "seriesId": "1178480",
+      "teams": [
+        "Team Yandex",
+        "Team Liquid"
+      ],
+      "score": [
+        2,
+        0
+      ],
+      "mapIds": [
+        "9137971943",
+        "9138220624"
+      ],
+      "firstAt": "2026-12-12T15:05:00.000Z",
+      "storedAt": "2026-12-11T02:51:16.315627Z",
+      "observedAt": "2026-12-11T02:51:12.513Z",
+      "status": "matched",
+      "sameLineups": [
+        true,
+        true
+      ],
+      "correct": true
+    },
+    {
+      "slot": "1847947",
+      "seriesId": "1178562",
+      "teams": [
+        "DO KONCA",
+        "1w Team"
+      ],
+      "score": [
+        0,
+        2
+      ],
+      "mapIds": [
+        "9138528739",
+        "9138754007"
+      ],
+      "firstAt": "2026-12-12T18:17:00.000Z",
+      "storedAt": null,
+      "observedAt": null,
+      "status": "no_forecast",
+      "sameLineups": [],
+      "correct": null
+    },
+    {
+      "slot": "1847962",
+      "seriesId": "1178771",
+      "teams": [
+        "Team Liquid",
+        "1w Team"
+      ],
+      "score": [
+        2,
+        1
+      ],
+      "mapIds": [
+        "9140260774",
+        "9140471389",
+        "9140745348"
+      ],
+      "firstAt": "2026-12-13T10:55:00.000Z",
+      "storedAt": "2026-12-12T20:53:56.094205Z",
+      "observedAt": "2026-12-12T20:53:53.113Z",
+      "status": "matched",
+      "sameLineups": [
+        true,
+        true,
+        true
+      ],
+      "correct": true
+    }
+  ],
+  "comparison": {
+    "candidate": {
+      "n": 9,
+      "correct": 7,
+      "ties": 0,
+      "brier": 0.19709625851261717,
+      "logLoss": 0.5803495953867447,
+      "eceReceiptOrder": 0.30375958930277286,
+      "binCounts": [
+        0,
+        1,
+        5,
+        3,
+        0
+      ],
+      "eceLowerPandaIdFirst": 0.1895506337554488,
+      "binCountsLowerId": [
+        0,
+        2,
+        5,
+        2,
+        0
+      ]
+    },
+    "direct": {
+      "n": 9,
+      "correct": 7,
+      "ties": 0,
+      "brier": 0.19726534669906168,
+      "logLoss": 0.580083981518814,
+      "eceReceiptOrder": 0.3001101763221461,
+      "binCounts": [
+        0,
+        1,
+        5,
+        3,
+        0
+      ],
+      "eceLowerPandaIdFirst": 0.19242478931809515,
+      "binCountsLowerId": [
+        0,
+        2,
+        5,
+        2,
+        0
+      ]
+    },
+    "iid": {
+      "n": 9,
+      "correct": 7,
+      "ties": 0,
+      "brier": 0.1893701891367088,
+      "logLoss": 0.555378081761444,
+      "eceReceiptOrder": 0.2641461011143903,
+      "binCounts": [
+        0,
+        1,
+        3,
+        3,
+        2
+      ],
+      "eceLowerPandaIdFirst": 0.23605037274321594,
+      "binCountsLowerId": [
+        1,
+        1,
+        3,
+        3,
+        1
+      ]
+    },
+    "constant": {
+      "n": 9,
+      "correct": null,
+      "ties": 9,
+      "brier": 0.25,
+      "logLoss": 0.6931471805599453,
+      "eceReceiptOrder": 0.3888888888888889,
+      "binCounts": [
+        0,
+        0,
+        9,
+        0,
+        0
+      ],
+      "eceLowerPandaIdFirst": 0.16666666666666666,
+      "binCountsLowerId": [
+        0,
+        0,
+        9,
+        0,
+        0
+      ]
+    }
+  }
+}
