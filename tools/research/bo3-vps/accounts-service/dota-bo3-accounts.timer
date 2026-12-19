@@ -1,0 +1,10 @@
+[Unit]
+Description=Check the latest BO3 roster cycle for account changes
+
+[Timer]
+OnCalendar=*-*-* *:*:45 UTC
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

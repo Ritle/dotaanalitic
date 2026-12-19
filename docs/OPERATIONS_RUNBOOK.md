@@ -2,6 +2,8 @@
 
 [Монитор BO3 и сигналы об остановке](S3_09_UPCOMING_BO3_MONITOR.md#автономный-сбор-на-vps) ведут закрытый журнал независимо от операторских ПК.
 
+Для [автономного поиска Steam32](S3_09_UPCOMING_BO3_MONITOR.md#автономный-поиск-steam32-на-vps) работает отдельный таймер `dota-bo3-accounts.timer`. На ПК смотреть готовые отчёты через `node --env-file=.env tools/research/bo3-vps/accounts.mjs --server`. Если отчёт долго не появляется, проверить `journalctl -u dota-bo3-accounts.service -n 10` и свежесть основного цикла.
+
 Для автоматической проверки подготовленных реплеев Draft Lab используйте [очередь H3 на VPS](S3_04_H3_VPS_REPLAY_QUEUE.md).
 
 ## Исследовательский реестр

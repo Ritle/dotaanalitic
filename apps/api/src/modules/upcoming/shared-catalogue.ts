@@ -5,7 +5,7 @@ import {discoveryQuery} from '@dota/ingestion';
 
 const name=z.string().max(256);
 const origin=z.enum(['pc1','pc2']);
-const snapshot=z.object({
+export const catalogueSnapshot=z.object({
   format:z.literal(catalogueFormat),
   teams:z.array(z.object({provider:z.enum(['opendota','pandascore']),teamId:CatalogIdSchema,
     observations:z.array(z.object({origin,name,tag:name.nullable(),recordedAt:IdentityTimeSchema})).min(1).max(2)})),
@@ -20,7 +20,7 @@ export async function readSharedCatalogue(db:Db){
     await sql`SET LOCAL statement_timeout = '2s'`.execute(tx);
     const entry=await latestCatalogueEntry(tx);
     if(!entry)return null;
-    return {name:entry.name,sha256:entry.sha256,publishedAt:entry.publishedAt,data:snapshot.parse(await readCatalogueBody(tx,entry.sha256))};
+    return {name:entry.name,sha256:entry.sha256,publishedAt:entry.publishedAt,data:catalogueSnapshot.parse(await readCatalogueBody(tx,entry.sha256))};
   });
 }
 

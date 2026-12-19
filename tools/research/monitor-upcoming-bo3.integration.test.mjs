@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {collect} from './bo3-vps/collect.mjs';
 import {refreshRoster,stageSides} from './bo3-vps/rosters.mjs';
-import {latest} from './bo3-vps/accounts.mjs';
+import {latest,serverReport} from './bo3-vps/accounts.mjs';
+import {publish as publishAccounts} from './bo3-vps/accounts-service/service.mjs';
+import pg from 'pg';
 import {randomUUID,createHash} from 'node:crypto';
 import {test} from 'node:test';
 import {testDatabase} from '../../tests/helpers/postgres.ts';
@@ -231,6 +233,45 @@ test('two tournament stages, delayed opponents, concurrent capture and immutable
     assert.equal(gaps.length,1);
     assert.deepEqual(gaps[0].review,gap.review);
     assert.equal(gaps[0].rosterSha,gap.rosterSha);
+    await script('bo3-vps/accounts-service/reports.sql');
+    const client=new pg.Client({connectionString:url});
+    await client.connect();
+    try {
+      let rendered=0;
+      const release='c'.repeat(64);
+      const source=async cutoff=>({refs:[sha('profiles')],render:async(rows,page)=>{
+        rendered++;
+        return {page,cutoff,teams:rows.map(r=>({team:r.team}))};
+      }});
+      const save=async(load=source)=>{
+        await client.query('BEGIN');
+        try {
+          const result=await publishAccounts(client,release,load);
+          await client.query('COMMIT');
+          return result.status;
+        } catch(e) {await client.query('ROLLBACK');throw e;}
+      };
+      await assert.rejects(serverReport(client),/pending/);
+      await assert.rejects(save(async()=>{throw Error('offline');}),/offline/);
+      assert.equal(await save(),'created');
+      assert.equal(await save(),'already_processed');
+      const first=await serverReport(client);
+      assert.equal(first.result.page,first.result.computedOn);
+      await put([request,partial],Date.now()-1);
+      await runFeed();
+      await assert.rejects(serverReport(client),/pending/);
+      assert.equal(await save(),'reused');
+      assert.equal(rendered,1);
+      const again=await serverReport(client);
+      assert.equal(again.key,first.key);
+      assert.equal(again.result.computedOn,first.result.page);
+      assert.notEqual(again.result.page,first.result.page);
+      await put([request,partial],Date.now()-1);
+      await runFeed();
+      assert.equal(await save(async cutoff=>({...await source(cutoff),refs:[sha('changed')]})),'created');
+      assert.equal(rendered,2);
+      await assert.rejects(client.query('UPDATE bo3_watch.account_reports SET data_page=page_id'));
+    } finally {await client.end();}
     const {rows:[record]}=await sql`SELECT snapshot_text FROM bo3_watch.forecasts WHERE meeting=9501`.execute(db);
     const snapshot=JSON.parse(record.snapshot_text);
     assert.equal(snapshot.bindingIds[0],null);
