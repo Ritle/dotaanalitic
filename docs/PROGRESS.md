@@ -1,5 +1,15 @@
 # Журнал разработки
 
+### 19 декабря 2026 · ПК1 · S3-09 · CDUB и распределение пропусков по сторонам
+
+[Результаты и команды](S3_09_HISTORY_8482.md), [источники четырёх аккаунтов](evidence/s3-09-priority-cdub-8482.json). В tools/research/bo3-vps/priority-accounts-8482.mjs добавлена группа cdub. Новый tools/research/bo3-vps/account-side-coverage.mjs проверяет позиции с обеих сторон в одной транзакции чтения. Тесты в tests/research/bo3-account-side-coverage.test.mjs проверяют перестановку сторон и слотов, пропуски, дубликаты и разницу между отсутствием Steam32 и отсутствием привязки.
+
+На копии и основной базе совпали план и результат. Восстановлены четыре аккаунта и восемь позиций. Контрольные суммы остальных 12 позиций, двух квитанций, исходных данных карт, выборок, сценариев и сохранённых прогнозов не изменились. Каждая карта получила одну ревизию. Повтор записи на копии ничего не изменил. Временная база удалена. API, схема, VPS и модель без изменений.
+
+Пройдены pnpm install --offline --frozen-lockfile --lockfile-only, pnpm typecheck, pnpm build, pnpm --recursive --workspace-concurrency=2 --if-present test --pool=threads --maxWorkers=2 --testTimeout=180000 (1 146 тестов пакетов), node --test для семи наборов BO3 (50 тестов), node scripts/check-doc-links.mjs и git diff --check. Отдельные интеграционные и браузерные наборы не запускались.
+
+Далее сверить 222983091, 1063987281, 334637539 и 856901739 на карте 9040938853 The Bros против The Bot^$ в квалификации DreamLeague 30.
+
 ### 19 декабря 2026 · ПК1 · S3-09 · PGL Wallachia 7 Asia и BLAST Slam IX SEA
 
 [Сверка составов и остаток](S3_09_HISTORY_8482.md), [источники и позиции](evidence/s3-09-priority-asia-8482.json). В tools/research/bo3-vps/priority-accounts-8482.mjs добавлены asia-check и asia-apply. Если для записи proPlayers зафиксирован ответ STRATZ, его ID, время и SHA-256 теперь проверяются. В tests/research/bo3-priority-accounts.test.mjs добавлены проверки подмены ответа и смены сторон между картами.

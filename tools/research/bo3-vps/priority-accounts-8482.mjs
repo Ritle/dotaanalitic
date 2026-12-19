@@ -14,7 +14,8 @@ const selections=[
   {key:'original',file:'accounts',sha:selectionSha},
   {key:'followup',file:'followup',sha:followupSha},
   {key:'qualifiers',file:'qualifiers',sha:'fc28180ba2c503c1a1dc88ba1f7d527df038983540aa46287c08337731be7ac3',complete:true},
-  {key:'asia',file:'asia',sha:'4abe332f17d2628ddf10dd80affa9127f90b67136931735903b3ef08d5e35ee4',complete:true}
+  {key:'asia',file:'asia',sha:'4abe332f17d2628ddf10dd80affa9127f90b67136931735903b3ef08d5e35ee4',complete:true},
+  {key:'cdub',file:'cdub',sha:'8ea3ddf17fcd7ae18482569e9af556ecdb324110c27263e667bc72c1a5654fb6',complete:true}
 ];
 
 // A numeric profile identifies only its own account. Never join two accounts by display name.

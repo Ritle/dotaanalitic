@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "parentSha": "4abe332f17d2628ddf10dd80affa9127f90b67136931735903b3ef08d5e35ee4",
+  "reviewedAt": "2026-12-19T15:10:49.403Z",
+  "source": [
+    {
+      "account": "167291622",
+      "maps": 2,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "prettiest_virgin",
+      "openDotaSha": "5c2afddbdd7a33e06340a09ee002628bb004e23db295771980ba890657130d7b",
+      "stratz": null,
+      "stratzObservationSha": "fdbd2aa093abf21984e4d9a3ed34ffe8d3399328ed4b39b2f0cd2121cb4d5a26",
+      "basis": "Spectral Stats associates this Steam32 with CDUB.minusyipliusy. Retain the OpenDota display name.",
+      "links": [
+        "https://stats.ru.spectral.gg/lrg2/?league=dreamleague_s30_quali&mod=participants-players",
+        "https://dota2protracker.com/series/1153977",
+        "https://zum.gg/en/dota2/matches/dreamleague-season-30-qualifiers/the-bot-vs-cdub"
+      ],
+      "positions": [
+        {
+          "map": "9042361915",
+          "slot": 129,
+          "team": "10302083",
+          "hero": "Slardar"
+        },
+        {
+          "map": "9042407280",
+          "slot": 130,
+          "team": "10302083",
+          "hero": "Timbersaw"
+        }
+      ]
+    },
+    {
+      "account": "70540189",
+      "maps": 2,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "lcause",
+      "openDotaSha": "9d8d97ffea87fc96f3911932966e1a0eb0495deb73d593c367a423cfa3b44185",
+      "stratz": null,
+      "stratzObservationSha": "df406edb8e5a1aa659ba0373aff637201e0aaef94c04cb1298c87f45c05e92e5",
+      "basis": "The OpenDota proPlayers record and Spectral Stats agree on lcause. The two maps use different slots.",
+      "links": [
+        "https://stats.ru.spectral.gg/lrg2/?league=dreamleague_s30_quali&mod=participants-players",
+        "https://dota2protracker.com/series/1153977",
+        "https://zum.gg/en/dota2/matches/dreamleague-season-30-qualifiers/the-bot-vs-cdub"
+      ],
+      "positions": [
+        {
+          "map": "9042361915",
+          "slot": 130,
+          "team": "10302083",
+          "hero": "Tusk"
+        },
+        {
+          "map": "9042407280",
+          "slot": 129,
+          "team": "10302083",
+          "hero": "Alchemist"
+        }
+      ]
+    },
+    {
+      "account": "83871693",
+      "maps": 2,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "vF0x",
+      "openDotaSha": "98a4062bde706887cd20be5eb776d39fac938da2a35e77da717267f8d83197a3",
+      "stratz": null,
+      "stratzObservationSha": "ba671d7f12e2078d75446e2ac33a506b3f0fb9f96451ab76f9cfc8815848f102",
+      "basis": "The OpenDota display name and Spectral Stats agree on vF0x.",
+      "links": [
+        "https://stats.ru.spectral.gg/lrg2/?league=dreamleague_s30_quali&mod=participants-players",
+        "https://dota2protracker.com/series/1153977",
+        "https://zum.gg/en/dota2/matches/dreamleague-season-30-qualifiers/the-bot-vs-cdub"
+      ],
+      "positions": [
+        {
+          "map": "9042361915",
+          "slot": 131,
+          "team": "10302083",
+          "hero": "Hoodwink"
+        },
+        {
+          "map": "9042407280",
+          "slot": 131,
+          "team": "10302083",
+          "hero": "Rubick"
+        }
+      ]
+    },
+    {
+      "account": "250375405",
+      "maps": 2,
+      "singleGaps": 0,
+      "decision": "separate_account",
+      "openDota": "kagami",
+      "openDotaSha": "9d8d97ffea87fc96f3911932966e1a0eb0495deb73d593c367a423cfa3b44185",
+      "stratz": null,
+      "stratzObservationSha": "141f53751c4e535d533f75eb39a23afc2440de41ec0b83d9bbcb85c3456d2898",
+      "basis": "The OpenDota proPlayers record and Spectral Stats agree on kagami.",
+      "links": [
+        "https://stats.ru.spectral.gg/lrg2/?league=dreamleague_s30_quali&mod=participants-players",
+        "https://dota2protracker.com/series/1153977",
+        "https://zum.gg/en/dota2/matches/dreamleague-season-30-qualifiers/the-bot-vs-cdub"
+      ],
+      "positions": [
+        {
+          "map": "9042361915",
+          "slot": 132,
+          "team": "10302083",
+          "hero": "Beastmaster"
+        },
+        {
+          "map": "9042407280",
+          "slot": 132,
+          "team": "10302083",
+          "hero": "Undying"
+        }
+      ]
+    }
+  ]
+}
