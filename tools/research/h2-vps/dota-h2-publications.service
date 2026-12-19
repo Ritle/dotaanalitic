@@ -1,0 +1,22 @@
+[Unit]
+Description=Observe January H2 tournament publications
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=dota-schedule
+Group=dota-schedule
+WorkingDirectory=/opt/dota-h2/current
+StateDirectory=dota-h2
+StateDirectoryMode=0700
+LoadCredentialEncrypted=pandascore.token:/etc/credstore.encrypted/pandascore.token
+ExecStart=/opt/dota-dl30-runtime/bin/node tools/research/h2-vps/monitor.mjs poll
+TimeoutStartSec=5min
+Environment=PYTHONDONTWRITEBYTECODE=1
+SyslogLevelPrefix=yes
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

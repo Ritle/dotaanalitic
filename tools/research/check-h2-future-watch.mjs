@@ -74,7 +74,7 @@ function incompleteCatalogue(reason,latest) {
     message:'Обновите локальный каталог DreamLeague 31 командой check-dl31-catalogs.mjs.',registrationPerformed:false};
 }
 
-async function newestCatalogue(directory,now) {
+export async function newestCatalogue(directory,now) {
   let entries;
   try { entries=await readdir(directory,{withFileTypes:true}); }
   catch (error) { if (error.code!=='ENOENT') throw error; entries=[]; }
@@ -234,10 +234,15 @@ async function organizerPageReport(directory,documents,checkPage,now,checkEditio
   return {format:'h2-organizer-cycle-v1',checkedAt:new Date(now()).toISOString(),pages};
 }
 
-export async function checkH2FutureWatch({read, dl31Catalogue, documents={}, now=Date.now}) {
+// Discovery can run without reading the exposure registry or registering any edition.
+export function watchOrganizerPublications(directory,documents,archive,now=Date.now) {
+  return organizerPageReport(directory,documents,checkOrganizerPage,now,checkDl31EditionRoute,archive);
+}
+
+export async function checkH2FutureWatch({read, dl31Catalogue, loadDl31Catalogue, documents={}, now=Date.now}) {
   const started = now();
   const checkedAt = new Date(started).toISOString();
-  const edition = dl31Edition(dl31Catalogue,started);
+  let edition = loadDl31Catalogue ? null : dl31Edition(dl31Catalogue,started);
   const official = organizerWindow(documents,started);
   const reviews = [];
   for (const window of windows) {
@@ -257,6 +262,11 @@ export async function checkH2FutureWatch({read, dl31Catalogue, documents={}, now
       const pairs = new Set(result.stages.map(stage => stage.leagueId+'/'+stage.editionId));
       if (pairs.size !== 1) {result.status='ambiguous_provider_edition';continue;}
       const {leagueId,editionId} = result.stages[0];
+      // Only a unique DL31 candidate warrants a catalogue refresh on the VPS.
+      if (window.key==='dreamleague-31' && leagueId==='4125' && loadDl31Catalogue) {
+        const catalogue=await loadDl31Catalogue(deadline);
+        edition=dl31Edition(catalogue,now());
+      }
       if (window.key === 'dreamleague-31' && (edition !== editionId || leagueId !== '4125')) {
         result.status='dl31_catalogue_crosscheck_required';
         continue;

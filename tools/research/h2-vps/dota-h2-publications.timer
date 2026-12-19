@@ -1,0 +1,11 @@
+[Unit]
+Description=Check January H2 publications hourly
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=1h
+AccuracySec=30s
+Unit=dota-h2-publications.service
+
+[Install]
+WantedBy=timers.target

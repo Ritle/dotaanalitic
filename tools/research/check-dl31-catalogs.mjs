@@ -59,7 +59,7 @@ export function catalogStatus(sources) {
   return 'Найдены кандидаты. Требуется сверить этапы, полные серии и время первого старта';
 }
 
-async function fetchCatalog(key, db, url = catalogUrls[key]) {
+async function fetchCatalog(key, db, url = catalogUrls[key], pandaToken = process.env.PANDASCORE_API_TOKEN) {
   if (key !== 'valve') assert(db, 'provider_quota_database_required');
   if (key === 'opendota') {
     const limits = {rpm:Number(process.env.OPENDOTA_RPM_BUDGET ?? 45), daily:Number(process.env.OPENDOTA_DAILY_BUDGET ?? 2000),
@@ -73,7 +73,7 @@ async function fetchCatalog(key, db, url = catalogUrls[key]) {
   const headers = {};
   let budget;
   if (key === 'editions') {
-    const token = process.env.PANDASCORE_API_TOKEN?.trim();
+    const token = pandaToken?.trim();
     assert(token, 'pandascore_token_required');
     budget = new DurablePandaScoreBudget(new PandaScoreQuotaRepository(db));
     await budget.beforeRequest();
@@ -143,17 +143,17 @@ async function checkSchedule(directory, db, sources, reviewPath, organizerPath) 
   }
 }
 
-export async function collectDl31Catalogue({baseDirectory='.tools',reviewPath,organizerPath}={}) {
+export async function collectDl31Catalogue({baseDirectory='.tools',reviewPath,organizerPath,quotaDb,pandaToken}={}) {
   await mkdir(baseDirectory,{recursive:true});
   const directory = await mkdtemp(join(baseDirectory,'dl31-catalog-'));
   const sources = {};
-  const db = process.env.DATABASE_URL ? createDatabase(process.env.DATABASE_URL) : null;
+  const db = quotaDb ?? (process.env.DATABASE_URL ? createDatabase(process.env.DATABASE_URL) : null);
   let schedule;
   try {
     for (const [key,url] of Object.entries(catalogUrls)) {
       const source = sources[key] = {url};
       try {
-        const {bytes,fetchedAt,page} = await fetchCatalog(key,db);
+        const {bytes,fetchedAt,page} = await fetchCatalog(key,db,url,pandaToken);
         await writeFile(join(directory,key),bytes,{flag:'wx'});
         Object.assign(source,{fetchedAt,sha256:sha(bytes),page});
         source.ids = candidates(key,parseBindingEvidenceJson(bytes.toString('utf8')),page);
@@ -165,7 +165,7 @@ export async function collectDl31Catalogue({baseDirectory='.tools',reviewPath,or
       try { schedule = await checkSchedule(directory,db,sources,reviewPath,organizerPath); }
       catch (error) { schedule = {status:'schedule_unverified',error:failureCode(error)}; }
     }
-  } finally { await db?.destroy(); }
+  } finally { if (!quotaDb) await db?.destroy(); }
   const report = {format:'dl31-catalog-precheck-v1',status:catalogStatus(sources),checkedAt:new Date().toISOString(),
     directory,sources,schedule,registrationPerformed:false};
   const reportText = JSON.stringify(report,null,2)+'\n';
