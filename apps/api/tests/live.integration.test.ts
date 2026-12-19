@@ -19,6 +19,17 @@ beforeEach(async()=>{
 },30000);
 afterEach(async()=>{await app?.close();await database?.close();},30000);
 const get=()=>app.inject({method:'GET',url:'/api/v1/live',headers:{cookie}});
+test('BO5 archive is authenticated, offline and never exposes a prediction or private account data',async()=>{
+ const url='/api/v1/draft-lab/bo5-archive';
+ expect((await app.inject({url})).statusCode).toBe(401);
+ const response=await app.inject({url,headers:{cookie}});
+ expect(response.statusCode).toBe(200);
+ expect(response.json()).toMatchObject({series:'1178900',scoringAllowed:false,independentTest:false});
+ expect(response.json().maps).toHaveLength(5);
+ expect(response.body).not.toMatch(/accountId|playerId|probability|radiant_win|winner/i);
+ expect((await app.inject({url:url+'?predict=1',headers:{cookie}})).statusCode).toBe(400);
+ expect(calls).toBe(0);
+});
 const refresh=()=>app.inject({method:'POST',url:'/api/v1/live/refresh',headers:{cookie,origin:'http://localhost:5173','x-csrf-token':csrf},payload:{}});
 const expire=async()=>{await sql`UPDATE live_schedule_cache SET expires_at=clock_timestamp()-interval '1 second',retry_at='-infinity'`.execute(database.db);await sql`UPDATE pandascore_request_quota SET next_request_at='-infinity',blocked_until='-infinity'`.execute(database.db);};
 test('auth, CSRF and owner permissions guard refresh; GET never contacts provider',async()=>{

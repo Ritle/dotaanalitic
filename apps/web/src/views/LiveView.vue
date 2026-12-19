@@ -6,6 +6,7 @@ import {LiveResponseSchema,LiveMatchSchema,type LiveMatch} from '../../../api/sr
 import {UpcomingRostersResponseSchema} from '@dota/contracts';
 import UpcomingScenario from '../components/UpcomingScenario.vue';
 import LiveDraftRecovery from '../components/LiveDraftRecovery.vue';
+import Bo5Archive from '../components/Bo5Archive.vue';
 import Dl31Journal from '../components/Dl31Journal.vue';
 import {readCatalog} from '../catalog';
 import {ownerAuth,accountAccess} from '../auth';
@@ -87,6 +88,7 @@ onBeforeUnmount(()=>{disposed=true;controller?.abort();rosterRequest?.abort();if
  <section v-else class="shell live-page">
   <nav class="live-nav" aria-label="Разделы матчей"><RouterLink to="/">← Личный кабинет</RouterLink><RouterLink to="/upcoming">Предстоящие матчи</RouterLink><RouterLink to="/forecast-journal">Журнал прогнозов</RouterLink></nav>
   <p class="eyebrow">DOTA 2 · LIVE</p><h1>Матчи сейчас</h1>
+  <Bo5Archive />
   <p>Текущие серии: участники, турнир и счёт выигранных карт по данным PandaScore.</p>
   <section class="panel" aria-label="Текущие матчи">
    <div class="live-toolbar"><div class="live-filter"><label for="live-tournament">Турнир</label><select id="live-tournament" v-model="tournament"><option value="">Все турниры</option><option v-for="[id,name] in events" :key="id" :value="id">{{name}}</option></select></div>

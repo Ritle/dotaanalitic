@@ -1,0 +1,502 @@
+{
+  "format": "draft-lab-bo5-archive-v1",
+  "event": "DreamLeague 30",
+  "series": "1178900",
+  "archiveSha": "b4ca609d3db2c2c401be80589706fc8d559fabb539fd8e73390e4253e5c506c3",
+  "historyMaps": 2264,
+  "historyThrough": "2026-11-24T20:25:58.000Z",
+  "independentTest": false,
+  "scoringAllowed": false,
+  "maps": [
+    {
+      "id": "9141027679",
+      "start": "2026-12-13T15:33:04.000Z",
+      "fetchedAt": "2026-12-19T09:31:53.954Z",
+      "h2InputsReady": true,
+      "sides": [
+        {
+          "team": "Team Liquid",
+          "side": "radiant",
+          "picks": [
+            {
+              "name": "Malr1ne",
+              "hero": "Sand King",
+              "onHero": 0,
+              "total": 5
+            },
+            {
+              "name": "tOfu",
+              "hero": "Winter Wyvern",
+              "onHero": 0,
+              "total": 5
+            },
+            {
+              "name": "Boxi",
+              "hero": "Windranger",
+              "onHero": 0,
+              "total": 5
+            },
+            {
+              "name": "m1CKe",
+              "hero": "Tiny",
+              "onHero": 0,
+              "total": 0
+            },
+            {
+              "name": "Wisper",
+              "hero": "Bristleback",
+              "onHero": 0,
+              "total": 5
+            }
+          ],
+          "bans": [
+            "Shadow Demon",
+            "Bounty Hunter",
+            "Timbersaw",
+            "Batrider",
+            "Monkey King",
+            "Techies",
+            "Nyx Assassin"
+          ]
+        },
+        {
+          "team": "Team Yandex",
+          "side": "dire",
+          "picks": [
+            {
+              "name": "Maladych",
+              "hero": "Chen",
+              "onHero": 0,
+              "total": 26
+            },
+            {
+              "name": "AMMAR_THE_F",
+              "hero": "Magnus",
+              "onHero": 1,
+              "total": 27
+            },
+            {
+              "name": "医者watson`",
+              "hero": "Kez",
+              "onHero": 5,
+              "total": 26
+            },
+            {
+              "name": "CHIRA_JUNIOR",
+              "hero": "Void Spirit",
+              "onHero": 1,
+              "total": 26
+            },
+            {
+              "name": "Saksa",
+              "hero": "Rubick",
+              "onHero": 1,
+              "total": 26
+            }
+          ],
+          "bans": [
+            "Earthshaker",
+            "Primal Beast",
+            "Enigma",
+            "Dark Seer",
+            "Largo",
+            "Axe",
+            "Spirit Breaker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9141250693",
+      "start": "2026-12-13T16:48:05.000Z",
+      "fetchedAt": "2026-12-19T09:31:54.417Z",
+      "h2InputsReady": true,
+      "sides": [
+        {
+          "team": "Team Yandex",
+          "side": "radiant",
+          "picks": [
+            {
+              "name": "医者watson`",
+              "hero": "Magnus",
+              "onHero": 0,
+              "total": 26
+            },
+            {
+              "name": "Maladych",
+              "hero": "Warlock",
+              "onHero": 4,
+              "total": 26
+            },
+            {
+              "name": "CHIRA_JUNIOR",
+              "hero": "Monkey King",
+              "onHero": 2,
+              "total": 26
+            },
+            {
+              "name": "Saksa",
+              "hero": "Nyx Assassin",
+              "onHero": 0,
+              "total": 26
+            },
+            {
+              "name": "AMMAR_THE_F",
+              "hero": "Timbersaw",
+              "onHero": 7,
+              "total": 27
+            }
+          ],
+          "bans": [
+            "Primal Beast",
+            "Enigma",
+            "Dark Seer",
+            "Beastmaster",
+            "Largo",
+            "Invoker",
+            "Brewmaster"
+          ]
+        },
+        {
+          "team": "Team Liquid",
+          "side": "dire",
+          "picks": [
+            {
+              "name": "Boxi",
+              "hero": "Shadow Demon",
+              "onHero": 0,
+              "total": 5
+            },
+            {
+              "name": "tOfu",
+              "hero": "Witch Doctor",
+              "onHero": 2,
+              "total": 5
+            },
+            {
+              "name": "Malr1ne",
+              "hero": "Sand King",
+              "onHero": 0,
+              "total": 5
+            },
+            {
+              "name": "m1CKe",
+              "hero": "Void Spirit",
+              "onHero": 0,
+              "total": 0
+            },
+            {
+              "name": "Wisper",
+              "hero": "Doom",
+              "onHero": 0,
+              "total": 5
+            }
+          ],
+          "bans": [
+            "Bounty Hunter",
+            "Batrider",
+            "Chen",
+            "Earthshaker",
+            "Kez",
+            "Luna",
+            "Viper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9141497146",
+      "start": "2026-12-13T18:22:00.000Z",
+      "fetchedAt": "2026-12-19T09:31:56.001Z",
+      "h2InputsReady": true,
+      "sides": [
+        {
+          "team": "Team Yandex",
+          "side": "radiant",
+          "picks": [
+            {
+              "name": "医者watson`",
+              "hero": "Batrider",
+              "onHero": 0,
+              "total": 26
+            },
+            {
+              "name": "AMMAR_THE_F",
+              "hero": "Magnus",
+              "onHero": 1,
+              "total": 27
+            },
+            {
+              "name": "Maladych",
+              "hero": "Warlock",
+              "onHero": 4,
+              "total": 26
+            },
+            {
+              "name": "Saksa",
+              "hero": "Nyx Assassin",
+              "onHero": 0,
+              "total": 26
+            },
+            {
+              "name": "CHIRA_JUNIOR",
+              "hero": "Earth Spirit",
+              "onHero": 3,
+              "total": 26
+            }
+          ],
+          "bans": [
+            "Earthshaker",
+            "Primal Beast",
+            "Enigma",
+            "Dark Seer",
+            "Largo",
+            "Sand King",
+            "Pudge"
+          ]
+        },
+        {
+          "team": "Team Liquid",
+          "side": "dire",
+          "picks": [
+            {
+              "name": "tOfu",
+              "hero": "Chen",
+              "onHero": 0,
+              "total": 5
+            },
+            {
+              "name": "Boxi",
+              "hero": "Windranger",
+              "onHero": 0,
+              "total": 5
+            },
+            {
+              "name": "m1CKe",
+              "hero": "Void Spirit",
+              "onHero": 0,
+              "total": 0
+            },
+            {
+              "name": "Wisper",
+              "hero": "Invoker",
+              "onHero": 0,
+              "total": 5
+            },
+            {
+              "name": "Malr1ne",
+              "hero": "Pangolier",
+              "onHero": 2,
+              "total": 5
+            }
+          ],
+          "bans": [
+            "Bounty Hunter",
+            "Shadow Demon",
+            "Monkey King",
+            "Timbersaw",
+            "Witch Doctor",
+            "Kunkka",
+            "Doom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9141732924",
+      "start": "2026-12-13T20:00:00.000Z",
+      "fetchedAt": "2026-12-19T09:31:57.601Z",
+      "h2InputsReady": true,
+      "sides": [
+        {
+          "team": "Team Yandex",
+          "side": "radiant",
+          "picks": [
+            {
+              "name": "CHIRA_JUNIOR",
+              "hero": "Invoker",
+              "onHero": 3,
+              "total": 26
+            },
+            {
+              "name": "Maladych",
+              "hero": "Witch Doctor",
+              "onHero": 4,
+              "total": 26
+            },
+            {
+              "name": "医者watson`",
+              "hero": "Luna",
+              "onHero": 0,
+              "total": 26
+            },
+            {
+              "name": "Saksa",
+              "hero": "Techies",
+              "onHero": 1,
+              "total": 26
+            },
+            {
+              "name": "AMMAR_THE_F",
+              "hero": "Mars",
+              "onHero": 1,
+              "total": 27
+            }
+          ],
+          "bans": [
+            "Dark Seer",
+            "Enigma",
+            "Chen",
+            "Void Spirit",
+            "Largo",
+            "Mirana",
+            "Dazzle"
+          ]
+        },
+        {
+          "team": "Team Liquid",
+          "side": "dire",
+          "picks": [
+            {
+              "name": "Malr1ne",
+              "hero": "Earthshaker",
+              "onHero": 1,
+              "total": 5
+            },
+            {
+              "name": "Boxi",
+              "hero": "Hoodwink",
+              "onHero": 2,
+              "total": 5
+            },
+            {
+              "name": "Wisper",
+              "hero": "Magnus",
+              "onHero": 0,
+              "total": 5
+            },
+            {
+              "name": "m1CKe",
+              "hero": "Tiny",
+              "onHero": 0,
+              "total": 0
+            },
+            {
+              "name": "tOfu",
+              "hero": "Warlock",
+              "onHero": 0,
+              "total": 5
+            }
+          ],
+          "bans": [
+            "Bounty Hunter",
+            "Monkey King",
+            "Shadow Demon",
+            "Batrider",
+            "Kez",
+            "Viper",
+            "Doom"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "9141880784",
+      "start": "2026-12-13T21:12:19.000Z",
+      "fetchedAt": "2026-12-19T09:31:58.393Z",
+      "h2InputsReady": true,
+      "sides": [
+        {
+          "team": "Team Yandex",
+          "side": "radiant",
+          "picks": [
+            {
+              "name": "Maladych",
+              "hero": "Shadow Demon",
+              "onHero": 0,
+              "total": 26
+            },
+            {
+              "name": "CHIRA_JUNIOR",
+              "hero": "Sand King",
+              "onHero": 2,
+              "total": 26
+            },
+            {
+              "name": "Saksa",
+              "hero": "Windranger",
+              "onHero": 7,
+              "total": 26
+            },
+            {
+              "name": "AMMAR_THE_F",
+              "hero": "Doom",
+              "onHero": 1,
+              "total": 27
+            },
+            {
+              "name": "医者watson`",
+              "hero": "Alchemist",
+              "onHero": 0,
+              "total": 26
+            }
+          ],
+          "bans": [
+            "Enigma",
+            "Primal Beast",
+            "Dark Seer",
+            "Witch Doctor",
+            "Magnus",
+            "Pangolier",
+            "Timbersaw"
+          ]
+        },
+        {
+          "team": "Team Liquid",
+          "side": "dire",
+          "picks": [
+            {
+              "name": "m1CKe",
+              "hero": "Void Spirit",
+              "onHero": 0,
+              "total": 0
+            },
+            {
+              "name": "tOfu",
+              "hero": "Dazzle",
+              "onHero": 1,
+              "total": 5
+            },
+            {
+              "name": "Wisper",
+              "hero": "Invoker",
+              "onHero": 0,
+              "total": 5
+            },
+            {
+              "name": "Boxi",
+              "hero": "Techies",
+              "onHero": 0,
+              "total": 5
+            },
+            {
+              "name": "Malr1ne",
+              "hero": "Pudge",
+              "onHero": 0,
+              "total": 5
+            }
+          ],
+          "bans": [
+            "Batrider",
+            "Chen",
+            "Earthshaker",
+            "Bounty Hunter",
+            "Kez",
+            "Luna",
+            "Phantom Lancer"
+          ]
+        }
+      ]
+    }
+  ]
+}

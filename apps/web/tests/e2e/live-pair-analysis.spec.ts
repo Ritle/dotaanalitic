@@ -33,6 +33,31 @@ test.beforeEach(async()=>{
 });
 test.afterEach(async({page})=>{await page.close();await api?.close();await database?.close();});
 
+test('Draft Lab opens all five archived BO5 maps even when Live is offline',async({page})=>{
+ await page.route('**/api/v1/live',route=>route.fulfill({status:503,json:{error:{code:'SYNTHETIC_OFFLINE',message:'Нет связи'}}}));
+ const loads:string[]=[];
+ page.on('request',req=>{if(req.url().endsWith('/draft-lab/bo5-archive'))loads.push(req.method());});
+ await page.goto('/live');
+ await page.getByLabel('Логин').fill('synthetic-live-pairs');
+ await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();
+ await page.getByRole('link',{name:'Live — матчи сейчас →',exact:true}).click();
+ const archive=page.locator('details').filter({hasText:'Draft Lab · архив BO5'});
+ await expect(archive).toBeVisible();
+ expect(loads).toEqual([]);
+ await archive.locator('summary').click();
+ for(const [i,id] of ['9141027679','9141250693','9141497146','9141732924','9141880784'].entries()){
+  const button=archive.getByRole('button',{name:'Карта '+(i+1),exact:true});
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed','true');
+  await expect(archive).toContainText(id);
+  await expect(archive.locator('tbody tr')).toHaveCount(10);
+  await expect(archive.locator('h3').first()).toContainText(i===0?'Team Liquid':'Team Yandex');
+ }
+ await expect(archive).toContainText('Вероятность победы не рассчитывалась');
+ expect(loads).toEqual(['GET']);
+});
+
 test('Live recovers a committed draft after two lost responses without duplicating its map or revision',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  const assignments=await prepareLiveDraft(page);
