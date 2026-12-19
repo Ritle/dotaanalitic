@@ -36,6 +36,20 @@ function complete(rows,plan) {
     && new Set(rows.flatMap(m=>m.pair.split('/'))).size===2*plan.expectedMeetings;
 }
 
+// Compare successive observations, including a return to the original time. Never
+// advance a deadline or substitute a revised meeting in the frozen selection.
+function recordRevision(state,page,m,original,identityConflict) {
+  const history=state.revisions.get(m.matchId) ?? [];
+  const previous=history.at(-1)?.scheduledAt ?? original.scheduledAt;
+  if (previous===m.scheduledAt) return;
+  const {fetchedAt,recordedAt}=page;
+  history.push({fetchedAt,recordedAt,previous,scheduledAt:m.scheduledAt,
+    identity:identityConflict ? 'conflict' : m.paired ? 'same_pair' : 'incomplete',
+    beforeRoundCutoff:recordedAt<state.report.cutoffAt,
+    beforeOriginalStart:recordedAt<original.scheduledAt,beforePreviousStart:recordedAt<previous});
+  state.revisions.set(m.matchId,history);
+}
+
 function checkFrozen(state,page,rows,plan) {
   const {baseline,report}=state;
   const beforeCutoff=page.recordedAt<report.cutoffAt;
@@ -47,6 +61,8 @@ function checkFrozen(state,page,rows,plan) {
   for (const m of page.matches) {
     const original=baseline.get(m.matchId);
     if (!original && m.round!==report.round) continue;
+    const frozenId=m.round===report.round && m.pair ? state.pairIds.get(m.pair) : null;
+    if (frozenId && frozenId!==m.matchId) state.reassigned.add(frozenId);
     const flag=reason=>{
       const key=[m.matchId,reason,beforeCutoff].join('/');
       if (state.seen.has(key)) return;
@@ -57,17 +73,19 @@ function checkFrozen(state,page,rows,plan) {
     if (m.round!==report.round) flag('round_changed');
     if (m.bestOf!==plan.bestOf) flag('format_changed');
     if (m.scheduledAt!==original.scheduledAt) flag('time_changed');
-    if ((m.paired && m.pair!==original.pair) ||
-      (m.singleTeamId && !original.pair.split('/').includes(m.singleTeamId))) flag('opponent_changed');
+    const opponentChanged=m.paired ? m.pair!==original.pair :
+      m.singleTeamId!==undefined && !original.pair.split('/').includes(m.singleTeamId);
+    if (opponentChanged) flag('opponent_changed');
+    recordRevision(state,page,m,original,opponentChanged || m.round!==report.round || m.bestOf!==plan.bestOf);
   }
 }
 
-export function replaySwissRounds(input,pages) {
+function replay(input,pages) {
   const plan=planSchema.parse(input);
   const states=new Map(plan.rounds.map(({round,cutoffAt})=>[round,{
     report:{round,cutoffAt:cutoffAt ?? null,observedPages:0,waitingPages:0,waitingWithPairs:0,
       frozen:null,subsequentPagesBeforeCutoff:0,incompletePagesBeforeCutoff:0,changes:[]},
-    baseline:null,seen:new Set(),provisionalIds:new Map()
+    baseline:null,seen:new Set(),provisionalIds:new Map(),revisions:new Map(),reassigned:new Set()
   }]));
   assert(states.size===plan.rounds.length,'duplicate_round');
   const bound=new Set();
@@ -113,6 +131,7 @@ export function replaySwissRounds(input,pages) {
       report.frozen={...receipt,meetingCount:meetings.length,
         sha256:registrationDigest({plan,round:n,cutoffAt:report.cutoffAt,...receipt,meetings})};
       state.baseline=new Map(meetings.map(m=>[m.matchId,m]));
+      state.pairIds=new Map(meetings.map(m=>[m.pair,m.matchId]));
       for (const m of meetings) bound.add(m.matchId);
     }
   }
@@ -122,20 +141,56 @@ export function replaySwissRounds(input,pages) {
       : !r.observedPages ? 'not_observed' : lastRecordedAt>=r.cutoffAt ? 'deadline_missed' : 'awaiting_pairs';
     return {...r,status};
   });
-  return {format:'h2-swiss-round-replay-v1',plan,pageCount:views.length,lastRecordedAt,
+  const report={format:'h2-swiss-round-replay-v1',plan,pageCount:views.length,lastRecordedAt,
     frozenMeetings:bound.size,rounds,identityIndependentlyVerified:false,registrationPerformed:false,
     collectionAllowed:false,scoringAllowed:false,activationAllowed:false};
+  return {report,states};
+}
+
+export function replaySwissRounds(input,pages) {
+  return replay(input,pages).report;
+}
+
+// Both archives contain PandaScore only. Repeated observations, even on two
+// machines, are not independent organizer confirmation.
+export function reviewSwissRevisions(input,pages) {
+  const {report,states}=replay(input,pages);
+  const rounds=report.rounds.map(({round,cutoffAt,frozen,status,changes})=>{
+    const {baseline,revisions,reassigned}=states.get(round);
+    const ids=new Set([...changes.map(c=>c.matchId),...reassigned]);
+    const reviews=[...ids].sort().map(matchId=>{
+      const history=revisions.get(matchId) ?? [];
+      const conflicts=new Set(changes.filter(c=>c.matchId===matchId && c.reason!=='time_changed').map(c=>c.reason));
+      if (reassigned.has(matchId)) conflicts.add('pair_reassigned');
+      const classification=conflicts.size ? 'identity_conflict' :
+        history.some(h=>h.identity!=='same_pair') ? 'opponents_unverified' : 'time_only';
+      return {matchId,classification,conflicts:[...conflicts].sort(),
+        originalScheduledAt:baseline.get(matchId)?.scheduledAt ?? null,history};
+    });
+    return {round,cutoffAt,frozen,status,reviews};
+  });
+  const reviews=rounds.flatMap(r=>r.reviews);
+  const revisions=reviews.flatMap(r=>r.history);
+  return {...report,format:'h2-swiss-schedule-revisions-v1',rounds,source:'pandascore',
+    organizerConfirmation:'missing',selectionChanged:false,
+    counts:{timeOnly:reviews.filter(r=>r.classification==='time_only').length,
+      opponentsUnverified:reviews.filter(r=>r.classification==='opponents_unverified').length,
+      identityConflicts:reviews.filter(r=>r.classification==='identity_conflict').length,
+      timeRevisions:revisions.length,atOrAfterRoundCutoff:revisions.filter(h=>!h.beforeRoundCutoff).length,
+      atOrAfterOriginalStart:revisions.filter(h=>!h.beforeOriginalStart).length}};
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
-  const [dump,feed,...extra]=process.argv.slice(2);
-  assert(dump && feed && !extra.length && !feed.startsWith('--'),'expected_local_dump_and_projection');
+  const [dump,feed,mode,...extra]=process.argv.slice(2);
+  assert(dump && feed && !extra.length && !feed.startsWith('--') && (mode===undefined || mode==='--revisions'),
+    'expected_local_dump_and_projection');
   const bytes=readFileSync(new URL('./player-hero-dl30-swiss-proposal.json',import.meta.url));
   const proposalSha256=createHash('sha256').update(bytes).digest('hex');
   assert.equal(proposalSha256,'5d6015e97563ed366f5ec40ec3c941c3896607b29c1e0b0735431bd5be2b55f0');
   const {scope}=JSON.parse(bytes);
   const {views,...archive}=readOfflineSwissPages(dump,feed);
-  const replay=replaySwissRounds({editionId:'11243',stageId:'22545',bestOf:scope.bestOf,
+  const run=mode==='--revisions' ? reviewSwissRevisions : replaySwissRounds;
+  const result=run({editionId:'11243',stageId:'22545',bestOf:scope.bestOf,
     expectedMeetings:scope.plannedTeams/2,rounds:scope.rounds.map(round=>({round}))},views);
-  console.log(JSON.stringify({...replay,proposalSha256,archive},null,2));
+  console.log(JSON.stringify({...result,proposalSha256,archive},null,2));
 }

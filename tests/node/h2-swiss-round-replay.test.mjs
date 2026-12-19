@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {replaySwissRounds} from '../../tools/research/replay-h2-swiss-rounds.mjs';
+import {replaySwissRounds,reviewSwissRevisions} from '../../tools/research/replay-h2-swiss-rounds.mjs';
+import {bindRound,freezeRounds,screenRoundMembership} from '../../tools/research/rehearse-h2-rounds.mjs';
+import {freezeAt,publication,roundFixture} from '../fixtures/h2-rounds.mjs';
+import {syntheticBindings} from '../fixtures/h2-joint-exclusions.mjs';
 
 const plan={editionId:'1',stageId:'2',expectedMeetings:2,bestOf:3,rounds:[{round:1},{round:2}]};
 const at=n=>new Date(Date.UTC(2026,11,2,n)).toISOString();
@@ -12,6 +15,130 @@ const single={...a,teamCount:1,paired:false,pair:null,singleTeamId:'102'};
 const page=(n,...matches)=>({fetchedAt:at(n),recordedAt:at(n),pageRows:20,matches});
 const first=(...pages)=>replaySwissRounds(plan,pages).rounds[0];
 const full=page(5,a,b);
+const review=(...updates)=>reviewSwissRevisions(plan,[full,...updates]).rounds[0];
+
+test('a provider-only time revision preserves the selection and needs independent confirmation',()=>{
+  const moved={...a,pair:'102/101',scheduledAt:at(12)};
+  const result=reviewSwissRevisions(plan,[page(7,moved),full,page(6,moved),page(8)]);
+  const r=result.rounds[0];
+  assert.equal(result.organizerConfirmation,'missing');
+  assert.equal(result.selectionChanged,false);
+  assert.equal(result.frozenMeetings,2);
+  assert.equal(r.status,'review_required');
+  assert.deepEqual(r.frozen,first(full).frozen);
+  assert.equal(r.cutoffAt,at(10));
+  assert.equal(r.reviews.length,1);
+  assert.equal(r.reviews[0].classification,'time_only');
+  assert.equal(r.reviews[0].originalScheduledAt,at(10));
+  assert.equal(r.reviews[0].history.length,1);
+  assert.equal(JSON.stringify(result).includes('101/102'),false);
+  for (const key of ['identityIndependentlyVerified','registrationPerformed','collectionAllowed','scoringAllowed','activationAllowed'])
+    assert.equal(result[key],false);
+  assert.throws(()=>review({...page(7,moved),organizerConfirmation:'verified'}));
+});
+
+test('separate round and meeting deadlines use receipt time even on a second delay',()=>{
+  const late={...b,scheduledAt:at(14)};
+  const initial=page(5,a,late);
+  const next=page(11,{...late,scheduledAt:at(17)});
+  const final={...page(13,{...late,scheduledAt:at(15)}),recordedAt:at(14)};
+  const result=reviewSwissRevisions(plan,[initial,next,final]);
+  const r=result.rounds[0];
+  assert.equal(r.cutoffAt,at(10));
+  assert.deepEqual(r.frozen,first(initial).frozen);
+  assert.deepEqual(r.reviews[0].history.map(h=>[h.previous,h.scheduledAt,h.beforeRoundCutoff,
+    h.beforeOriginalStart,h.beforePreviousStart]),[
+    [at(14),at(17),false,true,true],[at(17),at(15),false,false,true]
+  ]);
+  assert.equal(result.counts.atOrAfterOriginalStart,1);
+  assert.equal(result.counts.atOrAfterRoundCutoff,2);
+});
+
+test('an earlier listing, a gap and a return to the original time retain both changes',()=>{
+  const earlier={...a,scheduledAt:at(8)};
+  const r=review(page(6,earlier),page(7),page(8,a),page(9,a));
+  assert.deepEqual(r.reviews[0].history.map(h=>[h.previous,h.scheduledAt,h.beforePreviousStart]),
+    [[at(10),at(8),true],[at(8),at(10),false]]);
+  assert.equal(r.status,'review_required');
+  assert.deepEqual(r.frozen,first(full).frozen);
+});
+
+test('a missing opponent at the time of a revision cannot be filled in from a later receipt',()=>{
+  for (const incomplete of [single,{...a,pair:null,teamCount:0,paired:false}]) {
+    const r=review(page(6,{...incomplete,scheduledAt:at(12)}),page(7,{...a,scheduledAt:at(12)}));
+    assert.equal(r.reviews[0].classification,'opponents_unverified');
+    assert.equal(r.reviews[0].history[0].identity,'incomplete');
+  }
+});
+
+test('identity conflicts take precedence over a time change even if the pair returns',()=>{
+  for (const [change,reason] of [[{...a,pair:'101/105'},'opponent_changed'],
+    [{...single,singleTeamId:'105'},'opponent_changed'],[{...a,round:2},'round_changed'],
+    [{...a,bestOf:5},'format_changed']]) {
+    const r=review(page(6,{...change,scheduledAt:at(11)}),page(7,a));
+    assert.equal(r.reviews[0].classification,'identity_conflict');
+    assert.deepEqual(r.reviews[0].conflicts,[reason]);
+    assert.deepEqual(r.reviews[0].history.map(h=>h.identity),['conflict','same_pair']);
+  }
+  const moved=page(6,{...a,scheduledAt:at(12)});
+  const otherId=page(7,{...a,matchId:'13',scheduledAt:at(12)});
+  const r=review(moved,otherId);
+  assert.deepEqual(r.reviews.map(m=>[m.matchId,m.classification,m.conflicts]),[
+    ['11','identity_conflict',['pair_reassigned']],['13','identity_conflict',['unexpected_id']]
+  ]);
+  assert.deepEqual(r.frozen,first(full).frozen);
+});
+
+test('a time-only correction cannot rebind a published round or reintroduce an excluded meeting',()=>{
+  const fixture=roundFixture();
+  fixture.exclusions.pc1.pandaScoreMeetingIds=['1012'];
+  let head=freezeRounds(fixture,freezeAt);
+  for (const edition of [0,1]) for (let n=1;n<=5;n++) {
+    const batch=publication(edition,n);
+    head=bindRound(head,head.fingerprint,batch,batch.observedAt);
+  }
+  const slots=head.boundEditions[0].slots.filter(s=>s.round===1);
+  const matches=slots.map(({position,excluded,...m},i)=>({...m,paired:true,teamCount:2,pair:(201+2*i)+'/'+(202+2*i)}));
+  const initial=publication(0,1);
+  const {editionId,stageId,bestOf,observedAt}=initial;
+  const stamp='2027-01-09T14:50:00.000Z';
+  const moved='2027-01-09T15:15:00.000Z';
+  const result=reviewSwissRevisions({editionId,stageId,bestOf,rounds:[{round:1}],expectedMeetings:4},[
+    {fetchedAt:observedAt,recordedAt:observedAt,pageRows:4,matches},
+    {fetchedAt:stamp,recordedAt:stamp,pageRows:1,matches:[{...matches[2],scheduledAt:moved}]}
+  ]);
+  const [change]=result.rounds[0].reviews;
+  assert.equal(change.classification,'time_only');
+  assert.equal(change.matchId,'1012');
+  assert.equal(change.originalScheduledAt,slots[2].scheduledAt);
+  initial.meetings[2].scheduledAt=initial.slots[2].scheduledAt=change.history[0].scheduledAt;
+  assert.throws(()=>bindRound(head,head.fingerprint,initial,head.recordedAt),/round_already_bound/);
+  const screened=screenRoundMembership(head,head.fingerprint,syntheticBindings(head.boundEditions),roundFixture().exclusions);
+  assert.equal(screened.scheduledSeries,30);
+  assert.equal(screened.candidateSeries,29);
+  assert.equal(screened.rows[2].status,'excluded_whole_series');
+});
+
+test('archived revision history preserves every round digest and reproduces all eight clock changes',()=>{
+  const archive=name=>JSON.parse(readFileSync(new URL('../../docs/evidence/h2-swiss-'+name+'-20261219.json',import.meta.url)));
+  const revised=archive('schedule-revisions'),original=archive('round-replay'),continuity=archive('continuity');
+  const selection=report=>report.rounds.map(({round,cutoffAt,frozen,status})=>({round,cutoffAt,frozen,status}));
+  assert.deepEqual(selection(revised),selection(original));
+  assert.deepEqual(revised.archive,original.archive);
+  assert.equal(revised.frozenMeetings,60);
+  assert.equal(revised.organizerConfirmation,'missing');
+  assert.deepEqual(revised.counts,{timeOnly:7,opponentsUnverified:0,identityConflicts:0,
+    timeRevisions:8,atOrAfterRoundCutoff:8,atOrAfterOriginalStart:3});
+  const reviews=revised.rounds.flatMap(r=>r.reviews);
+  assert.equal(reviews.length,7);
+  for (const m of reviews) {
+    const {starts}=continuity.meetings.find(row=>row.matchId===m.matchId);
+    assert.equal(m.classification,'time_only');
+    assert.equal(m.originalScheduledAt,starts[0].scheduledAt);
+    assert.deepEqual(m.history.map(h=>[h.fetchedAt,h.previous,h.scheduledAt,h.beforeOriginalStart]),
+      starts.slice(1).map((s,i)=>[s.observedAt,starts[i].scheduledAt,s.scheduledAt,s.recordedBeforeOriginalStart]));
+  }
+});
 
 test('one receipt must show all pairs, no union, early speculative ID is discarded',()=>{
   const partial=[page(1,{...a,matchId:'17'}),page(2,b),page(3,single,b),page(4,a,{...b,round:2})];
