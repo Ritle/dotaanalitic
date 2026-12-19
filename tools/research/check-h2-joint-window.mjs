@@ -35,6 +35,14 @@ function mapBudget({minMaps,maxMaps}) {
   return {limit,minMaps,maxMaps,status};
 }
 
+// Structure rehearsals use the pinned limits without fabricating a provider watch or meeting IDs.
+export function jointStructureLimits(slots) {
+  const counts=countPlannedMaps(slots);
+  return {selectionSha256,policySha256:selection.parentPolicySha256,candidateSha256:selection.candidateSha256,
+    editions:keys.map((key,i)=>({key,from:new Date(bounds[i]).toISOString(),until:new Date(bounds[i+1]).toISOString()})),
+    floors:{...floors},counts,mapBudget:mapBudget(counts)};
+}
+
 export function reviewJointWindow(watch, now=Date.now()) {
   const checkedAt = instant(watch?.checkedAt);
   assert(Number.isFinite(now) && checkedAt <= now && watch?.format === 'h2-future-watch-v1' &&

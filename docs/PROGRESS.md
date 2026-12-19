@@ -1,5 +1,15 @@
 # Журнал разработки
 
+### 19 декабря 2026 · ПК1 · S3-04/H2 · Фиксация раундов до объявления пар
+
+[Репетиция](S3_04_H2_COLLECTION_INTAKE_20261211.md#репетиция-фиксации-раундов-до-объявления-пар) заранее закрепляет структуру двух тестовых турниров. По мере публикации связаны все 30 серий за 10 раундов, включая два финала BO5. Правила декабря, рабочая регистрация января, API, БД и VPS не изменены. Время и сетка синтетические, квитанции существуют в памяти. Следующий шаг — проверить на изолированном хранилище восстановление после перезапуска, повторы и гонку двух операторов за одну версию.
+
+Файлы сценария — `tools/research/rehearse-h2-rounds.mjs`, `tools/research/check-h2-joint-window.mjs`, `tests/fixtures/h2-rounds.mjs` и `tests/node/h2-rounds.test.mjs`. Обновлены план, текущее состояние и инструкция по сбору H2.
+
+- `node tools/research/rehearse-h2-rounds.mjs` дал `schedule_bound`, 62–94 карты, остаток 0 серий. Итоговый SHA-256 `58b34e3ab7e79bd2dd3a103033e923da5ec2416d0da810c23293073a5662fc7e`. Для первого раунда совпали квитанции всех 576 перестановок двух списков из четырёх строк.
+- `node --test --test-concurrency=1` для `h2-rounds`, `h2-joint-{readiness,registration,window,exclusions}`, `h2-organizer-schedules` и `h2-future-watch` из `tests/node` прошёл 64/64. Проверены отсечки, повторные опросы, одновременные старты, неполные привязки и исключения целых серий.
+- Прошли `pnpm install --frozen-lockfile --offline`, `pnpm typecheck`, `pnpm build`, `pnpm --recursive --if-present --no-bail test --pool=threads --maxWorkers=2 --testTimeout=60000` (1 146 тестов), `node scripts/check-doc-links.mjs` и `git diff --cached --check`. Интеграционные и браузерные тесты не запускались.
+
 ### 19 декабря 2026 · ПК1 · S3-04/H2 · Лимит карт до регистрации
 
 [Правила сводки](S3_04_H2_COLLECTION_INTAKE_20261211.md#лимит-карт-до-регистрации). В `tools/research` обновлены `check-h2-joint-window.mjs`, `summarize-h2-joint-readiness.mjs`, `check-h2-future-watch.mjs` и `rehearse-h2-joint-registration.mjs`. Обе репетиции останавливаются при превышении лимита 300 карт или риске превышения. Считаются все встречи двух турниров до исключений. В примере аудита 301–452 карты теперь дают `map_budget_exceeded`. Изменений API, БД, зарегистрированных окон, VPS и политик нет.
