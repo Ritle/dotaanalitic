@@ -24,7 +24,7 @@ export async function loadMonitorHistory(env) {
 
 // Shared by the application monitor and the independent VPS schedule reader.
 // The caller owns the source observation, capture clock and immutable destination.
-export async function prepareBo3(tx,match,source,obs,getHistory,registryEvidence=[]) {
+export async function prepareBo3(tx,match,source,obs,getHistory,registryEvidence=[],supplement) {
   const id = match.providerMatchId;
   const teamIds = match.opponents.map(t => t.providerTeamId);
   const {rows:bindings} = await sql`SELECT DISTINCT ON (b.provider_team_id) b.provider_team_id::text AS team,
@@ -32,6 +32,7 @@ export async function prepareBo3(tx,match,source,obs,getHistory,registryEvidence
     FROM expected_roster_catalogue_bindings b JOIN app_users u ON u.id=b.owner_user_id
     WHERE u.is_active AND u.account_role='owner' AND b.provider_team_id=ANY(${teamIds}::bigint[])
     ORDER BY b.provider_team_id,b.revision DESC`.execute(tx);
+  if(supplement && bindings.length<2)bindings.push(...await supplement(teamIds,bindings));
   const sides = teamIds.map(team => bindings.find(b => b.team === team));
   if (sides.some(b => !b?.binding.usable || b.binding.players?.length !== 5 ||
       b.recorded_at >= obs.fetched || b.binding.players.some(p => p.identityStatus !== 'verified'))) return 'awaiting_verified_lineups';
@@ -66,7 +67,8 @@ export async function prepareBo3(tx,match,source,obs,getHistory,registryEvidence
   const result = score(frame.history,{mapIds:[],seriesKey:'pandascore:'+id,cutoffAtUs,
     teamA:sides[0].binding.players,teamB:sides[1].binding.players});
   if (result.candidate === null) return 'insufficient_history';
-  return {model:candidateId,providerMatchId:id,
+  const rosterEvidence=sides.flatMap(b=>b.roster?[b.roster]:[]);
+  return {model:candidateId,providerMatchId:id,...(rosterEvidence.length?{rosterEvidence}:{}),
     edition:obs.edition,stage:obs.stage,teamIds,scheduledAt:match.scheduledAt,cutoffAtUs,
     historySha256:frame.digest,readinessId:obs.id,scheduleSource:source,bindingIds:sides.map(b => b.id),
     identityProofs,teamA:result.teamA,teamB:result.teamB,candidate:result.candidate,direct:result.direct};

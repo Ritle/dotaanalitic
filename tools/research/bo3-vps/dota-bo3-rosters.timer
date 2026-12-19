@@ -1,0 +1,10 @@
+[Unit]
+Description=Check demand for missing BO3 tournament rosters
+
+[Timer]
+OnCalendar=*-*-* *:*:38 UTC
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

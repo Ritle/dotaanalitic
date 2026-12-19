@@ -4,11 +4,12 @@ import {sql} from '../../../packages/db/dist/index.js';
 import {ScheduleCacheDataSchema,scheduleFreshnessReason,schedulePageEndpoint} from '../../../packages/contracts/dist/index.js';
 import playoff from '../dl30-playoff-bo3-policy.json' with {type:'json'};
 import {prepareBo3} from '../bo3-monitor-input.mjs';
+import {stageSides} from './rosters.mjs';
 
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const latest=sql`SELECT id FROM schedule_feed.pages ORDER BY fetched_at DESC LIMIT 1`;
 
-async function save(tx,match,page,source,deadline,frame,release) {
+async function save(tx,match,page,source,deadline,frame,release,lineups) {
   const id=match.providerMatchId;
   if(playoff.slots.includes(id))return 'registered_study';
   if(!match.scheduledAt || !match.eventSeries || !deadline)return 'awaiting_schedule';
@@ -21,15 +22,24 @@ async function save(tx,match,page,source,deadline,frame,release) {
   if(deadline.getTime()<=Date.parse(page.checked))return 'closed';
   const obs={id:page.id,edition:match.eventSeries.providerEventSeriesId,
     stage:match.tournament.providerTournamentId,fetched:new Date(source.fetchedAt)};
-  const prepared=await prepareBo3(tx,match,source,obs,()=>frame,frame.identities);
+  const prepared=await prepareBo3(tx,match,source,obs,()=>frame,frame.identities,
+    (ids,bindings)=>stageSides(tx,obs,ids,bindings,frame.owners,lineups));
   if(typeof prepared==='string')return prepared;
   const {readinessId:pageId,...snapshot}=prepared;
+  const supplemental=snapshot.rosterEvidence??[];
   const body=JSON.stringify({format:'bo3-vps-monitor-v1',pageId,release,pageSha256:page.digest,...snapshot});
   const result=await sql`WITH stamp AS MATERIALIZED (SELECT clock_timestamp() AS at)
     INSERT INTO bo3_watch.forecasts(meeting,page_id,captured_at,deadline,snapshot_text,snapshot_sha256)
     SELECT ${id},${page.id},at,${deadline},${body},${sha(body)} FROM stamp
     WHERE at<${deadline} AND at>=${obs.fetched} AND at<${obs.fetched}::timestamptz+interval '5 minutes'
-      AND (${latest})=${page.id} ON CONFLICT DO NOTHING RETURNING meeting`.execute(tx);
+      AND (${latest})=${page.id}
+      AND NOT EXISTS (SELECT FROM expected_roster_catalogue_bindings b JOIN app_users u ON u.id=b.owner_user_id
+        WHERE u.is_active AND u.account_role='owner'
+        AND b.provider_team_id=ANY(${supplemental.map(r=>r.team)}::bigint[]))
+      AND NOT EXISTS (SELECT FROM provider_player_links old JOIN provider_player_links newer
+        ON newer.owner_user_id=old.owner_user_id AND newer.external_player_id=old.external_player_id AND newer.id>old.id
+        WHERE old.id=ANY(${supplemental.flatMap(r=>r.players.map(p=>p.decision))}::bigint[]))
+      ON CONFLICT DO NOTHING RETURNING meeting`.execute(tx);
   return result.rows.length?'saved':'outside_capture_window';
 }
 
@@ -59,8 +69,9 @@ export async function collect(db,frame,release) {
     for(const match of data.filter(m=>m.status==='not_started' && m.seriesBestOf===3)) {
       const id=match.providerMatchId;
       const {rows:[{deadline}]}=await sql`SELECT min(deadline) AS deadline FROM bo3_watch.deadlines WHERE meeting=${id}`.execute(tx);
-      const status=await save(tx,match,page,source,deadline,frame,release);
-      slots.push({id,status,deadline:deadline?.toISOString()??null});
+      const lineups=[];
+      const status=await save(tx,match,page,source,deadline,frame,release,lineups);
+      slots.push({id,status,deadline:deadline?.toISOString()??null,...(lineups.length?{lineups}: {})});
     }
     const result=await sql`INSERT INTO bo3_watch.cycles(page_id,release_sha,slots)
       SELECT ${page.id},${release},${JSON.stringify(slots)}::jsonb WHERE (${latest})=${page.id}

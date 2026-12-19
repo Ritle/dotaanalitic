@@ -1,0 +1,19 @@
+[Unit]
+Description=Read only missing BO3 stage rosters with the shared PandaScore budget
+After=postgresql.service network-online.target
+
+[Service]
+Type=oneshot
+User=dota-schedule
+Group=dota-schedule
+WorkingDirectory=/opt/dota-bo3-watch/current
+LoadCredentialEncrypted=pandascore.token:/etc/credstore.encrypted/pandascore.token
+ExecStartPre=/usr/bin/sha256sum --strict --quiet -c SHA256SUMS
+ExecStart=/opt/dota-dl30-runtime/bin/node --input-type=module -e "import {feed} from './feed.mjs'; await feed()"
+TimeoutStartSec=50
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+MemoryMax=384M

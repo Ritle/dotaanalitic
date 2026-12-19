@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {collect} from './bo3-vps/collect.mjs';
+import {refreshRoster,stageSides} from './bo3-vps/rosters.mjs';
 import {randomUUID,createHash} from 'node:crypto';
 import {test} from 'node:test';
 import {testDatabase} from '../../tests/helpers/postgres.ts';
@@ -179,5 +180,59 @@ test('two tournament stages, delayed opponents, concurrent capture and immutable
     assert.deepEqual(refused.slots.map(s=>s.status),['changed_opponents','unverified_identity']);
     await put([a,a],recent-500);
     await assert.rejects(capture(),/duplicate_fixture/);
+
+    // Five existing account decisions can follow players to another tournament team.
+    // No new owner binding is created, and an unavailable member cannot be guessed.
+    const request=row('9501','301',['5','2']),partial=row('9502','301',['6','2']);
+    await sql`INSERT INTO provider_player_links(owner_user_id,provider,external_player_id,player_id,account_id,binding_id,recorded_at)
+      SELECT owner_user_id,'pandascore',(p->>'providerPlayerId')::bigint,(p->>'playerId')::bigint,
+        p->>'accountId',id,recorded_at FROM expected_roster_catalogue_bindings,
+        LATERAL jsonb_array_elements(binding->'players') p WHERE provider_team_id=1`.execute(db);
+    await put([request,partial],recent-300);
+    const runFeed=()=>collect(db,{...frame,identities},'a'.repeat(64));
+    const first=await runFeed();
+    assert.equal(first.slots[0].lineups[0].reason,'waiting_roster');
+    let queries=0;
+    const load=async stage=>{
+      queries++;
+      assert.equal(stage,'301');
+      const source={...oldPage.snapshot.source,endpoint:'/tournaments/301/rosters',fetchedAt:time(Date.now()-10)};
+      const team=(providerTeamId,list)=>({providerTeamId,name:null,players:list.map(providerPlayerId=>({providerPlayerId,name:null}))});
+      return {source,data:[team('5',teams[0].map(p=>p.providerPlayerId)),team('6',['61','62','63','64','65']),
+        team('7',['71','72','73','74','75','76'])]};
+    };
+    const feed=()=>refreshRoster(db,load);
+    const pair=await Promise.all([feed(),feed()]);
+    assert.equal(pair.filter(x=>x.status==='received').length,1);
+    assert.equal((await feed()).status,'idle');
+    assert.equal(queries,1);
+    const detail=async(ms,stage='301',team='5',bindings=[])=>{
+      const details=[];
+      const result=await stageSides(db,{stage,fetched:new Date(ms)},[team],bindings,owners,details);
+      assert.equal(result.length,0);
+      return details[0]?.reason;
+    };
+    assert.equal(await detail(recent),'waiting_roster');
+    assert.equal(await detail(Date.now()+22000000),'waiting_roster');
+    assert.equal(await detail(Date.now()+1000,'302'),'waiting_roster');
+    assert.equal(await detail(Date.now()+1000,'301','7'),'roster_size');
+    assert.equal(await detail(Date.now()+1000,'301','5',[{team:'5',binding:{usable:false}}]),undefined);
+    await delay(20);
+    await put([request,partial],Date.now()-1);
+    const resolved=await runFeed();
+    assert.deepEqual(resolved.slots.map(s=>s.status),['saved','awaiting_verified_lineups']);
+    assert.equal(resolved.slots[0].lineups[0].reason,'linked_roster');
+    assert.equal(resolved.slots[1].lineups[0].missing.length,5);
+    const {rows:[record]}=await sql`SELECT snapshot_text FROM bo3_watch.forecasts WHERE meeting=9501`.execute(db);
+    const snapshot=JSON.parse(record.snapshot_text);
+    assert.equal(snapshot.bindingIds[0],null);
+    assert.equal(snapshot.rosterEvidence[0].players.length,5);
+    assert.equal(snapshot.rosterEvidence[0].team,'5');
+    assert.equal(snapshot.candidate,JSON.parse(rows[0].snapshot_text).candidate);
+    assert.equal((await sql`SELECT 1 FROM expected_roster_catalogue_bindings WHERE provider_team_id=5`.execute(db)).rows.length,0);
+    await put([row('9503','302',['5','2'])],Date.now());
+    await runFeed();
+    assert.equal((await refreshRoster(db,async()=>{throw Object.assign(Error('limited'),{code:'source_rate_limited'});})).status,'failed');
+    assert.equal((await feed()).status,'idle');
   } finally {await close();}
 });

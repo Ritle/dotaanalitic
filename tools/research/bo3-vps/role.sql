@@ -24,6 +24,10 @@ GRANT SELECT(id,opendota_account_id,created_at) ON public.players TO "dota-bo3-w
 GRANT SELECT,INSERT ON bo3_watch.forecasts,bo3_watch.deadlines TO "dota-bo3-watch";
 GRANT SELECT,INSERT(page_id,release_sha,slots) ON bo3_watch.cycles TO "dota-bo3-watch";
 GRANT SELECT,INSERT(code,meetings) ON bo3_watch.alerts TO "dota-bo3-watch";
+GRANT SELECT ON bo3_watch.rosters TO "dota-bo3-watch";
+GRANT USAGE ON SCHEMA bo3_watch TO "dota-schedule";
+GRANT SELECT ON bo3_watch.roster_requests TO "dota-schedule";
+GRANT SELECT,INSERT(stage,fetched_at,body,digest,failure) ON bo3_watch.rosters TO "dota-schedule";
 GRANT USAGE ON SCHEMA bo3_watch TO dota_registry_pc1,dota_registry_pc2;
 GRANT SELECT ON bo3_watch.cycles,bo3_watch.alerts TO dota_registry_pc1,dota_registry_pc2;
 COMMIT;
