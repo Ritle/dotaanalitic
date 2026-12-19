@@ -396,7 +396,7 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
     ...(organizerPages && {organizerPages}),
     ...(selected ? {cataloguePath:selected.path,catalogueRefreshAttempted:refreshed,catalogueCheckedAt:selected.report.checkedAt,catalogueSha256:sha(bytes),
       catalogueValidThrough:new Date(selected.checkedAt+catalogueLifetime).toISOString()} : {}),
-    status:summary.status,remaining:summary.remaining};
+    status:summary.status,remaining:summary.remaining,mapBudget:summary.mapBudget};
 }
 
 async function runLocalH2Watch(args,options) {

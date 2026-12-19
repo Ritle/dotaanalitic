@@ -31,6 +31,7 @@ export function rehearseJointRegistration(input, candidateDigest, recordedAt) {
   assert.equal(review.selectionSha256,sha(selectionBytes),'selection_changed');
   assert.equal(review.parentPolicySha256,sha(policyBytes),'policy_changed');
   assert(review.pooledObserved?.canMeetCountFloors,'insufficient_observed_schedule');
+  assert.equal(review.mapBudget.status,'within_limit','map_budget_'+review.mapBudget.status);
   assert.equal(input.organizers.length,keys.length,'both_organizers_required');
   const scopes = keys.map(key => {
     const organizer = input.organizers.find(event => event.key === key);
@@ -65,7 +66,9 @@ export function rehearseReviewedSchedules(summaryBytes,expectedSha,snapshot,cand
   const now=clock(recordedAt);
   assert(clock(saved.checkedAt)<=now,'future_readiness_summary');
   assert.equal(candidateDigest,selection.candidateSha256,'candidate_changed');
-  assert.equal(saved.status,'planned_capacity_possible','insufficient_reviewed_schedule');
+  assert.equal(saved.status,'planned_capacity_possible',
+    saved.mapBudget && saved.mapBudget.status!=='within_limit' ? 'map_budget_'+saved.mapBudget.status : 'insufficient_reviewed_schedule');
+  assert.equal(saved.mapBudget?.status,'within_limit','missing_or_invalid_map_budget');
   assert.equal(saved.tier1Reviewed,true,'tier1_review_required');
   assert(now<clock(saved.earliestCorroboratedStart),'registration_deadline_reached');
   assert(now-clock(saved.watchCheckedAt)<=86400000,'watch_not_current');

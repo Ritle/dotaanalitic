@@ -15,6 +15,8 @@ assert.equal(sha(policyBytes),selection.parentPolicySha256,'parent_policy_change
 const policy = JSON.parse(policyBytes);
 assert.equal(policy.candidate.artifactSha256,selection.candidateSha256,'candidate_binding_changed');
 const sample = policy.evaluation.sampleFloors;
+const limit = policy.budget.maxTargetMaps;
+assert(Number.isSafeInteger(limit) && limit > 0,'invalid_target_map_budget');
 const floors = {series:sample.developmentTestSeries,pairedMaps:sample.developmentTestMaps,
   eachLabel:sample.minEachLabelPerFittedOrScoredBlock,pairedCoverage:policy.evaluation.criteria.pairedCoverageMinimum};
 const keys = selection.scope.map(row => row.key);
@@ -26,6 +28,12 @@ const instant = value => {
 };
 export const countPlannedMaps = slots => ({series:slots.length,minMaps:slots.reduce((n,row) => n + mapMinimum.get(row.bestOf),0),
   maxMaps:slots.reduce((n,row) => n + row.bestOf,0)});
+
+// The evaluator counts the full inventory, including maps outside the paired cohort.
+function mapBudget({minMaps,maxMaps}) {
+  const status = minMaps > limit ? 'exceeded' : maxMaps > limit ? 'at_risk' : 'within_limit';
+  return {limit,minMaps,maxMaps,status};
+}
 
 export function reviewJointWindow(watch, now=Date.now()) {
   const checkedAt = instant(watch?.checkedAt);
@@ -57,6 +65,7 @@ export function reviewJointWindow(watch, now=Date.now()) {
     selectionSha256,parentPolicySha256:selection.parentPolicySha256,candidateSha256:selection.candidateSha256,
     watchStatus:fresh ? 'fresh' : 'stale',watchCheckedAt:watch.checkedAt,
     coverageBasis:'unverified_provider_slots_only_not_a_complete_organizer_schedule',
+    mapBudget:pooled && mapBudget(pooled),
     floors,editions,pooledObserved:pooled && {...pooled,canMeetCountFloors:pooled.series >= floors.series &&
       pooled.maxMaps >= floors.pairedMaps},
     earliestObservedStart:pooled ? combined.map(row => row.scheduledAt).sort()[0] : null,
@@ -73,5 +82,6 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const report = {...reviewJointWindow(JSON.parse(bytes)),watchSha256:sha(bytes)};
   const body = JSON.stringify(report,null,2)+'\n';
   await writeFile(output,body,{flag:'wx'});
-  console.log(JSON.stringify({path:output,sha256:sha(body),editions:report.editions,pooledObserved:report.pooledObserved}));
+  console.log(JSON.stringify({path:output,sha256:sha(body),editions:report.editions,pooledObserved:report.pooledObserved,
+    mapBudget:report.mapBudget}));
 }

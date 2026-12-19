@@ -13,8 +13,8 @@ import {rehearseJointRegistration,replayJointRehearsal,rehearseReviewedSchedules
 
 const candidate = '9eb1e2c0c7736aab9afefdf15972d539f22173ba9569d01620712371a635167b';
 
-function reviewedFixture({tier1Reviewed=true,excludedIds=[]}={}) {
-  const {watch,documents}=organizerScheduleFixture();
+function reviewedFixture({tier1Reviewed=true,excludedIds=[],formats}={}) {
+  const {watch,documents}=organizerScheduleFixture(formats);
   documents['dreamleague-31'].review.tier1Reviewed=tier1Reviewed;
   for (const doc of Object.values(documents)) doc.reviewFileSha256=sha(JSON.stringify(doc.review));
   const fixture={documents,watchBytes:Buffer.from(JSON.stringify(watch)),
@@ -60,6 +60,21 @@ test('equivalent provider JSON, changed organizer files and altered exclusions i
 test('a faithful replay still requires reviewed tier and sufficient remaining capacity',()=>{
   assert.throws(()=>reviewedFixture({tier1Reviewed:false}).run(),/tier1_review_required/);
   assert.throws(()=>reviewedFixture({excludedIds:['1000']}).run(),/insufficient_reviewed_schedule/);
+});
+
+test('neither rehearsal can accept a possible or certain target map budget overrun',()=>{
+  for (const count of [101,151]) {
+    const formats=Array(count).fill(3);
+    const error=count===101 ? /map_budget_at_risk/ : /map_budget_exceeded/;
+    assert.throws(()=>rehearseJointRegistration(jointRehearsalFixture(formats),candidate,recordedAt),error);
+    assert.throws(()=>reviewedFixture({formats,excludedIds:['1000']}).run(),error);
+  }
+});
+
+test('a maximum of exactly 300 maps fits both rehearsals',()=>{
+  const formats=Array(100).fill(3);
+  assert.equal(rehearseJointRegistration(jointRehearsalFixture(formats),candidate,recordedAt).counts.maxMaps,300);
+  assert.equal(reviewedFixture({formats}).run().remaining.maxMaps,300);
 });
 
 test('the organizer reader binds the exact review file bytes used to issue the summary',async(t)=>{

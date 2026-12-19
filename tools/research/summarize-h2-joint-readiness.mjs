@@ -37,18 +37,20 @@ export function summarizeJointReadiness(watch,documents,inventories,now=Date.now
   const coverageDenominator = remaining ? remaining.maxMaps+excluded.minMaps : 0;
   const maxPairedCoverage = coverageDenominator ? remaining.maxMaps/coverageDenominator : null;
   const completeSchedule = Boolean(official.earliestCorroboratedStart && remaining);
+  const mapBudget = completeSchedule ? plan.mapBudget : null;
   const deficits = completeSchedule ? {
     series:Math.max(0,floors.series-remaining.series),
     maps:Math.max(0,floors.pairedMaps-remaining.maxMaps),
     coverage:maxPairedCoverage < floors.pairedCoverage,
   } : null;
   const status = !deficits ? 'schedule_unconfirmed' :
+    mapBudget.status !== 'within_limit' ? 'map_budget_'+mapBudget.status :
     deficits.series || deficits.maps || deficits.coverage ? 'insufficient_planned_capacity' : 'planned_capacity_possible';
   return {format:'h2-joint-readiness-summary-v1',checkedAt:official.checkedAt,status,
     selectionSha256:plan.selectionSha256,policySha256:plan.parentPolicySha256,candidateSha256:plan.candidateSha256,
     watchCheckedAt:watch.checkedAt,providerFresh:official.providerFresh,earliestCorroboratedStart:official.earliestCorroboratedStart,
     tier1Reviewed:official.editions.every(edition=>edition.tier1Reviewed === true),editions,remaining,excluded,
-    floors,deficits,maxPairedCoverage:completeSchedule ? maxPairedCoverage : null,
+    floors,deficits,mapBudget,maxPairedCoverage:completeSchedule ? maxPairedCoverage : null,
     independenceEstablished:false,registrationPerformed:false,scoringPerformed:false};
 }
 
@@ -75,5 +77,5 @@ if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.m
   const bytes = JSON.stringify(summary,null,2)+'\n';
   await writeFile(output,bytes,{flag:'wx'});
   console.log(JSON.stringify({output,sha256:sha(bytes),status:summary.status,remaining:summary.remaining,
-    deficits:summary.deficits,earliestCorroboratedStart:summary.earliestCorroboratedStart}));
+    deficits:summary.deficits,mapBudget:summary.mapBudget,earliestCorroboratedStart:summary.earliestCorroboratedStart}));
 }

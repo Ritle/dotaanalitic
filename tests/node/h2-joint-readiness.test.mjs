@@ -6,6 +6,29 @@ import {summarizeJointReadiness} from '../../tools/research/summarize-h2-joint-r
 const run = ({watch,documents},pandaScoreMeetingIds=[],now=Date.parse(watch.checkedAt)) =>
   summarizeJointReadiness(watch,documents,[{pandaScoreMeetingIds}],now);
 
+test('full schedule counts 299, 300 and 301 maps even when one BO2 is excluded',()=>{
+  for (const total of [299,300,301]) {
+    const formats = Array(Math.floor(total/2)).fill(2);
+    if (total%2) formats.push(1);
+    const report = run(organizerScheduleFixture(formats),['1000']);
+    assert.equal(report.remaining.maxMaps,total-2);
+    assert.deepEqual(report.mapBudget,{limit:300,minMaps:total,maxMaps:total,status:total>300?'exceeded':'within_limit'});
+    assert.equal(report.status,total>300?'map_budget_exceeded':'planned_capacity_possible');
+    assert.equal(report.registrationPerformed,false);
+  }
+});
+
+test('a possible overrun is distinct from a guaranteed overrun, including BO5 and both editions',()=>{
+  const input = organizerScheduleFixture([...Array(99).fill(3),5]);
+  const report = run(input,['1000']);
+  assert.equal(report.remaining.maxMaps,299);
+  assert.deepEqual(report.mapBudget,{limit:300,minMaps:201,maxMaps:302,status:'at_risk'});
+  assert.equal(report.status,'map_budget_at_risk');
+  input.documents['dreamleague-31'].review.publication='partial';
+  assert.equal(run(input).mapBudget,null);
+  assert.equal(run(input).status,'schedule_unconfirmed');
+});
+
 test('one known meeting leaves 24 candidate series and at most 72 planned maps',()=>{
   const input = organizerScheduleFixture();
   const report = run(input,['1000']);
@@ -33,6 +56,7 @@ test('one missing provider edition yields unknown combined capacity',()=>{
   const report = run(input);
   assert.equal(report.status,'schedule_unconfirmed');
   assert.equal(report.remaining,null);
+  assert.equal(report.mapBudget,null);
   assert.equal(report.deficits,null);
   assert.equal(report.editions[0].remaining.series,13);
   assert.equal(report.editions[1].remaining,null);

@@ -1,8 +1,8 @@
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
 import {jointRehearsalFixture} from './h2-joint-registration.mjs';
 
-export function organizerScheduleFixture() {
-  const {watch,organizers} = jointRehearsalFixture();
+export function organizerScheduleFixture(formats) {
+  const {watch,organizers} = jointRehearsalFixture(formats);
   const documents = {};
   watch.dl31EditionCrosschecked = '22';
   organizers.forEach(({key,observedAt},i) => {

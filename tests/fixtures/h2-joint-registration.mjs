@@ -1,10 +1,12 @@
 export const recordedAt = '2027-01-08T06:00:00.000Z';
-export function jointRehearsalFixture() {
+export function jointRehearsalFixture(formats=Array(25).fill(3)) {
   const observedAt = '2027-01-07T21:00:00.000Z';
+  const split = Math.ceil(formats.length/2);
+  const editions = [formats.slice(0,split),formats.slice(split)];
   const organizers = ['fissure-2027-january','dreamleague-31'].map((key,i) => ({
     key,tier:1,stage:'main_event',complete:true,observedAt,
-    slots:Array.from({length:i ? 12 : 13},(_,n) => ({
-      matchId:String(1000+i*100+n),bestOf:3,scheduledAt:new Date(Date.UTC(2027,0,i ? 20 : 9,12+n)).toISOString(),
+    slots:editions[i].map((bestOf,n) => ({
+      matchId:String(1000+i*100+n),bestOf,scheduledAt:new Date(Date.UTC(2027,0,i ? 20 : 9,12+n)).toISOString(),
     })),
   }));
   const reviews = organizers.map(event => ({key:event.key,registrationAllowed:false,verifiedFirstStart:null,

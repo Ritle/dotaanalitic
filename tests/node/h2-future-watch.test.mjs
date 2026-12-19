@@ -247,8 +247,8 @@ test('DL31 reads a provider schedule only with a fresh matching main-event catal
   assert.equal(stale.reviews[1].status,'dl31_catalogue_crosscheck_required');
 });
 
-function organizerWindowFixture(at='2027-01-08T10:00:00Z') {
-  const {watch,documents} = organizerScheduleFixture();
+function organizerWindowFixture(at='2027-01-08T10:00:00Z',formats) {
+  const {watch,documents} = organizerScheduleFixture(formats);
   const start = Date.parse(at);
   const dl31Catalogue = {...catalogue(['22']),checkedAt:new Date(start).toISOString()};
   let timestamp = start;
@@ -267,7 +267,7 @@ function organizerWindowFixture(at='2027-01-08T10:00:00Z') {
     assert.equal(url.searchParams.get('filter[status]'),'not_started');
     const editionId = url.searchParams.get('filter[serie_id]');
     const edition = watch.reviews[editionId === '11' ? 0 : 1];
-    return response(edition.slots.map(slot=>({...fixture(),id:slot.matchId,serie_id:editionId,
+    return response(edition.slots.map(slot=>({...fixture(),id:slot.matchId,serie_id:editionId,number_of_games:slot.bestOf,
       league_id:edition.stages[0].leagueId,tournament_id:slot.stageId,scheduled_at:slot.scheduledAt,
       opponents:slot.teamIds.map(id=>({type:'Team',opponent:{id}}))})));
   };
@@ -576,6 +576,8 @@ test('one readiness invocation archives the same watch it summarizes, including 
   assert.equal(ready.status,'planned_capacity_possible');
   assert.deepEqual(ready.remaining,{series:25,minMaps:50,maxMaps:75});
   const [watch,summary]=await Promise.all([readFile(ready.path),readFile(ready.summaryPath)]);
+  assert.deepEqual(ready.mapBudget,{limit:300,minMaps:50,maxMaps:75,status:'within_limit'});
+  assert.deepEqual(ready.mapBudget,JSON.parse(summary).mapBudget);
   assert.equal(JSON.parse(summary).watchSha256,sha(watch));
   assert.equal(ready.sha256,sha(watch));
   assert.equal(ready.summarySha256,sha(summary));
@@ -589,6 +591,7 @@ test('one readiness invocation archives the same watch it summarizes, including 
   const pending=await runH2WatchCommand(args,options);
   assert.equal(pending.status,'schedule_unconfirmed');
   assert.equal(pending.remaining,null);
+  assert.equal(pending.mapBudget,null);
   assert(pending.reviews.every(row=>row.status==='organizer_schedule_uncorroborated'));
   assert.equal(JSON.parse(await readFile(pending.summaryPath)).watchSha256,sha(await readFile(pending.path)));
   assert.deepEqual(await readFile(ready.summaryPath),summary);
@@ -607,6 +610,29 @@ test('one readiness invocation archives the same watch it summarizes, including 
   const updatedSummary=JSON.parse(await readFile(updated.summaryPath));
   assert.equal(updatedSummary.earliestCorroboratedStart,'2027-01-09T12:30:00.000Z');
   assert.equal(updatedSummary.watchSha256,sha(await readFile(updated.path)));
+});
+
+test('scheduled readiness forwards full BO5 budget risk despite an excluded meeting',async t=>{
+  const root=await mkdtemp(join(tmpdir(),'h2-map-budget-'));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const input=organizerWindowFixture(undefined,[...Array(99).fill(3),5]);
+  const catalogue=join(root,'catalogue.json');
+  await writeFile(catalogue,JSON.stringify(input.dl31Catalogue));
+  for (const [key,doc] of Object.entries(input.documents)) {
+    await writeFile(join(root,key+'.review.json'),JSON.stringify(doc.review));
+    await writeFile(join(root,key+'.source'),doc.bytes);
+  }
+  const {exitCode,report}=await runH2ScheduleCycle(root,()=>runH2WatchCommand(['readiness',catalogue,root],{
+    directory:join(root,'archive'),read:input.read,now:input.now,
+    loadCurrentSources:async()=>({registry:Buffer.from('synthetic')}),
+    loadExclusions:async()=>({inventories:[{pandaScoreMeetingIds:['1000']}]}),
+  }));
+  assert.equal(exitCode,0);
+  assert.equal(report.status,'map_budget_at_risk');
+  assert.equal(report.remaining.maxMaps,299);
+  assert.deepEqual(report.mapBudget,{limit:300,minMaps:201,maxMaps:302,status:'at_risk'});
+  assert.deepEqual(JSON.parse(await readFile(report.summaryPath)).mapBudget,report.mapBudget);
+  assert.equal(input.calls.length,4);
 });
 
 test('default readiness reads the registry each time and never substitutes an older successful summary',async(t)=>{
