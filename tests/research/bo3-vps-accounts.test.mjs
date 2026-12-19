@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {evidence,indexMaps,reviewPlayers,pastLineups,checkStage} from '../../tools/research/bo3-vps/account-evidence.mjs';
-import {previousSlots,parseRegistry,formatReport} from '../../tools/research/bo3-vps/accounts.mjs';
+import {previousSlots,parseRegistry,formatReport,watchChanges} from '../../tools/research/bo3-vps/accounts.mjs';
 
 const cutoff='2026-12-19T10:00:00Z',early='2026-12-01T10:00:00Z';
 const member=accountId=>({accountId:String(accountId)});
@@ -16,6 +16,28 @@ function source(entries=[],extra={}) {
 }
 const gap={missing:['15'],review:['1','2','3','4',null].map((anchor,i)=>({
   id:String(i+11),name:i===4?'Old Nick':null,anchor,blocked:false}))};
+
+test('operator watch refreshes on a changed roster, retries failures and skips unchanged pages',async()=>{
+  const first={...gap,stage:'1',team:'2',page:'7',cutoff:early,rosterSha:'abc'};
+  const second={...first,page:'8',cutoff};
+  let calls=0;
+  const refresh=watchChanges(async rows=>{
+    calls++;
+    if(calls===2)throw Error('offline');
+    return rows[0]?.page??'empty';
+  });
+  assert.equal(await refresh([first]),'7');
+  assert.equal(await refresh([second]),undefined);
+  const changed={...second,review:second.review.map(p=>({...p,blocked:!p.anchor}))};
+  await assert.rejects(refresh([changed]),/offline/);
+  assert.equal(await refresh([changed]),'8');
+  assert.equal(await refresh([]),'empty');
+  assert.equal(await refresh([]),undefined);
+  assert.equal(await refresh([second]),'8');
+  assert.equal(calls,5);
+  assert.equal(await refresh([second],true),'8');
+  assert.equal(calls,6);
+});
 
 test('maps require a pro flag, ten distinct accounts, completion and evidence strictly before the cutoff',()=>{
   const edge=String(BigInt(Date.parse(cutoff))*1000n);

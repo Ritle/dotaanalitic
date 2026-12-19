@@ -1,6 +1,17 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {describe,lineupReport,peerHints} from '../../tools/research/bo3-vps/status.mjs';
+import {cycleLog} from '../../tools/research/bo3-vps/run.mjs';
+
+test('service log includes only counters and never serializes operator review records',()=>{
+  const result={status:'processed',page:'7',scope:'first_page',slots:[
+    {status:'already_saved',id:'24'},{status:'saved',id:'25'},
+    {status:'awaiting_verified_lineups',lineups:[{review:[{id:'45',name:'private',anchor:'678'}]}]}]};
+  assert.deepEqual(cycleLog(result),{event:'bo3_capture',status:'processed',page:'7',meetings:3,saved:1});
+  assert.equal(result.slots[2].lineups[0].review[0].anchor,'678');
+  assert.deepEqual(cycleLog({status:'already_processed',page:'7'}),
+    {event:'bo3_capture',status:'already_processed',page:'7'});
+});
 
 test('PC2 provides review hints only for unique dated links, regardless of the previous team',()=>{
   const team={providerTeamId:'75',boundAt:'2026-12-01T10:00:00Z',
