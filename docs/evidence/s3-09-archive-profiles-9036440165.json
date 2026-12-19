@@ -1,0 +1,411 @@
+{
+  "format": "bo3-archive-profile-review-v1",
+  "purpose": "review_only",
+  "guardSha": "533c4a09e22e12afda87b40ab17c126ff6959c5408748b6c41e57cce18cd038e",
+  "reviewedAt": "2026-12-19T16:45:32.949Z",
+  "map": "9036440165",
+  "league": "20359",
+  "series": "1152225",
+  "cutoff": "2026-12-19T11:18:01.582Z",
+  "sourceSha": "8722a819aed84dbb39fda0a8f91c40ccb0587c68f3212f5da17fdc393bf9a360",
+  "fetchedAt": "2026-12-19T16:41:06.582Z",
+  "observations": 99,
+  "distinctMaps": 92,
+  "mapIdsSha": "3648922f4eeb36fe400563b193799724a315d0a9e0ab9b6cfd0dc9387609c695",
+  "locations": [],
+  "earlierSharedSides": [
+    {
+      "map": "8232506195",
+      "league": "17874",
+      "side": "dire",
+      "accounts": [
+        "136438697",
+        "354160772"
+      ]
+    },
+    {
+      "map": "8636584016",
+      "league": "19089",
+      "side": "dire",
+      "accounts": [
+        "136438697",
+        "354160772"
+      ]
+    },
+    {
+      "map": "8648962462",
+      "league": "19090",
+      "side": "dire",
+      "accounts": [
+        "136438697",
+        "354160772"
+      ]
+    }
+  ],
+  "qualifiers": [
+    {
+      "map": "5780885384",
+      "league": "12717",
+      "series": "518557",
+      "start": 1610292317
+    },
+    {
+      "map": "7960579770",
+      "league": "17135",
+      "series": null,
+      "start": 1727357860
+    },
+    {
+      "map": "8034011826",
+      "league": "17299",
+      "series": null,
+      "start": 1731506502
+    },
+    {
+      "map": "8034075206",
+      "league": "17299",
+      "series": null,
+      "start": 1731508593
+    },
+    {
+      "map": "8034191983",
+      "league": "17299",
+      "series": "925416",
+      "start": 1731512476
+    },
+    {
+      "map": "8111618470",
+      "league": "17628",
+      "series": "938834",
+      "start": 1735920417
+    },
+    {
+      "map": "8111763603",
+      "league": "17628",
+      "series": "938851",
+      "start": 1735925755
+    },
+    {
+      "map": "8115014488",
+      "league": "17628",
+      "series": "939287",
+      "start": 1736089583
+    },
+    {
+      "map": "8232506195",
+      "league": "17874",
+      "series": null,
+      "start": 1743171071
+    },
+    {
+      "map": "8636584016",
+      "league": "19089",
+      "series": null,
+      "start": 1767625654
+    },
+    {
+      "map": "8648962462",
+      "league": "19090",
+      "series": null,
+      "start": 1768399819
+    },
+    {
+      "map": "8872916646",
+      "league": "19885",
+      "series": "1115658",
+      "start": 1782742315
+    },
+    {
+      "map": "8873090446",
+      "league": "19885",
+      "series": "1115658",
+      "start": 1782747052
+    },
+    {
+      "map": "8873246048",
+      "league": "19885",
+      "series": "1115703",
+      "start": 1782752765
+    },
+    {
+      "map": "8873357441",
+      "league": "19885",
+      "series": "1115703",
+      "start": 1782757000
+    },
+    {
+      "map": "8873447296",
+      "league": "19885",
+      "series": "1115703",
+      "start": 1782761294
+    },
+    {
+      "map": "8874648320",
+      "league": "19885",
+      "series": "1115978",
+      "start": 1782831873
+    },
+    {
+      "map": "8874847034",
+      "league": "19885",
+      "series": "1115978",
+      "start": 1782838488
+    },
+    {
+      "map": "8875903779",
+      "league": "19885",
+      "series": "1116176",
+      "start": 1782907509
+    },
+    {
+      "map": "8876020336",
+      "league": "19885",
+      "series": "1116176",
+      "start": 1782911902
+    },
+    {
+      "map": "8876195993",
+      "league": "19885",
+      "series": "1116251",
+      "start": 1782918012
+    },
+    {
+      "map": "8876453217",
+      "league": "19885",
+      "series": "1116306",
+      "start": 1782928004
+    }
+  ],
+  "accounts": [
+    {
+      "account": "1071242934",
+      "openDota": "obscure horror",
+      "openDotaSha": "e8b71d380e7ad19a894c484d5a660a780e2afdd947388e711f73623aa4620af7",
+      "openDotaAt": "2026-12-19T16:40:31.119Z",
+      "stratz": null,
+      "stratzObservationSha": "07c27b208549fd4e1c11ec67e5b56011e2fe68ab14aa4973d3b2b622deee029e",
+      "stratzAt": "2026-12-19T16:40:49.968Z",
+      "steam64": "76561199031508662",
+      "slot": 128,
+      "status": "ready",
+      "action": "create",
+      "reasons": [],
+      "revision": "1528",
+      "maps": 1,
+      "earlierStarts": 0,
+      "leagues": [
+        {
+          "id": "20359",
+          "name": "DreamLeague Season 30 Qualifiers",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "account": "819691291",
+      "openDota": "road to 2k",
+      "openDotaSha": "8a9305a8568ad01fd0610b71816fc826019b1807d04c5cdb45e5eaa06eb4b7e9",
+      "openDotaAt": "2026-12-19T16:40:32.074Z",
+      "stratz": null,
+      "stratzObservationSha": "018e53649e353f6a3da62de31172fd3014fa7b0c342002e88df0da404c5dc175",
+      "stratzAt": "2026-12-19T16:40:50.908Z",
+      "steam64": "76561198779957019",
+      "slot": 129,
+      "status": "ready",
+      "action": "create",
+      "reasons": [],
+      "revision": "1528",
+      "maps": 1,
+      "earlierStarts": 0,
+      "leagues": [
+        {
+          "id": "20359",
+          "name": "DreamLeague Season 30 Qualifiers",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "account": "354160772",
+      "openDota": "Tempesta",
+      "openDotaSha": "eadec834aebd0b751122ca7a1d119e78b411180811ace6edfc6d1a090bb60429",
+      "openDotaAt": "2026-12-19T16:40:33.407Z",
+      "stratz": null,
+      "stratzObservationSha": "8683dab7709dc313b52c567a418c5bf64dfe8a275d56b9654e9c8b26fc76c276",
+      "stratzAt": "2026-12-19T16:40:52.368Z",
+      "steam64": "76561198314426500",
+      "slot": 130,
+      "status": "ready",
+      "action": "create",
+      "reasons": [],
+      "revision": "1528",
+      "maps": 88,
+      "earlierStarts": 87,
+      "leagues": [
+        {
+          "id": "10903",
+          "name": "Bishkek Stars League #8",
+          "count": 21
+        },
+        {
+          "id": "12005",
+          "name": "ROG Community Cup Season 2",
+          "count": 7
+        },
+        {
+          "id": "12717",
+          "name": "DPC Winter 21 Qualifier (CIS) presented by ESL One",
+          "count": 1
+        },
+        {
+          "id": "12093",
+          "name": "YouTube SIVVIT - Big Russian Show",
+          "count": 3
+        },
+        {
+          "id": "13268",
+          "name": "Ultras Dota Pro",
+          "count": 2
+        },
+        {
+          "id": "15218",
+          "name": "Contest Pro League Season 2",
+          "count": 4
+        },
+        {
+          "id": "17135",
+          "name": "DreamLeague Season Qualifiers 24 powered by Intel",
+          "count": 1
+        },
+        {
+          "id": "15898",
+          "name": "European Pro League  2023-2024 Season",
+          "count": 2
+        },
+        {
+          "id": "17299",
+          "name": "ESL One Bangkok 2024 Qualifiers powered by Intel",
+          "count": 3
+        },
+        {
+          "id": "17513",
+          "name": "Открытые Киберспортивные Игры 2024",
+          "count": 5
+        },
+        {
+          "id": "17381",
+          "name": "European Pro League  2024-2025 Season",
+          "count": 15
+        },
+        {
+          "id": "17793",
+          "name": "NITRO FRESH MASTERS",
+          "count": 5
+        },
+        {
+          "id": "17874",
+          "name": "DreamLeague Season 26 Qualifiers",
+          "count": 1
+        },
+        {
+          "id": "19089",
+          "name": "DreamLeague Season 28 Qualifiers",
+          "count": 1
+        },
+        {
+          "id": "19090",
+          "name": "ESL One Birmingham 2026 Qualifiers",
+          "count": 1
+        },
+        {
+          "id": "16251",
+          "name": "Party To Play league",
+          "count": 4
+        },
+        {
+          "id": "19885",
+          "name": "Road to ENC 2026 Regional Qualifiers",
+          "count": 11
+        },
+        {
+          "id": "20359",
+          "name": "DreamLeague Season 30 Qualifiers",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "account": "876488501",
+      "openDota": "paytheprice",
+      "openDotaSha": "56d8c4f9dd4c2524e1bad8398320a7ef2842b90a3cf3719e87926f1be7aeec6a",
+      "openDotaAt": "2026-12-19T16:40:34.766Z",
+      "stratz": null,
+      "stratzObservationSha": "d7a38330be9c0bfbd2d0745502f372b09952db399f56a37289fd87acfc0b2bc7",
+      "stratzAt": "2026-12-19T16:40:53.953Z",
+      "steam64": "76561198836754229",
+      "slot": 131,
+      "status": "ready",
+      "action": "create",
+      "reasons": [],
+      "revision": "1528",
+      "maps": 4,
+      "earlierStarts": 3,
+      "leagues": [
+        {
+          "id": "17628",
+          "name": "DreamLeague Season 25 Qualifiers powered by Intel",
+          "count": 3
+        },
+        {
+          "id": "20359",
+          "name": "DreamLeague Season 30 Qualifiers",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "account": "136438697",
+      "openDota": "god's plan",
+      "openDotaSha": "4883134894f148e549493a8e7c473d02e305ce3c6576247f8e0d0a31f8be5ca0",
+      "openDotaAt": "2026-12-19T16:40:36.118Z",
+      "stratz": null,
+      "stratzObservationSha": "efaccc1ff6e37e152d638fc2508d84b3d613016539a1c9a77c95e30f7979a70f",
+      "stratzAt": "2026-12-19T16:40:54.537Z",
+      "steam64": "76561198096704425",
+      "slot": 132,
+      "status": "ready",
+      "action": "create",
+      "reasons": [],
+      "revision": "1528",
+      "maps": 5,
+      "earlierStarts": 4,
+      "leagues": [
+        {
+          "id": "16534",
+          "name": "Royal Snake League",
+          "count": 1
+        },
+        {
+          "id": "17874",
+          "name": "DreamLeague Season 26 Qualifiers",
+          "count": 1
+        },
+        {
+          "id": "19089",
+          "name": "DreamLeague Season 28 Qualifiers",
+          "count": 1
+        },
+        {
+          "id": "19090",
+          "name": "ESL One Birmingham 2026 Qualifiers",
+          "count": 1
+        },
+        {
+          "id": "20359",
+          "name": "DreamLeague Season 30 Qualifiers",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}
