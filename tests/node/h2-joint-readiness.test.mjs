@@ -72,6 +72,30 @@ test('provider counts stay provisional when official dates or match times are in
   assert.equal(report.maxPairedCoverage,null);
 });
 
+test('a pending DL31 qualifier leaves the slot count intact, a missing fixture blocks joint capacity',()=>{
+  const input=organizerScheduleFixture(Array(26).fill(3));
+  const key='dreamleague-31';
+  const slots=input.watch.reviews.find(event=>event.key===key).slots;
+  input.documents[key].review.fixtures[0].teamIds=['1'];
+  slots[0].teamIds=['1'];
+
+  const pending=run(input);
+  assert.equal(pending.editions.find(e=>e.schedule.key===key).schedule.status,'times_match_teams_pending');
+  assert.equal(pending.status,'planned_capacity_possible');
+  assert.equal(pending.remaining.series,26);
+  assert.equal(pending.independenceEstablished,false);
+  assert.equal(pending.registrationPerformed,false);
+
+  // The other 25 rows meet the count floor but cannot establish a complete schedule.
+  slots.shift();
+  const missing=run(input);
+  assert.equal(missing.editions.find(e=>e.schedule.key===key).schedule.status,'schedule_disagrees');
+  assert.equal(missing.status,'schedule_unconfirmed');
+  assert.equal(missing.earliestCorroboratedStart,null);
+  assert.equal(missing.mapBudget,null);
+  assert.equal(missing.registrationPerformed,false);
+});
+
 test('stale or already started schedules cannot supply prospective capacity',()=>{
   const input = organizerScheduleFixture();
   const {watch} = input;

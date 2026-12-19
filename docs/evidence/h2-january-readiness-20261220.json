@@ -1,0 +1,107 @@
+{
+  "format": "h2-january-readiness-review-v1",
+  "checkedAt": "2026-12-19T21:47:31.738Z",
+  "status": "awaiting_publication",
+  "readinessStatus": "schedule_unconfirmed",
+  "references": {
+    "cycleSha256": "291388d87e6fc84fa1caf920c1400180935945b83428aa270b357855acb75668",
+    "summarySha256": "63d52a34ebb908d3985329404e90d377b17a8bb6a5fac65d2ed6fe291edc05bd",
+    "watchSha256": "183f2da7e9ed226f03528e7aa55268596b310fab1e467cd572e804aee4c01969",
+    "catalogueSha256": "f1170ee2bb97c361fe09fc0f8ab30d84f45688ff665b5ffd7a2ee1e9bbf88f54",
+    "registrySha256": "03dfd1bd5a09603224d1a3a4d4c16b7105277c9afad891c4d32b71b7f135d32f",
+    "selectionSha256": "159b6f94c4d3f970cb97093a562c01ed383cdd0a9630f91081bdfb59f127beab"
+  },
+  "vpsUpcomingFirstPage": {
+    "id": "8725",
+    "checkedAt": "2026-12-19T21:47:29.051Z",
+    "fetchedAt": "2026-12-19T21:45:01.526Z",
+    "recordedAt": "2026-12-19T21:45:01.541Z",
+    "digest": "4a7667191b241ff6105fb3b624d3b24477b2dcca6f11c1b02c692fa2d465ca3a",
+    "count": 20,
+    "dated": 20,
+    "range": [
+      "2026-12-20T03:00:00.000Z",
+      "2026-12-21T11:00:00.000Z"
+    ],
+    "january": [],
+    "byName": []
+  },
+  "catalogues": {
+    "valve": {
+      "rows": 10181,
+      "dl31MainIds": [],
+      "fetchedAt": "2026-12-19T21:47:17.662Z",
+      "sha256": "6575594ac0e1a73361c4e1b1fd52edb6575fb07fe933c52af2aac9a2b521ed9a"
+    },
+    "opendota": {
+      "rows": 10427,
+      "dl31MainIds": [],
+      "fetchedAt": "2026-12-19T21:47:18.683Z",
+      "sha256": "b84ac2fda6f320202cd2d39d1d5e07ae5ca7058be0a91df1a1954ecc1080b521"
+    },
+    "editions": {
+      "rows": 0,
+      "dl31MainIds": [],
+      "fetchedAt": "2026-12-19T21:47:19.990Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "excludedQualifier": {
+    "leagueId": "20759",
+    "scope": "closed_qualifiers",
+    "inMainEvent": false
+  },
+  "entries": [
+    {
+      "key": "fissure-2027-january",
+      "announcedDates": [
+        "2027-01-09",
+        "2027-01-17"
+      ],
+      "source": "https://fissure.pro/news/announcing-our-dota-2-tournament-dates-for-2027",
+      "sourceSha256": "fa881b143b8c7f2f481c0f84a310df2723f6edde60b8945d324392260331030c",
+      "officialCatalogue": "no_candidate",
+      "providerStageIntervalUtc": [
+        "2027-01-08T00:00:00Z",
+        "2027-01-18T23:59:59.000Z"
+      ],
+      "providerFetchedAt": "2026-12-19T21:47:24.353Z",
+      "providerStageRows": 0,
+      "providerStatus": "no_provider_stage_candidates",
+      "publication": "dates_only",
+      "verifiedEditionId": null,
+      "verifiedMeetingIds": [],
+      "scheduledPairs": null
+    },
+    {
+      "key": "dreamleague-31",
+      "announcedDates": [
+        "2027-01-20",
+        "2027-01-31"
+      ],
+      "source": "https://pro.eslgaming.com/tour/dota2/season26-27/",
+      "sourceSha256": "6238b5691d1ba03345fc9cba3509d7e2cfa5a59a4a538427f4e58d4892375b4c",
+      "linkedPageStatus": "previous_edition",
+      "editionRouteStatus": "generic_redirect",
+      "providerStageIntervalUtc": [
+        "2027-01-19T00:00:00Z",
+        "2027-02-01T23:59:59.000Z"
+      ],
+      "providerFetchedAt": "2026-12-19T21:47:28.789Z",
+      "providerStageRows": 0,
+      "providerStatus": "no_provider_stage_candidates",
+      "publication": "dates_only",
+      "verifiedEditionId": null,
+      "verifiedMeetingIds": [],
+      "scheduledPairs": null
+    }
+  ],
+  "firstCorroboratedStart": null,
+  "tier1Reviewed": false,
+  "remaining": null,
+  "mapBudget": null,
+  "registrationPerformed": false,
+  "targetOutcomesRequested": false,
+  "scoringPerformed": false,
+  "activationPerformed": false
+}
