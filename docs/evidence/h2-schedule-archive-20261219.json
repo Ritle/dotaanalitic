@@ -1,0 +1,77 @@
+{
+  "format": "h2-schedule-projection-audit-v1",
+  "inspectedCachePages": 106,
+  "receiptSetSha256": "23c549d0d8d22f9ef94c03bd5f2c0f02ac2330e19d81ad485510e583d61f671c",
+  "blast": {
+    "fetchedAt": "2026-11-19T21:45:06.481Z",
+    "meetings": 34,
+    "simultaneousGroups": 6,
+    "simultaneousMeetings": 12,
+    "minimumExplicitLinks": 6,
+    "laterObservations": 44,
+    "laterDistinct": 26,
+    "changedTimes": [
+      {
+        "matchId": "1816453",
+        "original": "2026-11-20T14:00:00.000Z",
+        "observed": "2026-11-20T13:45:00.000Z",
+        "fetchedAt": "2026-11-20T13:39:04.573Z"
+      }
+    ]
+  },
+  "dl30Playoffs": {
+    "fetchedAt": "2026-12-08T13:14:17.181Z",
+    "meetings": 14,
+    "simultaneousGroups": 0,
+    "simultaneousMeetings": 0,
+    "minimumExplicitLinks": 0
+  },
+  "dl30Swiss": {
+    "pages": 29,
+    "firstFetch": "2026-12-02T20:47:27.113Z",
+    "lastFetch": "2026-12-03T03:05:03.527Z",
+    "firstPageFull": true,
+    "completeStageVerified": false,
+    "meetings": 17,
+    "simultaneousGroups": 4,
+    "simultaneousMeetings": 16,
+    "minimumExplicitLinks": 12,
+    "rounds": [
+      {
+        "round": 2,
+        "meetings": 12,
+        "simultaneousGroups": 3,
+        "simultaneousMeetings": 12,
+        "minimumExplicitLinks": 9,
+        "previousFetch": {
+          "at": "2026-12-02T23:35:02.409Z",
+          "paired": 0
+        },
+        "firstAllObserved": {
+          "at": "2026-12-02T23:50:02.502Z",
+          "paired": 12
+        },
+        "lastFetch": {
+          "at": "2026-12-03T03:05:03.527Z",
+          "paired": 12
+        }
+      },
+      {
+        "round": 3,
+        "meetings": 5,
+        "simultaneousGroups": 1,
+        "simultaneousMeetings": 4,
+        "minimumExplicitLinks": 3,
+        "previousFetch": null,
+        "firstAllObserved": null,
+        "lastFetch": {
+          "at": "2026-12-03T03:05:03.527Z",
+          "paired": 0
+        }
+      }
+    ]
+  },
+  "firstPublicationVerified": false,
+  "organizerSlotLinksVerified": false,
+  "registrationAllowed": false
+}
