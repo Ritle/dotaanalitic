@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {execFileSync} from 'node:child_process';
-import {mkdir,mkdtemp,readFile,readdir,rm,writeFile} from 'node:fs/promises';
+import {cp,mkdir,mkdtemp,readFile,readdir,rm,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {checkDl31EditionRoute,checkH2FutureWatch,runH2WatchCommand,runH2ScheduleCycle} from '../../tools/research/check-h2-future-watch.mjs';
 import {organizerScheduleFixture} from '../fixtures/h2-organizer-schedules.mjs';
+import {prepareCardLinks} from '../../tools/research/prepare-h2-card-links.mjs';
 import {readOrganizerDocuments,readOrganizerStarts} from '../../tools/research/compare-h2-organizer-schedules.mjs';
 import {sha} from '../../tools/research/exposure-ledger-core.mjs';
 import {h2SourceArchivePath} from '../../tools/research/h2-screen-sources.mjs';
@@ -439,6 +440,34 @@ test('synthetic FISSURE catalogue card proceeds from dates to reviewed fixtures 
   assert.equal(archived.pages[0].catalogue.candidates[0].url,card);
   const first=found.organizerPages.pages[0].firstCards[0];
   assert.equal(first.status,'archived');
+  const reports=join(root,'reports');
+  const pendingIds=input.watch.reviews[0].slots.map(s=>s.matchId).sort();
+  await t.test('automatic draft separates all FISSURE IDs from the unreviewed document',async()=>{
+    const links=found.organizerPages.linkDraft;
+    assert.equal(links.status,'explicit_links_required');
+    assert.equal(links.cards,1);
+    assert.equal(pendingIds.length,13);
+    assert.deepEqual(links.needsExplicitLink,pendingIds);
+    const bytes=await readFile(links.path);
+    assert.equal(sha(bytes),links.sha256);
+    const d=JSON.parse(bytes);
+    assert.equal(d.watchSha256,found.sha256);
+    assert.equal(d.summarySha256,found.summarySha256);
+    assert.equal(d.cycleSha256,found.organizerPages.sha256);
+    assert.equal(d.providerChecklist.editionId,'11');
+    assert.deepEqual(d.providerChecklist.needsExplicitLink,pendingIds);
+    assert.equal(d.providerChecklist.references.length,13);
+    assert(d.providerChecklist.references.every(s=>s.editionId==='11' && s.stageId==='111'));
+    assert.equal(d.cards[0].receiptSha256,first.receiptSha256);
+    assert.deepEqual(d.cards[0].document,{url:card,sourceSha256:sha(datesOnly),observedAt:first.observedAt,
+      publishedAt:null,recordedAt:null,round:null,fixtures:[]});
+    for (const flag of ['registrationPerformed','collectionAllowed','scoringAllowed','activationAllowed',
+      'identityIndependentlyVerified']) assert.equal(d[flag],false);
+    const calls=input.calls.length;
+    const runs=await Promise.all([1,2].map(()=>prepareCardLinks(reports,found.organizerPages.sha256)));
+    assert.deepEqual(runs,[links,links]);
+    assert.equal(input.calls.length,calls);
+  });
   assert.equal(first.sourceSha256,sha(datesOnly));
   assert.equal(Date.parse(first.observedAt),input.now());
   assert.equal(await readFile(first.sourcePath,'utf8'),datesOnly);
@@ -468,6 +497,34 @@ test('synthetic FISSURE catalogue card proceeds from dates to reviewed fixtures 
   assert.equal(Date.parse(second.observedAt),input.now());
   assert.notEqual(second.observedAt,first.observedAt);
   assert.equal(second.firstVersion.receiptSha256,first.receiptSha256);
+  await t.test('offline replay of a copied revision verifies local files and leaves old drafts intact',async()=>{
+    const copy=join(root,'relocated');
+    await cp(reports,copy,{recursive:true});
+    const pin=published.organizerPages.sha256;
+    const offline=()=>prepareCardLinks(copy,pin);
+    const links=await offline();
+    assert.equal(links.sha256,published.organizerPages.linkDraft.sha256);
+    assert.notEqual(links.sha256,found.organizerPages.linkDraft.sha256);
+    const latest=JSON.parse(await readFile(links.path));
+    assert.equal(latest.cards[0].document.sourceSha256,sha(publication));
+    assert.equal(latest.cards[0].firstReceiptSha256,first.receiptSha256);
+    assert.equal(latest.cards[0].receiptSha256,second.receiptSha256);
+    const old=await prepareCardLinks(copy,found.organizerPages.sha256);
+    assert.equal(old.sha256,found.organizerPages.linkDraft.sha256);
+    const base=join(copy,'first-cards',sha(card));
+    const current=join(base,'revisions',second.sourceSha256);
+    for (const path of [join(base,'receipt.json'),join(current,'receipt.json'),join(current,key+'.source'),
+      join(copy,'watch-'+published.sha256+'.json'),join(copy,'summary-'+published.summarySha256+'.json'),
+      join(copy,'organizers-'+pin+'.json'),links.path]) {
+      const original=await readFile(path);
+      await writeFile(path,'changed');
+      await assert.rejects(offline,/archive_digest_mismatch|source_changed|archive_conflict/);
+      assert.equal(await readFile(path,'utf8'),'changed');
+      await writeFile(path,original);
+    }
+    await assert.rejects(prepareCardLinks(copy,'../bad'));
+    assert.deepEqual(await offline(),links);
+  });
   const secondDraft=JSON.parse(await readFile(second.reviewDraft.path));
   assert.equal(secondDraft.receiptSha256,second.receiptSha256);
   assert.equal(secondDraft.review.sourceSha256,second.sourceSha256);
@@ -497,6 +554,12 @@ test('synthetic FISSURE catalogue card proceeds from dates to reviewed fixtures 
     const pending=await cycle();
     assert.equal(pending.status,'schedule_unconfirmed');
     assert.equal(pending.reviews[0].slots,0);
+    assert.deepEqual(pending.organizerPages.linkDraft.needsExplicitLink,pendingIds);
+    assert.equal(JSON.parse(await readFile(pending.organizerPages.linkDraft.path)).providerChecklist.references,null);
+    const pendingWatch=JSON.parse(await readFile(pending.path));
+    assert.deepEqual(pendingWatch.reviews[0].slots,[]);
+    assert.equal(pendingWatch.reviews[1].reviewOnlyMeetingIds,undefined);
+    assert.equal(pending.remaining,null);
     const {status,differences}=pending.reviews[0].organizerComparison;
     assert.equal(status,kind==='stage'?'stage_lists_disagree':'schedule_disagrees');
     if (kind==='stage') assert.deepEqual(differences,[{reason:'stage_lists_disagree',organizerOnly:['111'],providerOnly:['999']}]);

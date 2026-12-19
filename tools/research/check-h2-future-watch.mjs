@@ -16,6 +16,7 @@ import {publishArchiveBytes} from './capture-dl30-swiss-final-pages.mjs';
 import {buildReadinessSnapshot} from './summarize-h2-joint-readiness.mjs';
 import {readUpcomingExclusionInputs} from './screen-h2-joint-exclusions.mjs';
 import {h2SourceArchivePath,loadScreenSources} from './h2-screen-sources.mjs';
+import {prepareCardLinks,readArchivedCard} from './prepare-h2-card-links.mjs';
 
 const windows = [
   {key:'fissure-2027-january', from:'2027-01-08T00:00:00Z', until:'2027-01-19T00:00:00Z',
@@ -190,13 +191,7 @@ export async function checkDl31EditionRoute(timeout,request=fetch) {
 }
 
 async function saveFissureReviewDraft(directory,card) {
-  const receiptBytes=await readFile(card.receiptPath);
-  assert.equal(sha(receiptBytes),card.receiptSha256,'first_card_receipt_changed');
-  const receipt=JSON.parse(receiptBytes);
-  assert(receipt.format==='h2-first-fissure-card-v1' && receipt.url===card.url &&
-    receipt.observedAt===card.observedAt && receipt.sourceSha256===card.sourceSha256,'first_card_receipt_mismatch');
-  assert(Date.parse(receipt.observedAt)<Date.parse(receipt.cutoffAt),'fissure_card_after_cutoff');
-  assert.equal(sha(await readFile(card.sourcePath)),receipt.sourceSha256,'fissure_card_source_changed');
+  const receipt=await readArchivedCard(directory,card);
   const review={key:'fissure-2027-january',url:receipt.url,sourceSha256:receipt.sourceSha256,
     observedAt:receipt.observedAt,publication:null,editionId:null,tier1Reviewed:false,stages:[],fixtures:[]};
   const bytes=Buffer.from(JSON.stringify({format:'h2-fissure-review-draft-v1',receiptSha256:card.receiptSha256,
@@ -296,6 +291,9 @@ export async function checkH2FutureWatch({read, dl31Catalogue, documents={}, now
       for (const event of comparison.editions) {
         const row=reviews.find(review=>review.key===event.key);
         row.organizerComparison={status:event.status,...(event.differences && {differences:event.differences})};
+        // Only identifiers for the offline checklist survive invalidation, never selectable slots.
+        if (row.key==='fissure-2027-january' && row.slots.length)
+          row.reviewOnlyMeetingIds=row.slots.map(slot=>slot.matchId);
       }
       invalidate('organizer_schedule_uncorroborated');
     }
@@ -386,6 +384,10 @@ export async function runH2WatchCommand(args,{read,now=Date.now,loadExclusions=r
       ...(catalogue?.firstCards?.length && {firstCards:catalogue.firstCards}),
       key,status,...(linkedPage && {linkedPageStatus:linkedPage.status}),...(editionRoute && {editionRouteStatus:editionRoute.status}),
     }))};
+    if (organizerPages.pages.some(p=>p.firstCards?.some(c=>c.status==='archived'))) {
+      try {organizerPages.linkDraft=await prepareCardLinks(directory,sha256);}
+      catch {organizerPages.linkDraft={status:'draft_unavailable'};}
+    }
   }
   const reviews=result.reviews.map(row=>{
     const {status,differences}=summary.editions.find(edition=>edition.schedule.key===row.key).schedule;
@@ -430,7 +432,8 @@ export async function runH2ScheduleCycle(organizers,runWatch=runLocalH2Watch) {
     const exitCode=watchExitCode(report);
     if (exitCode===1) return {exitCode,report:{...report,status:'source_check_incomplete',readinessStatus:report.status}};
     const pages=report.organizerPages?.pages ?? [];
-    if (pages.some(row=>['invalid_reference','source_unavailable','checker_unavailable'].includes(row.status)
+    if (report.organizerPages?.linkDraft?.status==='draft_unavailable' ||
+      pages.some(row=>['invalid_reference','source_unavailable','checker_unavailable'].includes(row.status)
       || row.linkedPageStatus==='source_unavailable' || row.editionRouteStatus==='source_unavailable' || row.catalogueStatus==='source_unavailable'
       || row.firstCards?.some(card=>card.status==='capture_incomplete' || card.reviewDraft?.status==='draft_unavailable'))) {
       return {exitCode:1,report:{...report,status:'organizer_check_incomplete',readinessStatus:report.status}};
