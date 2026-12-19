@@ -1,0 +1,89 @@
+{
+  "format": "h2-first-hour-acceptance-v1",
+  "checkedAt": "2026-12-19T23:51:01.171785+00:00",
+  "report": {
+    "verifiedAt": "2026-12-19T23:50:00.720074+00:00",
+    "status": "passed",
+    "firstSha256": "98acdd2cd3d509fe2f8c4b64ae09efd240b7af684c0cbed8de12b9c43f54f138",
+    "cycleSha256": "579fd18a61e2d18cb07cbbd3e0f88451b855b96d7ff53a48c10ad6f84405afcd",
+    "checkedAt": "2026-12-19T23:47:29.532Z",
+    "chainLinks": 1,
+    "journalMatches": true,
+    "editions": [
+      {
+        "key": "fissure-2027-january",
+        "health": "ok",
+        "provider": "no_provider_stage_candidates",
+        "organizer": "section_unchanged",
+        "catalogue": "no_candidate",
+        "linkedPage": null,
+        "editionRoute": null,
+        "cardCount": 0,
+        "stageIds": [],
+        "meetingCount": null,
+        "pairedMeetingIds": null,
+        "changes": []
+      },
+      {
+        "key": "dreamleague-31",
+        "health": "ok",
+        "provider": "no_provider_stage_candidates",
+        "organizer": "section_unchanged",
+        "catalogue": null,
+        "linkedPage": "previous_edition",
+        "editionRoute": "generic_redirect",
+        "cardCount": null,
+        "stageIds": [],
+        "meetingCount": null,
+        "pairedMeetingIds": null,
+        "changes": []
+      }
+    ]
+  },
+  "monitorTimer": {
+    "ActiveState": "active",
+    "SubState": "waiting",
+    "UnitFileState": "enabled"
+  },
+  "monitorService": {
+    "Result": "success",
+    "ExecMainStartTimestamp": "Sun 2026-12-20 02:47:22 MSK",
+    "ExecMainExitTimestamp": "Sun 2026-12-20 02:47:29 MSK",
+    "ExecMainStatus": "0"
+  },
+  "checkService": {
+    "Result": "success",
+    "ExecMainStatus": "0"
+  },
+  "timers": [
+    {
+      "next": 1797727649581082,
+      "left": 1797727649581082,
+      "last": 1797724042750228,
+      "passed": 2345658855117,
+      "unit": "dota-h2-publications.timer",
+      "activates": "dota-h2-publications.service"
+    }
+  ],
+  "readBackMatches": true,
+  "reportSha256": "39316e9aa43f18de2ad9f794c5f4a6c5a45f4ad5e80ecbade7adc2a056c644fa",
+  "previousSha256": "98acdd2cd3d509fe2f8c4b64ae09efd240b7af684c0cbed8de12b9c43f54f138",
+  "cycleStatus": "unchanged",
+  "providerReceipts": {
+    "fissure-2027-january": [
+      {
+        "fetchedAt": "2026-12-19T23:47:23.464Z",
+        "items": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ],
+    "dreamleague-31": [
+      {
+        "fetchedAt": "2026-12-19T23:47:27.287Z",
+        "items": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    ]
+  },
+  "nextPollAtCheck": "2026-12-20T00:47:29.581Z"
+}
