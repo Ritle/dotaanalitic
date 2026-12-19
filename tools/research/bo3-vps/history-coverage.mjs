@@ -168,22 +168,24 @@ export function classify(observations,{local,received},archiveIndex) {
 // Look up only index entries, not protocol bodies or outcomes. A pointer
 // must still pass SharedPlayerMapRegistry replay before any import.
 export async function readIndex(url) {
+  return readSnapshot(url,readIndexSnapshot,{connectionTimeoutMillis:5000,statement_timeout:30000});
+}
+
+export async function readIndexSnapshot(client) {
   const prefix='player-map-v1/',size=prefix.length+19+1+24+1+64;
-  return readSnapshot(url,async client=>{
-    const {rows}=await client.query(`SELECT DISTINCT body FROM public.research_artifacts
-      WHERE octet_length(body)=$1 AND substring(body FROM 1 FOR $2)=convert_to($3,'UTF8')`,
-      [size,prefix.length,prefix]);
-    const maps=new Set();
-    for(const {body} of rows) {
-      const match=/^player-map-v1\/(\d{19})\/(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z)\/[a-f0-9]{64}$/.exec(body.toString('utf8'));
-      assert(match && Number.isFinite(Date.parse(match[2])));
-      maps.add(BigInt(match[1]).toString());
-    }
-    const ids=[...maps].sort();
-    const {inventory,revisions,observedAt}=await readSharedExposure(client);
-    assert(revisions.length>0);
-    return {checkedAt:observedAt,ids,sha256:sha(JSON.stringify(ids)),inventory,revisions};
-  },{connectionTimeoutMillis:5000,statement_timeout:30000});
+  const {rows}=await client.query(`SELECT DISTINCT body FROM public.research_artifacts
+    WHERE octet_length(body)=$1 AND substring(body FROM 1 FOR $2)=convert_to($3,'UTF8')`,
+    [size,prefix.length,prefix]);
+  const maps=new Set();
+  for(const {body} of rows) {
+    const match=/^player-map-v1\/(\d{19})\/(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z)\/[a-f0-9]{64}$/.exec(body.toString('utf8'));
+    assert(match && Number.isFinite(Date.parse(match[2])));
+    maps.add(BigInt(match[1]).toString());
+  }
+  const ids=[...maps].sort();
+  const {inventory,revisions,observedAt}=await readSharedExposure(client);
+  assert(revisions.length>0);
+  return {checkedAt:observedAt,ids,sha256:sha(JSON.stringify(ids)),inventory,revisions};
 }
 
 async function coverage(report,players,observations,sources,dir) {

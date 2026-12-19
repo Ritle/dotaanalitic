@@ -1,0 +1,118 @@
+{
+  "format": "bo3-league-guard-v1",
+  "purpose": "review_only",
+  "league": "20359",
+  "parentSha": "b3b52cf506222575b9b0365e8130492e2f9c980eb03475b4b1e2a5feb0678552",
+  "checkedAt": "2026-12-19T16:26:21.052Z",
+  "membershipSha": "d2db4b9bf157f571df990d5d64196ef15dea78580e84d6ee514e3bd1f81b71a7",
+  "membershipFetchedAt": "2026-12-19T16:22:06.541Z",
+  "registry": {
+    "observedAt": "2026-12-19T16:26:11.329Z",
+    "revisions": 48,
+    "revisionsSha": "d20072a4e64391c971610120f6defd0788617d758e3691b5f7135c72fc29147b",
+    "pointerCount": 2217,
+    "pointerSha": "d1494e616a58c2a3cb747f6d4bdb48885c214d140db2778170cfce9c38352fb1",
+    "claimsInstalled": false,
+    "reservationSha": "bfb0d70269f2e63f23b7bad3db775502ef49cff718bafbb4bb5802ea58c766cc",
+    "r4Sha": "c176b2387e204ed47bcdb68d87493e1ed6676b54f70373083cc3c14f8005cae2",
+    "r2Sha": "bafee7d5ad05a0d2a0d1a1eefd98820abd101f350627cadd0210deb8253fcdc1",
+    "pairedSha": "c36e516b7b8974b761139eadc181e242d5bb20c4e091e3003ea78f3670b5ad43"
+  },
+  "sources": {
+    "pointers": [],
+    "r2": [],
+    "premier": [],
+    "paired": [],
+    "r4Maps": [
+      "9036440165"
+    ],
+    "r4Series": [
+      "1152225"
+    ],
+    "listedMaps": [
+      "9036440165"
+    ],
+    "listedSeries": [
+      "1152225"
+    ]
+  },
+  "archive": {
+    "map": "9036440165",
+    "packetSha": "44b9ef4e0dd73a70f9550c5599f0c6c6dab72e0ae0e9b0ecd05a80254b3695f9",
+    "reportSha": "2be7127eee348dfa80501774bcb90a867292b51c4e3a1a85f2c42bc573eeaa1f",
+    "projectionSha": "b00131067f9f8629f66f711b3501dabab368ee39c3f3f65e1fc21b7614630cbb",
+    "fetchedAt": "2026-11-13T11:44:44.435Z",
+    "priorIssues": [
+      "CANONICAL_IDENTITY_UNKNOWN"
+    ],
+    "known": 5,
+    "unresolved": [
+      {
+        "account": "1071242934",
+        "status": "unknown",
+        "slot": 128
+      },
+      {
+        "account": "819691291",
+        "status": "unknown",
+        "slot": 129
+      },
+      {
+        "account": "354160772",
+        "status": "unknown",
+        "slot": 130
+      },
+      {
+        "account": "876488501",
+        "status": "unknown",
+        "slot": 131
+      },
+      {
+        "account": "136438697",
+        "status": "unknown",
+        "slot": 132
+      }
+    ]
+  },
+  "decisions": [
+    {"series":"1152173","maps":["9036068038"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152180","maps":["9036137340"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152217","maps":["9036406537"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152225","maps":["9036440165"],"bestOf":1,"claimsChecked":false,"reasons":[],"action":"review_archive"},
+    {"series":"1152239","maps":["9036511143"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152274","maps":["9036719525"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152285","maps":["9036756252","9036880175","9037036948"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152418","maps":["9037190252"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152421","maps":["9037203433"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152428","maps":["9037218370"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152440","maps":["9037268172"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152441","maps":["9037269351"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152450","maps":["9037288693"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152454","maps":["9037304731"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152465","maps":["9037351109"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152506","maps":["9037580974","9037635333"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152507","maps":["9037578078","9037654374"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152556","maps":["9037700533","9037747302"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152568","maps":["9037706769"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","FORMAT_COUNT_MISMATCH","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152817","maps":["9038213173","9038333462","9038482233"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1152821","maps":["9038219727","9038341332"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153054","maps":["9038973390","9039057698"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153186","maps":["9039556085"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153211","maps":["9039596835"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153379","maps":["9040027516"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153380","maps":["9040034249"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153451","maps":["9040229925"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153637","maps":["9040843577"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153638","maps":["9040844891"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153646","maps":["9040881100"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153657","maps":["9040902608"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153659","maps":["9040908359"],"bestOf":1,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153746","maps":["9041175322","9041226872","9041254392"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153755","maps":["9041258212","9041325002","9041416365"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153756","maps":["9041259055","9041304542"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153815","maps":["9041695741","9041800914"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153816","maps":["9041695822"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","FORMAT_COUNT_MISMATCH","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1153973","maps":["9042351836","9042413562","9042461131"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","NO_COMPLETE_ARCHIVE"],"action":"hold"},
+    {"series":"1154560","maps":["9044544461"],"bestOf":3,"claimsChecked":false,"reasons":["MAP_EXPOSURE_UNCONFIRMED","SERIES_EXPOSURE_UNCONFIRMED","FORMAT_COUNT_MISMATCH","NO_COMPLETE_ARCHIVE"],"action":"hold"}
+  ]
+}
