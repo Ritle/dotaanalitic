@@ -12,7 +12,7 @@ function confirmedSlots(raw,normalized){
   return bySlot.size===10 && normalized.every(([slot,account])=>account===bySlot.get(slot))?normalized:null;
 }
 
-async function readVerifiedMaps(tx,result,teamIds){
+export async function readVerifiedMaps(tx,result,teamIds){
   const mapIds=result.maps.map(m=>m.matchId), receiptIds=result.maps.map(m=>m.outcomeReceiptId);
   const {rows}=await sql`SELECT m.id::text, m.map_number AS position,m.is_pro AS "isPro",
     to_char(m.started_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS began,

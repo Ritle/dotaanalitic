@@ -1,0 +1,349 @@
+{
+  "format": "dl30-pc1-native-receipts-v1",
+  "database": "dota_dl30_pc1_receipts_20261219",
+  "study": "11f9c1efd6ce0b633d32fae1d855ef2a71b039c6a46ec7a1ae1da82a43e9097c",
+  "archiveSha": "81ede598cca50324be0f0b4ffd253d8f21a7b4c985d937958517845b6b4e9dbf",
+  "source": "pc1_post_window_replay",
+  "finalSha": "404cffa613fff87cf76a8cd522f304e582bb8d83b8451308c8175b0ef80cfffd",
+  "contextOnly": [
+    "9141027679",
+    "9141250693",
+    "9141497146",
+    "9141732924",
+    "9141880784"
+  ],
+  "reservationSha256": "bfb0d70269f2e63f23b7bad3db775502ef49cff718bafbb4bb5802ea58c766cc",
+  "revisionsSha256": "fa9a6c68d655c325e2c1926f022e9adf74a605b811672837a6a8e5833279e634",
+  "membershipSha256": "6199c24c357f23ac44206159676818c5ac4125fa8647fac6b1c91196aa33c032",
+  "scoringAllowed": false,
+  "activationAllowed": false,
+  "results": [
+    {
+      "slot": "1847936",
+      "seriesId": "1177465",
+      "forecast": "eligible",
+      "reason": null,
+      "maps": [
+        {
+          "id": "9129898322",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "52ba5062803f31df8f3825e221d916a7583db87aab14f4cd535331069a64fce6",
+          "fetchedAt": "2026-12-19T09:24:01.366Z"
+        },
+        {
+          "id": "9129991147",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "882523d6fe113aa1604c6c233aa64c66a407143666fc1fba4e2396c312dad721",
+          "fetchedAt": "2026-12-19T09:24:02.640Z"
+        }
+      ],
+      "h2": "outside_reservation"
+    },
+    {
+      "slot": "1847937",
+      "seriesId": "1177537",
+      "forecast": "eligible",
+      "reason": null,
+      "maps": [
+        {
+          "id": "9130280389",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "77d9a1ef03515134c79bbabbb97edf7087d2f9bb5318e02d8ba0d0b9c42339c8",
+          "fetchedAt": "2026-12-19T09:24:03.584Z"
+        },
+        {
+          "id": "9130452857",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "9730fd3e639170d7e21b087c6c454d4b00b4b94b94553b7960de2e8bf5061355",
+          "fetchedAt": "2026-12-19T09:24:05.473Z"
+        }
+      ],
+      "h2": "outside_reservation"
+    },
+    {
+      "slot": "1847938",
+      "seriesId": "1177592",
+      "forecast": "eligible",
+      "reason": null,
+      "maps": [
+        {
+          "id": "9130729806",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "51190040bb42531ef13e3c3b39e9e9503b671a98d25bade87bd6d52d085c7956",
+          "fetchedAt": "2026-12-19T09:24:07.157Z"
+        },
+        {
+          "id": "9130856547",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "ac50c3eba5f348110f91887c3334ec6d0b3da586fddb2251012f09fb383568d0",
+          "fetchedAt": "2026-12-19T09:24:08.292Z"
+        }
+      ],
+      "h2": "outside_reservation"
+    },
+    {
+      "slot": "1847939",
+      "seriesId": "1177735",
+      "forecast": "eligible",
+      "reason": null,
+      "maps": [
+        {
+          "id": "9132046920",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "9584c7f243ef33acb230f35add1c54f15ac4e15ae25175e107c854a71441609b",
+          "fetchedAt": "2026-12-19T09:24:09.692Z"
+        },
+        {
+          "id": "9132217349",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "de1b4fe41963c2504deb1b72010e91223cb17128fb4e16c1e12d381eb1fa40bd",
+          "fetchedAt": "2026-12-19T09:24:10.747Z"
+        }
+      ],
+      "h2": "outside_reservation"
+    },
+    {
+      "slot": "1847940",
+      "seriesId": "1177802",
+      "forecast": "no_forecast",
+      "reason": "NO_PRESTART_COMMITMENT",
+      "maps": [
+        {
+          "id": "9132553079",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "69342ffaadfdecb46d0338c11807a6a3c764f0d107cf172dce2df07b4d111e95",
+          "fetchedAt": "2026-12-19T09:24:12.035Z"
+        },
+        {
+          "id": "9132708155",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "893b452002c5c1e7a66b98950c6dab30fb44b1cac8b7257450932d4479cc2c52",
+          "fetchedAt": "2026-12-19T09:24:13.760Z"
+        }
+      ],
+      "h2": "outside_reservation"
+    },
+    {
+      "slot": "1847941",
+      "seriesId": "1177864",
+      "forecast": "no_forecast",
+      "reason": "NO_PRESTART_COMMITMENT",
+      "maps": [
+        {
+          "id": "9133148857",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "2dbc46cc4537d036ab2561fe4b8078b3c3914acde91b7e6da9307c39dc3096d1",
+          "fetchedAt": "2026-12-19T09:24:15.119Z"
+        },
+        {
+          "id": "9133317760",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "39938f189f07d9dae07c2df480541a6d257d8cf9f18b4d20c1560feb68893227",
+          "fetchedAt": "2026-12-19T09:24:15.586Z"
+        },
+        {
+          "id": "9133506103",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "422a751c35fcedfc6be8b4f2092f5c2397561b0d9ba076b61a86028347258e5a",
+          "fetchedAt": "2026-12-19T09:24:17.794Z"
+        }
+      ],
+      "h2": "outside_reservation"
+    },
+    {
+      "slot": "1847942",
+      "seriesId": "1178030",
+      "forecast": "eligible",
+      "reason": null,
+      "maps": [
+        {
+          "id": "9134593509",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "a80caba1fe118ae0772919e1d8e38eeadad09647490a14ac6e259e06cddf5fce",
+          "fetchedAt": "2026-12-19T09:24:18.834Z"
+        },
+        {
+          "id": "9134784614",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "204f119ca862bba3321381220849746285a36e6bc7c49e9405bb69780b5b9492",
+          "fetchedAt": "2026-12-19T09:24:20.559Z"
+        }
+      ],
+      "h2": "enrolled_for_h2"
+    },
+    {
+      "slot": "1847943",
+      "seriesId": "1178096",
+      "forecast": "eligible",
+      "reason": null,
+      "maps": [
+        {
+          "id": "9135075814",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "962a99f04ec784568f062218859b3c996cbfb6f2ccaba6d461a2c652393d2fd5",
+          "fetchedAt": "2026-12-19T09:24:22.626Z"
+        },
+        {
+          "id": "9135350364",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "3ead3c909fb64096486d329d7786fb379abe655db9a4d2944e0dbbe1e59ae69d",
+          "fetchedAt": "2026-12-19T09:24:23.312Z"
+        },
+        {
+          "id": "9135527782",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "188d696c76c4731adbfe46c1e1de732a4a5a1c71ae429ec495ad432df74b53ad",
+          "fetchedAt": "2026-12-19T09:24:24.647Z"
+        }
+      ],
+      "h2": "enrolled_for_h2"
+    },
+    {
+      "slot": "1847944",
+      "seriesId": "1178148",
+      "forecast": "eligible",
+      "reason": null,
+      "maps": [
+        {
+          "id": "9135754133",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "7f9cb3c1fdaf255738a4a1f948456350d947dec7d966207c76a98979c1381718",
+          "fetchedAt": "2026-12-19T09:24:25.894Z"
+        },
+        {
+          "id": "9135950304",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "c1c495df4cf5066d0a7fa630718904e385c6d135a2a79e5beeef0b29970e593f",
+          "fetchedAt": "2026-12-19T09:24:27.985Z"
+        }
+      ],
+      "h2": "enrolled_for_h2"
+    },
+    {
+      "slot": "1847945",
+      "seriesId": "1178347",
+      "forecast": "clock_conflict",
+      "reason": "WITNESS_BEFORE_INPUT",
+      "maps": [
+        {
+          "id": "9137319567",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "7c379ee2fb40aa946ec3d5650c2fff566fa6916ace6d8009d56317804ff35e0f",
+          "fetchedAt": "2026-12-19T09:24:29.438Z"
+        },
+        {
+          "id": "9137528548",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "30690aa640eeb750b66843c491db5e2e15f8bf53a16ce0c120cd45f94144559a",
+          "fetchedAt": "2026-12-19T09:24:30.755Z"
+        },
+        {
+          "id": "9137721536",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "194166ef210ab56784d068fe1d79443f6d569566f71c82e315096a1b50b44667",
+          "fetchedAt": "2026-12-19T09:24:31.760Z"
+        }
+      ],
+      "h2": "enrolled_for_h2"
+    },
+    {
+      "slot": "1847946",
+      "seriesId": "1178480",
+      "forecast": "eligible",
+      "reason": null,
+      "maps": [
+        {
+          "id": "9137971943",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "199aafb55c2faea6a42c57854ac33306777112a6b08c461adc6b5bf4b6be9e18",
+          "fetchedAt": "2026-12-19T09:24:33.133Z"
+        },
+        {
+          "id": "9138220624",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "b4cf684ff2271ed7642c09fcdbc37964fc01afc5d71b4e92ce165b022031741b",
+          "fetchedAt": "2026-12-19T09:24:34.539Z"
+        }
+      ],
+      "h2": "enrolled_for_h2"
+    },
+    {
+      "slot": "1847947",
+      "seriesId": "1178562",
+      "forecast": "no_forecast",
+      "reason": "NO_PRESTART_COMMITMENT",
+      "maps": [
+        {
+          "id": "9138528739",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "d38202f90d2bbae551fa0e702e43c7c868fe42788ad78ab44375f33d3f543f71",
+          "fetchedAt": "2026-12-19T09:24:36.062Z"
+        },
+        {
+          "id": "9138754007",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "658372cea1ca6465862551df8920dee8aa22cf6cc7ae3cd93b7ef151df074de8",
+          "fetchedAt": "2026-12-19T09:24:37.222Z"
+        }
+      ],
+      "h2": "enrolled_for_h2"
+    },
+    {
+      "slot": "1847962",
+      "seriesId": "1178771",
+      "forecast": "eligible",
+      "reason": null,
+      "maps": [
+        {
+          "id": "9140260774",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "20255bd492159718da3f79241f1cbb1b5104ebeb6307c1fdafe9f2019cfed99e",
+          "fetchedAt": "2026-12-19T09:24:38.722Z"
+        },
+        {
+          "id": "9140471389",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "a4c14df37ee753b651b9eef92a03d190565241b40b9c5d46df391084f6fd0490",
+          "fetchedAt": "2026-12-19T09:24:40.049Z"
+        },
+        {
+          "id": "9140745348",
+          "draft": true,
+          "heroes": true,
+          "payloadSha256": "ace554a35b738303001dddc2bdddfd012784928098ff2ca4dcb28b96017d3390",
+          "fetchedAt": "2026-12-19T09:24:41.308Z"
+        }
+      ],
+      "h2": "enrolled_for_h2"
+    }
+  ]
+}
