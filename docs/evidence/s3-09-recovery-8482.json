@@ -1,0 +1,383 @@
+{
+  "scope": "s3-09-pc1-current-identity-8482",
+  "before": "a39f0825dc666e4ff29fdae2504e5a1c969ca1b5b292f8afa3b9e2d007d3a3a6",
+  "after": "2d73b55880c275ff7476b25fa28aa4c94212de3b1a0e492ca2b72cde0ebab9b0",
+  "appliedAt": "2026-12-19T13:28:59.078Z",
+  "changed": 22,
+  "remaining": 0,
+  "receipts": 24,
+  "protectedDigest": "7524b6d823c9d517ff3cfb8a9c49de048e1a8810326a5d48ec23da9274df8beb",
+  "qualifiers": {
+    "purpose": "historical_review_only",
+    "checkedAt": "2026-12-19T13:31:46.563Z",
+    "sourceSha": "e09d27ce53587005cce1be0a8afeaad5ee531512b7992d440d3500ce70a2da53",
+    "fetchedAt": "2026-12-19T13:25:07.730Z",
+    "inventorySha": "c36e516b7b8974b761139eadc181e242d5bb20c4e091e3003ea78f3670b5ad43",
+    "gateSha": "46063ad8b8d2571c73ce224192dfc00ba640c630e98a4ff543577d0eaaab3404",
+    "accounts": 38,
+    "unresolved": [
+      {
+        "account": "100483784",
+        "status": "unknown"
+      },
+      {
+        "account": "111211042",
+        "status": "unknown"
+      },
+      {
+        "account": "141579357",
+        "status": "unknown"
+      },
+      {
+        "account": "184786408",
+        "status": "unknown"
+      },
+      {
+        "account": "198981766",
+        "status": "unknown"
+      },
+      {
+        "account": "210167497",
+        "status": "unknown"
+      },
+      {
+        "account": "228916210",
+        "status": "unknown"
+      },
+      {
+        "account": "279460864",
+        "status": "unknown"
+      },
+      {
+        "account": "350277927",
+        "status": "unknown"
+      },
+      {
+        "account": "354160772",
+        "status": "unknown"
+      },
+      {
+        "account": "81268033",
+        "status": "unknown"
+      },
+      {
+        "account": "864821625",
+        "status": "unknown"
+      },
+      {
+        "account": "86841653",
+        "status": "unknown"
+      },
+      {
+        "account": "97899164",
+        "status": "unknown"
+      }
+    ],
+    "groups": [
+      {
+        "leagueId": "19885",
+        "sourceSeriesId": "1116176",
+        "observedIds": [
+          "8875903779",
+          "8876020336"
+        ],
+        "replayed": [
+          "8875903779",
+          "8876020336"
+        ],
+        "holdReasons": [],
+        "verifiedPerMap": [
+          6,
+          6
+        ]
+      },
+      {
+        "leagueId": "19885",
+        "sourceSeriesId": "1115950",
+        "observedIds": [
+          "8874557399",
+          "8874756841"
+        ],
+        "replayed": [
+          "8874557399",
+          "8874756841"
+        ],
+        "holdReasons": [],
+        "verifiedPerMap": [
+          4,
+          4
+        ]
+      },
+      {
+        "leagueId": "19885",
+        "sourceSeriesId": "1115714",
+        "observedIds": [
+          "8873294642",
+          "8873362808"
+        ],
+        "replayed": [
+          "8873294642",
+          "8873362808"
+        ],
+        "holdReasons": [],
+        "verifiedPerMap": [
+          4,
+          4
+        ]
+      },
+      {
+        "leagueId": "19892",
+        "sourceSeriesId": "1115384",
+        "observedIds": [
+          "8871239788",
+          "8871409188",
+          "8871520485"
+        ],
+        "replayed": [
+          "8871239788",
+          "8871409188",
+          "8871520485"
+        ],
+        "holdReasons": [],
+        "verifiedPerMap": [
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "leagueId": "19892",
+        "sourceSeriesId": "1114331",
+        "observedIds": [
+          "8865634649",
+          "8865744992",
+          "8865839876"
+        ],
+        "replayed": [],
+        "holdReasons": [
+          "REGISTERED_MAP",
+          "REGISTERED_MEMBER",
+          "REGISTERED_SERIES"
+        ],
+        "verifiedPerMap": [
+          10,
+          10,
+          10
+        ]
+      },
+      {
+        "leagueId": "19892",
+        "sourceSeriesId": "1113140",
+        "observedIds": [
+          "8860634747",
+          "8860726856"
+        ],
+        "replayed": [
+          "8860634747",
+          "8860726856"
+        ],
+        "holdReasons": [],
+        "verifiedPerMap": [
+          10,
+          10
+        ]
+      }
+    ]
+  },
+  "scan": {
+    "checkedAt": "2026-12-19T13:34:29.899Z",
+    "purpose": "review_only",
+    "planDigest": "fd9024d5c7fabfa976aedd9be895634fd22cf4267362f08f8ad2136da37872a1",
+    "empty": 161,
+    "accounts": 79,
+    "verified": 15,
+    "candidates": [
+      {
+        "matchId": "8636823174",
+        "slot": 129,
+        "account": "1010173059",
+        "blocked": false
+      },
+      {
+        "matchId": "8638864749",
+        "slot": 128,
+        "account": "180302127",
+        "blocked": false
+      },
+      {
+        "matchId": "8638864749",
+        "slot": 129,
+        "account": "356124184",
+        "blocked": false
+      },
+      {
+        "matchId": "8638864749",
+        "slot": 130,
+        "account": "207098798",
+        "blocked": false
+      },
+      {
+        "matchId": "8638864749",
+        "slot": 132,
+        "account": "188972713",
+        "blocked": false
+      },
+      {
+        "matchId": "8639163368",
+        "slot": 0,
+        "account": "107227595",
+        "blocked": false
+      },
+      {
+        "matchId": "8639163368",
+        "slot": 4,
+        "account": "201864720",
+        "blocked": false
+      },
+      {
+        "matchId": "8643189704",
+        "slot": 129,
+        "account": "1281944743",
+        "blocked": false
+      },
+      {
+        "matchId": "8643275129",
+        "slot": 129,
+        "account": "1281944743",
+        "blocked": false
+      },
+      {
+        "matchId": "8651442322",
+        "slot": 129,
+        "account": "1281944743",
+        "blocked": false
+      },
+      {
+        "matchId": "8652632561",
+        "slot": 129,
+        "account": "1281944743",
+        "blocked": false
+      },
+      {
+        "matchId": "8665729375",
+        "slot": 1,
+        "account": "323266527",
+        "blocked": false
+      },
+      {
+        "matchId": "8665790480",
+        "slot": 1,
+        "account": "323266527",
+        "blocked": false
+      },
+      {
+        "matchId": "8667787406",
+        "slot": 1,
+        "account": "323266527",
+        "blocked": false
+      },
+      {
+        "matchId": "8669873584",
+        "slot": 1,
+        "account": "885187787",
+        "blocked": false
+      },
+      {
+        "matchId": "8933879286",
+        "slot": 3,
+        "account": "103162342",
+        "blocked": false
+      },
+      {
+        "matchId": "8933988979",
+        "slot": 129,
+        "account": "103162342",
+        "blocked": false
+      },
+      {
+        "matchId": "8971964803",
+        "slot": 0,
+        "account": "323266527",
+        "blocked": false
+      },
+      {
+        "matchId": "8972115962",
+        "slot": 128,
+        "account": "323266527",
+        "blocked": false
+      },
+      {
+        "matchId": "9043084375",
+        "slot": 2,
+        "account": "908254231",
+        "blocked": false
+      },
+      {
+        "matchId": "9043184879",
+        "slot": 1,
+        "account": "908254231",
+        "blocked": false
+      },
+      {
+        "matchId": "9044382163",
+        "slot": 0,
+        "account": "1052101649",
+        "blocked": false
+      },
+      {
+        "matchId": "9044382163",
+        "slot": 1,
+        "account": "323266527",
+        "blocked": false
+      },
+      {
+        "matchId": "9044455481",
+        "slot": 128,
+        "account": "1052101649",
+        "blocked": false
+      },
+      {
+        "matchId": "9044455481",
+        "slot": 129,
+        "account": "323266527",
+        "blocked": false
+      },
+      {
+        "matchId": "9044540095",
+        "slot": 128,
+        "account": "1052101649",
+        "blocked": false
+      },
+      {
+        "matchId": "9044540095",
+        "slot": 129,
+        "account": "323266527",
+        "blocked": false
+      },
+      {
+        "matchId": "9045617974",
+        "slot": 1,
+        "account": "176616331",
+        "blocked": false
+      },
+      {
+        "matchId": "9045648434",
+        "slot": 1,
+        "account": "176616331",
+        "blocked": false
+      },
+      {
+        "matchId": "9048684915",
+        "slot": 3,
+        "account": "1114792376",
+        "blocked": false
+      },
+      {
+        "matchId": "9048749977",
+        "slot": 132,
+        "account": "1114792376",
+        "blocked": false
+      }
+    ]
+  }
+}
