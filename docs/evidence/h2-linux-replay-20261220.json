@@ -1,0 +1,21 @@
+{
+  "format": "h2-linux-offline-replay-v1",
+  "archiveName": "h2-publication-20261220-r3.tar.gz",
+  "referenceReport": "h2-january-readiness-20261220.json",
+  "checkedAt": "2026-12-19T22:41:15.792894Z",
+  "archiveSha256": "964ee2690fe90b1285e3a71e88ab35bb78df485a3b5d7d62c4e4af72b3e43029",
+  "archiveBytes": 607366,
+  "user": "dota-schedule",
+  "interfaces": [
+    "lo"
+  ],
+  "verification": {
+    "files": 17,
+    "manifestSha256": "fd68f3c7b4462bcd6407a4e8e08a8ec335abe8326d3eaf6c54f0f9ce7bb3da4f",
+    "cycle": "291388d87e6fc84fa1caf920c1400180935945b83428aa270b357855acb75668",
+    "replay": "unchanged",
+    "repeats": 2,
+    "organizers": 2
+  },
+  "temporaryDirectoryRemoved": true
+}
