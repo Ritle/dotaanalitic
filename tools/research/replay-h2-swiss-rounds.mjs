@@ -6,6 +6,7 @@ import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {z} from '../../packages/contracts/node_modules/zod/index.js';
 import {readOfflineSwissPages} from './audit-h2-schedule-archive.mjs';
+import {compareReviewedRevisions,readSwissOrganizerReview} from './compare-h2-swiss-revisions.mjs';
 import {registrationDigest} from './conditional-registration.mjs';
 
 const id=z.string().regex(/^[1-9]\d{0,18}$/).refine(v=>BigInt(v)<=9223372036854775807n);
@@ -154,7 +155,15 @@ export function replaySwissRounds(input,pages) {
 // Both archives contain PandaScore only. Repeated observations, even on two
 // machines, are not independent organizer confirmation.
 export function reviewSwissRevisions(input,pages) {
-  const {report,states}=replay(input,pages);
+  return revisionReport(replay(input,pages));
+}
+
+export function compareSwissOrganizerRevisions(input,pages,review) {
+  const replayed=replay(input,pages);
+  return compareReviewedRevisions(revisionReport(replayed),replayed.states,review);
+}
+
+function revisionReport({report,states}) {
   const rounds=report.rounds.map(({round,cutoffAt,frozen,status,changes})=>{
     const {baseline,revisions,reassigned}=states.get(round);
     const ids=new Set([...changes.map(c=>c.matchId),...reassigned]);
@@ -181,16 +190,20 @@ export function reviewSwissRevisions(input,pages) {
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
-  const [dump,feed,mode,...extra]=process.argv.slice(2);
-  assert(dump && feed && !extra.length && !feed.startsWith('--') && (mode===undefined || mode==='--revisions'),
-    'expected_local_dump_and_projection');
+  const [dump,feed,mode,...args]=process.argv.slice(2);
+  assert(dump && feed && !feed.startsWith('--') && (mode==='--organizer' ?
+    args.length===0 || args.length===2 : !args.length && (mode===undefined || mode==='--revisions')),
+    'expected_local_dump_and_projection [--revisions | --organizer [DIRECTORY REVIEW_SHA256]]');
   const bytes=readFileSync(new URL('./player-hero-dl30-swiss-proposal.json',import.meta.url));
   const proposalSha256=createHash('sha256').update(bytes).digest('hex');
   assert.equal(proposalSha256,'5d6015e97563ed366f5ec40ec3c941c3896607b29c1e0b0735431bd5be2b55f0');
   const {scope}=JSON.parse(bytes);
   const {views,...archive}=readOfflineSwissPages(dump,feed);
-  const run=mode==='--revisions' ? reviewSwissRevisions : replaySwissRounds;
-  const result=run({editionId:'11243',stageId:'22545',bestOf:scope.bestOf,
-    expectedMeetings:scope.plannedTeams/2,rounds:scope.rounds.map(round=>({round}))},views);
+  const plan={editionId:'11243',stageId:'22545',bestOf:scope.bestOf,
+    expectedMeetings:scope.plannedTeams/2,rounds:scope.rounds.map(round=>({round}))};
+  const run=mode==='--organizer' ? compareSwissOrganizerRevisions :
+    mode==='--revisions' ? reviewSwissRevisions : replaySwissRounds;
+  const result=run(plan,views,args.length ? readSwissOrganizerReview(...args) : undefined);
+  assert(!result.syntheticOnly,'synthetic_review_on_real_archive');
   console.log(JSON.stringify({...result,proposalSha256,archive},null,2));
 }
