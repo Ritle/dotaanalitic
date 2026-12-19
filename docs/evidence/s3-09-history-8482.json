@@ -1,0 +1,359 @@
+{
+  "inputSha256": "1457727f3ca2c3e43e7bc78de12f44ff3c86455a624be64a30e0b5b62b3c7f9d",
+  "purpose": "review_only",
+  "page": "8482",
+  "cutoff": "2026-12-19T11:18:01.582Z",
+  "checkedAt": "2026-12-19T12:48:34.935Z",
+  "year": 2026,
+  "all": {
+    "unique": 24965,
+    "local": 770,
+    "missing": 24195,
+    "links": 22,
+    "archive": 548,
+    "standardMissing": 23087,
+    "selectedMissing": 8599,
+    "qualifierMissing": 3435,
+    "separateMissing": 213,
+    "unclassifiedMissing": 895
+  },
+  "period": {
+    "unique": 2681,
+    "local": 632,
+    "missing": 2049,
+    "links": 20,
+    "archive": 430,
+    "standardMissing": 1330,
+    "selectedMissing": 671,
+    "qualifierMissing": 467,
+    "separateMissing": 98,
+    "unclassifiedMissing": 621
+  },
+  "shortlist": [
+    {
+      "leagueId": "19885",
+      "sourceSeriesId": "1116176",
+      "observedIds": [
+        "8875903779",
+        "8876020336"
+      ]
+    },
+    {
+      "leagueId": "19885",
+      "sourceSeriesId": "1115950",
+      "observedIds": [
+        "8874557399",
+        "8874756841"
+      ]
+    },
+    {
+      "leagueId": "19885",
+      "sourceSeriesId": "1115714",
+      "observedIds": [
+        "8873294642",
+        "8873362808"
+      ]
+    },
+    {
+      "leagueId": "19892",
+      "sourceSeriesId": "1115384",
+      "observedIds": [
+        "8871239788",
+        "8871409188",
+        "8871520485"
+      ]
+    },
+    {
+      "leagueId": "19892",
+      "sourceSeriesId": "1114331",
+      "observedIds": [
+        "8865634649",
+        "8865744992",
+        "8865839876"
+      ]
+    },
+    {
+      "leagueId": "19892",
+      "sourceSeriesId": "1113140",
+      "observedIds": [
+        "8860634747",
+        "8860726856"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "matchId": "8972115962",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 1,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8971964803",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 129,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8940756672",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 129,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8940643574",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 129,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8939264193",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 1,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8939141697",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 1,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8939023869",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 1,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8937080738",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 1,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8936972010",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 129,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8936825643",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 1,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8762271616",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 129,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8762190571",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 129,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8762128911",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 129,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8761051241",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 129,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8760986413",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 129,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8758516093",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 1,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8758458334",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 1,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8757529698",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 129,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8757404869",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 1,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8753565836",
+      "slots": [
+        {
+          "account": "194979527",
+          "slot": 129,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8175514043",
+      "slots": [
+        {
+          "account": "190100004",
+          "slot": 131,
+          "sourceSlot": true
+        }
+      ]
+    },
+    {
+      "matchId": "8175424964",
+      "slots": [
+        {
+          "account": "190100004",
+          "slot": 4,
+          "sourceSlot": true
+        }
+      ]
+    }
+  ],
+  "registry": {
+    "revisionCount": 48,
+    "indexSize": 2217,
+    "indexSha": "d1494e616a58c2a3cb747f6d4bdb48885c214d140db2778170cfce9c38352fb1",
+    "checkedAt": "2026-12-19T12:48:34.261Z"
+  },
+  "archive": {
+    "r2": "bafee7d5ad05a0d2a0d1a1eefd98820abd101f350627cadd0210deb8253fcdc1",
+    "extra": "a2818d2f9374a3c1ef600c150129a9210e60f3cc8789b212d63ed0e7f904cbe8",
+    "size": 1337
+  },
+  "sources": [
+    {
+      "querySha": "45b7b6208a3ac5c439567be6d025c0ced3480374524363d9682ed77fefe9c120",
+      "sha256": "451c15f5c2489ed9a48172e851859345325d739399f2a09d32aacd36391f048a",
+      "fetchedAt": "2026-12-19T12:42:45.114Z"
+    },
+    {
+      "querySha": "46cd566258e57469d773f27c41c57e81f550859537d7eb2faf26fcbe0a4813b6",
+      "sha256": "a84e5f2097f0e753b3fa2e6166cc3cb6df8f1f3c5faf362ac91b1e52b241f3ab",
+      "fetchedAt": "2026-12-19T12:42:46.185Z"
+    },
+    {
+      "querySha": "c0281f422f9ad306151df0bcde27bb3c2e21593bc36df3180e5f2d92939e977b",
+      "sha256": "574e0ef967497fc0e5ba40a758fdb303683c0fead44a6e8f6c01d60f41394cc1",
+      "fetchedAt": "2026-12-19T12:42:47.476Z"
+    },
+    {
+      "querySha": "3449d409e1d0e199d72d194c9d8b442603c9d9ba60f7bf8a298f536290e66e92",
+      "sha256": "36a4d60cfbc48ecc37d9fd7a7f653874ebde1a0b34b26bd05c1b2c9d05b50684",
+      "fetchedAt": "2026-12-19T12:42:49.160Z"
+    },
+    {
+      "querySha": "1b1f846d908e5b10a8f5e18fb4a4974a3e2e77309af96d8c565484b97b258936",
+      "sha256": "3e705ff3f9f2209feaea9a8d5730ee472e74c10cf66e7aed5de1b9c0a0996ad0",
+      "fetchedAt": "2026-12-19T12:42:50.607Z"
+    },
+    {
+      "querySha": "3253cb3035b6f3ad55e68768313950802f17a838ac3a38165c4d496dee4c669a",
+      "sha256": "c5de5dadbf0d11836b15340063eabe612418290f62c65ae009b43ac25c109aae",
+      "fetchedAt": "2026-12-19T12:42:51.585Z"
+    },
+    {
+      "querySha": "9a3c614c92a444fefbc7f515a52395572b5c54cb451f9f9d2a3218db2317e913",
+      "sha256": "11e1f1b4d65e45d89a716ccde9f03390a54fb80c8396e909b0542d19a3af7a0a",
+      "fetchedAt": "2026-12-19T12:44:10.562Z"
+    },
+    {
+      "querySha": "afd54c1db54219ba010f255ad0817d6efc8abac1191086230329a5ed7da74a4f",
+      "sha256": "40414a36a8c4ddab90634bf9228ae5fcfc1b6549fc7202089c14133906bde8c6",
+      "fetchedAt": "2026-12-19T12:44:11.537Z"
+    }
+  ]
+}
