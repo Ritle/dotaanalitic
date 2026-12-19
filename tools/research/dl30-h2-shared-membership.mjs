@@ -5,6 +5,7 @@ import {pathToFileURL} from 'node:url';
 import pg from 'pg';
 import {id,sha} from './exposure-ledger-core.mjs';
 import {sharedExposure} from './shared-exposure.mjs';
+import {reservedInventory} from './dl30-playoff-exposure.mjs';
 import {screenExposure} from './dl30-swiss-h2-retrospective-screen.mjs';
 import policy from './dl30-playoff-bo3-policy.json' with {type:'json'};
 import calendar from '../../docs/evidence/dl30-playoff-bo3-upcoming-20261208.json' with {type:'json'};
@@ -60,7 +61,10 @@ export function planSharedReservation(now,inventory,baseline,reviewedMetadata) {
 export function buildSharedH2Membership(receipt,results,inventory) {
   verifySharedReservation(receipt);
   const reserved=new Set(receipt.data.slots), seen=new Set(), series=new Set(), maps=new Set();
-  const exclusions=exclusionSets(inventory);
+  const groups=results.filter(row=>reserved.has(row.slot) && row.h2Membership).map(({slot,h2Membership})=>({
+    slot,seriesId:h2Membership.seriesId,mapIds:h2Membership.maps.map(map=>map.matchId)
+  }));
+  const exclusions=exclusionSets(reservedInventory(inventory,receipt.sha256,receipt.storedAt,groups));
   const rows=[];
   for (const result of results) {
     if (!reserved.has(result.slot)) continue;

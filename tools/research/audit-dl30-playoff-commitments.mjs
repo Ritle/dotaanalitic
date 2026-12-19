@@ -10,7 +10,7 @@ import policy from './dl30-playoff-bo3-policy.json' with {type:'json'};
 import {verifiedLinks} from './canonical-opening-history.mjs';
 import {beforeScheduledStart,reconcilePlayoffSlot,study} from './reconcile-dl30-playoff-bo3.mjs';
 import {buildSharedH2Membership,readSharedH2Reservation,saveSharedH2Membership} from './dl30-h2-shared-membership.mjs';
-import {sharedExposure} from './shared-exposure.mjs';
+import {readExclusionIntake} from './receive-dl30-h2-exclusions.mjs';
 
 const hash=b=>createHash('sha256').update(b).digest('hex');
 export async function auditPlayoffCommitments(args){
@@ -67,7 +67,8 @@ export async function auditPlayoffCommitments(args){
       try{
         const review=await reviewClosedPlayoff(application,inputs,new Set(h2?.data.slots));
         if(h2 && review.status==='reviewed'){
-          const current=await sharedExposure(process.env.RESEARCH_DATABASE_URL);
+          const current=await readExclusionIntake(db);
+          assert(current.inventory,'awaiting_r4');
           const membership=buildSharedH2Membership(h2,review.results,current.inventory);
           review.h2Enrollment=await saveSharedH2Membership('.tools/dl30-playoff-bo3/h2-membership',membership);
         }

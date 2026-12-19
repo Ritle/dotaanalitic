@@ -8,6 +8,7 @@ import {compileDl31SourceRuntime} from './build-dl31-source-archive.mjs';
 import {publishArchiveBytes} from './capture-dl30-swiss-final-pages.mjs';
 import {indexValveGraph} from './dl30-valve-results.mjs';
 import {id,sha} from './exposure-ledger-core.mjs';
+import {reservedInventory} from './dl30-playoff-exposure.mjs';
 import {enrolledSeries,reviewEnrollment,verifyDl30ReviewTime} from './prepare-dl30-h2-enrollment.mjs';
 import binding from '../../docs/evidence/dl30-stage-team-ids.json' with {type:'json'};
 import policy from './dl30-playoff-bo3-policy.json' with {type:'json'};
@@ -31,8 +32,10 @@ export function inspectFinalLeaguePage(rawPage,latestAllowedMs) {
   return {page,played,byId};
 }
 
-export async function buildFromPages(membership,archive,graph,bytes,rawPage,inventory) {
-  enrolledSeries(membership);
+export async function buildFromPages(membership,archive,graph,bytes,rawPage,source) {
+  const groups = enrolledSeries(membership);
+  const inventory = reservedInventory(source,membership.reservationSha256,membership.registeredAt,
+    groups.map(({slot,seriesId,maps})=>({slot,seriesId,mapIds:maps.map(m=>m.matchId)})));
   if (!archive.syntheticOnly) verifyDl30ReviewTime(membership,archive.recordedAt);
   const latestAllowedMs=archive.syntheticOnly?Infinity:Date.now();
   const {page,played,byId}=inspectFinalLeaguePage(rawPage,latestAllowedMs);

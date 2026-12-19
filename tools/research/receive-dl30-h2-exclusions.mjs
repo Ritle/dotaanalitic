@@ -5,12 +5,12 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import pg from 'pg';
 import {publishArchiveBytes} from './capture-dl30-swiss-final-pages.mjs';
 import {readSharedH2Reservation} from './dl30-h2-shared-membership.mjs';
+import {dl30Reservation as reservationSha, tagRegisteredInventory} from './dl30-playoff-exposure.mjs';
 import {sha} from './exposure-ledger-core.mjs';
 import {fromKeys, readSharedExposure} from './shared-exposure.mjs';
 import {h2R4Sha256 as baselineSha, readR4} from './h2-screen-sources.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
-const reservationSha = 'bfb0d70269f2e63f23b7bad3db775502ef49cff718bafbb4bb5802ea58c766cc';
 const encode = value => Buffer.from(JSON.stringify(value) + '\n');
 
 export function mergeExclusions(reservation, baselineBytes, snapshot) {
@@ -26,18 +26,24 @@ export function mergeExclusions(reservation, baselineBytes, snapshot) {
   return fromKeys(inventories.flatMap(inventory => inventory.mapIds), keys);
 }
 
+export async function collectExclusions(db) {
+  const reservation = await readSharedH2Reservation(db);
+  assert(reservation?.sha256 === reservationSha && reservation.data.baselineSha256 === baselineSha,
+    'unexpected_dl30_reservation');
+  const snapshot = await readSharedExposure(db);
+  const baseline = await readR4(db);
+  const inventory = baseline ? await tagRegisteredInventory(db,reservation,snapshot,
+    mergeExclusions(reservation,baseline,snapshot),JSON.parse(baseline)) : null;
+  return {status: inventory ? 'exclusions_ready' : 'awaiting_r4', baselineSha256: baselineSha,
+    reservationSha256: reservationSha, snapshot, inventory};
+}
+
 export async function readExclusionIntake(db) {
   await db.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
   try {
-    const reservation = await readSharedH2Reservation(db);
-    assert(reservation?.sha256 === reservationSha && reservation.data.baselineSha256 === baselineSha,
-      'unexpected_dl30_reservation');
-    const snapshot = await readSharedExposure(db);
-    const baseline = await readR4(db);
-    const inventory = baseline ? mergeExclusions(reservation, baseline, snapshot) : null;
+    const result = await collectExclusions(db);
     await db.query('COMMIT');
-    return {status: inventory ? 'exclusions_ready' : 'awaiting_r4', baselineSha256: baselineSha,
-      reservationSha256: reservationSha, snapshot, inventory};
+    return result;
   } catch (error) {
     await db.query('ROLLBACK');
     throw error;
@@ -55,7 +61,7 @@ export async function saveExclusionIntake(result, directory) {
   await publishArchiveBytes(output, bytes);
   return {...summary, output, sha256: digest, snapshotSha256, observedAt: snapshot.observedAt,
     revisions: snapshot.revisions.length,
-    counts: Object.fromEntries(Object.entries(inventory).map(([field, ids]) => [field, ids.length]))};
+    counts: Object.fromEntries(Object.keys(snapshot.inventory).map(field => [field, inventory[field].length]))};
 }
 
 async function main() {
