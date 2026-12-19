@@ -1,5 +1,6 @@
 import {syntheticPlayerHistory} from '../../../../tests/helpers/player-history';
 import {test,expect,type Page} from '@playwright/test';
+import {ScenarioSnapshotSchema} from '../../../../packages/contracts/src/index';
 import {randomBytes,createHash,randomUUID} from 'node:crypto';
 import type {FastifyInstance} from 'fastify';
 import {testDatabase} from '../../../../tests/helpers/postgres';
@@ -83,6 +84,54 @@ test('Live opens the selected map draft in one click and saves its picks without
  await page.getByRole('link',{name:'← Live-матчи'}).click();
  await expect(page.getByRole('link',{name:'Открыть Draft Lab'})).toBeVisible();
 });
+test('Live full draft keeps ten distinct heroes, map identity and revisions after saving and reload',async({page})=>{
+ test.setTimeout(120000);
+ const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
+ for(let i=0;i<11;i++)await sql`INSERT INTO heroes(id,internal_name,localized_name)
+   VALUES(${410+i},${'synthetic_live_'+i},${'Synthetic Live Hero '+i})`.execute(database.db);
+ await open(page,true);
+ await expect(page).toHaveURL(/\/live\/70001\/draft$/);
+ const lab=page.getByRole('region',{name:'Драфт Live-карты',exact:true});
+ await lab.getByLabel('Номер карты').selectOption({label:'Карта 2'});
+ await lab.getByLabel('A: герой роли 1',{exact:true}).selectOption('410');
+ await expect(lab.getByLabel('B: герой роли 1',{exact:true}).locator('option[value="410"]')).toHaveJSProperty('disabled',true);
+ for(let i=1;i<10;i++)await lab.getByLabel(`${i<5?'A':'B'}: герой роли ${i%5+1}`,{exact:true}).selectOption(String(410+i));
+ const save=lab.getByRole('button',{name:'Сохранить карту',exact:true});
+ await expect(save).toBeDisabled();
+ for(let i=1;i<=5;i++)await card(page,'A').getByLabel(`Synthetic Player ${String(i).padStart(2,'0')} — в пятёрку A`,{exact:true}).check();
+ await confirm(page).click();await expect(save).toBeEnabled();await save.click();
+ await expect(page).toHaveURL(/\/scenarios\/[a-f0-9-]+\/draft\?from=live$/);
+ const id=page.url().match(/\/scenarios\/([a-f0-9-]+)/)![1]!;
+ const read=async()=>{const r=await page.request.get('/api/v1/scenarios/'+id);expect(r.ok()).toBe(true);return ScenarioSnapshotSchema.parse(await r.json());};
+ const first=await read();
+ expect(first.revision).toBe(1);expect(first.input.context.mapNumber).toBe(2);
+ expect(first.input.draft!.assignments).toHaveLength(10);
+ expect(new Set(first.input.draft!.assignments.map(p=>p.heroId)).size).toBe(10);
+ const controls=page.getByRole('complementary',{name:'Действия карты',exact:true});
+ await expect(controls).toContainText('Драфт заполнен: 10 разных героев');
+ const status=page.getByRole('region',{name:'Статус прогноза после драфта',exact:true});
+ await expect(status).toContainText('Модель ещё не прошла независимую проверку');
+ await expect(status).not.toContainText('%');
+ await page.getByLabel('B: герой роли 5',{exact:true}).selectOption('420');
+ await expect(controls).toContainText('Есть несохранённые изменения');
+ await controls.getByRole('button',{name:'Сохранить карту',exact:true}).click();
+ await expect(page.getByRole('heading',{name:'Сценарий · редакция 2',exact:true})).toBeVisible();
+ const saved=await read();
+ expect(saved.revision).toBe(2);
+ expect(saved.input.lineupA).toEqual(first.input.lineupA);expect(saved.input.lineupB).toEqual(first.input.lineupB);
+ expect(saved.input.cutoffAt).toBe(first.input.cutoffAt);expect(saved.input.context).toEqual(first.input.context);
+ expect(saved.input.draft!.assignments.find(p=>p.teamSlot==='B'&&p.rolePos===5)!.heroId).toBe(420);
+ await page.reload();
+ await expect(page.getByLabel('B: герой роли 5',{exact:true})).toHaveValue('420');
+ await expect(controls).toContainText('Драфт заполнен: 10 разных героев');
+ await expect(status).toContainText('Модель ещё не прошла независимую проверку');
+ expect(await read()).toEqual(saved);
+ expect((await sql`SELECT id FROM scenarios`.execute(database.db)).rows).toHaveLength(1);
+ for(const table of ['prediction_runs','live_lineup_estimates','v1_schedule_targets'])
+   expect((await sql`SELECT 1 FROM ${sql.table(table)}`.execute(database.db)).rows).toHaveLength(0);
+ expect(errors).toEqual([]);
+});
+
 test('Live prepares five, checks acknowledgement, saves conditional result and reopens without another write',async({page})=>{
  test.setTimeout(120000);
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
