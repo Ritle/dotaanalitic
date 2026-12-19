@@ -1,0 +1,1812 @@
+{
+  "format": "h2-dl30-swiss-continuity-v1",
+  "source": "pandascore",
+  "editionId": "11243",
+  "stageId": "22545",
+  "inspectedCachePages": 332,
+  "receiptSetSha256": "2df42b512120447c3dd3f3cf8916c1a8429431fb1e73bb3b9687049cb7c2a84c",
+  "endpoint": "/dota2/matches/upcoming?sort=scheduled_at,id&page=1&per_page=20",
+  "pages": 2112,
+  "fullPages": 2112,
+  "firstFetch": "2026-12-02T20:47:27.113Z",
+  "lastFetch": "2026-12-07T23:58:01.378Z",
+  "longestInterval": {
+    "from": "2026-12-03T08:15:07.287Z",
+    "to": "2026-12-03T20:50:15.356Z",
+    "elapsedMs": 45308069
+  },
+  "distinctMeetings": 60,
+  "counts": {
+    "transition_observed": 60
+  },
+  "rounds": [
+    {
+      "roundHint": 2,
+      "visibleIds": 12,
+      "earliestListedStart": "2026-12-03T11:00:00.000Z",
+      "seenWithPair": 12,
+      "recordedBeforeEarliestListedStart": 12,
+      "firstRecordedTogether": "2026-12-02T23:50:02.509Z",
+      "subsequentPages": 15,
+      "incompletePages": 0,
+      "changedObservedPages": 0,
+      "moves": []
+    },
+    {
+      "roundHint": 3,
+      "visibleIds": 12,
+      "earliestListedStart": "2026-12-04T11:00:00.000Z",
+      "seenWithPair": 12,
+      "recordedBeforeEarliestListedStart": 12,
+      "firstRecordedTogether": "2026-12-03T22:25:38.913Z",
+      "subsequentPages": 113,
+      "incompletePages": 1,
+      "changedObservedPages": 0,
+      "moves": []
+    },
+    {
+      "roundHint": 4,
+      "visibleIds": 12,
+      "earliestListedStart": "2026-12-05T11:00:00.000Z",
+      "seenWithPair": 12,
+      "recordedBeforeEarliestListedStart": 12,
+      "firstRecordedTogether": "2026-12-04T22:33:01.433Z",
+      "subsequentPages": 289,
+      "incompletePages": 2,
+      "changedObservedPages": 0,
+      "moves": []
+    },
+    {
+      "roundHint": 5,
+      "visibleIds": 12,
+      "earliestListedStart": "2026-12-06T11:00:00.000Z",
+      "seenWithPair": 12,
+      "recordedBeforeEarliestListedStart": 12,
+      "firstRecordedTogether": "2026-12-06T00:53:01.464Z",
+      "subsequentPages": 239,
+      "incompletePages": 1,
+      "changedObservedPages": 0,
+      "moves": [
+        {
+          "from": "1847916",
+          "to": "1847917",
+          "observedAt": "2026-12-06T00:46:01.568Z"
+        },
+        {
+          "from": "1847917",
+          "to": "1847918",
+          "observedAt": "2026-12-06T00:46:01.568Z"
+        },
+        {
+          "from": "1847918",
+          "to": "1847919",
+          "observedAt": "2026-12-06T00:49:01.422Z"
+        },
+        {
+          "from": "1847919",
+          "to": "1847920",
+          "observedAt": "2026-12-06T00:49:01.422Z"
+        },
+        {
+          "from": "1847920",
+          "to": "1847921",
+          "observedAt": "2026-12-06T00:49:01.422Z"
+        }
+      ]
+    },
+    {
+      "roundHint": 6,
+      "visibleIds": 12,
+      "earliestListedStart": "2026-12-07T11:00:00.000Z",
+      "seenWithPair": 12,
+      "recordedBeforeEarliestListedStart": 12,
+      "firstRecordedTogether": "2026-12-06T21:17:01.488Z",
+      "subsequentPages": 321,
+      "incompletePages": 1,
+      "changedObservedPages": 0,
+      "moves": []
+    }
+  ],
+  "unchangedTimeThroughPair": 60,
+  "changedTimeIds": [
+    "1847892",
+    "1847899",
+    "1847911",
+    "1847921",
+    "1847923",
+    "1847932",
+    "1847934"
+  ],
+  "completeStageVerified": false,
+  "firstPublicationVerified": false,
+  "identityIndependentlyVerified": false,
+  "registrationAllowed": false,
+  "meetings": [
+    {
+      "matchId": "1847876",
+      "roundHint": 2,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 31,
+      "unpaired": 15,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-03T08:15:07.287Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-02T23:35:02.409Z",
+      "firstPairedAt": "2026-12-02T23:50:02.502Z",
+      "firstPairedRecordedAt": "2026-12-02T23:50:02.509Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-03T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847877",
+      "roundHint": 2,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 31,
+      "unpaired": 15,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-03T08:15:07.287Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-02T23:35:02.409Z",
+      "firstPairedAt": "2026-12-02T23:50:02.502Z",
+      "firstPairedRecordedAt": "2026-12-02T23:50:02.509Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-03T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847878",
+      "roundHint": 2,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 31,
+      "unpaired": 15,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-03T08:15:07.287Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-02T23:35:02.409Z",
+      "firstPairedAt": "2026-12-02T23:50:02.502Z",
+      "firstPairedRecordedAt": "2026-12-02T23:50:02.509Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-03T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847879",
+      "roundHint": 2,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 31,
+      "unpaired": 15,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-03T08:15:07.287Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-02T23:35:02.409Z",
+      "firstPairedAt": "2026-12-02T23:50:02.502Z",
+      "firstPairedRecordedAt": "2026-12-02T23:50:02.509Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-03T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847880",
+      "roundHint": 2,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 31,
+      "unpaired": 15,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-03T08:15:07.287Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-02T23:35:02.409Z",
+      "firstPairedAt": "2026-12-02T23:50:02.502Z",
+      "firstPairedRecordedAt": "2026-12-02T23:50:02.509Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-03T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847881",
+      "roundHint": 2,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 31,
+      "unpaired": 15,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-03T08:15:07.287Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-02T23:35:02.409Z",
+      "firstPairedAt": "2026-12-02T23:50:02.502Z",
+      "firstPairedRecordedAt": "2026-12-02T23:50:02.509Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-03T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847882",
+      "roundHint": 2,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 31,
+      "unpaired": 15,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-03T08:15:07.287Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-02T23:35:02.409Z",
+      "firstPairedAt": "2026-12-02T23:50:02.502Z",
+      "firstPairedRecordedAt": "2026-12-02T23:50:02.509Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-03T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847883",
+      "roundHint": 2,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 31,
+      "unpaired": 15,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-03T08:15:07.287Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-02T23:35:02.409Z",
+      "firstPairedAt": "2026-12-02T23:50:02.502Z",
+      "firstPairedRecordedAt": "2026-12-02T23:50:02.509Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-03T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847884",
+      "roundHint": 2,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 31,
+      "unpaired": 15,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-03T08:15:07.287Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-02T23:35:02.409Z",
+      "firstPairedAt": "2026-12-02T23:50:02.502Z",
+      "firstPairedRecordedAt": "2026-12-02T23:50:02.509Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-03T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847885",
+      "roundHint": 2,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 31,
+      "unpaired": 15,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-03T08:15:07.287Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-02T23:35:02.409Z",
+      "firstPairedAt": "2026-12-02T23:50:02.502Z",
+      "firstPairedRecordedAt": "2026-12-02T23:50:02.509Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-03T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847886",
+      "roundHint": 2,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 31,
+      "unpaired": 15,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-03T08:15:07.287Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-02T23:35:02.409Z",
+      "firstPairedAt": "2026-12-02T23:50:02.502Z",
+      "firstPairedRecordedAt": "2026-12-02T23:50:02.509Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-03T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847887",
+      "roundHint": 2,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 31,
+      "unpaired": 15,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-03T08:15:07.287Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-02T23:35:02.409Z",
+      "firstPairedAt": "2026-12-02T23:50:02.502Z",
+      "firstPairedRecordedAt": "2026-12-02T23:50:02.509Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-03T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847888",
+      "roundHint": 3,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 148,
+      "unpaired": 34,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-04T10:55:01.599Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-03T22:13:56.943Z",
+      "firstPairedAt": "2026-12-03T22:19:42.012Z",
+      "firstPairedRecordedAt": "2026-12-03T22:19:42.038Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-04T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847889",
+      "roundHint": 3,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 149,
+      "unpaired": 34,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-04T10:58:01.481Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-03T22:13:56.943Z",
+      "firstPairedAt": "2026-12-03T22:19:42.012Z",
+      "firstPairedRecordedAt": "2026-12-03T22:19:42.038Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-04T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847890",
+      "roundHint": 3,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 149,
+      "unpaired": 34,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-04T10:58:01.481Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-03T22:13:56.943Z",
+      "firstPairedAt": "2026-12-03T22:19:42.012Z",
+      "firstPairedRecordedAt": "2026-12-03T22:19:42.038Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-04T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847891",
+      "roundHint": 3,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 148,
+      "unpaired": 34,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-04T10:55:01.599Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-03T22:13:56.943Z",
+      "firstPairedAt": "2026-12-03T22:19:42.012Z",
+      "firstPairedRecordedAt": "2026-12-03T22:19:42.038Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-04T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847892",
+      "roundHint": 3,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 235,
+      "unpaired": 35,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-04T14:39:01.563Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-03T22:19:42.012Z",
+      "firstPairedAt": "2026-12-03T22:25:38.902Z",
+      "firstPairedRecordedAt": "2026-12-03T22:25:38.913Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-02T20:47:27.113Z",
+          "scheduledAt": "2026-12-04T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        },
+        {
+          "observedAt": "2026-12-04T14:28:01.477Z",
+          "scheduledAt": "2026-12-04T14:40:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847893",
+      "roundHint": 3,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 198,
+      "unpaired": 4,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-04T14:23:01.508Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-03T22:19:42.012Z",
+      "firstPairedAt": "2026-12-03T22:25:38.902Z",
+      "firstPairedRecordedAt": "2026-12-03T22:25:38.913Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-04T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847894",
+      "roundHint": 3,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 199,
+      "unpaired": 4,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-04T14:26:01.421Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-03T22:19:42.012Z",
+      "firstPairedAt": "2026-12-03T22:25:38.902Z",
+      "firstPairedRecordedAt": "2026-12-03T22:25:38.913Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-04T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847895",
+      "roundHint": 3,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 199,
+      "unpaired": 4,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-04T14:26:01.421Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-03T22:19:42.012Z",
+      "firstPairedAt": "2026-12-03T22:25:38.902Z",
+      "firstPairedRecordedAt": "2026-12-03T22:25:38.913Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-04T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847896",
+      "roundHint": 3,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 279,
+      "unpaired": 4,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-04T17:55:01.513Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-03T22:19:42.012Z",
+      "firstPairedAt": "2026-12-03T22:25:38.902Z",
+      "firstPairedRecordedAt": "2026-12-03T22:25:38.913Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-04T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847897",
+      "roundHint": 3,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 279,
+      "unpaired": 4,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-04T17:55:01.513Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-03T22:19:42.012Z",
+      "firstPairedAt": "2026-12-03T22:25:38.902Z",
+      "firstPairedRecordedAt": "2026-12-03T22:25:38.913Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-04T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847898",
+      "roundHint": 3,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 279,
+      "unpaired": 4,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-04T17:55:01.513Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-03T22:19:42.012Z",
+      "firstPairedAt": "2026-12-03T22:25:38.902Z",
+      "firstPairedRecordedAt": "2026-12-03T22:25:38.913Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-04T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847899",
+      "roundHint": 3,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 292,
+      "unpaired": 4,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-04T18:29:01.635Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-03T22:19:42.012Z",
+      "firstPairedAt": "2026-12-03T22:25:38.902Z",
+      "firstPairedRecordedAt": "2026-12-03T22:25:38.913Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-04T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        },
+        {
+          "observedAt": "2026-12-04T17:52:01.602Z",
+          "scheduledAt": "2026-12-04T19:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        },
+        {
+          "observedAt": "2026-12-04T18:09:01.713Z",
+          "scheduledAt": "2026-12-04T18:30:00.000Z",
+          "recordedBeforeOriginalStart": false
+        }
+      ]
+    },
+    {
+      "matchId": "1847900",
+      "roundHint": 4,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 676,
+      "unpaired": 385,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-05T10:56:01.492Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-04T22:26:01.353Z",
+      "firstPairedAt": "2026-12-04T22:28:01.418Z",
+      "firstPairedRecordedAt": "2026-12-04T22:28:01.430Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-05T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847901",
+      "roundHint": 4,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 675,
+      "unpaired": 385,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-05T10:53:01.456Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-04T22:26:01.353Z",
+      "firstPairedAt": "2026-12-04T22:28:01.418Z",
+      "firstPairedRecordedAt": "2026-12-04T22:28:01.430Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-05T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847902",
+      "roundHint": 4,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 676,
+      "unpaired": 385,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-05T10:56:01.492Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-04T22:26:01.353Z",
+      "firstPairedAt": "2026-12-04T22:28:01.418Z",
+      "firstPairedRecordedAt": "2026-12-04T22:28:01.430Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-05T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847903",
+      "roundHint": 4,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 675,
+      "unpaired": 386,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-05T10:53:01.456Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-04T22:28:01.418Z",
+      "firstPairedAt": "2026-12-04T22:30:01.650Z",
+      "firstPairedRecordedAt": "2026-12-04T22:30:01.720Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-05T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847904",
+      "roundHint": 4,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 760,
+      "unpaired": 386,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-05T14:26:01.471Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-04T22:28:01.418Z",
+      "firstPairedAt": "2026-12-04T22:30:01.650Z",
+      "firstPairedRecordedAt": "2026-12-04T22:30:01.720Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-05T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847905",
+      "roundHint": 4,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 760,
+      "unpaired": 386,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-05T14:26:01.471Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-04T22:28:01.418Z",
+      "firstPairedAt": "2026-12-04T22:30:01.650Z",
+      "firstPairedRecordedAt": "2026-12-04T22:30:01.720Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-05T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847906",
+      "roundHint": 4,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 759,
+      "unpaired": 386,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-05T14:23:01.617Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-04T22:28:01.418Z",
+      "firstPairedAt": "2026-12-04T22:30:01.650Z",
+      "firstPairedRecordedAt": "2026-12-04T22:30:01.720Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-05T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847907",
+      "roundHint": 4,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 760,
+      "unpaired": 386,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-05T14:26:01.471Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-04T22:28:01.418Z",
+      "firstPairedAt": "2026-12-04T22:30:01.650Z",
+      "firstPairedRecordedAt": "2026-12-04T22:30:01.720Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-03T20:50:15.356Z",
+          "scheduledAt": "2026-12-05T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847908",
+      "roundHint": 4,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 727,
+      "unpaired": 269,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-05T17:59:01.685Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-04T22:28:01.418Z",
+      "firstPairedAt": "2026-12-04T22:30:01.650Z",
+      "firstPairedRecordedAt": "2026-12-04T22:30:01.720Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-04T10:58:01.481Z",
+          "scheduledAt": "2026-12-05T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847909",
+      "roundHint": 4,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 726,
+      "unpaired": 269,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-05T17:56:01.609Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-04T22:28:01.418Z",
+      "firstPairedAt": "2026-12-04T22:30:01.650Z",
+      "firstPairedRecordedAt": "2026-12-04T22:30:01.720Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-04T10:58:01.481Z",
+          "scheduledAt": "2026-12-05T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847910",
+      "roundHint": 4,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 725,
+      "unpaired": 268,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-05T17:56:01.609Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-04T22:28:01.418Z",
+      "firstPairedAt": "2026-12-04T22:30:01.650Z",
+      "firstPairedRecordedAt": "2026-12-04T22:30:01.720Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-04T11:00:01.799Z",
+          "scheduledAt": "2026-12-05T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847911",
+      "roundHint": 4,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 728,
+      "unpaired": 269,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-05T18:09:01.596Z",
+      "missingBetween": 2,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-04T22:30:01.650Z",
+      "firstPairedAt": "2026-12-04T22:33:01.421Z",
+      "firstPairedRecordedAt": "2026-12-04T22:33:01.433Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-04T11:00:01.799Z",
+          "scheduledAt": "2026-12-05T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        },
+        {
+          "observedAt": "2026-12-05T18:07:01.741Z",
+          "scheduledAt": "2026-12-05T18:10:00.000Z",
+          "recordedBeforeOriginalStart": false
+        }
+      ]
+    },
+    {
+      "matchId": "1847912",
+      "roundHint": 5,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 1047,
+      "unpaired": 802,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-06T10:55:01.553Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T00:36:01.088Z",
+      "firstPairedAt": "2026-12-06T00:38:01.455Z",
+      "firstPairedRecordedAt": "2026-12-06T00:38:01.470Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-04T14:26:01.421Z",
+          "scheduledAt": "2026-12-06T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847913",
+      "roundHint": 5,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 1046,
+      "unpaired": 801,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-06T10:55:01.553Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T00:36:01.088Z",
+      "firstPairedAt": "2026-12-06T00:38:01.455Z",
+      "firstPairedRecordedAt": "2026-12-06T00:38:01.470Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-04T14:28:01.477Z",
+          "scheduledAt": "2026-12-06T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847914",
+      "roundHint": 5,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 1046,
+      "unpaired": 802,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-06T10:55:01.553Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T00:38:01.455Z",
+      "firstPairedAt": "2026-12-06T00:40:01.545Z",
+      "firstPairedRecordedAt": "2026-12-06T00:40:01.561Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-04T14:28:01.477Z",
+          "scheduledAt": "2026-12-06T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847915",
+      "roundHint": 5,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 1041,
+      "unpaired": 797,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-06T10:55:01.553Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T00:38:01.455Z",
+      "firstPairedAt": "2026-12-06T00:40:01.545Z",
+      "firstPairedRecordedAt": "2026-12-06T00:40:01.561Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-04T14:42:01.455Z",
+          "scheduledAt": "2026-12-06T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847916",
+      "roundHint": 5,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 1048,
+      "unpaired": 722,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-06T14:25:01.649Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T00:38:01.455Z",
+      "firstPairedAt": "2026-12-06T00:40:01.545Z",
+      "firstPairedRecordedAt": "2026-12-06T00:40:01.561Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 2,
+      "otherIdsForSameRoundPair": [
+        "1847917"
+      ],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-04T17:58:01.527Z",
+          "scheduledAt": "2026-12-06T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847917",
+      "roundHint": 5,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 1048,
+      "unpaired": 722,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-06T14:25:01.649Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T00:38:01.455Z",
+      "firstPairedAt": "2026-12-06T00:40:01.545Z",
+      "firstPairedRecordedAt": "2026-12-06T00:40:01.561Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 2,
+      "otherIdsForSameRoundPair": [
+        "1847916",
+        "1847918"
+      ],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-04T17:58:01.527Z",
+          "scheduledAt": "2026-12-06T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847918",
+      "roundHint": 5,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 1048,
+      "unpaired": 722,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-06T14:25:01.649Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T00:38:01.455Z",
+      "firstPairedAt": "2026-12-06T00:40:01.545Z",
+      "firstPairedRecordedAt": "2026-12-06T00:40:01.561Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 2,
+      "otherIdsForSameRoundPair": [
+        "1847917",
+        "1847919"
+      ],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-04T17:58:01.527Z",
+          "scheduledAt": "2026-12-06T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847919",
+      "roundHint": 5,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 1036,
+      "unpaired": 710,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-06T14:27:01.577Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T00:40:01.545Z",
+      "firstPairedAt": "2026-12-06T00:43:01.488Z",
+      "firstPairedRecordedAt": "2026-12-06T00:43:01.513Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 2,
+      "otherIdsForSameRoundPair": [
+        "1847918",
+        "1847920"
+      ],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-04T18:31:02.609Z",
+          "scheduledAt": "2026-12-06T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847920",
+      "roundHint": 5,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 733,
+      "unpaired": 327,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-06T17:57:01.301Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T00:40:01.545Z",
+      "firstPairedAt": "2026-12-06T00:43:01.488Z",
+      "firstPairedRecordedAt": "2026-12-06T00:43:01.513Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 2,
+      "otherIdsForSameRoundPair": [
+        "1847919",
+        "1847921"
+      ],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-05T10:56:01.492Z",
+          "scheduledAt": "2026-12-06T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847921",
+      "roundHint": 5,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 735,
+      "unpaired": 329,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-06T18:12:01.491Z",
+      "missingBetween": 4,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T00:46:01.568Z",
+      "firstPairedAt": "2026-12-06T00:49:01.422Z",
+      "firstPairedRecordedAt": "2026-12-06T00:49:01.433Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [
+        "1847920"
+      ],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-05T10:56:01.492Z",
+          "scheduledAt": "2026-12-06T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        },
+        {
+          "observedAt": "2026-12-06T18:09:01.484Z",
+          "scheduledAt": "2026-12-06T18:20:00.000Z",
+          "recordedBeforeOriginalStart": false
+        }
+      ]
+    },
+    {
+      "matchId": "1847922",
+      "roundHint": 5,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 731,
+      "unpaired": 328,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-06T17:55:01.297Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T00:46:01.568Z",
+      "firstPairedAt": "2026-12-06T00:49:01.422Z",
+      "firstPairedRecordedAt": "2026-12-06T00:49:01.433Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-05T10:58:01.612Z",
+          "scheduledAt": "2026-12-06T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847923",
+      "roundHint": 5,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 756,
+      "unpaired": 330,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-06T18:59:01.429Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T00:51:01.417Z",
+      "firstPairedAt": "2026-12-06T00:53:01.451Z",
+      "firstPairedRecordedAt": "2026-12-06T00:53:01.464Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-05T10:58:01.612Z",
+          "scheduledAt": "2026-12-06T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        },
+        {
+          "observedAt": "2026-12-06T17:33:01.117Z",
+          "scheduledAt": "2026-12-06T19:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847924",
+      "roundHint": 6,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 1046,
+      "unpaired": 725,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-07T10:54:01.565Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T21:15:01.447Z",
+      "firstPairedAt": "2026-12-06T21:17:01.471Z",
+      "firstPairedRecordedAt": "2026-12-06T21:17:01.488Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-05T14:29:01.462Z",
+          "scheduledAt": "2026-12-07T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847925",
+      "roundHint": 6,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 1046,
+      "unpaired": 724,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-07T10:54:01.565Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T21:13:01.456Z",
+      "firstPairedAt": "2026-12-06T21:15:01.447Z",
+      "firstPairedRecordedAt": "2026-12-06T21:15:01.459Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-05T14:29:01.462Z",
+          "scheduledAt": "2026-12-07T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847926",
+      "roundHint": 6,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 1046,
+      "unpaired": 724,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-07T10:54:01.565Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T21:13:01.456Z",
+      "firstPairedAt": "2026-12-06T21:15:01.447Z",
+      "firstPairedRecordedAt": "2026-12-06T21:15:01.459Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-05T14:29:01.462Z",
+          "scheduledAt": "2026-12-07T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847927",
+      "roundHint": 6,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 963,
+      "unpaired": 641,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-07T10:54:01.565Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T21:13:01.456Z",
+      "firstPairedAt": "2026-12-06T21:15:01.447Z",
+      "firstPairedRecordedAt": "2026-12-06T21:15:01.459Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-05T17:59:01.685Z",
+          "scheduledAt": "2026-12-07T11:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847928",
+      "roundHint": 6,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 1041,
+      "unpaired": 640,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-07T14:25:03.225Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T21:15:01.447Z",
+      "firstPairedAt": "2026-12-06T21:17:01.471Z",
+      "firstPairedRecordedAt": "2026-12-06T21:17:01.488Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-05T18:04:01.571Z",
+          "scheduledAt": "2026-12-07T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847929",
+      "roundHint": 6,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 1038,
+      "unpaired": 637,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-07T14:25:03.225Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T21:15:01.447Z",
+      "firstPairedAt": "2026-12-06T21:17:01.471Z",
+      "firstPairedRecordedAt": "2026-12-06T21:17:01.488Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-05T18:12:01.504Z",
+          "scheduledAt": "2026-12-07T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847930",
+      "roundHint": 6,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 642,
+      "unpaired": 240,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-07T14:27:01.549Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T21:15:01.447Z",
+      "firstPairedAt": "2026-12-06T21:17:01.471Z",
+      "firstPairedRecordedAt": "2026-12-06T21:17:01.488Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-06T10:57:01.515Z",
+          "scheduledAt": "2026-12-07T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847931",
+      "roundHint": 6,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 641,
+      "unpaired": 240,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-07T14:25:03.225Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T21:15:01.447Z",
+      "firstPairedAt": "2026-12-06T21:17:01.471Z",
+      "firstPairedRecordedAt": "2026-12-06T21:17:01.488Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-06T10:57:01.515Z",
+          "scheduledAt": "2026-12-07T14:30:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847932",
+      "roundHint": 6,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 621,
+      "unpaired": 158,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-07T18:14:01.055Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T21:15:01.447Z",
+      "firstPairedAt": "2026-12-06T21:17:01.471Z",
+      "firstPairedRecordedAt": "2026-12-06T21:17:01.488Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-06T14:27:01.577Z",
+          "scheduledAt": "2026-12-07T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        },
+        {
+          "observedAt": "2026-12-07T17:52:01.660Z",
+          "scheduledAt": "2026-12-07T18:15:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847933",
+      "roundHint": 6,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 614,
+      "unpaired": 158,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-07T17:58:00.872Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T21:15:01.447Z",
+      "firstPairedAt": "2026-12-06T21:17:01.471Z",
+      "firstPairedRecordedAt": "2026-12-06T21:17:01.488Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-06T14:27:01.577Z",
+          "scheduledAt": "2026-12-07T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847934",
+      "roundHint": 6,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 619,
+      "unpaired": 158,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-07T18:09:01.090Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T21:15:01.447Z",
+      "firstPairedAt": "2026-12-06T21:17:01.471Z",
+      "firstPairedRecordedAt": "2026-12-06T21:17:01.488Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-06T14:27:01.577Z",
+          "scheduledAt": "2026-12-07T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        },
+        {
+          "observedAt": "2026-12-07T17:55:01.028Z",
+          "scheduledAt": "2026-12-07T18:10:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    },
+    {
+      "matchId": "1847935",
+      "roundHint": 6,
+      "bestOf": 3,
+      "status": "transition_observed",
+      "observations": 609,
+      "unpaired": 154,
+      "oneTeam": 0,
+      "lastSeen": "2026-12-07T17:55:01.028Z",
+      "missingBetween": 0,
+      "missingBeforePair": 0,
+      "priorUnpairedAt": "2026-12-06T21:15:01.447Z",
+      "firstPairedAt": "2026-12-06T21:17:01.471Z",
+      "firstPairedRecordedAt": "2026-12-06T21:17:01.488Z",
+      "stableTimeThroughPair": true,
+      "roundOrFormatChanged": false,
+      "distinctPairs": 1,
+      "otherIdsForSameRoundPair": [],
+      "pairDisappeared": false,
+      "starts": [
+        {
+          "observedAt": "2026-12-06T14:38:01.501Z",
+          "scheduledAt": "2026-12-07T18:00:00.000Z",
+          "recordedBeforeOriginalStart": true
+        }
+      ]
+    }
+  ],
+  "localPages": 255,
+  "serverPages": 2059,
+  "overlap": 202,
+  "lateServerRowsRemoved": 16,
+  "serverReceiptsSha256": "42b634d04c18e6f0a09ee059849bbcfae3c75e941566fd1a032bd8bc57d12aa5",
+  "localOnlyCounts": {
+    "transition_observed": 28,
+    "capture_gap_across_start": 8,
+    "unpaired_at_archive_end": 18
+  }
+}

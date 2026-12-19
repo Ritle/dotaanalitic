@@ -84,7 +84,7 @@ export function projectCache(snapshot, recordedAt) {
   return {...view, pageRows:data.length, endpoint:source.endpoint};
 }
 
-export function readCacheCopy(copy) {
+export function readCacheCopy(copy,project=projectCache) {
   const views = [], receipts = [];
   let columns;
   for (const line of copy.split(/\r?\n/)) {
@@ -103,7 +103,7 @@ export function readCacheCopy(copy) {
       const text = row.snapshot_text.replace(/\\([\\nrt])/g,(_,c) => ({'\\':'\\',n:'\n',r:'\r',t:'\t'})[c]);
       assert.equal(sha(text),row.snapshot_sha256,'snapshot_digest');
       assert(/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d(?:\.\d{1,6})?\+00$/.test(row.recorded_at),'expected_utc_copy');
-      const view = projectCache(JSON.parse(text),new Date(row.recorded_at).toISOString());
+      const view = project(JSON.parse(text),new Date(row.recorded_at).toISOString());
       receipts.push([row.cache_key ?? 'page',row.id,row.recorded_at,row.snapshot_sha256]);
       if (view) views.push(view);
     }
@@ -150,13 +150,216 @@ export function auditArchive({views,inspected,receiptSetSha256}) {
     firstPublicationVerified:false, organizerSlotLinksVerified:false, registrationAllowed:false};
 }
 
+// The archive covers one slice of the feed. Keep even pages without Swiss rows:
+// their absence from an observed page is different from a gap between captures.
+export function projectSwissPage(snapshot,recordedAt) {
+  const {source,data}=snapshot;
+  const fetchedAt=clock.parse(source.fetchedAt);
+  if (fetchedAt<'2026-12-02T00:00:00.000Z' || fetchedAt>='2026-12-08T00:00:00.000Z') return null;
+  assert(source.provider==='pandascore' && source.endpoint==='/dota2/matches/upcoming?sort=scheduled_at,id&page=1&per_page=20'
+    && data.length<=20,'unexpected_swiss_page');
+  const stamp=clock.parse(recordedAt);
+  assert(fetchedAt<=stamp,'receipt_before_fetch');
+  const selected=data.filter(r=>r.eventSeries?.providerEventSeriesId==='11243' && r.tournament.providerTournamentId==='22545');
+  const view=projectCache({source,data:selected},stamp);
+  const matches=(view?.matches ?? []).map((r,i)=>{
+    const teams=selected[i].opponents.map(t=>t.providerTeamId).sort();
+    // Compare unordered pairs locally. No team identifiers or names in the exported evidence.
+    return {...r,pair:r.paired ? teams.join('/') : null,teamCount:teams.length};
+  });
+  return {fetchedAt,recordedAt:stamp,pageRows:data.length,matches};
+}
+
+export function swissContinuity({views,inspected,receiptSetSha256}) {
+  const pages=[...views].sort((a,b)=>a.fetchedAt.localeCompare(b.fetchedAt));
+  assert(pages.length,'missing_swiss_pages');
+  const histories=new Map(), pairIds=new Map();
+  for (const [index,p] of pages.entries()) {
+    assert(!index || pages[index-1].fetchedAt!==p.fetchedAt,'duplicate_capture_clock');
+    for (const m of p.matches) {
+      const entries=histories.get(m.matchId) ?? [];
+      entries.push({...m,index,at:p.fetchedAt,recordedAt:p.recordedAt});
+      histories.set(m.matchId,entries);
+      if (m.pair && m.round!==null) {
+        const key=m.round+'/'+m.pair;
+        if (!pairIds.has(key)) pairIds.set(key,new Set());
+        pairIds.get(key).add(m.matchId);
+      }
+    }
+  }
+  assert(histories.size,'missing_swiss');
+  const meetings=[...histories].map(([matchId,entries])=>{
+    const first=entries[0],last=entries.at(-1);
+    const i=entries.findIndex(e=>e.paired);
+    const paired=entries[i],before=entries[i-1];
+    const starts=[],otherIds=new Set(),pairs=new Set();
+    for (const e of entries) {
+      if (starts.at(-1)?.scheduledAt!==e.scheduledAt)
+        starts.push({observedAt:e.at,scheduledAt:e.scheduledAt,recordedBeforeOriginalStart:e.recordedAt<first.scheduledAt});
+      if (e.pair) {
+        pairs.add(e.pair);
+        for (const id of pairIds.get(e.round+'/'+e.pair) ?? []) if (id!==matchId) otherIds.add(id);
+      }
+    }
+    const missingBetween=last.index-first.index+1-entries.length;
+    const missingBeforePair=paired ? paired.index-first.index-i : null;
+    const following=pages[last.index+1];
+    let status;
+    if (i===0) status='already_paired';
+    else if (paired) status=missingBeforePair ? 'transition_with_page_gap' : 'transition_observed';
+    else if (!following) status='unpaired_at_archive_end';
+    else if (following.fetchedAt<last.scheduledAt) status='absent_before_start';
+    else status='capture_gap_across_start';
+    return {matchId,roundHint:first.round,bestOf:first.bestOf,status,observations:entries.length,
+      unpaired:entries.filter(e=>!e.paired).length,oneTeam:entries.filter(e=>e.teamCount===1).length,
+      lastSeen:last.at,missingBetween,missingBeforePair,
+      priorUnpairedAt:before?.at ?? null,firstPairedAt:paired?.at ?? null,
+      firstPairedRecordedAt:paired?.recordedAt ?? null,
+      stableTimeThroughPair:i>0 ? entries.slice(0,i+1).every(e=>e.scheduledAt===first.scheduledAt) : null,
+      roundOrFormatChanged:entries.some(e=>e.round!==first.round || e.bestOf!==first.bestOf),
+      distinctPairs:pairs.size,otherIdsForSameRoundPair:[...otherIds].sort(),
+      pairDisappeared:i>=0 && entries.slice(i+1).some(e=>!e.paired),starts};
+  }).sort((a,b)=>a.matchId.localeCompare(b.matchId));
+  const counts={};
+  for (const m of meetings) counts[m.status]=(counts[m.status] ?? 0)+1;
+  const observed=meetings.filter(m=>m.status==='transition_observed');
+  // The earliest originally listed start among visible IDs is only a diagnostic
+  // bound. Neither a delayed start nor an incomplete page extends a real cutoff.
+  const rounds=Array.from(Map.groupBy(meetings,m=>m.roundHint),([roundHint,rows])=>{
+    const earliestListedStart=rows.map(m=>m.starts[0].scheduledAt).sort()[0];
+    const paired=rows.filter(m=>m.firstPairedRecordedAt!==null);
+    const firstFullIndex=pages.findIndex(p=>p.recordedAt<earliestListedStart &&
+      rows.every(m=>p.matches.some(r=>r.matchId===m.matchId && r.paired && r.round===roundHint)));
+    const full=pages[firstFullIndex];
+    const assignments=new Map();
+    const moves=[];
+    const snapshots=pages.filter(p=>p.recordedAt<earliestListedStart);
+    let subsequentPages=0,incompletePages=0,changedObservedPages=0;
+    const baseline=new Map(full?.matches.filter(m=>m.round===roundHint).map(m=>[m.matchId,m]));
+    for (const p of snapshots) {
+      if (full && p.fetchedAt>full.fetchedAt) {
+        subsequentPages++;
+        const sameRound=p.matches.filter(m=>m.round===roundHint);
+        if (sameRound.length!==baseline.size || sameRound.some(m=>!m.pair)) incompletePages++;
+        if (sameRound.some(m=>{
+          const prior=baseline.get(m.matchId);
+          return !prior || (m.pair && m.pair!==prior.pair) || m.scheduledAt!==prior.scheduledAt || m.bestOf!==prior.bestOf;
+        })) changedObservedPages++;
+      }
+      const seen=new Set();
+      for (const m of p.matches.filter(m=>m.round===roundHint && m.pair)) {
+        const previous=assignments.get(m.pair);
+        assert(!seen.has(m.pair),'simultaneous_duplicate_pair');
+        seen.add(m.pair);
+        if (previous && previous!==m.matchId)
+          moves.push({from:previous,to:m.matchId,observedAt:p.fetchedAt});
+        assignments.set(m.pair,m.matchId);
+      }
+    }
+    return {roundHint,visibleIds:rows.length,earliestListedStart,seenWithPair:paired.length,
+      recordedBeforeEarliestListedStart:paired.filter(m=>m.firstPairedRecordedAt<earliestListedStart).length,
+      firstRecordedTogether:full?.recordedAt ?? null,subsequentPages,incompletePages,changedObservedPages,moves};
+  });
+  const intervals=pages.slice(1).map((p,i)=>({from:pages[i].fetchedAt,to:p.fetchedAt,
+    elapsedMs:Date.parse(p.fetchedAt)-Date.parse(pages[i].fetchedAt)}));
+  return {format:'h2-dl30-swiss-continuity-v1',source:'pandascore',editionId:'11243',stageId:'22545',
+    inspectedCachePages:inspected,receiptSetSha256,endpoint:'/dota2/matches/upcoming?sort=scheduled_at,id&page=1&per_page=20',
+    pages:pages.length,fullPages:pages.filter(p=>p.pageRows===20).length,firstFetch:pages[0].fetchedAt,
+    lastFetch:pages.at(-1).fetchedAt,longestInterval:intervals.sort((a,b)=>b.elapsedMs-a.elapsedMs)[0] ?? null,
+    distinctMeetings:meetings.length,counts,rounds,
+    unchangedTimeThroughPair:observed.filter(m=>m.stableTimeThroughPair).length,
+    changedTimeIds:meetings.filter(m=>m.starts.length>1).map(m=>m.matchId),
+    completeStageVerified:false,firstPublicationVerified:false,identityIndependentlyVerified:false,
+    registrationAllowed:false,meetings};
+}
+
+// The server and PC1 can record the same PandaScore response at different times.
+// Use the original server receipt on overlap. Compare all relevant rows first.
+export function mergeSwissFeed(archive,records) {
+  const local=new Map(archive.views.map(p=>[p.fetchedAt,p]));
+  assert(local.size===archive.views.length,'duplicate_local_capture');
+  const pages=new Map(),receipts=[];
+  let overlap=0,lateRows=0;
+  for (const {id:pageId,recordedAt,sha:digest,snapshot} of records) {
+    const {source,data}=snapshot;
+    const time=clock.parse(source.fetchedAt);
+    assert(time>='2026-12-04T00:00:00.000Z' && time<'2026-12-08T00:00:00.000Z' && !pages.has(time),
+      'invalid_server_capture');
+    assert(Date.parse(recordedAt)-Date.parse(time)<300000,'stale_server_capture');
+    const filtered=data.map(m=>{
+      if (m.eventSeries?.providerEventSeriesId!=='11243' || m.tournament.providerTournamentId!=='22545') return {};
+      assert(m.status==='not_started','wrong_status');
+      if (clock.parse(m.scheduledAt)>recordedAt) return m;
+      lateRows++;
+      return {};
+    });
+    const view=projectSwissPage({source,data:filtered},recordedAt);
+    const previous=local.get(time);
+    if (previous) {
+      const signature=p=>sha(JSON.stringify([...p.matches].sort((a,b)=>a.matchId.localeCompare(b.matchId))));
+      assert(signature(previous)===signature(view) && previous.pageRows===view.pageRows,'conflicting_capture');
+      overlap++;
+    }
+    pages.set(time,view);
+    receipts.push([id.parse(pageId),time,recordedAt,z.string().regex(/^[a-f0-9]{64}$/).parse(digest)]);
+  }
+  const combined=new Map([...local,...pages]);
+  const report=swissContinuity({...archive,views:[...combined.values()]});
+  return {...report,localPages:local.size,serverPages:pages.size,overlap,lateServerRowsRemoved:lateRows,
+    serverReceiptsSha256:sha(JSON.stringify(receipts.sort())),localOnlyCounts:swissContinuity(archive).counts};
+}
+
+// Explicit operator-only replay. Read normalized upcoming pages, never request provider data.
+async function readSharedSwissFeed() {
+  const {default:pg}=await import('../../packages/db/node_modules/pg/lib/index.js');
+  const raw=process.env.PANDASCORE_SHARED_DATABASE_URL;
+  assert(raw && URL.canParse(raw),'missing_operator_url');
+  const url=new URL(raw);
+  assert(['postgres:','postgresql:'].includes(url.protocol) && ['127.0.0.1','localhost'].includes(url.hostname) &&
+    url.pathname==='/dota_operations_stage','unexpected_operator_url');
+  const db=new pg.Client({host:'127.0.0.1',port:Number(url.port || 5432),database:'dota_operations_stage',
+    user:decodeURIComponent(url.username),password:decodeURIComponent(url.password),
+    connectionTimeoutMillis:10000,statement_timeout:30000});
+  try {
+    await db.connect();
+    await db.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
+    const {rows}=await db.query(`SELECT id::text,recorded_at,fetched_at,snapshot_text,snapshot_sha256
+      FROM schedule_feed.pages WHERE fetched_at>='2026-12-04T00:00:00Z' AND fetched_at<'2026-12-08T00:00:00Z'
+      ORDER BY fetched_at`);
+    await db.query('ROLLBACK');
+    const records=rows.map(r=>{
+      assert(sha(r.snapshot_text)===r.snapshot_sha256,'invalid_server_snapshot');
+      const {source,data}=JSON.parse(r.snapshot_text);
+      assert(source.fetchedAt===r.fetched_at.toISOString(),'server_time_mismatch');
+      const selected=data.filter(m=>m.eventSeries?.providerEventSeriesId==='11243' && m.tournament.providerTournamentId==='22545');
+      const matches=selected.map(m=>({eventSeries:{providerEventSeriesId:'11243'},tournament:{providerTournamentId:'22545'},
+        providerMatchId:m.providerMatchId,status:m.status,name:m.name?.match(/^Round [1-9]\d*:/)?.[0]??'',
+        scheduledAt:m.scheduledAt,seriesBestOf:m.seriesBestOf,opponents:m.opponents.map(t=>({providerTeamId:t.providerTeamId}))}));
+      return {id:r.id,recordedAt:r.recorded_at.toISOString(),sha:r.snapshot_sha256,
+        snapshot:{source:{provider:source.provider,fetchedAt:source.fetchedAt,knownAt:source.knownAt,endpoint:source.endpoint},
+          data:matches.concat(Array(data.length-selected.length).fill({}))}};
+    });
+    return Buffer.from(JSON.stringify(records));
+  } catch {
+    throw new Error('shared_schedule_read_or_verification_failed');
+  } finally { await db.end(); }
+}
+
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
-  const [dump,...extra] = process.argv.slice(2);
-  assert(dump && !extra.length,'usage: audit-h2-schedule-archive.mjs PATH_TO_DEC_3_DUMP');
+  const [dump,mode,feed,...extra] = process.argv.slice(2);
+  assert(dump && !extra.length && (mode===undefined || mode==='--swiss') && feed!=='',
+    'usage: audit-h2-schedule-archive.mjs PATH_TO_DUMP [--swiss [SERVER_PROJECTION | --server]]');
   // No restore or SQL execution. Restrict the COPY stream to two schedule tables.
   const copy = execFileSync('pg_restore',['--data-only','--schema=public','-t','upcoming_source_observations',
     '-t','upcoming_page_observations','-f','-',resolve(dump)],{encoding:'utf8',windowsHide:true,maxBuffer:64*1024*1024});
-  const archive = readCacheCopy(copy);
-  assert.equal(archive.receiptSetSha256,'23c549d0d8d22f9ef94c03bd5f2c0f02ac2330e19d81ad485510e583d61f671c','wrong_archive');
-  console.log(JSON.stringify(auditArchive(archive),null,2));
+  const swiss=mode==='--swiss';
+  const archive=readCacheCopy(copy,swiss ? projectSwissPage : projectCache);
+  const expected=swiss ? '2df42b512120447c3dd3f3cf8916c1a8429431fb1e73bb3b9687049cb7c2a84c'
+    : '23c549d0d8d22f9ef94c03bd5f2c0f02ac2330e19d81ad485510e583d61f671c';
+  assert.equal(archive.receiptSetSha256,expected,'wrong_archive');
+  if (feed) {
+    const bytes=feed==='--server' ? await readSharedSwissFeed() : readFileSync(feed);
+    assert.equal(sha(bytes),'a2ee3ae99be39e3efb8dbf29386ba07f472691756511f46086a3c51e90aa7e1f','wrong_server_projection');
+    console.log(JSON.stringify(mergeSwissFeed(archive,JSON.parse(bytes)),null,2));
+  } else console.log(JSON.stringify(swiss ? swissContinuity(archive) : auditArchive(archive),null,2));
 }
