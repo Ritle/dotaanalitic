@@ -110,16 +110,21 @@ function verifiedBody(receipt,expectedSha256) {
   return body;
 }
 
-export function bindRound(receipt,expectedSha256,input,recordedAt) {
-  const body=verifiedBody(receipt,expectedSha256);
-  clock.parse(recordedAt);
+export function roundPublication(input) {
   const batch=publication.parse(input);
   batch.slots.sort((a,b)=>a.position-b.position);
   batch.meetings.sort((a,b)=>a.matchId<b.matchId?-1:a.matchId>b.matchId?1:0);
   // One page can supply multiple rounds. Keep the original observation on an identical repoll.
   const {observedAt,...schedule}=batch;
+  return {batch,digest:registrationDigest(schedule)};
+}
+
+export function bindRound(receipt,expectedSha256,input,recordedAt) {
+  const body=verifiedBody(receipt,expectedSha256);
+  clock.parse(recordedAt);
+  const {batch,digest}=roundPublication(input);
+  const {observedAt}=batch;
   assert(body.frozenAt<=observedAt && observedAt<=recordedAt && body.recordedAt<=recordedAt,'invalid_publication_clock');
-  const digest=registrationDigest(schedule);
   const {editionId,round}=batch;
   const edition=body.plan.editions.find(e=>e.editionId===editionId);
   const target=edition?.rounds[round-1];
