@@ -1,0 +1,10 @@
+[Unit]
+Description=Run BO3 alert every minute
+
+[Timer]
+OnCalendar=*-*-* *:*:55 UTC
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,10 @@
+[Unit]
+Description=Run BO3 watch every minute
+
+[Timer]
+OnCalendar=*-*-* *:*:25 UTC
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

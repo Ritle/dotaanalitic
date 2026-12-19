@@ -1,35 +1,16 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import {createDatabase, PlayerCatalogueRepository, resolveIdentity, sql} from '../../packages/db/dist/index.js';
-import {readAccountEvidence} from '../../packages/db/dist/identity-repository.js';
+import {createDatabase, sql} from '../../packages/db/dist/index.js';
 import {SCHEDULE_PAGE_LIMIT} from '../../packages/contracts/dist/index.js';
 import {UpcomingService} from '../../apps/api/dist/modules/upcoming/service.js';
-import {canonicalSides, score} from './bo3-canonical-elo-development.mjs';
-import {candidateId} from './bo3-player-history-contract.mjs';
-import {verifiedLinks} from './canonical-opening-history.mjs';
-import {decodeHistory, feedHistoryRevision, readPinnedHistory} from './dl30-shared-history.mjs';
 import playoff from './dl30-playoff-bo3-policy.json' with {type:'json'};
 import {runMonitorResults} from './review-upcoming-bo3-results.mjs';
+import {loadMonitorHistory, prepareBo3} from './bo3-monitor-input.mjs';
+export {loadMonitorHistory};
 
 const protectedSlots = new Set(playoff.slots);
 const sha = value => createHash('sha256').update(value).digest('hex');
-
-export async function loadMonitorHistory(env) {
-  const frame = env.BO3_MONITOR_HISTORY_FILE
-    ? decodeHistory(await readFile(env.BO3_MONITOR_HISTORY_FILE),feedHistoryRevision)
-    : await readPinnedHistory(env.RESEARCH_DATABASE_URL,feedHistoryRevision);
-  const {owners} = verifiedLinks({evidence:frame.history.identities,revision:frame.history.identityRevision});
-  const frozen = BigInt(Date.parse(frame.frozenAt)) * 1000n;
-  const blocked = new Set(frame.history.maps.filter(m => !m.seriesKey || !m.isPro ||
-    [m.completedAtUs,m.labelVerifiedAtUs,m.fetchedAtUs].some(t => BigInt(t) >= frozen)).map(m => m.seriesKey));
-  const history = frame.history.maps.filter(m => !blocked.has(m.seriesKey)).flatMap(m => {
-    const sides = canonicalSides(m,owners);
-    return sides ? [{...m,...sides}] : [];
-  });
-  return {owners,history,frozenAt:frame.frozenAt,digest:feedHistoryRevision.artifactSha256};
-}
 
 async function capture(db, match, source, getHistory) {
   const id = match.providerMatchId;
@@ -58,40 +39,9 @@ async function capture(db, match, source, getHistory) {
         JSON.stringify(obs.opponents.map(t => t.providerTeamId)) !== JSON.stringify(teamIds)) return 'schedule_changed';
     if (Date.parse(source.fetchedAt) >= obs.deadline.getTime()) return 'closed';
 
-    const {rows:bindings} = await sql`SELECT DISTINCT ON (b.provider_team_id) b.provider_team_id::text AS team,
-        b.id::text, b.owner_user_id, b.binding, b.recorded_at
-      FROM expected_roster_catalogue_bindings b JOIN app_users u ON u.id=b.owner_user_id
-      WHERE u.is_active AND u.account_role='owner' AND b.provider_team_id=ANY(${teamIds}::bigint[])
-      ORDER BY b.provider_team_id,b.revision DESC`.execute(tx);
-    const sides = teamIds.map(team => bindings.find(b => b.team === team));
-    if (sides.some(b => !b?.binding.usable || b.binding.players?.length !== 5 ||
-        b.recorded_at >= obs.fetched || b.binding.players.some(p => p.identityStatus !== 'verified'))) return 'awaiting_verified_lineups';
-    const players = sides.flatMap(b => b.binding.players);
-    const accounts = players.map(p => p.accountId);
-    if (new Set(accounts).size !== 10 || new Set(players.map(p => p.playerId)).size !== 10) return 'unverified_identity';
-    const evidence = await readAccountEvidence(tx,accounts);
-    const observedEvidence = evidence.filter(row => Date.parse(row.fetchedAt) <= obs.fetched.getTime());
-    const catalogue = new PlayerCatalogueRepository(tx);
-    const identityProofs = [];
-    for (const player of players) {
-      const proof = resolveIdentity(observedEvidence,player.accountId,null);
-      const link = await catalogue.link(sides[0].owner_user_id,player.providerPlayerId);
-      if (proof.status !== 'verified' || proof.playerId !== player.playerId ||
-          resolveIdentity(evidence,player.accountId,null).playerId !== player.playerId || link.rows.length !== 1 ||
-          link.rows[0].playerId !== player.playerId || link.rows[0].accountId !== player.accountId) return 'unverified_identity';
-      identityProofs.push({accountId:player.accountId,observations:proof.observationIds,link:link.rows[0].decisionId});
-    }
-    const frame = await getHistory();
-    if (!(Date.parse(frame.frozenAt) < obs.fetched.getTime())) return 'history_after_cutoff';
-    if (players.some(p => frame.owners.get(p.accountId) !== p.playerId)) return 'unverified_identity';
-    const cutoffAtUs = String(BigInt(obs.fetched.getTime()) * 1000n);
-    const result = score(frame.history,{mapIds:[],seriesKey:'pandascore:'+id,cutoffAtUs,
-      teamA:sides[0].binding.players,teamB:sides[1].binding.players});
-    if (result.candidate === null) return 'insufficient_history';
-    const body = JSON.stringify({format:'bo3-private-monitor-v1',model:candidateId,providerMatchId:id,
-      edition:obs.edition,stage:obs.stage,teamIds,scheduledAt:match.scheduledAt,cutoffAtUs,
-      historySha256:frame.digest,readinessId:obs.id,scheduleSource:source,bindingIds:sides.map(b => b.id),
-      identityProofs,teamA:result.teamA,teamB:result.teamB,candidate:result.candidate,direct:result.direct});
+    const prepared=await prepareBo3(tx,match,source,obs,getHistory);
+    if(typeof prepared==='string')return prepared;
+    const body=JSON.stringify({format:'bo3-private-monitor-v1',...prepared});
     const inserted = await sql`WITH stamp AS MATERIALIZED (SELECT clock_timestamp() AS at)
       INSERT INTO bo3_monitor_forecasts(provider_match_id,readiness_id,captured_at,deadline,snapshot_text,snapshot_sha256)
       SELECT ${id},${obs.id},at,${obs.deadline},${body},${sha(body)} FROM stamp

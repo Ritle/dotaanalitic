@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {collect} from './bo3-vps/collect.mjs';
 import {randomUUID,createHash} from 'node:crypto';
 import {test} from 'node:test';
 import {testDatabase} from '../../tests/helpers/postgres.ts';
@@ -27,7 +29,8 @@ test('two tournament stages, delayed opponents, concurrent capture and immutable
       });
       teams.push(players);
       for (const p of players) {
-        await sql`INSERT INTO players(id,nickname,opendota_account_id) VALUES(${p.playerId},'Synthetic',${p.accountId})`.execute(db);
+        await sql`INSERT INTO players(id,nickname,opendota_account_id,created_at)
+          VALUES(${p.playerId},'Synthetic',${p.accountId},now()-interval '2 hours')`.execute(db);
         await sql`INSERT INTO player_external_accounts(player_id,provider,external_account_id,link_status,evidence_ref,verified_at,observed_at)
           VALUES(${p.playerId},'opendota',${p.accountId},'verified','synthetic',now()-interval '1 hour',now()-interval '1 hour')`.execute(db);
       }
@@ -123,5 +126,58 @@ test('two tournament stages, delayed opponents, concurrent capture and immutable
     await publish([{...moved,seriesBestOf:5}],Date.now()-10);
     const stale=await collectUpcomingBo3(db,async()=>oldPage,async()=>frame);
     assert.equal(stale.slots[0].status,'outside_capture_window');
+
+    const script=async name=>sql.raw(await readFile(new URL(name,import.meta.url),'utf8')).execute(db);
+    await script('schedule-feed.sql');
+    await script('bo3-vps/schema.sql');
+    const put=async(data,ms)=>{
+      const source={...oldPage.snapshot.source,fetchedAt:time(ms),payloadSha256:sha(JSON.stringify(data))};
+      const body=JSON.stringify({data,source});
+      await sql`INSERT INTO schedule_feed.pages(fetched_at,snapshot_text,snapshot_sha256)
+        VALUES(${source.fetchedAt},${body},${sha(body)})`.execute(db);
+    };
+    const recent=Date.now();
+    await put([a],recent-360000);
+    const capture=()=>collect(db,frame,'a'.repeat(64));
+    await assert.rejects(collect(db,frame,'invalid release'));
+    await assert.rejects(capture(),/stale_schedule/);
+    assert.equal((await script('bo3-vps/watch.sql')).rows[0].code,'stale_schedule');
+    assert.equal((await script('bo3-vps/watch.sql')).rows.length,0);
+    await put([{...postponed,scheduledAt:time(recent-10000),opponents:[]}],recent-20000);
+    await put([a,postponed,{...b,opponents:[],scheduledAt:time(recent+900000)},
+      {...a,providerMatchId:'1847936'},{...a,providerMatchId:'9001',seriesBestOf:5}],recent-2000);
+    assert.equal((await script('bo3-vps/watch.sql')).rows[0].code,'collector_stalled');
+    await db.transaction().execute(async tx=>{
+      const watchdog=sql.raw(await readFile(new URL('bo3-vps/watch.sql',import.meta.url),'utf8'));
+      for (const reason of ['timer_disabled','collector_failed']) {
+        await sql`SELECT set_config('bo3_watch.runtime',${reason},true)`.execute(tx);
+        assert.equal((await watchdog.execute(tx)).rows[0].code,reason);
+        assert.equal((await watchdog.execute(tx)).rows.length,0);
+      }
+    });
+    const runs=await Promise.all([capture(),capture()]);
+    assert.equal(runs.filter(r=>r.status==='already_processed').length,1);
+    assert.deepEqual(runs.find(r=>r.slots).slots.map(s=>s.status),
+      ['saved','closed','awaiting_opponents','registered_study']);
+    assert(!JSON.stringify(runs).includes('candidate'));
+    assert.equal((await script('bo3-vps/watch.sql')).rows[0].code,'forecast_at_risk');
+    const identities=teams.flat().map(p=>({externalAccountId:p.accountId,playerId:p.playerId,provider:'opendota',
+      status:'verified',knownAt:null,eventAt:null,fetchedAt:time(now-3600000),source:'synthetic',
+      evidenceRef:'test',observationId:p.accountId}));
+    await sql`DELETE FROM player_external_accounts`.execute(db);
+    await put([a,b],recent-1500);
+    const replay=await collect(db,{...frame,identities},'a'.repeat(64));
+    assert.deepEqual(replay.slots.map(s=>s.status),['already_saved','saved']);
+    assert.equal((await script('bo3-vps/watch.sql')).rows[0].code,'ok');
+    const {rows:captured}=await sql`SELECT meeting,snapshot_text FROM bo3_watch.forecasts ORDER BY meeting`.execute(db);
+    assert.equal(captured.length,2);
+    assert.equal(JSON.parse(captured[0].snapshot_text).candidate,JSON.parse(rows[0].snapshot_text).candidate);
+    await assert.rejects(sql`DELETE FROM bo3_watch.forecasts`.execute(db));
+    await put([{...a,opponents:b.opponents},moved],recent-1000);
+    const conflictProof={...identities[0],playerId:'777',observationId:'conflict'};
+    const refused=await collect(db,{...frame,identities:[...identities,conflictProof]},'a'.repeat(64));
+    assert.deepEqual(refused.slots.map(s=>s.status),['changed_opponents','unverified_identity']);
+    await put([a,a],recent-500);
+    await assert.rejects(capture(),/duplicate_fixture/);
   } finally {await close();}
 });

@@ -1,0 +1,19 @@
+[Unit]
+Description=Detect stale schedules, failed BO3 collection and missing forecasts
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=dota-bo3-watch
+Group=dota-bo3-watch
+WorkingDirectory=/opt/dota-bo3-watch/current
+TimeoutStartSec=50
+UMask=0077
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_UNIX
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+MemoryMax=512M
+SyslogLevelPrefix=yes
+ExecStart=/bin/sh check.sh
