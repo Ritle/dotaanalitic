@@ -91,15 +91,19 @@ const reason=(code:string)=>({SERIES_FORMAT_UNKNOWN:'Формат встречи
    <p v-if="practiceData.basis==='replay'">{{practiceData.patchLabel}} · версия по реплею профессиональной карты от {{dateLabel(practiceData.observedAt)}}.</p>
    <p v-else>{{practiceData.patchLabel}} · подтверждена на {{dateLabel(practiceData.observedAt)}}.</p>
    <p class="hint">Рабочая история с {{dateLabel(practiceData.fromAt)}} по {{dateLabel(practiceData.checkedAt)}}. Ноль означает отсутствие загруженных карт на этой версии, а не отсутствие опыта.</p>
-   <p v-if="practiceData.descriptiveArchive?.status==='ready'" class="hint">Дополнительный архив · {{practiceData.descriptiveArchive.mapCount}} карт вне рабочей истории. Версия этих карт пока не подтверждена. Они показаны отдельно и не добавлены в данные модели.<span v-if="practiceData.descriptiveArchive.fetchedAt"> Источник получен {{dateLabel(practiceData.descriptiveArchive.fetchedAt)}}.</span></p>
+   <p v-if="practiceData.descriptiveArchive?.status==='ready'" class="hint">Дополнительный архив · {{practiceData.descriptiveArchive.mapCount}} карт вне рабочей истории. Подтверждённая версия определяется по заголовку реплея и проверенной сборке сервера; при недостатке или конфликте доказательств версия неизвестна. Архив показан отдельно и не добавлен в данные модели.<span v-if="practiceData.descriptiveArchive.fetchedAt"> Источник получен {{dateLabel(practiceData.descriptiveArchive.fetchedAt)}}.</span><span v-if="practiceData.descriptiveArchive.patchEvidence?.reviewedAt"> Последняя проверка версии {{dateLabel(practiceData.descriptiveArchive.patchEvidence.reviewedAt)}}.</span></p>
    <p v-else-if="practiceData.descriptiveArchive?.status==='unavailable'" class="warning">Дополнительный архив недоступен либо аккаунты требуют уточнения. Ниже показана только рабочая история.</p>
    <div class="practice-teams">
     <table v-for="(side,index) in [practiceData.teamA,practiceData.teamB]" :key="index">
      <caption>{{teamNames[index]}}</caption>
-     <thead><tr><th scope="col">Игрок</th><th scope="col">На версии</th><th scope="col">Версия неизвестна</th><th v-if="practiceData.descriptiveArchive?.status==='ready'" scope="col">Архив · версия неизвестна</th></tr></thead>
+     <thead><tr><th scope="col">Игрок</th><th scope="col">На версии</th><th scope="col">Версия неизвестна</th><template v-if="practiceData.descriptiveArchive?.status==='ready'"><th scope="col">Архив · на версии</th><th scope="col">Архив · другие версии</th><th scope="col">Архив · версия неизвестна</th></template></tr></thead>
      <tbody><tr v-for="p in side" :key="p.playerId">
       <th scope="row">{{labels['player:'+p.playerId]??`Игрок ${p.playerId}`}}</th><td>{{p.knownPatchMaps}}</td><td>{{p.unknownPatchMaps}}</td>
-      <td v-if="practiceData.descriptiveArchive?.status==='ready'">{{practiceData.descriptiveArchive.players.find(row=>row.playerId===p.playerId)?.unknownPatchMaps??'—'}}</td>
+      <template v-if="practiceData.descriptiveArchive?.status==='ready'">
+       <td>{{practiceData.descriptiveArchive.players.find(row=>row.playerId===p.playerId)?.knownPatchMaps??'—'}}</td>
+       <td>{{practiceData.descriptiveArchive.players.find(row=>row.playerId===p.playerId)?.otherPatchMaps??'—'}}</td>
+       <td>{{practiceData.descriptiveArchive.players.find(row=>row.playerId===p.playerId)?.unknownPatchMaps??'—'}}</td>
+      </template>
      </tr></tbody>
     </table>
    </div>

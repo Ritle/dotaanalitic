@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-12-20T14:03:51.263Z",
+  "status": "passed",
+  "httpCheck": {
+    "statusCode": 200,
+    "status": "ready",
+    "archiveStatus": "ready",
+    "scheduleFetchedAt": "2026-12-20T14:04:01.518Z",
+    "knownPatchMaps": [4, 4, 4, 4, 4],
+    "unknownPatchMaps": [0, 0, 0, 0, 0],
+    "scope": "Existing confirmed lineups supplied to the authenticated descriptive endpoint; no lineup changes saved."
+  },
+  "patch": "7.42a",
+  "fromAt": "2026-11-27T13:37:23.000Z",
+  "players": [
+    {
+      "playerId": "268",
+      "local": {
+        "playerId": "268",
+        "knownPatchMaps": 0,
+        "unknownPatchMaps": 0
+      },
+      "archive": {
+        "playerId": "268",
+        "knownPatchMaps": 4,
+        "otherPatchMaps": 0,
+        "unknownPatchMaps": 0
+      }
+    },
+    {
+      "playerId": "234",
+      "local": {
+        "playerId": "234",
+        "knownPatchMaps": 0,
+        "unknownPatchMaps": 0
+      },
+      "archive": {
+        "playerId": "234",
+        "knownPatchMaps": 4,
+        "otherPatchMaps": 0,
+        "unknownPatchMaps": 0
+      }
+    },
+    {
+      "playerId": "269",
+      "local": {
+        "playerId": "269",
+        "knownPatchMaps": 0,
+        "unknownPatchMaps": 0
+      },
+      "archive": {
+        "playerId": "269",
+        "knownPatchMaps": 4,
+        "otherPatchMaps": 0,
+        "unknownPatchMaps": 0
+      }
+    },
+    {
+      "playerId": "243",
+      "local": {
+        "playerId": "243",
+        "knownPatchMaps": 0,
+        "unknownPatchMaps": 0
+      },
+      "archive": {
+        "playerId": "243",
+        "knownPatchMaps": 4,
+        "otherPatchMaps": 0,
+        "unknownPatchMaps": 0
+      }
+    },
+    {
+      "playerId": "253",
+      "local": {
+        "playerId": "253",
+        "knownPatchMaps": 0,
+        "unknownPatchMaps": 0
+      },
+      "archive": {
+        "playerId": "253",
+        "knownPatchMaps": 4,
+        "otherPatchMaps": 0,
+        "unknownPatchMaps": 0
+      }
+    }
+  ],
+  "workingMapsBefore": 2624,
+  "workingMapsAfter": 2624,
+  "mapCount": 4
+}

@@ -17,7 +17,7 @@ export class SeriesReadinessService{
    return {status:'unavailable',reason:'SCHEDULE_UNAVAILABLE'} as const;
   const practice=await readSeriesPatchPractice(this.db,lineups,readiness.checkedAt);
   if(practice.status!=='ready'||!this.descriptiveDb)return SeriesPatchPracticeSchema.parse(practice);
-  const descriptiveArchive=await readDescriptivePractice(this.db,this.descriptiveDb,lineups,practice.fromAt,readiness.checkedAt);
+  const descriptiveArchive=await readDescriptivePractice(this.db,this.descriptiveDb,lineups,practice.fromAt,readiness.checkedAt,practice.patchLabel);
   return SeriesPatchPracticeSchema.parse({...practice,descriptiveArchive});
  }
  async read(id:string,includeCoverage=true){

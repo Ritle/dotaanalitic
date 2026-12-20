@@ -51,6 +51,19 @@ test('live import queues once, consumes the header and resolves a later build re
  expect(read).toHaveBeenCalledTimes(2);
 });
 
+test('explicit map scope never downloads or resolves another map',async()=>{
+ await sql`INSERT INTO matches(id,started_at,is_pro) VALUES(87001,now(),true),(87002,now(),true),(87003,now(),true)`.execute(fixture.db);
+ await sql`INSERT INTO replay_patch_lookup(match_id,cluster,salt) VALUES(87001,1,1),(87002,1,2)`.execute(fixture.db);
+ await sql`INSERT INTO replay_patch_lookup(match_id,cluster,salt,status,server_version,header_sha256,fetched_at)
+  VALUES(87003,1,3,'header_read',6999,repeat('c',64),now())`.execute(fixture.db);
+ const read=vi.fn(async()=>({version:6999,sha:'a'.repeat(64)}));
+ expect(await collectNextReplayPatch(fixture.db,read,['87002'])).toBe('confirmed');
+ expect(read).toHaveBeenCalledExactlyOnceWith('http://replay1.valve.net/570/87002_2.dem.bz2');
+ expect(await collectNextReplayPatch(fixture.db,read,[])).toBe('idle');
+ expect((await sql`SELECT attempts FROM replay_patch_lookup WHERE match_id=87001`.execute(fixture.db)).rows[0]).toEqual({attempts:0});
+ expect((await sql`SELECT match_id FROM reviewed_map_patch WHERE match_id IN (87001,87003)`.execute(fixture.db)).rows).toHaveLength(0);
+});
+
 test('a provider cooldown also delays review of the next unknown build',async()=>{
  await sql`INSERT INTO matches(id,started_at,is_pro) VALUES (88001,now(),true),(88002,now(),true)`.execute(fixture.db);
  await sql`INSERT INTO replay_patch_lookup(match_id,cluster,salt,status,server_version,header_sha256,fetched_at)

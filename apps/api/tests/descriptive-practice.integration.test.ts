@@ -34,7 +34,7 @@ beforeAll(async()=>{
 },60000);
 afterAll(async()=>{await archive?.close();await local?.close();},30000);
 test('separate read excludes duplicates, public/conflicting/incomplete/future maps and leaves working history unchanged',async()=>{
- const result=await readDescriptivePractice(local.db,archive.db,lineups,from,at);
+ const result=await readDescriptivePractice(local.db,archive.db,lineups,from,at,'Synthetic patch');
  expect(result).toMatchObject({status:'ready',mapCount:1,fetchedAt:'2026-12-11T00:00:00.000Z'});
  if(result.status==='ready')expect(result.players.map(p=>p.unknownPatchMaps)).toEqual(Array(10).fill(1));
  expect((await sql`SELECT id FROM matches`.execute(local.db)).rows).toHaveLength(1);
@@ -42,7 +42,7 @@ test('separate read excludes duplicates, public/conflicting/incomplete/future ma
  expect((await sql`SELECT id FROM prediction_runs`.execute(local.db)).rows).toHaveLength(0);
 });
 test('unresolved identities return unavailable, not zero experience',async()=>{
- expect(await readDescriptivePractice(local.db,archive.db,{...lineups,teamA:['999','2','3','4','5']},from,at))
+ expect(await readDescriptivePractice(local.db,archive.db,{...lineups,teamA:['999','2','3','4','5']},from,at,'Synthetic patch'))
   .toEqual({status:'unavailable',reason:'IDENTITY_UNAVAILABLE'});
 });
 test('authenticated upcoming endpoint includes the optional archive contract',async()=>{
@@ -65,7 +65,50 @@ test('authenticated upcoming endpoint includes the optional archive contract',as
   expect((await sql`SELECT id FROM matches`.execute(local.db)).rows).toHaveLength(1);
  }finally{await api.close();}
 });
+test('archive patch requires matching replay, reviewed build, provenance and evidence clocks',async()=>{
+ const sha='d'.repeat(64),ref='replay_patch_lookup/1 SteamTracking/GameTracking-Dota2@'+'a'.repeat(40);
+ await sql`INSERT INTO reviewed_server_patch VALUES(12346,'Synthetic patch',${'SteamTracking/GameTracking-Dota2@'+'a'.repeat(40)})`.execute(archive.db);
+ await sql`INSERT INTO replay_patch_lookup(match_id,cluster,salt,status,server_version,header_sha256,fetched_at)
+  VALUES(1,1,1,'header_read',12346,${sha},'2026-12-12')`.execute(archive.db);
+ await sql`INSERT INTO reviewed_map_patch VALUES(1,'Synthetic patch',12346,${sha},'2026-12-13T00:00:00Z',${ref})`.execute(archive.db);
+ const read=()=>readDescriptivePractice(local.db,archive.db,lineups,from,at,'Synthetic patch');
+ const expectCounts=async(known:number,other:number,unknown:number)=>{
+  const result=await read();expect(result.status).toBe('ready');
+  if(result.status==='ready')expect([...result.players].sort((a,b)=>Number(a.playerId)-Number(b.playerId))).toEqual(lineups.teamA.concat(lineups.teamB).map(playerId=>({
+   playerId,knownPatchMaps:known,otherPatchMaps:other,unknownPatchMaps:unknown,
+  })));
+ };
+ await expectCounts(1,0,0);
+ const other=await readDescriptivePractice(local.db,archive.db,lineups,from,at,'Another patch');
+ if(other.status!=='ready')throw Error('archive_not_ready');
+ expect(other.players[0]).toMatchObject({knownPatchMaps:0,otherPatchMaps:1,unknownPatchMaps:0});
+ expect(other.patchEvidence).toEqual({basis:'replay_header',patchLabel:'Another patch',reviewedAt:'2026-12-13T00:00:00.000Z'});
+ for(const change of [
+  sql`UPDATE reviewed_map_patch SET header_sha256=repeat('e',64) WHERE match_id=1`,
+  sql`UPDATE reviewed_map_patch SET server_version=12347 WHERE match_id=1`,
+  sql`UPDATE reviewed_map_patch SET patch_label='Conflict' WHERE match_id=1`,
+  sql`UPDATE reviewed_map_patch SET reviewed_at='2026-12-21' WHERE match_id=1`,
+  sql`UPDATE reviewed_map_patch SET reviewed_at='2026-12-11' WHERE match_id=1`,
+  sql`UPDATE reviewed_map_patch SET evidence_ref='unbound' WHERE match_id=1`,
+ ]){
+  await change.execute(archive.db);await expectCounts(0,0,1);
+  await sql`UPDATE reviewed_map_patch SET header_sha256=${sha},server_version=12346,patch_label='Synthetic patch',
+   reviewed_at='2026-12-13T00:00:00Z',evidence_ref=${ref} WHERE match_id=1`.execute(archive.db);
+ }
+ await sql`UPDATE replay_patch_lookup SET fetched_at='2026-12-21' WHERE match_id=1`.execute(archive.db);
+ await expectCounts(0,0,1);
+ await sql`UPDATE replay_patch_lookup SET fetched_at='2026-12-09' WHERE match_id=1`.execute(archive.db);
+ await expectCounts(0,0,1);
+ await sql`UPDATE replay_patch_lookup SET fetched_at='2026-12-12' WHERE match_id=1`.execute(archive.db);
+ await sql`INSERT INTO patches(id,label,released_at) VALUES(12346,'Conflicting stored patch','2026-12-01')`.execute(archive.db);
+ await sql`UPDATE matches SET patch_id=12346 WHERE id=1`.execute(archive.db);
+ await expectCounts(0,0,1);
+ await sql`UPDATE matches SET patch_id=NULL WHERE id=1`.execute(archive.db);
+ await sql`DELETE FROM reviewed_server_patch WHERE server_version=12346`.execute(archive.db);
+ await expectCounts(0,0,1);
+});
+
 test('source failure produces explicit unavailable',async()=>{
  await archive.db.destroy();
- expect(await readDescriptivePractice(local.db,archive.db,lineups,from,at)).toEqual({status:'unavailable',reason:'SOURCE_UNAVAILABLE'});
+ expect(await readDescriptivePractice(local.db,archive.db,lineups,from,at,'Synthetic patch')).toEqual({status:'unavailable',reason:'SOURCE_UNAVAILABLE'});
 });

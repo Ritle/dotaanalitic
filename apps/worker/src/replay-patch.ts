@@ -2,18 +2,19 @@ import {sql,type Db} from '@dota/db';
 import type {PgBoss} from 'pg-boss';
 import {readReplayHeader,ReplayRateLimit} from './replay-header.js';
 
-export async function collectNextReplayPatch(db:Db,read=readReplayHeader){
+export async function collectNextReplayPatch(db:Db,read=readReplayHeader,matchIds?:readonly string[]){
+  const scope=matchIds===undefined?sql`TRUE`:sql`l.match_id=ANY(${[...matchIds]}::bigint[])`;
   // A later review of an unknown build can resolve stored headers without another download.
   await sql`INSERT INTO reviewed_map_patch(match_id,patch_label,server_version,header_sha256,reviewed_at,evidence_ref)
     SELECT l.match_id,b.patch_label,l.server_version,l.header_sha256,clock_timestamp(),
       'replay_patch_lookup/'||l.match_id||' '||b.evidence_ref FROM replay_patch_lookup l
     JOIN reviewed_server_patch b USING(server_version)
-    WHERE l.status='header_read' AND NOT EXISTS(SELECT 1 FROM reviewed_map_patch p WHERE p.match_id=l.match_id)
+    WHERE ${scope} AND l.status='header_read' AND NOT EXISTS(SELECT 1 FROM reviewed_map_patch p WHERE p.match_id=l.match_id)
     ON CONFLICT DO NOTHING`.execute(db);
   const item=(await sql<{match_id:string;cluster:number;salt:string;attempts:number}>`
     UPDATE replay_patch_lookup r SET attempts=r.attempts+1,next_check_at=clock_timestamp()+interval '2 minutes'
     WHERE r.match_id=(SELECT l.match_id FROM replay_patch_lookup l JOIN matches m ON m.id=l.match_id
-      WHERE l.status IN ('pending','retry') AND l.next_check_at<=now() AND m.is_pro IS TRUE AND m.ingest_state<>'conflict'
+      WHERE ${scope} AND l.status IN ('pending','retry') AND l.next_check_at<=now() AND m.is_pro IS TRUE AND m.ingest_state<>'conflict'
       AND NOT EXISTS(SELECT 1 FROM reviewed_map_patch p WHERE p.match_id=l.match_id)
       AND NOT EXISTS(SELECT 1 FROM replay_patch_lookup blocked WHERE blocked.cluster=l.cluster AND blocked.provider_blocked_until>now())
       ORDER BY l.next_check_at,l.match_id LIMIT 1 FOR UPDATE OF l SKIP LOCKED)
