@@ -1,0 +1,34 @@
+{
+  "format": "descriptive-opendota-deployment-v1",
+  "codeSha256": "36956f0c1f2ac5271910078b3995ee8994eeb52a25b1d63b4e2ce029ecad6a73",
+  "first": {
+    "format": "descriptive-opendota-import-v1",
+    "checkedAt": "2026-12-20T16:43:10.177Z",
+    "sha256": "757531cbce39e6997132d79701f32336676ceb295f945fa40cf14c617cafa3f8",
+    "leagueId": "20635",
+    "maps": 35,
+    "summaryMaps": 204,
+    "imported": 35,
+    "existing": 0,
+    "queued": 35,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false
+  },
+  "repeat": {
+    "format": "descriptive-opendota-import-v1",
+    "checkedAt": "2026-12-20T16:43:12.582Z",
+    "sha256": "757531cbce39e6997132d79701f32336676ceb295f945fa40cf14c617cafa3f8",
+    "leagueId": "20635",
+    "maps": 35,
+    "summaryMaps": 204,
+    "imported": 0,
+    "existing": 35,
+    "queued": 0,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false
+  },
+  "operatorReadOnly": true,
+  "backup": "/var/lib/dota-descriptive-bootstrap/opendota-dl30-20261220/before.dump"
+}

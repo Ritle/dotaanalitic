@@ -1,0 +1,24 @@
+{
+  "format": "descriptive-opendota-autonomy-v1",
+  "checkedAt": "2026-12-20T16:47:59.682283+00:00",
+  "queue": {
+    "total": 35,
+    "headerRead": 4,
+    "pending": 31,
+    "retry": 0,
+    "unavailable": 0,
+    "attempted": 4
+  },
+  "patches": {
+    "7.42a": 4
+  },
+  "counts": {
+    "dl30": 180,
+    "workingConflict": 0
+  },
+  "timers": [
+    "active",
+    "active"
+  ],
+  "manualWorkerStart": false
+}

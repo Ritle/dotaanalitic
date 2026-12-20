@@ -1,0 +1,41 @@
+{
+  "format": "descriptive-opendota-qa-v1",
+  "checkedAt": "2026-12-20T16:53:06.272Z",
+  "install": "passed_frozen_offline",
+  "typecheck": "passed",
+  "build": "passed",
+  "targetedPostgresTests": 8,
+  "newImporterRepeatTests": 2,
+  "packageTests": {
+    "total": 1156,
+    "passedWithTargetedRetries": true,
+    "singleRunPassed": false,
+    "packages": {
+      "analytics": 64,
+      "contracts": 34,
+      "web": 124,
+      "prediction": 37,
+      "db": 361,
+      "ingestion": 322,
+      "api": 207,
+      "worker": 7
+    },
+    "initialFailures": "Two existing local-restore CLI cases timed out at 5000ms; targeted seven-case repeat passed at 30000ms",
+    "testSourceChanged": false,
+    "workerRunSeparately": true
+  },
+  "migrationChecks": 108,
+  "docLinks": "passed",
+  "diffCheck": "passed",
+  "testPostgresStopped": true,
+  "httpStatus": 200,
+  "workingMapsBefore": 2624,
+  "workingMapsAfter": 2624,
+  "limitations": [
+    "180 of 204 DL30 protocols in the shared descriptive archive",
+    "Patch queue processing continues; snapshot confirmed 4 of 35 new replay headers",
+    "93 earlier Valve maps have no verified replay locator",
+    "No working history, model inputs or independent cohort changes",
+    "VPS backup is local, not off-host"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-20T16:47:13.572Z",
+  "httpStatus": 200,
+  "status": "ready",
+  "archive": "ready",
+  "checkedTeam": "Xtreme Gaming",
+  "players": [
+    {
+      "playerId": "187",
+      "knownPatchMaps": 4,
+      "otherPatchMaps": 0,
+      "unknownPatchMaps": 9
+    },
+    {
+      "playerId": "108",
+      "knownPatchMaps": 4,
+      "otherPatchMaps": 0,
+      "unknownPatchMaps": 9
+    },
+    {
+      "playerId": "141",
+      "knownPatchMaps": 4,
+      "otherPatchMaps": 0,
+      "unknownPatchMaps": 9
+    },
+    {
+      "playerId": "97",
+      "knownPatchMaps": 4,
+      "otherPatchMaps": 0,
+      "unknownPatchMaps": 9
+    },
+    {
+      "playerId": "176",
+      "knownPatchMaps": 4,
+      "otherPatchMaps": 0,
+      "unknownPatchMaps": 9
+    }
+  ],
+  "testLineups": "existing confirmed lineups supplied for descriptive endpoint; no lineup changes saved"
+}

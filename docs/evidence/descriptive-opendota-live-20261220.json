@@ -1,0 +1,84 @@
+{
+  "format": "descriptive-opendota-live-v1",
+  "checkedAt": "2026-12-20T16:44:34.654Z",
+  "status": "passed",
+  "localManifestSha256": "d5ad1c8197065ef8814c6e45e916c5797ccff6c16c51ee44f379e3df536e18eb",
+  "sharedNewMaps": 35,
+  "teams": [
+    {
+      "name": "Xtreme Gaming",
+      "teamId": "317",
+      "players": [
+        {
+          "playerId": "108",
+          "knownPatchMaps": 2,
+          "otherPatchMaps": 0,
+          "unknownPatchMaps": 11
+        },
+        {
+          "playerId": "141",
+          "knownPatchMaps": 2,
+          "otherPatchMaps": 0,
+          "unknownPatchMaps": 11
+        },
+        {
+          "playerId": "176",
+          "knownPatchMaps": 2,
+          "otherPatchMaps": 0,
+          "unknownPatchMaps": 11
+        },
+        {
+          "playerId": "187",
+          "knownPatchMaps": 2,
+          "otherPatchMaps": 0,
+          "unknownPatchMaps": 11
+        },
+        {
+          "playerId": "97",
+          "knownPatchMaps": 2,
+          "otherPatchMaps": 0,
+          "unknownPatchMaps": 11
+        }
+      ]
+    },
+    {
+      "name": "1w Team",
+      "teamId": "14305",
+      "players": [
+        {
+          "playerId": "10",
+          "knownPatchMaps": 4,
+          "otherPatchMaps": 0,
+          "unknownPatchMaps": 18
+        },
+        {
+          "playerId": "132",
+          "knownPatchMaps": 4,
+          "otherPatchMaps": 0,
+          "unknownPatchMaps": 18
+        },
+        {
+          "playerId": "168",
+          "knownPatchMaps": 4,
+          "otherPatchMaps": 0,
+          "unknownPatchMaps": 18
+        },
+        {
+          "playerId": "2",
+          "knownPatchMaps": 4,
+          "otherPatchMaps": 0,
+          "unknownPatchMaps": 18
+        },
+        {
+          "playerId": "7",
+          "knownPatchMaps": 4,
+          "otherPatchMaps": 0,
+          "unknownPatchMaps": 18
+        }
+      ]
+    }
+  ],
+  "workingMapsBefore": 2624,
+  "workingMapsAfter": 2624,
+  "mapCount": 33
+}

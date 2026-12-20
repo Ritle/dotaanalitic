@@ -65,7 +65,8 @@ export function candidate(p,row,c,now){
  assert(!match.radiant_team_id||!match.dire_team_id||match.radiant_team_id!==match.dire_team_id,'team_identity_conflict');
  return {envelope,match,projection,status:'valid'};
 }
-async function applyMap(tx,p,data){
+// Reused by the original-response importer after the same candidate validation.
+export async function applyMap(tx,p,data){
  const {match:m,projection,envelope}=data;
  const prior=(await sql`SELECT id,started_at,duration_seconds,radiant_win,is_pro,ingest_state FROM matches WHERE id=${p.id} FOR UPDATE`.execute(tx)).rows[0];
  if(prior){
