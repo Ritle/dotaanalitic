@@ -1,7 +1,8 @@
 import {createHash} from 'node:crypto';
+import {registerMonitoringHistory} from './monitoring-history.js';
 import type {FastifyInstance} from 'fastify';
 import {createDatabase,sql,type Db} from '@dota/db';
-import {MonitorSnapshotSchema,MonitoringResponseSchema,type MonitoringResponse} from '../../../../../packages/contracts/dist/monitoring.js';
+import {MonitorSnapshotSchema,MonitoringResponseSchema,monitorPollOverdue,type MonitoringResponse} from '../../../../../packages/contracts/dist/monitoring.js';
 
 export async function readMonitoring(db:Db,now=new Date()):Promise<MonitoringResponse>{
  const readAt=now.toISOString();
@@ -22,10 +23,10 @@ export async function readMonitoring(db:Db,now=new Date()):Promise<MonitoringRes
     poll!==null&&Date.parse(snapshot.lastSuccessfulAt)>poll))throw Error('monitor_clock_invalid');
  return MonitoringResponseSchema.parse({status:'available',readAt,snapshot,
   publicationStale:now.getTime()-observed>180000,
-  pollOverdue:snapshot.lastPoll?.status==='closed'&&snapshot.lastPoll.editions.every(e=>e.health==='closed')?false:
-   poll===null||now.getTime()-poll>3900000});
+  pollOverdue:monitorPollOverdue(snapshot,now.getTime())});
 }
 export function registerMonitoring(app:FastifyInstance,url?:string){
+ registerMonitoringHistory(app,url);
  let pending:Promise<MonitoringResponse>|undefined;
  let previous:{at:number;value:MonitoringResponse}|undefined;
  app.get('/api/v1/monitoring',async(request,reply)=>{

@@ -23,3 +23,8 @@ export const MonitoringResponseSchema=z.discriminatedUnion('status',[
   snapshot:MonitorSnapshotSchema}),
 ]);
 export type MonitoringResponse=z.infer<typeof MonitoringResponseSchema>;
+export type MonitorSnapshot=z.infer<typeof MonitorSnapshotSchema>;
+export function monitorPollOverdue(snapshot:MonitorSnapshot,now:number){
+ if(snapshot.lastPoll?.status==='closed'&&snapshot.lastPoll.editions.every(e=>e.health==='closed'))return false;
+ return !snapshot.lastPoll||now-Date.parse(snapshot.lastPoll.checkedAt)>3900000;
+}

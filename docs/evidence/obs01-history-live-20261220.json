@@ -1,0 +1,90 @@
+{
+  "format": "obs01-monitoring-history-live-v1",
+  "checkedAt": "2026-12-20T00:39:30.263Z",
+  "scope": "Owner-only operational monitoring history. No research cohort or model changes.",
+  "deployment": {
+    "installedAt": "2026-12-20T00:32:37.489276+00:00",
+    "sqlSha256": "b1c4f2047e2c9b12d99fffa941dcd51c4a8b8fbf27ec96908010a8ac0a042f67",
+    "baseline": {
+      "id": "1",
+      "recordedAt": "2026-12-20T00:32:37.079702Z",
+      "sha256": "b03e27600ef2bd3f54dc1d4d9bbe36f398e12ec6762e40254284b44cd2e83c55"
+    },
+    "events": 1,
+    "repeatPublicationAddedEvents": 0,
+    "timer": "active"
+  },
+  "automaticPublications": {
+    "observations": {
+      "events": 1,
+      "latestStatusObservedAt": "2026-12-20T00:38:46.454483+00:00",
+      "lastHistoryObservedAt": "2026-12-20T00:32:33.615230+00:00",
+      "lastHistoryId": "1"
+    },
+    "timer": "active",
+    "sqlSha256": "b1c4f2047e2c9b12d99fffa941dcd51c4a8b8fbf27ec96908010a8ac0a042f67"
+  },
+  "authenticatedApi": {
+    "status": "available",
+    "readAt": "2026-12-20T00:39:30.263Z",
+    "items": [
+      {
+        "id": "1",
+        "observedAt": "2026-12-20T00:32:33.615230+00:00",
+        "recordedAt": "2026-12-20T00:32:37.079702Z",
+        "changes": [
+          {
+            "target": "monitor",
+            "kind": "started",
+            "previous": null,
+            "current": "ok",
+            "detail": "no_problem"
+          },
+          {
+            "target": "fissure-2027-january",
+            "kind": "started",
+            "previous": null,
+            "current": "ok",
+            "detail": "source_changed"
+          },
+          {
+            "target": "dreamleague-31",
+            "kind": "started",
+            "previous": null,
+            "current": "ok",
+            "detail": "source_changed"
+          }
+        ]
+      }
+    ],
+    "nextBeforeId": null
+  },
+  "browser": {
+    "status": "passed",
+    "url": "http://localhost:5173/monitoring",
+    "rows": 3,
+    "events": 1,
+    "source": "live_vps_saved_history"
+  },
+  "checks": {
+    "packageTests": 1146,
+    "monitoringApiIntegrationTests": 10,
+    "monitoringBrowserTests": 2,
+    "typecheck": "passed",
+    "build": "passed",
+    "offlineFrozenInstall": "passed",
+    "markdownLinks": "passed",
+    "migrationChecksums": 108,
+    "finalWebBuild": "passed_with_vite_chunk_size_warning",
+    "isolatedPostgres": {
+      "port": 55534,
+      "remainingTestDatabases": 0,
+      "stopped": true
+    }
+  },
+  "limitations": [
+    "History begins at the initial saved observation. Earlier faults were not reconstructed.",
+    "Events describe observed transitions. Faults between publications and publication outages may be unknown.",
+    "No synthetic source faults were injected on the VPS. Error and recovery branches were tested only in isolated fixtures."
+  ]
+}
