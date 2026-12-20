@@ -1,0 +1,32 @@
+{
+  "format": "descriptive-dl30-locators-qa-v1",
+  "checkedAt": "2026-12-20T17:53:04.219Z",
+  "applicationCodeChanged": false,
+  "schemaChanged": false,
+  "fullRegressionRerun": false,
+  "previousSameCodeRegression": {
+    "commit": "6db4c7579a856bb77ec0b4b8ec09c013c0b01793",
+    "uniquePackageTests": 1156,
+    "typecheck": "passed",
+    "build": "passed",
+    "note": "Prior task results, not a new run; original retries remain documented."
+  },
+  "currentChecks": {
+    "liveSourcesValidated": 93,
+    "imports": 5,
+    "idempotentRepeats": 5,
+    "addedMaps": 0,
+    "canonicalShaBeforeEqualsAfter": true,
+    "sourcePackagesReadBackAndRevalidated": 5,
+    "http": "200_ready_no_double_count",
+    "autonomousNewTargetsProcessed": 1,
+    "documentationLinks": "passed",
+    "migrationChecksums": "108_passed",
+    "gitDiffCheck": "passed"
+  },
+  "notRun": [
+    "full package regression",
+    "new PostgreSQL fixture suites",
+    "new browser suite"
+  ]
+}

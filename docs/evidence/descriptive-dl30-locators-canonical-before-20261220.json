@@ -1,0 +1,13 @@
+{
+  "format": "descriptive-locators-canonical-before-v1",
+  "checkedAt": "2026-12-20T17:41:26.345605+00:00",
+  "maps": 204,
+  "players": 2040,
+  "canonicalSha256": "23f0337c4208bdf8cf98c7d17c0222281116ea308aa4a184d45bf682865b3312",
+  "patchExcludedBecauseAutomatic": true,
+  "code": {
+    "opendota.mjs": "a95df9ca3609cee06f6a6fa38d781b51997de0183b8d6c98b989b7e72a8b5e61",
+    "opendota-import.mjs": "5751465017cac7abb4ba99b3a9db687ace9ce0165abb488181d8138d9decde48",
+    "feed.mjs": "650c040606da8dfed164e29394cb98f51d379dbc3f5d22c309a17728d6d7236e"
+  }
+}

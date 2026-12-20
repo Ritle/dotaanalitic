@@ -1,0 +1,188 @@
+{
+  "format": "descriptive-dl30-locators-deployment-v1",
+  "checkedAt": "2026-12-20T17:47:00.508357+00:00",
+  "sourceIndexSha256": "1735782662a66de9f1e414abef04f9aed7e6f5b8f103cae8852d59f1c7779f7e",
+  "batches": [
+    {
+      "batch": "batch-01",
+      "first": {
+        "format": "descriptive-opendota-import-v1",
+        "checkedAt": "2026-12-20T17:46:43.964Z",
+        "sha256": "07a50a2e2473ae4571e866ded5d8a9dfa0ac64edfb2c9b4e143623dd724ff9a0",
+        "leagueId": "20635",
+        "maps": 20,
+        "summaryMaps": 204,
+        "imported": 0,
+        "existing": 20,
+        "queued": 20,
+        "providerRequests": 0,
+        "workingHistoryChanged": false,
+        "researchChanged": false
+      },
+      "repeat": {
+        "format": "descriptive-opendota-import-v1",
+        "checkedAt": "2026-12-20T17:46:45.704Z",
+        "sha256": "07a50a2e2473ae4571e866ded5d8a9dfa0ac64edfb2c9b4e143623dd724ff9a0",
+        "leagueId": "20635",
+        "maps": 20,
+        "summaryMaps": 204,
+        "imported": 0,
+        "existing": 20,
+        "queued": 0,
+        "providerRequests": 0,
+        "workingHistoryChanged": false,
+        "researchChanged": false
+      },
+      "manifestSha256": "4f8215f2b572f20939c298cd21acef5a3907325fa435064ba7cbd9f9a621dfbb"
+    },
+    {
+      "batch": "batch-02",
+      "first": {
+        "format": "descriptive-opendota-import-v1",
+        "checkedAt": "2026-12-20T17:46:47.896Z",
+        "sha256": "50b698f1b5436860a208a0b2d3b35bfd336035253e6f4c72d9dba768b3e03fe2",
+        "leagueId": "20635",
+        "maps": 20,
+        "summaryMaps": 204,
+        "imported": 0,
+        "existing": 20,
+        "queued": 20,
+        "providerRequests": 0,
+        "workingHistoryChanged": false,
+        "researchChanged": false
+      },
+      "repeat": {
+        "format": "descriptive-opendota-import-v1",
+        "checkedAt": "2026-12-20T17:46:49.440Z",
+        "sha256": "50b698f1b5436860a208a0b2d3b35bfd336035253e6f4c72d9dba768b3e03fe2",
+        "leagueId": "20635",
+        "maps": 20,
+        "summaryMaps": 204,
+        "imported": 0,
+        "existing": 20,
+        "queued": 0,
+        "providerRequests": 0,
+        "workingHistoryChanged": false,
+        "researchChanged": false
+      },
+      "manifestSha256": "44b30a21cc7fb52ec5c5f0a8ccb83c3d93c206010caf4fa67477065ba9adc5d5"
+    },
+    {
+      "batch": "batch-03",
+      "first": {
+        "format": "descriptive-opendota-import-v1",
+        "checkedAt": "2026-12-20T17:46:51.193Z",
+        "sha256": "7f37588a2d6f3111133a9257b24caeda2eca1fee9c29b06bbaf9eb8c69c84d01",
+        "leagueId": "20635",
+        "maps": 20,
+        "summaryMaps": 204,
+        "imported": 0,
+        "existing": 20,
+        "queued": 20,
+        "providerRequests": 0,
+        "workingHistoryChanged": false,
+        "researchChanged": false
+      },
+      "repeat": {
+        "format": "descriptive-opendota-import-v1",
+        "checkedAt": "2026-12-20T17:46:52.827Z",
+        "sha256": "7f37588a2d6f3111133a9257b24caeda2eca1fee9c29b06bbaf9eb8c69c84d01",
+        "leagueId": "20635",
+        "maps": 20,
+        "summaryMaps": 204,
+        "imported": 0,
+        "existing": 20,
+        "queued": 0,
+        "providerRequests": 0,
+        "workingHistoryChanged": false,
+        "researchChanged": false
+      },
+      "manifestSha256": "845d13510cc100d6ad0f330ba32a3c0ce709e5637391dbe19593632b23ec6a14"
+    },
+    {
+      "batch": "batch-04",
+      "first": {
+        "format": "descriptive-opendota-import-v1",
+        "checkedAt": "2026-12-20T17:46:54.586Z",
+        "sha256": "15a382c3d83dc1a9e7d0556667a6dc00cebeb35dfd099aefb70e085f22f4c9f4",
+        "leagueId": "20635",
+        "maps": 20,
+        "summaryMaps": 204,
+        "imported": 0,
+        "existing": 20,
+        "queued": 20,
+        "providerRequests": 0,
+        "workingHistoryChanged": false,
+        "researchChanged": false
+      },
+      "repeat": {
+        "format": "descriptive-opendota-import-v1",
+        "checkedAt": "2026-12-20T17:46:56.298Z",
+        "sha256": "15a382c3d83dc1a9e7d0556667a6dc00cebeb35dfd099aefb70e085f22f4c9f4",
+        "leagueId": "20635",
+        "maps": 20,
+        "summaryMaps": 204,
+        "imported": 0,
+        "existing": 20,
+        "queued": 0,
+        "providerRequests": 0,
+        "workingHistoryChanged": false,
+        "researchChanged": false
+      },
+      "manifestSha256": "7106d17a9db39e958f3da26569d85169cad2b92865a5542af2a7298fa96739b8"
+    },
+    {
+      "batch": "batch-05",
+      "first": {
+        "format": "descriptive-opendota-import-v1",
+        "checkedAt": "2026-12-20T17:46:58.079Z",
+        "sha256": "846dfc6c4d59c22003db582ae0b7afcc1fd68b3f67e00593374f7de844b651e8",
+        "leagueId": "20635",
+        "maps": 13,
+        "summaryMaps": 204,
+        "imported": 0,
+        "existing": 13,
+        "queued": 13,
+        "providerRequests": 0,
+        "workingHistoryChanged": false,
+        "researchChanged": false
+      },
+      "repeat": {
+        "format": "descriptive-opendota-import-v1",
+        "checkedAt": "2026-12-20T17:46:59.807Z",
+        "sha256": "846dfc6c4d59c22003db582ae0b7afcc1fd68b3f67e00593374f7de844b651e8",
+        "leagueId": "20635",
+        "maps": 13,
+        "summaryMaps": 204,
+        "imported": 0,
+        "existing": 13,
+        "queued": 0,
+        "providerRequests": 0,
+        "workingHistoryChanged": false,
+        "researchChanged": false
+      },
+      "manifestSha256": "262fc2f6cd46d8cbedc16abd6e58505caa715f162cd55ed93543452c5b289640"
+    }
+  ],
+  "addedMaps": 0,
+  "addedLocators": 93,
+  "coverage": {
+    "maps": 204,
+    "players": 2040,
+    "locators": 204,
+    "opendotaReceipts": 204,
+    "patches": 106
+  },
+  "canonicalBeforeSha256": "23f0337c4208bdf8cf98c7d17c0222281116ea308aa4a184d45bf682865b3312",
+  "canonicalAfterSha256": "23f0337c4208bdf8cf98c7d17c0222281116ea308aa4a184d45bf682865b3312",
+  "timers": [
+    "active",
+    "active"
+  ],
+  "codeChanged": false,
+  "schemaChanged": false,
+  "atomicPerBatch": true,
+  "backup": "/var/lib/dota-descriptive-bootstrap/opendota-dl30-locators93-20261220/before.dump",
+  "researchChanged": false,
+  "manualWorkerStart": false
+}

@@ -1,0 +1,44 @@
+{
+  "format": "descriptive-dl30-locators-readback-v1",
+  "checkedAt": "2026-12-20T17:48:07.901Z",
+  "sourceIndexSha256": "1735782662a66de9f1e414abef04f9aed7e6f5b8f103cae8852d59f1c7779f7e",
+  "batches": [
+    {
+      "name": "batch-01",
+      "maps": 20,
+      "gzipSha256": "2037eed6a5d21588dd89df7e0dd537989b960b8dcdc8de9f5722d68fa136737c",
+      "rawSha256": "07a50a2e2473ae4571e866ded5d8a9dfa0ac64edfb2c9b4e143623dd724ff9a0",
+      "manifestSha256": "4f8215f2b572f20939c298cd21acef5a3907325fa435064ba7cbd9f9a621dfbb"
+    },
+    {
+      "name": "batch-02",
+      "maps": 20,
+      "gzipSha256": "d3fe74c79a8f577889d53ee6901e56ca1fe5594f8899e244ba55dc1332f4b35a",
+      "rawSha256": "50b698f1b5436860a208a0b2d3b35bfd336035253e6f4c72d9dba768b3e03fe2",
+      "manifestSha256": "44b30a21cc7fb52ec5c5f0a8ccb83c3d93c206010caf4fa67477065ba9adc5d5"
+    },
+    {
+      "name": "batch-03",
+      "maps": 20,
+      "gzipSha256": "dd01a0d3c48bfbdc74dc18bfada0dd8c3d29ce4fa16ea057f7052806b282d45d",
+      "rawSha256": "7f37588a2d6f3111133a9257b24caeda2eca1fee9c29b06bbaf9eb8c69c84d01",
+      "manifestSha256": "845d13510cc100d6ad0f330ba32a3c0ce709e5637391dbe19593632b23ec6a14"
+    },
+    {
+      "name": "batch-04",
+      "maps": 20,
+      "gzipSha256": "eaf90db6d7f1eda6f40d288815e2f2e6a9b10acb1f99005f794caa79a53aee6f",
+      "rawSha256": "15a382c3d83dc1a9e7d0556667a6dc00cebeb35dfd099aefb70e085f22f4c9f4",
+      "manifestSha256": "7106d17a9db39e958f3da26569d85169cad2b92865a5542af2a7298fa96739b8"
+    },
+    {
+      "name": "batch-05",
+      "maps": 13,
+      "gzipSha256": "70c771c43e9f100f4c8d0f6d5629d9219265a2f0e454397d1c300681e7752247",
+      "rawSha256": "846dfc6c4d59c22003db582ae0b7afcc1fd68b3f67e00593374f7de844b651e8",
+      "manifestSha256": "262fc2f6cd46d8cbedc16abd6e58505caa715f162cd55ed93543452c5b289640"
+    }
+  ],
+  "maps": 93,
+  "status": "verified_operator_readback"
+}

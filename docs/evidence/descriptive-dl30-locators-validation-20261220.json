@@ -1,0 +1,672 @@
+{
+  "format": "descriptive-dl30-locators-validation-v1",
+  "checkedAt": "2026-12-20T17:45:52.404Z",
+  "targets": 93,
+  "validated": 93,
+  "providerRequests": 93,
+  "repeatedRequests": 0,
+  "batches": 5,
+  "sourceBytes": 36635974,
+  "compressedBytes": 6652052,
+  "workingMapsBefore": 2624,
+  "workingMapsAfter": 2624,
+  "cacheSearch": {
+    "filenameCount": 36777,
+    "rawCandidates": 5,
+    "usableWithSourceMetadata": 0
+  },
+  "results": [
+    {
+      "id": "9114258304",
+      "status": "validated_locator",
+      "sourceSha256": "0dbe8c556043b10263b13cdbce03db5ddea3f0016ddef43417bcd79d2eb19ae5",
+      "payloadSha256": "107df58bba014f726ee9c75955842c5bdaa046fbefc8585ff8f0e598f7434bf1",
+      "fetchedAt": "2026-12-20T17:40:53.288Z"
+    },
+    {
+      "id": "9114349973",
+      "status": "validated_locator",
+      "sourceSha256": "18f70d83ba16a1cd7764634ae630f2f2197f8e42936bc7cbd34101477c12d136",
+      "payloadSha256": "b86a353519e68f7a42db04309a41390c324c015d3d16558a9f21375a0f3c0c2f",
+      "fetchedAt": "2026-12-20T17:40:56.527Z"
+    },
+    {
+      "id": "9114444607",
+      "status": "validated_locator",
+      "sourceSha256": "94da6599b09dc4d12cab3cd5eae56666224963c37914c5ff3a234dc051da7e53",
+      "payloadSha256": "35f8a8a53606d32cc9d02a98f4860012f519741306c661457e479af1d76fbddf",
+      "fetchedAt": "2026-12-20T17:40:59.862Z"
+    },
+    {
+      "id": "9114697091",
+      "status": "validated_locator",
+      "sourceSha256": "75b22b62b189c24fb58706f38beabd4d9fae9c922c61cc3fc320fa419e5263cf",
+      "payloadSha256": "7cc51a7e76c7c821f8d405d53641423bcba0c6dbd5371a8c719d91c28ded2b58",
+      "fetchedAt": "2026-12-20T17:41:02.458Z"
+    },
+    {
+      "id": "9114810645",
+      "status": "validated_locator",
+      "sourceSha256": "8b7ac751afc9fe97798b4f9bcfce361c8d170a367fc5fa611f029acadc0c652b",
+      "payloadSha256": "99b51f48c26d81a864e42c5dea318255dc9e51952ab5de8d1f502bd107587d19",
+      "fetchedAt": "2026-12-20T17:41:05.068Z"
+    },
+    {
+      "id": "9118184445",
+      "status": "validated_locator",
+      "sourceSha256": "b636cd24e4ca6d74bf21ba290f70c0b6950b563205510a2458e0cc26dd25a722",
+      "payloadSha256": "40c73d6df788a629aeb83616d5e3ead1e833e939ecac1fc156eafbdc85e15d39",
+      "fetchedAt": "2026-12-20T17:41:08.243Z"
+    },
+    {
+      "id": "9118184538",
+      "status": "validated_locator",
+      "sourceSha256": "9d7eea0457bf4990de28daed93878357dde5becff7eae92124cceca55f3aea85",
+      "payloadSha256": "1ac62d01b6f9df96b61c72705d340730907a584c0b2e3e2596538d5b5e5d396f",
+      "fetchedAt": "2026-12-20T17:41:11.236Z"
+    },
+    {
+      "id": "9118184652",
+      "status": "validated_locator",
+      "sourceSha256": "338fdc7779100672ea946cb71a9d4147b53610b2a23e1664dca430fbbc44b131",
+      "payloadSha256": "2367024e293c5167a65633edc15c31e9150cbe81c52a04ebf7600826a8f65acc",
+      "fetchedAt": "2026-12-20T17:41:14.196Z"
+    },
+    {
+      "id": "9118184710",
+      "status": "validated_locator",
+      "sourceSha256": "68c57a78d23f6d279c4b68a3028ff96a6363147a1b5f9de012f6de3fb9fc0a2c",
+      "payloadSha256": "597c5e14b45d484fc277d128a3a37c53cc2893299a273f59582ff085e6abf2ab",
+      "fetchedAt": "2026-12-20T17:41:17.648Z"
+    },
+    {
+      "id": "9118265679",
+      "status": "validated_locator",
+      "sourceSha256": "aa45e1cb50198c8b66684c185a2c13b17b68bb0ae8e7f21c037c2be319f5a2e4",
+      "payloadSha256": "7f221f19bffc3256029b471848f23e2461da8ab6453aa5d8f639002f2f767791",
+      "fetchedAt": "2026-12-20T17:41:20.796Z"
+    },
+    {
+      "id": "9118299600",
+      "status": "validated_locator",
+      "sourceSha256": "2ca7adc00bb78d1008f99b50ea14666e4cac48d265934be0c6e0dd301cb1de6a",
+      "payloadSha256": "5b030a3487652e2eaf346b98e0999c589490e8dfe8753743d19893f277421dba",
+      "fetchedAt": "2026-12-20T17:41:24.128Z"
+    },
+    {
+      "id": "9118311456",
+      "status": "validated_locator",
+      "sourceSha256": "ba108db93cf2a3a3f35c4c7520419b128e98c898e79f357ad6f068b202910828",
+      "payloadSha256": "02332704b529ec897aedace2233427c292a8b0479b90660644f4f7f77e94401a",
+      "fetchedAt": "2026-12-20T17:41:27.679Z"
+    },
+    {
+      "id": "9118357346",
+      "status": "validated_locator",
+      "sourceSha256": "d8970e585b63bc0211b2f295f73504595d342197fef5a843aa49420a828aef91",
+      "payloadSha256": "1856d88d14142f36937bd627b7be3975bb93b0854fc3a7da4713c67ad283fad9",
+      "fetchedAt": "2026-12-20T17:41:30.977Z"
+    },
+    {
+      "id": "9118472112",
+      "status": "validated_locator",
+      "sourceSha256": "7175597907313b6f69b101cd7bdd530c2646c8a366921161c10e77506d7de58e",
+      "payloadSha256": "f1aff6135a038950c898339c46543f2d7b39261bcbf191161f36417ef379d250",
+      "fetchedAt": "2026-12-20T17:41:34.385Z"
+    },
+    {
+      "id": "9118648188",
+      "status": "validated_locator",
+      "sourceSha256": "c9fa5c5ff3d47aa7ad24565b0f5ad0d145e2626971c708d7370ee8d527f83441",
+      "payloadSha256": "b8d5dd4cec18f60c244822cd4f9bceabed28f9448d07f2b5613a69b6c167c968",
+      "fetchedAt": "2026-12-20T17:41:37.772Z"
+    },
+    {
+      "id": "9118648427",
+      "status": "validated_locator",
+      "sourceSha256": "ce45779415b7fa867517c83ae9ea6b99e71d6138f7e1eb1b677dd43f0a4d1ade",
+      "payloadSha256": "19d832ecf03719b7381e3633f81e83b05ec7515b0dce93674b04e0e8dc64f180",
+      "fetchedAt": "2026-12-20T17:41:41.214Z"
+    },
+    {
+      "id": "9118649656",
+      "status": "validated_locator",
+      "sourceSha256": "828dde2e83b65d82166e541962a202551deeac8e7e97a7e24b18f73484abe13a",
+      "payloadSha256": "456ee3e6216123e4039f1267f8652f9fd6fcf4ec3a26388368158353dc368232",
+      "fetchedAt": "2026-12-20T17:41:44.377Z"
+    },
+    {
+      "id": "9118686009",
+      "status": "validated_locator",
+      "sourceSha256": "5a848e9b4e61251fe5807244034819cb91cbd41242a21ed9ce3dd31d5020f399",
+      "payloadSha256": "6506ca04eb752ab203cf34a3741a8e948de537e5966b5379e18c2f856794efe8",
+      "fetchedAt": "2026-12-20T17:41:47.526Z"
+    },
+    {
+      "id": "9118837190",
+      "status": "validated_locator",
+      "sourceSha256": "ad38f40671ed094ab5b94493897672355c83d05c1cc517ded1549b473d49ff04",
+      "payloadSha256": "7e1a79a15d72e9774b755f3ee4aa2a36d37c84dd14e418b0afaaca0845e90d74",
+      "fetchedAt": "2026-12-20T17:41:50.823Z"
+    },
+    {
+      "id": "9118862186",
+      "status": "validated_locator",
+      "sourceSha256": "91ce794c9f281aef30b9534ca5a1d1276f4ebf350b8a8928e63de2cfa8beb777",
+      "payloadSha256": "41f3ef59381352e76f8c6f693124dbb8a674023444e86a778b416159acd8a6bb",
+      "fetchedAt": "2026-12-20T17:41:53.936Z"
+    },
+    {
+      "id": "9118884117",
+      "status": "validated_locator",
+      "sourceSha256": "3cc49c65b962e133253055641e5630a82bd648609b24227d67bc9444fd68e708",
+      "payloadSha256": "27f8c5a95f82136929aec790789382bc3d9bb1464bd0f78c9703c1cedbb29d20",
+      "fetchedAt": "2026-12-20T17:41:57.252Z"
+    },
+    {
+      "id": "9118906191",
+      "status": "validated_locator",
+      "sourceSha256": "38045f3295db3b7f0d0aadff7ab5149ec5d39139b9aa88858cb07d8dfcee3c5a",
+      "payloadSha256": "1e8d947afa9bfc45bdc9cb0141c6ef36355b00c741865969ad88e62484c28cd3",
+      "fetchedAt": "2026-12-20T17:42:00.840Z"
+    },
+    {
+      "id": "9119085364",
+      "status": "validated_locator",
+      "sourceSha256": "e912a5210b41001e07e610b6c96e59d353a6a621ffec1124388a09c13b66d1b1",
+      "payloadSha256": "5947a885f6af766b59ded88ba19cae2dee213f1b6f52399690e90195e6be6641",
+      "fetchedAt": "2026-12-20T17:42:03.819Z"
+    },
+    {
+      "id": "9119213177",
+      "status": "validated_locator",
+      "sourceSha256": "cde7d6f1c10ad87ec3c631db45149038a508f47b64067b973f14e9dea98c4571",
+      "payloadSha256": "ef69b8197f74251d8974b9d9e970397dada0b5740ef8e46c0fc77c377657bd86",
+      "fetchedAt": "2026-12-20T17:42:07.388Z"
+    },
+    {
+      "id": "9119213444",
+      "status": "validated_locator",
+      "sourceSha256": "2add8d38d4688fff581203b988ca224c189d331dee2069466ce10fdd1beff31d",
+      "payloadSha256": "aba9e54b3a699630516c030364c0a13b6133eada956a408585db73026b446d73",
+      "fetchedAt": "2026-12-20T17:42:10.459Z"
+    },
+    {
+      "id": "9119213817",
+      "status": "validated_locator",
+      "sourceSha256": "ca53c2bc9f8942efe98ce0efdea4a20c586c4e4754507fa2e9731c3342de66ab",
+      "payloadSha256": "e770a200eeda552945e02af792d2836a680e793b86ad1452104e67b2d9ffbcb3",
+      "fetchedAt": "2026-12-20T17:42:13.932Z"
+    },
+    {
+      "id": "9119299975",
+      "status": "validated_locator",
+      "sourceSha256": "46f6091faafd89cc91a54b1ec88e0abe9b8f795d3b11e2a95d27041c24254403",
+      "payloadSha256": "5f8dc73546dece34be1f57a02b25bad00307fb61cd6f945580f8a22074dc9516",
+      "fetchedAt": "2026-12-20T17:42:17.063Z"
+    },
+    {
+      "id": "9119366071",
+      "status": "validated_locator",
+      "sourceSha256": "c42eee82a12369c76e671bdf53cfb517ac1a35cdc178ba943763c491b0099089",
+      "payloadSha256": "3a427905c8a86ee7e8dd791ae82e662a134be8b018e941c7d39e0ae6925285a0",
+      "fetchedAt": "2026-12-20T17:42:20.454Z"
+    },
+    {
+      "id": "9119375001",
+      "status": "validated_locator",
+      "sourceSha256": "0da8e024c48351f7fb09f270f732662931e5a60df7fe760c1605984c91959766",
+      "payloadSha256": "d23239c5cc741951f8b32ad2595848f1ebc7ac13efd573899267536497c536e1",
+      "fetchedAt": "2026-12-20T17:42:24.051Z"
+    },
+    {
+      "id": "9119432176",
+      "status": "validated_locator",
+      "sourceSha256": "3106d54fec633352d0785259a124466bd4fd94a4cbc7ec7bfcde9c361837c3a1",
+      "payloadSha256": "6a7506eb3a050419389e37939d5e10521818b08add59ec4c98f3f34c804fb1ce",
+      "fetchedAt": "2026-12-20T17:42:27.663Z"
+    },
+    {
+      "id": "9119470157",
+      "status": "validated_locator",
+      "sourceSha256": "07016f1a02e0782d7402702bd899886b3890cf9413f1fa3edaab90d91372c285",
+      "payloadSha256": "10b81eb73b7b0581f9e254b9c4570238cb376c8728f029b7c940a00f63b1cd15",
+      "fetchedAt": "2026-12-20T17:42:30.698Z"
+    },
+    {
+      "id": "9119518629",
+      "status": "validated_locator",
+      "sourceSha256": "397538a5e777729bbee1dc3c168414d115ff0ced609134ba54a30a62dc304826",
+      "payloadSha256": "fd72666e64abaa4ed085e974a54d00b27ba92e5078445d641cb8191230d6da9f",
+      "fetchedAt": "2026-12-20T17:42:34.266Z"
+    },
+    {
+      "id": "9119555124",
+      "status": "validated_locator",
+      "sourceSha256": "27b058aef93a09528a9191dd5855eb3edf89b43033186581714e530c29e90e58",
+      "payloadSha256": "4f1b08e7a041379acac4179b90d410fb1496aaeadb41562f98625ab5ad5feb86",
+      "fetchedAt": "2026-12-20T17:42:37.953Z"
+    },
+    {
+      "id": "9119576104",
+      "status": "validated_locator",
+      "sourceSha256": "7f7022aece03f483b4ed60dc10c76c3fadb67aca56b90ed055bf0b8c1c1eb7f6",
+      "payloadSha256": "5d000e94f0bda7b6673d9617b2ade603d53dbfa7743de5292cdf1f3616d270e8",
+      "fetchedAt": "2026-12-20T17:42:41.094Z"
+    },
+    {
+      "id": "9120812418",
+      "status": "validated_locator",
+      "sourceSha256": "5a31f2383066c15d9c5b70c98f99af4662f25c934883df2f91f87eb67b8f446e",
+      "payloadSha256": "262a49a0fcb235d6ba886609df4ad2b69983c9eb6e1ef35c627af2b9383b5555",
+      "fetchedAt": "2026-12-20T17:42:44.350Z"
+    },
+    {
+      "id": "9120812504",
+      "status": "validated_locator",
+      "sourceSha256": "29602689c8149bf737100cbf29efc9548659e3ca0e296cc94fabcf28061c6d55",
+      "payloadSha256": "7355feaefdfa8c5b9ea08022b55d97d184cac49e7070b474196634b459c22ff2",
+      "fetchedAt": "2026-12-20T17:42:47.653Z"
+    },
+    {
+      "id": "9120812635",
+      "status": "validated_locator",
+      "sourceSha256": "c3c9d844070d2aef3411efc84478f1d8958c0239404b3472d4e9987c1fa0afef",
+      "payloadSha256": "6f9ed2fa5bc55aedc3c7204100ccfa538b81831d7f49408358714997fb4e1ccc",
+      "fetchedAt": "2026-12-20T17:42:51.128Z"
+    },
+    {
+      "id": "9120813491",
+      "status": "validated_locator",
+      "sourceSha256": "3d4108b198a8ab688342e66aeb55d830d0e5fa6a968d6d02b37bb542f858e73a",
+      "payloadSha256": "91bc4ebac3f3092acadb238cbeb7a3aefc3499fc491e75701b8cb02d329aaf8e",
+      "fetchedAt": "2026-12-20T17:42:55.730Z"
+    },
+    {
+      "id": "9120913682",
+      "status": "validated_locator",
+      "sourceSha256": "1408a675f6a3f67d3015c117713d2b8a046203c7888078b1f4173c6e2185b700",
+      "payloadSha256": "d9a5c9f8e86cc7803e3665f09b72dee76386bf6fd35b83d368091a0cfaeb20d2",
+      "fetchedAt": "2026-12-20T17:42:58.957Z"
+    },
+    {
+      "id": "9120941168",
+      "status": "validated_locator",
+      "sourceSha256": "fd55f673d3fb46f0a52be8576e136cd09605483069e5e04041a5d0640106d67a",
+      "payloadSha256": "87d38223b5e20742021a316572eacafa3a7163e191d12ad622607ffdd78d9498",
+      "fetchedAt": "2026-12-20T17:43:02.227Z"
+    },
+    {
+      "id": "9120942401",
+      "status": "validated_locator",
+      "sourceSha256": "5a0a0cfad3453df2740b5a45eb9f1687a774509996f50cd84287921acc7408e2",
+      "payloadSha256": "649ae7eb10955972382eb43b9df660a1271cb189c44d852bd757bad8b0cc3071",
+      "fetchedAt": "2026-12-20T17:43:05.860Z"
+    },
+    {
+      "id": "9120960064",
+      "status": "validated_locator",
+      "sourceSha256": "1b77d3effb273b2669a33ca973bee5c5a98bf98eeccc4b6dc3e5b84293fc4ffd",
+      "payloadSha256": "1c82d51591eb86ed881fa6c232c186b5558a0a6db7f4a62745e85aa830990bea",
+      "fetchedAt": "2026-12-20T17:43:09.535Z"
+    },
+    {
+      "id": "9121322664",
+      "status": "validated_locator",
+      "sourceSha256": "22e9944987a8b9dadc93ee6a18af7a700e86a24bc6c593774bfe7f01658af64b",
+      "payloadSha256": "eaa9cba2abeb15997ebc445c528de3bf0862e00e0fc8e5c06eb6d96e672618ea",
+      "fetchedAt": "2026-12-20T17:43:12.651Z"
+    },
+    {
+      "id": "9121322975",
+      "status": "validated_locator",
+      "sourceSha256": "f774aeeb50b8a5827988d9ba615794b2a283e3f7f4541da0e184d02d14c8fec8",
+      "payloadSha256": "2d7e7262743dbc57d572cafc420e1774ef134a462c3f85055680b6decff4bfc5",
+      "fetchedAt": "2026-12-20T17:43:15.951Z"
+    },
+    {
+      "id": "9121322976",
+      "status": "validated_locator",
+      "sourceSha256": "f87c36912e9d15d7fc39491f06327ba01fb600d3e751d2605fbe5035c2a9d892",
+      "payloadSha256": "ae241e4bfbc9f73792d4ff7eb09afa9aea39bea63f34072b5652a97c5e56a067",
+      "fetchedAt": "2026-12-20T17:43:19.029Z"
+    },
+    {
+      "id": "9121340376",
+      "status": "validated_locator",
+      "sourceSha256": "3713410382e78792bf658d4ed390a9077a5bc332d9a59728607ef275f0f2d5e8",
+      "payloadSha256": "e134453bf8821f0fc1622b06f748587455cb5b00ba1bb7514b0ab9688e690fb5",
+      "fetchedAt": "2026-12-20T17:43:22.233Z"
+    },
+    {
+      "id": "9121486681",
+      "status": "validated_locator",
+      "sourceSha256": "e716ae51f6c14727de376eba66ff615a83b945ce9ace7549f1ac273807b7625e",
+      "payloadSha256": "eb3ea7853e239fa81ad7717aeea67bd886026b93876e5e63b5a7ff46be300c1b",
+      "fetchedAt": "2026-12-20T17:43:25.582Z"
+    },
+    {
+      "id": "9121518392",
+      "status": "validated_locator",
+      "sourceSha256": "06aa74de69765618f8d358791d713d7c398d4830e69f8fd2419a6c785265a523",
+      "payloadSha256": "1a563bd3274dce0beed1ce5b76b34034978e24226aaf9b1b399bff4c1d25b0bf",
+      "fetchedAt": "2026-12-20T17:43:28.593Z"
+    },
+    {
+      "id": "9121541568",
+      "status": "validated_locator",
+      "sourceSha256": "5fa2465818d2a8fdf3b553c932d41025bb30543f588bfc9ee5ebed0d7c9d3eda",
+      "payloadSha256": "bc7e9b544cd7c4fb07fd4718acbf803b66ec51b3f3e80c62cb7b136fcf81cc6d",
+      "fetchedAt": "2026-12-20T17:43:31.673Z"
+    },
+    {
+      "id": "9121640585",
+      "status": "validated_locator",
+      "sourceSha256": "b08905cb02589da3547701778b0af56cf65d61c04baf99a5cb6d2aa32588db1b",
+      "payloadSha256": "78e3dea5cacfb1cfc4a817939cdc52b718428824cccdc388b87e221c058e35e7",
+      "fetchedAt": "2026-12-20T17:43:35.247Z"
+    },
+    {
+      "id": "9121705853",
+      "status": "validated_locator",
+      "sourceSha256": "ef68bcb2a88b6bf4ab76fb1ac3af966376180beff1ea8d88432231af4bd8bf3c",
+      "payloadSha256": "b4340ceb2cc6127c4f816d58f85c3cec00dcbf819b7cfbdba0a1839a7384d0cc",
+      "fetchedAt": "2026-12-20T17:43:38.406Z"
+    },
+    {
+      "id": "9121880935",
+      "status": "validated_locator",
+      "sourceSha256": "abb3a13c9ebb46cc47c23acf820f60bae1642cef3f8f2c611b6769163fff30df",
+      "payloadSha256": "e67ff72e6edab832b3bb424b5aae3036c39732e52b9fdc2e10ce901a2f640837",
+      "fetchedAt": "2026-12-20T17:43:41.748Z"
+    },
+    {
+      "id": "9121896770",
+      "status": "validated_locator",
+      "sourceSha256": "bb7f95c1577917d2b20f998150116a1c70d90c5426be1a92859f3aca1222cc5e",
+      "payloadSha256": "1f4ebb5b5dea5f5a96f3b1cf7cfea8676107b6de802891f70a98d77515d5bf5e",
+      "fetchedAt": "2026-12-20T17:43:44.767Z"
+    },
+    {
+      "id": "9121915142",
+      "status": "validated_locator",
+      "sourceSha256": "8a04b24581b601aa35cb6dd93358c4ab24bce3277ccd61c586bda4a90959be99",
+      "payloadSha256": "850836ca5932ed49fd74a385995580b28251e001e6245ef7f03dcb0b93f7b08d",
+      "fetchedAt": "2026-12-20T17:43:47.814Z"
+    },
+    {
+      "id": "9122045301",
+      "status": "validated_locator",
+      "sourceSha256": "20c39eb4c4a7b8062bfef09f2ce2d8b7458e3d7bda844224d2d47df00ba18176",
+      "payloadSha256": "c0933a10a8f97efdb4b33978625d4a3ebd66e43a1ae2dd912d78e35bae0f287c",
+      "fetchedAt": "2026-12-20T17:43:51.014Z"
+    },
+    {
+      "id": "9122056021",
+      "status": "validated_locator",
+      "sourceSha256": "d96b30ca6ce0f07a69f7611047d66a47c77c5678c29a6ace3f4710237311286e",
+      "payloadSha256": "eacf68b0794426cdf9d27d92b286d490628ed266ac44457bcc1a016b23ad0658",
+      "fetchedAt": "2026-12-20T17:43:53.994Z"
+    },
+    {
+      "id": "9122066577",
+      "status": "validated_locator",
+      "sourceSha256": "6e4aa91040f7d70230312c8076ea73d8c70fa49224faa1d162e415f2de29c598",
+      "payloadSha256": "e120e503da77d04b5490913bf979ea39434b678580f2f4351e123b45a548d11d",
+      "fetchedAt": "2026-12-20T17:43:57.074Z"
+    },
+    {
+      "id": "9122108137",
+      "status": "validated_locator",
+      "sourceSha256": "a129a6fb364c0ef4350c2106362feea77aa916ac7d002cf6f2428e4bb2b83f83",
+      "payloadSha256": "9261dcd62c966bc40535cceb8dddef6599e3ee97ecad952a2f908ce8dd303553",
+      "fetchedAt": "2026-12-20T17:44:00.134Z"
+    },
+    {
+      "id": "9122219234",
+      "status": "validated_locator",
+      "sourceSha256": "efc96eb5994bafe4864b42fe9df52c62876cbc0bc2beb2a34b7ae8bb2cc7ddd6",
+      "payloadSha256": "882924c58a5403c05dec31c5c033cc8c59410eba8ce684c52c44e2f5110d8eb8",
+      "fetchedAt": "2026-12-20T17:44:03.231Z"
+    },
+    {
+      "id": "9122239289",
+      "status": "validated_locator",
+      "sourceSha256": "01331966198288c89a21724d95bd3fc34fed36b47e6988741fec9b38a1a31061",
+      "payloadSha256": "64c9dc216df27a38fac0dc8e656f127203e81d93231e94b2b604f2a3bec148d8",
+      "fetchedAt": "2026-12-20T17:44:06.225Z"
+    },
+    {
+      "id": "9122288355",
+      "status": "validated_locator",
+      "sourceSha256": "0d2c8775f8a1668a7c9349d142d31431fd3aa3b896e3543d66a90f17533680ef",
+      "payloadSha256": "23e7b92b0e919092044179d25560afe962ce7dffa1890d6e131aa94cecc18b0a",
+      "fetchedAt": "2026-12-20T17:44:09.182Z"
+    },
+    {
+      "id": "9123503564",
+      "status": "validated_locator",
+      "sourceSha256": "b42c54bb021cafc455bcf4b1782b59ebf4b46730c406249e17f0f53b6d865b34",
+      "payloadSha256": "65c6b125505a480e3770b77328b626a1e2b77a04e02271110b20de165bc7f979",
+      "fetchedAt": "2026-12-20T17:44:12.604Z"
+    },
+    {
+      "id": "9123503590",
+      "status": "validated_locator",
+      "sourceSha256": "65a0fca5a90c1472ef67979605235abee78250b7fb11be2584e0434bd45700e5",
+      "payloadSha256": "20ce7fae1980339eb4d2be0e68089d6c32c963a95ec9532e89b2981fe3f372c2",
+      "fetchedAt": "2026-12-20T17:44:15.977Z"
+    },
+    {
+      "id": "9123503618",
+      "status": "validated_locator",
+      "sourceSha256": "a29b2589bc42735182f4ab845b8fd16510ec1661fdb186c8ec8b1ccae291c8ff",
+      "payloadSha256": "2c923ff8b2bd451902aa52019f319154f44b31bdabe6258864ad3a4d9236fd7e",
+      "fetchedAt": "2026-12-20T17:44:18.909Z"
+    },
+    {
+      "id": "9123503686",
+      "status": "validated_locator",
+      "sourceSha256": "b2c99a2ca6a28fd9321c0f0d85a9cf782e64967eec946b21e0c079dc4ccc72dc",
+      "payloadSha256": "0c6aef10cd74e52e6476aea011de7710433cafe1a3b2180874fbebcb179e1893",
+      "fetchedAt": "2026-12-20T17:44:21.992Z"
+    },
+    {
+      "id": "9123634272",
+      "status": "validated_locator",
+      "sourceSha256": "4e8a6ac316e2a9c3a16b48e0a78c594801e356430bd4188f6297c84271b72bec",
+      "payloadSha256": "be08eb8ad3609c70bb368926b3253129ea85e564d28dd9c91caf946ec108c311",
+      "fetchedAt": "2026-12-20T17:44:25.162Z"
+    },
+    {
+      "id": "9123703614",
+      "status": "validated_locator",
+      "sourceSha256": "12c0ba95874f9f7a496018c6e374818a66bcdc78ad92c455df9015140b31176b",
+      "payloadSha256": "7814ec4dad721bab524064f1f97c90eb386be9795b5f92a5c8b107fdc3a6acbf",
+      "fetchedAt": "2026-12-20T17:44:28.245Z"
+    },
+    {
+      "id": "9124030710",
+      "status": "validated_locator",
+      "sourceSha256": "e62412cd789babb06f219fd6ccecbde075fe826b7586d34bde528b5676704820",
+      "payloadSha256": "6e53894d54b738f24af16886551d485e12c3477d69dd9de6e2647f9568a78959",
+      "fetchedAt": "2026-12-20T17:44:31.384Z"
+    },
+    {
+      "id": "9124030956",
+      "status": "validated_locator",
+      "sourceSha256": "6a3e41155f83f2ba748ed004d1d7207f1b92c86d206dfbe2c1b830fc4cff19ce",
+      "payloadSha256": "6b4599ec14a518c34f11b07e239d2100771546b37709f86671103c248282abf4",
+      "fetchedAt": "2026-12-20T17:44:34.465Z"
+    },
+    {
+      "id": "9124055547",
+      "status": "validated_locator",
+      "sourceSha256": "25839dc40c5c7f2094d1dc3f8ddcc2ca9c533dae3be16597a4ee205ede3ffa4f",
+      "payloadSha256": "8fb91504cc4ea96dcdb2c5fd1bc927a660d669b1d92b9fb56ed5329f40f550db",
+      "fetchedAt": "2026-12-20T17:44:37.485Z"
+    },
+    {
+      "id": "9124248007",
+      "status": "validated_locator",
+      "sourceSha256": "1e15fc6489b94bf1fd01bb6569569d4428b70450317dab478b6f7e705b44e02c",
+      "payloadSha256": "e59294473592fe3a0af9e8a96e03a7433d38b15cb2fc6a9193ad99509e2922d2",
+      "fetchedAt": "2026-12-20T17:44:40.601Z"
+    },
+    {
+      "id": "9124417559",
+      "status": "validated_locator",
+      "sourceSha256": "48191aa270e50074ae4b7aee84ad20f9c2bae8da663a99f3c919f8a47afd436d",
+      "payloadSha256": "48b233f14e09381a95508e8f1eb855c10ba28f8d2d2a541935e11c86d8fbe5d8",
+      "fetchedAt": "2026-12-20T17:44:43.539Z"
+    },
+    {
+      "id": "9124515183",
+      "status": "validated_locator",
+      "sourceSha256": "a4978753f2475a6945c5f1cb5bdc6f5420d132362d5453ca017aa3aee5f110fc",
+      "payloadSha256": "b6d9d60fd73a7f59a02e757f173d0db57b01f3f77941659a2845fbcd33c35aeb",
+      "fetchedAt": "2026-12-20T17:44:46.478Z"
+    },
+    {
+      "id": "9124572408",
+      "status": "validated_locator",
+      "sourceSha256": "09e86d0a1dd5e8d4ef95731be274dc5dc4c9f9325d0dd91dddd76b811419a494",
+      "payloadSha256": "4245be3886cd4bd7046aecb7ff4c2f10ed62f5536ce01b99a6f7a89362925b86",
+      "fetchedAt": "2026-12-20T17:44:49.409Z"
+    },
+    {
+      "id": "9124724735",
+      "status": "validated_locator",
+      "sourceSha256": "0c592cee2638419d8a5a377b5995cf11898f90d8b0ee52ad62ae21390e073bfe",
+      "payloadSha256": "e9401ead08da080a572c8f6080529f5cd62cdaa003af541dd500fde7c9f6449b",
+      "fetchedAt": "2026-12-20T17:44:52.633Z"
+    },
+    {
+      "id": "9124727699",
+      "status": "validated_locator",
+      "sourceSha256": "0131cac59cf9ba00868701d318b68b64ecc2ac044ae248cc6a1309f7b6449efb",
+      "payloadSha256": "ed9f0caf51f901f6cc066545e5a49afaec542acf232576a4e4ce51d6ad4b815c",
+      "fetchedAt": "2026-12-20T17:44:55.975Z"
+    },
+    {
+      "id": "9124768413",
+      "status": "validated_locator",
+      "sourceSha256": "bcf4be990f0c43d977b0a84f4efa9da63e401cb7f1983d29a9bdaf08a0192fa0",
+      "payloadSha256": "d8ad928331d8ee8095a60ff60526e4dc56bc6bd37d9607ddb4bc5e51f85343da",
+      "fetchedAt": "2026-12-20T17:44:59.184Z"
+    },
+    {
+      "id": "9125817121",
+      "status": "validated_locator",
+      "sourceSha256": "e2d2f5ebbf4ce528c8b93c199749e1822c45f934f2bfacc0fe4fc6d27895c04d",
+      "payloadSha256": "0f50e9b4944b8ca023e10ef965de56d08c779a69be799155dbc164e423cd155f",
+      "fetchedAt": "2026-12-20T17:45:02.358Z"
+    },
+    {
+      "id": "9125882009",
+      "status": "validated_locator",
+      "sourceSha256": "caad57788753abecc593e52f977ba4662ab1d840b166372704cc13e1abe756e2",
+      "payloadSha256": "74108f7ebd0999cd2ea23b9d92352b3f62a270cc885a639d32cf0b7699fb6491",
+      "fetchedAt": "2026-12-20T17:45:05.419Z"
+    },
+    {
+      "id": "9125933552",
+      "status": "validated_locator",
+      "sourceSha256": "fea4259f4813e47e2926f562ab05a0c217160d85829ba4e844e356365ff6f43b",
+      "payloadSha256": "244d696ed75a01eed64058f5a2cc4c235be50978c48b16e5dcca5d3ee350885f",
+      "fetchedAt": "2026-12-20T17:45:08.865Z"
+    },
+    {
+      "id": "9126222379",
+      "status": "validated_locator",
+      "sourceSha256": "e1869a54ed0945c52a7fdf7954645c8deb516e24052f5c410eedf72cb8629692",
+      "payloadSha256": "88039c39e154b82d8bf928570af49a514d8a38261fe5666017cac4c5ba37367e",
+      "fetchedAt": "2026-12-20T17:45:11.931Z"
+    },
+    {
+      "id": "9126222762",
+      "status": "validated_locator",
+      "sourceSha256": "e39cd5ef08e9af225575a971b808b9597998e5de2211573eba4c819c5e5fa735",
+      "payloadSha256": "1f5d9c507fc1ca8764d1d26217f6cd1b640ebaffd65d585fd691a2ac1ca49e16",
+      "fetchedAt": "2026-12-20T17:45:14.902Z"
+    },
+    {
+      "id": "9126223192",
+      "status": "validated_locator",
+      "sourceSha256": "2c8854e0df6d971516d755826d9c4ded96432b17799d00b4d6ee75992ebbe134",
+      "payloadSha256": "a5283b9473e99122659a3fdf53367df0d6a324cfde1e2ccc25c3117b6d9fbeeb",
+      "fetchedAt": "2026-12-20T17:45:18.138Z"
+    },
+    {
+      "id": "9126223993",
+      "status": "validated_locator",
+      "sourceSha256": "0468efdedd7af8f2acb1ba0706549868603aaf261962ea18ff2d9de9d44bec09",
+      "payloadSha256": "ee732d7877635489edefd1fbce812dbf04b5315e1c334b2b85e9ec584616cc03",
+      "fetchedAt": "2026-12-20T17:45:21.319Z"
+    },
+    {
+      "id": "9126383435",
+      "status": "validated_locator",
+      "sourceSha256": "05d3b049f489b289e9039e8f5564d9aee0b90d2c348854285b2b7fac66a71565",
+      "payloadSha256": "4e426f7fe3e1db7087b1c601932f4118d360e20684127944adfd1c80419c1993",
+      "fetchedAt": "2026-12-20T17:45:24.348Z"
+    },
+    {
+      "id": "9126405817",
+      "status": "validated_locator",
+      "sourceSha256": "70fa8e1530dc5b9d0a644734f0a5b2726c30d9545298c0d8ca3ff2633e020de7",
+      "payloadSha256": "fd90330cc7293be744e9a1b9e2518931e4a5cab3351bba312c9cc104efb36bb3",
+      "fetchedAt": "2026-12-20T17:45:27.358Z"
+    },
+    {
+      "id": "9126424695",
+      "status": "validated_locator",
+      "sourceSha256": "f25c821e46fb3be379832282d0d5443ddd2903deac50410d0201a25d34b87f8b",
+      "payloadSha256": "e7cb9027edaf174906bfa381eabbd110ba856ed5b426f4397e589202dc633845",
+      "fetchedAt": "2026-12-20T17:45:30.271Z"
+    },
+    {
+      "id": "9126694922",
+      "status": "validated_locator",
+      "sourceSha256": "163fdc1ca8700207c0c185942848a23da7de3e85f7b294b92ebd4a649c66f3fe",
+      "payloadSha256": "df9fcfe5cb5c67359a2886756e5c0cefbe90e35d9df0d9fc8ac15d45d6a0a49f",
+      "fetchedAt": "2026-12-20T17:45:33.542Z"
+    },
+    {
+      "id": "9126695790",
+      "status": "validated_locator",
+      "sourceSha256": "0e6c322d504a155f391109f0ebdbe10e4fa98bf1b1fd35f4590804055d784faf",
+      "payloadSha256": "856124d868fdbe17000ac5a47a1fc2c64fc7df4980275220722ece941f9f8a21",
+      "fetchedAt": "2026-12-20T17:45:36.142Z"
+    },
+    {
+      "id": "9126737362",
+      "status": "validated_locator",
+      "sourceSha256": "e0f5dcbae5568f226eaeaecbe5233e9949db05da0aa5cce4a22a955df5654e48",
+      "payloadSha256": "d3fbdba1d12e17e2ab68165bd3d623083686c16f8235693a3e7c646108e8e1b6",
+      "fetchedAt": "2026-12-20T17:45:38.727Z"
+    },
+    {
+      "id": "9126852358",
+      "status": "validated_locator",
+      "sourceSha256": "1b4d95cfdf49bb9bbfcfc48111326fa3d500282af88b2e63d11caff71e6c214f",
+      "payloadSha256": "fb7b8fed0bcb76d5cedd3a8c67d326912785aa0933e59248b7efe47fd4110994",
+      "fetchedAt": "2026-12-20T17:45:41.338Z"
+    },
+    {
+      "id": "9126859663",
+      "status": "validated_locator",
+      "sourceSha256": "bf9facd12930ad55e4fdc84dd1478f28668119d44933cbbff2601d8008e00832",
+      "payloadSha256": "4d9c434a00203546766181f3cd64291a4d8a65281269b27698d7f11ea8b2b4e0",
+      "fetchedAt": "2026-12-20T17:45:43.934Z"
+    },
+    {
+      "id": "9126907278",
+      "status": "validated_locator",
+      "sourceSha256": "6be6ce3d4c8fe9d62cca7e33f4b6d94ac67b8ca25554a419959b3fbc1a8cf17b",
+      "payloadSha256": "aff2c582fb49fe2b9428adbcfc8ed9b3eb7132164bd9284d7ab178def95c5b95",
+      "fetchedAt": "2026-12-20T17:45:46.634Z"
+    }
+  ],
+  "researchChanged": false
+}

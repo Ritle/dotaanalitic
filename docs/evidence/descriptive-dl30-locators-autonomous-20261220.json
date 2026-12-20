@@ -1,0 +1,23 @@
+{
+  "format": "descriptive-dl30-locators-autonomous-v1",
+  "checkedAt": "2026-12-20T17:52:36.792040+00:00",
+  "new93Queue": [
+    {
+      "status": "header_read",
+      "maps": 1,
+      "attempts": 1
+    },
+    {
+      "status": "pending",
+      "maps": 92,
+      "attempts": 0
+    }
+  ],
+  "new93ConfirmedPatches": 1,
+  "allConfirmedPatches": 110,
+  "timers": {
+    "dota-descriptive-feed.timer": "active",
+    "dota-descriptive-patch.timer": "active"
+  },
+  "manualWorkerStart": false
+}
