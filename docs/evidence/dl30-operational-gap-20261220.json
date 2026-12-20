@@ -1,0 +1,708 @@
+{
+  "format": "dl30-operational-gap-audit-v1",
+  "checkedAt": "2026-12-20T12:50:45.236Z",
+  "leagueId": "20635",
+  "workingMaps": 5,
+  "isolatedMaps": 52,
+  "verifiedProjections": 52,
+  "missingInWorking": [
+    "9114258253",
+    "9114258502",
+    "9114263988",
+    "9114319200",
+    "9114323887",
+    "9114347488",
+    "9114416963",
+    "9114505863",
+    "9114506950",
+    "9114529527",
+    "9114566513",
+    "9114619932",
+    "9114625019",
+    "9114668022",
+    "9114720628",
+    "9114793790",
+    "9114793831",
+    "9114829277",
+    "9114865220",
+    "9114877485",
+    "9114908780",
+    "9114926818",
+    "9115001785",
+    "9115058345",
+    "9115860230",
+    "9115860300",
+    "9115861673",
+    "9115862344",
+    "9115987062",
+    "9116004034",
+    "9116006223",
+    "9116105377",
+    "9116267992",
+    "9116319521",
+    "9116321057",
+    "9116321226",
+    "9116474734",
+    "9116500587",
+    "9116517626",
+    "9116529506",
+    "9116669328",
+    "9116672064",
+    "9116823610",
+    "9116847403",
+    "9116908874",
+    "9116948542",
+    "9117009536",
+    "9117047141",
+    "9117066074",
+    "9117123856",
+    "9117167485",
+    "9117197032"
+  ],
+  "teams": [
+    {
+      "teamId": "10020555",
+      "knownMaps": [
+        {
+          "id": "9114908780",
+          "working": false
+        },
+        {
+          "id": "9115001785",
+          "working": false
+        },
+        {
+          "id": "9115058345",
+          "working": false
+        },
+        {
+          "id": "9116908874",
+          "working": false
+        },
+        {
+          "id": "9117066074",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "10149530",
+      "knownMaps": [
+        {
+          "id": "9114258502",
+          "working": false
+        },
+        {
+          "id": "9114347488",
+          "working": false
+        },
+        {
+          "id": "9116321057",
+          "working": false
+        },
+        {
+          "id": "9116529506",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "10182357",
+      "knownMaps": [
+        {
+          "id": "9114697091",
+          "working": true
+        },
+        {
+          "id": "9114810645",
+          "working": true
+        },
+        {
+          "id": "9114506950",
+          "working": false
+        },
+        {
+          "id": "9116321226",
+          "working": false
+        },
+        {
+          "id": "9116474734",
+          "working": false
+        },
+        {
+          "id": "9116669328",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "10251974",
+      "knownMaps": [
+        {
+          "id": "9114529527",
+          "working": false
+        },
+        {
+          "id": "9114619932",
+          "working": false
+        },
+        {
+          "id": "9115862344",
+          "working": false
+        },
+        {
+          "id": "9116004034",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "10282069",
+      "knownMaps": [
+        {
+          "id": "9114793790",
+          "working": false
+        },
+        {
+          "id": "9114865220",
+          "working": false
+        },
+        {
+          "id": "9116847403",
+          "working": false
+        },
+        {
+          "id": "9117009536",
+          "working": false
+        },
+        {
+          "id": "9117197032",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "10291652",
+      "knownMaps": [
+        {
+          "id": "9114258253",
+          "working": false
+        },
+        {
+          "id": "9114319200",
+          "working": false
+        },
+        {
+          "id": "9116823610",
+          "working": false
+        },
+        {
+          "id": "9117047141",
+          "working": false
+        },
+        {
+          "id": "9117167485",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "10331139",
+      "knownMaps": [
+        {
+          "id": "9114258253",
+          "working": false
+        },
+        {
+          "id": "9114319200",
+          "working": false
+        },
+        {
+          "id": "9115861673",
+          "working": false
+        },
+        {
+          "id": "9116105377",
+          "working": false
+        },
+        {
+          "id": "9116267992",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "10331884",
+      "knownMaps": [
+        {
+          "id": "9114697091",
+          "working": true
+        },
+        {
+          "id": "9114810645",
+          "working": true
+        },
+        {
+          "id": "9114506950",
+          "working": false
+        },
+        {
+          "id": "9116948542",
+          "working": false
+        },
+        {
+          "id": "9117123856",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "10348482",
+      "knownMaps": [
+        {
+          "id": "9114505863",
+          "working": false
+        },
+        {
+          "id": "9114625019",
+          "working": false
+        },
+        {
+          "id": "9114720628",
+          "working": false
+        },
+        {
+          "id": "9115860300",
+          "working": false
+        },
+        {
+          "id": "9115987062",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "15",
+      "knownMaps": [
+        {
+          "id": "9114263988",
+          "working": false
+        },
+        {
+          "id": "9114323887",
+          "working": false
+        },
+        {
+          "id": "9114416963",
+          "working": false
+        },
+        {
+          "id": "9116500587",
+          "working": false
+        },
+        {
+          "id": "9116672064",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "2163",
+      "knownMaps": [
+        {
+          "id": "9114793790",
+          "working": false
+        },
+        {
+          "id": "9114865220",
+          "working": false
+        },
+        {
+          "id": "9116500587",
+          "working": false
+        },
+        {
+          "id": "9116672064",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "2576071",
+      "knownMaps": [
+        {
+          "id": "9114793831",
+          "working": false
+        },
+        {
+          "id": "9114877485",
+          "working": false
+        },
+        {
+          "id": "9116948542",
+          "working": false
+        },
+        {
+          "id": "9117123856",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "2586976",
+      "knownMaps": [
+        {
+          "id": "9114566513",
+          "working": false
+        },
+        {
+          "id": "9114668022",
+          "working": false
+        },
+        {
+          "id": "9115861673",
+          "working": false
+        },
+        {
+          "id": "9116105377",
+          "working": false
+        },
+        {
+          "id": "9116267992",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "36",
+      "knownMaps": [
+        {
+          "id": "9114793831",
+          "working": false
+        },
+        {
+          "id": "9114877485",
+          "working": false
+        },
+        {
+          "id": "9116321226",
+          "working": false
+        },
+        {
+          "id": "9116474734",
+          "working": false
+        },
+        {
+          "id": "9116669328",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "5017210",
+      "knownMaps": [
+        {
+          "id": "9114263988",
+          "working": false
+        },
+        {
+          "id": "9114323887",
+          "working": false
+        },
+        {
+          "id": "9114416963",
+          "working": false
+        },
+        {
+          "id": "9116847403",
+          "working": false
+        },
+        {
+          "id": "9117009536",
+          "working": false
+        },
+        {
+          "id": "9117197032",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "7119388",
+      "knownMaps": [
+        {
+          "id": "9114529527",
+          "working": false
+        },
+        {
+          "id": "9114619932",
+          "working": false
+        },
+        {
+          "id": "9115860230",
+          "working": false
+        },
+        {
+          "id": "9116006223",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "8261500",
+      "knownMaps": [
+        {
+          "id": "9114258304",
+          "working": true
+        },
+        {
+          "id": "9114349973",
+          "working": true
+        },
+        {
+          "id": "9114444607",
+          "working": true
+        },
+        {
+          "id": "9115862344",
+          "working": false
+        },
+        {
+          "id": "9116004034",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "9467224",
+      "knownMaps": [
+        {
+          "id": "9114908780",
+          "working": false
+        },
+        {
+          "id": "9115001785",
+          "working": false
+        },
+        {
+          "id": "9115058345",
+          "working": false
+        },
+        {
+          "id": "9116321057",
+          "working": false
+        },
+        {
+          "id": "9116529506",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "9640842",
+      "knownMaps": [
+        {
+          "id": "9114566513",
+          "working": false
+        },
+        {
+          "id": "9114668022",
+          "working": false
+        },
+        {
+          "id": "9116823610",
+          "working": false
+        },
+        {
+          "id": "9117047141",
+          "working": false
+        },
+        {
+          "id": "9117167485",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "9691969",
+      "knownMaps": [
+        {
+          "id": "9114258304",
+          "working": true
+        },
+        {
+          "id": "9114349973",
+          "working": true
+        },
+        {
+          "id": "9114444607",
+          "working": true
+        },
+        {
+          "id": "9115860230",
+          "working": false
+        },
+        {
+          "id": "9116006223",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "9823272",
+      "knownMaps": [
+        {
+          "id": "9114258502",
+          "working": false
+        },
+        {
+          "id": "9114347488",
+          "working": false
+        },
+        {
+          "id": "9116908874",
+          "working": false
+        },
+        {
+          "id": "9117066074",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "9824702",
+      "knownMaps": [
+        {
+          "id": "9114829277",
+          "working": false
+        },
+        {
+          "id": "9114926818",
+          "working": false
+        },
+        {
+          "id": "9115860300",
+          "working": false
+        },
+        {
+          "id": "9115987062",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "9928636",
+      "knownMaps": [
+        {
+          "id": "9114829277",
+          "working": false
+        },
+        {
+          "id": "9114926818",
+          "working": false
+        },
+        {
+          "id": "9116319521",
+          "working": false
+        },
+        {
+          "id": "9116517626",
+          "working": false
+        }
+      ]
+    },
+    {
+      "teamId": "9964962",
+      "knownMaps": [
+        {
+          "id": "9114505863",
+          "working": false
+        },
+        {
+          "id": "9114625019",
+          "working": false
+        },
+        {
+          "id": "9114720628",
+          "working": false
+        },
+        {
+          "id": "9116319521",
+          "working": false
+        },
+        {
+          "id": "9116517626",
+          "working": false
+        }
+      ]
+    }
+  ],
+  "innerCircle": {
+    "teamId": "6545",
+    "revision": 1,
+    "players": [
+      {
+        "playerId": "268",
+        "matchingVerifiedAccountMaps": [
+          "9114529527",
+          "9114619932",
+          "9115862344",
+          "9116004034"
+        ]
+      },
+      {
+        "playerId": "234",
+        "matchingVerifiedAccountMaps": [
+          "9114529527",
+          "9114619932",
+          "9115862344",
+          "9116004034"
+        ]
+      },
+      {
+        "playerId": "269",
+        "matchingVerifiedAccountMaps": [
+          "9114529527",
+          "9114619932",
+          "9115862344",
+          "9116004034"
+        ]
+      },
+      {
+        "playerId": "243",
+        "matchingVerifiedAccountMaps": [
+          "9114529527",
+          "9114619932",
+          "9115862344",
+          "9116004034"
+        ]
+      },
+      {
+        "playerId": "253",
+        "matchingVerifiedAccountMaps": [
+          "9114529527",
+          "9114619932",
+          "9115862344",
+          "9116004034"
+        ]
+      }
+    ]
+  },
+  "boundaries": {
+    "readOnly": true,
+    "providerRequests": 0,
+    "workingImports": 0,
+    "trainingExports": 0
+  },
+  "sourceReportSha256": "077825271a67e03ee5c5ec77e8960ee99a700b59b324a58d318bafd78fa31408",
+  "unreviewedPatches": 52,
+  "target": {
+    "id": "9114529527",
+    "started_at": "2026-12-02T14:46:25.000Z",
+    "slots": 10,
+    "accounts": 10,
+    "patch_id": null,
+    "reviewed_patch": null,
+    "working": false
+  }
+}
