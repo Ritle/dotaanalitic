@@ -1,0 +1,35 @@
+{
+  "format": "schedule-connection-recovery-v1",
+  "recordedAt": "2026-12-20T02:27:31.016Z",
+  "before": {
+    "configured": true,
+    "port": "55433",
+    "sharedRead": "failed",
+    "code": "ECONNREFUSED",
+    "reason": null,
+    "nestedCodes": []
+  },
+  "previousTunnelLog": "client_loop: send disconnect: Connection reset",
+  "restoredSharedRead": {
+    "configured": true,
+    "port": "55433",
+    "sharedRead": "ok",
+    "fetchedAt": "2026-12-20T02:23:01.407Z",
+    "matches": 20
+  },
+  "browserRefresh": {
+    "status": "passed",
+    "httpStatus": 200,
+    "scheduleStatus": "ready",
+    "reason": null,
+    "sourceFetchedAt": "2026-12-20T02:23:01.407Z",
+    "matches": 20,
+    "source": "shared_schedule_database",
+    "providerRequestPerformed": false
+  },
+  "recovery": "Existing private SSH port forward restarted in a hidden process with strict saved host verification.",
+  "codeChanged": false,
+  "credentialsChanged": false,
+  "providerRequestPerformed": false,
+  "limitation": "The SSH process detects disconnects but automatic restart after exit is not implemented by this recovery."
+}
