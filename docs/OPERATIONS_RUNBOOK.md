@@ -1,6 +1,6 @@
 # Personal VPS deployment / emergency runbook
 
-[Описательный архив патчевой практики](DESCRIPTIVE_HISTORY_SOURCE.md#общий-архив-и-очередь-патчей-на-vps) перенесён в отдельную dota_descriptive_history. Таймер dota-descriptive-patch обслуживает очередь патчей независимо от ПК; автопополнение карт и регулярный внешний backup пока открыты. Источник приложения — DESCRIPTIVE_HISTORY_DATABASE_URL, роли обоих ПК только SELECT.
+[Описательный архив патчевой практики](DESCRIPTIVE_HISTORY_SOURCE.md#общий-архив-и-очередь-патчей-на-vps) перенесён в отдельную dota_descriptive_history. Таймер dota-descriptive-patch обслуживает очередь патчей независимо от ПК; [отдельный feed](DESCRIPTIVE_REGISTRY_FEED.md) пополняет карты из общего индекса. Полнота DL30 и регулярный внешний backup пока открыты. Источник приложения — DESCRIPTIVE_HISTORY_DATABASE_URL, роли обоих ПК только SELECT.
 
 [Монитор BO3 и сигналы об остановке](S3_09_UPCOMING_BO3_MONITOR.md#автономный-сбор-на-vps) ведут закрытый журнал независимо от операторских ПК.
 
@@ -144,3 +144,7 @@ Registry lockfile и localhost V1 реализованы/проверены; п�
 Локально: `pnpm worker:dev`, отдельно `pnpm ingest:enqueue --match-id MATCH_ID`; одноразово — `pnpm ingest:once --match-id MATCH_ID`. В собранном worker используется `node dist/cli.js work`, очередь находится в собственной PostgreSQL schema `pgboss`. Общие minute/day/month budgets задаются переменными OPENDOTA_*_BUDGET. Не обнулять quota row ради обхода лимита.
 
 Failed queue — `opendota-map-import-failed`; причина выдаётся безопасным code. При `completed` с `output.status=deferred` работа перенесена, а не импортирована: следовать `nextJobId`, оставить worker запущенным. После bounded retry/deferral budget проверить причину и enqueue вручную. Conflict требует разбора evidence; старые receipts, outcomes и frozen snapshots не редактировать. [Контракты и live evidence](S0_02_INGESTION.md).
+
+## Автоматическое пополнение описательного архива
+
+С 20 декабря работает отдельный [descriptive registry feed](DESCRIPTIVE_REGISTRY_FEED.md): 20 общих протоколов за цикл, только раскрытые ID, без игровых API. Таймер dota-descriptive-feed независим от таймера патчей; проверять feed-status.json и состояние службы. Подробные ограничения, права и остановка — в инструкции.

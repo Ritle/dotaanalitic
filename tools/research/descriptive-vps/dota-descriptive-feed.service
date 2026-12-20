@@ -1,0 +1,26 @@
+[Unit]
+Description=Import verified shared map protocols into descriptive archive
+After=postgresql.service
+[Service]
+Type=oneshot
+User=dota-descriptive
+Group=dota-descriptive
+WorkingDirectory=/opt/dota-descriptive-history
+Environment=DESCRIPTIVE_TARGET_URL=postgresql:///dota_descriptive_history?host=/var/run/postgresql&user=dota-descriptive
+Environment=DESCRIPTIVE_REGISTRY_URL=postgresql:///dota_registry?host=/var/run/postgresql&user=dota-descriptive
+ExecStart=/opt/dota-dl30-runtime/bin/node /opt/dota-descriptive-history/tools/research/descriptive-vps/feed-run.mjs /var/lib/dota-descriptive-history/feed-status.json
+StateDirectory=dota-descriptive-history
+TimeoutStartSec=90
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateNetwork=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX
+CapabilityBoundingSet=
+MemoryMax=512M
+CPUQuota=50%
+StandardOutput=journal
+StandardError=journal

@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh descriptive shared history periodically
+[Timer]
+OnBootSec=3min
+OnUnitInactiveSec=1min
+AccuracySec=10s
+Unit=dota-descriptive-feed.service
+[Install]
+WantedBy=timers.target

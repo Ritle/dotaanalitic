@@ -1,0 +1,53 @@
+{
+  "format": "descriptive-feed-acceptance-v1",
+  "checkedAt": "2026-12-20T15:11:12.834932+00:00",
+  "codeSha256": "a6ee08ae81da2e68f570c72a6a2bae84096a93089943d7fe85c16477202ff68a",
+  "cycle": {
+    "format": "descriptive-feed-cycle-v1",
+    "status": "ok",
+    "checkedAt": "2026-12-20T15:10:41.509Z",
+    "policySha256": "a444abb32f8a00af03078787c6b91cfab50982f1b3775ea06ccc5ab5e474c324",
+    "indexedMaps": 2217,
+    "indexedRevisions": 2217,
+    "awaitingExposureRevisions": 151,
+    "remainingRevisions": 1986,
+    "exposureAdded": 3365,
+    "exposureSnapshotsRemaining": 41,
+    "processed": 20,
+    "maps": 131,
+    "conflicts": 0,
+    "unknownPatchMaps": 79,
+    "providerRequests": 0,
+    "tournamentCompleteness": "not_established"
+  },
+  "integrity": {
+    "maps": 131,
+    "badSlots": 0,
+    "badReceipts": 0,
+    "dl30": 52
+  },
+  "targetPermissions": {
+    "pc1Readonly": true,
+    "pc2Readonly": true,
+    "workerNoDelete": true,
+    "workerCannotChangeOutcome": true
+  },
+  "registryPermissions": {
+    "workerRawAccess": false,
+    "workerWriteExposure": false,
+    "workerViewOnly": true
+  },
+  "timerEnabled": true,
+  "timer": "LastTriggerUSec=Sun 2026-12-20 18:10:38 MSK\nActiveState=active",
+  "service": "Result=success\nExecMainStatus=0",
+  "catalogueSourceSha256": "33403b8a97689af19b58b6c6fb48679c03142a937592148cb7061a864a0cbee1",
+  "registryDl30ProtocolsAtAudit": 0,
+  "workingHistoryAndResearchInputsChanged": false,
+  "notes": [
+    "Only previously exposed map IDs are read",
+    "Unknown league or hero is unclassified",
+    "No verified replay locator in shared protocol: new maps have unknown patch",
+    "DL30 completeness not established",
+    "Initial r1 load failed before import; runtime compatibility fixed"
+  ]
+}
