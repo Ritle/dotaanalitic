@@ -10,7 +10,8 @@ let database: Awaited<ReturnType<typeof testDatabase>>, api: FastifyInstance;
 test.beforeEach(async ({ page }) => {
   database = await testDatabase(); const password = randomBytes(24).toString('base64url');
   await new AuthService(database.db).provision('synthetic-readiness-browser', password);
-  api = await buildApp(readConfig({ DATABASE_URL: database.url, WEB_ORIGIN: 'http://127.0.0.1:5179' }), { db: database.db, logger: false });
+  api = await buildApp(readConfig({ DATABASE_URL: database.url, WEB_ORIGIN: 'http://127.0.0.1:5179' }), { db: database.db, logger: false,
+    pandascoreFetch:async()=>{throw Error('Unexpected provider request');} });
   await api.listen({ host: '127.0.0.1', port: 3151 }); await page.goto('/login');
   await page.getByLabel('Логин').fill('synthetic-readiness-browser'); await page.getByLabel('Пароль').fill(password);
 });
@@ -20,50 +21,64 @@ test.afterEach(async () => {
       expect((await sql`SELECT 1 FROM ${sql.table(table)}`.execute(database.db)).rows).toHaveLength(0);
   } finally { await api?.close(); await database?.close(); }
 });
-test('shows loading then the actual empty registry and UTC check time at desktop and 360px', async ({ page }) => {
-  let release = () => {}, seen = () => {};
+test('shows actual series and Draft Lab availability without consulting the retired map model', async ({ page }) => {
+  let release = () => {}, seen = () => {},legacyReads=0;
   const gate = new Promise<void>(r => release = r), started = new Promise<void>(r => seen = r);
-  await page.route('**/api/v1/models/readiness', async route => { seen(); await gate; await route.continue(); });
-  try {
-    await page.getByRole('button', { name: 'Войти', exact: true }).click(); await started;
-    const region = page.getByRole('region', { name: 'Статус модели', exact: true });
-    await expect(region).toContainText('Проверяем реестр модели…');
-    await expect(region.getByRole('button')).toBeDisabled(); release();
-    await expect(region).toContainText('Нет активной проверенной модели.'); await expect(region).toContainText(/Проверено: .*UTC/);
-    await expect(region).toContainText('Это статус реестра, а не прогноз игры.'); await expect(region).not.toContainText('%');
-    await region.screenshot({ path: 'test-results/model-readiness-desktop.png' });
-    await page.setViewportSize({ width: 360, height: 800 });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await region.screenshot({ path: 'test-results/model-readiness-mobile.png' });
-    await expect(page.getByRole('heading', { name: 'Справочники', exact: true })).toBeVisible();
-  } finally { release(); }
-});
-test('never presents cached eligibility during refresh/failure, handles malformed data and clears auth on 401', async ({ page }) => {
-  const modelId = '00000000-0000-4000-8000-000000000001';
-  const base = { stage: 'pre_match', checkedAt: '2026-11-03T17:00:00.000Z', modelId, teamAWinProbability: null };
-  let phase = 'eligible', release = () => {}, seen = () => {};
-  const gate = new Promise<void>(r => release = r), started = new Promise<void>(r => seen = r);
-  // Explicitly synthetic HTTP projections, never evidence of an active real model.
-  await page.route('**/api/v1/models/readiness', async route => {
-    if (phase === 'failure') { seen(); await gate; await route.fulfill({ status: 500, json: { error: 'synthetic-private' } }); }
-    else if (phase === 'unauthorized') await route.fulfill({ status: 401, json: {} });
-    else await route.fulfill({ json: { ...base, status: phase === 'invalid' ? 'unavailable' : 'model_eligible',
-      reason: phase === 'invalid' ? 'ACTIVE_MODEL_EVIDENCE_INVALID' : null, reportSha256: phase === 'invalid' ? null : 'a'.repeat(64),
-      ...(phase === 'malformed' ? { teamAWinProbability: 0.5, artifact: 'synthetic-private' } : {}) } });
+  await page.route('**/api/v1/models/modes', async route => { seen(); await gate; await route.continue(); });
+  await page.route('**/api/v1/models/readiness',async route=>{
+    legacyReads++;await route.fulfill({json:{stage:'pre_match',status:'model_eligible',
+      checkedAt:new Date().toISOString(),modelId:'00000000-0000-4000-8000-000000000001',
+      reason:null,reportSha256:'a'.repeat(64),teamAWinProbability:null}});
   });
   try {
-    await page.getByRole('button', { name: 'Войти', exact: true }).click();
-    const region = page.getByRole('region', { name: 'Статус модели', exact: true }), refresh = region.getByRole('button');
-    await expect(region).toContainText('Модель прошла проверку реестра.'); await expect(region).toContainText(modelId);
-    await expect(region).not.toContainText('%');
-    phase = 'failure'; await refresh.click(); await started;
-    await expect(region).toContainText('Проверяем реестр модели…'); await expect(region).not.toContainText('Модель прошла проверку реестра.');
-    release(); await expect(region.getByRole('alert')).toHaveText('Не удалось проверить статус модели. Повторите проверку.');
-    await expect(region).not.toContainText(modelId); await expect(region).not.toContainText('synthetic-private');
-    phase = 'invalid'; await refresh.click(); await expect(region).toContainText('Проверка качества активной модели требует пересмотра.');
-    phase = 'malformed'; await refresh.click(); await expect(region.getByRole('alert')).toBeVisible();
-    await expect(region).not.toContainText('Модель прошла проверку реестра.'); await expect(region).not.toContainText('synthetic-private');
-    phase = 'unauthorized'; await refresh.click(); await expect(page).toHaveURL(/\/login$/);
-    await expect(page.getByRole('region', { name: 'Статус модели', exact: true })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Войти', exact: true }).click(); await started;
+    const region = page.getByRole('region', { name: 'Статус моделей', exact: true });
+    await expect(region).toContainText('Проверяем доступность прогнозов…');
+    await expect(region.getByRole('button')).toBeDisabled(); release();
+    const series=region.getByRole('region',{name:'Прогноз серии',exact:true});
+    const draft=region.getByRole('region',{name:'Draft Lab',exact:true});
+    await expect(series).toContainText('BO1 / BO3 / BO5');
+    await expect(series).toContainText('Прогноз серии пока недоступен.');
+    await expect(draft).toContainText('одна карта после драфта');
+    await expect(draft).toContainText('10 разных выбранных героев');
+    await expect(draft).toContainText('Прогноз карты пока недоступен.');
+    await expect(series.getByRole('link')).toHaveAttribute('href','/upcoming');
+    await expect(draft.getByRole('link',{name:'Открыть Draft Lab из Live →'})).toHaveAttribute('href','/live');
+    await expect(draft.getByRole('link',{name:'Сохранённые драфты →'})).toHaveAttribute('href','/scenarios');
+    await expect(region).toContainText(/Проверено: .*UTC/);
+    await expect(region).not.toContainText('До драфта · одна профессиональная карта');
+    await expect(region).not.toContainText('Модель прошла проверку реестра.');
+    await expect(region).not.toContainText('%');expect(legacyReads).toBe(0);
+    await region.screenshot({path:'test-results/prediction-modes.png'});
   } finally { release(); }
+});
+test('refresh failure and an invalid eligibility response cannot make either mode appear ready; 401 ends the session', async ({ page }) => {
+  let phase='actual',release=()=>{},seen=()=>{};
+  const gate=new Promise<void>(r=>release=r),started=new Promise<void>(r=>seen=r);
+  await page.route('**/api/v1/models/modes',async route=>{
+    if(phase==='actual')return route.continue();
+    if(phase==='failure'){
+      seen();await gate;return route.fulfill({status:500,json:{error:'synthetic-private'}});
+    }
+    if(phase==='unauthorized')return route.fulfill({status:401,json:{}});
+    // Malformed synthetic release claims must not be interpreted as production eligibility.
+    return route.fulfill({json:{checkedAt:new Date().toISOString(),
+      series:{stage:'pre_match',targetUnit:'series',bestOf:[1,3,5],status:'available',teamAWinProbability:.7},
+      postDraft:{stage:'post_draft',targetUnit:'map',requiredDistinctHeroes:10,status:'available',teamAWinProbability:.8}}});
+  });
+  try{
+    await page.getByRole('button',{name:'Войти',exact:true}).click();
+    const region=page.getByRole('region',{name:'Статус моделей',exact:true}),refresh=region.getByRole('button');
+    await expect(region).toContainText('Прогноз серии пока недоступен.');
+    phase='failure';await refresh.click();await started;
+    await expect(region).toContainText('Проверяем доступность прогнозов…');
+    await expect(region.getByRole('region',{name:'Прогноз серии',exact:true})).toHaveCount(0);
+    release();await expect(region.getByRole('alert')).toHaveText('Не удалось проверить доступность прогнозов. Повторите проверку.');
+    await expect(region).not.toContainText('synthetic-private');
+    phase='malformed';await refresh.click();await expect(region.getByRole('alert')).toBeVisible();
+    await expect(region).not.toContainText('%');await expect(region).not.toContainText('Модель прошла проверку реестра.');
+    phase='actual';await refresh.click();await expect(region).toContainText('Прогноз карты пока недоступен.');
+    phase='unauthorized';await refresh.click();await expect(page).toHaveURL(/\/login$/);
+    await expect(page.getByRole('region',{name:'Статус моделей',exact:true})).toHaveCount(0);
+  }finally{release();}
 });

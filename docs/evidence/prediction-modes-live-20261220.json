@@ -1,0 +1,50 @@
+{
+  "format": "prediction-mode-status-live-v1",
+  "checkedAt": "2026-12-20T00:59:31.118Z",
+  "scope": "Installed product capability display, not a model evaluation or activation",
+  "authenticatedApi": {
+    "checkedAt": "2026-12-20T00:59:31.118Z",
+    "series": {
+      "stage": "pre_match",
+      "targetUnit": "series",
+      "bestOf": [
+        1,
+        3,
+        5
+      ],
+      "status": "unavailable",
+      "reason": "SERIES_MODEL_NOT_VALIDATED"
+    },
+    "postDraft": {
+      "stage": "post_draft",
+      "targetUnit": "map",
+      "requiredDistinctHeroes": 10,
+      "status": "unavailable",
+      "reason": "POST_DRAFT_MODEL_NOT_RELEASED"
+    }
+  },
+  "browser": {
+    "status": "passed",
+    "url": "http://localhost:5173/",
+    "modes": 2,
+    "legacyReads": 0,
+    "currentReads": 2,
+    "source": "installed_api_product_capabilities"
+  },
+  "checks": {
+    "apiIntegrationTests": 5,
+    "packageTests": 1146,
+    "isolatedPostgres": {"port":55534,"remainingTestDatabases":0,"stopped":true},
+    "browserTests": 7,
+    "typecheck": "passed",
+    "build": "passed_with_vite_chunk_size_warning",
+    "frozenOfflineInstall": "passed",
+    "markdownLinks": "passed",
+    "migrationChecksums": 108
+  },
+  "limitations": [
+    "Both production modes remain unavailable. This check issues no probabilities.",
+    "The legacy pre-match map readiness API is preserved and is not used by Home.",
+    "Game-specific lineup, history and draft coverage are checked within their existing workflows."
+  ]
+}

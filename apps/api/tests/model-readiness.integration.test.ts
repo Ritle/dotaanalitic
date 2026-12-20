@@ -2,6 +2,7 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { beforeEach, afterEach, expect, test, vi } from 'vitest';
 import type { FastifyInstance } from 'fastify';
 import { V1ModelReadinessSchema } from '@dota/contracts';
+import { PredictionModesSchema } from '../../../packages/contracts/src/prediction-modes.js';
 import { PredictionModelRegistry, sql } from '@dota/db';
 import { testDatabase } from '../../../tests/helpers/postgres.js';
 import { buildApp } from '../src/app.js';
@@ -28,6 +29,26 @@ afterEach(async () => {
       expect((await sql`SELECT 1 FROM ${sql.table(table)}`.execute(database.db)).rows).toHaveLength(0);
   } finally { await app?.close(); await database?.close(); }
 }, 30000);
+test('current mode status stays separate from the legacy map registry and never issues probabilities',async()=>{
+  const path='/api/v1/models/modes';
+  expect((await app.inject(path)).statusCode).toBe(401);
+  const spy=vi.spyOn(PredictionModelRegistry.prototype,'readiness').mockResolvedValue({
+    status:'model_eligible',modelId:randomUUID(),reportSha256:'a'.repeat(64),teamAWinProbability:null,
+  });
+  const response=await get(path);
+  expect(response.statusCode).toBe(200);expect(response.headers['cache-control']).toBe('no-store');
+  const modes=PredictionModesSchema.parse(response.json());
+  expect(modes.series).toEqual({stage:'pre_match',targetUnit:'series',bestOf:[1,3,5],status:'unavailable',reason:'SERIES_MODEL_NOT_VALIDATED'});
+  expect(modes.postDraft).toEqual({stage:'post_draft',targetUnit:'map',requiredDistinctHeroes:10,status:'unavailable',reason:'POST_DRAFT_MODEL_NOT_RELEASED'});
+  expect(Date.parse(modes.checkedAt)).not.toBeNaN();
+  expect(spy).not.toHaveBeenCalled();
+  for(const query of ['?stage=pre_match','?modelId='+randomUUID(),'?activate=true'])
+    expect((await get(path+query)).statusCode).toBe(400);
+  expect(PredictionModesSchema.safeParse({...modes,series:{...modes.series,status:'available',teamAWinProbability:.7}}).success).toBe(false);
+  expect(PredictionModesSchema.safeParse({...modes,postDraft:{...modes.postDraft,status:'available',teamAWinProbability:.7}}).success).toBe(false);
+  await sql`UPDATE app_users SET account_role='user' WHERE login='synthetic-readiness'`.execute(database.db);
+  expect((await get(path)).statusCode).toBe(200);
+});
 test('requires an owner, rejects parameter overrides and reads the real empty registry without writing', async () => {
   expect((await app.inject({ url })).statusCode).toBe(401);
   expect((await app.inject({ url, headers: { cookie: 'dota_owner_session=invalid' } })).statusCode).toBe(401);
