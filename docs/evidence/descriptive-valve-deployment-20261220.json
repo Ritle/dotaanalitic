@@ -1,0 +1,32 @@
+{
+  "format": "descriptive-valve-deployment-v1",
+  "codeSha256": "8e01cca50a352f9b2069d8bf38f1e401e8441ef19c31e3d84430e162700c7749",
+  "first": {
+    "format": "descriptive-valve-import-v1",
+    "checkedAt": "2026-12-20T15:52:08.800Z",
+    "sha256": "2dcb5bc930beb567c8f32956b5da8b4957d98c29bb0a57fbc9da36c6bdfd2ce4",
+    "leagueId": "20635",
+    "sourceMaps": 145,
+    "summaryMaps": 204,
+    "imported": 93,
+    "existing": 52,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false
+  },
+  "repeat": {
+    "format": "descriptive-valve-import-v1",
+    "checkedAt": "2026-12-20T15:52:11.107Z",
+    "sha256": "2dcb5bc930beb567c8f32956b5da8b4957d98c29bb0a57fbc9da36c6bdfd2ce4",
+    "leagueId": "20635",
+    "sourceMaps": 145,
+    "summaryMaps": 204,
+    "imported": 0,
+    "existing": 145,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false
+  },
+  "backup": "/var/lib/dota-descriptive-bootstrap/valve-20261220/before.dump",
+  "operatorWrites": "f"
+}

@@ -92,6 +92,15 @@ test('bounded PostgreSQL feed gates unread payloads by exposure, resumes, quaran
   assert.equal((await sql`SELECT count(*)::int n FROM matches WHERE id=9006`.execute(db)).rows[0].n,0);
   await sql`ALTER TABLE descriptive_feed_cycles DROP CONSTRAINT force_failure`.execute(db);
   assert.equal((await feedCycle(db,src,catalogue,{now})).rows[0].status,'imported');
+  await sql.raw(await readFile(new URL('./valve-schema.sql',import.meta.url),'utf8')).execute(db);
+  await sql`INSERT INTO descriptive_valve_batches VALUES(repeat('d',64),now(),'synthetic')`.execute(db);
+  await sql`INSERT INTO descriptive_valve_receipts(match_id,batch_sha256,provider,status,fetched_at,payload_sha256,source_url,raw_body)
+   VALUES(9006,repeat('d',64),'valve','accepted','2026-01-02',repeat('e',64),'synthetic','{}')`.execute(db);
+  await sql`DELETE FROM provider_ingest_receipts WHERE canonical_match_id=9006`.execute(db);
+  await publish(record('9006',()=>{},'2026-01-02T03:00:00.000Z'));
+  assert.equal((await feedCycle(db,src,catalogue,{now})).rows[0].status,'existing');
+  assert.equal((await sql`SELECT ingest_state FROM matches WHERE id=9006`.execute(db)).rows[0].ingest_state,'accepted');
+  assert.equal((await sql`SELECT count(*)::int n FROM provider_ingest_receipts WHERE canonical_match_id=9006`.execute(db)).rows[0].n,1);
   await db.transaction().execute(async tx=>{
    await sql`SELECT pg_advisory_xact_lock(20635,743)`.execute(tx);
    assert.equal((await feedCycle(db,src,catalogue,{now})).status,'busy');

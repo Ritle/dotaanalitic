@@ -6,6 +6,7 @@ import {buildApp} from '../src/app.js';
 import {readConfig} from '../src/config.js';
 import {AuthService} from '../src/modules/auth/service.js';
 import {randomBytes} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
 import {publishTargetSchedule,syntheticTargetMatch} from '../../../tests/helpers/schedule-target.js';
 let local:Awaited<ReturnType<typeof testDatabase>>,archive:Awaited<ReturnType<typeof testDatabase>>;
 const lineups={teamA:['1','2','3','4','5'],teamB:['6','7','8','9','10']};
@@ -106,6 +107,23 @@ test('archive patch requires matching replay, reviewed build, provenance and evi
  await sql`UPDATE matches SET patch_id=NULL WHERE id=1`.execute(archive.db);
  await sql`DELETE FROM reviewed_server_patch WHERE server_version=12346`.execute(archive.db);
  await expectCounts(0,0,1);
+});
+
+test('Valve-only and overlapping evidence count once; late and pre-completion receipts are excluded',async()=>{
+ await sql.raw(await readFile(new URL('../../../tools/research/descriptive-vps/valve-schema.sql',import.meta.url),'utf8')).execute(archive.db);
+ await sql`INSERT INTO descriptive_valve_batches VALUES(repeat('a',64),now(),'synthetic')`.execute(archive.db);
+ for(const id of [11,12,13]){
+  await sql`INSERT INTO matches(id,started_at,duration_seconds,radiant_win,is_pro,ingest_state)
+   VALUES(${id},'2026-12-10T00:00:00Z',60,true,true,'accepted')`.execute(archive.db);
+  for(let i=0;i<10;i++)await sql`INSERT INTO match_players(match_id,player_slot,side,source_account_id,hero_id)
+   VALUES(${id},${i<5?i:128+i-5},${i<5?'radiant':'dire'},${1001+i},${i+1})`.execute(archive.db);
+ }
+ for(const id of [1,11,12,13])await sql`INSERT INTO descriptive_valve_receipts(match_id,batch_sha256,provider,status,fetched_at,payload_sha256,source_url,raw_body)
+  VALUES(${id},repeat('a',64),'valve','accepted',${id===12?'2026-12-21T00:00:00Z':id===13?'2026-12-10T00:00:00Z':'2026-12-12T00:00:00Z'},repeat('b',64),'synthetic','{}')`.execute(archive.db);
+ const r=await readDescriptivePractice(local.db,archive.db,lineups,from,at,'Synthetic patch');
+ expect(r).toMatchObject({status:'ready',mapCount:2,fetchedAt:'2026-12-12T00:00:00.000Z'});
+ if(r.status==='ready')expect(r.players.map(p=>p.unknownPatchMaps)).toEqual(Array(10).fill(2));
+ expect((await sql`SELECT id FROM matches`.execute(local.db)).rows).toHaveLength(1);
 });
 
 test('source failure produces explicit unavailable',async()=>{

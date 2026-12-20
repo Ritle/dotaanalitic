@@ -13,13 +13,22 @@ export async function readDescriptivePractice(db:Db,source:Db,lineups:SeriesPatc
   const rows=await source.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
    await sql`SET TRANSACTION READ ONLY`.execute(tx);
    await sql`SET LOCAL statement_timeout='5s'`.execute(tx);
+   // Older isolated archives have only OpenDota receipts. Valve evidence lives
+   // in its own table; never relabel its provenance as OpenDota.
+   const valve=(await sql<{name:string|null}>`SELECT to_regclass('public.descriptive_valve_receipts')::text name`.execute(tx)).rows[0]?.name;
+   const valveReceipts=valve?sql`UNION ALL SELECT fetched_at FROM descriptive_valve_receipts
+     WHERE match_id=m.id AND provider='valve' AND status='accepted' AND known_at IS NULL`:sql``;
    return (await sql<{id:string;account:string;fetched:Date;patch_label:string|null;reviewed_at:Date|null}>`
     SELECT m.id::text,p.source_account_id::text account,r.fetched_at fetched,
       proof.patch_label,proof.reviewed_at
     FROM matches m JOIN match_players p ON p.match_id=m.id
-    JOIN LATERAL (SELECT fetched_at FROM provider_ingest_receipts r WHERE r.canonical_match_id=m.id
-      AND r.provider='opendota' AND r.provider_match_id=m.id::text AND r.status='accepted'
-      AND r.fetched_at<=${checkedAt}::timestamptz ORDER BY r.fetched_at DESC,r.id DESC LIMIT 1) r ON true
+    JOIN LATERAL (SELECT fetched_at FROM (
+      SELECT fetched_at FROM provider_ingest_receipts r WHERE r.canonical_match_id=m.id
+        AND r.provider='opendota' AND r.provider_match_id=m.id::text AND r.status='accepted'
+      ${valveReceipts}
+    ) receipts WHERE fetched_at<=${checkedAt}::timestamptz
+      AND fetched_at>m.started_at+make_interval(secs=>m.duration_seconds)
+      ORDER BY fetched_at DESC LIMIT 1) r ON true
     LEFT JOIN LATERAL (
       SELECT v.patch_label,v.reviewed_at FROM reviewed_map_patch v
       JOIN replay_patch_lookup h ON h.match_id=v.match_id AND h.status='header_read'

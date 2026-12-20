@@ -1,0 +1,47 @@
+{
+  "format": "descriptive-valve-qa-v1",
+  "checkedAt": "2026-12-20T16:08:09.979Z",
+  "install": "passed_frozen_offline",
+  "typecheck": "passed",
+  "build": "passed",
+  "targetedPostgresTests": 12,
+  "packageTests": {
+    "total": 1156,
+    "passedWithTargetedRetries": true,
+    "singleRunPassed": false,
+    "packages": {
+      "analytics": 64,
+      "contracts": 34,
+      "prediction": 37,
+      "web": 124,
+      "db": 361,
+      "ingestion": 322,
+      "api": 207,
+      "worker": 7
+    },
+    "initialFailures": "CLI timeouts; no failed correctness assertions after final retries",
+    "researchCliExplicitTimeoutsUnchanged": true,
+    "localRestoreRepeatTestTimeoutMs": 30000
+  },
+  "apiIntegration": {
+    "passed": 6,
+    "initialFixtureTimezoneCorrected": true,
+    "testTimeoutMs": 30000
+  },
+  "toolPostgres": {
+    "passed": 6
+  },
+  "migrationChecks": 108,
+  "docLinks": "passed",
+  "diffCheck": "passed",
+  "testPostgresStopped": true,
+  "httpStatus": 200,
+  "workingMapsBefore": 2624,
+  "workingMapsAfter": 2624,
+  "limitations": [
+    "145 of 204 DL30 maps in the shared descriptive archive",
+    "93 new maps have unknown patch",
+    "No working history, model inputs or independent cohort changes",
+    "VPS backup is local, not off-host"
+  ]
+}

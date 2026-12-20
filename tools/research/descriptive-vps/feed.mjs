@@ -71,11 +71,18 @@ async function applyMap(tx,p,data){
  if(prior){
   const slots=(await sql`SELECT player_slot,source_account_id,hero_id FROM match_players WHERE match_id=${p.id} ORDER BY player_slot`.execute(tx)).rows;
   const receipt=(await sql`SELECT source_payload FROM provider_ingest_receipts WHERE canonical_match_id=${p.id}`.execute(tx)).rows[0];
+  // A prior Valve map has no OpenDota receipt yet. Compare the canonical facts
+  // and require accepted Valve provenance before adding the second provider.
+  const valveTable=!receipt&&(await sql`SELECT to_regclass('public.descriptive_valve_receipts') name`.execute(tx)).rows[0].name;
+  const valve=valveTable&&(await sql`SELECT match_id FROM descriptive_valve_receipts WHERE match_id=${p.id}
+    AND provider='valve' AND status='accepted' AND known_at IS NULL`.execute(tx)).rows.length===1;
   const same=prior.is_pro===true&&prior.ingest_state==='accepted'&&prior.started_at.getTime()===m.start_time*1000
    &&prior.duration_seconds===m.duration&&prior.radiant_win===m.radiant_win
    &&isDeepStrictEqual(slots,[...m.players].sort((a,b)=>a.player_slot-b.player_slot).map(x=>({player_slot:x.player_slot,source_account_id:x.account_id,hero_id:x.hero_id})))
-   &&isDeepStrictEqual(receipt?.source_payload,projection);
+   &&(receipt?isDeepStrictEqual(receipt.source_payload,projection):valve);
   if(!same){await sql`UPDATE matches SET ingest_state='conflict' WHERE id=${p.id}`.execute(tx);return 'conflict';}
+  if(!receipt)await sql`INSERT INTO provider_ingest_receipts(provider,provider_match_id,canonical_match_id,status,fetched_at,payload_sha256,source_payload)
+    VALUES('opendota',${p.id},${p.id},'accepted',${p.fetchedAt},${envelope.originalSha256},${JSON.stringify(projection)})`.execute(tx);
   return 'existing';
  }
  await sql`INSERT INTO matches(id,started_at,duration_seconds,radiant_win,is_pro,ingest_state,patch_id)
