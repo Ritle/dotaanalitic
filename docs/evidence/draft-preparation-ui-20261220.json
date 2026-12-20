@@ -1,0 +1,67 @@
+{
+  "format": "draft-lab-preparation-ui-proof-v1",
+  "recordedAt": "2026-12-20T01:37:01.987Z",
+  "scope": "Frontend presentation only. No model evaluation or activation.",
+  "liveUi": {
+    "status": "passed",
+    "url": "http://localhost:5173/scenarios/[existing-owner-scenario]/draft",
+    "inputHeroCount": 0,
+    "steps": [
+      "heroes"
+    ],
+    "writesAfterLogin": 0,
+    "existingEvidenceReads": {
+      "capture": 0,
+      "history": 0,
+      "shadow": 0
+    },
+    "source": "existing_owner_scenario_read_only"
+  },
+  "checks": {
+    "uniquePackageTests": 1155,
+    "initialPackageRun": {
+      "passed": 1154,
+      "timedOut": 1
+    },
+    "retry": {
+      "file": "packages/ingestion/tests/v1-release-cli.test.ts",
+      "passed": 2,
+      "timeoutChanged": false
+    },
+    "purePresentationTests": 9,
+    "browserUniqueCases": 17,
+    "browserRuns": {
+      "initialDraftCases": {
+        "passed": 11,
+        "failed": 3
+      },
+      "combinedDraftAndLive": {
+        "passed": 16,
+        "failed": 1
+      },
+      "liveAfterAssertionUpdate": {
+        "passed": 3,
+        "failed": 0
+      },
+      "savedHistoryClockAfterTextUpdate": {
+        "passed": 1,
+        "failed": 0
+      }
+    },
+    "frozenOfflineInstall": "passed",
+    "typecheck": "passed",
+    "build": "passed_with_vite_chunk_size_warning",
+    "markdownLinks": "passed",
+    "migrationChecksums": 108,
+    "isolatedPostgres": {
+      "port": 55534,
+      "remainingTestDatabases": 0,
+      "stopped": true
+    }
+  },
+  "limitations": [
+    "The real owner scenario had no selected heroes. Full drafts and source failures were checked only with isolated synthetic fixtures.",
+    "Historical snapshot restrictions describe their saved revision, not the current health of a server or provider.",
+    "No prediction probability, model activation, training, or provider request was performed by the summary."
+  ]
+}

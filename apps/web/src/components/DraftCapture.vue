@@ -13,7 +13,7 @@ import {ShadowSummarySchema} from '../../../api/src/modules/scenarios/draft-shad
 
 // Parent keys this component by immutable scenario/revision. Editing the form
 // never changes the input of an in-flight capture of the saved revision.
-const props=defineProps<{scenario:ScenarioSnapshot;targetId:string;requested:boolean;dirty:boolean}>();
+const props=defineProps<{scenario:ScenarioSnapshot;targetId:string;requested:boolean;dirty:boolean;summarized?:boolean}>();
 const emit=defineEmits<{reload:[]}>();
 const cache=useQueryClient(),busy=ref(false),error=ref(''),conflict=ref(false);
 const key=['draft-capture',props.scenario.id,props.scenario.revision];
@@ -69,17 +69,18 @@ async function retry(){
     <p v-else-if="query.isFetching.value" role="status">Проверяем сохранённый снимок…</p>
     <template v-else-if="saved">
       <p role="status">{{saved.snapshot.status==='captured'?'Снимок драфта сохранён.':'Снимок сохранён с ограничениями.'}}</p>
-      <ul v-if="messages.length" class="warning"><li v-for="message in messages" :key="message">{{message}}</li></ul>
-      <p v-if="messages.length" class="hint">После исправления данных сохраните новую редакцию карты. Этот снимок останется неизменным.</p>
-      <details><summary>Данные снимка</summary>
+      <ul v-if="messages.length&&!summarized" class="warning"><li v-for="message in messages" :key="message">{{message}}</li></ul>
+      <p v-if="messages.length&&!summarized" class="hint">После исправления данных сохраните новую редакцию карты. Этот снимок останется неизменным.</p>
+      <details id="draft-capture-details"><summary>Данные снимка</summary>
+        <p v-if="summarized" v-for="message in messages" :key="message" class="hint">{{message}}</p>
         <p v-for="message in rawHistoryMessages" :key="message" class="hint">Исходный подробный снимок: {{message}} Отдельная проверка истории показана ниже.</p>
         <p>Записано: {{dateLabel(saved.recordedAt)}}. История до {{dateLabel(saved.snapshot.decisionCutoffAt)}}.</p>
         <p>Аккаунты: {{saved.snapshot.players.filter(p=>p.accountId!==null).length}} / 10.
           <span v-if="!historyLimitReached">Локальных pro-карт: {{saved.snapshot.history.maps.length}}.</span></p>
         <p class="hint">Полнота истории и фактическое начало карты ещё не проверены. Это фиксация данных, не прогноз.</p>
       </details>
-      <DraftHistorySummary :key="saved.id" :scenario-id="scenario.id" :revision="scenario.revision" :capture-id="saved.id" />
-      <DraftShadowSummary :key="saved.id" :scenario-id="scenario.id" :revision="scenario.revision" :capture-id="saved.id" :dirty="dirty" />
+      <DraftHistorySummary :key="saved.id" :scenario-id="scenario.id" :revision="scenario.revision" :capture-id="saved.id" :summarized="summarized" />
+      <DraftShadowSummary :key="saved.id" :scenario-id="scenario.id" :revision="scenario.revision" :capture-id="saved.id" :dirty="dirty" :summarized="summarized" />
       <DraftNativeBinding :key="saved.id" :scenario-id="scenario.id" :revision="scenario.revision" :capture-id="saved.id" :dirty="dirty" />
     </template>
     <p v-else-if="!error&&!query.error.value" class="hint">При сохранении полного драфта снимок создастся автоматически.</p>

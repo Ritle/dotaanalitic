@@ -12,7 +12,7 @@ const reason=(value:string|null)=>value==='CONFLICT'?'Источники про�
     <h3>{{saved?'Проверка на момент сохранения':'Проверка доступности'}}</h3>
     <p :class="assessment.status==='blocked'?'error':'warning'">{{assessment.status==='blocked'?'Есть подтверждённый запрет. Сохранение заблокировано.':assessment.status==='unknown'?'Доступность не установлена полностью. Неизвестные герои разрешены в сценарии с предупреждением.':'Указанные герои доступны по проверенным источникам.'}}</p>
 
-    <p v-if="compact&&assessment.patch.value===null" class="hint">Для даты карты не подтверждён патч. Это не ошибка заполнения драфта.</p>
+    <p v-if="compact&&!forecastStatusShown&&assessment.patch.value===null" class="hint">Для даты карты не подтверждён патч. Это не ошибка заполнения драфта.</p>
     <component :is="compact?'details':'div'" class="assessment-details"><summary v-if="compact">Герои, патч и источники проверки</summary>
     <p>Назначено {{assessment.assignedHeroes}} / 10. {{assessment.fullDraft?'Полный набор героев.':'Драфт неполный.'}} <span v-if="!forecastStatusShown">Прогноз после драфта недоступен. </span>Порядок пиков и банов не проверялся.</p>
     <DraftDisplayLabels :provided-labels="heroLabels" :hero-ids="assessment.heroes.map(h=>String(h.heroId))" v-slot="{labels}">

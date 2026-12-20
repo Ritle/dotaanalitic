@@ -113,7 +113,10 @@ test('Live full draft keeps ten distinct heroes, map identity and revisions afte
  await expect(status).toContainText('Модель ещё не прошла независимую проверку');
  await expect(status).not.toContainText('%');
  await page.getByLabel('B: герой роли 5',{exact:true}).selectOption('420');
- await expect(controls).toContainText('Есть несохранённые изменения');
+ const pendingSave=controls.locator('[data-draft-step="save"]');
+ await expect(pendingSave).toContainText('Есть правки. Сохраните новую редакцию карты.');
+ await pendingSave.getByRole('button',{name:'Перейти к сохранению',exact:true}).click();
+ await expect(controls.getByRole('button',{name:'Сохранить карту',exact:true})).toBeFocused();
  await controls.getByRole('button',{name:'Сохранить карту',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Сценарий · редакция 2',exact:true})).toBeVisible();
  const saved=await read();

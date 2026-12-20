@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import {computed,onBeforeUnmount,onMounted,reactive,ref,watch} from 'vue';
+import {computed,nextTick,onBeforeUnmount,onMounted,reactive,ref,watch} from 'vue';
 import {onBeforeRouteLeave,onBeforeRouteUpdate,useRoute,useRouter,type RouteLocationNormalized} from 'vue-router';
 import {useQuery,useQueryClient} from '@tanstack/vue-query';
 import {ScenarioInputSchema,ScenarioSnapshotSchema,ScenarioListSchema,ScenarioHistorySchema,DraftAssessmentSchema,V1ScheduleTargetSavedSchema,type ScenarioInput,type ScenarioSnapshot,type DraftInput,type DraftAssessment as Assessment} from '@dota/contracts';
@@ -8,6 +8,8 @@ import {confirmedMapLineups,confirmedTeamLineup} from '../confirmed-map-lineups'
 import ForecastLineups from '../components/ForecastLineups.vue';
 import DraftEditor from '../components/DraftEditor.vue';
 import DraftAssessment from '../components/DraftAssessment.vue';
+import DraftReadiness from '../components/DraftReadiness.vue';
+import type {DraftStepAction} from '../draft-readiness';
 import DraftCapture from '../components/DraftCapture.vue';
 import Dl31Journal from '../components/Dl31Journal.vue';
 import {hasCompleteDraft} from '../draft-capture';
@@ -97,6 +99,27 @@ const templateQuery=(slot:'A'|'B')=>useQuery({
 const templateA=templateQuery('A'),templateB=templateQuery('B');
 const mapReady=computed(()=>!mapMode.value||(!isNew.value?!!saved.value:importedTarget.value===originTargetId.value&&!!importedTarget.value&&importedConfirmedAt.value!==null&&importedConfirmedAt.value<=Date.parse(form.cutoffAt)));
 const draftReady=computed(()=>teamsSelected.value&&selectedPlayerCount.value===10&&mapReady.value);
+const editorElement=ref<HTMLFormElement|null>(null);
+const readinessProps=computed(()=>({teamsSelected:teamsSelected.value,playerCount:selectedPlayerCount.value,
+ mapReady:mapReady.value,mapMode:mapMode.value,title:form.title,draft:draft.value,dirty:dirty.value,
+ saved:saved.value,assessment:currentAssessment.value,fromLive:fromLive.value}));
+async function preparationAction(action:DraftStepAction){
+ if(action==='check'){await checkDraft();return;}
+ if(action==='settings')settingsOpen.value=true;
+ await nextTick();
+ const selector=action==='settings'?'#scenario-settings':action==='heroes'?'#draftlab':
+  action==='save'?'[data-draft-action="save"]':action==='research'?'[aria-label="Исследовательский расчёт драфта"]':'#draft-capture-details';
+ const element=editorElement.value?.querySelector<HTMLElement>(selector);
+ const target=element??(action==='details'?editorElement.value?.querySelector<HTMLElement>('[aria-label="Снимок драфта"]'):null);
+ if(!target)return;
+ if(target instanceof HTMLDetailsElement)target.open=true;
+ target.scrollIntoView({block:'center'});
+ if(action==='heroes'){
+  const picks=Array.from(target.querySelectorAll<HTMLSelectElement>('select[aria-label*="герой роли"]'));
+  (picks.find(p=>!p.value)??picks[0])?.focus();
+ }else if(target.matches('button'))target.focus();
+ else target.querySelector<HTMLElement>('input,select,summary,button')?.focus();
+}
 const templateBusy=computed(()=>templateA.isFetching.value||templateB.isFetching.value);
 const templateError=computed(()=>templateA.error.value?.message??templateB.error.value?.message);
 const selectedTemplates=computed(()=>confirmedMapLineups(form.teamAId,form.teamBId,form.cutoffAt,templateA.data.value,templateB.data.value));
@@ -254,9 +277,9 @@ async function save(){
       <h2>{{isNew?'Новый сценарий':`Сценарий · редакция ${revision??'…'}`}}</h2>
       <RouterLink v-if="!isNew&&revision&&!fromLive" :to="{path:`/scenarios/${id}/draft`,query:originTargetId?{scheduleTarget:originTargetId}:{},hash:'#draftlab'}">Открыть Draft Lab →</RouterLink>
       <p v-if="!isNew&&current.isPending.value" role="status">Загрузка редакции…</p><p v-else-if="!isNew&&current.error.value" role="alert" class="error">{{current.error.value.message}}</p>
-      <form v-if="isNew||revision" @submit.prevent="save" :novalidate="mapMode">
+      <form v-if="isNew||revision" ref="editorElement" @submit.prevent="save" :novalidate="mapMode">
         <fieldset :disabled="busy" class="scenario-fieldset">
-          <component :is="mapMode?'details':'div'" class="scenario-settings" :open="mapMode?settingsOpen:undefined" @toggle="toggleSettings">
+          <component :is="mapMode?'details':'div'" id="scenario-settings" class="scenario-settings" :open="mapMode?settingsOpen:undefined" @toggle="toggleSettings">
           <summary v-if="mapMode">Параметры карты и составы</summary>
           <ForecastLineups v-if="mapMode&&mapReady" :input="form" show-roles lazy label-prefix="Подтверждённый состав" />
           <p v-if="mapMode&&mapReady" class="hint">Состав выбран для этой карты. При замене игрока подготовьте новый сценарий из обновлённых составов встречи.</p>
@@ -305,25 +328,23 @@ async function save(){
             <label>Стадия турнира<input v-model="form.context.tournamentStage" maxlength="120" /></label>
           </div></fieldset>
           </component>
+          <DraftReadiness v-if="draftMode&&!draftReady" v-bind="readinessProps" class="blocked-preparation" @action="preparationAction" />
           <div v-if="draftReady" class="draft-workbench"><DraftEditor v-model="draft" :lineup-a="form.lineupA" :lineup-b="form.lineupB" :player-labels="labels" :team-a-id="mapMode?form.teamAId:undefined" :team-b-id="mapMode?form.teamBId:undefined" /></div>
           <aside v-if="draftReady" class="map-controls" aria-label="Действия карты">
           <h3 v-if="mapMode">Состояние карты</h3>
           <p v-if="mapMode" role="status" :class="draftConflict?'error':'draft-count'">{{draftSummary}}</p>
-          <section v-if="draftMode" class="prediction-stage" aria-label="Статус прогноза после драфта">
-            <strong>Прогноз после драфта</strong>
-            <p class="hint">Модель ещё не прошла независимую проверку. Вероятность победы после драфта не публикуется.</p>
-          </section>
-          <p v-if="mapMode" class="hint">{{dirty?'Сохраните изменения перед расчётом.':saved?'Редакция '+saved.revision+' сохранена.':'Сохраните подготовленную карту.'}}</p>
-          <button type="button" @click="checkDraft">Проверить доступность героев</button>
+          <DraftReadiness v-if="draftMode" v-bind="readinessProps" @action="preparationAction" />
+          <p v-if="mapMode&&saved&&!dirty" class="hint">Редакция {{saved.revision}} сохранена.</p>
+          <button type="button" data-draft-action="check" @click="checkDraft">Проверить доступность героев</button>
 
           <label v-if="!mapMode" class="check-row"><input v-model="confirmed" type="checkbox" required />Подтверждаю выбранные 5+5, роли и необязательные ожидаемые составы</label>
           <p v-if="!mapMode" class="hint">Время записи ставит сервер. Сохранение сегодня не доказывает доступность состава до исторического среза.</p>
-          <p v-if="dirty" role="status">Есть несохранённые изменения.</p>
-          <button type="submit" :disabled="!mapReady">{{busy?'Сохранение…':(mapMode?'Сохранить карту':'Сохранить сценарий')}}</button>
+          <p v-if="dirty&&!draftMode" role="status">Есть несохранённые изменения.</p>
+          <button type="submit" data-draft-action="save" :disabled="!mapReady">{{busy?'Сохранение…':(mapMode?'Сохранить карту':'Сохранить сценарий')}}</button>
           <p v-if="error" role="alert" class="error">{{error}}</p>
           <RouterLink v-if="conflict&&isNew&&createRequestId" :to="{path:`/scenarios/${createRequestId}`,query:originTargetId?{scheduleTarget:originTargetId}:{}}">Открыть созданный сценарий</RouterLink>
           <button v-else-if="conflict" type="button" :disabled="busy" @click="reload">Загрузить сохранённую редакцию · заменить мои правки</button>
-          <DraftCapture v-if="saved&&hasCompleteDraft(saved)&&accountAccess?.role==='owner'" :key="saved.id+':'+saved.revision" :scenario="saved" :target-id="originTargetId" :requested="captureRequested===saved.id+':'+saved.revision" :dirty="dirty" @reload="reload" />
+          <DraftCapture v-if="saved&&hasCompleteDraft(saved)&&accountAccess?.role==='owner'" :key="saved.id+':'+saved.revision" :scenario="saved" :target-id="originTargetId" :requested="captureRequested===saved.id+':'+saved.revision" :dirty="dirty" :summarized="draftMode" @reload="reload" />
           <p v-if="!draftMode && saved && !dirty"><RouterLink :to="`/scenarios/${saved.id}/prediction`">Открыть расчёт одной карты</RouterLink></p>
           <p v-else-if="!draftMode && saved" class="hint">Сохраните изменения, чтобы перейти к расчёту карты.</p>
           <DraftAssessment v-if="currentAssessment" :assessment="currentAssessment" :saved="!preview" :compact="mapMode" :forecast-status-shown="draftMode" />
@@ -359,7 +380,7 @@ async function save(){
 .map-workspace .scenario-fieldset{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}.map-workspace .draft-workbench{grid-column:1;grid-row:2;min-width:0}.map-workspace .map-controls{grid-column:2;grid-row:2;position:sticky;top:16px;border:1px solid var(--color-border);background:var(--color-elevated);border-radius:var(--radius-sm);padding:16px;min-width:0}.map-controls h3{margin:0}.map-controls button{width:100%;margin-top:8px}.map-controls .draft-count{color:var(--color-text);font-weight:600}.map-controls p{margin-block:8px}.prediction-stage{border-top:1px solid var(--color-border);margin-top:16px;padding-top:12px}.prediction-stage strong{font-size:14px}
 .map-workspace .scenario-settings{grid-column:1/-1;grid-row:1;border-top:1px solid var(--color-border);padding-top:8px}.map-workspace .scenario-settings:not([open]){margin:0}.scenario-extra{margin-top:12px;border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:8px 16px}.scenario-extra .panel{margin:8px 0}.scenario-audit{border-top:1px solid var(--color-border);padding-top:8px}
 @media(max-width:1050px){.map-workspace .scenario-fieldset{grid-template-columns:1fr}.map-workspace .map-controls{grid-column:1;grid-row:3;position:static}.map-workspace .scenario-settings{grid-row:1}.scenario-shell{padding:0}}
-.scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-block:var(--space-4)}
+.blocked-preparation{grid-column:1/-1}.scenario-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-block:var(--space-4)}
 fieldset{min-width:0;border:1px solid var(--color-border);border-radius:var(--radius-sm);padding:var(--space-4)}
 .scenario-fieldset{border:0;padding:0}legend{padding-inline:8px;color:var(--color-muted)}label{display:block}.check-row{display:flex;align-items:center;gap:8px;font-size:14px}.check-row input{width:20px;min-height:24px;flex-shrink:0}
 .scenario-player{margin-block:var(--space-4);padding:var(--space-3);border:1px solid var(--color-border);border-radius:var(--radius-sm)}.scenario-list{padding-left:20px}.scenario-list li{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}.scenario-saved{border-top:1px solid var(--color-border);margin-top:24px}.scenario-json{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}

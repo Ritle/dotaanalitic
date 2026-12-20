@@ -5,7 +5,7 @@ import {ShadowSummarySchema} from '../../../api/src/modules/scenarios/draft-shad
 import {readCatalog} from '../catalog';
 import {ownerAuth} from '../auth';
 import {predictionReason} from '../predictions';
-const props=defineProps<{scenarioId:string;revision:number;captureId:string;dirty:boolean}>();
+const props=defineProps<{scenarioId:string;revision:number;captureId:string;dirty:boolean;summarized?:boolean}>();
 const base=`scenarios/${props.scenarioId}/draft-captures/${props.revision}`,busy=ref(false),error=ref('');
 const controller=new AbortController();let disposed=false;
 onBeforeUnmount(()=>{disposed=true;controller.abort();});
@@ -38,14 +38,14 @@ async function retry(){
       <p v-if="query.data.value.status==='computed_shadow_only'" role="status">Исследовательский расчёт сохранён. Это не прогноз.</p>
       <template v-else-if="query.data.value.status==='unavailable'">
         <p role="status">Попытка расчёта сохранена. Исследовательский расчёт недоступен.</p>
-        <ul v-if="reasonMessages.length"><li v-for="message in reasonMessages" :key="message">{{message}}</li></ul>
+        <ul v-if="reasonMessages.length&&!summarized"><li v-for="message in reasonMessages" :key="message">{{message}}</li></ul>
       </template>
       <p v-else role="status">Сохранение исследовательского расчёта ещё не завершено.</p>
       <p v-if="query.data.value.observedCommittedAt" class="hint">
         Запись результата подтверждена
         <time :datetime="query.data.value.observedCommittedAt">{{ query.data.value.observedCommittedAt.replace('T',' ').replace('Z',' UTC') }}</time>.
       </p>
-      <p v-if="query.data.value.status==='unavailable'" class="hint">После устранения причины сохраните новую редакцию карты.</p>
+      <p v-if="query.data.value.status==='unavailable'&&!summarized" class="hint">После устранения причины сохраните новую редакцию карты.</p>
       <button v-if="['missing','awaiting_receipt'].includes(query.data.value.status)" type="button" :disabled="busy||dirty" @click="retry">Завершить сохранение расчёта</button>
     </template>
     <template v-if="query.error.value"><p role="alert">Не удалось прочитать состояние расчёта.</p><button type="button" @click="query.refetch()">Повторить чтение состояния</button></template>

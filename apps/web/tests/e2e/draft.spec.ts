@@ -241,6 +241,10 @@ test('Draft Lab partial/complete picks, bans, swap, unknown vs source deny, immu
   const forecastStatus=page.getByRole('region',{name:'Статус прогноза после драфта',exact:true});
   const gate='Модель ещё не прошла независимую проверку. Вероятность победы после драфта не публикуется.';
   await expect(forecastStatus).toContainText(gate);
+  const preparation=forecastStatus.getByRole('region',{name:'Подготовка расчёта',exact:true});
+  await expect(preparation).toContainText('Назначьте ещё 10 героев');
+  await preparation.getByRole('button',{name:'Выбрать героев',exact:true}).click();
+  await expect(hero('A',1)).toBeFocused();
   await expect(hero('A',1)).toHaveValue('');
   const board=await page.locator('#draftlab').boundingBox();expect(board!.width).toBeGreaterThan(900);expect(board!.y).toBeLessThan(400);
   for(const side of ['A','B']){const last=await hero(side,5).boundingBox();expect(last!.y+last!.height).toBeLessThan(900);}
@@ -269,6 +273,7 @@ test('Draft Lab partial/complete picks, bans, swap, unknown vs source deny, immu
   await page.getByLabel('Поиск героев в локальном каталоге',{exact:true}).fill('');
   await hero('A',1).selectOption('12');await page.getByRole('button',{name:'Проверить доступность героев',exact:true}).click();await expect(preview).toContainText('Есть подтверждённый запрет');
   await preview.getByText('Герои, патч и источники проверки',{exact:true}).click();
+  await expect(preparation.locator('[data-draft-step="restriction"]')).toContainText('Замените героя');
   await preview.getByText('Источники проверки',{exact:true}).click();await expect(preview).toContainText('synthetic:draft-hero-12-false');
   await save.click();await expect(page.getByRole('alert')).toContainText('недоступен по подтверждённому источнику');await expect(hero('A',1)).toHaveValue('12');await expect(page.getByRole('heading',{name:'Сценарий · редакция 2',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Удалить бан 3',exact:true}).click();
@@ -286,6 +291,8 @@ test('Draft Lab partial/complete picks, bans, swap, unknown vs source deny, immu
   await expect(page.getByRole('heading',{name:'Сценарий · редакция 3',exact:true})).toBeVisible();
   const savedCheck=page.getByRole('region',{name:'Сохранённая проверка драфта',exact:true}).first();
   await expect(savedCheck).toContainText('Назначено 10 / 10');await expect(savedCheck).not.toContainText('Прогноз после драфта недоступен');
+  await expect(preparation.locator('[data-draft-step="heroes"]')).toHaveCount(0);
+  await expect(preparation.locator('[data-draft-step="save"]')).toHaveCount(0);
   await expect(forecastStatus).toContainText(gate);
   await page.getByText('История карты',{exact:true}).click();
   const history=page.getByRole('region',{name:'История сценария'});await history.locator('summary').filter({hasText:'Редакция 1 ·'}).click();await expect(history).toContainText('Драфт не входил в эту редакцию');
