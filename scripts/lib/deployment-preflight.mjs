@@ -6,7 +6,7 @@ import {parseEnv,parseArgs} from 'node:util';
 const placeholder=value=>!value?.trim()||/replace-this|change-me|placeholder/i.test(value);
 const safeToken=value=>!value?.trim()||/^[!-~]{1,4096}$/.test(value.trim());
 const openDotaBudgets=[['OPENDOTA_RPM_BUDGET',45,45],['OPENDOTA_DAILY_BUDGET',2000,3000],['OPENDOTA_MONTHLY_BUDGET',45000,45000]];
-const sharedDatabaseKeys=['PANDASCORE_SHARED_DATABASE_URL','RESEARCH_DATABASE_URL','BO3_MONITOR_REGISTRY_URL'];
+const sharedDatabaseKeys=['PANDASCORE_SHARED_DATABASE_URL','RESEARCH_DATABASE_URL','BO3_MONITOR_REGISTRY_URL','MONITOR_DATABASE_URL'];
 const optionalPostgresUrl=value=>!value || (URL.canParse(value)&&['postgres:','postgresql:'].includes(new URL(value).protocol));
 export function productionEnvironmentChecks(values,ambient){
   const checks=[],add=(name,ok,detail,mandatory=true)=>checks.push({name,ok:!!ok,detail,mandatory});
@@ -58,6 +58,8 @@ export function productionComposeChecks(config,values){
     'API должен получить production mode, origin и постоянный cookie secret.');
   add('Compose schedule provider',(env('api').PANDASCORE_API_TOKEN??'')===(values.PANDASCORE_API_TOKEN??''),'API должен получить выбранный PandaScore token, если настроен.');
   const optionalValueMatches=(service,key,source=key)=>(env(service)[key]??'')===(values[source]??'');
+  add('Compose monitoring status',optionalValueMatches('api','MONITOR_DATABASE_URL'),
+    'API должен получить выбранное подключение чтения статуса.');
   add('Compose shared schedule',['api','worker'].every(service=>optionalValueMatches(service,'PANDASCORE_SHARED_DATABASE_URL')),
     'API и worker должны получить один адрес общего расписания и квоты.');
   add('Compose research registry',optionalValueMatches('api','RESEARCH_DATABASE_URL')&&

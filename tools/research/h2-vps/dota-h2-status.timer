@@ -1,0 +1,11 @@
+[Unit]
+Description=Publish H2 monitor status every minute
+
+[Timer]
+OnBootSec=45s
+OnUnitInactiveSec=60s
+AccuracySec=5s
+Unit=dota-h2-status.service
+
+[Install]
+WantedBy=timers.target

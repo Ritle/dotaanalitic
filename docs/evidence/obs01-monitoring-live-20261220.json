@@ -1,0 +1,65 @@
+{
+  "format": "obs01-monitoring-verification-v1",
+  "deployment": {
+    "installedAt": "2026-12-20T00:03:44.649875+00:00",
+    "files": {
+      "dota-h2-status.service": "0275990b8d3525b50c9bba7e3e75790cfe588672c5200d8b9667b25acb44780f",
+      "publish-status.py": "65f5325ed6746c7e2cf7e34b30b520eb280e34d20a668a2c03038519492fa509",
+      "dota-h2-status.timer": "49d9e37d2fbd92ebf93f22ed3039d4aa6921a38d4fb03405eea6c49cb2e0d939",
+      "status.sql": "ef754d33bc179bc8115596e4837c7092e2ed172aa4884a7a61c96fdc5f16d96b"
+    },
+    "status": "published",
+    "timer": "active"
+  },
+  "application": {
+    "status": "available",
+    "readAt": "2026-12-20T00:13:58.736Z",
+    "publicationStale": false,
+    "pollOverdue": false,
+    "snapshot": {
+      "format": "h2-monitor-status-v1",
+      "observedAt": "2026-12-20T00:13:00.715415+00:00",
+      "timer": "active",
+      "enabled": true,
+      "nextAt": "2026-12-20T00:47:29.581083+00:00",
+      "service": "success",
+      "receiptError": false,
+      "lastSuccessfulAt": "2026-12-19T23:47:29.532Z",
+      "lastPoll": {
+        "checkedAt": "2026-12-19T23:47:29.532Z",
+        "sha256": "579fd18a61e2d18cb07cbbd3e0f88451b855b96d7ff53a48c10ad6f84405afcd",
+        "status": "unchanged",
+        "editions": [
+          {
+            "key": "fissure-2027-january",
+            "health": "ok",
+            "provider": "no_provider_stage_candidates",
+            "organizer": "section_unchanged",
+            "stages": 0,
+            "meetings": null,
+            "pairs": null
+          },
+          {
+            "key": "dreamleague-31",
+            "health": "ok",
+            "provider": "no_provider_stage_candidates",
+            "organizer": "section_unchanged",
+            "stages": 0,
+            "meetings": null,
+            "pairs": null
+          }
+        ]
+      }
+    }
+  },
+  "browser": {
+    "status": "passed",
+    "url": "http://localhost:5173/monitoring",
+    "rows": 2,
+    "source": "live_vps_saved_status"
+  },
+  "localPath": "/monitoring",
+  "providerRequestsByStatusPage": 0,
+  "firstObservedAt": "2026-12-20T00:04:45.762922+00:00",
+  "automaticPublicationAdvanced": true
+}

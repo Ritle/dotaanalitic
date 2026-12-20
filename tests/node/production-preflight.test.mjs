@@ -105,6 +105,15 @@ test('role provider configuration is validated and must be forwarded to the API 
 });
 
 test('enabled shared services use the selected URLs, separate registry readers and a common OpenDota quota', () => {
+  const monitoring='postgresql://status-reader:synthetic@operations.internal/status';
+  assert.equal(productionComposeChecks({services:{api:{environment:{MONITOR_DATABASE_URL:monitoring}}}},
+    {...valid,MONITOR_DATABASE_URL:monitoring}).find(c=>c.name==='Compose monitoring status')?.ok,true);
+  assert.equal(productionComposeChecks({services:{api:{environment:{}}}},
+    {...valid,MONITOR_DATABASE_URL:monitoring}).find(c=>c.name==='Compose monitoring status')?.ok,false);
+  const invalidMonitor='https://private-status-fixture.invalid/status';
+  const monitorChecks=productionEnvironmentChecks({...valid,MONITOR_DATABASE_URL:invalidMonitor},{});
+  assert.equal(monitorChecks.find(c=>c.name==='Env:MONITOR_DATABASE_URL')?.ok,false);
+  assert(!JSON.stringify(monitorChecks).includes(invalidMonitor));
   const shared = 'postgresql://schedule:synthetic@schedule.internal/schedule';
   const apiRegistry = 'postgresql://api:synthetic@registry.internal/research';
   const workerRegistry = 'postgresql://worker:synthetic@registry.internal/research';

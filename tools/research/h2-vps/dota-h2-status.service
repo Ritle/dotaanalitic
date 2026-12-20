@@ -1,0 +1,17 @@
+[Unit]
+Description=Publish saved H2 monitoring status
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=dota-schedule
+Group=dota-schedule
+ExecStart=/usr/bin/python3 -I -B /opt/dota-h2-status/publish-status.py
+TimeoutStartSec=45
+Environment=PGCONNECT_TIMEOUT=5
+UMask=0077
+NoNewPrivileges=true
+PrivateNetwork=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

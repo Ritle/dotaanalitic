@@ -12,6 +12,10 @@
 
 ## Наблюдение за январским расписанием H2
 
+Состояние доступно владельцу на странице `/monitoring`. [Контракт, часы и подключение](OBSERVABILITY.md#obs-01--экран-состояния-источников-h2). Отдельная служба `dota-h2-status` публикует сохранённую сводку раз в минуту и не обращается к игровым API.
+
+Для проверки издателя на VPS использовать `systemctl list-timers --all --no-pager dota-h2-status.timer`, `systemctl show dota-h2-status.service -p Result -p ExecMainStatus` и `journalctl -u dota-h2-status.service -n 10 --no-pager -o cat`. Для приостановки издателя выполнить `systemctl disable --now dota-h2-status.timer`. Основной `dota-h2-publications.timer` при этом продолжит свой график, а экран спустя три минуты покажет устаревание сводки. Таблицу и сохранённые отчёты не удалять.
+
 С 20 декабря 2026 года [служба](../tools/research/h2-vps/dota-h2-publications.service) и [таймер](../tools/research/h2-vps/dota-h2-publications.timer) работают на VPS независимо от ПК1 и ПК2. Цель — обнаружить изменения FISSURE и DL31 вне первой страницы ближайших встреч. [Первый опрос](S3_04_H2_COLLECTION_INTAKE_20261211.md#почасовое-наблюдение-на-vps) и [значения статусов](S3_04_H2_COLLECTION_INTAKE_20261211.md#автономное-наблюдение-за-публикацией-расписания).
 
 ### Проверка работающей службы

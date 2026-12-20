@@ -31,6 +31,7 @@ async function signOut() {
     <p><RouterLink to="/tournament-rosters">Составы турниров →</RouterLink></p>
     <p><RouterLink to="/live">Live — матчи сейчас →</RouterLink></p>
     <p><RouterLink to="/forecast-journal">Журнал прогнозов →</RouterLink></p>
+    <p v-if="accountAccess?.role==='owner'"><RouterLink to="/monitoring">Состояние источников →</RouterLink></p>
   </section>
   <ModelReadiness />
   <CatalogSearch />
