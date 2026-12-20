@@ -41,11 +41,12 @@ it('requires authentication, owner and CSRF; validates disjoint identities and l
 });
 it('uses global completed positive-pro coverage and excludes pubs, unknown pro, unfinished and future maps',async()=>{
  for(let i=0;i<9;i++){
-  const pro=i===5?false:i===6?null:true,duration=i===7?null:1000,offset=i===8?'1 day':'-2 days';
+  const pro=i===5?false:i===6?null:true,duration=i===7?null:1000,offset=i===8?'1 day':'-2 hours';
   await sql`INSERT INTO matches(id,is_pro,ingest_state,started_at,duration_seconds,radiant_win) VALUES(${91000+i},${pro},'partial',clock_timestamp()+${offset}::interval,${duration},true)`.execute(database.db);
   for(let j=0;j<5;j++)await sql`INSERT INTO match_players(match_id,player_slot,side,player_id,source_account_id,hero_id) VALUES(${91000+i},${j},'radiant',${a[j]},${1001+j},${j+1})`.execute(database.db);
  }
  const response=await request('GET'),data=ComparisonHistoryResponseSchema.parse(response.json());
+ expect(data.policyVersion).toBe('comparison-history-v2');
  expect(data.groups[0]).toMatchObject({state:'covered',coverage:a.map(playerId=>({playerId,nRaw:5})),history:{run:null}});
  expect(data.groups[1]).toMatchObject({state:'unavailable',coverage:[...b].sort().map(playerId=>({playerId,nRaw:0}))});
  expect(calls).toHaveLength(0);
@@ -78,3 +79,22 @@ it('a missing account affects one side only, and viewer reads never promote an u
  const before=calls.length;await request('GET',{lineupA:other,lineupB:b});expect(calls).toHaveLength(before);expect((await boss.getJobById(PLAYER_HISTORY_QUEUE,old))?.priority).toBe(0);
  await sql`UPDATE app_users SET account_role='owner' WHERE id=${owner}::uuid`.execute(database.db);
 });
+it('five old maps trigger one bounded refresh; a completed fresh search prevents repeated refresh despite old map dates',async()=>{
+ fail=false;
+ await sql`UPDATE matches SET started_at=clock_timestamp()-interval '30 days' WHERE id BETWEEN 91000 AND 91004`.execute(database.db);
+ const read=await request('GET');expect(read.json().groups[0].state).toBe('unavailable');
+ const before=(await sql`SELECT id FROM player_history_runs`.execute(database.db)).rows.length;
+ const responses=await Promise.all([request('POST'),request('POST')]);
+ const id=responses[0].json().groups[0].history.run.id;
+ expect(responses[1].json().groups[0].history.run.id).toBe(id);
+ expect((await sql`SELECT id FROM player_history_runs`.execute(database.db)).rows).toHaveLength(before+1);
+ let data;
+ for(let i=0;i<100;i++){data=(await request('GET')).json();if(data.groups[0].history?.run?.finishedAt)break;await new Promise(r=>setTimeout(r,100));}
+ expect(data.groups[0].history.run.status).toBe('completed');
+ const callsBefore=calls.length;
+ // Even when the source has no new maps for this side, the search itself is fresh.
+ const again=(await request('POST')).json();
+ expect(again.groups[0].state).toBe('covered');
+ expect(again.groups[0].history.run.id).toBe(id);
+ expect(calls).toHaveLength(callsBefore);
+},30000);

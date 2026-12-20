@@ -47,7 +47,7 @@ onBeforeUnmount(cancel);
  <section v-if="!input.cutoffAt" aria-label="Подготовка истории для сравнения" class="history-preparation">
   <p v-if="busy&&!data" role="status">Проверяем локальную pro-историю выбранных игроков…</p>
   <template v-if="data">
-   <p class="hint">История OpenDota · проверено {{dateLabel(data.checkedAt)}}. При нехватке данных — до {{data.options.maxMaps}} уникальных карт на пятёрку за {{data.options.windowDays}} дней.</p>
+   <p class="hint">История OpenDota · проверено {{dateLabel(data.checkedAt)}}. При нехватке или устаревании данных — до {{data.options.maxMaps}} уникальных карт на пятёрку за {{data.options.windowDays}} дней.</p>
    <div v-for="group in data.groups" :key="group.slot" role="status">
     <p><strong>{{group.slot}}</strong><span v-if="group.history?.run"> · {{statusName[group.history.run.status]}}</span> · {{group.message}}</p>
     <details><summary>Покрытие и параметры {{group.slot}}</summary>
@@ -56,7 +56,7 @@ onBeforeUnmount(cancel);
     <p v-if="group.history?.run?.report" class="hint">Карт выбрано: {{group.history.run.report.selected}}, принято: {{group.history.run.report.accepted}}, исключено: {{group.history.run.report.excluded}}, ошибок: {{group.history.run.report.failed}}. Выборка ограничена источником.</p>
     </details>
    </div>
-   <p class="hint">Выборка ограничена источником. Порог 5 карт на игрока управляет загрузкой; готовность прогноза проверяется отдельно.</p>
+   <p class="hint">Выборка ограничена источником. Проверяем минимум 5 карт на игрока и свежесть за последние сутки. Повторные запросы учитывают очередь и паузы источника. Готовность прогноза проверяется отдельно.</p>
   </template>
   <p v-if="error" role="alert" class="warning">{{error}} Имеющееся сравнение сохранено. Повторите сравнение, чтобы проверить загрузку.</p>
  </section>
