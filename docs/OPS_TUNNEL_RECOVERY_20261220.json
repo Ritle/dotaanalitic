@@ -1,0 +1,83 @@
+{
+  "format": "operator-tunnel-recovery-verification-v1",
+  "checkedAt": "2026-12-20T10:52:00.000Z",
+  "scope": "PC1 supervised loopback SSH forwarding after launch; no Windows logon service",
+  "sourceBase": "a51d0aed",
+  "mainPort": 55433,
+  "testPort": 55436,
+  "realChecks": {
+    "hiddenLauncher": true,
+    "pathWithSpaces": true,
+    "sameSupervisorNewSsh": true,
+    "initialAttempt": 1,
+    "recoveredAttempt": 2,
+    "postgresReadOnly": true,
+    "pinChangeStopped": true,
+    "pinFailureReason": "known_hosts_changed",
+    "originalPinUnchanged": true,
+    "controlledStop": true,
+    "testFinalState": "stopped"
+  },
+  "workingSchedule": {
+    "configured": true,
+    "port": "55433",
+    "sharedRead": "ok",
+    "fetchedAt": "2026-12-20T10:47:01.480Z",
+    "matches": 20,
+    "status": "passed",
+    "httpStatus": 200,
+    "scheduleStatus": "ready",
+    "reason": null,
+    "sourceFetchedAt": "2026-12-20T10:47:01.480Z",
+    "source": "shared_schedule_database",
+    "providerRequestPerformed": false
+  },
+  "checks": [
+    {
+      "command": "pnpm install --frozen-lockfile --offline",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm typecheck",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm build",
+      "status": "passed",
+      "warning": "Existing Vite chunk size warning"
+    },
+    {
+      "command": "node --test tests/node/research-tunnel.test.mjs",
+      "status": "passed",
+      "tests": 13
+    },
+    {
+      "command": "pnpm --recursive --workspace-concurrency=1 --if-present --no-bail test --pool=threads --maxWorkers=2 --testTimeout=60000",
+      "status": "passed",
+      "testFiles": 189,
+      "tests": 1155
+    },
+    {
+      "command": "node --test --test-concurrency=2 tests/node/*.test.mjs",
+      "status": "incomplete",
+      "reason": "Stopped after research checks failed for missing local artifacts, including .tools/s304-hero-fit-r1/artifact.json; not an all-Node regression pass"
+    },
+    {
+      "command": "node scripts/verify-migrations.mjs",
+      "status": "passed",
+      "files": 108
+    },
+    {
+      "command": "node scripts/check-doc-links.mjs",
+      "status": "passed"
+    }
+  ],
+  "boundaries": {
+    "privateKeyCopied": false,
+    "providerRequestPerformed": false,
+    "remoteServicesChanged": false,
+    "researchDataChanged": false,
+    "modelsActivated": false,
+    "windowsLogonAutostartInstalled": false
+  }
+}
