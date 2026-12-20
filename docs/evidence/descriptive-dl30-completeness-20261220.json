@@ -1,0 +1,23 @@
+{
+  "format": "descriptive-dl30-completeness-v1",
+  "checkedAt": "2026-12-20T17:04:38.359209+00:00",
+  "leagueId": "20635",
+  "listedMaps": 204,
+  "coverage": {
+    "maps": 204,
+    "acceptedPro": 204,
+    "players": 2040,
+    "knownPatches": 70,
+    "locators": 111
+  },
+  "invalidParticipantMaps": 0,
+  "newQueue": [
+    {
+      "status": "pending",
+      "count": 24
+    }
+  ],
+  "missingProtocolIds": [],
+  "sourceListSha256": "4bfb07ae6f26fea9b1c577f761c140a0f32abb6f0b8ff6faa0b75dca92d9ac3b",
+  "manualWorkerStart": false
+}

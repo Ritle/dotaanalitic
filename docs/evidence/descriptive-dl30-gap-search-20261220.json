@@ -1,0 +1,37 @@
+{
+  "format": "descriptive-dl30-gap-search-v1",
+  "checkedAt": "2026-12-20T17:07:19.155Z",
+  "targetMaps": 24,
+  "vpsFiles": {
+    "checkedAt": "2026-12-20T16:57:19.812971+00:00",
+    "roots": [
+      "/var/lib/dota-dl30",
+      "/var/lib/dota-h2",
+      "/var/lib/dota-h3-discovery",
+      "/var/lib/dota-h3-replay-collection",
+      "/var/lib/dota-h3-training-campaign"
+    ],
+    "scanned": 9343,
+    "skippedLarge": 0,
+    "hits": []
+  },
+  "registrySearch": {
+    "artifactCount": 9577,
+    "totalBytes": 4055770172,
+    "status": "incomplete_timeout",
+    "statementTimeoutSeconds": 90,
+    "conclusion": "A full shared-artifact absence claim is not established."
+  },
+  "pc2Report": {
+    "sha256": "9b250e59d96fdfd9c058317be75af30d1e6ceb12a892adcb9ef23cca5f278428",
+    "status": "missing_receipts"
+  },
+  "git": {
+    "coordination": "61363c9a7ac05c01e51fddde305e5f598016b051",
+    "pc2": "d72f05f4d042038afcf8d5e7bcab2fd7d4152057"
+  },
+  "resolution": "24 bounded OpenDota requests, no retry requests; all original bodies passed existing batch validation after projecting client wrapper to rawBody/source",
+  "workingMapsBefore": 2624,
+  "workingMapsAfter": 2624,
+  "researchChanged": false
+}

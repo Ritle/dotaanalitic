@@ -1,0 +1,66 @@
+{
+  "format": "descriptive-dl30-final24-qa-v1",
+  "checkedAt": "2026-12-20T17:29:15.486Z",
+  "codeChanged": false,
+  "install": "passed_frozen_offline_with_existing_store",
+  "typecheck": "passed",
+  "build": "passed",
+  "packageTests": {
+    "total": 1156,
+    "singleRunPassed": false,
+    "packages": {
+      "analytics": 64,
+      "contracts": 34,
+      "web": 124,
+      "prediction": 37,
+      "db": 361,
+      "ingestion": 322,
+      "api": 207,
+      "worker": 7
+    },
+    "initialSandboxRun": "pnpm used a different store and aborted install without TTY; four packages (259 tests) passed; existing research-execution CLI exceeded its explicit 20s timeout; own QA process was stopped",
+    "remainingRun": "DB, ingestion, API and worker passed outside sandbox; explicit per-test timeouts unchanged",
+    "defaultTestTimeoutMs": 30000,
+    "testSourceChanged": false
+  },
+  "sourceValidation": {
+    "maps": 24,
+    "providerRequests": 24,
+    "repeatRequests": 0,
+    "operatorReadback": "gzip_sha_raw_sha_manifest_and_all_24_validated"
+  },
+  "deployment": {
+    "imported": 24,
+    "queued": 24,
+    "repeatImported": 0,
+    "repeatExisting": 24,
+    "repeatQueued": 0,
+    "sharedDl30Maps": 204,
+    "participants": 2040,
+    "invalidParticipantMaps": 0
+  },
+  "http": {
+    "status": 200,
+    "team": "Xtreme Gaming",
+    "mapsPerPlayer": [
+      14,
+      14,
+      14,
+      14,
+      14
+    ],
+    "scheduleRefreshProviderRequests": 0
+  },
+  "workingMapsBefore": 2624,
+  "workingMapsAfter": 2624,
+  "migrationChecks": 108,
+  "docLinks": "passed",
+  "diffCheck": "passed",
+  "newTestPostgresStarted": false,
+  "limitations": [
+    "93 DL30 maps still need replay locators",
+    "Patch queue processing continues; full protocol coverage is not full patch coverage",
+    "103 October maps and off-host backup remain open",
+    "No changes to model inputs, independent registrations or activation"
+  ]
+}

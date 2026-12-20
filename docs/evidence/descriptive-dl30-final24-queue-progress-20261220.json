@@ -1,0 +1,29 @@
+{
+  "format": "descriptive-final24-queue-progress-v1",
+  "checkedAt": "2026-12-20T17:22:12.298644+00:00",
+  "state": {
+    "newQueue": [
+      {
+        "status": "pending",
+        "count": 24
+      }
+    ],
+    "allDl30Patches": 85,
+    "lastHeaderFetchedAt": "2026-12-20T20:21:07.177878+03:00",
+    "allQueue": [
+      {
+        "status": "pending",
+        "count": 24
+      },
+      {
+        "status": "retry",
+        "count": 1
+      },
+      {
+        "status": "header_read",
+        "count": 86
+      }
+    ]
+  },
+  "manualWorkerStart": false
+}

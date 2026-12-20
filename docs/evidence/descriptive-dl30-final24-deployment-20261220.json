@@ -1,0 +1,46 @@
+{
+  "format": "descriptive-dl30-final24-deployment-v1",
+  "checkedAt": "2026-12-20T17:03:44.733478+00:00",
+  "first": {
+    "format": "descriptive-opendota-import-v1",
+    "checkedAt": "2026-12-20T17:03:41.690Z",
+    "sha256": "69776a27b4d75182522035e37337cd3a6195317b962555739c011d6cd9a1f748",
+    "leagueId": "20635",
+    "maps": 24,
+    "summaryMaps": 204,
+    "imported": 24,
+    "existing": 0,
+    "queued": 24,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false
+  },
+  "repeat": {
+    "format": "descriptive-opendota-import-v1",
+    "checkedAt": "2026-12-20T17:03:43.829Z",
+    "sha256": "69776a27b4d75182522035e37337cd3a6195317b962555739c011d6cd9a1f748",
+    "leagueId": "20635",
+    "maps": 24,
+    "summaryMaps": 204,
+    "imported": 0,
+    "existing": 24,
+    "queued": 0,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false
+  },
+  "gzipSha256": "883c1ffa5f64df566acefa199cc9f43b385db8ca95d6e750376bc39bd9e3f82a",
+  "rawSha256": "69776a27b4d75182522035e37337cd3a6195317b962555739c011d6cd9a1f748",
+  "manifestSha256": "68d2272bb40dd758b5aa7feb6af23100652472b99098c29523e5606ce3c7ff6d",
+  "previousDl30": 180,
+  "currentDl30": 204,
+  "expectedDl30": 204,
+  "remaining": [],
+  "timers": [
+    "active",
+    "active"
+  ],
+  "codeChanged": false,
+  "backup": "/var/lib/dota-descriptive-bootstrap/opendota-dl30-final24-20261220/before.dump",
+  "researchChanged": false
+}

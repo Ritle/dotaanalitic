@@ -1,0 +1,231 @@
+{
+  "format": "descriptive-gap-validation-v1",
+  "checkedAt": "2026-12-20T17:02:36.324Z",
+  "maps": 24,
+  "replayLocators": 24,
+  "rawSha256": "69776a27b4d75182522035e37337cd3a6195317b962555739c011d6cd9a1f748",
+  "rawBytes": 9157823,
+  "gzipSha256": "883c1ffa5f64df566acefa199cc9f43b385db8ca95d6e750376bc39bd9e3f82a",
+  "gzipBytes": 1679681,
+  "manifestSha256": "68d2272bb40dd758b5aa7feb6af23100652472b99098c29523e5606ce3c7ff6d",
+  "providerRequests": 24,
+  "initialWrapperFailure": "OpenDotaClient returns an additional data property. Packet now retains only source and exact rawBody; original observations preserved, no repeat requests.",
+  "rows": [
+    {
+      "id": "9126966936",
+      "sourceSha256": "4f48b156afcba42db8ddd6ed58696246ea299dd683a8a3675dd41c36dea77318",
+      "fetchedAt": "2026-12-20T17:01:07.404Z",
+      "radiantTeamId": "9824702",
+      "direTeamId": "15",
+      "radiantTeam": "PARIVISION",
+      "direTeam": "LGD Gaming"
+    },
+    {
+      "id": "9126840691",
+      "sourceSha256": "e137f4218760fd041570f288634d665056a3c39ae69339dc5598371756dd385f",
+      "fetchedAt": "2026-12-20T17:01:10.115Z",
+      "radiantTeamId": "9824702",
+      "direTeamId": "15",
+      "radiantTeam": "PARIVISION",
+      "direTeam": "LGD Gaming"
+    },
+    {
+      "id": "9126752307",
+      "sourceSha256": "3faf16e2f619bf0abe329e68e57e3de72fd359e1ce84da4b4ba31a0be1502be5",
+      "fetchedAt": "2026-12-20T17:01:13.101Z",
+      "radiantTeamId": "8261500",
+      "direTeamId": "10282069",
+      "radiantTeam": "Xtreme Gaming",
+      "direTeam": "CyberHero"
+    },
+    {
+      "id": "9126577176",
+      "sourceSha256": "d8667e5422cd954282ec887463f13fdff7b1c09b2211d02de793acd7c89000eb",
+      "fetchedAt": "2026-12-20T17:01:15.931Z",
+      "radiantTeamId": "9640842",
+      "direTeamId": "5017210",
+      "radiantTeam": "Team Tidebound",
+      "direTeam": "Team Resilience"
+    },
+    {
+      "id": "9126560679",
+      "sourceSha256": "dd15475d0b4d7de2671449d4d05fb7f7487a24ecea208b4cc11f610941ef9058",
+      "fetchedAt": "2026-12-20T17:01:18.556Z",
+      "radiantTeamId": "9691969",
+      "direTeamId": "9964962",
+      "radiantTeam": "Team Nemesis",
+      "direTeam": "GamerLegion"
+    },
+    {
+      "id": "9126392164",
+      "sourceSha256": "5f8a3b191c5ba3bf9c6d89a7ffe342240e106def009d73422e1af3ac21a0e971",
+      "fetchedAt": "2026-12-20T17:01:21.427Z",
+      "radiantTeamId": "2586976",
+      "direTeamId": "7119388",
+      "radiantTeam": "OG",
+      "direTeam": "Team Spirit"
+    },
+    {
+      "id": "9126038253",
+      "sourceSha256": "8662884d1ef96c6d50f03d9fa8341ff8b32154ba3544ae1335cf28ecb6a9c38d",
+      "fetchedAt": "2026-12-20T17:01:24.644Z",
+      "radiantTeamId": "2163",
+      "direTeamId": "36",
+      "radiantTeam": "Team Liquid",
+      "direTeam": "Natus Vincere"
+    },
+    {
+      "id": "9125959300",
+      "sourceSha256": "71c755569aee8ce0b683700e0dd506a55196d34ebdfc39d1da05fa9b4675c12f",
+      "fetchedAt": "2026-12-20T17:01:27.930Z",
+      "radiantTeamId": "10348482",
+      "direTeamId": "9928636",
+      "radiantTeam": "RISE",
+      "direTeam": "Team Lynx"
+    },
+    {
+      "id": "9125915525",
+      "sourceSha256": "1f540c74a854a26b42c9c4be09939a78a60af593bad7b29e7a54e493520ec6e0",
+      "fetchedAt": "2026-12-20T17:01:31.134Z",
+      "radiantTeamId": "10182357",
+      "direTeamId": "9823272",
+      "radiantTeam": "1win",
+      "direTeam": "Team Yandex"
+    },
+    {
+      "id": "9125817235",
+      "sourceSha256": "747f996178bcf6425d424ef786539178fbe8bc282e32f519f50bd7eec0ed4b17",
+      "fetchedAt": "2026-12-20T17:01:33.929Z",
+      "radiantTeamId": "36",
+      "direTeamId": "2163",
+      "radiantTeam": "Natus Vincere",
+      "direTeam": "Team Liquid"
+    },
+    {
+      "id": "9125817212",
+      "sourceSha256": "7ba63575bea8d54563c11a39fb8db0cfb8bbd13c1f5699656bd62a9fd3682261",
+      "fetchedAt": "2026-12-20T17:01:37.071Z",
+      "radiantTeamId": "9823272",
+      "direTeamId": "10182357",
+      "radiantTeam": "Team Yandex",
+      "direTeam": "1win"
+    },
+    {
+      "id": "9125817156",
+      "sourceSha256": "7f21a005bfe55c3b258091b89b4e369872c4ed59dc2a75ba83a427c317590dd2",
+      "fetchedAt": "2026-12-20T17:01:39.811Z",
+      "radiantTeamId": "10348482",
+      "direTeamId": "9928636",
+      "radiantTeam": "RISE",
+      "direTeam": "Team Lynx"
+    },
+    {
+      "id": "9124853730",
+      "sourceSha256": "9caccfb9a32afd0891ab42681e967c7fd74250c7ebefe48d7c083127340141d3",
+      "fetchedAt": "2026-12-20T17:01:42.688Z",
+      "radiantTeamId": "10331884",
+      "direTeamId": "5017210",
+      "radiantTeam": "Froglings",
+      "direTeam": "Team Resilience"
+    },
+    {
+      "id": "9124792639",
+      "sourceSha256": "7c5cc14238a9e6b129b2f5fca0665c6efbf92cce24b8d8215f1d1c2e0e2c441a",
+      "fetchedAt": "2026-12-20T17:01:45.715Z",
+      "radiantTeamId": "15",
+      "direTeamId": "10282069",
+      "radiantTeam": "LGD Gaming",
+      "direTeam": "CyberHero"
+    },
+    {
+      "id": "9124605600",
+      "sourceSha256": "a72eb194a9c62c43c46c88b3a940c9e1c01ed843ba6d5ad72b15012663dc3a94",
+      "fetchedAt": "2026-12-20T17:01:48.558Z",
+      "radiantTeamId": "15",
+      "direTeamId": "10282069",
+      "radiantTeam": "LGD Gaming",
+      "direTeam": "CyberHero"
+    },
+    {
+      "id": "9124572458",
+      "sourceSha256": "ef90e788c1050a3b65cf5e8cbec1fad1f41660772b085e6d2dc076daab02483d",
+      "fetchedAt": "2026-12-20T17:01:51.491Z",
+      "radiantTeamId": "10291652",
+      "direTeamId": "7119388",
+      "radiantTeam": "LEGION",
+      "direTeam": "Team Spirit"
+    },
+    {
+      "id": "9124278325",
+      "sourceSha256": "e16380f5e19b6dbea1c00bd3708b1a36dc875402b89ccdfe1cacf422476b373d",
+      "fetchedAt": "2026-12-20T17:01:54.872Z",
+      "radiantTeamId": "10331139",
+      "direTeamId": "10149530",
+      "radiantTeam": "DO KONCA",
+      "direTeam": "HULIGANI"
+    },
+    {
+      "id": "9124248123",
+      "sourceSha256": "44d73b98837a33e474c9b88e508a1ff286cedd2bd984abf4039855a04654589b",
+      "fetchedAt": "2026-12-20T17:01:57.728Z",
+      "radiantTeamId": "2576071",
+      "direTeamId": "9928636",
+      "radiantTeam": "Yellow Submarine",
+      "direTeam": "Team Lynx"
+    },
+    {
+      "id": "9124234838",
+      "sourceSha256": "7e8a2c2bf245cc2198f5d42bc633943ff9900213293e993551c76b0bbeb3e4ad",
+      "fetchedAt": "2026-12-20T17:02:00.910Z",
+      "radiantTeamId": "2586976",
+      "direTeamId": "10182357",
+      "radiantTeam": "OG",
+      "direTeam": "1win"
+    },
+    {
+      "id": "9124031375",
+      "sourceSha256": "def7016d40a7002889fd17ad2f3d5c1bdc92fa49be5f553865480b04be876f13",
+      "fetchedAt": "2026-12-20T17:02:04.038Z",
+      "radiantTeamId": "9467224",
+      "direTeamId": "9824702",
+      "radiantTeam": "Aurora Gaming",
+      "direTeam": "PARIVISION"
+    },
+    {
+      "id": "9123867734",
+      "sourceSha256": "23ab93c38cc66f81b76e54c9b7ddffe362ebed03a23f368389cacfe2ec9eef2b",
+      "fetchedAt": "2026-12-20T17:02:07.459Z",
+      "radiantTeamId": "10348482",
+      "direTeamId": "9640842",
+      "radiantTeam": "RISE",
+      "direTeam": "Team Tidebound"
+    },
+    {
+      "id": "9123697088",
+      "sourceSha256": "07bb34401f4d313f377b935364ec7f16df39c574689be0bdb85abcc312987bfb",
+      "fetchedAt": "2026-12-20T17:02:10.532Z",
+      "radiantTeamId": "2163",
+      "direTeamId": "9823272",
+      "radiantTeam": "Team Liquid",
+      "direTeam": "Team Yandex"
+    },
+    {
+      "id": "9123640154",
+      "sourceSha256": "4f29092dff693f1ac87cab0b17478e9d81f73b5e740d454283db11386eb24f1a",
+      "fetchedAt": "2026-12-20T17:02:13.785Z",
+      "radiantTeamId": "9691969",
+      "direTeamId": "10020555",
+      "radiantTeam": "Team Nemesis",
+      "direTeam": "PlayTime"
+    },
+    {
+      "id": "9121895344",
+      "sourceSha256": "f30adce6ba7a7c86d64d80311b9f88aa1289995d386504bcd731338015ad06b9",
+      "fetchedAt": "2026-12-20T17:02:16.855Z",
+      "radiantTeamId": "10182357",
+      "direTeamId": "9824702",
+      "radiantTeam": "1win",
+      "direTeam": "PARIVISION"
+    }
+  ]
+}

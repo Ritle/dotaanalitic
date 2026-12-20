@@ -1,0 +1,9 @@
+{
+  "format": "descriptive-dl30-final24-readback-v1",
+  "checkedAt": "2026-12-20T17:10:05.024Z",
+  "gzipSha256": "883c1ffa5f64df566acefa199cc9f43b385db8ca95d6e750376bc39bd9e3f82a",
+  "rawSha256": "69776a27b4d75182522035e37337cd3a6195317b962555739c011d6cd9a1f748",
+  "manifestSha256": "68d2272bb40dd758b5aa7feb6af23100652472b99098c29523e5606ce3c7ff6d",
+  "maps": 24,
+  "status": "verified_operator_readback"
+}
