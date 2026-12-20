@@ -1,0 +1,144 @@
+{
+  "format": "pc1-z10-api-preview-v1",
+  "checkedAt": "2026-12-20T23:39:51.706Z",
+  "matchId": "1872349",
+  "status": "cancelled",
+  "error": null,
+  "preview": {
+    "match": "Z10 vs TS.A",
+    "names": [
+      "Nesfeer",
+      "niche",
+      "laise",
+      "rare gods",
+      "Till The End"
+    ],
+    "template": [
+      {
+        "accountId": "1657135701",
+        "localPlayerId": "58",
+        "name": "nesfeer"
+      },
+      {
+        "accountId": "173539244",
+        "localPlayerId": "42",
+        "name": "erase"
+      },
+      {
+        "accountId": "116249155",
+        "localPlayerId": "39",
+        "name": "nefrit"
+      },
+      {
+        "accountId": "847851833",
+        "localPlayerId": "53",
+        "name": "raregods"
+      },
+      {
+        "accountId": "185059559",
+        "localPlayerId": "44",
+        "name": "Till The End"
+      }
+    ],
+    "rosterSha256": "30c82d9ed0d35467b53d250f5f8633afceebbb93521fe8e7cd7e67f6d3f2605b",
+    "binding": 0,
+    "roles": 0,
+    "newTeam": false,
+    "newAccounts": []
+  },
+  "calls": [
+    {
+      "path": "/auth/access",
+      "method": "GET",
+      "status": "ok",
+      "source": null
+    },
+    {
+      "path": "/upcoming/refresh?page=1",
+      "method": "POST",
+      "status": "ready",
+      "source": {
+        "provider": "pandascore",
+        "adapterVersion": "pandascore-schedule-audit-v1",
+        "endpoint": "/dota2/matches/upcoming?sort=scheduled_at,id&page=1&per_page=20",
+        "fetchedAt": "2026-12-20T23:38:01.618Z",
+        "knownAt": null,
+        "payloadSha256": "4be5ad621488305763eed277b67a62917513e834598859a404753957655b9e10",
+        "attempts": 1,
+        "rateLimitRemaining": 980
+      }
+    },
+    {
+      "path": "/upcoming/tournaments/22650/refresh",
+      "method": "POST",
+      "status": "ready",
+      "source": {
+        "provider": "pandascore",
+        "adapterVersion": "pandascore-schedule-audit-v1",
+        "endpoint": "/tournaments/22650/rosters",
+        "fetchedAt": "2026-12-20T23:39:51.364Z",
+        "knownAt": null,
+        "payloadSha256": "30c82d9ed0d35467b53d250f5f8633afceebbb93521fe8e7cd7e67f6d3f2605b",
+        "attempts": 1,
+        "rateLimitRemaining": 979
+      }
+    },
+    {
+      "path": "/upcoming/1872349/catalogue",
+      "method": "GET",
+      "status": "ok",
+      "source": null
+    },
+    {
+      "path": "/teams/49/role-profile-binding",
+      "method": "GET",
+      "status": "ok",
+      "source": null
+    },
+    {
+      "path": "/teams/49/lineup-template",
+      "method": "GET",
+      "status": "ok",
+      "source": null
+    }
+  ],
+  "before": {
+    "expected_roster_catalogue_bindings": {
+      "rows": 37,
+      "sha256": "229dd171bd5d8fa6e06f4c29121bd017e29f1e84c0c55af5f2ecdb317ee04941"
+    },
+    "provider_player_links": {
+      "rows": 175,
+      "sha256": "06ab511bfd80281e817f83a58e23fdadaa2af809e272566ec00cabc8aa6c3126"
+    },
+    "owner_lineup_templates": {
+      "rows": 34,
+      "sha256": "3805605d9a021747510e3b5835f90f6180617c16bd87c26113b12f14a6ed7fd0"
+    },
+    "role_profile_bindings": {
+      "rows": 37,
+      "sha256": "97a7e0f8745bcb3c7ff8c2a52cba2c55349bc3d0f854e94aeeb32bf17b39c25f"
+    }
+  },
+  "after": {
+    "expected_roster_catalogue_bindings": {
+      "rows": 37,
+      "sha256": "229dd171bd5d8fa6e06f4c29121bd017e29f1e84c0c55af5f2ecdb317ee04941"
+    },
+    "provider_player_links": {
+      "rows": 175,
+      "sha256": "06ab511bfd80281e817f83a58e23fdadaa2af809e272566ec00cabc8aa6c3126"
+    },
+    "owner_lineup_templates": {
+      "rows": 34,
+      "sha256": "3805605d9a021747510e3b5835f90f6180617c16bd87c26113b12f14a6ed7fd0"
+    },
+    "role_profile_bindings": {
+      "rows": 37,
+      "sha256": "97a7e0f8745bcb3c7ff8c2a52cba2c55349bc3d0f854e94aeeb32bf17b39c25f"
+    }
+  },
+  "lineupTablesUnchanged": true,
+  "applied": false,
+  "confirmationAlwaysFalse": true
+}

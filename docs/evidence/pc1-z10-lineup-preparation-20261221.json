@@ -1,0 +1,177 @@
+{
+  "format": "pc1-z10-lineup-preparation-v1",
+  "checkedAt": "2026-12-20T23:39:51.706Z",
+  "task": "S2-01/pc2-lineup-intake",
+  "status": "prepared_not_applied",
+  "matchId": "1872349",
+  "scheduledAt": "2026-12-21T17:00:00.000Z",
+  "providerTeamId": "135854",
+  "openDotaTeamId": "9600141",
+  "localTeamId": "49",
+  "sourceReviewSha256": "f1c6452c1ed7daeb22ace2f179a61e8e35ba7a9865028823b2fa4a56140668fd",
+  "sourceProgramSha256": "ccd81fb4dcb91c8513fd3c0ffe50fc17b500cc87bf47c29a00541732c301f6d7",
+  "pc2SnapshotSha256": "58edaa55ede06e127ba1073ac8b0ff316ceb9038e8c97e2ddf1d1d163d9ce008",
+  "allSourceHashesVerified": true,
+  "remoteSelectionMatches": true,
+  "expectedBindingRevision": 0,
+  "expectedRoleRevision": 0,
+  "conflictingLinks": 0,
+  "verifiedLocalAccounts": [
+    {
+      "accountId": "116249155",
+      "localPlayerId": "39",
+      "name": "nefrit"
+    },
+    {
+      "accountId": "173539244",
+      "localPlayerId": "42",
+      "name": "erase"
+    },
+    {
+      "accountId": "185059559",
+      "localPlayerId": "44",
+      "name": "Till The End"
+    },
+    {
+      "accountId": "847851833",
+      "localPlayerId": "53",
+      "name": "raregods"
+    },
+    {
+      "accountId": "1657135701",
+      "localPlayerId": "58",
+      "name": "nesfeer"
+    },
+    {
+      "accountId": "117514269",
+      "localPlayerId": "173",
+      "name": "laise"
+    },
+    {
+      "accountId": "170809075",
+      "localPlayerId": "388",
+      "name": "pale"
+    }
+  ],
+  "proposedCataloguePlayers": [
+    {
+      "accountId": "1657135701",
+      "providerPlayerId": "40300"
+    },
+    {
+      "accountId": "170809075",
+      "providerPlayerId": "50405"
+    },
+    {
+      "accountId": "117514269",
+      "providerPlayerId": "33458"
+    },
+    {
+      "accountId": "847851833",
+      "providerPlayerId": "56184"
+    },
+    {
+      "accountId": "185059559",
+      "providerPlayerId": "33881"
+    }
+  ],
+  "proposedSeparateTemplateAccounts": [
+    "1657135701",
+    "173539244",
+    "116249155",
+    "847851833",
+    "185059559"
+  ],
+  "templateDoesNotAssignTournamentRoles": true,
+  "apiPreview": {
+    "status": "cancelled",
+    "preview": {
+      "match": "Z10 vs TS.A",
+      "names": [
+        "Nesfeer",
+        "niche",
+        "laise",
+        "rare gods",
+        "Till The End"
+      ],
+      "template": [
+        {
+          "accountId": "1657135701",
+          "localPlayerId": "58",
+          "name": "nesfeer"
+        },
+        {
+          "accountId": "173539244",
+          "localPlayerId": "42",
+          "name": "erase"
+        },
+        {
+          "accountId": "116249155",
+          "localPlayerId": "39",
+          "name": "nefrit"
+        },
+        {
+          "accountId": "847851833",
+          "localPlayerId": "53",
+          "name": "raregods"
+        },
+        {
+          "accountId": "185059559",
+          "localPlayerId": "44",
+          "name": "Till The End"
+        }
+      ],
+      "rosterSha256": "30c82d9ed0d35467b53d250f5f8633afceebbb93521fe8e7cd7e67f6d3f2605b",
+      "binding": 0,
+      "roles": 0,
+      "newTeam": false,
+      "newAccounts": []
+    },
+    "lineupTablesUnchanged": true,
+    "before": {
+      "expected_roster_catalogue_bindings": {
+        "rows": 37,
+        "sha256": "229dd171bd5d8fa6e06f4c29121bd017e29f1e84c0c55af5f2ecdb317ee04941"
+      },
+      "provider_player_links": {
+        "rows": 175,
+        "sha256": "06ab511bfd80281e817f83a58e23fdadaa2af809e272566ec00cabc8aa6c3126"
+      },
+      "owner_lineup_templates": {
+        "rows": 34,
+        "sha256": "3805605d9a021747510e3b5835f90f6180617c16bd87c26113b12f14a6ed7fd0"
+      },
+      "role_profile_bindings": {
+        "rows": 37,
+        "sha256": "97a7e0f8745bcb3c7ff8c2a52cba2c55349bc3d0f854e94aeeb32bf17b39c25f"
+      }
+    },
+    "after": {
+      "expected_roster_catalogue_bindings": {
+        "rows": 37,
+        "sha256": "229dd171bd5d8fa6e06f4c29121bd017e29f1e84c0c55af5f2ecdb317ee04941"
+      },
+      "provider_player_links": {
+        "rows": 175,
+        "sha256": "06ab511bfd80281e817f83a58e23fdadaa2af809e272566ec00cabc8aa6c3126"
+      },
+      "owner_lineup_templates": {
+        "rows": 34,
+        "sha256": "3805605d9a021747510e3b5835f90f6180617c16bd87c26113b12f14a6ed7fd0"
+      },
+      "role_profile_bindings": {
+        "rows": 37,
+        "sha256": "97a7e0f8745bcb3c7ff8c2a52cba2c55349bc3d0f854e94aeeb32bf17b39c25f"
+      }
+    }
+  },
+  "launcherSha256": "1f9a7377910084a266a3b1e351ad9186ddaf13ea20205c129817abfe161ce104",
+  "applied": false,
+  "fullRegressionRun": false,
+  "remaining": [
+    "explicit owner execution",
+    "fresh source and organization lookup at execution",
+    "backup before application",
+    "verify local writes and VPS operational revision"
+  ]
+}
