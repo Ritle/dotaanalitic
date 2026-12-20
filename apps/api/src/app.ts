@@ -174,7 +174,9 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   const upcomingService=new UpcomingService(db,config.PANDASCORE_API_TOKEN,options.pandascoreFetch,liveService);
   registerUpcoming(app,upcomingService);
   registerQuickForecast(app,new QuickForecastService(db,upcomingService,pagePredictions,undefined,optionalTier));
-  registerSeriesReadiness(app,new SeriesReadinessService(db));
+  const descriptiveDb=config.DESCRIPTIVE_HISTORY_DATABASE_URL?createDatabase(config.DESCRIPTIVE_HISTORY_DATABASE_URL):undefined;
+  if(descriptiveDb)app.addHook('onClose',()=>descriptiveDb.destroy());
+  registerSeriesReadiness(app,new SeriesReadinessService(db,descriptiveDb));
   const automaticRoles=new AutomaticLineupRoles(db,roleProfiles);
   const researchDb=config.RESEARCH_DATABASE_URL?createDatabase(config.RESEARCH_DATABASE_URL):null;
   if(researchDb)app.addHook('onClose',()=>researchDb.destroy());

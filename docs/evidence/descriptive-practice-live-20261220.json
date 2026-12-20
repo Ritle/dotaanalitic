@@ -1,0 +1,100 @@
+{
+  "format": "descriptive-practice-verification-v1",
+  "live": {
+    "checkedAt": "2026-12-20T13:08:37.473Z",
+    "status": "passed",
+    "patch": "7.42a",
+    "fromAt": "2026-11-27T13:37:23.000Z",
+    "players": [
+      {
+        "playerId": "268",
+        "local": {
+          "playerId": "268",
+          "knownPatchMaps": 0,
+          "unknownPatchMaps": 0
+        },
+        "archive": {
+          "playerId": "268",
+          "unknownPatchMaps": 4
+        }
+      },
+      {
+        "playerId": "234",
+        "local": {
+          "playerId": "234",
+          "knownPatchMaps": 0,
+          "unknownPatchMaps": 0
+        },
+        "archive": {
+          "playerId": "234",
+          "unknownPatchMaps": 4
+        }
+      },
+      {
+        "playerId": "269",
+        "local": {
+          "playerId": "269",
+          "knownPatchMaps": 0,
+          "unknownPatchMaps": 0
+        },
+        "archive": {
+          "playerId": "269",
+          "unknownPatchMaps": 4
+        }
+      },
+      {
+        "playerId": "243",
+        "local": {
+          "playerId": "243",
+          "knownPatchMaps": 0,
+          "unknownPatchMaps": 0
+        },
+        "archive": {
+          "playerId": "243",
+          "unknownPatchMaps": 4
+        }
+      },
+      {
+        "playerId": "253",
+        "local": {
+          "playerId": "253",
+          "knownPatchMaps": 0,
+          "unknownPatchMaps": 0
+        },
+        "archive": {
+          "playerId": "253",
+          "unknownPatchMaps": 4
+        }
+      }
+    ],
+    "workingMapsBefore": 2624,
+    "workingMapsAfter": 2624,
+    "mapCount": 4
+  },
+  "api": {
+    "httpStatus": 200,
+    "status": "ready",
+    "archive": "ready",
+    "innerCircleMaps": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "testLineups": "existing confirmed lineups supplied for descriptive endpoint; no lineup changes saved"
+  },
+  "checks": {
+    "frozenInstall": "passed",
+    "typecheck": "passed",
+    "build": "passed",
+    "packageTests": 1156,
+    "postgresApiTests": 8
+  },
+  "boundaries": {
+    "workingImports": 0,
+    "predictionRunsCreated": 0,
+    "gameProviderRequests": 0,
+    "archivePatched": false
+  }
+}

@@ -26,7 +26,12 @@ const PlayerPatchPracticeSchema=z.object({
 export const SeriesPatchPracticeSchema=z.discriminatedUnion('status',[
  z.object({status:z.literal('ready'),checkedAt:z.iso.datetime(),fromAt:z.iso.datetime(),observedAt:z.iso.datetime(),
   basis:z.enum(['replay','release']).default('release'),patchLabel:z.string().min(1),teamA:z.array(PlayerPatchPracticeSchema).length(5),
-  teamB:z.array(PlayerPatchPracticeSchema).length(5)}).strict(),
+  teamB:z.array(PlayerPatchPracticeSchema).length(5),
+  descriptiveArchive:z.discriminatedUnion('status',[
+   z.object({status:z.literal('ready'),source:z.literal('descriptive_archive'),fetchedAt:z.iso.datetime().nullable(),
+    mapCount:z.number().int().nonnegative(),players:z.array(z.object({playerId:CatalogIdSchema,unknownPatchMaps:z.number().int().nonnegative()}).strict()).length(10)}).strict(),
+   z.object({status:z.literal('unavailable'),reason:z.enum(['IDENTITY_UNAVAILABLE','WINDOW_TOO_LARGE','SOURCE_UNAVAILABLE'])}).strict()
+  ]).optional()}).strict(),
  z.object({status:z.literal('unavailable'),reason:z.enum(['SCHEDULE_UNAVAILABLE','PATCH_UNKNOWN','LINEUP_UNKNOWN','WINDOW_TOO_LARGE'])}).strict(),
 ]);
 
