@@ -1,0 +1,78 @@
+{
+  "format": "descriptive-vps-acceptance-v1",
+  "date": "2026-12-20",
+  "database": "dota_descriptive_history",
+  "maps": 52,
+  "playerRows": 520,
+  "reviewedPatches": 52,
+  "sourceSha256": "a9f1f7ee75bb643fea87a496caedaaa458ada9b931488ec92a8f04f3bf028705",
+  "runtimeSha256": "1a921c16ea50f3d9ed45260b479ba3b782c037153bfdd75099d3f52ec129b358",
+  "repeatImport": "unchanged",
+  "pc1ConfigurationRepeat": "unchanged",
+  "readOnlyRoles": [
+    "dota_registry_pc1",
+    "dota_registry_pc2"
+  ],
+  "pc1AuthenticatedConnectionVerified": true,
+  "pc2ApplicationVerified": false,
+  "http": {
+    "statusCode": 200,
+    "status": "ready",
+    "archiveStatus": "ready",
+    "knownPatchMaps": [
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "unknownPatchMaps": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "scheduleFetchedAt": "2026-12-20T14:33:01.657Z",
+    "lineupsSaved": false
+  },
+  "workingMapsBefore": 2624,
+  "workingMapsAfter": 2624,
+  "omittedLocalMaps": {
+    "count": 103,
+    "from": "2026-10-13T04:01:48.000Z",
+    "until": "2026-10-17T13:07:50.000Z",
+    "currentPracticeWindowMaps": 0,
+    "preservedLocally": true
+  },
+  "timer": {
+    "enabled": true,
+    "observedAutomaticCycleAt": "2026-12-20T14:36:22.335Z",
+    "result": "success",
+    "exitCode": 0,
+    "build": "idle",
+    "replay": "idle",
+    "pending": 0,
+    "independentOfOperatorPc": true
+  },
+  "backup": {
+    "sha256": "813ded66901fad4e10d99f786788d1771d4c08bb4044964656a2644f8e505041",
+    "catalogueReadAs": "root",
+    "tableEntries": 10,
+    "dumpRestorePerformed": false,
+    "regularOffHostBackupConfigured": false
+  },
+  "syntheticChecks": {
+    "snapshotValidation": true,
+    "atomicRollback": true,
+    "duplicateImport": true,
+    "locatorConflict": true,
+    "pendingJobProcessed": true,
+    "idleAvoidsProviderRequests": true
+  },
+  "boundaries": {
+    "trainingInputsChanged": false,
+    "modelsChanged": false,
+    "automaticMapDiscovery": false
+  }
+}

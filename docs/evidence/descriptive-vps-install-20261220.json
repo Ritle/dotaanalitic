@@ -1,0 +1,31 @@
+{
+  "format": "descriptive-vps-install-v1",
+  "codeSha256": "a178cdd74c448ef56e20b789d9634028f73ebebc57724797d246eb65217ec715",
+  "sourceSha256": "a9f1f7ee75bb643fea87a496caedaaa458ada9b931488ec92a8f04f3bf028705",
+  "import": {
+    "status": "unchanged",
+    "sha256": "a9f1f7ee75bb643fea87a496caedaaa458ada9b931488ec92a8f04f3bf028705",
+    "maps": 52
+  },
+  "repeat": {
+    "status": "unchanged",
+    "sha256": "a9f1f7ee75bb643fea87a496caedaaa458ada9b931488ec92a8f04f3bf028705",
+    "maps": 52
+  },
+  "readOnlyRoles": [
+    "dota_registry_pc1",
+    "dota_registry_pc2"
+  ],
+  "initialCycle": {
+    "format": "descriptive-patch-cycle-v1",
+    "checkedAt": "2026-12-20T14:28:58.079Z",
+    "build": "idle",
+    "replay": "idle",
+    "maps": 52,
+    "reviewed": 52,
+    "pending": 0
+  },
+  "backupSha256": "813ded66901fad4e10d99f786788d1771d4c08bb4044964656a2644f8e505041",
+  "sharedRuntime": "/opt/dota-dl30",
+  "timerEnabled": true
+}

@@ -1,5 +1,7 @@
 # Personal VPS deployment / emergency runbook
 
+[Описательный архив патчевой практики](DESCRIPTIVE_HISTORY_SOURCE.md#общий-архив-и-очередь-патчей-на-vps) перенесён в отдельную dota_descriptive_history. Таймер dota-descriptive-patch обслуживает очередь патчей независимо от ПК; автопополнение карт и регулярный внешний backup пока открыты. Источник приложения — DESCRIPTIVE_HISTORY_DATABASE_URL, роли обоих ПК только SELECT.
+
 [Монитор BO3 и сигналы об остановке](S3_09_UPCOMING_BO3_MONITOR.md#автономный-сбор-на-vps) ведут закрытый журнал независимо от операторских ПК.
 
 Для [автономного поиска Steam32](S3_09_UPCOMING_BO3_MONITOR.md#автономный-поиск-steam32-на-vps) работает отдельный таймер `dota-bo3-accounts.timer`. На ПК смотреть готовые отчёты через `node --env-file=.env tools/research/bo3-vps/accounts.mjs --server`. Если отчёт долго не появляется, проверить `journalctl -u dota-bo3-accounts.service -n 10` и свежесть основного цикла.

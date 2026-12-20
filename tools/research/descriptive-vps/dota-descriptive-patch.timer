@@ -1,0 +1,11 @@
+[Unit]
+Description=Maintain descriptive replay patch evidence
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=1min
+AccuracySec=10s
+Unit=dota-descriptive-patch.service
+
+[Install]
+WantedBy=timers.target
