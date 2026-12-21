@@ -82,6 +82,21 @@ node --env-file=.env tools/preparation/check-general-client.mjs pc2
 и перенести изменения по файлам. Миграции и скрипты прав на рабочем VPS
 повторно не запускать.
 
+21 декабря в 17:00 UTC в частном реестре опубликовано поручение
+`pc1-to-pc2-general-lineups-20261221-r1.json` для ПК2. SHA-256 отчёта
+`8b32243f06838d0c88145d19aae5402ed0a73609197049190476c829d40446ce`.
+Контрольный снимок ПК1 в 16:58 UTC имеет digest
+`112eadceaea86bcab462b4ba03cd12e89917647f56c593a97e970fa00710e2df`.
+Команда получения через настроенный туннель реестра выполняется в корне ПК2.
+
+```powershell
+node --env-file=.env tools/research/shared-research-artifact.mjs get 4027464e9728ee0c10cf07d7cbda4e10ff0af7f36ec41571fce7120962828fb4 .tools/pc1-general-lineups-pc2-20261221-r1.patch
+git apply --check .tools/pc1-general-lineups-pc2-20261221-r1.patch
+```
+
+Для подтверждения установки ожидается `pc2-to-pc1-general-lineups-20261221-r1.json`
+с контрольной суммой патча, ревизией кода ПК2, проверками и результатом сверки.
+
 ## Хранение
 
 Миграция `105_preparation_authority.sql` добавляет отдельную схему PostgreSQL:
