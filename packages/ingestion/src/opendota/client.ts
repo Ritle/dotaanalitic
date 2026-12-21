@@ -103,6 +103,22 @@ export class OpenDotaClient {
   get requestsUsed() { return this.used; }
   get requestStats() { return { attempts: this.used, httpStatuses: { ...this.httpStatuses }, transportErrors: { ...this.transportErrors } }; }
   getProMatches() { return this.request('/proMatches', ProMatchesSchema); }
+  /** Descriptive discovery only. No scores, winners or post-game metrics cross the boundary. */
+  getProHistoryIndex(accounts:readonly string[],cutoffAt:string) {
+    const ids=z.array(z.string().regex(/^[1-9]\d{0,9}$/).refine(id=>BigInt(id)<=4294967295n)).min(1).max(50).parse(accounts);
+    if(new Set(ids).size!==ids.length)throw new OpenDotaError('invalid_id');
+    const end=Math.floor(Date.parse(z.iso.datetime().parse(cutoffAt))/1000);
+    const query=`SELECT a.account_id::text,h.* FROM (VALUES ${ids.map(id=>'('+id+'::bigint)').join(',')}) a(account_id)
+      CROSS JOIN LATERAL (SELECT m.match_id::text,m.start_time,m.leagueid::text,p.player_slot,l.tier
+      FROM player_matches p JOIN matches m ON m.match_id=p.match_id JOIN leagues l ON l.leagueid=m.leagueid
+      WHERE p.account_id=a.account_id AND l.tier IN ('professional','premium') AND m.duration>0
+      AND m.start_time>=${end-2592000} AND m.start_time+m.duration<${end}
+      ORDER BY m.start_time DESC,m.match_id DESC LIMIT 60) h`;
+    const row=z.object({account_id:ProviderIdSchema,match_id:ProviderIdSchema,leagueid:ProviderIdSchema,
+      tier:z.enum(['professional','premium']),player_slot:z.number().int().refine(n=>n>=0&&n<=4||n>=128&&n<=132),
+      start_time:z.number().int().min(end-2592000).lt(end)}).strict();
+    return this.request('/explorer?'+new URLSearchParams({sql:query}),z.object({err:z.null(),rows:z.array(row).max(ids.length*60)}));
+  }
   getProMatchDiscovery(lessThanMatchId?: string) {
     return this.request('/proMatches' + (lessThanMatchId === undefined ? '' : `?less_than_match_id=${this.id(lessThanMatchId)}`), EvaluationDiscoveryRowsSchema);
   }

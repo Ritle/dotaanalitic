@@ -1,0 +1,18 @@
+[Unit]
+Description=Index pro participation and retrieve disclosed maps for lineup preparation
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=dota-history-fill
+Group=dota-history-fill
+WorkingDirectory=/opt/dota-history-fill/current
+ExecStartPre=/usr/bin/sha256sum --strict --quiet -c SHA256SUMS
+ExecStart=/opt/dota-dl30-runtime/bin/node fill.mjs
+TimeoutStartSec=115
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+MemoryMax=384M

@@ -1,5 +1,54 @@
 # Personal VPS deployment / emergency runbook
 
+## Дозагрузка карт для составов
+
+Проверка с операторского ПК при настроенном подключении к описательному архиву
+через `DESCRIPTIVE_HISTORY_DATABASE_URL` и собранных пакетах проекта
+
+```sh
+node --env-file=.env tools/preparation/vps/history-fill/status.mjs
+```
+
+`last` показывает последний цикл с заявками. При `stale=true` (старше 35 минут)
+или `last=null` проверить, есть ли заявки в `preparation_authority.gap_requests`,
+затем таймер и журнал. Пустая очередь не пишет строку. `awaitingExposure`
+показывает число карт без допуска. При `due=0` протоколы не запрашиваются.
+
+```sh
+systemctl list-timers dota-history-fill.timer --all
+journalctl -u dota-history-fill.service -n 10 --no-pager
+```
+
+Служба запускается в 04, 19, 34 и 49 минут каждого часа UTC на 42-й секунде.
+Лимиты OpenDota для этой службы без токена — 6 запросов на запуск, 30 в минуту,
+96 в сутки и 2000 в месяц. После ошибки протокола повтор отложен на сутки.
+Остановка новых запусков — `systemctl disable --now dota-history-fill.timer`.
+Дать активному запуску завершиться. Миграцию и данные сохранять.
+
+### Первая установка на базе с миграцией 111
+
+1. После `pnpm build` выполнить `node tools/preparation/vps/history-fill/pack.mjs`.
+   Из `.tools/history-fill-release` взять только файлы из SHA256SUMS и сам манифест.
+   На VPS проверить доверенную контрольную сумму пакета и `sha256sum --strict -c SHA256SUMS`.
+2. Сохранить резервные копии обеих БД и проверить восстановление на отдельных
+   копиях `prep_trial_<16hex>` и `codex_descriptive_<16hex>`. Нужны системный
+   пользователь и группа `dota-history-fill` без входа в оболочку, локальный
+   PostgreSQL peer и Node из `/opt/dota-dl30-runtime/bin/node`.
+3. Сначала на копиях от postgres выполнить в каталоге пакета
+   `psql -X -d <операционная_БД> -v checksum=<SHA256_файла_112> -f install.sql`,
+   затем `psql -X -d <архив> -f install-archive.sql`. Первый скрипт проверяет
+   миграцию 111, создаёт ограниченную роль и применяет 112 однократно.
+   Запустить как пользователь службы `node fill.mjs codex_descriptive_<16hex> prep_trial_<16hex>`
+   дважды с теми же именами. Проверить кэш, число запросов и отсутствие изменений
+   в списке допуска. Копии используют настоящий OpenDota.
+4. После проверки применить скрипты в том же порядке к `dota_operations_stage`
+   и `dota_descriptive_history` только при первичной установке. Указать
+   `/opt/dota-history-fill/current` на проверенный каталог выпуска, установить
+   service и timer в `/etc/systemd/system`, выполнить `systemctl daemon-reload`,
+   `systemctl start dota-history-fill.service`, проверить сводку и включить
+   `systemctl enable --now dota-history-fill.timer`. Без аргументов служба
+   использует рабочие базы. На VPS ПК1 этот выпуск уже установлен 21 декабря.
+
 ## Серверная подготовка составов
 
 Состояние на 21 декабря 2026 года описано в [отчёте первого прохода](AUTOMATIC_UPCOMING_PREPARATION.md#первый-рабочий-проход) и [проверке истории](AUTOMATIC_UPCOMING_PREPARATION.md#история-и-роли).

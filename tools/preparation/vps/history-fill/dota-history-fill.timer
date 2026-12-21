@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh missing recent pro participation for active tournament lineups
+
+[Timer]
+OnCalendar=*-*-* *:04/15:42 UTC
+AccuracySec=5s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

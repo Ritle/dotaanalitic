@@ -86,6 +86,10 @@ export async function applyMap(tx,p,data){
     VALUES('opendota',${p.id},${p.id},'accepted',${p.fetchedAt},${envelope.originalSha256},${JSON.stringify(projection)})`.execute(tx);
   return 'existing';
  }
+ return insertNewMap(tx,p,data);
+}
+// The gap worker can add a validated new map but cannot modify an existing one.
+export async function insertNewMap(tx,p,{match:m,projection,envelope}){
  await sql`INSERT INTO matches(id,started_at,duration_seconds,radiant_win,is_pro,ingest_state,patch_id)
   VALUES(${p.id},${new Date(m.start_time*1000)},${m.duration},${m.radiant_win},true,'accepted',NULL)`.execute(tx);
  for(const x of m.players)await sql`INSERT INTO match_players(match_id,player_slot,source_account_id,hero_id)
