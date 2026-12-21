@@ -63,10 +63,12 @@ export class SeriesJournalRepository {
       const refs=(await sql<{provider_id:string;binding_id:string;template_id:string|null}>`
         SELECT DISTINCT ON (b.provider_team_id) b.provider_team_id::text AS provider_id,b.id::text AS binding_id,
           (SELECT t.id::text FROM owner_lineup_templates t WHERE t.team_id=b.team_id AND t.confirmed_at<=${checkedAt}
-           ORDER BY t.revision DESC LIMIT 1) AS template_id
+           AND (t.request->'scope' IS NULL OR t.request->'scope'=jsonb_build_object('tournamentId',${m.tournament.providerTournamentId}::text,'providerTeamId',b.provider_team_id::text,'bindingRevision',b.revision))
+           ORDER BY (t.request->'scope' IS NOT NULL) DESC,t.revision DESC LIMIT 1) AS template_id
         FROM expected_roster_catalogue_bindings b WHERE b.owner_user_id=${owner}::uuid
           AND b.provider_team_id IN (${teams[0]!.providerTeamId},${teams[1]!.providerTeamId}) AND b.recorded_at<=${checkedAt}
-        ORDER BY b.provider_team_id,b.revision DESC`.execute(tx)).rows;
+          AND (b.binding#>>'{source,tournamentId}' IS NULL OR b.binding#>>'{source,tournamentId}'=${m.tournament.providerTournamentId})
+        ORDER BY b.provider_team_id,(b.binding#>>'{source,tournamentId}' IS NOT NULL) DESC,b.revision DESC`.execute(tx)).rows;
       const withRefs=(team:typeof teams[number])=>{
         const ref=refs.find(r=>r.provider_id===team.providerTeamId);
         return {...team,catalogueBindingId:ref?.binding_id??null,roleTemplateId:ref?.template_id??null};

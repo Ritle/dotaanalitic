@@ -1,0 +1,107 @@
+{
+  "format": "pc1-tournament-roles-acceptance-v1",
+  "checkedAt": "2026-12-21T01:51:27.010Z",
+  "baseCommit": "6ff2c26c",
+  "task": "S2-01/tournament-role-scope",
+  "scope": {
+    "keys": [
+      "tournamentId",
+      "providerTeamId",
+      "bindingRevision"
+    ],
+    "generalTemplatePreserved": true,
+    "immutableHistory": true,
+    "noMigrations": true
+  },
+  "tests": {
+    "packageTests": 1161,
+    "packageFirstRun": "one_existing_cli_timeout",
+    "cliRepeat": {
+      "tests": 2,
+      "originalTimeoutMs": 20000,
+      "result": "passed"
+    },
+    "integrationTests": 23,
+    "browserTests": 8,
+    "browser": "Microsoft Edge",
+    "browserInitialIssues": [
+      "missing test DATABASE_URL and sandbox connectivity/browser startup",
+      "conflict message omitted updating the registration; fixed and full file passed"
+    ],
+    "syntheticOnly": true,
+    "types": "passed",
+    "build": "passed",
+    "frozenOfflineInstall": "passed",
+    "historicalMigrations": 108,
+    "docLinks": "passed"
+  },
+  "runtime": {
+    "checkedAt": "2026-12-21T01:47:56.815Z",
+    "rolesUnchanged": true,
+    "templateCount": 35,
+    "templatesSha256": "e07dc724bc72247c58bd25d40a4d1413bb4e861f39e4a21e91a198e117fae1f1",
+    "results": [
+      {
+        "teamId": "49",
+        "generalRevision": 1,
+        "scopedCurrent": null
+      },
+      {
+        "teamId": "2184",
+        "generalRevision": 0,
+        "scopedCurrent": null
+      }
+    ],
+    "syncState": "synced",
+    "productionRoleWrites": 0
+  },
+  "testPostgres": {
+    "port": 55534,
+    "stopped": true
+  },
+  "modelsChanged": false,
+  "gitPushed": false,
+  "logs": [
+    {
+      "name": "scoped-install.log",
+      "sha256": "455641b21e0374a9885f7ff573e3250bcab8bfa15c0971bc95203f93f1eb1bf9"
+    },
+    {
+      "name": "scoped-types-final.log",
+      "sha256": "a56881cb033690a18a9aabc79ce0164d1060760b5fb0d1852b0bb80d0c33d55d"
+    },
+    {
+      "name": "scoped-build.log",
+      "sha256": "8446149e0a86b18624a0927574c6d2643339340dc22fa98d1a87f5078f2c91ad"
+    },
+    {
+      "name": "scoped-web-final-build.log",
+      "sha256": "22e63364736fb25c791a8f9ce8a658a769ef34f358ef2044557b07d81dc5c627"
+    },
+    {
+      "name": "scoped-integration-final.log",
+      "sha256": "6420c5624f187be6b1c974b5c105f910b2569da4ecb940eb12fdf27e725f485a"
+    },
+    {
+      "name": "scoped-browser-repeat.log",
+      "sha256": "a4165739563ef79d40b710c26965b3f660645fc68193570d086b50a6629ef21e"
+    },
+    {
+      "name": "scoped-unit.log",
+      "sha256": "5410d6cd5794d318e41b331c7046f6f58f4152eed383c781b651fffe001a9721"
+    },
+    {
+      "name": "scoped-cli-repeat.log",
+      "sha256": "f65d4b1eaa7e5487a4fd5db742a59ef3e1094dc990b8265105d7582f57b9d0ce"
+    },
+    {
+      "name": "scoped-errors-unit.log",
+      "sha256": "b37880e9e854f5c1127001d2bcce3e406e476839f10a2928d151da54b94ae059"
+    },
+    {
+      "name": "scoped-remaining-unit.log",
+      "sha256": "cca5a7d37c35e152da9f4d1bc515da57fa44bbf0d86cb5b08efa56c795b4b040"
+    }
+  ],
+  "nextTask": "Integrate compatible readers on PC2, then apply reviewed Z10 and Spirit Academy tournament roles through the owner API and verify registry plus operational-copy delivery."
+}

@@ -47,6 +47,11 @@ function confirmedAccount(player:PreparedTeamView['players'][number]){
  return player.status==='linked'&&!!player.account?.localPlayerId&&player.account.id===candidate?.id&&player.account.localPlayerId===candidate?.localPlayerId;
 }
 const savedAt=reactive<Partial<Record<'A'|'B',string>>>({});
+const savedBindings=shallowReactive<Partial<Record<'A'|'B',RosterCatalogueBinding>>>({});
+function templateScope(slot:'A'|'B'){
+ const binding=savedBindings[slot];
+ return binding?{tournamentId:props.match.tournament.providerTournamentId,providerTeamId:binding.providerTeamId,bindingRevision:binding.revision}:undefined;
+}
 const hydratedSlots=new Set<'A'|'B'>();
 const five=()=>Array.from({length:5},(_,i)=>({rolePos:i+1,playerId:'',isStandin:false}));
 const form=reactive({title:(props.match.name??'Сценарий встречи').slice(0,120),teamAId:'',teamBId:'',lineupA:five(),lineupB:five()});
@@ -126,6 +131,7 @@ async function confirmLineups(){
 
 const participants=computed(()=>upcomingParticipants(props.match));
 function useBinding(slot:'A'|'B',binding:RosterCatalogueBinding,openEditor=true){
+ savedBindings[slot]=binding;
  preparedLabels['team:'+binding.teamId]=binding.teamName;for(const p of binding.players)preparedLabels['player:'+p.playerId]=p.name;
  const review=activeReview?.[slot]??stageReview(slot),manual=stages[slot].manual;
  const lineup=review?reviewedBindingLineup(binding,review):binding.players.map((p,i)=>({rolePos:i+1,playerId:p.playerId,isStandin:false}));
@@ -243,7 +249,7 @@ async function create(){
         <RoleSelect :model-value="p.rolePos" :disabled="!canManageLineups||busy" :label="`${slot}: роль игрока ${index+1}`" @update:model-value="role=>changeRole(slot,p.rolePos,role)" />
       </div></div>
       <p class="hint">Выбрано {{proposed(slot)?.view?.players.filter(p=>p.selected).length??(slot==='A'?form.lineupA:form.lineupB).filter(p=>p.playerId).length}} / 5<span v-if="savedAt[slot]"> · связи сохранены {{dateLabel(savedAt[slot]!)}}</span></p>
-      <OwnerLineupTemplate v-if="(slot==='A'?form.teamAId:form.teamBId)&&(slot==='A'?form.lineupA:form.lineupB).every(p=>p.playerId)" :ref="el=>{templates[slot]=el?el as InstanceType<typeof OwnerLineupTemplate>:undefined}" :team-id="slot==='A'?form.teamAId:form.teamBId" :lineup="slot==='A'?form.lineupA:form.lineupB" :slot="slot" :preserve-manual="busy||confirmed||manualRoles[slot]" @apply="rows=>applyTemplate(slot,rows)" />
+      <OwnerLineupTemplate v-if="(slot==='A'?form.teamAId:form.teamBId)&&(slot==='A'?form.lineupA:form.lineupB).every(p=>p.playerId)" :ref="el=>{templates[slot]=el?el as InstanceType<typeof OwnerLineupTemplate>:undefined}" :team-id="slot==='A'?form.teamAId:form.teamBId" :lineup="slot==='A'?form.lineupA:form.lineupB" :slot="slot" :scope="templateScope(slot)" :preserve-manual="busy||confirmed||manualRoles[slot]" @apply="rows=>applyTemplate(slot,rows)" />
     </article></div>
     <p v-if="!complete" class="warning">Для сравнения нужны две пятёрки. Подготовленные игроки и причины незаполненных составов показаны в карточках выше.</p>
     <p class="hint">Сохранённые составы — ваш исходный выбор, участие в этой встрече не гарантировано. Укажите роль под именем игрока. Если роль занята, назначения поменяются у двух игроков. Обзор упорядочен по ролям: Carry → Mid → Offlane → SemiSupport → Hard Support. Заменить игрока можно ниже.</p>

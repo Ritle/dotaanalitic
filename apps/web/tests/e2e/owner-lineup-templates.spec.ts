@@ -53,6 +53,36 @@ async function prepareSaved(page:Page){await chooseFive(page);await role(page,'A
 const template=(page:Page,slot:string)=>page.getByRole('region',{name:'Шаблон владельца '+slot,exact:true});
 async function reopen(page:Page){await page.reload();await page.getByRole('button',{name:'Выбрать',exact:true}).click();}
 
+test('upcoming roles survive an unrelated general template and are visible in tournament preparation',async({page})=>{
+ await prepareSaved(page);
+ const scoped=(await sql<{team_id:string;lineup:{playerId:string;rolePos:number}[];scope:{tournamentId:string;providerTeamId:string;bindingRevision:number}}> `
+  SELECT team_id,lineup,request->'scope' AS scope FROM owner_lineup_templates ORDER BY id`.execute(database.db)).rows;
+ expect(scoped).toHaveLength(2);expect(scoped[0]!.scope.tournamentId).toBe('71001');
+ const current=scoped[0]!;
+ const general=await post(`/api/v1/teams/${current.team_id}/lineup-template`,{requestId:randomUUID(),expectedRevision:0,confirmedByOwner:true,lineup:current.lineup.map(p=>({...p,rolePos:6-p.rolePos}))});
+ expect(general.statusCode,general.body).toBe(200);
+ const prepared=await post(`/api/v1/upcoming/tournaments/71001/teams/${current.scope.providerTeamId}/catalogue/prepare`,{});
+ expect(prepared.statusCode,prepared.body).toBe(200);
+ expect(prepared.json()).toMatchObject({roleReadiness:'confirmed',confirmedRoles:current.lineup});
+ await reopen(page);await expect(role(page,'A')).toHaveValue('4');await expect(role(page,'B')).toHaveValue('3');await expect(confirm(page)).toHaveAttribute('aria-pressed','true');
+ const saved=(await http(`/api/v1/teams/${current.team_id}/lineup-template`)).json().current;
+ expect(saved).toEqual(general.json());
+ expect((await sql`SELECT id FROM owner_lineup_templates`.execute(database.db)).rows).toHaveLength(3);
+ await page.goto('/tournament-rosters/71001');
+ const team=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Alpha',exact:true})});
+ await expect(team).toContainText('Роли пятёрки подтверждены');
+ await team.getByRole('button',{name:'Изменить роли',exact:true}).click();
+ const editor=team.getByRole('form');
+ await expect(editor.getByRole('combobox').first()).toHaveValue('4');
+ await editor.getByRole('combobox').first().selectOption('2');
+ await editor.getByRole('button',{name:'Сохранить роли',exact:true}).click();
+ await expect(editor).toHaveCount(0);
+ await page.goto('/upcoming');await page.getByRole('button',{name:'Выбрать',exact:true}).click();
+ await expect(role(page,'A')).toHaveValue('2');await expect(confirm(page)).toHaveAttribute('aria-pressed','true');
+ expect((await http(`/api/v1/teams/${current.team_id}/lineup-template`)).json().current).toEqual(general.json());
+ expect((await sql`SELECT id FROM owner_lineup_templates`.execute(database.db)).rows).toHaveLength(4);
+});
+
 test('owner confirms once, reuses roles after reload and records only changed assignments with author/revision',async({page})=>{
  const writes:string[]=[];page.on('request',r=>{if(r.method()==='POST'&&r.url().endsWith('/lineup-template'))writes.push(r.url());});
  await prepareSaved(page);expect(writes).toHaveLength(2);await expect(template(page,'A')).toContainText('Подтвердил synthetic-auto-roster');
@@ -79,14 +109,15 @@ test('owner confirms once, reuses roles after reload and records only changed as
  await page.getByRole('region',{name:'Составы для сравнения',exact:true}).screenshot({path:'test-results/owner-lineup-templates-mobile.png'});
 });
 
-test('a replacement makes the old template inapplicable and needs an explicit owner confirmation',async({page})=>{
+test('a replacement cannot overwrite the general template or reuse a different registration',async({page})=>{
  await prepareSaved(page);await sql`INSERT INTO players(id,nickname) VALUES(990999,'Synthetic Replacement')`.execute(database.db);
  await page.getByRole('button',{name:'Изменить игроков и роли',exact:true}).click();
  const picker=page.getByRole('region',{name:'A: игрок 1',exact:true});await picker.getByRole('button',{name:'Заменить',exact:true}).click();await picker.getByRole('searchbox').fill('990999');await picker.getByRole('searchbox').press('Enter');await picker.locator('button[data-catalog-id="990999"]').click();
- await expect(template(page,'A')).toContainText('Шаблон сохранён для другой пятёрки');await expect(confirm(page)).toHaveAttribute('aria-pressed','false');
- await confirm(page).click();await expect(confirm(page)).toHaveAttribute('aria-pressed','true');await expect(template(page,'A')).toContainText('редакция 2');
- // The unchanged source still has the old five: it cannot inherit the replacement's template.
- await reopen(page);await expect(template(page,'A')).toContainText('Шаблон сохранён для другой пятёрки');await expect(role(page,'A')).toHaveValue('1');
+ await expect(confirm(page)).toHaveAttribute('aria-pressed','false');
+ await confirm(page).click();await expect(template(page,'A')).toContainText('Обновите составы');await expect(confirm(page)).toHaveAttribute('aria-pressed','false');
+ expect((await sql`SELECT id FROM owner_lineup_templates`.execute(database.db)).rows).toHaveLength(2);
+ // The unchanged registration still restores its own reviewed five and roles.
+ await reopen(page);await expect(confirm(page)).toHaveAttribute('aria-pressed','true');await expect(role(page,'A')).toHaveValue('4');
 });
 
 test('manual roles survive a late template response',async({page})=>{
@@ -102,8 +133,8 @@ test('registry delivery status distinguishes retry, current revisions and separa
  await page.route('**/api/v1/lineup-sync',route=>route.fulfill({json:response}));
  await prepareSaved(page);
  await expect(template(page,'A')).toContainText('Отправка на VPS повторится автоматически.');
- const rows=(await sql<{teamId:string;providerTeamId:string;bindingRevision:number;roleRevision:number}>`
-   SELECT b.team_id::text AS "teamId",b.provider_team_id AS "providerTeamId",b.revision AS "bindingRevision",t.revision AS "roleRevision"
+ const rows=(await sql<{teamId:string;providerTeamId:string;bindingRevision:number;roleRevision:number;tournamentId:string}>`
+   SELECT b.team_id::text AS "teamId",b.provider_team_id AS "providerTeamId",b.revision AS "bindingRevision",t.revision AS "roleRevision",t.request#>>'{scope,tournamentId}' AS "tournamentId"
    FROM expected_roster_catalogue_bindings b JOIN owner_lineup_templates t ON t.team_id=b.team_id
  `.execute(database.db)).rows;
  expect(rows).toHaveLength(2);

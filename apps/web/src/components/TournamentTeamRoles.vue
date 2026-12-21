@@ -5,7 +5,7 @@ import OwnerLineupTemplate from './OwnerLineupTemplate.vue';
 import {templateLineup} from '../owner-lineup-template';
 import {roleName,type RoleMember} from '../role-suggestions';
 
-const props=defineProps<{binding:RosterCatalogueBinding}>();
+const props=defineProps<{binding:RosterCatalogueBinding;tournamentId:string}>();
 const emit=defineEmits<{saved:[]}>();
 const template=ref<InstanceType<typeof OwnerLineupTemplate>|null>(null);
 const rows=ref<RoleMember[]>(props.binding.players.map(p=>({playerId:p.playerId,rolePos:0,isStandin:false})));
@@ -43,7 +43,7 @@ async function save(){
     </select>
    </label>
   </fieldset>
-  <OwnerLineupTemplate ref="template" :team-id="binding.teamId" :lineup="rows" :preserve-manual="edited||saving" @apply="rows=$event" />
+  <OwnerLineupTemplate ref="template" :team-id="binding.teamId" :lineup="rows" :scope="{tournamentId,providerTeamId:binding.providerTeamId,bindingRevision:binding.revision}" :preserve-manual="edited||saving" @apply="rows=$event" />
   <button type="submit" :disabled="!complete||!template?.ready||saving">{{saving?'Сохраняем роли…':'Сохранить роли'}}</button>
  </form>
 </template>

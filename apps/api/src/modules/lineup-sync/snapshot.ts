@@ -77,7 +77,9 @@ export async function collect(db:Db):Promise<Item[]>{
     const owner=owners[0]!.id,repo=new RosterCatalogueRepository(tx);
     const keys=(await sql<{team:string;stage:string|null}>`SELECT DISTINCT provider_team_id::text AS team,
       binding#>>'{source,tournamentId}' AS stage FROM expected_roster_catalogue_bindings
-      WHERE owner_user_id=${owner}::uuid ORDER BY 1,2`.execute(tx)).rows;
+      WHERE owner_user_id=${owner}::uuid
+      UNION SELECT request#>>'{scope,providerTeamId}',request#>>'{scope,tournamentId}' FROM owner_lineup_templates
+      WHERE owner_user_id=${owner}::uuid AND request->'scope' IS NOT NULL ORDER BY 1,2`.execute(tx)).rows;
     const items:Item[]=[];
     async function ownerRoles(t:{lineup:unknown;revision:number;confirmed_at:Date}){
       const roles=TemplateLineupSchema.parse(t.lineup).sort((a,b)=>a.rolePos-b.rolePos);
@@ -87,8 +89,8 @@ export async function collect(db:Db):Promise<Item[]>{
         accountsInRoleOrder:roles.map(r=>people.find(p=>p.playerId===r.playerId)?.accountIds[0])});
     }
     for(const {team,stage} of keys){
-      const b=await repo.latest(owner,team,stage??undefined);
-      if(!b||b.providerTeamId!==team||(b.source.tournamentId??null)!==stage)throw new Error('binding_changed');
+      const b=await repo.latest(owner,team,stage??undefined)??(stage?await repo.latest(owner,team):null);
+      if(!b||b.providerTeamId!==team||b.source.tournamentId&&b.source.tournamentId!==stage)throw new Error('binding_changed');
       const scope={tournamentId:stage,providerTeamId:team,bindingRevision:b.revision};
       const filter=stage?sql`request->'scope'=${JSON.stringify(scope)}::jsonb`:sql`request->'scope' IS NULL`;
       const t=(await sql<{revision:number;lineup:unknown;confirmed_at:Date}>`

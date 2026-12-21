@@ -35,7 +35,7 @@ const message=computed(()=>{
   const matches=data.items.filter(i=>i.teamId===props.teamId&&i.tournamentId===props.tournamentId&&
     (!props.providerTeamId||props.providerTeamId===i.providerTeamId));
   const item=matches[0];
-  if(!item||matches.length!==1)return 'Для отправки нужна однозначная привязка команды и игроков.';
+  if(!item||matches.length!==1)return props.tournamentId?'Для этой заявки ещё нет подтверждённой передачи в реестр VPS.':'Для отправки нужна однозначная привязка команды и игроков.';
   if((props.roleRevision&&item.roleRevision!==props.roleRevision)||(props.bindingRevision&&item.bindingRevision!==props.bindingRevision))
     return 'Редакции различаются. Ожидаем обновления…';
   if(item.state==='unverified')return 'Проверьте аккаунты игроков. Пятёрка не отправлена.';

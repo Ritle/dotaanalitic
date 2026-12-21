@@ -341,6 +341,7 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   const templatePath='/api/v1/teams/'+edit.binding.teamId+'/lineup-template';
   const template=await app.inject({method:'POST',url:templatePath,headers:headers(),payload:{
    requestId:randomUUID(),expectedRevision:0,confirmedByOwner:true,
+   scope:{tournamentId:'71001',providerTeamId:'74113',bindingRevision:edit.binding.revision},
    lineup:edit.binding.players.map((p:{playerId:string},i:number)=>({playerId:p.playerId,rolePos:i+1}))
   }});
   expect(template.statusCode,template.body).toBe(200);
@@ -361,10 +362,11 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   expect((await call('74113','apply',revised)).json()).toEqual(appliedEdit.json());
   expect((await app.inject({url:templatePath,headers:{cookie}})).json()).toEqual(templateBefore);
   const changedRoles=(await call('74113')).json();
-  expect(changedRoles).toMatchObject({status:'ready',revision:2,roleReadiness:'lineup_changed'});
+  expect(changedRoles).toMatchObject({status:'ready',revision:2,roleReadiness:'not_confirmed'});
   expect(changedRoles.confirmedRoles).toBeUndefined();
   const newTemplate=await app.inject({method:'POST',url:templatePath,headers:headers(),payload:{
-   requestId:randomUUID(),expectedRevision:1,confirmedByOwner:true,
+   requestId:randomUUID(),expectedRevision:0,confirmedByOwner:true,
+   scope:{tournamentId:'71001',providerTeamId:'74113',bindingRevision:appliedEdit.json().revision},
    lineup:appliedEdit.json().players.map((p:{playerId:string},i:number)=>({playerId:p.playerId,rolePos:i+1})).reverse()
   }});
   expect(newTemplate.statusCode,newTemplate.body).toBe(200);
@@ -411,7 +413,7 @@ test('saves stable same-side pro roles once and prefers later owner edits',async
  expect(await count()).toBe(1);
  const ids=binding.players.map(p=>p.playerId);
  const path='/api/v1/teams/'+binding.teamId+'/lineup-template';
- const read=(players:string[])=>app.inject({url:path+'?playerIds='+players.join(','),headers:{cookie}});
+ const read=(players:string[])=>app.inject({url:path+'?playerIds='+players.join(',')+'&tournamentId=71001&providerTeamId=74001&bindingRevision='+binding.revision,headers:{cookie}});
  expect((await read([...ids].reverse())).json()).toMatchObject({current:null,automatic:prepared.automaticRoles});
  expect((await read([...ids.slice(0,4),'99999'])).json().automatic).toBeUndefined();
  const evidence=(await sql<{evidence:{matchId:string}[]}>`SELECT evidence FROM automatic_lineup_roles WHERE team_id=${binding.teamId}`.execute(database.db)).rows[0]!.evidence;
@@ -429,7 +431,7 @@ test('saves stable same-side pro roles once and prefers later owner edits',async
  expect((await prepare({prepareHistory:true})).json()).toMatchObject({roleReadiness:'not_confirmed',history:{run:{id:runId,status:'completed'},retryAt:null}});
  expect(await count()).toBe(1);
  const lineup=ids.map((playerId,i)=>({playerId,rolePos:5-i}));
- const edited=await app.inject({method:'POST',url:path,headers:headers(),payload:{lineup,expectedRevision:0,requestId:randomUUID(),confirmedByOwner:true}});
+ const edited=await app.inject({method:'POST',url:path,headers:headers(),payload:{lineup,expectedRevision:0,requestId:randomUUID(),confirmedByOwner:true,scope:{tournamentId:'71001',providerTeamId:'74001',bindingRevision:binding.revision}}});
  expect(edited.statusCode,edited.body).toBe(200);
  const reviewed=(await prepare()).json();
  expect(reviewed).toMatchObject({roleReadiness:'confirmed',confirmedRoles:lineup});

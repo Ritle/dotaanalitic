@@ -7,6 +7,9 @@ import {buildApp} from '../src/app';
 import {readConfig} from '../src/config';
 import {AuthService} from '../src/modules/auth/service';
 import {LineupTemplateRepository} from '../src/modules/catalog/lineup-templates-repository';
+import {RosterCatalogueRepository} from '@dota/db';
+import {collect,reports} from '../src/modules/lineup-sync/snapshot';
+import {publishTargetSchedule,syntheticTargetMatch} from '../../../tests/helpers/schedule-target';
 let database:Awaited<ReturnType<typeof testDatabase>>,app:FastifyInstance,cookie:string,csrf:string,owner:{id:string;login:string};
 const origin='http://localhost:5173',url='/api/v1/teams/9007199254740993/lineup-template';
 const lineup=()=>Array.from({length:5},(_,i)=>({playerId:String(9007199254741010n+BigInt(i)),rolePos:i+1}));
@@ -21,6 +24,55 @@ beforeEach(async()=>{
  expect(login.statusCode,login.body).toBe(200);cookie=login.cookies.map(c=>c.name+'='+c.value).join('; ');csrf=login.json().csrfToken;
 });
 afterEach(async()=>{await app?.close();await database?.close();});
+test('tournament roles preserve the general template, isolate tournaments and invalidate a changed binding',async()=>{
+ const db=database.db,teamId='9007199254740993',providerTeamId='700',tournamentId='77';
+ const players=lineup().map((p,i)=>({...p,providerPlayerId:String(800+i),accountId:String(1000+i)}));
+ for(const p of players)await sql`INSERT INTO player_external_accounts(player_id,provider,external_account_id,link_status,evidence_ref,verified_at,observed_at)
+  VALUES(${p.playerId},'opendota',${p.accountId},'verified','synthetic',now()-interval '1 hour',now()-interval '1 hour')`.execute(db);
+ const repo=new RosterCatalogueRepository(db),now=new Date().toISOString(),hash='a'.repeat(64);
+ async function binding(revision:number){
+  return repo.save(owner.id,{requestId:randomUUID(),providerTeamId,teamId:providerTeamId,teamProvider:'pandascore',expectedRevision:revision-1,
+   players:players.map(p=>({providerPlayerId:p.providerPlayerId,accountId:p.accountId,localPlayerId:p.playerId})),confirmedByOwner:true,rosterSha256:hash,registrySha256:null},
+   {providerTeamId,teamId,teamName:'Synthetic',revision,recordedAt:now,usable:true,
+    players:players.map(({rolePos,...p})=>({...p,name:'Synthetic',identityStatus:'verified',proMaps:0})),
+    source:{provider:'local',fetchedAt:now,payloadSha256:hash,rosterFetchedAt:now,rosterSha256:hash}});
+ }
+ await binding(1);
+ const general=(await request('POST',url,input())).json();
+ const scope={tournamentId,providerTeamId,bindingRevision:1};
+ const scoped={...input(),scope,lineup:lineup().map(p=>({...p,rolePos:6-p.rolePos}))};
+ const first=await request('POST',url,scoped);expect(first.statusCode,first.body).toBe(200);
+ const saved=first.json();expect(saved).toMatchObject({scope,revision:2});
+ const scopedUrl=url+'?'+new URLSearchParams(Object.entries(scope).map(([k,v])=>[k,String(v)]));
+ expect((await request('GET',url)).json().current).toEqual(general);
+ expect((await request('GET',scopedUrl)).json().current).toEqual(saved);
+ expect((await request('GET',scopedUrl)).json().general).toEqual(general);
+ const second=await request('POST',url,{...input(),scope:{...scope,tournamentId:'88'}});expect(second.statusCode,second.body).toBe(200);
+ expect((await request('POST',url,{...input(),expectedRevision:1})).json().revision).toBe(4);
+ expect((await request('POST',url,scoped)).json()).toEqual(saved);
+ expect((await request('POST',url,{...scoped,scope:{...scope,tournamentId:'88'}})).statusCode).toBe(409);
+ const race=await Promise.all([request('POST',url,{...scoped,requestId:randomUUID(),expectedRevision:2}),request('POST',url,{...scoped,requestId:randomUUID(),expectedRevision:2})]);
+ expect(race.map(r=>r.statusCode).sort()).toEqual([200,409]);
+ const snapshots=reports('pc1',await collect(db));
+ const stage=snapshots.find(r=>r.format==='shared-confirmed-lineups-v2');
+ expect(stage&&'lineups' in stage?stage.lineups.map(r=>r.tournamentId).sort():[]).toEqual(['77','88']);
+ expect((await request('GET',url)).json().current.revision).toBe(4);
+ expect((await request('GET',url)).json().history.map((r:{revision:number})=>r.revision)).toEqual([4,1]);
+ const match=syntheticTargetMatch({providerMatchId:'70001',tournament:{providerTournamentId:'77',name:'Synthetic stage'},eventSeries:{providerEventSeriesId:'8',name:'Synthetic edition'},opponents:[{providerTeamId,name:'Synthetic A'},{providerTeamId:'701',name:'Synthetic B'}]});
+ await publishTargetSchedule(db,[match]);
+ const attempt=await request('POST','/api/v1/upcoming/70001/series-forecast/attempts',{requestId:randomUUID(),baseRevision:0});
+ expect(attempt.statusCode,attempt.body).toBe(200);
+ const scopedId=(await sql<{id:string}>`SELECT id FROM owner_lineup_templates WHERE revision=5`.execute(db)).rows[0]!.id;
+ expect(attempt.json().snapshot.teamA.roleTemplateId).toBe(scopedId);
+ expect(attempt.json().snapshot.teamAWinProbability).toBeNull();
+ await binding(2);
+ expect((await request('GET',scopedUrl)).json().current).toBeNull();
+ expect((await request('POST',url,{...scoped,requestId:randomUUID(),expectedRevision:5})).statusCode).toBe(409);
+ const stale=reports('pc1',await collect(db)).find(r=>r.format==='shared-confirmed-lineups-v2');
+ expect(stale&&'lineups' in stale?stale.lineups:undefined).toEqual([]);
+ expect((await request('POST',url,{...input(),scope:{...scope,bindingRevision:2},lineup:lineup().map((p,i)=>i?p:{...p,playerId:'77'})})).statusCode).toBe(400);
+ expect((await request('GET',url+'?tournamentId=77')).statusCode).toBe(400);
+},90000);
 test('private template access and owner capabilities preserve CSRF/origin guards',async()=>{
  expect((await app.inject({url})).statusCode).toBe(401);expect((await request('GET','/api/v1/auth/access')).json()).toEqual({role:'owner',canManageLineups:true});
  expect((await request('GET',url)).json().current).toBeNull();

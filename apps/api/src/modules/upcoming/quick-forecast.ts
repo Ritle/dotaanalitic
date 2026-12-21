@@ -103,7 +103,7 @@ export class QuickForecastService{
    const now=(await sql<{at:Date}>`SELECT clock_timestamp() at`.execute(tx)).rows[0]!.at.toISOString();
    const templates:{teamId:string;revision:number;confirmedAt:string}[]=[];
    for(const [teamId,lineup] of [[input.teamAId,input.lineupA],[input.teamBId,input.lineupB]] as const){
-    const row=(await sql<{lineup:unknown;revision:number;confirmed_at:Date}>`SELECT lineup,revision,confirmed_at FROM owner_lineup_templates WHERE team_id=${teamId}::bigint ORDER BY revision DESC LIMIT 1 FOR SHARE`.execute(tx)).rows[0];
+    const row=(await sql<{lineup:unknown;revision:number;confirmed_at:Date}>`SELECT lineup,revision,confirmed_at FROM owner_lineup_templates WHERE team_id=${teamId}::bigint AND request->'scope' IS NULL ORDER BY revision DESC LIMIT 1 FOR SHARE`.execute(tx)).rows[0];
     if(!row||row.confirmed_at.toISOString()>now||!same(roles(lineup),[...TemplateLineupSchema.parse(row.lineup)].sort((a,b)=>a.rolePos-b.rolePos)))
      throw new QuickForecastError('LINEUPS_CHANGED','Подтверждённый состав или роли изменились. Проверьте пятёрки ещё раз.');
     templates.push({teamId,revision:row.revision,confirmedAt:row.confirmed_at.toISOString()});

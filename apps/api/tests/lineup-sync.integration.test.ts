@@ -92,6 +92,21 @@ test('committed owner roles reach the registry through the running API without m
     expect(entries).toHaveLength(3);
     expect(entries[2].lineups[0].players[0].accountId).toBe('305');
     expect(tunnel).toHaveBeenCalledTimes(4);
+    const scoped=await app.inject({method:'POST',url:'/api/v1/teams/600/lineup-template',headers,payload:{
+      requestId:randomUUID(),expectedRevision:0,confirmedByOwner:true,
+      scope:{tournamentId:'77',providerTeamId:'500',bindingRevision:1},lineup:players.map((p,i)=>({playerId:p.playerId,rolePos:i+1}))}});
+    expect(scoped.statusCode,scoped.body).toBe(200);
+    await vi.waitFor(async()=>{
+      const state=await app.inject({url:'/api/v1/lineup-sync',headers});
+      expect(state.json()).toMatchObject({state:'synced',items:expect.arrayContaining([
+        {teamId:'600',providerTeamId:'500',bindingRevision:1,roleRevision:2,state:'full'},
+        {teamId:'600',providerTeamId:'500',tournamentId:'77',bindingRevision:1,roleRevision:3,state:'full'}])});
+    },{timeout:8000,interval:250});
+    const stageReports=(await sql<{body:Buffer}>`SELECT body FROM research_artifacts ORDER BY stored_at`.execute(db)).rows
+      .map(r=>JSON.parse(r.body.toString())).filter(r=>r.format==='shared-confirmed-lineups-v2');
+    expect(stageReports.at(-1)).toMatchObject({lineups:[{tournamentId:'77',bindingRevision:1,roleRevision:3,players:[{role:1,accountId:'301',providerPlayerId:'201'},{role:2,accountId:'302',providerPlayerId:'202'},{role:3,accountId:'303',providerPlayerId:'203'},{role:4,accountId:'304',providerPlayerId:'204'},{role:5,accountId:'305',providerPlayerId:'205'}]}]});
+    const general=await app.inject({url:'/api/v1/teams/600/lineup-template',headers});
+    expect(general.json().current.revision).toBe(2);
     await app.close();
     const catalogue=new RosterCatalogueRepository(db),global=(await catalogue.latest(owner.id,'500'))!;
     expect(global.usable).toBe(true);

@@ -75,9 +75,10 @@ async function collect(db, origin) {
     const snapshot = {format, origin, lineups: [], unavailable: []};
     for (const {providerTeamId} of teams) {
       const binding = await repo.latest(owner, providerTeamId);
+      if (!binding) continue; // This legacy v1 exporter handles general registrations only.
       const {rows: [template]} = await sql`
         SELECT revision, lineup, confirmed_at AS "confirmedAt"
-        FROM owner_lineup_templates WHERE team_id=${binding.teamId}::bigint
+        FROM owner_lineup_templates WHERE team_id=${binding.teamId}::bigint AND request->'scope' IS NULL
         ORDER BY revision DESC LIMIT 1
       `.execute(tx);
       const lineup = projectLineup(binding, template);

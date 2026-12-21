@@ -34,7 +34,7 @@ export async function readCatalog<T>(path: string, schema: {parse(value:unknown)
     if(body?.error?.code==='DUPLICATE_COMPARISON_PLAYER')throw new CatalogRequestError(400,'Два выбранных аккаунта принадлежат одному игроку. Проверьте пятёрки.');
   }
   if(!response.ok&&/^teams\/\d+\/lineup-template$/.test(path)){
-    if(response.status===409)throw new CatalogRequestError(409,'Шаблон владельца уже изменён. Ручные роли сохранены. Перечитайте шаблон и подтвердите выбор заново.','LINEUP_TEMPLATE_CONFLICT');
+    if(response.status===409)throw new CatalogRequestError(409,'Роли или заявка уже изменились. Ручные назначения остались в форме. Обновите составы. Перечитайте шаблон и подтвердите выбор заново.','LINEUP_TEMPLATE_CONFLICT');
     if(response.status===400)throw new CatalogRequestError(400,'Выберите пять разных игроков и роли 1–5.');
   }
   if (!response.ok && /^upcoming\/(?:\d+|tournaments\/\d+\/teams\/\d+)\/catalogue(?:\/(?:apply|prepare|search))?$/.test(path)) {
