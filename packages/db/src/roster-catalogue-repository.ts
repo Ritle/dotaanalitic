@@ -156,8 +156,10 @@ export class RosterCatalogueRepository{
   WHERE source_key=${key} AND lease_token=${token}::uuid`.execute(this.db);}
  async revision(owner:string,providerTeamId:string){return (await sql<{revision:number}>`SELECT revision FROM expected_roster_catalogue_bindings
   WHERE owner_user_id=${owner}::uuid AND provider_team_id=${providerTeamId} ORDER BY revision DESC LIMIT 1`.execute(this.db)).rows[0]?.revision??0;}
- async latest(owner:string,providerTeamId:string){const r=(await sql<{binding:unknown}>`SELECT binding FROM expected_roster_catalogue_bindings
-  WHERE owner_user_id=${owner}::uuid AND provider_team_id=${providerTeamId} ORDER BY revision DESC LIMIT 1`.execute(this.db)).rows[0];
+ async latest(owner:string,providerTeamId:string,tournamentId?:string){const r=(await sql<{binding:unknown}>`SELECT binding FROM expected_roster_catalogue_bindings
+  WHERE owner_user_id=${owner}::uuid AND provider_team_id=${providerTeamId}
+  AND binding#>>'{source,tournamentId}' IS NOT DISTINCT FROM ${tournamentId??null}::text
+  ORDER BY revision DESC LIMIT 1`.execute(this.db)).rows[0];
   if(!r)return null;return this.decorate(owner,RosterCatalogueBindingSchema.parse(r.binding));}
  async replay(owner:string,request:RosterCatalogueApply){const r=(await sql<{request:unknown;binding:unknown}>`SELECT request,binding FROM expected_roster_catalogue_bindings
   WHERE owner_user_id=${owner}::uuid AND request_id=${request.requestId}::uuid`.execute(this.db)).rows[0];
@@ -190,7 +192,12 @@ export class RosterCatalogueRepository{
    AND m.started_at<${now} AND m.started_at+make_interval(secs=>m.duration_seconds)<=${now} GROUP BY mp.player_id`.execute(this.db)).rows;
   const identities=await new RoleProfileRepository(this.db).identities(ids);
   const links=new PlayerCatalogueRepository(this.db),current=await Promise.all(binding.players.map(async p=>{const link=await links.link(owner,p.providerPlayerId);return link.rows.length===1&&link.rows[0]!.accountId===p.accountId&&link.rows[0]!.playerId===p.playerId;}));
-  return RosterCatalogueBindingSchema.parse({...binding,players:binding.players.map(p=>({...p,proMaps:counts.find(c=>c.player_id===p.playerId)?.n??0,
-   identityStatus:identities.find(i=>i.playerId===p.playerId)?.identityStatus??'unknown'})),usable:current.every(Boolean)&&identities.every(p=>p.identityStatus==='verified')});
+  const players=binding.players.map((p):RosterCatalogueBinding['players'][number]=>{
+   const identity=identities.find(i=>i.playerId===p.playerId);
+   return {...p,proMaps:counts.find(c=>c.player_id===p.playerId)?.n??0,
+    identityStatus:identity?.identityStatus==='conflict'?'conflict':identity?.accountIds.includes(p.accountId)?'verified':'unknown'};
+  });
+  const usable=new Set(ids).size===5&&current.every(Boolean)&&players.every(p=>p.identityStatus==='verified');
+  return RosterCatalogueBindingSchema.parse({...binding,players,usable});
  }
 }

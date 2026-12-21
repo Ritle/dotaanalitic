@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LineupSyncStatus from './LineupSyncStatus.vue';
 import {computed,ref,watch,onBeforeUnmount} from 'vue';
 import {useQuery,useQueryClient} from '@tanstack/vue-query';
 import {CatalogIdSchema} from '@dota/contracts';
@@ -54,6 +55,7 @@ defineExpose({ready,confirmed,saveReviewed});
   <strong v-if="slot">Шаблон владельца · {{slot}}</strong>
   <p v-if="query.isFetching.value" role="status">Читаем сохранённые назначения…</p>
   <template v-else-if="slot&&matching&&current">
+   <LineupSyncStatus :team-id="teamId" :role-revision="current.revision"/>
    <p class="hint">Подтвердил {{current.confirmedBy.login}} · {{dateLabel(current.confirmedAt)}} · редакция {{current.revision}}</p>
    <p v-if="sameTemplateRoles(teamId,lineup,current)" class="hint">Ожидаемые роли владельца подставлены.</p>
    <p v-else class="hint">Ожидаемые роли изменены. Сохраните их общим подтверждением пятёрок.</p>

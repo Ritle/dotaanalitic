@@ -93,6 +93,24 @@ test('manual roles survive a late template response',async({page})=>{
  await reopen(page);await entered;await role(page,'A').selectOption('5');release();await expect(template(page,'A')).toContainText('редакция 1');await expect(role(page,'A')).toHaveValue('5');await expect(confirm(page)).toHaveAttribute('aria-pressed','false');
 });
 
+test('registry delivery status distinguishes retry, current revisions and separate roles',async({page})=>{
+ let response:unknown={state:'retry',verifiedAt:null,items:[]};
+ await page.route('**/api/v1/lineup-sync',route=>route.fulfill({json:response}));
+ await prepareSaved(page);
+ await expect(template(page,'A')).toContainText('Отправка на VPS повторится автоматически.');
+ const rows=(await sql<{teamId:string;providerTeamId:string;bindingRevision:number;roleRevision:number}>`
+   SELECT b.team_id::text AS "teamId",b.provider_team_id AS "providerTeamId",b.revision AS "bindingRevision",t.revision AS "roleRevision"
+   FROM expected_roster_catalogue_bindings b JOIN owner_lineup_templates t ON t.team_id=b.team_id
+ `.execute(database.db)).rows;
+ expect(rows).toHaveLength(2);
+ response={state:'synced',verifiedAt:new Date().toISOString(),items:rows.map(r=>({...r,state:'full',roleRevision:0}))};
+ await expect(template(page,'A')).toContainText('Редакции различаются.');
+ response={state:'synced',verifiedAt:new Date().toISOString(),items:rows.map(r=>({...r,state:'full'}))};
+ await expect(template(page,'A')).toContainText('Передано в реестр VPS');
+ response={state:'synced',verifiedAt:new Date().toISOString(),items:rows.map(r=>({...r,state:'separate'}))};
+ await expect(template(page,'A')).toContainText('для другой пятёрки переданы в реестр VPS раздельно');
+});
+
 test('template409 retains manual roles and reread allows a new explicit confirmation',async({page})=>{
  await prepareSaved(page);let failed=false;
  await page.route('**/api/v1/teams/*/lineup-template',route=>{if(route.request().method()==='POST'&&!failed){failed=true;return route.fulfill({status:409,json:{error:{code:'LINEUP_TEMPLATE_CONFLICT',message:'synthetic revision conflict',requestId:'synthetic-template'}}});}return route.continue();});

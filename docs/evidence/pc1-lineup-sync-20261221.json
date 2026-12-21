@@ -1,0 +1,82 @@
+{
+  "format": "pc1-lineup-sync-acceptance-v1",
+  "checkedAt": "2026-12-21T00:34:36.389Z",
+  "baseCommit": "3d3b2904180d6cbd161d9b22f72600f2e0b2a606",
+  "origin": "pc1",
+  "source": {
+    "responseSha256": "4808d97d35cc33af53108c37dd5205df65f56b6fb46685e4b205d1fa599622cd",
+    "zipSha256": "7f590db3246d8b67cfdf274575d199c4dfc2b222a64dc11398a8188df4ade700",
+    "manifestEntriesVerified": 26,
+    "patchSha256": "1c381c72da013c76b89d305a4711e5b98a7bdbc88b17891ec9b1584d847ba3ba",
+    "manualMerge": [
+      "apps/api/src/app.ts",
+      "apps/api/src/config.ts"
+    ],
+    "alternativePatchesApplied": false
+  },
+  "checks": {
+    "frozenOfflineInstall": "passed",
+    "typecheck": "passed",
+    "build": "passed_with_existing_vite_chunk_warning",
+    "rootTestFirstAttempt": "failed_two_existing_cli_timeouts_20s",
+    "cliRetryOriginalTimeout": {
+      "files": 2,
+      "testsPassed": 3
+    },
+    "packages": {
+      "analytics": 64,
+      "contracts": 34,
+      "prediction": 37,
+      "web": 124,
+      "db": 361,
+      "ingestion": 322,
+      "api": 212,
+      "worker": 7,
+      "uniqueTestsCovered": 1161
+    },
+    "focusedUnitTests": 5,
+    "postgresIntegrationTests": 2,
+    "browser": {
+      "firstAttempt": "Chromium missing; no assertions executed",
+      "finalBrowser": "Microsoft Edge",
+      "passed": 7
+    }
+  },
+  "runtime": {
+    "state": "synced",
+    "verifiedAt": "2026-12-21T00:34:30.034Z",
+    "localVersionBefore": "37:34:175",
+    "localVersionAfter": "37:34:175",
+    "items": 29,
+    "itemStates": {
+      "full": 27,
+      "accounts": 2
+    },
+    "reports": [
+      {
+        "name": "shared-confirmed-lineups-v1-pc1.json",
+        "sha256": "ebcca1e5cf215072255e3d89b367aa18cc01439e0255166c1bdebc9c0a1f0bf0",
+        "indexSha256": "674615ef76bb40c0e09cd5d566c462da8ec11ef01b7d9023f5abd6d419312254",
+        "publishedAt": "2026-12-21T00:34:29.738Z",
+        "items": 27
+      },
+      {
+        "name": "shared-lineup-selections-v1-pc1.json",
+        "sha256": "1ee5fcac671cbc7338708b8256ac6e94afe0197276facf8f7f2fd7a1d28e5680",
+        "indexSha256": "9d991a8e0aae4aa768ded30e043bea1e8196388fd5b924cd261209ed10f2c576",
+        "publishedAt": "2026-12-21T00:34:29.868Z",
+        "items": 29
+      }
+    ],
+    "exactIndexAndBodyReadback": true,
+    "webHttpStatus": 200,
+    "localLineupWrites": false,
+    "operationalDatabaseDeliveryVerified": false
+  },
+  "limitations": [
+    "Publisher requires running PC1 API and registry connection",
+    "Operational VPS database remains separate",
+    "Z10 prepared package not applied"
+  ],
+  "nextTask": "Apply prepared Z10 on owner decision and verify registry plus operational delivery"
+}

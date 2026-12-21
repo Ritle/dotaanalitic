@@ -17,7 +17,7 @@ export const RosterCatalogueApplySchema=z.object({requestId:z.uuid(),providerTea
 });
 export const RosterCatalogueBindingSchema=z.object({providerTeamId:Id,teamId:Id,teamName:z.string(),revision:z.number().int().positive(),recordedAt:Time,
  players:z.array(Pair.extend({playerId:Id,name:z.string(),proMaps:z.number().int().nonnegative(),identityStatus:z.enum(['verified','unknown','conflict'])})).length(5),
- source:z.object({provider:z.enum(['opendota','local']),fetchedAt:Time,payloadSha256:Sha,rosterFetchedAt:Time,rosterSha256:Sha,
+ source:z.object({provider:z.enum(['opendota','local']),fetchedAt:Time,payloadSha256:Sha,rosterFetchedAt:Time,rosterSha256:Sha,tournamentId:Id.optional(),
   selectionBasis:z.literal('previously_verified_player_links').optional(),
   team:z.object({provider:z.enum(['opendota','pandascore']),externalTeamId:Id,fetchedAt:Time,payloadSha256:Sha}).optional(),
   profiles:z.array(z.object({accountId:Steam32Schema,fetchedAt:Time,payloadSha256:Sha})).max(5).optional(),localCards:z.array(RosterCatalogueCandidateSchema).max(5).optional()}),usable:z.boolean()}).strict();

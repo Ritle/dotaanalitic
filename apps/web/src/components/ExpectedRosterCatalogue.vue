@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LineupSyncStatus from './LineupSyncStatus.vue';
 import {computed,reactive,ref,watch,onBeforeUnmount,nextTick} from 'vue';
 import {useQuery,useQueryClient} from '@tanstack/vue-query';
 import {RosterCatalogueStateSchema,RosterCatalogueBindingSchema,RosterCataloguePreparedSchema,type RosterCataloguePrepared,type RosterCatalogueCandidate,type RosterCatalogueBinding} from '@dota/contracts';
@@ -136,6 +137,7 @@ defineExpose({togglePlayer,usePrepared,canUsePrepared,openPreparation});
    <div class="bridge-columns"><section v-for="(team,index) in query.data.value?.teams??[]" :key="team.providerTeamId" :aria-label="`Соединение ${index===0?'A':'B'}`">
     <h4>{{team.name}} · {{index===0?'A':'B'}}</h4>
     <template v-if="team.binding">
+     <LineupSyncStatus :team-id="team.binding.teamId" :provider-team-id="team.providerTeamId" :tournament-id="team.binding.source.tournamentId" :binding-revision="team.binding.revision"/>
      <p>Сохранено {{dateLabel(team.binding.recordedAt)}} · редакция {{team.binding.revision}}</p>
      <p v-if="team.binding.source.team?.provider==='pandascore'" class="hint">Организация взята из заявки PandaScore. Персональная история считается по аккаунтам; общая история этой организации может ещё отсутствовать.</p>
      <details><summary>Сохранённая пятёрка {{index===0?'A':'B'}} · {{team.binding.players.length}} игроков</summary><ul><li v-for="p in team.binding.players" :key="p.providerPlayerId">{{p.name}} · аккаунт {{p.accountId}} · локальных pro-карт: {{p.proMaps}}<span v-if="p.proMaps===0"> — историю нужно загрузить</span></li></ul></details>

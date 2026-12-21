@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LineupSyncStatus from '../components/LineupSyncStatus.vue';
 import {computed,ref,watch,onMounted,onBeforeUnmount} from 'vue';
 import {useRoute,useRouter} from 'vue-router';
 import {useQueryClient} from '@tanstack/vue-query';
@@ -280,6 +281,7 @@ function historyFinished(id:string){
    <p v-if="!owner" class="hint">Подтверждать аккаунты может владелец.</p>
    <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||prepared[team.providerTeamId]?.status==='ready'&&!savedRoleRows[team.providerTeamId]||errors[team.providerTeamId]||prepared[team.providerTeamId]?.historyComparison?.registration.some(p=>p.status==='absent')}">
     <h2>{{team.name??'Команда '+team.providerTeamId}}</h2>
+    <LineupSyncStatus v-if="owner&&prepared[team.providerTeamId]?.binding" :team-id="prepared[team.providerTeamId]!.binding!.teamId" :provider-team-id="team.providerTeamId" :binding-revision="prepared[team.providerTeamId]!.binding!.revision"/>
     <p v-if="savedTeam===team.providerTeamId" role="status">Аккаунты пятёрки сохранены.</p>
     <p v-if="resetTeam===team.providerTeamId" role="status">{{prepared[team.providerTeamId]&&!prepared[team.providerTeamId]?.historyOrganization?'Привязка отменена. Других предложений OpenDota по картам пока нет.':'Привязка отменена.'}}</p>
     <p v-if="hintsOutdated[team.providerTeamId]" role="status">

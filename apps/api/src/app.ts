@@ -10,6 +10,7 @@ import {registerSeriesReadiness,SeriesReadinessService} from './modules/upcoming
 import {ComparisonHistoryService,registerComparisonHistory} from './modules/history/comparison-history.js';
 import type {PlayerHistoryProvider} from '@dota/ingestion';
 import {registerLineupTemplates} from './modules/catalog/lineup-templates-http.js';
+import {registerLineupSync} from './modules/lineup-sync/service.js';
 import {LineupTemplateRepository} from './modules/catalog/lineup-templates-repository.js';
 import {AutomaticLineupRoles} from './modules/catalog/automatic-lineup-roles.js';
 import Fastify from 'fastify';
@@ -123,6 +124,7 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   });
   app.get('/health', async () => ({ status: 'ok', service: 'dota2-pro-analytics-api' }));
   await registerAuth(app, config, new AuthService(db));
+  registerLineupSync(app,db,options.db?{}:config);
   registerReadiness(app, config.DATABASE_URL);
   registerMonitoring(app, config.MONITOR_DATABASE_URL);
   const playerHistory=new PlayerHistoryService(db,config.DATABASE_URL,options.playerHistoryProvider);
