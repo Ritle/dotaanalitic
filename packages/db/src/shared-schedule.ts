@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {setTimeout as delay} from 'node:timers/promises';
 import {CatalogIdSchema, RostersCacheDataSchema, ScheduleCacheDataSchema, SchedulePageCacheDataSchema,
   scheduleFreshnessReason, schedulePageEndpoint} from '@dota/contracts';
 import {createDatabase, isApplicationConnection, sql, type Db, type Executor} from './index.js';
@@ -106,6 +107,12 @@ export async function resolveSharedPreparation(db:Db,target:number|string,load:(
       const cached=await preparationSnapshot(tx,key,endpoint,true);
       if(cached)return cached;
       const snapshot=await fetchSnapshot();
+      // The workstation timestamps the response. Preserve it exactly and let
+      // the authority catch up under the same lease. SQL still enforces both bounds.
+      const {rows:[clock]}=await sql<{now:Date}>`SELECT clock_timestamp() AS now`.execute(tx);
+      const aheadMs=Date.parse(snapshot.source.fetchedAt)-clock!.now.getTime();
+      if(aheadMs>5000)throw Error('preparation_clock_ahead');
+      if(aheadMs>0)await delay(aheadMs);
       await sql`SELECT preparation_authority.cache_request(${key},${JSON.stringify(snapshot)})`.execute(tx);
       return snapshot;
     });

@@ -166,6 +166,24 @@ test('request cache rejects invalid publications, prefers newer worker data and 
   expect(await resolveSharedPreparation(server.db,'701',async()=>fresh,token)).toEqual(fresh);
 },60000);
 
+test('a small workstation clock lead preserves fetchedAt and never publishes a future receipt',async()=>{
+  const load=vi.fn(async()=>{
+    const snapshot=extraPage(3);
+    const {rows:[row]}=await sql<{stamp:Date}>`SELECT clock_timestamp()+interval '400 milliseconds' AS stamp`.execute(server.db);
+    snapshot.source.fetchedAt=row!.stamp.toISOString();
+    return snapshot;
+  });
+  const first=await resolveSharedPreparation(server.db,3,load,token);
+  const original=await load.mock.results[0]!.value;
+  expect(first).toEqual(original);
+  const {rows}=await sql<{fetched_at:Date;recorded_at:Date}>`SELECT fetched_at,recorded_at
+    FROM preparation_authority.current_requests WHERE cache_key='page:3'`.execute(server.db);
+  expect(rows[0]!.fetched_at.toISOString()).toBe(original.source.fetchedAt);
+  expect(rows[0]!.recorded_at.getTime()).toBeGreaterThanOrEqual(rows[0]!.fetched_at.getTime());
+  expect(await resolveSharedPreparation(server.db,3,load,token)).toEqual(original);
+  expect(load).toHaveBeenCalledTimes(1);
+},60000);
+
 test.each([112,113])('server %i keeps the old shared read and quota-controlled fallback',async version=>{
   await sql`DROP VIEW preparation_authority.current_requests`.execute(server.db);
   if(version===112)await sql`DROP VIEW preparation_authority.current_snapshots`.execute(server.db);
