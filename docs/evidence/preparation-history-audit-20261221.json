@@ -1,0 +1,188 @@
+{
+  "format": "preparation-series-audit-v1",
+  "checkedAt": "2026-12-21T18:40:04.757Z",
+  "revisions": 48,
+  "revisionsSha": "d20072a4e64391c971610120f6defd0788617d758e3691b5f7135c72fc29147b",
+  "claimsInstalled": false,
+  "leagueGuards": 33,
+  "maps": 155,
+  "series": 69,
+  "matchingMaps": 154,
+  "nodeCompletedMaps": 27,
+  "r4Maps": 23,
+  "listedMaps": 0,
+  "monitorMeetings": 8,
+  "mapHits": {
+    "listedMaps": 0,
+    "r4Maps": 23,
+    "pointers": 0,
+    "reservedMaps": 0
+  },
+  "seriesHits": {
+    "listedSeries": 0,
+    "r4Series": 10,
+    "reservedSeries": 0
+  },
+  "issues": {
+    "format_count": 7,
+    "metadata_conflict": 1,
+    "missing_series": 1,
+    "no_full_inventory": 132,
+    "node_unresolved": 1,
+    "possible_monitor_overlap": 6,
+    "valve_mismatch": 1
+  },
+  "reviewSeries": [
+    "1177200",
+    "1177237",
+    "1177287",
+    "1177332",
+    "1177504",
+    "1177578",
+    "1177632",
+    "1177732",
+    "1177780",
+    "1177833"
+  ],
+  "reviewMaps": 23,
+  "byLeague": {
+    "19635": {
+      "maps": 55,
+      "review": 0
+    },
+    "19944": {
+      "maps": 88,
+      "review": 23
+    },
+    "20368": {
+      "maps": 12,
+      "review": 0
+    }
+  },
+  "byFive": [
+    {
+      "team": "Legends Gaming",
+      "joint": 5,
+      "review": 5,
+      "wholeSeries": [
+        "1177504",
+        "1177780"
+      ]
+    },
+    {
+      "team": "MODUS",
+      "joint": 9,
+      "review": 4,
+      "wholeSeries": [
+        "1177632",
+        "1177780"
+      ]
+    },
+    {
+      "team": "Monaspa",
+      "joint": 35,
+      "review": 6,
+      "wholeSeries": [
+        "1177287",
+        "1177732"
+      ]
+    },
+    {
+      "team": "PuckChamp",
+      "joint": 20,
+      "review": 4,
+      "wholeSeries": [
+        "1177200",
+        "1177578"
+      ]
+    },
+    {
+      "team": "Spirit Academy",
+      "joint": 22,
+      "review": 7,
+      "wholeSeries": [
+        "1177200",
+        "1177504",
+        "1177833"
+      ]
+    },
+    {
+      "team": "Team Synapse",
+      "joint": 18,
+      "review": 4,
+      "wholeSeries": [
+        "1177237",
+        "1177632"
+      ]
+    },
+    {
+      "team": "Yakult Brothers",
+      "joint": 0,
+      "review": 0,
+      "wholeSeries": []
+    },
+    {
+      "team": "Zero Tenacity",
+      "joint": 30,
+      "review": 5,
+      "wholeSeries": [
+        "1177287",
+        "1177332"
+      ]
+    }
+  ],
+  "proposalSha256": "6dd72a7564a7a429d8a4c4336e260914c0537adb86ac1790fc5ab737a49c91a8",
+  "admitted": 0,
+  "coverage": [
+    {
+      "group": "remaining",
+      "maps": 18,
+      "roster": 18,
+      "position": 18,
+      "rate": 18
+    },
+    {
+      "group": "Zero Tenacity",
+      "maps": 5,
+      "roster": 5,
+      "position": 5,
+      "rate": 5
+    }
+  ],
+  "roleCoverage": [
+    {
+      "group": "remaining",
+      "maps": 18,
+      "roster": 18,
+      "laneRole": 18,
+      "rate": 18
+    },
+    {
+      "group": "Zero Tenacity",
+      "maps": 5,
+      "roster": 5,
+      "laneRole": 5,
+      "rate": 5
+    }
+  ],
+  "roleCheck": {
+    "teamId": "9600141",
+    "maps": 5,
+    "players": 5,
+    "standard": 4,
+    "usable": 4,
+    "conflicting": 0,
+    "thresholdMet": true
+  },
+  "sources": {
+    "members": "52b7f656b674cd02272ec8a803d3cadb8de214a07719cfaaf40171b26019b559",
+    "ops": "bd944b796209fd123c1bef4a40756bf2752bfd9e4b0dae88e6cb60b7a90623c5",
+    "registry": "b68ab33402519b4101605a2992b75b16e8505646c2b52af004baaa8ddd35504a",
+    "valve-19635": "6660b352bfc646eeffe183f8138350eab503c251b709ad278561205603849af5",
+    "valve-19944": "8a09c4904f8849ffcb1f71334c21149728cf9fbafce336efedd2bfbac5187cb8",
+    "valve-20368": "96ca65f56e9883b30891f905a41d605b2b5ea4a66dd82508e7cc97d0cd41170b",
+    "availability": "b7da05de4ffff6e00dae80d9896864e8f7d37b3b6f42323001c8f6f501cdc17d",
+    "role-count": "f8876b44642688e36066c588463227b23a0efc802562547c2a0896ea5807895d",
+    "role-check": "dc56698e23ba23c2f00ede145d48132ec88e7479dc8a01af959cc885ed66b16f"
+  }
+}
