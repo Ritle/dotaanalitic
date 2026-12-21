@@ -4,11 +4,12 @@ import {accountsSchema,collect,keyOf,originSchema,reportSchema,reports,type Item
 
 export const sha=(bytes:Buffer)=>createHash('sha256').update(bytes).digest('hex');
 const encode=(value:unknown)=>Buffer.from(JSON.stringify(value));
-const nameOf=(report:Report)=>report.format+'-'+report.origin+'.json';
+type ReportKey=Pick<Report,'format'|'origin'>;
+const nameOf=(report:ReportKey)=>report.format+'-'+report.origin+'.json';
 export class SyncConflict extends Error {}
 const ensure=(ok:boolean)=>{if(!ok)throw new SyncConflict('registry_conflict');};
 
-async function head(db:Executor,report:Report){
+async function head(db:Executor,report:ReportKey){
   const name=nameOf(report);
   const prefix=Buffer.from('{"format":"shared-research-report-v1","name":"'+name+'",');
   const index=(await sql<{body:Buffer;sha256:string}>`
@@ -24,6 +25,23 @@ async function head(db:Executor,report:Report){
   const snapshot=(report.format==='shared-lineup-selections-v1'?accountsSchema:reportSchema).parse(JSON.parse(file.body.toString()));
   ensure(snapshot.format===report.format&&snapshot.origin===report.origin);
   return {digest:sha(file.body),snapshot};
+}
+
+/** Both indexes are committed together by publish(). A pending selection withdraws any older roles. */
+export async function readOwnerTemplates(db:Db){
+  return db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
+    await sql`SET TRANSACTION READ ONLY`.execute(tx);
+    const full=(await head(tx,{origin:'pc1',format:'shared-confirmed-lineups-v1'}))?.snapshot;
+    const choices=(await head(tx,{origin:'pc1',format:'shared-lineup-selections-v1'}))?.snapshot;
+    if(!full||!('lineups' in full)||!choices||!('selections' in choices))throw new SyncConflict('owner_templates_unavailable');
+    const selections=new Map(choices.selections.filter(row=>!row.tournamentId).map(row=>[row.providerTeamId,row]));
+    ensure(selections.size===choices.selections.filter(row=>!row.tournamentId).length);
+    return full.lineups.filter(row=>{
+      const current=selections.get(row.providerTeamId);
+      return current&&!current.pendingAccounts&&!current.separateRoles&&current.bindingRevision===row.bindingRevision&&
+        current.roleRevision===row.roleRevision&&current.boundAt===row.boundAt;
+    });
+  });
 }
 
 // Each workstation owns only its channel. Never replace a newer snapshot after a restore or a concurrent save.

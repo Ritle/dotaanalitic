@@ -5,7 +5,7 @@ import * as transport from '../src/modules/lineup-sync/transport';
 import {AuthService} from '../src/modules/auth/service';
 import {testDatabase} from '../../../tests/helpers/postgres';
 import {sql} from '@dota/db';
-import {publish,SyncConflict} from '../src/modules/lineup-sync/registry';
+import {publish,readOwnerTemplates,SyncConflict} from '../src/modules/lineup-sync/registry';
 import type {Item} from '../src/modules/lineup-sync/snapshot';
 import {buildApp} from '../src/app';
 import {readConfig} from '../src/config';
@@ -30,6 +30,13 @@ test('private API, immutable reports, independent PCs and concurrent sends',asyn
     await expect(send('pc2',1)).rejects.toThrow(SyncConflict);
     expect((await send('pc2',2)).published.every(p=>!p.changed)).toBe(true);
     expect((await sql`SELECT sha256 FROM research_artifacts`.execute(temp.db)).rows).toHaveLength(12);
+    await expect(readOwnerTemplates(temp.db)).rejects.toThrow('owner_templates_unavailable');
+    const saved=await send('pc1',1);
+    const general=saved.items[0]!;
+    if(!('lineup' in general)||!general.lineup)throw new Error('missing test lineup');
+    expect(await readOwnerTemplates(temp.db)).toEqual([general.lineup]);
+    await publish(temp.db,'pc1',async()=>[{...general,lineup:null,roleRevision:2}]);
+    expect(await readOwnerTemplates(temp.db)).toEqual([]);
   }finally{await app.close();await temp.close();}
 },90000);
 

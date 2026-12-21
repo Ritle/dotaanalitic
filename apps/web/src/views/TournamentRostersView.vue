@@ -291,7 +291,8 @@ function historyFinished(id:string){
     <p v-if="errors[team.providerTeamId]" role="alert">{{errors[team.providerTeamId]}} <button @click="prepare(team.providerTeamId,controller.signal)">Повторить проверку</button></p>
     <template v-else-if="prepared[team.providerTeamId]?.status==='ready'">
      <strong>{{prepared[team.providerTeamId]?.roleReadiness==='confirmed'&&savedRoleRows[team.providerTeamId]?'✓ Роли пятёрки подтверждены':prepared[team.providerTeamId]?.roleReadiness==='automatic'&&savedRoleRows[team.providerTeamId]?'✓ Роли сохранены автоматически':'✓ Аккаунты пятёрки готовы'}}</strong>
-     <p v-if="prepared[team.providerTeamId]?.roleReadiness==='automatic'&&prepared[team.providerTeamId]?.automaticRoles" class="hint">{{prepared[team.providerTeamId]?.automaticRoles?.mapCount}} pro-карт этой пятёрки · {{dateLabel(prepared[team.providerTeamId]!.automaticRoles!.recordedAt)}}</p>
+     <p v-if="prepared[team.providerTeamId]?.generalRolesConfirmedAt" class="hint">Общий шаблон владельца · {{dateLabel(prepared[team.providerTeamId]!.generalRolesConfirmedAt!)}}</p>
+     <p v-else-if="prepared[team.providerTeamId]?.roleReadiness==='automatic'&&prepared[team.providerTeamId]?.automaticRoles" class="hint">{{prepared[team.providerTeamId]?.automaticRoles?.mapCount}} pro-карт этой пятёрки · {{dateLabel(prepared[team.providerTeamId]!.automaticRoles!.recordedAt)}}</p>
      <p v-else-if="!savedRoleRows[team.providerTeamId]" class="warning">{{prepared[team.providerTeamId]?.roleReadiness==='unavailable'?'Проверка ролей пока недоступна.':'Роли требуют проверки. Однозначной расстановки пока нет.'}}</p>
      <dl v-if="savedRoleRows[team.providerTeamId]" class="confirmed-roles" :aria-label="prepared[team.providerTeamId]?.confirmedRoles?'Подтверждённые роли':'Автоматически сохранённые роли'">
       <div v-for="player in savedRoleRows[team.providerTeamId]" :key="player.playerId" :data-role-player-id="player.playerId" :data-role-pos="player.rolePos">

@@ -2,6 +2,7 @@ import {test,expect,vi} from 'vitest';
 import {checkAdvance,SyncConflict} from '../src/modules/lineup-sync/registry';
 import {reports,type Item} from '../src/modules/lineup-sync/snapshot';
 import {LineupSender} from '../src/modules/lineup-sync/service';
+import {SharedOwnerRoles,projectOwnerRoles} from '../src/modules/lineup-sync/shared-roles';
 import {registryUrl} from '../src/modules/lineup-sync/transport';
 import {readConfig} from '../src/config';
 
@@ -21,6 +22,24 @@ test('distinct devices, scopes and private fields',()=>{
   expect(()=>reports('pc1',[item,item])).toThrow();
   item.lineup!.players=players.map(p=>({...p,accountId:'201'}));
   expect(()=>reports('pc1',[item])).toThrow();
+});
+
+test('general roles follow the same five verified account pairs across devices',async()=>{
+  const template=row().lineup!;
+  const binding={usable:true,providerTeamId:'22',players:players.map(p=>({...p,playerId:String(90-p.role),
+    name:'synthetic',proMaps:0,identityStatus:'verified' as const})).reverse()};
+  const read=vi.fn(async()=>[template]);
+  const roles=new SharedOwnerRoles(read);
+  const [first,second]=await Promise.all([roles.forBinding(binding),roles.forBinding(binding)]);
+  expect(read).toHaveBeenCalledTimes(1);
+  expect(first).toEqual({lineup:players.map(p=>({playerId:String(90-p.role),rolePos:p.role})),confirmedAt:template.rolesConfirmedAt});
+  expect(second).toEqual(first);
+  expect(projectOwnerRoles({...binding,usable:false},template)).toBeNull();
+  expect(projectOwnerRoles(binding,{...template,tournamentId:'55'})).toBeNull();
+  expect(projectOwnerRoles(binding,template,0)).toBeNull();
+  for(const changed of [{accountId:'1234'},{providerPlayerId:'6789'},{identityStatus:'conflict' as const}]){
+    expect(projectOwnerRoles({...binding,players:binding.players.map((p,i)=>i===0?{...p,...changed}:p)},template)).toBeNull();
+  }
 });
 test('refuse missing, older, or divergent same-revision copies',()=>{
   const old=reports('pc2',[row(2)])[0]!;

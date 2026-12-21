@@ -77,6 +77,9 @@ import {RankedPracticeService,registerRankedPractice} from './modules/catalog/ra
 import {registerRosterCatalogue} from './modules/upcoming/catalogue-http.js';
 import {SharedCatalogueSearch,readSharedCatalogue} from './modules/upcoming/shared-catalogue.js';
 import {RosterCatalogueService,liveCatalogueProvider,type CatalogueProvider} from './modules/upcoming/catalogue-service.js';
+import {SharedOwnerRoles} from './modules/lineup-sync/shared-roles.js';
+import {readOwnerTemplates} from './modules/lineup-sync/registry.js';
+import {withRegistry} from './modules/lineup-sync/transport.js';
 
 import type {QualifierGridClient} from './modules/upcoming/qualifier-bracket-check.js';
 export async function buildApp(config = readConfig(), options: { db?: Db; logger?: FastifyServerOptions['logger'];pandascoreFetch?:(url:URL,init:RequestInit)=>Promise<Response>;qualifierGrids?:QualifierGridClient;roleProfileFetch?:typeof fetch;rankedPracticeFetch?:typeof fetch;catalogueProvider?:CatalogueProvider;playerHistoryProvider?:(signal:AbortSignal)=>PlayerHistoryProvider } = {}) {
@@ -183,7 +186,11 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   const researchDb=config.RESEARCH_DATABASE_URL?createDatabase(config.RESEARCH_DATABASE_URL):null;
   if(researchDb)app.addHook('onClose',()=>researchDb.destroy());
   const sharedCatalogue=researchDb?new SharedCatalogueSearch(()=>readSharedCatalogue(researchDb)):undefined;
-  const rosterCatalogue=new RosterCatalogueService(db,upcomingService,options.catalogueProvider??liveCatalogueProvider(config.DATABASE_URL),automaticRoles,sharedCatalogue);
+  const registryAddress=config.RESEARCH_DATABASE_URL;
+  // PC1 owns the general catalogue and must see its edits while publication is pending.
+  const sharedOwnerRoles=config.LINEUP_SYNC_ORIGIN&&config.LINEUP_SYNC_ORIGIN!=='pc1'&&registryAddress?
+    new SharedOwnerRoles(()=>withRegistry(registryAddress,config.LINEUP_SYNC_SSH_DIR,readOwnerTemplates)):undefined;
+  const rosterCatalogue=new RosterCatalogueService(db,upcomingService,options.catalogueProvider??liveCatalogueProvider(config.DATABASE_URL),automaticRoles,sharedCatalogue,sharedOwnerRoles);
   const history=new HistoryRefreshService(db,config.DATABASE_URL);
   registerRosterCatalogue(app,rosterCatalogue,history);
   registerRosterContext(app,new RosterContextService(db,()=>rosterCatalogue.refreshRegistry()));

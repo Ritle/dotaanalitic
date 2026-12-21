@@ -339,6 +339,14 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   expect(edit.players.slice(0,5).map((p:{status:string})=>p.status)).toEqual(Array(5).fill('linked'));
   expect(edit.players[5].candidates).toContainEqual(expect.objectContaining({id:'1006'}));
   const templatePath='/api/v1/teams/'+edit.binding.teamId+'/lineup-template';
+  const general=await app.inject({method:'POST',url:templatePath,headers:headers(),payload:{
+   requestId:randomUUID(),expectedRevision:0,confirmedByOwner:true,
+   lineup:edit.binding.players.map((p:{playerId:string},i:number)=>({playerId:p.playerId,rolePos:5-i}))
+  }});
+  expect(general.statusCode,general.body).toBe(200);
+  const reused=(await call('74113')).json();
+  expect(reused).toMatchObject({roleReadiness:'confirmed',confirmedRoles:general.json().lineup,generalRolesConfirmedAt:general.json().confirmedAt});
+  expect(reused.roleRevision).toBeUndefined();
   const template=await app.inject({method:'POST',url:templatePath,headers:headers(),payload:{
    requestId:randomUUID(),expectedRevision:0,confirmedByOwner:true,
    scope:{tournamentId:'71001',providerTeamId:'74113',bindingRevision:edit.binding.revision},

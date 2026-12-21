@@ -13,7 +13,7 @@ export type AutomaticLineup=z.infer<typeof AutomaticLineupSchema>;
 export const TournamentTeamRolesPreparationSchema=TournamentTeamPreparationSchema.extend({
  roleReadiness:z.enum(['confirmed','automatic','not_confirmed','lineup_changed','unavailable']).optional(),
  confirmedRoles:TemplateLineupSchema.optional(),automaticRoles:AutomaticLineupSchema.optional(),
- roleRevision:z.number().int().positive().optional(),
+ roleRevision:z.number().int().positive().optional(),generalRolesConfirmedAt:z.iso.datetime().optional(),
  history:HistoryRefreshResponseSchema.optional(),historyQueueUnavailable:z.literal(true).optional()});
 export type TournamentTeamRolesPreparation=z.infer<typeof TournamentTeamRolesPreparationSchema>;
 export const LineupTemplateWriteSchema=z.object({requestId:z.uuid().transform(id=>id.toLowerCase()),expectedRevision:z.number().int().min(0).max(2147483646),confirmedByOwner:z.literal(true),lineup:TemplateLineupSchema,scope:LineupTemplateScopeSchema.optional()}).strict();
