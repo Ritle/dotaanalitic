@@ -114,3 +114,4 @@ export * from './tier1-scopes.js';
 export * from './v1-retest-registry-repository.js';
 export * from './v1-retest-activation-repository.js';
 export * from './v1-model-runtime.js';
+export * from './preparation-authority.js';

@@ -101,3 +101,4 @@ export * from './ranked-practice.js';
 export * from './ranked-context.js';
 export * from './v1-retest-registry.js';
 export * from './v1-retest-activation.js';
+export * from './preparation-authority.js';
