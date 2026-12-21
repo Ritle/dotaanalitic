@@ -31,7 +31,7 @@ export class PreparationAuthority{
  private async write(ownerId:string,origin:'owner'|'automatic',input:PreparationWrite):Promise<Result>{
   const command=PreparationWriteSchema.parse(input),{scope,requestId,selection}=command;
   const envelope=JSON.stringify({origin,command});
-  return this.db.transaction().execute(async tx=>{
+  const write=async(tx:Db):Promise<Result>=>{
    const actor=(await sql`SELECT id FROM public.app_users WHERE id=${ownerId}::uuid AND is_active AND account_role='owner' FOR SHARE`.execute(tx)).rows[0];
    if(!actor)throw new PreparationAuthorityError('owner_unavailable');
    // Same order for all writers. Request lock also protects reuse across different scopes.
@@ -74,6 +74,7 @@ export class PreparationAuthority{
    await sql`INSERT INTO preparation_authority.requests(owner_id,request_id,tournament_id,provider_team_id,revision,command,outcome)
     VALUES(${ownerId}::uuid,${requestId}::uuid,${scope.tournamentId}::bigint,${scope.providerTeamId}::bigint,${decision.revision},${envelope}::jsonb,${status})`.execute(tx);
    return {status,decision};
-  });
+  };
+  return this.db.isTransaction?write(this.db):this.db.transaction().execute(write);
  }
 }

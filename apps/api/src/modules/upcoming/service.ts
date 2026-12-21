@@ -3,7 +3,7 @@ import type {LiveScheduleService} from '../live/service.js';
 import {PandaScoreClient,PandaScoreError,DurablePandaScoreBudget} from '@dota/ingestion';
 import {ScheduleCacheDataSchema,RostersCacheDataSchema,UpcomingScheduleResponseSchema,UpcomingRostersResponseSchema,
   SchedulePageNumberSchema,SchedulePageCacheDataSchema,SchedulePageResponseSchema,schedulePageEndpoint,UpcomingMatchLinkSchema,
-  TournamentRosterOptionsSchema,type SchedulePageResponse,type UpcomingScheduleResponse,type UpcomingRostersResponse,type UpcomingMatch} from '@dota/contracts';
+  TournamentRosterOptionsSchema,CatalogIdSchema,type SchedulePageResponse,type UpcomingScheduleResponse,type UpcomingRostersResponse,type UpcomingMatch} from '@dota/contracts';
 
 export {DurablePandaScoreBudget};
 type CachedSchedule={page:number|null;snapshot:{source:{fetchedAt:string};data:UpcomingMatch[]}};
@@ -74,6 +74,11 @@ export class UpcomingService{
   async tournament(id:string,refresh=false):Promise<UpcomingRostersResponse|null>{
     if(!(await this.cachedSchedules()).some(s=>s.snapshot.data.some(m=>m.tournament.providerTournamentId===id)))return null;
     return this.load('tournament:'+id,refresh) as Promise<UpcomingRostersResponse>;
+  }
+  /** Internal worker boundary: an explicitly selected tournament need not have next-round pairs yet. */
+  refreshTournamentForPreparation(id:string):Promise<UpcomingRostersResponse>{
+    CatalogIdSchema.parse(id);
+    return this.load('tournament:'+id,true) as Promise<UpcomingRostersResponse>;
   }
   private async loadPage(page:number,refresh:boolean):Promise<SchedulePageResponse>{
     if(refresh&&this.token){

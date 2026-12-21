@@ -11,9 +11,7 @@ export class RoleSuggestionRepository{
     const request=RoleSuggestionRequestSchema.parse(input),snapshotAt=new Date().toISOString(),cutoffAt=request.cutoffAt??snapshotAt;
     if(cutoffAt>snapshotAt)throw new RoleSuggestionQueryError('role_cutoff_in_future');
     const fromAt=new Date(Date.parse(cutoffAt)-90*86400000).toISOString();
-    return this.db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
-      await sql`SET TRANSACTION READ ONLY`.execute(tx);
-      await sql`SET LOCAL statement_timeout='10s'`.execute(tx);
+    const read=async(tx:Db)=>{
       const existing=(await sql<{id:string}>`SELECT id FROM players WHERE id=ANY(${request.playerIds}::bigint[])`.execute(tx)).rows;
       if(existing.length!==request.playerIds.length)throw new RoleSuggestionQueryError('role_player_not_found');
       const target=sql`EXISTS (SELECT 1 FROM match_players p WHERE p.match_id=m.id AND (p.player_id=ANY(${request.playerIds}::bigint[]) OR
@@ -36,6 +34,12 @@ export class RoleSuggestionRepository{
       }
       const candidates=organizationId?inventory.candidates.map(m=>({...m,players:m.players.filter(p=>p.playerSlot<128?m.radiantTeamId===organizationId:m.direTeamId===organizationId)})):inventory.candidates;
       return buildRoleSuggestions(request.playerIds,cutoffAt,snapshotAt,candidates,inventory.evidence,lanes);
+    };
+    if(this.db.isTransaction)return read(this.db);
+    return this.db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
+      await sql`SET TRANSACTION READ ONLY`.execute(tx);
+      await sql`SET LOCAL statement_timeout='10s'`.execute(tx);
+      return read(tx);
     });
   }
 }

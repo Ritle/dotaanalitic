@@ -3,6 +3,7 @@ import {sql,PlayerCatalogueRepository,readAccountEvidence,resolveIdentity,canoni
 import {PreparationScopeSchema,PreparationSelectionSchema,RostersCacheDataSchema,RosterCatalogueBindingSchema,
  type PreparationScope,type PreparationWrite,type StoredAccountEvidence} from '@dota/contracts';
 import {TemplateLineupSchema,LineupTemplateScopeSchema} from '../catalog/lineup-templates-contract.js';
+import type {AutomaticLineupRoles} from '../catalog/automatic-lineup-roles.js';
 
 const POLICY='preparation-existing-evidence-v1';
 const MAX_SOURCE_AGE_MS=5*60*1000; // Same freshness boundary as the existing roster cache.
@@ -11,9 +12,10 @@ const proofHash=(value:unknown)=>digest(canonicalContextJson(value));
 type Snapshot=ReturnType<typeof RostersCacheDataSchema.parse>;
 type Link=Awaited<ReturnType<PlayerCatalogueRepository['link']>>;
 type RoleProof={id:string;revision:number;ownerId:string;confirmedAt:string;scope:unknown;lineup:ReturnType<typeof TemplateLineupSchema.parse>};
+type AutomaticProof={kind:'automatic'}&NonNullable<Awaited<ReturnType<AutomaticLineupRoles['infer']>>>;
 type Proofs={roster:{observationId:string;snapshotSha256:string;snapshot:Snapshot};
  identities:{providerPlayerId:string;token:string;rows:Link['rows']}[];accountEvidence:StoredAccountEvidence[];
- roles:RoleProof|null;binding:ReturnType<typeof RosterCatalogueBindingSchema.parse>|null};
+ roles:RoleProof|AutomaticProof|null;binding:ReturnType<typeof RosterCatalogueBindingSchema.parse>|null};
 export type PreparationPreviewResult={scope:PreparationScope;checkedAt:string;status:'ready'|'review'|'unavailable';reasons:string[];
  basis:'owner_selection'|'verified_links'|null;teamId:string|null;selection:PreparationWrite['selection']|null;proofs:Proofs|null};
 export class PreparationPreviewError extends Error{constructor(readonly code:'owner_unavailable'){super(code);}}
@@ -26,7 +28,14 @@ export class PreparationPreview{
   const scope=PreparationScopeSchema.parse(input);
   return this.db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
    await sql`SET TRANSACTION READ ONLY`.execute(tx);
-   const {now}=(await sql<{now:Date}>`SELECT transaction_timestamp() AS now`.execute(tx)).rows[0]!;
+   return new PreparationPreview(tx).inspect(ownerId,scope);
+  });
+ }
+ /** Internal inspection within the command's guarded transaction; it performs no writes. */
+ async inspect(ownerId:string,input:PreparationScope):Promise<PreparationPreviewResult>{
+   if(!this.db.isTransaction)throw Error('preparation_transaction_required');
+   const tx=this.db,scope=PreparationScopeSchema.parse(input);
+   const {now}=(await sql<{now:Date}>`SELECT clock_timestamp() AS now`.execute(tx)).rows[0]!;
    const checkedAt=now.toISOString();
    const result:PreparationPreviewResult={scope,checkedAt,status:'review',reasons:[],basis:null,teamId:null,selection:null,proofs:null};
    const stop=(reason:string,status:PreparationPreviewResult['status']='review')=>({...result,status,reasons:[reason]});
@@ -43,7 +52,7 @@ export class PreparationPreview{
     return stop('source_stale','unavailable');
    const receipt=(await sql<{id:string;snapshot_text:string;snapshot_sha256:string}>`SELECT id::text,snapshot_text,snapshot_sha256
     FROM upcoming_source_observations WHERE cache_key=${key} AND provider='pandascore' AND source_endpoint=${source.endpoint}
-     AND source_payload_sha256=${source.payloadSha256} AND source_fetched_at=${source.fetchedAt}::timestamptz AND recorded_at<=transaction_timestamp()
+     AND source_payload_sha256=${source.payloadSha256} AND source_fetched_at=${source.fetchedAt}::timestamptz AND recorded_at<=clock_timestamp()
     ORDER BY upcoming_source_observations.id DESC LIMIT 1`.execute(tx)).rows[0];
    if(!receipt)return stop('source_receipt_missing','unavailable');
    let archived:unknown;
@@ -134,6 +143,5 @@ export class PreparationPreview{
      identityProofSha256:proofHash({identities,accountEvidence:evidence}),roleProofSha256:roleProof?proofHash(roleProof):null,
      observedAt:source.fetchedAt,knownAt:source.knownAt,fetchedAt:source.fetchedAt},policyVersion:POLICY});
    result.proofs=proofs;result.status=result.reasons.length?'review':'ready';return result;
-  });
  }
 }

@@ -19,8 +19,11 @@ export const PreparationSelectionSchema=z.object({
 }).transform(value=>({...value,players:[...value.players].sort((a,b)=>BigInt(a.providerPlayerId)<BigInt(b.providerPlayerId)?-1:1)}));
 export const PreparationWriteSchema=z.object({requestId:z.uuid(),expectedRevision:z.number().int().min(0).max(2147483646),
  scope:PreparationScopeSchema,selection:PreparationSelectionSchema}).strict();
+// The automatic server command accepts a scope/revision, never client-supplied evidence or origin.
+export const PreparationCommandSchema=PreparationWriteSchema.omit({selection:true}).strict();
 export const PreparationDecisionSchema=z.object({scope:PreparationScopeSchema,revision:z.number().int().positive(),
  origin:z.enum(['owner','automatic']),selection:PreparationSelectionSchema,recordedAt:Time}).strict();
 export type PreparationScope=z.infer<typeof PreparationScopeSchema>;
 export type PreparationWrite=z.infer<typeof PreparationWriteSchema>;
 export type PreparationDecision=z.infer<typeof PreparationDecisionSchema>;
+export type PreparationCommand=z.infer<typeof PreparationCommandSchema>;

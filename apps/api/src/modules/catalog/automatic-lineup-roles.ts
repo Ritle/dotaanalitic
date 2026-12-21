@@ -60,12 +60,11 @@ export class AutomaticLineupRoles {
   return format(saved);
  }
 
- async prepare(ownerId:string,binding:RosterCatalogueBinding){
-  if(!binding.usable||!this.profiles)return null;
-  const players=sortedPlayers(binding),playerIds=players.map(p=>p.playerId),accounts=players.map(p=>p.accountId);
-  const previous=await this.latest(binding.teamId,playerIds,accounts);
-  if(previous)return format(previous);
-  const report=await this.profiles.report(ownerId,{teamId:binding.teamId,playerIds,refreshProfiles:false});
+ /** Read-only inference shared by the existing cache writer and the preparation authority. */
+ async infer(ownerId:string,teamId:string,selection:readonly {playerId:string;accountId:string}[],cutoffAt?:string){
+  if(!this.profiles)return null;
+  const players=[...selection].sort((a,b)=>a.playerId.localeCompare(b.playerId)),playerIds=players.map(p=>p.playerId),accounts=players.map(p=>p.accountId);
+  const report=await this.profiles.report(ownerId,{teamId,playerIds,refreshProfiles:false,...(cutoffAt?{cutoffAt}:{})});
   if(!players.every(player=>report.players.some(p=>p.playerId===player.playerId&&p.identityStatus==='verified'&&p.accountIds[0]===player.accountId)))return null;
   const cutoff=report.history.cutoffAt,from=new Date(Date.parse(cutoff)-MAX_MAP_AGE_MS).toISOString();
   const mapIds=[...new Set(report.history.players.flatMap(p=>p.evidence.map(e=>e.matchId)))];
@@ -79,6 +78,17 @@ export class AutomaticLineupRoles {
     GROUP BY p.match_id,(p.player_slot>=128) HAVING count(DISTINCT p.player_id)=5`.execute(this.db)).rows;
   const result=stableExactFiveRoles(report,new Set(sides.map(row=>row.match_id)));
   if(!result)return null;
+  return {...result,report,policyVersion:POLICY};
+ }
+
+ async prepare(ownerId:string,binding:RosterCatalogueBinding){
+  if(!binding.usable||!this.profiles)return null;
+  const players=sortedPlayers(binding),playerIds=players.map(p=>p.playerId),accounts=players.map(p=>p.accountId);
+  const previous=await this.latest(binding.teamId,playerIds,accounts);
+  if(previous)return format(previous);
+  const result=await this.infer(ownerId,binding.teamId,players);
+  if(!result)return null;
+  const {report}=result;
 
   return this.db.transaction().execute(async tx=>{
    const actor=(await sql`SELECT id FROM app_users WHERE id=${ownerId}::uuid AND account_role='owner' AND is_active FOR SHARE`.execute(tx)).rows[0];
