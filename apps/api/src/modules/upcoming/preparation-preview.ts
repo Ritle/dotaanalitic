@@ -4,6 +4,7 @@ import {PreparationScopeSchema,PreparationSelectionSchema,RostersCacheDataSchema
  type PreparationScope,type PreparationWrite,type StoredAccountEvidence} from '@dota/contracts';
 import {TemplateLineupSchema,LineupTemplateScopeSchema} from '../catalog/lineup-templates-contract.js';
 import type {AutomaticLineupRoles} from '../catalog/automatic-lineup-roles.js';
+import {GeneralLineups,matchesGeneral} from '../lineup-sync/general.js';
 
 const POLICY='preparation-existing-evidence-v1';
 const MAX_SOURCE_AGE_MS=5*60*1000; // Same freshness boundary as the existing roster cache.
@@ -32,7 +33,7 @@ export class PreparationPreview{
   });
  }
  /** Internal inspection within the command's guarded transaction; it performs no writes. */
- async inspect(ownerId:string,input:PreparationScope):Promise<PreparationPreviewResult>{
+ async inspect(ownerId:string,input:PreparationScope,workerReceipt?:string):Promise<PreparationPreviewResult>{
    if(!this.db.isTransaction)throw Error('preparation_transaction_required');
    const tx=this.db,scope=PreparationScopeSchema.parse(input);
    const {now}=(await sql<{now:Date}>`SELECT clock_timestamp() AS now`.execute(tx)).rows[0]!;
@@ -42,7 +43,13 @@ export class PreparationPreview{
    if(!(await sql`SELECT id FROM app_users WHERE id=${ownerId}::uuid AND is_active AND account_role='owner'`.execute(tx)).rows.length)
     throw new PreparationPreviewError('owner_unavailable');
    const key='tournament:'+scope.tournamentId;
-   const cache=(await sql<{payload:unknown;expires_at:Date|null}>`SELECT payload,expires_at FROM upcoming_source_cache WHERE cache_key=${key}`.execute(tx)).rows[0];
+   const archivedWorker=workerReceipt===undefined?undefined:(await sql<{id:string;snapshot_text:string;snapshot_sha256:string;fetched_at:Date}>`
+    SELECT id::text,body AS snapshot_text,digest AS snapshot_sha256,fetched_at FROM preparation_authority.worker_rosters
+    WHERE stage=${scope.tournamentId} AND id=${workerReceipt} AND recorded_at<=clock_timestamp()
+    AND id=(SELECT max(id) FROM preparation_authority.worker_rosters WHERE stage=${scope.tournamentId})`.execute(tx)).rows[0];
+   if(workerReceipt!==undefined&&!archivedWorker)return stop('source_receipt_missing','unavailable');
+   const cache=archivedWorker?{payload:JSON.parse(archivedWorker.snapshot_text),expires_at:new Date(archivedWorker.fetched_at.getTime()+MAX_SOURCE_AGE_MS)}
+    :(await sql<{payload:unknown;expires_at:Date|null}>`SELECT payload,expires_at FROM upcoming_source_cache WHERE cache_key=${key}`.execute(tx)).rows[0];
    if(!cache)return stop('source_missing','unavailable');
    const parsed=RostersCacheDataSchema.safeParse(cache.payload);
    if(!parsed.success)return stop('source_invalid','unavailable');
@@ -50,7 +57,8 @@ export class PreparationPreview{
    if(source.endpoint!==`/tournaments/${scope.tournamentId}/rosters`||source.fetchedAt>checkedAt)return stop('source_invalid','unavailable');
    if(!cache.expires_at||cache.expires_at<=now||now.getTime()-Date.parse(source.fetchedAt)>=MAX_SOURCE_AGE_MS)
     return stop('source_stale','unavailable');
-   const receipt=(await sql<{id:string;snapshot_text:string;snapshot_sha256:string}>`SELECT id::text,snapshot_text,snapshot_sha256
+   if(archivedWorker&&source.fetchedAt!==archivedWorker.fetched_at.toISOString())return stop('source_receipt_mismatch','unavailable');
+   const receipt=archivedWorker??(await sql<{id:string;snapshot_text:string;snapshot_sha256:string}>`SELECT id::text,snapshot_text,snapshot_sha256
     FROM upcoming_source_observations WHERE cache_key=${key} AND provider='pandascore' AND source_endpoint=${source.endpoint}
      AND source_payload_sha256=${source.payloadSha256} AND source_fetched_at=${source.fetchedAt}::timestamptz AND recorded_at<=clock_timestamp()
     ORDER BY upcoming_source_observations.id DESC LIMIT 1`.execute(tx)).rows[0];
@@ -64,6 +72,10 @@ export class PreparationPreview{
    const team=snapshot.data.find(t=>t.providerTeamId===scope.providerTeamId);
    if(!team)return stop('team_not_in_roster');
    if(new Set(team.players.map(p=>p.providerPlayerId)).size!==team.players.length)return stop('source_duplicate_player');
+   if(archivedWorker){
+    const ids=new Set(team.players.map(p=>p.providerPlayerId));
+    if(snapshot.data.some(t=>t!==team&&t.players.some(p=>ids.has(p.providerPlayerId))))return stop('entrant_overlap');
+   }
 
    // A scoped choice takes precedence even if invalid; do not silently fall back to a general five.
    const row=(await sql<{binding:unknown;recorded_at:Date}>`SELECT binding,recorded_at FROM expected_roster_catalogue_bindings
@@ -74,6 +86,9 @@ export class PreparationPreview{
    if(binding&&!binding.success)return stop('saved_five_invalid');
    const saved=binding?.success?binding.data:null;
    if(saved&&(row!.recorded_at>now||saved.recordedAt>checkedAt))return stop('saved_five_invalid');
+   const general=archivedWorker?await new GeneralLineups(fn=>fn(tx)).current(scope.providerTeamId):undefined;
+   if(general&&!saved?.source.tournamentId&&(!saved||!matchesGeneral(saved.players,general)))return stop('shared_accounts_changed');
+   if(archivedWorker&&team.players.length!==5&&(!saved||saved.source.selectionBasis))return stop('five_requires_selection');
    const chosen=saved?.players.map(p=>p.providerPlayerId)??team.players.map(p=>p.providerPlayerId);
    if(chosen.length!==5||new Set(chosen).size!==5)return stop('five_requires_selection');
    if(chosen.some(id=>!team.players.some(p=>p.providerPlayerId===id)))return stop('saved_five_changed');
@@ -130,14 +145,19 @@ export class PreparationPreview{
      AND (request->'scope' IS NULL OR (request#>>'{scope,tournamentId}'=${scope.tournamentId} AND request#>>'{scope,providerTeamId}'=${scope.providerTeamId}))
     ORDER BY (request->'scope' IS NOT NULL) DESC,revision DESC LIMIT 1`.execute(tx)).rows[0];
    let roleProof:RoleProof|null=null;
-   if(roles){
+   if(archivedWorker&&!(roles?.request as {scope?:unknown}|undefined)?.scope){
+    if(!general?.lineup||!general.roles_confirmed_at)result.reasons.push('roles_missing');
+    else if(!matchesGeneral(selected,general)||general.roles_confirmed_at>now)result.reasons.push('saved_roles_changed');
+    else roleProof={id:'general:'+scope.providerTeamId,revision:general.revision,ownerId,confirmedAt:general.roles_confirmed_at.toISOString(),scope:null,
+     lineup:general.lineup.map(p=>({playerId:selected.find(s=>s.providerPlayerId===p.providerPlayerId)!.playerId,rolePos:p.role}))};
+   }else if(roles){
     const lineup=TemplateLineupSchema.safeParse(roles.lineup),rawScope=(roles.request as {scope?:unknown})?.scope;
     const roleScope=rawScope===undefined?null:LineupTemplateScopeSchema.safeParse(rawScope);
     if(roles.owner_user_id!==ownerId||roles.confirmed_at>now||!lineup.success||!lineup.data.every(p=>selected.some(s=>s.playerId===p.playerId))||
       (roleScope&&(!roleScope.success||!saved||roleScope.data.bindingRevision!==saved.revision)))result.reasons.push('saved_roles_changed');
     else roleProof={id:roles.id,revision:roles.revision,ownerId,confirmedAt:roles.confirmed_at.toISOString(),scope:roleScope?.success?roleScope.data:null,lineup:lineup.data};
    }else result.reasons.push('roles_missing');
-   const proofs:Proofs={roster:{observationId:receipt.id,snapshotSha256:receipt.snapshot_sha256,snapshot},identities,accountEvidence:evidence,roles:roleProof,binding:saved};
+   const proofs:Proofs={roster:{observationId:archivedWorker?'worker:'+receipt.id:receipt.id,snapshotSha256:receipt.snapshot_sha256,snapshot},identities,accountEvidence:evidence,roles:roleProof,binding:saved};
    result.selection=PreparationSelectionSchema.parse({players:selected.map(p=>({providerPlayerId:p.providerPlayerId,accountId:p.accountId,
     rolePos:roleProof?.lineup.find(r=>r.playerId===p.playerId)?.rolePos??null})),source:{rosterSha256:source.payloadSha256,
      identityProofSha256:proofHash({identities,accountEvidence:evidence}),roleProofSha256:roleProof?proofHash(roleProof):null,

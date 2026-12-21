@@ -1,5 +1,6 @@
 import {test,expect} from 'vitest';
-import {randomUUID} from 'node:crypto';
+import {cycle} from '../../../tools/preparation/vps/cycle.mjs';
+import {createHash,randomUUID} from 'node:crypto';
 import {sql,RosterCatalogueRepository,PreparationAuthority,MatchContextRepository} from '@dota/db';
 import {testDatabase} from '../../../tests/helpers/postgres';
 import {readConfig} from '../src/config';
@@ -34,6 +35,64 @@ async function fixture(manual=true){
  });
  return {...temp,owner,service,calls:()=>calls};
 }
+
+test('VPS cycle verifies all entrants before pairing, reuses receipts and protects both manual scopes',async()=>{
+ const f=await fixture();const db=f.db;
+ try{
+  await sql`CREATE SCHEMA schedule_feed; CREATE SCHEMA bo3_watch;
+    CREATE TABLE schedule_feed.pages(id bigint,snapshot_text text,snapshot_sha256 text,fetched_at timestamptz,recorded_at timestamptz DEFAULT clock_timestamp());
+    CREATE TABLE bo3_watch.rosters(stage bigint,body text,digest text,fetched_at timestamptz,recorded_at timestamptz DEFAULT clock_timestamp(),failure text)`.execute(db);
+  const sha=(text:string)=>createHash('sha256').update(text).digest('hex');
+  const source={provider:'pandascore',adapterVersion:'synthetic',attempts:1,rateLimitRemaining:null,knownAt:null,
+   payloadSha256:sha('fixture'),fetchedAt:new Date(Date.now()-10000).toISOString()};
+  const schedule=JSON.stringify({source:{...source,endpoint:'/dota2/matches/upcoming?sort=scheduled_at,id&page=1&per_page=20'},
+   data:[{providerMatchId:'501',name:null,status:'not_started',scheduledAt:new Date(Date.now()+3600000).toISOString(),
+    tournament:{providerTournamentId:'77',name:null},league:{providerLeagueId:'4',name:null},eventSeries:null,seriesBestOf:3,opponents:[]}]});
+  await sql`INSERT INTO schedule_feed.pages(id,snapshot_text,snapshot_sha256,fetched_at) VALUES(1,${schedule},${sha(schedule)},${source.fetchedAt})`.execute(db);
+  const snapshot={source:{...source,endpoint:'/tournaments/77/rosters'},data:[
+   {providerTeamId:'700',name:null,players:players.map(p=>({providerPlayerId:p.providerPlayerId,name:null}))},
+   {providerTeamId:'701',name:null,players:[]}]};
+  const roster=JSON.stringify(snapshot);
+  await sql`INSERT INTO bo3_watch.rosters(stage,body,digest,fetched_at) VALUES(77,${roster},${sha(roster)},${source.fetchedAt})`.execute(db);
+  const roles=players.map(p=>({providerPlayerId:p.providerPlayerId,accountId:p.accountId,role:6-p.rolePos}));
+  await sql`SELECT preparation_authority.save_general_lineup(700,0,${randomUUID()},'roles',${JSON.stringify(roles)})`.execute(db);
+  let calls=0;
+  const load=async()=>{calls++;return {...snapshot,source:{...snapshot.source,fetchedAt:new Date().toISOString()}};};
+  const due=()=>sql`UPDATE preparation_authority.worker_stages SET next_at=now()`.execute(db);
+  expect(await cycle(db,load)).toMatchObject({status:'completed',origin:'shared',saved:1,ready:1,review:1});
+  expect(await cycle(db,load)).toMatchObject({status:'idle'});expect(calls).toBe(0);
+  const authority=new PreparationAuthority(db);
+  const first=(await authority.current(f.owner,scope))!;
+  expect(first.selection.players.map(p=>p.rolePos)).toEqual([5,4,3,2,1]);
+  await sql`DELETE FROM bo3_watch.rosters`.execute(db);
+  await due();
+  const races=await Promise.all([cycle(db,load),cycle(db,load)]);
+  expect(races.some(r=>r.status==='completed'&&r.saved===0)).toBe(true);
+  expect(calls).toBe(1);
+  expect(await authority.current(f.owner,scope)).toEqual(first);
+  expect((await sql`SELECT * FROM preparation_authority.history_demand`.execute(db)).rows).toHaveLength(1);
+  const ambiguous=[...snapshot.data,{providerTeamId:'702',name:null,players:[{providerPlayerId:'890',name:null}]},
+    {providerTeamId:'703',name:null,players:[{providerPlayerId:'890',name:null}]}];
+  await due();
+  expect(await cycle(db,async()=>({...await load(),data:ambiguous}))).toMatchObject({
+    ready:1,review:3,saved:0,reasons:{entrant_overlap:2,five_requires_selection:1}});
+  await due();
+  expect(await cycle(db,async()=>({...await load(),data:[...snapshot.data,{providerTeamId:'704',name:null,
+    players:[{providerPlayerId:'800',name:null}]}]}))).toMatchObject({ready:0,reasons:{entrant_overlap:2}});
+  expect(await authority.current(f.owner,scope)).toEqual(first);
+  await authority.owner(f.owner,{...input(1),selection:first.selection});
+  await due();
+  expect(await cycle(db,load)).toMatchObject({ready:0,reasons:{manual_protected:1}});
+  expect((await authority.current(f.owner,scope))?.origin).toBe('owner');
+  expect((await sql`SELECT * FROM preparation_authority.history_demand`.execute(db)).rows).toHaveLength(0);
+  await due();
+  expect(await cycle(db,async()=>{throw Object.assign(Error(),{code:'source_rate_limited'});})).toMatchObject({status:'failed',reason:'source_rate_limited'});
+  expect(await cycle(db,load)).toMatchObject({status:'idle'});
+  await sql`UPDATE schedule_feed.pages SET fetched_at=now()-interval '6 minutes'`.execute(db);
+  await due();expect(await cycle(db,load)).toMatchObject({status:'schedule_unavailable'});
+  expect((await sql`SELECT * FROM upcoming_source_observations`.execute(db)).rows).toHaveLength(0);
+ }finally{await f.close();}
+},90000);
 test('one command refreshes, validates, saves immutable evidence and replays without another source request',async()=>{
  const f=await fixture();try{
   const command=input(),first=await f.service.run(f.owner,command);

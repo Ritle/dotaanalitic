@@ -21,15 +21,18 @@ export const PandaUpcomingSchema=z.array(z.object({
   eventSeries:m.serie?{providerEventSeriesId:m.serie.id,name:m.serie.full_name??m.serie.name}:null,seriesBestOf:m.number_of_games,
   opponents:m.opponents.map(o=>({providerTeamId:o.opponent.id,name:o.opponent.name}))})));
 
-export const PandaRostersSchema=z.object({type:z.literal('Team'),rosters:z.array(z.object({
+// Preserve ambiguous player rows only for the worker, which quarantines every affected team.
+export const PreparationRostersSchema=z.object({type:z.literal('Team'),rosters:z.array(z.object({
   id:PandaIdSchema,name:Label,current_videogame:Game.optional(),
   players:z.array(z.object({id:PandaIdSchema,name:Label})).max(30)
 })).max(100)}).superRefine((value,ctx)=>{
   if(new Set(value.rosters.map(r=>r.id)).size!==value.rosters.length)ctx.addIssue({code:'custom',message:'duplicate_roster_team'});
-  const ids=value.rosters.flatMap(r=>r.players.map(p=>p.id));
-  if(new Set(ids).size!==ids.length)ctx.addIssue({code:'custom',message:'duplicate_roster_player'});
 }).transform(value=>value.rosters.map(team=>({providerTeamId:team.id,name:team.name,
   players:team.players.map(p=>({providerPlayerId:p.id,name:p.name}))})));
+export const PandaRostersSchema=PreparationRostersSchema.superRefine((teams,ctx)=>{
+  const ids=teams.flatMap(r=>r.players.map(p=>p.providerPlayerId));
+  if(new Set(ids).size!==ids.length)ctx.addIssue({code:'custom',message:'duplicate_roster_player'});
+});
 export type PandaUpcoming=z.output<typeof PandaUpcomingSchema>;
 export type PandaRosters=z.output<typeof PandaRostersSchema>;
 

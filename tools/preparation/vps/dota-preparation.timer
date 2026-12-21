@@ -1,0 +1,10 @@
+[Unit]
+Description=Prepare one due tournament every two minutes
+
+[Timer]
+OnCalendar=*-*-* *:1/2:19 UTC
+AccuracySec=1s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

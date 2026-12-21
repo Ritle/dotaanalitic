@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {z} from 'zod';
 import {BracketPage} from './bracket.js';
 import {retryAfterMilliseconds} from '../opendota/client.js';
-import {PandaIdSchema,PandaUpcomingSchema,PandaRostersSchema,PandaPlayerIdentifierInventorySchema} from './schemas.js';
+import {PandaIdSchema,PandaUpcomingSchema,PandaRostersSchema,PreparationRostersSchema,PandaPlayerIdentifierInventorySchema} from './schemas.js';
 
 export type PandaErrorCode='missing_api_token'|'invalid_configuration'|'invalid_id'|'request_budget_exhausted'
   |'source_unauthorized'|'source_forbidden'|'source_rate_limited'|'source_http_error'|'source_network_error'
@@ -82,6 +82,11 @@ export class PandaScoreClient{
   getTournamentRosters(id:string){
     const parsed=PandaIdSchema.safeParse(id);if(!parsed.success)throw new PandaScoreError('invalid_id');
     return this.request(`/tournaments/${parsed.data}/rosters`,PandaRostersSchema);
+  }
+  /** For per-team validation only. The caller must reject teams sharing any player ID. */
+  getPreparationRosters(id:string){
+    const parsed=PandaIdSchema.safeParse(id);if(!parsed.success)throw new PandaScoreError('invalid_id');
+    return this.request(`/tournaments/${parsed.data}/rosters`,PreparationRostersSchema);
   }
   async getPlayerIdentifierInventory(id:string){
     const parsed=PandaIdSchema.safeParse(id);if(!parsed.success)throw new PandaScoreError('invalid_id');

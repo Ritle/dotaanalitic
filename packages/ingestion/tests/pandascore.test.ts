@@ -4,6 +4,16 @@ import {PandaUpcomingSchema,PandaRostersSchema} from '../src/pandascore/schemas.
 import {auditUpcomingTournament} from '../src/pandascore/audit.js';
 
 // Synthetic provider-shaped examples; never live coverage or training data.
+it('keeps duplicates visible only to the per-team preparation validator',async()=>{
+  const raw=roster();
+  raw.rosters[1]!.players[0]!.id=raw.rosters[0]!.players[0]!.id;
+  expect(PandaRostersSchema.safeParse(raw).success).toBe(false);
+  const h=harness([json(raw),json({...raw,rosters:[raw.rosters[0],raw.rosters[0]]})]);
+  const result=await h.client.getPreparationRosters('30');
+  expect(result.data.map(t=>t.players[0]!.providerPlayerId)).toEqual(['100','100']);
+  expect(JSON.stringify(result)).not.toContain('birthday');
+  await expect(h.client.getPreparationRosters('30')).rejects.toMatchObject({code:'source_schema_invalid'});
+});
 const start=Date.parse('2026-11-01T12:00:00Z'),token='synthetic-private-token';
 const match=(id:number|string=10)=>({id,name:'Synthetic A vs B',status:'not_started',scheduled_at:'2026-11-02T12:00:00Z',
   tournament:{id:30,name:'Synthetic tournament'},league:{id:40,name:'Synthetic league'},videogame:{slug:'dota-2'},number_of_games:3,

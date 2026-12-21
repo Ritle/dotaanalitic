@@ -24,7 +24,7 @@ async function read(db:Executor,owner:string,scope:PreparationScope,revision?:nu
  * No HTTP input may select origin; an authenticated owner handler and a trusted worker call
  * separate methods. These records are not consumed by forecasts until the cutover is accepted. */
 export class PreparationAuthority{
- constructor(private readonly db:Db){}
+ constructor(private readonly db:Db,private readonly actorLock:'direct'|'restricted'='direct'){}
  current(ownerId:string,scope:PreparationScope){return read(this.db,ownerId,PreparationScopeSchema.parse(scope));}
  owner(ownerId:string,command:PreparationWrite){return this.write(ownerId,'owner',command);}
  automatic(ownerId:string,command:PreparationWrite){return this.write(ownerId,'automatic',command);}
@@ -32,7 +32,9 @@ export class PreparationAuthority{
   const command=PreparationWriteSchema.parse(input),{scope,requestId,selection}=command;
   const envelope=JSON.stringify({origin,command});
   const write=async(tx:Db):Promise<Result>=>{
-   const actor=(await sql`SELECT id FROM public.app_users WHERE id=${ownerId}::uuid AND is_active AND account_role='owner' FOR SHARE`.execute(tx)).rows[0];
+   const actor=this.actorLock==='restricted'
+    ?(await sql`SELECT 1 WHERE preparation_authority.lock_active_owner(${ownerId}::uuid)`.execute(tx)).rows[0]
+    :(await sql`SELECT id FROM public.app_users WHERE id=${ownerId}::uuid AND is_active AND account_role='owner' FOR SHARE`.execute(tx)).rows[0];
    if(!actor)throw new PreparationAuthorityError('owner_unavailable');
    // Same order for all writers. Request lock also protects reuse across different scopes.
    await sql`SELECT pg_advisory_xact_lock(hashtextextended(${`preparation-request:${ownerId}:${requestId}`},0))`.execute(tx);

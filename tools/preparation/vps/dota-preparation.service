@@ -1,0 +1,19 @@
+[Unit]
+Description=Prepare registered tournament lineups from verified accounts and roles
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=dota-preparation
+Group=dota-preparation
+WorkingDirectory=/opt/dota-preparation/current
+LoadCredentialEncrypted=pandascore.token:/etc/credstore.encrypted/pandascore.token
+ExecStartPre=/usr/bin/sha256sum --strict --quiet -c SHA256SUMS
+ExecStart=/opt/dota-dl30-runtime/bin/node worker.mjs
+TimeoutStartSec=95
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+MemoryMax=384M

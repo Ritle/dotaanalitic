@@ -1,5 +1,66 @@
 # Personal VPS deployment / emergency runbook
 
+## Серверная подготовка составов
+
+Состояние на 21 декабря 2026 года описано в [отчёте первого прохода](AUTOMATIC_UPCOMING_PREPARATION.md#первый-рабочий-проход).
+Проверка с операторского ПК использует обычный туннель API. Она выводит последние
+результаты по стадиям без данных игроков. Если стоит `previousPass`, показан
+предыдущий проход после сбоя или во время обновления. Поле `changed` означает,
+что с момента сверки изменилась общая версия. Пустая очередь сама по себе
+не подтверждает работоспособность таймера.
+
+```powershell
+node --env-file=.env tools/preparation/vps/status.mjs
+```
+
+На сервере проверить состояние и фактическую работу службы.
+
+```bash
+systemctl is-enabled dota-preparation.timer
+systemctl list-timers dota-preparation.timer --no-pager
+systemctl show dota-preparation.service -p Result -p ExecMainStatus
+journalctl -u dota-preparation.service -n 25 -o cat --no-pager
+```
+
+Для сборки из корня проекта выполнить `pnpm install --frozen-lockfile`,
+`pnpm build`, затем `node tools/preparation/vps/pack.mjs`. Каталог
+`.tools/preparation-release` содержит пакет и SHA256SUMS. На сервере используются
+Node из `/opt/dota-dl30-runtime/bin/node`, зашифрованная служебная учётная информация
+PandaScore, PostgreSQL 16 с локальным peer-входом, `schedule_feed.pages`,
+`bo3_watch.rosters` и общая квота. Ключ в пакет не входит.
+
+Первая установка на базе после миграции 108 выполняется из каталога сборки.
+Создать системного пользователя `dota-preparation` без входа, проверить
+`sha256sum --strict -c SHA256SUMS` и восстановление свежей резервной копии.
+Администратор PostgreSQL выполняет `operator.sql` на `dota_operations_stage`
+для общей квоты. Восстановленная копия с именем `prep_trial_` и 16 случайными
+шестнадцатеричными знаками используется для репетиции. На ней выполнить
+`psql -X -v ON_ERROR_STOP=1 -v checksum="$(sha256sum 109_preparation_worker.sql | cut -d' ' -f1)" -d "$trial" -f install.sql`.
+Запустить `worker.mjs "$trial"` от пользователя службы с тем же
+`LoadCredentialEncrypted`, что и в unit. Тестовый запрос учитывается в рабочей
+квоте. После успеха повторить установку SQL на рабочей БД с тем же checksum.
+Для текущего VPS это уже выполнено. При обновлении только кода SQL не повторять.
+
+Сборки находятся в `/opt/dota-preparation/<SHA-256 архива>`, ссылка `current`
+выбирает активную. Установить одноимённые service и timer в `/etc/systemd/system`,
+проверить `systemd-analyze verify`, выполнить `systemctl daemon-reload`.
+После успешного единичного запуска службы включить
+`systemctl enable --now dota-preparation.timer`. Для паузы использовать
+`systemctl disable --now dota-preparation.timer`, дождаться окончания текущего
+прохода и проверить журнал. Откат кода выполняется переключением ссылки на
+проверенную предыдущую сборку без удаления истории. Первая версия блокировала
+всю стадию при пересечении игроков, поэтому после отката проверить 22676.
+
+| Артефакт на VPS | SHA-256 |
+|---|---|
+| Архив до установки, `preparation-before-worker-mtsUcvhI.dump` | `37f143efb1c3a9945d39555b4bb8b7b50ac5f433a4f2d2b5f1b9f525be4a9303` |
+| Архив после установки, `preparation-after-worker-IZ7Tdkfy.dump` | `06f2d9adeb67867ecca4eed01dd1d2673a4f7b29dc239697d58096d8a1fcb34e` |
+| Первая сборка | `00638a72847c7bed2e146409b6f7e2f5c714108551db585d3ae1b02a5886d6e6` |
+| Действующая сборка | `6922d4f4236392ba451fa5c2430b06d9638e321f52c1c501ffad05dd92c9dd3a` |
+
+Обе резервные копии восстановлены с проверкой на отдельной БД. Копии на том же
+VPS не защищают от потери всего сервера.
+
 [Описательный архив патчевой практики](DESCRIPTIVE_HISTORY_SOURCE.md#общий-архив-и-очередь-патчей-на-vps) перенесён в отдельную dota_descriptive_history. Таймер dota-descriptive-patch обслуживает очередь патчей независимо от ПК; [отдельный feed](DESCRIPTIVE_REGISTRY_FEED.md) пополняет карты из общего индекса. Полнота DL30 и регулярный внешний backup пока открыты. Источник приложения — DESCRIPTIVE_HISTORY_DATABASE_URL, роли обоих ПК только SELECT.
 
 [Монитор BO3 и сигналы об остановке](S3_09_UPCOMING_BO3_MONITOR.md#автономный-сбор-на-vps) ведут закрытый журнал независимо от операторских ПК.
