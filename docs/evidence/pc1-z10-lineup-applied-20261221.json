@@ -1,0 +1,72 @@
+{
+  "format": "pc1-z10-application-verification-v1",
+  "checkedAt": "2026-12-21T00:45:16.160Z",
+  "matchId": "1872349",
+  "providerTeamId": "135854",
+  "localTeamId": "49",
+  "status": "verified",
+  "tables": {
+    "expected_roster_catalogue_bindings": {
+      "rows": 38,
+      "added": 1,
+      "previousRowsUnchanged": true,
+      "selectedSha256": "cd75dbae3b1e39112a712c00a4390d90ea9e6ae596a581e30b33f47647c52980"
+    },
+    "provider_player_links": {
+      "rows": 180,
+      "added": 5,
+      "previousRowsUnchanged": true,
+      "selectedSha256": "0950095e507c485d359ec7abc197d05daec4e2ac4b5038106057072300fe2d09"
+    },
+    "owner_lineup_templates": {
+      "rows": 35,
+      "added": 1,
+      "previousRowsUnchanged": true,
+      "selectedSha256": "d1b2038ead9712aef213191cdbc146557de0f0c3c18d3b1fc0aa1a99aa43b256"
+    },
+    "role_profile_bindings": {
+      "rows": 38,
+      "added": 1,
+      "previousRowsUnchanged": true,
+      "selectedSha256": "44f99ed378cd93ccf4e8ed475ad85e99fad3aeb3bab840a5066b96ef5935c2a5"
+    }
+  },
+  "registry": [
+    {
+      "name": "shared-confirmed-lineups-v1-pc1.json",
+      "sha256": "d87dee8ee827ff201ce4dcd66f7468d1c5e275997810f305f9b250bb173e0793",
+      "indexSha256": "10442f397d0e61ce8826bc6c0eb8b760e3c4be6a014c5a48295c13c24de1f9f4",
+      "publishedAt": "2026-12-21T00:42:45.879Z"
+    },
+    {
+      "name": "shared-lineup-selections-v1-pc1.json",
+      "sha256": "cb7be89e90d99e55e59027e277760c2dc0632b8641fe402d1ffd2275e1ca7ca1",
+      "indexSha256": "9975ec1eafb7d5d7a3d3afa3a3a2ee91aea7b7700226176ed64fc198a252d2d4",
+      "publishedAt": "2026-12-21T00:42:45.989Z"
+    }
+  ],
+  "operational": {
+    "revision": "26",
+    "recorded_at": "2026-12-21T00:44:02.276Z",
+    "verifiedTables": [
+      "expected_roster_catalogue_bindings",
+      "provider_player_links",
+      "owner_lineup_templates",
+      "role_profile_bindings"
+    ],
+    "exactSelectedRowsMatch": true
+  },
+  "backup": {
+    "format": "pc1-z10-preapply-backup-v1",
+    "createdAt": "2026-12-21T00:41:45.953Z",
+    "database": "dota_analytics",
+    "file": "before-z10-apply.dump",
+    "bytes": 64471497,
+    "sha256": "90f4a1ec87c2fcb9af1cf48dc80b6504c8bf7cc23a007c93b62eb416a40d663d",
+    "tocVerified": true,
+    "restorePerformed": false
+  },
+  "applicationAuditCorrection": "Initial helper compared numeric JSON IDs to strings; corrected read-only check matches every pre-existing row exactly. Remote timestamps serialized at +03 until UTC was set; final exact comparison uses UTC on both connections. No repeated writes.",
+  "tournamentRolesConfirmed": false,
+  "separateTemplatePreserved": true
+}
