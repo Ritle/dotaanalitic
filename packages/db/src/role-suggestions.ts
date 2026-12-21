@@ -5,6 +5,17 @@ import type {ProMapCandidate} from './pro-maps.js';
 
 export type RoleLaneRow={playerSlot:number;accountId:string;laneRole:number|null;gpm:number|null};
 export type RoleLaneEvidence={matchId:string;receiptId:string;fetchedAt:string;players:RoleLaneRow[]};
+
+/** Callers restrict the observations to verified same-side appearances of this five. */
+export function stableFivePositions(evidence:readonly ReadonlyMap<string,{rolePos:number}>[]){
+  if(evidence.length!==5)return null;
+  const common=[...evidence[0]!.keys()].filter(id=>evidence.every(rows=>rows.has(id)));
+  if(common.length<3)return null;
+  const positions=evidence.map(rows=>rows.get(common[0]!)!.rolePos);
+  if(new Set(positions).size!==5||positions.some((pos,i)=>!Number.isInteger(pos)||pos<1||pos>5||
+    [...evidence[i]!.values()].some(row=>row.rolePos!==pos)))return null;
+  return {common,positions};
+}
 /** An intentionally conservative 2-1-2 heuristic; never a confirmed professional position. */
 export function estimateLaneRoles(players:readonly RoleLaneRow[],base:0|128):Map<number,number>{
   const side=players.filter(p=>p.playerSlot>=base&&p.playerSlot<=base+4);

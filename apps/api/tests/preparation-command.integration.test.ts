@@ -1,5 +1,8 @@
 import {test,expect} from 'vitest';
 import {cycle} from '../../../tools/preparation/vps/cycle.mjs';
+import {refreshHistory} from '../../../tools/preparation/vps/history.mjs';
+import {readFile} from 'node:fs/promises';
+import {createDatabase} from '@dota/db';
 import {createHash,randomUUID} from 'node:crypto';
 import {sql,RosterCatalogueRepository,PreparationAuthority,MatchContextRepository} from '@dota/db';
 import {testDatabase} from '../../../tests/helpers/postgres';
@@ -36,9 +39,7 @@ async function fixture(manual=true){
  return {...temp,owner,service,calls:()=>calls};
 }
 
-test('VPS cycle verifies all entrants before pairing, reuses receipts and protects both manual scopes',async()=>{
- const f=await fixture();const db=f.db;
- try{
+async function seedSchedule(db:Awaited<ReturnType<typeof fixture>>['db']){
   await sql`CREATE SCHEMA schedule_feed; CREATE SCHEMA bo3_watch;
     CREATE TABLE schedule_feed.pages(id bigint,snapshot_text text,snapshot_sha256 text,fetched_at timestamptz,recorded_at timestamptz DEFAULT clock_timestamp());
     CREATE TABLE bo3_watch.rosters(stage bigint,body text,digest text,fetched_at timestamptz,recorded_at timestamptz DEFAULT clock_timestamp(),failure text)`.execute(db);
@@ -54,6 +55,13 @@ test('VPS cycle verifies all entrants before pairing, reuses receipts and protec
    {providerTeamId:'701',name:null,players:[]}]};
   const roster=JSON.stringify(snapshot);
   await sql`INSERT INTO bo3_watch.rosters(stage,body,digest,fetched_at) VALUES(77,${roster},${sha(roster)},${source.fetchedAt})`.execute(db);
+  return snapshot;
+}
+
+test('VPS cycle verifies all entrants before pairing, reuses receipts and protects both manual scopes',async()=>{
+ const f=await fixture();const db=f.db;
+ try{
+  const snapshot=await seedSchedule(db);
   const roles=players.map(p=>({providerPlayerId:p.providerPlayerId,accountId:p.accountId,role:6-p.rolePos}));
   await sql`SELECT preparation_authority.save_general_lineup(700,0,${randomUUID()},'roles',${JSON.stringify(roles)})`.execute(db);
   let calls=0;
@@ -92,6 +100,77 @@ test('VPS cycle verifies all entrants before pairing, reuses receipts and protec
   await due();expect(await cycle(db,load)).toMatchObject({status:'schedule_unavailable'});
   expect((await sql`SELECT * FROM upcoming_source_observations`.execute(db)).rows).toHaveLength(0);
  }finally{await f.close();}
+},90000);
+
+test('VPS history consumes one subscription per five and uses only consistent same-side evidence on fresh validation',async()=>{
+ const f=await fixture(false),db=f.db;
+ const name='prep_archive_'+randomUUID().replaceAll('-','');
+ const url=new URL(f.url);url.pathname='/'+name;
+ const archive=createDatabase(url.toString());
+ let created=false;
+ try{
+  const snapshot=await seedSchedule(db);
+  const load=async()=>({...snapshot,source:{...snapshot.source,fetchedAt:new Date().toISOString()}});
+  const repeat=async()=>{
+   await sql`UPDATE preparation_authority.worker_stages SET next_at=now()`.execute(db);
+   return cycle(db,load);
+  };
+  expect(await cycle(db,load)).toMatchObject({ready:0,reasons:{roles_missing:1}});
+  await sql`DELETE FROM bo3_watch.rosters`.execute(db);
+  await sql`CREATE DATABASE ${sql.id(name)}`.execute(db);created=true;
+  for(const path of ['research/descriptive-vps/schema.sql','preparation/vps/role-receipts.sql']){
+   await sql.raw(await readFile(new URL('../../../tools/'+path,import.meta.url),'utf8')).execute(archive);
+  }
+  const refresh=async()=>{
+   await sql`UPDATE preparation_authority.history_coverage SET checked_at=now()-interval '16 minutes'`.execute(db);
+   return refreshHistory(db,archive);
+  };
+  const insert=async(id:number,mode='normal')=>{
+   const start=Math.floor(Date.now()/1000)-(mode==='old'?32:1)*86400+id;
+   await sql`INSERT INTO matches VALUES(${id},to_timestamp(${start}),1500,true,true,${mode==='conflict'?'conflict':'accepted'},NULL)`.execute(archive);
+   const rows=[];
+   for(let i=0;i<10;i++){
+    const side=Number(i>=5)^(id%2),pos=i%5,slot=128*side+pos;
+    const account=2000+(mode==='split'&&pos===0?(i+5)%10:i);
+    await sql`INSERT INTO match_players VALUES(${id},${slot},${account},${i+1})`.execute(archive);
+    rows.push({player_slot:slot,account_id:mode==='wrong'&&i===0?9999:account,
+     lane_role:[1,2,3,3,1][pos],gold_per_min:mode==='swap'&&i===4?800:600-50*pos});
+   }
+   const payload={match_id:id,start_time:start,duration:1500,radiant_win:true,players:rows.reverse()};
+   await sql`INSERT INTO provider_ingest_receipts(provider,provider_match_id,canonical_match_id,status,fetched_at,payload_sha256,source_payload)
+    VALUES('opendota',${String(id)},${id},'accepted',now()+make_interval(days=>${mode==='future'?1:0}),repeat('a',64),${JSON.stringify(payload)})`.execute(archive);
+  };
+  expect(await refresh()).toMatchObject({fives:1,withExactFive:0,stable:0});
+  expect(await refreshHistory(db,archive)).toEqual({status:'idle'});
+  for(const [i,mode] of ['normal','normal','split','old','conflict','future','wrong'].entries())await insert(i+1,mode);
+  expect(await refresh()).toMatchObject({withExactFive:1,stable:0});
+  expect((await sql`SELECT exact_maps,usable_maps,report->'counts' AS counts FROM preparation_authority.history_coverage`.execute(db)).rows)
+   .toMatchObject([{exact_maps:3,usable_maps:2,counts:{2000:4}}]);
+  expect(await repeat()).toMatchObject({ready:0,reasons:{roles_missing:1}});
+  await insert(8);
+  expect(await refresh()).toMatchObject({stable:1});
+  expect(await repeat()).toMatchObject({saved:1,ready:1});
+  const decision=(await new PreparationAuthority(db).current(f.owner,scope))!;
+  expect(decision.origin).toBe('automatic');
+  expect(decision.selection.players.map(p=>p.rolePos)).toEqual([1,2,3,4,5]);
+  expect((await sql`SELECT jsonb_array_length(evidence_text::jsonb#>'{proofs,roles,sides}') AS n
+    FROM preparation_authority.validation_receipts`.execute(db)).rows).toEqual([{n:3}]);
+  await refresh();
+  expect(await repeat()).toMatchObject({saved:0,ready:1});
+  await sql`UPDATE preparation_authority.history_coverage SET checked_at=now()-interval '16 minutes'`.execute(db);
+  expect(await repeat()).toMatchObject({ready:0,reasons:{roles_missing:1}});
+  await insert(9,'swap');
+  expect(await refresh()).toMatchObject({stable:0});
+  expect(await repeat()).toMatchObject({ready:0,reasons:{roles_missing:1}});
+  const roles=players.map(p=>({providerPlayerId:p.providerPlayerId,accountId:p.accountId,role:6-p.rolePos}));
+  await sql`SELECT preparation_authority.save_general_lineup(700,0,${randomUUID()},'roles',${JSON.stringify(roles)})`.execute(db);
+  expect(await repeat()).toMatchObject({ready:1,saved:1});
+  expect((await new PreparationAuthority(db).current(f.owner,scope))!.selection.players.map(p=>p.rolePos)).toEqual([5,4,3,2,1]);
+ }finally{
+  await archive.destroy();
+  if(created)await sql`DROP DATABASE ${sql.id(name)}`.execute(db);
+  await f.close();
+ }
 },90000);
 test('one command refreshes, validates, saves immutable evidence and replays without another source request',async()=>{
  const f=await fixture();try{

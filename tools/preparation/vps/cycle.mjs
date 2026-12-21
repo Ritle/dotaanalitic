@@ -2,6 +2,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {sql,canonicalContextJson,PreparationAuthority} from '../../../packages/db/dist/index.js';
 import {ScheduleCacheDataSchema,scheduleFreshnessReason,schedulePageEndpoint,RostersCacheDataSchema} from '../../../packages/contracts/dist/index.js';
 import {PreparationPreview} from '../../../apps/api/dist/modules/upcoming/preparation-preview.js';
+import {archiveRoles} from './history.mjs';
 
 const sha=text=>createHash('sha256').update(text).digest('hex');
 const fingerprint=selection=>canonicalContextJson({players:selection.players,policy:selection.policyVersion,
@@ -52,13 +53,20 @@ async function prepareTeam(tx,owner,scope,id){
   await sql`SELECT pg_advisory_xact_lock(hashtextextended('general-team:'||${team}::text,0))`.execute(tx);
   const [general]=(await sql`SELECT revision FROM preparation_authority.current_general_lineups WHERE provider_team_id=${team}`.execute(tx)).rows;
   const preview=await new PreparationPreview(tx).inspect(owner,scope,id);
-  const {selection,proofs}=preview;
+  let {selection,proofs}=preview;
   let {status,reasons}=preview,revision=null,changed=false;
   const authority=new PreparationAuthority(tx,'restricted');
   const current=await authority.current(owner,scope);
   if(current?.origin==='owner'){
     status='review';reasons=['manual_protected'];
-  }else if(status==='ready'&&selection&&proofs){
+  }else{
+    const inferred=await archiveRoles(tx,preview);
+    if(inferred){
+      ({selection,proofs}=inferred);
+      status='ready';reasons=[];
+    }
+  }
+  if(status==='ready'&&selection&&proofs){
     if(current&&current.selection.source.fetchedAt>selection.source.fetchedAt){
       status='unavailable';reasons=['source_older_than_decision'];
     }else if(current&&fingerprint(current.selection)===fingerprint(selection)){

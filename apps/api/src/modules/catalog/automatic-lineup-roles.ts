@@ -1,4 +1,4 @@
-import {RoleProfileRepository,sql,type Db} from '@dota/db';
+import {RoleProfileRepository,sql,stableFivePositions,type Db} from '@dota/db';
 import type {RoleProfilesReport,RosterCatalogueBinding} from '@dota/contracts';
 import {AutomaticLineupSchema,TemplateLineupSchema,templateMatchesPlayers} from './lineup-templates-contract.js';
 import {LineupTemplateRepository} from './lineup-templates-repository.js';
@@ -24,13 +24,14 @@ export function stableExactFiveRoles(report:RoleProfilesReport,matchIds:Readonly
  const players=report.history.players;
  const recent=(id:string)=>matchIds.has(id);
  const evidence=players.map(p=>new Map(p.evidence.filter(e=>recent(e.matchId)).map(e=>[e.matchId,e])));
- const common=[...(evidence[0]?.keys()??[])].filter(id=>evidence.every(rows=>rows.has(id)));
- if(common.length<3)return null;
- const lineup=TemplateLineupSchema.safeParse(players.map((p,i)=>({playerId:p.playerId,rolePos:evidence[i]!.get(common[0]!)!.rolePos})));
+ const stable=stableFivePositions(evidence);
+ if(!stable)return null;
+ const {common,positions}=stable;
+ const lineup=TemplateLineupSchema.safeParse(players.map((p,i)=>({playerId:p.playerId,rolePos:positions[i]})));
  if(!lineup.success)return null;
- for(const [i,p] of lineup.data.entries()){
+ for(const p of lineup.data){
   const profile=report.players.find(row=>row.playerId===p.playerId);
-  if(!profile||[...evidence[i]!.values()].some(e=>e.rolePos!==p.rolePos)||
+  if(!profile||
     profile.candidates.some(c=>c.source!=='pro_history'&&c.eligible&&!c.roles.includes(p.rolePos)))return null;
  }
  return {lineup:lineup.data,evidence:common.map(matchId=>({matchId,players:players.map((p,i)=>{

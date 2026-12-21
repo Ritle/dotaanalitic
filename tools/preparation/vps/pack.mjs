@@ -9,11 +9,11 @@ const root='tools/preparation/vps',out='.tools/preparation-release';
 await mkdir(out,{recursive:true});
 await build({entryPoints:[root+'/run.mjs'],bundle:true,format:'esm',platform:'node',target:'node22',
   outfile:out+'/worker.mjs',external:['pg-native'],banner:{js:"import {createRequire as createNodeRequire} from 'node:module'; const require=createNodeRequire(import.meta.url);"}});
-const files=['operator.sql','install.sql','dota-preparation.service','dota-preparation.timer'];
+const files=['operator.sql','install.sql','install-history.sql','archive-reader.sql','role-receipts.sql','dota-preparation.service','dota-preparation.timer'];
 for(const name of files)await copyFile(root+'/'+name,out+'/'+name);
-const migration='109_preparation_worker.sql';
-await copyFile('packages/db/migrations/'+migration,out+'/'+migration);
+const migrations=['109_preparation_worker.sql','110_preparation_history.sql'];
+for(const migration of migrations)await copyFile('packages/db/migrations/'+migration,out+'/'+migration);
 const sums=[];
-for(const name of ['worker.mjs',migration,...files])sums.push(createHash('sha256').update(await readFile(out+'/'+name)).digest('hex')+'  '+name);
+for(const name of ['worker.mjs',...migrations,...files])sums.push(createHash('sha256').update(await readFile(out+'/'+name)).digest('hex')+'  '+name);
 await writeFile(out+'/SHA256SUMS',sums.join('\n')+'\n');
-console.log(sums.slice(0,2));
+console.log(sums.slice(0,3));

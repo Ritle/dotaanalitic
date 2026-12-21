@@ -10,20 +10,33 @@ try{
         WHERE watch_until>now() ORDER BY stage`.execute(tx)).rows;
       const rows=(await sql`WITH current_receipts AS (
         SELECT stage,max(receipt_id) AS receipt_id FROM preparation_authority.worker_results GROUP BY stage
-      ) SELECT w.stage,w.status,w.reasons,w.checked_at,g.revision IS DISTINCT FROM w.general_revision AS changed
+      ) SELECT w.stage,w.status,w.reasons,w.checked_at,g.revision IS DISTINCT FROM w.general_revision AS changed,
+        h.stage IS NOT NULL AS requested,h.checked_at AS history_at,
+        h.checked_at>now()-interval '15 minutes' AS fresh,h.exact_maps,h.usable_maps,h.stable
       FROM preparation_authority.worker_results w JOIN current_receipts USING(stage,receipt_id)
+      LEFT JOIN preparation_authority.history_status h ON h.stage=w.stage AND h.provider_team_id=w.provider_team_id
       LEFT JOIN preparation_authority.current_general_lineups g ON g.provider_team_id=w.provider_team_id`.execute(tx)).rows;
       return stages.map(s=>{
         const latest=rows.filter(r=>r.stage===s.stage);
         const counts={ready:0,review:0,unavailable:0,changed:0};
+        const history={requested:0,pending:0,stale:0,noExactFive:0,insufficient:0,conflicting:0,stable:0};
         const reasons=new Map();
         for(const row of latest){
           counts[row.changed?'changed':row.status]++;
+          if(!row.changed&&row.requested){
+            history.requested++;
+            if(!row.history_at)history.pending++;
+            else if(!row.fresh)history.stale++;
+            else if(!row.exact_maps)history.noExactFive++;
+            else if(row.usable_maps<3)history.insufficient++;
+            else if(!row.stable)history.conflicting++;
+            else history.stable++;
+          }
           if(!row.changed)for(const reason of row.reasons)reasons.set(reason,(reasons.get(reason)??0)+1);
         }
         return {stage:s.stage,scheduleId:s.schedule_id,attemptedAt:s.attempted_at,nextAt:s.next_at,
           failure:s.failure,checkedAt:latest.length?new Date(Math.max(...latest.map(r=>r.checked_at.getTime()))):null,
-          previousPass:!!s.failure&&latest.length>0,teams:latest.length,...counts,reasons:Object.fromEntries(reasons)};
+          previousPass:!!s.failure&&latest.length>0,teams:latest.length,...counts,history,reasons:Object.fromEntries(reasons)};
       });
     }));
   console.log(JSON.stringify({format:'preparation-stage-status-v1',stages:report}));
