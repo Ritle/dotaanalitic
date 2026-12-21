@@ -1,5 +1,6 @@
 import {createHash} from 'node:crypto';
-import {ScheduleCacheDataSchema, scheduleFreshnessReason, schedulePageEndpoint} from '@dota/contracts';
+import {CatalogIdSchema, RostersCacheDataSchema, ScheduleCacheDataSchema, SchedulePageCacheDataSchema,
+  scheduleFreshnessReason, schedulePageEndpoint} from '@dota/contracts';
 import {createDatabase, isApplicationConnection, sql, type Db} from './index.js';
 
 export function configuredScheduleAuthority(db:Db) {
@@ -26,6 +27,54 @@ export async function readSharedSchedulePage(db:Db) {
   const page=parsePage(JSON.parse(row.body));
   if(scheduleFreshnessReason(page.source.fetchedAt,row.now))throw Error('schedule_receipt_expired');
   return page;
+}
+
+// Optional during a rolling upgrade. A missing view or denied access uses the
+// existing provider path, which must still obtain a slot at the shared authority.
+async function preparationSnapshot(db:Db,key:string,endpoint:string) {
+  type Receipt={body:string;digest:string;fetched:string;checked:string};
+  let row:Receipt|undefined;
+  try{
+    [row]=(await sql<Receipt>`SELECT body,digest,
+      to_char(fetched_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS fetched,
+      to_char(statement_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS checked
+      FROM preparation_authority.current_snapshots
+      WHERE cache_key=${key} AND fetched_at<=recorded_at AND recorded_at<=statement_timestamp()
+        AND fetched_at=date_trunc('milliseconds',fetched_at)`.execute(db)).rows;
+  }catch(error){
+    if(error instanceof Error&&'code' in error&&['42P01','3F000','42501'].includes(String(error.code)))return null;
+    throw error;
+  }
+  if(!row||scheduleFreshnessReason(row.fetched,row.checked))return null;
+  if(createHash('sha256').update(row.body).digest('hex')!==row.digest)throw Error('invalid_preparation_digest');
+  const raw:unknown=JSON.parse(row.body);
+  const check=(source:{endpoint:string;fetchedAt:string})=>{
+    if(source.endpoint!==endpoint||source.fetchedAt!==row.fetched)throw Error('wrong_preparation_source');
+  };
+  if(key.startsWith('page:')){
+    const snapshot=SchedulePageCacheDataSchema.parse(raw);
+    check(snapshot.source);
+    if(snapshot.data.some(m=>new Set(m.opponents.map(t=>t.providerTeamId)).size!==m.opponents.length))
+      throw Error('duplicate_opponent');
+    return snapshot;
+  }
+  const roster=RostersCacheDataSchema.parse(raw);
+  check(roster.source);
+  // The worker retains overlapping entrants for review. The operator path is as strict as PandaRostersSchema.
+  if(new Set(roster.data.map(t=>t.providerTeamId)).size!==roster.data.length)throw Error('duplicate_roster_team');
+  const players=roster.data.flatMap(t=>t.players.map(p=>p.providerPlayerId));
+  if(new Set(players).size!==players.length)throw Error('duplicate_roster_player');
+  return roster;
+}
+
+export function readSharedExtraPage(db:Db,page:number) {
+  if(page===1)throw Error('invalid_extra_page');
+  return preparationSnapshot(db,'page:'+page,schedulePageEndpoint(page));
+}
+
+export function readSharedRosters(db:Db,stage:string) {
+  CatalogIdSchema.parse(stage);
+  return preparationSnapshot(db,'tournament:'+stage,'/tournaments/'+stage+'/rosters');
 }
 
 // The transaction owns the polling slot through the bounded HTTP request. The quota

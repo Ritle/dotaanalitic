@@ -25,12 +25,13 @@ export class SchedulePageRepository{
    return r.rows.length?token:null;
   });
  }
- async publish(page:number,token:string,payload:unknown){
+ async publish(page:number,token:string,payload:unknown,sourceExpiry=false){
   pageNumber(page);const snapshot=SchedulePageCacheDataSchema.parse(payload);
   if(snapshot.source.endpoint!==schedulePageEndpoint(page))throw Error('source_endpoint_mismatch');
   const text=JSON.stringify(snapshot),sha=createHash('sha256').update(text).digest('hex');
   await this.db.transaction().execute(async tx=>{
-   const r=await sql`UPDATE upcoming_page_cache SET payload=${text}::jsonb,expires_at=clock_timestamp()+interval '5 minutes',
+   const baseTime=sourceExpiry?sql`${snapshot.source.fetchedAt}::timestamptz`:sql`clock_timestamp()`;
+   const r=await sql`UPDATE upcoming_page_cache SET payload=${text}::jsonb,expires_at=${baseTime}+interval '5 minutes',
     lease_token=NULL,lease_until='-infinity',retry_at='-infinity',failure_code=NULL
     WHERE page=${page} AND lease_token=${token}::uuid AND lease_until>clock_timestamp() RETURNING page`.execute(tx);
    if(r.rows.length){

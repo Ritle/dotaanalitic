@@ -1,5 +1,46 @@
 # Personal VPS deployment / emergency runbook
 
+## Общие снимки расписания и заявок
+
+Для S2-01 подготовлены [113_preparation_snapshots.sql](../packages/db/migrations/113_preparation_snapshots.sql)
+и [install-snapshots.sql](../tools/preparation/vps/install-snapshots.sql). Установка
+проводится один раз на VPS с миграцией 112 после решения владельца. Скопируйте
+два файла в один каталог с исходными именами и переводами строк LF.
+В этом каталоге выполните от администратора VPS следующие команды.
+
+```bash
+set -euo pipefail
+sha256sum -c - <<'SUMS'
+515f1b89804ef771bd5d79c901b0f0ddc2dc645e7993ddb6e4b2d11074fc68c0  113_preparation_snapshots.sql
+69f419d3dccfac07593fdbae8c6d02f5153b34f68014d9dbf8de6da1c6bd4507  install-snapshots.sql
+SUMS
+checksum=$(sha256sum 113_preparation_snapshots.sql | cut -d' ' -f1)
+sudo -u postgres psql -X -v ON_ERROR_STOP=1 -v checksum="$checksum" -d dota_operations_stage -f install-snapshots.sql
+```
+
+Файлы должны быть доступны на чтение пользователю `postgres`. Установщик сверяет
+базу и предыдущую миграцию, одной транзакцией создаёт представление, регистрирует
+миграцию и проверяет права `dota_operations_sync`, `dota_registry_pc1` и
+`dota_registry_pc2`. Установка не меняет службы и частоту обхода. Установка
+через обычный локальный мигратор не выдаёт права ролям VPS.
+
+На обоих ПК используйте обновлённые пакеты БД и API. Проверьте через штатное
+подключение `PANDASCORE_SHARED_DATABASE_URL` без вывода строки подключения.
+
+```sql
+SELECT cache_key, fetched_at, recorded_at
+FROM preparation_authority.current_snapshots ORDER BY cache_key;
+```
+
+Пустой результат возможен между обходами. Для проверки выберите страницу
+и этап из выборки со свежими данными. Обновите их в обоих клиентах с пустым
+или истёкшим кэшем. Сверьте исходные `source.fetchedAt`, `source.payloadSha256`
+и `expiresAt` на обоих ПК. При совпадении срок заканчивается через пять минут
+после исходного получения. Для точного контроля обращений при параллельной работе
+сборщиков используйте изолированный тест `apps/api/tests/shared-schedule.integration.test.ts`.
+Общий счётчик квоты учитывает и другие процессы. При откате приложения предыдущий
+клиент игнорирует представление. Историю миграций не изменяйте.
+
 ## Дозагрузка карт для составов
 
 Проверка с операторского ПК при настроенном подключении к описательному архиву
@@ -262,7 +303,7 @@ Checkpoint2026-11-04: [production preflight](S4_03_V1_DEPLOYMENT_PREFLIGHT.md) �
 
 | Параметр в `.env.production` | Кто получает | Назначение |
 |---|---|---|
-| `PANDASCORE_SHARED_DATABASE_URL` | API и worker | Первая страница расписания и общий счётчик квоты PandaScore. Следующие страницы и заявки турниров используют токен PandaScore. |
+| `PANDASCORE_SHARED_DATABASE_URL` | API и worker | Первая страница расписания и общая квота PandaScore. После установки 113 API также проверяет [свежие страницы и заявки](#общие-снимки-расписания-и-заявок) до запроса по токену. |
 | `RESEARCH_DATABASE_URL` | API | Чтение общего каталога, исследовательских отчётов и архивов истории. |
 | `BO3_MONITOR_REGISTRY_URL` | Worker как `RESEARCH_DATABASE_URL` | Отдельное подключение фонового сбора BO3 к реестру. |
 | `RANKED_PRACTICE_ENABLED` | API | Включает загрузку рейтинговой практики. Для STRATZ задайте `STRATZ_API_TOKEN`. |
