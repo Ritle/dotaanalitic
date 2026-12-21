@@ -1,6 +1,7 @@
 import {createHash,randomUUID} from 'node:crypto';
 import {sql,canonicalContextJson,PreparationAuthority} from '../../../packages/db/dist/index.js';
-import {ScheduleCacheDataSchema,scheduleFreshnessReason,schedulePageEndpoint,RostersCacheDataSchema} from '../../../packages/contracts/dist/index.js';
+import {RostersCacheDataSchema} from '../../../packages/contracts/dist/index.js';
+import {firstPage,rememberStages} from './discovery.mjs';
 import {PreparationPreview} from '../../../apps/api/dist/modules/upcoming/preparation-preview.js';
 import {archiveRoles} from './history.mjs';
 
@@ -11,33 +12,24 @@ const fingerprint=selection=>canonicalContextJson({players:selection.players,pol
 async function claim(tx){
   const [lock]=(await sql`SELECT pg_try_advisory_xact_lock(304091,317) AS held`.execute(tx)).rows;
   if(!lock.held)return {status:'busy'};
-  const [page]=(await sql`SELECT id,snapshot_text,snapshot_sha256,fetched_at,recorded_at,statement_timestamp() AS checked,
-    to_char(statement_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS precise
-    FROM schedule_feed.pages ORDER BY fetched_at DESC,id DESC LIMIT 1`.execute(tx)).rows;
-  if(!page||sha(page.snapshot_text)!==page.snapshot_sha256)throw Error('schedule_invalid');
-  const {data,source}=ScheduleCacheDataSchema.parse(JSON.parse(page.snapshot_text));
-  if(source.endpoint!==schedulePageEndpoint(1)||source.fetchedAt!==page.fetched_at.toISOString()||
-     page.fetched_at>page.recorded_at||page.recorded_at>page.checked||scheduleFreshnessReason(source.fetchedAt,page.precise))
-    return {status:'schedule_unavailable'};
-  const stages=new Map();
-  for(const match of data){
-    if(!match.scheduledAt||Date.parse(match.scheduledAt)<=page.checked.getTime())continue;
-    const id=match.tournament.providerTournamentId;
-    if(!stages.has(id)||stages.get(id)<match.scheduledAt)stages.set(id,match.scheduledAt);
-  }
-  // Keep the stage through an overnight Swiss pairing gap. A disappearing stage
-  // cannot extend its own lifetime. No dependency on two known opponents.
-  for(const [stage,start] of stages){
-    await sql`INSERT INTO preparation_authority.worker_stages(stage,schedule_id,watch_until)
-      VALUES(${stage},${page.id},least(${start}::timestamptz,now()+interval '24 hours')+interval '24 hours')
-      ON CONFLICT(stage) DO UPDATE SET schedule_id=excluded.schedule_id,watch_until=excluded.watch_until`.execute(tx);
-  }
+  const page=await firstPage(tx);
+  if(!page)return {status:'schedule_unavailable'};
+  await rememberStages(tx,page);
+  await sql`INSERT INTO preparation_authority.worker_stages(stage,schedule_id,watch_until)
+    SELECT stage,${page.id},'-infinity'::timestamptz FROM preparation_authority.latest_pins WHERE until_at>now()
+    ON CONFLICT(stage) DO NOTHING`.execute(tx);
   const [next]=(await sql`UPDATE preparation_authority.worker_stages SET attempted_at=date_trunc('milliseconds',clock_timestamp()),
     next_at=clock_timestamp()+interval '3 minutes',failure='interrupted'
-    WHERE stage=(SELECT stage FROM preparation_authority.worker_stages
-      WHERE watch_until>now() AND next_at<=now() ORDER BY attempted_at NULLS FIRST,stage LIMIT 1 FOR UPDATE SKIP LOCKED)
-    RETURNING stage,attempted_at,schedule_id`.execute(tx)).rows;
+    WHERE stage=(SELECT s.stage FROM preparation_authority.worker_stages s JOIN preparation_authority.stage_scope a USING(stage)
+      WHERE a.watch_until>now() AND s.next_at<=now() ORDER BY s.next_at,s.stage LIMIT 1 FOR UPDATE OF s SKIP LOCKED)
+    RETURNING stage,attempted_at,schedule_id,watch_until>clock_timestamp() AS scheduled,extra_id`.execute(tx)).rows;
   if(!next)return {status:'idle'};
+  if(!next.scheduled){
+    const [pin]=(await sql`SELECT revision FROM preparation_authority.latest_pins
+      WHERE stage=${next.stage} AND until_at>clock_timestamp()`.execute(tx)).rows;
+    if(!pin)return {status:'idle'};
+    next.pin_revision=pin.revision;next.extra_id=null;next.schedule_id=page.id;
+  }
   const [shared]=(await sql`SELECT body,digest,fetched_at,recorded_at,failure FROM bo3_watch.rosters
     WHERE stage=${next.stage} ORDER BY recorded_at DESC LIMIT 1`.execute(tx)).rows;
   if(shared&&!shared.failure&&shared.fetched_at<=shared.recorded_at&&shared.recorded_at<=page.checked&&
@@ -102,7 +94,7 @@ export async function cycle(db,load){
   let snapshot;
   try{
     snapshot=RostersCacheDataSchema.parse(shared?JSON.parse(shared.body):await load(stage));
-    if(snapshot.source.endpoint!=='/tournaments/'+stage+'/rosters'||!snapshot.data.length||
+    if(snapshot.source.endpoint!=='/tournaments/'+stage+'/rosters'||
        shared&&snapshot.source.fetchedAt!==shared.fetched_at.toISOString()||
        new Set(snapshot.data.map(t=>t.providerTeamId)).size!==snapshot.data.length)throw Error('invalid_roster');
   }catch(e){
@@ -114,14 +106,25 @@ export async function cycle(db,load){
   return db.transaction().execute(async tx=>{
     await sql`SET LOCAL lock_timeout='4s'`.execute(tx);
     await sql`SET LOCAL statement_timeout='15s'`.execute(tx);
-    const [lease]=(await sql`SELECT stage FROM preparation_authority.worker_stages WHERE stage=${stage}
-      AND attempted_at=${attempted_at} AND next_at>clock_timestamp() AND watch_until>clock_timestamp() FOR UPDATE`.execute(tx)).rows;
+    if(task.pin_revision)await sql`SELECT pg_advisory_xact_lock(304091,320)`.execute(tx);
+    const [lease]=(await sql`SELECT s.stage FROM preparation_authority.worker_stages s
+      JOIN preparation_authority.stage_scope a USING(stage) WHERE s.stage=${stage}
+      AND s.attempted_at=${attempted_at} AND s.next_at>clock_timestamp()
+      AND CASE WHEN ${task.pin_revision??null}::int IS NULL THEN s.watch_until>clock_timestamp()
+        ELSE a.pin_revision=${task.pin_revision??null} AND a.watch_until>clock_timestamp() END FOR UPDATE OF s`.execute(tx)).rows;
     if(!lease)return {status:'lease_expired',stage};
     const actors=(await sql`SELECT id FROM app_users WHERE is_active AND account_role='owner'`.execute(tx)).rows;
     if(actors.length!==1)throw Error('invalid_owner');
     const body=JSON.stringify(snapshot),origin=shared?'shared':'pandascore';
-    const [receipt]=(await sql`INSERT INTO preparation_authority.worker_rosters(stage,schedule_id,origin,body,digest,fetched_at)
-      VALUES(${stage},${task.schedule_id},${origin},${body},${sha(body)},${snapshot.source.fetchedAt}) RETURNING id`.execute(tx)).rows;
+    const [receipt]=(await sql`INSERT INTO preparation_authority.worker_rosters(stage,schedule_id,origin,body,digest,fetched_at,extra_id,pin_revision)
+      VALUES(${stage},${task.schedule_id},${origin},${body},${sha(body)},${snapshot.source.fetchedAt},${task.extra_id},${task.pin_revision??null}) RETURNING id`.execute(tx)).rows;
+    // Future playoff stages can exist before participants are known. Retain the
+    // last decisions but suspend their history subscriptions until revalidated.
+    if(!snapshot.data.length){
+      await sql`UPDATE preparation_authority.worker_stages SET failure='awaiting_rosters',
+        next_at=clock_timestamp()+interval '30 minutes' WHERE stage=${stage}`.execute(tx);
+      return {status:'awaiting_rosters',stage,origin};
+    }
     const report={status:'completed',stage,origin,teams:snapshot.data.length,ready:0,review:0,unavailable:0,saved:0,reasons:{}};
     const ids=snapshot.data.map(t=>t.providerTeamId).sort();
     for(const providerTeamId of ids){

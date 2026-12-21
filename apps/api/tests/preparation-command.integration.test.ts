@@ -1,6 +1,7 @@
 import {test,expect} from 'vitest';
 import {cycle} from '../../../tools/preparation/vps/cycle.mjs';
 import {refreshHistory} from '../../../tools/preparation/vps/history.mjs';
+import {discover,pageLimit} from '../../../tools/preparation/vps/discovery.mjs';
 import {readFile} from 'node:fs/promises';
 import {createDatabase} from '@dota/db';
 import {createHash,randomUUID} from 'node:crypto';
@@ -58,6 +59,70 @@ async function seedSchedule(db:Awaited<ReturnType<typeof fixture>>['db']){
   return snapshot;
 }
 
+test('discovery scans bounded pages once, tolerates gaps and preserves page-one and explicit stage provenance',async()=>{
+ const f=await fixture(false),db=f.db;
+ try{
+  const {source}=await seedSchedule(db);
+  let calls=0;
+  const data=(stage:string,n:number)=>Array.from({length:n},(_,i)=>({providerMatchId:String(500+i),name:null,
+    status:'not_started',scheduledAt:new Date(Date.now()+3600000).toISOString(),
+    tournament:{providerTournamentId:stage,name:null},league:{providerLeagueId:'4',name:null},eventSeries:null,seriesBestOf:3,opponents:[]}));
+  const readPage=async(page:number,n=20)=>{
+   calls++;
+   return {source:{...source,endpoint:'/dota2/matches/upcoming?sort=scheduled_at,id&page='+page+'&per_page=20',
+    fetchedAt:new Date().toISOString()},data:data(String(76+page),n).map((m,i)=>({...m,providerMatchId:String(500+page*20+i)}))};
+  };
+  const due=()=>sql`UPDATE preparation_authority.discovery SET next_at=now()`.execute(db);
+  expect(await discover(db,readPage)).toEqual({status:'idle'});
+  expect(calls).toBe(0);
+  const [first]=(await sql<{snapshot_text:string}>`SELECT snapshot_text FROM schedule_feed.pages`.execute(db)).rows;
+  const body=JSON.stringify({...JSON.parse(first!.snapshot_text),data:data('77',20)});
+  await sql`UPDATE schedule_feed.pages SET snapshot_text=${body},snapshot_sha256=${createHash('sha256').update(body).digest('hex')}`.execute(db);
+  await due();
+  const results=await Promise.all([discover(db,readPage),discover(db,readPage)]);
+  expect(results).toContainEqual({status:'published',page:2,matches:20,stages:1,capped:false});
+  expect(calls).toBe(1);
+  expect(await discover(db,readPage)).toEqual({status:'idle'});
+  const roster=async(id:string)=>({source:{...source,endpoint:'/tournaments/'+id+'/rosters',fetchedAt:new Date().toISOString()},
+    data:[{providerTeamId:'710',name:null,players:[]}]});
+  expect(await cycle(db,roster)).toMatchObject({stage:'77'});
+  expect(await cycle(db,roster)).toMatchObject({stage:'78'});
+  expect((await sql`SELECT p.page,r.stage FROM preparation_authority.worker_rosters r
+    JOIN preparation_authority.extra_pages p ON p.id=r.extra_id`.execute(db)).rows).toEqual([{stage:'78',page:2}]);
+  await due();
+  expect(await discover(db,()=>readPage(2))).toMatchObject({status:'failed',page:3,reason:'invalid_page'});
+  expect(await discover(db,readPage)).toEqual({status:'idle'});
+  await due();
+  expect(await discover(db,async()=>{throw Object.assign(Error(),{code:'source_rate_limited',retryAfterMs:1800000});}))
+   .toMatchObject({status:'failed',page:2,reason:'source_rate_limited'});
+  expect((await sql`SELECT next_at>now()+interval '29 minutes' AS held FROM preparation_authority.discovery`.execute(db)).rows[0]).toEqual({held:true});
+  for(let page=2;page<=pageLimit;page++){
+   await due();
+   expect(await discover(db,readPage)).toMatchObject({status:'published',page,capped:page===pageLimit});
+  }
+  await due();
+  expect(await discover(db,p=>readPage(p,1))).toMatchObject({page:2,matches:1});
+  expect((await sql`SELECT page,capped FROM preparation_authority.discovery`.execute(db)).rows[0]).toEqual({page:2,capped:false});
+  expect((await sql`SELECT snapshot_text FROM schedule_feed.pages`.execute(db)).rows).toEqual([{snapshot_text:body}]);
+  await sql`UPDATE preparation_authority.worker_stages SET next_at=now()+interval '1 hour'`.execute(db);
+  await sql`INSERT INTO preparation_authority.stage_pins(stage,revision,until_at) VALUES(88,1,now()+interval '1 day')`.execute(db);
+  expect(await cycle(db,roster)).toMatchObject({stage:'88',status:'completed'});
+  expect((await sql`SELECT pin_revision,extra_id FROM preparation_authority.worker_rosters WHERE stage=88`.execute(db)).rows[0])
+   .toEqual({pin_revision:1,extra_id:null});
+  await expect(sql`INSERT INTO preparation_authority.stage_pins(stage,revision,until_at) VALUES(88,1,NULL)`.execute(db)).rejects.toThrow('pin_revision_changed');
+  await sql`UPDATE preparation_authority.worker_stages SET next_at=now() WHERE stage=88`.execute(db);
+  expect(await cycle(db,async(id:string)=>{
+   await sql`INSERT INTO preparation_authority.stage_pins(stage,revision,until_at) VALUES(88,2,NULL)`.execute(db);
+   return roster(id);
+  })).toMatchObject({status:'lease_expired'});
+  expect(await cycle(db,roster)).toEqual({status:'idle'});
+  expect((await sql`SELECT stage FROM preparation_authority.stage_scope WHERE watch_until>now() AND stage=88`.execute(db)).rows).toEqual([]);
+  await sql`UPDATE schedule_feed.pages SET fetched_at=now()-interval '6 minutes'`.execute(db);
+  await due();
+  expect(await discover(db,async()=>{throw Error('must not fetch');})).toEqual({status:'idle'});
+ }finally{await f.close();}
+},90000);
+
 test('VPS cycle verifies all entrants before pairing, reuses receipts and protects both manual scopes',async()=>{
  const f=await fixture();const db=f.db;
  try{
@@ -79,6 +144,13 @@ test('VPS cycle verifies all entrants before pairing, reuses receipts and protec
   expect(calls).toBe(1);
   expect(await authority.current(f.owner,scope)).toEqual(first);
   expect((await sql`SELECT * FROM preparation_authority.history_demand`.execute(db)).rows).toHaveLength(1);
+  await due();
+  expect(await cycle(db,async()=>({...await load(),data:[]}))).toMatchObject({status:'awaiting_rosters',stage:'77'});
+  expect(await authority.current(f.owner,scope)).toEqual(first);
+  expect((await sql`SELECT * FROM preparation_authority.history_demand`.execute(db)).rows).toHaveLength(1);
+  expect(await cycle(db,load)).toMatchObject({status:'idle'});
+  await due();
+  expect(await cycle(db,load)).toMatchObject({status:'completed',ready:1,saved:0});
   const ambiguous=[...snapshot.data,{providerTeamId:'702',name:null,players:[{providerPlayerId:'890',name:null}]},
     {providerTeamId:'703',name:null,players:[{providerPlayerId:'890',name:null}]}];
   await due();

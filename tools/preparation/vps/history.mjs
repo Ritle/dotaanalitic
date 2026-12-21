@@ -84,7 +84,7 @@ export async function refreshHistory(db,archive){
     const [lock]=(await sql`SELECT pg_try_advisory_xact_lock(304091,318) AS held`.execute(tx)).rows;
     if(!lock.held)return {status:'busy'};
     const due=(await sql`SELECT d.accounts FROM preparation_authority.history_demand d
-      JOIN preparation_authority.worker_stages s USING(stage)
+      JOIN preparation_authority.stage_scope s USING(stage)
       JOIN preparation_authority.worker_results w USING(stage,provider_team_id)
       LEFT JOIN preparation_authority.current_general_lineups g ON g.provider_team_id=d.provider_team_id
       LEFT JOIN preparation_authority.history_coverage c ON c.accounts=d.accounts

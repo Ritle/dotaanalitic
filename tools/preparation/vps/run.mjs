@@ -5,6 +5,7 @@ import {PandaScoreClient} from '../../../packages/ingestion/dist/pandascore/clie
 import {DurablePandaScoreBudget} from '../../../packages/ingestion/dist/pandascore/budget.js';
 import {cycle} from './cycle.mjs';
 import {refreshHistory} from './history.mjs';
+import {discover} from './discovery.mjs';
 
 const production='dota_operations_stage';
 const target=process.argv[2]??production;
@@ -20,15 +21,24 @@ try{
     console.error('preparation_history_failed',/^[A-Z0-9]{5}$/.test(e.code??'')?e.code:'invalid_data_or_connection');
     process.exitCode=1;
   }
-  const result=await cycle(db,async stage=>{
+  const budget=new DurablePandaScoreBudget(new PandaScoreQuotaRepository(quota,''));
+  const request=async (maxRequests,read)=>{
     const token=(await readFile(join(process.env.CREDENTIALS_DIRECTORY,'pandascore.token'),'utf8')).trim();
-    const budget=new DurablePandaScoreBudget(new PandaScoreQuotaRepository(quota,''));
-    const snapshot=await new PandaScoreClient({apiToken:token,maxRequests:2,timeoutMs:10000},{budget}).getPreparationRosters(stage);
+    const snapshot=await read(new PandaScoreClient({apiToken:token,maxRequests,timeoutMs:10000,
+      maxWaitMs:maxRequests===1?0:10000},{budget}));
     if(JSON.stringify(snapshot).includes(token))throw Error('credential_echo');
     return snapshot;
-  });
+  };
+  const result=await cycle(db,stage=>request(2,client=>client.getPreparationRosters(stage)));
   console.log(JSON.stringify(result));
-  if(!['completed','idle','busy'].includes(result.status))process.exitCode=1;
+  const canDiscover=['completed','idle','awaiting_rosters'].includes(result.status);
+  if(!canDiscover&&result.status!=='busy')process.exitCode=1;
+  if(canDiscover||result.status==='failed'&&
+     ['invalid_roster','source_schema_invalid','source_id_mismatch'].includes(result.reason)){
+    const discovery=await discover(db,page=>request(1,client=>client.getUpcomingMatches(page)));
+    if(discovery.status!=='idle')console.log(JSON.stringify({discovery}));
+    if(discovery.status==='failed'||discovery.status==='lease_expired')process.exitCode=1;
+  }
 }catch(e){
   const code=/^[A-Z0-9]{5}$/.test(e.code??'')?e.code:'invalid_data_or_connection';
   console.error('preparation_cycle_failed',code);
