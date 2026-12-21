@@ -121,6 +121,10 @@ async function refresh(kind:'schedule'|'rosters'){
       if(data.status==='ready')lastAttempts.delete(number);
       if(!disposed)cache.setQueryData(pageKey(number),data);
       if(linkedId.value&&!disposed)await linkedLookup.refetch();
+      if(!disposed)await Promise.all([
+        cache.invalidateQueries({queryKey:['series-forecast-readiness']}),
+        cache.invalidateQueries({queryKey:['series-patch-practice']}),
+      ]);
     }else{
       const data=await readCatalog(`upcoming/tournaments/${id}/refresh`,UpcomingRostersResponseSchema,requestController.signal,init);
       if(!disposed)cache.setQueryData(['upcoming-rosters',id],data);

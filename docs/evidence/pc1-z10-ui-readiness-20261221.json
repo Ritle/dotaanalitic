@@ -1,0 +1,147 @@
+{
+  "format": "pc1-z10-ui-readiness-v1",
+  "checkedAt": "2026-12-21T00:55:19.327Z",
+  "baseCommit": "68e96dd92e15134ce46187659a26bbbf6ad2a139",
+  "matchId": "1872349",
+  "liveBrowser": "Microsoft Edge",
+  "realApi": true,
+  "sourceResponsesMocked": false,
+  "appErrors": [],
+  "blockedMutations": [],
+  "lineupMutationRequests": [],
+  "readiness": {
+    "targetUnit": "series",
+    "provider": "pandascore",
+    "providerMatchId": "1872349",
+    "bestOf": 3,
+    "scheduledAt": "2026-12-21T17:00:00.000Z",
+    "checkedAt": "2026-12-21T00:55:16.586279Z",
+    "sourceFetchedAt": "2026-12-21T00:55:01.568Z",
+    "sourceSha256": "e023b68a4ac8fa69012d3df22134961afe839b3caffe5ddbcdccc41dc6931d81",
+    "status": "unavailable",
+    "teamAWinProbability": null,
+    "teamBWinProbability": null,
+    "modelVersion": null,
+    "reasons": [
+      "SERIES_MODEL_NOT_VALIDATED"
+    ]
+  },
+  "confirmation": "false",
+  "compareDisabled": true,
+  "historyBasis": "catalogue local completed verified pro maps across all dates and organizations; not a 90-day or patch-specific comparison",
+  "teams": [
+    {
+      "providerTeamId": "135854",
+      "usable": true,
+      "revision": 1,
+      "players": [
+        {
+          "playerId": "58",
+          "accountId": "1657135701",
+          "name": "nesfeer",
+          "proMaps": 47,
+          "identityStatus": "verified"
+        },
+        {
+          "playerId": "388",
+          "accountId": "170809075",
+          "name": "pale",
+          "proMaps": 19,
+          "identityStatus": "verified"
+        },
+        {
+          "playerId": "173",
+          "accountId": "117514269",
+          "name": "laise",
+          "proMaps": 40,
+          "identityStatus": "verified"
+        },
+        {
+          "playerId": "53",
+          "accountId": "847851833",
+          "name": "raregods",
+          "proMaps": 23,
+          "identityStatus": "verified"
+        },
+        {
+          "playerId": "44",
+          "accountId": "185059559",
+          "name": "Till The End",
+          "proMaps": 48,
+          "identityStatus": "verified"
+        }
+      ]
+    },
+    {
+      "providerTeamId": "137540",
+      "usable": true,
+      "revision": 1,
+      "players": [
+        {
+          "playerId": "211",
+          "accountId": "450454900",
+          "name": "Kiseki`",
+          "proMaps": 31,
+          "identityStatus": "verified"
+        },
+        {
+          "playerId": "210",
+          "accountId": "188351504",
+          "name": "Aidar",
+          "proMaps": 31,
+          "identityStatus": "verified"
+        },
+        {
+          "playerId": "212",
+          "accountId": "892486081",
+          "name": "kae",
+          "proMaps": 29,
+          "identityStatus": "verified"
+        },
+        {
+          "playerId": "209",
+          "accountId": "164047347",
+          "name": "86",
+          "proMaps": 41,
+          "identityStatus": "verified"
+        },
+        {
+          "playerId": "213",
+          "accountId": "480210721",
+          "name": "inori",
+          "proMaps": 30,
+          "identityStatus": "verified"
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "frozenOfflineInstall": "passed",
+    "typecheck": "passed",
+    "build": "passed_existing_vite_chunk_warning",
+    "packages": {
+      "@dota/analytics": 64,
+      "@dota/contracts": 34,
+      "@dota/web": 124,
+      "@dota/prediction": 37,
+      "@dota/db": 361,
+      "@dota/ingestion": 322,
+      "@dota/api": 212,
+      "@dota/worker": 7
+    },
+    "uniquePackageTests": 1161,
+    "browser": {
+      "regressionBeforeFix": "failed_on_stale_warning_as_expected",
+      "afterFixFirstRun": {
+        "passed": 10,
+        "failed": 1,
+        "reason": "existing 30s test timeout during initial player selection; repeated after build"
+      },
+      "retryPassed": 1,
+      "uniquePassed": 11
+    }
+  },
+  "sourceGateResolved": true,
+  "modelGateUnchanged": true,
+  "nextTask": "Prepare role assignments for the actual Z10 and Spirit Academy fives while preserving the distinct general Z10 template, then verify descriptive comparison."
+}

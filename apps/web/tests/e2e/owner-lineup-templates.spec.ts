@@ -57,6 +57,10 @@ test('owner confirms once, reuses roles after reload and records only changed as
  const writes:string[]=[];page.on('request',r=>{if(r.method()==='POST'&&r.url().endsWith('/lineup-template'))writes.push(r.url());});
  await prepareSaved(page);expect(writes).toHaveLength(2);await expect(template(page,'A')).toContainText('Подтвердил synthetic-auto-roster');
  await expect(template(page,'A')).toContainText('редакция 1');await expect(confirm(page)).toBeDisabled();await expect(confirm(page)).toHaveAttribute('aria-pressed','true');expect(writes).toHaveLength(2);
+  await page.getByRole('button',{name:'Обновить расписание',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Обновить расписание',exact:true})).toBeEnabled();
+  await expect(role(page,'A')).toHaveValue('4');await expect(role(page,'B')).toHaveValue('3');
+  await expect(confirm(page)).toHaveAttribute('aria-pressed','true');expect(writes).toHaveLength(2);
  await reopen(page);await expect(role(page,'A')).toHaveValue('4');await expect(role(page,'B')).toHaveValue('3');await expect(confirm(page)).toHaveAttribute('aria-pressed','true');
  const forecast=page.getByRole('region',{name:'Прогноз всей встречи'});
  await expect(forecast).toContainText('Победитель встречи · BO3');

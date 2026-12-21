@@ -51,6 +51,38 @@ async function revisions() {
   return (await sql<{revision: number; snapshot_text: string}>`SELECT revision,snapshot_text FROM series_journal_revisions ORDER BY revision`.execute(database.db)).rows;
 }
 
+for(const successful of [true,false])test(`schedule refresh ${successful?'updates':'keeps'} stale series readiness without resetting the selected match`,async({page})=>{
+  let reads=0;
+  await page.route('**/upcoming/70001/series-forecast/readiness',async route=>{
+    reads++;
+    const response=await route.fetch(),body=await response.json();
+    if(reads===1){
+      body.reasons=['SCHEDULE_SOURCE_STALE','SERIES_MODEL_NOT_VALIDATED'];
+      body.sourceFetchedAt='2020-01-01T00:00:00.000Z';
+    }
+    await route.fulfill({response,json:body});
+  });
+  await open(page);
+  await expect(panel(page)).toContainText('Расписание устарело');
+  expect(reads).toBe(1);
+  const heading=await page.getByRole('region',{name:'Ожидаемые составы',exact:true}).getByRole('heading',{level:2}).innerText();
+  if(!successful)await page.route('**/api/v1/upcoming/refresh',route=>route.abort('failed'));
+  await page.getByRole('button',{name:'Обновить расписание',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Обновить расписание',exact:true})).toBeEnabled();
+  if(successful){
+    await expect(panel(page)).not.toContainText('Расписание устарело');
+    await expect(panel(page).getByRole('button',{name:'Сохранить попытку BO3',exact:true})).toBeEnabled();
+    expect(reads).toBe(2);
+  }else{
+    await expect(panel(page)).toContainText('Расписание устарело');
+    expect(reads).toBe(1);
+  }
+  await expect(page.getByRole('region',{name:'Ожидаемые составы',exact:true}).getByRole('heading',{level:2})).toHaveText(heading);
+  await expect(panel(page)).toContainText('Модель победителя встречи ещё не прошла независимую проверку');
+  await expect(panel(page)).not.toContainText('%');
+  expect(await revisions()).toEqual([]);
+});
+
 test('upcoming BO3 preserves one unavailable attempt through response loss, retry and journal reload', async ({page}) => {
   const errors: string[] = [], posts: string[] = [];
   page.on('pageerror', e => errors.push(e.message));
