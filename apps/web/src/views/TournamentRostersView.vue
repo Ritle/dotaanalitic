@@ -49,6 +49,7 @@ const matchesByTeam=computed(()=>{
 });
 const errors=ref<Record<string,string>>({}),expanded=ref(''),pageError=ref(''),optionsError=ref(''),loadingOptions=ref(true),loading=ref(false);
 const resetTeam=ref(''),savedTeam=ref(''),roleEditor=ref('');
+const savedGeneral=ref('');
 const editing=computed(()=>!!(expanded.value||roleEditor.value));
 const editLoading=ref(''),editError=ref('');
 let editRequest=0;
@@ -149,7 +150,7 @@ async function load(force=false){
  controller.abort();controller=new AbortController();const signal=controller.signal,id=tournament.value;
  expanded.value='';teams.value=[];prepared.value={};errors.value={};pageError.value='';source.value='';fresh.value=false;loading.value=!!id;
  editRequest++;editLoading.value='';editError.value='';
- resetTeam.value='';savedTeam.value='';roleEditor.value='';
+ resetTeam.value='';savedTeam.value='';roleEditor.value='';savedGeneral.value='';
  organizationRequest.value=undefined;
  hintsOutdated.value={};
  if(!id)return;
@@ -281,7 +282,8 @@ function historyFinished(id:string){
    <p v-if="!owner" class="hint">Подтверждать аккаунты может владелец.</p>
    <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||prepared[team.providerTeamId]?.status==='ready'&&!savedRoleRows[team.providerTeamId]||errors[team.providerTeamId]||prepared[team.providerTeamId]?.historyComparison?.registration.some(p=>p.status==='absent')}">
     <h2>{{team.name??'Команда '+team.providerTeamId}}</h2>
-    <LineupSyncStatus v-if="owner&&prepared[team.providerTeamId]?.binding" :team-id="prepared[team.providerTeamId]!.binding!.teamId" :provider-team-id="team.providerTeamId" :tournament-id="tournament" :role-revision="prepared[team.providerTeamId]?.roleRevision" :binding-revision="prepared[team.providerTeamId]!.binding!.revision"/>
+    <p v-if="prepared[team.providerTeamId]?.sharedAccounts" class="warning">Проверьте пятёрку с VPS · Steam32 {{prepared[team.providerTeamId]?.sharedAccounts?.map(p=>p.accountId).join(' · ')}}</p>
+    <LineupSyncStatus v-if="owner&&prepared[team.providerTeamId]?.binding&&(prepared[team.providerTeamId]?.sharedRevision===undefined||prepared[team.providerTeamId]?.roleRevision)" :team-id="prepared[team.providerTeamId]!.binding!.teamId" :provider-team-id="team.providerTeamId" :tournament-id="tournament" :role-revision="prepared[team.providerTeamId]?.roleRevision" :binding-revision="prepared[team.providerTeamId]!.binding!.revision"/>
     <p v-if="savedTeam===team.providerTeamId" role="status">Аккаунты пятёрки сохранены.</p>
     <p v-if="resetTeam===team.providerTeamId" role="status">{{prepared[team.providerTeamId]&&!prepared[team.providerTeamId]?.historyOrganization?'Привязка отменена. Других предложений OpenDota по картам пока нет.':'Привязка отменена.'}}</p>
     <p v-if="hintsOutdated[team.providerTeamId]" role="status">
@@ -308,8 +310,10 @@ function historyFinished(id:string){
      </button>
      <button v-if="owner&&fresh&&prepared[team.providerTeamId]?.binding?.usable" type="button" :aria-expanded="roleEditor===team.providerTeamId"
       @click="roleEditor=roleEditor===team.providerTeamId?'':team.providerTeamId">{{roleEditor===team.providerTeamId?'Закрыть редактор ролей':savedRoleRows[team.providerTeamId]?'Изменить роли':'Назначить роли'}}</button>
+     <p v-if="savedGeneral===team.providerTeamId&&!roleEditor" role="status">Общие роли сохранены на VPS. Если у заявки есть свои назначения, здесь показаны они.</p>
      <TournamentTeamRoles v-if="roleEditor===team.providerTeamId&&prepared[team.providerTeamId]?.binding?.usable" :key="prepared[team.providerTeamId]!.revision"
-      :binding="prepared[team.providerTeamId]!.binding!" :tournament-id="tournament" @saved="roleEditor='';prepare(team.providerTeamId,controller.signal)" />
+      :shared-revision="prepared[team.providerTeamId]?.binding?.source.tournamentId?undefined:prepared[team.providerTeamId]?.sharedRevision"
+      :binding="prepared[team.providerTeamId]!.binding!" :tournament-id="tournament" @saved="savedGeneral=$event?team.providerTeamId:'';roleEditor='';prepare(team.providerTeamId,controller.signal)" />
     </template>
     <template v-else>
      <p>{{team.players.map(p=>p.name??p.providerPlayerId).join(' · ')||'Список игроков пуст'}}</p>

@@ -149,7 +149,10 @@ watch([()=>templateA.data.value,()=>templateB.data.value,()=>form.teamAId,()=>fo
  if(!isNew.value||!originTargetId.value||importedTarget.value===originTargetId.value||templateBusy.value||templateError.value)return;
  const lines=selectedTemplates.value;
  if(!lines)return;
- const wasDirty=dirty.value;Object.assign(form,lines);importedConfirmedAt.value=Math.max(Date.parse(templateA.data.value!.current!.confirmedAt),Date.parse(templateB.data.value!.current!.confirmedAt));importedTarget.value=originTargetId.value;dirty.value=wasDirty;
+ const a=confirmedTeamLineup(form.teamAId,form.cutoffAt,templateA.data.value);
+ const b=confirmedTeamLineup(form.teamBId,form.cutoffAt,templateB.data.value);
+ if(!a||!b)return;
+ const wasDirty=dirty.value;Object.assign(form,lines);importedConfirmedAt.value=Math.max(Date.parse(a.confirmedAt),Date.parse(b.confirmedAt));importedTarget.value=originTargetId.value;dirty.value=wasDirty;
 });
 const history=useQuery({queryKey:computed(()=>['scenario-history',id.value,historyOffset.value]),enabled:computed(()=>!!id.value&&!isNew.value),
   queryFn:({signal})=>readCatalog(`scenarios/${id.value}/history?offset=${historyOffset.value}`,ScenarioHistorySchema,signal)});

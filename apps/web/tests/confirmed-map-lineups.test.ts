@@ -11,6 +11,16 @@ test('copies exact confirmed identities in role order without mutating the templ
  expect(result.lineupA[0]!.playerId).toBe(a.current.lineup[4]!.playerId);
  result.lineupA[0]!.playerId='1';expect(a).toEqual(before);
 });
+test('uses mapped VPS roles even without a local template and never revives superseded roles',()=>{
+ const a=report('11',0),b=report('22',5);
+ const roles={lineup:a.current.lineup.map((p,i)=>({...p,rolePos:i+1})),confirmedAt:cutoff};
+ for(const current of [a.current,null]){
+  const updated={...a,current,shared:{revision:2,roles}};
+  expect(confirmedMapLineups('11','22',cutoff,updated,b)?.lineupA[0]?.playerId).toBe(roles.lineup[0]!.playerId);
+  expect(confirmedMapLineups('11','22',cutoff,{...updated,shared:{revision:3,roles:null}},b)).toBeNull();
+  expect(confirmedMapLineups('11','22',a.current.confirmedAt,updated,b)).toBeNull();
+ }
+});
 test('rejects missing, stale-team, overlapping and malformed fives',()=>{
  const a=report('11',0),b=report('22',5);
  for(const bad of [undefined,{...a,current:null},{...a,teamId:'33'},{...a,current:{...a.current,teamId:'33'}},

@@ -8,6 +8,6 @@ export function applyOwnerTemplate<T extends RoleMember>(teamId:string,rows:read
  if(!templateMatchesPlayers(teamId,rows.map(p=>p.playerId),template))return null;
  return rows.map(p=>({...p,rolePos:template.lineup.find(t=>t.playerId===p.playerId)!.rolePos}));
 }
-export function sameTemplateRoles(teamId:string,rows:readonly RoleMember[],template:LineupTemplate|null|undefined){
+export function sameTemplateRoles(teamId:string,rows:readonly RoleMember[],template:Pick<LineupTemplate,'teamId'|'lineup'>|null|undefined){
  const applied=applyOwnerTemplate(teamId,rows,template);return !!applied&&applied.every((p,i)=>p.rolePos===rows[i]!.rolePos);
 }

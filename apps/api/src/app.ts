@@ -79,7 +79,8 @@ import {SharedCatalogueSearch,readSharedCatalogue} from './modules/upcoming/shar
 import {RosterCatalogueService,liveCatalogueProvider,type CatalogueProvider} from './modules/upcoming/catalogue-service.js';
 import {SharedOwnerRoles} from './modules/lineup-sync/shared-roles.js';
 import {readOwnerTemplates} from './modules/lineup-sync/registry.js';
-import {withRegistry} from './modules/lineup-sync/transport.js';
+import {withRegistry,withOperations} from './modules/lineup-sync/transport.js';
+import {GeneralLineups} from './modules/lineup-sync/general.js';
 
 import type {QualifierGridClient} from './modules/upcoming/qualifier-bracket-check.js';
 export async function buildApp(config = readConfig(), options: { db?: Db; logger?: FastifyServerOptions['logger'];pandascoreFetch?:(url:URL,init:RequestInit)=>Promise<Response>;qualifierGrids?:QualifierGridClient;roleProfileFetch?:typeof fetch;rankedPracticeFetch?:typeof fetch;catalogueProvider?:CatalogueProvider;playerHistoryProvider?:(signal:AbortSignal)=>PlayerHistoryProvider } = {}) {
@@ -187,14 +188,16 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   if(researchDb)app.addHook('onClose',()=>researchDb.destroy());
   const sharedCatalogue=researchDb?new SharedCatalogueSearch(()=>readSharedCatalogue(researchDb)):undefined;
   const registryAddress=config.RESEARCH_DATABASE_URL;
-  // PC1 owns the general catalogue and must see its edits while publication is pending.
-  const sharedOwnerRoles=config.LINEUP_SYNC_ORIGIN&&config.LINEUP_SYNC_ORIGIN!=='pc1'&&registryAddress?
+  // Both operator PCs share the version checked at save time.
+  const direct=!options.db&&registryAddress&&['pc1','pc2'].includes(config.LINEUP_SYNC_ORIGIN??'')?
+    new GeneralLineups(fn=>withOperations(registryAddress,config.LINEUP_SYNC_SSH_DIR,fn)):undefined;
+  const sharedOwnerRoles=!direct&&config.LINEUP_SYNC_ORIGIN&&config.LINEUP_SYNC_ORIGIN!=='pc1'&&registryAddress?
     new SharedOwnerRoles(()=>withRegistry(registryAddress,config.LINEUP_SYNC_SSH_DIR,readOwnerTemplates)):undefined;
-  const rosterCatalogue=new RosterCatalogueService(db,upcomingService,options.catalogueProvider??liveCatalogueProvider(config.DATABASE_URL),automaticRoles,sharedCatalogue,sharedOwnerRoles);
+  const rosterCatalogue=new RosterCatalogueService(db,upcomingService,options.catalogueProvider??liveCatalogueProvider(config.DATABASE_URL),automaticRoles,sharedCatalogue,sharedOwnerRoles,direct);
   const history=new HistoryRefreshService(db,config.DATABASE_URL);
   registerRosterCatalogue(app,rosterCatalogue,history);
   registerRosterContext(app,new RosterContextService(db,()=>rosterCatalogue.refreshRegistry()));
-  registerLineupTemplates(app,new LineupTemplateRepository(db),automaticRoles);
+  registerLineupTemplates(app,new LineupTemplateRepository(db,direct),automaticRoles);
   registerTeamActivity(app,new TeamActivityRepository(db));
   registerComparisonAccounts(app,db);
   registerScheduleTargets(app,freshScheduleTargets);

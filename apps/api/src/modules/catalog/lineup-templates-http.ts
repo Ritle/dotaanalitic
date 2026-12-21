@@ -4,6 +4,7 @@ import {CatalogIdSchema} from '@dota/contracts';
 import {FivePlayerIdsSchema,LineupTemplateWriteSchema,LineupTemplateScopeSchema,templateMatchesPlayers} from './lineup-templates-contract.js';
 import {LineupTemplateRepository,LineupTemplateError} from './lineup-templates-repository.js';
 import type {AutomaticLineupRoles} from './automatic-lineup-roles.js';
+import {GeneralError} from '../lineup-sync/general.js';
 export function registerLineupTemplates(app:FastifyInstance,repository:LineupTemplateRepository,automatic:AutomaticLineupRoles){
  for(const method of ['GET','POST'] as const)app.route<{Params:{id:string}}>({method,url:'/api/v1/teams/:id/lineup-template',config:{rateLimit:{max:30,timeWindow:'1 minute'}},handler:async(req,reply)=>{
   if(method==='POST'&&req.ownerSession?.role!=='owner')return reply.code(403).send({error:{code:'OWNER_REQUIRED',message:'Только владелец может изменять пятёрки и роли.',requestId:req.id}});
@@ -19,7 +20,10 @@ export function registerLineupTemplates(app:FastifyInstance,repository:LineupTem
    if(!ids||templateMatchesPlayers(id.data,ids,report.current))return report;
    return {...report,automatic:await automatic.forPlayers(id.data,ids)};
   }
-  catch(e){if(!(e instanceof LineupTemplateError))throw e;const status={not_found:404,conflict:409,forbidden:403,invalid:400}[e.code];
+  catch(e){
+   if(e instanceof GeneralError)return reply.code(e.conflict?409:503).send({error:{code:e.conflict?'SHARED_LINEUP_CONFLICT':'SHARED_LINEUP_UNAVAILABLE',requestId:req.id,
+    message:e.conflict?'Общая пятёрка или роли изменились. Перечитайте шаблон и проверьте игроков.':'Нет подтверждения от VPS. Повторите запрос после восстановления связи.'}});
+   if(!(e instanceof LineupTemplateError))throw e;const status={not_found:404,conflict:409,forbidden:403,invalid:400}[e.code];
    return reply.code(status).send({error:{code:e.code==='forbidden'?'OWNER_REQUIRED':e.code==='conflict'?'LINEUP_TEMPLATE_CONFLICT':e.code==='not_found'?'NOT_FOUND':'VALIDATION_ERROR',requestId:req.id,
     message:e.code==='forbidden'?'Только владелец может изменять пятёрки и роли.':e.code==='conflict'?'Роли или заявка уже изменились. Обновите составы, перечитайте роли и подтвердите выбор заново.':e.code==='not_found'?'Команда не найдена.':'Игроки отсутствуют в локальном каталоге.'}});
   }

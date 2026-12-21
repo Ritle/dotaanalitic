@@ -1,4 +1,5 @@
 import {sql,RosterCatalogueRepository,type Db} from '@dota/db';
+import {generalBinding,generalRoles,GeneralError,type GeneralLineups} from '../lineup-sync/general.js';
 import {LineupTemplateSchema,LineupTemplateReportSchema,LineupTemplateWriteSchema,LineupTemplateScopeSchema,type LineupTemplateWrite,type LineupTemplateScope} from './lineup-templates-contract.js';
 type Row={team_id:string;revision:number;owner_user_id:string;owner_login:string;lineup:unknown;confirmed_at:Date;request:unknown};
 const record=(r:Row)=>LineupTemplateSchema.parse({teamId:r.team_id,revision:r.revision,lineup:r.lineup,
@@ -6,7 +7,7 @@ const record=(r:Row)=>LineupTemplateSchema.parse({teamId:r.team_id,revision:r.re
 const scopeFilter=(scope?:LineupTemplateScope)=>scope?sql`request->'scope'=${JSON.stringify(LineupTemplateScopeSchema.parse(scope))}::jsonb`:sql`request->'scope' IS NULL`;
 export class LineupTemplateError extends Error{constructor(readonly code:'not_found'|'conflict'|'forbidden'|'invalid'){super(code);}}
 export class LineupTemplateRepository{
- constructor(private readonly db:Db){}
+ constructor(private readonly db:Db,private readonly direct?:GeneralLineups){}
  async validBinding(owner:string,teamId:string,scope:LineupTemplateScope,playerIds:readonly string[]){
   const repo=new RosterCatalogueRepository(this.db);
   const binding=await repo.latest(owner,scope.providerTeamId,scope.tournamentId)??await repo.latest(owner,scope.providerTeamId);
@@ -24,7 +25,11 @@ export class LineupTemplateRepository{
   const rows=(await sql<Row>`SELECT * FROM owner_lineup_templates WHERE team_id=${teamId} AND ${scopeFilter(scope)} ORDER BY revision DESC LIMIT 21`.execute(this.db)).rows;
   const current=rows[0]?record(rows[0]):null;
   const valid=!scope||!current||await this.validBinding(rows[0]!.owner_user_id,teamId,scope,current.lineup.map(p=>p.playerId));
-  return LineupTemplateReportSchema.parse({teamId,current:valid?current:null,...(scope?{general:await this.current(teamId)}:{}),history:rows.slice(0,20).map(record),hasMore:rows.length>20});
+  const binding=this.direct?await generalBinding(this.db,teamId):null;
+  const head=binding?await this.direct!.current(binding.providerTeamId,true):undefined;
+  const shared=binding?{revision:head?.revision??0,roles:generalRoles(binding,head)}:undefined;
+  return LineupTemplateReportSchema.parse({teamId,current:valid?current:null,shared,
+   ...(scope?{general:shared?null:await this.current(teamId)}:{}),history:rows.slice(0,20).map(record),hasMore:rows.length>20});
  }
  async save(actorId:string,teamId:string,input:LineupTemplateWrite){
   input=LineupTemplateWriteSchema.parse(input);
@@ -53,6 +58,11 @@ export class LineupTemplateRepository{
    const revision=(latest?.revision??0)+1;
    const row=(await sql<Row>`INSERT INTO owner_lineup_templates(team_id,revision,owner_user_id,owner_login,request_id,lineup,request)
     VALUES(${teamId},${revision},${actorId}::uuid,${actor.login},${input.requestId}::uuid,${JSON.stringify(input.lineup)}::jsonb,${JSON.stringify(input)}::jsonb) RETURNING *`.execute(tx)).rows[0]!;
+   if(this.direct&&!input.scope){
+    const binding=await generalBinding(tx,teamId);
+    if(binding)await this.direct.write(binding,input.requestId,input.sharedRevision,input.lineup);
+    else if(input.sharedRevision!==undefined)throw new GeneralError(true);
+   }
    return record(row);
   };
   return this.db.isTransaction?write(this.db):this.db.transaction().execute(write);

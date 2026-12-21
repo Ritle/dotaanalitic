@@ -5,6 +5,7 @@ import {catalogueCandidates,catalogueDirectoryCandidates,catalogueTeamCandidate,
 import {CatalogIdSchema,RosterCatalogueStateSchema,RosterCatalogueSearchResultSchema,RosterCataloguePreparedSchema,type ExpectedTeam,type RosterCatalogueApply,type RosterCataloguePrepared,type RosterCatalogueState,type TournamentHistoryComparison} from '@dota/contracts';
 import {UpcomingService} from './service.js';
 import type {SharedCatalogueSearch} from './shared-catalogue.js';
+import {generalRoles,matchesGeneral,type GeneralLineups} from '../lineup-sync/general.js';
 import type {SharedOwnerRoles} from '../lineup-sync/shared-roles.js';
 import {reviewedStageOrganization} from './reviewed-stage-organizations.js';
 import {recentMapNameCandidates,rosterNameCandidates} from './roster-name-candidates.js';
@@ -31,7 +32,7 @@ export class RosterCatalogueService{
  private readonly pending=new Map<string,Promise<CatalogueObservation>>();
  constructor(private readonly db:Db,private readonly upcoming:UpcomingService,private readonly provider:CatalogueProvider,
   private readonly automaticRoles=new AutomaticLineupRoles(db),private readonly shared?:SharedCatalogueSearch,
-  private readonly sharedOwnerRoles?:SharedOwnerRoles){this.repository=new RosterCatalogueRepository(db);}
+  private readonly sharedOwnerRoles?:SharedOwnerRoles,private readonly direct?:GeneralLineups){this.repository=new RosterCatalogueRepository(db);}
  /** Shared cached registry refresh for descriptive cards; no match or identity writes. */
  async refreshRegistry(){return this.source('registry');}
  private async context(scope:Scope){
@@ -52,10 +53,17 @@ export class RosterCatalogueService{
    if(binding)binding.usable=binding.usable&&binding.players.every(p=>players.some(r=>r.providerPlayerId===p.providerPlayerId));
    return binding;
  }
+ private async sharedState(teamId:string,binding:RosterCatalogueBinding|null,edit=false){
+   if(!this.direct)return {};
+   const head=await this.direct.current(teamId,edit);
+   const different=head&&!binding?.source.tournamentId&&(!binding||!matchesGeneral(binding.players,head));
+   if(different&&binding)binding.usable=false;
+   return {sharedRevision:head?.revision??0,sharedAccounts:different?head.accounts:undefined};
+ }
  private async teamState(owner:string,t:Pick<ExpectedTeam,'providerTeamId'|'name'>,players:ExpectedTeam['players'],tournamentId?:string){
    const binding=await this.currentBinding(owner,t.providerTeamId,players,tournamentId);
    const linkedPlayers=await Promise.all(players.map(async p=>({...p,linkToken:(await new PlayerCatalogueRepository(this.db).link(owner,p.providerPlayerId)).token})));
-   return {...t,players:linkedPlayers,binding};
+   return {...t,players:linkedPlayers,binding,...await this.sharedState(t.providerTeamId,binding,true)};
  }
  async state(owner:string,matchId:string){const {opponents,rosters,tournamentId}=await this.context(matchId);
   const teams=await Promise.all(opponents.map(t=>this.teamState(owner,t,rosters?.snapshot?.data.find(r=>r.providerTeamId===t.providerTeamId)?.players??[],tournamentId)));
@@ -135,7 +143,8 @@ export class RosterCatalogueService{
    if(template&&Date.parse(template.confirmedAt)>Date.now())return {roleReadiness:'unavailable'};
    if(templateMatchesPlayers(binding.teamId,ids,template))return {roleReadiness:'confirmed',confirmedRoles:template.lineup,roleRevision:template.revision};
    if(binding.players.every(p=>p.identityStatus==='verified')){
-    const general=this.sharedOwnerRoles?await this.sharedOwnerRoles.forBinding(binding):await repository.current(binding.teamId);
+    const general=this.direct?generalRoles(binding,await this.direct.current(binding.providerTeamId)):
+     this.sharedOwnerRoles?await this.sharedOwnerRoles.forBinding(binding):await repository.current(binding.teamId);
     if(general&&Date.parse(general.confirmedAt)<=Date.now()&&templateMatchesPlayers(binding.teamId,ids,{teamId:binding.teamId,lineup:general.lineup}))
      return {roleReadiness:'confirmed',confirmedRoles:general.lineup,generalRolesConfirmedAt:general.confirmedAt};
    }
@@ -153,7 +162,8 @@ export class RosterCatalogueService{
   const savedStage=await this.repository.stageHistoryOrganization(owner,scope.tournamentId,scope.teamId);
   const proof=reviewedStageOrganization(scope.tournamentId,scope.teamId);
   const stageOrganization=savedStage??(proof?{...proof,decision:null}:undefined);
-  const base={providerTeamId:scope.teamId,rosterSha256,revision:state.binding?.revision??0,registrySha256:null,players:[],binding:state.binding,stageOrganization};
+  const shared=await this.sharedState(scope.teamId,state.binding,editSaved);
+  const base={providerTeamId:scope.teamId,rosterSha256,revision:state.binding?.revision??0,registrySha256:null,players:[],binding:state.binding,stageOrganization,...shared};
   if(rosters.status!=='ready'){
    const status=state.binding?.usable?'ready':team.players.length<5?'incomplete':'review';
    return TournamentTeamRolesPreparationSchema.parse({...base,status,...await this.savedRoles(owner,state.binding,scope.tournamentId,false)});
@@ -208,10 +218,11 @@ export class RosterCatalogueService{
   const pairs=linkedRosterAccounts(players);
   const {history,historyOrganization,overlaps}=await resolveHistory(pairs);
   const historyComparison=await compareHistory(history,pairs,true);
-  if(!editSaved&&!state.binding&&team.name?.trim()&&players.length===5&&pairs.length===5&&!overlaps&&new Set(pairs.map(p=>p.providerPlayerId)).size===5&&new Set(pairs.map(p=>p.accountId)).size===5){
+  const agrees=!shared.sharedAccounts||shared.sharedAccounts.every(a=>pairs.some(p=>a.providerPlayerId===p.providerPlayerId&&a.accountId===p.accountId));
+  if(agrees&&!editSaved&&!state.binding&&team.name?.trim()&&players.length===5&&pairs.length===5&&!overlaps&&new Set(pairs.map(p=>p.providerPlayerId)).size===5&&new Set(pairs.map(p=>p.accountId)).size===5){
    const binding=await this.apply(owner,scope,{providerTeamId:scope.teamId,teamId:scope.teamId,teamProvider:'pandascore',players:pairs,expectedRevision:0,
     rosterSha256,registrySha256:null,requestId:randomUUID(),confirmedByOwner:true},'previously_verified_player_links');
-   return TournamentTeamRolesPreparationSchema.parse({...base,binding,revision:binding.revision,status:'ready',historyOrganization,historyComparison,
+   return TournamentTeamRolesPreparationSchema.parse({...base,sharedAccounts:undefined,binding,revision:binding.revision,status:'ready',historyOrganization,historyComparison,
     ...await this.savedRoles(owner,binding,scope.tournamentId)});
   }
   const recentAccounts=await local.historyAccounts(history);
@@ -336,20 +347,25 @@ export class RosterCatalogueService{
   const players=request.players.map(p=>{const row=appliedRows.find(r=>r.accountId===p.accountId),card=localCards.find(c=>c.id===p.accountId);
    return {...p,playerId:card?.localPlayerId??row!.playerId!,name:card?.name??row!.alias,proMaps:0,identityStatus:'verified' as const};});
   // This owner association supports current role hints only, never historical identity evidence.
-  const roleRepo=new RoleProfileRepository(this.db),old=await roleRepo.binding(owner,localTeam.id);
-  const roleBinding={...old.binding,pandaTournamentId:tournamentId,pandaTeamId:request.providerTeamId,
-   pandaPlayers:players.map(p=>({playerId:p.playerId,providerPlayerId:p.providerPlayerId}))};
-  if(JSON.stringify(old.binding)!==JSON.stringify(roleBinding))await roleRepo.saveBinding(owner,localTeam.id,{requestId:randomUUID(),expectedRevision:old.revision,binding:roleBinding,confirmedByOwner:true});
-  const localSnapshot=localCards.map(c=>({...c,aliases:undefined}));
-  const source=registry?.source??profiles[0]?.source??{fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(JSON.stringify(localSnapshot)).digest('hex')};
-  return this.repository.save(owner,request,{providerTeamId:request.providerTeamId,teamId:localTeam.id,teamName:localTeam.name,
-   revision:request.expectedRevision+1,recordedAt:new Date().toISOString(),players,usable:true,
-   source:{provider:registry||profiles.length?'opendota':'local',fetchedAt:source.fetchedAt,payloadSha256:source.payloadSha256,
-    ...(selectionBasis?{selectionBasis}:{}),...(localSnapshot.length?{localCards:localSnapshot}:{}),
-    rosterFetchedAt:rosters.snapshot!.source.fetchedAt,rosterSha256:request.rosterSha256,
-    ...(profiles.length?{profiles:profiles.map(p=>({accountId:p.source.endpoint.slice(9),fetchedAt:p.source.fetchedAt,payloadSha256:p.source.payloadSha256}))}:{}),
-    team:reusedTeam?previousSource!:{provider:panda?'pandascore':'opendota',externalTeamId:request.teamId,fetchedAt:panda?rosters.snapshot!.source.fetchedAt:teamSource!.source.fetchedAt,
-     payloadSha256:panda?request.rosterSha256:teamSource!.source.payloadSha256}}},team.players);
+  const persist=async(tx:Db)=>{
+   const roleRepo=new RoleProfileRepository(tx),old=await roleRepo.binding(owner,localTeam.id);
+   const roleBinding={...old.binding,pandaTournamentId:tournamentId,pandaTeamId:request.providerTeamId,
+    pandaPlayers:players.map(p=>({playerId:p.playerId,providerPlayerId:p.providerPlayerId}))};
+   if(JSON.stringify(old.binding)!==JSON.stringify(roleBinding))await roleRepo.saveBinding(owner,localTeam.id,{requestId:randomUUID(),expectedRevision:old.revision,binding:roleBinding,confirmedByOwner:true});
+   const localSnapshot=localCards.map(c=>({...c,aliases:undefined}));
+   const source=registry?.source??profiles[0]?.source??{fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(JSON.stringify(localSnapshot)).digest('hex')};
+   const saved=await new RosterCatalogueRepository(tx).save(owner,request,{providerTeamId:request.providerTeamId,teamId:localTeam.id,teamName:localTeam.name,
+    revision:request.expectedRevision+1,recordedAt:new Date().toISOString(),players,usable:true,
+    source:{provider:registry||profiles.length?'opendota':'local',fetchedAt:source.fetchedAt,payloadSha256:source.payloadSha256,
+     ...(selectionBasis?{selectionBasis}:{}),...(localSnapshot.length?{localCards:localSnapshot}:{}),
+     rosterFetchedAt:rosters.snapshot!.source.fetchedAt,rosterSha256:request.rosterSha256,
+     ...(profiles.length?{profiles:profiles.map(p=>({accountId:p.source.endpoint.slice(9),fetchedAt:p.source.fetchedAt,payloadSha256:p.source.payloadSha256}))}:{}),
+     team:reusedTeam?previousSource!:{provider:panda?'pandascore':'opendota',externalTeamId:request.teamId,fetchedAt:panda?rosters.snapshot!.source.fetchedAt:teamSource!.source.fetchedAt,
+      payloadSha256:panda?request.rosterSha256:teamSource!.source.payloadSha256}}},team.players);
+   if(this.direct&&!selectionBasis)await this.direct.write(saved,request.requestId,request.sharedRevision);
+   return saved;
+  };
+  return this.db.isTransaction?persist(this.db):this.db.transaction().execute(persist);
  }
 }
 export const liveCatalogueProvider=(databaseUrl:string):CatalogueProvider=>async (key,query)=>{

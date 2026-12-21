@@ -16,10 +16,13 @@ export const TournamentTeamRolesPreparationSchema=TournamentTeamPreparationSchem
  roleRevision:z.number().int().positive().optional(),generalRolesConfirmedAt:z.iso.datetime().optional(),
  history:HistoryRefreshResponseSchema.optional(),historyQueueUnavailable:z.literal(true).optional()});
 export type TournamentTeamRolesPreparation=z.infer<typeof TournamentTeamRolesPreparationSchema>;
-export const LineupTemplateWriteSchema=z.object({requestId:z.uuid().transform(id=>id.toLowerCase()),expectedRevision:z.number().int().min(0).max(2147483646),confirmedByOwner:z.literal(true),lineup:TemplateLineupSchema,scope:LineupTemplateScopeSchema.optional()}).strict();
+export const LineupTemplateWriteSchema=z.object({requestId:z.uuid().transform(id=>id.toLowerCase()),expectedRevision:z.number().int().min(0).max(2147483646),
+ sharedRevision:z.number().int().min(0).max(2147483646).optional(),confirmedByOwner:z.literal(true),lineup:TemplateLineupSchema,scope:LineupTemplateScopeSchema.optional()}).strict();
 export const LineupTemplateSchema=z.object({teamId:CatalogIdSchema,revision:z.number().int().positive(),lineup:TemplateLineupSchema,scope:LineupTemplateScopeSchema.optional(),
  confirmedBy:z.object({id:z.uuid(),login:OwnerLoginSchema}),confirmedAt:z.iso.datetime()}).strict();
-export const LineupTemplateReportSchema=z.object({teamId:CatalogIdSchema,current:LineupTemplateSchema.nullable(),general:LineupTemplateSchema.nullable().optional(),history:z.array(LineupTemplateSchema).max(20),hasMore:z.boolean(),automatic:AutomaticLineupSchema.optional()}).strict();
+export const LineupTemplateReportSchema=z.object({teamId:CatalogIdSchema,current:LineupTemplateSchema.nullable(),general:LineupTemplateSchema.nullable().optional(),
+ shared:z.object({revision:z.number().int().nonnegative(),roles:z.object({lineup:TemplateLineupSchema,confirmedAt:z.iso.datetime()}).nullable()}).optional(),
+ history:z.array(LineupTemplateSchema).max(20),hasMore:z.boolean(),automatic:AutomaticLineupSchema.optional()}).strict();
 export type LineupTemplateWrite=z.infer<typeof LineupTemplateWriteSchema>;
 export type LineupTemplate=z.infer<typeof LineupTemplateSchema>;
 export function templateMatchesPlayers<T extends Pick<LineupTemplate,'teamId'|'lineup'>>(teamId:string,playerIds:readonly (string|null)[],template:T|null|undefined):template is T{

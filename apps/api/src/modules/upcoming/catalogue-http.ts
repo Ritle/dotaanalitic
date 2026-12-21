@@ -4,6 +4,7 @@ import {ApplyStageOrganizationSchema} from '@dota/contracts';
 import {CatalogIdSchema,ConfirmTournamentOrganizationSchema,SelectTournamentOrganizationSchema,ResetTournamentOrganizationSchema,RosterCatalogueSearchSchema,RosterCatalogueApplySchema,RosterCataloguePrepareSchema,TournamentMapOrganizationLookupSchema,TournamentTeamPrepareRequestSchema} from '@dota/contracts';
 import {RosterCatalogueError,RoleProfileQueryError} from '@dota/db';
 import {RosterCatalogueService} from './catalogue-service.js';
+import {GeneralError} from '../lineup-sync/general.js';
 import {archiveRosterSha,reviewedOrganizationStages,reviewedStageOrganization} from './reviewed-stage-organizations.js';
 import type {HistoryRefreshService} from '../history/service.js';
 const TournamentPreparationRequestSchema=TournamentTeamPrepareRequestSchema.extend({prepareHistory:z.literal(true).optional()});
@@ -75,7 +76,10 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
     }
     if(action==='search'){const q=RosterCatalogueSearchSchema.parse(req.body);return await service.search(scope,q.kind,q.query);}
     return await service.apply(owner,scope,RosterCatalogueApplySchema.parse(req.body));
-   }catch(e){const code=e instanceof RosterCatalogueError?e.code:e instanceof RoleProfileQueryError?'conflict':e instanceof z.ZodError?'invalid':null;
+   }catch(e){
+    if(e instanceof GeneralError)return reply.code(e.conflict?409:503).send({error:{code:e.conflict?'SHARED_LINEUP_CONFLICT':'SHARED_LINEUP_UNAVAILABLE',requestId:req.id,
+     message:e.conflict?'Общая пятёрка уже изменилась. Перечитайте состав и проверьте аккаунты.':'Нет подтверждения от VPS. Повторите запрос после восстановления связи.'}});
+    const code=e instanceof RosterCatalogueError?e.code:e instanceof RoleProfileQueryError?'conflict':e instanceof z.ZodError?'invalid':null;
     if(!code)throw e;return reply.code(code==='source_unavailable'?503:code==='invalid'?400:409).send({error:{code:'CATALOGUE_'+code.toUpperCase(),requestId:req.id,message:{
      invalid:'Выберите команду и пять разных аккаунтов из каталога источника.',conflict:'Сопоставление или данные аккаунтов изменились. Перечитайте связи и проверьте выбранные ID.',
      source_changed:'Заявка или каталог обновились. Обновите составы, перечитайте связи и повторите выбор.',source_unavailable:'Каталог источника пока недоступен или уже обновляется. Повторите поиск позже.'}[code]}});

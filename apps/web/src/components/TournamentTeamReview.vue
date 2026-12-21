@@ -44,7 +44,7 @@ async function save(){
  if(!valid.value||!changed.value||saving.value||conflict.value)return;
  const registryNeeded=pairs.value.some(p=>!p.localPlayerId&&!p.profileSha256);
  const body=JSON.stringify({providerTeamId:props.team.providerTeamId,teamId:sourceTeam?.externalTeamId??organisation.value?.id??props.team.providerTeamId,
-  teamProvider:sourceTeam?.provider??(organisation.value?'opendota':'pandascore'),expectedRevision:props.team.revision,rosterSha256:props.team.rosterSha256,
+  teamProvider:sourceTeam?.provider??(organisation.value?'opendota':'pandascore'),expectedRevision:props.team.revision,sharedRevision:props.team.sharedRevision,rosterSha256:props.team.rosterSha256,
   registrySha256:registryNeeded?registry.value:null,players:pairs.value,confirmedByOwner:true});
  if(lastBody!==body){lastBody=body;requestId=crypto.randomUUID();}
  saving.value=true;error.value='';

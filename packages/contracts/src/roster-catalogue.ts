@@ -12,6 +12,7 @@ export const RosterCatalogueSearchResultSchema=z.object({items:z.array(RosterCat
  sourceEndpoint:z.string().max(1000).optional(),registrySha256:Sha.nullable().optional(),warning:z.enum(['source_unavailable','external_search_deferred']).optional()}).strict();
 const Pair=z.object({providerPlayerId:Id,accountId:Steam32Schema,profileSha256:Sha.optional(),localPlayerId:Id.optional(),linkToken:Sha.optional()}).strict();
 export const RosterCatalogueApplySchema=z.object({requestId:z.uuid(),providerTeamId:Id,teamId:Id,teamProvider:z.enum(['opendota','pandascore']).optional(),expectedRevision:z.number().int().nonnegative(),
+ sharedRevision:z.number().int().min(0).max(2147483646).optional(),
  rosterSha256:Sha,registrySha256:Sha.nullable(),players:z.array(Pair).length(5),confirmedByOwner:z.literal(true)}).strict().superRefine((v,c)=>{
  if(new Set(v.players.map(p=>p.providerPlayerId)).size!==5||new Set(v.players.map(p=>p.accountId)).size!==5)c.addIssue({code:'custom',message:'Five distinct players required'});
 });
@@ -21,8 +22,9 @@ export const RosterCatalogueBindingSchema=z.object({providerTeamId:Id,teamId:Id,
   selectionBasis:z.literal('previously_verified_player_links').optional(),
   team:z.object({provider:z.enum(['opendota','pandascore']),externalTeamId:Id,fetchedAt:Time,payloadSha256:Sha}).optional(),
   profiles:z.array(z.object({accountId:Steam32Schema,fetchedAt:Time,payloadSha256:Sha})).max(5).optional(),localCards:z.array(RosterCatalogueCandidateSchema).max(5).optional()}),usable:z.boolean()}).strict();
+const sharedState={sharedRevision:z.number().int().nonnegative().optional(),sharedAccounts:z.array(z.object({providerPlayerId:Id,accountId:Steam32Schema}).strict()).length(5).optional()};
 export const RosterCatalogueStateSchema=z.object({matchId:Id,rosterSha256:Sha.nullable(),rosterFetchedAt:Time.nullable(),
- teams:z.array(z.object({providerTeamId:Id,name:z.string().nullable(),players:z.array(z.object({providerPlayerId:Id,name:z.string().nullable(),linkToken:Sha.optional()})).max(30),binding:RosterCatalogueBindingSchema.nullable()})).max(2)}).strict();
+ teams:z.array(z.object({...sharedState,providerTeamId:Id,name:z.string().nullable(),players:z.array(z.object({providerPlayerId:Id,name:z.string().nullable(),linkToken:Sha.optional()})).max(30),binding:RosterCatalogueBindingSchema.nullable()})).max(2)}).strict();
 export type RosterCatalogueApply=z.infer<typeof RosterCatalogueApplySchema>;
 export type RosterCatalogueState=z.infer<typeof RosterCatalogueStateSchema>;
 export type RosterCatalogueBinding=z.infer<typeof RosterCatalogueBindingSchema>;
@@ -79,6 +81,7 @@ export type TournamentHistoryComparison=z.infer<typeof TournamentHistoryComparis
 const TournamentRoleReadinessSchema=z.enum(['confirmed','not_confirmed','lineup_changed','unavailable']);
 export type TournamentRoleReadiness=z.infer<typeof TournamentRoleReadinessSchema>;
 export const TournamentTeamPreparationSchema=z.object({
+ ...sharedState,
  providerTeamId:Id, rosterSha256:Sha, registrySha256:Sha.nullable(), revision:z.number().int().nonnegative(),
  status:z.enum(['ready','review','incomplete']), players:z.array(RosterCataloguePreparedPlayerSchema).max(30),
  historyOrganization:TournamentHistoryOrganizationSchema.optional(),

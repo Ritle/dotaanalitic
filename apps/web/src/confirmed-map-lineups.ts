@@ -2,7 +2,9 @@ import {LineupTemplateReportSchema} from '../../api/src/modules/catalog/lineup-t
 
 export function confirmedTeamLineup(teamId:string,cutoffAt:string,value:unknown){
  const result=LineupTemplateReportSchema.safeParse(value);
- const template=result.success&&result.data.teamId===teamId?result.data.current:null;
+ if(!result.success||result.data.teamId!==teamId)return null;
+ const {shared,current}=result.data;
+ const template=shared?(shared.roles?{teamId,...shared.roles}:null):current;
  if(!template||template.teamId!==teamId||!(Date.parse(template.confirmedAt)<=Date.parse(cutoffAt)))return null;
  return {...template,lineup:template.lineup.map(p=>({...p,isStandin:false})).sort((a,b)=>a.rolePos-b.rolePos)};
 }

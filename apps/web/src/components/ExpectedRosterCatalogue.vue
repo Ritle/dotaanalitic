@@ -21,7 +21,7 @@ const query=useQuery({queryKey:computed(()=>['roster-catalogue',props.matchId,pr
  queryFn:({signal})=>readCatalog(`upcoming/${props.matchId}/catalogue`,RosterCatalogueStateSchema,signal)});
 watch(()=>query.data.value,(data,previous)=>{for(const team of data?.teams??[]){
  const existing=drafts[team.providerTeamId],old=previous?.teams.find(t=>t.providerTeamId===team.providerTeamId);
- if(existing&&previous&&(data?.rosterSha256!==previous.rosterSha256||team.binding?.revision!==old?.binding?.revision||JSON.stringify(team.players.map(p=>[p.providerPlayerId,p.linkToken]))!==JSON.stringify(old?.players.map(p=>[p.providerPlayerId,p.linkToken])))){existing.confirmed=false;existing.pending=null;}
+ if(existing&&previous&&(team.sharedRevision!==old?.sharedRevision||data?.rosterSha256!==previous.rosterSha256||team.binding?.revision!==old?.binding?.revision||JSON.stringify(team.players.map(p=>[p.providerPlayerId,p.linkToken]))!==JSON.stringify(old?.players.map(p=>[p.providerPlayerId,p.linkToken])))){existing.confirmed=false;existing.pending=null;}
  if(existing||!team.players.length)continue;
  const sourceTeam=team.binding?.usable?team.binding.source.team:undefined;
  drafts[team.providerTeamId]={team:sourceTeam?{id:sourceTeam.externalTeamId,name:team.binding!.teamName,provider:sourceTeam.provider,teamId:null,teamName:null}:null,accounts:Object.fromEntries(team.players.map(p=>{const saved=team.binding?.usable?team.binding.players.find(s=>s.providerPlayerId===p.providerPlayerId&&s.identityStatus==='verified'):undefined;
@@ -74,6 +74,7 @@ function valid(id:string,requireConfirmation=true){const d=drafts[id]!,selected=
  return !d.needsReread&&!query.isFetching.value&&!!d.team&&(!requireConfirmation||d.confirmed)&&(!!registrySha.value||selected.every(p=>{const a=d.accounts[p.providerPlayerId];return a?.localPlayerId||a?.profileSha256;}))&&!!query.data.value?.rosterSha256&&selected.length===5&&ids.every(Boolean)&&new Set(ids).size===5;}
 async function save(id:string,index:number,openEditor=true,automatic=false){const d=drafts[id]!,state=query.data.value;if(!state||!valid(id))return;d.busy=true;d.error='';
  const raw={providerTeamId:id,teamId:d.team!.id,...(d.team!.provider==='pandascore'?{teamProvider:'pandascore'}:{}),expectedRevision:state.teams.find(t=>t.providerTeamId===id)?.binding?.revision??0,
+  sharedRevision:state.teams.find(t=>t.providerTeamId===id)?.sharedRevision,
   rosterSha256:state.rosterSha256,registrySha256:selection(id).some(p=>{const a=d.accounts[p.providerPlayerId];return a&&!a.localPlayerId&&!a.profileSha256;})?registrySha.value||null:null,players:selection(id).map(p=>{const account=d.accounts[p.providerPlayerId]!,linkToken=p.linkToken;return {providerPlayerId:p.providerPlayerId,accountId:account.id,...(account.profileSha256?{profileSha256:account.profileSha256}:{}),...(account.localPlayerId?{localPlayerId:account.localPlayerId}:{}),...(linkToken?{linkToken}:{})};}),confirmedByOwner:true};
  const text=JSON.stringify(raw);if(d.pending?.text!==text)d.pending={text,id:crypto.randomUUID()};
  try{const binding=await readCatalog(`upcoming/${props.matchId}/catalogue/apply`,RosterCatalogueBindingSchema,new AbortController().signal,{method:'POST',
@@ -103,7 +104,7 @@ watch([()=>query.data.value,()=>props.automaticAllowed,preparing],([state])=>{
 },{immediate:true,deep:true});
 watch(notices,rows=>{for(const n of rows){
  const team=query.data.value?.teams.find(t=>t.providerTeamId===n.view?.providerTeamId),d=team&&drafts[team.providerTeamId];
- if(disposed||opened.value||!n.view?.canAutoUse||n.busy||n.error||team?.binding?.usable||!d||!props.automaticAllowed?.[n.slot])continue;
+ if(disposed||opened.value||!n.view?.canAutoUse||n.busy||n.error||team?.binding?.usable||team?.sharedAccounts||!d||!props.automaticAllowed?.[n.slot])continue;
  const key=JSON.stringify([props.matchId,query.data.value?.rosterSha256,n.slot,n.view.players.map(p=>[p.providerPlayerId,p.account?.id])]);
  if(automaticSaves.has(key))continue;automaticSaves.add(key);d.confirmed=true;void save(team.providerTeamId,n.slot==='A'?0:1,false,true);
 }},{deep:true});
@@ -136,6 +137,7 @@ defineExpose({togglePlayer,usePrepared,canUsePrepared,openPreparation});
    <p class="hint">Совпадение ника — подсказка для поиска. Проверьте числовые ID. Команда в OpenDota может устареть после трансфера. При заявке больше пяти участников выберите нужных пятерых.</p>
    <div class="bridge-columns"><section v-for="(team,index) in query.data.value?.teams??[]" :key="team.providerTeamId" :aria-label="`Соединение ${index===0?'A':'B'}`">
     <h4>{{team.name}} · {{index===0?'A':'B'}}</h4>
+    <p v-if="team.sharedAccounts" class="warning">Проверьте пятёрку с VPS · Steam32 {{team.sharedAccounts.map(p=>p.accountId).join(' · ')}}</p>
     <template v-if="team.binding">
      <LineupSyncStatus :team-id="team.binding.teamId" :provider-team-id="team.providerTeamId" :tournament-id="team.binding.source.tournamentId" :binding-revision="team.binding.revision"/>
      <p>Сохранено {{dateLabel(team.binding.recordedAt)}} · редакция {{team.binding.revision}}</p>
