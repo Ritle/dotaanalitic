@@ -131,12 +131,15 @@ async function refresh(kind:'schedule'|'rosters'){
     }
   }catch(e){error.value=e instanceof Error?e.message:'Не удалось обновить данные.';}finally{busy.value=false;}
 }
-// Selecting a match authorizes its initial roster lookup. Existing/stale snapshots stay manual;
-// errors do not cause a watch/retry loop or a request for every match in the same tournament.
-const initialRosterAttempts=new Set<string>();
+// Decide once per stage on first open, never in the middle of editing on a later refetch.
+const inspectedStages=new Set<string>();
 watch(()=>[tournament.value,busy.value,rosters.isFetching.value,rosters.data.value] as const,([id,loading,fetching,data])=>{
-  if(!id||loading||fetching||!data?.configured||data.snapshot||data.reason!=='not_loaded'||initialRosterAttempts.has(id))return;
-  initialRosterAttempts.add(id);void refresh('rosters');
+  if(!id||loading||fetching||!data||inspectedStages.has(id))return;
+  if(data.snapshot&&data.snapshot.source.endpoint!=='/tournaments/'+id+'/rosters')return;
+  inspectedStages.add(id);
+  if(!data.configured||data.refreshing||data.retryAt||!ownerAuth.value||accountAccess.value?.role!=='owner')return;
+  if((!data.snapshot&&data.reason==='not_loaded')||
+     (data.snapshot&&data.status==='stale'&&data.reason===null))void refresh('rosters');
 });
 // Check locally every 30s; only an expired/missing current page causes a bounded POST.
 async function automaticTick(){

@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-21T20:04:25.38683+00:00",
+  "pages": 5,
+  "ready": 19,
+  "format": "preparation-acceptance-v1",
+  "paired": 52,
+  "review": 40,
+  "stages": 11,
+  "changed": 0,
+  "checked": 59,
+  "oneReady": 21,
+  "receipts": 56,
+  "upcoming": 84,
+  "bothReady": 5,
+  "newestPage": "2026-12-21T20:04:01.561+00:00",
+  "oldestPage": "2026-12-21T19:49:20.424+00:00",
+  "readyMeetings": [
+    "1885032",
+    "1876598",
+    "1872352",
+    "1872354",
+    "1876602"
+  ],
+  "pairsCompleted": 0,
+  "awaitingRosters": 2,
+  "completedStages": [],
+  "uniqueTeamsReady": 13,
+  "generalRolesMatch": 19,
+  "generalEditRevisions": 0,
+  "recheckedFirstRevision": 19
+}

@@ -176,6 +176,52 @@ test('VPS cycle verifies all entrants before pairing, reuses receipts and protec
  }finally{await f.close();}
 },90000);
 
+test('acceptance counts a newly paired meeting once and excludes changed or failed checks',async()=>{
+ const f=await fixture(),db=f.db;
+ try{
+  const snapshot=await seedSchedule(db);
+  const other=players.map((p,i)=>({...p,playerId:String(105+i),providerPlayerId:String(805+i),accountId:String(2005+i)}));
+  const hash='b'.repeat(64),now=new Date(Date.now()-1000).toISOString();
+  await new RosterCatalogueRepository(db).save(f.owner,{requestId:randomUUID(),providerTeamId:'701',teamId:'501',expectedRevision:0,
+   players:other.map(p=>({providerPlayerId:p.providerPlayerId,accountId:p.accountId,localPlayerId:p.playerId})),confirmedByOwner:true,rosterSha256:hash,registrySha256:null},
+   {providerTeamId:'701',teamId:'501',teamName:'Synthetic opponents',revision:1,recordedAt:now,usable:true,
+    players:other.map(({rolePos,...p})=>({...p,name:'Synthetic',proMaps:0,identityStatus:'verified' as const})),
+    source:{provider:'local',fetchedAt:now,payloadSha256:hash,rosterFetchedAt:now,rosterSha256:hash}});
+  const asRoles=(rows:typeof players)=>rows.map(p=>({providerPlayerId:p.providerPlayerId,accountId:p.accountId,role:p.rolePos}));
+  const roles=asRoles(other);
+  await sql`SELECT preparation_authority.save_general_lineup(700,0,${randomUUID()},'roles',${JSON.stringify(asRoles(players))})`.execute(db);
+  await sql`SELECT preparation_authority.save_general_lineup(701,0,${randomUUID()},'roles',${JSON.stringify(roles)})`.execute(db);
+  const query=await readFile(new URL('../../../tools/preparation/vps/acceptance.sql',import.meta.url),'utf8');
+  const report=async()=>db.transaction().execute(async tx=>{
+   await sql`SET TRANSACTION READ ONLY`.execute(tx);
+   return (await sql.raw<{report:unknown}>(query).execute(tx)).rows[0]!.report;
+  });
+  const load=async()=>({...snapshot,source:{...snapshot.source,fetchedAt:new Date().toISOString()},
+   data:[snapshot.data[0],{providerTeamId:'701',name:null,players:other.map(p=>({providerPlayerId:p.providerPlayerId,name:null}))}]});
+  await sql`DELETE FROM bo3_watch.rosters`.execute(db);
+  expect(await cycle(db,load)).toMatchObject({ready:2,saved:2});
+  expect(await report()).toMatchObject({ready:2,bothReady:0,paired:0,recheckedFirstRevision:0});
+  const [first]=(await sql<{snapshot_text:string}>`SELECT snapshot_text FROM schedule_feed.pages`.execute(db)).rows;
+  const base=JSON.parse(first!.snapshot_text),match=base.data[0],opponents=(...ids:string[])=>ids.map(providerTeamId=>({providerTeamId,name:null}));
+  const date=new Date().toISOString();
+  const body=JSON.stringify({...base,source:{...base.source,fetchedAt:date},data:[
+   {...match,opponents:opponents('701','700')},{...match,providerMatchId:'502',opponents:opponents('700')},
+   {...match,providerMatchId:'503',scheduledAt:date,opponents:opponents('700','701')},
+   {...match,providerMatchId:'504',opponents:opponents('700','700')}]});
+  await sql`INSERT INTO schedule_feed.pages(id,snapshot_text,snapshot_sha256,fetched_at)
+    VALUES(2,${body},${createHash('sha256').update(body).digest('hex')},${date})`.execute(db);
+  await sql`UPDATE preparation_authority.worker_stages SET next_at=now()`.execute(db);
+  expect(await cycle(db,load)).toMatchObject({ready:2,saved:0});
+  expect(await report()).toMatchObject({upcoming:3,paired:1,readyMeetings:['501'],bothReady:1,oneReady:0,
+   pairsCompleted:1,completedStages:['77'],recheckedFirstRevision:2,generalRolesMatch:2});
+  await sql`SELECT preparation_authority.save_general_lineup(701,1,${randomUUID()},'roles',
+    ${JSON.stringify(roles.map(p=>({...p,role:6-p.role})))})`.execute(db);
+  expect(await report()).toMatchObject({ready:1,changed:1,bothReady:0,oneReady:1});
+  await sql`UPDATE preparation_authority.worker_stages SET failure='awaiting_rosters'`.execute(db);
+  expect(await report()).toMatchObject({checked:0,ready:0,oneReady:0,awaitingRosters:1});
+ }finally{await f.close();}
+},90000);
+
 test('outcome-free trial protects stale evidence, saves one proof, respects owner and general roles',async()=>{
  const f=await fixture(false),db=f.db;
  try{

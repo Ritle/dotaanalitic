@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {randomBytes} from 'node:crypto';
+import {sql} from '../../../../packages/db/dist/index.js';
 import type {FastifyInstance} from 'fastify';
 import {testDatabase} from '../../../../tests/helpers/postgres';
 import {seedTargetCatalog,publishTargetSchedule,syntheticTargetMatch} from '../../../../tests/helpers/schedule-target';
@@ -33,6 +34,24 @@ test('first selection loads a missing tournament roster once; selecting another 
  await expect(panel.getByText('Синтетический игрок 1',{exact:true})).toBeVisible();await expect(panel.getByText('В заявке: 5 игроков',{exact:true})).toBeVisible();expect(calls).toBe(1);
  await rows.last().getByRole('button',{name:'Выбрать',exact:true}).click();await revealSource();await expect(panel.getByText('Синтетический игрок 5',{exact:true})).toBeVisible();
  await expect(panel.getByRole('button',{name:'Обновить составы',exact:true})).toBeEnabled();expect(calls).toBe(1);
+});
+test('opening a match updates an expired snapshot once and reuses it across the tournament',async({page})=>{
+ const rows=page.getByRole('row').filter({hasText:team.name});
+ const select=async()=>rows.first().getByRole('button',{name:'Выбрать',exact:true}).click();
+ const refresh='/upcoming/tournaments/22347/refresh';
+ await Promise.all([page.waitForResponse(r=>r.url().endsWith(refresh)),select()]);
+ expect(calls).toBe(1);
+ await sql`UPDATE upcoming_source_cache SET expires_at=now()-interval '1 second',retry_at='-infinity'
+  WHERE cache_key='tournament:22347'`.execute(database.db);
+ await sql`UPDATE pandascore_request_quota SET next_request_at='-infinity'`.execute(database.db);
+ await page.reload();
+ await select();
+ await expect.poll(()=>calls,{timeout:8000}).toBe(2);
+ const panel=page.getByRole('region',{name:'Ожидаемые составы',exact:true});
+ await expect(panel.getByText('Заявки устарели. Проверьте актуальный состав.')).toHaveCount(0);
+ await rows.last().getByRole('button',{name:'Выбрать',exact:true}).click();
+ await expect(panel.getByRole('button',{name:'Обновить составы',exact:true})).toBeEnabled();
+ expect(calls).toBe(2);
 });
 test('failed first roster fetch stays explicit and does not retry when selecting another match',async({page})=>{
  forbidden=true;const rows=page.getByRole('row').filter({hasText:team.name});await rows.first().getByRole('button',{name:'Выбрать',exact:true}).click();
