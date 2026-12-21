@@ -65,7 +65,7 @@ export async function version(db:Db){
   const row=(await sql<{v:string}>`SELECT concat_ws(':',
     (SELECT count(*) FROM expected_roster_catalogue_bindings),
     (SELECT count(*) FROM owner_lineup_templates),
-    (SELECT count(*) FROM provider_player_links)) AS v`.execute(db)).rows[0]!;
+    (SELECT count(*) FROM provider_player_links),(SELECT revision FROM identity_registry_state WHERE singleton)) AS v`.execute(db)).rows[0]!;
   return row.v;
 }
 

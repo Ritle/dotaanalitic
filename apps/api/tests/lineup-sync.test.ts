@@ -69,3 +69,22 @@ test('keep unassigned accounts, role-only choices and the active roster distinct
   expect(extra).toMatchObject({selections:[{pendingAccounts:item.accounts,separateRoles:item.separateRoles}],
     ownerTemplates:[{openDotaTeamId:'301',roles:item.separateRoles}]});
 });
+
+test('owner save schedules changed identity evidence during the normal recheck interval',async()=>{
+  vi.useFakeTimers();
+  let stamp='1:1:5:100';
+  const send=vi.fn(async()=>[row()]);
+  const sender=new LineupSender(async()=>stamp,send);
+  try{
+    sender.start();
+    await vi.advanceTimersByTimeAsync(1);
+    expect(send).toHaveBeenCalledTimes(1);
+    stamp='1:1:5:101';
+    sender.wake();
+    await vi.advanceTimersByTimeAsync(151);
+    expect(send).toHaveBeenCalledTimes(2);
+    sender.wake();
+    await vi.advanceTimersByTimeAsync(151);
+    expect(send).toHaveBeenCalledTimes(2);
+  }finally{await sender.stop();vi.useRealTimers();}
+});

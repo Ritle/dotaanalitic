@@ -41,8 +41,9 @@ async function openTunnel(dir:string,url:URL){
   }catch(error){stop();throw error;}
 }
 
-export async function withRegistry<T>(address:string,dir:string|undefined,use:(db:Db)=>Promise<T>){
+async function withTarget<T>(address:string,dir:string|undefined,database:'dota_registry'|'dota_operations_stage',use:(db:Db)=>Promise<T>){
   const target=registryUrl(address);
+  target.pathname='/'+database;
   const close=dir?await openTunnel(resolve(dir),target):undefined;
   try{
     target.searchParams.set('statement_timeout','30000');
@@ -51,3 +52,8 @@ export async function withRegistry<T>(address:string,dir:string|undefined,use:(d
     try{return await use(remote);}finally{await remote.destroy();}
   }finally{close?.();}
 }
+
+export const withRegistry=<T>(address:string,dir:string|undefined,use:(db:Db)=>Promise<T>)=>
+  withTarget(address,dir,'dota_registry',use);
+export const withOperations=<T>(address:string,dir:string|undefined,use:(db:Db)=>Promise<T>)=>
+  withTarget(address,dir,'dota_operations_stage',use);
