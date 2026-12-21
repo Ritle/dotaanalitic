@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {canonicalContextJson,estimateProjectedRoles,stableFivePositions,sql} from '../../../../packages/db/dist/index.js';
 import {Steam32Schema,PreparationSelectionSchema} from '../../../../packages/contracts/dist/index.js';
 import {roleProjectionEndpoint,RoleProjectionSchema,ProviderIdSchema} from '../../../../packages/ingestion/dist/index.js';
+import {review} from './audit.mjs';
 
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const unique=ids=>new Set(ids).size===ids.length;
@@ -11,9 +12,44 @@ const freshnessMs=15*60000;
 const order=(a,b)=>b.start_time-a.start_time||Number(BigInt(b.match_id)-BigInt(a.match_id));
 const policy='opendota-relative-lane-roles-v1';
 
+export function planRoles(request){
+  assert(request.purpose===undefined&&request.groups.every(g=>
+    g.decision==='review_only'&&g.aligned&&g.r4&&g.reasons.length===0),'unreviewed_series');
+  return buildPlan(request,request.groups,'trial');
+}
+
+// A hold remains a hold. Only inspect the narrowly projected fields of unlisted BO3s.
+// Recompute the review from all siblings, never trust caller-supplied admission flags.
+export function planRecentRoleCheck(request){
+  const {purpose,seriesIds,games,grids,registry,observations,monitorCheckedAt,cutoffAt}=request;
+  assert(purpose==='diagnostic_only'&&request.groups===undefined&&seriesIds.length&&unique(seriesIds),'invalid_scope');
+  for(const stamp of [registry.checkedAt,monitorCheckedAt]){
+    const age=Date.parse(cutoffAt)-Date.parse(stamp);
+    assert(age>=0&&age<freshnessMs,'stale_review');
+  }
+  const monitored=observations.flatMap(w=>{
+    assert(Array.isArray(w.ids)&&w.ids.every(id=>ProviderIdSchema.parse(id)===id),'invalid_monitor');
+    return w.ids;
+  });
+  assert(registry.claims===null||registry.claims.every(c=>
+    ['map','opendota_series'].includes(c.namespace)&&ProviderIdSchema.parse(c.id)===c.id),'invalid_claims');
+  const groups=review(games,grids,registry,monitored).filter(g=>seriesIds.includes(g.series));
+  assert(groups.length===seriesIds.length,'unknown_series');
+  for(const g of groups){
+    assert(g.decision==='hold'&&g.aligned&&g.reasons.length===1&&g.reasons[0]==='no_full_inventory'&&
+      games.filter(row=>row[2]===g.series).every(row=>row[4]===1),'protected_or_unaligned');
+    assert(!registry.r4Series.includes(g.series)&&!registry.listedSeries.includes(g.series)&&
+      g.maps.every(id=>![registry.r4Maps,registry.listedMaps,registry.pointers].some(ids=>ids.includes(id))),
+      'inventory_overlap');
+  }
+  const plan=buildPlan(request,groups,purpose);
+  assert(plan.targets.every(t=>t.slots.every(s=>s.position<=20)),'outside_recent_index');
+  return plan;
+}
+
 // The index must contain all appearances, not just the series selected for inspection.
 // Never drop individual siblings to make the sample agree.
-export function planRoles({teamId,providerTeamId,accounts,index,games,groups,cutoffAt}){
+function buildPlan({teamId,providerTeamId,accounts,index,games,cutoffAt},groups,purpose){
   const cutoff=Date.parse(cutoffAt);
   assert(new Date(cutoff).toISOString()===cutoffAt);
   assert([teamId,providerTeamId].every(id=>ProviderIdSchema.parse(id)===id));
@@ -32,8 +68,7 @@ export function planRoles({teamId,providerTeamId,accounts,index,games,groups,cut
     return {account,rows};
   });
   const targets=groups.flatMap(g=>{
-    assert(g.decision==='review_only'&&g.aligned&&g.r4&&g.reasons.length===0&&
-      ProviderIdSchema.parse(g.series)===g.series&&ProviderIdSchema.parse(g.league)===g.league,'unreviewed_series');
+    assert(ProviderIdSchema.parse(g.series)===g.series&&ProviderIdSchema.parse(g.league)===g.league,'unreviewed_series');
     const members=games.filter(r=>r[2]===g.series);
     assert(g.maps.length===members.length&&unique(g.maps)&&unique(members.map(r=>r[0]))&&
       uniqueOpponent(members,teamId)&&
@@ -56,7 +91,7 @@ export function planRoles({teamId,providerTeamId,accounts,index,games,groups,cut
   }).sort((a,b)=>a.id.localeCompare(b.id));
   const ids=targets.map(t=>t.id);
   const endpoint=roleProjectionEndpoint(teamId,ids,cutoffAt);
-  return {teamId,providerTeamId,accounts:accounts.toSorted(),targets,cutoffAt,endpoint,
+  return {purpose,teamId,providerTeamId,accounts:accounts.toSorted(),targets,cutoffAt,endpoint,
     indexSha256:sha(canonicalContextJson(index))};
 }
 
@@ -74,14 +109,61 @@ export async function collectRoles(client,plan){
   return {source,rawBody};
 }
 
-export function evaluateRoles(plan,{source,rawBody},checkedAt){
-  const {accounts,targets,teamId,providerTeamId,cutoffAt}=plan;
+function verifyProjection({teamId,targets,cutoffAt},{source,rawBody},checkedAt){
   const checked=Date.parse(checkedAt),fetched=Date.parse(source.fetchedAt);
   assert(Date.parse(cutoffAt)<=fetched&&fetched<=checked&&checked-Date.parse(cutoffAt)<freshnessMs,'stale_projection');
   assert(source.provider==='opendota'&&source.endpoint===roleProjectionEndpoint(teamId,targets.map(t=>t.id),cutoffAt)
     &&sha(rawBody)===source.payloadSha256,'wrong_receipt');
   const {rows}=RoleProjectionSchema.parse(JSON.parse(rawBody));
   assert(rows.length===targets.length*5,'incomplete_result');
+  assert(rows.every(row=>targets.some(t=>t.id===row.match_id)),'wrong_batch');
+  return rows;
+}
+
+export function evaluateRoles(plan,receipt,checkedAt){
+  assert(plan.purpose!=='diagnostic_batch','incomplete_batches');
+  const rows=verifyProjection(plan,receipt,checkedAt);
+  const {source}=receipt;
+  return assess(plan,rows,checkedAt,{cutoffAt:plan.cutoffAt,fetchedAt:source.fetchedAt,indexSha256:plan.indexSha256,
+    payloadSha256:source.payloadSha256,querySha256:sha(source.endpoint),provider:source.provider});
+}
+
+// Keep series intact under Explorer query limits. Reconcile all batches before counting any votes.
+export function recentRoleBatches(plan,batches){
+  assert(plan.purpose==='diagnostic_only'&&batches.every(Array.isArray)&&unique(batches.flat()),'invalid_batches');
+  const expected=new Set(plan.targets.map(t=>t.series));
+  assert.deepEqual(new Set(batches.flat()),expected,'incomplete_batches');
+  return batches.map(ids=>{
+    const targets=plan.targets.filter(t=>ids.includes(t.series));
+    const endpoint=roleProjectionEndpoint(plan.teamId,targets.map(t=>t.id),plan.cutoffAt);
+    return {...plan,purpose:'diagnostic_batch',targets,endpoint};
+  });
+}
+
+export async function collectRecentBatches(client,plan,batches){
+  const parts=recentRoleBatches(plan,batches);
+  const receipts=[];
+  for(const part of parts){
+    const receipt=await collectRoles(client,part);
+    if(!receipt)return null;
+    verifyProjection(part,receipt,new Date().toISOString());
+    receipts.push(receipt);
+  }
+  return receipts;
+}
+
+export function evaluateRecentBatches(plan,batches,receipts,checkedAt){
+  const parts=recentRoleBatches(plan,batches);
+  assert.equal(receipts.length,parts.length,'missing_receipt');
+  const rows=parts.flatMap((part,i)=>verifyProjection(part,receipts[i],checkedAt));
+  return assess(plan,rows,checkedAt,{cutoffAt:plan.cutoffAt,indexSha256:plan.indexSha256,provider:'opendota',
+    batches:receipts.map(({source})=>({fetchedAt:source.fetchedAt,payloadSha256:source.payloadSha256,
+      querySha256:sha(source.endpoint)}))});
+}
+
+function assess(plan,rows,checkedAt,provenance){
+  const {accounts,targets,teamId,providerTeamId}=plan;
+  const checked=Date.parse(checkedAt);
   const evidence=accounts.map(()=>new Map()),sides=[];
   let complete=0,usable=0;
   for(const t of targets){
@@ -109,10 +191,18 @@ export function evaluateRoles(plan,{source,rawBody},checkedAt){
     sides.push({matchId:t.id,leagueId:t.league,seriesId:t.series,startedAt:new Date(t.start*1000).toISOString(),players});
   }
   const stable=stableFivePositions(evidence);
+  if(plan.purpose==='diagnostic_only'){
+    const counts=evidence.map(rows=>{
+      const positions=[0,0,0,0,0];
+      for(const row of rows.values())positions[row.rolePos-1]++;
+      return positions;
+    });
+    return {complete,usable,proof:null,stable:!!stable,counts,provenance};
+  }
+  assert(plan.purpose==='trial','invalid_scope');
   const proof=stable?{policy,teamId,providerTeamId,sides,
     lineup:accounts.map((accountId,i)=>({accountId,rolePos:stable.positions[i]}))}:null;
-  return {complete,usable,proof,provenance:{cutoffAt,fetchedAt:source.fetchedAt,indexSha256:plan.indexSha256,
-    payloadSha256:source.payloadSha256,querySha256:sha(source.endpoint),provider:source.provider}};
+  return {complete,usable,proof,provenance};
 }
 
 // Trial runs reuse the worker's existing lock, command and immutable receipt.
