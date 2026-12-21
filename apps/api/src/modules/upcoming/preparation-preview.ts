@@ -1,0 +1,139 @@
+import {createHash} from 'node:crypto';
+import {sql,PlayerCatalogueRepository,readAccountEvidence,resolveIdentity,canonicalContextJson,type Db} from '@dota/db';
+import {PreparationScopeSchema,PreparationSelectionSchema,RostersCacheDataSchema,RosterCatalogueBindingSchema,
+ type PreparationScope,type PreparationWrite,type StoredAccountEvidence} from '@dota/contracts';
+import {TemplateLineupSchema,LineupTemplateScopeSchema} from '../catalog/lineup-templates-contract.js';
+
+const POLICY='preparation-existing-evidence-v1';
+const MAX_SOURCE_AGE_MS=5*60*1000; // Same freshness boundary as the existing roster cache.
+const digest=(text:string)=>createHash('sha256').update(text).digest('hex');
+const proofHash=(value:unknown)=>digest(canonicalContextJson(value));
+type Snapshot=ReturnType<typeof RostersCacheDataSchema.parse>;
+type Link=Awaited<ReturnType<PlayerCatalogueRepository['link']>>;
+type RoleProof={id:string;revision:number;ownerId:string;confirmedAt:string;scope:unknown;lineup:ReturnType<typeof TemplateLineupSchema.parse>};
+type Proofs={roster:{observationId:string;snapshotSha256:string;snapshot:Snapshot};
+ identities:{providerPlayerId:string;token:string;rows:Link['rows']}[];accountEvidence:StoredAccountEvidence[];
+ roles:RoleProof|null;binding:ReturnType<typeof RosterCatalogueBindingSchema.parse>|null};
+export type PreparationPreviewResult={scope:PreparationScope;checkedAt:string;status:'ready'|'review'|'unavailable';reasons:string[];
+ basis:'owner_selection'|'verified_links'|null;teamId:string|null;selection:PreparationWrite['selection']|null;proofs:Proofs|null};
+export class PreparationPreviewError extends Error{constructor(readonly code:'owner_unavailable'){super(code);}}
+
+/** Read-only preparation of current expected lineups. No network, owner writes, queueing or model use.
+ * Output is a diagnostic bundle, never an authorization to apply it later without revalidation. */
+export class PreparationPreview{
+ constructor(private readonly db:Db){}
+ async read(ownerId:string,input:PreparationScope):Promise<PreparationPreviewResult>{
+  const scope=PreparationScopeSchema.parse(input);
+  return this.db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
+   await sql`SET TRANSACTION READ ONLY`.execute(tx);
+   const {now}=(await sql<{now:Date}>`SELECT transaction_timestamp() AS now`.execute(tx)).rows[0]!;
+   const checkedAt=now.toISOString();
+   const result:PreparationPreviewResult={scope,checkedAt,status:'review',reasons:[],basis:null,teamId:null,selection:null,proofs:null};
+   const stop=(reason:string,status:PreparationPreviewResult['status']='review')=>({...result,status,reasons:[reason]});
+   if(!(await sql`SELECT id FROM app_users WHERE id=${ownerId}::uuid AND is_active AND account_role='owner'`.execute(tx)).rows.length)
+    throw new PreparationPreviewError('owner_unavailable');
+   const key='tournament:'+scope.tournamentId;
+   const cache=(await sql<{payload:unknown;expires_at:Date|null}>`SELECT payload,expires_at FROM upcoming_source_cache WHERE cache_key=${key}`.execute(tx)).rows[0];
+   if(!cache)return stop('source_missing','unavailable');
+   const parsed=RostersCacheDataSchema.safeParse(cache.payload);
+   if(!parsed.success)return stop('source_invalid','unavailable');
+   const snapshot=parsed.data,{source}=snapshot;
+   if(source.endpoint!==`/tournaments/${scope.tournamentId}/rosters`||source.fetchedAt>checkedAt)return stop('source_invalid','unavailable');
+   if(!cache.expires_at||cache.expires_at<=now||now.getTime()-Date.parse(source.fetchedAt)>=MAX_SOURCE_AGE_MS)
+    return stop('source_stale','unavailable');
+   const receipt=(await sql<{id:string;snapshot_text:string;snapshot_sha256:string}>`SELECT id::text,snapshot_text,snapshot_sha256
+    FROM upcoming_source_observations WHERE cache_key=${key} AND provider='pandascore' AND source_endpoint=${source.endpoint}
+     AND source_payload_sha256=${source.payloadSha256} AND source_fetched_at=${source.fetchedAt}::timestamptz AND recorded_at<=transaction_timestamp()
+    ORDER BY upcoming_source_observations.id DESC LIMIT 1`.execute(tx)).rows[0];
+   if(!receipt)return stop('source_receipt_missing','unavailable');
+   let archived:unknown;
+   try{archived=JSON.parse(receipt.snapshot_text);}catch{return stop('source_receipt_mismatch','unavailable');}
+   const archive=RostersCacheDataSchema.safeParse(archived);
+   if(digest(receipt.snapshot_text)!==receipt.snapshot_sha256||!archive.success||canonicalContextJson(archive.data)!==canonicalContextJson(snapshot))
+    return stop('source_receipt_mismatch','unavailable');
+   if(new Set(snapshot.data.map(t=>t.providerTeamId)).size!==snapshot.data.length)return stop('source_duplicate_team');
+   const team=snapshot.data.find(t=>t.providerTeamId===scope.providerTeamId);
+   if(!team)return stop('team_not_in_roster');
+   if(new Set(team.players.map(p=>p.providerPlayerId)).size!==team.players.length)return stop('source_duplicate_player');
+
+   // A scoped choice takes precedence even if invalid; do not silently fall back to a general five.
+   const row=(await sql<{binding:unknown;recorded_at:Date}>`SELECT binding,recorded_at FROM expected_roster_catalogue_bindings
+    WHERE owner_user_id=${ownerId}::uuid AND provider_team_id=${scope.providerTeamId}
+     AND (binding#>>'{source,tournamentId}'=${scope.tournamentId} OR binding#>>'{source,tournamentId}' IS NULL)
+    ORDER BY (binding#>>'{source,tournamentId}' IS NOT NULL) DESC,revision DESC LIMIT 1`.execute(tx)).rows[0];
+   const binding=row?RosterCatalogueBindingSchema.safeParse(row.binding):null;
+   if(binding&&!binding.success)return stop('saved_five_invalid');
+   const saved=binding?.success?binding.data:null;
+   if(saved&&(row!.recorded_at>now||saved.recordedAt>checkedAt))return stop('saved_five_invalid');
+   const chosen=saved?.players.map(p=>p.providerPlayerId)??team.players.map(p=>p.providerPlayerId);
+   if(chosen.length!==5||new Set(chosen).size!==5)return stop('five_requires_selection');
+   if(chosen.some(id=>!team.players.some(p=>p.providerPlayerId===id)))return stop('saved_five_changed');
+   const links=new PlayerCatalogueRepository(tx),identities:Proofs['identities']=[];
+   const selected:{providerPlayerId:string;accountId:string;playerId:string}[]=[];
+   for(const providerPlayerId of [...chosen].sort()){
+    const link=await links.link(ownerId,providerPlayerId);
+    if(link.rows.length!==1)return stop(link.rows.length?'account_link_conflict':'account_link_missing');
+    const current=link.rows[0]!;
+    const old=saved?.players.find(p=>p.providerPlayerId===providerPlayerId);
+    if(old&&(old.accountId!==current.accountId||old.playerId!==current.playerId))return stop('saved_account_changed');
+    // Future imported decisions are not current confirmations.
+    const [kind,id]=current.decisionId.split(':');
+    const time=kind==='global'?(await sql<{at:Date}>`SELECT recorded_at AS at FROM provider_player_links WHERE id=${id}::bigint`.execute(tx)).rows[0]:
+     (await sql<{at:Date}>`SELECT recorded_at AS at FROM expected_roster_catalogue_bindings WHERE id=${id}::bigint`.execute(tx)).rows[0];
+    if(!time||time.at>now)return stop('account_link_invalid');
+    identities.push({providerPlayerId,token:link.token,rows:link.rows});
+    selected.push({providerPlayerId,accountId:current.accountId,playerId:current.playerId});
+   }
+   if(new Set(selected.map(p=>p.accountId)).size!==5||new Set(selected.map(p=>p.playerId)).size!==5)return stop('duplicate_identity');
+   const evidence=(await readAccountEvidence(tx,selected.map(p=>p.accountId))).filter(e=>e.fetchedAt<=checkedAt&&
+    (e.knownAt===null||e.knownAt<=checkedAt)&&(e.eventAt===null||e.eventAt<=checkedAt)).sort((a,b)=>a.observationId.localeCompare(b.observationId));
+   for(const p of selected){
+    const identity=resolveIdentity(evidence,p.accountId,null);
+    if(identity.status!=='verified'||identity.playerId!==p.playerId)return stop(identity.status==='conflict'?'identity_conflict':'identity_unverified');
+   }
+   const otherIds=[...new Set(snapshot.data.filter(t=>t.providerTeamId!==scope.providerTeamId).flatMap(t=>t.players.map(p=>p.providerPlayerId)))];
+   if(otherIds.some(id=>chosen.includes(id)))return stop('entrant_overlap');
+   if(otherIds.length){
+    // Same latest-link/legacy fallback as PlayerCatalogueRepository.link, batched for
+    // the whole opposing registration instead of one database round trip per player.
+    const overlap=(await sql<{found:boolean}>`WITH global_links AS (
+      SELECT DISTINCT ON(external_player_id) external_player_id::text AS provider_id,player_id::text AS player_id,account_id
+      FROM provider_player_links WHERE owner_user_id=${ownerId}::uuid AND external_player_id=ANY(${otherIds}::bigint[])
+      ORDER BY external_player_id,id DESC
+     ), current_bindings AS (
+      SELECT DISTINCT ON(provider_team_id) binding FROM expected_roster_catalogue_bindings
+      WHERE owner_user_id=${ownerId}::uuid ORDER BY provider_team_id,revision DESC
+     ), candidates AS (
+      SELECT * FROM global_links UNION ALL
+      SELECT p->>'providerPlayerId',p->>'playerId',p->>'accountId' FROM current_bindings c
+      CROSS JOIN LATERAL jsonb_array_elements(c.binding->'players') p
+      WHERE p->>'providerPlayerId'=ANY(${otherIds}::text[]) AND NOT EXISTS(SELECT 1 FROM global_links g WHERE g.provider_id=p->>'providerPlayerId')
+     ) SELECT EXISTS(SELECT 1 FROM candidates WHERE account_id=ANY(${selected.map(p=>p.accountId)}::text[])
+       OR player_id=ANY(${selected.map(p=>p.playerId)}::text[])) AS found`.execute(tx)).rows[0]!;
+    if(overlap.found)return stop('entrant_overlap');
+   }
+   const mapped=(await sql<{team_id:string}>`SELECT team_id FROM provider_team_catalogue WHERE provider='pandascore' AND external_team_id=${scope.providerTeamId}`.execute(tx)).rows;
+   const teamId=saved?.teamId??(mapped.length===1?mapped[0]!.team_id:null);
+   if(!teamId)return stop('organization_unresolved');
+   result.teamId=teamId;result.basis=saved&&!saved.source.selectionBasis?'owner_selection':'verified_links';
+   const roles=(await sql<{id:string;revision:number;owner_user_id:string;lineup:unknown;request:unknown;confirmed_at:Date}>`
+    SELECT id::text,revision,owner_user_id,lineup,request,confirmed_at FROM owner_lineup_templates WHERE team_id=${teamId}
+     AND (request->'scope' IS NULL OR (request#>>'{scope,tournamentId}'=${scope.tournamentId} AND request#>>'{scope,providerTeamId}'=${scope.providerTeamId}))
+    ORDER BY (request->'scope' IS NOT NULL) DESC,revision DESC LIMIT 1`.execute(tx)).rows[0];
+   let roleProof:RoleProof|null=null;
+   if(roles){
+    const lineup=TemplateLineupSchema.safeParse(roles.lineup),rawScope=(roles.request as {scope?:unknown})?.scope;
+    const roleScope=rawScope===undefined?null:LineupTemplateScopeSchema.safeParse(rawScope);
+    if(roles.owner_user_id!==ownerId||roles.confirmed_at>now||!lineup.success||!lineup.data.every(p=>selected.some(s=>s.playerId===p.playerId))||
+      (roleScope&&(!roleScope.success||!saved||roleScope.data.bindingRevision!==saved.revision)))result.reasons.push('saved_roles_changed');
+    else roleProof={id:roles.id,revision:roles.revision,ownerId,confirmedAt:roles.confirmed_at.toISOString(),scope:roleScope?.success?roleScope.data:null,lineup:lineup.data};
+   }else result.reasons.push('roles_missing');
+   const proofs:Proofs={roster:{observationId:receipt.id,snapshotSha256:receipt.snapshot_sha256,snapshot},identities,accountEvidence:evidence,roles:roleProof,binding:saved};
+   result.selection=PreparationSelectionSchema.parse({players:selected.map(p=>({providerPlayerId:p.providerPlayerId,accountId:p.accountId,
+    rolePos:roleProof?.lineup.find(r=>r.playerId===p.playerId)?.rolePos??null})),source:{rosterSha256:source.payloadSha256,
+     identityProofSha256:proofHash({identities,accountEvidence:evidence}),roleProofSha256:roleProof?proofHash(roleProof):null,
+     observedAt:source.fetchedAt,knownAt:source.knownAt,fetchedAt:source.fetchedAt},policyVersion:POLICY});
+   result.proofs=proofs;result.status=result.reasons.length?'review':'ready';return result;
+  });
+ }
+}
