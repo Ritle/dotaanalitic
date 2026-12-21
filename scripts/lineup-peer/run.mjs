@@ -11,6 +11,7 @@ import {liveCatalogueProvider} from '../../apps/api/dist/modules/upcoming/catalo
 import {decide,stamp,hash,fingerprint,projectRoles} from './decisions.mjs';
 import {readReports,readSigned,describe,publishPeer,requireMatch} from './exchange.mjs';
 import {receive} from './apply.mjs';
+import {exchangeScoped} from './scoped.mjs';
 
 const json=async path=>JSON.parse(await readFile(path,'utf8'));
 export async function assertTargetDatabase(db,expected){
@@ -129,16 +130,32 @@ async function run(){
       const [{ok}]=(await sql`SELECT pg_try_advisory_xact_lock(hashtextextended('owner-lineup-peer',0)) AS ok`.execute(lock)).rows;
       requireMatch(ok,'busy');
       const saved=await optional(statePath,{context,base:{}});requireMatch(saved.context===context,'pair_changed');
+      const scopedKey=options.publicKey??options.scopedPublicKey;
+      const scopedContext=options.tournamentRoles===true?hash(JSON.stringify([origin,peer,scopedKey])):saved.scopedContext;
+      if(options.tournamentRoles===true)requireMatch(scopedKey&&(!saved.scopedContext||saved.scopedContext===scopedContext),'scoped_pair_changed');
+      const scopedBase=saved.scopedBase??{};
       const provider=liveCatalogueProvider(cfg.DATABASE_URL);
       let budget=3;
       const fetchProfile=async id=>{requireMatch(budget>0,'profile_budget');budget--;return provider('player:'+id);};
-      const result=await withRegistry(cfg.RESEARCH_DATABASE_URL,cfg.LINEUP_SYNC_SSH_DIR,(remote,operations)=>
-        exchange({local,remote,origin,peer,key,publicKey:options.publicKey,operations:ops?operations:null,apply:mode==='sync',
+      const result=await withRegistry(cfg.RESEARCH_DATABASE_URL,cfg.LINEUP_SYNC_SSH_DIR,async(remote,operations)=>{
+        const result=await exchange({local,remote,origin,peer,key,publicKey:options.publicKey,operations:ops?operations:null,apply:mode==='sync',
           base:saved.base,choices:options.choices,fetchProfile:options.verifyProfiles===true?fetchProfile:null,
-          checkpoint:(base,result)=>save(statePath,{context,base,result})}));
+          checkpoint:(base,result)=>save(statePath,{context,base,scopedContext,scopedBase,result})});
+        if(options.tournamentRoles===true){
+          result.tournaments=await exchangeScoped({local,remote,origin,peer,key,publicKey:scopedKey,apply:mode==='sync',base:scopedBase});
+          // A scoped receipt changes the shared selections report. Refresh the V1
+          // signature too, so older receivers do not wait an extra cycle.
+          if(mode==='sync'&&result.tournaments.items.some(item=>item.status==='applied'))await own(local,remote,origin,true,key);
+          if(mode==='sync')await save(statePath,{context,base:saved.base,scopedContext,scopedBase,result});
+        }
+        return result;
+      });
       console.log(JSON.stringify({origin,peer,at:result.at,applied:mode==='sync',local:result.local,source:result.source,
         scoped:result.scoped,standalone:result.standalone,counts:result.teams.reduce((a,t)=>({...a,[t.status]:(a[t.status]??0)+1}),{}),
-        details:result.teams.filter(t=>t.status!=='same').map(({id,name,status,reason})=>({id,name,status,reason}))}));
+        details:result.teams.filter(t=>t.status!=='same').map(({id,name,status,reason})=>({id,name,status,reason})),
+        ...(result.tournaments?{tournaments:{...result.tournaments,items:undefined,
+          counts:result.tournaments.items.reduce((a,t)=>({...a,[t.status]:(a[t.status]??0)+1}),{}),
+          details:result.tournaments.items.filter(t=>t.status!=='same')}}:{})}));
     });
   }finally{await local.destroy();}
 }
