@@ -192,6 +192,15 @@ test('acceptance counts a newly paired meeting once and excludes changed or fail
   await sql`SELECT preparation_authority.save_general_lineup(700,0,${randomUUID()},'roles',${JSON.stringify(asRoles(players))})`.execute(db);
   await sql`SELECT preparation_authority.save_general_lineup(701,0,${randomUUID()},'roles',${JSON.stringify(roles)})`.execute(db);
   const query=await readFile(new URL('../../../tools/preparation/vps/acceptance.sql',import.meta.url),'utf8');
+  const windowQuery=await readFile(new URL('../../../tools/preparation/vps/acceptance-window.sql',import.meta.url),'utf8');
+  const windowReport=async(from:string,until:string)=>db.transaction().execute(async tx=>{
+   await sql`SET TRANSACTION READ ONLY`.execute(tx);
+   await sql`SELECT set_config('preparation.window_from',${from},true),
+     set_config('preparation.window_until',${until},true)`.execute(tx);
+   return (await sql.raw<{report:unknown}>(windowQuery).execute(tx)).rows[0]!.report;
+  });
+  const clock=async()=>(await sql<{stamp:string}>`SELECT to_char(clock_timestamp() AT TIME ZONE 'UTC',
+    'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS stamp`.execute(db)).rows[0]!.stamp;
   const report=async()=>db.transaction().execute(async tx=>{
    await sql`SET TRANSACTION READ ONLY`.execute(tx);
    return (await sql.raw<{report:unknown}>(query).execute(tx)).rows[0]!.report;
@@ -201,6 +210,18 @@ test('acceptance counts a newly paired meeting once and excludes changed or fail
   await sql`DELETE FROM bo3_watch.rosters`.execute(db);
   expect(await cycle(db,load)).toMatchObject({ready:2,saved:2});
   expect(await report()).toMatchObject({ready:2,bothReady:0,paired:0,recheckedFirstRevision:0});
+  const start=(await sql<{at:Date}>`SELECT min(fetched_at) AS at FROM preparation_authority.worker_rosters`.execute(db)).rows[0]!.at.toISOString();
+  const split=await clock();
+  expect(await windowReport(start,split)).toMatchObject({powerState:'not_verified',directReceipts:1,sharedReceipts:0,
+   firstDecisions:2,revisions:0,retainedChecks:2,retainedRechecks:0});
+  expect(await windowReport(split,start)).toEqual({status:'invalid_window'});
+  expect(await windowReport(start,'2999-01-01T00:00:00Z')).toEqual({status:'invalid_window'});
+  expect(await windowReport(start.slice(0,-1),split)).toEqual({status:'invalid_window'});
+  expect(await windowReport('2000-01-01T00:00:00Z',start)).toMatchObject({directReceipts:0,firstDecisions:0});
+  const savedAt=(await sql<{stamp:string}>`SELECT to_char(min(recorded_at) AT TIME ZONE 'UTC',
+    'YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS stamp FROM preparation_authority.decisions`.execute(db)).rows[0]!.stamp;
+  expect(await windowReport(start,savedAt)).toMatchObject({directReceipts:1,firstDecisions:0});
+  expect(await windowReport(savedAt,split)).toMatchObject({directReceipts:0,firstDecisions:0});
   const [first]=(await sql<{snapshot_text:string}>`SELECT snapshot_text FROM schedule_feed.pages`.execute(db)).rows;
   const base=JSON.parse(first!.snapshot_text),match=base.data[0],opponents=(...ids:string[])=>ids.map(providerTeamId=>({providerTeamId,name:null}));
   const date=new Date().toISOString();
@@ -214,11 +235,17 @@ test('acceptance counts a newly paired meeting once and excludes changed or fail
   expect(await cycle(db,load)).toMatchObject({ready:2,saved:0});
   expect(await report()).toMatchObject({upcoming:3,paired:1,readyMeetings:['501'],bothReady:1,oneReady:0,
    pairsCompleted:1,completedStages:['77'],recheckedFirstRevision:2,generalRolesMatch:2});
+  expect(await windowReport(start,split)).toMatchObject({firstDecisions:2,retainedChecks:0,retainedRechecks:0});
+  expect(await windowReport(split,await clock())).toMatchObject({firstDecisions:0,directReceipts:1,retainedRechecks:2});
   await sql`SELECT preparation_authority.save_general_lineup(701,1,${randomUUID()},'roles',
     ${JSON.stringify(roles.map(p=>({...p,role:6-p.role})))})`.execute(db);
   expect(await report()).toMatchObject({ready:1,changed:1,bothReady:0,oneReady:1});
   await sql`UPDATE preparation_authority.worker_stages SET failure='awaiting_rosters'`.execute(db);
   expect(await report()).toMatchObject({checked:0,ready:0,oneReady:0,awaitingRosters:1});
+  await sql`UPDATE preparation_authority.worker_stages SET next_at=now()`.execute(db);
+  expect(await cycle(db,async()=>({...await load(),data:[]}))).toMatchObject({status:'awaiting_rosters'});
+  expect(await windowReport(start,await clock())).toMatchObject({directReceipts:3,emptyReceipts:1,
+   firstDecisions:2,revisions:0,retainedRechecks:2});
  }finally{await f.close();}
 },90000);
 

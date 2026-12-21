@@ -1,5 +1,72 @@
 # Personal VPS deployment / emergency runbook
 
+## Проверка автономной подготовки за период
+
+Используйте [отчёт за период](../tools/preparation/vps/acceptance-window.sql)
+из корня проекта через подключение с правами чтения служебных таблиц.
+Для сверки с журналом команды ниже рассчитаны на Bash на VPS с доступом
+к `psql` и `journalctl`. Если рабочей копии на VPS нет, достаточно передать
+текст SQL на стандартный ввод `psql` через штатное SSH-подключение.
+Повышать права клиентов или перезапускать службу не нужно.
+
+Сначала установите по каждому рабочему месту границы выключения. В Windows
+сверьте события завершения и запуска системы с фактическим отключением.
+Сон, отсутствие активности браузера или перерыв в синхронизации отдельно
+не подтверждают выключение. Используйте общую часть интервалов с запасом
+на расхождение часов. Если границы неизвестны, отчёт показывает только работу
+сервера. Ниже пример первого рабочего замера, оба времени указаны в UTC.
+
+```bash
+set -euo pipefail
+start=2026-12-21T17:16:33Z
+end=2026-12-21T21:47:30Z
+PGOPTIONS="-c default_transaction_read_only=on -c statement_timeout=15000 -c timezone=UTC -c preparation.window_from=$start -c preparation.window_until=$end" \
+  psql -X -qAt -v ON_ERROR_STOP=1 -d dota_operations_stage -f tools/preparation/vps/acceptance-window.sql
+
+from=$(date -u -d "$start" +%s)
+until_sec=$(date -u -d "$end" +%s)
+journalctl -u dota-preparation.service --since "@$from" --until "@$until_sec" -o json --no-pager |
+  python3 -c '
+import collections, json, sys
+lo, hi = (int(t)*1000000 for t in sys.argv[1:])
+counts = collections.Counter()
+for line in sys.stdin:
+    event = json.loads(line)
+    if not lo <= int(event["__REALTIME_TIMESTAMP"]) < hi:
+        continue
+    message = event.get("MESSAGE", "")
+    if not message.startswith("{"):
+        continue
+    row = json.loads(message)
+    if "status" not in row:
+        continue
+    counts[row["status"]] += 1
+    if row["status"] == "completed":
+        if not (0 <= row["saved"] <= row["ready"] and
+                row["teams"] == row["ready"] + row["review"] + row["unavailable"]):
+            raise SystemExit("inconsistent worker result")
+        for key in ("teams", "ready", "review", "unavailable", "saved"):
+            counts[key] += row[key]
+        counts["reused"] += row["ready"] - row["saved"]
+print(json.dumps(counts))' "$from" "$until_sec"
+```
+
+Для совместной сверки задавайте целые секунды. Начало включено, конец исключён.
+SQL проверяет время получения и записи заявки. `directReceipts` и
+`sharedReceipts` разделяют обращения к PandaScore и использование серверного
+источника. `emptyReceipts` входит в их сумму. Поля `firstDecisions` и `revisions`
+считают только новые записи с подтверждением от сборщика. Их сумму сопоставьте
+с `saved`. Готовность без новой записи отражается в `reused`. Значения
+`retained*` вычисляются по оставшимся последним проверкам, поэтому при повторе
+запроса они могут уменьшиться. На границах периода сверяйте время ответа,
+записи решения и завершения прохода. При пробелах в журнале счётчики повторов
+неполны. Учитывайте `idle`, `failed` и `awaiting_rosters` отдельно.
+
+Поле `powerState` всегда равно `not_verified`. Для приёмки отдельно подтвердите
+состояние обоих ПК и после входа проверьте ту же редакцию пятёрки и ролей.
+Сохраняйте в отчёте только общие итоги и период. Не отправляйте системные
+журналы или данные учётных записей в Git.
+
 ## Общий кэш запросов 114
 
 После решения владельца установите [миграцию 114](../packages/db/migrations/114_preparation_request_cache.sql)
