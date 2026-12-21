@@ -11,6 +11,7 @@ export const AutomaticLineupSchema=z.object({teamId:CatalogIdSchema,lineup:Templ
  source:z.literal('pro_maps'),mapCount:z.number().int().min(3).max(20),recordedAt:z.iso.datetime(),expiresAt:z.iso.datetime()}).strict();
 export type AutomaticLineup=z.infer<typeof AutomaticLineupSchema>;
 export const TournamentTeamRolesPreparationSchema=TournamentTeamPreparationSchema.extend({
+ generalRoleRevision:z.number().int().nonnegative().optional(),
  roleReadiness:z.enum(['confirmed','automatic','not_confirmed','lineup_changed','unavailable']).optional(),
  confirmedRoles:TemplateLineupSchema.optional(),automaticRoles:AutomaticLineupSchema.optional(),
  roleRevision:z.number().int().positive().optional(),generalRolesConfirmedAt:z.iso.datetime().optional(),

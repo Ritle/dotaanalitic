@@ -1,11 +1,13 @@
 import {randomUUID,createHash} from 'node:crypto';
-import {IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db,type HistoryTeam} from '@dota/db';
+import {sql,IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db,type HistoryTeam} from '@dota/db';
 import {catalogueCandidates,catalogueDirectoryCandidates,catalogueTeamCandidate,catalogueMapOrganizations,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews,CatalogueObservationSchema,createProviderRuntime,
  OpenDotaTeamDirectoryClient,OpenDotaPlayerSearchClient,discoveryKey,discoveryQuery,discoveryCandidates,rankPlayerCandidatesByHistory,PostgresProviderBudget,type CatalogueObservation} from '@dota/ingestion';
 import {CatalogIdSchema,RosterCatalogueStateSchema,RosterCatalogueSearchResultSchema,RosterCataloguePreparedSchema,type ExpectedTeam,type RosterCatalogueApply,type RosterCataloguePrepared,type RosterCatalogueState,type TournamentHistoryComparison} from '@dota/contracts';
 import {UpcomingService} from './service.js';
 import type {SharedCatalogueSearch} from './shared-catalogue.js';
-import {generalRoles,matchesGeneral,type GeneralLineups} from '../lineup-sync/general.js';
+import {generalRoles,matchesGeneral,GeneralError,type GeneralLineups} from '../lineup-sync/general.js';
+import {InboxSchema,InboxEditorSchema,type CombinedReview} from './inbox-contract.js';
+import {entrantOverlap} from './preparation-preview.js';
 import type {SharedOwnerRoles} from '../lineup-sync/shared-roles.js';
 import {reviewedStageOrganization} from './reviewed-stage-organizations.js';
 import {recentMapNameCandidates,rosterNameCandidates} from './roster-name-candidates.js';
@@ -17,6 +19,7 @@ import type {RosterCatalogueBinding} from '@dota/contracts';
 export type CatalogueProvider=(key:string,query?:string)=>Promise<unknown>;
 type TournamentTeam={tournamentId:string;teamId:string};
 type Scope=string|TournamentTeam;
+type ReviewRequest=RosterCatalogueApply&{review?:Omit<CombinedReview,'catalogue'>&{tournamentId:string}};
 type HistoryLink={providerPlayerId:string;accountId:string;localPlayerId:string};
 function linkedRosterAccounts(players:RosterCataloguePrepared['teams'][number]['players']){
  return players.flatMap(p=>{
@@ -24,7 +27,7 @@ function linkedRosterAccounts(players:RosterCataloguePrepared['teams'][number]['
   return p.status==='linked'&&candidate?.localPlayerId?[{providerPlayerId:p.providerPlayerId,accountId:candidate.id,localPlayerId:candidate.localPlayerId,linkToken:p.linkToken}]:[];
  });
 }
-function overlapsOtherEntrant(teams:ExpectedTeam[],teamId:string,links:HistoryLink[]){
+function overlapsOtherEntrant(teams:ExpectedTeam[],teamId:string,links:Pick<HistoryLink,'providerPlayerId'>[]){
  return teams.some(other=>other.providerTeamId!==teamId&&other.players.some(p=>links.some(r=>r.providerPlayerId===p.providerPlayerId)));
 }
 export class RosterCatalogueService{
@@ -35,9 +38,62 @@ export class RosterCatalogueService{
   private readonly sharedOwnerRoles?:SharedOwnerRoles,private readonly direct?:GeneralLineups){this.repository=new RosterCatalogueRepository(db);}
  /** Shared cached registry refresh for descriptive cards; no match or identity writes. */
  async refreshRegistry(){return this.source('registry');}
+ async inbox(owner:string){
+   if(!this.direct)throw new GeneralError(false);
+   const [rows,options]=await Promise.all([this.direct.pendingTeams(),this.upcoming.tournaments()]);
+   const waiting=new Set<string>(),issues=[];
+   let pendingChecks=0;
+   for(const row of rows){
+     if(row.failure||!row.checked||!row.providerTeamId){waiting.add(row.tournamentId);continue;}
+     if(row.changed){pendingChecks++;continue;}
+     if(row.status==='ready')continue;
+     const option=options.find(t=>t.id===row.tournamentId);
+     issues.push({tournamentId:row.tournamentId,label:option?.label??'Этап '+row.tournamentId,
+       providerTeamId:row.providerTeamId,name:option?.opponents.find(t=>t.providerTeamId===row.providerTeamId)?.name??null,
+       checkedAt:row.checked.toISOString(),reasons:row.reasons??[]});
+   }
+   const missing=issues.filter(i=>!i.name);
+   if(missing.length){
+    // Display labels only. No provider lookup or identity resolution from a name.
+    const labels=await sql<{stage:string;team:string;name:string|null}>`
+      SELECT stage,team,coalesce(entrant->>'name',local.name,b.binding->>'teamName') AS name
+      FROM unnest(${missing.map(i=>i.tournamentId)}::text[],${missing.map(i=>i.providerTeamId)}::text[]) u(stage,team)
+      LEFT JOIN upcoming_source_cache c ON c.cache_key='tournament:'||stage
+      LEFT JOIN LATERAL jsonb_array_elements(CASE WHEN jsonb_typeof(c.payload->'data')='array'
+        THEN c.payload->'data' ELSE '[]'::jsonb END) entrant ON entrant->>'providerTeamId'=team
+      LEFT JOIN provider_team_catalogue p ON p.provider='pandascore' AND p.external_team_id=team::bigint
+      LEFT JOIN teams local ON local.id=p.team_id
+      LEFT JOIN LATERAL (SELECT binding FROM expected_roster_catalogue_bindings
+        WHERE owner_user_id=${owner}::uuid AND provider_team_id=team::bigint ORDER BY revision DESC LIMIT 1) b ON true`.execute(this.db);
+    for(const i of missing)i.name=labels.rows.find(r=>r.stage===i.tournamentId&&r.team===i.providerTeamId)?.name??null;
+   }
+   return InboxSchema.parse({checkedAt:new Date().toISOString(),activeStages:new Set(rows.map(r=>r.tournamentId)).size,
+     waitingStages:waiting.size,pendingChecks,issues});
+ }
+ private async tournamentSource(scope:TournamentTeam){
+   const cached=await this.upcoming.tournament(scope.tournamentId);
+   if(cached||!this.direct)return cached;
+   // An explicitly watched stage may not yet have a scheduled pairing.
+   const rows=await this.direct.pendingTeams();
+   return rows.some(r=>r.tournamentId===scope.tournamentId&&r.providerTeamId===scope.teamId&&!r.failure)
+     ?this.upcoming.cachedPreparationTournament(scope.tournamentId):null;
+ }
+ async openInboxTeam(owner:string,scope:TournamentTeam){
+   let roster=await this.tournamentSource(scope);
+   if(!roster)throw new RosterCatalogueError('source_unavailable');
+   if(roster.status!=='ready'&&!roster.refreshing&&!roster.retryAt)
+     roster=await this.upcoming.refreshTournamentForPreparation(scope.tournamentId);
+   const source=roster.snapshot,entrant=source?.data.find(t=>t.providerTeamId===scope.teamId);
+   if(!source||roster.status!=='ready'||!entrant)throw new RosterCatalogueError('source_changed');
+   const team=await this.prepareTournamentTeam(owner,scope,true);
+   if(team.rosterSha256!==source.source.payloadSha256)throw new RosterCatalogueError('source_changed');
+   const general=team.binding?await new LineupTemplateRepository(this.db).current(team.binding.teamId):null;
+   return InboxEditorSchema.parse({name:entrant.name,fetchedAt:source.source.fetchedAt,
+     team:{...team,generalRoleRevision:general?.revision??0}});
+ }
  private async context(scope:Scope){
   if(typeof scope!=='string'){
-   const rosters=await this.upcoming.tournament(scope.tournamentId);
+   const rosters=await this.tournamentSource(scope);
    if(!rosters?.snapshot)throw new RosterCatalogueError('source_unavailable');
    const team=rosters.snapshot.data.find(t=>t.providerTeamId===scope.teamId);
    if(!team)throw new RosterCatalogueError('invalid');
@@ -306,19 +362,26 @@ export class RosterCatalogueService{
    if(shared)return RosterCatalogueSearchResultSchema.parse(shared);
   }
   return RosterCatalogueSearchResultSchema.parse({items,source:'opendota',sourceEndpoint:observation.source.endpoint,fetchedAt:observation.source.fetchedAt,payloadSha256:observation.source.payloadSha256});}
- async apply(owner:string,matchId:Scope,request:RosterCatalogueApply,selectionBasis?:'previously_verified_player_links'){
+ async apply(owner:string,matchId:Scope,request:ReviewRequest,selectionBasis?:'previously_verified_player_links'){
   const {opponents}=await this.context(matchId);if(!opponents.some(t=>t.providerTeamId===request.providerTeamId))throw new RosterCatalogueError('invalid');
   // Serialize preparation across processes without holding a pooled connection during HTTP.
   const lease=await this.repository.prepareLease(owner,request.providerTeamId);
   try{return await this.applySelected(owner,matchId,request,lease,selectionBasis);}finally{await this.repository.releasePreparation(owner,request.providerTeamId,lease);}
  }
- private async applySelected(owner:string,matchId:Scope,request:RosterCatalogueApply,lease:string,selectionBasis?:'previously_verified_player_links'){
+ private async applySelected(owner:string,matchId:Scope,request:ReviewRequest,lease:string,selectionBasis?:'previously_verified_player_links'){
   let {tournamentId,opponents,rosters}=await this.context(matchId);const team=rosters?.snapshot?.data.find(t=>t.providerTeamId===request.providerTeamId);
   if(!opponents.some(t=>t.providerTeamId===request.providerTeamId)||!team||!request.players.every(p=>team.players.some(r=>r.providerPlayerId===p.providerPlayerId)))throw new RosterCatalogueError('invalid');
   const replay=await this.repository.replay(owner,request);if(replay)return replay;
   // Saving authorizes one bounded refresh of a stale roster; changed bytes still require owner review.
-  if(rosters?.status==='stale')rosters=await this.upcoming.tournament(tournamentId,true);
+  if(rosters?.status==='stale')rosters=await this.upcoming.refreshTournamentForPreparation(tournamentId);
   if(rosters?.status!=='ready'||rosters.snapshot?.source.payloadSha256!==request.rosterSha256)throw new RosterCatalogueError('source_changed');
+  if(request.review){
+   if(typeof matchId==='string'||matchId.teamId!==request.providerTeamId||request.review.tournamentId!==tournamentId||
+     overlapsOtherEntrant(rosters.snapshot.data,request.providerTeamId,request.players)||
+     new Set(team.players.map(p=>p.providerPlayerId)).size!==team.players.length)throw new RosterCatalogueError('conflict');
+   const current=await this.repository.latest(owner,request.providerTeamId,tournamentId);
+   if(current)throw new RosterCatalogueError('conflict');
+  }
   if(await this.repository.revision(owner,request.providerTeamId)!==request.expectedRevision)throw new RosterCatalogueError('conflict');
   const local=new PlayerCatalogueRepository(this.db);await local.checkLinks(owner,request);
   const localCards=await local.cards(request.players.flatMap(p=>p.localPlayerId?[p.localPlayerId]:[]));
@@ -348,6 +411,13 @@ export class RosterCatalogueService{
    return {...p,playerId:card?.localPlayerId??row!.playerId!,name:card?.name??row!.alias,proMaps:0,identityStatus:'verified' as const};});
   // This owner association supports current role hints only, never historical identity evidence.
   const persist=async(tx:Db)=>{
+   if(request.review){
+    if(await entrantOverlap(tx,owner,rosters!.snapshot!,request.providerTeamId,players))throw new RosterCatalogueError('conflict');
+    const binding=await new RosterCatalogueRepository(tx).latestSelection(owner,request.providerTeamId);
+    if(binding&&await new LineupTemplateRepository(tx).current(binding.teamId,{
+      tournamentId,providerTeamId:binding.providerTeamId,bindingRevision:binding.revision
+    }))throw new RosterCatalogueError('conflict');
+   }
    const roleRepo=new RoleProfileRepository(tx),old=await roleRepo.binding(owner,localTeam.id);
    const roleBinding={...old.binding,pandaTournamentId:tournamentId,pandaTeamId:request.providerTeamId,
     pandaPlayers:players.map(p=>({playerId:p.playerId,providerPlayerId:p.providerPlayerId}))};
@@ -362,7 +432,14 @@ export class RosterCatalogueService{
      ...(profiles.length?{profiles:profiles.map(p=>({accountId:p.source.endpoint.slice(9),fetchedAt:p.source.fetchedAt,payloadSha256:p.source.payloadSha256}))}:{}),
      team:reusedTeam?previousSource!:{provider:panda?'pandascore':'opendota',externalTeamId:request.teamId,fetchedAt:panda?rosters.snapshot!.source.fetchedAt:teamSource!.source.fetchedAt,
       payloadSha256:panda?request.rosterSha256:teamSource!.source.payloadSha256}}},team.players);
-   if(this.direct&&!selectionBasis)await this.direct.write(saved,request.requestId,request.sharedRevision);
+   if(request.review){
+    if(!saved.usable||saved.players.some(p=>p.identityStatus!=='verified'))throw new RosterCatalogueError('conflict');
+    const {roles,expectedRoleRevision}=request.review;
+    const lineup=saved.players.map(p=>({playerId:p.playerId,rolePos:roles.find(r=>r.providerPlayerId===p.providerPlayerId)!.rolePos}));
+    await new LineupTemplateRepository(tx).save(owner,saved.teamId,{requestId:request.requestId,
+      expectedRevision:expectedRoleRevision,confirmedByOwner:true,lineup});
+    if(this.direct)await this.direct.write(saved,request.requestId,request.sharedRevision,lineup,true);
+   }else if(this.direct&&!selectionBasis)await this.direct.write(saved,request.requestId,request.sharedRevision);
    return saved;
   };
   return this.db.isTransaction?persist(this.db):this.db.transaction().execute(persist);

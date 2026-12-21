@@ -76,6 +76,10 @@ export class UpcomingService{
     return this.load('tournament:'+id,refresh) as Promise<UpcomingRostersResponse>;
   }
   /** Internal worker boundary: an explicitly selected tournament need not have next-round pairs yet. */
+  cachedPreparationTournament(id:string):Promise<UpcomingRostersResponse>{
+    CatalogIdSchema.parse(id);
+    return this.load('tournament:'+id,false) as Promise<UpcomingRostersResponse>;
+  }
   refreshTournamentForPreparation(id:string):Promise<UpcomingRostersResponse>{
     CatalogIdSchema.parse(id);
     return this.load('tournament:'+id,true) as Promise<UpcomingRostersResponse>;

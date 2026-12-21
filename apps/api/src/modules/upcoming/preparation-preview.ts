@@ -21,6 +21,32 @@ export type PreparationPreviewResult={scope:PreparationScope;checkedAt:string;st
  basis:'owner_selection'|'verified_links'|null;teamId:string|null;selection:PreparationWrite['selection']|null;proofs:Proofs|null};
 export class PreparationPreviewError extends Error{constructor(readonly code:'owner_unavailable'){super(code);}}
 
+export async function entrantOverlap(tx:Db,ownerId:string,snapshot:Snapshot,team:string,
+ selected:readonly {providerPlayerId:string;playerId:string;accountId:string}[]){
+   const otherIds=[...new Set(snapshot.data.filter(t=>t.providerTeamId!==team).flatMap(t=>t.players.map(p=>p.providerPlayerId)))];
+   if(otherIds.some(id=>selected.some(p=>p.providerPlayerId===id)))return true;
+   if(otherIds.length){
+    // Same latest-link/legacy fallback as PlayerCatalogueRepository.link, batched for
+    // the whole opposing registration instead of one database round trip per player.
+    const overlap=(await sql<{found:boolean}>`WITH global_links AS (
+      SELECT DISTINCT ON(external_player_id) external_player_id::text AS provider_id,player_id::text AS player_id,account_id
+      FROM provider_player_links WHERE owner_user_id=${ownerId}::uuid AND external_player_id=ANY(${otherIds}::bigint[])
+      ORDER BY external_player_id,id DESC
+     ), current_bindings AS (
+      SELECT DISTINCT ON(provider_team_id) binding FROM expected_roster_catalogue_bindings
+      WHERE owner_user_id=${ownerId}::uuid ORDER BY provider_team_id,revision DESC
+     ), candidates AS (
+      SELECT * FROM global_links UNION ALL
+      SELECT p->>'providerPlayerId',p->>'playerId',p->>'accountId' FROM current_bindings c
+      CROSS JOIN LATERAL jsonb_array_elements(c.binding->'players') p
+      WHERE p->>'providerPlayerId'=ANY(${otherIds}::text[]) AND NOT EXISTS(SELECT 1 FROM global_links g WHERE g.provider_id=p->>'providerPlayerId')
+     ) SELECT EXISTS(SELECT 1 FROM candidates WHERE account_id=ANY(${selected.map(p=>p.accountId)}::text[])
+       OR player_id=ANY(${selected.map(p=>p.playerId)}::text[])) AS found`.execute(tx)).rows[0]!;
+    return overlap.found;
+   }
+   return false;
+}
+
 /** Read-only preparation of current expected lineups. No network, owner writes, queueing or model use.
  * Output is a diagnostic bundle, never an authorization to apply it later without revalidation. */
 export class PreparationPreview{
@@ -115,27 +141,7 @@ export class PreparationPreview{
     const identity=resolveIdentity(evidence,p.accountId,null);
     if(identity.status!=='verified'||identity.playerId!==p.playerId)return stop(identity.status==='conflict'?'identity_conflict':'identity_unverified');
    }
-   const otherIds=[...new Set(snapshot.data.filter(t=>t.providerTeamId!==scope.providerTeamId).flatMap(t=>t.players.map(p=>p.providerPlayerId)))];
-   if(otherIds.some(id=>chosen.includes(id)))return stop('entrant_overlap');
-   if(otherIds.length){
-    // Same latest-link/legacy fallback as PlayerCatalogueRepository.link, batched for
-    // the whole opposing registration instead of one database round trip per player.
-    const overlap=(await sql<{found:boolean}>`WITH global_links AS (
-      SELECT DISTINCT ON(external_player_id) external_player_id::text AS provider_id,player_id::text AS player_id,account_id
-      FROM provider_player_links WHERE owner_user_id=${ownerId}::uuid AND external_player_id=ANY(${otherIds}::bigint[])
-      ORDER BY external_player_id,id DESC
-     ), current_bindings AS (
-      SELECT DISTINCT ON(provider_team_id) binding FROM expected_roster_catalogue_bindings
-      WHERE owner_user_id=${ownerId}::uuid ORDER BY provider_team_id,revision DESC
-     ), candidates AS (
-      SELECT * FROM global_links UNION ALL
-      SELECT p->>'providerPlayerId',p->>'playerId',p->>'accountId' FROM current_bindings c
-      CROSS JOIN LATERAL jsonb_array_elements(c.binding->'players') p
-      WHERE p->>'providerPlayerId'=ANY(${otherIds}::text[]) AND NOT EXISTS(SELECT 1 FROM global_links g WHERE g.provider_id=p->>'providerPlayerId')
-     ) SELECT EXISTS(SELECT 1 FROM candidates WHERE account_id=ANY(${selected.map(p=>p.accountId)}::text[])
-       OR player_id=ANY(${selected.map(p=>p.playerId)}::text[])) AS found`.execute(tx)).rows[0]!;
-    if(overlap.found)return stop('entrant_overlap');
-   }
+   if(await entrantOverlap(tx,ownerId,snapshot,scope.providerTeamId,selected))return stop('entrant_overlap');
    const mapped=(await sql<{team_id:string}>`SELECT team_id FROM provider_team_catalogue WHERE provider='pandascore' AND external_team_id=${scope.providerTeamId}`.execute(tx)).rows;
    const teamId=saved?.teamId??(mapped.length===1?mapped[0]!.team_id:null);
    if(!teamId)return stop('organization_unresolved');

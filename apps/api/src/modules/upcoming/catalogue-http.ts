@@ -5,14 +5,24 @@ import {CatalogIdSchema,ConfirmTournamentOrganizationSchema,SelectTournamentOrga
 import {RosterCatalogueError,RoleProfileQueryError} from '@dota/db';
 import {RosterCatalogueService} from './catalogue-service.js';
 import {GeneralError} from '../lineup-sync/general.js';
+import {LineupTemplateError} from '../catalog/lineup-templates-repository.js';
+import {CombinedReviewSchema} from './inbox-contract.js';
 import {archiveRosterSha,reviewedOrganizationStages,reviewedStageOrganization} from './reviewed-stage-organizations.js';
 import type {HistoryRefreshService} from '../history/service.js';
 const TournamentPreparationRequestSchema=TournamentTeamPrepareRequestSchema.extend({prepareHistory:z.literal(true).optional()});
 export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalogueService,history:HistoryRefreshService){
+ app.get('/api/v1/upcoming/preparation-inbox',async(req,reply)=>{
+  if(req.ownerSession?.role!=='owner')return reply.code(403).send({error:{code:'OWNER_REQUIRED'}});
+  try{return await service.inbox(req.ownerSession.owner.id);}
+  catch(e){
+   if(!(e instanceof GeneralError))throw e;
+   return reply.code(503).send({error:{code:'INBOX_UNAVAILABLE',requestId:req.id,message:'Список проверок на VPS сейчас недоступен.'}});
+  }
+ });
  app.get('/api/v1/upcoming/reviewed-organization-stages',async req=>reviewedOrganizationStages(
   req.ownerSession!.role==='owner'?await service.repository.activeStageDecisions(req.ownerSession!.owner.id):[]));
  const common=['search','apply','prepare'] as const;
- for(const tournament of [false,true])for(const action of tournament?[...common,'confirm-organization','select-organization','reset-organization','map-organizations','apply-stage-organization','apply-archived-organization','reset-stage-organization'] as const:['state',...common] as const){
+ for(const tournament of [false,true])for(const action of tournament?[...common,'review-five','save-five','confirm-organization','select-organization','reset-organization','map-organizations','apply-stage-organization','apply-archived-organization','reset-stage-organization'] as const:['state',...common] as const){
   const base=tournament?'/api/v1/upcoming/tournaments/:id/teams/:teamId/catalogue':'/api/v1/upcoming/:id/catalogue';
   app.route<{Params:{id:string;teamId?:string}}>({method:action==='state'?'GET':'POST',
   url:base+(action==='state'?'':'/'+action),config:{rateLimit:{max:action==='prepare'&&tournament?120:60,timeWindow:'1 minute'}},handler:async(req,reply)=>{
@@ -20,6 +30,15 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
     const scope=tournament?{tournamentId:id,teamId:CatalogIdSchema.parse(req.params.teamId)}:id;
     const owner=req.ownerSession!.owner.id;
     if(action==='state')return await service.state(owner,id);
+    if(action==='review-five'&&typeof scope!=='string'){
+     z.object({}).strict().parse(req.body);
+     return await service.openInboxTeam(owner,scope);
+    }
+    if(action==='save-five'&&typeof scope!=='string'){
+     const {catalogue,...review}=CombinedReviewSchema.parse(req.body);
+     if(catalogue.providerTeamId!==scope.teamId)throw new RosterCatalogueError('invalid');
+     return await service.apply(owner,scope,{...catalogue,review:{...review,tournamentId:id}});
+    }
     if(action==='apply-archived-organization'&&typeof scope!=='string'){
      const body=ApplyStageOrganizationSchema.omit({rosterSha256:true}).parse(req.body);
      const rosterSha=archiveRosterSha(scope.tournamentId),proof=reviewedStageOrganization(scope.tournamentId,scope.teamId);
@@ -77,6 +96,8 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
     if(action==='search'){const q=RosterCatalogueSearchSchema.parse(req.body);return await service.search(scope,q.kind,q.query);}
     return await service.apply(owner,scope,RosterCatalogueApplySchema.parse(req.body));
    }catch(e){
+    if(e instanceof LineupTemplateError)return reply.code(409).send({error:{code:'LINEUP_CHANGED',requestId:req.id,
+      message:'Роли или состав изменились. Перечитайте заявку и проверьте выбор.'}});
     if(e instanceof GeneralError)return reply.code(e.conflict?409:503).send({error:{code:e.conflict?'SHARED_LINEUP_CONFLICT':'SHARED_LINEUP_UNAVAILABLE',requestId:req.id,
      message:e.conflict?'Общая пятёрка уже изменилась. Перечитайте состав и проверьте аккаунты.':'Нет подтверждения от VPS. Повторите запрос после восстановления связи.'}});
     const code=e instanceof RosterCatalogueError?e.code:e instanceof RoleProfileQueryError?'conflict':e instanceof z.ZodError?'invalid':null;

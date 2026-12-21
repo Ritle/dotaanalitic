@@ -1,4 +1,5 @@
 import {z} from 'zod';
+import {createHash} from 'node:crypto';
 import {CatalogIdSchema,Steam32Schema,type RosterCatalogueBinding} from '@dota/contracts';
 import {RosterCatalogueRepository,sql,type Db} from '@dota/db';
 import type {LineupTemplateWrite} from '../catalog/lineup-templates-contract.js';
@@ -58,6 +59,23 @@ export class GeneralLineups{
   private expires=0;
   constructor(private readonly remote:Remote){}
 
+  async pendingTeams(){
+    return this.remote(async db=>{
+      // A stage can lose entrants between snapshots. Exclude rows from earlier attempts.
+      const {rows}=await sql`SELECT s.stage::text AS "tournamentId",s.failure,s.attempted_at AS attempted,
+        w.provider_team_id::text AS "providerTeamId",w.checked_at AS checked,w.reasons,
+        w.status,coalesce(w.general_revision,0)<>coalesce(g.revision,0) AS changed
+        FROM preparation_authority.stage_scope s
+        LEFT JOIN preparation_authority.worker_results w ON w.stage=s.stage AND w.checked_at>=s.attempted_at
+        LEFT JOIN preparation_authority.current_general_lineups g ON g.provider_team_id=w.provider_team_id
+        WHERE s.watch_until>now() ORDER BY s.stage,w.provider_team_id`.execute(db);
+      return z.array(z.object({tournamentId:CatalogIdSchema,providerTeamId:CatalogIdSchema.nullable(),
+        attempted:z.date().nullable(),failure:z.string().nullable(),checked:z.date().nullable(),
+        status:z.enum(['review','ready','unavailable']).nullable(),reasons:z.array(z.string()).nullable(),
+        changed:z.boolean()})).parse(rows);
+    }).catch(()=>{throw new GeneralError(false);});
+  }
+
   async current(team:string,fresh=false){
     // Share a single tunnel across concurrent team cards. Editors can bypass the short page cache.
     if(!this.pending||Date.now()>=this.expires||fresh&&this.expires!==Infinity){
@@ -74,7 +92,7 @@ export class GeneralLineups{
     return (await this.pending).find(r=>r.provider_team_id===team);
   }
 
-  async write(binding:Local,requestId:string,expected:number|undefined,roles?:LineupTemplateWrite['lineup']){
+  async write(binding:Local,requestId:string,expected:number|undefined,roles?:LineupTemplateWrite['lineup'],replaceFive=false){
     if(expected===undefined||!binding.usable||binding.players.some(p=>p.identityStatus!=='verified'))
       throw new GeneralError(true);
     const players=binding.players.map(({accountId,providerPlayerId,playerId})=>{
@@ -84,10 +102,22 @@ export class GeneralLineups{
     });
     try{
       return await this.remote(async db=>{
-        const result=await sql<{revision:number}>`SELECT preparation_authority.save_general_lineup(
-          ${binding.providerTeamId}::bigint,${expected}::int,${requestId}::uuid,
-          ${roles?'roles':'accounts'},${JSON.stringify(players)}::jsonb) AS revision`.execute(db);
-        return result.rows[0]!.revision;
+        const save=async(tx:Db,revision:number,id:string,action:string,rows:Pair[])=>
+          (await sql<{revision:number}>`SELECT preparation_authority.save_general_lineup(
+            ${binding.providerTeamId}::bigint,${revision}::int,${id}::uuid,
+            ${action},${JSON.stringify(rows)}::jsonb) AS revision`.execute(tx)).rows[0]!.revision;
+        if(!replaceFive||!roles)return save(db,expected,requestId,roles?'roles':'accounts',players);
+        // Migration 108 requires an accounts revision before roles when replacing the five.
+        // Both writes are invisible until commit and have stable, separate retry keys.
+        const token=createHash('sha256').update('lineup-accounts:'+requestId).digest('hex').slice(0,32);
+        return db.transaction().execute(async tx=>{
+          const revision=expected===0?0:await save(tx,expected,token,'accounts',players.map(({providerPlayerId,accountId})=>({providerPlayerId,accountId})));
+          const saved=await save(tx,revision,requestId,'roles',players);
+          const current=await new GeneralLineups(fn=>fn(tx)).current(binding.providerTeamId);
+          if(current?.revision!==saved||!current.lineup?.every(p=>players.some(v=>samePair(p,v)&&'role' in v&&p.role===v.role)))
+            throw new Error('general_lineup_conflict');
+          return saved;
+        });
       });
     }catch(error){
       throw new GeneralError(error instanceof Error&&error.message==='general_lineup_conflict');

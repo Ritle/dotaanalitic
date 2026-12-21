@@ -252,6 +252,7 @@ function historyFinished(id:string){
 <template>
  <main class="shell"><RouterLink to="/">← Личный кабинет</RouterLink>
   <h1>Составы турниров</h1>
+  <p v-if="owner"><RouterLink to="/preparation">Подготовка команд · только нерешённые вопросы →</RouterLink></p>
   <p>Выберите турнир. Сервис проверит заявки всех участников и подставит сохранённые аккаунты в предстоящие встречи.</p>
   <ReviewedOrganizationStages/>
   <details v-if="owner" @toggle="($event.target as HTMLDetailsElement).open && loadQualifiers()">

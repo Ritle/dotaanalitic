@@ -37,7 +37,9 @@ export async function readCatalog<T>(path: string, schema: {parse(value:unknown)
     if(response.status===409)throw new CatalogRequestError(409,'Роли или заявка уже изменились. Ручные назначения остались в форме. Обновите составы. Перечитайте шаблон и подтвердите выбор заново.','LINEUP_TEMPLATE_CONFLICT');
     if(response.status===400)throw new CatalogRequestError(400,'Выберите пять разных игроков и роли 1–5.');
   }
-  if (!response.ok && /^upcoming\/(?:\d+|tournaments\/\d+\/teams\/\d+)\/catalogue(?:\/(?:apply|prepare|search))?$/.test(path)) {
+  if(!response.ok&&path.endsWith('/save-five')&&response.status===503)
+    throw new CatalogRequestError(503,'Сохранение не подтверждено. Повторите отправку без изменения формы.');
+  if (!response.ok && /^upcoming\/(?:\d+|tournaments\/\d+\/teams\/\d+)\/catalogue(?:\/(?:apply|prepare|search|review-five|save-five))?$/.test(path)) {
     // Only known application codes select local copy; never echo provider text/HTML.
     const parsed=CatalogueErrorCodeSchema.safeParse(await response.json().catch(()=>null));
     const code=parsed.success?parsed.data.error.code:undefined;
