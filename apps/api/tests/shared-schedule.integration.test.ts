@@ -2,7 +2,7 @@ import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {afterEach,beforeEach,expect,test,vi} from 'vitest';
 import {collectSharedSchedulePage,configuredScheduleAuthority,PandaScoreQuotaRepository,readSharedSchedulePage,
-  readSharedExtraPage,readSharedRosters,sql} from '@dota/db';
+  readSharedExtraPage,readSharedRosters,resolveSharedPreparation,sql} from '@dota/db';
 import {schedulePageEndpoint} from '@dota/contracts';
 import {UpcomingService} from '../src/modules/upcoming/service.js';
 import {testDatabase} from '../../../tests/helpers/postgres.js';
@@ -108,10 +108,74 @@ test('superseded, failed, expired and mismatched sources cannot become a fresh s
   expect(fetcher).toHaveBeenCalledTimes(1);
 },60000);
 
-test('pre-113 server falls back to the quota-controlled roster endpoint without a local quota',async()=>{
-  await sql`DROP VIEW preparation_authority.current_snapshots`.execute(server.db);
+test('two operators on a worker miss share one quota slot per key and the original expiry',async()=>{
+  const other=await testDatabase();
+  try{
+    const fetcher=vi.fn(async(url:URL)=>{
+      await new Promise(resolve=>setTimeout(resolve,150));
+      return Response.json(url.pathname.endsWith('/rosters')?{type:'Team',rosters:[]}:[]);
+    });
+    const pcs=[operator,other].map(pc=>new UpcomingService(pc.db,token,fetcher,undefined,server.url));
+    const rosters=await Promise.all(pcs.map(pc=>pc.refreshTournamentForPreparation('701')));
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    for(const result of rosters){
+      expect(result).toMatchObject({status:'ready',snapshot:{data:[]}});
+      expect(result.snapshot).toEqual(rosters[0]!.snapshot);
+      expect(Date.parse(result.expiresAt!)).toBe(Date.parse(result.snapshot!.source.fetchedAt)+300000);
+    }
+    await sql`UPDATE pandascore_request_quota SET next_request_at='-infinity'`.execute(server.db);
+    const schedule=await pcs[0]!.schedule(true,2);
+    expect(schedule.status).toBe('ready');
+    const reader=new UpcomingService(other.db,undefined,fetcher,undefined,server.url);
+    expect(await reader.schedule(true,2)).toMatchObject({status:'ready',snapshot:schedule.snapshot,expiresAt:schedule.expiresAt});
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect((await sql`SELECT requests_used FROM pandascore_request_quota`.execute(server.db)).rows).toEqual([{requests_used:2}]);
+    expect((await sql`SELECT cache_key FROM preparation_authority.current_requests ORDER BY cache_key`.execute(server.db)).rows)
+      .toEqual([{cache_key:'page:2'},{cache_key:'tournament:701'}]);
+    expect((await sql`SELECT * FROM preparation_authority.current_snapshots`.execute(server.db)).rows).toEqual([]);
+  }finally{await other.close();}
+},90000);
+
+test('request cache rejects invalid publications, prefers newer worker data and refreshes expired entries',async()=>{
+  const load=vi.fn(async()=>extraPage(2,60000));
+  for(const snapshot of [extraPage(3),extraPage(2,310000),extraPage(2,-60000),
+    {...extraPage(2),source:{...extraPage(2).source,adapterVersion:token}}]){
+    const once=vi.fn(async()=>snapshot);
+    await expect(resolveSharedPreparation(server.db,2,once,token)).rejects.toThrow();
+    expect(once).toHaveBeenCalledTimes(1);
+  }
+  expect((await sql`SELECT * FROM preparation_authority.request_cache`.execute(server.db)).rows).toHaveLength(0);
+  const first=await resolveSharedPreparation(server.db,2,load,token);
+  await storePage(2,extraPage(2,90000));
+  expect(await resolveSharedPreparation(server.db,2,load,token)).toEqual(first);
+  const newer=extraPage(2,15000);
+  await storePage(2,newer);
+  expect(await resolveSharedPreparation(server.db,2,load,token)).toEqual(newer);
+  expect(load).toHaveBeenCalledTimes(1);
+  await sql`UPDATE preparation_authority.request_cache SET fetched_at=fetched_at-interval '6 minutes',
+    recorded_at=recorded_at-interval '6 minutes',cache_key='page:4'`.execute(server.db);
+  const replacement=extraPage(4);
+  expect(await resolveSharedPreparation(server.db,4,async()=>replacement,token)).toEqual(replacement);
+  expect((await sql`SELECT cache_key FROM preparation_authority.request_cache`.execute(server.db)).rows).toEqual([{cache_key:'page:4'}]);
+  const roster={source:{...page(90000).source,endpoint:'/tournaments/701/rosters'},data:[]};
+  await resolveSharedPreparation(server.db,'701',async()=>roster,token);
+  await storeRoster(60000);
+  await sql`UPDATE preparation_authority.worker_stages SET failure='invalid_roster'`.execute(server.db);
+  expect((await sql`SELECT * FROM preparation_authority.current_requests WHERE cache_key='tournament:701'`.execute(server.db)).rows).toEqual([]);
+  const fresh={...roster,source:{...roster.source,fetchedAt:new Date().toISOString()}};
+  expect(await resolveSharedPreparation(server.db,'701',async()=>fresh,token)).toEqual(fresh);
+},60000);
+
+test.each([112,113])('server %i keeps the old shared read and quota-controlled fallback',async version=>{
+  await sql`DROP VIEW preparation_authority.current_requests`.execute(server.db);
+  if(version===112)await sql`DROP VIEW preparation_authority.current_snapshots`.execute(server.db);
   const fetcher=vi.fn(async()=>Response.json({type:'Team',rosters:[]}));
   const service=new UpcomingService(operator.db,token,fetcher,undefined,server.url);
+  if(version===113){
+    const snapshot=extraPage(2);
+    await storePage(2,snapshot);
+    expect(await service.schedule(true,2)).toMatchObject({status:'ready',snapshot});
+  }
   expect(await service.refreshTournamentForPreparation('701')).toMatchObject({status:'ready',snapshot:{data:[]}});
   expect(fetcher).toHaveBeenCalledTimes(1);
   expect((await sql`SELECT requests_used FROM pandascore_request_quota`.execute(server.db)).rows).toEqual([{requests_used:1}]);

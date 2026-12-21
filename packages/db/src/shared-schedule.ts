@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {CatalogIdSchema, RostersCacheDataSchema, ScheduleCacheDataSchema, SchedulePageCacheDataSchema,
   scheduleFreshnessReason, schedulePageEndpoint} from '@dota/contracts';
-import {createDatabase, isApplicationConnection, sql, type Db} from './index.js';
+import {createDatabase, isApplicationConnection, sql, type Db, type Executor} from './index.js';
 
 export function configuredScheduleAuthority(db:Db) {
   if(!isApplicationConnection(db)||process.env.VITEST||process.env.NODE_ENV==='test')return undefined;
@@ -31,25 +31,36 @@ export async function readSharedSchedulePage(db:Db) {
 
 // Optional during a rolling upgrade. A missing view or denied access uses the
 // existing provider path, which must still obtain a slot at the shared authority.
-async function preparationSnapshot(db:Db,key:string,endpoint:string) {
+class RequestCacheNotInstalled extends Error {}
+async function preparationSnapshot(db:Executor,key:string,endpoint:string,includeRequests=false) {
+  const receipts=includeRequests?sql`(SELECT cache_key,fetched_at,recorded_at,body,digest FROM preparation_authority.current_snapshots
+    UNION ALL SELECT cache_key,fetched_at,recorded_at,body,digest FROM preparation_authority.current_requests)`:
+    sql`preparation_authority.current_snapshots`;
   type Receipt={body:string;digest:string;fetched:string;checked:string};
   let row:Receipt|undefined;
   try{
     [row]=(await sql<Receipt>`SELECT body,digest,
       to_char(fetched_at AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') AS fetched,
       to_char(statement_timestamp() AT TIME ZONE 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') AS checked
-      FROM preparation_authority.current_snapshots
+      FROM ${receipts} AS receipts
       WHERE cache_key=${key} AND fetched_at<=recorded_at AND recorded_at<=statement_timestamp()
-        AND fetched_at=date_trunc('milliseconds',fetched_at)`.execute(db)).rows;
+        AND fetched_at=date_trunc('milliseconds',fetched_at)
+      ORDER BY fetched_at DESC,recorded_at DESC LIMIT 1`.execute(db)).rows;
   }catch(error){
-    if(error instanceof Error&&'code' in error&&['42P01','3F000','42501'].includes(String(error.code)))return null;
+    if(error instanceof Error&&'code' in error&&['42P01','3F000','42501'].includes(String(error.code))){
+      if(includeRequests)throw new RequestCacheNotInstalled();
+      return null;
+    }
     throw error;
   }
   if(!row||scheduleFreshnessReason(row.fetched,row.checked))return null;
   if(createHash('sha256').update(row.body).digest('hex')!==row.digest)throw Error('invalid_preparation_digest');
-  const raw:unknown=JSON.parse(row.body);
+  return parsePreparation(JSON.parse(row.body),key,endpoint,row.fetched);
+}
+
+function parsePreparation(raw:unknown,key:string,endpoint:string,fetched?:string) {
   const check=(source:{endpoint:string;fetchedAt:string})=>{
-    if(source.endpoint!==endpoint||source.fetchedAt!==row.fetched)throw Error('wrong_preparation_source');
+    if(source.endpoint!==endpoint||(fetched!==undefined&&source.fetchedAt!==fetched))throw Error('wrong_preparation_source');
   };
   if(key.startsWith('page:')){
     const snapshot=SchedulePageCacheDataSchema.parse(raw);
@@ -75,6 +86,35 @@ export function readSharedExtraPage(db:Db,page:number) {
 export function readSharedRosters(db:Db,stage:string) {
   CatalogIdSchema.parse(stage);
   return preparationSnapshot(db,'tournament:'+stage,'/tournaments/'+stage+'/rosters');
+}
+
+// Each PC has a local lease. Serialize only equal keys across PCs, then use a
+// fresh READ COMMITTED statement to see a previous holder's committed response.
+export async function resolveSharedPreparation(db:Db,target:number|string,load:()=>Promise<unknown>,token?:string) {
+  if(target===1)throw Error('invalid_extra_page');
+  const key=typeof target==='number'?'page:'+target:'tournament:'+CatalogIdSchema.parse(target);
+  const endpoint=typeof target==='number'?schedulePageEndpoint(target):'/tournaments/'+target+'/rosters';
+  const fetchSnapshot=async()=>{
+    const snapshot=parsePreparation(await load(),key,endpoint);
+    if(token&&JSON.stringify(snapshot).includes(token.trim()))throw Error('credential_echo');
+    return snapshot;
+  };
+  try{
+    return await db.transaction().setIsolationLevel('read committed').execute(async tx=>{
+      await sql`SET LOCAL lock_timeout='15s'`.execute(tx);
+      await sql`SELECT pg_advisory_xact_lock(hashtextextended(${'preparation-request:'+key},0))`.execute(tx);
+      const cached=await preparationSnapshot(tx,key,endpoint,true);
+      if(cached)return cached;
+      const snapshot=await fetchSnapshot();
+      await sql`SELECT preparation_authority.cache_request(${key},${JSON.stringify(snapshot)})`.execute(tx);
+      return snapshot;
+    });
+  }catch(error){
+    // Only a missing read surface before fetching can use the legacy path.
+    // A provider or publication failure must never trigger a second request.
+    if(!(error instanceof RequestCacheNotInstalled))throw error;
+    return await preparationSnapshot(db,key,endpoint)??fetchSnapshot();
+  }
 }
 
 // The transaction owns the polling slot through the bounded HTTP request. The quota

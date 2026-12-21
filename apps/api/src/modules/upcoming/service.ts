@@ -1,5 +1,5 @@
 import {ScheduleCacheRepository,SchedulePageRepository,PandaScoreQuotaRepository,configuredScheduleAuthority,
-  withScheduleAuthority,readSharedSchedulePage,readSharedExtraPage,readSharedRosters,type Db} from '@dota/db';
+  withScheduleAuthority,readSharedSchedulePage,resolveSharedPreparation,type Db} from '@dota/db';
 import type {LiveScheduleService} from '../live/service.js';
 import {PandaScoreClient,PandaScoreError,DurablePandaScoreBudget} from '@dota/ingestion';
 import {ScheduleCacheDataSchema,RostersCacheDataSchema,UpcomingScheduleResponseSchema,UpcomingRostersResponseSchema,
@@ -90,10 +90,11 @@ export class UpcomingService{
     if(refresh&&configured){
       const lease=await this.pages.claim(page);
       if(lease)try{
-        const shared=this.authorityUrl?await withScheduleAuthority(this.authorityUrl,db=>readSharedExtraPage(db,page)):null;
-        const observation=shared??await this.provider().getUpcomingMatches(page);
+        const load=()=>this.provider().getUpcomingMatches(page);
+        const observation=this.authorityUrl?await withScheduleAuthority(this.authorityUrl,
+          db=>resolveSharedPreparation(db,page,load,this.token)):await load();
         if(this.token&&JSON.stringify(observation).includes(this.token.trim()))throw Error('credential_echo');
-        await this.pages.publish(page,lease,observation,!!shared);
+        await this.pages.publish(page,lease,observation,!!this.authorityUrl);
       }catch(e){await this.pages.fail(page,lease,e instanceof PandaScoreError?e.retryAfterMs??60000:60000);}
     }
     const row=await this.pages.read(page),snapshot=this.validPage(row.payload,page,row.now),refreshing=row.lease_until!==null;
@@ -115,12 +116,12 @@ export class UpcomingService{
       if(lease){
         try{
           const stage=key.slice('tournament:'.length);
-          const shared=sharedUrl?await withScheduleAuthority(sharedUrl,db=>key==='schedule'
-            ?readSharedSchedulePage(db):readSharedRosters(db,stage)):null;
-          const observation=shared??await (key==='schedule'?this.provider().getUpcomingMatches():this.provider().getTournamentRosters(stage));
+          const load=()=>key==='schedule'?this.provider().getUpcomingMatches():this.provider().getTournamentRosters(stage);
+          const observation=sharedUrl?await withScheduleAuthority<unknown>(sharedUrl,db=>key==='schedule'
+            ?readSharedSchedulePage(db):resolveSharedPreparation(db,stage,load,this.token)):await load();
           const data=schema.parse(observation);
           if(this.token&&JSON.stringify(data).includes(this.token.trim()))throw new Error('credential_echo');
-          await this.cache.publish(key,lease,data,true,!!shared);
+          await this.cache.publish(key,lease,data,true,!!sharedUrl);
         }catch(e){await this.cache.fail(key,lease,e instanceof PandaScoreError?e.retryAfterMs??60000:60000);}
       }
     }

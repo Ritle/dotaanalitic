@@ -1,5 +1,31 @@
 # Personal VPS deployment / emergency runbook
 
+## Общий кэш запросов 114
+
+После решения владельца установите [миграцию 114](../packages/db/migrations/114_preparation_request_cache.sql)
+на VPS с версией 113. Поместите её и [установщик](../tools/preparation/vps/install-request-cache.sql)
+с переводами строк LF в один каталог, доступный на чтение пользователю
+`postgres`. Из этого каталога выполните команды.
+
+```bash
+set -euo pipefail
+sha256sum -c - <<'SUMS'
+16eca4bb9e7ccaaa7849c2d6630f367dedbf40055bfbb37e98b6c4dc2fc70047  114_preparation_request_cache.sql
+4d425fd12d230bf530b412497dcaba98dad07c54691cc86b164bbf18cab9c2b0  install-request-cache.sql
+SUMS
+checksum=$(sha256sum 114_preparation_request_cache.sql | cut -d' ' -f1)
+sudo -u postgres psql -X -v ON_ERROR_STOP=1 -v checksum="$checksum" -d dota_operations_stage -f install-request-cache.sql
+```
+
+Установщик проверяет предыдущую версию и выдаёт только `dota_operations_sync`
+чтение `current_requests` и вызов `cache_request(text,text)`. У ролей реестра
+остаётся чтение снимков 113. Доступ к таблице кэша всем трём ролям закрыт.
+На ПК с обновлёнными пакетами БД и API проверьте один этап без свежего снимка
+сборщика при пустом локальном кэше. Запросите обновление сначала на ПК1,
+затем на ПК2 в пределах пяти минут. Сравните `fetchedAt`, `expiresAt` и хеш
+ответа. Сверьте расход квоты с учётом параллельных обращений сборщика.
+При проблеме верните предыдущий API версии 113. Таблицу и миграцию сохраните.
+
 ## Общие снимки расписания и заявок
 
 Для S2-01 подготовлены [113_preparation_snapshots.sql](../packages/db/migrations/113_preparation_snapshots.sql)
