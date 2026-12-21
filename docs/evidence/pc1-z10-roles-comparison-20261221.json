@@ -1,0 +1,339 @@
+{
+  "format": "pc1-z10-expected-roles-comparison-v1",
+  "checkedAt": "2026-12-21T01:16:37.140Z",
+  "baseCommit": "e106e2f9",
+  "matchId": "1872349",
+  "scope": "expected_current_lineups_descriptive_only",
+  "ownerTemplatesChanged": false,
+  "rolesPersisted": false,
+  "modelActivated": false,
+  "forecastSaved": false,
+  "teams": [
+    {
+      "teamId": "49",
+      "providerTeamId": "135854",
+      "bindingRevision": 1,
+      "ownerTemplateRevision": 1,
+      "players": [
+        {
+          "playerId": "58",
+          "accountId": "1657135701",
+          "name": "nesfeer",
+          "expectedRole": 1,
+          "roleEvidence": "history_fallback",
+          "historyRoleMaps": 5
+        },
+        {
+          "playerId": "388",
+          "accountId": "170809075",
+          "name": "pale",
+          "expectedRole": 2,
+          "roleEvidence": "unknown",
+          "historyRoleMaps": 0
+        },
+        {
+          "playerId": "173",
+          "accountId": "117514269",
+          "name": "laise",
+          "expectedRole": 3,
+          "roleEvidence": "unknown",
+          "historyRoleMaps": 0
+        },
+        {
+          "playerId": "53",
+          "accountId": "847851833",
+          "name": "raregods",
+          "expectedRole": 4,
+          "roleEvidence": "history_fallback",
+          "historyRoleMaps": 5
+        },
+        {
+          "playerId": "44",
+          "accountId": "185059559",
+          "name": "Till The End",
+          "expectedRole": 5,
+          "roleEvidence": "history_fallback",
+          "historyRoleMaps": 5
+        }
+      ]
+    },
+    {
+      "teamId": "2184",
+      "providerTeamId": "137540",
+      "bindingRevision": 1,
+      "ownerTemplateRevision": 0,
+      "players": [
+        {
+          "playerId": "211",
+          "accountId": "450454900",
+          "name": "Kiseki`",
+          "expectedRole": 1,
+          "roleEvidence": "history_fallback",
+          "historyRoleMaps": 15
+        },
+        {
+          "playerId": "209",
+          "accountId": "164047347",
+          "name": "86",
+          "expectedRole": 2,
+          "roleEvidence": "history_fallback",
+          "historyRoleMaps": 15
+        },
+        {
+          "playerId": "212",
+          "accountId": "892486081",
+          "name": "kae",
+          "expectedRole": 3,
+          "roleEvidence": "history_fallback",
+          "historyRoleMaps": 15
+        },
+        {
+          "playerId": "210",
+          "accountId": "188351504",
+          "name": "Aidar",
+          "expectedRole": 4,
+          "roleEvidence": "history_fallback",
+          "historyRoleMaps": 15
+        },
+        {
+          "playerId": "213",
+          "accountId": "480210721",
+          "name": "inori",
+          "expectedRole": 5,
+          "roleEvidence": "history_fallback",
+          "historyRoleMaps": 15
+        }
+      ]
+    }
+  ],
+  "externalRoleChecks": [
+    {
+      "playerId": "388",
+      "rolePos": 2,
+      "url": "https://zum.gg/en/dota2/pros/170809075",
+      "access": "search_index",
+      "note": "Numeric account profile identifies Mid; corroborated by Liquipedia Passion UA former roster position 2."
+    },
+    {
+      "playerId": "173",
+      "rolePos": 3,
+      "url": "https://stats.ru.spectral.gg/lrg2/?league=dreamleague_d2s5&mod=regions-region1021-participants",
+      "access": "search_index",
+      "note": "Numeric account 117514269, role predominately Core Offlane; corroborated by Liquipedia Inner Circle former roster position 3."
+    }
+  ],
+  "externalEvidenceLimit": "Search index/profile evidence supports expected scenario roles only; no official future attendance or historical role fact is asserted. Direct profile opens were unavailable.",
+  "historyWindow": {
+    "checkedAt": "2026-12-21T01:16:03.980Z",
+    "readOnly": true,
+    "fromAt": "2026-09-22T01:15:22.434Z",
+    "cutoffAt": "2026-12-21T01:15:22.434Z",
+    "accounts": [
+      {
+        "account_id": "117514269",
+        "pro_maps": 40,
+        "first_at": "2024-12-24T21:51:23.000Z",
+        "last_at": "2026-07-12T13:19:01.000Z",
+        "in_window": 0
+      },
+      {
+        "account_id": "170809075",
+        "pro_maps": 19,
+        "first_at": "2026-01-16T18:00:27.000Z",
+        "last_at": "2026-08-10T13:26:27.000Z",
+        "in_window": 0
+      }
+    ]
+  },
+  "comparisons": {
+    "days90": {
+      "fromAt": "2026-09-22T01:16:34.185Z",
+      "cutoffAt": "2026-12-21T01:16:34.185Z",
+      "status": "ready",
+      "filters": {
+        "patchId": null,
+        "leagueId": null
+      },
+      "teams": [
+        {
+          "teamId": "49",
+          "exactFiveMaps": 0,
+          "exactFiveWinRate": null,
+          "players": [
+            {
+              "playerId": "58",
+              "rolePos": 1,
+              "nRaw": 5,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "388",
+              "rolePos": 2,
+              "nRaw": 0,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "173",
+              "rolePos": 3,
+              "nRaw": 0,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "53",
+              "rolePos": 4,
+              "nRaw": 5,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "44",
+              "rolePos": 5,
+              "nRaw": 5,
+              "identityStatus": "verified"
+            }
+          ]
+        },
+        {
+          "teamId": "2184",
+          "exactFiveMaps": 15,
+          "exactFiveWinRate": 0.3333333333333333,
+          "players": [
+            {
+              "playerId": "211",
+              "rolePos": 1,
+              "nRaw": 15,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "209",
+              "rolePos": 2,
+              "nRaw": 25,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "212",
+              "rolePos": 3,
+              "nRaw": 15,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "210",
+              "rolePos": 4,
+              "nRaw": 15,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "213",
+              "rolePos": 5,
+              "nRaw": 17,
+              "identityStatus": "verified"
+            }
+          ]
+        }
+      ]
+    },
+    "days365": {
+      "fromAt": "2025-12-21T01:16:00.000Z",
+      "cutoffAt": "2026-12-21T01:16:00.000Z",
+      "status": "ready",
+      "filters": {
+        "patchId": null,
+        "leagueId": null
+      },
+      "teams": [
+        {
+          "teamId": "49",
+          "exactFiveMaps": 0,
+          "exactFiveWinRate": null,
+          "players": [
+            {
+              "playerId": "58",
+              "rolePos": 1,
+              "nRaw": 45,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "388",
+              "rolePos": 2,
+              "nRaw": 19,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "173",
+              "rolePos": 3,
+              "nRaw": 25,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "53",
+              "rolePos": 4,
+              "nRaw": 23,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "44",
+              "rolePos": 5,
+              "nRaw": 46,
+              "identityStatus": "verified"
+            }
+          ]
+        },
+        {
+          "teamId": "2184",
+          "exactFiveMaps": 23,
+          "exactFiveWinRate": 0.34782608695652173,
+          "players": [
+            {
+              "playerId": "211",
+              "rolePos": 1,
+              "nRaw": 31,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "209",
+              "rolePos": 2,
+              "nRaw": 41,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "212",
+              "rolePos": 3,
+              "nRaw": 29,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "210",
+              "rolePos": 4,
+              "nRaw": 31,
+              "identityStatus": "verified"
+            },
+            {
+              "playerId": "213",
+              "rolePos": 5,
+              "nRaw": 30,
+              "identityStatus": "verified"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ui": {
+    "browser": "Microsoft Edge via Playwright",
+    "realApi": true,
+    "sourceResponsesMocked": false,
+    "errors": [],
+    "blockedMutations": [],
+    "posts": [
+      "/api/v1/auth/login",
+      "/api/v1/teams/compare",
+      "/api/v1/teams/compare"
+    ],
+    "templatesUnchanged": true
+  },
+  "remaining": [
+    "Upcoming confirmation writes the global owner template, not tournament-specific role assignments.",
+    "No recent local pro maps for niche/laise in the 90-day comparison; broader history exists.",
+    "BO3 runtime model gate remains separate; descriptive comparison does not activate forecasting."
+  ],
+  "nextTask": "Add tournament-specific role confirmation and reuse without replacing the general owner template, including revision checks and VPS synchronization."
+}
