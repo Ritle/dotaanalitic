@@ -1,0 +1,211 @@
+{
+    "format":  "pc1-review-pc2-lineup-peer-v1",
+    "checkedAt":  "2026-12-21T02:04:07.580Z",
+    "baseCommit":  "daa05142",
+    "result":  "changes_required",
+    "archive":  {
+                    "name":  "PC1-LineupPeer-r1.zip",
+                    "sha256":  "295de41ec5f3714ce93668594160031d2456ccebe0024f3938fb72b86097200a",
+                    "bytes":  18875,
+                    "files":  [
+                                  {
+                                      "path":  "pc1.config.example.json",
+                                      "bytes":  562,
+                                      "sha256":  "fb1492016ce68718cd9c0459db6fea87fd424bd25883f7a51810344e8d00d9c1"
+                                  },
+                                  {
+                                      "path":  "README-PC1.md",
+                                      "bytes":  5402,
+                                      "sha256":  "459a04bebee900fdf6c510b61cce9603d82bd50dfba301ca6f6a4a4704b6d5e4"
+                                  },
+                                  {
+                                      "path":  "scripts/lineup-peer/apply.mjs",
+                                      "bytes":  8872,
+                                      "sha256":  "185d4911692c3dfbfe1593acc5c2c60ad9b4d09e6a8c3a5aa211fc2a729ec4bd"
+                                  },
+                                  {
+                                      "path":  "scripts/lineup-peer/decisions.mjs",
+                                      "bytes":  5763,
+                                      "sha256":  "c4f7c8a83f5aefd35467271dfec7cf8ddb5ad3e41fb36af7d7dd817e62eb7f4d"
+                                  },
+                                  {
+                                      "path":  "scripts/lineup-peer/exchange.mjs",
+                                      "bytes":  7096,
+                                      "sha256":  "ba516f9388e4c9c047a661e6b0909ec5b66dd68cc310e7ea210060bc7ba02be9"
+                                  },
+                                  {
+                                      "path":  "scripts/lineup-peer/run.mjs",
+                                      "bytes":  9264,
+                                      "sha256":  "508a1ea3b3f6808675825acb5b50970422e126a10c03bd947c14f87769ac6913"
+                                  },
+                                  {
+                                      "path":  "scripts/lineup-peer/schedule.ps1",
+                                      "bytes":  1732,
+                                      "sha256":  "39d6d1150604fcca6678568d4ccc3aef2b86197b2b34d8cce01ae88199d6a21f"
+                                  },
+                                  {
+                                      "path":  "scripts/lineup-peer/verify.mjs",
+                                      "bytes":  7409,
+                                      "sha256":  "bc0451fef7769ece1b17118f09446bcba29a8246e5e5d704ffdf396d6b8bb72c"
+                                  }
+                              ]
+                },
+    "handoff":  {
+                    "name":  "pc2-to-pc1-lineup-peer-sync-20261221-r1.json",
+                    "sha256":  "a05ff2fa14ad931a67a8e013f833f8d3432e96b0855b02536eab0b02e5666dfb"
+                },
+    "tests":  {
+                  "bundled":  {
+                                  "passed":  4,
+                                  "failed":  0
+                              },
+                  "addedCompatibility":  {
+                                             "passed":  0,
+                                             "failed":  3,
+                                             "observations":  [
+                                                                  {
+                                                                      "generalFirst":  true,
+                                                                      "generalRevisionBefore":  1,
+                                                                      "scopedRevision":  2,
+                                                                      "attemptedNextGlobalRevision":  3,
+                                                                      "error":  "role_changed",
+                                                                      "generalRevisionAfter":  1,
+                                                                      "scopedUnchanged":  true
+                                                                  },
+                                                                  {
+                                                                      "generalFirst":  false,
+                                                                      "generalRevisionBefore":  0,
+                                                                      "scopedRevision":  1,
+                                                                      "attemptedNextGlobalRevision":  2,
+                                                                      "error":  "role_changed",
+                                                                      "generalRevisionAfter":  0,
+                                                                      "scopedUnchanged":  true
+                                                                  },
+                                                                  {
+                                                                      "case":  "parallel_peer_and_scoped_save",
+                                                                      "outcomes":  [
+                                                                                       {
+                                                                                           "ok":  true
+                                                                                       },
+                                                                                       {
+                                                                                           "ok":  false,
+                                                                                           "code":  "40P01",
+                                                                                           "message":  "deadlock detected"
+                                                                                       }
+                                                                                   ]
+                                                                  }
+                                                              ]
+                                         },
+                  "database":  "isolated PostgreSQL 55534; synthetic records only",
+                  "fullProductRegression":  "not_repeated_no_runtime_code_change"
+              },
+    "readonlyPlan":  {
+                         "checkedAt":  "2026-12-21T02:02:15.014Z",
+                         "apply":  false,
+                         "code":  "unmodified_pc2_archive",
+                         "writes":  0,
+                         "countsBefore":  {
+                                              "roles":  35,
+                                              "bindings":  38,
+                                              "links":  180
+                                          },
+                         "countsAfter":  {
+                                             "roles":  35,
+                                             "bindings":  38,
+                                             "links":  180
+                                         },
+                         "decisionsFromPackageOnly":  true,
+                         "decisionsApprovedForApplication":  false,
+                         "counts":  {
+                                        "same":  27,
+                                        "import":  7,
+                                        "linked":  1
+                                    },
+                         "scoped":  [
+                                        0,
+                                        0
+                                    ],
+                         "standalone":  [
+                                            0,
+                                            0
+                                        ],
+                         "teams":  [
+                                       {
+                                           "id":  "137540",
+                                           "name":  "Team Spirit Academy",
+                                           "status":  "import"
+                                       },
+                                       {
+                                           "id":  "137885",
+                                           "name":  "PlayTime",
+                                           "status":  "linked"
+                                       },
+                                       {
+                                           "id":  "1654",
+                                           "name":  "OG",
+                                           "status":  "import"
+                                       },
+                                       {
+                                           "id":  "129880",
+                                           "name":  "Monaspa",
+                                           "status":  "import"
+                                       },
+                                       {
+                                           "id":  "138442",
+                                           "name":  "MODUS",
+                                           "status":  "import"
+                                       },
+                                       {
+                                           "id":  "139124",
+                                           "name":  "Team Synapse",
+                                           "status":  "import"
+                                       },
+                                       {
+                                           "id":  "139432",
+                                           "name":  "Astra Invicta",
+                                           "status":  "import"
+                                       },
+                                       {
+                                           "id":  "139664",
+                                           "name":  "Legends Gaming",
+                                           "status":  "import"
+                                       }
+                                   ]
+                     },
+    "findings":  [
+                     {
+                         "id":  "P1-ROLE-REVISION",
+                         "file":  "scripts/lineup-peer/apply.mjs",
+                         "line":  131,
+                         "result":  "reproduced"
+                     },
+                     {
+                         "id":  "P1-LOCK-ORDER",
+                         "file":  "scripts/lineup-peer/apply.mjs",
+                         "lines":  [
+                                       82,
+                                       93
+                                   ],
+                         "result":  "reproduced_40P01"
+                     },
+                     {
+                         "id":  "P2-CONSOLE-WINDOW",
+                         "file":  "scripts/lineup-peer/schedule.ps1",
+                         "lines":  [
+                                       16,
+                                       18,
+                                       19
+                                   ],
+                         "result":  "static_review_only",
+                         "reference":  "https://learn.microsoft.com/powershell/module/scheduledtasks/new-scheduledtasksettingsset#-hidden"
+                     }
+                 ],
+    "deployed":  false,
+    "timerInstalled":  false,
+    "productionSyncRun":  false,
+    "productionRoleWrites":  0,
+    "reproduction":  {
+                         "path":  "tests/review/lineup-peer-compat.mjs",
+                         "sha256":  "03543eb8b1b64fd820980088c5ddb84ad578325f0d23e7f75718ddf2dbafbed6"
+                     }
+}
