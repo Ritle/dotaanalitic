@@ -70,8 +70,7 @@ export async function version(db:Db){
 }
 
 export async function collect(db:Db):Promise<Item[]>{
-  return db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
-    await sql`SET TRANSACTION READ ONLY`.execute(tx);
+  const read=async(tx:Db):Promise<Item[]>=>{
     const owners=(await sql<{id:string}>`SELECT id FROM app_users WHERE is_active AND account_role='owner'`.execute(tx)).rows;
     if(owners.length!==1)throw new Error('owner_unavailable');
     const owner=owners[0]!.id,repo=new RosterCatalogueRepository(tx);
@@ -89,7 +88,7 @@ export async function collect(db:Db):Promise<Item[]>{
         accountsInRoleOrder:roles.map(r=>people.find(p=>p.playerId===r.playerId)?.accountIds[0])});
     }
     for(const {team,stage} of keys){
-      const b=await repo.latest(owner,team,stage??undefined)??(stage?await repo.latest(owner,team):null);
+      const b=await repo.latestSelection(owner,team,stage??undefined)??(stage?await repo.latestSelection(owner,team):null);
       if(!b||b.providerTeamId!==team||b.source.tournamentId&&b.source.tournamentId!==stage)throw new Error('binding_changed');
       const scope={tournamentId:stage,providerTeamId:team,bindingRevision:b.revision};
       const filter=stage?sql`request->'scope'=${JSON.stringify(scope)}::jsonb`:sql`request->'scope' IS NULL`;
@@ -123,5 +122,10 @@ export async function collect(db:Db):Promise<Item[]>{
       items.push({teamId:t.team_id,openDotaTeamId:t.opendota_team_id,roleRevision:t.revision,separateRoles:await ownerRoles(t)});
     }
     return items;
+  };
+  if(db.isTransaction)return read(db);
+  return db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
+    await sql`SET TRANSACTION READ ONLY`.execute(tx);
+    return read(tx);
   });
 }
