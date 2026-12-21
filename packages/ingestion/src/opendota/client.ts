@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
+import {roleProjectionEndpoint,RoleProjectionSchema} from './role-projection.js';
 import { EvaluationDiscoveryRowsSchema } from '@dota/contracts';
 import { MatchSchema, MatchSourceSchema, HeroesSchema, LeaguesSchema, PlayerSchema, ProMatchesSchema, ProPlayersSchema, ProviderIdSchema, TeamPlayersSchema, TeamMatchesSchema, TeamSchema } from './schemas.js';
 
@@ -103,6 +104,9 @@ export class OpenDotaClient {
   get requestsUsed() { return this.used; }
   get requestStats() { return { attempts: this.used, httpStatuses: { ...this.httpStatuses }, transportErrors: { ...this.transportErrors } }; }
   getProMatches() { return this.request('/proMatches', ProMatchesSchema); }
+  getProRoleProjection(teamId:string,mapIds:readonly string[],cutoffAt:string){
+    return this.request(roleProjectionEndpoint(teamId,mapIds,cutoffAt),RoleProjectionSchema);
+  }
   /** Descriptive discovery only. No scores, winners or post-game metrics cross the boundary. */
   getProHistoryIndex(accounts:readonly string[],cutoffAt:string) {
     const ids=z.array(z.string().regex(/^[1-9]\d{0,9}$/).refine(id=>BigInt(id)<=4294967295n)).min(1).max(50).parse(accounts);

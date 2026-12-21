@@ -1,6 +1,8 @@
 import {test,expect} from 'vitest';
 import {cycle} from '../../../tools/preparation/vps/cycle.mjs';
 import {refreshHistory} from '../../../tools/preparation/vps/history.mjs';
+import {roleTrial} from '../../../tools/preparation/vps/history-fill/roles.mjs';
+import {sample} from '../../../tests/fixtures/preparation-role-projection.mjs';
 import {discover,pageLimit} from '../../../tools/preparation/vps/discovery.mjs';
 import {readFile} from 'node:fs/promises';
 import {createDatabase} from '@dota/db';
@@ -173,6 +175,53 @@ test('VPS cycle verifies all entrants before pairing, reuses receipts and protec
   expect((await sql`SELECT * FROM upcoming_source_observations`.execute(db)).rows).toHaveLength(0);
  }finally{await f.close();}
 },90000);
+
+test('outcome-free trial protects stale evidence, saves one proof, respects owner and general roles',async()=>{
+ const f=await fixture(false),db=f.db;
+ try{
+  const snapshot=await seedSchedule(db);
+  const authority=new PreparationAuthority(db);
+  const load=async()=>({...snapshot,source:{...snapshot.source,fetchedAt:new Date().toISOString()}});
+  const attempt=async(newer:number)=>{
+   const data=sample({newer});
+   await sql`UPDATE preparation_authority.worker_stages SET next_at=now()`.execute(db);
+   return cycle(db,load,roleTrial(data.request,data.receipt()));
+  };
+  expect(await attempt(0)).toMatchObject({ready:0,reasons:{roles_missing:1}});
+  await sql`DELETE FROM bo3_watch.rosters`.execute(db);
+  await sql`INSERT INTO preparation_authority.history_coverage(accounts,checked_at,exact_maps,usable_maps,stable,report)
+    SELECT accounts,now(),1,0,false,'{}' FROM preparation_authority.history_demand`.execute(db);
+  expect(await attempt(0)).toMatchObject({ready:0,saved:0});
+  await sql`UPDATE preparation_authority.history_coverage SET exact_maps=0`.execute(db);
+  expect(await attempt(25)).toMatchObject({ready:0,saved:0,reasons:{roles_missing:1}});
+  expect(await authority.current(f.owner,scope)).toBeNull();
+  const data=sample();
+  const trial=roleTrial(data.request,data.receipt());
+  const repeat=async()=>{
+   await sql`UPDATE preparation_authority.worker_stages SET next_at=now()`.execute(db);
+   return cycle(db,load,trial);
+  };
+  expect(await repeat()).toMatchObject({ready:1,saved:1});
+  expect(await repeat()).toMatchObject({ready:1,saved:0});
+  const current=await authority.current(f.owner,scope);
+  expect(current).toMatchObject({origin:'automatic',revision:1,selection:{policyVersion:'opendota-relative-lane-roles-v1'}});
+  expect(current!.selection.players.map(p=>p.rolePos)).toEqual([1,2,3,4,5]);
+  const receipts=(await sql<{evidence_text:string}>`SELECT evidence_text FROM preparation_authority.validation_receipts`.execute(db)).rows;
+  expect(receipts).toHaveLength(1);
+  expect(receipts[0]!.evidence_text).not.toMatch(/radiant_win|gold_per_min|duration/);
+  const proof=JSON.parse(receipts[0]!.evidence_text).proofs;
+  expect(proof.roles.sides).toHaveLength(3);
+  expect(proof.roleSource.payloadSha256).toBe(data.receipt().source.payloadSha256);
+  const roles=players.map(p=>({providerPlayerId:p.providerPlayerId,accountId:p.accountId,role:6-p.rolePos}));
+  await sql`SELECT preparation_authority.save_general_lineup(700,0,${randomUUID()},'roles',${JSON.stringify(roles)})`.execute(db);
+  expect(await repeat()).toMatchObject({ready:1,saved:1});
+  const general=await authority.current(f.owner,scope);
+  expect(general!.selection.players.map(p=>p.rolePos)).toEqual([5,4,3,2,1]);
+  await authority.owner(f.owner,{...input(2),selection:general!.selection});
+  expect(await repeat()).toMatchObject({ready:0,saved:0,reasons:{manual_protected:1}});
+  expect((await authority.current(f.owner,scope))?.origin).toBe('owner');
+ }finally{await f.close();}
+});
 
 test('VPS history consumes one subscription per five and uses only consistent same-side evidence on fresh validation',async()=>{
  const f=await fixture(false),db=f.db;

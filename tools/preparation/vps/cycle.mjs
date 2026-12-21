@@ -38,7 +38,7 @@ async function claim(tx){
   return next;
 }
 
-async function prepareTeam(tx,owner,scope,id){
+async function prepareTeam(tx,owner,scope,id,roleTrial){
   const team=scope.providerTeamId;
   // Same serialization point as migration 108. A competing edit either wins
   // before the snapshot or invalidates it through its newer general revision.
@@ -52,7 +52,7 @@ async function prepareTeam(tx,owner,scope,id){
   if(current?.origin==='owner'){
     status='review';reasons=['manual_protected'];
   }else{
-    const inferred=await archiveRoles(tx,preview);
+    const inferred=(await archiveRoles(tx,preview))??(await roleTrial?.(tx,scope,preview));
     if(inferred){
       ({selection,proofs}=inferred);
       status='ready';reasons=[];
@@ -87,7 +87,11 @@ async function prepareTeam(tx,owner,scope,id){
   return {status,changed,reasons};
 }
 
-export async function cycle(db,load){
+export async function cycle(db,load,roleTrial){
+  if(roleTrial){
+    const [target]=(await sql`SELECT current_database() AS name`.execute(db)).rows;
+    if(!/^codex_ingest_[a-f0-9]{12}$/.test(target.name))throw Error('role_trial_requires_test_database');
+  }
   const task=await db.transaction().execute(claim);
   if(task.status)return task;
   const {stage,attempted_at,shared}=task;
@@ -128,7 +132,7 @@ export async function cycle(db,load){
     const report={status:'completed',stage,origin,teams:snapshot.data.length,ready:0,review:0,unavailable:0,saved:0,reasons:{}};
     const ids=snapshot.data.map(t=>t.providerTeamId).sort();
     for(const providerTeamId of ids){
-      const team=await prepareTeam(tx,actors[0].id,{tournamentId:stage,providerTeamId},receipt.id);
+      const team=await prepareTeam(tx,actors[0].id,{tournamentId:stage,providerTeamId},receipt.id,roleTrial);
       report[team.status]++;
       if(team.changed)report.saved++;
       for(const reason of team.reasons)report.reasons[reason]=(report.reasons[reason]??0)+1;

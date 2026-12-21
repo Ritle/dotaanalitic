@@ -18,15 +18,24 @@ export function stableFivePositions(evidence:readonly ReadonlyMap<string,{rolePo
 }
 /** An intentionally conservative 2-1-2 heuristic; never a confirmed professional position. */
 export function estimateLaneRoles(players:readonly RoleLaneRow[],base:0|128):Map<number,number>{
+  return estimateByFarm(players,base,p=>p.gpm);
+}
+
+/** Lower ordinal is higher farm within the same lane. Absolute income is unavailable. */
+export function estimateProjectedRoles(players:readonly (Omit<RoleLaneRow,'gpm'>&{farmOrder:1|2|null})[],base:0|128){
+  return estimateByFarm(players,base,p=>p.farmOrder===1?2:p.farmOrder===2?1:null);
+}
+
+function estimateByFarm<T extends Omit<RoleLaneRow,'gpm'>>(players:readonly T[],base:0|128,value:(p:T)=>number|null){
   const side=players.filter(p=>p.playerSlot>=base&&p.playerSlot<=base+4);
   if(side.length!==5||new Set(side.map(p=>p.playerSlot)).size!==5||new Set(side.map(p=>p.accountId)).size!==5)return new Map();
   const safe=side.filter(p=>p.laneRole===1),mid=side.filter(p=>p.laneRole===2),off=side.filter(p=>p.laneRole===3);
   if(safe.length!==2||mid.length!==1||off.length!==2)return new Map();
   const result=new Map<number,number>([[mid[0]!.playerSlot,2]]);
   for(const [pair,core,support] of [[safe,1,5],[off,3,4]] as const){
-    const [a,b]=pair;
-    if(a!.gpm===null||b!.gpm===null||a!.gpm!<=0||b!.gpm!<=0||a!.gpm===b!.gpm)continue;
-    result.set(a!.playerSlot,a!.gpm!>b!.gpm!?core:support);result.set(b!.playerSlot,a!.gpm!>b!.gpm!?support:core);
+    const [a,b]=pair,first=value(a!),second=value(b!);
+    if(first===null||second===null||first<=0||second<=0||first===second)continue;
+    result.set(a!.playerSlot,first>second?core:support);result.set(b!.playerSlot,first>second?support:core);
   }
   return result;
 }

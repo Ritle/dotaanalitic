@@ -1,0 +1,20 @@
+{
+  "format": "role-projection-replay-v1",
+  "inputSha256": "1b294c7a25644bda945c7fb350340d8148fde99f821d323e24754eaccc18d8fc",
+  "checkedAt": "2026-12-21T19:00:28.535Z",
+  "maps": 5,
+  "firstRank": 26,
+  "lastRank": 30,
+  "recent": 0,
+  "complete": 4,
+  "usable": 0,
+  "stable": false,
+  "provenance": {
+    "cutoffAt": "2026-12-21T19:00:22.215Z",
+    "fetchedAt": "2026-12-21T19:00:28.535Z",
+    "indexSha256": "e34b03f3ce8a2a17164b0925fc323bfbcc5be856d39f917ac52751eae61a7b68",
+    "payloadSha256": "a5099686a3f7c9c703625dd897ca625a717c732218629449f9af456367dc00b5",
+    "querySha256": "59ebf15f78ef1deadb41df85496c6169a880f5edb3aa38a85adcf999b9f5b068",
+    "provider": "opendota"
+  }
+}
