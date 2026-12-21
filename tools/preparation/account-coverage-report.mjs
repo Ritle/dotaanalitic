@@ -1,0 +1,90 @@
+import {readFileSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+import {createDatabase,RoleProfileRepository,sql} from '../../packages/db/dist/index.js';
+import {readSharedCatalogue,SharedCatalogueSearch} from '../../apps/api/dist/modules/upcoming/shared-catalogue.js';
+import {withRegistry} from '../../apps/api/dist/modules/lineup-sync/transport.js';
+import {RosterCatalogueService,liveCatalogueProvider} from '../../apps/api/dist/modules/upcoming/catalogue-service.js';
+import {coverage,registryHints,sharedHints} from './account-coverage.mjs';
+
+async function localSnapshot(db,search){
+  return db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
+    await sql`SET TRANSACTION READ ONLY`.execute(tx);
+    const players=(await sql`SELECT p.id,p.nickname,ARRAY(
+      SELECT alias FROM player_alias_history a WHERE a.player_id=p.id
+        AND observed_at<=now() AND (known_at IS NULL OR known_at<=now())
+    ) aliases FROM players p WHERE p.created_at<=now()`.execute(tx)).rows;
+    const identities=await new RoleProfileRepository(tx).identities(players.map(p=>p.id));
+    const verified=new Map(identities.filter(i=>i.identityStatus==='verified').map(i=>[i.playerId,i.accountIds[0]]));
+    const profiles=players.filter(p=>verified.has(p.id)).map(p=>({
+      account:verified.get(p.id),names:[p.nickname,...p.aliases]
+    }));
+    const claims=(await sql`WITH owner AS (SELECT id FROM app_users WHERE is_active AND account_role='owner'),
+      direct AS (SELECT DISTINCT ON(external_player_id) external_player_id::text AS id,account_id AS account
+        FROM provider_player_links pl WHERE owner_user_id=(SELECT id FROM owner)
+        ORDER BY external_player_id,pl.id DESC),
+      legacy AS (SELECT DISTINCT ON(provider_team_id) binding FROM expected_roster_catalogue_bindings
+        WHERE owner_user_id=(SELECT id FROM owner) ORDER BY provider_team_id,revision DESC)
+      SELECT * FROM direct UNION SELECT p->>'providerPlayerId',p->>'accountId'
+        FROM legacy CROSS JOIN LATERAL jsonb_array_elements(binding->'players') p
+        WHERE NOT EXISTS (SELECT FROM direct WHERE id=p->>'providerPlayerId')`.execute(tx)).rows;
+    const lookups=search?await cachedSearch(tx,search):undefined;
+    return {profiles,claims,lookups};
+  });
+}
+
+// Exercise the compiled preparation search without calling prepareTournamentTeam,
+// which can save previously verified lineups. No network fallback inside this transaction.
+async function cachedSearch(tx,{rows,shared,registry}){
+  const service=new RosterCatalogueService(tx,undefined,()=>{throw Error('cache_miss');},
+    undefined,new SharedCatalogueSearch(async()=>shared));
+  const cached=await service.refreshRegistry();
+  if(cached.source.payloadSha256!==registry.source.payloadSha256)throw Error('registry_changed');
+  const lookups=new Map();
+  for(const {players} of rows)for(const p of players){
+    if(p.links!==0||!p.name?.trim()||lookups.has(p.id))continue;
+    const result=await service.players(p.name,false,true);
+    if(result.warning==='source_unavailable')throw Error('search_unavailable');
+    lookups.set(p.id,result.items.map(item=>item.id));
+  }
+  return lookups;
+}
+
+export async function audit({capturedAt,rows,reserved},compare=false){
+  const at=new Date(capturedAt).toISOString();
+  if(typeof capturedAt!=='string'||!Array.isArray(rows)||!Array.isArray(reserved)||rows.some(r=>
+    !/^[a-f0-9]{64}$/.test(r.sha256)||!(Date.parse(r.fetchedAt)<=Date.parse(at))))throw Error('invalid_snapshot');
+  coverage(rows,{},reserved);
+  const db=createDatabase(process.env.DATABASE_URL);
+  try{
+    const shared=await withRegistry(process.env.RESEARCH_DATABASE_URL,process.env.LINEUP_SYNC_SSH_DIR,readSharedCatalogue);
+    if(!shared)throw Error('missing_shared_catalogue');
+    const registry=await new RosterCatalogueService(db,undefined,liveCatalogueProvider(process.env.DATABASE_URL)).refreshRegistry();
+    const local=await localSnapshot(db,compare?{rows,shared,registry}:null);
+    const now=new Date().toISOString();
+    const sources={local:local.profiles,shared:sharedHints(shared.data),openDota:registryHints(registry,now)};
+    const missing=new Set(rows.flatMap(r=>r.players.filter(p=>p.links===0).map(p=>p.id)));
+    const localIds=new Set(local.claims.filter(c=>missing.has(c.id)).map(c=>c.id));
+    const times=rows.map(r=>new Date(r.fetchedAt).toISOString()).sort();
+    const peer=shared.data.players.flatMap(p=>p.observations.filter(o=>o.origin==='pc2').map(o=>o.recordedAt)).sort();
+    return {
+      format:'preparation-account-coverage-v1',checkedAt:now,
+      rosters:{capturedAt:at,oldest:times[0]??null,newest:times.at(-1)??null,
+        stages:new Set(rows.map(r=>r.stage)).size,receipts:new Set(rows.map(r=>r.sha256)).size},
+      local:{profiles:sources.local.length,linkedProviderIds:localIds.size},
+      shared:{profiles:sources.shared.length,publishedAt:shared.publishedAt,sha256:shared.sha256,
+        newestPC2Observation:peer.at(-1)??null},
+      openDota:{profiles:sources.openDota.length,fetchedAt:registry.source.fetchedAt,sha256:registry.source.payloadSha256},
+      ...coverage(rows,sources,[...reserved,...local.claims.map(c=>c.account)],local.lookups)
+    };
+  }finally{await db.destroy();}
+}
+
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
+  try{
+    const input=JSON.parse(readFileSync(0,'utf8'));
+    console.log(JSON.stringify(await audit(input,process.argv.includes('--compare-search')),null,2));
+  }catch{
+    console.error('Не удалось сверить заявки. Проверьте выгрузку, подключение к БД и доступность каталогов.');
+    process.exitCode=1;
+  }
+}
