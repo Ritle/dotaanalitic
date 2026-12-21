@@ -55,6 +55,10 @@ DO $$ BEGIN
    ON preparation_authority.decisions TO dota_preparation_reader;
   GRANT SELECT(owner_id,tournament_id,provider_team_id,revision)
    ON preparation_authority.heads TO dota_preparation_reader;
+  IF to_regclass('preparation_authority.pc1_general_templates') IS NOT NULL THEN
+   GRANT SELECT(owner_id,provider_team_id,binding_revision,bound_at,role_revision,roles_confirmed_at,accounts,lineup)
+    ON preparation_authority.pc1_general_templates TO dota_preparation_reader;
+  END IF;
  END IF;
 END $$;
 -- Membership must be explicitly assumed, never inherited by ordinary operator sessions.

@@ -9,6 +9,7 @@ import {testDatabase} from '../../../tests/helpers/postgres';
 import {LineupTemplateRepository} from '../src/modules/catalog/lineup-templates-repository';
 import {capturePreparationMigration,planPreparationMigration,preparationMigrationAccess} from '../src/modules/upcoming/preparation-migration';
 import {runLocalRestoreDrill} from '../../../scripts/lib/local-restore-drill.mjs';
+import {importOwnerHistorySql,ownerSourceDigest,ownerArchiveDigest} from '../../../tools/preparation/owner-history.mjs';
 const root=fileURLToPath(new URL('../../../',import.meta.url)),scope={tournamentId:'77',providerTeamId:'700'};
 async function fixture(base:number,reverse=false){
  const temp=await testDatabase(),db=temp.db,owner=randomUUID(),teamId=String(base);
@@ -31,6 +32,36 @@ async function fixture(base:number,reverse=false){
  return {...temp,owner,players,teamId};
 }
 const capture=(f:Awaited<ReturnType<typeof fixture>>)=>capturePreparationMigration(f.db,f.owner);
+test('PC1 history is pinned, repeatable and isolated from tournament decisions',async()=>{
+ const f=await fixture(500),db=f.db;
+ try{
+  const digest=async(query:string)=>(await sql.raw<{digest:string}>(query).execute(db)).rows[0]!.digest;
+  const transfer=(sha:string)=>db.transaction().execute(async tx=>{
+   await sql.raw(importOwnerHistorySql(sha)).execute(tx);
+  });
+  const read=async()=>(await sql`SELECT * FROM preparation_authority.pc1_general_templates`.execute(db)).rows;
+  const first=await digest(ownerSourceDigest);
+  await transfer(first);
+  await transfer(first);
+  expect(await digest(ownerArchiveDigest)).toBe(first);
+  expect(await read()).toMatchObject([{provider_team_id:'700',role_revision:1,
+   lineup:f.players.map(p=>({accountId:p.accountId,providerPlayerId:p.providerPlayerId,role:p.rolePos}))}]);
+  const repo=new LineupTemplateRepository(db);
+  const lineup=f.players.map(p=>({playerId:p.playerId,rolePos:6-p.rolePos}));
+  await repo.save(f.owner,f.teamId,{requestId:randomUUID(),confirmedByOwner:true,expectedRevision:0,lineup,scope:{...scope,bindingRevision:1}});
+  expect(await digest(ownerSourceDigest)).toBe(first);
+  await sql`INSERT INTO players(id,nickname) VALUES(599,'Synthetic replacement')`.execute(db);
+  lineup[0]!.playerId='599';
+  await repo.save(f.owner,f.teamId,{requestId:randomUUID(),confirmedByOwner:true,expectedRevision:1,lineup});
+  await expect(transfer(first)).rejects.toThrow('owner_history_source_changed');
+  expect(await digest(ownerArchiveDigest)).toBe(first);
+  await transfer(await digest(ownerSourceDigest));
+  expect(await read()).toMatchObject([{provider_team_id:'700',role_revision:null,lineup:null}]);
+  expect((await sql`SELECT * FROM preparation_authority.pc1_owner_history`.execute(db)).rows).toHaveLength(3);
+  await expect(sql`DELETE FROM preparation_authority.pc1_owner_history`.execute(db)).rejects.toThrow();
+  expect((await sql`SELECT * FROM preparation_authority.decisions`.execute(db)).rows).toHaveLength(0);
+ }finally{await f.close();}
+},90000);
 test('migration snapshot needs no match-history grants while the ordinary catalogue still reads real counts',async()=>{
  const a=await fixture(500),role='prep_read_'+randomUUID().replaceAll('-','');
  let created=false;

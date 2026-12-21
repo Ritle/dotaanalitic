@@ -37,6 +37,8 @@ test('dedicated reader uses explicit SET ROLE, grants only required columns and 
    await expect(sql`SELECT id FROM app_users`.execute(limited)).rejects.toMatchObject({code:'42501'});
    await limited.connection().execute(async connection=>{
     await sql`SET ROLE dota_preparation_reader`.execute(connection);
+    expect((await sql`SELECT * FROM preparation_authority.pc1_general_templates`.execute(connection)).rows).toEqual([]);
+    await expect(sql`SELECT body FROM preparation_authority.pc1_owner_history`.execute(connection)).rejects.toMatchObject({code:'42501'});
     try{
      expect(await preparationMigrationAccess(connection)).toMatchObject({readable:true,missing:[]});
      expect(await capturePreparationMigration(connection,owner)).toMatchObject({ownerId:owner,items:[],schema:'installed'});
