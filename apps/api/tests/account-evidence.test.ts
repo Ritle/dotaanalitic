@@ -18,8 +18,25 @@ test('counts Steam32 on the matching side only, excludes all reviewed maps and d
  expect(report.league).toMatchObject({maps:2,teamMaps:2,status:'available'});
  expect(report.items).toEqual([
   {accountId:'201',teamMaps:2,otherLabel:0,proMaps:1},
-  {accountId:'100',teamMaps:0,otherLabel:2,proMaps:0},
+  {accountId:'100',teamMaps:0,otherLabel:2,proMaps:0,otherTeams:[
+   {teamId:'100',leagueId:'2',name:'Mock Team Academy',maps:2,mapId:'9002',side:'radiant',startedAt:'2026-12-21T11:00:00.000Z',provider:'opendota'}]},
   {accountId:'303',teamMaps:0,otherLabel:0,proMaps:0}]);
+});
+test('links the latest actual appearance for each team ID and tag, independently of order and side',()=>{
+ const latest=game('9003'),older=game('9008'),renamed=game('9004'),other=game('9005'),absent=game('9007');
+ latest.sides[0]!.side='dire';latest.sides[1]!.side='radiant';latest.sides.reverse();
+ older.startedAt='2026-12-19T13:00:00.000Z';
+ renamed.sides[0]!.name='Old Name';
+ other.sides[0]!.externalTeamId='101';
+ absent.sides[0]!.players[0]!.accountId='998';
+ const report=accountEvidence(['100'],'Another',list(latest,older,renamed,other,absent),[],'included',at);
+ expect(report.items[0]?.otherLabel).toBe(4);
+ expect(report.items[0]?.otherTeams).toHaveLength(3);
+ expect(report.items[0]?.otherTeams).toEqual(expect.arrayContaining([
+  expect.objectContaining({teamId:'100',name:'Mock Team Academy',maps:2,mapId:'9003',side:'dire'}),
+  expect.objectContaining({teamId:'100',name:'Old Name',maps:1,mapId:'9004'}),
+  expect.objectContaining({teamId:'101',name:'Mock Team Academy',maps:1,mapId:'9005'})
+ ]));
 });
 test('a missing league or team is not zero matches for the player',()=>{
  for(const [source,status] of [[undefined,'unavailable'],[null,'no_maps'],[list(game('9010')),'no_team']] as const){

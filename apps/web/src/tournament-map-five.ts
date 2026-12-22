@@ -1,4 +1,14 @@
 import type {RosterCatalogueCandidate,TournamentMapAccount,TournamentReviewList} from '@dota/contracts';
+import type {AccountReviewTarget} from '../../api/src/modules/upcoming/account-evidence-contract';
+
+// The league cache can change between viewing the candidate and opening the map.
+export function reviewTargetAvailable(list:TournamentReviewList,target:AccountReviewTarget){
+ if(list.leagueId!==target.leagueId)return false;
+ const map=list.maps.find(m=>m.mapId===target.mapId);
+ return map?.status==='ready'&&map.source.provider===target.provider&&map.startedAt===target.startedAt&&
+  map.sides.some(s=>s.side===target.side&&s.externalTeamId===target.teamId&&
+   (s.name?.trim()||null)===target.name&&s.players?.some(p=>p.accountId===target.accountId));
+}
 
 export type MapMember={
  id:string;name:string|null;locked:boolean;current:RosterCatalogueCandidate|null;

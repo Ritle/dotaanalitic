@@ -1,6 +1,6 @@
 import {sql,type Db} from '@dota/db';
 import type {TournamentReviewList} from '@dota/contracts';
-import {AccountEvidenceSchema,type AccountEvidence} from './account-evidence-contract.js';
+import {AccountEvidenceSchema,type AccountEvidence,type AccountReviewSide} from './account-evidence-contract.js';
 
 type Slot={account:string;map:string;slot:number};
 const label=(s:string|null)=>s?.normalize('NFKC').trim().toLowerCase().replace(/[ _-]+/g,' ');
@@ -35,9 +35,11 @@ async function proSlots(db:Db,accounts:string[],at:string,archive:boolean){
 export function accountEvidence(accounts:string[],teamName:string|null,list:TournamentReviewList|null|undefined,
  slots:Slot[],archive:AccountEvidence['archive'],checkedAt:string):AccountEvidence{
  const key=label(teamName),maps=new Set<string>(),teams=new Set<string>();
- const same=new Map<string,number>(),other=new Map<string,number>();
+ const same=new Map<string,number>(),other=new Map<string,Map<string,AccountReviewSide>>();
+ const wanted=new Set(accounts);
  let partial=false,teamMaps=0;
  for(const map of list?.maps??[]){
+  if(map.status!=='ready')continue;
   maps.add(map.mapId);
   for(const side of map.sides){
    const hit=key&&label(side.name)===key;
@@ -45,8 +47,22 @@ export function accountEvidence(accounts:string[],teamName:string|null,list:Tour
     teams.add(side.externalTeamId);
     if(side.players)teamMaps++;else partial=true;
    }
-   const index=hit?same:other;
-   for(const p of side.players??[])index.set(p.accountId,(index.get(p.accountId)??0)+1);
+   for(const {accountId} of side.players??[]){
+    if(!wanted.has(accountId))continue;
+    if(hit){same.set(accountId,(same.get(accountId)??0)+1);continue;}
+    if(!list||!side.externalTeamId)continue;
+    // Keep distinct names for the same ID and distinct IDs for the same name.
+    const groups=other.get(accountId)??new Map<string,AccountReviewSide>();
+    const name=side.name?.trim()||null,group=side.externalTeamId+':'+(name??'');
+    const previous=groups.get(group);
+    if(previous)previous.maps++;
+    if(!previous||map.startedAt>previous.startedAt||
+       (map.startedAt===previous.startedAt&&BigInt(map.mapId)>BigInt(previous.mapId))){
+     groups.set(group,{leagueId:list.leagueId,teamId:side.externalTeamId,name,maps:previous?.maps??1,
+      mapId:map.mapId,side:side.side,startedAt:map.startedAt,provider:map.source.provider});
+    }
+    other.set(accountId,groups);
+   }
   }
  }
  const status=list===undefined?'unavailable':!maps.size?'no_maps':teams.size>1?'ambiguous':
@@ -63,9 +79,12 @@ export function accountEvidence(accounts:string[],teamName:string|null,list:Tour
  return AccountEvidenceSchema.parse({checkedAt,archive,
   league:{status,provider:list?('grid' in list?'valve':'opendota'):null,checkedAt:list?.checkedAt??null,
    maps:maps.size,teamMaps:teams.size===1?teamMaps:0},
-  items:accounts.map(accountId=>({accountId,
-   teamMaps:status==='available'||(status==='partial'&&same.has(accountId))?same.get(accountId)??0:null,
-   otherLabel:other.get(accountId)??0,proMaps:conflicts.has(accountId)?null:history.get(accountId)?.size??0}))
+  items:accounts.map(accountId=>{
+   const otherTeams=[...other.get(accountId)?.values()??[]].sort((a,b)=>b.startedAt.localeCompare(a.startedAt));
+   return {accountId,teamMaps:status==='available'||(status==='partial'&&same.has(accountId))?same.get(accountId)??0:null,
+    otherLabel:otherTeams.reduce((n,t)=>n+t.maps,0),...(otherTeams.length?{otherTeams}:{}),
+    proMaps:conflicts.has(accountId)?null:history.get(accountId)?.size??0};
+  })
  });
 }
 

@@ -10,6 +10,7 @@ import {sql,IdentityRepository} from '../../../../packages/db/src/index';
 import {ArchiveEvidenceClient,createHistoryQueue,registerHistoryWorker,HISTORY_QUEUE} from '../../../../packages/ingestion/dist/index.js';
 import {buildApp} from '../../../api/src/app';
 import {readTournamentReviewList} from '../../../api/src/modules/upcoming/catalogue-service';
+import {accountEvidence} from '../../../api/src/modules/upcoming/account-evidence';
 import {readConfig} from '../../../api/src/config';
 import {AuthService} from '../../../api/src/modules/auth/service';
 let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string,cookie:string,csrf:string;
@@ -229,6 +230,58 @@ test('account evidence shows league and separate history after a retry without c
  await expect(picker.getByRole('listitem')).toContainText('0 из 3');
  await expect(picker).toContainText('Выбрано: Synthetic Player 07 · ID 1007');
  expect(attempts).toBe(3);
+ expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
+});
+test('account evidence opens the exact side, preserves the editor on cancel and rejects a replaced participant',async({page})=>{
+ const checkedAt='2026-01-03T00:00:00.000Z';
+ const side=(side:'dire'|'radiant',externalTeamId:string,name:string,start:number)=>({side,externalTeamId,name,
+  players:Array.from({length:5},(_,i)=>({accountId:String(start+i),name:null,persona:null,heroId:null}))});
+ const map=(mapId:string,startedAt:string,start:number)=>({mapId,startedAt,status:'ready' as const,
+  source:{provider:'opendota' as const,fetchedAt:checkedAt,payloadSha256:'c'.repeat(64)},
+  sides:[side('radiant','75','Синтетическая Beta',500),side('dire','76','Beta228 Team',start)] as
+   [ReturnType<typeof side>,ReturnType<typeof side>]});
+ const list={tournamentId:'71001',leagueId:'888',leagueName:'Mock League',checkedAt,
+  maps:[map('930009','2026-01-02T00:00:00.000Z',800),map('930008','2026-01-01T00:00:00.000Z',1007)]};
+ let changed=false,reads=0;
+ await page.route('**/catalogue/account-evidence',async route=>{
+  const body=route.request().postDataJSON();
+  expect(body.includeSides).toBe(true);
+  await route.fulfill({json:accountEvidence(body.accounts,'Синтетическая Beta',list,[],'not_configured',checkedAt)});
+ });
+ await page.route('**/catalogue/tournament-maps',async route=>{
+  reads++;
+  const copy=structuredClone(list);
+  if(changed)copy.maps[1]!.sides[1].players[0]!.accountId='700';
+  await route.fulfill({json:{status:'ready',list:copy}});
+ });
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
+ const beta=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta'})});
+ await beta.getByRole('button',{name:'Проверить пятёрку',exact:true}).click();
+ const picker=beta.getByRole('region',{name:'Аккаунт Synthetic Player 07'});
+ const shortcut=picker.getByRole('button',{name:'Проверить пятёрку Beta228 Team · команда 76 · аккаунт 1007'});
+ await expect(shortcut).toBeVisible();
+ expect(reads).toBe(0);
+ await picker.getByRole('searchbox').fill('Manual query');
+ await shortcut.click();
+ const panel=beta.getByRole('region',{name:'Подбор по карте'});
+ await expect(panel.getByLabel('Команда в OpenDota')).toHaveValue('76');
+ await expect(panel.getByLabel('Сыгранная карта')).toHaveValue('930008');
+ await expect(panel).toContainText('Сторона Dire · Beta228 Team');
+ await expect(panel.getByText('Проверяемый аккаунт')).toHaveCount(1);
+ await expect(panel.locator('.highlight')).toContainText('ID 1007');
+ await panel.getByRole('button',{name:'Отменить подбор'}).click();
+ await expect(shortcut).toBeFocused();
+ await expect(picker.getByRole('searchbox')).toHaveValue('Manual query');
+ await expect(picker).toContainText('Выбрано: Synthetic Player 07 · ID 1007');
+ changed=true;
+ await shortcut.click();
+ await expect(panel.getByRole('alert')).toContainText('Список карт изменился');
+ await expect(panel.getByLabel('Команда в OpenDota')).toHaveValue('');
+ await expect(panel.getByRole('button',{name:'Перенести в черновик'})).toHaveCount(0);
+ await panel.getByRole('button',{name:'Отменить подбор'}).click();
+ expect(reads).toBe(2);
+ expect(calls).toEqual(['registry']);
  expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
 });
 test('map five previews one side, resolves a changed nickname and only writes on owner confirmation',async({page})=>{

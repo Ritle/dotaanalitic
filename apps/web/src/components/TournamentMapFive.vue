@@ -4,9 +4,11 @@ import {CatalogIdSchema,RosterCatalogueSearchResultSchema,TournamentMapOrganizat
  type RosterCatalogueCandidate,type TournamentReviewMap} from '@dota/contracts';
 import {ownerAuth} from '../auth';
 import {dateLabel,readCatalog} from '../catalog';
-import {completeAssignments,mapAssignments,tournamentChoices,type MapMember} from '../tournament-map-five';
+import {completeAssignments,mapAssignments,reviewTargetAvailable,tournamentChoices,type MapMember} from '../tournament-map-five';
+import type {AccountReviewTarget} from '../../../api/src/modules/upcoming/account-evidence-contract';
 
-const props=defineProps<{path:string;members:MapMember[];registry:string|null;teamName:string|null}>();
+const props=defineProps<{path:string;members:MapMember[];registry:string|null;teamName:string|null;target?:AccountReviewTarget}>();
+const panel=ref<HTMLElement|null>(null);
 const emit=defineEmits<{cancel:[];apply:[accounts:Record<string,RosterCatalogueCandidate>,registry:string|null,mapId:string]}>();
 const mapId=ref(''),result=ref<TournamentReviewMap|null>(null);
 const cacheProvider=ref('OpenDota');
@@ -40,12 +42,16 @@ const post=(body:object)=>({method:'POST',headers:{'content-type':'application/j
 const cached=ref<ReturnType<typeof tournamentChoices>>();
 const teamId=ref(''),notice=ref('Проверяем карты турнира на сервере…');
 const team=computed(()=>cached.value?.teams.find(t=>t.id===teamId.value));
+const sideName=computed(()=>result.value?.sides.find(s=>s.side===side.value)?.name?.trim()||'Без названия');
+const targetAccount=computed(()=>!mapId.value&&props.target?.mapId===result.value?.mapId&&props.target?.side===side.value
+ ?props.target?.accountId:undefined);
 const options=computed(()=>cached.value?.choices.filter(o=>o.id===teamId.value)??[]);
 const variants=computed(()=>[...(team.value?.fives??[])].map(five=>{
  const group=options.value.filter(o=>o.five===five);
  return {latest:group[0]!,count:group.length};
 }));
 onMounted(async()=>{
+ if(props.target)panel.value?.focus();
  try{
   const {status,list}=await readCatalog(props.path+'/tournament-maps',TournamentMapSuggestionsSchema,controller.signal,post({}));
   if(status==='unavailable')throw Error();
@@ -53,6 +59,17 @@ onMounted(async()=>{
   if(!props.path.includes('/tournaments/'+list.tournamentId+'/'))throw Error();
   cacheProvider.value=list.maps[0]!.source.provider==='valve'?'Valve':'OpenDota';
   cached.value=tournamentChoices(list,props.teamName);
+  notice.value=list.leagueName+' · карт в кэше '+list.maps.length+' · проверено '+dateLabel(list.checkedAt);
+  if(props.target){
+   if(mapId.value||busy.value||result.value)return;
+   if(!reviewTargetAvailable(list,props.target)){
+    error.value='Список карт изменился. Не удалось повторно найти аккаунт на указанной стороне. Выберите карту вручную.';
+    return;
+   }
+   teamId.value=props.target.teamId;
+   openChoice(props.target.mapId);
+   return;
+  }
   teamId.value=cached.value.suggested;
   if(!mapId.value&&!busy.value&&!result.value&&options.value[0]){
    openChoice(options.value[0].map.mapId);
@@ -60,7 +77,6 @@ onMounted(async()=>{
    if(cacheProvider.value==='Valve'&&variants.value.length===1&&options.value.length>=2&&!differs.value)
     void suggestProfiles();
   }
-  notice.value=list.leagueName+' · карт в кэше '+list.maps.length+' · проверено '+dateLabel(list.checkedAt);
  }catch{notice.value='Карты турнира на сервере сейчас недоступны. Можно ввести ID вручную.';}
 });
 function clearResult(){result.value=null;side.value=undefined;error.value='';}
@@ -161,13 +177,13 @@ async function transfer(){
 }
 </script>
 <template>
- <section aria-label="Подбор по карте" class="map-five">
+ <section ref="panel" tabindex="-1" aria-label="Подбор по карте" class="map-five">
   <p role="status">{{notice}}</p>
   <template v-if="cached">
    <label>Команда в {{cacheProvider}}
     <select v-model="teamId" :disabled="!!busy" @change="clearResult">
      <option value="">Выберите команду турнира</option>
-     <option v-for="t in cached.teams" :key="t.id" :value="t.id">{{t.name}} · ID {{t.id}}</option>
+     <option v-for="t in cached.teams" :key="t.id" :value="t.id">{{t.id===teamId&&result&&!mapId?sideName:t.name}} · ID {{t.id}}</option>
     </select>
    </label>
    <template v-if="team">
@@ -204,7 +220,7 @@ async function transfer(){
    </template>
    <p v-else><a :href="'https://www.opendota.com/matches/'+result.mapId" target="_blank" rel="noopener noreferrer">Карта {{result.mapId}}</a>
     · {{dateLabel(result.startedAt)}} · OpenDota от {{dateLabel(result.source.fetchedAt)}}</p>
-   <p v-if="!mapId">Сторона {{side==='radiant'?'Radiant':'Dire'}} · {{team?.name}}. Сверьте состав с заявкой «{{teamName}}».</p>
+   <p v-if="!mapId">Сторона {{side==='radiant'?'Radiant':'Dire'}} · {{sideName}}. Сверьте состав с заявкой «{{teamName}}».</p>
    <p v-else>Выберите сторону{{teamName?' команды «'+teamName+'»':''}}. Проверьте дату и турнир по ссылке на карту.</p>
    <div v-if="mapId" class="controls">
     <button v-for="s in result.sides" :key="s.side" type="button" :disabled="!!busy||!s.players" :aria-pressed="side===s.side" @click="choose(s.side)">
@@ -221,8 +237,9 @@ async function transfer(){
     <p v-if="members.length>5&&requiredMissing.length&&!differs" role="status">Нужно включить отмеченных игроков {{requiredMissing.map(m=>m.name??m.id).join(' · ')}}.</p>
     <p v-else-if="remaining.length&&!differs&&!ready" class="hint">Остались для сверки · {{remaining.map(m=>m.name??m.id).join(' · ')}}</p>
     <p v-if="!mapId&&teamId===cached?.suggested&&profileStatus" role="status">{{profileStatus}}</p>
-    <div v-for="p in players" :key="p.accountId" class="map-player">
-     <span><strong>{{p.name||p.persona||accountLabels[p.accountId]?.name||'Без ника'}}</strong>{{p.name&&p.persona&&p.persona!==p.name?' · '+p.persona:''}}
+    <div v-for="p in players" :key="p.accountId" class="map-player" :class="{highlight:p.accountId===targetAccount}">
+     <span><small v-if="p.accountId===targetAccount" class="warning">Проверяемый аккаунт<br/></small>
+      <strong>{{p.name||p.persona||accountLabels[p.accountId]?.name||'Без ника'}}</strong>{{p.name&&p.persona&&p.persona!==p.name?' · '+p.persona:''}}
       <small v-if="!p.name&&!p.persona&&accountLabels[p.accountId]"><br/>{{accountLabels[p.accountId]?.source}}</small>
       <br/><a :href="'https://www.opendota.com/players/'+p.accountId" target="_blank" rel="noopener noreferrer">ID {{p.accountId}}</a></span>
      <span>{{p.heroName??(p.heroId?'Герой №'+p.heroId:'Герой неизвестен')}}</span>
@@ -244,5 +261,6 @@ async function transfer(){
 .controls{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:end}
 .map-player{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));align-items:center;gap:var(--space-2);overflow-wrap:anywhere;border-top:1px solid var(--color-border);padding-top:var(--space-2)}
 select{min-width:0;max-width:100%}
+.highlight{border-inline-start:3px solid var(--color-warning,currentColor);padding-inline-start:var(--space-2)}
 button[aria-pressed=true]{outline:2px solid var(--color-text,white);outline-offset:2px}
 </style>

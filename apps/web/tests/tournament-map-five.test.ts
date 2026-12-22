@@ -1,6 +1,6 @@
 import {expect,test} from 'vitest';
 import type {TournamentMapAccount,TournamentMapOrganizations} from '@dota/contracts';
-import {completeAssignments,mapAssignments,tournamentChoices,type MapMember} from '../src/tournament-map-five';
+import {completeAssignments,mapAssignments,tournamentChoices,reviewTargetAvailable,type MapMember} from '../src/tournament-map-five';
 
 const players=():TournamentMapAccount[]=>Array.from({length:5},(_,i)=>({
  accountId:String(301+i),name:'P'+i,persona:null,heroId:null
@@ -91,6 +91,21 @@ test('four hints never imply the fifth and the final draft needs five distinct m
  expect(hints).toEqual({301:'11',302:'12',303:'13',304:'14'});
  for(const id of ['', '11', '99'])expect(completeAssignments(side,team,{...hints,305:id})).toBe(false);
  expect(completeAssignments(side,team,{...hints,305:'15'})).toBe(true);
+});
+
+test('a candidate shortcut checks the current league, map, team, side and account before opening',()=>{
+ const checkedAt='2026-01-03T00:00:00.000Z',startedAt='2026-01-01T00:00:00.000Z';
+ const source={provider:'opendota' as const,fetchedAt:checkedAt,payloadSha256:'c'.repeat(64)};
+ const maps:TournamentMapOrganizations[]=[{mapId:'5002',source,startedAt,status:'ready',sides:[
+  {side:'radiant',externalTeamId:'51',name:'Team',players:players()},
+  {side:'dire',externalTeamId:'52',name:'Other'}]}];
+ const list={tournamentId:'71',leagueId:'77',leagueName:'Example',checkedAt,maps};
+ const target={accountId:'301',leagueId:'77',teamId:'51',name:'Team',side:'radiant' as const,
+  provider:'opendota' as const,mapId:'5002',startedAt,maps:3};
+ expect(reviewTargetAvailable(list,target)).toBe(true);
+ for(const change of [{leagueId:'88'},{teamId:'52'},{name:'Other'},{side:'dire' as const},
+   {mapId:'5001'},{accountId:'399'},{provider:'valve' as const},{startedAt:checkedAt}])
+  expect(reviewTargetAvailable(list,{...target,...change})).toBe(false);
 });
 
 test('switching sides or slots preserves a five, but a second team with the same label prevents a guess',()=>{

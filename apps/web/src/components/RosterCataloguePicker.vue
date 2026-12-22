@@ -4,11 +4,11 @@ import {RosterCatalogueSearchResultSchema,type RosterCatalogueCandidate} from '@
 import {readCatalog,dateLabel} from '../catalog';
 import {ownerAuth} from '../auth';
 import {preferredHistoryCandidate} from '../roster-preparation';
-import type {AccountEvidence} from '../../../api/src/modules/upcoming/account-evidence-contract';
+import type {AccountEvidence,AccountReviewTarget} from '../../../api/src/modules/upcoming/account-evidence-contract';
 import AccountMapCounts from './AccountMapCounts.vue';
 const props=defineProps<{matchId?:string;cataloguePath?:string;kind:'teams'|'players';label:string;initialQuery:string;suggestions?:RosterCatalogueCandidate[];evidence?:AccountEvidence}>();
 const searchPath=computed(()=>(props.cataloguePath??`upcoming/${props.matchId}/catalogue`)+'/search');
-const model=defineModel<RosterCatalogueCandidate|null>({required:true}),emit=defineEmits<{source:[sha:string|null];results:[accounts:string[]]}>();
+const model=defineModel<RosterCatalogueCandidate|null>({required:true}),emit=defineEmits<{source:[sha:string|null];results:[accounts:string[]];review:[target:AccountReviewTarget]}>();
 const query=ref(props.initialQuery),items=ref<RosterCatalogueCandidate[]|null>(null),busy=ref(false),error=ref(''),fetchedAt=ref('');
 const displayed=computed(()=>items.value??props.suggestions??null);
 if(props.kind==='players'){
@@ -44,7 +44,7 @@ async function search(){if(busy.value||!query.value.trim())return;
   <p v-if="kind==='players'" class="hint">Поиск по нику, ID аккаунта или ссылке STRATZ, OpenDota, Dotabuff, Steam. Если игрока нет в каталоге, вставьте ссылку на его профиль.</p>
   <button type="button" :disabled="busy||!query.trim()" @click="search">{{busy?'Поиск…':'Найти в каталогах'}}</button>
   <p v-if="model" class="selected">Выбрано: {{model.name}} · ID {{model.id}}</p>
-  <AccountMapCounts v-if="evidence&&model&&!displayed?.some(p=>p.id===model?.id)" :evidence="evidence" :id="model.id"/>
+  <AccountMapCounts v-if="evidence&&model&&!displayed?.some(p=>p.id===model?.id)" :evidence="evidence" :id="model.id" @review="emit('review',$event)"/>
   <p v-if="model?.localPlayerId" class="hint">Локальный игрок {{model.localPlayerId}}<template v-if="!evidence&&model.proMaps!==undefined"> · pro-карт: {{model.proMaps}}</template> · известные ники: {{model.aliases?.join(', ')||'нет'}}. {{model.observedAt?`Проверка аккаунта: ${dateLabel(model.observedAt)}`:''}}</p>
   <p v-if="fetchedAt" class="hint">Поиск: {{dateLabel(fetchedAt)}}. До 25 результатов.</p>
   <p v-if="displayed?.length===0">{{kind==='teams'?'Команда не найдена в загруженном справочнике. Попробуйте тег или числовой ID команды OpenDota.':'Совпадений нет. Попробуйте другой ник, числовой ID или ссылку STRATZ на профиль игрока.'}}</p>
@@ -54,7 +54,7 @@ async function search(){if(busy.value||!query.value.trim())return;
    <span v-if="kind==='players'&&matchedAlias(item)" class="hint">Совпадение по нику «{{matchedAlias(item)}}»</span>
    <span v-if="kind==='players'&&!item.localPlayerId&&!item.discovery&&!item.profileSha256" class="hint">Каталог OpenDota</span>
    <span v-if="item.reason" class="hint">{{item.reason}}</span>
-   <AccountMapCounts v-if="evidence" :evidence="evidence" :id="item.id"/>
+   <AccountMapCounts v-if="evidence" :evidence="evidence" :id="item.id" @review="emit('review',$event)"/>
    <span v-else-if="kind==='players'&&item.proMaps!==undefined" class="hint">Локальные pro-карты: {{item.proMaps}}<span v-if="item.proMaps===0"> · история может быть ещё не загружена</span></span>
    <span v-else-if="kind==='players'" class="hint">Локальная pro-история не проверена.</span>
    <span v-if="!evidence&&preferred?.id===item.id" class="hint">Предложен по наличию pro-истории. Проверьте соответствие игроку.</span>

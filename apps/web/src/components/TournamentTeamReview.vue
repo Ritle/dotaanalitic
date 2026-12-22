@@ -8,7 +8,7 @@ import TournamentMapFive from './TournamentMapFive.vue';
 import {validMapFive} from '../tournament-map-five';
 import {ownerAuth} from '../auth';
 import {readCatalog,CatalogRequestError,dateLabel} from '../catalog';
-import {AccountEvidenceSchema,type AccountEvidence} from '../../../api/src/modules/upcoming/account-evidence-contract';
+import {AccountEvidenceSchema,type AccountEvidence,type AccountReviewTarget} from '../../../api/src/modules/upcoming/account-evidence-contract';
 
 const props=defineProps<{team:TournamentTeamRolesPreparation;path:string;name:string|null;combined?:boolean}>();
 const emit=defineEmits<{saved:[];reload:[];saving:[value:boolean]}>();
@@ -37,7 +37,22 @@ const attention=new Set(props.team.historyComparison?.registration.filter(p=>p.s
 const canHideLinked=!!saved&&attention.size>0||!saved&&players.length===5;
 const registry=ref(props.team.registrySha256),showLinked=ref(false),saving=ref(false),error=ref(''),conflict=ref(false);
 const pickingMap=ref(false),draftMap=ref('');
-watch(pickingMap,open=>{if(!open)void nextTick(()=>editor.value?.focus());});
+const target=ref<AccountReviewTarget>();
+let returnFocus:HTMLElement|null=null;
+function reviewSide(side:AccountReviewTarget){
+ if(pickingMap.value||saving.value||conflict.value)return;
+ returnFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
+ target.value=side;
+ pickingMap.value=true;
+}
+watch(pickingMap,open=>{
+ if(open)return;
+ target.value=undefined;
+ void nextTick(()=>{
+  (returnFocus?.isConnected?returnFocus:editor.value)?.focus();
+  returnFocus=null;
+ });
+});
 const members=computed(()=>players.filter(p=>players.length>5||selected.value.includes(p.providerPlayerId)).map(p=>({
  id:p.providerPlayerId,name:p.name,locked:p.status==='linked'||savedAccounts.has(p.providerPlayerId),
  optional:!selected.value.includes(p.providerPlayerId),
@@ -95,7 +110,7 @@ watch([requestIds,retry,()=>props.path,()=>props.team.rosterSha256],([key],previ
   try{
    const result=await readCatalog(props.path+'/account-evidence',AccountEvidenceSchema,pending.signal,{
     method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},
-    body:JSON.stringify({rosterSha256:props.team.rosterSha256,accounts})});
+    body:JSON.stringify({rosterSha256:props.team.rosterSha256,accounts,includeSides:true})});
    if(!pending.signal.aborted)evidence.value=result;
   }catch{if(!pending.signal.aborted)failed.value=true;}
   finally{if(!pending.signal.aborted)checking.value=false;}
@@ -121,7 +136,7 @@ async function save(){
 </script>
 <template>
  <TournamentMapFive v-if="pickingMap" :key="path+team.rosterSha256" :members="members" :registry="registry"
-  :path="path" :team-name="name" @apply="applyMap" @cancel="pickingMap=false"/>
+  :path="path" :team-name="name" :target="target" @apply="applyMap" @cancel="pickingMap=false"/>
  <fieldset ref="editor" tabindex="-1" :disabled="saving||conflict||pickingMap" v-show="!pickingMap">
   <legend>{{combined?'Игроки и роли':saved?'Редактирование сохранённой пятёрки':'Проверка заявки'}}</legend>
   <p v-if="team.recentAccounts?.[0]?.sharedRoster" class="hint">
@@ -166,7 +181,7 @@ async function save(){
     </li></ul>
    </details>
    <RosterCataloguePicker v-if="selected.includes(p.providerPlayerId)&&(!combined||p.status!=='linked'||showLinked||!accounts[p.providerPlayerId])" :model-value="accounts[p.providerPlayerId]??null" @update:model-value="accounts[p.providerPlayerId]=$event" kind="players" :catalogue-path="path" :label="'Аккаунт '+(p.name??p.providerPlayerId)" :initial-query="p.name??''" :suggestions="p.candidates" @source="observe"
-    :evidence="evidence" @results="visibleIds[p.providerPlayerId]=$event"/>
+    :evidence="evidence" @results="visibleIds[p.providerPlayerId]=$event" @review="reviewSide"/>
   </div>
   <p>Игроков выбрано {{selected.length}} / 5 · разных аккаунтов {{new Set(pairs.map(p=>p.accountId)).size}} / 5</p>
   <p v-if="new Set(pairs.map(p=>p.accountId)).size<pairs.length" class="warning">Один аккаунт выбран для нескольких игроков. Проверьте их ID.</p>

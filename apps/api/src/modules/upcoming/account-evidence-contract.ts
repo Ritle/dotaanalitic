@@ -1,9 +1,17 @@
 import {z} from 'zod';
-import {MapSteam32Schema} from '@dota/contracts';
+import {CatalogIdSchema,MapSteam32Schema} from '@dota/contracts';
 
 const count=z.number().int().nonnegative();
+const reviewSide=z.object({
+ leagueId:CatalogIdSchema,teamId:CatalogIdSchema,name:z.string().max(256).nullable(),
+ maps:z.number().int().min(1).max(100),mapId:CatalogIdSchema,side:z.enum(['radiant','dire']),
+ startedAt:z.iso.datetime(),provider:z.enum(['opendota','valve'])
+}).strict();
+export type AccountReviewSide=z.infer<typeof reviewSide>;
+export type AccountReviewTarget=AccountReviewSide & {accountId:string};
 export const AccountEvidenceRequest=z.object({
  rosterSha256:z.string().regex(/^[0-9a-f]{64}$/),
+ includeSides:z.literal(true).optional(),
  accounts:z.array(MapSteam32Schema).min(1).max(150).refine(ids=>new Set(ids).size===ids.length)
 }).strict();
 
@@ -16,7 +24,8 @@ export const AccountEvidenceSchema=z.object({
   maps:count,teamMaps:count
  }).strict(),
  items:z.array(z.object({
-  accountId:MapSteam32Schema,teamMaps:count.nullable(),otherLabel:count,proMaps:count.nullable()
- }).strict()).max(150)
+  accountId:MapSteam32Schema,teamMaps:count.nullable(),otherLabel:count,proMaps:count.nullable(),
+  otherTeams:z.array(reviewSide).max(100).optional()
+ }).strict().refine(item=>!item.otherTeams||item.otherTeams.reduce((n,t)=>n+t.maps,0)===item.otherLabel)).max(150)
 }).strict();
 export type AccountEvidence=z.infer<typeof AccountEvidenceSchema>;

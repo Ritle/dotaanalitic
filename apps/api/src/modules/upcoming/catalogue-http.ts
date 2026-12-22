@@ -67,8 +67,10 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
     }
     if(action==='account-evidence'&&typeof scope!=='string'){
      if(req.ownerSession?.role!=='owner')return reply.code(403).send({error:{code:'OWNER_REQUIRED'}});
-     const {accounts,rosterSha256}=AccountEvidenceRequest.parse(req.body);
-     return await service.accountEvidence(scope,rosterSha256,accounts,archive);
+     const {accounts,rosterSha256,includeSides}=AccountEvidenceRequest.parse(req.body);
+     const report=await service.accountEvidence(scope,rosterSha256,accounts,archive);
+     if(!includeSides)for(const item of report.items)delete item.otherTeams;
+     return report;
     }
     if(action==='tournament-maps'&&typeof scope!=='string'){
      if(req.ownerSession?.role!=='owner')return reply.code(403).send({error:{code:'OWNER_REQUIRED'}});
