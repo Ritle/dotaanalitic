@@ -27,7 +27,7 @@ export function sharedHints(snapshot){
 
 // Compare all sources before counting a single suggestion. Do not select the
 // first matching alias or resolve a tie by team, role, number of maps or rank.
-export function coverage(rows,sources,reserved=[],lookups,history){
+export function coverageInventory(rows,sources,reserved=[]){
   const teams=new Set(),missing=new Map(),claimed=new Map(),links=new Map();
   const taken=new Set(reserved.map(account=>Steam32Schema.parse(account)));
   let slots=0;
@@ -81,6 +81,14 @@ export function coverage(rows,sources,reserved=[],lookups,history){
       claimed.get(account).add(id);
     }
   }
+  return {teams,slots,missing,taken,claimed,bySource};
+}
+
+export function coverage(rows,sources,reserved=[],lookups,history){
+  return summarizeCoverage(rows,coverageInventory(rows,sources,reserved),lookups,history);
+}
+
+export function summarizeCoverage(rows,{teams,slots,missing,taken,claimed,bySource},lookups,history){
   const suggestions=new Map();
   let none=0,ambiguous=0,collision=0;
   for(const [id,entry] of missing){

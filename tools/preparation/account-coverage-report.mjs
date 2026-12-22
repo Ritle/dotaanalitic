@@ -1,15 +1,14 @@
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
-import {createDatabase,RoleProfileRepository,sql} from '../../packages/db/dist/index.js';
+import {createDatabase,RoleProfileRepository,RosterCatalogueRepository,sql} from '../../packages/db/dist/index.js';
 import {readSharedCatalogue,SharedCatalogueSearch} from '../../apps/api/dist/modules/upcoming/shared-catalogue.js';
 import {withRegistry} from '../../apps/api/dist/modules/lineup-sync/transport.js';
 import {RosterCatalogueService,liveCatalogueProvider} from '../../apps/api/dist/modules/upcoming/catalogue-service.js';
-import {coverage,registryHints,sharedHints} from './account-coverage.mjs';
+import {coverage,coverageInventory,summarizeCoverage,registryHints,sharedHints} from './account-coverage.mjs';
+import {readSearchCache} from './account-coverage-search.mjs';
 import {readRecentHistory} from './account-coverage-history.mjs';
 
-async function localSnapshot(db,search){
-  return db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
-    await sql`SET TRANSACTION READ ONLY`.execute(tx);
+async function localSnapshot(tx,search){
     const players=(await sql`SELECT p.id,p.nickname,ARRAY(
       SELECT alias FROM player_alias_history a WHERE a.player_id=p.id
         AND observed_at<=now() AND (known_at IS NULL OR known_at<=now())
@@ -31,7 +30,6 @@ async function localSnapshot(db,search){
     const lookups=search?await cachedSearch(tx,search):undefined;
     const history=search?.recent?await readRecentHistory(tx,search.rows,search.directory,search.shared.data):undefined;
     return {profiles,claims,lookups,history};
-  });
 }
 
 // Exercise the compiled preparation search without calling prepareTournamentTeam,
@@ -51,7 +49,9 @@ async function cachedSearch(tx,{rows,shared,registry}){
   return lookups;
 }
 
-export async function audit({capturedAt,rows,reserved},compare=false,recent=false,checkTeams=false){
+export async function audit({capturedAt,rows,reserved},compare=false,recent=false,checkTeams=false,sample=false){
+  if(sample&&checkTeams)throw Error('incompatible_cache_mode');
+  if(sample)recent=true;
   const at=new Date(capturedAt).toISOString();
   if(typeof capturedAt!=='string'||!Array.isArray(rows)||!Array.isArray(reserved)||rows.some(r=>
     !/^[a-f0-9]{64}$/.test(r.sha256)||!(Date.parse(r.fetchedAt)<=Date.parse(at))))throw Error('invalid_snapshot');
@@ -60,12 +60,28 @@ export async function audit({capturedAt,rows,reserved},compare=false,recent=fals
   try{
     const shared=await withRegistry(process.env.RESEARCH_DATABASE_URL,process.env.LINEUP_SYNC_SSH_DIR,readSharedCatalogue);
     if(!shared)throw Error('missing_shared_catalogue');
-    const service=new RosterCatalogueService(db,undefined,liveCatalogueProvider(process.env.DATABASE_URL));
-    const registry=await service.refreshRegistry();
-    const directory=checkTeams?await service.source('directory'):undefined;
-    const local=await localSnapshot(db,compare||recent||checkTeams?{rows,shared,registry,recent:recent||checkTeams,directory}:null);
-    const now=new Date().toISOString();
-    const sources={local:local.profiles,shared:sharedHints(shared.data),openDota:registryHints(registry,now)};
+    let registry,directory;
+    if(sample){
+      const cached=await new RosterCatalogueRepository(db).cached('registry');
+      if(!cached?.fresh)throw Error('missing_cached_registry');
+      registry=cached.observation;
+      registryHints(registry,new Date().toISOString());
+    }else{
+      const service=new RosterCatalogueService(db,undefined,liveCatalogueProvider(process.env.DATABASE_URL));
+      registry=await service.refreshRegistry();
+      if(checkTeams)directory=await service.source('directory');
+    }
+    const snapshot=await db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
+      await sql`SET TRANSACTION READ ONLY`.execute(tx);
+      const local=await localSnapshot(tx,compare||recent||checkTeams?{rows,shared,registry,recent:recent||checkTeams,directory}:null);
+      const now=new Date().toISOString();
+      const sources={local:local.profiles,shared:sharedHints(shared.data),openDota:registryHints(registry,now)};
+      const inventory=coverageInventory(rows,sources,[...reserved,...local.claims.map(c=>c.account)]);
+      const report=summarizeCoverage(rows,inventory,local.lookups,local.history);
+      const searchSample=sample?await readSearchCache(tx,rows,inventory,local):undefined;
+      return {local,now,sources,report,searchSample};
+    });
+    const {local,now,sources,report,searchSample}=snapshot;
     const missing=new Set(rows.flatMap(r=>r.players.filter(p=>p.links===0).map(p=>p.id)));
     const localIds=new Set(local.claims.filter(c=>missing.has(c.id)).map(c=>c.id));
     const times=rows.map(r=>new Date(r.fetchedAt).toISOString()).sort();
@@ -79,7 +95,7 @@ export async function audit({capturedAt,rows,reserved},compare=false,recent=fals
         newestPC2Observation:peer.at(-1)??null},
       openDota:{profiles:sources.openDota.length,fetchedAt:registry.source.fetchedAt,sha256:registry.source.payloadSha256},
       ...(directory?{directory:directory.source}:{}),
-      ...coverage(rows,sources,[...reserved,...local.claims.map(c=>c.account)],local.lookups,local.history)
+      ...report,...(searchSample?{searchSample}:{})
     };
   }finally{await db.destroy();}
 }
@@ -88,9 +104,12 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   try{
     const input=JSON.parse(readFileSync(0,'utf8'));
     console.log(JSON.stringify(await audit(input,process.argv.includes('--compare-search'),
-      process.argv.includes('--recent-maps'),process.argv.includes('--team-directory')),null,2));
-  }catch{
-    console.error('Не удалось сверить заявки. Проверьте выгрузку, подключение к БД и доступность каталогов.');
+      process.argv.includes('--recent-maps'),process.argv.includes('--team-directory'),
+      process.argv.includes('--search-cache')),null,2));
+  }catch(error){
+    if(error.message==='missing_cached_registry')console.error('Для --search-cache нужен свежий локальный справочник OpenDota /proPlayers.');
+    else if(error.message==='incompatible_cache_mode')console.error('Используйте --search-cache отдельно от --team-directory.');
+    else console.error('Не удалось сверить заявки. Проверьте выгрузку, подключение к БД и доступность каталогов.');
     process.exitCode=1;
   }
 }
