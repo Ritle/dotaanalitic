@@ -20,6 +20,13 @@ export const SteamProgressSchema=z.discriminatedUnion('status',[
  }).strict()
 ]);
 export type SteamProgress=z.infer<typeof SteamProgressSchema>;
+export const SteamRefreshRequest=z.object({rosterSha256:z.string().regex(/^[a-f0-9]{64}$/),
+ accounts:z.array(Steam32Schema).min(1).max(15).refine(ids=>new Set(ids).size===ids.length)}).strict();
+export const SteamRefreshSchema=z.object({progress:SteamProgressSchema,
+ aliases:z.array(z.object({accountId:Steam32Schema,name:z.string().min(1).max(200),observedAt:z.iso.datetime()}).strict()).max(150)
+}).strict().refine(({progress,aliases})=>aliases.every(l=>progress.status==='ready'&&
+ progress.accounts.some(a=>a.accountId===l.accountId&&a.state==='matched'&&a.at===l.observedAt)));
+export type SteamRefresh=z.infer<typeof SteamRefreshSchema>;
 export const TournamentTeamRolesPreparationSchema=TournamentTeamPreparationSchema.extend({
  steamProgress:SteamProgressSchema.optional(),
  recentFives:z.array(RecentFiveSchema).max(3).optional(),recentFivesUnavailable:z.literal(true).optional(),

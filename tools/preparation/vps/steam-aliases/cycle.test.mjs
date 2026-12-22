@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {randomBytes,createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {createDatabase,sql} from '../../../../packages/db/dist/index.js';
-import {sharedSteamLookup,sharedSteamProgress,steamScope} from '../../../../apps/api/dist/modules/upcoming/recent-fives.js';
+import {sharedSteamLookup,sharedSteamProgress,sharedSteamSnapshot,steamScope} from '../../../../apps/api/dist/modules/upcoming/recent-fives.js';
 import {cycle,targets} from './cycle.mjs';
 
 const hash=text=>createHash('sha256').update(text).digest('hex');
@@ -83,6 +83,12 @@ test('database queue survives restart, shares exact matches only, observes retry
   assert.deepEqual(await cycle(db,{request}),{accounts:3,due:2,status:'checked',matched:1});
   assert.deepEqual((await status()).accounts.map(a=>a.state),['matched','queued','queued']);
   assert.equal((await sharedSteamProgress(db,otherScope,['201'])).accounts[0].state,'no_match');
+  const update=await sharedSteamSnapshot(db,scope,['201','202'],['Mid','Other','MID']);
+  assert.equal(update.aliases.length,1);
+  assert.equal(update.aliases[0].accountId,'201');
+  assert.equal(update.aliases[0].observedAt,update.progress.accounts[0].at);
+  assert.deepEqual((await sharedSteamSnapshot(db,otherScope,['201'],['Mid'])).aliases,[]);
+  assert.deepEqual((await sharedSteamSnapshot(db,scope,['202'],['Mid'])).aliases,[]);
   assert.equal(await sharedSteamProgress(db,otherScope,['205']),undefined);
   await db.destroy();db=createDatabase(url.href);
   assert.equal((await cycle(db,{request})).status,'limited');

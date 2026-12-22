@@ -3,7 +3,7 @@ import {RecentFiveSchema,RecentLeagueListSchema,TournamentReviewListSchema,type 
 import {configuredScheduleAuthority,PlayerCatalogueRepository,sql,withScheduleAuthority,type Db} from '@dota/db';
 import {catalogueMapOrganizations,cataloguePlayerDirectory,catalogueProfileCandidate,CatalogueObservationSchema,discoveryQuery} from '@dota/ingestion';
 import type {SteamAliasClient} from '@dota/ingestion';
-import {SteamProgressSchema,type SteamProgress} from '../catalog/lineup-templates-contract.js';
+import {SteamRefreshSchema,type SteamProgress,type SteamRefresh} from '../catalog/lineup-templates-contract.js';
 
 type Row={body:string;digest:string;league_id:string;checked:Date};
 export function parseReviewList(r:Row,tournamentId:string){
@@ -163,21 +163,33 @@ export function steamScope(stage:string,team:{providerTeamId:string;name:string|
 }
 
 type ProgressRow={account_id:string;state:string;at_time:Date|null;as_of:Date;fresh:boolean;
- pause:string|null;until_at:Date|null};
+ pause:string|null;until_at:Date|null;matches:string[]|null};
 export async function sharedSteamProgress(remote:Db,scope:string,ids:string[]):Promise<SteamProgress|undefined>{
+ return (await sharedSteamSnapshot(remote,scope,ids,[]))?.progress;
+}
+
+// Read the current queue and its exact matches in a single PostgreSQL snapshot.
+// The server supplies names from the cached registration, never from the browser.
+export async function sharedSteamSnapshot(remote:Db,scope:string,ids:string[],names:(string|null)[]):Promise<SteamRefresh|undefined>{
  if(!ids.length)return undefined;
+ const unavailable={progress:{status:'unavailable' as const},aliases:[]};
  try{
   const [view]=(await sql<{enabled:boolean}>`SELECT to_regclass('steam_aliases.progress') IS NOT NULL AS enabled`.execute(remote)).rows;
   if(!view?.enabled)return undefined;
-  const {rows}=await sql<ProgressRow>`SELECT account_id,state,at_time,as_of,fresh,pause,until_at
-   FROM steam_aliases.progress WHERE scope=${scope} AND account_id=ANY(${ids}::text[]) ORDER BY account_id`.execute(remote);
+  const {rows}=await sql<ProgressRow>`SELECT account_id,state,at_time,as_of,fresh,pause,until_at,a.matches
+   FROM steam_aliases.progress p LEFT JOIN steam_aliases.available a USING(account_id)
+   WHERE p.scope=${scope} AND account_id=ANY(${ids}::text[]) ORDER BY account_id`.execute(remote);
   const first=rows[0];
   if(!first)return undefined;
-  if(!first.fresh)return {status:'unavailable'};
-  return SteamProgressSchema.parse({status:'ready',asOf:first.as_of.toISOString(),
+  if(!first.fresh)return unavailable;
+  const spellings=new Map(names.flatMap(n=>n?.trim()?[[steamNameKey(n),n] as const]:[]));
+  const aliases=rows.flatMap(r=>r.state==='matched'?[...spellings.values()]
+   .filter(name=>r.matches?.includes(steamMatchDigest(r.account_id,name)))
+   .map(name=>({accountId:r.account_id,name,observedAt:r.at_time?.toISOString()})):[]);
+  return SteamRefreshSchema.parse({aliases,progress:{status:'ready',asOf:first.as_of.toISOString(),
    pause:first.pause?{reason:first.pause,until:first.until_at?.toISOString()}:null,
-   accounts:rows.map(r=>({accountId:r.account_id,state:r.state,at:r.at_time?.toISOString()??null}))});
- }catch{return {status:'unavailable'};}
+   accounts:rows.map(r=>({accountId:r.account_id,state:r.state,at:r.at_time?.toISOString()??null}))}});
+ }catch{return unavailable;}
 }
 export const steamMatchDigest=(id:string,name:string)=>createHash('sha256')
  .update(JSON.stringify([id,steamNameKey(name)])).digest('hex');

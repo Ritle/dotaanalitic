@@ -421,6 +421,19 @@ test('Liquipedia lookup requires a numeric check before selecting a different pr
 });
 test('recent five across team IDs uses cached aliases without fetching profiles until transfer',async({page})=>{
  missingProfile=true;
+ await page.clock.install({time:new Date()});
+ let refreshes=0,preparations=0;
+ await page.route('**/catalogue/steam-progress',async route=>{
+  refreshes++;
+  const at='2026-01-05T00:00:00.000Z';
+  const {accounts,rosterSha256}=route.request().postDataJSON();
+  expect(accounts).toEqual(['199','198','1007','1008']);
+  expect(rosterSha256).toMatch(/^[a-f0-9]{64}$/);
+  expect(route.request().headers()['x-csrf-token']).toBeTruthy();
+  await route.fulfill({json:{progress:{status:'ready',asOf:at,pause:null,accounts:accounts.map((accountId:string)=>({
+   accountId,state:['198','199'].includes(accountId)?'matched':'no_match',at}))},
+   aliases:['198','199'].map(accountId=>({accountId,name:'Synthetic Player 11',observedAt:at}))}});
+ });
  const checkedAt='2026-01-03T00:00:00.000Z';
  const map={status:'ready',mapId:'930007',startedAt:'2026-01-01T00:00:00.000Z',
   source:{provider:'valve',scope:'league_roster_only',leagueId:'888',seriesId:'66',
@@ -431,6 +444,7 @@ test('recent five across team IDs uses cached aliases without fetching profiles 
   const response=await route.fetch(),data=await response.json();
   if(data.players?.some((p:{name:string})=>p.name==='Synthetic Player 11')){
    const other=structuredClone(map);
+   preparations++;
    other.mapId='930008';
    other.sides[1]!.players[4]!.accountId='198';
    const review={count:3,side:'dire',teamIds:['76','77'],leagueIds:['888'],checkedAt};
@@ -480,6 +494,19 @@ test('recent five across team IDs uses cached aliases without fetching profiles 
  await panel.getByRole('button',{name:'Перенести в черновик'}).click();
  await expect(beta).toContainText('Аккаунты перенесены из карты 930007');
  expect((await evidence).status()).toBe(200);
+ expect(reads).toBe(1);
+ const selected=beta.getByRole('checkbox',{name:'Synthetic Player 07',exact:true});
+ await selected.uncheck();
+ const before=preparations;
+ await page.clock.fastForward(61000);
+ await expect(recent).toContainText('Проверено 4 из 4');
+ await expect(recent).toContainText('Synthetic Player 11 · ID 198 · История ников Steam');
+ await expect(selected).not.toBeChecked();
+ await expect(beta.getByRole('region',{name:'Аккаунт Synthetic Player 11'})).toContainText('Выбрано: Synthetic Player 11 · ID 199');
+ await expect(recent.getByText('ID 198 · Ник совпал',{exact:false})).toBeVisible();
+ await page.clock.fastForward(120000);
+ expect(refreshes).toBe(1);
+ expect(preparations).toBe(before);
  expect(reads).toBe(1);
  expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
 });

@@ -47,6 +47,19 @@ beforeAll(async()=>{
  rosterSha=(await app.inject({url:route,headers:{cookie}})).json().rosterSha256;
 },30000);
 afterAll(async()=>{await app?.close();await database?.close();},30000);
+test('Steam refresh is scoped, CSRF protected and never falls back to provider requests',async()=>{
+ const url='/api/v1/upcoming/tournaments/71001/teams/74001/catalogue/steam-progress';
+ const call=(payload:unknown,token=csrf)=>app.inject({method:'POST',url,headers:{...headers(),'x-csrf-token':token},payload});
+ const payload={rosterSha256:rosterSha,accounts:['1001']};
+ const initial=mapCalls.length;
+ expect((await call(payload,'')).statusCode).toBe(403);
+ expect((await call({...payload,accounts:['1001','1001']})).statusCode).toBe(400);
+ expect((await call({...payload,names:['arbitrary']})).statusCode).toBe(400);
+ expect((await call({...payload,rosterSha256:'0'.repeat(64)})).statusCode).toBe(409);
+ // Test database has no shared authority. An outage must leave the draft alone.
+ expect((await call(payload)).statusCode).toBe(503);
+ expect(mapCalls).toHaveLength(initial);
+});
 test('only a pinned historical roster can apply an archived proof and an existing owner decision survives',async()=>{
  const stage='21967',team='136650',proof=reviewedStages.reviewedStageOrganization(stage,team)!;
  const body={externalTeamId:proof.externalTeamId,evidenceSha256:proof.evidenceSha256,requestId:randomUUID(),confirmedByOwner:true};

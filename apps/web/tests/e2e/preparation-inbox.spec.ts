@@ -2,7 +2,7 @@ import {test,expect,type Page} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 
 const now='2026-12-21T19:00:00.000Z',sha='a'.repeat(64);
-async function synthetic(page:Page,owner=true){
+async function synthetic(page:Page,owner=true,extra:Record<string,unknown>={}){
  await page.route('**/health',r=>r.fulfill({json:{status:'ok'}}));
  const players=Array.from({length:6},(_,i)=>({providerPlayerId:String(10+i),name:'Player '+i,linkToken:sha,status:'linked',
    candidates:[{id:String(1000+i),name:'Player '+i,teamId:null,teamName:null,localPlayerId:String(100+i)}]}));
@@ -18,7 +18,7 @@ async function synthetic(page:Page,owner=true){
      providerTeamId:'75',name:'Synthetic Five',checkedAt:now,reasons:['five_requires_selection']}))}});
   if(path.endsWith('/review-five'))return route.fulfill({json:{name:'Synthetic Five',fetchedAt:now,
     team:{providerTeamId:'75',rosterSha256:sha,registrySha256:null,revision:0,sharedRevision:1,generalRoleRevision:0,
-     status:'review',players,binding:null}}});
+     status:'review',players,binding:null,...extra}}});
   if(path.endsWith('/save-five')){
    expect(req.headers()['x-csrf-token']).toBe('synthetic');
    const body=req.postDataJSON();
@@ -67,6 +67,35 @@ test('one team across two stages, choose five, swap roles and retry the same sav
  await expect(page.getByText('Пятёрка и роли сохранены.',{exact:false})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Synthetic Five'})).toHaveCount(0);
  await expect(page.getByText(/ожидают проверки 2/)).toBeVisible();
+});
+test('Steam refresh respects a pause, keeps roles on outages and stops on a changed registration',async({page})=>{
+ await page.clock.install({time:new Date(now)});
+ const map={status:'ready',mapId:'9001',startedAt:'2026-12-20T12:00:00.000Z',
+  source:{provider:'valve',scope:'league_roster_only',leagueId:'888',seriesId:'66',fetchedAt:now,payloadSha256:sha},
+  sides:['radiant','dire'].map((side,k)=>({side,externalTeamId:String(75+k),name:k?'Other':'Synthetic Five',
+   players:Array.from({length:5},(_,i)=>({accountId:String(1000+5*k+i),name:null,persona:null,heroId:String(1+5*k+i)}))}))};
+ const calls=await synthetic(page,true,{recentFives:[{count:2,side:'radiant',teamIds:['75'],leagueIds:['888'],
+  checkedAt:now,map,labels:[]}],steamProgress:{status:'ready',asOf:now,
+   pause:{reason:'provider',until:'2026-12-21T19:03:00.000Z'},accounts:[{accountId:'1000',state:'queued',at:null}]}});
+ let checks=0;
+ await page.route('**/catalogue/steam-progress',route=>route.fulfill({status:++checks===1?503:409,json:{}}));
+ await page.goto('/preparation');
+ await page.getByRole('button',{name:'Проверить'}).first().click();
+ await page.getByRole('checkbox',{name:'Player 0'}).check();
+ const position=page.getByRole('combobox',{name:'Роль Player 0'});
+ await position.selectOption('4');
+ await page.clock.fastForward(90000);
+ expect(checks).toBe(0);
+ await page.clock.fastForward(91000);
+ await expect(page.getByText(/Не удалось обновить Steam/)).toBeVisible();
+ await expect(position).toHaveValue('4');
+ await page.clock.fastForward(121000);
+ await expect(page.getByText(/Проверка этой заявки больше недоступна/)).toBeVisible();
+ await page.clock.fastForward(600000);
+ expect(checks).toBe(2);
+ await expect(position).toHaveValue('4');
+ expect(calls.filter(p=>p.endsWith('/review-five'))).toHaveLength(1);
+ expect(calls.some(p=>p.endsWith('/save-five'))).toBe(false);
 });
 test('a reader cannot open the owner queue',async({page})=>{
  const calls=await synthetic(page,false);

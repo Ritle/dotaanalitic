@@ -6,6 +6,7 @@ import {roleName} from '../role-suggestions';
 import RosterCataloguePicker from './RosterCataloguePicker.vue';
 import TournamentMapFive from './TournamentMapFive.vue';
 import SteamCheckProgress from './SteamCheckProgress.vue';
+import {useSteamChecks} from '../steam-checks';
 import {recentMatches,validMapFive} from '../tournament-map-five';
 import {ownerAuth} from '../auth';
 import {readCatalog,CatalogRequestError,dateLabel} from '../catalog';
@@ -40,7 +41,8 @@ const registry=ref(props.team.registrySha256),showLinked=ref(false),saving=ref(f
 const pickingMap=ref(false),draftMap=ref('');
 const target=ref<AccountReviewTarget>();
 const recent=ref<RecentFive>();
-const recentOptions=computed(()=>props.team.recentFives?.map(five=>{
+const {progress,fives,notice}=useSteamChecks(props,computed(()=>pickingMap.value||saving.value||conflict.value));
+const recentOptions=computed(()=>fives.value?.map(five=>{
  const result=recentMatches(five,members.value);
  const unmatched=five.labels.filter(l=>l.source==='profile'&&!result.assignments[l.accountId]&&
   !result.matches.some(m=>m.label.accountId===l.accountId));
@@ -163,7 +165,7 @@ async function save(){
   <p v-if="team.recentFivesUnavailable" class="warning">Не удалось проверить недавние пятёрки. Доступен подбор по карте.</p>
   <section v-if="recentOptions?.length" aria-label="Недавние пятёрки">
    <strong>Повторяющиеся пятёрки за 30 дней</strong>
-   <SteamCheckProgress v-if="team.steamProgress" :progress="team.steamProgress"/>
+   <SteamCheckProgress v-if="progress" :progress="progress" :notice="notice"/>
    <p class="hint">По названию команды в доступных лигах. Сверьте участников с заявкой.</p>
    <p v-if="recentOptions.length>1" class="warning">Есть разные составы. Проверьте замены.</p>
    <div v-for="{five,matches,assignments,unmatched} in recentOptions" :key="five.map.mapId">

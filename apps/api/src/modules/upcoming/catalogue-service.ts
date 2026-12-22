@@ -1,7 +1,7 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {configuredScheduleAuthority,withScheduleAuthority} from '@dota/db';
 import {rosterOverlaps,type TournamentReviewMap} from '@dota/contracts';
-import {parseReviewList,readRecentFives,steamScope} from './recent-fives.js';
+import {parseReviewList,readRecentFives,sharedSteamSnapshot,steamScope} from './recent-fives.js';
 import type {SteamAliasClient} from '@dota/ingestion';
 import {professionalNames,playerIdSource} from './liquipedia-player-ids.js';
 import {sql,IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db,type HistoryTeam} from '@dota/db';
@@ -261,6 +261,18 @@ export class RosterCatalogueService{
    if(automatic)return {roleReadiness:'automatic',automaticRoles:automatic};
    return {roleReadiness:template?'lineup_changed':'not_confirmed'};
   }catch{return {roleReadiness:'unavailable'};}
+ }
+ async steamProgress(scope:TournamentTeam,rosterSha256:string,ids:string[]){
+  const {snapshot}=await this.upcoming.cachedPreparationTournament(scope.tournamentId);
+  const team=snapshot?.data.find(t=>t.providerTeamId===scope.teamId);
+  if(!team||snapshot?.source.payloadSha256!==rosterSha256)throw new RosterCatalogueError('source_changed');
+  const url=configuredScheduleAuthority(this.db);
+  if(!url)throw new RosterCatalogueError('source_unavailable');
+  const update=await withScheduleAuthority(url,remote=>sharedSteamSnapshot(remote,steamScope(scope.tournamentId,team),
+   ids,team.players.map(p=>p.name))).catch(()=>{throw new RosterCatalogueError('source_unavailable');});
+  if(!update||update.progress.status==='ready'&&update.progress.accounts.length!==ids.length)
+   throw new RosterCatalogueError('source_changed');
+  return update;
  }
  async prepareTournamentTeam(owner:string,scope:TournamentTeam,editSaved=false){
   const {rosters}=await this.context(scope);

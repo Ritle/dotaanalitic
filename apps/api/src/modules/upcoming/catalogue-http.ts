@@ -4,6 +4,7 @@ import {ApplyStageOrganizationSchema} from '@dota/contracts';
 import {CatalogIdSchema,ConfirmTournamentOrganizationSchema,SelectTournamentOrganizationSchema,ResetTournamentOrganizationSchema,RosterCatalogueSearchSchema,RosterCatalogueApplySchema,RosterCataloguePrepareSchema,TournamentMapOrganizationLookupSchema,TournamentTeamPrepareRequestSchema} from '@dota/contracts';
 import {RosterCatalogueError,RoleProfileQueryError,type Db} from '@dota/db';
 import {AccountEvidenceRequest} from './account-evidence-contract.js';
+import {SteamRefreshRequest} from '../catalog/lineup-templates-contract.js';
 import {RosterCatalogueService} from './catalogue-service.js';
 import {GeneralError} from '../lineup-sync/general.js';
 import {LineupTemplateError} from '../catalog/lineup-templates-repository.js';
@@ -23,7 +24,7 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
  app.get('/api/v1/upcoming/reviewed-organization-stages',async req=>reviewedOrganizationStages(
   req.ownerSession!.role==='owner'?await service.repository.activeStageDecisions(req.ownerSession!.owner.id):[]));
  const common=['search','apply','prepare'] as const;
- for(const tournament of [false,true])for(const action of tournament?[...common,'review-five','save-five','confirm-organization','select-organization','reset-organization','map-organizations','tournament-maps','account-evidence','apply-stage-organization','apply-archived-organization','reset-stage-organization'] as const:['state',...common] as const){
+ for(const tournament of [false,true])for(const action of tournament?[...common,'review-five','save-five','confirm-organization','select-organization','reset-organization','map-organizations','tournament-maps','account-evidence','steam-progress','apply-stage-organization','apply-archived-organization','reset-stage-organization'] as const:['state',...common] as const){
   const base=tournament?'/api/v1/upcoming/tournaments/:id/teams/:teamId/catalogue':'/api/v1/upcoming/:id/catalogue';
   app.route<{Params:{id:string;teamId?:string}}>({method:action==='state'?'GET':'POST',
   url:base+(action==='state'?'':'/'+action),config:{rateLimit:{max:action==='prepare'&&tournament?120:60,timeWindow:'1 minute'}},handler:async(req,reply)=>{
@@ -64,6 +65,11 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
     if(action==='reset-organization'&&typeof scope!=='string'){
      const {decisionId}=ResetTournamentOrganizationSchema.parse(req.body);
      return await service.resetTournamentOrganization(owner,scope,decisionId);
+    }
+    if(action==='steam-progress'&&typeof scope!=='string'){
+     if(req.ownerSession?.role!=='owner')return reply.code(403).send({error:{code:'OWNER_REQUIRED'}});
+     const {accounts,rosterSha256}=SteamRefreshRequest.parse(req.body);
+     return await service.steamProgress(scope,rosterSha256,accounts);
     }
     if(action==='account-evidence'&&typeof scope!=='string'){
      if(req.ownerSession?.role!=='owner')return reply.code(403).send({error:{code:'OWNER_REQUIRED'}});
