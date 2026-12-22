@@ -5,6 +5,7 @@ import type {TournamentTeamRolesPreparation} from '../../../api/src/modules/cata
 import {roleName} from '../role-suggestions';
 import RosterCataloguePicker from './RosterCataloguePicker.vue';
 import TournamentMapFive from './TournamentMapFive.vue';
+import {validMapFive} from '../tournament-map-five';
 import {ownerAuth} from '../auth';
 import {readCatalog,CatalogRequestError} from '../catalog';
 
@@ -36,16 +37,18 @@ const canHideLinked=!!saved&&attention.size>0||!saved&&players.length===5;
 const registry=ref(props.team.registrySha256),showLinked=ref(false),saving=ref(false),error=ref(''),conflict=ref(false);
 const pickingMap=ref(false),draftMap=ref('');
 watch(pickingMap,open=>{if(!open)void nextTick(()=>editor.value?.focus());});
-const members=computed(()=>players.filter(p=>selected.value.includes(p.providerPlayerId)).map(p=>({
+const members=computed(()=>players.filter(p=>players.length>5||selected.value.includes(p.providerPlayerId)).map(p=>({
  id:p.providerPlayerId,name:p.name,locked:p.status==='linked'||savedAccounts.has(p.providerPlayerId),
+ optional:!selected.value.includes(p.providerPlayerId),
  current:accounts.value[p.providerPlayerId]??null,candidates:p.candidates,conflict:p.status==='conflict'
 })));
 function applyMap(draft:Record<string,RosterCatalogueCandidate>,sha:string|null,mapId:string){
- if(saving.value||conflict.value||!pickingMap.value||members.value.length!==5||
-    members.value.some(m=>!draft[m.id]||m.locked&&m.current?.id!==draft[m.id]?.id))return;
+ if(saving.value||conflict.value||!pickingMap.value||
+    !validMapFive(members.value,Object.entries(draft).map(([memberId,c])=>({memberId,accountId:c.id}))))return;
  observe(sha);
  if(conflict.value)return;
  accounts.value={...accounts.value,...draft};
+ selected.value=members.value.filter(m=>draft[m.id]).map(m=>m.id);
  pickingMap.value=false;draftMap.value=mapId;error.value='';
 }
 function showPlayer(p:typeof players[number]){
@@ -97,8 +100,9 @@ async function save(){
    Подсказки из карт «{{team.recentAccounts[0].teamName}}» в OpenDota. Минимум на двух картах за эту команду вместе играли трое или больше подтверждённых участников заявки.
    <a :href="'https://www.opendota.com/matches/'+team.recentAccounts[0].matchId" target="_blank" rel="noopener noreferrer">Последняя карта</a>
   </p>
-  <p v-if="players.length>5">В заявке есть запасные. Выберите пять участников.</p>
-  <button type="button" :disabled="members.length!==5" @click="pickingMap=true">Подобрать по картам турнира</button>
+  <p v-if="players.length>5">В заявке {{players.length}} игроков. Можно сразу подобрать пятёрку по карте. Отмеченные игроки останутся в составе.</p>
+  <p v-if="selected.length>5" role="alert">Снимите лишние отметки, чтобы осталось не больше пяти игроков.</p>
+  <button type="button" :disabled="members.length<5||selected.length>5" @click="pickingMap=true">Подобрать по картам турнира</button>
   <p v-if="draftMap" role="status">Аккаунты перенесены из карты {{draftMap}}. Проверьте выбор и подтвердите состав.</p>
   <RosterCataloguePicker v-if="!name&&!sourceTeam" v-model="organisation" :catalogue-path="path" label="Организация OpenDota" kind="teams" initial-query=""/>
   <label v-if="(combined||canHideLinked)&&players.some(p=>p.status==='linked')"><input v-model="showLinked" type="checkbox"/> {{combined?'Изменить подтверждённые аккаунты':'Показать подтверждённые аккаунты'}}</label>

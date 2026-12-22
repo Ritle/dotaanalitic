@@ -57,6 +57,33 @@ test('profile hints cannot replace a choice or turn duplicate account claims int
  expect(mapAssignments(side,team)).toEqual({303:'13',304:'14',305:'15'});
 });
 
+test('confirmed accounts of substitutes can sit out, but cannot be reassigned to another player',()=>{
+ const side=players(),team=members().map(m=>({...m,optional:true}));
+ team.push({id:'16',name:'Reserve',locked:true,optional:true,current:{id:'306',name:'other',teamId:null,teamName:null}});
+ const five=mapAssignments(side,team);
+ expect(completeAssignments(side,team,five)).toBe(true);
+ team[5]!.optional=false;
+ expect(completeAssignments(side,team,five)).toBe(false);
+ team[5]!.optional=true;
+ side[4]!.accountId='306';
+ expect(completeAssignments(side,team,{...five,306:'15'})).toBe(false);
+ expect(completeAssignments(side,team,mapAssignments(side,team))).toBe(true);
+ expect(completeAssignments(side,team,{...five,306:'99'})).toBe(false);
+});
+
+test('a short list of required participants is preserved when matching seven entrants',()=>{
+ const side=players(),team=members();
+ team.push({id:'16',name:'Alternative',current:null,optional:true,locked:false},
+  {id:'17',name:'P4',current:null,optional:true,locked:false});
+ team[4]!.optional=true;
+ const partial=mapAssignments(side,team);
+ expect(partial[305]).toBeUndefined();
+ expect(completeAssignments(side,team,partial)).toBe(false);
+ expect(completeAssignments(side,team,{...partial,305:'17'})).toBe(true);
+ expect(completeAssignments(side,team,{...partial,304:'16',305:'17'})).toBe(false);
+ expect(completeAssignments(side,team,{...partial,305:'14'})).toBe(false);
+});
+
 test('four hints never imply the fifth and the final draft needs five distinct members',()=>{
  const side=players(),team=members();
  side[4]!.name='different';

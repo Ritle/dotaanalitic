@@ -240,6 +240,44 @@ test('map five from VPS groups repeated sides and lets owner review a replacemen
  expect(calls).toEqual(['registry']);
  expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
 });
+test('map five selects five of six in the draft and keeps manual inclusions on cancel',async({page})=>{
+ const checkedAt='2026-01-03T00:00:00.000Z';
+ await page.route('**/catalogue/tournament-maps',route=>route.fulfill({json:{status:'ready',list:{
+  tournamentId:'71001',leagueId:'888',leagueName:'Synthetic #4',checkedAt,
+  maps:[{status:'ready',mapId:'930020',startedAt:'2026-01-01T00:00:00.000Z',
+   source:{provider:'opendota',fetchedAt:checkedAt,payloadSha256:'a'.repeat(64)},
+   sides:[{side:'radiant',externalTeamId:'75',name:'Синтетическая Alpha',
+    players:Array.from({length:5},(_,i)=>({accountId:String(1002+i),name:null,persona:null,heroId:String(i+1)}))},
+    {side:'dire',externalTeamId:'76',name:'Other'}]}]
+ }}}));
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
+ const alpha=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Alpha'})});
+ await alpha.getByRole('button',{name:'Проверить пятёрку'}).click();
+ const first=alpha.getByRole('checkbox',{name:'Synthetic Player 01',exact:true});
+ const pick=alpha.getByRole('button',{name:'Подобрать по картам турнира'});
+ const panel=alpha.getByRole('region',{name:'Подбор по карте'});
+ const transfer=panel.getByRole('button',{name:'Перенести в черновик'});
+ await first.check();await pick.click();
+ await expect(panel).toContainText('Нужно включить отмеченных игроков Synthetic Player 01');
+ await expect(transfer).toBeDisabled();
+ await panel.getByRole('button',{name:'Отменить подбор'}).click();
+ await expect(first).toBeChecked();
+ await first.uncheck();await pick.click();
+ await expect(panel).toContainText('Подбор из 6 игроков заявки');
+ await expect(panel).toContainText('Сопоставлено игроков 5 из 5');
+ await transfer.click();
+ await expect(first).not.toBeChecked();
+ await expect(alpha.getByRole('checkbox',{checked:true})).toHaveCount(5);
+ await expect(alpha.getByRole('button',{name:'Подтвердить пять аккаунтов'})).toBeEnabled();
+ expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
+ await alpha.getByRole('button',{name:'Подтвердить пять аккаунтов'}).click();
+ await expect(alpha).toContainText('Аккаунты пятёрки готовы');
+ expect((await sql`SELECT external_player_id::text AS player,account_id::text AS account
+  FROM provider_player_links ORDER BY external_player_id`.execute(database.db)).rows)
+  .toEqual(Array.from({length:5},(_,i)=>({player:String(75002+i),account:String(1002+i)})));
+ expect(calls).toEqual(['registry']);
+});
 test('map five from Valve reads a stage-bound cache and only fills a draft',async({page})=>{
  missingProfile=true;
  const checkedAt='2026-01-03T00:00:00.000Z';

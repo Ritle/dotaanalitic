@@ -31,7 +31,10 @@ const accountLabels=computed(()=>Object.fromEntries(players.value.map(({accountI
  return [id,name?{name,source}:null];
 })));
 const locked=computed(()=>props.members.filter(m=>m.locked));
-const differs=computed(()=>locked.value.some(m=>!players.value.some(p=>p.accountId===m.current?.id)));
+const absent=computed(()=>locked.value.filter(m=>!players.value.some(p=>p.accountId===m.current?.id)));
+const differs=computed(()=>absent.value.some(m=>!m.optional));
+const requiredMissing=computed(()=>props.members.filter(m=>!m.optional&&!Object.values(selected.value).includes(m.id)));
+const remaining=computed(()=>props.members.filter(m=>!m.locked&&!m.conflict&&!Object.values(selected.value).includes(m.id)));
 const ready=computed(()=>completeAssignments(players.value,props.members,selected.value));
 const post=(body:object)=>({method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(body)});
 const cached=ref<ReturnType<typeof tournamentChoices>>();
@@ -210,9 +213,13 @@ async function transfer(){
    </div>
    <p v-if="result.sides.some(s=>!s.players)" class="hint">Для выбора стороны нужны пять разных открытых аккаунтов. При неполных данных попробуйте другую карту.</p>
    <template v-if="players.length">
-    <p v-if="differs" role="alert">На этой стороне нет всех подтверждённых аккаунтов. Проверьте замены в заявке или выберите другую карту.</p>
+    <p v-if="members.length>5">Подбор из {{members.length}} игроков заявки. В черновик попадут только пять выбранных участников.</p>
+    <p v-if="absent.length" class="hint">На этой стороне нет подтверждённых ID игроков {{absent.map(m=>m.name??m.id).join(' · ')}}.</p>
+    <p v-if="differs" role="alert">Нет подтверждённого ID выбранного игрока. Выберите другую карту или проверьте замены в заявке.</p>
     <p v-else class="hint">Сверьте аккаунты и героев. Подтверждённые аккаунты закреплены. Остальные совпадения — подсказки. Позиции по карте не назначаются.</p>
     <p role="status">Сопоставлено игроков {{Object.values(selected).filter(Boolean).length}} из 5</p>
+    <p v-if="members.length>5&&requiredMissing.length&&!differs" role="status">Нужно включить отмеченных игроков {{requiredMissing.map(m=>m.name??m.id).join(' · ')}}.</p>
+    <p v-else-if="remaining.length&&!differs&&!ready" class="hint">Остались для сверки · {{remaining.map(m=>m.name??m.id).join(' · ')}}</p>
     <p v-if="!mapId&&teamId===cached?.suggested&&profileStatus" role="status">{{profileStatus}}</p>
     <div v-for="p in players" :key="p.accountId" class="map-player">
      <span><strong>{{p.name||p.persona||accountLabels[p.accountId]?.name||'Без ника'}}</strong>{{p.name&&p.persona&&p.persona!==p.name?' · '+p.persona:''}}
@@ -222,7 +229,7 @@ async function transfer(){
      <select :aria-label="'Игрок заявки для ID '+p.accountId" :value="selected[p.accountId]??''"
        :disabled="!!busy||differs||locked.some(m=>m.current?.id===p.accountId)" @change="assign(p.accountId,$event)">
       <option value="">Выберите игрока</option>
-      <option v-for="m in members" :key="m.id" :disabled="m.locked&&m.current?.id!==p.accountId" :value="m.id">{{m.name??m.id}}</option>
+      <option v-for="m in members" :key="m.id" :disabled="m.conflict||m.locked&&m.current?.id!==p.accountId" :value="m.id">{{m.name??m.id}}</option>
      </select>
     </div>
     <button type="button" :disabled="!!busy||!ready" @click="transfer">Перенести в черновик</button>

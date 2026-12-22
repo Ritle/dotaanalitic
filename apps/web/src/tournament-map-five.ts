@@ -2,7 +2,7 @@ import type {RosterCatalogueCandidate,TournamentMapAccount,TournamentReviewList}
 
 export type MapMember={
  id:string;name:string|null;locked:boolean;current:RosterCatalogueCandidate|null;
- candidates?:RosterCatalogueCandidate[];conflict?:boolean;
+ candidates?:RosterCatalogueCandidate[];conflict?:boolean;optional?:boolean;
 };
 const normalize=(value:string|null)=>value?.normalize('NFKC').trim().toLowerCase();
 function matches(card:RosterCatalogueCandidate,name:string|null){
@@ -57,9 +57,20 @@ export function mapAssignments(players:TournamentMapAccount[],members:MapMember[
  return assigned;
 }
 
+// A confirmed account belongs to its player, even when that player sits out.
+// The owner can require participants independently of their account links.
+export function validMapFive(members:MapMember[],pairs:{memberId:string;accountId:string}[]){
+ if(pairs.length!==5||new Set(pairs.map(p=>p.memberId)).size!==5||
+    new Set(pairs.map(p=>p.accountId)).size!==5)return false;
+ if(!pairs.every(p=>members.some(m=>m.id===p.memberId&&!m.conflict)))return false;
+ return members.every(m=>{
+  const pair=pairs.find(p=>p.memberId===m.id);
+  if(!pair&&!m.optional)return false;
+  if(!m.locked)return true;
+  return pair?pair.accountId===m.current?.id:!pairs.some(p=>p.accountId===m.current?.id);
+ });
+}
+
 export function completeAssignments(players:TournamentMapAccount[],members:MapMember[],assigned:Record<string,string>){
- const ids=players.map(p=>assigned[p.accountId]);
- return players.length===5&&members.length===5&&new Set(ids).size===5&&
-  members.every(m=>ids.includes(m.id)&&(!m.locked||
-   players.some(p=>p.accountId===m.current?.id&&assigned[p.accountId]===m.id)));
+ return validMapFive(members,players.map(p=>({memberId:assigned[p.accountId]??'',accountId:p.accountId})));
 }
