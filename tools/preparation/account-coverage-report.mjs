@@ -5,6 +5,7 @@ import {readSharedCatalogue,SharedCatalogueSearch} from '../../apps/api/dist/mod
 import {withRegistry} from '../../apps/api/dist/modules/lineup-sync/transport.js';
 import {RosterCatalogueService,liveCatalogueProvider} from '../../apps/api/dist/modules/upcoming/catalogue-service.js';
 import {coverage,registryHints,sharedHints} from './account-coverage.mjs';
+import {readRecentHistory} from './account-coverage-history.mjs';
 
 async function localSnapshot(db,search){
   return db.transaction().setIsolationLevel('repeatable read').execute(async tx=>{
@@ -28,7 +29,8 @@ async function localSnapshot(db,search){
         FROM legacy CROSS JOIN LATERAL jsonb_array_elements(binding->'players') p
         WHERE NOT EXISTS (SELECT FROM direct WHERE id=p->>'providerPlayerId')`.execute(tx)).rows;
     const lookups=search?await cachedSearch(tx,search):undefined;
-    return {profiles,claims,lookups};
+    const history=search?.recent?await readRecentHistory(tx,search.rows,search.directory,search.shared.data):undefined;
+    return {profiles,claims,lookups,history};
   });
 }
 
@@ -49,7 +51,7 @@ async function cachedSearch(tx,{rows,shared,registry}){
   return lookups;
 }
 
-export async function audit({capturedAt,rows,reserved},compare=false){
+export async function audit({capturedAt,rows,reserved},compare=false,recent=false,checkTeams=false){
   const at=new Date(capturedAt).toISOString();
   if(typeof capturedAt!=='string'||!Array.isArray(rows)||!Array.isArray(reserved)||rows.some(r=>
     !/^[a-f0-9]{64}$/.test(r.sha256)||!(Date.parse(r.fetchedAt)<=Date.parse(at))))throw Error('invalid_snapshot');
@@ -58,8 +60,10 @@ export async function audit({capturedAt,rows,reserved},compare=false){
   try{
     const shared=await withRegistry(process.env.RESEARCH_DATABASE_URL,process.env.LINEUP_SYNC_SSH_DIR,readSharedCatalogue);
     if(!shared)throw Error('missing_shared_catalogue');
-    const registry=await new RosterCatalogueService(db,undefined,liveCatalogueProvider(process.env.DATABASE_URL)).refreshRegistry();
-    const local=await localSnapshot(db,compare?{rows,shared,registry}:null);
+    const service=new RosterCatalogueService(db,undefined,liveCatalogueProvider(process.env.DATABASE_URL));
+    const registry=await service.refreshRegistry();
+    const directory=checkTeams?await service.source('directory'):undefined;
+    const local=await localSnapshot(db,compare||recent||checkTeams?{rows,shared,registry,recent:recent||checkTeams,directory}:null);
     const now=new Date().toISOString();
     const sources={local:local.profiles,shared:sharedHints(shared.data),openDota:registryHints(registry,now)};
     const missing=new Set(rows.flatMap(r=>r.players.filter(p=>p.links===0).map(p=>p.id)));
@@ -74,7 +78,8 @@ export async function audit({capturedAt,rows,reserved},compare=false){
       shared:{profiles:sources.shared.length,publishedAt:shared.publishedAt,sha256:shared.sha256,
         newestPC2Observation:peer.at(-1)??null},
       openDota:{profiles:sources.openDota.length,fetchedAt:registry.source.fetchedAt,sha256:registry.source.payloadSha256},
-      ...coverage(rows,sources,[...reserved,...local.claims.map(c=>c.account)],local.lookups)
+      ...(directory?{directory:directory.source}:{}),
+      ...coverage(rows,sources,[...reserved,...local.claims.map(c=>c.account)],local.lookups,local.history)
     };
   }finally{await db.destroy();}
 }
@@ -82,7 +87,8 @@ export async function audit({capturedAt,rows,reserved},compare=false){
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   try{
     const input=JSON.parse(readFileSync(0,'utf8'));
-    console.log(JSON.stringify(await audit(input,process.argv.includes('--compare-search')),null,2));
+    console.log(JSON.stringify(await audit(input,process.argv.includes('--compare-search'),
+      process.argv.includes('--recent-maps'),process.argv.includes('--team-directory')),null,2));
   }catch{
     console.error('Не удалось сверить заявки. Проверьте выгрузку, подключение к БД и доступность каталогов.');
     process.exitCode=1;

@@ -16,7 +16,8 @@ WITH owner AS (
   FROM legacy CROSS JOIN LATERAL jsonb_array_elements(binding->'players') p
   WHERE NOT EXISTS (SELECT FROM direct WHERE id=p->>'providerPlayerId')
 ), targets AS (
-  SELECT w.stage,w.provider_team_id,r.fetched_at,r.digest,t->'players' AS actual,
+  SELECT w.stage,w.provider_team_id,r.fetched_at,r.digest,t->'players' AS actual,t->>'name' AS team_name,
+    r.body::jsonb->'data' AS entrants,
     coalesce(l.binding->'players',t->'players') AS chosen
   FROM preparation_authority.worker_results w
   JOIN preparation_authority.stage_scope s ON w.stage=s.stage AND s.failure IS NULL
@@ -34,9 +35,14 @@ WITH owner AS (
     AND 'account_link_missing'=ANY(w.reasons)
 ), rosters AS (
 SELECT jsonb_build_object('stage',stage::text,'team',provider_team_id::text,
+  'teamName',team_name,'rosterSize',jsonb_array_length(actual),
   'fetchedAt',fetched_at,'sha256',digest,'players',(
     SELECT jsonb_agg(jsonb_build_object(
       'id',p->>'providerPlayerId','name',q->>'name',
+      'overlap',EXISTS(SELECT FROM jsonb_array_elements(entrants) other
+        CROSS JOIN LATERAL jsonb_array_elements(other->'players') member
+        WHERE other->>'providerTeamId'<>provider_team_id::text
+          AND member->>'providerPlayerId'=p->>'providerPlayerId'),
       'links',(SELECT count(*) FROM links WHERE id=p->>'providerPlayerId'),
       'account',(SELECT min(account_id) FROM links WHERE id=p->>'providerPlayerId' HAVING count(*)=1)
     ) ORDER BY p->>'providerPlayerId')

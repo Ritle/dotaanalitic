@@ -2,11 +2,71 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {coverage,registryHints,sharedHints} from './account-coverage.mjs';
+import {organizationIndex,organizationMatch} from './account-coverage-history.mjs';
 
 const roster=(stage='1')=>({stage,team:'10',players:['Alpha','Bravo','Charlie','Delta','Echo'].map((name,i)=>({
   name,id:String(1000+i),links:0,account:null
 }))});
 const hint=(account,...names)=>({account,names});
+const mapCard=(id,nameAtMatch)=>({account:{id,name:'Different'},nameAtMatch,
+  matchId:'9001',startedAt:'2026-12-01T10:00:00.000Z',maps:2});
+const available=accounts=>({basis:'confirmed',status:'available',accounts});
+
+test('recent maps distinguish additional hints, prior suggestions, ties and reserved IDs',()=>{
+  const history=new Map([['1:10',available([mapCard('1','Alpha'),mapCard('2','Bravox'),
+    mapCard('3','Charlie'),mapCard('4','Charlie'),mapCard('5','Delta')])]]);
+  const lookups=new Map(roster().players.map(p=>[p.id,[]]));
+  lookups.set('1001',[{id:'2'}]);
+  const report=coverage([roster()],{},['5'],lookups,history);
+  assert.deepEqual(report.recentMaps.hints,{exact:1,variant:1,ambiguous:1,collision:1,none:1});
+  assert.equal(report.recentMaps.additional,1);
+  assert.equal(report.recentMaps.alreadySuggested,1);
+  assert.equal(report.automaticLinks,0);
+  assert.doesNotMatch(JSON.stringify(report),/Alpha|Bravox|9001/);
+});
+
+test('map names are team-scoped and one account cannot identify two entrants',()=>{
+  const a=roster(),b=roster('2');
+  b.players=b.players.map((p,i)=>({...p,id:String(2000+i)}));
+  const lookups=new Map([...a.players,...b.players].map(p=>[p.id,[]]));
+  const history=new Map([['1:10',available([mapCard('1','Alpha'),mapCard('2','Echo')])],
+    ['2:10',available([mapCard('1','Bravo')])]]);
+  const report=coverage([a,b],{local:[hint('2','Delta')]},[],lookups,history);
+  assert.equal(report.recentMaps.uniquePlayers,8);
+  assert.deepEqual(report.recentMaps.hints,{exact:0,variant:0,ambiguous:0,collision:3,none:5});
+  assert.equal(report.recentMaps.additional,0);
+  history.delete('2:10');
+  assert.throws(()=>coverage([a,b],{},[],lookups,history),/missing_history/);
+});
+
+test('duplicate players across stages count once using the strongest available history',()=>{
+  const lookups=new Map(roster().players.map(p=>[p.id,[]]));
+  const history=new Map([['1:10',{basis:'unresolved',status:'noOrganization',accounts:[],discovery:'tagOnly'}],
+    ['2:10',{basis:'name',status:'olderOnly',accounts:[]}]]);
+  const recent=coverage([roster(),roster('2')],{},[],lookups,history).recentMaps;
+  assert.equal(recent.slots,10);
+  assert.equal(recent.uniquePlayers,5);
+  assert.equal(recent.playersByHistory.olderOnly,5);
+  assert.equal(recent.playersByHistory.noOrganization,0);
+  assert.equal(recent.unresolvedByDirectory.tagOnly,1);
+});
+
+test('team directory keeps conflicting and rejected identities distinct and checks timestamps',()=>{
+  const fetchedAt='2026-12-01T00:00:00.000Z',ts=Date.parse(fetchedAt)/1000;
+  const rawBody=JSON.stringify([{team_id:1,name:'First',tag:'One',last_match_time:ts-60},
+    {team_id:2,name:'Second',tag:'Two',last_match_time:ts+1},{team_id:3,name:'Third',last_match_time:ts-46*86400}]);
+  const source={endpoint:'/teams',fetchedAt,payloadSha256:createHash('sha256').update(rawBody).digest('hex')};
+  const shared={teams:[{provider:'opendota',teamId:'2',observations:[{name:'Previous',tag:'Two'}]},
+    {provider:'pandascore',teamId:'4',observations:[{name:'First'}]}]};
+  const index=organizationIndex({rawBody,source},shared,[{opendota_team_id:'5',name:'Fifth',tag:'Two'}]);
+  assert.equal(organizationMatch(index,' Ｆirst ',[]),'oneRecentName');
+  assert.equal(organizationMatch(index,'First',['1']),'absent');
+  assert.equal(organizationMatch(index,'Previous',[]),'oneOtherName');
+  assert.equal(organizationMatch(index,'Third',[]),'oneOtherName');
+  assert.equal(organizationMatch(index,'One',[]),'tagOnly');
+  assert.equal(organizationMatch(index,'Two',[]),'ambiguous');
+  assert.throws(()=>organizationIndex({rawBody:rawBody+' ',source},shared,[]));
+});
 
 test('same players in two stages count once, complete hints never confirm a five',()=>{
   const a=roster(),b=roster('2');

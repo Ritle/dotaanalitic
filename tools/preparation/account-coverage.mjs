@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {summarizeHistory} from './account-coverage-history.mjs';
 import {CatalogIdSchema,Steam32Schema} from '../../packages/contracts/dist/index.js';
 import {CatalogueObservationSchema,ProPlayersSchema,discoveryQuery} from '../../packages/ingestion/dist/index.js';
 
@@ -26,7 +27,7 @@ export function sharedHints(snapshot){
 
 // Compare all sources before counting a single suggestion. Do not select the
 // first matching alias or resolve a tie by team, role, number of maps or rank.
-export function coverage(rows,sources,reserved=[],lookups){
+export function coverage(rows,sources,reserved=[],lookups,history){
   const teams=new Set(),missing=new Map(),claimed=new Map(),links=new Map();
   const taken=new Set(reserved.map(account=>Steam32Schema.parse(account)));
   let slots=0;
@@ -96,9 +97,11 @@ export function coverage(rows,sources,reserved=[],lookups){
     if(row.players.some(p=>p.links===0)&&accounts.every(Boolean)&&new Set(accounts).size===5)allSuggested++;
   }
   const search=lookups&&compareSearch(missing,suggestions,lookups);
+  const recentMaps=history&&summarizeHistory(rows,missing,history,claimed,taken,lookups);
   return {teams:teams.size,missingSlots:slots,uniqueMissing:missing.size,bySource,
     single:suggestions.size,ambiguous,collision,none,singleSlots,allSuggested,
     ...(search?{search}:{}),
+    ...(recentMaps?{recentMaps}:{}),
     policy:'exact_names_review_only',automaticLinks:0};
 }
 
