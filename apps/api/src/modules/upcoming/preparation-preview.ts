@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {sql,PlayerCatalogueRepository,readAccountEvidence,resolveIdentity,canonicalContextJson,type Db} from '@dota/db';
-import {PreparationScopeSchema,PreparationSelectionSchema,RostersCacheDataSchema,RosterCatalogueBindingSchema,
+import {PreparationScopeSchema,PreparationSelectionSchema,RostersCacheDataSchema,RosterCatalogueBindingSchema,rosterOverlaps,
  type PreparationScope,type PreparationWrite,type StoredAccountEvidence} from '@dota/contracts';
 import {TemplateLineupSchema,LineupTemplateScopeSchema} from '../catalog/lineup-templates-contract.js';
 import type {AutomaticLineupRoles} from '../catalog/automatic-lineup-roles.js';
@@ -98,10 +98,7 @@ export class PreparationPreview{
    const team=snapshot.data.find(t=>t.providerTeamId===scope.providerTeamId);
    if(!team)return stop('team_not_in_roster');
    if(new Set(team.players.map(p=>p.providerPlayerId)).size!==team.players.length)return stop('source_duplicate_player');
-   if(archivedWorker){
-    const ids=new Set(team.players.map(p=>p.providerPlayerId));
-    if(snapshot.data.some(t=>t!==team&&t.players.some(p=>ids.has(p.providerPlayerId))))return stop('entrant_overlap');
-   }
+   if(rosterOverlaps(snapshot.data,team).length)return stop('entrant_overlap');
 
    // A scoped choice takes precedence even if invalid; do not silently fall back to a general five.
    const row=(await sql<{binding:unknown;recorded_at:Date}>`SELECT binding,recorded_at FROM expected_roster_catalogue_bindings

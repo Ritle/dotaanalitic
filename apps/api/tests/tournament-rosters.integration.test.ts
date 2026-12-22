@@ -186,6 +186,11 @@ test('prepares tournament entrants before their pairing and never guesses the fi
   const auto=await call('74113');expect(auto.statusCode,auto.body).toBe(200);
   expect(auto.json()).toMatchObject({status:'ready',binding:{usable:true,revision:1,source:{selectionBasis:'previously_verified_player_links'}}});
   expect((await call('74113')).json().revision).toBe(1);expect(fixture.calls).toHaveLength(count);
+  // An old automatic selection must not override a newly shared entrant.
+  await write([newTeam,{...first,players:first.players.slice(0,1)}]);
+  expect((await call('74113')).json()).toMatchObject({status:'review',binding:{usable:false,revision:1}});
+  await write([newTeam]);
+  expect((await call('74113')).json()).toMatchObject({status:'ready',binding:{usable:true,revision:1}});
   await write([{...newTeam,players:newTeam.players.slice(0,4)}]);
   expect((await call('74113')).json()).toMatchObject({status:'incomplete',binding:{usable:false}});
   expect((await call('999999')).statusCode).toBe(400);

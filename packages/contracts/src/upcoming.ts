@@ -13,6 +13,22 @@ export const ScheduleSourceSchema=z.object({provider:z.literal('pandascore'),ada
   rateLimitRemaining:z.number().int().nonnegative().nullable()}).strict();
 export const ScheduleCacheDataSchema=z.object({data:z.array(UpcomingMatchSchema).max(20),source:ScheduleSourceSchema}).strict();
 export const RostersCacheDataSchema=z.object({data:z.array(ExpectedTeamSchema).max(100),source:ScheduleSourceSchema}).strict();
+// The same participant in two teams is reviewable. Duplicate keys inside
+// one editor, or two entries for the same team, cannot be edited safely.
+export const ReviewableRostersSchema=RostersCacheDataSchema.superRefine(({data},ctx)=>{
+  if(new Set(data.map(t=>t.providerTeamId)).size!==data.length)
+    ctx.addIssue({code:'custom',message:'duplicate_roster_team'});
+  if(data.some(t=>new Set(t.players.map(p=>p.providerPlayerId)).size!==t.players.length))
+    ctx.addIssue({code:'custom',message:'duplicate_roster_player'});
+});
+export function rosterOverlaps(teams:readonly ExpectedTeam[],team:ExpectedTeam){
+  const ids=new Set(team.players.map(p=>p.providerPlayerId));
+  return teams.flatMap(other=>{
+    if(other.providerTeamId===team.providerTeamId)return [];
+    const players=other.players.filter(p=>ids.has(p.providerPlayerId));
+    return players.length?[{providerTeamId:other.providerTeamId,name:other.name,players}]:[];
+  });
+}
 const CacheMeta=z.object({status:z.enum(['ready','stale','unavailable']),computedAt:Time,expiresAt:Time.nullable(),
   retryAt:Time.nullable(),refreshing:z.boolean(),configured:z.boolean(),
   reason:z.enum(['not_loaded','not_configured','refresh_in_progress','cooldown','source_unavailable','invalid_cached_data']).nullable()});

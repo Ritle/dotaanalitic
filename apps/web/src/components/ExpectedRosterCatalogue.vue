@@ -71,6 +71,7 @@ async function reread(){
  if(!fresh.isError)for(const d of Object.values(drafts)){d.needsReread=false;d.pending=null;}
 }
 function valid(id:string,requireConfirmation=true){const d=drafts[id]!,selected=selection(id),ids=selected.map(p=>d.accounts[p.providerPlayerId]?.id);
+ if(query.data.value?.teams.find(t=>t.providerTeamId===id)?.entrantConflict)return false;
  return !d.needsReread&&!query.isFetching.value&&!!d.team&&(!requireConfirmation||d.confirmed)&&(!!registrySha.value||selected.every(p=>{const a=d.accounts[p.providerPlayerId];return a?.localPlayerId||a?.profileSha256;}))&&!!query.data.value?.rosterSha256&&selected.length===5&&ids.every(Boolean)&&new Set(ids).size===5;}
 async function save(id:string,index:number,openEditor=true,automatic=false){const d=drafts[id]!,state=query.data.value;if(!state||!valid(id))return;d.busy=true;d.error='';
  const raw={providerTeamId:id,teamId:d.team!.id,...(d.team!.provider==='pandascore'?{teamProvider:'pandascore'}:{}),expectedRevision:state.teams.find(t=>t.providerTeamId===id)?.binding?.revision??0,
@@ -94,17 +95,18 @@ const notices=computed<RosterPreparationNotice[]>(()=>query.data.value?.teams.ma
   if(t.binding?.usable)return t.binding.players.map(p=>p.accountId);
   const other=drafts[t.providerTeamId];return other?Object.entries(other.selected).flatMap(([id,on])=>on&&other.accounts[id]?[other.accounts[id]!.id]:[]):[];
  });
+ if(team.entrantConflict&&!team.binding?.usable)return {slot,view:null,message:'Игроки заявлены за несколько команд. Проверьте пятёрку в разделе «Составы турниров».',busy:false,error:''};
  const view=row&&d?preparedTeamView(row,d.accounts,selection(team.providerTeamId).map(p=>p.providerPlayerId),reserved):null;
  return {slot,view,message:team.binding?.usable?'Сохранённая пятёрка доступна.':view?.message??(preparing.value?'Подготавливаем аккаунты игроков…':!team.players.length?'Заявка отсутствует. Обновите составы.':'Подготовка аккаунтов ещё не выполнена.'),busy:query.isFetching.value||preparing.value||!!d?.busy,error:d?.error||notice.value};
 })??(['A','B'] as const).map(slot=>({slot,view:null,message:query.error.value?'Не удалось прочитать сохранённые составы.':'Читаем составы и проверяем аккаунты…',busy:query.isFetching.value,error:query.error.value?.message??''})));
 watch(notices,value=>emit('preparation',value),{immediate:true,deep:true});
 watch([()=>query.data.value,()=>props.automaticAllowed,preparing],([state])=>{
- if(!state?.rosterSha256||preparing.value||!state.teams.some((t,i)=>!t.binding?.usable&&t.players.length&&props.automaticAllowed?.[i===0?'A':'B']))return;
+ if(!state?.rosterSha256||preparing.value||!state.teams.some((t,i)=>!t.entrantConflict&&!t.binding?.usable&&t.players.length&&props.automaticAllowed?.[i===0?'A':'B']))return;
  const key=state.rosterSha256;if(automaticAttempts.has(key))return;automaticAttempts.add(key);void preparePlayers(true);
 },{immediate:true,deep:true});
 watch(notices,rows=>{for(const n of rows){
  const team=query.data.value?.teams.find(t=>t.providerTeamId===n.view?.providerTeamId),d=team&&drafts[team.providerTeamId];
- if(disposed||opened.value||!n.view?.canAutoUse||n.busy||n.error||team?.binding?.usable||team?.sharedAccounts||!d||!props.automaticAllowed?.[n.slot])continue;
+ if(disposed||opened.value||!n.view?.canAutoUse||n.busy||n.error||team?.entrantConflict||team?.binding?.usable||team?.sharedAccounts||!d||!props.automaticAllowed?.[n.slot])continue;
  const key=JSON.stringify([props.matchId,query.data.value?.rosterSha256,n.slot,n.view.players.map(p=>[p.providerPlayerId,p.account?.id])]);
  if(automaticSaves.has(key))continue;automaticSaves.add(key);d.confirmed=true;void save(team.providerTeamId,n.slot==='A'?0:1,false,true);
 }},{deep:true});
@@ -146,7 +148,8 @@ defineExpose({togglePlayer,usePrepared,canUsePrepared,openPreparation});
      <p v-if="!team.binding.usable" class="warning">Сохранённая пятёрка не соответствует текущей заявке или есть конфликт аккаунтов. Проверьте связи.</p>
      <button type="button" :disabled="!team.binding.usable" @click="emit('apply',index===0?'A':'B',team.binding)">Подставить сохранённую пятёрку {{index===0?'A':'B'}}</button>
     </template>
-    <p v-if="!team.players.length">Заявка ещё не загружена. Нажмите «Обновить составы» выше.</p>
+    <p v-if="team.entrantConflict" class="warning">Игроки заявлены за несколько команд. Проверить и изменить пятёрку можно в разделе «Составы турниров».</p>
+    <p v-else-if="!team.players.length">Заявка ещё не загружена. Нажмите «Обновить составы» выше.</p>
     <details v-else :open="!team.binding"><summary>Выбрать или исправить аккаунты {{index===0?'A':'B'}}</summary>
      <template v-if="drafts[team.providerTeamId]">
       <p class="hint">Подтверждено аккаунтов: {{confirmedCount(team.providerTeamId)}} / {{team.players.length}}. Требуют проверки: {{team.players.length-confirmedCount(team.providerTeamId)}}.</p>

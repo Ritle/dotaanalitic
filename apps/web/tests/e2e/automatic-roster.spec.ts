@@ -14,14 +14,14 @@ import {AuthService} from '../../../api/src/modules/auth/service';
 let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string,cookie:string,csrf:string;
 let calls:string[],ambiguous:boolean,teamShift:number,historyAlias:boolean,partialTransfer:boolean;
 const url='/api/v1/upcoming/70001/catalogue';
-let usePersonas=false;
+let usePersonas=false,overlappingEntrants=false;
 async function http(path:string,payload?:unknown){
  const response=await fetch('http://127.0.0.1:3151'+path,{method:payload===undefined?'GET':'POST',headers:{cookie,origin:'http://127.0.0.1:5179','x-csrf-token':csrf,'content-type':'application/json'},...(payload===undefined?{}:{body:JSON.stringify(payload)})});
  const body=await response.text();return {statusCode:response.status,body,json:()=>JSON.parse(body)};
 }
 const post=(path:string,payload:unknown)=>http(path,payload);
 test.beforeEach(async()=>{
- usePersonas=false;
+ usePersonas=false;overlappingEntrants=false;
  database=await testDatabase();password=randomBytes(24).toString('base64url');calls=[];ambiguous=false;teamShift=0;historyAlias=false;partialTransfer=false;
  await new AuthService(database.db).provision('synthetic-auto-roster',password);
  const fixture=syntheticCatalogue(),players=fixture.players.map((p,i)=>({...p,name:`Synthetic Player ${String(i+1).padStart(2,'0')}`}));
@@ -57,7 +57,14 @@ test.beforeEach(async()=>{
     serie:{season:'3',full_name:'China Closed Qualifier season 3'},videogame:{slug:'dota-2'},begin_at:'2026-10-01T10:00:13Z',end_at:'2026-10-02T00:00:42Z'});
    if(!source.pathname.endsWith('/rosters')){const s=syntheticSchedule();s[0]!.opponents[1]!.opponent.id+=teamShift;return Response.json(s);}
    const r=syntheticRosters();r.rosters[1]!.id+=teamShift;if(partialTransfer)r.rosters[1]!.players[4]!.id+=1000;
-   r.rosters.forEach((t,i)=>t.players.forEach((p,j)=>{const n=i*6+j;p.name=historyAlias&&n===0?'Synthetic disputed history':ambiguous&&(n===0||n===6)?'Synthetic Twin':players[n]!.name;}));return Response.json(r);
+   r.rosters.forEach((t,i)=>t.players.forEach((p,j)=>{const n=i*6+j;p.name=historyAlias&&n===0?'Synthetic disputed history':ambiguous&&(n===0||n===6)?'Synthetic Twin':players[n]!.name;}));
+   if(overlappingEntrants){
+    const alpha=r.rosters[0]!;
+    r.rosters.push({...alpha,id:74003,name:'Third',players:alpha.players.slice(0,5)},
+     {...alpha,id:74004,name:'Fourth',players:alpha.players.slice(0,4)});
+    for(let i=5;i<=7;i++)r.rosters.push({id:74000+i,name:'Other '+i,players:alpha.players.slice(0,5).map(p=>({...p,id:p.id+100*i}))});
+   }
+   return Response.json(r);
   }});
  await api.listen({host:'127.0.0.1',port:3151});
  const login=await fetch('http://127.0.0.1:3151/api/v1/auth/login',{method:'POST',headers:{origin:'http://127.0.0.1:5179','content-type':'application/json'},body:JSON.stringify({login:'synthetic-auto-roster',password})});
@@ -248,6 +255,45 @@ test('tournament review shows the Steam nickname and asks for a choice when it a
  expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
  await save.click();await expect(beta).toContainText('Аккаунты пятёрки готовы');
  expect(calls).toEqual(['registry']);
+});
+
+test('overlapping entrants warn only three of seven teams and the owner can still prepare the others',async({page})=>{
+ overlappingEntrants=true;
+ await sql`UPDATE upcoming_source_cache SET expires_at=clock_timestamp()-interval '1 second',retry_at='-infinity'
+  WHERE cache_key='tournament:71001'`.execute(database.db);
+ expect((await post('/api/v1/upcoming/tournaments/71001/refresh',{})).json().snapshot.data).toHaveLength(7);
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
+ const warning=page.getByText('В PandaScore одни игроки указаны у нескольких команд',{exact:true});
+ await expect(warning).toHaveCount(3);
+ const team=(name:string)=>page.getByRole('article').filter({has:page.getByRole('heading',{name,exact:true})});
+ await expect(team('Синтетическая Alpha')).toContainText('Third · Synthetic Player 01');
+ await expect(team('Fourth')).toContainText('Неполная заявка');
+ for(const name of ['Синтетическая Beta','Other 5','Other 6','Other 7']){
+  await expect(team(name)).toContainText('Требуется подтверждение');
+  await expect(team(name)).not.toContainText('Автоподтверждение отключено');
+ }
+ const state=(await http(url)).json();
+ expect(state.teams[0].entrantConflict).toBe(true);
+ expect(state.teams[1].entrantConflict).toBeUndefined();
+ const automatic=await post(url+'/apply',{requestId:randomUUID(),providerTeamId:'74001',teamId:'74001',
+  teamProvider:'pandascore',expectedRevision:0,rosterSha256:state.rosterSha256,registrySha256:null,confirmedByOwner:true,
+  players:Array.from({length:5},(_,i)=>({providerPlayerId:String(75001+i),accountId:String(1001+i)}))});
+ expect(automatic.statusCode).toBe(409);
+ const beta=team('Синтетическая Beta');
+ await beta.getByRole('button',{name:'Проверить пятёрку'}).click();
+ await beta.getByRole('button',{name:'Подтвердить пять аккаунтов'}).click();
+ await expect(beta).toContainText('Аккаунты пятёрки готовы');
+ expect((await http(url)).json().teams[0].binding).toBeNull();
+ const third=team('Third');
+ await third.getByRole('button',{name:'Проверить пятёрку'}).click();
+ await third.getByRole('button',{name:'Подтвердить пять аккаунтов'}).click();
+ await expect(third).toContainText('Используется выбор владельца для этой заявки.');
+ await page.reload();
+ await expect(third).toContainText('Используется выбор владельца для этой заявки.');
+ await expect(team('Синтетическая Alpha')).toContainText('Требуется подтверждение');
+ await expect(team('Other 7')).toContainText('Требуется подтверждение');
+ expect((await http(url)).json().teams[0].binding).toBeNull();
 });
 
 test('owner prepares tournament accounts before opening a match and its catalogue reuses the five',async({page})=>{

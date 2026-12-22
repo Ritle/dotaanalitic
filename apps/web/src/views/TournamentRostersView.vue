@@ -3,7 +3,7 @@ import LineupSyncStatus from '../components/LineupSyncStatus.vue';
 import {computed,ref,watch,onMounted,onBeforeUnmount} from 'vue';
 import {useRoute,useRouter} from 'vue-router';
 import {useQueryClient} from '@tanstack/vue-query';
-import {TournamentRosterOptionsSchema,UpcomingRostersResponseSchema,SchedulePageResponseSchema,type ExpectedTeam,type HistoryRefreshResponse,type UpcomingMatch,type StageHistoryOrganization} from '@dota/contracts';
+import {rosterOverlaps,TournamentRosterOptionsSchema,UpcomingRostersResponseSchema,SchedulePageResponseSchema,type ExpectedTeam,type HistoryRefreshResponse,type UpcomingMatch,type StageHistoryOrganization} from '@dota/contracts';
 import {TournamentTeamRolesPreparationSchema,type TournamentTeamRolesPreparation} from '../../../api/src/modules/catalog/lineup-templates-contract';
 import {ownerAuth,accountAccess} from '../auth';
 import {readCatalog,dateLabel,moscowDateLabel} from '../catalog';
@@ -23,6 +23,7 @@ import HistoryRefresh from '../components/HistoryRefresh.vue';
 const route=useRoute(),router=useRouter(),cache=useQueryClient(),owner=computed(()=>accountAccess.value?.canManageLineups===true);
 const tournament=computed(()=>String(route.params.id??''));
 const options=ref<ReturnType<typeof TournamentRosterOptionsSchema.parse>>([]),teams=ref<ExpectedTeam[]>([]),prepared=ref<Record<string,TournamentTeamRolesPreparation>>({});
+const overlaps=computed(()=>new Map(teams.value.map(team=>[team.providerTeamId,rosterOverlaps(teams.value,team)])));
 const savedRoleRows=computed(()=>Object.fromEntries(Object.entries(prepared.value).flatMap(([id,team])=>{
  const saved=team.roleReadiness==='confirmed'?team.confirmedRoles:team.roleReadiness==='automatic'?team.automaticRoles?.lineup:undefined;
  if(!team.binding?.usable||!saved)return [];
@@ -283,6 +284,14 @@ function historyFinished(id:string){
    <p v-if="!owner" class="hint">Подтверждать аккаунты может владелец.</p>
    <article v-for="team in teams" :key="team.providerTeamId" :class="{attention:prepared[team.providerTeamId]?.status==='review'||prepared[team.providerTeamId]?.status==='ready'&&!savedRoleRows[team.providerTeamId]||errors[team.providerTeamId]||prepared[team.providerTeamId]?.historyComparison?.registration.some(p=>p.status==='absent')}">
     <h2>{{team.name??'Команда '+team.providerTeamId}}</h2>
+    <div v-if="overlaps.get(team.providerTeamId)?.length" class="warning">
+     <strong>В PandaScore одни игроки указаны у нескольких команд</strong>
+     <p v-for="other in overlaps.get(team.providerTeamId)" :key="other.providerTeamId">
+      {{other.name??'Команда '+other.providerTeamId}} · {{other.players.map(p=>p.name??p.providerPlayerId).join(' · ')}}
+     </p>
+     <p v-if="prepared[team.providerTeamId]?.status==='ready'">Используется выбор владельца для этой заявки.</p>
+     <p v-else>Автоподтверждение отключено. Сверьте пятёрку с картами турнира.</p>
+    </div>
     <p v-if="prepared[team.providerTeamId]?.sharedAccounts" class="warning">Проверьте пятёрку с VPS · Steam32 {{prepared[team.providerTeamId]?.sharedAccounts?.map(p=>p.accountId).join(' · ')}}</p>
     <LineupSyncStatus v-if="owner&&prepared[team.providerTeamId]?.binding&&(prepared[team.providerTeamId]?.sharedRevision===undefined||prepared[team.providerTeamId]?.roleRevision)" :team-id="prepared[team.providerTeamId]!.binding!.teamId" :provider-team-id="team.providerTeamId" :tournament-id="tournament" :role-revision="prepared[team.providerTeamId]?.roleRevision" :binding-revision="prepared[team.providerTeamId]!.binding!.revision"/>
     <p v-if="savedTeam===team.providerTeamId" role="status">Аккаунты пятёрки сохранены.</p>

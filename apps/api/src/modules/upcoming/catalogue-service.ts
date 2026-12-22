@@ -1,6 +1,6 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {configuredScheduleAuthority,withScheduleAuthority} from '@dota/db';
-import {TournamentMapListSchema,type TournamentMapOrganizations} from '@dota/contracts';
+import {rosterOverlaps,TournamentMapListSchema,type TournamentMapOrganizations} from '@dota/contracts';
 import {sql,IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db,type HistoryTeam} from '@dota/db';
 import {cataloguePlayerDirectory,catalogueDirectoryCandidates,catalogueTeamCandidate,catalogueMapOrganizations,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews,CatalogueObservationSchema,createProviderRuntime,
  OpenDotaTeamDirectoryClient,OpenDotaPlayerSearchClient,discoveryKey,discoveryQuery,discoveryCandidates,rankPlayerCandidatesByHistory,PostgresProviderBudget,type CatalogueObservation} from '@dota/ingestion';
@@ -31,6 +31,11 @@ function linkedRosterAccounts(players:RosterCataloguePrepared['teams'][number]['
 }
 function overlapsOtherEntrant(teams:ExpectedTeam[],teamId:string,links:Pick<HistoryLink,'providerPlayerId'>[]){
  return teams.some(other=>other.providerTeamId!==teamId&&other.players.some(p=>links.some(r=>r.providerPlayerId===p.providerPlayerId)));
+}
+// A manual choice for these exact source bytes survives rereads. An older
+// or inferred five remains in history, but cannot resolve a new conflict.
+function requireOwnerReview(binding:RosterCatalogueBinding|null,sha:string){
+ if(binding&&(binding.source.selectionBasis||binding.source.rosterSha256!==sha))binding.usable=false;
 }
 export class RosterCatalogueService{
  readonly repository:RosterCatalogueRepository;
@@ -124,7 +129,13 @@ export class RosterCatalogueService{
    return {...t,players:linkedPlayers,binding,...await this.sharedState(t.providerTeamId,binding,true)};
  }
  async state(owner:string,matchId:string){const {opponents,rosters,tournamentId}=await this.context(matchId);
-  const teams=await Promise.all(opponents.map(t=>this.teamState(owner,t,rosters?.snapshot?.data.find(r=>r.providerTeamId===t.providerTeamId)?.players??[],tournamentId)));
+  const teams=await Promise.all(opponents.map(async t=>{
+   const snapshot=rosters?.snapshot,entry=snapshot?.data.find(r=>r.providerTeamId===t.providerTeamId);
+   const state=await this.teamState(owner,t,entry?.players??[],tournamentId);
+   if(!snapshot||!entry||!rosterOverlaps(snapshot.data,entry).length)return state;
+   requireOwnerReview(state.binding,snapshot.source.payloadSha256);
+   return {...state,entrantConflict:true};
+  }));
   return RosterCatalogueStateSchema.parse({matchId,rosterSha256:rosters?.snapshot?.source.payloadSha256??null,rosterFetchedAt:rosters?.snapshot?.source.fetchedAt??null,teams});
  }
  private source(key:string,query?:string):Promise<CatalogueObservation>{const pending=this.pending.get(key);if(pending)return pending;
@@ -239,6 +250,8 @@ export class RosterCatalogueService{
   const team=rosters.snapshot.data.find(t=>t.providerTeamId===scope.teamId)!;
   const state={...team,binding:await this.currentBinding(owner,scope.teamId,team.players,scope.tournamentId)};
   const rosterSha256=rosters.snapshot.source.payloadSha256;
+  const conflict=rosterOverlaps(rosters.snapshot.data,team).length>0;
+  if(conflict)requireOwnerReview(state.binding,rosterSha256);
   const savedStage=await this.repository.stageHistoryOrganization(owner,scope.tournamentId,scope.teamId);
   const proof=reviewedStageOrganization(scope.tournamentId,scope.teamId);
   const stageOrganization=savedStage??(proof?{...proof,decision:null}:undefined);
@@ -287,7 +300,7 @@ export class RosterCatalogueService{
    const links=state.binding.players.map(p=>({...p,localPlayerId:p.playerId}));
    const {history,historyOrganization}=await resolveHistory(links);
    return TournamentTeamRolesPreparationSchema.parse({...base,status:'ready',historyOrganization,historyComparison:await compareHistory(history,links),
-    ...await this.savedRoles(owner,state.binding,scope.tournamentId)});
+    ...await this.savedRoles(owner,state.binding,scope.tournamentId,!conflict)});
   }
   if(team.players.length<5){
    const {history,historyOrganization}=await resolveHistory([]);
@@ -299,7 +312,7 @@ export class RosterCatalogueService{
   const {history,historyOrganization,overlaps}=await resolveHistory(pairs);
   const historyComparison=await compareHistory(history,pairs,true);
   const agrees=!shared.sharedAccounts||shared.sharedAccounts.every(a=>pairs.some(p=>a.providerPlayerId===p.providerPlayerId&&a.accountId===p.accountId));
-  if(agrees&&!editSaved&&!state.binding&&team.name?.trim()&&players.length===5&&pairs.length===5&&!overlaps&&new Set(pairs.map(p=>p.providerPlayerId)).size===5&&new Set(pairs.map(p=>p.accountId)).size===5){
+  if(!conflict&&agrees&&!editSaved&&!state.binding&&team.name?.trim()&&players.length===5&&pairs.length===5&&!overlaps&&new Set(pairs.map(p=>p.providerPlayerId)).size===5&&new Set(pairs.map(p=>p.accountId)).size===5){
    const binding=await this.apply(owner,scope,{providerTeamId:scope.teamId,teamId:scope.teamId,teamProvider:'pandascore',players:pairs,expectedRevision:0,
     rosterSha256,registrySha256:null,requestId:randomUUID(),confirmedByOwner:true},'previously_verified_player_links');
    return TournamentTeamRolesPreparationSchema.parse({...base,sharedAccounts:undefined,binding,revision:binding.revision,status:'ready',historyOrganization,historyComparison,
@@ -430,6 +443,10 @@ export class RosterCatalogueService{
   // Saving authorizes one bounded refresh of a stale roster; changed bytes still require owner review.
   if(rosters?.status==='stale')rosters=await this.upcoming.refreshTournamentForPreparation(tournamentId);
   if(rosters?.status!=='ready'||rosters.snapshot?.source.payloadSha256!==request.rosterSha256)throw new RosterCatalogueError('source_changed');
+  // The match editor can submit automatically. Only the tournament's
+  // explicit owner editor may resolve an overlapping registration.
+  if((typeof matchId==='string'||selectionBasis||request.review)&&rosterOverlaps(rosters.snapshot.data,team).length)
+   throw new RosterCatalogueError('conflict');
   if(request.review){
    if(typeof matchId==='string'||matchId.teamId!==request.providerTeamId||request.review.tournamentId!==tournamentId||
      overlapsOtherEntrant(rosters.snapshot.data,request.providerTeamId,request.players)||

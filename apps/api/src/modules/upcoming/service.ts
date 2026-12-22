@@ -2,7 +2,7 @@ import {ScheduleCacheRepository,SchedulePageRepository,PandaScoreQuotaRepository
   withScheduleAuthority,readSharedSchedulePage,resolveSharedPreparation,type Db} from '@dota/db';
 import type {LiveScheduleService} from '../live/service.js';
 import {PandaScoreClient,PandaScoreError,DurablePandaScoreBudget} from '@dota/ingestion';
-import {ScheduleCacheDataSchema,RostersCacheDataSchema,UpcomingScheduleResponseSchema,UpcomingRostersResponseSchema,
+import {ScheduleCacheDataSchema,ReviewableRostersSchema,UpcomingScheduleResponseSchema,UpcomingRostersResponseSchema,
   SchedulePageNumberSchema,SchedulePageCacheDataSchema,SchedulePageResponseSchema,schedulePageEndpoint,UpcomingMatchLinkSchema,
   TournamentRosterOptionsSchema,CatalogIdSchema,type SchedulePageResponse,type UpcomingScheduleResponse,type UpcomingRostersResponse,type UpcomingMatch} from '@dota/contracts';
 
@@ -108,7 +108,7 @@ export class UpcomingService{
     return new PandaScoreClient({apiToken:this.token,maxRequests:2},{fetch:this.fetcher,budget:new DurablePandaScoreBudget(this.quota)});
   }
   private async load(key:string,refresh:boolean){
-    const schema=key==='schedule'?ScheduleCacheDataSchema:RostersCacheDataSchema;
+    const schema=key==='schedule'?ScheduleCacheDataSchema:ReviewableRostersSchema;
     const sharedUrl=this.authorityUrl;
     const configured=Boolean(sharedUrl||this.token);
     if(refresh&&configured){
@@ -116,7 +116,7 @@ export class UpcomingService{
       if(lease){
         try{
           const stage=key.slice('tournament:'.length);
-          const load=()=>key==='schedule'?this.provider().getUpcomingMatches():this.provider().getTournamentRosters(stage);
+          const load=()=>key==='schedule'?this.provider().getUpcomingMatches():this.provider().getPreparationRosters(stage);
           const observation=sharedUrl?await withScheduleAuthority<unknown>(sharedUrl,db=>key==='schedule'
             ?readSharedSchedulePage(db):resolveSharedPreparation(db,stage,load,this.token)):await load();
           const data=schema.parse(observation);

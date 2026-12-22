@@ -24,7 +24,7 @@ export const RosterCatalogueBindingSchema=z.object({providerTeamId:Id,teamId:Id,
   profiles:z.array(z.object({accountId:Steam32Schema,fetchedAt:Time,payloadSha256:Sha})).max(5).optional(),localCards:z.array(RosterCatalogueCandidateSchema).max(5).optional()}),usable:z.boolean()}).strict();
 const sharedState={sharedRevision:z.number().int().nonnegative().optional(),sharedAccounts:z.array(z.object({providerPlayerId:Id,accountId:Steam32Schema}).strict()).length(5).optional()};
 export const RosterCatalogueStateSchema=z.object({matchId:Id,rosterSha256:Sha.nullable(),rosterFetchedAt:Time.nullable(),
- teams:z.array(z.object({...sharedState,providerTeamId:Id,name:z.string().nullable(),players:z.array(z.object({providerPlayerId:Id,name:z.string().nullable(),linkToken:Sha.optional()})).max(30),binding:RosterCatalogueBindingSchema.nullable()})).max(2)}).strict();
+ teams:z.array(z.object({...sharedState,entrantConflict:z.literal(true).optional(),providerTeamId:Id,name:z.string().nullable(),players:z.array(z.object({providerPlayerId:Id,name:z.string().nullable(),linkToken:Sha.optional()})).max(30),binding:RosterCatalogueBindingSchema.nullable()})).max(2)}).strict();
 export type RosterCatalogueApply=z.infer<typeof RosterCatalogueApplySchema>;
 export type RosterCatalogueState=z.infer<typeof RosterCatalogueStateSchema>;
 export type RosterCatalogueBinding=z.infer<typeof RosterCatalogueBindingSchema>;

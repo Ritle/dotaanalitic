@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {setTimeout as delay} from 'node:timers/promises';
-import {CatalogIdSchema, RostersCacheDataSchema, ScheduleCacheDataSchema, SchedulePageCacheDataSchema,
+import {CatalogIdSchema, ReviewableRostersSchema, ScheduleCacheDataSchema, SchedulePageCacheDataSchema,
   scheduleFreshnessReason, schedulePageEndpoint} from '@dota/contracts';
 import {createDatabase, isApplicationConnection, sql, type Db, type Executor} from './index.js';
 
@@ -70,12 +70,8 @@ function parsePreparation(raw:unknown,key:string,endpoint:string,fetched?:string
       throw Error('duplicate_opponent');
     return snapshot;
   }
-  const roster=RostersCacheDataSchema.parse(raw);
+  const roster=ReviewableRostersSchema.parse(raw);
   check(roster.source);
-  // The worker retains overlapping entrants for review. The operator path is as strict as PandaRostersSchema.
-  if(new Set(roster.data.map(t=>t.providerTeamId)).size!==roster.data.length)throw Error('duplicate_roster_team');
-  const players=roster.data.flatMap(t=>t.players.map(p=>p.providerPlayerId));
-  if(new Set(players).size!==players.length)throw Error('duplicate_roster_player');
   return roster;
 }
 
@@ -84,9 +80,16 @@ export function readSharedExtraPage(db:Db,page:number) {
   return preparationSnapshot(db,'page:'+page,schedulePageEndpoint(page));
 }
 
-export function readSharedRosters(db:Db,stage:string) {
+export async function readSharedRosters(db:Db,stage:string) {
   CatalogIdSchema.parse(stage);
-  return preparationSnapshot(db,'tournament:'+stage,'/tournaments/'+stage+'/rosters');
+  // Strict consumers still require a disjoint field. Only preparation
+  // retains the full receipt so the operator can review affected teams.
+  const roster=await preparationSnapshot(db,'tournament:'+stage,'/tournaments/'+stage+'/rosters');
+  if(roster){
+    const players=ReviewableRostersSchema.parse(roster).data.flatMap(t=>t.players.map(p=>p.providerPlayerId));
+    if(new Set(players).size!==players.length)throw Error('duplicate_roster_player');
+  }
+  return roster;
 }
 
 // Each PC has a local lease. Serialize only equal keys across PCs, then use a

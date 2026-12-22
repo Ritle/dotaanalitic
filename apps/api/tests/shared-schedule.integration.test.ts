@@ -82,6 +82,24 @@ test('both PCs reuse the latest page and roster, including original expiry and l
   }finally{await other.close();}
 },90000);
 
+test('preparation retains the complete overlapping receipt while strict roster reads still reject it',async()=>{
+  const roster=await storeRoster(30000,true);
+  const fetcher=vi.fn(async()=>{throw Error('unexpected provider call');});
+  const service=new UpcomingService(operator.db,token,fetcher,undefined,server.url);
+  expect(await service.refreshTournamentForPreparation('701')).toMatchObject({status:'ready',snapshot:roster});
+  await expect(readSharedRosters(server.db,'701')).rejects.toThrow('duplicate_roster_player');
+  expect(fetcher).not.toHaveBeenCalled();
+  const {rows}=await sql<{snapshot_text:string}>`SELECT snapshot_text FROM upcoming_source_observations`.execute(operator.db);
+  expect(rows.map(r=>JSON.parse(r.snapshot_text))).toEqual([roster]);
+  const team=roster.data[0]!;
+  for(const data of [[team,team],[{...team,players:[...team.players,...team.players]}]]){
+    const invalid=new UpcomingService(operator.db,token,async()=>Response.json({type:'Team',rosters:data.map(t=>({
+      id:t.providerTeamId,name:t.name,players:t.players.map(p=>({id:p.providerPlayerId,name:p.name}))
+    }))}));
+    expect(await invalid.refreshTournamentForPreparation('70'+(data.length+1))).toMatchObject({status:'unavailable',snapshot:null});
+  }
+},60000);
+
 test('superseded, failed, expired and mismatched sources cannot become a fresh snapshot',async()=>{
   await storeRoster(90000);
   await sql`UPDATE preparation_authority.worker_stages SET attempted_at=now()`.execute(server.db);
