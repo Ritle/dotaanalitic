@@ -54,6 +54,17 @@ test('duplicate labels and incomplete sides never create a false attribution',()
   expect(result.items[0]?.teamMaps).toBeNull();
  }
 });
+test('changing team IDs only preserves the count for the same complete five',()=>{
+ const first=game('9001'),next=game('9002');
+ next.sides[1]!.externalTeamId='900';
+ next.sides[1]!.players.reverse();
+ const report=()=>accountEvidence(['201'],'Mock Team',list(first,next),[],'included',at);
+ expect(report().league).toMatchObject({status:'available',teamMaps:2});
+ expect(report().items[0]?.teamMaps).toBe(2);
+ next.sides[1]!.players[0]!.accountId='998';
+ expect(report().league.status).toBe('ambiguous');
+ expect(report().items[0]?.teamMaps).toBeNull();
+});
 test('slot disagreement suppresses pro count for affected accounts only',()=>{
  for(const other of [{...slot,account:'203'},{...slot,slot:130}]){
   const {items}=accountEvidence(['201','203','204'],'Mock Team',null,[slot,other],'included',at);

@@ -37,6 +37,7 @@ export function accountEvidence(accounts:string[],teamName:string|null,list:Tour
  const key=label(teamName),maps=new Set<string>(),teams=new Set<string>();
  const same=new Map<string,number>(),other=new Map<string,Map<string,AccountReviewSide>>();
  const wanted=new Set(accounts);
+ const fives=new Set<string>();
  let partial=false,teamMaps=0;
  for(const map of list?.maps??[]){
   if(map.status!=='ready')continue;
@@ -45,7 +46,10 @@ export function accountEvidence(accounts:string[],teamName:string|null,list:Tour
    const hit=key&&label(side.name)===key;
    if(hit&&side.externalTeamId){
     teams.add(side.externalTeamId);
-    if(side.players)teamMaps++;else partial=true;
+    if(side.players){
+     teamMaps++;
+     fives.add(side.players.map(p=>p.accountId).sort().join(','));
+    }else partial=true;
    }
    for(const {accountId} of side.players??[]){
     if(!wanted.has(accountId))continue;
@@ -65,7 +69,9 @@ export function accountEvidence(accounts:string[],teamName:string|null,list:Tour
    }
   }
  }
- const status=list===undefined?'unavailable':!maps.size?'no_maps':teams.size>1?'ambiguous':
+ // Count appearances across numeric IDs only for a single unchanged, complete five.
+ const ambiguous=teams.size>1&&(partial||fives.size!==1);
+ const status=list===undefined?'unavailable':!maps.size?'no_maps':ambiguous?'ambiguous':
   !teams.size?'no_team':partial?'partial':'available';
  const history=new Map<string,Map<string,number>>(),occupied=new Map<string,string>(),conflicts=new Set<string>();
  for(const {account,map,slot} of slots){
@@ -78,7 +84,7 @@ export function accountEvidence(accounts:string[],teamName:string|null,list:Tour
  }
  return AccountEvidenceSchema.parse({checkedAt,archive,
   league:{status,provider:list?('grid' in list?'valve':'opendota'):null,checkedAt:list?.checkedAt??null,
-   maps:maps.size,teamMaps:teams.size===1?teamMaps:0},
+   maps:maps.size,teamMaps:ambiguous?0:teamMaps},
   items:accounts.map(accountId=>{
    const otherTeams=[...other.get(accountId)?.values()??[]].sort((a,b)=>b.startedAt.localeCompare(a.startedAt));
    return {accountId,teamMaps:status==='available'||(status==='partial'&&same.has(accountId))?same.get(accountId)??0:null,

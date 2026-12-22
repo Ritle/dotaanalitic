@@ -111,6 +111,24 @@ export const ValveRosterListSchema=z.object({
 export const TournamentReviewListSchema=z.union([TournamentMapListSchema,ValveRosterListSchema]);
 export type TournamentReviewList=z.infer<typeof TournamentReviewListSchema>;
 export type TournamentReviewMap=TournamentReviewList['maps'][number];
+// Cross-stage evidence is descriptive only. Keep the latest map unchanged, in
+// particular Valve's strict no-names projection. Spellings have separate sources.
+export const RecentFiveSchema=z.object({
+ map:z.union([ValveRosterMap,TournamentMapOrganizationsSchema]),side:z.enum(['radiant','dire']),
+ count:z.number().int().min(2),teamIds:z.array(Id).min(1),leagueIds:z.array(Id).min(1),
+ checkedAt:Time,labels:z.array(z.object({
+  accountId:MapSteam32Schema,name:z.string().trim().min(1).max(256),
+  source:z.enum(['map','detail','local','registry']),observedAt:Time,mapId:Id.optional()
+ }).strict()).max(250)
+}).strict().refine(r=>{
+ const side=r.map.sides.find(s=>s.side===r.side);
+ return r.map.status==='ready'&&r.map.startedAt<r.map.source.fetchedAt&&r.map.source.fetchedAt<=r.checkedAt&&
+  !!side?.players&&!!side.externalTeamId&&r.teamIds.includes(side.externalTeamId)&&
+  (r.map.source.provider!=='valve'||r.leagueIds.includes(r.map.source.leagueId))&&
+  r.labels.every(l=>side.players!.some(p=>p.accountId===l.accountId)&&l.observedAt<=r.checkedAt&&
+    (!!l.mapId===(l.source==='map'||l.source==='detail')));
+});
+export type RecentFive=z.infer<typeof RecentFiveSchema>;
 export const TournamentMapSuggestionsSchema=z.object({
  status:z.enum(['ready','not_found','unavailable']),list:TournamentReviewListSchema.nullable()
 }).strict().refine(r=>(r.status==='ready')===(r.list!==null));

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import {computed,ref,onBeforeUnmount,onMounted,nextTick,watch} from 'vue';
-import {RosterCatalogueBindingSchema,type RosterCatalogueCandidate} from '@dota/contracts';
+import {RosterCatalogueBindingSchema,type RosterCatalogueCandidate,type RecentFive} from '@dota/contracts';
 import type {TournamentTeamRolesPreparation} from '../../../api/src/modules/catalog/lineup-templates-contract';
 import {roleName} from '../role-suggestions';
 import RosterCataloguePicker from './RosterCataloguePicker.vue';
 import TournamentMapFive from './TournamentMapFive.vue';
-import {validMapFive} from '../tournament-map-five';
+import {recentMatches,validMapFive} from '../tournament-map-five';
 import {ownerAuth} from '../auth';
 import {readCatalog,CatalogRequestError,dateLabel} from '../catalog';
 import {AccountEvidenceSchema,type AccountEvidence,type AccountReviewTarget} from '../../../api/src/modules/upcoming/account-evidence-contract';
@@ -38,6 +38,14 @@ const canHideLinked=!!saved&&attention.size>0||!saved&&players.length===5;
 const registry=ref(props.team.registrySha256),showLinked=ref(false),saving=ref(false),error=ref(''),conflict=ref(false);
 const pickingMap=ref(false),draftMap=ref('');
 const target=ref<AccountReviewTarget>();
+const recent=ref<RecentFive>();
+const recentOptions=computed(()=>props.team.recentFives?.map(five=>({five,...recentMatches(five,members.value)})));
+const labelSources={local:'Локальный каталог',map:'Карта OpenDota',detail:'Подробная карта OpenDota',registry:'Справочник OpenDota'};
+function reviewRecent(five:RecentFive){
+ returnFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
+ recent.value=five;
+ pickingMap.value=true;
+}
 let returnFocus:HTMLElement|null=null;
 function reviewSide(side:AccountReviewTarget){
  if(pickingMap.value||saving.value||conflict.value)return;
@@ -48,6 +56,7 @@ function reviewSide(side:AccountReviewTarget){
 watch(pickingMap,open=>{
  if(open)return;
  target.value=undefined;
+ recent.value=undefined;
  void nextTick(()=>{
   (returnFocus?.isConnected?returnFocus:editor.value)?.focus();
   returnFocus=null;
@@ -136,7 +145,7 @@ async function save(){
 </script>
 <template>
  <TournamentMapFive v-if="pickingMap" :key="path+team.rosterSha256" :members="members" :registry="registry"
-  :path="path" :team-name="name" :target="target" @apply="applyMap" @cancel="pickingMap=false"/>
+  :path="path" :team-name="name" :target="target" :recent="recent" @apply="applyMap" @cancel="pickingMap=false"/>
  <fieldset ref="editor" tabindex="-1" :disabled="saving||conflict||pickingMap" v-show="!pickingMap">
   <legend>{{combined?'Игроки и роли':saved?'Редактирование сохранённой пятёрки':'Проверка заявки'}}</legend>
   <p v-if="team.recentAccounts?.[0]?.sharedRoster" class="hint">
@@ -145,6 +154,23 @@ async function save(){
   </p>
   <p v-if="players.length>5">В заявке {{players.length}} игроков. Можно сразу подобрать пятёрку по карте. Отмеченные игроки останутся в составе.</p>
   <p v-if="selected.length>5" role="alert">Снимите лишние отметки, чтобы осталось не больше пяти игроков.</p>
+  <p v-if="team.recentFivesUnavailable" class="warning">Не удалось проверить недавние пятёрки. Доступен подбор по карте.</p>
+  <section v-if="recentOptions?.length" aria-label="Недавние пятёрки">
+   <strong>Повторяющиеся пятёрки за 30 дней</strong>
+   <p class="hint">По названию команды в доступных лигах. Сверьте участников с заявкой.</p>
+   <p v-if="recentOptions.length>1" class="warning">Есть разные составы. Проверьте замены.</p>
+   <div v-for="{five,matches,assignments} in recentOptions" :key="five.map.mapId">
+    <p v-if="five.map.status==='ready'">Карт вместе {{five.count}} · ID команды {{five.teamIds.join(', ')}} · лиги {{five.leagueIds.join(', ')}}<br/>
+     Последняя карта {{five.map.mapId}} · {{dateLabel(five.map.startedAt)}} · {{five.map.source.provider==='valve'?'Valve':'OpenDota'}} · сверено {{dateLabel(five.checkedAt)}}</p>
+    <ul v-if="matches.length">
+     <li v-for="{member,label,conflict:disputed} in matches" :key="member.id+'-'+label.accountId">
+      {{member.name}} · ID {{label.accountId}} · {{labelSources[label.source]}} {{label.mapId}} · {{dateLabel(label.observedAt)}}
+      <strong v-if="disputed" class="warning"> · спорное совпадение, проверьте аккаунт</strong>
+     </li>
+    </ul>
+    <button type="button" :disabled="members.length<5||selected.length>5" @click="reviewRecent(five)">Сверить пятёрку · сопоставлено {{Object.keys(assignments).length}} из 5</button>
+   </div>
+  </section>
   <button type="button" :disabled="members.length<5||selected.length>5" @click="pickingMap=true">Подобрать по картам турнира</button>
   <p v-if="checking" role="status" class="hint">Сверяем аккаунты с картами…</p>
   <p v-else-if="failed" role="status" class="warning">Не удалось сверить карты аккаунтов.

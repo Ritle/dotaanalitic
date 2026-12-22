@@ -1,6 +1,7 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {configuredScheduleAuthority,withScheduleAuthority} from '@dota/db';
-import {rosterOverlaps,TournamentReviewListSchema,type TournamentReviewMap} from '@dota/contracts';
+import {rosterOverlaps,type TournamentReviewMap} from '@dota/contracts';
+import {parseReviewList,readRecentFives} from './recent-fives.js';
 import {sql,IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db,type HistoryTeam} from '@dota/db';
 import {cataloguePlayerDirectory,catalogueDirectoryCandidates,catalogueTeamCandidate,catalogueMapOrganizations,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews,CatalogueObservationSchema,createProviderRuntime,
  OpenDotaTeamDirectoryClient,OpenDotaPlayerSearchClient,discoveryKey,discoveryQuery,discoveryCandidates,rankPlayerCandidatesByHistory,PostgresProviderBudget,type CatalogueObservation} from '@dota/ingestion';
@@ -27,13 +28,8 @@ export async function readTournamentReviewList(db:Db,tournamentId:string){
   `SELECT body,digest,league_id,checked FROM tournament_maps.available WHERE stage=${tournamentId} LIMIT 2`.execute(db)).rows;
  const [r]=rows;
  if(!r)return null;
- if(rows.length!==1||createHash('sha256').update(r.body).digest('hex')!==r.digest)throw Error('invalid_cache');
- // OpenDota stores a shared league body. Valve lists are bound to an explicit stage.
- const body=JSON.parse(r.body);
- const list=TournamentReviewListSchema.parse({tournamentId,...body});
- if(list.tournamentId!==tournamentId||('grid' in list&&body.tournamentId!==tournamentId)||
-    list.leagueId!==r.league_id||list.checkedAt!==r.checked.toISOString())throw Error('invalid_binding');
- return list;
+ if(rows.length!==1)throw Error('invalid_cache');
+ return parseReviewList(r,tournamentId);
 }
 type ReviewRequest=RosterCatalogueApply&{review?:Omit<CombinedReview,'catalogue'>&{tournamentId:string}};
 type HistoryLink={providerPlayerId:string;accountId:string;localPlayerId:string};
@@ -332,7 +328,7 @@ export class RosterCatalogueService{
    return TournamentTeamRolesPreparationSchema.parse({...base,sharedAccounts:undefined,binding,revision:binding.revision,status:'ready',historyOrganization,historyComparison,
     ...await this.savedRoles(owner,binding,scope.tournamentId)});
   }
-  const recentAccounts=await local.historyAccounts(history);
+  const [recentAccounts,recent]=await Promise.all([local.historyAccounts(history),readRecentFives(this.db,team.name)]);
   const linked=new Set(players.filter(p=>p.status==='linked').flatMap(p=>p.candidates.map(c=>c.id)));
   for(const player of players){
    if(player.candidates.length||!['not_found','source_unavailable'].includes(player.status))continue;
@@ -343,7 +339,7 @@ export class RosterCatalogueService{
     delete player.reason;
    }
   }
-  return TournamentTeamRolesPreparationSchema.parse({...base,registrySha256,players,recentAccounts,
+  return TournamentTeamRolesPreparationSchema.parse({...base,registrySha256,players,recentAccounts,...recent,
    status:state.binding?.usable?'ready':'review',historyOrganization,historyComparison,...await this.savedRoles(owner,state.binding,scope.tournamentId,false)});
  }
  async confirmTournamentOrganization(owner:string,scope:TournamentTeam,externalTeamId:string,rosterSha:string){

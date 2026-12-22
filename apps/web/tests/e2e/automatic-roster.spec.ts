@@ -386,6 +386,42 @@ test('map five selects five of six in the draft and keeps manual inclusions on c
   .toEqual(Array.from({length:5},(_,i)=>({player:String(75002+i),account:String(1002+i)})));
  expect(calls).toEqual(['registry']);
 });
+test('recent five across team IDs uses cached aliases without fetching profiles until transfer',async({page})=>{
+ missingProfile=true;
+ const checkedAt='2026-01-03T00:00:00.000Z';
+ const map={status:'ready',mapId:'930007',startedAt:'2026-01-01T00:00:00.000Z',
+  source:{provider:'valve',scope:'roster_review_only',leagueId:'888',fixtureId:'44',seriesId:'66',
+   fetchedAt:checkedAt,payloadSha256:'a'.repeat(64)},
+  sides:['radiant','dire'].map((side,k)=>({side,externalTeamId:String(75+k),name:k?'Синтетическая Beta':'Other',
+   players:Array.from({length:5},(_,i)=>({accountId:String(k&&i===4?199:1002+5*k+i),name:null,persona:null,heroId:String(1+5*k+i)}))}))};
+ await page.route('**/catalogue/prepare',async route=>{
+  const response=await route.fetch(),data=await response.json();
+  if(data.players?.some((p:{name:string})=>p.name==='Synthetic Player 11'))
+   data.recentFives=[{map,count:3,side:'dire',teamIds:['76','77'],leagueIds:['888'],checkedAt,
+    labels:[{accountId:'199',name:'Synthetic Player 11',source:'detail',mapId:'930006',observedAt:checkedAt}]}];
+  await route.fulfill({response,json:data});
+ });
+ let reads=0;
+ page.on('request',req=>{if(/catalogue\/(search|tournament-maps|map-organizations)$/.test(req.url()))reads++;});
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
+ const beta=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta'})});
+ await beta.getByRole('button',{name:'Проверить пятёрку'}).click();
+ const recent=beta.getByRole('region',{name:'Недавние пятёрки'});
+ await expect(recent).toContainText('ID команды 76, 77');
+ await expect(recent).toContainText('Подробная карта OpenDota 930006');
+ await recent.getByRole('button',{name:/Сверить пятёрку · сопоставлено 5 из 5/}).click();
+ const panel=beta.getByRole('region',{name:'Подбор по карте'});
+ await expect(panel.getByLabel('Игрок заявки для ID 199')).toHaveValue('75015');
+ expect(reads).toBe(0);
+ const evidence=page.waitForResponse(r=>r.url().endsWith('/account-evidence')&&
+  r.request().postDataJSON().accounts.includes('199'));
+ await panel.getByRole('button',{name:'Перенести в черновик'}).click();
+ await expect(beta).toContainText('Аккаунты перенесены из карты 930007');
+ expect((await evidence).status()).toBe(200);
+ expect(reads).toBe(1);
+ expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
+});
 test('map five from Valve reads a stage-bound cache and only fills a draft',async({page})=>{
  missingProfile=true;
  const checkedAt='2026-01-03T00:00:00.000Z';

@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CatalogIdSchema,HistoryRefreshResponseSchema,OwnerLoginSchema,TournamentTeamPreparationSchema} from '@dota/contracts';
+import {CatalogIdSchema,HistoryRefreshResponseSchema,OwnerLoginSchema,RecentFiveSchema,TournamentTeamPreparationSchema} from '@dota/contracts';
 export const OwnerPermissionErrorSchema=z.object({error:z.object({code:z.literal('OWNER_REQUIRED')})});
 export const AccountAccessSchema=z.object({role:z.enum(['owner','user']),canManageLineups:z.boolean()}).strict();
 export const TemplateLineupSchema=z.array(z.object({playerId:CatalogIdSchema,rolePos:z.number().int().min(1).max(5)}).strict()).length(5)
@@ -11,6 +11,7 @@ export const AutomaticLineupSchema=z.object({teamId:CatalogIdSchema,lineup:Templ
  source:z.literal('pro_maps'),mapCount:z.number().int().min(3).max(20),recordedAt:z.iso.datetime(),expiresAt:z.iso.datetime()}).strict();
 export type AutomaticLineup=z.infer<typeof AutomaticLineupSchema>;
 export const TournamentTeamRolesPreparationSchema=TournamentTeamPreparationSchema.extend({
+ recentFives:z.array(RecentFiveSchema).max(3).optional(),recentFivesUnavailable:z.literal(true).optional(),
  generalRoleRevision:z.number().int().nonnegative().optional(),
  roleReadiness:z.enum(['confirmed','automatic','not_confirmed','lineup_changed','unavailable']).optional(),
  confirmedRoles:TemplateLineupSchema.optional(),automaticRoles:AutomaticLineupSchema.optional(),

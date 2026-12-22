@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import {computed,onBeforeUnmount,onMounted,ref,watch} from 'vue';
 import {CatalogIdSchema,RosterCatalogueSearchResultSchema,TournamentMapOrganizationsSchema,TournamentMapSuggestionsSchema,
- type RosterCatalogueCandidate,type TournamentReviewMap} from '@dota/contracts';
+ type RecentFive,type RosterCatalogueCandidate,type TournamentReviewMap} from '@dota/contracts';
 import {ownerAuth} from '../auth';
 import {dateLabel,readCatalog} from '../catalog';
 import {completeAssignments,mapAssignments,reviewTargetAvailable,tournamentChoices,type MapMember} from '../tournament-map-five';
 import type {AccountReviewTarget} from '../../../api/src/modules/upcoming/account-evidence-contract';
 
-const props=defineProps<{path:string;members:MapMember[];registry:string|null;teamName:string|null;target?:AccountReviewTarget}>();
+const props=defineProps<{path:string;members:MapMember[];registry:string|null;teamName:string|null;target?:AccountReviewTarget;recent?:RecentFive}>();
 const panel=ref<HTMLElement|null>(null);
 const emit=defineEmits<{cancel:[];apply:[accounts:Record<string,RosterCatalogueCandidate>,registry:string|null,mapId:string]}>();
 const mapId=ref(''),result=ref<TournamentReviewMap|null>(null);
@@ -24,6 +24,7 @@ const controller=new AbortController();
 onBeforeUnmount(()=>controller.abort());
 const validId=computed(()=>CatalogIdSchema.safeParse(mapId.value.trim()).success);
 const players=computed(()=>result.value?.sides.find(s=>s.side===side.value)?.players??[]);
+const spellings=computed(()=>!mapId.value&&props.recent?.map.mapId===result.value?.mapId?props.recent?.labels:undefined);
 const accountLabels=computed(()=>Object.fromEntries(players.value.map(({accountId:id})=>{
  const member=props.members.find(m=>m.current?.id===id);
  const candidate=props.members.find(m=>m.id===selected.value[id])?.candidates?.find(c=>c.id===id);
@@ -51,6 +52,13 @@ const variants=computed(()=>[...(team.value?.fives??[])].map(five=>{
  return {latest:group[0]!,count:group.length};
 }));
 onMounted(async()=>{
+ if(props.recent){
+  panel.value?.focus();
+  result.value=props.recent.map;
+  notice.value='Недавняя пятёрка · карт вместе '+props.recent.count+' · лиги '+props.recent.leagueIds.join(', ');
+  choose(props.recent.side);
+  return;
+ }
  if(props.target)panel.value?.focus();
  try{
   const {status,list}=await readCatalog(props.path+'/tournament-maps',TournamentMapSuggestionsSchema,controller.signal,post({}));
@@ -103,7 +111,7 @@ async function lookup(){
 function choose(value:'radiant'|'dire'){
  side.value=value;error.value='';
  edited=false;
- selected.value=mapAssignments(players.value,props.members,profiles.value);
+ selected.value=mapAssignments(players.value,props.members,profiles.value,spellings.value);
 }
 function assign(account:string,event:Event){
  edited=true;
@@ -239,7 +247,8 @@ async function transfer(){
     <p v-if="!mapId&&teamId===cached?.suggested&&profileStatus" role="status">{{profileStatus}}</p>
     <div v-for="p in players" :key="p.accountId" class="map-player" :class="{highlight:p.accountId===targetAccount}">
      <span><small v-if="p.accountId===targetAccount" class="warning">Проверяемый аккаунт<br/></small>
-      <strong>{{p.name||p.persona||accountLabels[p.accountId]?.name||'Без ника'}}</strong>{{p.name&&p.persona&&p.persona!==p.name?' · '+p.persona:''}}
+      <strong>{{p.name||p.persona||accountLabels[p.accountId]?.name||spellings?.find(l=>l.accountId===p.accountId)?.name||'Без ника'}}</strong>{{p.name&&p.persona&&p.persona!==p.name?' · '+p.persona:''}}
+      <small v-if="spellings?.some(l=>l.accountId===p.accountId)"><br/>Известные ники · {{spellings.filter(l=>l.accountId===p.accountId).map(l=>l.name).join(' · ')}}</small>
       <small v-if="!p.name&&!p.persona&&accountLabels[p.accountId]"><br/>{{accountLabels[p.accountId]?.source}}</small>
       <br/><a :href="'https://www.opendota.com/players/'+p.accountId" target="_blank" rel="noopener noreferrer">ID {{p.accountId}}</a></span>
      <span>{{p.heroName??(p.heroId?'Герой №'+p.heroId:'Герой неизвестен')}}</span>

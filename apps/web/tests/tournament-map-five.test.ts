@@ -23,6 +23,15 @@ test('a known account wins over an alias and a locked account cannot be moved',(
  expect(completeAssignments(side,team,{...draft,306:'11'})).toBe(false);
 });
 
+test('recent aliases are exact, scoped to a Steam32 and never move a locked account',()=>{
+ const side=players().map(p=>({...p,name:null})),team=members();
+ const alias=(accountId:string,name:string)=>({accountId,name,source:'local' as const,observedAt:'2026-12-22T11:00:00.000Z'});
+ const hints=[alias('301',' Ｐ０ '),alias('302','P1'),alias('303','P1'),alias('305','P4-extra'),alias('999','P3')];
+ expect(mapAssignments(side,team,{},hints)).toEqual({301:'11'});
+ team[0]={...team[0]!,locked:true,current:{id:'304',name:'other',teamId:null,teamName:null}};
+ expect(mapAssignments(side,team,{},hints)).toEqual({304:'11'});
+});
+
 test('duplicate labels on either side and conflicting aliases stay unresolved',()=>{
  const side=players(),team=members();
  side[0]!.name='P1';

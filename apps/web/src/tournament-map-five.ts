@@ -1,4 +1,4 @@
-import type {RosterCatalogueCandidate,TournamentMapAccount,TournamentReviewList} from '@dota/contracts';
+import type {RecentFive,RosterCatalogueCandidate,TournamentMapAccount,TournamentReviewList} from '@dota/contracts';
 import type {AccountReviewTarget} from '../../api/src/modules/upcoming/account-evidence-contract';
 
 // The league cache can change between viewing the candidate and opening the map.
@@ -41,7 +41,7 @@ export function tournamentChoices(list:TournamentReviewList,teamName:string|null
 
 // Propose only a one-to-one match. A known account takes precedence over
 // labels, and an unresolved player is never assigned by elimination.
-export function mapAssignments(players:TournamentMapAccount[],members:MapMember[],profiles:Record<string,RosterCatalogueCandidate>={}){
+export function mapAssignments(players:TournamentMapAccount[],members:MapMember[],profiles:Record<string,RosterCatalogueCandidate>={},aliases:RecentFive['labels']=[]){
  const assigned:Record<string,string>={};
  const options=new Map<string,string[]>();
  for(const p of players){
@@ -51,7 +51,7 @@ export function mapAssignments(players:TournamentMapAccount[],members:MapMember[
    assigned[p.accountId]=known[0]!.id;
    continue;
   }
-  const labels=[normalize(p.name),normalize(p.persona)].filter(Boolean);
+  const labels=[normalize(p.name),normalize(p.persona),...aliases.filter(l=>l.accountId===p.accountId).map(l=>normalize(l.name))].filter(Boolean);
   const profile=profiles[p.accountId];
   options.set(p.accountId,members.filter(m=>!m.locked&&!m.conflict&&!m.current&&(
    labels.includes(normalize(m.name))||
@@ -65,6 +65,14 @@ export function mapAssignments(players:TournamentMapAccount[],members:MapMember[
     [...options.values()].filter(list=>list.includes(id)).length===1)assigned[account]=id;
  }
  return assigned;
+}
+
+export function recentMatches(five:RecentFive,members:MapMember[]){
+ const players=five.map.sides.find(s=>s.side===five.side)?.players??[];
+ const assignments=mapAssignments(players,members,{},five.labels);
+ const matches=five.labels.flatMap(label=>members.filter(m=>normalize(m.name)===normalize(label.name))
+  .map(member=>({member,label,conflict:assignments[label.accountId]!==member.id})));
+ return {assignments,matches};
 }
 
 // A confirmed account belongs to its player, even when that player sits out.
