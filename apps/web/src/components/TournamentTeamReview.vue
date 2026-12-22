@@ -45,7 +45,7 @@ const recentOptions=computed(()=>props.team.recentFives?.map(five=>{
   !result.matches.some(m=>m.label.accountId===l.accountId));
  return {five,...result,unmatched};
 }));
-const labelSources={local:'Локальный каталог',map:'Карта OpenDota',detail:'Подробная карта OpenDota',registry:'Справочник OpenDota',profile:'Профиль OpenDota'};
+const labelSources={local:'Локальный каталог',map:'Карта OpenDota',detail:'Подробная карта OpenDota',registry:'Справочник OpenDota',profile:'Профиль OpenDota',steam_alias:'История ников Steam'};
 function reviewRecent(five:RecentFive){
  returnFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
  recent.value=five;
@@ -168,8 +168,9 @@ async function save(){
     <p v-if="five.map.status==='ready'">Карт вместе {{five.count}} · ID команды {{five.teamIds.join(', ')}} · лиги {{five.leagueIds.join(', ')}}<br/>
      Последняя карта {{five.map.mapId}} · {{dateLabel(five.map.startedAt)}} · {{five.map.source.provider==='valve'?'Valve':'OpenDota'}} · сверено {{dateLabel(five.checkedAt)}}</p>
     <ul v-if="matches.length">
-     <li v-for="{member,label,conflict:disputed} in matches" :key="member.id+'-'+label.accountId">
+     <li v-for="{member,label,conflict:disputed} in matches" :key="member.id+'-'+label.accountId+'-'+label.source">
       {{member.name}} · ID {{label.accountId}} · {{labelSources[label.source]}} {{label.mapId}} · {{dateLabel(label.observedAt)}}
+      <span v-if="label.source==='steam_alias'" class="hint"> · проверьте, кому принадлежит аккаунт</span>
       <strong v-if="disputed" class="warning"> · спорное совпадение, проверьте аккаунт</strong>
      </li>
     </ul>

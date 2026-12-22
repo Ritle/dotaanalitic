@@ -435,7 +435,8 @@ test('recent five across team IDs uses cached aliases without fetching profiles 
    other.sides[1]!.players[4]!.accountId='198';
    const review={count:3,side:'dire',teamIds:['76','77'],leagueIds:['888'],checkedAt};
    data.recentFives=[
-    {...review,map,labels:[{accountId:'199',name:'Synthetic Player 11',source:'detail',mapId:'930006',observedAt:checkedAt}]},
+    {...review,map,labels:[{accountId:'199',name:'Synthetic New Alias',source:'profile',observedAt:checkedAt},
+     {accountId:'199',name:'Synthetic Player 11',source:'steam_alias',observedAt:checkedAt}]},
     {...review,map:other,labels:[{accountId:'198',name:'Synthetic New Alias',source:'profile',observedAt:checkedAt}]}
    ];
   }
@@ -449,7 +450,7 @@ test('recent five across team IDs uses cached aliases without fetching profiles 
  await beta.getByRole('button',{name:'Проверить пятёрку'}).click();
  const recent=beta.getByRole('region',{name:'Недавние пятёрки'});
  await expect(recent).toContainText('ID команды 76, 77');
- await expect(recent).toContainText('Подробная карта OpenDota 930006');
+ await expect(recent).toContainText('История ников Steam');
  await expect(recent).toContainText('Ник не совпал с заявкой');
  await expect(recent.getByRole('link',{name:'ID 198'})).toHaveAttribute('href','https://www.opendota.com/players/198');
  await recent.getByRole('button',{name:/Сверить пятёрку · сопоставлено 4 из 5/}).click();
@@ -460,6 +461,8 @@ test('recent five across team IDs uses cached aliases without fetching profiles 
  await panel.getByRole('button',{name:'Отменить подбор'}).click();
  await recent.getByRole('button',{name:/Сверить пятёрку · сопоставлено 5 из 5/}).click();
  await expect(panel).toContainText('Лига Valve 888 · серия 66. Карта без привязки к этапу PandaScore.');
+ await expect(panel).toContainText('История ников Steam · Synthetic Player 11');
+ await expect(panel).toContainText('Профиль OpenDota · Synthetic New Alias');
  await expect(panel.getByLabel('Игрок заявки для ID 199')).toHaveValue('75015');
  expect(reads).toBe(0);
  const evidence=page.waitForResponse(r=>r.url().endsWith('/account-evidence')&&

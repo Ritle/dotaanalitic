@@ -145,6 +145,10 @@ test('shared quota is atomic, survives a new instance and honors server cooldown
   await quota.observe(429,120000,{minute:null,day:null,month:null});
   const blocked=await new PostgresProviderBudget(fixture.db).claim();
   expect(blocked.allowed).toBe(false);expect(blocked.retryAfterMs).toBeGreaterThan(110000);
+  const steam=new PostgresProviderBudget(fixture.db,{daily:1},undefined,'steam-aliases');
+  expect((await steam.claim()).allowed).toBe(true);
+  expect(await steam.claim()).toMatchObject({allowed:false,period:'day'});
+  expect((await quota.claim()).allowed).toBe(false);
   await sql`UPDATE provider_quotas SET blocked_until='-infinity',next_request_at='-infinity',day_used=2 WHERE provider='opendota'`.execute(fixture.db);
   expect(await quota.claim()).toMatchObject({allowed:false,period:'day'});
   await sql`UPDATE provider_quotas SET day_start=day_start-interval '1 day',next_request_at='-infinity' WHERE provider='opendota'`.execute(fixture.db);

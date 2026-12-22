@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {RecentFiveSchema,RecentLeagueListSchema,TournamentReviewListSchema,type RecentFive,type RecentLeagueList,type TournamentReviewList} from '@dota/contracts';
 import {configuredScheduleAuthority,PlayerCatalogueRepository,sql,withScheduleAuthority,type Db} from '@dota/db';
 import {catalogueMapOrganizations,cataloguePlayerDirectory,catalogueProfileCandidate,CatalogueObservationSchema,discoveryQuery} from '@dota/ingestion';
+import type {SteamAliasClient} from '@dota/ingestion';
 
 type Row={body:string;digest:string;league_id:string;checked:Date};
 export function parseReviewList(r:Row,tournamentId:string){
@@ -150,6 +151,40 @@ export async function fillProfileNames(fives:RecentFive[],cached:Map<string,unkn
   const extra=missing[i]!.flatMap(id=>names.get(id)??[]);
   if(!extra.length)return five;
   return RecentFiveSchema.parse({...five,checkedAt,labels:[...five.labels,...extra]});
+ });
+}
+
+// Steam users can change their names freely. Show only exact registration
+// spellings on unresolved accounts, without changing any provider receipt.
+export async function addSteamAliases(fives:RecentFive[],roster:(string|null)[],linked:ReadonlySet<string>,
+ client:Pick<SteamAliasClient,'lookup'>){
+ const normalize=(text:string)=>text.normalize('NFKC').trim().toLowerCase();
+ const names=new Set(roster.flatMap(n=>n?[normalize(n)]:[]).filter(Boolean));
+ if(!names.size)return fives;
+ const targets=fives.map(five=>{
+  const resolved=new Set(five.labels.filter(l=>names.has(normalize(l.name))).map(l=>l.accountId));
+  const side=five.map.sides.find(s=>s.side===five.side);
+  return new Set((side?.players??[]).map(p=>p.accountId).filter(id=>!linked.has(id)&&!resolved.has(id)));
+ });
+ const ids=[...new Set(targets.flatMap(set=>[...set]))];
+ if(!ids.length)return fives;
+ const observations=await client.lookup(ids).catch(()=>[]);
+ const checkedAt=new Date().toISOString();
+ return fives.map((five,i)=>{
+  const extra:Label[]=[];
+  for(const entry of observations){
+   if(!targets[i]!.has(entry.accountId)||entry.fetchedAt>checkedAt)continue;
+   const seen=new Set<string>();
+   for(const name of entry.names){
+    const key=normalize(name);
+    if(!names.has(key)||seen.has(key))continue;
+    seen.add(key);
+    extra.push({source:'steam_alias',name,accountId:entry.accountId,observedAt:entry.fetchedAt});
+   }
+  }
+  if(!extra.length)return five;
+  const result=RecentFiveSchema.safeParse({...five,checkedAt,labels:[...five.labels,...extra]});
+  return result.success?result.data:five;
  });
 }
 

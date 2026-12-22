@@ -1,7 +1,8 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {configuredScheduleAuthority,withScheduleAuthority} from '@dota/db';
 import {rosterOverlaps,type TournamentReviewMap} from '@dota/contracts';
-import {parseReviewList,readRecentFives} from './recent-fives.js';
+import {addSteamAliases,parseReviewList,readRecentFives} from './recent-fives.js';
+import type {SteamAliasClient} from '@dota/ingestion';
 import {professionalNames,playerIdSource} from './liquipedia-player-ids.js';
 import {sql,IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db,type HistoryTeam} from '@dota/db';
 import {cataloguePlayerDirectory,catalogueDirectoryCandidates,catalogueTeamCandidate,catalogueMapOrganizations,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews,CatalogueObservationSchema,createProviderRuntime,
@@ -53,7 +54,8 @@ export class RosterCatalogueService{
  private readonly pending=new Map<string,Promise<CatalogueObservation>>();
  constructor(private readonly db:Db,private readonly upcoming:UpcomingService,private readonly provider:CatalogueProvider,
   private readonly automaticRoles=new AutomaticLineupRoles(db),private readonly shared?:SharedCatalogueSearch,
-  private readonly sharedOwnerRoles?:SharedOwnerRoles,private readonly direct?:GeneralLineups){this.repository=new RosterCatalogueRepository(db);}
+  private readonly sharedOwnerRoles?:SharedOwnerRoles,private readonly direct?:GeneralLineups,
+  private readonly steam?:SteamAliasClient){this.repository=new RosterCatalogueRepository(db);}
  /** Shared cached registry refresh for descriptive cards; no match or identity writes. */
  async refreshRegistry(){return this.source('registry');}
  async inbox(owner:string){
@@ -337,6 +339,10 @@ export class RosterCatalogueService{
   const linked=new Set(players.filter(p=>p.status==='linked').flatMap(p=>p.candidates.map(c=>c.id)));
   const lookup=players.some(p=>p.status!=='linked')?(id:string)=>this.source('player:'+id):undefined;
   const [recentAccounts,recent]=await Promise.all([local.historyAccounts(history),readRecentFives(this.db,team.name,lookup,linked)]);
+  if(this.steam&&'recentFives' in recent&&recent.recentFives){
+   const names=players.filter(p=>p.status!=='linked').map(p=>p.name);
+   recent.recentFives=await addSteamAliases(recent.recentFives,names,linked,this.steam);
+  }
   for(const player of players){
    const hintsOnly=player.candidates.length>0&&player.candidates.every(c=>c.discovery&&c.liquipedia);
    if(!hintsOnly&&(player.candidates.length||!['not_found','source_unavailable'].includes(player.status)))continue;

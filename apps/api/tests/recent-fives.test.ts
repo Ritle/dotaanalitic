@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {expect,test} from 'vitest';
 import {TournamentReviewListSchema,RecentFiveSchema} from '@dota/contracts';
-import {recentGroups,recentFive,parseReviewList,parseLeagueList,fillProfileNames} from '../src/modules/upcoming/recent-fives.js';
+import {recentGroups,recentFive,parseReviewList,parseLeagueList,fillProfileNames,addSteamAliases} from '../src/modules/upcoming/recent-fives.js';
 
 const now='2026-12-22T11:00:00.000Z',startedAt='2026-12-21T11:00:00.000Z';
 const game=(mapId:string,team='200',swap=false)=>({
@@ -16,6 +16,37 @@ const game=(mapId:string,team='200',swap=false)=>({
 const list=(...maps:unknown[])=>TournamentReviewListSchema.parse({maps,tournamentId:'1',leagueId:'2',leagueName:'Mock',
  grid:{fetchedAt:now,payloadSha256:'a'.repeat(64)},checkedAt:now});
 const groups=(...maps:unknown[])=>recentGroups([list(...maps)],' Mock_team ',now);
+test('Steam names only supplement unresolved accounts on the selected side and must match a roster nickname',async()=>{
+ const group=groups(game('9001'),game('9002'))[0]!;
+ const five=recentFive(group,now,new Map(),[
+  {source:'local',name:'Known',accountId:'200',observedAt:now},
+  {source:'profile',name:'Other',accountId:'202',observedAt:now}
+ ]);
+ const fetchedAt=new Date().toISOString();
+ const results=await addSteamAliases([five,five],['known','Ｒoster',null],new Set(['201']),{
+  async lookup(ids){
+   expect(ids).toEqual(['202','203','204']);
+   return ['100','200','201','202','203'].map(accountId=>({accountId,
+    names:['Unrelated','Roster','ROSTER','Roster Jr'],fetchedAt:accountId==='203'?'2099-01-01T00:00:00.000Z':fetchedAt}));
+  }
+ });
+ for(const result of results){
+  expect(result.labels).toEqual([...five.labels,{accountId:'202',name:'Roster',observedAt:fetchedAt,source:'steam_alias'}]);
+  expect(result.map).toEqual(five.map);
+ }
+ expect(five.labels).toHaveLength(2);
+});
+test('Steam failure keeps other evidence and an already matched five does not trigger a lookup',async()=>{
+ const group=groups(game('9001'),game('9002'))[0]!;
+ const five=recentFive(group,now,new Map(),[]);
+ const reads:string[][]=[];
+ const client={async lookup(ids:string[]):Promise<never>{reads.push(ids);throw Error('offline');}};
+ expect(await addSteamAliases([five],['Player'],new Set(['200','201','202','203','204']),client)).toEqual([five]);
+ expect(await addSteamAliases([five],[null,' '],new Set(),client)).toEqual([five]);
+ expect(reads).toEqual([]);
+ expect(await addSteamAliases([five],['Player'],new Set(),client)).toEqual([five]);
+ expect(reads).toHaveLength(1);
+});
 function profile(id:string,steam=id,fetchedAt=new Date().toISOString()){
  const rawBody=JSON.stringify({profile:{account_id:Number(id),name:'Alias '+id,steamid:String(76561197960265728n+BigInt(steam))}});
  return {rawBody,source:{endpoint:'/players/'+id,fetchedAt,payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
