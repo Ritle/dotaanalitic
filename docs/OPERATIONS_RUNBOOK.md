@@ -225,7 +225,12 @@ SHA-256 `collect.mjs`
 #### Резервный источник Valve для редактора
 
 Выпуск проверен [на изолированной копии](AUTOMATIC_UPCOMING_PREPARATION.md#резервный-сбор-valve-на-копии-vps).
-В рабочей службе 22 декабря на 20:02 МСК он ещё не установлен.
+22 декабря в 20:07 МСК [установлен и проверен на VPS](AUTOMATIC_UPCOMING_PREPARATION.md#рабочая-проверка-valve).
+До переключения сохранён дамп `/root/operations-before-tournament-valve-20261222-x9f1ICZh.dump`
+в режиме 0600. Проверены оглавление и полное чтение с помощью pg_restore.
+SHA-256 `78458785d0e4590cf8bddc6a6bf1bb24a836f60ce89476ce1b525d1b3975074d`.
+Предыдущий выпуск `20490471` сохранён на сервере. Повторно применять
+`valve.sql` на рабочей службе не требуется.
 Пакет собирается через `node tools/preparation/vps/tournament-maps/pack.mjs`.
 Контрольные суммы SHA-256 проверенного выпуска приведены ниже.
 
@@ -259,7 +264,19 @@ OpenDota. Параметр допускается только в пробном
 Закрытые таблицы Valve остаются без прав служебной роли. Перед повторным
 включением примените `valve.sql` из того же выпуска.
 
-#### Проверка установленного выпуска OpenDota 20490471 без записи
+#### Проверка установленного выпуска 30dba26c без записи
+
+```sh
+set -eu
+cd /opt/dota-tournament-maps/current
+test "$(pwd -P)" = "/opt/dota-tournament-maps/30dba26cdb7e7234ed41213bc837784cc9477fad1de18599e0bd02e60a517552"
+echo '48b9ab5492bc027ee1027904259fdc3160f804c7f0a10dc034bfa9e68549ebc4  SHA256SUMS' | sha256sum --strict -c -
+sha256sum --strict -c SHA256SUMS
+systemctl is-active dota-tournament-maps.timer
+systemctl show -p ActiveState -p Result -p TimeoutStartUSec dota-tournament-maps.service
+```
+
+#### Проверка прежнего выпуска OpenDota 20490471 после отката
 
 ```sh
 set -eu
