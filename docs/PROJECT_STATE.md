@@ -6,9 +6,11 @@
 этапов. Через API ПК1 проверены все шесть этапов. В Chromium проверены
 карты Yellow Submarine в CIS Battle. ПК2 передано поручение на чтение
 22650 в журнале `coordination/active-work` (`7f1f1330`), ответа пока нет.
-Далее S2-01 / tournament-map-coverage, проверить доступность ID команд для
-ESL Challenger China в сетках Valve за 19–20 декабря. Привязка этого турнира
-и Esports Pro Circuit остаётся открытой.
+[Сверка Valve на ПК1](AUTOMATIC_UPCOMING_PREPARATION.md#проверка-сеток-valve-для-esl-и-esports-pro-circuit)
+подтвердила 10 карт четырёх встреч Esports Pro Circuit для проверки составов.
+Лига ESL Challenger China среди 16 сеток не определена. В рабочей выдаче
+обеих лиг пока нет. Далее S2-01 / tournament-map-coverage, поддержать
+отдельный источник Valve в контракте и редакторе для ручной сверки составов.
 Проверка 33 одиночных подсказок и трёх
 неоднозначных случаев остаётся открытой.
 

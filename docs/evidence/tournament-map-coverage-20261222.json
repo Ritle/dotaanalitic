@@ -1,0 +1,468 @@
+{
+  "scope": "roster_review_only",
+  "automaticApplication": false,
+  "schedule": {
+    "source": "tournament_maps.fixtures",
+    "scopeLeagueKeys": [
+      "5425",
+      "5477",
+      "5490",
+      "5544",
+      "5570",
+      "5576"
+    ],
+    "rows": 144,
+    "digest": "612479fdce7c7d67fefac75ab28427e8adc4baaeaad441184e1a2a62e54ec81b"
+  },
+  "eslChallengerChina": {
+    "seasonId": "5477/11288",
+    "stage": "22648",
+    "fixtures": [
+      "1872181",
+      "1872180",
+      "1872183",
+      "1872182",
+      "1872187",
+      "1872188",
+      "1872185",
+      "1872184",
+      "1872190",
+      "1872189"
+    ],
+    "candidateTeamIds": [
+      "9886289",
+      "5017210",
+      "9640842",
+      "10207984",
+      "8261500",
+      "10208071",
+      "9351740",
+      "10208034",
+      "10115321"
+    ],
+    "grids": [
+      {
+        "leagueId": "19575",
+        "fetchedAt": "2026-12-22T14:26:08.546Z",
+        "payloadSha256": "991b105b620922bc99bf4408f2c0cc83f8aa7dbfbdc40d32a049909b2b41ca77",
+        "seriesInWindows": 0,
+        "mapsInWindows": 0,
+        "distinctTeams": 0,
+        "overlap": []
+      },
+      {
+        "leagueId": "19130",
+        "fetchedAt": "2026-12-22T14:26:09.555Z",
+        "payloadSha256": "ab657559ae89c73380a292d34c24621fbfcd20c924e904082f4dbdd245916879",
+        "seriesInWindows": 0,
+        "mapsInWindows": 0,
+        "distinctTeams": 0,
+        "overlap": []
+      },
+      {
+        "leagueId": "17875",
+        "fetchedAt": "2026-12-22T14:26:10.553Z",
+        "payloadSha256": "bf39b63f6d172a9af073d9d2c5907bae92b88032512c786df46ee7bc2dd4b312",
+        "seriesInWindows": 0,
+        "mapsInWindows": 0,
+        "distinctTeams": 0,
+        "overlap": []
+      },
+      {
+        "leagueId": "20201",
+        "fetchedAt": "2026-12-22T15:34:45.491Z",
+        "payloadSha256": "2b832accfa149e8d9576f1f8397fad7514f49d0ecc193c26b8bf81f2b3da9142",
+        "seriesInWindows": 0,
+        "mapsInWindows": 0,
+        "distinctTeams": 0,
+        "overlap": []
+      },
+      {
+        "leagueId": "20353",
+        "fetchedAt": "2026-12-22T15:34:46.126Z",
+        "payloadSha256": "cd546fff1f6d4ff00f2bef03eb63a91d8aa78c44cd85405477f96d3b72577dac",
+        "seriesInWindows": 16,
+        "mapsInWindows": 16,
+        "distinctTeams": 8,
+        "overlap": []
+      },
+      {
+        "leagueId": "20396",
+        "fetchedAt": "2026-12-22T15:34:47.105Z",
+        "payloadSha256": "cdc113b0290c018abf30e694d4372a9116d24f1c5c0c1482a4e6dd14093e444d",
+        "seriesInWindows": 0,
+        "mapsInWindows": 0,
+        "distinctTeams": 0,
+        "overlap": []
+      },
+      {
+        "leagueId": "20366",
+        "fetchedAt": "2026-12-22T15:34:48.117Z",
+        "payloadSha256": "189de2b52ec8cf2b63c0f414bf6a025d785f4e9ba2d9370b0c85b7de6cd856de",
+        "seriesInWindows": 0,
+        "mapsInWindows": 0,
+        "distinctTeams": 0,
+        "overlap": []
+      },
+      {
+        "leagueId": "19032",
+        "fetchedAt": "2026-12-22T15:34:49.128Z",
+        "payloadSha256": "1f1c7f38c4737dfc2c19c15ae0e351d4b388a9bacd9748ea7fc9416a4366f216",
+        "seriesInWindows": 0,
+        "mapsInWindows": 0,
+        "distinctTeams": 0,
+        "overlap": []
+      },
+      {
+        "leagueId": "18631",
+        "fetchedAt": "2026-12-22T15:34:50.138Z",
+        "payloadSha256": "c9cc902fc30eddb15397c27c1620fba3d6bbbe4b887752a2badfb634f55646ff",
+        "seriesInWindows": 0,
+        "mapsInWindows": 0,
+        "distinctTeams": 0,
+        "overlap": []
+      },
+      {
+        "leagueId": "20441",
+        "fetchedAt": "2026-12-22T15:34:51.141Z",
+        "payloadSha256": "1d7b6168d9b978469f978c6eedb92f6018521179472167f2e6ca52ffe71f3440",
+        "seriesInWindows": 0,
+        "mapsInWindows": 0,
+        "distinctTeams": 0,
+        "overlap": []
+      },
+      {
+        "leagueId": "20487",
+        "fetchedAt": "2026-12-22T15:34:52.143Z",
+        "payloadSha256": "a425dae183507ac38d3957dd0861246c29134a438cfa5b408693b2ec1947fc76",
+        "seriesInWindows": 0,
+        "mapsInWindows": 0,
+        "distinctTeams": 0,
+        "overlap": []
+      },
+      {
+        "leagueId": "19066",
+        "fetchedAt": "2026-12-22T15:38:37.464Z",
+        "payloadSha256": "db15bd0e300162c7fc8d40b59c32f6e71079f11a2c542292a66e555f62b64850",
+        "seriesInWindows": 0,
+        "mapsInWindows": 0,
+        "distinctTeams": 0,
+        "overlap": []
+      },
+      {
+        "leagueId": "20449",
+        "fetchedAt": "2026-12-22T15:38:38.102Z",
+        "payloadSha256": "c240ab073f057affabc56b919f9495f6507b1dc628456c51612533504d3080fe",
+        "seriesInWindows": 0,
+        "mapsInWindows": 0,
+        "distinctTeams": 0,
+        "overlap": []
+      },
+      {
+        "leagueId": "18466",
+        "fetchedAt": "2026-12-22T15:38:39.099Z",
+        "payloadSha256": "e33581253c89fe77465f430de6515a461f7596f374231de3df57b3724ee4b86b",
+        "seriesInWindows": 0,
+        "mapsInWindows": 0,
+        "distinctTeams": 0,
+        "overlap": []
+      },
+      {
+        "leagueId": "20368",
+        "fetchedAt": "2026-12-22T15:38:40.517Z",
+        "payloadSha256": "48fe45370033f19b31a7aebd15ac8d32b446602c7eb8fa041bb62a6deb6f909c",
+        "seriesInWindows": 1,
+        "mapsInWindows": 2,
+        "distinctTeams": 2,
+        "overlap": []
+      },
+      {
+        "leagueId": "18390",
+        "fetchedAt": "2026-12-22T15:38:41.119Z",
+        "payloadSha256": "f871ce0e2e0832c118ad20779f7734157ab5630b5cce948462915fa9021ae87f",
+        "seriesInWindows": 18,
+        "mapsInWindows": 20,
+        "distinctTeams": 25,
+        "overlap": []
+      }
+    ],
+    "openDota": {
+      "fetchedAt": "2026-12-22T15:38:09.870Z",
+      "payloadSha256": "5e2b451e4cbffb9c302e23df562313e6330f92f5f83e71cee92a83f8c91bb6cb",
+      "fromUtc": "2026-12-19T04:30:00Z",
+      "toUtcExclusive": "2026-12-20T13:10:00Z",
+      "rows": [
+        {
+          "leagueid": "18390",
+          "name": " Кибер СтЫчКа ",
+          "tier": "professional",
+          "maps": 42,
+          "with_pair": 26
+        },
+        {
+          "leagueid": "19635",
+          "name": "PREMIER SERIES 2",
+          "tier": "professional",
+          "maps": 12,
+          "with_pair": 12
+        },
+        {
+          "leagueid": "19944",
+          "name": "EPL Masters 2026 ",
+          "tier": "professional",
+          "maps": 11,
+          "with_pair": 11
+        },
+        {
+          "leagueid": "20368",
+          "name": "IESF World Esports Championship 2026",
+          "tier": "professional",
+          "maps": 5,
+          "with_pair": 5
+        },
+        {
+          "leagueid": "20667",
+          "name": "1win Streamers League #4",
+          "tier": "professional",
+          "maps": 8,
+          "with_pair": 8
+        },
+        {
+          "leagueid": "20680",
+          "name": "WINLINE Star Series Season 5",
+          "tier": "professional",
+          "maps": 3,
+          "with_pair": 3
+        }
+      ]
+    }
+  },
+  "esportsProCircuit": {
+    "stages": [
+      "22703",
+      "22704"
+    ],
+    "openDotaTier": "excluded",
+    "valve": {
+      "scope": "roster_review_only",
+      "leagueId": "20212",
+      "seasonId": "5576/11314",
+      "source": {
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20212&delay_seconds=0",
+        "fetchedAt": "2026-12-22T14:26:06.612Z",
+        "payloadSha256": "6af56c36e80693d4f3023c93e6337687d11d0c7811d3c81567b13cf46f25789b"
+      },
+      "eligibleFixtures": 4,
+      "gridSeries": 5,
+      "gridMaps": 10,
+      "matchedFixtures": 4,
+      "matchedMaps": 10,
+      "matches": [
+        {
+          "fixture": "1885044",
+          "seriesIds": [
+            "1180682"
+          ],
+          "maps": [
+            {
+              "mapId": "9156570288",
+              "startedAt": "2026-12-20T09:02:13.000Z",
+              "seriesId": "1180682",
+              "sides": [
+                {
+                  "externalTeamId": "10271553",
+                  "name": "potn9ki"
+                },
+                {
+                  "externalTeamId": "10355981",
+                  "name": "Troll division"
+                }
+              ],
+              "fetchedAt": "2026-12-22T15:36:02.663Z",
+              "payloadSha256": "34b81438484c3c6c22b08dee00c2438165541b74cde2843a3cf95376da7140da"
+            },
+            {
+              "mapId": "9156701906",
+              "startedAt": "2026-12-20T10:12:52.000Z",
+              "seriesId": "1180682",
+              "sides": [
+                {
+                  "externalTeamId": "10355981",
+                  "name": "Troll division"
+                },
+                {
+                  "externalTeamId": "10271553",
+                  "name": "potn9ki"
+                }
+              ],
+              "fetchedAt": "2026-12-22T15:36:03.461Z",
+              "payloadSha256": "976b266f7ec254ca5d399a5c46a259646fd2f2f0c10cd3fdd9f8bc800fbdecef"
+            },
+            {
+              "mapId": "9156852261",
+              "startedAt": "2026-12-20T11:30:39.000Z",
+              "seriesId": "1180682",
+              "sides": [
+                {
+                  "externalTeamId": "10271553",
+                  "name": "potn9ki"
+                },
+                {
+                  "externalTeamId": "10355981",
+                  "name": "Troll division"
+                }
+              ],
+              "fetchedAt": "2026-12-22T15:36:04.448Z",
+              "payloadSha256": "b2a0f035226787decb7e60a0fea2bcb04a8f5150ac9d7add03ad6d23be436290"
+            }
+          ]
+        },
+        {
+          "fixture": "1885046",
+          "seriesIds": [
+            "1181000",
+            "1181019"
+          ],
+          "maps": [
+            {
+              "mapId": "9159198273",
+              "startedAt": "2026-12-21T12:02:46.000Z",
+              "seriesId": "1181000",
+              "sides": [
+                {
+                  "externalTeamId": "9600141",
+                  "name": "Zero Tenacity"
+                },
+                {
+                  "externalTeamId": "10382117",
+                  "name": "Eclipse"
+                }
+              ],
+              "fetchedAt": "2026-12-22T15:36:01.999Z",
+              "payloadSha256": "3c17b4bb41f34d58be70b49b4a23d0b1d9ff2b912c2eb29c9142f7a316da7635"
+            },
+            {
+              "mapId": "9159327989",
+              "startedAt": "2026-12-21T13:05:06.000Z",
+              "seriesId": "1181019",
+              "sides": [
+                {
+                  "externalTeamId": "9600141",
+                  "name": "Zero Tenacity"
+                },
+                {
+                  "externalTeamId": "10382117",
+                  "name": "Eclipse"
+                }
+              ],
+              "fetchedAt": "2026-12-22T15:35:47.360Z",
+              "payloadSha256": "75536ffe4643434c200afbaff26ac3801299a88db205f739ccbacbd4e213cc94"
+            }
+          ]
+        },
+        {
+          "fixture": "1885047",
+          "seriesIds": [
+            "1181066"
+          ],
+          "maps": [
+            {
+              "mapId": "9159628380",
+              "startedAt": "2026-12-21T15:12:58.000Z",
+              "seriesId": "1181066",
+              "sides": [
+                {
+                  "externalTeamId": "10341062",
+                  "name": "V"
+                },
+                {
+                  "externalTeamId": "10355981",
+                  "name": "Troll division"
+                }
+              ],
+              "fetchedAt": "2026-12-22T15:35:44.270Z",
+              "payloadSha256": "250b87db3af3913d40e353d3758a19dfc6fb12531210f1830049c361e9641972"
+            },
+            {
+              "mapId": "9159804808",
+              "startedAt": "2026-12-21T16:26:00.000Z",
+              "seriesId": "1181066",
+              "sides": [
+                {
+                  "externalTeamId": "10341062",
+                  "name": "V"
+                },
+                {
+                  "externalTeamId": "10355981",
+                  "name": "Troll division"
+                }
+              ],
+              "fetchedAt": "2026-12-22T15:35:45.248Z",
+              "payloadSha256": "ae401cbb1748cb58c8da7616abd828244084563716ba363fb61fb5d9859e738a"
+            },
+            {
+              "mapId": "9159955515",
+              "startedAt": "2026-12-21T17:35:08.000Z",
+              "seriesId": "1181066",
+              "sides": [
+                {
+                  "externalTeamId": "10341062",
+                  "name": "V"
+                },
+                {
+                  "externalTeamId": "10355981",
+                  "name": "Troll division"
+                }
+              ],
+              "fetchedAt": "2026-12-22T15:35:46.532Z",
+              "payloadSha256": "79dc55b65364303274fae692b8d8b384bdd9e283eb7d1c802009da167078179f"
+            }
+          ]
+        },
+        {
+          "fixture": "1885048",
+          "seriesIds": [
+            "1181226"
+          ],
+          "maps": [
+            {
+              "mapId": "9161314386",
+              "startedAt": "2026-12-22T12:11:31.000Z",
+              "seriesId": "1181226",
+              "sides": [
+                {
+                  "externalTeamId": "10341062",
+                  "name": "V"
+                },
+                {
+                  "externalTeamId": "10382117",
+                  "name": "Eclipse"
+                }
+              ],
+              "fetchedAt": "2026-12-22T15:35:29.251Z",
+              "payloadSha256": "34c7b16dbde1496f314dabc254a177ca481bb4fb1c1c60e16748a1a52ed287fa"
+            },
+            {
+              "mapId": "9161499333",
+              "startedAt": "2026-12-22T13:36:13.000Z",
+              "seriesId": "1181226",
+              "sides": [
+                {
+                  "externalTeamId": "10341062",
+                  "name": "V"
+                },
+                {
+                  "externalTeamId": "10382117",
+                  "name": "Eclipse"
+                }
+              ],
+              "fetchedAt": "2026-12-22T15:35:43.833Z",
+              "payloadSha256": "88a27b53268f9147004f8611c4fd02f30d2df67a6dcb5617fc620f07184a5730"
+            }
+          ]
+        }
+      ],
+      "excluded": []
+    }
+  }
+}
