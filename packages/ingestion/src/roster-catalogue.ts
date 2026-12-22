@@ -110,7 +110,7 @@ const MapSlots=z.object({players:z.array(z.object({
 
 // Missing accounts on the other side do not invalidate a complete five.
 // Never infer a slot, nickname, role or player identity from array order.
-function mapFives(raw:unknown){
+export function mapFives(raw:unknown){
  const parsed=MapSlots.safeParse(raw);
  if(!parsed.success)return {};
  const label=(value:unknown)=>typeof value==='string'&&value.trim().length<=256?value.trim()||null:null;

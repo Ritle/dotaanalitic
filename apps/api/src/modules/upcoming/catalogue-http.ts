@@ -22,7 +22,7 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
  app.get('/api/v1/upcoming/reviewed-organization-stages',async req=>reviewedOrganizationStages(
   req.ownerSession!.role==='owner'?await service.repository.activeStageDecisions(req.ownerSession!.owner.id):[]));
  const common=['search','apply','prepare'] as const;
- for(const tournament of [false,true])for(const action of tournament?[...common,'review-five','save-five','confirm-organization','select-organization','reset-organization','map-organizations','apply-stage-organization','apply-archived-organization','reset-stage-organization'] as const:['state',...common] as const){
+ for(const tournament of [false,true])for(const action of tournament?[...common,'review-five','save-five','confirm-organization','select-organization','reset-organization','map-organizations','tournament-maps','apply-stage-organization','apply-archived-organization','reset-stage-organization'] as const:['state',...common] as const){
   const base=tournament?'/api/v1/upcoming/tournaments/:id/teams/:teamId/catalogue':'/api/v1/upcoming/:id/catalogue';
   app.route<{Params:{id:string;teamId?:string}}>({method:action==='state'?'GET':'POST',
   url:base+(action==='state'?'':'/'+action),config:{rateLimit:{max:action==='prepare'&&tournament?120:60,timeWindow:'1 minute'}},handler:async(req,reply)=>{
@@ -63,6 +63,11 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
     if(action==='reset-organization'&&typeof scope!=='string'){
      const {decisionId}=ResetTournamentOrganizationSchema.parse(req.body);
      return await service.resetTournamentOrganization(owner,scope,decisionId);
+    }
+    if(action==='tournament-maps'&&typeof scope!=='string'){
+     if(req.ownerSession?.role!=='owner')return reply.code(403).send({error:{code:'OWNER_REQUIRED'}});
+     z.object({}).strict().parse(req.body);
+     return service.tournamentMaps(scope);
     }
     if(action==='map-organizations'&&typeof scope!=='string'){
      const {mapId,includePlayers}=TournamentMapOrganizationLookupSchema.parse(req.body);

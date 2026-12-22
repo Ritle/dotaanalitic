@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh tournament lineup cache
+
+[Timer]
+OnCalendar=*-*-* *:12,42:17 UTC
+Persistent=true
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

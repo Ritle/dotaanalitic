@@ -1,4 +1,6 @@
 import {randomUUID,createHash} from 'node:crypto';
+import {configuredScheduleAuthority,withScheduleAuthority} from '@dota/db';
+import {TournamentMapListSchema,type TournamentMapOrganizations} from '@dota/contracts';
 import {sql,IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db,type HistoryTeam} from '@dota/db';
 import {cataloguePlayerDirectory,catalogueDirectoryCandidates,catalogueTeamCandidate,catalogueMapOrganizations,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews,CatalogueObservationSchema,createProviderRuntime,
  OpenDotaTeamDirectoryClient,OpenDotaPlayerSearchClient,discoveryKey,discoveryQuery,discoveryCandidates,rankPlayerCandidatesByHistory,PostgresProviderBudget,type CatalogueObservation} from '@dota/ingestion';
@@ -363,21 +365,38 @@ export class RosterCatalogueService{
   await this.context(scope);
   return this.repository.resetHistoryOrganization(owner,scope.teamId,decisionId);
  }
+ private async heroNames(maps:TournamentMapOrganizations[]){
+  const players=maps.flatMap(m=>m.sides.flatMap(s=>s.players??[]));
+  const ids=[...new Set(players.flatMap(p=>p.heroId?[p.heroId]:[]))];
+  if(!ids.length)return;
+  const heroes=(await sql<{id:string;name:string}>`SELECT id::text,localized_name AS name FROM heroes WHERE id=ANY(${ids}::int[])`.execute(this.db)).rows;
+  const names=new Map(heroes.map(h=>[h.id,h.name]));
+  for(const p of players){
+   const name=p.heroId&&names.get(p.heroId);
+   if(name&&name.length<=256)p.heroName=name;
+  }
+ }
+ async tournamentMaps(scope:TournamentTeam){
+  await this.context(scope);
+  const url=configuredScheduleAuthority(this.db);
+  if(!url)return {status:'not_found',list:null};
+  try{
+   const rows=await withScheduleAuthority(url,async db=>(await sql<{body:string;digest:string;league_id:string;checked:Date}>
+    `SELECT body,digest,league_id,checked FROM tournament_maps.available WHERE stage=${scope.tournamentId} LIMIT 2`.execute(db)).rows);
+   const [r]=rows;
+   if(!r)return {status:'not_found',list:null};
+   if(rows.length!==1||createHash('sha256').update(r.body).digest('hex')!==r.digest)throw Error('invalid_cache');
+   const list=TournamentMapListSchema.parse({...JSON.parse(r.body),tournamentId:scope.tournamentId});
+   if(list.leagueId!==r.league_id||list.checkedAt!==r.checked.toISOString())throw Error('invalid_binding');
+   await this.heroNames(list.maps);
+   return {status:'ready',list};
+  }catch{return {status:'unavailable',list:null};}
+ }
  async tournamentMapOrganizations(scope:TournamentTeam,mapId:string,includePlayers=false){
   await this.context(scope);
   try{
    const result=catalogueMapOrganizations(await this.source('map:'+mapId),mapId,includePlayers);
-   if(includePlayers&&result.status==='ready'){
-    const players=result.sides.flatMap(s=>s.players??[]);
-    const ids=players.flatMap(p=>p.heroId?[p.heroId]:[]);
-    if(ids.length){
-     const heroes=(await sql<{id:string;name:string}>`SELECT id::text,localized_name AS name FROM heroes WHERE id=ANY(${ids}::int[])`.execute(this.db)).rows;
-     for(const p of players){
-      const hero=heroes.find(h=>h.id===p.heroId);
-      if(hero?.name&&hero.name.length<=256)p.heroName=hero.name;
-     }
-    }
-   }
+   if(includePlayers)await this.heroNames([result]);
    return result;
   }
   catch{throw new RosterCatalogueError('source_unavailable');}

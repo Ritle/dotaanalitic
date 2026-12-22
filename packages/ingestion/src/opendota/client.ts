@@ -104,6 +104,31 @@ export class OpenDotaClient {
   get requestsUsed() { return this.used; }
   get requestStats() { return { attempts: this.used, httpStatuses: { ...this.httpStatuses }, transportErrors: { ...this.transportErrors } }; }
   getProMatches() { return this.request('/proMatches', ProMatchesSchema); }
+  /** Roster review only. No result, performance or draft order is requested. */
+  getTournamentMapRosters(leagueId:string,known:readonly string[],cutoffAt:string) {
+    const league=ProviderIdSchema.parse(leagueId);
+    const ids=z.array(ProviderIdSchema).max(100).parse(known);
+    const end=Math.floor(Date.parse(z.iso.datetime().parse(cutoffAt))/1000);
+    const query=`WITH recent AS (
+      SELECT match_id,leagueid,start_time,radiant_team_id,dire_team_id FROM matches
+      WHERE leagueid=${league} AND start_time>=${end-2592000} AND duration>0 AND start_time+duration<${end}
+        AND radiant_win IS NOT NULL AND radiant_team_id>0 AND dire_team_id>0 AND radiant_team_id<>dire_team_id
+      ORDER BY start_time DESC,match_id DESC LIMIT 100
+    ), missing AS (SELECT * FROM recent ${ids.length?'WHERE match_id NOT IN ('+ids.join(',')+')':''}
+      ORDER BY start_time DESC,match_id DESC LIMIT 50)
+    SELECT m.match_id::text,m.leagueid::text,m.start_time,m.radiant_team_id::text,m.dire_team_id::text,
+      r.name radiant_name,d.name dire_name,p.player_slot,p.account_id::text,p.hero_id,a.name
+    FROM missing m JOIN player_matches p USING(match_id)
+    LEFT JOIN teams r ON r.team_id=m.radiant_team_id LEFT JOIN teams d ON d.team_id=m.dire_team_id
+    LEFT JOIN notable_players a ON a.account_id=p.account_id ORDER BY m.start_time DESC,m.match_id,p.player_slot`;
+    const label=z.string().max(256).nullable();
+    const row=z.object({match_id:ProviderIdSchema,leagueid:z.literal(league),start_time:z.number().int().min(end-2592000).lt(end),
+      radiant_team_id:ProviderIdSchema,dire_team_id:ProviderIdSchema,radiant_name:label,dire_name:label,
+      player_slot:z.number().int(),account_id:z.string().max(20).nullable(),hero_id:z.number().int().nullable(),name:label}).strict();
+    return this.request('/explorer?'+new URLSearchParams({sql:query}),z.object({
+      err:z.null(),rowCount:z.number().int(),rows:z.array(row).max(500)
+    }).refine(r=>r.rows.length===r.rowCount));
+  }
   getProRoleProjection(teamId:string,mapIds:readonly string[],cutoffAt:string){
     return this.request(roleProjectionEndpoint(teamId,mapIds,cutoffAt),RoleProjectionSchema);
   }

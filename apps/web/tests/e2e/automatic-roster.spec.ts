@@ -169,7 +169,7 @@ test('map five previews one side, resolves a changed nickname and only writes on
  await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
  const beta=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta'})});
  await beta.getByRole('button',{name:'Проверить пятёрку'}).click();
- await beta.getByRole('button',{name:'Подобрать по ID карты'}).click();
+ await beta.getByRole('button',{name:'Подобрать по картам турнира'}).click();
  const panel=beta.getByRole('region',{name:'Подбор по карте'});
  await panel.getByLabel('ID завершённой карты').fill('920099');
  await panel.getByRole('button',{name:'Найти пятёрки'}).click();
@@ -180,7 +180,7 @@ test('map five previews one side, resolves a changed nickname and only writes on
  await panel.getByRole('button',{name:'Отменить подбор'}).click();
  await expect(panel).toHaveCount(0);
  await expect(beta).not.toContainText('Аккаунты перенесены');
- await beta.getByRole('button',{name:'Подобрать по ID карты'}).click();
+ await beta.getByRole('button',{name:'Подобрать по картам турнира'}).click();
  await panel.getByLabel('ID завершённой карты').fill('920099');
  await panel.getByRole('button',{name:'Найти пятёрки'}).click();
  await panel.getByRole('button',{name:/Dire/}).click();
@@ -197,6 +197,36 @@ test('map five previews one side, resolves a changed nickname and only writes on
  await expect(beta).toContainText('Аккаунты пятёрки готовы');
  expect((await sql`SELECT account_id::text AS id FROM provider_player_links WHERE external_player_id=75015`.execute(database.db)).rows).toEqual([{id:'199'}]);
  expect(calls).toEqual(['registry','map:920099','player:199']);
+});
+test('map five from VPS groups repeated sides and lets owner review a replacement without a match lookup',async({page})=>{
+ await page.route('**/catalogue/tournament-maps',async route=>{
+  const tournamentId=route.request().url().split('/tournaments/')[1]!.split('/')[0];
+  const checkedAt='2026-01-03T00:00:00.000Z';
+  const maps=[0,1,2].map(n=>({status:'ready',mapId:String(930000+n),startedAt:'2026-01-01T00:00:00.000Z',
+   source:{provider:'opendota',fetchedAt:checkedAt,payloadSha256:'a'.repeat(64)},
+   sides:[{side:'radiant',externalTeamId:'75',name:'Other'},
+    {side:'dire',externalTeamId:'76',name:'Синтетическая Beta',players:Array.from({length:5},(_,i)=>({
+     accountId:String(n===2&&i===4?199:1007+i),name:null,persona:null,heroId:String(i+1)}))}]}));
+  await route.fulfill({json:{status:'ready',list:{tournamentId,leagueId:'888',leagueName:'Synthetic #4',checkedAt,maps}}});
+ });
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
+ const beta=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta'})});
+ await beta.getByRole('button',{name:'Проверить пятёрку'}).click();
+ await beta.getByRole('button',{name:'Подобрать по картам турнира'}).click();
+ const panel=beta.getByRole('region',{name:'Подбор по карте'});
+ await expect(panel).toContainText('Карт команды 3 · разных пятёрок 2');
+ await expect(panel.getByLabel('Сыгранная карта')).toHaveValue('930000');
+ await panel.getByRole('button',{name:/Пятёрка 2 · карт 1/}).click();
+ await expect(panel.getByLabel('Сыгранная карта')).toHaveValue('930002');
+ await expect(panel).toContainText('Сторона Dire');
+ await expect(panel.getByLabel('Игрок заявки для ID 199')).toBeVisible();
+ await expect(panel.getByRole('button',{name:'Перенести в черновик'})).toBeDisabled();
+ await panel.getByLabel('Сыгранная карта').selectOption('930001');
+ await expect(panel.getByLabel('Игрок заявки для ID 199')).toHaveCount(0);
+ await expect(panel.getByRole('button',{name:'Перенести в черновик'})).toBeEnabled();
+ expect(calls).toEqual(['registry']);
+ expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
 });
 test('tournament review shows the Steam nickname and asks for a choice when it also matches a local player',async({page})=>{
  usePersonas=true;

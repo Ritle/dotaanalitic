@@ -78,6 +78,16 @@ export const TournamentMapOrganizationsSchema=z.object({
  return new Set(accounts).size===accounts.length;
 });
 export type TournamentMapOrganizations=z.infer<typeof TournamentMapOrganizationsSchema>;
+export const TournamentMapListSchema=z.object({
+ tournamentId:Id,leagueId:Id,leagueName:z.string().min(1).max(256),checkedAt:Time,
+ maps:z.array(TournamentMapOrganizationsSchema).max(100)
+}).strict().refine(r=>new Set(r.maps.map(m=>m.mapId)).size===r.maps.length&&
+ r.maps.every(m=>m.status==='ready'&&m.startedAt<m.source.fetchedAt&&m.source.fetchedAt<=r.checkedAt&&
+  m.sides.some(s=>s.players)&&m.sides.every(s=>s.externalTeamId)&&m.sides[0].externalTeamId!==m.sides[1].externalTeamId));
+export type TournamentMapList=z.infer<typeof TournamentMapListSchema>;
+export const TournamentMapSuggestionsSchema=z.object({
+ status:z.enum(['ready','not_found','unavailable']),list:TournamentMapListSchema.nullable()
+}).strict().refine(r=>(r.status==='ready')===(r.list!==null));
 export const ResetTournamentOrganizationSchema=z.object({decisionId:z.uuid()}).strict();
 export const ResetTournamentOrganizationResponseSchema=z.object({status:z.literal('reset')}).strict();
 const TournamentHistoryComparisonSchema=z.object({

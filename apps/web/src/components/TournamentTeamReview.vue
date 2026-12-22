@@ -98,7 +98,7 @@ async function save(){
    <a :href="'https://www.opendota.com/matches/'+team.recentAccounts[0].matchId" target="_blank" rel="noopener noreferrer">Последняя карта</a>
   </p>
   <p v-if="players.length>5">В заявке есть запасные. Выберите пять участников.</p>
-  <button type="button" :disabled="members.length!==5" @click="pickingMap=true">Подобрать по ID карты</button>
+  <button type="button" :disabled="members.length!==5" @click="pickingMap=true">Подобрать по картам турнира</button>
   <p v-if="draftMap" role="status">Аккаунты перенесены из карты {{draftMap}}. Проверьте выбор и подтвердите состав.</p>
   <RosterCataloguePicker v-if="!name&&!sourceTeam" v-model="organisation" :catalogue-path="path" label="Организация OpenDota" kind="teams" initial-query=""/>
   <label v-if="(combined||canHideLinked)&&players.some(p=>p.status==='linked')"><input v-model="showLinked" type="checkbox"/> {{combined?'Изменить подтверждённые аккаунты':'Показать подтверждённые аккаунты'}}</label>

@@ -105,6 +105,9 @@ test('looks up both map sides for a tournament entrant and only saves an explici
  const request=(path:string,payload:unknown,requestHeaders:Record<string,string>=headers())=>
   app.inject({method:'POST',url:base+'/'+path,payload,headers:requestHeaders});
  const lookup=(mapId:string)=>request('map-organizations',{mapId});
+ expect((await request('tournament-maps',{})).json()).toEqual({status:'not_found',list:null});
+ expect((await request('tournament-maps',{leagueId:'1'})).statusCode).toBe(400);
+ expect((await request('tournament-maps',{},{cookie,origin:'http://localhost:5173'})).statusCode).toBe(403);
  expect((await request('map-organizations',{mapId:'920001'},{cookie,origin:'http://localhost:5173'})).statusCode).toBe(403);
  expect((await lookup('https://example.test/920001')).statusCode).toBe(400);
  expect(mapCalls).toEqual([]);

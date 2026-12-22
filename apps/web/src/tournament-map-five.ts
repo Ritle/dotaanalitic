@@ -1,9 +1,28 @@
-import type {RosterCatalogueCandidate,TournamentMapAccount} from '@dota/contracts';
+import type {RosterCatalogueCandidate,TournamentMapAccount,TournamentMapList} from '@dota/contracts';
 
 export type MapMember={
  id:string;name:string|null;locked:boolean;current:RosterCatalogueCandidate|null;
 };
 const normalize=(value:string|null)=>value?.normalize('NFKC').trim().toLowerCase();
+
+export function tournamentChoices(list:TournamentMapList,teamName:string|null){
+ const teams=new Map<string,{name:string;id:string;matches:boolean;fives:Set<string>}>();
+ const key=(value:string|null)=>normalize(value)?.replace(/[ _-]+/g,' ');
+ const choices=list.maps.flatMap(map=>{
+  if(map.status!=='ready')return [];
+  return map.sides.flatMap(s=>{
+   const id=s.externalTeamId;
+   if(!s.players||!id)return [];
+   const team=teams.get(id)??{id,name:s.name||'Без названия',matches:!!teamName&&key(s.name)===key(teamName),fives:new Set<string>()};
+   const five=s.players.map(p=>p.accountId).sort().join(',');
+   team.fives.add(five);
+   teams.set(id,team);
+   return [{map,side:s.side,id,five,against:map.sides.find(other=>other.side!==s.side)?.name}];
+  });
+ });
+ const matching=[...teams.values()].filter(t=>t.matches);
+ return {teams:[...teams.values()],choices,suggested:matching.length===1?matching[0]!.id:''};
+}
 
 // Propose only a one-to-one match. A known account takes precedence over
 // labels, and an unresolved player is never assigned by elimination.

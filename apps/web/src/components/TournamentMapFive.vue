@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import {computed,onBeforeUnmount,ref,watch} from 'vue';
-import {CatalogIdSchema,RosterCatalogueSearchResultSchema,TournamentMapOrganizationsSchema,
+import {computed,onBeforeUnmount,onMounted,ref,watch} from 'vue';
+import {CatalogIdSchema,RosterCatalogueSearchResultSchema,TournamentMapOrganizationsSchema,TournamentMapSuggestionsSchema,
  type RosterCatalogueCandidate,type TournamentMapOrganizations} from '@dota/contracts';
 import {ownerAuth} from '../auth';
 import {dateLabel,readCatalog} from '../catalog';
-import {completeAssignments,mapAssignments,type MapMember} from '../tournament-map-five';
+import {completeAssignments,mapAssignments,tournamentChoices,type MapMember} from '../tournament-map-five';
 
 const props=defineProps<{path:string;members:MapMember[];registry:string|null;teamName:string|null}>();
 const emit=defineEmits<{cancel:[];apply:[accounts:Record<string,RosterCatalogueCandidate>,registry:string|null,mapId:string]}>();
@@ -20,7 +20,36 @@ const locked=computed(()=>props.members.filter(m=>m.locked));
 const differs=computed(()=>locked.value.some(m=>!players.value.some(p=>p.accountId===m.current?.id)));
 const ready=computed(()=>completeAssignments(players.value,props.members,selected.value));
 const post=(body:object)=>({method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(body)});
-watch(mapId,()=>{result.value=null;side.value=undefined;error.value='';});
+const cached=ref<ReturnType<typeof tournamentChoices>>();
+const teamId=ref(''),notice=ref('Проверяем карты турнира на сервере…');
+const team=computed(()=>cached.value?.teams.find(t=>t.id===teamId.value));
+const options=computed(()=>cached.value?.choices.filter(o=>o.id===teamId.value)??[]);
+const variants=computed(()=>[...(team.value?.fives??[])].map(five=>{
+ const group=options.value.filter(o=>o.five===five);
+ return {latest:group[0]!,count:group.length};
+}));
+onMounted(async()=>{
+ try{
+  const {status,list}=await readCatalog(props.path+'/tournament-maps',TournamentMapSuggestionsSchema,controller.signal,post({}));
+  if(status==='unavailable')throw Error();
+  if(!list||!list.maps.length){notice.value='Для турнира пока нет подходящих карт. Можно ввести ID вручную.';return;}
+  if(!props.path.includes('/tournaments/'+list.tournamentId+'/'))throw Error();
+  cached.value=tournamentChoices(list,props.teamName);
+  teamId.value=cached.value.suggested;
+  if(!mapId.value&&!busy.value&&!result.value&&options.value[0])openChoice(options.value[0].map.mapId);
+  notice.value=list.leagueName+' · карт в кэше '+list.maps.length+' · проверено '+dateLabel(list.checkedAt);
+ }catch{notice.value='Карты турнира на сервере сейчас недоступны. Можно ввести ID вручную.';}
+});
+function clearResult(){result.value=null;side.value=undefined;error.value='';}
+watch(mapId,clearResult,{flush:'sync'});
+function openChoice(id:string){
+ if(busy.value)return;
+ const choice=options.value.find(o=>o.map.mapId===id);
+ if(!choice)return clearResult();
+ mapId.value='';result.value=choice.map;
+ choose(choice.side);
+}
+function pickCached(event:Event){openChoice((event.target as HTMLSelectElement).value);}
 async function lookup(){
  if(!validId.value||busy.value)return;
  const id=mapId.value.trim();
@@ -72,9 +101,34 @@ async function transfer(){
 </script>
 <template>
  <section aria-label="Подбор по карте" class="map-five">
+  <p role="status">{{notice}}</p>
+  <template v-if="cached">
+   <label>Команда в OpenDota
+    <select v-model="teamId" :disabled="!!busy" @change="clearResult">
+     <option value="">Выберите команду турнира</option>
+     <option v-for="t in cached.teams" :key="t.id" :value="t.id">{{t.name}} · ID {{t.id}}</option>
+    </select>
+   </label>
+   <template v-if="team">
+    <p>Карт команды {{options.length}} · разных пятёрок {{team.fives.size}}. Сверьте название и замены.</p>
+    <div v-if="variants.length>1" class="controls">
+     <button v-for="(v,i) in variants" :key="v.latest.five" type="button" :disabled="!!busy"
+      :aria-pressed="!mapId&&options.some(o=>o.five===v.latest.five&&o.map.mapId===result?.mapId)"
+      @click="openChoice(v.latest.map.mapId)">
+      Пятёрка {{i+1}} · карт {{v.count}} · последняя {{dateLabel(v.latest.map.startedAt)}}
+     </button>
+    </div>
+    <label>Сыгранная карта
+     <select :disabled="!!busy" :value="mapId?'':result?.mapId??''" @change="pickCached">
+      <option value="">Выберите карту</option>
+      <option v-for="o in options" :key="o.map.mapId" :value="o.map.mapId">{{dateLabel(o.map.startedAt)}} · против {{o.against||'команды без названия'}} · {{o.map.mapId}}</option>
+     </select>
+    </label>
+   </template>
+  </template>
   <div class="controls">
    <label>ID завершённой карты
-    <input v-model="mapId" autofocus inputmode="numeric" maxlength="19" :disabled="!!busy" @keydown.enter.prevent="lookup"/>
+    <input v-model="mapId" inputmode="numeric" maxlength="19" :disabled="!!busy" @keydown.enter.prevent="lookup"/>
    </label>
    <button type="button" :disabled="!!busy||!validId" @click="lookup">Найти пятёрки</button>
    <button type="button" @click="emit('cancel')">Отменить подбор</button>
@@ -85,8 +139,9 @@ async function transfer(){
   <template v-if="result?.status==='ready'">
    <p><a :href="'https://www.opendota.com/matches/'+result.mapId" target="_blank" rel="noopener noreferrer">Карта {{result.mapId}}</a>
     · {{dateLabel(result.startedAt)}} · OpenDota от {{dateLabel(result.source.fetchedAt)}}</p>
-   <p>Выберите сторону{{teamName?' команды «'+teamName+'»':''}}. Проверьте дату и турнир по ссылке на карту.</p>
-   <div class="controls">
+   <p v-if="!mapId">Сторона {{side==='radiant'?'Radiant':'Dire'}} · {{team?.name}}. Сверьте состав с заявкой «{{teamName}}».</p>
+   <p v-else>Выберите сторону{{teamName?' команды «'+teamName+'»':''}}. Проверьте дату и турнир по ссылке на карту.</p>
+   <div v-if="mapId" class="controls">
     <button v-for="s in result.sides" :key="s.side" type="button" :disabled="!!busy||!s.players" :aria-pressed="side===s.side" @click="choose(s.side)">
      {{s.side==='radiant'?'Radiant':'Dire'}} · {{s.name||'Нет названия'}}{{s.externalTeamId?' · ID '+s.externalTeamId:''}}{{s.players?'':' · неполная пятёрка'}}
     </button>
@@ -117,6 +172,6 @@ async function transfer(){
 .map-five p{margin:0}
 .controls{display:flex;flex-wrap:wrap;gap:var(--space-2);align-items:end}
 .map-player{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));align-items:center;gap:var(--space-2);overflow-wrap:anywhere;border-top:1px solid var(--color-border);padding-top:var(--space-2)}
-select{min-width:0}
+select{min-width:0;max-width:100%}
 button[aria-pressed=true]{outline:2px solid var(--color-text,white);outline-offset:2px}
 </style>
