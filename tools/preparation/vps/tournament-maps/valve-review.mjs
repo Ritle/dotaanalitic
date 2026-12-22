@@ -36,18 +36,20 @@ const unique=values=>new Set(values).size===values.length;
 const pair=(a,b)=>[a,b].sort().join('/');
 
 // Drop the source body (including results) before persisting a local receipt.
-export function projectValveRoster({bytes,encoding,source},leagueId,mapId){
+export function projectValveRoster({bytes,encoding,source},leagueId,mapId,requireCompleted=false){
  const proof=verifyValveMapParticipants({bytes,encoding,fetchedAt:source.fetchedAt,sourceUrl:source.url},leagueId,mapId);
  assert.equal(proof.payloadSha256,source.payloadSha256,'source_digest');
  const decoded=encoding==='gzip'?gunzipSync(bytes,{maxOutputLength:4*1024*1024}):bytes;
- const {players,tourney}=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(decoded));
+ const {players,tourney,duration}=JSON.parse(new TextDecoder('utf8',{fatal:true}).decode(decoded));
+ if(requireCompleted)assert(Number.isSafeInteger(duration)&&duration>0&&
+  Date.parse(proof.startedAt)+duration*1000<=Date.parse(source.fetchedAt),'not_completed');
  const teams=[tourney.radiant_team_name,tourney.dire_team_name];
  const heroes=players.map(p=>[p.player_slot,p.hero_id]);
  return receipt.parse({...proof,teams,heroes});
 }
 
 // A grid row may describe only part of a scheduled meeting. Never group by page or by series count.
-function projectMap(row,leagueId,game,mapId){
+export function projectMap(row,leagueId,game,mapId){
  const proof=receipt.parse(row);
  const {matchId,startedAt,radiantTeamId,direTeamId,players}=proof;
  assert(matchId===mapId&&proof.leagueId===leagueId&&proof.sourceUrl===leagueMapOriginal(leagueId,mapId),'map_identity');
@@ -130,6 +132,13 @@ export async function reviewValveEdition(input){
   excluded:maps.filter(m=>!accepted.has(m)).map(m=>m.mapId)};
 }
 
+export function reviewSides(m,proof){
+ const heroes=new Map(proof.heroes);
+ return m.sides.map((s,i)=>({...s,side:i===0?'radiant':'dire',
+  players:proof.players.filter(p=>p.teamNumber===i).sort((a,b)=>a.playerSlot-b.playerSlot)
+   .map(p=>({accountId:p.accountId,heroId:String(heroes.get(p.playerSlot)),name:null,persona:null}))}));
+}
+
 // Only the private editor needs the ten account IDs. Never put this projection
 // in the public report, the OpenDota cache or a player's pro history.
 export async function valveRosterList(input,stage){
@@ -146,18 +155,33 @@ export async function valveRosterList(input,stage){
  if(!report.matchedMaps)return null;
  const maps=report.matches.flatMap(({fixture,maps})=>maps.map(m=>{
   const proof=proofs.get(m.mapId);
-  const heroes=new Map(proof.heroes);
   return {mapId:m.mapId,status:'ready',startedAt:m.startedAt,
    source:{provider:'valve',scope:report.scope,leagueId:report.leagueId,fixtureId:fixture,
     seriesId:m.seriesId,fetchedAt:m.fetchedAt,payloadSha256:m.payloadSha256},
-   sides:m.sides.map((s,i)=>({...s,side:i===0?'radiant':'dire',
-    players:proof.players.filter(p=>p.teamNumber===i).sort((a,b)=>a.playerSlot-b.playerSlot)
-     .map(p=>({accountId:p.accountId,heroId:String(heroes.get(p.playerSlot)),name:null,persona:null}))}))};
+   sides:reviewSides(m,proof)};
  })).sort((a,b)=>b.startedAt.localeCompare(a.startedAt)||b.mapId.localeCompare(a.mapId));
  const {fetchedAt,payloadSha256}=report.source;
  const checkedAt=[fetchedAt,...maps.map(m=>m.source.fetchedAt)].sort().at(-1);
  return ValveRosterListSchema.parse({tournamentId,leagueId:report.leagueId,
   leagueName:target.league+' · '+target.edition,checkedAt,grid:{fetchedAt,payloadSha256},maps});
+}
+
+// League-only evidence stays outside the fixture matcher. Validate the whole
+// grid before planning any detail requests, including duplicate map receipts.
+export function leaguePlan(grid,{leagueId,startsAt,endsAt},now){
+ id.parse(leagueId);time.parse(startsAt);time.parse(endsAt);
+ assert(startsAt<endsAt&&grid.source.url===leagueRosterOriginal(leagueId),'wrong_grid');
+ sha.parse(grid.source.payloadSha256);
+ const fetched=Date.parse(time.parse(grid.source.fetchedAt));
+ assert(fetched<=+now,'future_grid');
+ const games=z.array(series).max(10000).parse(grid.series);
+ assert(unique(games.map(s=>s.series_id))&&unique(games.flatMap(s=>s.match_ids??[])),'duplicate_grid_ids');
+ const selected=games.filter(g=>g.start_time*1000>=Date.parse(startsAt)&&
+  g.start_time*1000<Math.min(fetched,Date.parse(endsAt))&&g.match_ids?.length);
+ assert(selected.every(g=>g.team_id_1&&g.team_id_2&&g.team_id_1!==g.team_id_2),'invalid_team_pair');
+ const plan=selected.sort((a,b)=>b.start_time-a.start_time).flatMap(game=>game.match_ids.map(mapId=>({game,mapId})));
+ assert(plan.length<=100,'oversize_grid');
+ return plan;
 }
 
 // Default to offline replay. Resume a bounded capture from the first absent file.

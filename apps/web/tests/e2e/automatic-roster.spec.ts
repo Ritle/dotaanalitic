@@ -423,7 +423,7 @@ test('recent five across team IDs uses cached aliases without fetching profiles 
  missingProfile=true;
  const checkedAt='2026-01-03T00:00:00.000Z';
  const map={status:'ready',mapId:'930007',startedAt:'2026-01-01T00:00:00.000Z',
-  source:{provider:'valve',scope:'roster_review_only',leagueId:'888',fixtureId:'44',seriesId:'66',
+  source:{provider:'valve',scope:'league_roster_only',leagueId:'888',seriesId:'66',
    fetchedAt:checkedAt,payloadSha256:'a'.repeat(64)},
   sides:['radiant','dire'].map((side,k)=>({side,externalTeamId:String(75+k),name:k?'Синтетическая Beta':'Other',
    players:Array.from({length:5},(_,i)=>({accountId:String(k&&i===4?199:1002+5*k+i),name:null,persona:null,heroId:String(1+5*k+i)}))}))};
@@ -445,6 +445,7 @@ test('recent five across team IDs uses cached aliases without fetching profiles 
  await expect(recent).toContainText('Подробная карта OpenDota 930006');
  await recent.getByRole('button',{name:/Сверить пятёрку · сопоставлено 5 из 5/}).click();
  const panel=beta.getByRole('region',{name:'Подбор по карте'});
+ await expect(panel).toContainText('Лига Valve 888 · серия 66. Карта без привязки к этапу PandaScore.');
  await expect(panel.getByLabel('Игрок заявки для ID 199')).toHaveValue('75015');
  expect(reads).toBe(0);
  const evidence=page.waitForResponse(r=>r.url().endsWith('/account-evidence')&&

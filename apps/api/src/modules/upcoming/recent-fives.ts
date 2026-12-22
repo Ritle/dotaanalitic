@@ -1,5 +1,5 @@
 import {createHash} from 'node:crypto';
-import {RecentFiveSchema,TournamentReviewListSchema,type RecentFive,type TournamentReviewList,type TournamentReviewMap} from '@dota/contracts';
+import {RecentFiveSchema,RecentLeagueListSchema,TournamentReviewListSchema,type RecentFive,type RecentLeagueList,type TournamentReviewList} from '@dota/contracts';
 import {configuredScheduleAuthority,PlayerCatalogueRepository,sql,withScheduleAuthority,type Db} from '@dota/db';
 import {catalogueMapOrganizations,cataloguePlayerDirectory,CatalogueObservationSchema,discoveryQuery} from '@dota/ingestion';
 
@@ -15,12 +15,12 @@ export function parseReviewList(r:Row,tournamentId:string){
 }
 export const teamLabel=(name:string|null)=>discoveryQuery(name??'').replace(/[ _-]+/g,' ');
 const signature=(players:{accountId:string}[])=>players.map(p=>p.accountId).sort().join(',');
-type Ready=Extract<TournamentReviewMap,{status:'ready'}>;
+type Ready=Extract<RecentFive['map'],{status:'ready'}>;
 type Hit={map:Ready;side:Ready['sides'][number];league:string};
 
 // A repeated stage or another receipt of a map is not another observation.
 // Contradictory league, time, team or slot evidence invalidates that map.
-export function recentGroups(lists:TournamentReviewList[],name:string,now:string){
+export function recentGroups(lists:(TournamentReviewList|RecentLeagueList)[],name:string,now:string){
  const key=teamLabel(name),seen=new Map<string,string>(),bad=new Set<string>(),hits=new Map<string,Hit>();
  for(const list of lists){
   if(!key||Date.parse(list.checkedAt)>Date.parse(now))continue;
@@ -91,6 +91,35 @@ async function cachedNames(db:Db,accounts:string[],now:string){
  return names;
 }
 
+export function parseLeagueList(r:Row){
+ if(createHash('sha256').update(r.body).digest('hex')!==r.digest)throw Error('invalid_cache');
+ const list=RecentLeagueListSchema.parse(JSON.parse(r.body));
+ if(list.leagueId!==r.league_id||list.checkedAt!==r.checked.toISOString())throw Error('invalid_binding');
+ return list;
+}
+
+export async function readRecentLists(remote:Db,name:string,now:string){
+ const filter=sql`checked<=${now}::timestamptz AND EXISTS (
+   SELECT FROM jsonb_array_elements(body::jsonb->'maps') m,
+    LATERAL jsonb_array_elements(m->'sides') s
+   WHERE regexp_replace(lower(normalize(btrim(s->>'name'),NFKC)), '[ _-]+',' ','g')=${teamLabel(name)})`;
+ const {rows}=await sql<Row&{stage:string}>`
+  SELECT stage,body,digest,league_id,checked FROM tournament_maps.available
+  WHERE ${filter} ORDER BY checked DESC,stage LIMIT 24`.execute(remote);
+ const lists:(TournamentReviewList|RecentLeagueList)[]=rows.map(r=>parseReviewList(r,r.stage));
+ // A workstation can be upgraded before the authority. Never discard valid
+ // stage receipts if a supplemental cache is missing or damaged.
+ try{
+  const [view]=(await sql<{enabled:boolean}>`SELECT to_regclass('tournament_maps.recent_leagues') IS NOT NULL AS enabled`.execute(remote)).rows;
+  if(view?.enabled){
+   const extra=await sql<Row>`SELECT body,digest,league_id,checked FROM tournament_maps.recent_leagues
+    WHERE ${filter} ORDER BY checked DESC,league_id LIMIT 8`.execute(remote);
+   lists.push(...extra.rows.map(parseLeagueList));
+  }
+ }catch{return {lists,recentFivesUnavailable:true as const};}
+ return {lists};
+}
+
 export async function readRecentFives(db:Db,name:string|null){
  const url=configuredScheduleAuthority(db);
  if(!url||!name||!teamLabel(name))return {};
@@ -98,15 +127,9 @@ export async function readRecentFives(db:Db,name:string|null){
   const now=new Date().toISOString();
   // Filter on the authority before transferring bodies. Recheck labels and every
   // receipt locally. A miss never authorizes a provider refresh.
-  const {rows}=await withScheduleAuthority(url,remote=>sql<Row&{stage:string}>`
-   SELECT stage,body,digest,league_id,checked FROM tournament_maps.available
-   WHERE checked<=${now}::timestamptz AND EXISTS (
-    SELECT FROM jsonb_array_elements(body::jsonb->'maps') m,
-      LATERAL jsonb_array_elements(m->'sides') s
-    WHERE regexp_replace(lower(normalize(btrim(s->>'name'),NFKC)), '[ _-]+',' ','g')=${teamLabel(name)})
-   ORDER BY checked DESC,stage LIMIT 24`.execute(remote));
-  const groups=recentGroups(rows.map(r=>parseReviewList(r,r.stage)),name,now);
-  if(!groups.length)return {};
+  const {lists,...warnings}=await withScheduleAuthority(url,remote=>readRecentLists(remote,name,now));
+  const groups=recentGroups(lists,name,now);
+  if(!groups.length)return warnings;
   const ids=[...new Set(groups.flatMap(g=>g[0]!.side.players!.map(p=>p.accountId)))];
   const keys=['registry',...groups.flatMap(g=>g.slice(0,10).map(h=>'map:'+h.map.mapId))];
   const cache=await sql<{source_key:string;observation:unknown}>`SELECT source_key,observation FROM roster_catalogue_cache
@@ -121,6 +144,6 @@ export async function readRecentFives(db:Db,name:string|null){
     }
    }catch{ /* No usable registry. Keep map evidence separate. */ }
   }
-  return {recentFives:groups.map(g=>recentFive(g,now,details,labels))};
+  return {...warnings,recentFives:groups.map(g=>recentFive(g,now,details,labels))};
  }catch{return {recentFivesUnavailable:true as const};}
 }

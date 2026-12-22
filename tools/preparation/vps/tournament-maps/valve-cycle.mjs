@@ -8,7 +8,7 @@ const minute=60000;
 export async function collectValve(db,client,route=epc){
  const {leagueId,leagueKey,editionId,league,edition}=route;
  const season=leagueKey+'/'+editionId;
- return db.transaction().execute(async tx=>{
+ const run=async tx=>{
   await sql`SET LOCAL lock_timeout='3s'`.execute(tx);
   const [{held,now}]=(await sql`SELECT pg_try_advisory_xact_lock(20635,750) held,clock_timestamp() AS now`.execute(tx)).rows;
   if(!held)return {status:'busy'};
@@ -82,5 +82,6 @@ export async function collectValve(db,client,route=epc){
   }
   return {status,reason,leagueId,stages:ids,receipts:Object.keys(saved).length,maps:list?.maps.length??0,
    requests:client.requestStats.attempts,retryAt:next.toISOString()};
- });
+ };
+ return db.isTransaction?run(db):db.transaction().execute(run);
 }

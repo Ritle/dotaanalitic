@@ -1,7 +1,7 @@
 import {createDatabase} from '../../../../packages/db/dist/index.js';
 import {OpenDotaClient,PostgresProviderBudget,ArchiveEvidenceClient} from '../../../../packages/ingestion/dist/index.js';
 import {collect} from './cycle.mjs';
-import {collectValve} from './valve-cycle.mjs';
+import {collectValveSources} from './recent-league.mjs';
 
 const [name='dota_operations_stage',mode]=process.argv.slice(2);
 if(process.argv.length!==2&&(!/^prep_trial_[a-f0-9]{16}$/.test(name)||
@@ -23,9 +23,9 @@ async function openDota(){
 }
 try{
  if(!mode)await openDota();
- const valve=await collectValve(ops,new ArchiveEvidenceClient({maxRequests:6}));
- console.log(JSON.stringify({valve}));
- if(valve.status==='deferred')process.exitCode=1;
+ const report=await collectValveSources(ops,new ArchiveEvidenceClient({maxRequests:6}));
+ console.log(JSON.stringify(report));
+ if(report.valve.status==='deferred'||report.recent?.status==='deferred')process.exitCode=1;
 }catch(e){
  console.error('valve_maps_failed',/^[A-Z0-9]{5}$/.test(e.code??'')?e.code:'invalid_data_or_connection');
  process.exitCode=1;

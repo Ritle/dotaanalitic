@@ -92,16 +92,32 @@ const ValveMapSide=MapOrganizationSide.extend({
  externalTeamId:Id,name:z.string().trim().min(1).max(256),
  players:z.array(MapAccount.extend({name:z.null(),persona:z.null(),heroId:Id})).length(5)
 });
-const ValveRosterMap=z.object({
+const ValveMapBase=z.object({
  status:z.literal('ready'),mapId:Id,startedAt:Time,
- source:z.object({provider:z.literal('valve'),scope:z.literal('roster_review_only'),
-  leagueId:Id,seriesId:Id,fixtureId:Id,fetchedAt:Time,payloadSha256:Sha}).strict(),
  sides:z.tuple([ValveMapSide.extend({side:z.literal('radiant')}),ValveMapSide.extend({side:z.literal('dire')})])
-}).strict().refine(m=>{
+}).strict();
+function completeValveSides(m:z.infer<typeof ValveMapBase>){
  const players=m.sides.flatMap(s=>s.players);
  return m.sides[0].externalTeamId!==m.sides[1].externalTeamId&&
   new Set(players.map(p=>p.accountId)).size===10&&new Set(players.map(p=>p.heroId)).size===10;
-});
+}
+const valveSource=z.object({provider:z.literal('valve'),leagueId:Id,seriesId:Id,fetchedAt:Time,payloadSha256:Sha}).strict();
+const ValveRosterMap=ValveMapBase.extend({source:valveSource.extend({
+ scope:z.literal('roster_review_only'),fixtureId:Id
+})}).refine(completeValveSides);
+// A league grid has no PandaScore stage or fixture. Only the recent-five editor
+// accepts these maps, never the stage-bound list or its primary-source fallback.
+const ValveLeagueMap=ValveMapBase.extend({source:valveSource.extend({
+ scope:z.literal('league_roster_only')
+})}).refine(completeValveSides);
+export const RecentLeagueListSchema=z.object({
+ leagueId:Id,leagueName:z.string().trim().min(1).max(256),startsAt:Time,endsAt:Time,checkedAt:Time,
+ grid:z.object({fetchedAt:Time,payloadSha256:Sha}).strict(),
+ maps:z.array(ValveLeagueMap).min(1).max(100)
+}).strict().refine(r=>r.grid.fetchedAt<=r.checkedAt&&new Set(r.maps.map(m=>m.mapId)).size===r.maps.length&&
+ r.maps.every(m=>m.source.leagueId===r.leagueId&&m.startedAt>=r.startsAt&&m.startedAt<r.endsAt&&
+  m.startedAt<r.grid.fetchedAt&&m.startedAt<m.source.fetchedAt&&m.source.fetchedAt<=r.checkedAt));
+export type RecentLeagueList=z.infer<typeof RecentLeagueListSchema>;
 export const ValveRosterListSchema=z.object({
  tournamentId:Id,leagueId:Id,leagueName:z.string().min(1).max(256),checkedAt:Time,
  grid:z.object({fetchedAt:Time,payloadSha256:Sha}).strict(),
@@ -115,7 +131,7 @@ export type TournamentReviewMap=TournamentReviewList['maps'][number];
 // Cross-stage evidence is descriptive only. Keep the latest map unchanged, in
 // particular Valve's strict no-names projection. Spellings have separate sources.
 export const RecentFiveSchema=z.object({
- map:z.union([ValveRosterMap,TournamentMapOrganizationsSchema]),side:z.enum(['radiant','dire']),
+ map:z.union([ValveRosterMap,ValveLeagueMap,TournamentMapOrganizationsSchema]),side:z.enum(['radiant','dire']),
  count:z.number().int().min(2),teamIds:z.array(Id).min(1),leagueIds:z.array(Id).min(1),
  checkedAt:Time,labels:z.array(z.object({
   accountId:MapSteam32Schema,name:z.string().trim().min(1).max(256),

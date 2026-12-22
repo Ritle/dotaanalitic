@@ -18,7 +18,8 @@ await build({entryPoints:[root+'/run.mjs'],bundle:true,format:'esm',platform:'no
    return {contents:text.replace(loader,'import {z} from '+JSON.stringify(zod)+';'),loader:'js',resolveDir:resolve(root)};
   });
  }}]});
-const files=['install.sql','season.sql','pairs.sql','valve.sql','valve-rollback.sql','dota-tournament-maps.service','dota-tournament-maps.timer'];
+const files=['install.sql','season.sql','pairs.sql','valve.sql','valve-rollback.sql',
+ 'recent-leagues.sql','recent-leagues-rollback.sql','dota-tournament-maps.service','dota-tournament-maps.timer'];
 for(const name of files)await copyFile(root+'/'+name,out+'/'+name);
 const sums=[];
 for(const name of ['collect.mjs',...files])sums.push(createHash('sha256').update(await readFile(out+'/'+name)).digest('hex')+'  '+name);

@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {expect,test} from 'vitest';
 import {TournamentReviewListSchema,RecentFiveSchema} from '@dota/contracts';
-import {recentGroups,recentFive,parseReviewList} from '../src/modules/upcoming/recent-fives.js';
+import {recentGroups,recentFive,parseReviewList,parseLeagueList} from '../src/modules/upcoming/recent-fives.js';
 
 const now='2026-12-22T11:00:00.000Z',startedAt='2026-12-21T11:00:00.000Z';
 const game=(mapId:string,team='200',swap=false)=>({
@@ -16,6 +16,24 @@ const game=(mapId:string,team='200',swap=false)=>({
 const list=(...maps:unknown[])=>TournamentReviewListSchema.parse({maps,tournamentId:'1',leagueId:'2',leagueName:'Mock',
  grid:{fetchedAt:now,payloadSha256:'a'.repeat(64)},checkedAt:now});
 const groups=(...maps:unknown[])=>recentGroups([list(...maps)],' Mock_team ',now);
+test('a league-only map can inform recent fives but never passes as a stage fixture',()=>{
+ const data={leagueId:'2',leagueName:'Other event',checkedAt:now,startsAt:startedAt,endsAt:now,
+  grid:{fetchedAt:now,payloadSha256:'c'.repeat(64)},maps:[game('9001'),game('9002','201')].map(m=>{
+   const {fixtureId,...source}=m.source;
+   return {...m,source:{...source,scope:'league_roster_only'}};
+  })};
+ const row=(body=JSON.stringify(data))=>({body,digest:createHash('sha256').update(body).digest('hex'),
+  checked:new Date(now),league_id:'2'});
+ const league=parseLeagueList(row());
+ expect(()=>parseReviewList(row(),'99')).toThrow();
+ expect(()=>parseLeagueList({...row(),league_id:'3'})).toThrow('invalid_binding');
+ expect(()=>parseLeagueList({...row(),digest:'x'})).toThrow('invalid_cache');
+ expect(()=>parseLeagueList(row(JSON.stringify({...data,endsAt:startedAt})))).toThrow();
+ const [group]=recentGroups([league,list(game('9001'))],'Mock Team',now);
+ const five=recentFive(group!,now,new Map(),[]);
+ expect(five).toMatchObject({count:2,map:{source:{scope:'league_roster_only'}}});
+ expect(five.map.source).not.toHaveProperty('fixtureId');
+});
 test('same Steam five survives team ID and side changes, repeated stages do not inflate counts',()=>{
  const first=game('9001'),last=game('9002','201',true);
  last.sides[0]!.players.reverse();

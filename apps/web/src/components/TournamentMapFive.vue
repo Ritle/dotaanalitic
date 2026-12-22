@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import {computed,onBeforeUnmount,onMounted,ref,watch} from 'vue';
 import {CatalogIdSchema,RosterCatalogueSearchResultSchema,TournamentMapOrganizationsSchema,TournamentMapSuggestionsSchema,
- type RecentFive,type RosterCatalogueCandidate,type TournamentReviewMap} from '@dota/contracts';
+ type RecentFive,type RosterCatalogueCandidate} from '@dota/contracts';
 import {ownerAuth} from '../auth';
 import {dateLabel,readCatalog} from '../catalog';
 import {completeAssignments,mapAssignments,reviewTargetAvailable,tournamentChoices,type MapMember} from '../tournament-map-five';
@@ -10,7 +10,7 @@ import type {AccountReviewTarget} from '../../../api/src/modules/upcoming/accoun
 const props=defineProps<{path:string;members:MapMember[];registry:string|null;teamName:string|null;target?:AccountReviewTarget;recent?:RecentFive}>();
 const panel=ref<HTMLElement|null>(null);
 const emit=defineEmits<{cancel:[];apply:[accounts:Record<string,RosterCatalogueCandidate>,registry:string|null,mapId:string]}>();
-const mapId=ref(''),result=ref<TournamentReviewMap|null>(null);
+const mapId=ref(''),result=ref<RecentFive['map']|null>(null);
 const cacheProvider=ref('OpenDota');
 const side=ref<'radiant'|'dire'>();
 const selected=ref<Record<string,string>>({});
@@ -224,6 +224,7 @@ async function transfer(){
   <template v-if="result?.status==='ready'">
    <template v-if="result.source.provider==='valve'">
     <p>Карта {{result.mapId}} · {{dateLabel(result.startedAt)}} · Valve от {{dateLabel(result.source.fetchedAt)}}</p>
+    <p v-if="result.source.scope==='league_roster_only'" class="hint">Лига Valve {{result.source.leagueId}} · серия {{result.source.seriesId}}. Карта без привязки к этапу PandaScore.</p>
     <p class="hint">Только для сверки состава. Карта не входит в pro-статистику. Сопоставьте неизвестные аккаунты с игроками заявки вручную.</p>
    </template>
    <p v-else><a :href="'https://www.opendota.com/matches/'+result.mapId" target="_blank" rel="noopener noreferrer">Карта {{result.mapId}}</a>
