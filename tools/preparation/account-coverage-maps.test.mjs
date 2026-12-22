@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {coverageInventory} from './account-coverage.mjs';
 import {mapEvidence,summarizeMapEvidence} from './account-coverage-maps.mjs';
 import {audit} from './account-coverage-report.mjs';
+import {mapNameEvidence,summarizeMapNames} from './account-coverage-map-names.mjs';
 
 const now='2026-12-22T12:00:00.000Z';
 const roster=(stage='1')=>({stage,team:'20',teamName:'Mock_Team',
@@ -95,5 +96,88 @@ test('rejects tampered, future or misassigned lists and invalid pro evidence',()
 
 test('map audit cannot accidentally enable provider queries',async()=>{
   for(const flags of [[true,false,false,false],[false,true,false,false],[false,false,true,false],[false,false,false,'live']])
-    await assert.rejects(audit({},...flags,true),/incompatible_cache_mode/);
+    for(const mode of [true,'names'])await assert.rejects(audit({},...flags,mode),/incompatible_cache_mode/);
+});
+
+function names({rows=[roster()],maps=[list()],profiles=[],reserved=[],localClaims=[]}={}){
+  const inventory=coverageInventory(rows,{local:profiles},reserved);
+  return summarizeMapNames(mapNameEvidence(rows,inventory,maps,now,{profiles,localClaims}));
+}
+
+test('name audit counts a repeated account once, protects ties, occupied IDs and directory claims',()=>{
+  const g=game(),[away,home]=g.sides;
+  Object.assign(home.players[0],{name:' Ａlpha ',persona:'ALPHA'});
+  home.players[1].persona='Bravo';
+  home.players[2].name='Charlie';
+  away.players[0].name='Charlie';
+  home.players[3].name='Delta';
+  home.players[4].name='Echo';
+  const maps=[list('1',[g,{...g,mapId:'9002'}])];
+  const r=names({maps,profiles:[{account:'114',names:['Echo']}],reserved:['111'],
+    localClaims:[{id:'203',account:'400'}]});
+  assert.deepEqual(r.control,{players:1,matched:1,sameAccount:1});
+  assert.equal(r.players,4);
+  assert.equal(r.free,1);
+  assert.equal(r.freeSameTeam,1);
+  assert.equal(r.occupied,2);
+  assert.equal(r.ambiguous,1);
+  assert.equal(r.namedSlots,12);
+  assert.equal(r.personas,4);
+  assert.equal(r.namedAccounts,6);
+  assert.equal(r.accountsWithAdditionalNames,5);
+  assert.doesNotMatch(JSON.stringify(r),/Alpha|Bravo|Mock|9001|"110"|"200"/);
+});
+
+test('a league-wide hit on another side is distinct and never breaks a shared nickname tie',()=>{
+  const g=game();
+  g.sides[0].players[0].persona='Alpha';
+  const maps=[list('1',[g])];
+  assert.equal(names({maps}).freeOtherTeam,1);
+  const r=roster();
+  r.players[1].name='alpha';
+  assert.equal(names({maps,rows:[r]}).ambiguous,2);
+  assert.equal(names({maps,profiles:[{account:'100',names:['Bravo']}]}).ambiguous,1);
+  r.players[1].name='Bravo';r.players[0].overlap=true;
+  assert.equal(names({maps,rows:[r]}).ambiguous,1);
+});
+
+test('name coverage separates missing lists, unknown teams, blank and incomplete sides',()=>{
+  assert.equal(names({maps:[]}).coverage.noMaps,5);
+  assert.equal(names().coverage.noNames,5);
+  const g=game();
+  delete g.sides[1].players;
+  assert.equal(names({maps:[list('1',[g])]}).coverage.noSlots,5);
+  g.sides[1].name='Other';
+  assert.equal(names({maps:[list('1',[g])]}).coverage.noTeam,5);
+  assert.throws(()=>names({maps:[{...list(),digest:'0'.repeat(64)}]}),/invalid_review_snapshot/);
+});
+
+test('shared stages never multiply maps or invent repeated participation and claims do not enter the lookup pool',()=>{
+  const rows=[roster(),roster('2')];
+  const r=names({rows,maps:[list(),list('2')]});
+  assert.equal(r.players,5);
+  assert.equal(r.applications,10);
+  assert.equal(r.reviewedMaps,1);
+  assert.equal(r.slots,10);
+  assert.deepEqual(r.unclaimed,{accounts:5,repeated:0,repeatedUnnamed:0});
+  const g=game();g.mapId='9010';g.sides[1].players[3].name='Different';
+  const repeated=names({rows,maps:[list('1',[game(),g]),list('2')],reserved:['110'],
+    profiles:[{account:'111',names:['Bravo']}]});
+  assert.deepEqual(repeated.unclaimed,{accounts:3,repeated:3,repeatedUnnamed:2});
+  g.mapId='9001';
+  assert.throws(()=>names({rows,maps:[list(),list('2',[g])]}),/conflicting_map_sides/);
+});
+
+test('no spelling leakage across stages and no arbitrary resolution of two matching accounts',()=>{
+  const rows=[roster(),roster('2')];
+  const g=game();g.sides[1].players[0].name='New name';
+  rows[1].players[0].name='New name';
+  const r=names({rows,maps:[list('1',[g])]});
+  assert.equal(r.none,5);
+  const h=game();h.mapId='9020';h.sides[1].players[1].persona='Alpha';
+  rows[1].players[0].name='Alpha';
+  g.sides[1].players[0].name='Alpha';
+  const result=names({rows,maps:[list('1',[g]),list('2',[h])],reserved:['110']});
+  assert.equal(result.ambiguous,1);
+  assert.equal(result.free,0);
 });

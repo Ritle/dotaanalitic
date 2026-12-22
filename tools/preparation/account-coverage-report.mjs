@@ -8,6 +8,7 @@ import {coverage,coverageInventory,summarizeCoverage,registryHints,sharedHints} 
 import {readSearchCache,searchSelection,searchSampleReport,localProAccounts} from './account-coverage-search.mjs';
 import {readRecentHistory} from './account-coverage-history.mjs';
 import {readMapEvidence,summarizeMapEvidence} from './account-coverage-maps.mjs';
+import {mapNameEvidence,summarizeMapNames} from './account-coverage-map-names.mjs';
 
 async function localSnapshot(tx,search){
     const players=(await sql`SELECT p.id,p.nickname,ARRAY(
@@ -80,8 +81,13 @@ export async function audit({capturedAt,rows,reserved,maps,archive},compare=fals
       const inventory=coverageInventory(rows,sources,[...reserved,...local.claims.map(c=>c.account)]);
       const report=summarizeCoverage(rows,inventory,local.lookups,local.history);
       const searchSample=sample===true?await readSearchCache(tx,rows,inventory,local):undefined;
-      const mapEvidence=checkMaps?summarizeMapEvidence(await readMapEvidence(tx,rows,inventory,maps,archive,now)):undefined;
-      return {local,now,sources,report,inventory,searchSample,mapEvidence};
+      if(checkMaps==='names'){
+        report.mapNames=summarizeMapNames(mapNameEvidence(rows,inventory,maps,now,
+          {localClaims:local.claims,profiles:Object.values(sources).flat()}));
+      }else if(checkMaps){
+        report.mapEvidence=summarizeMapEvidence(await readMapEvidence(tx,rows,inventory,maps,archive,now));
+      }
+      return {local,now,sources,report,inventory,searchSample};
     });
     const {local,now,sources,report,inventory}=snapshot;
     let {searchSample}=snapshot;
@@ -104,7 +110,7 @@ export async function audit({capturedAt,rows,reserved,maps,archive},compare=fals
         newestPC2Observation:peer.at(-1)??null},
       openDota:{profiles:sources.openDota.length,fetchedAt:registry.source.fetchedAt,sha256:registry.source.payloadSha256},
       ...(directory?{directory:directory.source}:{}),
-      ...report,...(searchSample?{searchSample}:{}),...(checkMaps?{mapEvidence:snapshot.mapEvidence}:{})
+      ...report,...(searchSample?{searchSample}:{})
     };
   }finally{await db.destroy();}
 }
@@ -113,15 +119,16 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   try{
     const input=JSON.parse(readFileSync(0,'utf8'));
     const cache=process.argv.includes('--search-cache'),live=process.argv.includes('--search-sample');
-    if(cache&&live)throw Error('incompatible_cache_mode');
+    const names=process.argv.includes('--map-names'),maps=process.argv.includes('--map-evidence');
+    if((cache&&live)||(names&&maps))throw Error('incompatible_cache_mode');
     const report=await audit(input,process.argv.includes('--compare-search'),
       process.argv.includes('--recent-maps'),process.argv.includes('--team-directory'),live?'live':cache,
-      process.argv.includes('--map-evidence'));
+      names?'names':maps);
     console.log(JSON.stringify(report,null,2));
     if(report.searchSample?.failure)process.exitCode=1;
   }catch(error){
     if(error.message==='missing_cached_registry')console.error('Для проверки поиска нужен свежий локальный справочник OpenDota /proPlayers.');
-    else if(error.message==='incompatible_cache_mode')console.error('Используйте --map-evidence отдельно. Режимы --search-cache, --search-sample и --team-directory несовместимы друг с другом.');
+    else if(error.message==='incompatible_cache_mode')console.error('Запускайте --map-names или --map-evidence отдельно. Режимы --search-cache, --search-sample и --team-directory несовместимы друг с другом.');
     else console.error('Не удалось сверить заявки. Проверьте выгрузку, подключение к БД и доступность каталогов.');
     process.exitCode=1;
   }

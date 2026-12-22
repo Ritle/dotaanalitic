@@ -2,11 +2,11 @@ import {createHash} from 'node:crypto';
 import {CatalogIdSchema,MapSteam32Schema,TournamentReviewListSchema} from '../../packages/contracts/dist/index.js';
 import {localProSlots} from './account-coverage-search.mjs';
 
-const label=name=>name?.normalize('NFKC').trim().toLowerCase().replace(/[ _-]+/g,' ');
+export const teamLabel=name=>name?.normalize('NFKC').trim().toLowerCase().replace(/[ _-]+/g,' ');
 const distinct=items=>new Set(items).size;
 const pair=row=>Array.isArray(row)&&row.length===2;
 
-function reviewLists(rows,maps,now){
+export function reviewLists(rows,maps,now){
   if(!Array.isArray(maps))throw Error('invalid_review_snapshot');
   const stages=new Set(rows.map(r=>r.stage)),lists=new Map(),reviewed=new Set(),sources=[];
   for(const {stage,league_id,checked,digest,body} of maps){
@@ -14,8 +14,10 @@ function reviewLists(rows,maps,now){
     if(lists.has(stage)||typeof body!=='string'||typeof checked!=='string'||
       createHash('sha256').update(body).digest('hex')!==digest)
       throw Error('invalid_review_snapshot');
-    const list=TournamentReviewListSchema.parse({tournamentId:stage,...JSON.parse(body)});
-    if(list.tournamentId!==stage||list.leagueId!==league_id||list.checkedAt!==new Date(checked).toISOString()||
+    const raw=JSON.parse(body);
+    const list=TournamentReviewListSchema.parse({tournamentId:stage,...raw});
+    if(list.tournamentId!==stage||(list.grid&&raw.tournamentId!==stage)||
+      list.leagueId!==league_id||list.checkedAt!==new Date(checked).toISOString()||
       !(Date.parse(checked)<=Date.parse(now)))throw Error('invalid_review_source');
     lists.set(stage,list.maps);
     for(const map of list.maps)reviewed.add(map.mapId);
@@ -28,11 +30,11 @@ function reviewLists(rows,maps,now){
 // organization, a stage assignment or authorization to bind the account.
 function placement(row,account,maps){
   const {stage,team,teamName}=row;
-  const key=label(teamName),teams=new Set(),hits=[],other=[];
+  const key=teamLabel(teamName),teams=new Set(),hits=[],other=[];
   let partial=false;
   for(const {mapId,sides} of maps??[]){
     for(const side of sides){
-      const same=key&&label(side.name)===key;
+      const same=key&&teamLabel(side.name)===key;
       if(same){
         teams.add(side.externalTeamId);
         if(!side.players)partial=true;
