@@ -60,7 +60,8 @@ function inspect(observation,query){
   const all=PlayerSearchRowsSchema.parse(JSON.parse(observation.rawBody));
   const exact=new Set(all.filter(r=>discoveryQuery(r.personaname??'')===query).map(r=>r.account_id));
   const shown=new Set(visible.map(c=>c.id));
-  return {exact,shown,fetchedAt,payloadSha256};
+  const returned=new Set(all.map(r=>r.account_id));
+  return {exact,shown,returned,fetchedAt,payloadSha256};
 }
 
 function metrics(results,pro,claimed,taken){
@@ -87,8 +88,36 @@ function metrics(results,pro,claimed,taken){
     if(!hits.length&&r.shown.size)variantOnly++;
     if([...r.shown].some(id=>pro.has(id)))visibleWithPro++;
   }
-  return {checked:results.length,exact,exactAccounts,visibleExactAccounts,hiddenExact,allExactHidden,
+  const returned=new Set(results.flatMap(r=>[...r.returned]));
+  return {checked:results.length,empty:results.filter(r=>!r.returned.size).length,
+    distinctAccounts:returned.size,distinctWithPro:[...returned].filter(id=>pro.has(id)).length,
+    exact,exactAccounts,visibleExactAccounts,hiddenExact,allExactHidden,
     falseSingle,hiddenPro,variantOnly,visibleWithPro,reviewable};
+}
+
+// Only this explicit sample may request missing observations. Freeze the
+// selection before I/O, never replace a failed query with a ninth name.
+export async function searchSampleReport({withoutHints,queries},{claimed,taken},load,readPro){
+  const selected=queries.slice(0,limit);
+  const results=[];
+  let failure=null;
+  for(const name of selected){
+    try{
+      const observation=await load(discoveryKey(name),name);
+      const result=inspect(observation,name);
+      if(Date.now()-Date.parse(result.fetchedAt)>=3600000)throw Error('expired_search');
+      results.push(result);
+    }catch{
+      failure='source_unavailable';
+      break;
+    }
+  }
+  const ids=new Set(results.flatMap(r=>[...r.returned]));
+  const pro=ids.size?await readPro([...ids]):new Set();
+  return {policy:'search-v1',withoutHints,eligible:queries.length,selected:selected.length,
+    failure,deferred:selected.length-results.length-Number(!!failure),
+    checkedAt:new Date().toISOString(),current:metrics(results,pro,claimed,taken),
+    observations:results.map(({fetchedAt,payloadSha256})=>({fetchedAt,payloadSha256}))};
 }
 
 // No network client or query strings leave this diagnostic. Validate the cache
@@ -116,7 +145,7 @@ export async function cachedSearchReport({withoutHints,queries},{claimed,taken},
     }catch{invalid++;}
   }
   const combined=[...fresh,...archive];
-  const ids=new Set(combined.flatMap(r=>[...r.exact,...r.shown]));
+  const ids=new Set(combined.flatMap(r=>[...r.returned]));
   const pro=ids.size?await readPro([...ids]):new Set();
   const times=archive.map(r=>r.fetchedAt).sort();
   const {reviewable,exact,...previous}=metrics(archive,pro,new Set(),new Set());

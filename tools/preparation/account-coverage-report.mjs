@@ -5,7 +5,7 @@ import {readSharedCatalogue,SharedCatalogueSearch} from '../../apps/api/dist/mod
 import {withRegistry} from '../../apps/api/dist/modules/lineup-sync/transport.js';
 import {RosterCatalogueService,liveCatalogueProvider} from '../../apps/api/dist/modules/upcoming/catalogue-service.js';
 import {coverage,coverageInventory,summarizeCoverage,registryHints,sharedHints} from './account-coverage.mjs';
-import {readSearchCache} from './account-coverage-search.mjs';
+import {readSearchCache,searchSelection,searchSampleReport,localProAccounts} from './account-coverage-search.mjs';
 import {readRecentHistory} from './account-coverage-history.mjs';
 
 async function localSnapshot(tx,search){
@@ -78,10 +78,17 @@ export async function audit({capturedAt,rows,reserved},compare=false,recent=fals
       const sources={local:local.profiles,shared:sharedHints(shared.data),openDota:registryHints(registry,now)};
       const inventory=coverageInventory(rows,sources,[...reserved,...local.claims.map(c=>c.account)]);
       const report=summarizeCoverage(rows,inventory,local.lookups,local.history);
-      const searchSample=sample?await readSearchCache(tx,rows,inventory,local):undefined;
-      return {local,now,sources,report,searchSample};
+      const searchSample=sample===true?await readSearchCache(tx,rows,inventory,local):undefined;
+      return {local,now,sources,report,inventory,searchSample};
     });
-    const {local,now,sources,report,searchSample}=snapshot;
+    const {local,now,sources,report,inventory}=snapshot;
+    let {searchSample}=snapshot;
+    if(sample==='live'){
+      const plan=searchSelection(rows,inventory.missing,local);
+      const service=new RosterCatalogueService(db,undefined,liveCatalogueProvider(process.env.DATABASE_URL));
+      searchSample=await searchSampleReport(plan,inventory,(key,name)=>service.source(key,name),
+        accounts=>localProAccounts(db,accounts));
+    }
     const missing=new Set(rows.flatMap(r=>r.players.filter(p=>p.links===0).map(p=>p.id)));
     const localIds=new Set(local.claims.filter(c=>missing.has(c.id)).map(c=>c.id));
     const times=rows.map(r=>new Date(r.fetchedAt).toISOString()).sort();
@@ -103,12 +110,15 @@ export async function audit({capturedAt,rows,reserved},compare=false,recent=fals
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   try{
     const input=JSON.parse(readFileSync(0,'utf8'));
-    console.log(JSON.stringify(await audit(input,process.argv.includes('--compare-search'),
-      process.argv.includes('--recent-maps'),process.argv.includes('--team-directory'),
-      process.argv.includes('--search-cache')),null,2));
+    const cache=process.argv.includes('--search-cache'),live=process.argv.includes('--search-sample');
+    if(cache&&live)throw Error('incompatible_cache_mode');
+    const report=await audit(input,process.argv.includes('--compare-search'),
+      process.argv.includes('--recent-maps'),process.argv.includes('--team-directory'),live?'live':cache);
+    console.log(JSON.stringify(report,null,2));
+    if(report.searchSample?.failure)process.exitCode=1;
   }catch(error){
-    if(error.message==='missing_cached_registry')console.error('Для --search-cache нужен свежий локальный справочник OpenDota /proPlayers.');
-    else if(error.message==='incompatible_cache_mode')console.error('Используйте --search-cache отдельно от --team-directory.');
+    if(error.message==='missing_cached_registry')console.error('Для проверки поиска нужен свежий локальный справочник OpenDota /proPlayers.');
+    else if(error.message==='incompatible_cache_mode')console.error('Выберите один режим из --search-cache, --search-sample и --team-directory.');
     else console.error('Не удалось сверить заявки. Проверьте выгрузку, подключение к БД и доступность каталогов.');
     process.exitCode=1;
   }

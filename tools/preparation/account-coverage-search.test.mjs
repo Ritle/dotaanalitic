@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {discoveryEndpoint,discoveryKey} from '../../packages/ingestion/dist/index.js';
 import {coverageInventory} from './account-coverage.mjs';
-import {cachedSearchReport,searchSelection} from './account-coverage-search.mjs';
+import {cachedSearchReport,searchSelection,searchSampleReport} from './account-coverage-search.mjs';
 
 const now='2026-01-02T10:00:00.000Z';
 const roster=(stage='1',base=1000)=>({stage,team:'10',players:['Alpha','Bravo','Charlie','Delta','Echo'].map((name,i)=>({
@@ -57,6 +57,17 @@ test('a name variant in the first 25 is not an exact hit from the full response'
   assert.equal(r.current.reviewable,0);
 });
 
+test('pro activity outside every name match contributes only to the full response count',async()=>{
+  const r=await run([response('Alpha',[[1,'Unrelated'],[2,'Alpha']]),
+    response('Bravo',[[1,'Unrelated']]),response('Charlie',[])],{pro:['1']});
+  assert.equal(r.current.distinctAccounts,2);
+  assert.equal(r.current.distinctWithPro,1);
+  assert.equal(r.current.exact.withPro,0);
+  assert.equal(r.current.visibleWithPro,0);
+  assert.equal(r.current.reviewable,0);
+  assert.equal(r.current.empty,1);
+});
+
 test('a missing cache entry is not a negative search result',async()=>{
   const inventory=coverageInventory([roster()],{});
   const plan=searchSelection([roster()],inventory.missing,
@@ -104,4 +115,44 @@ test('the eight-player sample is stable across input order and excludes shared n
   assert.equal(a.selected,8);
   assert.equal(a.current.checked,4);
   assert.deepEqual(a,b);
+});
+
+test('live mode only sends the selected eight names and reports exact pro evidence without identifiers',async()=>{
+  const queries=Array.from({length:12},(_,i)=>'private'+i);
+  const requested=[];
+  const sample=await searchSampleReport({withoutHints:12,queries},{claimed:new Map(),taken:new Set()},
+    async(key,query)=>{
+      assert.equal(key,discoveryKey(query));
+      requested.push(query);
+      return response(query,[[requested.length,query]],new Date().toISOString()).observation;
+    },async ids=>{
+      assert.equal(ids.length,8);
+      return new Set(['1']);
+    });
+  assert.deepEqual(requested,queries.slice(0,8));
+  assert.equal(sample.selected,8);
+  assert.equal(sample.current.checked,8);
+  assert.equal(sample.current.reviewable,1);
+  assert.equal(sample.failure,null);
+  assert.equal(sample.deferred,0);
+  assert.doesNotMatch(JSON.stringify(sample),/private|search\?|account_id|personaname/);
+});
+
+test('live source failure, stale or misbound responses stop the sample without counting a miss',async()=>{
+  for(const failure of ['quota','expired','wrong']){
+    const calls=[];
+    const sample=await searchSampleReport({withoutHints:3,queries:['alpha','bravo','charlie']},
+      {claimed:new Map(),taken:new Set()},async(_,query)=>{
+        calls.push(query);
+        if(query==='alpha')return response(query,[],new Date().toISOString()).observation;
+        if(failure==='quota')throw Error('source_rate_limited');
+        return failure==='expired'?response(query,[],'2020-01-01T00:00:00.000Z').observation:
+          response('other',[],new Date().toISOString()).observation;
+      },()=>assert.fail('unexpected lookup'));
+    assert.deepEqual(calls,['alpha','bravo']);
+    assert.equal(sample.current.checked,1);
+    assert.equal(sample.current.exact.none,1);
+    assert.equal(sample.failure,'source_unavailable');
+    assert.equal(sample.deferred,1);
+  }
 });
