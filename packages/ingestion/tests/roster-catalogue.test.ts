@@ -1,10 +1,39 @@
 import {expect,test} from 'vitest';
 import {createHash} from 'node:crypto';
-import {catalogueCandidates,cataloguePlayerDirectory,prepareRosterCatalogueSelection,prepareRosterAccounts,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews} from '../src/roster-catalogue';
+import {catalogueMapOrganizations,catalogueCandidates,cataloguePlayerDirectory,prepareRosterCatalogueSelection,prepareRosterAccounts,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews} from '../src/roster-catalogue';
 const at='2026-01-01T00:00:00.000Z';
 const observation=(endpoint:string,data:unknown)=>{const rawBody=JSON.stringify(data);return {rawBody,source:{endpoint,fetchedAt:at,payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};};
 const rows=Array.from({length:6},(_,i)=>({account_id:101+i,steamid:String(76561197960265728n+BigInt(101+i)),name:i<2?'same':'player'+i,team_id:71,team_name:'Synthetic team'}));
 const registry=()=>observation('/proPlayers',rows),team=()=>observation('/teams/71',{team_id:71,name:'Synthetic team',tag:'SYN'});
+
+const slots=()=>Array.from({length:10},(_,i)=>({player_slot:i<5?i:i+123,account_id:301+i,
+ hero_id:i+1,name:'P'+i,personaname:'Alias '+i,kills:100})).reverse();
+function lookup(players:unknown,include=true,win:boolean|null=false){
+ return catalogueMapOrganizations(observation('/matches/71',{match_id:71,start_time:100,duration:600,
+  radiant_win:win,players}),'71',include);
+}
+test('finished map fives use slots, never leak results, and are opt-in',()=>{
+ const a=lookup(slots());
+ if(a.status!=='ready')throw Error('missing sides');
+ expect(a.sides[0].players?.map(p=>p.accountId)).toEqual(['301','302','303','304','305']);
+ expect(a.sides[1].players?.[0]).toEqual({accountId:'306',name:'P5',persona:'Alias 5',heroId:'6'});
+ expect(JSON.stringify(a)).not.toMatch(/kills|radiant_win/);
+ expect(lookup(slots(),false).sides[0]).not.toHaveProperty('players');
+ expect(lookup(slots(),true,null).sides).toEqual([]);
+});
+test('a hidden account blocks its side and a repeated ID invalidates both affected fives',()=>{
+ for(const account_id of [0,null,4294967295,4294967296,'unknown','76561197960265729',[],{},'01']){
+  const result=lookup(slots().map((p,i)=>i? p:{...p,account_id}));
+  expect(result.sides[0]?.players).toHaveLength(5);
+  expect(result.sides[1]?.players).toBeUndefined();
+ }
+ for(const altered of [{account_id:301},{player_slot:0},{player_slot:5}]){
+  expect(lookup(slots().map((p,i)=>i?p:{...p,...altered})).sides.every(s=>!s.players)).toBe(true);
+ }
+ expect(lookup(slots().slice(1)).sides[1]?.players).toBeUndefined();
+ expect(lookup(slots().map(p=>({player_slot:p.player_slot,account_id:p.account_id}))).sides[0]?.players?.[0])
+  .toEqual({accountId:'301',name:null,persona:null,heroId:null});
+});
 const profile=()=>observation('/players/199',{profile:{account_id:199,steamid:String(76561197960265728n+199n),name:null,personaname:'new nickname'}});
 
 test('changed persona is searchable while distinct same-name accounts stay explicit',()=>{

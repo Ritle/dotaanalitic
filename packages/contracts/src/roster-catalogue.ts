@@ -56,8 +56,14 @@ export const ReviewedOrganizationStagesSchema=z.array(z.object({
   archive:z.object({evidenceSha256:Sha,decisionId:z.uuid().nullable()}).optional()}))
 }).strict());
 export const ApplyStageOrganizationSchema=SelectTournamentOrganizationSchema.extend({evidenceSha256:Sha});
-export const TournamentMapOrganizationLookupSchema=z.object({mapId:Id}).strict();
-const MapOrganizationSide=z.object({externalTeamId:Id.nullable(),name:z.string().max(256).nullable()}).strict();
+export const TournamentMapOrganizationLookupSchema=z.object({mapId:Id,includePlayers:z.literal(true).optional()}).strict();
+export const MapSteam32Schema=z.string().regex(/^[1-9]\d{0,9}$/).pipe(Steam32Schema).refine(id=>id!=='4294967295');
+const MapAccount=z.object({accountId:MapSteam32Schema,
+ name:z.string().max(256).nullable(),persona:z.string().max(256).nullable(),
+ heroId:Id.nullable(),heroName:z.string().max(256).optional()}).strict();
+export type TournamentMapAccount=z.infer<typeof MapAccount>;
+const MapOrganizationSide=z.object({externalTeamId:Id.nullable(),name:z.string().max(256).nullable(),
+ players:z.array(MapAccount).length(5).optional()}).strict();
 export const TournamentMapOrganizationsSchema=z.object({
  mapId:Id,
  source:z.object({provider:z.literal('opendota'),fetchedAt:Time,payloadSha256:Sha}).strict()
@@ -67,7 +73,10 @@ export const TournamentMapOrganizationsSchema=z.object({
   MapOrganizationSide.extend({side:z.literal('radiant')}),
   MapOrganizationSide.extend({side:z.literal('dire')})
  ])})
-]));
+])).refine(result=>{
+ const accounts=result.sides.flatMap(s=>s.players?.map(p=>p.accountId)??[]);
+ return new Set(accounts).size===accounts.length;
+});
 export type TournamentMapOrganizations=z.infer<typeof TournamentMapOrganizationsSchema>;
 export const ResetTournamentOrganizationSchema=z.object({decisionId:z.uuid()}).strict();
 export const ResetTournamentOrganizationResponseSchema=z.object({status:z.literal('reset')}).strict();

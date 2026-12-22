@@ -65,8 +65,8 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
      return await service.resetTournamentOrganization(owner,scope,decisionId);
     }
     if(action==='map-organizations'&&typeof scope!=='string'){
-     const {mapId}=TournamentMapOrganizationLookupSchema.parse(req.body);
-     return await service.tournamentMapOrganizations(scope,mapId);
+     const {mapId,includePlayers}=TournamentMapOrganizationLookupSchema.parse(req.body);
+     return await service.tournamentMapOrganizations(scope,mapId,includePlayers);
     }
     if(action==='prepare'){
      if(typeof scope==='string'){

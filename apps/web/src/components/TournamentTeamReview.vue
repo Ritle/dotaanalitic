@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import {computed,ref,onBeforeUnmount,onMounted} from 'vue';
+import {computed,ref,onBeforeUnmount,onMounted,nextTick,watch} from 'vue';
 import {RosterCatalogueBindingSchema,type RosterCatalogueCandidate} from '@dota/contracts';
 import type {TournamentTeamRolesPreparation} from '../../../api/src/modules/catalog/lineup-templates-contract';
 import {roleName} from '../role-suggestions';
 import RosterCataloguePicker from './RosterCataloguePicker.vue';
+import TournamentMapFive from './TournamentMapFive.vue';
 import {ownerAuth} from '../auth';
 import {readCatalog,CatalogRequestError} from '../catalog';
 
@@ -33,6 +34,20 @@ const accounts=ref<Record<string,RosterCatalogueCandidate|null>>(Object.fromEntr
 const attention=new Set(props.team.historyComparison?.registration.filter(p=>p.status!=='played').map(p=>p.providerPlayerId));
 const canHideLinked=!!saved&&attention.size>0||!saved&&players.length===5;
 const registry=ref(props.team.registrySha256),showLinked=ref(false),saving=ref(false),error=ref(''),conflict=ref(false);
+const pickingMap=ref(false),draftMap=ref('');
+watch(pickingMap,open=>{if(!open)void nextTick(()=>editor.value?.focus());});
+const members=computed(()=>players.filter(p=>selected.value.includes(p.providerPlayerId)).map(p=>({
+ id:p.providerPlayerId,name:p.name,locked:p.status==='linked'||savedAccounts.has(p.providerPlayerId),
+ current:accounts.value[p.providerPlayerId]??null
+})));
+function applyMap(draft:Record<string,RosterCatalogueCandidate>,sha:string|null,mapId:string){
+ if(saving.value||conflict.value||!pickingMap.value||members.value.length!==5||
+    members.value.some(m=>!draft[m.id]||m.locked&&m.current?.id!==draft[m.id]?.id))return;
+ observe(sha);
+ if(conflict.value)return;
+ accounts.value={...accounts.value,...draft};
+ pickingMap.value=false;draftMap.value=mapId;error.value='';
+}
 function showPlayer(p:typeof players[number]){
  if(props.combined)return true;
  if(!canHideLinked||showLinked.value||p.status!=='linked')return true;
@@ -50,6 +65,7 @@ const pairs=computed(()=>players.filter(p=>selected.value.includes(p.providerPla
  return account?[{providerPlayerId:p.providerPlayerId,accountId:account.id,localPlayerId:account.localPlayerId,profileSha256:account.profileSha256,linkToken:p.linkToken}]:[];
 }));
 const valid=computed(()=>selected.value.length===5&&pairs.value.length===5&&new Set(pairs.value.map(p=>p.accountId)).size===5&&!!(props.name||sourceTeam||organisation.value));
+watch(()=>pairs.value.map(p=>p.providerPlayerId+'='+p.accountId).join(','),()=>{draftMap.value='';},{flush:'sync'});
 const changed=computed(()=>props.combined?assigned.value===5&&props.team.generalRoleRevision!==undefined:
  !saved||pairs.value.length!==savedAccounts.size||pairs.value.some(p=>savedAccounts.get(p.providerPlayerId)!==p.accountId));
 const statuses={linked:'Аккаунт подтверждён',suggested:'Проверьте предложенный аккаунт',ambiguous:'Выберите один из найденных аккаунтов',not_found:'Укажите профиль игрока',source_unavailable:'Нужен поиск профиля',conflict:'Проверьте конфликт привязки'};
@@ -58,7 +74,7 @@ onBeforeUnmount(()=>controller.abort());
 let lastBody='',requestId='';
 function observe(sha:string|null){if(sha&&registry.value&&sha!==registry.value){error.value='Каталог обновился. Перечитайте заявку.';conflict.value=true;}if(sha)registry.value=sha;}
 async function save(){
- if(!valid.value||!changed.value||saving.value||conflict.value)return;
+ if(pickingMap.value||!valid.value||!changed.value||saving.value||conflict.value)return;
  const registryNeeded=pairs.value.some(p=>!p.localPlayerId&&!p.profileSha256);
  const catalogue={providerTeamId:props.team.providerTeamId,teamId:sourceTeam?.externalTeamId??organisation.value?.id??props.team.providerTeamId,
   teamProvider:sourceTeam?.provider??(organisation.value?'opendota':'pandascore'),expectedRevision:props.team.revision,sharedRevision:props.team.sharedRevision,rosterSha256:props.team.rosterSha256,
@@ -73,13 +89,17 @@ async function save(){
 }
 </script>
 <template>
- <fieldset ref="editor" tabindex="-1" :disabled="saving||conflict">
+ <TournamentMapFive v-if="pickingMap" :key="path+team.rosterSha256" :members="members" :registry="registry"
+  :path="path" :team-name="name" @apply="applyMap" @cancel="pickingMap=false"/>
+ <fieldset ref="editor" tabindex="-1" :disabled="saving||conflict||pickingMap" v-show="!pickingMap">
   <legend>{{combined?'Игроки и роли':saved?'Редактирование сохранённой пятёрки':'Проверка заявки'}}</legend>
   <p v-if="team.recentAccounts?.[0]?.sharedRoster" class="hint">
    Подсказки из карт «{{team.recentAccounts[0].teamName}}» в OpenDota. Минимум на двух картах за эту команду вместе играли трое или больше подтверждённых участников заявки.
    <a :href="'https://www.opendota.com/matches/'+team.recentAccounts[0].matchId" target="_blank" rel="noopener noreferrer">Последняя карта</a>
   </p>
   <p v-if="players.length>5">В заявке есть запасные. Выберите пять участников.</p>
+  <button type="button" :disabled="members.length!==5" @click="pickingMap=true">Подобрать по ID карты</button>
+  <p v-if="draftMap" role="status">Аккаунты перенесены из карты {{draftMap}}. Проверьте выбор и подтвердите состав.</p>
   <RosterCataloguePicker v-if="!name&&!sourceTeam" v-model="organisation" :catalogue-path="path" label="Организация OpenDota" kind="teams" initial-query=""/>
   <label v-if="(combined||canHideLinked)&&players.some(p=>p.status==='linked')"><input v-model="showLinked" type="checkbox"/> {{combined?'Изменить подтверждённые аккаунты':'Показать подтверждённые аккаунты'}}</label>
   <div v-for="p in players" :key="p.providerPlayerId" v-show="showPlayer(p)" :class="{member:combined}">

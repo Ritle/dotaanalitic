@@ -28,6 +28,14 @@ test.beforeEach(async()=>{
  api=await buildApp(readConfig({DATABASE_URL:database.url,WEB_ORIGIN:'http://127.0.0.1:5179',PANDASCORE_API_TOKEN:scheduleToken}),{
   db:database.db,logger:false,playerHistoryProvider:()=>syntheticPlayerHistory({mode:'empty'}),catalogueProvider:async key=>{
    calls.push(key);
+   if(key==='map:920099'){
+    const rawBody=JSON.stringify({match_id:920099,start_time:1700000000,duration:1800,radiant_win:true,
+     dire_team_id:72,dire_team:{team_id:72,name:'Synthetic Beta'},
+     players:Array.from({length:10},(_,i)=>({player_slot:i<5?i:123+i,account_id:i===0?0:i===9?199:1002+i,
+      hero_id:i+1,personaname:i===9?'Different nick':players[i+1]!.name})).reverse()});
+    return {rawBody,source:{endpoint:'/matches/920099',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
+   }
+   if(key==='player:199')return fixture.provider(key);
    if(key==='team:311'){
     const rawBody=JSON.stringify({team_id:311,name:'Second'});
     return {rawBody,source:{endpoint:'/teams/311',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
@@ -155,6 +163,40 @@ test('owner enables and disconnects automatic qualifier collection from the tour
  await expect(page.getByText(/Ожидает фоновой проверки · проверено карт 0/)).toBeVisible();
  await page.reload();await page.getByText('Автосбор закрытой квалификации',{exact:true}).click();
  await page.getByRole('button',{name:'Отключить этап'}).click();await expect(confirm).toBeVisible();
+});
+test('map five previews one side, resolves a changed nickname and only writes on owner confirmation',async({page})=>{
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
+ const beta=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta'})});
+ await beta.getByRole('button',{name:'Проверить пятёрку'}).click();
+ await beta.getByRole('button',{name:'Подобрать по ID карты'}).click();
+ const panel=beta.getByRole('region',{name:'Подбор по карте'});
+ await panel.getByLabel('ID завершённой карты').fill('920099');
+ await panel.getByRole('button',{name:'Найти пятёрки'}).click();
+ await expect(panel.getByRole('button',{name:/Radiant/})).toBeDisabled();
+ await panel.getByRole('button',{name:/Dire/}).click();
+ await expect(panel.getByRole('combobox')).toHaveCount(5);
+ await expect(panel).toContainText('Сопоставлено игроков 4 из 5');
+ await panel.getByRole('button',{name:'Отменить подбор'}).click();
+ await expect(panel).toHaveCount(0);
+ await expect(beta).not.toContainText('Аккаунты перенесены');
+ await beta.getByRole('button',{name:'Подобрать по ID карты'}).click();
+ await panel.getByLabel('ID завершённой карты').fill('920099');
+ await panel.getByRole('button',{name:'Найти пятёрки'}).click();
+ await panel.getByRole('button',{name:/Dire/}).click();
+ const transfer=panel.getByRole('button',{name:'Перенести в черновик'});
+ await expect(transfer).toBeDisabled();
+ await panel.getByLabel('Игрок заявки для ID 199').selectOption({label:'Synthetic Player 11'});
+ await expect(panel).toContainText('Сопоставлено игроков 5 из 5');
+ await transfer.click();
+ await expect(beta).toContainText('Аккаунты перенесены из карты 920099');
+ await expect(beta.getByRole('region',{name:'Аккаунт Synthetic Player 11'})).toContainText('ID 199');
+ expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
+ expect(calls).toEqual(['registry','map:920099','player:199']);
+ await beta.getByRole('button',{name:'Подтвердить пять аккаунтов'}).click();
+ await expect(beta).toContainText('Аккаунты пятёрки готовы');
+ expect((await sql`SELECT account_id::text AS id FROM provider_player_links WHERE external_player_id=75015`.execute(database.db)).rows).toEqual([{id:'199'}]);
+ expect(calls).toEqual(['registry','map:920099','player:199']);
 });
 test('tournament review shows the Steam nickname and asks for a choice when it also matches a local player',async({page})=>{
  usePersonas=true;

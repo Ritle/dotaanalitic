@@ -1,6 +1,6 @@
 import {createHash} from 'node:crypto';
 import {z} from 'zod';
-import {ReviewedCurrentCatalogueSchema,ReviewedCurrentAccountsSchema,Steam32Schema,TournamentMapOrganizationsSchema,type RosterCatalogueCandidate,type ProvisionBatch} from '@dota/contracts';
+import {ReviewedCurrentCatalogueSchema,ReviewedCurrentAccountsSchema,Steam32Schema,MapSteam32Schema,TournamentMapOrganizationsSchema,type RosterCatalogueCandidate,type ProvisionBatch} from '@dota/contracts';
 import {MatchSchema,ProPlayersSchema,TeamSchema} from './opendota/schemas.js';
 import {TeamDirectorySchema} from './opendota/team-directory.js';
 import {prepareCurrentProfile} from './opendota/current-profile.js';
@@ -103,7 +103,33 @@ const MapOrganizationsSource=MatchSchema.pick({
  match_id:true,start_time:true,duration:true,radiant_win:true,radiant_team_id:true,dire_team_id:true,radiant_team:true,dire_team:true
 });
 
-export function catalogueMapOrganizations(input:unknown,mapId:string){
+const MapSlots=z.object({players:z.array(z.object({
+ player_slot:z.number().int().refine(n=>(n>=0&&n<=4)||(n>=128&&n<=132)),
+ account_id:z.unknown().optional(),hero_id:z.unknown().optional(),name:z.unknown().optional(),personaname:z.unknown().optional()
+})).max(10)});
+
+// Missing accounts on the other side do not invalidate a complete five.
+// Never infer a slot, nickname, role or player identity from array order.
+function mapFives(raw:unknown){
+ const parsed=MapSlots.safeParse(raw);
+ if(!parsed.success)return {};
+ const label=(value:unknown)=>typeof value==='string'&&value.trim().length<=256?value.trim()||null:null;
+ const slots=parsed.data.players.map(p=>{
+  const account=MapSteam32Schema.safeParse(typeof p.account_id==='number'?String(p.account_id):p.account_id);
+  const accountId=account.success?account.data:null;
+  const heroId=typeof p.hero_id==='number'&&Number.isInteger(p.hero_id)&&p.hero_id>0&&p.hero_id<=2147483647?String(p.hero_id):null;
+  return {slot:p.player_slot,accountId,heroId,name:label(p.name),persona:label(p.personaname)};
+ });
+ if(new Set(slots.map(p=>p.slot)).size!==slots.length)return {};
+ const side=(first:number)=>{
+  const members=slots.filter(p=>p.slot>=first&&p.slot<first+5).sort((a,b)=>a.slot-b.slot);
+  if(members.length!==5||members.some(p=>!p.accountId||slots.some(o=>o.slot!==p.slot&&o.accountId===p.accountId)))return undefined;
+  return members.map(({slot,...player})=>player);
+ };
+ return {radiant:side(0),dire:side(128)};
+}
+
+export function catalogueMapOrganizations(input:unknown,mapId:string,includePlayers=false){
  const {raw,observation}=payload(input,`/matches/${mapId}`);
  const match=MapOrganizationsSource.parse(raw);
  if(match.match_id!==mapId)throw new Error('catalogue_source_binding');
@@ -120,8 +146,10 @@ export function catalogueMapOrganizations(input:unknown,mapId:string){
  const radiant=organization(match.radiant_team_id,match.radiant_team);
  const dire=organization(match.dire_team_id,match.dire_team);
  if(radiant.externalTeamId&&radiant.externalTeamId===dire.externalTeamId)throw new Error('catalogue_map_team_conflict');
+ const fives=includePlayers?mapFives(raw):{};
  return TournamentMapOrganizationsSchema.parse({...base,status:'ready',startedAt:new Date(match.start_time*1000).toISOString(),
-  sides:[{side:'radiant',...radiant},{side:'dire',...dire}]});
+  sides:[{side:'radiant',...radiant,...(fives.radiant?{players:fives.radiant}:{})},
+    {side:'dire',...dire,...(fives.dire?{players:fives.dire}:{})}]});
 }
 /** Organization metadata is optional for verified, explicitly selected player accounts. */
 export function prepareRosterAccounts(registryInput:unknown,accountIds:string[],reviewedAt:string){

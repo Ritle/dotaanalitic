@@ -363,9 +363,23 @@ export class RosterCatalogueService{
   await this.context(scope);
   return this.repository.resetHistoryOrganization(owner,scope.teamId,decisionId);
  }
- async tournamentMapOrganizations(scope:TournamentTeam,mapId:string){
+ async tournamentMapOrganizations(scope:TournamentTeam,mapId:string,includePlayers=false){
   await this.context(scope);
-  try{return catalogueMapOrganizations(await this.source('map:'+mapId),mapId);}
+  try{
+   const result=catalogueMapOrganizations(await this.source('map:'+mapId),mapId,includePlayers);
+   if(includePlayers&&result.status==='ready'){
+    const players=result.sides.flatMap(s=>s.players??[]);
+    const ids=players.flatMap(p=>p.heroId?[p.heroId]:[]);
+    if(ids.length){
+     const heroes=(await sql<{id:string;name:string}>`SELECT id::text,localized_name AS name FROM heroes WHERE id=ANY(${ids}::int[])`.execute(this.db)).rows;
+     for(const p of players){
+      const hero=heroes.find(h=>h.id===p.heroId);
+      if(hero?.name&&hero.name.length<=256)p.heroName=hero.name;
+     }
+    }
+   }
+   return result;
+  }
   catch{throw new RosterCatalogueError('source_unavailable');}
  }
  async search(matchId:Scope,kind:'teams'|'players',query:string){await this.context(matchId);

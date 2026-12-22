@@ -28,6 +28,7 @@ beforeAll(async()=>{
   const id=Number(key.slice(4)),fetchedAt=new Date().toISOString();
   mapCalls.push(key);
   const rawBody=JSON.stringify({match_id:id===920003?920004:id,start_time:Math.floor(Date.now()/1000)-3600,
+   players:Array.from({length:10},(_,i)=>({player_slot:i<5?i:i+123,account_id:500+i,name:'Synthetic '+i,hero_id:i+1})).reverse(),
    duration:900,radiant_win:id===920002?null:false,radiant_team_id:71,dire_team_id:id===920005?null:705,
    radiant_team:{team_id:71,name:'Synthetic Radiant'},dire_team:id===920005?null:{team_id:705,name:'Synthetic Dire'}});
   return {rawBody,source:{endpoint:'/matches/'+id,fetchedAt,payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
@@ -114,6 +115,12 @@ test('looks up both map sides for a tournament entrant and only saves an explici
   {side:'dire',externalTeamId:'705',name:'Synthetic Dire'}
  ]});
  expect((await lookup('920001')).json()).toEqual(result.json());
+ expect(result.json().sides[0]).not.toHaveProperty('players');
+ const preview=await request('map-organizations',{mapId:'920001',includePlayers:true});
+ expect(preview.statusCode,preview.body).toBe(200);
+ expect(preview.json().sides[1].players).toHaveLength(5);
+ expect(preview.json().sides[1].players[0]).toMatchObject({accountId:'505',heroId:'6',name:'Synthetic 5'});
+ expect((await request('map-organizations',{mapId:'920001',includePlayers:true},{cookie,origin:'http://localhost:5173'})).statusCode).toBe(403);
  expect(mapCalls).toEqual(['map:920001']);
  expect((await lookup('920002')).json()).toMatchObject({status:'incomplete',sides:[]});
  expect((await lookup('920002')).json()).toMatchObject({status:'incomplete',sides:[]});
