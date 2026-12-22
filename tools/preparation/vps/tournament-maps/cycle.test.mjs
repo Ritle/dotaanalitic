@@ -4,7 +4,7 @@ import {randomBytes} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {createDatabase,sql} from '../../../../packages/db/dist/index.js';
 import {OpenDotaClient} from '../../../../packages/ingestion/dist/index.js';
-import {collect,resolveStages,project} from './cycle.mjs';
+import {collect,resolveStages,project,seasonFilter} from './cycle.mjs';
 
 const stage={stage:'71',league:'Test League',edition:'#4 2026'};
 const league={leagueid:'900',name:'Test League #4',tier:'professional'};
@@ -20,6 +20,38 @@ test('league matching requires a unique edition and never assumes that a shared 
 });
 
 const now=new Date(),start_time=Math.floor(+now/1000)-7200;
+const annual={...league,name:'Test League 2026 '};
+const season={...stage,edition:'Season 4 2026',league_key:'15',edition_id:'100'};
+const when=new Date('2026-12-22T13:00:00Z');
+const fixture={...season,fixture:'44',scheduled:'2026-12-22T10:00:00.000Z',
+ fetched_at:new Date('2026-12-21T17:00:00Z'),format:'3',first_name:'A',second_name:'Team B',first_id:'11',second_id:'12'};
+test('annual title alone is insufficient and multiple editions cannot share an active cache',()=>{
+ const resolve=(stages,entries=[annual])=>resolveStages(stages,entries,when);
+ assert.deepEqual(resolve([stage]),[]);
+ assert.equal(resolve([season])[0].seasonId,'15/100');
+ assert.deepEqual(resolve([season],[{...annual,tier:'excluded'}]),[]);
+ assert.deepEqual(resolve([season,{...season,stage:'74',edition:'Season 3 2026',edition_id:'99'}]),[]);
+ assert.equal(resolve([season,{...season,stage:'74'}]).length,2);
+ assert.deepEqual(resolve([season],[annual,{...annual,leagueid:'903'}]),[]);
+});
+
+test('season evidence uses both opponents, time, uniqueness and format, and excludes play-in rematches',()=>{
+ const [event]=resolveStages([season],[annual],when);
+ const lookup=fixtures=>seasonFilter(event,fixtures,when);
+ const newer={startedAt:'2026-12-22T09:30:00Z',sides:[{externalTeamId:'51',name:'Team B'},{externalTeamId:'52',name:'Team A'}]};
+ const before={...newer,startedAt:'2026-12-22T09:29:59Z'};
+ const older={...fixture,edition_id:'99',fixture:'33',scheduled:'2026-12-22T04:00:00.000Z'};
+ const filter=lookup([fixture,older]);
+ assert.equal(filter.fromAt,'2026-12-22T09:30:00.000Z');
+ assert.deepEqual(filter.select([newer,before,{...newer,startedAt:older.scheduled},
+  {...newer,startedAt:'2026-12-22T14:30:00Z'},{...newer,sides:[newer.sides[0],{name:'C'}]}]),[newer]);
+ assert.deepEqual(lookup([fixture,{...older,scheduled:fixture.scheduled}]).select([newer]),[]);
+ assert.deepEqual(lookup([{...fixture,fetched_at:new Date(newer.startedAt)}]).select([newer]),[]);
+ assert.deepEqual(filter.select([newer,newer,newer,newer]),[]);
+ assert.deepEqual(filter.select([newer,{...newer,sides:[newer.sides[0],{name:'A',externalTeamId:'91'}]}]),[]);
+ for(const change of [{format:'2'},{second_name:null},{second_id:'11'},{fetched_at:when},{edition_id:'99'}])
+  assert.equal(lookup([{...fixture,...change}]),null);
+});
 const slots=Array.from({length:10},(_,i)=>({match_id:'9012',leagueid:'900',start_time,
  radiant_team_id:'501',dire_team_id:'502',radiant_name:'Team A',dire_name:'Team B',
  player_slot:i<5?i:123+i,account_id:String(200+i),hero_id:i+1,name:null})).reverse();
@@ -53,8 +85,8 @@ test('one cache per league, repeat suppression, failed refresh, expiry and stage
   await sql`CREATE DATABASE ${sql.id(name)}`.execute(admin);
   db=createDatabase(url.href);
   await sql.raw(`CREATE SCHEMA schedule_feed;CREATE SCHEMA preparation_authority;
-   CREATE TABLE schedule_feed.pages(id int,snapshot_text text);
-   CREATE TABLE preparation_authority.extra_pages(id int,body text);
+   CREATE TABLE schedule_feed.pages(id int,snapshot_text text,fetched_at timestamptz DEFAULT now());
+   CREATE TABLE preparation_authority.extra_pages(id int,body text,fetched_at timestamptz DEFAULT now());
    CREATE TABLE preparation_authority.stage_scope(stage bigint,schedule_id int,extra_id int,watch_until timestamptz,failure text);
    INSERT INTO preparation_authority.stage_scope VALUES(71,1,NULL,now()+interval '1 day',NULL),(72,1,NULL,now()+interval '1 day',NULL);
   `).execute(db);
@@ -62,6 +94,8 @@ test('one cache per league, repeat suppression, failed refresh, expiry and stage
   await sql`INSERT INTO schedule_feed.pages VALUES(1,${JSON.stringify(page)})`.execute(db);
   const ddl=await readFile(new URL('install.sql',import.meta.url),'utf8');
   await sql.raw(ddl.slice(ddl.indexOf('CREATE SCHEMA'),ddl.indexOf('GRANT USAGE'))).execute(db);
+  const upgrade=await readFile(new URL('season.sql',import.meta.url),'utf8');
+  await sql.raw(upgrade.slice(upgrade.indexOf('ALTER TABLE'),upgrade.indexOf('GRANT SELECT'))).execute(db);
   const calls=[];
   assert.equal((await collect(db,mock(slots,calls))).maps,1);
   assert.equal((await collect(db,mock([],calls))).status,'idle');
@@ -86,6 +120,46 @@ test('one cache per league, repeat suppression, failed refresh, expiry and stage
   assert.equal((await collect(db,mock([],calls))).status,'idle');
   assert.deepEqual(await read(),['71']);
   await sql`UPDATE tournament_maps.cache SET checked=now()-interval '7 hours'`.execute(db);
+  assert.deepEqual(await read(),[]);
+  const year=now.getUTCFullYear();
+  const next={data:[{providerMatchId:'400',tournament:{providerTournamentId:'71'},
+   league:{name:stage.league,providerLeagueId:'15'},eventSeries:{name:'Season 4 '+year,providerEventSeriesId:'100'},
+   seriesBestOf:3,scheduledAt:new Date(start_time*1000).toISOString(),status:'not_started',
+   opponents:[{name:'A',providerTeamId:'11'},{name:'B',providerTeamId:'12'}]}]};
+  await sql`UPDATE schedule_feed.pages SET snapshot_text=${JSON.stringify(next)},fetched_at=now()-interval '3 hours'`.execute(db);
+  await sql`INSERT INTO preparation_authority.extra_pages VALUES(2,${JSON.stringify(next)},now())`.execute(db);
+  const fixtureCount=async()=> (await sql`SELECT fixture FROM tournament_maps.fixtures`.execute(db)).rows.length;
+  assert.equal(await fixtureCount(),1);
+  for(const change of [{status:'canceled'},{opponents:[]},
+     {opponents:[next.data[0].opponents[0],{name:'B',providerTeamId:'99'}]},
+     {scheduledAt:new Date(start_time*1000+10800000).toISOString()}]){
+   await sql`UPDATE preparation_authority.extra_pages SET body=${JSON.stringify({data:[{...next.data[0],...change}]})}`.execute(db);
+   assert.equal(await fixtureCount(),0);
+  }
+  const delayed=new Date(start_time*1000+60000).toISOString();
+  await sql`UPDATE preparation_authority.extra_pages SET body=${JSON.stringify({data:[{...next.data[0],scheduledAt:delayed}]})}`.execute(db);
+  assert.equal((await sql`SELECT scheduled FROM tournament_maps.fixtures`.execute(db)).rows[0].scheduled,delayed);
+  await sql`UPDATE preparation_authority.extra_pages SET body=${JSON.stringify(next)}`.execute(db);
+  await sql`UPDATE tournament_maps.directory SET entries=${JSON.stringify([{...annual,name:'Test League '+year}])}::jsonb`.execute(db);
+  await sql`DELETE FROM tournament_maps.retry`.execute(db);
+  const firstPage=Array.from({length:50},(_,i)=>slots.map(s=>({...s,match_id:String(2000+i),radiant_name:'Other'}))).flat();
+  const twoPages=new OpenDotaClient({maxRequests:2,attempts:1},{sleep:async()=>{},fetch:async url=>{
+   const query=url.searchParams.get('sql');
+   assert.match(query,new RegExp('start_time>='+(start_time-1800)));
+   const rows=query.includes('NOT IN (2000,2001,')?slots:firstPage;
+   return Response.json({rows,rowCount:rows.length,err:null});
+  }});
+  const filtered=await collect(db,twoPages);
+  assert.equal(filtered.maps,1);
+  assert.equal(filtered.filtered,50);
+  assert.equal(filtered.scanned,51);
+  assert.equal(filtered.requests,2);
+  assert.deepEqual(await read(),['71']);
+  next.data[0].eventSeries.providerEventSeriesId='101';
+  await sql`UPDATE schedule_feed.pages SET snapshot_text=${JSON.stringify(next)}`.execute(db);
+  assert.deepEqual(await read(),[]);
+  await sql`UPDATE schedule_feed.pages SET fetched_at=now()`.execute(db);
+  assert.equal((await collect(db,mock(slots,calls))).status,'awaiting_fixtures');
   assert.deepEqual(await read(),[]);
  }finally{
   if(db){await db.destroy();await sql`DROP DATABASE ${sql.id(name)}`.execute(admin);}
