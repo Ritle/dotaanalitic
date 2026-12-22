@@ -429,9 +429,16 @@ test('recent five across team IDs uses cached aliases without fetching profiles 
    players:Array.from({length:5},(_,i)=>({accountId:String(k&&i===4?199:1002+5*k+i),name:null,persona:null,heroId:String(1+5*k+i)}))}))};
  await page.route('**/catalogue/prepare',async route=>{
   const response=await route.fetch(),data=await response.json();
-  if(data.players?.some((p:{name:string})=>p.name==='Synthetic Player 11'))
-   data.recentFives=[{map,count:3,side:'dire',teamIds:['76','77'],leagueIds:['888'],checkedAt,
-    labels:[{accountId:'199',name:'Synthetic Player 11',source:'detail',mapId:'930006',observedAt:checkedAt}]}];
+  if(data.players?.some((p:{name:string})=>p.name==='Synthetic Player 11')){
+   const other=structuredClone(map);
+   other.mapId='930008';
+   other.sides[1]!.players[4]!.accountId='198';
+   const review={count:3,side:'dire',teamIds:['76','77'],leagueIds:['888'],checkedAt};
+   data.recentFives=[
+    {...review,map,labels:[{accountId:'199',name:'Synthetic Player 11',source:'detail',mapId:'930006',observedAt:checkedAt}]},
+    {...review,map:other,labels:[{accountId:'198',name:'Synthetic New Alias',source:'profile',observedAt:checkedAt}]}
+   ];
+  }
   await route.fulfill({response,json:data});
  });
  let reads=0;
@@ -443,8 +450,15 @@ test('recent five across team IDs uses cached aliases without fetching profiles 
  const recent=beta.getByRole('region',{name:'Недавние пятёрки'});
  await expect(recent).toContainText('ID команды 76, 77');
  await expect(recent).toContainText('Подробная карта OpenDota 930006');
- await recent.getByRole('button',{name:/Сверить пятёрку · сопоставлено 5 из 5/}).click();
+ await expect(recent).toContainText('Ник не совпал с заявкой');
+ await expect(recent.getByRole('link',{name:'ID 198'})).toHaveAttribute('href','https://www.opendota.com/players/198');
+ await recent.getByRole('button',{name:/Сверить пятёрку · сопоставлено 4 из 5/}).click();
  const panel=beta.getByRole('region',{name:'Подбор по карте'});
+ await expect(panel).toContainText('Профиль OpenDota · Synthetic New Alias');
+ await expect(panel.getByLabel('Игрок заявки для ID 198')).toHaveValue('');
+ await expect(panel.getByRole('button',{name:'Перенести в черновик'})).toBeDisabled();
+ await panel.getByRole('button',{name:'Отменить подбор'}).click();
+ await recent.getByRole('button',{name:/Сверить пятёрку · сопоставлено 5 из 5/}).click();
  await expect(panel).toContainText('Лига Valve 888 · серия 66. Карта без привязки к этапу PandaScore.');
  await expect(panel.getByLabel('Игрок заявки для ID 199')).toHaveValue('75015');
  expect(reads).toBe(0);

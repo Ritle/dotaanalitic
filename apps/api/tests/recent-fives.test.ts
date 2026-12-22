@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {expect,test} from 'vitest';
 import {TournamentReviewListSchema,RecentFiveSchema} from '@dota/contracts';
-import {recentGroups,recentFive,parseReviewList,parseLeagueList} from '../src/modules/upcoming/recent-fives.js';
+import {recentGroups,recentFive,parseReviewList,parseLeagueList,fillProfileNames} from '../src/modules/upcoming/recent-fives.js';
 
 const now='2026-12-22T11:00:00.000Z',startedAt='2026-12-21T11:00:00.000Z';
 const game=(mapId:string,team='200',swap=false)=>({
@@ -16,6 +16,45 @@ const game=(mapId:string,team='200',swap=false)=>({
 const list=(...maps:unknown[])=>TournamentReviewListSchema.parse({maps,tournamentId:'1',leagueId:'2',leagueName:'Mock',
  grid:{fetchedAt:now,payloadSha256:'a'.repeat(64)},checkedAt:now});
 const groups=(...maps:unknown[])=>recentGroups([list(...maps)],' Mock_team ',now);
+function profile(id:string,steam=id,fetchedAt=new Date().toISOString()){
+ const rawBody=JSON.stringify({profile:{account_id:Number(id),name:'Alias '+id,steamid:String(76561197960265728n+BigInt(steam))}});
+ return {rawBody,source:{endpoint:'/players/'+id,fetchedAt,payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
+}
+test('only fetches one unnamed, unlocked ID on the selected side and reuses it across groups',async()=>{
+ const group=groups(game('9001'),game('9002'))[0]!;
+ const five=recentFive(group,now,new Map(),[{name:'Known',accountId:'200',source:'local',observedAt:now}]);
+ const reads:string[]=[],cached=new Map([['201',profile('201')],['101',profile('101')]]);
+ const results=await fillProfileNames([five,five],cached,new Set(['202']),async id=>{reads.push(id);return profile(id);});
+ expect(reads).toEqual(['203']);
+ for(const result of results){
+  expect(result.labels.map(l=>[l.accountId,l.name,l.source])).toEqual([
+   ['200','Known','local'],['201','Alias 201','profile'],['203','Alias 203','profile']]);
+  expect(result.map).toEqual(five.map);
+ }
+ expect(five.labels).toHaveLength(1);
+});
+test('a complete cache requires no requests and cached profiles work without a provider',async()=>{
+ const five=recentFive(groups(game('9001'),game('9002'))[0]!,now,new Map(),[]);
+ const cache=new Map(['200','201','202','203','204'].map(id=>[id,profile(id)]));
+ const reads:string[]=[];
+ const result=await fillProfileNames([five],cache,new Set(),async id=>{reads.push(id);return profile(id);});
+ expect(result[0]!.labels).toHaveLength(5);
+ expect(reads).toEqual([]);
+ expect((await fillProfileNames([five],cache,new Set()))[0]!.labels).toEqual(result[0]!.labels);
+});
+test('profile outages, altered bytes, wrong account or future observations keep the five untouched',async()=>{
+ const five=recentFive(groups(game('9001'),game('9002'))[0]!,now,new Map(),[]);
+ const other=profile('201');
+ for(const bad of [other,{...other,source:{...other.source,endpoint:'/players/200'}},profile('200','201'),
+   {...profile('200'),rawBody:'{}'},profile('200','200','2099-01-01T00:00:00.000Z'),null]){
+  const reads:string[]=[];
+  const result=await fillProfileNames([five],new Map(),new Set(),async id=>{
+   reads.push(id);if(!bad)throw Error('provider unavailable');return bad;
+  });
+  expect(reads).toEqual(['200']);
+  expect(result).toEqual([five]);
+ }
+});
 test('a league-only map can inform recent fives but never passes as a stage fixture',()=>{
  const data={leagueId:'2',leagueName:'Other event',checkedAt:now,startsAt:startedAt,endsAt:now,
   grid:{fetchedAt:now,payloadSha256:'c'.repeat(64)},maps:[game('9001'),game('9002','201')].map(m=>{

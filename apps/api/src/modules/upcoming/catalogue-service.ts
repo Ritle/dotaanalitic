@@ -334,8 +334,9 @@ export class RosterCatalogueService{
    return TournamentTeamRolesPreparationSchema.parse({...base,sharedAccounts:undefined,binding,revision:binding.revision,status:'ready',historyOrganization,historyComparison,
     ...await this.savedRoles(owner,binding,scope.tournamentId)});
   }
-  const [recentAccounts,recent]=await Promise.all([local.historyAccounts(history),readRecentFives(this.db,team.name)]);
   const linked=new Set(players.filter(p=>p.status==='linked').flatMap(p=>p.candidates.map(c=>c.id)));
+  const lookup=players.some(p=>p.status!=='linked')?(id:string)=>this.source('player:'+id):undefined;
+  const [recentAccounts,recent]=await Promise.all([local.historyAccounts(history),readRecentFives(this.db,team.name,lookup,linked)]);
   for(const player of players){
    const hintsOnly=player.candidates.length>0&&player.candidates.every(c=>c.discovery&&c.liquipedia);
    if(!hintsOnly&&(player.candidates.length||!['not_found','source_unavailable'].includes(player.status)))continue;

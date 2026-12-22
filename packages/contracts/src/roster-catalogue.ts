@@ -135,7 +135,7 @@ export const RecentFiveSchema=z.object({
  count:z.number().int().min(2),teamIds:z.array(Id).min(1),leagueIds:z.array(Id).min(1),
  checkedAt:Time,labels:z.array(z.object({
   accountId:MapSteam32Schema,name:z.string().trim().min(1).max(256),
-  source:z.enum(['map','detail','local','registry']),observedAt:Time,mapId:Id.optional()
+  source:z.enum(['map','detail','local','registry','profile']),observedAt:Time,mapId:Id.optional()
  }).strict()).max(250)
 }).strict().refine(r=>{
  const side=r.map.sides.find(s=>s.side===r.side);

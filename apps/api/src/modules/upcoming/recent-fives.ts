@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {RecentFiveSchema,RecentLeagueListSchema,TournamentReviewListSchema,type RecentFive,type RecentLeagueList,type TournamentReviewList} from '@dota/contracts';
 import {configuredScheduleAuthority,PlayerCatalogueRepository,sql,withScheduleAuthority,type Db} from '@dota/db';
-import {catalogueMapOrganizations,cataloguePlayerDirectory,CatalogueObservationSchema,discoveryQuery} from '@dota/ingestion';
+import {catalogueMapOrganizations,cataloguePlayerDirectory,catalogueProfileCandidate,CatalogueObservationSchema,discoveryQuery} from '@dota/ingestion';
 
 type Row={body:string;digest:string;league_id:string;checked:Date};
 export function parseReviewList(r:Row,tournamentId:string){
@@ -54,7 +54,7 @@ export function recentFive(group:Hit[],now:string,details:Map<string,unknown>,ca
  const labels:Label[]=[],seen=new Set<string>();
  function add(label:Label){
   const key=label.accountId+':'+discoveryQuery(label.name);
-  if(!label.name.trim()||label.name.length>256||seen.has(key)||label.observedAt>now)return;
+  if(!label.name.trim()||label.name.trim()==='ID '+label.accountId||label.name.length>256||seen.has(key)||label.observedAt>now)return;
   seen.add(key);labels.push(label);
  }
  for(const hit of group){
@@ -120,7 +120,40 @@ export async function readRecentLists(remote:Db,name:string,now:string){
  return {lists};
 }
 
-export async function readRecentFives(db:Db,name:string|null){
+type ProfileLookup=(accountId:string)=>Promise<unknown>;
+// Only the side selected by the league review can supply IDs. A current profile
+// is a dated spelling hint, never a new participant, identity link or map name.
+export async function fillProfileNames(fives:RecentFive[],cached:Map<string,unknown>,
+ blocked:Set<string>,lookup?:ProfileLookup){
+ const missing=fives.map(five=>{
+  const named=new Set(five.labels.map(l=>l.accountId));
+  const side=five.map.sides.find(s=>s.side===five.side);
+  return (side?.players??[]).map(p=>p.accountId).filter(id=>!named.has(id));
+ });
+ const names=new Map<string,Label>();
+ let requested=false;
+ for(const accountId of new Set(missing.flat())){
+  try{
+   let raw=cached.get(accountId);
+   if(!cached.has(accountId)){
+    if(!lookup||requested||blocked.has(accountId))continue;
+    requested=true;
+    raw=await lookup(accountId);
+   }
+   const observation=CatalogueObservationSchema.parse(raw);
+   const {name}=catalogueProfileCandidate(observation,accountId);
+   if(name!=='ID '+accountId)names.set(accountId,{name,accountId,source:'profile',observedAt:observation.source.fetchedAt});
+  }catch{ /* A missing or mismatched profile must not hide a verified five. */ }
+ }
+ const checkedAt=new Date().toISOString();
+ return fives.map((five,i)=>{
+  const extra=missing[i]!.flatMap(id=>names.get(id)??[]);
+  if(!extra.length)return five;
+  return RecentFiveSchema.parse({...five,checkedAt,labels:[...five.labels,...extra]});
+ });
+}
+
+export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLookup,linked:ReadonlySet<string>=new Set()){
  const url=configuredScheduleAuthority(db);
  if(!url||!name||!teamLabel(name))return {};
  try{
@@ -131,11 +164,20 @@ export async function readRecentFives(db:Db,name:string|null){
   const groups=recentGroups(lists,name,now);
   if(!groups.length)return warnings;
   const ids=[...new Set(groups.flatMap(g=>g[0]!.side.players!.map(p=>p.accountId)))];
-  const keys=['registry',...groups.flatMap(g=>g.slice(0,10).map(h=>'map:'+h.map.mapId))];
-  const cache=await sql<{source_key:string;observation:unknown}>`SELECT source_key,observation FROM roster_catalogue_cache
-    WHERE source_key=ANY(${keys}::text[]) AND observation IS NOT NULL AND expires_at>now()`.execute(db);
+  const keys=['registry',...ids.map(id=>'player:'+id),...groups.flatMap(g=>g.slice(0,10).map(h=>'map:'+h.map.mapId))];
+  const cache=await sql<{source_key:string;observation:unknown}>`SELECT source_key,
+    CASE WHEN expires_at>now() THEN observation END AS observation FROM roster_catalogue_cache
+    WHERE source_key=ANY(${keys}::text[]) AND (expires_at>now() OR lease_until>now() OR retry_at>now())`.execute(db);
+  const profiles=new Map<string,unknown>(),blocked=new Set(linked);
   const details=new Map<string,unknown>(),labels=await cachedNames(db,ids,now);
   for(const row of cache.rows){
+   if(row.source_key.startsWith('player:')){
+    const id=row.source_key.slice(7);
+    if(row.observation)profiles.set(id,row.observation);
+    else blocked.add(id);
+    continue;
+   }
+   if(!row.observation)continue;
    if(row.source_key!=='registry'){details.set(row.source_key.slice(4),row.observation);continue;}
    try{
     const registry=CatalogueObservationSchema.parse(row.observation),find=cataloguePlayerDirectory(registry);
@@ -144,6 +186,7 @@ export async function readRecentFives(db:Db,name:string|null){
     }
    }catch{ /* No usable registry. Keep map evidence separate. */ }
   }
-  return {...warnings,recentFives:groups.map(g=>recentFive(g,now,details,labels))};
+  const fives=groups.map(g=>recentFive(g,now,details,labels));
+  return {...warnings,recentFives:await fillProfileNames(fives,profiles,blocked,lookup)};
  }catch{return {recentFivesUnavailable:true as const};}
 }

@@ -39,8 +39,13 @@ const registry=ref(props.team.registrySha256),showLinked=ref(false),saving=ref(f
 const pickingMap=ref(false),draftMap=ref('');
 const target=ref<AccountReviewTarget>();
 const recent=ref<RecentFive>();
-const recentOptions=computed(()=>props.team.recentFives?.map(five=>({five,...recentMatches(five,members.value)})));
-const labelSources={local:'Локальный каталог',map:'Карта OpenDota',detail:'Подробная карта OpenDota',registry:'Справочник OpenDota'};
+const recentOptions=computed(()=>props.team.recentFives?.map(five=>{
+ const result=recentMatches(five,members.value);
+ const unmatched=five.labels.filter(l=>l.source==='profile'&&!result.assignments[l.accountId]&&
+  !result.matches.some(m=>m.label.accountId===l.accountId));
+ return {five,...result,unmatched};
+}));
+const labelSources={local:'Локальный каталог',map:'Карта OpenDota',detail:'Подробная карта OpenDota',registry:'Справочник OpenDota',profile:'Профиль OpenDota'};
 function reviewRecent(five:RecentFive){
  returnFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
  recent.value=five;
@@ -159,7 +164,7 @@ async function save(){
    <strong>Повторяющиеся пятёрки за 30 дней</strong>
    <p class="hint">По названию команды в доступных лигах. Сверьте участников с заявкой.</p>
    <p v-if="recentOptions.length>1" class="warning">Есть разные составы. Проверьте замены.</p>
-   <div v-for="{five,matches,assignments} in recentOptions" :key="five.map.mapId">
+   <div v-for="{five,matches,assignments,unmatched} in recentOptions" :key="five.map.mapId">
     <p v-if="five.map.status==='ready'">Карт вместе {{five.count}} · ID команды {{five.teamIds.join(', ')}} · лиги {{five.leagueIds.join(', ')}}<br/>
      Последняя карта {{five.map.mapId}} · {{dateLabel(five.map.startedAt)}} · {{five.map.source.provider==='valve'?'Valve':'OpenDota'}} · сверено {{dateLabel(five.checkedAt)}}</p>
     <ul v-if="matches.length">
@@ -168,6 +173,10 @@ async function save(){
       <strong v-if="disputed" class="warning"> · спорное совпадение, проверьте аккаунт</strong>
      </li>
     </ul>
+    <p v-for="label in unmatched" :key="label.accountId" class="hint">
+     {{label.name}} · <a :href="'https://www.opendota.com/players/'+label.accountId" target="_blank" rel="noopener noreferrer">ID {{label.accountId}}</a>
+     · Профиль OpenDota · {{dateLabel(label.observedAt)}}. Ник не совпал с заявкой. Сверьте игрока вручную.
+    </p>
     <button type="button" :disabled="members.length<5||selected.length>5" @click="reviewRecent(five)">Сверить пятёрку · сопоставлено {{Object.keys(assignments).length}} из 5</button>
    </div>
   </section>
