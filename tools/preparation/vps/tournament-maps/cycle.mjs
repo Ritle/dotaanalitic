@@ -154,7 +154,7 @@ async function lookupPairs(tx,client,now,unmatched,directory,direct){
  return {found:discoverStages(unmatched,directory,fixtures,now,index,direct)};
 }
 
-export function project(observation,leagueId,known,cutoff){
+export function project(observation,leagueId,known,cutoff,allowed){
  const {data:{rows},source,rawBody}=observation;
  assert(hash(rawBody)===source.payloadSha256&&source.endpoint.startsWith('/explorer?'));
  const groups=new Map();
@@ -164,7 +164,8 @@ export function project(observation,leagueId,known,cutoff){
   if(!groups.has(r.match_id))groups.set(r.match_id,[]);
   groups.get(r.match_id).push(r);
  }
- assert(groups.size<=50);
+ if(allowed)assert(allowed.length<=100&&[...groups.keys()].every(id=>allowed.includes(id)));
+ else assert(groups.size<=50);
  const maps=[];
  for(const [mapId,players] of groups){
   const first=players[0];
@@ -242,15 +243,14 @@ export async function collect(db,client){
   try{
    const allowed=league.allowed?[...league.allowed.keys()]:undefined;
    observation=await client.getTournamentMapRosters(league.id,known,now.toISOString(),filter?.fromAt,allowed);
-   const first=project(observation,league.id,known,now);
+   const first=project(observation,league.id,known,now,allowed);
    scanned=first.scanned;
    added.push(...first.maps);
-   // Complete a full first page only if the directory was already cached.
+   // Only unscoped annual leagues paginate. Indexed leagues fit in one request.
    // Exclude every scanned ID, including any rows with a hidden account.
-   if(filter&&first.scanned===50&&known.length<=50&&client.requestsUsed===1&&
-      (!allowed||allowed.some(id=>!known.includes(id)&&!first.maps.some(m=>m.mapId===id)))){
+   if(filter&&!allowed&&first.scanned===50&&known.length<=50&&client.requestsUsed===1){
     const seen=[...new Set([...known,...observation.data.rows.map(r=>r.match_id)])];
-    const next=await client.getTournamentMapRosters(league.id,seen,now.toISOString(),filter.fromAt,allowed);
+    const next=await client.getTournamentMapRosters(league.id,seen,now.toISOString(),filter.fromAt);
     const second=project(next,league.id,seen,now);
     scanned+=second.scanned;
     added.push(...second.maps);

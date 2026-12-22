@@ -129,6 +129,31 @@ test('bounded pair index rejects duplicate IDs, truncated sets, invalid sides an
  await assert.rejects(mock(slots).getTournamentMapRosters('900',[],now.toISOString(),undefined,['999']),{code:'source_schema_invalid'});
 });
 
+test('a verified list can load 54 or 100 maps with just one request left after indexing',async()=>{
+ for(const count of [50,54,100]){
+  const allowed=Array.from({length:count},(_,i)=>String(5000+i));
+  const players=allowed.flatMap(match_id=>slots.map(p=>({...p,match_id})));
+  const calls=[];
+  const client=mock(players,calls);
+  await client.getLeagues();
+  const obs=await client.getTournamentMapRosters('900',[],now.toISOString(),undefined,allowed);
+  assert.equal(client.requestsUsed,2);
+  const query=new URL(calls[1]).searchParams.get('sql');
+  assert.ok(query.includes('match_id IN ('+allowed.join(',')+')'));
+  assert.ok(query.includes('LIMIT '+count+')'));
+  const {maps,scanned}=project(obs,'900',[],now,allowed);
+  assert.equal(scanned,count);
+  assert.equal(maps.flatMap(m=>m.sides.filter(s=>s.players)).length,count*2);
+  assert.throws(()=>project(obs,'900',[],now,allowed.slice(1)));
+  if(count>50){
+   assert.throws(()=>project(obs,'900',[],now));
+   await assert.rejects(mock(players).getTournamentMapRosters('900',[],now.toISOString()),{code:'source_schema_invalid'});
+  }
+ }
+ for(const ids of [[],['12)'],Array.from({length:101},(_,i)=>String(i+1))])
+  assert.throws(()=>mock([]).getTournamentMapRosters('900',[],now.toISOString(),undefined,ids));
+});
+
 test('one cache per league, repeat suppression, failed refresh, expiry and stage isolation',async()=>{
  const base=process.env.DATABASE_URL;assert(base);
  const name='prep_trial_'+randomBytes(8).toString('hex'),url=new URL(base);url.pathname='/'+name;
@@ -215,9 +240,11 @@ test('one cache per league, repeat suppression, failed refresh, expiry and stage
   await sql`UPDATE schedule_feed.pages SET fetched_at=now()`.execute(db);
   assert.equal((await collect(db,mock(slots,calls))).status,'awaiting_fixtures');
   assert.deepEqual(await read(),[]);
-  const games=schedule(start_time*1000),rows=games.map(pairRow);
-  const event={data:games.map(g=>({...next.data[0],providerMatchId:g.fixture,scheduledAt:g.scheduled,
-    opponents:[{name:g.first_name,providerTeamId:g.first_id},{name:g.second_name,providerTeamId:g.second_id}]}))};
+  const games=schedule(start_time*1000);
+  let rows=games.map(pairRow);
+  const asFixture=g=>({...next.data[0],providerMatchId:g.fixture,scheduledAt:g.scheduled,
+    opponents:[{name:g.first_name,providerTeamId:g.first_id},{name:g.second_name,providerTeamId:g.second_id}]});
+  const event={data:games.map(asFixture)};
   await sql`UPDATE schedule_feed.pages SET snapshot_text=${JSON.stringify(event)},fetched_at=now()-interval '6 days'`.execute(db);
   await sql`DELETE FROM tournament_maps.directory`.execute(db);
   const requests=[];
@@ -225,7 +252,8 @@ test('one cache per league, repeat suppression, failed refresh, expiry and stage
    const query=url.searchParams.get('sql');
    requests.push(query);
    if(!query)return Response.json([alternate]);
-   const records=query.includes('player_matches')?rows.flatMap(r=>slots.map(p=>({
+   const pageSize=Number([...query.matchAll(/LIMIT (\d+)/g)].at(-1)[1]);
+   const records=query.includes('player_matches')?rows.slice(0,pageSize).flatMap(r=>slots.map(p=>({
     ...p,match_id:r.match_id,leagueid:r.leagueid,start_time:r.start_time,radiant_team_id:r.radiant_team_id,
     dire_team_id:r.dire_team_id,radiant_name:r.radiant_name,dire_name:r.dire_name}))):rows;
    return Response.json({rows:records,rowCount:records.length,err:null});
@@ -244,6 +272,22 @@ test('one cache per league, repeat suppression, failed refresh, expiry and stage
   assert.equal((await collect(db,mock(null))).reason,'pair_index_unavailable');
   assert.equal((await collect(db,client())).pairIndex,'deferred');
   assert.equal(requests.length,3);
+  // Warm directory, cold pair index: only one of two requests remains for all 54 maps.
+  const series=Array.from({length:18},(_,i)=>({...games[i%4],fixture:String(1000+i),
+    scheduled:new Date((start_time-i*12*3600)*1000).toISOString()}));
+  rows=series.flatMap((game,i)=>[0,1,2].map(n=>({...pairRow(game),match_id:String(3000+i*3+n),
+    start_time:Date.parse(game.scheduled)/1000+n*1800})));
+  const data=series.map(asFixture);
+  await sql`UPDATE schedule_feed.pages SET snapshot_text=${JSON.stringify({data})},fetched_at=now()-interval '9 days'`.execute(db);
+  await sql`UPDATE tournament_maps.directory SET pair_index=NULL`.execute(db);
+  await sql`DELETE FROM tournament_maps.cache WHERE league_id=${alternate.leagueid}`.execute(db);
+  const full=await collect(db,client());
+  assert.equal(full.requests,2);
+  assert.equal(full.maps,54);
+  assert.equal(full.fives,108);
+  assert.deepEqual(await read(),['71']);
+  assert.equal((await collect(db,client())).status,'idle');
+  assert.equal(requests.length,5);
  }finally{
   if(db){await db.destroy();await sql`DROP DATABASE ${sql.id(name)}`.execute(admin);}
   await admin.destroy();

@@ -130,6 +130,8 @@ export class OpenDotaClient {
     const league=ProviderIdSchema.parse(leagueId);
     const ids=z.array(ProviderIdSchema).max(100).parse(known);
     const scope=z.array(ProviderIdSchema).min(1).max(100).optional().parse(allowed);
+    // The pair index already bounds the full request. Unscoped discovery stays paginated.
+    const pageSize=scope?.length??50;
     const end=Math.floor(Date.parse(z.iso.datetime().parse(cutoffAt))/1000);
     const start=fromAt===undefined?end-2592000:
       Math.max(end-2592000,Math.ceil(Date.parse(z.iso.datetime().parse(fromAt))/1000));
@@ -141,7 +143,7 @@ export class OpenDotaClient {
         ${scope?'AND match_id IN ('+scope.join(',')+')':''}
       ORDER BY start_time DESC,match_id DESC LIMIT 100
     ), missing AS (SELECT * FROM recent ${ids.length?'WHERE match_id NOT IN ('+ids.join(',')+')':''}
-      ORDER BY start_time DESC,match_id DESC LIMIT 50)
+      ORDER BY start_time DESC,match_id DESC LIMIT ${pageSize})
     SELECT m.match_id::text,m.leagueid::text,m.start_time,m.radiant_team_id::text,m.dire_team_id::text,
       r.name radiant_name,d.name dire_name,p.player_slot,p.account_id::text,p.hero_id,a.name
     FROM missing m JOIN player_matches p USING(match_id)
@@ -152,7 +154,7 @@ export class OpenDotaClient {
       radiant_team_id:ProviderIdSchema,dire_team_id:ProviderIdSchema,radiant_name:label,dire_name:label,
       player_slot:z.number().int(),account_id:z.string().max(20).nullable(),hero_id:z.number().int().nullable(),name:label}).strict();
     return this.request('/explorer?'+new URLSearchParams({sql:query}),z.object({
-      err:z.null(),rowCount:z.number().int(),rows:z.array(row).max(500)
+      err:z.null(),rowCount:z.number().int(),rows:z.array(row).max(pageSize*10)
     }).refine(r=>r.rows.length===r.rowCount&&(!scope||r.rows.every(m=>scope.includes(m.match_id)))));
   }
   getProRoleProjection(teamId:string,mapIds:readonly string[],cutoffAt:string){
