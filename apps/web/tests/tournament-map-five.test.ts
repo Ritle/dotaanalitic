@@ -34,6 +34,29 @@ test('duplicate labels on either side and conflicting aliases stay unresolved',(
  expect(mapAssignments(players(),team)).toEqual({303:'13',304:'14',305:'15'});
 });
 
+test('only exact candidate names or aliases on this side give one-to-one hints',()=>{
+ const side=players().map(p=>({...p,name:null})),team=members();
+ const card=(id:string,name:string)=>({id,name,teamId:null,teamName:null});
+ team[0]!.candidates=[card('999','P0'),{...card('301','Old'),aliases:[' p0 ']}];
+ team[1]!.candidates=[card('302','P1'),card('303','P1')];
+ team[2]!.candidates=[card('303','P2')];
+ team[3]!.candidates=[card('304','P3 Extra')];
+ const profiles={304:card('304','p3'),305:card('305','P3')};
+ expect(mapAssignments(side,team,profiles)).toEqual({301:'11'});
+ expect(mapAssignments(side,team,{304:profiles[304]})).toEqual({301:'11',304:'14'});
+ team[0]!.conflict=true;
+ expect(mapAssignments(side,team,{304:card('999','p3'),305:{...card('305','P4'),discovery:true}})).toEqual({});
+});
+
+test('profile hints cannot replace a choice or turn duplicate account claims into a match',()=>{
+ const side=players(),team=members();
+ team[0]!.current={id:'999',name:'P0',teamId:null,teamName:null};
+ expect(mapAssignments(side,team)[301]).toBeUndefined();
+ team[0]!.current.id='301';
+ team[1]!.current=team[0]!.current;
+ expect(mapAssignments(side,team)).toEqual({303:'13',304:'14',305:'15'});
+});
+
 test('four hints never imply the fifth and the final draft needs five distinct members',()=>{
  const side=players(),team=members();
  side[4]!.name='different';

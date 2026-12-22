@@ -38,7 +38,7 @@ const pickingMap=ref(false),draftMap=ref('');
 watch(pickingMap,open=>{if(!open)void nextTick(()=>editor.value?.focus());});
 const members=computed(()=>players.filter(p=>selected.value.includes(p.providerPlayerId)).map(p=>({
  id:p.providerPlayerId,name:p.name,locked:p.status==='linked'||savedAccounts.has(p.providerPlayerId),
- current:accounts.value[p.providerPlayerId]??null
+ current:accounts.value[p.providerPlayerId]??null,candidates:p.candidates,conflict:p.status==='conflict'
 })));
 function applyMap(draft:Record<string,RosterCatalogueCandidate>,sha:string|null,mapId:string){
  if(saving.value||conflict.value||!pickingMap.value||members.value.length!==5||
@@ -109,7 +109,7 @@ async function save(){
     <option v-for="pos in 5" :key="pos" :value="pos">{{pos}} · {{roleName(pos)}}</option>
    </select>
    <span v-if="combined&&p.status==='linked'" class="hint">ID {{accounts[p.providerPlayerId]?.id??'не выбран'}}</span>
-   <span v-else> · {{statuses[p.status]}}</span>
+   <span v-else> · {{p.reason==='external_search_deferred'?'Нужна сверка по карте или расширенный поиск':statuses[p.status]}}</span>
    <details v-if="selected.includes(p.providerPlayerId)&&p.status!=='linked'&&mapOptions(p.providerPlayerId).length" :open="!accounts[p.providerPlayerId]">
     <summary>Аккаунты из недавних pro-карт</summary>
     <p class="hint">До 10 последних локальных карт команды за 45 дней. Выберите аккаунт, если узнаёте игрока.</p>

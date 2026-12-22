@@ -12,11 +12,24 @@ const mapId=ref(''),result=ref<TournamentReviewMap|null>(null);
 const cacheProvider=ref('OpenDota');
 const side=ref<'radiant'|'dire'>();
 const selected=ref<Record<string,string>>({});
+const profiles=ref<Record<string,RosterCatalogueCandidate>>({});
+const evidence=ref<Record<string,{registry:string|null;label:string}>>({});
+const profileStatus=ref('');
+const pending=new Map<string,Promise<RosterCatalogueCandidate>>();
+let edited=false;
 const busy=ref(''),error=ref('');
 const controller=new AbortController();
 onBeforeUnmount(()=>controller.abort());
 const validId=computed(()=>CatalogIdSchema.safeParse(mapId.value.trim()).success);
 const players=computed(()=>result.value?.sides.find(s=>s.side===side.value)?.players??[]);
+const accountLabels=computed(()=>Object.fromEntries(players.value.map(({accountId:id})=>{
+ const member=props.members.find(m=>m.current?.id===id);
+ const candidate=props.members.find(m=>m.id===selected.value[id])?.candidates?.find(c=>c.id===id);
+ const name=profiles.value[id]?.name||member?.current?.name||candidate?.name;
+ const source=evidence.value[id]?'Профиль · '+evidence.value[id].label:
+  member?.locked?'Аккаунт подтверждён':member?'Аккаунт из черновика':'Подсказка из каталога';
+ return [id,name?{name,source}:null];
+})));
 const locked=computed(()=>props.members.filter(m=>m.locked));
 const differs=computed(()=>locked.value.some(m=>!players.value.some(p=>p.accountId===m.current?.id)));
 const ready=computed(()=>completeAssignments(players.value,props.members,selected.value));
@@ -38,7 +51,12 @@ onMounted(async()=>{
   cacheProvider.value=list.maps[0]!.source.provider==='valve'?'Valve':'OpenDota';
   cached.value=tournamentChoices(list,props.teamName);
   teamId.value=cached.value.suggested;
-  if(!mapId.value&&!busy.value&&!result.value&&options.value[0])openChoice(options.value[0].map.mapId);
+  if(!mapId.value&&!busy.value&&!result.value&&options.value[0]){
+   openChoice(options.value[0].map.mapId);
+   // Only the uniquely suggested team and a repeated, unchanged Valve five.
+   if(cacheProvider.value==='Valve'&&variants.value.length===1&&options.value.length>=2&&!differs.value)
+    void suggestProfiles();
+  }
   notice.value=list.leagueName+' · карт в кэше '+list.maps.length+' · проверено '+dateLabel(list.checkedAt);
  }catch{notice.value='Карты турнира на сервере сейчас недоступны. Можно ввести ID вручную.';}
 });
@@ -65,12 +83,52 @@ async function lookup(){
 }
 function choose(value:'radiant'|'dire'){
  side.value=value;error.value='';
- selected.value=mapAssignments(players.value,props.members);
+ edited=false;
+ selected.value=mapAssignments(players.value,props.members,profiles.value);
 }
 function assign(account:string,event:Event){
+ edited=true;
  const id=(event.target as HTMLSelectElement).value;
  for(const key of Object.keys(selected.value))if(selected.value[key]===id)delete selected.value[key];
  selected.value[account]=id;
+}
+function profile(account:string){
+ const cached=profiles.value[account];
+ if(cached)return Promise.resolve(cached);
+ const request=pending.get(account)??readProfile(account).finally(()=>pending.delete(account));
+ pending.set(account,request);
+ return request;
+}
+async function readProfile(account:string){
+ const r=await readCatalog(props.path+'/search',RosterCatalogueSearchResultSchema,controller.signal,
+  post({kind:'players',query:account}));
+ const card=r.items.find(item=>item.id===account&&!item.discovery);
+ if(!card||controller.signal.aborted)throw Error();
+ profiles.value[account]=card;
+ evidence.value[account]={registry:r.registrySha256??null,
+  label:(card.localPlayerId?'Локальный каталог':'OpenDota')+' · '+dateLabel(r.fetchedAt)};
+ return card;
+}
+async function suggestProfiles(){
+ const missing=players.value.filter(p=>!selected.value[p.accountId]);
+ if(!missing.length)return;
+ let count=0;
+ for(const p of missing){
+  if(controller.signal.aborted)return;
+  if(mapId.value||teamId.value!==cached.value?.suggested||!result.value){
+   profileStatus.value='Сверка профилей прервана при смене карты.';
+   return;
+  }
+  profileStatus.value='Сверяем профили по ID · '+count+' из '+missing.length;
+  try{await profile(p.accountId);count++;}
+  catch{
+   profileStatus.value='Не все профили доступны. Можно выбрать игроков вручную.';
+   return;
+  }
+ }
+ profileStatus.value='Профили сверены по ID. Совпадения ников требуют проверки.';
+ if(!edited&&!mapId.value&&teamId.value===cached.value?.suggested&&result.value?.source.provider==='valve')
+  selected.value=mapAssignments(players.value,props.members,profiles.value);
 }
 async function transfer(){
  if(!ready.value||busy.value||!result.value)return;
@@ -84,15 +142,13 @@ async function transfer(){
    const member=props.members.find(m=>m.id===id)!;
    if(member.current?.id===p.accountId){draft[id]=member.current;continue;}
    busy.value='Проверяем профиль '+(member.name??id)+' · ID '+p.accountId;
-   const r=await readCatalog(props.path+'/search',RosterCatalogueSearchResultSchema,controller.signal,
-    post({kind:'players',query:p.accountId}));
-   const card=r.items.find(item=>item.id===p.accountId&&!item.discovery);
-   if(!card)throw Error();
+   const card=await profile(p.accountId);
    if(!card.localPlayerId&&!card.profileSha256){
-    if(!r.registrySha256||registry&&registry!==r.registrySha256){
+    const revision=evidence.value[p.accountId]?.registry;
+    if(!revision||registry&&registry!==revision){
      error.value='Справочник изменился. Обновите заявку и повторите подбор.';return;
     }
-    registry=r.registrySha256;
+    registry=revision;
    }
    draft[id]=card;
   }
@@ -155,10 +211,12 @@ async function transfer(){
    <p v-if="result.sides.some(s=>!s.players)" class="hint">Для выбора стороны нужны пять разных открытых аккаунтов. При неполных данных попробуйте другую карту.</p>
    <template v-if="players.length">
     <p v-if="differs" role="alert">На этой стороне нет всех подтверждённых аккаунтов. Проверьте замены в заявке или выберите другую карту.</p>
-    <p v-else class="hint">Сверьте аккаунты и героев. Подтверждённые аккаунты закреплены. Позиции по карте не назначаются.</p>
+    <p v-else class="hint">Сверьте аккаунты и героев. Подтверждённые аккаунты закреплены. Остальные совпадения — подсказки. Позиции по карте не назначаются.</p>
     <p role="status">Сопоставлено игроков {{Object.values(selected).filter(Boolean).length}} из 5</p>
+    <p v-if="!mapId&&teamId===cached?.suggested&&profileStatus" role="status">{{profileStatus}}</p>
     <div v-for="p in players" :key="p.accountId" class="map-player">
-     <span><strong>{{p.name||p.persona||'Без ника'}}</strong>{{p.name&&p.persona&&p.persona!==p.name?' · '+p.persona:''}}
+     <span><strong>{{p.name||p.persona||accountLabels[p.accountId]?.name||'Без ника'}}</strong>{{p.name&&p.persona&&p.persona!==p.name?' · '+p.persona:''}}
+      <small v-if="!p.name&&!p.persona&&accountLabels[p.accountId]"><br/>{{accountLabels[p.accountId]?.source}}</small>
       <br/><a :href="'https://www.opendota.com/players/'+p.accountId" target="_blank" rel="noopener noreferrer">ID {{p.accountId}}</a></span>
      <span>{{p.heroName??(p.heroId?'Герой №'+p.heroId:'Герой неизвестен')}}</span>
      <select :aria-label="'Игрок заявки для ID '+p.accountId" :value="selected[p.accountId]??''"

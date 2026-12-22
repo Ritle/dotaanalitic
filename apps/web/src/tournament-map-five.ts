@@ -2,8 +2,13 @@ import type {RosterCatalogueCandidate,TournamentMapAccount,TournamentReviewList}
 
 export type MapMember={
  id:string;name:string|null;locked:boolean;current:RosterCatalogueCandidate|null;
+ candidates?:RosterCatalogueCandidate[];conflict?:boolean;
 };
 const normalize=(value:string|null)=>value?.normalize('NFKC').trim().toLowerCase();
+function matches(card:RosterCatalogueCandidate,name:string|null){
+ const key=normalize(name);
+ return !!key&&[card.name,...card.aliases??[]].some(n=>normalize(n)===key);
+}
 
 export function tournamentChoices(list:TournamentReviewList,teamName:string|null){
  const teams=new Map<string,{name:string;id:string;matches:boolean;fives:Set<string>}>();
@@ -26,17 +31,23 @@ export function tournamentChoices(list:TournamentReviewList,teamName:string|null
 
 // Propose only a one-to-one match. A known account takes precedence over
 // labels, and an unresolved player is never assigned by elimination.
-export function mapAssignments(players:TournamentMapAccount[],members:MapMember[]){
+export function mapAssignments(players:TournamentMapAccount[],members:MapMember[],profiles:Record<string,RosterCatalogueCandidate>={}){
  const assigned:Record<string,string>={};
  const options=new Map<string,string[]>();
  for(const p of players){
   const known=members.filter(m=>m.current?.id===p.accountId);
-  if(known.length===1){
+  if(known.length){
+   if(known.length!==1||known[0]!.conflict)continue;
    assigned[p.accountId]=known[0]!.id;
    continue;
   }
   const labels=[normalize(p.name),normalize(p.persona)].filter(Boolean);
-  options.set(p.accountId,members.filter(m=>!m.locked&&m.name&&labels.includes(normalize(m.name))).map(m=>m.id));
+  const profile=profiles[p.accountId];
+  options.set(p.accountId,members.filter(m=>!m.locked&&!m.conflict&&!m.current&&(
+   labels.includes(normalize(m.name))||
+   m.candidates?.some(c=>c.id===p.accountId&&matches(c,m.name))||
+   profile?.id===p.accountId&&!profile.discovery&&matches(profile,m.name)
+  )).map(m=>m.id));
  }
  for(const [account,ids] of options){
   const [id]=ids;

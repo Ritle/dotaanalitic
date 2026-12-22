@@ -15,14 +15,14 @@ import {AuthService} from '../../../api/src/modules/auth/service';
 let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string,cookie:string,csrf:string;
 let calls:string[],ambiguous:boolean,teamShift:number,historyAlias:boolean,partialTransfer:boolean;
 const url='/api/v1/upcoming/70001/catalogue';
-let usePersonas=false,overlappingEntrants=false;
+let usePersonas=false,overlappingEntrants=false,missingProfile=false;
 async function http(path:string,payload?:unknown){
  const response=await fetch('http://127.0.0.1:3151'+path,{method:payload===undefined?'GET':'POST',headers:{cookie,origin:'http://127.0.0.1:5179','x-csrf-token':csrf,'content-type':'application/json'},...(payload===undefined?{}:{body:JSON.stringify(payload)})});
  const body=await response.text();return {statusCode:response.status,body,json:()=>JSON.parse(body)};
 }
 const post=(path:string,payload:unknown)=>http(path,payload);
 test.beforeEach(async()=>{
- usePersonas=false;overlappingEntrants=false;
+ usePersonas=false;overlappingEntrants=false;missingProfile=false;
  database=await testDatabase();password=randomBytes(24).toString('base64url');calls=[];ambiguous=false;teamShift=0;historyAlias=false;partialTransfer=false;
  await new AuthService(database.db).provision('synthetic-auto-roster',password);
  const fixture=syntheticCatalogue(),players=fixture.players.map((p,i)=>({...p,name:`Synthetic Player ${String(i+1).padStart(2,'0')}`}));
@@ -36,13 +36,17 @@ test.beforeEach(async()=>{
       hero_id:i+1,personaname:i===9?'Different nick':players[i+1]!.name})).reverse()});
     return {rawBody,source:{endpoint:'/matches/920099',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
    }
+   if(key==='player:199'&&missingProfile){
+    const rawBody=JSON.stringify({profile:{account_id:199,steamid:String(76561197960265728n+199n),name:null,personaname:'Synthetic Player 11'}});
+    return {rawBody,source:{endpoint:'/players/199',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
+   }
    if(key==='player:199')return fixture.provider(key);
    if(key==='team:311'){
     const rawBody=JSON.stringify({team_id:311,name:'Second'});
     return {rawBody,source:{endpoint:'/teams/311',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
    }
    if(key!=='registry')throw Error('Unexpected external search in automatic preparation');
-   const rawBody=JSON.stringify(players.map((p,i)=>usePersonas&&(i===6||i===7)?
+   const rawBody=JSON.stringify(players.filter(p=>!missingProfile||p.account_id!==1011).map((p,i)=>usePersonas&&(i===6||i===7)?
     {...p,name:'Archive '+p.account_id,personaname:p.name}:{...p,name:ambiguous&&(i===0||i===6)?'Synthetic Twin':p.name}));
    return {rawBody,source:{endpoint:'/proPlayers',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
   },qualifierGrids:()=>new ArchiveEvidenceClient({raw:async url=>{
@@ -237,6 +241,7 @@ test('map five from VPS groups repeated sides and lets owner review a replacemen
  expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
 });
 test('map five from Valve reads a stage-bound cache and only fills a draft',async({page})=>{
+ missingProfile=true;
  const checkedAt='2026-01-03T00:00:00.000Z';
  const list={tournamentId:'71001',leagueId:'888',leagueName:'Synthetic #4',checkedAt,
   grid:{fetchedAt:checkedAt,payloadSha256:'c'.repeat(64)},
@@ -244,7 +249,15 @@ test('map five from Valve reads a stage-bound cache and only fills a draft',asyn
    source:{provider:'valve',scope:'roster_review_only',leagueId:'888',fixtureId:'44',seriesId:'66',
     fetchedAt:checkedAt,payloadSha256:'a'.repeat(64)},
    sides:['radiant','dire'].map((side,k)=>({side,externalTeamId:String(75+k),name:k?'Синтетическая Beta':'Other',
-    players:Array.from({length:5},(_,i)=>({accountId:String(1002+5*k+i),name:null,persona:null,heroId:String(1+5*k+i)}))}))}]};
+    players:Array.from({length:5},(_,i)=>({accountId:String(k&&i===4?199:1002+5*k+i),name:null,persona:null,heroId:String(1+5*k+i)}))}))}]};
+ list.maps.push({...list.maps[0]!,mapId:'930006'});
+ let searches=0;
+ let release!:()=>void;
+ const hold=new Promise<void>(resolve=>{release=resolve;});
+ await page.route('**/catalogue/search',async route=>{
+  expect(route.request().postDataJSON()).toEqual({kind:'players',query:'199'});
+  searches++;await hold;await route.continue();
+ });
  const body=JSON.stringify(list),digest=createHash('sha256').update(body).digest('hex');
  await sql`CREATE SCHEMA tournament_maps`.execute(database.db);
  await sql`CREATE TABLE tournament_maps.available (stage text,body text,digest text,league_id text,checked timestamptz)`.execute(database.db);
@@ -265,11 +278,22 @@ test('map five from Valve reads a stage-bound cache and only fills a draft',asyn
  const panel=beta.getByRole('region',{name:'Подбор по карте'});
  await expect(panel.getByLabel('Команда в Valve')).toHaveValue('76');
  await expect(panel).toContainText('Только для сверки состава');
+ await expect.poll(()=>searches).toBe(1);
+ const unknown=panel.getByLabel('Игрок заявки для ID 199');
+ await unknown.selectOption({label:'Synthetic Player 07'});
+ release();
+ await expect(panel).toContainText('Профиль · OpenDota');
+ await expect(unknown.locator('option:checked')).toHaveText('Synthetic Player 07');
+ await expect(panel.getByRole('button',{name:'Перенести в черновик'})).toBeDisabled();
+ await panel.getByLabel('Сыгранная карта').selectOption('930006');
+ await expect(unknown).toHaveValue('75015');
+ await panel.getByLabel('Сыгранная карта').selectOption('930007');
  await expect(panel).toContainText('Сопоставлено игроков 5 из 5');
  await expect(panel.getByRole('link',{name:'Карта 930007'})).toHaveCount(0);
  await panel.getByRole('button',{name:'Перенести в черновик'}).click();
  await expect(beta).toContainText('Аккаунты перенесены из карты 930007');
- expect(calls).toEqual(['registry']);
+ expect(searches).toBe(1);
+ expect(calls).toEqual(['registry','player:199']);
  expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
 });
 test('tournament review shows the Steam nickname and asks for a choice when it also matches a local player',async({page})=>{
