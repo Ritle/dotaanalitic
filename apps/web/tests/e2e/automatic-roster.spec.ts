@@ -16,20 +16,24 @@ import {AuthService} from '../../../api/src/modules/auth/service';
 let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string,cookie:string,csrf:string;
 let calls:string[],ambiguous:boolean,teamShift:number,historyAlias:boolean,partialTransfer:boolean;
 const url='/api/v1/upcoming/70001/catalogue';
-let usePersonas=false,overlappingEntrants=false,missingProfile=false;
+let usePersonas=false,overlappingEntrants=false,missingProfile=false,professionalNames=false;
 async function http(path:string,payload?:unknown){
  const response=await fetch('http://127.0.0.1:3151'+path,{method:payload===undefined?'GET':'POST',headers:{cookie,origin:'http://127.0.0.1:5179','x-csrf-token':csrf,'content-type':'application/json'},...(payload===undefined?{}:{body:JSON.stringify(payload)})});
  const body=await response.text();return {statusCode:response.status,body,json:()=>JSON.parse(body)};
 }
 const post=(path:string,payload:unknown)=>http(path,payload);
 test.beforeEach(async()=>{
- usePersonas=false;overlappingEntrants=false;missingProfile=false;
+ usePersonas=false;overlappingEntrants=false;missingProfile=false;professionalNames=false;
  database=await testDatabase();password=randomBytes(24).toString('base64url');calls=[];ambiguous=false;teamShift=0;historyAlias=false;partialTransfer=false;
  await new AuthService(database.db).provision('synthetic-auto-roster',password);
  const fixture=syntheticCatalogue(),players=fixture.players.map((p,i)=>({...p,name:`Synthetic Player ${String(i+1).padStart(2,'0')}`}));
  api=await buildApp(readConfig({DATABASE_URL:database.url,WEB_ORIGIN:'http://127.0.0.1:5179',PANDASCORE_API_TOKEN:scheduleToken}),{
   db:database.db,logger:false,playerHistoryProvider:()=>syntheticPlayerHistory({mode:'empty'}),catalogueProvider:async key=>{
    calls.push(key);
+   if(key==='player:199222238'){
+    const rawBody=JSON.stringify({profile:{account_id:199222238,steamid:String(76561197960265728n+199222238n),name:null,personaname:'Synthetic Alias'}});
+    return {rawBody,source:{endpoint:'/players/199222238',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
+   }
    if(key==='map:920099'){
     const rawBody=JSON.stringify({match_id:920099,start_time:1700000000,duration:1800,radiant_win:true,
      dire_team_id:72,dire_team:{team_id:72,name:'Synthetic Beta'},
@@ -64,6 +68,10 @@ test.beforeEach(async()=>{
    if(!source.pathname.endsWith('/rosters')){const s=syntheticSchedule();s[0]!.opponents[1]!.opponent.id+=teamShift;return Response.json(s);}
    const r=syntheticRosters();r.rosters[1]!.id+=teamShift;if(partialTransfer)r.rosters[1]!.players[4]!.id+=1000;
    r.rosters.forEach((t,i)=>t.players.forEach((p,j)=>{const n=i*6+j;p.name=historyAlias&&n===0?'Synthetic disputed history':ambiguous&&(n===0||n===6)?'Synthetic Twin':players[n]!.name;}));
+   if(professionalNames){
+    r.rosters[1]!.players[0]!.name='Dust';
+    r.rosters[1]!.players[1]!.name='Emo';
+   }
    if(overlappingEntrants){
     const alpha=r.rosters[0]!;
     r.rosters.push({...alpha,id:74003,name:'Third',players:alpha.players.slice(0,5)},
@@ -385,6 +393,31 @@ test('map five selects five of six in the draft and keeps manual inclusions on c
   FROM provider_player_links ORDER BY external_player_id`.execute(database.db)).rows)
   .toEqual(Array.from({length:5},(_,i)=>({player:String(75002+i),account:String(1002+i)})));
  expect(calls).toEqual(['registry']);
+});
+test('Liquipedia lookup requires a numeric check before selecting a different profile nickname',async({page})=>{
+ professionalNames=true;
+ await sql`UPDATE upcoming_source_cache SET expires_at=clock_timestamp()-interval '1 second',retry_at='-infinity'`.execute(database.db);
+ await sql`UPDATE pandascore_request_quota SET next_request_at='-infinity'`.execute(database.db);
+ await post('/api/v1/upcoming/tournaments/71001/refresh',{});
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
+ const beta=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta'})});
+ await beta.getByRole('button',{name:'Проверить пятёрку'}).click();
+ const disputed=beta.getByRole('region',{name:'Аккаунт Emo',exact:true});
+ await expect(disputed.getByRole('button',{name:/Emo · ID/})).toHaveCount(2);
+ await expect(disputed.getByRole('button',{pressed:true})).toHaveCount(0);
+ const picker=beta.getByRole('region',{name:'Аккаунт Dust',exact:true});
+ await expect(picker.getByRole('button',{name:'Dust · ID 199222238'})).toHaveAttribute('aria-pressed','false');
+ await picker.getByRole('searchbox').fill('DUST');
+ await picker.getByRole('button',{name:'Найти в каталогах'}).click();
+ await expect(picker.getByRole('link',{name:'Liquipedia'})).toHaveCount(1);
+ const candidate=picker.getByRole('button',{name:'Dust · ID 199222238'});
+ await expect(candidate).toHaveAttribute('aria-pressed','false');
+ expect(calls).toEqual(['registry']);
+ await candidate.click();
+ await expect(picker).toContainText('Выбрано: Synthetic Alias · ID 199222238');
+ expect(calls).toEqual(['registry','player:199222238']);
+ expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
 });
 test('recent five across team IDs uses cached aliases without fetching profiles until transfer',async({page})=>{
  missingProfile=true;

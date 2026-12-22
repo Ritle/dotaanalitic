@@ -2,6 +2,7 @@ import {randomUUID,createHash} from 'node:crypto';
 import {configuredScheduleAuthority,withScheduleAuthority} from '@dota/db';
 import {rosterOverlaps,type TournamentReviewMap} from '@dota/contracts';
 import {parseReviewList,readRecentFives} from './recent-fives.js';
+import {professionalNames,playerIdSource} from './liquipedia-player-ids.js';
 import {sql,IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db,type HistoryTeam} from '@dota/db';
 import {cataloguePlayerDirectory,catalogueDirectoryCandidates,catalogueTeamCandidate,catalogueMapOrganizations,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews,CatalogueObservationSchema,createProviderRuntime,
  OpenDotaTeamDirectoryClient,OpenDotaPlayerSearchClient,discoveryKey,discoveryQuery,discoveryCandidates,rankPlayerCandidatesByHistory,PostgresProviderBudget,type CatalogueObservation} from '@dota/ingestion';
@@ -188,16 +189,21 @@ export class RosterCatalogueService{
    return RosterCatalogueSearchResultSchema.parse({items:[catalogueProfileCandidate(profile,account)],source:'opendota',sourceEndpoint:profile.source.endpoint,
     fetchedAt:profile.source.fetchedAt,payloadSha256:profile.source.payloadSha256,registrySha256:registry?.source.payloadSha256??null});}
   const shared=account?null:await this.shared?.search('players',query);
-  const items=mergePlayerSuggestions([...localItems,...discovered,...(shared?.items??[])],query,exactFirst);
+  const hints=account?[]:professionalNames.suggestions(query);
+  const items=mergePlayerSuggestions([...localItems,...discovered,...(shared?.items??[])],query,exactFirst,hints);
   if(items.length){
    const hasLocal=items.some(p=>p.localPlayerId),hasShared=items.some(p=>p.discovery);
    const hasRegistry=items.some(p=>!p.localPlayerId&&!p.discovery);
    const warning=registry?{}:{warning:'source_unavailable'};
-   if(hasShared&&!hasLocal&&!hasRegistry)return RosterCatalogueSearchResultSchema.parse({...shared,items,...warning});
-   if(registry&&!hasShared&&!hasLocal)return RosterCatalogueSearchResultSchema.parse({items,source:'opendota',
+   const hasDirectory=items.some(p=>p.liquipedia);
+   if(hasDirectory&&items.every(p=>p.liquipedia&&p.discovery)&&!shared?.items.length)
+    return RosterCatalogueSearchResultSchema.parse({items,source:'liquipedia',sourceEndpoint:playerIdSource,
+     fetchedAt:professionalNames.checkedAt,payloadSha256:professionalNames.sha256,registrySha256:null,...warning});
+   if(!hasDirectory&&hasShared&&!hasLocal&&!hasRegistry)return RosterCatalogueSearchResultSchema.parse({...shared,items,...warning});
+   if(registry&&!hasDirectory&&!hasShared&&!hasLocal)return RosterCatalogueSearchResultSchema.parse({items,source:'opendota',
     registrySha256:registry.source.payloadSha256,sourceEndpoint:registry.source.endpoint,
     fetchedAt:registry.source.fetchedAt,payloadSha256:registry.source.payloadSha256});
-   return RosterCatalogueSearchResultSchema.parse({items,source:hasShared||hasRegistry?'combined':'local',
+   return RosterCatalogueSearchResultSchema.parse({items,source:hasDirectory||hasShared||hasRegistry?'combined':'local',
     registrySha256:hasRegistry?registry?.source.payloadSha256:null,fetchedAt:new Date().toISOString(),
     payloadSha256:digest(items),...warning});
   }
@@ -331,11 +337,12 @@ export class RosterCatalogueService{
   const [recentAccounts,recent]=await Promise.all([local.historyAccounts(history),readRecentFives(this.db,team.name)]);
   const linked=new Set(players.filter(p=>p.status==='linked').flatMap(p=>p.candidates.map(c=>c.id)));
   for(const player of players){
-   if(player.candidates.length||!['not_found','source_unavailable'].includes(player.status))continue;
+   const hintsOnly=player.candidates.length>0&&player.candidates.every(c=>c.discovery&&c.liquipedia);
+   if(!hintsOnly&&(player.candidates.length||!['not_found','source_unavailable'].includes(player.status)))continue;
    const options=recentMapNameCandidates(recentAccounts,player.name??'').filter(c=>!linked.has(c.id)).slice(0,25);
    if(options.length){
-    player.candidates=options;
-    player.status=options.length===1?'suggested':'ambiguous';
+    player.candidates=hintsOnly?mergePlayerSuggestions(options,player.name??'',false,player.candidates):options;
+    player.status=player.candidates.length===1?'suggested':'ambiguous';
     delete player.reason;
    }
   }

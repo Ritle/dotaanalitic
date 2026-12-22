@@ -6,6 +6,7 @@ describe('prepared roster selection',()=>{
  it('suggests a sole verified local candidate with pro maps, but keeps ties and discoveries unresolved',()=>{
   const t=team(),a={...t.players[0]!.candidates[0]!,proMaps:0},b={...t.players[1]!.candidates[0]!,proMaps:5};
   expect(preferredHistoryCandidate([a,b])?.id).toBe(b.id);
+  expect(preferredHistoryCandidate([{...a,discovery:true,liquipedia:{checkedAt:'2026-12-01T00:00:00.000Z',sha256:'b'.repeat(64)}},b])).toBeNull();
   expect(preferredHistoryCandidate([{...a,proMaps:1},b])).toBeNull();
   expect(preferredHistoryCandidate([{...b,discovery:true}])).toBeNull();
   expect(preferredHistoryCandidate([{...b,localPlayerId:undefined}])).toBeNull();

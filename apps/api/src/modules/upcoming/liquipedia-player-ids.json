@@ -1,0 +1,25 @@
+{
+  "source": "https://liquipedia.net/dota2/Module:IngameID/data",
+  "license": "CC-BY-SA-3.0",
+  "checkedAt": "2026-12-22T21:37:41.000Z",
+  "players": [
+    {"name":"poloson","accountId":"76904792"},
+    {"name":"Juju","accountId":"97822451"},
+    {"name":"Inflame","accountId":"111189717"},
+    {"name":"Undyne","accountId":"136342177"},
+    {"name":"QYQX","accountId":"136421659"},
+    {"name":"ButterflyEffect","accountId":"137895298"},
+    {"name":"JT-","accountId":"138857296"},
+    {"name":"BEYOND","accountId":"139031324"},
+    {"name":"Setsu","accountId":"139822354"},
+    {"name":"Kaka","accountId":"139876032"},
+    {"name":"Monet","accountId":"148215639"},
+    {"name":"天命","accountId":"158847773"},
+    {"name":"Lou","accountId":"185908355"},
+    {"name":"Undyne_","accountId":"191597529"},
+    {"name":"Dust","accountId":"199222238"},
+    {"name":"Emo","accountId":"202217968"},
+    {"name":"Emo","accountId":"364481959"},
+    {"name":"ukiyo","accountId":"1101855381"}
+  ]
+}

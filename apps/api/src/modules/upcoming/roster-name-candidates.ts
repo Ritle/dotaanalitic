@@ -2,12 +2,17 @@ import type {RosterCatalogueCandidate,TournamentTeamPreparation} from '@dota/con
 import {discoveryQuery,rankPlayerCandidatesByHistory} from '@dota/ingestion';
 
 /** Callers supply local, registry, then discovery cards in order of numeric evidence. */
-export function mergePlayerSuggestions(candidates:readonly RosterCatalogueCandidate[],query:string,roster:boolean){
+export function mergePlayerSuggestions(candidates:readonly RosterCatalogueCandidate[],query:string,roster:boolean,
+ hints:readonly RosterCatalogueCandidate[]=[]){
  const key=discoveryQuery(query);
  const exact=candidates.filter(p=>[p.name,...p.aliases??[]].some(n=>discoveryQuery(n)===key));
  const selected=exact.length?exact:roster?rosterNameCandidates(candidates,query):candidates;
  const unique=new Map<string,RosterCatalogueCandidate>();
- for(const p of selected)if(!unique.has(p.id))unique.set(p.id,p);
+ for(const p of [...selected,...hints]){
+  const previous=unique.get(p.id);
+  if(!previous)unique.set(p.id,p);
+  else if(p.liquipedia)unique.set(p.id,{...previous,liquipedia:p.liquipedia});
+ }
  return rankPlayerCandidatesByHistory([...unique.values()],query).slice(0,25);
 }
 

@@ -1,6 +1,7 @@
 import type {RosterCatalogueCandidate,RosterCataloguePrepared} from '@dota/contracts';
 /** A suggested draft choice still needs owner review; no tie-breaking by sample size. */
 export function preferredHistoryCandidate(candidates:readonly RosterCatalogueCandidate[]):RosterCatalogueCandidate|null{
+ if(candidates.length>1&&candidates.some(p=>p.liquipedia))return null;
  const known=candidates.filter(p=>p.localPlayerId&&!p.discovery&&(p.proMaps??0)>0);
  return known.length===1?known[0]!:null;
 }

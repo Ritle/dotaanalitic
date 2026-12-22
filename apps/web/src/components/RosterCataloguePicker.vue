@@ -54,6 +54,12 @@ async function search(){if(busy.value||!query.value.trim())return;
    <span v-if="kind==='players'&&matchedAlias(item)" class="hint">Совпадение по нику «{{matchedAlias(item)}}»</span>
    <span v-if="kind==='players'&&!item.localPlayerId&&!item.discovery&&!item.profileSha256" class="hint">Каталог OpenDota</span>
    <span v-if="item.reason" class="hint">{{item.reason}}</span>
+   <span v-if="item.liquipedia" class="hint">
+    <a href="https://liquipedia.net/dota2/Module:IngameID/data" target="_blank" rel="noopener noreferrer">Liquipedia</a>
+    · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>
+    · сверено {{dateLabel(item.liquipedia.checkedAt)}}. Профессиональный ник может отличаться от имени в Steam.
+    <template v-if="item.discovery">При выборе проверим профиль по ID.</template>
+   </span>
    <AccountMapCounts v-if="evidence" :evidence="evidence" :id="item.id" @review="emit('review',$event)"/>
    <span v-else-if="kind==='players'&&item.proMaps!==undefined" class="hint">Локальные pro-карты: {{item.proMaps}}<span v-if="item.proMaps===0"> · история может быть ещё не загружена</span></span>
    <span v-else-if="kind==='players'" class="hint">Локальная pro-история не проверена.</span>
