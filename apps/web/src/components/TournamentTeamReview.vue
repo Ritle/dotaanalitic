@@ -5,6 +5,7 @@ import type {TournamentTeamRolesPreparation} from '../../../api/src/modules/cata
 import {roleName} from '../role-suggestions';
 import RosterCataloguePicker from './RosterCataloguePicker.vue';
 import TournamentMapFive from './TournamentMapFive.vue';
+import SteamCheckProgress from './SteamCheckProgress.vue';
 import {recentMatches,validMapFive} from '../tournament-map-five';
 import {ownerAuth} from '../auth';
 import {readCatalog,CatalogRequestError,dateLabel} from '../catalog';
@@ -162,6 +163,7 @@ async function save(){
   <p v-if="team.recentFivesUnavailable" class="warning">Не удалось проверить недавние пятёрки. Доступен подбор по карте.</p>
   <section v-if="recentOptions?.length" aria-label="Недавние пятёрки">
    <strong>Повторяющиеся пятёрки за 30 дней</strong>
+   <SteamCheckProgress v-if="team.steamProgress" :progress="team.steamProgress"/>
    <p class="hint">По названию команды в доступных лигах. Сверьте участников с заявкой.</p>
    <p v-if="recentOptions.length>1" class="warning">Есть разные составы. Проверьте замены.</p>
    <div v-for="{five,matches,assignments,unmatched} in recentOptions" :key="five.map.mapId">

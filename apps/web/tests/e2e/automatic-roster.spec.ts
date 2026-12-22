@@ -434,6 +434,9 @@ test('recent five across team IDs uses cached aliases without fetching profiles 
    other.mapId='930008';
    other.sides[1]!.players[4]!.accountId='198';
    const review={count:3,side:'dire',teamIds:['76','77'],leagueIds:['888'],checkedAt};
+   data.steamProgress={status:'ready',asOf:checkedAt,pause:{reason:'day',until:'2026-01-04T00:00:00.000Z'},
+    accounts:[{accountId:'199',state:'matched',at:checkedAt},{accountId:'198',state:'queued',at:null},
+     {accountId:'1007',state:'no_match',at:checkedAt},{accountId:'1008',state:'retry',at:'2026-01-03T04:00:00.000Z'}]};
    data.recentFives=[
     {...review,map,labels:[{accountId:'199',name:'Synthetic New Alias',source:'profile',observedAt:checkedAt},
      {accountId:'199',name:'Synthetic Player 11',source:'steam_alias',observedAt:checkedAt}]},
@@ -450,6 +453,13 @@ test('recent five across team IDs uses cached aliases without fetching profiles 
  await beta.getByRole('button',{name:'Проверить пятёрку'}).click();
  const recent=beta.getByRole('region',{name:'Недавние пятёрки'});
  await expect(recent).toContainText('ID команды 76, 77');
+ await expect(recent.getByRole('progressbar',{name:'Проверка Steam'})).toHaveAttribute('value','2');
+ await expect(recent).toContainText('Проверено 2 из 4');
+ await expect(recent).toContainText('Суточный лимит');
+ await recent.getByText('Статус аккаунтов').click();
+ await expect(recent).toContainText('ID 198 · В очереди');
+ await expect(recent).toContainText('ID 1007 · Совпадений нет');
+ await expect(recent).toContainText('ID 1008 · Повтор после ошибки');
  await expect(recent).toContainText('История ников Steam');
  await expect(recent).toContainText('Ник не совпал с заявкой');
  await expect(recent.getByRole('link',{name:'ID 198'})).toHaveAttribute('href','https://www.opendota.com/players/198');

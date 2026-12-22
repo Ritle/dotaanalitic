@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {CatalogIdSchema,HistoryRefreshResponseSchema,OwnerLoginSchema,RecentFiveSchema,TournamentTeamPreparationSchema} from '@dota/contracts';
+import {CatalogIdSchema,HistoryRefreshResponseSchema,OwnerLoginSchema,RecentFiveSchema,Steam32Schema,TournamentTeamPreparationSchema} from '@dota/contracts';
 export const OwnerPermissionErrorSchema=z.object({error:z.object({code:z.literal('OWNER_REQUIRED')})});
 export const AccountAccessSchema=z.object({role:z.enum(['owner','user']),canManageLineups:z.boolean()}).strict();
 export const TemplateLineupSchema=z.array(z.object({playerId:CatalogIdSchema,rolePos:z.number().int().min(1).max(5)}).strict()).length(5)
@@ -10,7 +10,18 @@ export type LineupTemplateScope=z.infer<typeof LineupTemplateScopeSchema>;
 export const AutomaticLineupSchema=z.object({teamId:CatalogIdSchema,lineup:TemplateLineupSchema,
  source:z.literal('pro_maps'),mapCount:z.number().int().min(3).max(20),recordedAt:z.iso.datetime(),expiresAt:z.iso.datetime()}).strict();
 export type AutomaticLineup=z.infer<typeof AutomaticLineupSchema>;
+export const SteamProgressSchema=z.discriminatedUnion('status',[
+ z.object({status:z.literal('unavailable')}).strict(),
+ z.object({status:z.literal('ready'),asOf:z.iso.datetime(),
+  pause:z.object({reason:z.enum(['day','month','provider']),until:z.iso.datetime()}).strict().nullable(),
+  accounts:z.array(z.object({accountId:Steam32Schema,
+   state:z.enum(['queued','checking','retry','refresh','matched','no_match']),at:z.iso.datetime().nullable()
+  }).strict()).min(1).max(15).refine(rows=>new Set(rows.map(r=>r.accountId)).size===rows.length)
+ }).strict()
+]);
+export type SteamProgress=z.infer<typeof SteamProgressSchema>;
 export const TournamentTeamRolesPreparationSchema=TournamentTeamPreparationSchema.extend({
+ steamProgress:SteamProgressSchema.optional(),
  recentFives:z.array(RecentFiveSchema).max(3).optional(),recentFivesUnavailable:z.literal(true).optional(),
  generalRoleRevision:z.number().int().nonnegative().optional(),
  roleReadiness:z.enum(['confirmed','automatic','not_confirmed','lineup_changed','unavailable']).optional(),

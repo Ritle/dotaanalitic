@@ -4,12 +4,13 @@
 
 Выпуск от 23 декабря 2026 года в /opt/dota-steam-aliases/current.
 После сборки проекта выполните `node tools/preparation/vps/steam-aliases/pack.mjs`.
-Архив содержит только collect.mjs, install.sql, два файла systemd и SHA256SUMS
+Архив содержит collect.mjs, install.sql, progress.sql, два файла systemd и SHA256SUMS
 из .tools/steam-aliases-release. Перед установкой проверьте контрольные
 суммы, владельца root и отсутствие прав записи у службы. Подготовьте закрытый
 дамп PostgreSQL. Восстановите его в отдельную базу prep_trial_ с 16 строчными
-шестнадцатеричными знаками, ограничьте CONNECT и установите install.sql
-от postgres один раз на копии. Нужны представления турнирных карт,
+шестнадцатеричными знаками и ограничьте CONNECT. Для первой установки
+примените install.sql, затем progress.sql от postgres по одному разу.
+При переходе с a0c2d8e4 требуется только progress.sql. Нужны представления турнирных карт,
 recent_leagues, подготовки и связей аккаунтов. Проверьте копию из каталога
 выпуска без обращения к Steam.
 
@@ -21,20 +22,33 @@ runuser -u dota-history-fill -- /opt/dota-dl30-runtime/bin/node collect.mjs "$tr
 ссылку current и обе единицы systemd из проверенного пакета. Выполните
 daemon-reload, один запуск службы и проверьте результат перед включением
 таймера. Путь поиска PostgreSQL у процесса ограничен steam_aliases.
-Оператору выдан SELECT на available. В самой службе нет команд записи
+Оператору выдан SELECT на available и progress. В самой службе нет команд записи
 подтверждений. Таймер карт работает отдельно.
 
 ```sh
 set -eu
 cd /opt/dota-steam-aliases/current
-test "$(pwd -P)" = /opt/dota-steam-aliases/a0c2d8e4370796c7d2171221b324159e1bbdda19b294ed77a4acc8606ad1ce9a
-echo '5e332ce41a33bede87cf5a196f5e9e83639e9aa54d132270d050b4ab543b23fb  SHA256SUMS' | sha256sum --strict -c -
+test "$(pwd -P)" = /opt/dota-steam-aliases/34e46a3bebbdf8b69f1ba23bdf4ab821e9f8c278deb7012568a50d8a1861ff1f
+echo '2fdea3f9c8a1136553a21e0f9100280c0ce156ecdbce29c6663990447d37b9bb  SHA256SUMS' | sha256sum --strict -c -
 sha256sum --strict -c SHA256SUMS
 systemctl is-active dota-steam-aliases.timer
 systemctl show -p Result dota-steam-aliases.service
 journalctl -u dota-steam-aliases.service -n 16 --no-pager -o cat
 runuser -u postgres -- psql -X -d dota_operations_stage -c 'SELECT day_used,month_used,blocked_until FROM steam_aliases.provider_quotas'
+runuser -u postgres -- psql -X -d dota_operations_stage -c 'SELECT state,count(DISTINCT account_id),bool_and(fresh) FROM steam_aliases.progress GROUP BY state'
 ```
+
+Для обновления 34e46a3b подтверждены восстановление копии и права ролей.
+Служба и расписание systemd не изменялись. Закрытая копия до обновления
+лежит в /root/dota-steam-aliases-before-34e46a3bebbdf8b6/operations.dump,
+SHA-256 `57bb9bf73ae9e74d9a2c8e811acbbadcfe190b9aa7b64c1109ee6c8d9d2a411d`.
+Для возврата на a0c2d8e4 остановите таймер, дождитесь завершения службы,
+сверьте каталог из файла previous в том же каталоге резервной копии и его
+SHA256SUMS. Переименуйте представление steam_aliases.progress в
+progress_disabled, верните current на предыдущий выпуск и запустите
+таймер. Дополнительные поля таблицы совместимы со старым сборщиком.
+При возврате на 34e46a3b верните исходное имя представления после
+первого успешного цикла нового сборщика.
 
 Поле due показывает доступные сейчас задания. Отложенные повторы туда
 не входят. Статус limited означает паузу по квоте, retry — повтор для ID,

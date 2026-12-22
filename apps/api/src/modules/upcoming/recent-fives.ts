@@ -3,6 +3,7 @@ import {RecentFiveSchema,RecentLeagueListSchema,TournamentReviewListSchema,type 
 import {configuredScheduleAuthority,PlayerCatalogueRepository,sql,withScheduleAuthority,type Db} from '@dota/db';
 import {catalogueMapOrganizations,cataloguePlayerDirectory,catalogueProfileCandidate,CatalogueObservationSchema,discoveryQuery} from '@dota/ingestion';
 import type {SteamAliasClient} from '@dota/ingestion';
+import {SteamProgressSchema,type SteamProgress} from '../catalog/lineup-templates-contract.js';
 
 type Row={body:string;digest:string;league_id:string;checked:Date};
 export function parseReviewList(r:Row,tournamentId:string){
@@ -155,6 +156,29 @@ export async function fillProfileNames(fives:RecentFive[],cached:Map<string,unkn
 }
 
 export const steamNameKey=(text:string)=>text.normalize('NFKC').trim().toLowerCase();
+export function steamScope(stage:string,team:{providerTeamId:string;name:string|null;players:{providerPlayerId:string;name:string|null}[]}){
+ const players=team.players.map(p=>[p.providerPlayerId,steamNameKey(p.name??'')] as const)
+  .sort(([a],[b])=>a<b?-1:a>b?1:0);
+ return createHash('sha256').update(JSON.stringify([stage,team.providerTeamId,teamLabel(team.name),players])).digest('hex');
+}
+
+type ProgressRow={account_id:string;state:string;at_time:Date|null;as_of:Date;fresh:boolean;
+ pause:string|null;until_at:Date|null};
+export async function sharedSteamProgress(remote:Db,scope:string,ids:string[]):Promise<SteamProgress|undefined>{
+ if(!ids.length)return undefined;
+ try{
+  const [view]=(await sql<{enabled:boolean}>`SELECT to_regclass('steam_aliases.progress') IS NOT NULL AS enabled`.execute(remote)).rows;
+  if(!view?.enabled)return undefined;
+  const {rows}=await sql<ProgressRow>`SELECT account_id,state,at_time,as_of,fresh,pause,until_at
+   FROM steam_aliases.progress WHERE scope=${scope} AND account_id=ANY(${ids}::text[]) ORDER BY account_id`.execute(remote);
+  const first=rows[0];
+  if(!first)return undefined;
+  if(!first.fresh)return {status:'unavailable'};
+  return SteamProgressSchema.parse({status:'ready',asOf:first.as_of.toISOString(),
+   pause:first.pause?{reason:first.pause,until:first.until_at?.toISOString()}:null,
+   accounts:rows.map(r=>({accountId:r.account_id,state:r.state,at:r.at_time?.toISOString()??null}))});
+ }catch{return {status:'unavailable'};}
+}
 export const steamMatchDigest=(id:string,name:string)=>createHash('sha256')
  .update(JSON.stringify([id,steamNameKey(name)])).digest('hex');
 
@@ -211,19 +235,20 @@ export async function addSteamAliases(fives:RecentFive[],roster:(string|null)[],
 }
 
 export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLookup,linked:ReadonlySet<string>=new Set(),
- roster:(string|null)[]=[],fallback?:Pick<SteamAliasClient,'lookup'>){
+ roster:(string|null)[]=[],fallback?:Pick<SteamAliasClient,'lookup'>,scope?:string){
  const url=configuredScheduleAuthority(db);
  if(!url||!name||!teamLabel(name))return {};
  try{
   const now=new Date().toISOString();
   // Filter on the authority before transferring bodies. Recheck labels and every
   // receipt locally. A miss never authorizes a provider refresh.
-  const {groups,warnings,ids,steam}=await withScheduleAuthority(url,async remote=>{
+  const {groups,warnings,ids,steam,steamProgress}=await withScheduleAuthority(url,async remote=>{
    const {lists,...warnings}=await readRecentLists(remote,name,now);
    const groups=recentGroups(lists,name,now);
    const ids=[...new Set(groups.flatMap(g=>g[0]!.side.players!.map(p=>p.accountId)))];
    const steam=ids.length&&roster.length?await sharedSteamLookup(remote,ids,roster,now):undefined;
-   return {groups,warnings,ids,steam};
+   const steamProgress=scope&&steam?await sharedSteamProgress(remote,scope,ids.filter(id=>!linked.has(id))):undefined;
+   return {groups,warnings,ids,steam,steamProgress};
   });
   if(!groups.length)return warnings;
   const keys=['registry',...ids.map(id=>'player:'+id),...groups.flatMap(g=>g.slice(0,10).map(h=>'map:'+h.map.mapId))];
@@ -251,6 +276,6 @@ export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLook
   const fives=groups.map(g=>recentFive(g,now,details,labels));
   const named=await fillProfileNames(fives,profiles,blocked,lookup);
   const client=steam??fallback;
-  return {...warnings,recentFives:client?await addSteamAliases(named,roster,linked,client):named};
+  return {...warnings,steamProgress,recentFives:client?await addSteamAliases(named,roster,linked,client):named};
  }catch{return {recentFivesUnavailable:true as const};}
 }
