@@ -178,7 +178,7 @@ export async function reviewFiles(leagueId,leagueKey,editionId,fixtures,folder,c
     await client.getCurrentLeagueMap(leagueId,mapId),leagueId,mapId))});
 }
 
-if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
+if(process.argv[1]?.endsWith('valve-review.mjs')&&pathToFileURL(process.argv[1]).href===import.meta.url){
  const [leagueId,leagueKey,editionId,path,folder,mode]=process.argv.slice(2);
  try{
   assert(process.argv.length===7||process.argv.length===8&&mode==='--capture','invalid_arguments');
