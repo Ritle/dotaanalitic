@@ -4,7 +4,7 @@ import {randomBytes} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import {createDatabase,sql} from '../../../../packages/db/dist/index.js';
 import {OpenDotaClient} from '../../../../packages/ingestion/dist/index.js';
-import {collect,resolveStages,project,seasonFilter} from './cycle.mjs';
+import {collect,resolveStages,project,seasonFilter,discoverStages} from './cycle.mjs';
 
 const stage={stage:'71',league:'Test League',edition:'#4 2026'};
 const league={leagueid:'900',name:'Test League #4',tier:'professional'};
@@ -77,6 +77,58 @@ test('single request projects only complete sides, without results, and rejects 
  assert.throws(()=>mock([]).getTournamentMapRosters('900',["123')"],now.toISOString()));
 });
 
+const alternate={...league,name:'Different branding',leagueid:'990'};
+function schedule(at){
+ const teams=['A','B','C','D'];
+ return [[0,1],[1,2],[2,3],[3,0]].map(([i,j],k)=>({...fixture,fixture:String(10+k),
+  scheduled:new Date(at-k*86400000).toISOString(),fetched_at:new Date(at-5*86400000),
+  first_name:teams[i],first_id:String(11+i),second_name:teams[j],second_id:String(11+j)}));
+}
+const pairRow=f=>({match_id:f.fixture,leagueid:alternate.leagueid,league_name:alternate.name,tier:alternate.tier,
+ start_time:Math.floor(Date.parse(f.scheduled)/1000),radiant_name:f.second_name,dire_name:f.first_name,
+ radiant_team_id:f.second_id,dire_team_id:f.first_id});
+test('pair discovery requires a unique professional league, independent pairs and an unambiguous time window',()=>{
+ const games=schedule(Date.parse(fixture.scheduled)),rows=games.map(pairRow);
+ const lookup=(r,fixtures=games,entries=[alternate],stages=[season])=>{
+  const missing=[],direct=resolveStages(stages,entries,when,missing);
+  return discoverStages(missing,entries,fixtures,when,{rows:r,fromAt:'2026-12-15T00:00:00Z'},direct);
+ };
+ assert.equal(lookup(rows)[0].series,4);
+ assert.deepEqual(lookup(rows.slice(0,2)),[]);
+ assert.deepEqual(lookup(rows.map(r=>({...r,radiant_team_id:r.radiant_team_id==='14'?'12':r.radiant_team_id,
+  dire_team_id:r.dire_team_id==='14'?'12':r.dire_team_id}))),[]);
+ const sameDay=games.map((g,i)=>({...g,scheduled:new Date(Date.parse(fixture.scheduled)-i*3600000).toISOString()}));
+ assert.deepEqual(lookup(sameDay.map(pairRow),sameDay),[]);
+ const repeated=games.map(g=>({...g,first_name:'A',second_name:'B',first_id:'11',second_id:'12'}));
+ assert.deepEqual(lookup(repeated.map(pairRow),repeated),[]);
+ const sparse=[...games,...games.slice(0,3).map((g,i)=>({...g,fixture:String(200+i),second_name:'Other',second_id:'333'}))];
+ assert.deepEqual(lookup(rows.slice(0,3),sparse),[]);
+ assert.deepEqual(lookup(rows.map((r,i)=>i? r:{...r,leagueid:'997'})),[]);
+ assert.deepEqual(lookup(rows,games,[{...alternate,tier:'excluded'}]),[]);
+ assert.deepEqual(lookup(rows,games,[alternate,annual]),[]);
+ assert.deepEqual(lookup(rows,games,[alternate,{...annual,tier:'excluded'}]),[]);
+ assert.deepEqual(lookup(rows,games,[alternate,annual,{...annual,leagueid:'910'}]),[]);
+ const overlap={...games[0],fixture:'55',league_key:'21',edition_id:'333'};
+ assert.deepEqual([...lookup(rows,[...games,overlap])[0].allowed.keys()],['11','12','13']);
+ const overflow=[...rows,...['101','102','103'].map(match_id=>({...rows[0],match_id}))];
+ assert.deepEqual([...lookup(overflow)[0].allowed.keys()],['11','12','13']);
+ const other={...season,stage:'72',edition_id:'200',edition:'Season 5 2026'};
+ const later=games.map(g=>({...g,...other,scheduled:new Date(Date.parse(g.scheduled)-6*3600000).toISOString()}));
+ assert.deepEqual(lookup([...rows,...later.map((g,i)=>({...pairRow(g),match_id:String(88+i)}))],
+  [...games,...later],[alternate],[season,other]),[]);
+});
+test('bounded pair index rejects duplicate IDs, truncated sets, invalid sides and unrequested player rows',async()=>{
+ const row=pairRow(fixture),calls=[];
+ const read=items=>mock(items,calls).getTournamentPairIndex(fixture.fetched_at.toISOString(),when.toISOString());
+ await read([row]);
+ assert.doesNotMatch(new URL(calls[0]).searchParams.get('sql'),/account_id|radiant_win|player_matches|kills|score/);
+ for(const rows of [[row,row],[{...row,dire_team_id:row.radiant_team_id}],
+    Array.from({length:1001},(_,i)=>({...row,match_id:String(20+i)}))])
+  await assert.rejects(read(rows),{code:'source_schema_invalid'});
+ assert.throws(()=>mock([]).getTournamentPairIndex('2026-12-01T00:00:00Z',when.toISOString()));
+ await assert.rejects(mock(slots).getTournamentMapRosters('900',[],now.toISOString(),undefined,['999']),{code:'source_schema_invalid'});
+});
+
 test('one cache per league, repeat suppression, failed refresh, expiry and stage isolation',async()=>{
  const base=process.env.DATABASE_URL;assert(base);
  const name='prep_trial_'+randomBytes(8).toString('hex'),url=new URL(base);url.pathname='/'+name;
@@ -96,6 +148,8 @@ test('one cache per league, repeat suppression, failed refresh, expiry and stage
   await sql.raw(ddl.slice(ddl.indexOf('CREATE SCHEMA'),ddl.indexOf('GRANT USAGE'))).execute(db);
   const upgrade=await readFile(new URL('season.sql',import.meta.url),'utf8');
   await sql.raw(upgrade.slice(upgrade.indexOf('ALTER TABLE'),upgrade.indexOf('GRANT SELECT'))).execute(db);
+  const pairs=await readFile(new URL('pairs.sql',import.meta.url),'utf8');
+  await sql.raw(pairs.slice(pairs.indexOf('ALTER TABLE'),pairs.lastIndexOf('DO $$'))).execute(db);
   const calls=[];
   assert.equal((await collect(db,mock(slots,calls))).maps,1);
   assert.equal((await collect(db,mock([],calls))).status,'idle');
@@ -161,6 +215,35 @@ test('one cache per league, repeat suppression, failed refresh, expiry and stage
   await sql`UPDATE schedule_feed.pages SET fetched_at=now()`.execute(db);
   assert.equal((await collect(db,mock(slots,calls))).status,'awaiting_fixtures');
   assert.deepEqual(await read(),[]);
+  const games=schedule(start_time*1000),rows=games.map(pairRow);
+  const event={data:games.map(g=>({...next.data[0],providerMatchId:g.fixture,scheduledAt:g.scheduled,
+    opponents:[{name:g.first_name,providerTeamId:g.first_id},{name:g.second_name,providerTeamId:g.second_id}]}))};
+  await sql`UPDATE schedule_feed.pages SET snapshot_text=${JSON.stringify(event)},fetched_at=now()-interval '6 days'`.execute(db);
+  await sql`DELETE FROM tournament_maps.directory`.execute(db);
+  const requests=[];
+  const client=()=>new OpenDotaClient({maxRequests:2,attempts:1},{sleep:async()=>{},fetch:async url=>{
+   const query=url.searchParams.get('sql');
+   requests.push(query);
+   if(!query)return Response.json([alternate]);
+   const records=query.includes('player_matches')?rows.flatMap(r=>slots.map(p=>({
+    ...p,match_id:r.match_id,leagueid:r.leagueid,start_time:r.start_time,radiant_team_id:r.radiant_team_id,
+    dire_team_id:r.dire_team_id,radiant_name:r.radiant_name,dire_name:r.dire_name}))):rows;
+   return Response.json({rows:records,rowCount:records.length,err:null});
+  }});
+  assert.equal((await collect(db,client())).status,'indexed');
+  assert.equal(requests.length,2);
+  assert.equal((await collect(db,client())).maps,4);
+  assert.match(requests[2],/match_id IN \(10,11,12,13\)/);
+  assert.deepEqual(await read(),['71']);
+  event.data.pop();
+  await sql`UPDATE schedule_feed.pages SET snapshot_text=${JSON.stringify(event)}`.execute(db);
+  assert.equal((await collect(db,client())).status,'idle');
+  assert.deepEqual(await read(),[]);
+  assert.equal(requests.length,3);
+  await sql`UPDATE tournament_maps.directory SET pair_index=NULL`.execute(db);
+  assert.equal((await collect(db,mock(null))).reason,'pair_index_unavailable');
+  assert.equal((await collect(db,client())).pairIndex,'deferred');
+  assert.equal(requests.length,3);
  }finally{
   if(db){await db.destroy();await sql`DROP DATABASE ${sql.id(name)}`.execute(admin);}
   await admin.destroy();

@@ -10,7 +10,7 @@ const hour=3600000;
 
 const validId=value=>typeof value==='string'&&/^[1-9]\d{0,18}$/.test(value);
 // A yearly title is only a discovery hint. It requires a separate schedule check below.
-export function resolveStages(stages,entries,now){
+export function resolveStages(stages,entries,now,unmatched=[]){
  const found=[];
  for(const {stage,league,edition,league_key,edition_id} of stages){
   if(stages.filter(s=>s.stage===stage).length!==1)continue;
@@ -24,6 +24,7 @@ export function resolveStages(stages,entries,now){
   if(!options.length&&year&&validId(league_key)&&validId(edition_id)){
    options=entries.filter(l=>l.name&&normalize(l.name)===normalize(league+' '+year));
    seasonId=league_key+'/'+edition_id;
+   if(!options.length)unmatched.push({stage,league,edition,seasonId,league_key});
   }
   if(options.length!==1||options[0].tier!=='professional'||options[0].name.length>256)continue;
   found.push({stage,league,edition,id:options[0].leagueid,name:options[0].name,seasonId,league_key});
@@ -40,7 +41,7 @@ export function seasonFilter(league,fixtures,now){
  for(const f of fixtures){
   const start=Date.parse(f.scheduled);
   if(![f.fixture,f.league_key,f.edition_id,f.first_id,f.second_id].every(validId)||
-     f.league_key!==league.league_key||f.first_id===f.second_id||!['1','3','5'].includes(f.format)||
+     f.first_id===f.second_id||!['1','3','5'].includes(f.format)||
      !(f.fetched_at<start&&start<=+now&&start>=+now-31*24*hour))continue;
   const a=teamKey(f.first_name),b=teamKey(f.second_name),pair=pairKey(a,b);
   if(!pair)continue;
@@ -49,13 +50,14 @@ export function seasonFilter(league,fixtures,now){
    if(!ids.has(key))ids.set(key,new Set());
    ids.get(key).add(id);
   }
-  games.push({pair,a,b,target,seenAt:+f.fetched_at,earliest:start-hour/2,latest:start+Number(f.format)*90*60000,limit:Number(f.format)});
+  games.push({pair,a,b,teamIds:[f.first_id,f.second_id],target,day:new Date(start).toISOString().slice(0,10),seenAt:+f.fetched_at,
+   earliest:start-hour/2,latest:start+Number(f.format)*90*60000,limit:Number(f.format)});
  }
  const usable=g=>g.target&&ids.get(g.a).size===1&&ids.get(g.b).size===1;
  const eligible=games.filter(usable);
  if(!eligible.length)return null;
  const fromAt=new Date(Math.min(...eligible.map(g=>g.earliest))).toISOString();
- return {fromAt,select(maps){
+ return {fromAt,eligible,select(maps,onGroup){
   const grouped=new Map(),teams=new Map();
   for(const map of maps){
    const [a,b]=map.sides.map(s=>teamKey(s.name)),at=Date.parse(map.startedAt);
@@ -71,9 +73,85 @@ export function seasonFilter(league,fixtures,now){
     teams.get(name).add(side.externalTeamId);
    }
   }
-  return [...grouped].flatMap(([g,rows])=>rows.length<=g.limit&&
-   teams.get(g.a).size===1&&teams.get(g.b).size===1?rows:[]);
+  return [...grouped].flatMap(([g,rows])=>{
+   if(rows.length>g.limit||teams.get(g.a).size!==1||teams.get(g.b).size!==1)return [];
+   if(onGroup&&!onGroup(g))return [];
+   return rows;
+  });
  }};
+}
+
+// Only infer a tournament lookup. Never turn a team-name match into an account or organization link.
+function pairCandidates(unmatched,fixtures,now,fromAt){
+ const result=[];
+ for(const event of unmatched){
+  const filter=seasonFilter(event,fixtures,now);
+  if(!filter)continue;
+  const games=filter.eligible.filter(g=>g.earliest>=Date.parse(fromAt));
+  if(sufficient(games))result.push({event,filter,games});
+ }
+ return result;
+}
+function sufficient(games){
+ const names=new Set(games.flatMap(g=>[g.a,g.b]));
+ return new Set(games.map(g=>g.pair)).size>=3&&new Set(games.map(g=>g.day)).size>=2&&
+  names.size>=4&&new Set(games.flatMap(g=>g.teamIds)).size===names.size;
+}
+export function discoverStages(unmatched,directory,fixtures,now,index,direct){
+ const maps=index.rows.map(r=>({
+  mapId:r.match_id,startedAt:new Date(r.start_time*1000).toISOString(),id:r.leagueid,name:r.league_name,tier:r.tier,
+  sides:['radiant','dire'].map(s=>({externalTeamId:r[s+'_team_id'],name:r[s+'_name']}))
+ }));
+ const result=[];
+ for(const {event,filter,games} of pairCandidates(unmatched,fixtures,now,index.fromAt)){
+  const hits=[];
+  // Count every indexed map before requesting any page of players. A missing
+  // account or pagination must not turn four maps into an admissible BO3.
+  const accepted=filter.select(maps,g=>{
+   if(!games.includes(g))return false;
+   hits.push(g);
+   return true;
+  });
+  if(!sufficient(hits)||hits.length*2<games.length)continue;
+  if(new Set(accepted.flatMap(m=>m.sides.map(s=>s.externalTeamId))).size!==new Set(hits.flatMap(g=>g.teamIds)).size)continue;
+  const id=accepted[0].id;
+  const options=directory.filter(l=>l.leagueid===id);
+  if(options.length!==1||direct.some(s=>s.id===id))continue;
+  const [{name,tier}]=options;
+  if(!name||tier!=='professional'||accepted.some(m=>m.id!==id||m.name!==name||m.tier!==tier))continue;
+  const allowed=new Map(accepted.sort((a,b)=>b.startedAt.localeCompare(a.startedAt)||b.mapId.localeCompare(a.mapId))
+   .slice(0,100).map(m=>[m.mapId,m]));
+  result.push({...event,id,name,allowed,series:hits.length});
+ }
+ return result.filter(a=>result.every(b=>a.id!==b.id||a.seasonId===b.seasonId));
+}
+
+function consistent(allowed,map){
+ const row=allowed.get(map.mapId);
+ return row?.startedAt===map.startedAt&&map.sides.every((s,i)=>s.externalTeamId===row.sides[i].externalTeamId&&
+  teamKey(s.name)===teamKey(row.sides[i].name));
+}
+
+async function lookupPairs(tx,client,now,unmatched,directory,direct){
+ if(!unmatched.length)return {found:[]};
+ const fixtures=(await sql`SELECT * FROM tournament_maps.fixtures`.execute(tx)).rows;
+ const fromAt=new Date(+now-10*24*hour).toISOString();
+ if(!pairCandidates(unmatched,fixtures,now,fromAt).length)return {found:[]};
+ let index=(await sql`SELECT pair_index FROM tournament_maps.directory`.execute(tx)).rows[0].pair_index;
+ if(Date.parse(index?.retryAt)>+now)return {found:[],waiting:true};
+ if(!index||!(Date.parse(index.checkedAt)>+now-4*hour&&Date.parse(index.checkedAt)<=+now)){
+  try{
+   const {data,source,rawBody}=await client.getTournamentPairIndex(fromAt,now.toISOString());
+   assert(hash(rawBody)===source.payloadSha256);
+   index={fromAt,checkedAt:source.fetchedAt,sha256:source.payloadSha256,rows:data.rows};
+  }catch(e){
+   const delay=Math.max(90*60000,Number.isFinite(e.retryAfterMs)?e.retryAfterMs:0);
+   index={retryAt:new Date(Date.now()+delay).toISOString()};
+  }
+  await sql`UPDATE tournament_maps.directory SET pair_index=${JSON.stringify(index)}::jsonb`.execute(tx);
+  if(index.retryAt)return {found:[],failed:true};
+ }
+ return {found:discoverStages(unmatched,directory,fixtures,now,index,direct)};
 }
 
 export function project(observation,leagueId,known,cutoff){
@@ -119,16 +197,26 @@ export async function collect(db,client){
    await sql`INSERT INTO tournament_maps.directory(checked,entries) VALUES(now(),${JSON.stringify(directory)}::jsonb)
     ON CONFLICT(singleton) DO UPDATE SET checked=excluded.checked,entries=excluded.entries`.execute(tx);
   }
-  const matches=resolveStages(stages,directory,now);
-  for(const s of matches)await sql`INSERT INTO tournament_maps.selection(stage,league,edition,league_id,season_id)
-   VALUES(${s.stage},${s.league},${s.edition},${s.id},${s.seasonId})`.execute(tx);
-  const summary={stages:stages.length,matched:matches.length,leagues:new Set(matches.map(s=>s.id)).size};
+  const unmatched=[];
+  const direct=resolveStages(stages,directory,now,unmatched);
+  const {found:discovered,failed,waiting}=await lookupPairs(tx,client,now,unmatched,directory,direct);
+  const matches=[...direct,...discovered];
+  for(const s of matches)await sql`INSERT INTO tournament_maps.selection(stage,league,edition,league_id,season_id,allowed_ids)
+   VALUES(${s.stage},${s.league},${s.edition},${s.id},${s.seasonId},${s.allowed?[...s.allowed.keys()]:null})`.execute(tx);
+  const summary={stages:stages.length,matched:matches.length,leagues:new Set(matches.map(s=>s.id)).size,
+   discovered:discovered.map(s=>({stage:s.stage,league:s.id,series:s.series,maps:s.allowed.size}))};
+  if(failed)return {status:'deferred',reason:'pair_index_unavailable',...summary};
+  if(waiting)summary.pairIndex='deferred';
+  if(client.requestsUsed>=2)return {status:'indexed',...summary,requests:client.requestsUsed};
   // Rotate across events. A fresh event must not occupy the entire shared quota.
   const due=(await sql`SELECT DISTINCT s.league_id::text id,c.checked,c.body,c.digest
    FROM tournament_maps.selection s LEFT JOIN tournament_maps.cache c
    ON c.league_id=s.league_id AND c.season_id IS NOT DISTINCT FROM s.season_id
    LEFT JOIN tournament_maps.retry r ON r.league_id=s.league_id
    WHERE (c.checked IS NULL OR c.checked<=now()-interval '55 minutes') AND (r.after_at IS NULL OR r.after_at<=now())
+   AND (s.allowed_ids IS NULL OR c.checked IS NULL OR c.checked<=now()-interval '4 hours'
+     OR NOT (s.allowed_ids @> ARRAY(SELECT m->>'mapId' FROM jsonb_array_elements(c.body::jsonb->'maps') m)
+      AND s.allowed_ids <@ ARRAY(SELECT m->>'mapId' FROM jsonb_array_elements(c.body::jsonb->'maps') m)))
    ORDER BY c.checked NULLS FIRST,id LIMIT 1`.execute(tx)).rows[0];
   if(!due)return {status:'idle',...summary};
   const league=matches.find(s=>s.id===due.id);
@@ -152,15 +240,17 @@ export async function collect(db,client){
   let observation,scanned=0;
   const added=[];
   try{
-   observation=await client.getTournamentMapRosters(league.id,known,now.toISOString(),filter?.fromAt);
+   const allowed=league.allowed?[...league.allowed.keys()]:undefined;
+   observation=await client.getTournamentMapRosters(league.id,known,now.toISOString(),filter?.fromAt,allowed);
    const first=project(observation,league.id,known,now);
    scanned=first.scanned;
    added.push(...first.maps);
    // Complete a full first page only if the directory was already cached.
    // Exclude every scanned ID, including any rows with a hidden account.
-   if(filter&&first.scanned===50&&known.length<=50&&client.requestsUsed===1){
+   if(filter&&first.scanned===50&&known.length<=50&&client.requestsUsed===1&&
+      (!allowed||allowed.some(id=>!known.includes(id)&&!first.maps.some(m=>m.mapId===id)))){
     const seen=[...new Set([...known,...observation.data.rows.map(r=>r.match_id)])];
-    const next=await client.getTournamentMapRosters(league.id,seen,now.toISOString(),filter.fromAt);
+    const next=await client.getTournamentMapRosters(league.id,seen,now.toISOString(),filter.fromAt,allowed);
     const second=project(next,league.id,seen,now);
     scanned+=second.scanned;
     added.push(...second.maps);
@@ -175,7 +265,7 @@ export async function collect(db,client){
   }
   const byId=new Map(previous.map(m=>[m.mapId,m]));
   for(const m of added)byId.set(m.mapId,m);
-  const candidates=[...byId.values()];
+  const candidates=[...byId.values()].filter(m=>!league.allowed||consistent(league.allowed,m));
   const maps=(filter?filter.select(candidates):candidates)
     .sort((a,b)=>b.startedAt.localeCompare(a.startedAt)||b.mapId.localeCompare(a.mapId)).slice(0,100);
   const checkedAt=observation.source.fetchedAt;
