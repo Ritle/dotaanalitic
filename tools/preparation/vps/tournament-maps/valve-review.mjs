@@ -6,7 +6,7 @@ import {gunzipSync} from 'node:zlib';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createRequire} from 'node:module';
-import {MapSteam32Schema,PlayerSlotSchema} from '../../../../packages/contracts/dist/index.js';
+import {MapSteam32Schema,PlayerSlotSchema,ValveRosterListSchema} from '../../../../packages/contracts/dist/index.js';
 import {leagueMapOriginal,leagueRosterOriginal,verifyValveMapParticipants} from '../../../../packages/ingestion/dist/valve/league-lineup-evidence.js';
 import {ArchiveEvidenceClient} from '../../../../packages/ingestion/dist/valve/archive-client.js';
 import {seasonFilter} from './cycle.mjs';
@@ -128,6 +128,36 @@ export async function reviewValveEdition(input){
   eligibleFixtures:filter.eligible.length,gridSeries:games.length,gridMaps:ids.length,
   matchedFixtures:matches.length,matchedMaps:accepted.size,matches,
   excluded:maps.filter(m=>!accepted.has(m)).map(m=>m.mapId)};
+}
+
+// Only the private editor needs the ten account IDs. Never put this projection
+// in the public report, the OpenDota cache or a player's pro history.
+export async function valveRosterList(input,stage){
+ const tournamentId=id.parse(stage.stage);
+ assert(stage.league_key===input.leagueKey&&stage.edition_id===input.editionId,'wrong_stage_season');
+ const proofs=new Map();
+ const report=await reviewValveEdition({...input,readMap:async mapId=>{
+  const proof=receipt.parse(await input.readMap(mapId));
+  proofs.set(mapId,proof);
+  return proof;
+ }});
+ const target=input.fixtures.find(f=>f.league_key===input.leagueKey&&f.edition_id===input.editionId);
+ assert(stage.league===target.league&&stage.edition===target.edition,'wrong_stage_title');
+ if(!report.matchedMaps)return null;
+ const maps=report.matches.flatMap(({fixture,maps})=>maps.map(m=>{
+  const proof=proofs.get(m.mapId);
+  const heroes=new Map(proof.heroes);
+  return {mapId:m.mapId,status:'ready',startedAt:m.startedAt,
+   source:{provider:'valve',scope:report.scope,leagueId:report.leagueId,fixtureId:fixture,
+    seriesId:m.seriesId,fetchedAt:m.fetchedAt,payloadSha256:m.payloadSha256},
+   sides:m.sides.map((s,i)=>({...s,side:i===0?'radiant':'dire',
+    players:proof.players.filter(p=>p.teamNumber===i).sort((a,b)=>a.playerSlot-b.playerSlot)
+     .map(p=>({accountId:p.accountId,heroId:String(heroes.get(p.playerSlot)),name:null,persona:null}))}))};
+ })).sort((a,b)=>b.startedAt.localeCompare(a.startedAt)||b.mapId.localeCompare(a.mapId));
+ const {fetchedAt,payloadSha256}=report.source;
+ const checkedAt=[fetchedAt,...maps.map(m=>m.source.fetchedAt)].sort().at(-1);
+ return ValveRosterListSchema.parse({tournamentId,leagueId:report.leagueId,
+  leagueName:target.league+' · '+target.edition,checkedAt,grid:{fetchedAt,payloadSha256},maps});
 }
 
 // Default to offline replay. Resume a bounded capture from the first absent file.

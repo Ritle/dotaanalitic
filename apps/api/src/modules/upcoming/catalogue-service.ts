@@ -1,6 +1,6 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {configuredScheduleAuthority,withScheduleAuthority} from '@dota/db';
-import {rosterOverlaps,TournamentMapListSchema,type TournamentMapOrganizations} from '@dota/contracts';
+import {rosterOverlaps,TournamentReviewListSchema,type TournamentReviewMap} from '@dota/contracts';
 import {sql,IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db,type HistoryTeam} from '@dota/db';
 import {cataloguePlayerDirectory,catalogueDirectoryCandidates,catalogueTeamCandidate,catalogueMapOrganizations,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews,CatalogueObservationSchema,createProviderRuntime,
  OpenDotaTeamDirectoryClient,OpenDotaPlayerSearchClient,discoveryKey,discoveryQuery,discoveryCandidates,rankPlayerCandidatesByHistory,PostgresProviderBudget,type CatalogueObservation} from '@dota/ingestion';
@@ -21,6 +21,19 @@ import type {RosterCatalogueBinding} from '@dota/contracts';
 export type CatalogueProvider=(key:string,query?:string)=>Promise<unknown>;
 type TournamentTeam={tournamentId:string;teamId:string};
 type Scope=string|TournamentTeam;
+export async function readTournamentReviewList(db:Db,tournamentId:string){
+ const rows=(await sql<{body:string;digest:string;league_id:string;checked:Date}>
+  `SELECT body,digest,league_id,checked FROM tournament_maps.available WHERE stage=${tournamentId} LIMIT 2`.execute(db)).rows;
+ const [r]=rows;
+ if(!r)return null;
+ if(rows.length!==1||createHash('sha256').update(r.body).digest('hex')!==r.digest)throw Error('invalid_cache');
+ // OpenDota stores a shared league body. Valve lists are bound to an explicit stage.
+ const body=JSON.parse(r.body);
+ const list=TournamentReviewListSchema.parse({tournamentId,...body});
+ if(list.tournamentId!==tournamentId||('grid' in list&&body.tournamentId!==tournamentId)||
+    list.leagueId!==r.league_id||list.checkedAt!==r.checked.toISOString())throw Error('invalid_binding');
+ return list;
+}
 type ReviewRequest=RosterCatalogueApply&{review?:Omit<CombinedReview,'catalogue'>&{tournamentId:string}};
 type HistoryLink={providerPlayerId:string;accountId:string;localPlayerId:string};
 function linkedRosterAccounts(players:RosterCataloguePrepared['teams'][number]['players']){
@@ -378,7 +391,7 @@ export class RosterCatalogueService{
   await this.context(scope);
   return this.repository.resetHistoryOrganization(owner,scope.teamId,decisionId);
  }
- private async heroNames(maps:TournamentMapOrganizations[]){
+ private async heroNames(maps:TournamentReviewMap[]){
   const players=maps.flatMap(m=>m.sides.flatMap(s=>s.players??[]));
   const ids=[...new Set(players.flatMap(p=>p.heroId?[p.heroId]:[]))];
   if(!ids.length)return;
@@ -394,13 +407,8 @@ export class RosterCatalogueService{
   const url=configuredScheduleAuthority(this.db);
   if(!url)return {status:'not_found',list:null};
   try{
-   const rows=await withScheduleAuthority(url,async db=>(await sql<{body:string;digest:string;league_id:string;checked:Date}>
-    `SELECT body,digest,league_id,checked FROM tournament_maps.available WHERE stage=${scope.tournamentId} LIMIT 2`.execute(db)).rows);
-   const [r]=rows;
-   if(!r)return {status:'not_found',list:null};
-   if(rows.length!==1||createHash('sha256').update(r.body).digest('hex')!==r.digest)throw Error('invalid_cache');
-   const list=TournamentMapListSchema.parse({...JSON.parse(r.body),tournamentId:scope.tournamentId});
-   if(list.leagueId!==r.league_id||list.checkedAt!==r.checked.toISOString())throw Error('invalid_binding');
+   const list=await withScheduleAuthority(url,db=>readTournamentReviewList(db,scope.tournamentId));
+   if(!list)return {status:'not_found',list:null};
    await this.heroNames(list.maps);
    return {status:'ready',list};
   }catch{return {status:'unavailable',list:null};}

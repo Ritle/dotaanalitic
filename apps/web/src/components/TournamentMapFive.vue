@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import {computed,onBeforeUnmount,onMounted,ref,watch} from 'vue';
 import {CatalogIdSchema,RosterCatalogueSearchResultSchema,TournamentMapOrganizationsSchema,TournamentMapSuggestionsSchema,
- type RosterCatalogueCandidate,type TournamentMapOrganizations} from '@dota/contracts';
+ type RosterCatalogueCandidate,type TournamentReviewMap} from '@dota/contracts';
 import {ownerAuth} from '../auth';
 import {dateLabel,readCatalog} from '../catalog';
 import {completeAssignments,mapAssignments,tournamentChoices,type MapMember} from '../tournament-map-five';
 
 const props=defineProps<{path:string;members:MapMember[];registry:string|null;teamName:string|null}>();
 const emit=defineEmits<{cancel:[];apply:[accounts:Record<string,RosterCatalogueCandidate>,registry:string|null,mapId:string]}>();
-const mapId=ref(''),result=ref<TournamentMapOrganizations|null>(null);
+const mapId=ref(''),result=ref<TournamentReviewMap|null>(null);
+const cacheProvider=ref('OpenDota');
 const side=ref<'radiant'|'dire'>();
 const selected=ref<Record<string,string>>({});
 const busy=ref(''),error=ref('');
@@ -34,6 +35,7 @@ onMounted(async()=>{
   if(status==='unavailable')throw Error();
   if(!list||!list.maps.length){notice.value='Для турнира пока нет подходящих карт. Можно ввести ID вручную.';return;}
   if(!props.path.includes('/tournaments/'+list.tournamentId+'/'))throw Error();
+  cacheProvider.value=list.maps[0]!.source.provider==='valve'?'Valve':'OpenDota';
   cached.value=tournamentChoices(list,props.teamName);
   teamId.value=cached.value.suggested;
   if(!mapId.value&&!busy.value&&!result.value&&options.value[0])openChoice(options.value[0].map.mapId);
@@ -103,7 +105,7 @@ async function transfer(){
  <section aria-label="Подбор по карте" class="map-five">
   <p role="status">{{notice}}</p>
   <template v-if="cached">
-   <label>Команда в OpenDota
+   <label>Команда в {{cacheProvider}}
     <select v-model="teamId" :disabled="!!busy" @change="clearResult">
      <option value="">Выберите команду турнира</option>
      <option v-for="t in cached.teams" :key="t.id" :value="t.id">{{t.name}} · ID {{t.id}}</option>
@@ -127,7 +129,7 @@ async function transfer(){
    </template>
   </template>
   <div class="controls">
-   <label>ID завершённой карты
+   <label>ID завершённой карты в OpenDota
     <input v-model="mapId" inputmode="numeric" maxlength="19" :disabled="!!busy" @keydown.enter.prevent="lookup"/>
    </label>
    <button type="button" :disabled="!!busy||!validId" @click="lookup">Найти пятёрки</button>
@@ -137,7 +139,11 @@ async function transfer(){
   <p v-if="error" role="alert">{{error}}</p>
   <p v-if="result?.status==='incomplete'" role="status">Карта ещё не завершена или OpenDota пока не получила результат.</p>
   <template v-if="result?.status==='ready'">
-   <p><a :href="'https://www.opendota.com/matches/'+result.mapId" target="_blank" rel="noopener noreferrer">Карта {{result.mapId}}</a>
+   <template v-if="result.source.provider==='valve'">
+    <p>Карта {{result.mapId}} · {{dateLabel(result.startedAt)}} · Valve от {{dateLabel(result.source.fetchedAt)}}</p>
+    <p class="hint">Только для сверки состава. Карта не входит в pro-статистику. Сопоставьте неизвестные аккаунты с игроками заявки вручную.</p>
+   </template>
+   <p v-else><a :href="'https://www.opendota.com/matches/'+result.mapId" target="_blank" rel="noopener noreferrer">Карта {{result.mapId}}</a>
     · {{dateLabel(result.startedAt)}} · OpenDota от {{dateLabel(result.source.fetchedAt)}}</p>
    <p v-if="!mapId">Сторона {{side==='radiant'?'Radiant':'Dire'}} · {{team?.name}}. Сверьте состав с заявкой «{{teamName}}».</p>
    <p v-else>Выберите сторону{{teamName?' команды «'+teamName+'»':''}}. Проверьте дату и турнир по ссылке на карту.</p>
@@ -149,7 +155,7 @@ async function transfer(){
    <p v-if="result.sides.some(s=>!s.players)" class="hint">Для выбора стороны нужны пять разных открытых аккаунтов. При неполных данных попробуйте другую карту.</p>
    <template v-if="players.length">
     <p v-if="differs" role="alert">На этой стороне нет всех подтверждённых аккаунтов. Проверьте замены в заявке или выберите другую карту.</p>
-    <p v-else class="hint">Сверьте ники и героев. Подтверждённые аккаунты закреплены. Позиции по карте не назначаются.</p>
+    <p v-else class="hint">Сверьте аккаунты и героев. Подтверждённые аккаунты закреплены. Позиции по карте не назначаются.</p>
     <p role="status">Сопоставлено игроков {{Object.values(selected).filter(Boolean).length}} из 5</p>
     <div v-for="p in players" :key="p.accountId" class="map-player">
      <span><strong>{{p.name||p.persona||'Без ника'}}</strong>{{p.name&&p.persona&&p.persona!==p.name?' · '+p.persona:''}}

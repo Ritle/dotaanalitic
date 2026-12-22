@@ -9,6 +9,7 @@ import {syntheticCatalogue} from '../../../../tests/helpers/roster-catalogue';
 import {sql,IdentityRepository} from '../../../../packages/db/src/index';
 import {ArchiveEvidenceClient,createHistoryQueue,registerHistoryWorker,HISTORY_QUEUE} from '../../../../packages/ingestion/dist/index.js';
 import {buildApp} from '../../../api/src/app';
+import {readTournamentReviewList} from '../../../api/src/modules/upcoming/catalogue-service';
 import {readConfig} from '../../../api/src/config';
 import {AuthService} from '../../../api/src/modules/auth/service';
 let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string,cookie:string,csrf:string;
@@ -232,6 +233,42 @@ test('map five from VPS groups repeated sides and lets owner review a replacemen
  await panel.getByLabel('Сыгранная карта').selectOption('930001');
  await expect(panel.getByLabel('Игрок заявки для ID 199')).toHaveCount(0);
  await expect(panel.getByRole('button',{name:'Перенести в черновик'})).toBeEnabled();
+ expect(calls).toEqual(['registry']);
+ expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
+});
+test('map five from Valve reads a stage-bound cache and only fills a draft',async({page})=>{
+ const checkedAt='2026-01-03T00:00:00.000Z';
+ const list={tournamentId:'71001',leagueId:'888',leagueName:'Synthetic #4',checkedAt,
+  grid:{fetchedAt:checkedAt,payloadSha256:'c'.repeat(64)},
+  maps:[{status:'ready',mapId:'930007',startedAt:'2026-01-01T00:00:00.000Z',
+   source:{provider:'valve',scope:'roster_review_only',leagueId:'888',fixtureId:'44',seriesId:'66',
+    fetchedAt:checkedAt,payloadSha256:'a'.repeat(64)},
+   sides:['radiant','dire'].map((side,k)=>({side,externalTeamId:String(75+k),name:k?'Синтетическая Beta':'Other',
+    players:Array.from({length:5},(_,i)=>({accountId:String(1002+5*k+i),name:null,persona:null,heroId:String(1+5*k+i)}))}))}]};
+ const body=JSON.stringify(list),digest=createHash('sha256').update(body).digest('hex');
+ await sql`CREATE SCHEMA tournament_maps`.execute(database.db);
+ await sql`CREATE TABLE tournament_maps.available (stage text,body text,digest text,league_id text,checked timestamptz)`.execute(database.db);
+ await sql`INSERT INTO tournament_maps.available VALUES ('71002',${body},${digest},'888',${checkedAt})`.execute(database.db);
+ await expect(readTournamentReviewList(database.db,'71002')).rejects.toThrow('invalid_binding');
+ await sql`UPDATE tournament_maps.available SET stage='71001',digest='bad'`.execute(database.db);
+ await expect(readTournamentReviewList(database.db,'71001')).rejects.toThrow('invalid_cache');
+ await sql`UPDATE tournament_maps.available SET digest=${digest}`.execute(database.db);
+ await page.route('**/catalogue/tournament-maps',async route=>{
+  const stage=route.request().url().split('/tournaments/')[1]!.split('/')[0]!;
+  await route.fulfill({json:{status:'ready',list:await readTournamentReviewList(database.db,stage)}});
+ });
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
+ const beta=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta'})});
+ await beta.getByRole('button',{name:'Проверить пятёрку'}).click();
+ await beta.getByRole('button',{name:'Подобрать по картам турнира'}).click();
+ const panel=beta.getByRole('region',{name:'Подбор по карте'});
+ await expect(panel.getByLabel('Команда в Valve')).toHaveValue('76');
+ await expect(panel).toContainText('Только для сверки состава');
+ await expect(panel).toContainText('Сопоставлено игроков 5 из 5');
+ await expect(panel.getByRole('link',{name:'Карта 930007'})).toHaveCount(0);
+ await panel.getByRole('button',{name:'Перенести в черновик'}).click();
+ await expect(beta).toContainText('Аккаунты перенесены из карты 930007');
  expect(calls).toEqual(['registry']);
  expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
 });

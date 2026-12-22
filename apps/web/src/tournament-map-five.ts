@@ -1,11 +1,11 @@
-import type {RosterCatalogueCandidate,TournamentMapAccount,TournamentMapList} from '@dota/contracts';
+import type {RosterCatalogueCandidate,TournamentMapAccount,TournamentReviewList} from '@dota/contracts';
 
 export type MapMember={
  id:string;name:string|null;locked:boolean;current:RosterCatalogueCandidate|null;
 };
 const normalize=(value:string|null)=>value?.normalize('NFKC').trim().toLowerCase();
 
-export function tournamentChoices(list:TournamentMapList,teamName:string|null){
+export function tournamentChoices(list:TournamentReviewList,teamName:string|null){
  const teams=new Map<string,{name:string;id:string;matches:boolean;fives:Set<string>}>();
  const key=(value:string|null)=>normalize(value)?.replace(/[ _-]+/g,' ');
  const choices=list.maps.flatMap(map=>{

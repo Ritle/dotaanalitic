@@ -85,8 +85,34 @@ export const TournamentMapListSchema=z.object({
  r.maps.every(m=>m.status==='ready'&&m.startedAt<m.source.fetchedAt&&m.source.fetchedAt<=r.checkedAt&&
   m.sides.some(s=>s.players)&&m.sides.every(s=>s.externalTeamId)&&m.sides[0].externalTeamId!==m.sides[1].externalTeamId));
 export type TournamentMapList=z.infer<typeof TournamentMapListSchema>;
+// Valve grids are a separate, complete, roster-only source. Keep single-ID
+// lookup and the OpenDota collector on their original contracts.
+const ValveMapSide=MapOrganizationSide.extend({
+ externalTeamId:Id,name:z.string().trim().min(1).max(256),
+ players:z.array(MapAccount.extend({name:z.null(),persona:z.null(),heroId:Id})).length(5)
+});
+const ValveRosterMap=z.object({
+ status:z.literal('ready'),mapId:Id,startedAt:Time,
+ source:z.object({provider:z.literal('valve'),scope:z.literal('roster_review_only'),
+  leagueId:Id,seriesId:Id,fixtureId:Id,fetchedAt:Time,payloadSha256:Sha}).strict(),
+ sides:z.tuple([ValveMapSide.extend({side:z.literal('radiant')}),ValveMapSide.extend({side:z.literal('dire')})])
+}).strict().refine(m=>{
+ const players=m.sides.flatMap(s=>s.players);
+ return m.sides[0].externalTeamId!==m.sides[1].externalTeamId&&
+  new Set(players.map(p=>p.accountId)).size===10&&new Set(players.map(p=>p.heroId)).size===10;
+});
+export const ValveRosterListSchema=z.object({
+ tournamentId:Id,leagueId:Id,leagueName:z.string().min(1).max(256),checkedAt:Time,
+ grid:z.object({fetchedAt:Time,payloadSha256:Sha}).strict(),
+ maps:z.array(ValveRosterMap).min(1).max(100)
+}).strict().refine(r=>r.grid.fetchedAt<=r.checkedAt&&new Set(r.maps.map(m=>m.mapId)).size===r.maps.length&&
+ r.maps.every(m=>m.source.leagueId===r.leagueId&&m.startedAt<r.grid.fetchedAt&&
+  m.startedAt<m.source.fetchedAt&&m.source.fetchedAt<=r.checkedAt));
+export const TournamentReviewListSchema=z.union([TournamentMapListSchema,ValveRosterListSchema]);
+export type TournamentReviewList=z.infer<typeof TournamentReviewListSchema>;
+export type TournamentReviewMap=TournamentReviewList['maps'][number];
 export const TournamentMapSuggestionsSchema=z.object({
- status:z.enum(['ready','not_found','unavailable']),list:TournamentMapListSchema.nullable()
+ status:z.enum(['ready','not_found','unavailable']),list:TournamentReviewListSchema.nullable()
 }).strict().refine(r=>(r.status==='ready')===(r.list!==null));
 export const ResetTournamentOrganizationSchema=z.object({decisionId:z.uuid()}).strict();
 export const ResetTournamentOrganizationResponseSchema=z.object({status:z.literal('reset')}).strict();

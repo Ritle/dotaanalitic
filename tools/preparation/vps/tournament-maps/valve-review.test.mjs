@@ -6,7 +6,8 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {gzipSync} from 'node:zlib';
 import {leagueMapOriginal,leagueRosterOriginal} from '../../../../packages/ingestion/dist/valve/league-lineup-evidence.js';
-import {projectValveRoster,reviewValveEdition,reviewFiles,scanValveGrid} from './valve-review.mjs';
+import {projectValveRoster,reviewValveEdition,reviewFiles,scanValveGrid,valveRosterList} from './valve-review.mjs';
+import {TournamentMapOrganizationsSchema,TournamentMapListSchema,TournamentMapSuggestionsSchema} from '../../../../packages/contracts/dist/index.js';
 
 const leagueId='23456',leagueKey='21',editionId='34';
 const fixture={fixture:'444',league_key:leagueKey,edition_id:editionId,league:'Test',edition:'Season 1 2026',
@@ -30,6 +31,34 @@ function raw(mapId,edit=()=>{}){
 }
 const proof=id=>projectValveRoster(raw(id),leagueId,id);
 const run=(input={})=>reviewValveEdition({leagueId,leagueKey,editionId,fixtures:[fixture],grid,readMap:proof,...input});
+const stage={stage:'71',league_key:leagueKey,edition_id:editionId,league:fixture.league,edition:fixture.edition};
+const reviewInput={leagueId,leagueKey,editionId,fixtures:[fixture],grid,readMap:proof};
+test('editor uses only accepted maps and joins heroes by slot, including reversed players and swapped sides',async()=>{
+ const list=await valveRosterList(reviewInput,stage);
+ assert.deepEqual(list.maps.map(m=>m.mapId),['9001','9000']);
+ assert.deepEqual(list.maps.map(m=>m.sides[1].externalTeamId),['51','52']);
+ assert.deepEqual(list.maps[0].sides[1].players[0],{accountId:'123455',heroId:'6',name:null,persona:null});
+ assert.equal(list.maps[0].source.fixtureId,fixture.fixture);
+ assert.equal(list.maps[0].source.seriesId,'201');
+ assert.equal(list.grid.payloadSha256,grid.source.payloadSha256);
+ assert.equal(TournamentMapSuggestionsSchema.safeParse({status:'ready',list}).success,true);
+ assert.equal(TournamentMapListSchema.safeParse(list).success,false);
+ assert.equal(TournamentMapOrganizationsSchema.safeParse(list.maps[0]).success,false);
+ assert.doesNotMatch(JSON.stringify(list),/radiant_win|duration|kills/);
+ await assert.rejects(valveRosterList(reviewInput,{...stage,edition_id:'52'}),/wrong_stage_season/);
+ await assert.rejects(valveRosterList(reviewInput,{...stage,league:'Other'}),/wrong_stage_title/);
+ assert.equal(await valveRosterList({...reviewInput,fixtures:[fixture,{...fixture,fixture:'45',league_key:'999'}]},stage),null);
+});
+test('Valve suggestions reject partial, mixed or inconsistent snapshots',async()=>{
+ const list=await valveRosterList(reviewInput,stage);
+ for(const change of [m=>m.source.provider='opendota',m=>m.source.scope='verified',m=>m.source.leagueId='99',
+  m=>m.sides[0].players.pop(),m=>m.sides[0].players[0].name='alias',m=>m.startedAt=fetchedAt,
+  m=>m.sides[1].players[0].accountId=m.sides[0].players[0].accountId,
+  m=>m.sides[1].players[0].heroId=m.sides[0].players[0].heroId,m=>m.mapId='9000']){
+  const copy=structuredClone(list);change(copy.maps[0]);
+  assert.equal(TournamentMapSuggestionsSchema.safeParse({status:'ready',list:copy}).success,false);
+ }
+});
 
 test('screen only the intended time windows and distinguish missing IDs from no overlap',async()=>{
  const entries=[game(),{...game(1),team_id_2:null},{...game(5),team_id_1:'99'}];
