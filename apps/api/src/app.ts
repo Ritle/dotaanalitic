@@ -195,7 +195,7 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
     new SharedOwnerRoles(()=>withRegistry(registryAddress,config.LINEUP_SYNC_SSH_DIR,readOwnerTemplates)):undefined;
   const rosterCatalogue=new RosterCatalogueService(db,upcomingService,options.catalogueProvider??liveCatalogueProvider(config.DATABASE_URL),automaticRoles,sharedCatalogue,sharedOwnerRoles,direct);
   const history=new HistoryRefreshService(db,config.DATABASE_URL);
-  registerRosterCatalogue(app,rosterCatalogue,history);
+  registerRosterCatalogue(app,rosterCatalogue,history,descriptiveDb);
   registerRosterContext(app,new RosterContextService(db,()=>rosterCatalogue.refreshRegistry()));
   registerLineupTemplates(app,new LineupTemplateRepository(db,direct),automaticRoles);
   registerTeamActivity(app,new TeamActivityRepository(db));

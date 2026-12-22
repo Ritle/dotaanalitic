@@ -1,0 +1,54 @@
+import {test,expect} from 'vitest';
+import {TournamentReviewListSchema} from '@dota/contracts';
+import {accountEvidence} from '../src/modules/upcoming/account-evidence.js';
+import {AccountEvidenceRequest} from '../src/modules/upcoming/account-evidence-contract.js';
+
+const at='2026-12-22T11:00:00.000Z';
+const side=(side:string,name:string,offset:number)=>({side,name,externalTeamId:String(offset),
+ players:Array.from({length:5},(_,i)=>({accountId:String(offset+i),name:null,persona:null,heroId:null}))});
+const game=(mapId:string)=>({mapId,status:'ready',startedAt:'2026-12-21T11:00:00.000Z',
+ source:{provider:'opendota',fetchedAt:at,payloadSha256:'a'.repeat(64)},
+ sides:[side('radiant','Mock Team Academy',100),side('dire','Mock-Team',200)]});
+const list=(...maps:unknown[])=>TournamentReviewListSchema.parse({maps,tournamentId:'1',leagueId:'2',leagueName:'Mock',checkedAt:at});
+const slot={map:'9001',account:'201',slot:129};
+
+test('counts Steam32 on the matching side only, excludes all reviewed maps and deduplicates history',()=>{
+ const report=accountEvidence(['201','100','303'],' MOCK_team ',list(game('9001'),game('9002')),
+  [slot,{...slot,map:'9003'},{...slot,map:'9003'},{map:'9002',account:'100',slot:0}],'included',at);
+ expect(report.league).toMatchObject({maps:2,teamMaps:2,status:'available'});
+ expect(report.items).toEqual([
+  {accountId:'201',teamMaps:2,otherLabel:0,proMaps:1},
+  {accountId:'100',teamMaps:0,otherLabel:2,proMaps:0},
+  {accountId:'303',teamMaps:0,otherLabel:0,proMaps:0}]);
+});
+test('a missing league or team is not zero matches for the player',()=>{
+ for(const [source,status] of [[undefined,'unavailable'],[null,'no_maps'],[list(game('9010')),'no_team']] as const){
+  const report=accountEvidence(['201'],'Another team',source,[slot],'not_configured',at);
+  expect(report.league.status).toBe(status);
+  expect(report.items[0]).toMatchObject({teamMaps:null,proMaps:1});
+ }
+});
+test('duplicate labels and incomplete sides never create a false attribution',()=>{
+ const duplicate=game('9002');duplicate.sides[0]!.name='Mock Team';
+ const partial={...game('9003'),sides:[side('radiant','Opponent',100),{side:'dire',name:'Mock Team',externalTeamId:'200'}]};
+ for(const [source,status] of [[list(duplicate),'ambiguous'],[list(partial),'partial']] as const){
+  const result=accountEvidence(['201'],'Mock Team',source,[],'unavailable',at);
+  expect(result.league.status).toBe(status);
+  expect(result.items[0]?.teamMaps).toBeNull();
+ }
+});
+test('slot disagreement suppresses pro count for affected accounts only',()=>{
+ for(const other of [{...slot,account:'203'},{...slot,slot:130}]){
+  const {items}=accountEvidence(['201','203','204'],'Mock Team',null,[slot,other],'included',at);
+  expect(items[0]?.proMaps).toBeNull();
+  expect(items[1]?.proMaps).toBe(other.account==='203'?null:0);
+  expect(items[2]?.proMaps).toBe(0);
+ }
+});
+test('owner queries require unique, bounded Steam32s and an exact roster revision',()=>{
+ const body={rosterSha256:'0'.repeat(64),accounts:['201']};
+ expect(AccountEvidenceRequest.safeParse(body).success).toBe(true);
+ for(const accounts of [[],['0'],['4294967295'],['201','201'],Array.from({length:151},(_,i)=>String(i+1))])
+  expect(AccountEvidenceRequest.safeParse({...body,accounts}).success).toBe(false);
+ expect(AccountEvidenceRequest.safeParse({...body,teamName:'Another'}).success).toBe(false);
+});

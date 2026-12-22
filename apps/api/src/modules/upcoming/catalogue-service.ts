@@ -17,6 +17,7 @@ import {readRosterRegistry} from '../catalog/roster-context-source.js';
 import {LineupTemplateRepository} from '../catalog/lineup-templates-repository.js';
 import {templateMatchesPlayers,TournamentTeamRolesPreparationSchema,type TournamentTeamRolesPreparation} from '../catalog/lineup-templates-contract.js';
 import {AutomaticLineupRoles} from '../catalog/automatic-lineup-roles.js';
+import {readAccountEvidence} from './account-evidence.js';
 import type {RosterCatalogueBinding} from '@dota/contracts';
 export type CatalogueProvider=(key:string,query?:string)=>Promise<unknown>;
 type TournamentTeam={tournamentId:string;teamId:string};
@@ -401,6 +402,17 @@ export class RosterCatalogueService{
    const name=p.heroId&&names.get(p.heroId);
    if(name&&name.length<=256)p.heroName=name;
   }
+ }
+ async accountEvidence(scope:TournamentTeam,rosterSha256:string,accounts:string[],archive?:Db){
+  const {rosters}=await this.context(scope);
+  if(rosters?.status!=='ready'||rosters.snapshot?.source.payloadSha256!==rosterSha256)
+   throw new RosterCatalogueError('source_changed');
+  const team=rosters.snapshot.data.find(t=>t.providerTeamId===scope.teamId)!;
+  const url=configuredScheduleAuthority(this.db);
+  try{
+   return await readAccountEvidence(this.db,archive,accounts,team.name,
+    async()=>url?withScheduleAuthority(url,db=>readTournamentReviewList(db,scope.tournamentId)):null);
+  }catch{throw new RosterCatalogueError('source_unavailable');}
  }
  async tournamentMaps(scope:TournamentTeam){
   await this.context(scope);

@@ -176,6 +176,61 @@ test('owner enables and disconnects automatic qualifier collection from the tour
  await page.reload();await page.getByText('Автосбор закрытой квалификации',{exact:true}).click();
  await page.getByRole('button',{name:'Отключить этап'}).click();await expect(confirm).toBeVisible();
 });
+test('account evidence batches five candidates and counts only finished pro slots for the requested ID',async({page})=>{
+ await sql`INSERT INTO players(id,nickname) VALUES(99001,'Synthetic observer')`.execute(database.db);
+ await sql`INSERT INTO heroes(id,localized_name,internal_name) VALUES(99001,'Synthetic hero','synthetic_hero')`.execute(database.db);
+ await sql`INSERT INTO matches(id,started_at,duration_seconds,radiant_win,is_pro,source,ingest_state)
+   SELECT n,clock_timestamp()-interval '1 day',60,true,n<>99002,'synthetic','accepted'
+   FROM generate_series(99001,99003) n`.execute(database.db);
+ await sql`INSERT INTO match_players(match_id,player_slot,side,player_id,hero_id,source_account_id)
+   SELECT n,128,'dire',99001,99001,CASE WHEN n=99003 THEN 200002 ELSE 1007 END
+   FROM generate_series(99001,99003) n`.execute(database.db);
+ const requests:string[][]=[];
+ page.on('request',req=>{if(req.url().endsWith('/account-evidence'))requests.push(req.postDataJSON().accounts);});
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
+ const beta=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta'})});
+ const open=beta.getByRole('button',{name:'Проверить пятёрку'});
+ await expect(open).toBeVisible();expect(requests).toEqual([]);
+ const response=page.waitForResponse(r=>r.url().endsWith('/account-evidence'));
+ await open.click();
+ const result=await response;
+ expect(result.status()).toBe(200);
+ const picker=beta.getByRole('region',{name:'Аккаунт Synthetic Player 07'});
+ await expect(picker).toContainText('Всего pro-карт 1');
+ await expect(beta).toContainText('Список карт лиги пока пуст');
+ expect(requests).toEqual([['1007','1008','1009','1010','1011']]);
+ const path=new URL(result.url()).pathname;
+ expect((await post(path,{accounts:['1007'],rosterSha256:'0'.repeat(64)})).statusCode).toBe(409);
+ expect((await post(path,{accounts:['1007','1007'],rosterSha256:'0'.repeat(64)})).statusCode).toBe(400);
+ expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
+});
+test('account evidence shows league and separate history after a retry without changing selected IDs',async({page})=>{
+ let attempts=0;
+ await page.route('**/catalogue/account-evidence',async route=>{
+  if(++attempts===1)return route.fulfill({status:503,json:{}});
+  const checkedAt='2026-01-03T00:00:00.000Z';
+  await route.fulfill({json:{checkedAt,archive:'included',league:{checkedAt,status:'available',provider:'valve',maps:9,teamMaps:3},
+   items:route.request().postDataJSON().accounts.map((accountId:string)=>({accountId,
+    teamMaps:accountId==='1007'?2:0,otherLabel:accountId==='1008'?1:0,proMaps:7}))}});
+ });
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
+ const beta=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta'})});
+ await beta.getByRole('button',{name:'Проверить пятёрку'}).click();
+ await beta.getByRole('button',{name:'Повторить сверку'}).click();
+ const picker=beta.getByRole('region',{name:'Аккаунт Synthetic Player 07'});
+ await expect(picker).toContainText('2 из 3');
+ await expect(picker).toContainText('Другие pro-карты 7');
+ await expect(beta).toContainText('Под другим названием 1');
+ await expect(picker).toContainText('Выбрано: Synthetic Player 07 · ID 1007');
+ await picker.getByRole('searchbox').fill('1001');
+ await picker.getByRole('searchbox').press('Enter');
+ await expect(picker.getByRole('listitem')).toContainText('0 из 3');
+ await expect(picker).toContainText('Выбрано: Synthetic Player 07 · ID 1007');
+ expect(attempts).toBe(3);
+ expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
+});
 test('map five previews one side, resolves a changed nickname and only writes on owner confirmation',async({page})=>{
  await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
  await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
@@ -328,8 +383,12 @@ test('map five from Valve reads a stage-bound cache and only fills a draft',asyn
  await panel.getByLabel('Сыгранная карта').selectOption('930007');
  await expect(panel).toContainText('Сопоставлено игроков 5 из 5');
  await expect(panel.getByRole('link',{name:'Карта 930007'})).toHaveCount(0);
+ const evidence=page.waitForResponse(r=>r.url().endsWith('/account-evidence')&&
+  r.request().postDataJSON().accounts.includes('199'));
  await panel.getByRole('button',{name:'Перенести в черновик'}).click();
  await expect(beta).toContainText('Аккаунты перенесены из карты 930007');
+ expect((await evidence).status()).toBe(200);
+ await expect(beta.getByRole('region',{name:'Аккаунт Synthetic Player 11'})).toContainText('Всего pro-карт 0');
  expect(searches).toBe(1);
  expect(calls).toEqual(['registry','player:199']);
  expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);

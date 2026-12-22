@@ -7,7 +7,8 @@ import RosterCataloguePicker from './RosterCataloguePicker.vue';
 import TournamentMapFive from './TournamentMapFive.vue';
 import {validMapFive} from '../tournament-map-five';
 import {ownerAuth} from '../auth';
-import {readCatalog,CatalogRequestError} from '../catalog';
+import {readCatalog,CatalogRequestError,dateLabel} from '../catalog';
+import {AccountEvidenceSchema,type AccountEvidence} from '../../../api/src/modules/upcoming/account-evidence-contract';
 
 const props=defineProps<{team:TournamentTeamRolesPreparation;path:string;name:string|null;combined?:boolean}>();
 const emit=defineEmits<{saved:[];reload:[];saving:[value:boolean]}>();
@@ -74,6 +75,33 @@ const changed=computed(()=>props.combined?assigned.value===5&&props.team.general
 const statuses={linked:'Аккаунт подтверждён',suggested:'Проверьте предложенный аккаунт',ambiguous:'Выберите один из найденных аккаунтов',not_found:'Укажите профиль игрока',source_unavailable:'Нужен поиск профиля',conflict:'Проверьте конфликт привязки'};
 const controller=new AbortController();
 onBeforeUnmount(()=>controller.abort());
+const visibleIds=ref<Record<string,string[]>>({});
+const evidence=ref<AccountEvidence>(),checking=ref(false),failed=ref(false),retry=ref(0);
+const requestIds=computed(()=>[...new Set(players.filter(showPlayer).flatMap(p=>visibleIds.value[p.providerPlayerId]??[]))].sort().join(','));
+const leagueNotes={
+ available:'',partial:'Часть составов неизвестна. Показаны только известные карты.',
+ no_team:'Команда с таким названием в списке лиги не найдена.',
+ ambiguous:'В лиге несколько команд с таким названием.',
+ no_maps:'Список карт лиги пока пуст.',unavailable:'Список карт лиги сейчас недоступен.'
+};
+watch([requestIds,retry,()=>props.path,()=>props.team.rosterSha256],([key],previous,onCleanup)=>{
+ const accounts=key?key.split(','):[];
+ if(evidence.value&&previous[1]===retry.value&&previous[2]===props.path&&previous[3]===props.team.rosterSha256&&
+   accounts.length&&accounts.every(id=>evidence.value!.items.some(i=>i.accountId===id)))return;
+ evidence.value=undefined;failed.value=false;checking.value=!!accounts.length;
+ if(!accounts.length)return;
+ const pending=new AbortController();
+ const timer=setTimeout(async()=>{
+  try{
+   const result=await readCatalog(props.path+'/account-evidence',AccountEvidenceSchema,pending.signal,{
+    method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},
+    body:JSON.stringify({rosterSha256:props.team.rosterSha256,accounts})});
+   if(!pending.signal.aborted)evidence.value=result;
+  }catch{if(!pending.signal.aborted)failed.value=true;}
+  finally{if(!pending.signal.aborted)checking.value=false;}
+ },100);
+ onCleanup(()=>{clearTimeout(timer);pending.abort();});
+},{flush:'post'});
 let lastBody='',requestId='';
 function observe(sha:string|null){if(sha&&registry.value&&sha!==registry.value){error.value='Каталог обновился. Перечитайте заявку.';conflict.value=true;}if(sha)registry.value=sha;}
 async function save(){
@@ -103,6 +131,20 @@ async function save(){
   <p v-if="players.length>5">В заявке {{players.length}} игроков. Можно сразу подобрать пятёрку по карте. Отмеченные игроки останутся в составе.</p>
   <p v-if="selected.length>5" role="alert">Снимите лишние отметки, чтобы осталось не больше пяти игроков.</p>
   <button type="button" :disabled="members.length<5||selected.length>5" @click="pickingMap=true">Подобрать по картам турнира</button>
+  <p v-if="checking" role="status" class="hint">Сверяем аккаунты с картами…</p>
+  <p v-else-if="failed" role="status" class="warning">Не удалось сверить карты аккаунтов.
+   <button type="button" @click="retry++">Повторить сверку</button>
+  </p>
+  <div v-else-if="evidence" class="hint" aria-label="Источники карт аккаунтов">
+   <p v-if="evidence.league.maps">Карты лиги · {{evidence.league.provider==='valve'?'Valve':'OpenDota'}} · {{evidence.league.maps}} · {{dateLabel(evidence.league.checkedAt)}}.
+    <template v-if="name">Учитываем совпадение ID и названия «{{name}}». Оно не подтверждает личность.</template></p>
+   <p v-if="leagueNotes[evidence.league.status]" class="warning">{{leagueNotes[evidence.league.status]}}</p>
+   <p>Pro-история аккаунта · {{evidence.archive==='included'?'локальная база и архив VPS':'локальная база'}} · {{dateLabel(evidence.checkedAt)}}.
+    <template v-if="evidence.league.maps">Карты из списка лиги исключены.</template>
+    <span v-if="evidence.archive==='unavailable'" class="warning"> Архив VPS недоступен.</span>
+    Ноль означает, что карт в этих данных нет.</p>
+   <button v-if="evidence.archive==='unavailable'||evidence.league.status==='unavailable'" type="button" @click="retry++">Повторить сверку</button>
+  </div>
   <p v-if="draftMap" role="status">Аккаунты перенесены из карты {{draftMap}}. Проверьте выбор и подтвердите состав.</p>
   <RosterCataloguePicker v-if="!name&&!sourceTeam" v-model="organisation" :catalogue-path="path" label="Организация OpenDota" kind="teams" initial-query=""/>
   <label v-if="(combined||canHideLinked)&&players.some(p=>p.status==='linked')"><input v-model="showLinked" type="checkbox"/> {{combined?'Изменить подтверждённые аккаунты':'Показать подтверждённые аккаунты'}}</label>
@@ -123,7 +165,8 @@ async function save(){
      <span v-if="hint.nameAtMatch&&hint.nameAtMatch!==hint.account.name"> · в карте {{hint.nameAtMatch}}</span>
     </li></ul>
    </details>
-   <RosterCataloguePicker v-if="selected.includes(p.providerPlayerId)&&(!combined||p.status!=='linked'||showLinked||!accounts[p.providerPlayerId])" :model-value="accounts[p.providerPlayerId]??null" @update:model-value="accounts[p.providerPlayerId]=$event" kind="players" :catalogue-path="path" :label="'Аккаунт '+(p.name??p.providerPlayerId)" :initial-query="p.name??''" :suggestions="p.candidates" @source="observe"/>
+   <RosterCataloguePicker v-if="selected.includes(p.providerPlayerId)&&(!combined||p.status!=='linked'||showLinked||!accounts[p.providerPlayerId])" :model-value="accounts[p.providerPlayerId]??null" @update:model-value="accounts[p.providerPlayerId]=$event" kind="players" :catalogue-path="path" :label="'Аккаунт '+(p.name??p.providerPlayerId)" :initial-query="p.name??''" :suggestions="p.candidates" @source="observe"
+    :evidence="evidence" @results="visibleIds[p.providerPlayerId]=$event"/>
   </div>
   <p>Игроков выбрано {{selected.length}} / 5 · разных аккаунтов {{new Set(pairs.map(p=>p.accountId)).size}} / 5</p>
   <p v-if="new Set(pairs.map(p=>p.accountId)).size<pairs.length" class="warning">Один аккаунт выбран для нескольких игроков. Проверьте их ID.</p>
