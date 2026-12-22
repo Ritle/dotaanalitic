@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {kickoffs,prioritize} from './priority.mjs';
 import {sql} from '../../../../packages/db/dist/index.js';
 import {ReviewableRostersSchema,Steam32Schema} from '../../../../packages/contracts/dist/index.js';
 import {SteamAliasClient,PostgresProviderBudget} from '../../../../packages/ingestion/dist/index.js';
@@ -26,7 +27,7 @@ export function targets(rosters,receipts,links,now){
      if(group.some(hit=>hit.side.players.some(p=>p.accountId===id&&
         [p.name,p.persona].some(n=>n&&roster.has(steamNameKey(n))))))continue;
      const scopes=accounts.get(id)??new Map();
-     scopes.set(scope,{query,roster});
+     scopes.set(scope,{query,roster,team:r.stage+'/'+team.providerTeamId});
      accounts.set(id,scopes);
     }
    }
@@ -57,9 +58,13 @@ async function plan(tx,preview){
    LEFT JOIN steam_aliases.checks c ON c.account_id=a.id
    ORDER BY c.retry_at NULLS FIRST,a.id`.execute(tx);
  const due=state.rows.filter(r=>r.due);
- const counts={accounts:accounts.size,due:due.length};
+ const pages=await sql`SELECT * FROM steam_aliases.schedule`.execute(tx);
+ const [quota]=(await sql`SELECT day_used FROM steam_aliases.provider_quotas
+  WHERE provider='steam-aliases' AND day_start=date_trunc('day',now(),'UTC')`.execute(tx)).rows;
+ const {row,scheduled,priority}=prioritize(due,accounts,kickoffs(pages.rows,new Date().toISOString()),quota?.day_used??0);
+ const counts={accounts:accounts.size,due:due.length,scheduled,priority};
  if(preview||!due.length)return {...counts,status:preview?'preview':'waiting'};
- const {id,failures}=due[0];
+ const {id,failures}=row;
  // Commit a short lease before reserving quota and starting network I/O.
  const [scope]=(await sql`SELECT current_schema() AS name`.execute(tx)).rows;
  if(scope.name!=='steam_aliases')throw Error('wrong_quota_schema');
@@ -98,5 +103,5 @@ export async function cycle(db,{preview=false,request=fetch}={}){
  await sql`UPDATE steam_aliases.checks SET failures=0,checked_at=${entry.fetchedAt},
   matches=${[...matched]}::text[],checked_queries=${checked}::text[],matched_queries=${hits}::text[],
   retry_at=${entry.fetchedAt}::timestamptz+interval '24 hours' WHERE account_id=${id}`.execute(db);
- return {accounts,due:due-1,status:'checked',matched:matched.size};
+ return {accounts,due:due-1,status:'checked',priority:item.priority,matched:matched.size};
 }

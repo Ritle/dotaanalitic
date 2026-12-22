@@ -4,13 +4,13 @@
 
 Выпуск от 23 декабря 2026 года в /opt/dota-steam-aliases/current.
 После сборки проекта выполните `node tools/preparation/vps/steam-aliases/pack.mjs`.
-Архив содержит collect.mjs, install.sql, progress.sql, два файла systemd и SHA256SUMS
+Архив содержит collect.mjs, install.sql, progress.sql, priority.sql, два файла systemd и SHA256SUMS
 из .tools/steam-aliases-release. Перед установкой проверьте контрольные
 суммы, владельца root и отсутствие прав записи у службы. Подготовьте закрытый
 дамп PostgreSQL. Восстановите его в отдельную базу prep_trial_ с 16 строчными
 шестнадцатеричными знаками и ограничьте CONNECT. Для первой установки
-примените install.sql, затем progress.sql от postgres по одному разу.
-При переходе с a0c2d8e4 требуется только progress.sql. Нужны представления турнирных карт,
+примените install.sql, progress.sql и priority.sql от postgres в этом порядке.
+При обновлении с 34e46a3b нужен только priority.sql. Нужны представления турнирных карт,
 recent_leagues, подготовки и связей аккаунтов. Проверьте копию из каталога
 выпуска без обращения к Steam.
 
@@ -28,8 +28,8 @@ daemon-reload, один запуск службы и проверьте резу
 ```sh
 set -eu
 cd /opt/dota-steam-aliases/current
-test "$(pwd -P)" = /opt/dota-steam-aliases/34e46a3bebbdf8b69f1ba23bdf4ab821e9f8c278deb7012568a50d8a1861ff1f
-echo '2fdea3f9c8a1136553a21e0f9100280c0ce156ecdbce29c6663990447d37b9bb  SHA256SUMS' | sha256sum --strict -c -
+test "$(pwd -P)" = /opt/dota-steam-aliases/bb88bdffeb9642e9e7b3fd5de49157409815ee6323d5c3be21c0012e5fea2b39
+echo 'a54bc627a964cb44b985e4aea5cd2d179a163d80e9782dab03d35d4acfe8b3fc  SHA256SUMS' | sha256sum --strict -c -
 sha256sum --strict -c SHA256SUMS
 systemctl is-active dota-steam-aliases.timer
 systemctl show -p Result dota-steam-aliases.service
@@ -37,6 +37,16 @@ journalctl -u dota-steam-aliases.service -n 16 --no-pager -o cat
 runuser -u postgres -- psql -X -d dota_operations_stage -c 'SELECT day_used,month_used,blocked_until FROM steam_aliases.provider_quotas'
 runuser -u postgres -- psql -X -d dota_operations_stage -c 'SELECT state,count(DISTINCT account_id),bool_and(fresh) FROM steam_aliases.progress GROUP BY state'
 ```
+
+Выпуск bb88bdff использует представление steam_aliases.schedule. При
+проверке копии scheduled обозначает число готовых к запросу ID с известным
+стартом. В журнале успешной проверки priority показывает группу выбранного ID.
+Резервная копия до установки находится в /root/dota-steam-aliases-before-bb88bdffeb9642e9/operations.dump,
+SHA-256 `1526ec0ec14a6c51279e28a8da9ab5a06f9257b0aa3f0659e3c9b7212d2de2ed`.
+Для возврата на 34e46a3b остановите таймер, дождитесь окончания работы
+службы, проверьте выпуск по пути из previous в каталоге копии и его
+SHA256SUMS, атомарно верните ссылку current и запустите таймер.
+Предыдущая версия не использует новое представление.
 
 Для обновления 34e46a3b подтверждены восстановление копии и права ролей.
 Служба и расписание systemd не изменялись. Закрытая копия до обновления

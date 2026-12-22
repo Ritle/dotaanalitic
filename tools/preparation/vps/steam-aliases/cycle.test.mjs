@@ -57,6 +57,7 @@ test('database queue survives restart, shares exact matches only, observes retry
   assert.deepEqual(await missingView.lookup(['201']),[]);
   await exec(`CREATE TABLE rosters(stage text,body text,digest text,fetched_at timestamptz,teams text[]);
    CREATE TABLE linked(player text,account text);
+   CREATE TABLE schedule(page integer,body text,digest text,fetched_at timestamptz);
    CREATE TABLE receipts(stage text,league_id text,body text,digest text,checked timestamptz);
    INSERT INTO linked VALUES('1','200'),('5','204');`);
   await exec(ddl.slice(ddl.indexOf('CREATE TABLE steam_aliases.provider'),ddl.indexOf('REVOKE ALL ON ALL TABLES')));
@@ -78,9 +79,9 @@ test('database queue survives restart, shares exact matches only, observes retry
    Object.defineProperty(response,'url',{value:url});
    return response;
   };
-  assert.deepEqual(await cycle(db,{preview:true,request}),{accounts:3,due:3,status:'preview'});
+  assert.deepEqual(await cycle(db,{preview:true,request}),{accounts:3,due:3,status:'preview',scheduled:0,priority:'unscheduled'});
   assert.equal(await status(),undefined);
-  assert.deepEqual(await cycle(db,{request}),{accounts:3,due:2,status:'checked',matched:1});
+  assert.deepEqual(await cycle(db,{request}),{accounts:3,due:2,status:'checked',matched:1,priority:'unscheduled'});
   assert.deepEqual((await status()).accounts.map(a=>a.state),['matched','queued','queued']);
   assert.equal((await sharedSteamProgress(db,otherScope,['201'])).accounts[0].state,'no_match');
   const update=await sharedSteamSnapshot(db,scope,['201','202'],['Mid','Other','MID']);
@@ -117,6 +118,23 @@ test('database queue survives restart, shares exact matches only, observes retry
   assert.deepEqual(await status(),{status:'unavailable'});
   await exec("UPDATE checks SET checked_at=now()-interval '25 hours',retry_at=now()");
   assert.deepEqual(await (await view()).lookup(['201']),[]);
+  // The academy has higher IDs but the next game. The fifth paid request
+  // must still advance the other side, even after a restart.
+  const academy=other.replace('Mock Team','Mock Team Academy');
+  await sql`UPDATE rosters SET body=${academy},digest=${hash(academy)} WHERE stage='2'`.execute(db);
+  const page=JSON.stringify({data:[{providerMatchId:'7',name:null,status:'not_started',
+   scheduledAt:new Date(+now+3600000).toISOString(),tournament:{providerTournamentId:'2',name:null},
+   league:{providerLeagueId:'2',name:null},eventSeries:null,seriesBestOf:3,opponents:[{providerTeamId:'51',name:null}]}],
+   source:{...JSON.parse(other).source,endpoint:'/dota2/matches/upcoming?sort=scheduled_at,id&page=1&per_page=20'}});
+  await sql`INSERT INTO schedule VALUES(1,${page},${hash(page)},${now})`.execute(db);
+  await exec("UPDATE provider_quotas SET day_used=3,month_used=3,next_request_at=now()");
+  const fourth=await cycle(db,{request});
+  assert.equal(fourth.priority,'upcoming');
+  assert.ok(calls.at(-1).includes(String(76561197960265728n+220n)));
+  await db.destroy();db=createDatabase(url.href);
+  await exec("UPDATE provider_quotas SET next_request_at=now()");
+  assert.equal((await cycle(db,{request})).priority,'unscheduled');
+  assert.ok(calls.at(-1).includes(String(76561197960265728n+201n)));
  }finally{
   if(db){await db.destroy();await sql`DROP DATABASE ${sql.id(name)}`.execute(admin);}
   await admin.destroy();
