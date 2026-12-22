@@ -264,6 +264,40 @@ OpenDota. Параметр допускается только в пробном
 Закрытые таблицы Valve остаются без прав служебной роли. Перед повторным
 включением примените `valve.sql` из того же выпуска.
 
+#### Сбор пятёрок EPL SEA
+
+23 декабря 2026 года в 01:07 МСК [установлен и проверен выпуск EPL SEA](AUTOMATIC_UPCOMING_PREPARATION.md#рабочая-проверка-epl-sea)
+из коммита `1f2ad8a5`. На сервере ссылка `current` ведёт в каталог с именем
+по SHA-256 архива. Unit службы и таймер не изменены. В рабочей БД поверх
+`valve.sql` применён только `recent-leagues.sql`. У dota_operations_sync
+доступ на чтение представления, нет записи и доступа к valve_state.
+
+Дамп до обновления сохранён в режиме 0600 под
+`/root/dota-tournament-maps-before-fde7c454b1ce0e23/operations.dump`.
+SHA-256 `9cb565386df49eeabf712ebc1fed7714f0f78d3d50f88d585bcfa5ccc9e45564`.
+Проверено полное восстановление в изолированную базу. В том же каталоге
+сохранены предыдущий путь в `previous` и выпуск `package.tar.gz`.
+
+Проверка без записи
+
+```sh
+set -eu
+cd /opt/dota-tournament-maps/current
+test "$(pwd -P)" = "/opt/dota-tournament-maps/fde7c454b1ce0e2358eb0c9b6da5d7beb0e9ad1bca4d862b31644b0f77b4c31f"
+echo 'd7cbe9a76f081d1bb7a0d825516cb181c97745d54a823109e8aca980b4d334f6  SHA256SUMS' | sha256sum --strict -c -
+sha256sum --strict -c SHA256SUMS
+systemctl is-active dota-tournament-maps.timer
+systemctl show -p Result dota-tournament-maps.service
+journalctl -u dota-tournament-maps.service -n 8 --no-pager -o cat
+```
+
+Для возврата на 30dba26c остановить таймер, дождаться неактивной службы,
+проверить предыдущий пакет и применить `recent-leagues-rollback.sql`
+текущего выпуска от postgres в dota_operations_stage. Атомарно вернуть
+ссылку current на прежний каталог, запустить таймер и сверить список этапов.
+Откат представления проверен на копии. Восстановление всей БД для штатного
+отката не требуется.
+
 #### Проверка установленного выпуска 30dba26c без записи
 
 ```sh
