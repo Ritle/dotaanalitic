@@ -4,7 +4,7 @@ import {ReviewedCurrentCatalogueSchema,ReviewedCurrentAccountsSchema,Steam32Sche
 import {MatchSchema,ProPlayersSchema,TeamSchema} from './opendota/schemas.js';
 import {TeamDirectorySchema} from './opendota/team-directory.js';
 import {prepareCurrentProfile} from './opendota/current-profile.js';
-import {playerNameMatches} from './player-discovery.js';
+import {discoveryQuery,playerNameMatches} from './player-discovery.js';
 export const CatalogueObservationSchema=z.object({rawBody:z.string().max(16*1024*1024),source:z.object({endpoint:z.string(),fetchedAt:z.iso.datetime({precision:3}),payloadSha256:z.string().regex(/^[a-f0-9]{64}$/)})});
 export type CatalogueObservation=z.infer<typeof CatalogueObservationSchema>;
 const sha=(s:string)=>createHash('sha256').update(s).digest('hex');
@@ -12,12 +12,42 @@ function payload(input:unknown,endpoint:string){const o=CatalogueObservationSche
  if(o.source.endpoint!==endpoint||sha(o.rawBody)!==o.source.payloadSha256||o.source.fetchedAt>new Date().toISOString())throw new Error('catalogue_source_binding');
  return {observation:o,raw:JSON.parse(o.rawBody) as unknown};
 }
+const byName=(a:RosterCatalogueCandidate,b:RosterCatalogueCandidate)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id);
+
+/** Reuse the same verified registry for all unlinked players in a preparation. */
+export function cataloguePlayerDirectory(input:unknown){
+ const rows=ProPlayersSchema.parse(payload(input,'/proPlayers').raw);
+ const byId=new Map<string,RosterCatalogueCandidate>();
+ const named:RosterCatalogueCandidate[]=[];
+ const exact=new Map<string,RosterCatalogueCandidate[]>();
+ for(const p of rows){
+  if(!p.steamid||BigInt(p.steamid)!==76561197960265728n+BigInt(p.account_id))continue;
+  const name=p.name?.trim()?p.name:p.personaname?.trim()?p.personaname:`ID ${p.account_id}`;
+  const candidate={id:p.account_id,name,teamId:p.team_id??null,teamName:p.team_name??null,
+   ...(p.personaname?.trim()&&p.personaname!==name?{aliases:[p.personaname]}:{})};
+  byId.set(candidate.id,candidate);
+  // The fallback label is for display only. A numeric roster nickname is not a Steam ID.
+  if(!p.name?.trim()&&!p.personaname?.trim())continue;
+  named.push(candidate);
+  for(const key of new Set([p.name,p.personaname].map(n=>discoveryQuery(n??'')).filter(Boolean))){
+   const matches=exact.get(key)??[];
+   matches.push(candidate);
+   exact.set(key,matches);
+  }
+ }
+ return (query:string,byAccount=false)=>{
+  if(byAccount){const profile=byId.get(query);return profile?[profile]:[];}
+  const hits=exact.get(discoveryQuery(query));
+  if(hits)return [...hits].sort(byName);
+  return named.filter(p=>[p.name,...p.aliases??[]].some(n=>playerNameMatches(n,query))).sort(byName);
+ };
+}
 export function catalogueCandidates(input:unknown,kind:'teams'|'players',query:string):RosterCatalogueCandidate[]{
- const registry=ProPlayersSchema.parse(payload(input,'/proPlayers').raw),q=query.trim().toLowerCase();
- const personaMatches=new Set(registry.filter(p=>p.personaname&&playerNameMatches(p.personaname,query)).map(p=>p.account_id));
- const candidates: RosterCatalogueCandidate[]=kind==='players'?registry.filter(p=>p.steamid&&BigInt(p.steamid)===76561197960265728n+BigInt(p.account_id)).map(p=>({id:p.account_id,
- name:p.name??p.personaname??`ID ${p.account_id}`,teamId:p.team_id??null,teamName:p.team_name??null})): [...new Map(registry.filter(p=>p.team_id&&p.team_name).map(p=>[p.team_id!,{id:p.team_id!,name:p.team_name!,teamId:null,teamName:null}])).values()];
- return candidates.filter(p=>p.id===q||playerNameMatches(p.name,query)||kind==='players'&&personaMatches.has(p.id)).sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id)).slice(0,25);
+ const q=query.trim().toLowerCase();
+ if(kind==='players')return cataloguePlayerDirectory(input)(q,/^\d+$/.test(q)).slice(0,25);
+ const registry=ProPlayersSchema.parse(payload(input,'/proPlayers').raw);
+ const candidates=[...new Map(registry.filter(p=>p.team_id&&p.team_name).map(p=>[p.team_id!,{id:p.team_id!,name:p.team_name!,teamId:null,teamName:null}])).values()];
+ return candidates.filter(p=>p.id===q||playerNameMatches(p.name,query)).sort(byName).slice(0,25);
 }
 /** Parse only numeric identities on recognized hosts. The URL is never fetched. */
 export function catalogueAccountQuery(query:string):string|null{

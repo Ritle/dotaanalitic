@@ -37,14 +37,14 @@ async function localSnapshot(db,search){
 async function cachedSearch(tx,{rows,shared,registry}){
   const service=new RosterCatalogueService(tx,undefined,()=>{throw Error('cache_miss');},
     undefined,new SharedCatalogueSearch(async()=>shared));
-  const cached=await service.refreshRegistry();
-  if(cached.source.payloadSha256!==registry.source.payloadSha256)throw Error('registry_changed');
+  const directory=await service.playerDirectory();
+  if(directory.registry.source.payloadSha256!==registry.source.payloadSha256)throw Error('registry_changed');
   const lookups=new Map();
   for(const {players} of rows)for(const p of players){
     if(p.links!==0||!p.name?.trim()||lookups.has(p.id))continue;
-    const result=await service.players(p.name,false,true);
+    const result=await service.players(p.name,false,true,async()=>directory);
     if(result.warning==='source_unavailable')throw Error('search_unavailable');
-    lookups.set(p.id,result.items.map(item=>item.id));
+    lookups.set(p.id,result.items.map(({id,discovery})=>({id,discovery})));
   }
   return lookups;
 }

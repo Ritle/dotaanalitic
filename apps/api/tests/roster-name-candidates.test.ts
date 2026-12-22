@@ -1,6 +1,23 @@
 import {expect,test} from 'vitest';
-import {recentMapNameCandidates,rosterNameCandidates} from '../src/modules/upcoming/roster-name-candidates';
+import {mergePlayerSuggestions,recentMapNameCandidates,rosterNameCandidates} from '../src/modules/upcoming/roster-name-candidates';
 const candidates=(names:string[])=>names.map((name,i)=>({id:String(i+1),name,teamId:null,teamName:null}));
+test('merge ranks full aliases before team tags and keeps distinct accounts without downgrading local evidence',()=>{
+ const [a,b,c,d]=candidates(['Team.Oli','Alpha','Beta','Oli']);
+ const local={...b!,localPlayerId:'27',aliases:['ＯＬＩ'],proMaps:4};
+ const registry={...c!,aliases:['Oli']};
+ const shared={...d!,discovery:true};
+ const input=[a!,local,{...local,localPlayerId:undefined},registry,{...registry,discovery:true},shared];
+ expect(mergePlayerSuggestions(input,'oli',true)).toEqual([local,registry,shared]);
+ expect(mergePlayerSuggestions(input,'oli',false)).toEqual([local,registry,shared]);
+ expect(mergePlayerSuggestions([a!,shared],'Team.Oli',true)).toEqual([a]);
+});
+test('rank first and cap distinct accounts only after merging matches',()=>{
+ const items=candidates(Array(30).fill('Same'));
+ const result=mergePlayerSuggestions([...items.map(()=>items[0]!),...items,{...items[0]!,id:'999',proMaps:1}],'Same',true);
+ expect(result).toHaveLength(25);
+ expect(result[0]?.id).toBe('999');
+ expect(new Set(result.map(p=>p.id)).size).toBe(25);
+});
 test('recent professional map variants retain ties, map provenance and short-name boundaries',()=>{
  const rows=candidates(['医者example','Alpha_The_Fourth','examplech','500']).map(account=>({account,
   matchId:'900',startedAt:'2026-11-24T12:00:00.000Z',maps:2,teamName:'Team',nameAtMatch:null}));

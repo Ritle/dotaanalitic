@@ -12,7 +12,9 @@ test('parallel lookups reuse the snapshot and keep namesakes separate',async()=>
   const load=vi.fn(async()=>report),search=new SharedCatalogueSearch(load);
   const [a,b]=await Promise.all([search.search('players',' former '),search.search('players','PLAYER')]);
   expect(a?.items.map(p=>p.id)).toEqual(['1','2']);
-  expect(b).toEqual(a);
+  expect(b?.items.map(p=>p.id)).toEqual(['1','2']);
+  expect(b?.items.every(p=>p.aliases===undefined)).toBe(true);
+  expect(a).toEqual({...b,items:b?.items.map(p=>({...p,aliases:['Former']}))});
   expect(a?.items.every(p=>p.discovery&&!p.localPlayerId&&!p.profileSha256)).toBe(true);
   expect(await search.search('players','Form')).toBeNull();
   expect(load).toHaveBeenCalledTimes(1);

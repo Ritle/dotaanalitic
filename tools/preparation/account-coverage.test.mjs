@@ -48,11 +48,15 @@ test('no partial matches or numeric inference, different aliases across stages n
 test('a local hit can hide other exact matches, and the catalogue search may miss a persona',()=>{
   const local=[hint('1','Alpha'),hint('2','Bravo'),hint('3','Charlie')];
   const openDota=[hint('4','Alpha'),hint('5','Bravo'),hint('6','Bravo'),hint('7','Delta')];
-  const lookups=new Map([['1000',['1']],['1001',['2','5']],['1002',['3']],['1003',[]],['1004',['9']]]);
+  const lookups=new Map([['1000',[{id:'1'}]],['1001',[{id:'2'},{id:'5'}]],['1002',[{id:'3'}]],['1003',[]],['1004',[{id:'9'}]]]);
   const rows=[roster(),roster('2')];
   const result=coverage(rows,{local,openDota},[],lookups);
   assert.deepEqual(result.search,{checked:5,singleFound:1,singleMissed:1,hiddenAlternatives:1,
-    partialAlternatives:1,otherMatches:1});
+    partialAlternatives:1,otherMatches:1,exactPrefill:1,exactNeedsProfile:0});
+  lookups.set('1003',[{id:'7',discovery:true}]);
+  const profile=coverage(rows,{local,openDota},[],lookups).search;
+  assert.equal(profile.exactPrefill,1);
+  assert.equal(profile.exactNeedsProfile,1);
   assert.equal(result.automaticLinks,0);
   lookups.delete('1000');
   assert.throws(()=>coverage(rows,{local,openDota},[],lookups),/missing_lookup/);

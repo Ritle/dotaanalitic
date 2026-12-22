@@ -31,12 +31,13 @@ export class PlayerCatalogueRepository{
    }
   }
  }
- async cards(ids:readonly string[]):Promise<RosterCatalogueCandidate[]>{
+ async cards(ids:readonly string[],matchedName=''):Promise<RosterCatalogueCandidate[]>{
   if(!ids.length)return [];
   const now=new Date().toISOString(),identities=await new RoleProfileRepository(this.db).identities(ids);
   const rows=(await sql<{id:string;nickname:string;aliases:string[];observed:Date|null;n:number}>`SELECT p.id,p.nickname,
-   ARRAY(SELECT DISTINCT a.alias FROM player_alias_history a WHERE a.player_id=p.id AND a.observed_at<=${now}
-    AND (a.known_at IS NULL OR a.known_at<=${now}) ORDER BY a.alias LIMIT 30) aliases,
+   ARRAY(SELECT a.alias FROM player_alias_history a WHERE a.player_id=p.id AND a.observed_at<=${now}
+    AND (a.known_at IS NULL OR a.known_at<=${now}) GROUP BY a.alias
+    ORDER BY (lower(normalize(btrim(a.alias),NFKC) COLLATE "und-x-icu")=${matchedName}) DESC,a.alias LIMIT 30) aliases,
    (SELECT max(fetched_at) FROM player_account_evidence e WHERE e.player_id=p.id AND e.fetched_at<=${now}) observed,
    (SELECT count(DISTINCT m.id)::int FROM match_players mp JOIN matches m ON m.id=mp.match_id WHERE mp.player_id=p.id
     AND m.is_pro IS TRUE AND m.ingest_state<>'conflict' AND m.radiant_win IS NOT NULL AND m.duration_seconds>0
@@ -143,13 +144,17 @@ export class PlayerCatalogueRepository{
   }).sort((a,b)=>b.startedAt.localeCompare(a.startedAt)||b.maps-a.maps);
  }
  async search(query:string){
-  const q=query.trim().toLowerCase();if(!q)return [];
-  const ids=(await sql<{id:string}>`SELECT p.id FROM players p WHERE p.opendota_account_id::text=${q}
-   OR EXISTS(SELECT 1 FROM player_account_evidence e WHERE e.player_id=p.id AND e.external_account_id=${q})
-   OR EXISTS(SELECT 1 FROM player_external_accounts e WHERE e.player_id=p.id AND e.external_account_id=${q})
-   OR position(${q} in lower(p.nickname COLLATE "und-x-icu"))>0 OR EXISTS(SELECT 1 FROM player_alias_history a WHERE a.player_id=p.id
-    AND a.observed_at<=clock_timestamp() AND (a.known_at IS NULL OR a.known_at<=clock_timestamp()) AND position(${q} in lower(a.alias COLLATE "und-x-icu"))>0)
-   ORDER BY p.id LIMIT 25`.execute(this.db)).rows.map(p=>p.id);
-  return this.cards(ids);
+  const q=query.trim().normalize('NFKC').toLowerCase();if(!q)return [];
+  const ids=(await sql<{id:string}>`WITH names AS (
+    SELECT id,lower(normalize(btrim(nickname),NFKC) COLLATE "und-x-icu") AS label FROM players
+    UNION ALL SELECT player_id,lower(normalize(btrim(alias),NFKC) COLLATE "und-x-icu") FROM player_alias_history
+      WHERE observed_at<=now() AND (known_at IS NULL OR known_at<=now())
+   ), matches AS (
+    SELECT id,CASE WHEN label=${q} THEN 1 ELSE 2 END AS priority FROM names WHERE position(${q} in label)>0
+    UNION ALL SELECT id,0 FROM players WHERE opendota_account_id::text=${q}
+    UNION ALL SELECT player_id,0 FROM player_account_evidence WHERE external_account_id=${q}
+    UNION ALL SELECT player_id,0 FROM player_external_accounts WHERE external_account_id=${q}
+   ) SELECT id FROM matches WHERE id IS NOT NULL GROUP BY id ORDER BY min(priority),id LIMIT 25`.execute(this.db)).rows.map(p=>p.id);
+  return this.cards(ids,q);
  }
 }

@@ -10,12 +10,18 @@ const model=defineModel<RosterCatalogueCandidate|null>({required:true}),emit=def
 const query=ref(props.initialQuery),items=ref<RosterCatalogueCandidate[]|null>(null),busy=ref(false),error=ref(''),fetchedAt=ref('');
 const displayed=computed(()=>items.value??props.suggestions??null);
 const preferred=computed(()=>displayed.value&&displayed.value.length>1?preferredHistoryCandidate(displayed.value):null);
+const searchedName=ref('');
+const normalize=(value:string)=>value.trim().normalize('NFKC').toLowerCase();
+function matchedAlias(item:RosterCatalogueCandidate){
+ const key=normalize(items.value?searchedName.value:props.initialQuery);
+ return key&&normalize(item.name)!==key?item.aliases?.find(name=>normalize(name)===key):undefined;
+}
 async function choose(item:RosterCatalogueCandidate){if(!item.discovery){model.value=item;return;}busy.value=true;error.value='';
  try{const r=await readCatalog(searchPath.value,RosterCatalogueSearchResultSchema,new AbortController().signal,{method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify({kind:'players',query:item.id})});
   emit('source',r.registrySha256===undefined?r.payloadSha256:r.registrySha256);const verified=r.items.find(p=>p.id===item.id&&!p.discovery);if(!verified)throw Error('Не удалось проверить числовой профиль.');model.value=verified;
  }catch(e){error.value=e instanceof Error?e.message:'Профиль недоступен.';}finally{busy.value=false;}
 }
-async function search(){busy.value=true;error.value='';items.value=null;
+async function search(){busy.value=true;error.value='';items.value=null;searchedName.value=query.value;
  try{const r=await readCatalog(searchPath.value,RosterCatalogueSearchResultSchema,new AbortController().signal,{method:'POST',
   headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify({kind:props.kind,query:query.value})});
   if(props.kind==='players')emit('source',r.registrySha256===undefined?r.payloadSha256:r.registrySha256);items.value=r.items;fetchedAt.value=r.fetchedAt;if(r.warning)error.value='Часть источников недоступна. Показаны доступные кандидаты; повторите поиск позже.';
@@ -31,8 +37,11 @@ async function search(){busy.value=true;error.value='';items.value=null;
   <p v-if="model?.localPlayerId" class="hint">Локальный игрок {{model.localPlayerId}} · pro-карт: {{model.proMaps??0}} · известные ники: {{model.aliases?.join(', ')||'нет'}}. {{model.observedAt?`Проверка аккаунта: ${dateLabel(model.observedAt)}`:''}}</p>
   <p v-if="fetchedAt" class="hint">Поиск: {{dateLabel(fetchedAt)}}. До 25 результатов.</p>
   <p v-if="displayed?.length===0">{{kind==='teams'?'Команда не найдена в загруженном справочнике. Попробуйте тег или числовой ID команды OpenDota.':'Совпадений нет. Попробуйте другой ник, числовой ID или ссылку STRATZ на профиль игрока.'}}</p>
+  <p v-if="kind==='players'&&displayed&&displayed.length>1" class="hint">Найдено несколько аккаунтов. Сверьте ID перед подтверждением.</p>
   <ul v-if="displayed?.length"><li v-for="item in displayed" :key="item.id">
    <button type="button" :disabled="busy" :aria-pressed="model?.id===item.id" @click="choose(item)">{{item.name}} · ID {{item.id}}</button>
+   <span v-if="kind==='players'&&matchedAlias(item)" class="hint">Совпадение по нику «{{matchedAlias(item)}}»</span>
+   <span v-if="kind==='players'&&!item.localPlayerId&&!item.discovery&&!item.profileSha256" class="hint">Каталог OpenDota</span>
    <span v-if="item.reason" class="hint">{{item.reason}}</span>
    <span v-if="kind==='players'&&item.proMaps!==undefined" class="hint">Локальные pro-карты: {{item.proMaps}}<span v-if="item.proMaps===0"> · история может быть ещё не загружена</span></span>
    <span v-else-if="kind==='players'" class="hint">Локальная pro-история не проверена.</span>

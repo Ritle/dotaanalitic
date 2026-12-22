@@ -1,6 +1,6 @@
 import {expect,test} from 'vitest';
 import {createHash} from 'node:crypto';
-import {catalogueCandidates,prepareRosterCatalogueSelection,prepareRosterAccounts,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews} from '../src/roster-catalogue';
+import {catalogueCandidates,cataloguePlayerDirectory,prepareRosterCatalogueSelection,prepareRosterAccounts,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews} from '../src/roster-catalogue';
 const at='2026-01-01T00:00:00.000Z';
 const observation=(endpoint:string,data:unknown)=>{const rawBody=JSON.stringify(data);return {rawBody,source:{endpoint,fetchedAt:at,payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};};
 const rows=Array.from({length:6},(_,i)=>({account_id:101+i,steamid:String(76561197960265728n+BigInt(101+i)),name:i<2?'same':'player'+i,team_id:71,team_name:'Synthetic team'}));
@@ -10,6 +10,20 @@ const profile=()=>observation('/players/199',{profile:{account_id:199,steamid:St
 test('changed persona is searchable while distinct same-name accounts stay explicit',()=>{
  const r=catalogueCandidates(observation('/proPlayers',rows.map(p=>({...p,personaname:'new nickname'}))),'players','new nickname');
  expect(r).toHaveLength(6);expect(new Set(r.map(p=>p.id)).size).toBe(6);
+});
+test('exact aliases survive the display cap, numeric roster names are not Steam IDs',()=>{
+ const names=Array.from({length:35},(_,i)=>({...rows[0],account_id:301+i,steamid:String(76561197960265728n+BigInt(301+i)),name:'A Twin '+i}));
+ const source=observation('/proPlayers',[...names,{...rows[0],name:'Z',personaname:'Ｔｗｉｎ'},
+  {...rows[1],name:'101',personaname:'101'}]);
+ const find=cataloguePlayerDirectory(source);
+ expect(find('twin')).toMatchObject([{id:'101',name:'Z',aliases:['Ｔｗｉｎ']}]);
+ expect(find('101').map(p=>p.id)).toEqual(['102']);
+ expect(find('101',true).map(p=>p.id)).toEqual(['101']);
+ const unnamed=cataloguePlayerDirectory(observation('/proPlayers',[{...rows[0],name:null,personaname:null}]));
+ expect(unnamed('101')).toEqual([]);
+ expect(unnamed('101',true)).toMatchObject([{id:'101'}]);
+ expect(catalogueCandidates(source,'players','Twin')).toEqual(find('twin'));
+ expect(catalogueCandidates(source,'players','A Twin')).toHaveLength(25);
 });
 test('numeric account and trusted profile URLs resolve without fetching arbitrary URLs',()=>{
  for(const q of ['199','76561197960265927','https://stratz.com/players/199?utm_source=twitch','https://www.opendota.com/players/199','https://steamcommunity.com/profiles/76561197960265927'])expect(catalogueAccountQuery(q)).toBe('199');

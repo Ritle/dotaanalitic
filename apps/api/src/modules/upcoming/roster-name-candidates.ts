@@ -1,5 +1,15 @@
 import type {RosterCatalogueCandidate,TournamentTeamPreparation} from '@dota/contracts';
-import {discoveryQuery} from '@dota/ingestion';
+import {discoveryQuery,rankPlayerCandidatesByHistory} from '@dota/ingestion';
+
+/** Callers supply local, registry, then discovery cards in order of numeric evidence. */
+export function mergePlayerSuggestions(candidates:readonly RosterCatalogueCandidate[],query:string,roster:boolean){
+ const key=discoveryQuery(query);
+ const exact=candidates.filter(p=>[p.name,...p.aliases??[]].some(n=>discoveryQuery(n)===key));
+ const selected=exact.length?exact:roster?rosterNameCandidates(candidates,query):candidates;
+ const unique=new Map<string,RosterCatalogueCandidate>();
+ for(const p of selected)if(!unique.has(p.id))unique.set(p.id,p);
+ return rankPlayerCandidatesByHistory([...unique.values()],query).slice(0,25);
+}
 
 /** Within recent team maps only, nickname variants may suggest a card for owner review. */
 export function recentMapNameCandidates(rows:NonNullable<TournamentTeamPreparation['recentAccounts']>,query:string){

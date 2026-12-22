@@ -14,12 +14,14 @@ import {AuthService} from '../../../api/src/modules/auth/service';
 let database:Awaited<ReturnType<typeof testDatabase>>,api:FastifyInstance,password:string,cookie:string,csrf:string;
 let calls:string[],ambiguous:boolean,teamShift:number,historyAlias:boolean,partialTransfer:boolean;
 const url='/api/v1/upcoming/70001/catalogue';
+let usePersonas=false;
 async function http(path:string,payload?:unknown){
  const response=await fetch('http://127.0.0.1:3151'+path,{method:payload===undefined?'GET':'POST',headers:{cookie,origin:'http://127.0.0.1:5179','x-csrf-token':csrf,'content-type':'application/json'},...(payload===undefined?{}:{body:JSON.stringify(payload)})});
  const body=await response.text();return {statusCode:response.status,body,json:()=>JSON.parse(body)};
 }
 const post=(path:string,payload:unknown)=>http(path,payload);
 test.beforeEach(async()=>{
+ usePersonas=false;
  database=await testDatabase();password=randomBytes(24).toString('base64url');calls=[];ambiguous=false;teamShift=0;historyAlias=false;partialTransfer=false;
  await new AuthService(database.db).provision('synthetic-auto-roster',password);
  const fixture=syntheticCatalogue(),players=fixture.players.map((p,i)=>({...p,name:`Synthetic Player ${String(i+1).padStart(2,'0')}`}));
@@ -31,7 +33,8 @@ test.beforeEach(async()=>{
     return {rawBody,source:{endpoint:'/teams/311',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
    }
    if(key!=='registry')throw Error('Unexpected external search in automatic preparation');
-   const rawBody=JSON.stringify(players.map((p,i)=>({...p,name:ambiguous&&(i===0||i===6)?'Synthetic Twin':p.name})));
+   const rawBody=JSON.stringify(players.map((p,i)=>usePersonas&&(i===6||i===7)?
+    {...p,name:'Archive '+p.account_id,personaname:p.name}:{...p,name:ambiguous&&(i===0||i===6)?'Synthetic Twin':p.name}));
    return {rawBody,source:{endpoint:'/proPlayers',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
   },qualifierGrids:()=>new ArchiveEvidenceClient({raw:async url=>{
    const id=url.searchParams.get('league_id');
@@ -153,6 +156,28 @@ test('owner enables and disconnects automatic qualifier collection from the tour
  await page.reload();await page.getByText('Автосбор закрытой квалификации',{exact:true}).click();
  await page.getByRole('button',{name:'Отключить этап'}).click();await expect(confirm).toBeVisible();
 });
+test('tournament review shows the Steam nickname and asks for a choice when it also matches a local player',async({page})=>{
+ usePersonas=true;
+ await sql`INSERT INTO players(id,nickname) VALUES(99001,'Synthetic Player 07')`.execute(database.db);
+ await new IdentityRepository(database.db).appendAccountEvidence({playerId:'99001',externalAccountId:'200001',provider:'opendota',
+  status:'verified',eventAt:null,knownAt:new Date().toISOString(),fetchedAt:new Date().toISOString(),evidenceRef:'synthetic alternative',source:'synthetic'});
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();
+ const beta=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta'})});
+ await beta.getByRole('button',{name:'Проверить пятёрку'}).click();
+ const picker=beta.getByRole('region',{name:'Аккаунт Synthetic Player 07',exact:true});
+ await expect(picker).toContainText('Совпадение по нику «Synthetic Player 07»');
+ await expect(picker.getByRole('button',{name:/ · ID 200001$/})).toHaveAttribute('aria-pressed','false');
+ await expect(beta.getByRole('button',{name:/ · ID 1008$/})).toHaveAttribute('aria-pressed','true');
+ const save=beta.getByRole('button',{name:'Подтвердить пять аккаунтов'});
+ await expect(save).toBeDisabled();
+ await picker.getByRole('button',{name:/ · ID 1007$/}).click();
+ await expect(save).toBeEnabled();
+ expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
+ await save.click();await expect(beta).toContainText('Аккаунты пятёрки готовы');
+ expect(calls).toEqual(['registry']);
+});
+
 test('owner prepares tournament accounts before opening a match and its catalogue reuses the five',async({page})=>{
  await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
  await page.getByRole('button',{name:'Войти',exact:true}).click();await page.getByRole('link',{name:'Составы турниров →'}).click();

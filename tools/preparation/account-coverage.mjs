@@ -105,16 +105,20 @@ export function coverage(rows,sources,reserved=[],lookups){
 // Count each provider ID once. Compare the search step before any recent-map hints.
 function compareSearch(missing,suggestions,lookups){
   const result={checked:0,singleFound:0,singleMissed:0,hiddenAlternatives:0,
-    partialAlternatives:0,otherMatches:0};
+    partialAlternatives:0,otherMatches:0,exactPrefill:0,exactNeedsProfile:0};
   for(const [id,entry] of missing){
     if(entry.names.size!==1)continue;
-    const names=lookups.get(id);
-    if(!names)throw Error('missing_lookup');
-    const found=new Set(names.map(account=>Steam32Schema.parse(account)));
+    const items=lookups.get(id);
+    if(!items)throw Error('missing_lookup');
+    const found=new Set(items.map(item=>Steam32Schema.parse(item.id)));
     result.checked++;
     if(suggestions.has(id)){
-      if(found.has(suggestions.get(id)))result.singleFound++;
-      else result.singleMissed++;
+      if(!found.has(suggestions.get(id))){result.singleMissed++;continue;}
+      result.singleFound++;
+      if(items.length===1){
+        if(items[0].discovery)result.exactNeedsProfile++;
+        else result.exactPrefill++;
+      }
     }else if(entry.accounts.size>1){
       const overlap=[...entry.accounts].filter(account=>found.has(account)).length;
       if(found.size===1&&overlap===1)result.hiddenAlternatives++;

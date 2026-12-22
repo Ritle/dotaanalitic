@@ -1,6 +1,6 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {sql,IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db,type HistoryTeam} from '@dota/db';
-import {catalogueCandidates,catalogueDirectoryCandidates,catalogueTeamCandidate,catalogueMapOrganizations,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews,CatalogueObservationSchema,createProviderRuntime,
+import {cataloguePlayerDirectory,catalogueDirectoryCandidates,catalogueTeamCandidate,catalogueMapOrganizations,catalogueAccountQuery,catalogueProfileCandidate,prepareRosterReviews,CatalogueObservationSchema,createProviderRuntime,
  OpenDotaTeamDirectoryClient,OpenDotaPlayerSearchClient,discoveryKey,discoveryQuery,discoveryCandidates,rankPlayerCandidatesByHistory,PostgresProviderBudget,type CatalogueObservation} from '@dota/ingestion';
 import {CatalogIdSchema,RosterCatalogueStateSchema,RosterCatalogueSearchResultSchema,RosterCataloguePreparedSchema,type ExpectedTeam,type RosterCatalogueApply,type RosterCataloguePrepared,type RosterCatalogueState,type TournamentHistoryComparison} from '@dota/contracts';
 import {UpcomingService} from './service.js';
@@ -10,7 +10,7 @@ import {InboxSchema,InboxEditorSchema,type CombinedReview} from './inbox-contrac
 import {entrantOverlap} from './preparation-preview.js';
 import type {SharedOwnerRoles} from '../lineup-sync/shared-roles.js';
 import {reviewedStageOrganization} from './reviewed-stage-organizations.js';
-import {recentMapNameCandidates,rosterNameCandidates} from './roster-name-candidates.js';
+import {mergePlayerSuggestions,recentMapNameCandidates,rosterNameCandidates} from './roster-name-candidates.js';
 import {readRosterRegistry} from '../catalog/roster-context-source.js';
 import {LineupTemplateRepository} from '../catalog/lineup-templates-repository.js';
 import {templateMatchesPlayers,TournamentTeamRolesPreparationSchema,type TournamentTeamRolesPreparation} from '../catalog/lineup-templates-contract.js';
@@ -143,22 +143,42 @@ export class RosterCatalogueService{
    await this.repository.publish(key,lease,observation,ttlMinutes);return observation;
   }catch{await this.repository.fail(key,lease);throw new RosterCatalogueError('source_unavailable');}
  }
- private async players(query:string,external=true,exactFirst=false){
+ private async playerDirectory(){
+  const registry=await this.source('registry');
+  return {registry,find:cataloguePlayerDirectory(registry)};
+ }
+ private async players(query:string,external=true,exactFirst=false,load=()=>this.playerDirectory()){
   if(!query.trim())return RosterCatalogueSearchResultSchema.parse({items:[],source:'local',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update('[]').digest('hex'),registrySha256:null});
   // Provider roster names, including numeric nicknames, are never numeric account queries.
-  const local=new PlayerCatalogueRepository(this.db),account=exactFirst?null:catalogueAccountQuery(query),localItems=await local.search(account??query),items=rankPlayerCandidatesByHistory(account?localItems.filter(p=>p.id===account):exactFirst?rosterNameCandidates(localItems,query):localItems,query);
-  if(items.length)return RosterCatalogueSearchResultSchema.parse({items,source:'local',fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(JSON.stringify(items)).digest('hex'),registrySha256:null});
-  let registry:CatalogueObservation|null=null,unavailable=false;
-  try{registry=await this.source('registry');}catch{unavailable=true;}
-  const discovered=registry?catalogueCandidates(registry,'players',account??query):[],found=rankPlayerCandidatesByHistory(account?discovered.filter(p=>p.id===account):exactFirst?rosterNameCandidates(discovered,query):discovered,query);
-  if(account&&!found.some(p=>p.id===account)){const profile=await this.source('player:'+account);
+  const local=new PlayerCatalogueRepository(this.db),account=exactFirst?null:catalogueAccountQuery(query);
+  const cards=await local.search(account??query);
+  const localItems=account?cards.filter(p=>p.id===account):cards;
+  const digest=(value:unknown)=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  if(account&&localItems.length)return RosterCatalogueSearchResultSchema.parse({items:localItems,source:'local',
+   fetchedAt:new Date().toISOString(),payloadSha256:digest(localItems),registrySha256:null});
+  // Explicit local searches can consult a fresh registry without triggering a cold HTTP lookup.
+  const cachedOnly=!exactFirst&&localItems.length>0;
+  const directory=cachedOnly&&!(await this.repository.cached('registry'))?.fresh?null:await load().catch(()=>null);
+  const registry=directory?.registry;
+  const discovered=directory?.find(account??query,!!account)??[];
+  if(account&&!discovered.length){const profile=await this.source('player:'+account);
    return RosterCatalogueSearchResultSchema.parse({items:[catalogueProfileCandidate(profile,account)],source:'opendota',sourceEndpoint:profile.source.endpoint,
     fetchedAt:profile.source.fetchedAt,payloadSha256:profile.source.payloadSha256,registrySha256:registry?.source.payloadSha256??null});}
-  let observation=registry,results=found;
-  if(!account&&!results.length){
-   const shared=await this.shared?.search('players',query);
-   if(shared)return RosterCatalogueSearchResultSchema.parse(shared);
+  const shared=account?null:await this.shared?.search('players',query);
+  const items=mergePlayerSuggestions([...localItems,...discovered,...(shared?.items??[])],query,exactFirst);
+  if(items.length){
+   const hasLocal=items.some(p=>p.localPlayerId),hasShared=items.some(p=>p.discovery);
+   const hasRegistry=items.some(p=>!p.localPlayerId&&!p.discovery);
+   const warning=registry?{}:{warning:'source_unavailable'};
+   if(hasShared&&!hasLocal&&!hasRegistry)return RosterCatalogueSearchResultSchema.parse({...shared,items,...warning});
+   if(registry&&!hasShared&&!hasLocal)return RosterCatalogueSearchResultSchema.parse({items,source:'opendota',
+    registrySha256:registry.source.payloadSha256,sourceEndpoint:registry.source.endpoint,
+    fetchedAt:registry.source.fetchedAt,payloadSha256:registry.source.payloadSha256});
+   return RosterCatalogueSearchResultSchema.parse({items,source:hasShared||hasRegistry?'combined':'local',
+    registrySha256:hasRegistry?registry?.source.payloadSha256:null,fetchedAt:new Date().toISOString(),
+    payloadSha256:digest(items),...warning});
   }
+  let observation=registry,results=items,unavailable=!registry;
   if(!results.length&&!account&&external&&query.trim().length>=2&&!query.includes('://'))try{
    observation=await this.source(discoveryKey(query),discoveryQuery(query));const found=discoveryCandidates(observation,query);
    results=rankPlayerCandidatesByHistory(exactFirst?rosterNameCandidates(found,query):found,query);
@@ -177,12 +197,14 @@ export class RosterCatalogueService{
   const result:Pick<RosterCataloguePrepared,'registrySha256'|'preparedAt'|'teams'>={registrySha256:null,preparedAt:new Date().toISOString(),teams:[]};
   // Bounded cold lookup: at most three distinct external name searches per preparation.
   let external=externalSearch?3:0;
+  let directory:ReturnType<typeof this.playerDirectory>|undefined;
+  const load=()=>directory??=this.playerDirectory();
   for(const team of teams){const prepared:RosterCataloguePrepared['teams'][number]={providerTeamId:team.providerTeamId,players:[]};
    for(const p of team.players){const link=await local.link(owner,p.providerPlayerId),cards=await local.cards(link.rows.map(r=>r.playerId));
     if(link.rows.length){const valid=link.rows.length===1&&cards.length===1&&cards[0]!.id===link.rows[0]!.accountId;
      prepared.players.push({...p,linkToken:link.token,status:valid?'linked':'conflict',candidates:cards});continue;}
     if(!searchNames)continue;
-    let search;try{search=await this.players(p.name??'',external>0,true);}catch{prepared.players.push({...p,linkToken:link.token,status:'source_unavailable',candidates:[]});continue;}
+    let search;try{search=await this.players(p.name??'',external>0,true,load);}catch{prepared.players.push({...p,linkToken:link.token,status:'source_unavailable',candidates:[]});continue;}
     if(search.sourceEndpoint?.startsWith('/search')||search.warning==='source_unavailable')external--;
     if(search.registrySha256)result.registrySha256=search.registrySha256;
     prepared.players.push({...p,linkToken:link.token,status:search.items.length>1?'ambiguous':search.items.length===1?'suggested':search.warning?'source_unavailable':'not_found',...(search.warning?{reason:search.warning}:{}),candidates:search.items});

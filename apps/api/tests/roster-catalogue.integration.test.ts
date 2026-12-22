@@ -18,7 +18,7 @@ const input=()=>({requestId:randomUUID(),providerTeamId:'74001',teamId:'71',expe
 beforeAll(async()=>{
  database=await testDatabase();const password=randomBytes(24).toString('base64url');await new AuthService(database.db).provision('synthetic-bridge',password);
  const recordedAt=new Date().toISOString(),origin='pc2';
- const player={nickname:'Synthetic PC2',aliases:['PC2 alias'],identityStatus:'verified',origin,recordedAt};
+ const player={nickname:'Synthetic PC2',aliases:['PC2 alias','Synthetic Player 6'],identityStatus:'verified',origin,recordedAt};
  const team={name:'PC2 organisation',tag:'PC2',origin,recordedAt};
  const report={format:'shared-team-player-catalogue-v1',
   players:[{accountId:'6001',observations:[player]},{accountId:'6002',observations:[player,{...player,origin:'pc1',identityStatus:'conflict'}]}],
@@ -103,6 +103,22 @@ test('global decisions survive team transfer and nickname changes without provid
  const count=fixture.calls.length,r=await post('prepare',{});expect(r.statusCode,r.body).toBe(200);
  expect(r.json().teams[1].players[0]).toMatchObject({providerPlayerId:'75001',status:'linked',candidates:[{id:'1001',localPlayerId:saved.players[0]!.playerId}]});expect(fixture.calls).toHaveLength(count);
  await sql`UPDATE upcoming_source_cache SET payload=${JSON.stringify(cache)}::jsonb WHERE cache_key='tournament:71001'`.execute(database.db);
+});
+test('one local alias cannot hide different exact registry and shared accounts during search or preparation',async()=>{
+ const at=new Date().toISOString(),identity=new IdentityRepository(database.db),count=fixture.calls.length;
+ const playerId=saved.players[0]!.playerId;
+ await identity.appendAlias({playerId,alias:'Synthetic Player 6',source:'synthetic',evidenceRef:'cross-source alias',eventAt:null,knownAt:at,fetchedAt:at});
+ const search=await post('search',{kind:'players',query:'Synthetic Player 6'});
+ expect(search.statusCode,search.body).toBe(200);
+ expect(search.json()).toMatchObject({source:'combined',registrySha256:fixture.registry.source.payloadSha256,
+  items:[{id:'1001',localPlayerId:playerId},{id:'1006'},{id:'6001',discovery:true,aliases:['Synthetic Player 6']}]});
+ const result=await post('prepare',{externalSearch:false});
+ expect(result.statusCode,result.body).toBe(200);
+ const team=result.json().teams[0];
+ expect(team.players[0]).toMatchObject({status:'linked',candidates:[{id:'1001',localPlayerId:playerId}]});
+ expect(team.players[5]).toMatchObject({status:'ambiguous',candidates:search.json().items});
+ expect(fixture.calls).toHaveLength(count);
+ expect((await sql`SELECT id FROM provider_player_links WHERE external_player_id=75006`.execute(database.db)).rows).toHaveLength(0);
 });
 test('known local alias remains searchable during provider outage and corrections reject stale link tokens',async()=>{
  const owner=(await sql<{id:string}>`SELECT id FROM app_users WHERE login='synthetic-bridge'`.execute(database.db)).rows[0]!.id,repo=new PlayerCatalogueRepository(database.db);

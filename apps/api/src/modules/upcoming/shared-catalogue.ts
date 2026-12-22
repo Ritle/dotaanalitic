@@ -55,8 +55,11 @@ export class SharedCatalogueSearch{
         if(player.observations.some(o=>o.identityStatus==='conflict'))continue;
         const found=player.observations.find(o=>o.identityStatus==='verified'&&
           [o.nickname,...o.aliases].some(alias=>discoveryQuery(alias)===key));
-        if(found)items.push({id:player.accountId,name:found.nickname,teamId:null,teamName:null,
-          discovery:true,reason,observedAt:found.recordedAt});
+        if(found){
+          const alias=found.aliases.find(n=>discoveryQuery(n)===key);
+          items.push({id:player.accountId,name:found.nickname,teamId:null,teamName:null,
+            ...(alias?{aliases:[alias]}:{}),discovery:true,reason,observedAt:found.recordedAt});
+        }
       }
     }else{
       const numeric=CatalogIdSchema.safeParse(query).success;
