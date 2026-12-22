@@ -1,0 +1,10 @@
+[Unit]
+Description=Check one outstanding Steam profile each minute
+
+[Timer]
+OnCalendar=*-*-* *:*:41 UTC
+AccuracySec=5s
+Persistent=true
+
+[Install]
+WantedBy=timers.target

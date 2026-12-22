@@ -1,0 +1,95 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomBytes,createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import {createDatabase,sql} from '../../../../packages/db/dist/index.js';
+import {sharedSteamLookup} from '../../../../apps/api/dist/modules/upcoming/recent-fives.js';
+import {cycle,targets} from './cycle.mjs';
+
+const hash=text=>createHash('sha256').update(text).digest('hex');
+const now=new Date(Date.now()-10000),time=now.toISOString();
+const roster=JSON.stringify({data:[{providerTeamId:'51',name:'Mock Team',
+ players:['Carry','Mid','Off','Four','Five'].map((name,i)=>({name,providerPlayerId:String(i+1)}))}],
+ source:{provider:'pandascore',adapterVersion:'test',endpoint:'/tournaments/1/rosters',fetchedAt:time,knownAt:null,
+ payloadSha256:'c'.repeat(64),attempts:1,rateLimitRemaining:null}});
+const r={stage:'1',teams:['51'],body:roster,digest:hash(roster),fetched_at:now};
+const receipt=(count=2)=>{
+ const body=JSON.stringify({leagueId:'2',leagueName:'Mock',tournamentId:'1',checkedAt:time,
+  grid:{fetchedAt:time,payloadSha256:'a'.repeat(64)},maps:Array.from({length:count},(_,i)=>({
+   mapId:String(90+i),status:'ready',startedAt:new Date(+now-3600000*(i+1)).toISOString(),
+   source:{provider:'valve',scope:'roster_review_only',leagueId:'2',seriesId:'5',fixtureId:'6',fetchedAt:time,payloadSha256:'b'.repeat(64)},
+   sides:['radiant','dire'].map((side,j)=>({side,externalTeamId:String(51+j),name:j?'Mock Team Academy':'mock-team',
+    players:Array.from({length:5},(_,k)=>({accountId:String(200+j*20+k),heroId:String(1+5*j+k),name:null,persona:null}))}))
+  }))});
+ return {body,digest:hash(body),stage:'1',league_id:'2',checked:now};
+};
+const links=[{player:'1',account:'200'},{player:'5',account:'204'}];
+
+test('verified side only, registered names, repeat evidence, no linked accounts',()=>{
+ const rows=targets([r,r],[receipt(),receipt()],links,time);
+ assert.deepEqual([...rows.keys()],['201','202','203']);
+ assert.deepEqual([...rows.get('201')],['mid','off','four']);
+ assert.equal(targets([r],[receipt(1),receipt(1)],links,time).size,0);
+ assert.equal(targets([{...r,teams:[]}],[receipt()],links,time).size,0);
+ assert.throws(()=>targets([{...r,stage:'2'}],[receipt()],links,time),/invalid_stage/);
+ assert.throws(()=>targets([r],[{...receipt(),digest:'x'}],links,time),/invalid_cache/);
+});
+
+test('database queue survives restart, shares exact matches only, observes retry and expiry',async()=>{
+ const url=new URL(process.env.DATABASE_URL);
+ assert.ok(['127.0.0.1','localhost'].includes(url.hostname));
+ const admin=createDatabase(url.href),name='prep_trial_'+randomBytes(8).toString('hex');
+ let db;
+ try{
+  await sql`CREATE DATABASE ${sql.id(name)}`.execute(admin);
+  url.pathname='/'+name;
+  url.searchParams.set('options','-csearch_path=steam_aliases');
+  db=createDatabase(url.href);
+  const exec=text=>sql.raw(text).execute(db);
+  const ddl=await readFile(new URL('install.sql',import.meta.url),'utf8');
+  const migration=await readFile('packages/db/migrations/007_idempotent_ingestion.sql','utf8');
+  await exec(migration.match(/CREATE TABLE provider_quotas [^;]+;/)[0].replace('TABLE provider_quotas','TABLE public.provider_quotas'));
+  assert.equal(await sharedSteamLookup(db,['201'],['Mid'],time),undefined);
+  await exec(ddl.slice(ddl.indexOf('CREATE SCHEMA'),ddl.indexOf('-- Include')));
+  const missingView=await sharedSteamLookup(db,['201'],['Mid'],time);
+  assert.deepEqual(await missingView.lookup(['201']),[]);
+  await exec(`CREATE TABLE rosters(stage text,body text,digest text,fetched_at timestamptz,teams text[]);
+   CREATE TABLE linked(player text,account text);
+   CREATE TABLE receipts(stage text,league_id text,body text,digest text,checked timestamptz);
+   INSERT INTO linked VALUES('1','200'),('5','204');`);
+  await exec(ddl.slice(ddl.indexOf('CREATE TABLE steam_aliases.provider'),ddl.indexOf('REVOKE ALL ON ALL TABLES')));
+  await sql`INSERT INTO rosters VALUES('1',${roster},${r.digest},${now},ARRAY['51'])`.execute(db);
+  const m=receipt();
+  await sql`INSERT INTO receipts VALUES('1','2',${m.body},${m.digest},${now})`.execute(db);
+  const calls=[];
+  const request=async url=>{
+   calls.push(url);
+   const response=calls.length===2?new Response(null,{status:429,headers:{'retry-after':'90'}}):
+    Response.json(['MID','Other'].map(newname=>({newname,timechanged:'unknown'})));
+   Object.defineProperty(response,'url',{value:url});
+   return response;
+  };
+  assert.deepEqual(await cycle(db,{preview:true,request}),{accounts:3,due:3,status:'preview'});
+  assert.deepEqual(await cycle(db,{request}),{accounts:3,due:2,status:'checked',matched:1});
+  await db.destroy();db=createDatabase(url.href);
+  assert.equal((await cycle(db,{request})).status,'limited');
+  const view=async()=>sharedSteamLookup(db,['201'],['Mid','Other'],new Date().toISOString());
+  assert.deepEqual((await (await view()).lookup(['201']))[0].names,['Mid']);
+  assert.deepEqual(await (await view()).lookup(['202']),[]);
+  assert.equal((await exec('SELECT count(*) AS n FROM public.provider_quotas')).rows[0].n,'0');
+  await exec("UPDATE provider_quotas SET next_request_at=now()");
+  assert.equal((await cycle(db,{request})).status,'retry');
+  assert.equal((await cycle(db,{request})).period,'cooldown');
+  assert.equal(calls.length,2);
+  assert.notEqual(calls[0],calls[1]);
+  await exec("UPDATE provider_quotas SET blocked_until=now(),next_request_at=now()");
+  assert.equal((await cycle(db,{request})).due,0);
+  assert.equal((await cycle(db,{request})).status,'waiting');
+  assert.equal(new Set(calls).size,3);
+  await exec("UPDATE checks SET checked_at=now()-interval '25 hours',retry_at=now()");
+  assert.deepEqual(await (await view()).lookup(['201']),[]);
+ }finally{
+  if(db){await db.destroy();await sql`DROP DATABASE ${sql.id(name)}`.execute(admin);}
+  await admin.destroy();
+ }
+});

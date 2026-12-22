@@ -1,5 +1,54 @@
 # Personal VPS deployment / emergency runbook
 
+## Очередь проверки Steam
+
+Выпуск от 23 декабря 2026 года в /opt/dota-steam-aliases/current.
+После сборки проекта выполните `node tools/preparation/vps/steam-aliases/pack.mjs`.
+Архив содержит только collect.mjs, install.sql, два файла systemd и SHA256SUMS
+из .tools/steam-aliases-release. Перед установкой проверьте контрольные
+суммы, владельца root и отсутствие прав записи у службы. Подготовьте закрытый
+дамп PostgreSQL. Восстановите его в отдельную базу prep_trial_ с 16 строчными
+шестнадцатеричными знаками, ограничьте CONNECT и установите install.sql
+от postgres один раз на копии. Нужны представления турнирных карт,
+recent_leagues, подготовки и связей аккаунтов. Проверьте копию из каталога
+выпуска без обращения к Steam.
+
+```sh
+runuser -u dota-history-fill -- /opt/dota-dl30-runtime/bin/node collect.mjs "$trial" --preview
+```
+
+Для первого ввода примените тот же SQL в dota_operations_stage, установите
+ссылку current и обе единицы systemd из проверенного пакета. Выполните
+daemon-reload, один запуск службы и проверьте результат перед включением
+таймера. Путь поиска PostgreSQL у процесса ограничен steam_aliases.
+Оператору выдан SELECT на available. В самой службе нет команд записи
+подтверждений. Таймер карт работает отдельно.
+
+```sh
+set -eu
+cd /opt/dota-steam-aliases/current
+test "$(pwd -P)" = /opt/dota-steam-aliases/a0c2d8e4370796c7d2171221b324159e1bbdda19b294ed77a4acc8606ad1ce9a
+echo '5e332ce41a33bede87cf5a196f5e9e83639e9aa54d132270d050b4ab543b23fb  SHA256SUMS' | sha256sum --strict -c -
+sha256sum --strict -c SHA256SUMS
+systemctl is-active dota-steam-aliases.timer
+systemctl show -p Result dota-steam-aliases.service
+journalctl -u dota-steam-aliases.service -n 16 --no-pager -o cat
+runuser -u postgres -- psql -X -d dota_operations_stage -c 'SELECT day_used,month_used,blocked_until FROM steam_aliases.provider_quotas'
+```
+
+Поле due показывает доступные сейчас задания. Отложенные повторы туда
+не входят. Статус limited означает паузу по квоте, retry — повтор для ID,
+checked — успешный ответ, в том числе без совпадений. Для отключения
+выполните `systemctl disable --now dota-steam-aliases.timer` и дождитесь
+завершения текущего запроса. Для возврата к локальной проверке после
+остановки переименуйте схему steam_aliases в steam_aliases_disabled
+от postgres в базе dota_operations_stage. Сохраните кэш и квоту для возврата.
+Перед повторным включением верните исходное имя схемы.
+Дамп до установки хранится в /root/dota-steam-aliases-before-a0c2d8e4370796c7/operations.dump
+с правами 0600, SHA-256 `256e7d21cede0767327cd04736bb74891d9e46c9e05f97b295774e2280cc1aa1`.
+Пробное восстановление выполнено. Для остановки очереди восстановление
+всей базы не требуется.
+
 ## Проверка автономной подготовки за период
 
 Используйте [отчёт за период](../tools/preparation/vps/acceptance-window.sql)

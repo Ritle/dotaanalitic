@@ -154,11 +154,33 @@ export async function fillProfileNames(fives:RecentFive[],cached:Map<string,unkn
  });
 }
 
+export const steamNameKey=(text:string)=>text.normalize('NFKC').trim().toLowerCase();
+export const steamMatchDigest=(id:string,name:string)=>createHash('sha256')
+ .update(JSON.stringify([id,steamNameKey(name)])).digest('hex');
+
+// Only project spellings from the current registration. A miss in the shared
+// cache must not trigger another HTTP call from each workstation.
+export async function sharedSteamLookup(remote:Db,ids:string[],roster:(string|null)[],now:string){
+ try{
+  const [schema]=(await sql<{enabled:boolean}>`SELECT to_regnamespace('steam_aliases') IS NOT NULL AS enabled`.execute(remote)).rows;
+  if(!schema?.enabled)return undefined;
+  const {rows}=await sql<{account_id:string;matches:string[];checked_at:Date}>`
+   SELECT account_id,matches,checked_at FROM steam_aliases.available
+   WHERE account_id=ANY(${ids}::text[]) AND checked_at<=${now}::timestamptz`.execute(remote);
+  return {async lookup(requested:string[]){
+   return rows.filter(r=>requested.includes(r.account_id)).map(r=>({
+    accountId:r.account_id,fetchedAt:r.checked_at.toISOString(),
+    names:roster.filter((name):name is string=>!!name&&r.matches.includes(steamMatchDigest(r.account_id,name)))
+   }));
+  }};
+ }catch{return {async lookup(){return [];}};}
+}
+
 // Steam users can change their names freely. Show only exact registration
 // spellings on unresolved accounts, without changing any provider receipt.
 export async function addSteamAliases(fives:RecentFive[],roster:(string|null)[],linked:ReadonlySet<string>,
  client:Pick<SteamAliasClient,'lookup'>){
- const normalize=(text:string)=>text.normalize('NFKC').trim().toLowerCase();
+ const normalize=steamNameKey;
  const names=new Set(roster.flatMap(n=>n?[normalize(n)]:[]).filter(Boolean));
  if(!names.size)return fives;
  const targets=fives.map(five=>{
@@ -188,17 +210,22 @@ export async function addSteamAliases(fives:RecentFive[],roster:(string|null)[],
  });
 }
 
-export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLookup,linked:ReadonlySet<string>=new Set()){
+export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLookup,linked:ReadonlySet<string>=new Set(),
+ roster:(string|null)[]=[],fallback?:Pick<SteamAliasClient,'lookup'>){
  const url=configuredScheduleAuthority(db);
  if(!url||!name||!teamLabel(name))return {};
  try{
   const now=new Date().toISOString();
   // Filter on the authority before transferring bodies. Recheck labels and every
   // receipt locally. A miss never authorizes a provider refresh.
-  const {lists,...warnings}=await withScheduleAuthority(url,remote=>readRecentLists(remote,name,now));
-  const groups=recentGroups(lists,name,now);
+  const {groups,warnings,ids,steam}=await withScheduleAuthority(url,async remote=>{
+   const {lists,...warnings}=await readRecentLists(remote,name,now);
+   const groups=recentGroups(lists,name,now);
+   const ids=[...new Set(groups.flatMap(g=>g[0]!.side.players!.map(p=>p.accountId)))];
+   const steam=ids.length&&roster.length?await sharedSteamLookup(remote,ids,roster,now):undefined;
+   return {groups,warnings,ids,steam};
+  });
   if(!groups.length)return warnings;
-  const ids=[...new Set(groups.flatMap(g=>g[0]!.side.players!.map(p=>p.accountId)))];
   const keys=['registry',...ids.map(id=>'player:'+id),...groups.flatMap(g=>g.slice(0,10).map(h=>'map:'+h.map.mapId))];
   const cache=await sql<{source_key:string;observation:unknown}>`SELECT source_key,
     CASE WHEN expires_at>now() THEN observation END AS observation FROM roster_catalogue_cache
@@ -222,6 +249,8 @@ export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLook
    }catch{ /* No usable registry. Keep map evidence separate. */ }
   }
   const fives=groups.map(g=>recentFive(g,now,details,labels));
-  return {...warnings,recentFives:await fillProfileNames(fives,profiles,blocked,lookup)};
+  const named=await fillProfileNames(fives,profiles,blocked,lookup);
+  const client=steam??fallback;
+  return {...warnings,recentFives:client?await addSteamAliases(named,roster,linked,client):named};
  }catch{return {recentFivesUnavailable:true as const};}
 }

@@ -1,7 +1,7 @@
 import {randomUUID,createHash} from 'node:crypto';
 import {configuredScheduleAuthority,withScheduleAuthority} from '@dota/db';
 import {rosterOverlaps,type TournamentReviewMap} from '@dota/contracts';
-import {addSteamAliases,parseReviewList,readRecentFives} from './recent-fives.js';
+import {parseReviewList,readRecentFives} from './recent-fives.js';
 import type {SteamAliasClient} from '@dota/ingestion';
 import {professionalNames,playerIdSource} from './liquipedia-player-ids.js';
 import {sql,IdentityProvisioner,IdentityProvisionError,RosterCatalogueRepository,RosterCatalogueError,RoleProfileRepository,PlayerCatalogueRepository,type Db,type HistoryTeam} from '@dota/db';
@@ -338,11 +338,8 @@ export class RosterCatalogueService{
   }
   const linked=new Set(players.filter(p=>p.status==='linked').flatMap(p=>p.candidates.map(c=>c.id)));
   const lookup=players.some(p=>p.status!=='linked')?(id:string)=>this.source('player:'+id):undefined;
-  const [recentAccounts,recent]=await Promise.all([local.historyAccounts(history),readRecentFives(this.db,team.name,lookup,linked)]);
-  if(this.steam&&'recentFives' in recent&&recent.recentFives){
-   const names=players.filter(p=>p.status!=='linked').map(p=>p.name);
-   recent.recentFives=await addSteamAliases(recent.recentFives,names,linked,this.steam);
-  }
+  const names=players.filter(p=>p.status!=='linked').map(p=>p.name);
+  const [recentAccounts,recent]=await Promise.all([local.historyAccounts(history),readRecentFives(this.db,team.name,lookup,linked,names,this.steam)]);
   for(const player of players){
    const hintsOnly=player.candidates.length>0&&player.candidates.every(c=>c.discovery&&c.liquipedia);
    if(!hintsOnly&&(player.candidates.length||!['not_found','source_unavailable'].includes(player.status)))continue;
