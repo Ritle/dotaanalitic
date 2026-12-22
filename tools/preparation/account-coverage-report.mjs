@@ -7,6 +7,7 @@ import {RosterCatalogueService,liveCatalogueProvider} from '../../apps/api/dist/
 import {coverage,coverageInventory,summarizeCoverage,registryHints,sharedHints} from './account-coverage.mjs';
 import {readSearchCache,searchSelection,searchSampleReport,localProAccounts} from './account-coverage-search.mjs';
 import {readRecentHistory} from './account-coverage-history.mjs';
+import {readMapEvidence,summarizeMapEvidence} from './account-coverage-maps.mjs';
 
 async function localSnapshot(tx,search){
     const players=(await sql`SELECT p.id,p.nickname,ARRAY(
@@ -49,8 +50,8 @@ async function cachedSearch(tx,{rows,shared,registry}){
   return lookups;
 }
 
-export async function audit({capturedAt,rows,reserved},compare=false,recent=false,checkTeams=false,sample=false){
-  if(sample&&checkTeams)throw Error('incompatible_cache_mode');
+export async function audit({capturedAt,rows,reserved,maps,archive},compare=false,recent=false,checkTeams=false,sample=false,checkMaps=false){
+  if((sample&&checkTeams)||(checkMaps&&(sample||compare||recent||checkTeams)))throw Error('incompatible_cache_mode');
   if(sample)recent=true;
   const at=new Date(capturedAt).toISOString();
   if(typeof capturedAt!=='string'||!Array.isArray(rows)||!Array.isArray(reserved)||rows.some(r=>
@@ -61,7 +62,7 @@ export async function audit({capturedAt,rows,reserved},compare=false,recent=fals
     const shared=await withRegistry(process.env.RESEARCH_DATABASE_URL,process.env.LINEUP_SYNC_SSH_DIR,readSharedCatalogue);
     if(!shared)throw Error('missing_shared_catalogue');
     let registry,directory;
-    if(sample){
+    if(sample||checkMaps){
       const cached=await new RosterCatalogueRepository(db).cached('registry');
       if(!cached?.fresh)throw Error('missing_cached_registry');
       registry=cached.observation;
@@ -79,7 +80,8 @@ export async function audit({capturedAt,rows,reserved},compare=false,recent=fals
       const inventory=coverageInventory(rows,sources,[...reserved,...local.claims.map(c=>c.account)]);
       const report=summarizeCoverage(rows,inventory,local.lookups,local.history);
       const searchSample=sample===true?await readSearchCache(tx,rows,inventory,local):undefined;
-      return {local,now,sources,report,inventory,searchSample};
+      const mapEvidence=checkMaps?summarizeMapEvidence(await readMapEvidence(tx,rows,inventory,maps,archive,now)):undefined;
+      return {local,now,sources,report,inventory,searchSample,mapEvidence};
     });
     const {local,now,sources,report,inventory}=snapshot;
     let {searchSample}=snapshot;
@@ -102,7 +104,7 @@ export async function audit({capturedAt,rows,reserved},compare=false,recent=fals
         newestPC2Observation:peer.at(-1)??null},
       openDota:{profiles:sources.openDota.length,fetchedAt:registry.source.fetchedAt,sha256:registry.source.payloadSha256},
       ...(directory?{directory:directory.source}:{}),
-      ...report,...(searchSample?{searchSample}:{})
+      ...report,...(searchSample?{searchSample}:{}),...(checkMaps?{mapEvidence:snapshot.mapEvidence}:{})
     };
   }finally{await db.destroy();}
 }
@@ -113,12 +115,13 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     const cache=process.argv.includes('--search-cache'),live=process.argv.includes('--search-sample');
     if(cache&&live)throw Error('incompatible_cache_mode');
     const report=await audit(input,process.argv.includes('--compare-search'),
-      process.argv.includes('--recent-maps'),process.argv.includes('--team-directory'),live?'live':cache);
+      process.argv.includes('--recent-maps'),process.argv.includes('--team-directory'),live?'live':cache,
+      process.argv.includes('--map-evidence'));
     console.log(JSON.stringify(report,null,2));
     if(report.searchSample?.failure)process.exitCode=1;
   }catch(error){
     if(error.message==='missing_cached_registry')console.error('Для проверки поиска нужен свежий локальный справочник OpenDota /proPlayers.');
-    else if(error.message==='incompatible_cache_mode')console.error('Выберите один режим из --search-cache, --search-sample и --team-directory.');
+    else if(error.message==='incompatible_cache_mode')console.error('Используйте --map-evidence отдельно. Режимы --search-cache, --search-sample и --team-directory несовместимы друг с другом.');
     else console.error('Не удалось сверить заявки. Проверьте выгрузку, подключение к БД и доступность каталогов.');
     process.exitCode=1;
   }

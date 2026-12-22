@@ -1,0 +1,99 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {coverageInventory} from './account-coverage.mjs';
+import {mapEvidence,summarizeMapEvidence} from './account-coverage-maps.mjs';
+import {audit} from './account-coverage-report.mjs';
+
+const now='2026-12-22T12:00:00.000Z';
+const roster=(stage='1')=>({stage,team:'20',teamName:'Mock_Team',
+  players:['Alpha','Bravo','Charlie','Delta','Echo'].map((name,i)=>({name,id:String(i+200),links:0,account:null}))});
+const side=(side,name,offset)=>({side,name,externalTeamId:String(offset),
+  players:Array.from({length:5},(_,i)=>({accountId:String(offset+i),name:null,persona:null,heroId:null}))});
+const game=()=>({mapId:'9001',status:'ready',startedAt:'2026-12-20T14:00:00.000Z',
+  source:{provider:'opendota',fetchedAt:now,payloadSha256:'a'.repeat(64)},
+  sides:[side('radiant','Away',100),side('dire','mock-team',110)]});
+function list(stage='1',maps=[game()]){
+  const body=JSON.stringify({leagueId:'5',leagueName:'Mock',checkedAt:now,maps});
+  return {stage,league_id:'5',body,checked:now,digest:createHash('sha256').update(body).digest('hex')};
+}
+const archive=maps=>({format:'descriptive-pro-slots-v1',checkedAt:now,maps});
+function check({rows=[roster()],maps=[list()],pro=archive([]),local=[],accounts=['110'],reserved=[]}={}){
+  const inventory=coverageInventory(rows,{local:accounts.map(account=>({account,names:['Alpha']}))},reserved);
+  return mapEvidence(rows,inventory,maps,pro,local,now);
+}
+
+test('repeated league counts a player and a map once, preserves both placements and distinct pro history',()=>{
+  const data=check({rows:[roster(),roster('2')],maps:[list(),list('2')],
+    pro:archive([['9001',[[128,'110']]],['9002',[[0,'110']]]]),
+    local:[{map:'9002',account:'110',slot:0},{map:'9003',account:'110',slot:130}]});
+  const summary=summarizeMapEvidence(data);
+  assert.equal(summary.reviewedMaps,1);
+  assert.equal(summary.single.sameLabel,1);
+  assert.deepEqual(summary.single.placements,{sameLabel:2});
+  const [detail]=data.details;
+  assert.equal(detail.sameLabel,1);
+  assert.equal(detail.pro,3);
+  assert.equal(detail.outsideReviewed,2);
+  assert.equal(detail.localPro,2);
+  assert.equal(detail.archivePro,2);
+  assert.doesNotMatch(JSON.stringify(summary),/Mock|Alpha|9001|"110"|"200"/);
+});
+
+test('Valve roster-only maps support review but never become pro history by themselves',()=>{
+  const g=game();
+  g.source={...g.source,provider:'valve',scope:'roster_review_only',leagueId:'5',seriesId:'9',fixtureId:'8'};
+  for(const s of g.sides)for(const p of s.players)p.heroId=p.accountId;
+  const entry=list('1',[g]);
+  entry.body=JSON.stringify({...JSON.parse(entry.body),tournamentId:'1',grid:{fetchedAt:now,payloadSha256:'c'.repeat(64)}});
+  entry.digest=createHash('sha256').update(entry.body).digest('hex');
+  const summary=summarizeMapEvidence(check({maps:[entry]}));
+  assert.equal(summary.single.sameLabel,1);
+  assert.equal(summary.single.anyPro,0);
+  assert.throws(()=>check({rows:[roster('2')],maps:[{...entry,stage:'2'}]}),/invalid_review_source/);
+});
+
+test('one account with pro history or an exact team label still cannot break a tie or override a claim',()=>{
+  const data=check({accounts:['110','101','123'],pro:archive([['9002',[[1,'101']]]])});
+  const summary=summarizeMapEvidence(data);
+  assert.equal(summary.ambiguous.players,1);
+  assert.equal(summary.ambiguous.candidates,3);
+  assert.equal(summary.ambiguous.onlyOtherLabel,1);
+  assert.equal(summary.ambiguous.sameLabel,1);
+  assert.equal(summary.ambiguous.anyPro,1);
+  assert.equal(summary.single.players,0);
+  assert.equal(summarizeMapEvidence(check({reserved:['110']})).collision.players,1);
+});
+
+test('no list, missing team, partial side, another label, duplicate team labels and absence remain distinct',()=>{
+  const status=opts=>check(opts).details[0].placements[0].status;
+  assert.equal(status({maps:[]}), 'noMaps');
+  assert.equal(status({accounts:['120']}),'absent');
+  const g=game();
+  delete g.sides[1].players;
+  assert.equal(status({maps:[list('1',[g])]}),'partial');
+  g.sides[1].name='Unknown';
+  assert.equal(status({maps:[list('1',[g])]}),'noTeam');
+  assert.equal(status({accounts:['100']}),'otherLabel');
+  const duplicate=game();
+  duplicate.sides[0].name='Mock Team';
+  assert.equal(status({maps:[list('1',[duplicate])]}),'ambiguousTeam');
+});
+
+test('rejects tampered, future or misassigned lists and invalid pro evidence',()=>{
+  for(const entry of [{...list(),body:'{}'},{...list(),league_id:'7'},{...list(),checked:'2027-01-01'}])
+    assert.throws(()=>check({maps:[entry]}));
+  assert.throws(()=>check({maps:[list(),list()]}),/invalid_review_snapshot/);
+  assert.throws(()=>check({pro:{...archive([]),checkedAt:'2027-01-01'}}),/invalid_pro_archive/);
+  assert.throws(()=>check({pro:archive([['1',[[6,'110']]]])}),/invalid_pro_slot/);
+  assert.throws(()=>check({pro:archive([['1',[[1,'110'],[2,'110']]]])}),/invalid_pro_map/);
+  for(const [slot,account] of [[2,'110'],[1,'111']]){
+    assert.throws(()=>check({pro:archive([['1',[[slot,account]]]]),local:[{map:'1',slot:1,account:'110'}]}),
+      /conflicting_pro_slot/);
+  }
+});
+
+test('map audit cannot accidentally enable provider queries',async()=>{
+  for(const flags of [[true,false,false,false],[false,true,false,false],[false,false,true,false],[false,false,false,'live']])
+    await assert.rejects(audit({},...flags,true),/incompatible_cache_mode/);
+});

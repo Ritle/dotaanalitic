@@ -9,9 +9,18 @@ const archiveLimit=100;
 // A Steam32 observed in a slot is evidence about the account only. Do not
 // expand to other accounts of a player, or require an existing catalogue link.
 export async function localProAccounts(db,accounts){
-  if(!accounts.length)return new Set();
+  const rows=await localProRows(db,accounts,sql`DISTINCT p.source_account_id::text AS account`);
+  return new Set(rows.map(r=>r.account));
+}
+
+export async function localProSlots(db,accounts){
+  return localProRows(db,accounts,sql`p.source_account_id::text AS account,m.id::text AS map,p.player_slot AS slot`);
+}
+
+async function localProRows(db,accounts,columns){
+  if(!accounts.length)return [];
   const result=await sql`
-    SELECT DISTINCT p.source_account_id::text AS account
+    SELECT ${columns}
     FROM match_players p JOIN matches m ON m.id=p.match_id
     WHERE p.source_account_id=ANY(${accounts}::bigint[])
       AND m.is_pro IS TRUE AND m.ingest_state<>'conflict'
@@ -22,7 +31,7 @@ export async function localProAccounts(db,accounts){
       AND NOT EXISTS (SELECT FROM match_players other WHERE other.match_id=p.match_id
         AND other.player_slot<>p.player_slot AND (other.source_account_id=p.source_account_id OR other.player_id=p.player_id))
   `.execute(db);
-  return new Set(result.rows.map(r=>r.account));
+  return result.rows;
 }
 
 export function searchSelection(rows,missing,{lookups,history}){
