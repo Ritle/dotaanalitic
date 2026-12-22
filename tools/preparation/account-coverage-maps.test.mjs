@@ -1,10 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import {coverageInventory} from './account-coverage.mjs';
 import {mapEvidence,summarizeMapEvidence} from './account-coverage-maps.mjs';
 import {audit} from './account-coverage-report.mjs';
 import {mapNameEvidence,summarizeMapNames} from './account-coverage-map-names.mjs';
+import {checkPersonas,personaPlan,maxLookups} from './account-coverage-personas.mjs';
 
 const now='2026-12-22T12:00:00.000Z';
 const roster=(stage='1')=>({stage,team:'20',teamName:'Mock_Team',
@@ -96,7 +99,17 @@ test('rejects tampered, future or misassigned lists and invalid pro evidence',()
 
 test('map audit cannot accidentally enable provider queries',async()=>{
   for(const flags of [[true,false,false,false],[false,true,false,false],[false,false,true,false],[false,false,false,'live']])
-    for(const mode of [true,'names'])await assert.rejects(audit({},...flags,mode),/incompatible_cache_mode/);
+    for(const mode of [true,'names','personas','personas-live'])await assert.rejects(audit({},...flags,mode),/incompatible_cache_mode/);
+});
+
+test('a misspelled map mode or mixed live and cache flags stop before reading catalogues',()=>{
+  const file=fileURLToPath(new URL('./account-coverage-report.mjs',import.meta.url));
+  for(const flags of [['--map-persona'],['--map-personas-live','--map-personas']]){
+    const result=spawnSync(process.execPath,[file,...flags],{input:'{}',encoding:'utf8',windowsHide:true,timeout:30000});
+    assert.equal(result.status,1);
+    assert.equal(result.stdout,'');
+    assert.match(result.stderr,/Запускайте каждый режим/);
+  }
 });
 
 function names({rows=[roster()],maps=[list()],profiles=[],reserved=[],localClaims=[]}={}){
@@ -180,4 +193,107 @@ test('no spelling leakage across stages and no arbitrary resolution of two match
   const result=names({rows,maps:[list('1',[g]),list('2',[h])],reserved:['110']});
   assert.equal(result.ambiguous,1);
   assert.equal(result.free,0);
+});
+
+function sample(rows=[roster()],reserved=[]){
+  const second={...game(),mapId:'9002',startedAt:'2026-12-21T14:00:00.000Z'};
+  const data=mapNameEvidence(rows,coverageInventory(rows,{},reserved),[list('1',[game(),second])],now);
+  return {data,selection:personaPlan(data.lookup,new Set(),new Set())};
+}
+function detail(mapId,change=()=>{}){
+  const raw={match_id:mapId,start_time:Date.parse(mapId==='9001'?game().startedAt:'2026-12-21T14:00:00.000Z')/1000,
+    duration:1500,radiant_win:true,radiant_team_id:100,dire_team_id:110,
+    players:[' Alpha ','BRAVO','Different',null,''].map((personaname,i)=>({
+      player_slot:128+i,account_id:110+i,personaname
+    })).reverse()};
+  change(raw);
+  const rawBody=JSON.stringify(raw);
+  return {rawBody,source:{endpoint:'/matches/'+mapId,fetchedAt:now,payloadSha256:createHash('sha256').update(rawBody).digest('hex')}};
+}
+test('one completed map covers several repeated accounts by numeric ID, never by order',async()=>{
+  const {data,selection}=sample();
+  assert.equal(selection.requests,1);
+  const calls=[];
+  const {summary,evidence}=await checkPersonas(data,selection,id=>{calls.push(id);return detail(id);},true);
+  assert.deepEqual(calls,['9002']);
+  assert.equal(summary.named,3);
+  assert.equal(summary.blank,2);
+  assert.equal(summary.matchingPlayers,2);
+  assert.equal(summary.ambiguousPlayers,0);
+  assert.deepEqual([...evidence.find(e=>e.account==='110').players],['200']);
+  assert.doesNotMatch(JSON.stringify(summary),/Alpha|BRAVO|9002|"110"|"200"|radiant_win/);
+});
+test('cache-only replay never requests a missing map and prefers a cached map over a newer one',async()=>{
+  const {data,selection}=sample(undefined,['111']);
+  let calls=0;
+  const read=id=>{calls++;return detail(id);};
+  const dry=await checkPersonas(data,selection,read,false);
+  assert.equal(dry.summary.notRead,4);
+  assert.equal(calls,0);
+  const cached=personaPlan(data.lookup,new Set(['110']),new Set(['9001']));
+  assert.equal(cached.requests,0);
+  const {summary}=await checkPersonas(data,cached,read,false);
+  assert.equal(summary.selected,3);
+  assert.equal(summary.matchingPlayers,0);
+  assert.equal(calls,1);
+});
+test('rejects source substitution and does not use a changed team, side or five',async()=>{
+  const {data,selection}=sample();
+  for(const change of [r=>r.dire_team_id=42,r=>r.players[0].account_id=888,r=>r.players[0].player_slot=0]){
+    const {summary}=await checkPersonas(data,selection,id=>detail(id,change),true);
+    assert.equal(summary.missingSide,5);
+    assert.equal(summary.matchingPlayers,0);
+  }
+  for(const read of [()=>detail('9001'),id=>detail(id,r=>r.start_time--),
+    id=>({...detail(id),rawBody:'{}'}),()=>{throw Error('source_rate_limited');}]){
+    let calls=0;
+    const {summary}=await checkPersonas(data,{...selection,plan:[...selection.plan,...selection.plan]},
+      id=>{calls++;return read(id);},true);
+    assert.equal(summary.failed,true);
+    assert.equal(calls,1);
+    assert.equal(summary.notRead,10);
+  }
+});
+test('two accounts or two players with the same spelling stay ambiguous',async()=>{
+  const r=roster();
+  r.players[1].name='alpha';
+  const {data,selection}=sample([r]);
+  const {summary}=await checkPersonas(data,selection,id=>detail(id,g=>g.players[0].personaname='Alpha'),true);
+  assert.equal(summary.matchingAccounts,2);
+  assert.equal(summary.ambiguousPlayers,2);
+});
+test('shared player remains under review and already linked players cannot trigger a lookup',async()=>{
+  const r=roster();
+  r.players[0].overlap=true;
+  const {data,selection}=sample([r]);
+  const {summary}=await checkPersonas(data,selection,detail,true);
+  assert.equal(summary.matchingPlayers,2);
+  assert.equal(summary.ambiguousPlayers,1);
+  const localClaims=r.players.map((p,i)=>({id:p.id,account:String(i+500)}));
+  const maps=[list('1',[game(),{...game(),mapId:'9002'}])];
+  assert.equal(mapNameEvidence([r],coverageInventory([r],{}),maps,now,{localClaims}).lookup.size,0);
+});
+test('a repeated Valve roster cannot schedule OpenDota requests',()=>{
+  const r=roster();
+  const maps=[game(),{...game(),mapId:'9002'}];
+  for(const g of maps){
+    g.source={...g.source,provider:'valve',scope:'roster_review_only',leagueId:'5',seriesId:'9',fixtureId:'8'};
+    for(const s of g.sides)for(const p of s.players)p.heroId=p.accountId;
+  }
+  const entry=list('1',maps);
+  entry.body=JSON.stringify({...JSON.parse(entry.body),tournamentId:'1',grid:{fetchedAt:now,payloadSha256:'c'.repeat(64)}});
+  entry.digest=createHash('sha256').update(entry.body).digest('hex');
+  const data=mapNameEvidence([r],coverageInventory([r],{}),[entry],now);
+  assert.equal(data.unclaimed.repeated,5);
+  assert.equal(data.lookup.size,0);
+});
+test('plan maximizes covered accounts per call, skips single appearances and limits the number of maps',()=>{
+  const r=roster();
+  assert.equal(mapNameEvidence([r],coverageInventory([r],{}),[list()],now).lookup.size,0);
+  const lookup=new Map(Array.from({length:maxLookups+3},(_,i)=>[String(i),[{map:{...game(),mapId:String(i)}}]]));
+  lookup.get('0').push({map:{...game(),mapId:'2'}});
+  const {plan,requests,deferred}=personaPlan(lookup,new Set(),new Set());
+  assert.equal(plan[0].map.mapId,'2');
+  assert.equal(requests,maxLookups);
+  assert.equal(deferred,2);
 });

@@ -28,7 +28,7 @@ function indexMaps(lists,profiles){
         team?.ids.add(side.externalTeamId);
         for(const p of side.players??[]){
           const name=key(p.name),persona=key(p.persona);
-          const slot={mapId:map.mapId,account:p.accountId,teamId:side.externalTeamId,label,named:!!(name||persona)};
+          const slot={mapId:map.mapId,map,side,account:p.accountId,teamId:side.externalTeamId,label,named:!!(name||persona)};
           if(first){
             slots++;
             namedSlots+=Number(slot.named);
@@ -70,7 +70,7 @@ export function mapNameEvidence(rows,{missing,claimed,taken},maps,now,{localClai
       const person=people.get(p.id);
       person.applications++;
       person.overlap||=p.overlap===true;
-      if(!person.catalogue.size&&team?.ids.size===1)teamSlots.set(row.stage+':'+row.team,team.slots);
+      if(!person.catalogue.size&&team?.ids.size===1)teamSlots.set(row,team.slots);
       if(coverageOrder.indexOf(coverage)>coverageOrder.indexOf(person.coverage))person.coverage=coverage;
       // Do not carry a different application's spelling into this league.
       for(const slot of league?.byName.get(key(p.name))??[]){
@@ -96,8 +96,9 @@ export function mapNameEvidence(rows,{missing,claimed,taken},maps,now,{localClai
     details.push({...person,status});
   }
   // This pool identifies accounts worth looking up, never the player to assign.
-  const pool=new Map();
-  for(const slots of teamSlots.values()){
+  const pool=new Map(),lookup=new Map();
+  const unresolved=new Set(details.filter(p=>p.status==='none'&&p.names.size&&!linked.has(p.id)).map(p=>p.id));
+  for(const [row,slots] of teamSlots){
     const appearances=new Map();
     for(const slot of slots){
       const {account,mapId}=slot;
@@ -108,14 +109,19 @@ export function mapNameEvidence(rows,{missing,claimed,taken},maps,now,{localClai
       entry.repeated||=appearances.get(account).size>=2;
       pool.set(account,entry);
     }
+    if(!row.players.some(p=>unresolved.has(p.id)&&key(p.name)))continue;
+    for(const slot of slots){
+      if((appearances.get(slot.account)?.size??0)<2||!slot.teamId||slot.map.source.provider!=='opendota')continue;
+      add(lookup,slot.account,{row,map:slot.map,side:slot.side});
+    }
   }
   const repeated=[...pool.values()].filter(p=>p.repeated);
-  return {details,control,sources,reviewedMaps:reviewed.size,...stats,
+  return {details,lookup,unresolved,control,sources,reviewedMaps:reviewed.size,...stats,
     unclaimed:{accounts:pool.size,repeated:repeated.length,repeatedUnnamed:repeated.filter(p=>!p.named).length}};
 }
 
 // No nicknames, Steam32s, player IDs or individual map references on stdout.
-export function summarizeMapNames({details,...metadata}){
+export function summarizeMapNames({details,lookup,unresolved,...metadata}){
   const summary={...metadata,players:details.length,applications:0,
     free:0,occupied:0,ambiguous:0,none:0,freeSameTeam:0,freeOtherTeam:0,
     coverage:Object.fromEntries(coverageOrder.map(status=>[status,0]))};
