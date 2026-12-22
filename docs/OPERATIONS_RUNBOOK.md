@@ -215,14 +215,19 @@ SHA-256 `collect.mjs`
 годовые лиги. После возврата ссылки запустите службу для пересборки списка
 доступных этапов, сохранив дополнительные поля БД.
 
-Для обновления с версии от 22 декабря перед применением SQL на рабочем VPS
-проверьте подготовленный каталог и действующую ссылку. Команды только читают
-состояние. При другом пути `current` повторно сверьте версию и схему.
+22 декабря 2026 года [переход на поиск по парам выполнен](AUTOMATIC_UPCOMING_PREPARATION.md#рабочая-проверка-cis-battle).
+Резервная копия до перехода хранится на VPS в каталоге root, маска имени
+`operations-before-tournament-pairs-20261222-*.dump`, режим 0600. Архив
+проверен чтением через `pg_restore`. SHA-256
+`c071f54160c051e80a82b41311718b2655ff600874581e913c155a2519cf778a`.
+Повторно применять `pairs.sql` на рабочей БД не нужно.
+
+Проверка установленного выпуска без записи
 
 ```sh
 set -eu
 cd /opt/dota-tournament-maps
-test "$(readlink -e current)" = "$PWD/28a6ca6034fa7ec39138c8fdb7525f6b234a099f6b138242d8c774f8e55ddd37"
+test "$(readlink -e current)" = "$PWD/20490471ec82c47366c7f90fef38a2de0ae64a47ba67381b9d58b22a0d8c2292"
 cd 20490471ec82c47366c7f90fef38a2de0ae64a47ba67381b9d58b22a0d8c2292
 echo 'ec99fc6136d537427b9105fdf0463556db7edeb91756215cdfd16a78264c55fd  SHA256SUMS' | sha256sum --strict -c -
 sha256sum --strict -c SHA256SUMS
@@ -230,7 +235,7 @@ systemd-analyze verify ./dota-tournament-maps.service ./dota-tournament-maps.tim
 systemctl show -p ActiveState -p Result dota-tournament-maps.service
 ```
 
-Для этого перехода требуется только `pairs.sql`. Перед применением сохраните
+Для перехода с выпуска `28a6ca60` на другой установке требуется только `pairs.sql`. Перед применением сохраните
 резервную копию БД. Проверьте отсутствие `pair_index` в `tournament_maps.directory`
 и `allowed_ids` в `tournament_maps.selection`. При частичном обновлении
 остановитесь и сверьте схему с SQL. После переключения проверьте контрольные
