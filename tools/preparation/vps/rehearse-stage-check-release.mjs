@@ -110,9 +110,15 @@ try{
   if(i>=2)await template.query("INSERT INTO player_external_accounts(player_id,provider,external_account_id,link_status,evidence_ref,verified_at,observed_at) VALUES($1,'opendota',$2,'verified','synthetic',now()-interval '1 hour',now()-interval '1 hour')",[11+i,String(101+i)]);
  }
  const now=new Date(Date.now()-1000).toISOString();
- const body=JSON.stringify({data:[{providerTeamId:'701',name:'Synthetic',players:manual.map(p=>({providerPlayerId:p.providerPlayerId,name:'Synthetic '+p.accountId}))}],source:{provider:'pandascore',adapterVersion:'synthetic-v1',endpoint:'/tournaments/901/rosters',fetchedAt:now,knownAt:null,payloadSha256:'c'.repeat(64),attempts:1,rateLimitRemaining:null}});
+ const teams=[{providerTeamId:'701',name:'Synthetic',players:manual.map(p=>({providerPlayerId:p.providerPlayerId,name:'Synthetic '+p.accountId}))}];
  await template.query("INSERT INTO preparation_authority.worker_stages(stage,schedule_id,watch_until,attempted_at,next_at) VALUES(901,1,now()+interval '1 hour',now()-interval '1 minute',now()+interval '30 minutes')");
- await template.query("INSERT INTO preparation_authority.worker_rosters(stage,schedule_id,origin,body,digest,fetched_at) VALUES(901,1,'shared',$1,$2,$3)",[body,createHash('sha256').update(body).digest('hex'),now]);
+ // A text sort of the projected ID would incorrectly prefer 998 over 1028.
+ for(const [id,stamp] of [[998,new Date(Date.parse(now)-60000).toISOString()],[1028,now]]){
+  const text=JSON.stringify({data:teams,source:{provider:'pandascore',adapterVersion:'synthetic-v1',
+   endpoint:'/tournaments/901/rosters',fetchedAt:stamp,knownAt:null,payloadSha256:'c'.repeat(64),attempts:1,rateLimitRemaining:null}});
+  await template.query(`INSERT INTO preparation_authority.worker_rosters(id,stage,schedule_id,origin,body,digest,fetched_at)
+   OVERRIDING SYSTEM VALUE VALUES($1,901,1,'shared',$2,$3,$4)`,[id,text,createHash('sha256').update(text).digest('hex'),stamp]);
+ }
  await template.end();sessions.pop();
  for(const n of [left,right])await admin.query('CREATE DATABASE '+n+' TEMPLATE dota_operations_stage OWNER dota_operations_loader');
  await upgrade(right);
@@ -138,6 +144,7 @@ try{
  const result=await as(l,loader,source=>as(r,loader,destination=>
   as(r,'dota_registry_pc1',sender=>as(r,'dota_registry_pc2',reader=>as(r,'dota-preparation',worker=>
    rehearseStageSync({source,destination,sender,reader,worker,from,to},input))))));
+ assert.equal(result.receipt,'1028');
  assert.deepEqual(result.checks,['review','ready','ready']);
  await as(r,'dota-preparation',async con=>{
   await sql`UPDATE preparation_authority.worker_results SET stage_check_receipt_id=receipt_id+1`.execute(con);

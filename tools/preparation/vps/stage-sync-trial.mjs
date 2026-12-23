@@ -87,14 +87,15 @@ export async function rehearseStageSync(connections,{stage,team,manual,primary,o
  const owners=(await sql`SELECT id FROM app_users WHERE account_role='owner' AND is_active`.execute(source)).rows;
  assert.equal(owners.length,1);
  const owner=owners[0].id;
- const [roster]=(await sql`SELECT id::text,body,digest,fetched_at FROM preparation_authority.worker_rosters WHERE stage=${stage} ORDER BY id DESC LIMIT 1`.execute(source)).rows;
+ const [roster]=(await sql`SELECT id::text,body,digest,fetched_at FROM preparation_authority.worker_rosters AS r WHERE stage=${stage} ORDER BY r.id DESC LIMIT 1`.execute(source)).rows;
  assert(sha(roster.body)===roster.digest);
  const snap=RostersCacheDataSchema.parse(JSON.parse(roster.body)),current=snap.data.find(t=>t.providerTeamId===team);
  assert.equal(current.players.length,5);assert.equal(snap.source.fetchedAt,roster.fetched_at.toISOString());
  assert.equal(snap.source.endpoint,'/tournaments/'+stage+'/rosters');
  assert.equal(snap.source.adapterVersion==='synthetic-v1',synthetic);
- assert(Date.now()-Date.parse(snap.source.fetchedAt)<280000&&Date.parse(snap.source.fetchedAt)<=Date.now());
- const [target]=(await sql`SELECT id::text,digest FROM preparation_authority.worker_rosters WHERE stage=${stage} ORDER BY id DESC LIMIT 1`.execute(destination)).rows;
+ const age=Date.now()-Date.parse(snap.source.fetchedAt);
+ assert(age>=0&&age<280000,'unexpected_receipt_age_ms='+age+' id='+roster.id);
+ const [target]=(await sql`SELECT id::text,digest FROM preparation_authority.worker_rosters AS r WHERE stage=${stage} ORDER BY r.id DESC LIMIT 1`.execute(destination)).rows;
  assert.deepEqual(target,{id:roster.id,digest:roster.digest});
  const original=await collectRosterEvidence(source);
  assert(!original.some(e=>primary.includes(e.digest)));
