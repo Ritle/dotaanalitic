@@ -9,6 +9,7 @@ const ConfigSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   DATABASE_URL: z.string().min(1),
   LINEUP_SYNC_ORIGIN:originSchema.optional(),
+  LINEUP_SYNC_ALIASES:z.enum(['true','false']).optional().transform(v=>v==='true'),
   LINEUP_SYNC_DATABASE:z.string().regex(/^[A-Za-z0-9_-]+$/).optional(),
   LINEUP_SYNC_SSH_DIR:z.string().min(1).optional(),
   DESCRIPTIVE_HISTORY_DATABASE_URL:z.preprocess(value=>value===''?undefined:value,z.url({protocol:/^postgres(ql)?$/}).optional()),

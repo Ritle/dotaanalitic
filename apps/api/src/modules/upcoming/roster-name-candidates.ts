@@ -7,13 +7,24 @@ export function mergePlayerSuggestions(candidates:readonly RosterCatalogueCandid
  const key=discoveryQuery(query);
  const exact=candidates.filter(p=>[p.name,...p.aliases??[]].some(n=>discoveryQuery(n)===key));
  const selected=exact.length?exact:roster?rosterNameCandidates(candidates,query):candidates;
+ // A directory can have the exact spelling while the verified local card
+ // uses a different nickname. Preserve numeric evidence for that same ID.
+ const local=new Map(candidates.filter(p=>p.localPlayerId&&!p.discovery).map(p=>[p.id,p]));
  const unique=new Map<string,RosterCatalogueCandidate>();
  for(const p of [...selected,...hints]){
   const previous=unique.get(p.id);
-  if(!previous)unique.set(p.id,p);
+  if(!previous){
+   const card=local.get(p.id);
+   unique.set(p.id,card&&p.liquipedia?{...card,liquipedia:p.liquipedia}:card??p);
+  }
   else if(p.liquipedia)unique.set(p.id,{...previous,liquipedia:p.liquipedia});
  }
- return rankPlayerCandidatesByHistory([...unique.values()],query).slice(0,25);
+ // Rank using the spelling that matched the directory. Do not copy it
+ // into the local card's stored aliases or lose a match at the page limit.
+ const matched=new Map(exact.map(p=>[p.id,p]));
+ const ranked=rankPlayerCandidatesByHistory([...unique.values()].map(p=>
+   matched.has(p.id)?{...matched.get(p.id)!,proMaps:p.proMaps}:p),query);
+ return ranked.slice(0,25).map(p=>unique.get(p.id)!);
 }
 
 /** Within recent team maps only, nickname variants may suggest a card for owner review. */

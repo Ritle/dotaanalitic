@@ -2,6 +2,82 @@ import {test,expect,type Page} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 
 const now='2026-12-21T19:00:00.000Z',sha='a'.repeat(64);
+function localFive(){
+ return Array.from({length:5},(_,i)=>({providerPlayerId:String(10+i),name:'Member '+i,linkToken:sha,
+   status:i<3?'linked':'suggested',candidates:[{id:String(1000+i),name:'Nickname '+i,teamId:null,
+    teamName:null,proMaps:3,localPlayerId:String(100+i)}]}));
+}
+test('Dawn Bulls registration shape with two local suggestions needs one confirmation and no role guesses',async({page})=>{
+ const players=localFive();
+ // Synthetic registration with the two observed display names and Steam IDs.
+ players[3]!.name='Sanctity-';
+ players[4]!.name='Se';
+ Object.assign(players[3]!.candidates[0]!,{id:'392169957',name:'sanctity'});
+ Object.assign(players[4]!.candidates[0]!,{id:'196400041',name:'Se'});
+ await synthetic(page,true,{sharedRevision:0,players});
+ let writes=0;
+ await page.route('**/catalogue/confirm-accounts',async route=>{
+  writes++;
+  const req=route.request(),body=req.postDataJSON();
+  expect(req.headers()['x-csrf-token']).toBe('synthetic');
+  expect(body).toMatchObject({teamId:'75',providerTeamId:'75',teamProvider:'pandascore',sharedRevision:0,
+   expectedRevision:0,confirmedByOwner:true,rosterSha256:sha,registrySha256:null});
+  expect(body.roles).toBeUndefined();
+  expect(body.players).toEqual(players.map((p,i)=>({providerPlayerId:p.providerPlayerId,
+    localPlayerId:String(100+i),accountId:p.candidates[0]!.id,linkToken:sha})));
+  return route.fulfill({json:{providerTeamId:'75',teamId:'5',teamName:'Synthetic Five',revision:1,recordedAt:now,
+   players:players.map((p,i)=>({providerPlayerId:p.providerPlayerId,accountId:p.candidates[0]!.id,
+    name:p.name,playerId:String(100+i),proMaps:0,identityStatus:'verified'})),
+   usable:true,source:{provider:'local',fetchedAt:now,rosterFetchedAt:now,rosterSha256:sha,payloadSha256:sha}}});
+ });
+ await page.goto('/preparation');
+ await page.getByRole('button',{name:'Проверить'}).first().click();
+ const quick=page.getByRole('region',{name:'Проверка аккаунтов'});
+ await expect(quick).not.toContainText('Member 0');
+ await expect(quick).toContainText('Sanctity-');
+ await expect(quick).toContainText('ID 392169957');
+ await expect(quick).toContainText('ID 196400041');
+ expect(writes).toBe(0);
+ await quick.getByRole('button',{name:'Подтвердить аккаунты'}).click();
+ await expect(page.getByText(/Аккаунты пятёрки подтверждены/)).toBeVisible();
+ expect(writes).toBe(1);
+});
+test('ambiguity requires a distinct explicit choice and stale links stop the save',async({page})=>{
+ const players=localFive();
+ players[4]!.status='ambiguous';
+ players[4]!.candidates.push(players[0]!.candidates[0]!);
+ await synthetic(page,true,{sharedRevision:0,players});
+ await page.route('**/catalogue/confirm-accounts',route=>route.fulfill({status:409,
+  json:{error:{code:'CONFLICT',message:'Заявка изменилась',requestId:'synthetic'}}}));
+ await page.goto('/preparation');
+ await page.getByRole('button',{name:'Проверить'}).first().click();
+ const save=page.getByRole('button',{name:'Подтвердить аккаунты',exact:true});
+ await expect(save).toBeDisabled();
+ await page.getByRole('radio',{name:/ID 1000/}).check();
+ await expect(save).toBeDisabled();
+ await page.getByRole('radio',{name:/ID 1004/}).check();
+ await save.click();
+ await expect(page.getByRole('button',{name:'Перечитать заявку'})).toBeVisible();
+ await expect(save).toBeDisabled();
+});
+test('a missing candidate requires profile lookup',async({page})=>{
+ const players=localFive();
+ players[4]!.status='not_found';
+ players[4]!.candidates=[];
+ await synthetic(page,true,{sharedRevision:0,players});
+ await page.goto('/preparation');
+ await page.getByRole('button',{name:'Проверить'}).first().click();
+ const quick=page.getByRole('region',{name:'Проверка аккаунтов'});
+ await expect(quick).toContainText('Укажите профиль ниже');
+ await expect(quick.getByRole('button')).toBeDisabled();
+});
+test('existing shared five cannot be replaced by the shortcut',async({page})=>{
+ await synthetic(page,true,{players:localFive()});
+ await page.goto('/preparation');
+ await page.getByRole('button',{name:'Проверить'}).first().click();
+ await expect(page.getByRole('button',{name:'Сохранить пятёрку и роли'})).toBeVisible();
+ await expect(page.getByRole('region',{name:'Проверка аккаунтов'})).toHaveCount(0);
+});
 async function synthetic(page:Page,owner=true,extra:Record<string,unknown>={},stage=false,roleHeader='9'){
  await page.route('**/health',r=>r.fulfill({json:{status:'ok'}}));
  const players=Array.from({length:6},(_,i)=>({providerPlayerId:String(10+i),name:'Player '+i,linkToken:sha,status:'linked',

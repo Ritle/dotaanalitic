@@ -43,7 +43,7 @@ const visible=computed(()=>{
 });
 const reasons:Record<string,string>={
  roles_missing:'Нужны роли игроков',saved_roles_changed:'Проверьте роли новой пятёрки',
- five_requires_selection:'Выберите пять игроков',account_link_missing:'Не найден аккаунт игрока',
+ five_requires_selection:'Выберите пять игроков',account_link_missing:'Нужно связать игроков с аккаунтами',
  account_link_conflict:'Есть несколько привязок аккаунта',saved_account_changed:'Изменился аккаунт игрока',
  shared_accounts_changed:'Пятёрка отличается от общей',organization_unresolved:'Уточните организацию',
  saved_five_changed:'Изменилась заявка',entrant_overlap:'Игрок указан у нескольких участников',
@@ -103,7 +103,7 @@ async function open(issue:Issue){
  }catch(e){if(!signal.aborted)editError.value=e instanceof Error?e.message:'Не удалось получить заявку.';}
  finally{if(!signal.aborted)opening.value=false;}
 }
-async function saved(scope:'stage'|'general',binding:RosterCatalogueBinding,roleRevision?:number,stageCheck?:string){
+async function saved(scope:'stage'|'general'|'accounts',binding:RosterCatalogueBinding,roleRevision?:number,stageCheck?:string){
  const issue=active.value;
  if(scope==='stage'&&issue){
   const {providerTeamId,tournamentId,label}=issue;
@@ -114,6 +114,7 @@ async function saved(scope:'stage'|'general',binding:RosterCatalogueBinding,role
    roleRevision:binding.source.tournamentId===tournamentId&&binding.providerTeamId===providerTeamId?roleRevision:undefined});
  }
  notice.value=scope==='stage'?'Пятёрка и роли сохранены только для этого этапа. Общий состав не изменён.'
+  :scope==='accounts'?'Аккаунты пятёрки подтверждены. Роли проверит сервер при обновлении заявки.'
   :'Пятёрка и роли сохранены. Сервер повторно проверит заявки в следующем цикле.';
  close();
  await Promise.all([load(),...['roster-catalogue','roster-prepared','owner-lineup-template','compare'].map(key=>
@@ -180,7 +181,7 @@ async function saved(scope:'stage'|'general',binding:RosterCatalogueBinding,role
         <p>{{editor.name??group.name}} · Заявка PandaScore от {{dateLabel(editor.fetchedAt)}}</p>
         <p v-if="editor.team.status==='incomplete'" class="warning">В заявке меньше пяти игроков. Дождитесь публикации полного состава.</p>
          <TournamentTeamReview v-else combined :team="editor.team" :path="path(issue)" :name="editor.name"
-          @saving="saving=$event" @reload="open(issue)" @saved="saved"/>
+          @saving="saving=$event" @reload="open(issue)" @saved="saved" @accounts-saved="saved('accounts',$event)"/>
        </template>
        <RouterLink :to="'/tournament-rosters/'+issue.tournamentId">Открыть турнир и проверить организацию →</RouterLink>
       </div>

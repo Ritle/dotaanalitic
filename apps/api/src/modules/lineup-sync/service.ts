@@ -3,10 +3,11 @@ import type {Db} from '@dota/db';
 import {version,type Item} from './snapshot.js';
 import {deliver,SyncConflict} from './registry.js';
 import {syncCatalogueEvidence,syncRosterEvidence} from './evidence.js';
+import {syncPlayerAliases} from './aliases.js';
 import {withOperations,withRegistry} from './transport.js';
 import type {SyncStatus} from './contract.js';
 
-type Settings={LINEUP_SYNC_ORIGIN?:string;LINEUP_SYNC_SSH_DIR?:string;RESEARCH_DATABASE_URL?:string};
+type Settings={LINEUP_SYNC_ORIGIN?:string;LINEUP_SYNC_SSH_DIR?:string;RESEARCH_DATABASE_URL?:string;LINEUP_SYNC_ALIASES?:boolean};
 type Send=()=>Promise<Item[]>;
 
 export class LineupSender{
@@ -82,7 +83,10 @@ export function registerLineupSync(app:FastifyInstance,local:Db,config:Settings)
         // A missing catalogue card must not invalidate an unrelated saved lineup.
         const catalogue=await syncCatalogueEvidence(local,remote).catch(()=>({state:'failed'}));
         if(catalogue.state!=='synced')app.log.warn({event:'lineup_catalogue_sync_incomplete',catalogue});
-        return {...roster,catalogue};
+        if(!config.LINEUP_SYNC_ALIASES)return {...roster,catalogue};
+        const aliases=await syncPlayerAliases(local,remote).catch(()=>({state:'failed'}));
+        if(aliases.state!=='synced')app.log.warn({event:'lineup_alias_sync_incomplete',aliases});
+        return {...roster,catalogue,aliases};
       }) : Promise.resolve(null)
     ]);
     if(publication.status==='rejected')throw publication.reason;

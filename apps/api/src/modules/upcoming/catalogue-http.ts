@@ -26,7 +26,7 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
  app.get('/api/v1/upcoming/reviewed-organization-stages',async req=>reviewedOrganizationStages(
   req.ownerSession!.role==='owner'?await service.repository.activeStageDecisions(req.ownerSession!.owner.id):[]));
  const common=['search','apply','prepare'] as const;
- for(const tournament of [false,true])for(const action of tournament?[...common,'review-five','save-five','confirm-organization','select-organization','reset-organization','map-organizations','tournament-maps','account-evidence','steam-progress','apply-stage-organization','apply-archived-organization','reset-stage-organization'] as const:['state',...common] as const){
+ for(const tournament of [false,true])for(const action of tournament?[...common,'review-five','confirm-accounts','save-five','confirm-organization','select-organization','reset-organization','map-organizations','tournament-maps','account-evidence','steam-progress','apply-stage-organization','apply-archived-organization','reset-stage-organization'] as const:['state',...common] as const){
   const base=tournament?'/api/v1/upcoming/tournaments/:id/teams/:teamId/catalogue':'/api/v1/upcoming/:id/catalogue';
   app.route<{Params:{id:string;teamId?:string}}>({method:action==='state'?'GET':'POST',
   url:base+(action==='state'?'':'/'+action),config:{rateLimit:{max:action==='prepare'&&tournament?120:60,timeWindow:'1 minute'}},handler:async(req,reply)=>{
@@ -37,6 +37,9 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
     if(action==='review-five'&&typeof scope!=='string'){
      z.object({}).strict().parse(req.body);
      return await service.openInboxTeam(owner,scope);
+    }
+    if(action==='confirm-accounts'&&typeof scope!=='string'){
+     return await service.apply(owner,scope,RosterCatalogueApplySchema.parse(req.body),'confirm_local_accounts');
     }
     if(action==='save-five'&&typeof scope!=='string'){
      const {catalogue,...review}=CombinedReviewSchema.parse(req.body);

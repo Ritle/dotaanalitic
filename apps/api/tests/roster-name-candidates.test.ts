@@ -11,6 +11,14 @@ test('merge ranks full aliases before team tags and keeps distinct accounts with
  expect(mergePlayerSuggestions(input,'oli',false)).toEqual([local,registry,shared]);
  expect(mergePlayerSuggestions([a!,shared],'Team.Oli',true)).toEqual([a]);
 });
+test('a provider spelling does not hide a verified local card with the same numeric ID',()=>{
+ const [first,second]=candidates(['sanctity','Sanctity-']);
+ const local={...first!,localPlayerId:'27',proMaps:28};
+ const directory={...first!,name:'Sanctity-',discovery:true};
+ expect(mergePlayerSuggestions([local,directory],'Sanctity-',true)).toEqual([local]);
+ expect(mergePlayerSuggestions([local,directory,second!],'Sanctity-',true)).toEqual([local,second]);
+ expect(mergePlayerSuggestions([local,second!],'Sanctity-',true)).toEqual([second]);
+});
 test('rank first and cap distinct accounts only after merging matches',()=>{
  const items=candidates(Array(30).fill('Same'));
  const result=mergePlayerSuggestions([...items.map(()=>items[0]!),...items,{...items[0]!,id:'999',proMaps:1}],'Same',true);

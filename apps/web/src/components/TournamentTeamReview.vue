@@ -14,7 +14,7 @@ import {AccountEvidenceSchema,type AccountEvidence,type AccountReviewTarget} fro
 
 const props=defineProps<{team:TournamentTeamRolesPreparation;path:string;name:string|null;combined?:boolean}>();
 type SaveScope='stage'|'general';
-const emit=defineEmits<{saved:[scope:SaveScope,binding:RosterCatalogueBinding,roleRevision?:number,stageCheck?:string];reload:[];saving:[value:boolean]}>();
+const emit=defineEmits<{saved:[scope:SaveScope,binding:RosterCatalogueBinding,roleRevision?:number,stageCheck?:string];accountsSaved:[binding:RosterCatalogueBinding];reload:[];saving:[value:boolean]}>();
 const players=props.team.players;
 const scopedDecision=Boolean(props.team.binding?.source.tournamentId||props.team.roleRevision);
 const saveScope=ref<SaveScope>(props.combined&&(scopedDecision||players.some(p=>p.stageConfirmation))?'stage':'general');
@@ -104,6 +104,14 @@ const pairs=computed(()=>players.filter(p=>selected.value.includes(p.providerPla
  return account?[{providerPlayerId:p.providerPlayerId,accountId:account.id,localPlayerId:account.localPlayerId,profileSha256:account.profileSha256,linkToken:p.linkToken}]:[];
 }));
 const valid=computed(()=>selected.value.length===5&&pairs.value.length===5&&new Set(pairs.value.map(p=>p.accountId)).size===5&&!!(props.name||sourceTeam||organisation.value));
+const unresolved=players.filter(p=>p.status!=='linked');
+const quickReview=computed(()=>props.combined&&props.name?.trim()&&unresolved.length>0&&players.length===5&&
+ !props.team.binding&&!props.team.revision&&!props.team.sharedRevision&&!props.team.sharedAccounts&&
+ !props.team.generalRoleRevision&&!initialRoles&&!scopedDecision&&!assigned.value&&saveScope.value==='general'&&
+ !organisation.value&&!draftMap.value&&players.every(p=>p.linkToken&&!p.stageConfirmation&&p.status!=='conflict'&&
+   (p.status!=='linked'||accounts.value[p.providerPlayerId]?.id===p.candidates[0]?.id)));
+const canConfirm=computed(()=>quickReview.value&&valid.value&&pairs.value.every(p=>p.localPlayerId&&!p.profileSha256&&
+ !accounts.value[p.providerPlayerId]?.discovery));
 watch(()=>pairs.value.map(p=>p.providerPlayerId+'='+p.accountId).join(','),()=>{draftMap.value='';},{flush:'sync'});
 const changed=computed(()=>props.combined?assigned.value===5&&props.team.generalRoleRevision!==undefined:
  !saved||pairs.value.length!==savedAccounts.size||pairs.value.some(p=>savedAccounts.get(p.providerPlayerId)!==p.accountId));
@@ -139,22 +147,23 @@ watch([requestIds,retry,()=>props.path,()=>props.team.rosterSha256],([key],previ
 },{flush:'post'});
 let lastBody='',requestId='';
 function observe(sha:string|null){if(sha&&registry.value&&sha!==registry.value){error.value='Каталог обновился. Перечитайте заявку.';conflict.value=true;}if(sha)registry.value=sha;}
-async function save(){
- if(pickingMap.value||!valid.value||!changed.value||saving.value||conflict.value)return;
+async function save(accountsOnly=false){
+ if(pickingMap.value||!valid.value||(accountsOnly?!canConfirm.value:!changed.value)||saving.value||conflict.value)return;
+ const withRoles=props.combined&&!accountsOnly;
  const registryNeeded=pairs.value.some(p=>!p.localPlayerId&&!p.profileSha256);
  const catalogue={providerTeamId:props.team.providerTeamId,teamId:sourceTeam?.externalTeamId??organisation.value?.id??props.team.providerTeamId,
   teamProvider:sourceTeam?.provider??(organisation.value?'opendota':'pandascore'),expectedRevision:props.team.revision,sharedRevision:props.team.sharedRevision,rosterSha256:props.team.rosterSha256,
   registrySha256:registryNeeded?registry.value:null,players:pairs.value,confirmedByOwner:true};
- const body=JSON.stringify(props.combined?{catalogue,roles:positions.value,
+ const body=JSON.stringify(withRoles?{catalogue,roles:positions.value,
   ...(saveScope.value==='stage'?{saveScope:'stage',expectedRoleRevision:props.team.roleRevision??0}
     :{expectedRoleRevision:props.team.generalRoleRevision})}:catalogue);
  if(lastBody!==body){lastBody=body;requestId=crypto.randomUUID();}
  saving.value=true;emit('saving',true);error.value='';
- const payload=props.combined?{...JSON.parse(body),catalogue:{...catalogue,requestId}}:{...catalogue,requestId};
+ const payload=withRoles?{...JSON.parse(body),catalogue:{...catalogue,requestId}}:{...catalogue,requestId};
  try{
   let roleRevision:number|undefined;
   let stageCheck:string|undefined;
-  const binding=await readCatalog(props.path+(props.combined?'/save-five':'/apply'),RosterCatalogueBindingSchema,controller.signal,
+  const binding=await readCatalog(props.path+(accountsOnly?'/confirm-accounts':withRoles?'/save-five':'/apply'),RosterCatalogueBindingSchema,controller.signal,
    {method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(payload)},
    headers=>{
     const raw=headers.get('x-lineup-role-revision');
@@ -162,7 +171,8 @@ async function save(){
     const key=headers.get('x-lineup-stage-check');
     if(key&&/^[0-9a-f]{64}$/.test(key))stageCheck=key;
    });
-  emit('saved',saveScope.value,binding,roleRevision,stageCheck);
+  if(accountsOnly)emit('accountsSaved',binding);
+  else emit('saved',saveScope.value,binding,roleRevision,stageCheck);
  }
  catch(e){error.value=e instanceof Error?e.message:'Не удалось сохранить пятёрку.';conflict.value=e instanceof CatalogRequestError&&e.status===409;}
  finally{saving.value=false;emit('saving',false);}
@@ -173,6 +183,30 @@ async function save(){
   :path="path" :team-name="name" :target="target" :recent="recent" @apply="applyMap" @cancel="pickingMap=false"/>
  <fieldset ref="editor" tabindex="-1" :disabled="saving||conflict||pickingMap" v-show="!pickingMap">
   <legend>{{combined?'Игроки и роли':saved?'Редактирование сохранённой пятёрки':'Проверка заявки'}}</legend>
+  <section v-if="quickReview" class="quick" aria-label="Проверка аккаунтов">
+   <strong>Проверьте аккаунты · {{unresolved.length}} из 5</strong>
+   <p class="hint">Сверьте ID игроков. Совпадение ника само по себе не подтверждает аккаунт.</p>
+   <div v-for="p in unresolved" :key="p.providerPlayerId">
+    <b>{{p.name??p.providerPlayerId}}</b>
+    <template v-if="p.candidates.length>1">
+     <label v-for="c in p.candidates" :key="c.id">
+      <input type="radio" :name="'candidate-'+p.providerPlayerId" :disabled="!c.localPlayerId||c.discovery"
+       :checked="accounts[p.providerPlayerId]?.id===c.id" @change="accounts[p.providerPlayerId]=c"/>
+      {{c.name}} · ID {{c.id}}<span v-if="c.proMaps!==undefined"> · pro-карт {{c.proMaps}}</span>
+      <span v-if="!c.localPlayerId||c.discovery"> · требуется проверка ниже</span>
+     </label>
+    </template>
+    <template v-if="accounts[p.providerPlayerId] && (p.candidates.length<=1||!p.candidates.some(c=>c.id===accounts[p.providerPlayerId]?.id))">
+     → {{accounts[p.providerPlayerId]?.name}} · ID {{accounts[p.providerPlayerId]?.id}}
+     <span v-if="accounts[p.providerPlayerId]?.proMaps!==undefined"> · pro-карт {{accounts[p.providerPlayerId]?.proMaps}}</span>
+    </template>
+    <span v-else-if="!accounts[p.providerPlayerId]&&p.candidates.length<=1"> · {{p.candidates.length?'Проверьте профиль ниже':'Укажите профиль ниже'}}</span>
+   </div>
+   <p v-if="canConfirm" class="hint">Сохранится общая пятёрка для будущих матчей. Роли можно назначить отдельно.</p>
+   <p v-else class="hint">Для быстрого подтверждения выберите пять разных проверенных аккаунтов. Поиск и редактирование доступны ниже.</p>
+   <button type="button" :disabled="!canConfirm" @click="save(true)">{{saving?'Сохраняем…':'Подтвердить аккаунты'}}</button>
+   <p v-if="error" role="alert">{{error}}</p>
+  </section>
   <p v-if="team.recentAccounts?.[0]?.sharedRoster" class="hint">
    Подсказки из карт «{{team.recentAccounts[0].teamName}}» в OpenDota. Минимум на двух картах за эту команду вместе играли трое или больше подтверждённых участников заявки.
    <a :href="'https://www.opendota.com/matches/'+team.recentAccounts[0].matchId" target="_blank" rel="noopener noreferrer">Последняя карта</a>
@@ -282,12 +316,15 @@ async function save(){
     <p class="hint">Общая пятёрка и роли будут сохранены {{team.sharedRevision!==undefined?'на VPS для обоих ПК':'на этом ПК'}} для будущих матчей. Отдельные решения турнира имеют приоритет.</p>
    </template>
   </div>
-  <button type="button" :disabled="!valid||!changed" @click="save">{{saving?'Сохраняем…':combined?'Сохранить пятёрку и роли':saved?'Сохранить изменения пятёрки':'Подтвердить пять аккаунтов'}}</button>
+  <button type="button" :disabled="!valid||!changed" @click="save()">{{saving?'Сохраняем…':combined?'Сохранить пятёрку и роли':saved?'Сохранить изменения пятёрки':'Подтвердить пять аккаунтов'}}</button>
  </fieldset>
- <p v-if="error" role="alert">{{error}}</p>
+ <p v-if="error&&!quickReview" role="alert">{{error}}</p>
  <button v-if="conflict" type="button" @click="emit('reload')">Перечитать заявку</button>
 </template>
 <style scoped>
+.quick{border-inline-start:3px solid var(--color-border);padding-inline-start:var(--space-3)}
+.quick div{margin-block:var(--space-3);overflow-wrap:anywhere}
+.quick label{display:block;cursor:pointer}
 .member{display:grid;grid-template-columns:minmax(9rem,1fr) minmax(12rem,1fr) minmax(10rem,2fr);align-items:center;gap:var(--space-3)}
 .member>:nth-child(n+4){grid-column:1/-1}
 .member label{font-weight:600;overflow-wrap:anywhere}

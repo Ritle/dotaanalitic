@@ -517,26 +517,32 @@ export class RosterCatalogueService{
    if(shared)return RosterCatalogueSearchResultSchema.parse(shared);
   }
   return RosterCatalogueSearchResultSchema.parse({items,source:'opendota',sourceEndpoint:observation.source.endpoint,fetchedAt:observation.source.fetchedAt,payloadSha256:observation.source.payloadSha256});}
- async apply(owner:string,matchId:Scope,request:ReviewRequest,selectionBasis?:'previously_verified_player_links'){
+ async apply(owner:string,matchId:Scope,request:ReviewRequest,selectionBasis?:'previously_verified_player_links'|'confirm_local_accounts'){
   const {opponents}=await this.context(matchId);if(!opponents.some(t=>t.providerTeamId===request.providerTeamId))throw new RosterCatalogueError('invalid');
   // Serialize preparation across processes without holding a pooled connection during HTTP.
   const lease=await this.repository.prepareLease(owner,request.providerTeamId);
   try{return await this.applySelected(owner,matchId,request,lease,selectionBasis);}finally{await this.repository.releasePreparation(owner,request.providerTeamId,lease);}
  }
- private async applySelected(owner:string,matchId:Scope,request:ReviewRequest,lease:string,selectionBasis?:'previously_verified_player_links'){
+ private async applySelected(owner:string,matchId:Scope,request:ReviewRequest,lease:string,mode?:'previously_verified_player_links'|'confirm_local_accounts'){
+  const quick=mode==='confirm_local_accounts';
+  const selectionBasis=mode==='previously_verified_player_links'?mode:undefined;
   let {tournamentId,opponents,rosters}=await this.context(matchId);const team=rosters?.snapshot?.data.find(t=>t.providerTeamId===request.providerTeamId);
   if(!opponents.some(t=>t.providerTeamId===request.providerTeamId)||!team||!request.players.every(p=>team.players.some(r=>r.providerPlayerId===p.providerPlayerId)))throw new RosterCatalogueError('invalid');
+  if(quick&&(typeof matchId==='string'||matchId.teamId!==request.providerTeamId||team.players.length!==5||
+    request.teamProvider!=='pandascore'||request.teamId!==matchId.teamId||request.review||request.registrySha256||
+    request.expectedRevision!==0||(request.sharedRevision??0)!==0||(this.direct&&request.sharedRevision!==0)||
+    request.players.some(p=>!p.localPlayerId||!p.linkToken||p.profileSha256)))throw new RosterCatalogueError('invalid');
   const replay=await this.repository.replay(owner,request);if(replay)return replay;
   // Saving authorizes one bounded refresh of a stale roster; changed bytes still require owner review.
   if(rosters?.status==='stale')rosters=await this.upcoming.refreshTournamentForPreparation(tournamentId);
   if(rosters?.status!=='ready'||rosters.snapshot?.source.payloadSha256!==request.rosterSha256)throw new RosterCatalogueError('source_changed');
   // The match editor can submit automatically. Only the tournament's
   // explicit owner editor may resolve an overlapping registration.
-  if((typeof matchId==='string'||selectionBasis||request.review)&&rosterOverlaps(rosters.snapshot.data,team).length)
+  if((typeof matchId==='string'||mode||request.review)&&rosterOverlaps(rosters.snapshot.data,team).length)
    throw new RosterCatalogueError('conflict');
   const stageOnly=request.review?.saveScope==='stage';
-  if(request.review){
-   if(typeof matchId==='string'||matchId.teamId!==request.providerTeamId||request.review.tournamentId!==tournamentId||
+  if(request.review||quick){
+   if(typeof matchId==='string'||matchId.teamId!==request.providerTeamId||(request.review&&request.review.tournamentId!==tournamentId)||
      overlapsOtherEntrant(rosters.snapshot.data,request.providerTeamId,request.players)||
      new Set(team.players.map(p=>p.providerPlayerId)).size!==team.players.length)throw new RosterCatalogueError('conflict');
    const current=await this.repository.latest(owner,request.providerTeamId,tournamentId);
@@ -571,8 +577,10 @@ export class RosterCatalogueService{
    return {...p,playerId:card?.localPlayerId??row!.playerId!,name:card?.name??row!.alias,proMaps:0,identityStatus:'verified' as const};});
   // This owner association supports current role hints only, never historical identity evidence.
   const persist=async(tx:Db)=>{
-   if(request.review){
+   if(request.review||quick){
     if(await entrantOverlap(tx,owner,rosters!.snapshot!,request.providerTeamId,players))throw new RosterCatalogueError('conflict');
+   }
+   if(request.review){
     const repo=new RosterCatalogueRepository(tx);
     const binding=(stageOnly?await repo.latestSelection(owner,request.providerTeamId,tournamentId):null)
       ??await repo.latestSelection(owner,request.providerTeamId);
@@ -584,14 +592,15 @@ export class RosterCatalogueService{
     if(stageOnly?(existing?.revision??0)!==request.review.expectedRoleRevision:!!existing)
      throw new RosterCatalogueError('conflict');
    }
-   if(stageOnly){
+   if(stageOnly||quick){
     // Provider identities are global. A stage decision cannot replace an existing link.
     const links=new PlayerCatalogueRepository(tx);
     for(const p of players){
      const {rows}=await links.link(owner,p.providerPlayerId);
      if(rows.some(r=>r.accountId!==p.accountId||r.playerId!==p.playerId))throw new RosterCatalogueError('conflict');
     }
-   }else{
+   }
+   if(!stageOnly){
     const roleRepo=new RoleProfileRepository(tx),old=await roleRepo.binding(owner,localTeam.id);
     const roleBinding={...old.binding,pandaTournamentId:tournamentId,pandaTeamId:request.providerTeamId,
      pandaPlayers:players.map(p=>({playerId:p.playerId,providerPlayerId:p.providerPlayerId}))};

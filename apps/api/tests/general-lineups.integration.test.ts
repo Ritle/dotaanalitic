@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {expect,test,vi} from 'vitest';
-import {sql,RosterCatalogueRepository} from '@dota/db';
+import {sql,RosterCatalogueRepository,IdentityRepository,PlayerCatalogueRepository} from '@dota/db';
 import {collect} from '../src/modules/lineup-sync/snapshot';
 import {prepareTeam} from '../../../tools/preparation/vps/cycle.mjs';
 import {testDatabase} from '../../../tests/helpers/postgres';
@@ -37,6 +37,44 @@ async function operator(local:Database,device:string){
    players:Array.from({length:5},(_,i)=>({providerPlayerId:String(75001+i),accountId:String(1001+i)})),confirmedByOwner:true});
  return {app,get,post,accounts};
 }
+
+test('owner can confirm five verified local accounts once without assigning roles',async()=>{
+ const local=await testDatabase(),server=await testDatabase();
+ let client:Awaited<ReturnType<typeof operator>>|undefined;
+ try{
+  vi.spyOn(transport,'withOperations').mockImplementation(async(_address,_dir,action)=>action(server.db));
+  client=await operator(local,'pc1');
+  const {post,accounts}=client;
+  const owner=(await sql<{id:string}>`SELECT id FROM app_users WHERE account_role='owner'`.execute(local.db)).rows[0]!.id;
+  const players=[];
+  for(let i=0;i<5;i++){
+   const accountId=String(2001+i),providerPlayerId=String(75011+i);
+   const {id}= (await sql<{id:string}>`INSERT INTO players(nickname,opendota_account_id)
+     VALUES('duplicate',${accountId}) RETURNING id`.execute(local.db)).rows[0]!;
+   const knownAt='2026-01-02T00:00:00.000Z';
+   await new IdentityRepository(local.db).appendAccountEvidence({playerId:id,externalAccountId:accountId,
+    provider:'opendota',source:'synthetic',evidenceRef:'synthetic:'+accountId,status:'verified',knownAt,eventAt:null,fetchedAt:knownAt});
+   const link=await new PlayerCatalogueRepository(local.db).link(owner,providerPlayerId);
+   players.push({accountId,providerPlayerId,localPlayerId:id,linkToken:link.token});
+  }
+  const path='/api/v1/upcoming/tournaments/71001/teams/74002/catalogue/confirm-accounts';
+  const request={...accounts(0),teamProvider:'pandascore',providerTeamId:'74002',teamId:'74002',registrySha256:null,players};
+  for(const body of [{...request,sharedRevision:1},{...request,players:players.map(p=>({...p,linkToken:undefined}))},
+    {...request,rosterSha256:'0'.repeat(64)},{...request,players:players.map(p=>({...p,linkToken:'0'.repeat(64)}))}]){
+   expect([400,409]).toContain((await post(path,body)).statusCode);
+  }
+  expect((await sql`SELECT id FROM provider_player_links`.execute(local.db)).rows).toHaveLength(0);
+  const response=await post(path,request);
+  expect(response.statusCode,response.body).toBe(200);
+  expect(response.json().usable).toBe(true);
+  expect((await post(path,request)).statusCode).toBe(200);
+  expect((await post(path,{...request,requestId:randomUUID()})).statusCode).toBe(409);
+  expect((await sql`SELECT id FROM provider_player_links`.execute(local.db)).rows).toHaveLength(5);
+  expect((await sql`SELECT id FROM expected_roster_catalogue_bindings`.execute(local.db)).rows).toHaveLength(1);
+ }finally{
+  vi.restoreAllMocks();await client?.app.close();await local.close();await server.close();
+ }
+},90000);
 
 test('two owner APIs share revisions and recover a lost acknowledgement without a second write',async()=>{
  const databases:Database[]=[],clients:Awaited<ReturnType<typeof operator>>[]=[];

@@ -5,6 +5,7 @@ import pg from 'pg';
 import {createDatabase,sql,IdentityRepository,readAccountEvidence,resolveIdentity,
  appendAccountEvidenceInTransaction,observeLocalAccountEvidence} from '../../../packages/db/dist/index.js';
 import {collectCatalogueEvidence,syncCatalogueEvidence} from '../../../apps/api/dist/modules/lineup-sync/evidence.js';
+import {collectPlayerAliases,syncPlayerAliases} from '../../../apps/api/dist/modules/lineup-sync/aliases.js';
 import {rehearseStageSync} from './stage-sync-trial.mjs';
 import {collectStageEvidence} from './stage-evidence-export.mjs';
 import {GeneralLineups} from '../../../apps/api/dist/modules/lineup-sync/general.js';
@@ -105,6 +106,7 @@ try{
  GRANT EXECUTE ON FUNCTION preparation_authority.lock_active_owner(uuid) TO "dota-preparation";
  GRANT USAGE ON ALL SEQUENCES IN SCHEMA preparation_authority TO "dota-preparation";`);
  psql('dota_operations_stage','tools/preparation/install-evidence-sync.sql');
+ for(let i=0;i<2;i++)psql('dota_operations_stage','tools/preparation/install-alias-sync.sql');
  const owner=randomUUID(),manual=Array.from({length:5},(_,i)=>({providerPlayerId:String(801+i),accountId:String(101+i),role:i+1}));
  await template.query("INSERT INTO app_users(id,login,password_hash) VALUES($1,'synthetic-owner',repeat('x',40))",[owner]);
  for(let i=0;i<5;i++){
@@ -208,7 +210,31 @@ try{
      ON r.evidence_id=e.id AND r.database_key=account_evidence_database_key()
    WHERE e.player_id BETWEEN 731 AND 1219`.execute(r)).rows;
  assert.deepEqual(counts,[{proofs:489,receipts:489}]);
- console.log(JSON.stringify({...result,catalogue:'verified',bulk}));
+ await l.transaction().execute(async tx=>{
+   const repo=new IdentityRepository(tx);
+   for(const id of [301,302,303,...Array.from({length:127},(_,i)=>1001+i)]){
+     const {playerId,source,evidenceRef,knownAt,fetchedAt,eventAt}=proof(id);
+     await repo.appendAlias({playerId,alias:'same alternate',evidenceRef,knownAt,fetchedAt,eventAt,
+       source:id===302?'reviewed-current-profile-v1:stratz:player:302':source});
+   }
+ });
+ const names=await collectPlayerAliases(l);
+ assert.equal(names.length,129);
+ assert.ok(!names.some(n=>n.account==='301'));
+ const sendNames=()=>pc1(con=>syncPlayerAliases(l,con));
+ const insertNames=(con,batch)=>sql`SELECT operations_sync.receive_player_aliases(${JSON.stringify(batch)}::jsonb)`.execute(con);
+ await assert.rejects(as(r,'dota_registry_pc2',con=>insertNames(con,[names[0]])),{code:'42501'});
+ await assert.rejects(pc1(con=>insertNames(con,[{...names[0],digest:'0'.repeat(64)}])),/invalid alias/);
+ await sql`UPDATE players SET opendota_account_id=999 WHERE id=33`.execute(r);
+ assert.deepEqual(await sendNames(),{state:'pending',checked:129,delivered:128,deferred:1});
+ await sql`UPDATE players SET opendota_account_id=303 WHERE id=33`.execute(r);
+ assert.equal((await sendNames()).delivered,1);
+ const aliases=await sendNames();
+ assert.deepEqual(aliases,{state:'synced',checked:129,delivered:0,deferred:0});
+ assert.equal((await sql`SELECT DISTINCT player_id FROM player_alias_history WHERE alias='same alternate'`.execute(r)).rows.length,129);
+ assert.equal((await sql`SELECT 1 FROM provider_player_links WHERE player_id IN (31,32,33)`.execute(r)).rows.length,0);
+ assert.deepEqual(await new IdentityRepository(r).aliasesAsOf('32','2026-01-03T00:00:00.000Z'),[]);
+ console.log(JSON.stringify({...result,catalogue:'verified',bulk,aliases}));
 }catch(error){
  // Avoid printing child-process arguments, environment and connection strings.
  console.error('stage_check_test_failed',error.code??error.name,error.stderr?.toString().slice(-280)??error.message.slice(0,120));
