@@ -1,0 +1,95 @@
+{
+  "format": "descriptive-replay-coverage-summary-v1",
+  "checkedAt": "2026-12-23T15:21:47.403Z",
+  "scope": "accepted exposed feed maps without lookup",
+  "registryContainers": 27,
+  "local": [
+    {
+      "files": 12645,
+      "oversize": 4,
+      "invalidJson": 0
+    },
+    {
+      "files": 27,
+      "oversize": 0,
+      "invalidJson": 0
+    },
+    {
+      "files": 1,
+      "oversize": 0,
+      "invalidJson": 0
+    },
+    {
+      "files": 16,
+      "oversize": 0,
+      "invalidJson": 0
+    },
+    {
+      "files": 275,
+      "oversize": 0,
+      "invalidJson": 0
+    },
+    {
+      "files": 2660,
+      "oversize": 0,
+      "invalidJson": 0
+    },
+    {
+      "files": 763,
+      "oversize": 0,
+      "invalidJson": 0
+    },
+    {
+      "files": 11,
+      "oversize": 0,
+      "invalidJson": 0
+    },
+    {
+      "files": 340,
+      "oversize": 0,
+      "invalidJson": 0
+    },
+    {
+      "files": 101,
+      "oversize": 0,
+      "invalidJson": 0
+    },
+    {
+      "files": 28,
+      "oversize": 0,
+      "invalidJson": 0
+    }
+  ],
+  "limits": {
+    "maxBytes": 33554432,
+    "archiveDirectoryDepth": 3,
+    "replayDownloads": 0,
+    "queueWrites": 0,
+    "patchesAssigned": 0
+  },
+  "scopeSha256": "977adce082a525bf84dad9435d57addcc71af557a0eeff4eb9b10edf28b9a2b4",
+  "scopeMaps": 2217,
+  "exact": 799,
+  "verified": 795,
+  "registryVerified": 23,
+  "pc1Verified": 795,
+  "sameIdOnly": 47,
+  "unlocated": 1371,
+  "localFiles": 16867,
+  "registryExact": 24,
+  "verifiedByDomain": {
+    "valve": 645,
+    "china": 150
+  },
+  "missingSalt": [
+    "8655406512",
+    "8955197224",
+    "9010695250",
+    "9086957012"
+  ],
+  "report": {
+    "name": "descriptive-replay-coverage-20261223.json",
+    "sha256": "f7f559d80af7e6d07b2132a61f0286c0ae7303eff53bf7c58e9928ef5c361aa3",
+    "bytes": 329080
+  }
+}

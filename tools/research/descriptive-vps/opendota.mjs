@@ -19,7 +19,7 @@ function observed(o,endpoint,now){
  assert(Date.parse(o.source.fetchedAt)<=Date.parse(now),'future_source');return JSON.parse(o.rawBody);
 }
 // Only an exact provider URL can select the alternate origin. Never infer it from cluster alone.
-function verifiedReplay(top,id){
+export function verifiedReplay(top,id){
  const {cluster,replay_salt:salt,replay_url:url}=top;
  if(!Number.isInteger(cluster)||cluster<1||cluster>9999||!Number.isInteger(salt)||salt<1||salt>4294967295)return null;
  const path='/570/'+id+'_'+salt+'.dem.bz2';

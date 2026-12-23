@@ -12038,3 +12038,39 @@ pnpm --dir packages/ingestion test tests/v1-detail-collection-cli.test.ts tests/
 Следующая задача S2-01 / descriptive-replay-coverage — для 2217 карт
 из реестра без заданий сверить сохранённые оригиналы по ID и SHA-256 и
 подсчитать проверяемые адреса без обращений к OpenDota. GPT-6 Astra · High.
+
+## 2026-12-23 · ПК1 · S2-01 / descriptive-replay-coverage
+
+В tools/research/descriptive-vps добавлены replay-coverage.mjs и
+replay-coverage.test.mjs. Из opendota.mjs экспортирована существующая
+проверка адреса. Поведение импортёра не менялось. Обновлены
+DESCRIPTIVE_REGISTRY_FEED, IMPLEMENTATION_PLAN, PROJECT_STATE и
+[сводка аудита](evidence/descriptive-replay-coverage-summary-20261223.json).
+
+В 15:21 UTC из 2217 карт без заданий подтверждены 799 оригиналов по ID
+и SHA-256, 795 с проверенным адресом. Первый проход нашёл 232 адреса,
+после подключения дополнительных архивов все они повторно подтверждены.
+У 4 оригиналов отсутствует salt, у 47 карт найдены только другие байты,
+по 1371 подходящего ответа не найдено. Из 795 адресов только 23 удалось
+проверить без локальных архивов. В общий реестр опубликован отчёт
+descriptive-replay-coverage-20261223.json, его SHA-256 после чтения по
+имени совпал. Исходные протоколы и полные ссылки не передавались.
+Без обращений к игровым API, скачивания реплеев, изменений очереди, БД
+приложения, моделей или установки на VPS.
+
+Команда проверки описательного архива прошла 19/19, включая изолированные
+PostgreSQL, несовпадение ID и хеша, источники с одинаковым ID, дубли,
+пропуск закрытых файлов и отсутствующий salt.
+
+```sh
+node --test --test-concurrency=1 tools/research/descriptive-vps/replay-coverage.test.mjs tools/research/descriptive-vps/opendota.integration.test.mjs tools/research/descriptive-vps/feed.integration.test.mjs tools/research/descriptive-vps/store.integration.test.mjs tools/research/descriptive-vps/reviewed-qualifiers.test.mjs
+```
+
+Прошли pnpm install --frozen-lockfile --offline, pnpm typecheck, pnpm build,
+pnpm test (1220 тестов, NODE_COMPILE_CACHE и максимум два процесса Vitest
+на пакет), node scripts/check-doc-links.mjs и git diff --cached --check.
+Интерфейс не менялся, браузер не запускался.
+
+Следующая задача S2-01 / descriptive-replay-availability — проверить
+небольшую выборку заголовков на обоих доменах до постановки заданий.
+GPT-6 Astra · High.
