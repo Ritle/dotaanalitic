@@ -1,0 +1,56 @@
+{
+  "format": "descriptive-replay-origin-apply-v1",
+  "previousFiles": {
+    "opendota.mjs": "f65ac85586e5927312deb624237a2f03298e70e48631dcd431b5c6c1951b80cc",
+    "cycle.mjs": "b879ad5e6a90805407c9f93337e836340575ab5bf66a571982dfae3246c2c4fb"
+  },
+  "files": {
+    "opendota.mjs": "252277b28a47ae231415fbc479e75b4eafc1a88719dcdd0edd6938b1c17910a7",
+    "cycle.mjs": "686e610d7d531cdd31d9a0d2b67922bb827416cbea3f155957c4cac74871c751",
+    "replay-origin.sql": "540523e47bfecbeae6f3349830b080991e4f60c34d30216f3cfe78c9fd2171e4"
+  },
+  "backup": {
+    "path": "/var/lib/dota-descriptive-bootstrap/replay-origin-20261223/before-apply.dump",
+    "sha256": "dd6cd853e89479229f46f73afb7c5877977b0acc68c06d8be3786cf1eef6feef"
+  },
+  "packets": [
+    {
+      "packetSha256": "935ee3ed0c67b06919318d98babc0fb9d2a12a2d57d482a55b996e92f40bd12f",
+      "queued": 2,
+      "repeatQueued": 0,
+      "existing": 2
+    },
+    {
+      "packetSha256": "5bb3b05c43d00b7e62751de83316ea48edfbd7822c20a271e4651790d86a5c92",
+      "queued": 5,
+      "repeatQueued": 0,
+      "existing": 12
+    },
+    {
+      "packetSha256": "2da71e274e4a06dd844801f32f7e44415dcf877a474edc6c99f91dfe51ec9762",
+      "queued": 1,
+      "repeatQueued": 0,
+      "existing": 1
+    }
+  ],
+  "manifestHashes": [
+    "4357b4922056d6953d5281beaf6bd6ec77e2dadee7e57d3b6508c319caf68bb1",
+    "f0cdc756cf2a8374c7bdfe89eb9d40d66959a1f5accda963327c115f51902a7e",
+    "67680fbea5bf0f33f4140c454cae1d32f8de7fd76152bb2608dbf9d70fac22d3"
+  ],
+  "manifestsUnchanged": true,
+  "matchIds": [
+    "9042638644",
+    "9046963442",
+    "9047006372",
+    "9047054038",
+    "9047084261",
+    "9048685760",
+    "9048758065",
+    "9048812069"
+  ],
+  "readOnlyOriginVerified": true,
+  "patchTimer": "active",
+  "feedTimer": "active",
+  "checkedAt": "2026-12-23T14:14:18.508569+00:00"
+}

@@ -11996,3 +11996,45 @@ reviewed-qualifiers.json. В рабочий архив добавлено 12 к�
 Следующая задача S2-01 / descriptive-replay-host — поддержать проверяемый
 китайский адрес в очереди и восстановить недостающие привязки отдельно
 от неизменяемых старых пакетов. Модель GPT-6 Astra · High.
+
+## 2026-12-23 · ПК1 · S2-01 / descriptive-replay-host
+
+В tools/research/descriptive-vps изменены opendota.mjs, cycle.mjs,
+install-opendota.py, opendota.integration.test.mjs и добавлен replay-origin.sql.
+Оригинальный адрес китайского реплея проверяется по домену, кластеру,
+ID и salt. Источник сохраняется в отдельной таблице описательного архива.
+Манифесты, прикладная БД, API, составы и данные моделей не менялись.
+
+Обновлены DATA_SOURCES, IMPLEMENTATION_PLAN, PROJECT_STATE и
+[REVIEWED_QUALIFIER_ELIGIBILITY](REVIEWED_QUALIFIER_ELIGIBILITY.md#китайский-сервер-реплеев-на-vps).
+В docs/evidence и общем реестре сохранены три квитанции
+descriptive-replay-origin-{trial,apply,read}-20261223.json. На копии и
+на VPS повтор трёх пакетов не создал дублей. Все восемь заданий выполнены.
+Патч 7.41f подтверждён для 14 карт закрытого отбора BLAST и 9042638644.
+Через readDescriptivePractice проверены Monet, JT- и sheep. Браузер не запускался.
+
+Временные базы PostgreSQL, 14/14 проверок прошли.
+
+```sh
+node --test tools/research/descriptive-vps/opendota.integration.test.mjs tools/research/descriptive-vps/feed.integration.test.mjs tools/research/descriptive-vps/store.integration.test.mjs tools/research/descriptive-vps/reviewed-qualifiers.test.mjs
+```
+
+Прошли node --check для обоих модулей, проверка AST установщика Python,
+сверка SHA-256 трёх развёрнутых файлов, pnpm install --frozen-lockfile
+--offline через исходное хранилище pnpm, pnpm typecheck, pnpm build,
+node scripts/check-doc-links.mjs и git diff --cached --check.
+
+Общий pnpm test остановился на 12 тайм-аутах CLI пакета db. Для db,
+ingestion, api и worker повторены штатные тесты через
+`pnpm --dir <путь> test --maxWorkers=2 --minWorkers=1`. Прошли все,
+кроме двух сценариев ingestion с ограничением времени. Оба файла
+прошли отдельно с NODE_COMPILE_CACHE и одним процессом без правок тестов
+или лимитов. Итого 1220 уникальных тестов пакетов прошли по частям.
+
+```sh
+pnpm --dir packages/ingestion test tests/v1-detail-collection-cli.test.ts tests/v1-release-cli.test.ts --maxWorkers=1 --minWorkers=1
+```
+
+Следующая задача S2-01 / descriptive-replay-coverage — для 2217 карт
+из реестра без заданий сверить сохранённые оригиналы по ID и SHA-256 и
+подсчитать проверяемые адреса без обращений к OpenDota. GPT-6 Astra · High.

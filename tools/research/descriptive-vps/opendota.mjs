@@ -18,12 +18,13 @@ function observed(o,endpoint,now){
  assert.equal(o.source.endpoint,endpoint,'source_endpoint');assert.equal(digest(o.rawBody),o.source.payloadSha256,'source_digest');
  assert(Date.parse(o.source.fetchedAt)<=Date.parse(now),'future_source');return JSON.parse(o.rawBody);
 }
-// Match the existing ingestion locator rule without upgrading shared VPS
-// packages: the older server parser does not yet expose its replay field.
+// Only an exact provider URL can select the alternate origin. Never infer it from cluster alone.
 function verifiedReplay(top,id){
  const {cluster,replay_salt:salt,replay_url:url}=top;
- return Number.isInteger(cluster)&&cluster>0&&cluster<=9999&&Number.isInteger(salt)&&salt>0&&salt<=4294967295
-  &&url==='http://replay'+cluster+'.valve.net/570/'+id+'_'+salt+'.dem.bz2'?{cluster,salt}:null;
+ if(!Number.isInteger(cluster)||cluster<1||cluster>9999||!Number.isInteger(salt)||salt<1||salt>4294967295)return null;
+ const path='/570/'+id+'_'+salt+'.dem.bz2';
+ if(cluster===413&&url==='http://replay413.dota2.com.cn'+path)return {cluster,salt,host:'replay413.dota2.com.cn'};
+ return url==='http://replay'+cluster+'.valve.net'+path?{cluster,salt}:null;
 }
 export function validateOpenDotaBatch(bytes,now=new Date().toISOString()){
  assert(Buffer.isBuffer(bytes)&&bytes.length<=32*1024*1024,'batch_size');time.parse(now);
@@ -79,7 +80,12 @@ export async function importOpenDotaBatch(db,bytes,{now=new Date().toISOString()
   const allowed=(await sql`SELECT match_id FROM descriptive_feed_allowed_maps WHERE match_id=ANY(${batch.maps.map(m=>m.p.id)}::bigint[])`.execute(tx)).rows;
   assert.equal(allowed.length,batch.maps.length,'undisclosed_map');
   const previous=(await sql`SELECT manifest_text FROM descriptive_opendota_batches WHERE sha256=${batch.sha256}`.execute(tx)).rows[0];
-  if(previous)assert.equal(previous.manifest_text,manifestText,'manifest_conflict');
+  if(previous&&previous.manifest_text!==manifestText){
+   // Before origin support the same raw packet was recorded with null China locators.
+   // Accept only that exact serialization. Keep the original text frozen.
+   const legacy={...batch.manifest,maps:batch.manifest.maps.map(m=>m.replay?.host?{...m,replay:null}:m)};
+   assert.equal(previous.manifest_text,JSON.stringify(legacy),'manifest_conflict');
+  }
   let imported=0,existing=0,queued=0;
   for(const {p,data,replay} of batch.maps){
    const status=await applyMap(tx,p,data);assert.notEqual(status,'conflict','canonical_conflict:'+p.id);
@@ -90,6 +96,14 @@ export async function importOpenDotaBatch(db,bytes,{now=new Date().toISOString()
     queued+=added.length;
     const locator=(await sql`SELECT cluster,salt::text FROM replay_patch_lookup WHERE match_id=${p.id}`.execute(tx)).rows[0];
     assert(locator.cluster===replay.cluster&&locator.salt===String(replay.salt),'locator_conflict:'+p.id);
+    if(replay.cluster===413){
+     if(added.length&&replay.host){
+      await sql`INSERT INTO descriptive_replay_origins(match_id,host,salt,packet_sha256,payload_sha256)
+       VALUES(${p.id},${replay.host},${locator.salt},${batch.sha256},${data.envelope.originalSha256})`.execute(tx);
+     }
+     const origin=(await sql`SELECT host,salt::text FROM descriptive_replay_origins WHERE match_id=${p.id}`.execute(tx)).rows[0];
+     assert(origin?.host===replay.host&&(!origin||origin.salt===locator.salt),'origin_conflict:'+p.id);
+    }
    }
   }
   await sql`INSERT INTO descriptive_opendota_batches(sha256,map_count,manifest_text) VALUES(${batch.sha256},${batch.maps.length},${manifestText}) ON CONFLICT DO NOTHING`.execute(tx);

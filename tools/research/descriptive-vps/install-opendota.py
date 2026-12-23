@@ -9,7 +9,8 @@ import shutil
 import subprocess
 import tarfile
 ROOT = Path('/opt/dota-descriptive-history/tools/research/descriptive-vps')
-FILES = {'opendota.mjs', 'opendota-import.mjs', 'opendota-schema.sql', 'feed.mjs', 'install-opendota.py'}
+FILES = {'opendota.mjs', 'opendota-import.mjs', 'opendota-schema.sql', 'feed.mjs', 'install-opendota.py',
+         'reviewed-qualifiers.mjs', 'reviewed-qualifiers.json', 'replay-origin.sql'}
 def run(args):
     return subprocess.run(args, check=True, capture_output=True, text=True).stdout
 def q(text):
@@ -46,7 +47,8 @@ def install(a):
         run(['/opt/dota-dl30-runtime/bin/node', '--input-type=module', '-e',
              "await import('file:///opt/dota-descriptive-history/tools/research/descriptive-vps/opendota.mjs')"])
         q('BEGIN; SET ROLE dota_descriptive_owner;\n' + (ROOT / 'opendota-schema.sql').read_text() +
-          '\nGRANT SELECT ON descriptive_opendota_batches TO "dota-descriptive",dota_registry_pc1,dota_registry_pc2; COMMIT;')
+          '\n' + (ROOT / 'replay-origin.sql').read_text() +
+          '\nGRANT SELECT ON descriptive_opendota_batches,descriptive_replay_origins TO "dota-descriptive",dota_registry_pc1,dota_registry_pc2; COMMIT;')
         command = ['runuser', '-u', 'postgres', '--', 'env',
                    'DESCRIPTIVE_TARGET_URL=postgresql:///dota_descriptive_history?host=/var/run/postgresql',
                    '/opt/dota-dl30-runtime/bin/node', str(ROOT / 'opendota-import.mjs'), str(batch), a.batch_sha256]

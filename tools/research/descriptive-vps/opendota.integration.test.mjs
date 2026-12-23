@@ -5,6 +5,7 @@ import {readFile} from 'node:fs/promises';
 import {createDatabase,sql} from '../../../packages/db/dist/index.js';
 import {parseSource} from '../../../packages/ingestion/dist/index.js';
 import {digest} from './store.mjs';
+import {cycle} from './cycle.mjs';
 import {validateOpenDotaBatch,importOpenDotaBatch} from './opendota.mjs';
 const now='2026-01-03T00:00:00.000Z',fetched='2026-01-02T00:00:00.000Z';
 const encode=x=>Buffer.from(JSON.stringify(x));
@@ -54,12 +55,75 @@ test('unknown organizations on other league maps do not block a verified map, wh
   assert.throws(()=>validateOpenDotaBatch(encode(changed),now),/summary_conflict/);
  }
 });
+test('China replays require an exact source URL and original numeric binding',()=>{
+ const b=fixture(['9001']);
+ rewrite(b.maps[0].observation,x=>{x.cluster=413;x.replay_url='http://replay413.dota2.com.cn/570/9001_1.dem.bz2';});
+ const v=validateOpenDotaBatch(encode(b),now);
+ assert.deepEqual(v.maps[0].replay,{cluster:413,salt:1,host:'replay413.dota2.com.cn'});
+ for(const change of [
+  x=>x.cluster=414,x=>x.replay_salt=2,x=>x.replay_url+='?x=1',
+  x=>x.replay_url=x.replay_url.replace('9001','9002'),
+  x=>x.replay_url=x.replay_url.replace('.cn/','.cn.example/'),
+  x=>x.replay_url=x.replay_url.replace('.cn/','.cn@localhost/'),
+  x=>x.replay_url=x.replay_url.replace('413','414'),
+  x=>x.replay_url=x.replay_url.replace('http:','https:'),
+ ]){
+  const copy=structuredClone(b);rewrite(copy.maps[0].observation,change);
+  assert.equal(validateOpenDotaBatch(encode(copy),now).maps[0].replay,null);
+ }
+});
+test('legacy China packet recovers only missing jobs, preserves manifests and routes cluster 413 by actual origin',async()=>{
+ const base=process.env.TEST_DATABASE_URL;assert(base,'TEST_DATABASE_URL required');
+ const admin=createDatabase(base),name='codex_descriptive_'+randomBytes(8).toString('hex'),url=new URL(base);url.pathname='/'+name;let db;
+ try{
+  await sql`CREATE DATABASE ${sql.id(name)}`.execute(admin);db=createDatabase(url.href);
+  for(const file of ['schema.sql','feed-schema.sql','opendota-schema.sql','replay-origin.sql'])
+   await sql.raw(await readFile(new URL(file,import.meta.url),'utf8')).execute(db);
+  await sql`INSERT INTO descriptive_feed_exposures VALUES(repeat('a',64),now(),2)`.execute(db);
+  await sql`INSERT INTO descriptive_feed_allowed_maps VALUES(9001,repeat('a',64)),(9002,repeat('a',64))`.execute(db);
+  const b=fixture(),hosts=['replay413.dota2.com.cn','replay413.valve.net'];
+  const urls=b.maps.map(({id,observation},i)=>{
+   const url='http://'+hosts[i]+'/570/'+id+'_1.dem.bz2';
+   rewrite(observation,x=>{x.cluster=413;x.replay_url=url;});return url;
+  });
+  const bytes=encode(b),{manifest}=validateOpenDotaBatch(bytes,now);
+  const first=await importOpenDotaBatch(db,bytes,{now});
+  assert.equal(first.queued,2);
+  assert.deepEqual((await sql`SELECT match_id::text,host,packet_sha256,payload_sha256 FROM descriptive_replay_origins`.execute(db)).rows,
+   [{match_id:'9001',host:hosts[0],packet_sha256:digest(bytes),payload_sha256:b.maps[0].observation.source.payloadSha256}]);
+  // Restore pre-upgrade state: only the Valve job existed, and it was already retried.
+  await sql`DELETE FROM descriptive_replay_origins WHERE match_id=9001`.execute(db);
+  await sql`DELETE FROM replay_patch_lookup WHERE match_id=9001`.execute(db);
+  await sql`UPDATE replay_patch_lookup SET attempts=1,status='retry' WHERE match_id=9002`.execute(db);
+  manifest.maps[0].replay=null;
+  const before=JSON.stringify(manifest);
+  await sql`UPDATE descriptive_opendota_batches SET manifest_text=${before}`.execute(db);
+  const restored=await importOpenDotaBatch(db,bytes,{now});
+  assert.deepEqual([restored.imported,restored.existing,restored.queued],[0,2,1]);
+  assert.equal((await sql`SELECT manifest_text FROM descriptive_opendota_batches`.execute(db)).rows[0].manifest_text,before);
+  const reads=[];
+  const options={review:async()=>'idle',read:async url=>{reads.push(url);return {version:12345,sha:'a'.repeat(64)};}};
+  for(let i=0;i<2;i++)assert.equal((await cycle(db,options)).replay,'header_read');
+  assert.deepEqual(reads,urls);
+  assert.equal((await importOpenDotaBatch(db,bytes,{now})).queued,0);
+  assert.equal((await cycle(db,options)).replay,'idle');
+  assert.equal(reads.length,2);
+  assert.deepEqual((await sql`SELECT attempts FROM replay_patch_lookup ORDER BY match_id`.execute(db)).rows.map(x=>x.attempts),[1,2]);
+  for(const i of [0,1]){
+   const changed=structuredClone(b);
+   rewrite(changed.maps[i].observation,x=>x.replay_url=x.replay_url.replace(hosts[i],hosts[1-i]));
+   await assert.rejects(importOpenDotaBatch(db,encode(changed),{now}),/origin_conflict/);
+  }
+  await sql`UPDATE descriptive_opendota_batches SET manifest_text=${before+' '}`.execute(db);
+  await assert.rejects(importOpenDotaBatch(db,bytes,{now}),/manifest_conflict/);
+ }finally{await db?.destroy();await sql`DROP DATABASE IF EXISTS ${sql.id(name)} WITH (FORCE)`.execute(admin);await admin.destroy();}
+});
 test('raw batch import is atomic, exposure-gated and never resets an advancing replay queue',async()=>{
  const base=process.env.TEST_DATABASE_URL;assert(base,'TEST_DATABASE_URL required');
  const admin=createDatabase(base),name='codex_descriptive_'+randomBytes(8).toString('hex'),url=new URL(base);url.pathname='/'+name;let db;
  try{
   await sql`CREATE DATABASE ${sql.id(name)}`.execute(admin);db=createDatabase(url.href);
-  for(const name of ['schema.sql','feed-schema.sql','opendota-schema.sql'])await sql.raw(await readFile(new URL(name,import.meta.url),'utf8')).execute(db);
+  for(const name of ['schema.sql','feed-schema.sql','opendota-schema.sql','replay-origin.sql'])await sql.raw(await readFile(new URL(name,import.meta.url),'utf8')).execute(db);
   const bytes=encode(fixture());
   await assert.rejects(importOpenDotaBatch(db,bytes,{now}),/undisclosed_map/);
   await sql`INSERT INTO descriptive_feed_exposures VALUES(repeat('a',64),now(),3)`.execute(db);
