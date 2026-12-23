@@ -1,0 +1,38 @@
+{
+  "format": "novus-october-deployment-v1",
+  "packetSha256": "2da71e274e4a06dd844801f32f7e44415dcf877a474edc6c99f91dfe51ec9762",
+  "oldCodeSha256": "a95df9ca3609cee06f6a6fa38d781b51997de0183b8d6c98b989b7e72a8b5e61",
+  "newCodeSha256": "890a2f95490bbef1e71c0e1304e97a494029b7d704f76136a53a38ed0d482d43",
+  "first": {
+    "format": "descriptive-opendota-import-v1",
+    "checkedAt": "2026-12-23T13:09:25.004Z",
+    "sha256": "2da71e274e4a06dd844801f32f7e44415dcf877a474edc6c99f91dfe51ec9762",
+    "leagueId": "20359",
+    "maps": 1,
+    "summaryMaps": 288,
+    "imported": 1,
+    "existing": 0,
+    "queued": 0,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false
+  },
+  "repeat": {
+    "format": "descriptive-opendota-import-v1",
+    "checkedAt": "2026-12-23T13:09:26.867Z",
+    "sha256": "2da71e274e4a06dd844801f32f7e44415dcf877a474edc6c99f91dfe51ec9762",
+    "leagueId": "20359",
+    "maps": 1,
+    "summaryMaps": 288,
+    "imported": 0,
+    "existing": 1,
+    "queued": 0,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false
+  },
+  "players": 10,
+  "sheepSlot": 132,
+  "operatorReadOnly": true,
+  "backup": "/var/lib/dota-descriptive-bootstrap/novus-october-20261223/before.dump"
+}
