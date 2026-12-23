@@ -17,6 +17,23 @@ const game=(mapId:string,team='200',swap=false)=>({
 const list=(...maps:unknown[])=>TournamentReviewListSchema.parse({maps,tournamentId:'1',leagueId:'2',leagueName:'Mock',
  grid:{fetchedAt:now,payloadSha256:'a'.repeat(64)},checkedAt:now});
 const groups=(...maps:unknown[])=>recentGroups([list(...maps)],' Mock_team ',now);
+test('confirmed participants find a repeated side across tags without mixing opponents or accepting duplicate receipts',()=>{
+ const first=game('9201'),second=game('9202','201',true);
+ const accounts=new Set(['200','201','202']);
+ const history=(maps:unknown[],ids=accounts)=>recentHistory(maps.map(m=>list(m)),'New Tag',now,ids);
+ expect(recentHistory([list(first,second)],'New Tag',now).groups).toHaveLength(0);
+ expect(history([first,second]).groups[0]).toHaveLength(2);
+ expect(history([first,first]).groups).toHaveLength(0);
+ expect(history([first,second],new Set(['200','201'])).groups).toHaveLength(0);
+ expect(history([first,second],new Set(['200','201','100'])).groups).toHaveLength(0);
+ expect(history([first,second],new Set(['200','201','202','100','101','102'])).groups).toHaveLength(0);
+ expect(recentHistory([list(first,second)],'New Tag',startedAt,accounts).groups).toHaveLength(0);
+ expect(history([first,{...second,startedAt:'2026-10-01T00:00:00.000Z'}]).groups).toHaveLength(0);
+ expect(history([first,second,game('9201','999')]).groups).toHaveLength(0);
+ // A later game for another side prevents using earlier teammate evidence.
+ const latest=game('9203');latest.sides[1]!.players[0]!.accountId='998';
+ expect(history([first,second,latest]).priorAppearance('200','9202')).toBeUndefined();
+});
 test('empty search counts distinct usable maps before requiring a repeated lineup',()=>{
  const first=game('9201'),second=game('9202');
  second.sides[1]!.players[0]!.accountId='998';

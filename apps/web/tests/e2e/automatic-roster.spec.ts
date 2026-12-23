@@ -470,6 +470,7 @@ test('recent five across team IDs uses cached aliases without fetching profiles 
    data.steamProgress={status:'ready',asOf:checkedAt,pause:{reason:'day',until:'2026-01-04T00:00:00.000Z'},
     accounts:[{accountId:'199',state:'matched',at:checkedAt},{accountId:'198',state:'queued',at:null},
      {accountId:'1007',state:'no_match',at:checkedAt},{accountId:'1008',state:'retry',at:'2026-01-03T04:00:00.000Z'}]};
+   data.recentFivesByAccounts=true;
    data.recentFives=[
     {...review,map,labels:[{accountId:'199',name:'Synthetic New Alias',source:'profile',observedAt:checkedAt},
      {accountId:'199',name:'Synthetic Player 11',source:'steam_alias',observedAt:checkedAt}]},
@@ -486,6 +487,8 @@ test('recent five across team IDs uses cached aliases without fetching profiles 
  await beta.getByRole('button',{name:'Проверить пятёрку'}).click();
  const recent=beta.getByRole('region',{name:'Недавние пятёрки'});
  await expect(recent).toContainText('ID команды 76, 77');
+ await expect(recent).toContainText('как минимум три подтверждённых участника заявки');
+ await expect(recent).toContainText('Название на карте · Синтетическая Beta');
  await expect(recent.getByRole('progressbar',{name:'Проверка Steam'})).toHaveAttribute('value','2');
  await expect(recent).toContainText('Проверено 2 из 4');
  await expect(recent).toContainText('Суточный лимит');

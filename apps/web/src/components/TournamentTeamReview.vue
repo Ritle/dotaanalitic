@@ -171,10 +171,12 @@ async function save(){
   <section v-if="recentOptions?.length" aria-label="Недавние пятёрки">
    <strong>Повторяющиеся пятёрки за 30 дней</strong>
    <SteamCheckProgress v-if="progress" :progress="progress" :notice="notice"/>
-   <p class="hint">По названию команды в доступных лигах. Сверьте участников с заявкой.</p>
+   <p v-if="team.recentFivesByAccounts" class="hint">На одной стороне играли как минимум три подтверждённых участника заявки. Команда могла выступать под другим названием. Сверьте остальных игроков.</p>
+   <p v-else class="hint">По названию команды в доступных лигах. Сверьте участников с заявкой.</p>
    <p v-if="recentOptions.length>1" class="warning">Есть разные составы. Проверьте замены.</p>
    <div v-for="{five,matches,assignments,unmatched,lastReview} in recentOptions" :key="five.map.mapId">
     <p v-if="five.map.status==='ready'">Карт вместе {{five.count}} · ID команды {{five.teamIds.join(', ')}} · лиги {{five.leagueIds.join(', ')}}<br/>
+     <span v-if="team.recentFivesByAccounts">Название на карте · {{five.map.sides.find(s=>s.side===five.side)?.name||'не указано'}}<br/></span>
      Последняя карта {{five.map.mapId}} · {{dateLabel(five.map.startedAt)}} · {{five.map.source.provider==='valve'?'Valve':'OpenDota'}} · сверено {{dateLabel(five.checkedAt)}}</p>
     <ul v-if="matches.length">
      <li v-for="{member,label,conflict:disputed} in matches" :key="member.id+'-'+label.accountId+'-'+label.source">

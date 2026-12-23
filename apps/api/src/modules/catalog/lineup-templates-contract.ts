@@ -30,6 +30,7 @@ export type SteamRefresh=z.infer<typeof SteamRefreshSchema>;
 export const TournamentTeamRolesPreparationSchema=TournamentTeamPreparationSchema.extend({
  steamProgress:SteamProgressSchema.optional(),
  recentFives:z.array(RecentFiveSchema).max(3).optional(),recentFivesUnavailable:z.literal(true).optional(),
+ recentFivesByAccounts:z.literal(true).optional(),
  recentFiveSearch:z.object({checkedAt:z.iso.datetime(),eligibleMaps:z.number().int().nonnegative()}).strict().optional(),
  generalRoleRevision:z.number().int().nonnegative().optional(),
  roleReadiness:z.enum(['confirmed','automatic','not_confirmed','lineup_changed','unavailable']).optional(),

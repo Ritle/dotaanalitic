@@ -28,7 +28,7 @@ export function recentGroups(lists:(TournamentReviewList|RecentLeagueList)[],nam
  return recentHistory(lists,name,now).groups;
 }
 
-export function recentHistory(lists:(TournamentReviewList|RecentLeagueList)[],name:string,now:string){
+export function recentHistory(lists:(TournamentReviewList|RecentLeagueList)[],name:string,now:string,accounts?:ReadonlySet<string>){
  const key=teamLabel(name),seen=new Map<string,string>(),bad=new Set<string>(),hits=new Map<string,Hit>();
  const other=new Map<string,string>();
  for(const list of lists){
@@ -40,7 +40,9 @@ export function recentHistory(lists:(TournamentReviewList|RecentLeagueList)[],na
     [s.externalTeamId,teamLabel(s.name),signature(s.players??[])])]);
    if(seen.has(map.mapId)&&seen.get(map.mapId)!==fingerprint)bad.add(map.mapId);
    seen.set(map.mapId,fingerprint);
-   const matching=map.sides.filter(s=>teamLabel(s.name)===key);
+   const matching=map.sides.filter(s=>accounts?
+    accounts.size>=3&&accounts.size<=5&&new Set(s.players?.filter(p=>accounts.has(p.accountId)).map(p=>p.accountId)).size>=3:
+    teamLabel(s.name)===key);
    // A later appearance elsewhere blocks the fallback, even when it is a
    // single map that will not be displayed as a repeated five.
    for(const s of map.sides)if(matching.length!==1||s!==matching[0]||!s.externalTeamId){
@@ -128,11 +130,14 @@ export function parseLeagueList(r:Row){
  return list;
 }
 
-export async function readRecentLists(remote:Db,name:string,now:string){
+export async function readRecentLists(remote:Db,name:string,now:string,accounts?:ReadonlySet<string>){
+ const selection=accounts?sql`(SELECT count(DISTINCT p->>'accountId') FROM jsonb_array_elements(s->'players') p
+  WHERE p->>'accountId'=ANY(${[...accounts]}::text[]))>=3`:
+  sql`regexp_replace(lower(normalize(btrim(s->>'name'),NFKC)), '[ _-]+',' ','g')=${teamLabel(name)}`;
  const filter=sql`checked<=${now}::timestamptz AND EXISTS (
    SELECT FROM jsonb_array_elements(body::jsonb->'maps') m,
     LATERAL jsonb_array_elements(m->'sides') s
-   WHERE regexp_replace(lower(normalize(btrim(s->>'name'),NFKC)), '[ _-]+',' ','g')=${teamLabel(name)})`;
+   WHERE ${selection})`;
  const {rows}=await sql<Row&{stage:string}>`
   SELECT stage,body,digest,league_id,checked FROM tournament_maps.available
   WHERE ${filter} ORDER BY checked DESC,stage LIMIT 24`.execute(remote);
@@ -348,13 +353,20 @@ export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLook
   const now=new Date().toISOString();
   // Filter on the authority before transferring bodies. Recheck labels and every
   // receipt locally. A miss never authorizes a provider refresh.
-  const {groups,eligibleMaps,priorAppearance,warnings,ids,steam,steamProgress}=await withScheduleAuthority(url,async remote=>{
+  const {groups,eligibleMaps,priorAppearance,warnings,ids,steam,steamProgress,recentFivesByAccounts}=await withScheduleAuthority(url,async remote=>{
    const {lists,...warnings}=await readRecentLists(remote,name,now);
-   const {groups,eligibleMaps,priorAppearance}=recentHistory(lists,name,now);
+   let history=recentHistory(lists,name,now),recentFivesByAccounts: true|undefined;
+   if(!history.groups.length&&linked.size>=3&&linked.size<=5){
+    const additional=await readRecentLists(remote,name,now,linked);
+    if(additional.recentFivesUnavailable)Object.assign(warnings,{recentFivesUnavailable:true});
+    const byAccounts=recentHistory([...lists,...additional.lists],name,now,linked);
+    if(byAccounts.groups.length){history=byAccounts;recentFivesByAccounts=true;}
+   }
+   const {groups,eligibleMaps,priorAppearance}=history;
    const ids=[...new Set(groups.flatMap(g=>g[0]!.side.players!.map(p=>p.accountId)))];
    const steam=ids.length&&roster.length?await sharedSteamLookup(remote,ids,roster,now):undefined;
    const steamProgress=scope&&steam?await sharedSteamProgress(remote,scope,ids.filter(id=>!linked.has(id))):undefined;
-   return {groups,eligibleMaps,priorAppearance,warnings,ids,steam,steamProgress};
+   return {groups,eligibleMaps,priorAppearance,warnings,ids,steam,steamProgress,recentFivesByAccounts};
   });
   if(!groups.length)return warnings.recentFivesUnavailable?warnings:{recentFiveSearch:{checkedAt:now,eligibleMaps}};
   const keys=['registry',...ids.map(id=>'player:'+id),...groups.flatMap(g=>g.slice(0,10).map(h=>'map:'+h.map.mapId))];
@@ -384,6 +396,6 @@ export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLook
   const client=steam??fallback;
   const combined=client?await addSteamAliases(named,roster,linked,client):named;
   const reviewed=addProfessionalAliases(combined,registration,linked,priorAppearance);
-  return {...warnings,steamProgress,recentFives:proLookup?await addProNames(reviewed,roster,linked,proLookup,priorAppearance):reviewed};
+  return {...warnings,recentFivesByAccounts,steamProgress,recentFives:proLookup?await addProNames(reviewed,roster,linked,proLookup,priorAppearance):reviewed};
  }catch{return {recentFivesUnavailable:true as const};}
 }
