@@ -1,0 +1,53 @@
+{
+  "format": "reviewed-qualifier-operator-read-v1",
+  "checkedAt": "2026-12-23T13:32:51.005Z",
+  "target": {
+    "name": "dota_descriptive_history",
+    "role": "dota_registry_pc1"
+  },
+  "players": [
+    {
+      "account_id": "138857296",
+      "match_id": "9046963442",
+      "player_slot": 131,
+      "started_at": "2026-10-16T02:11:23.000Z",
+      "is_pro": true,
+      "ingest_state": "accepted",
+      "patch_id": null,
+      "fetched_at": "2026-12-23T13:14:11.439Z"
+    },
+    {
+      "account_id": "138857296",
+      "match_id": "9047006372",
+      "player_slot": 131,
+      "started_at": "2026-10-16T03:22:10.000Z",
+      "is_pro": true,
+      "ingest_state": "accepted",
+      "patch_id": null,
+      "fetched_at": "2026-12-23T13:14:09.135Z"
+    },
+    {
+      "account_id": "148215639",
+      "match_id": "9046963442",
+      "player_slot": 128,
+      "started_at": "2026-10-16T02:11:23.000Z",
+      "is_pro": true,
+      "ingest_state": "accepted",
+      "patch_id": null,
+      "fetched_at": "2026-12-23T13:14:11.439Z"
+    },
+    {
+      "account_id": "148215639",
+      "match_id": "9047006372",
+      "player_slot": 128,
+      "started_at": "2026-10-16T03:22:10.000Z",
+      "is_pro": true,
+      "ingest_state": "accepted",
+      "patch_id": null,
+      "fetched_at": "2026-12-23T13:14:09.135Z"
+    }
+  ],
+  "readOnly": true,
+  "workingHistoryChanged": false,
+  "modelsChanged": false
+}

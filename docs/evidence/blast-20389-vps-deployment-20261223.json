@@ -1,0 +1,58 @@
+{
+  "format": "reviewed-qualifier-vps-deployment-v1",
+  "checkedAt": "2026-12-23T13:31:47.203509+00:00",
+  "packetSha256": "935ee3ed0c67b06919318d98babc0fb9d2a12a2d57d482a55b996e92f40bd12f",
+  "reviewSha256": "4e2c7415cbfd04d33ed762f71a7bd0f64185601a979cb996dcd4deb175661b00",
+  "exposureSha256": "cbc5a0e10b9370627118cdc3c3eb376fdc2d8581bdd602a6666e91fe7275689c",
+  "fileHashes": {
+    "feed.mjs": "7f37f34f906d4e7923a6e86e2cb3b09d13214bbe4d34ae56a596bfa08518bbeb",
+    "opendota.mjs": "f65ac85586e5927312deb624237a2f03298e70e48631dcd431b5c6c1951b80cc",
+    "reviewed-qualifiers.mjs": "f411bc84fb0a2a1b98754d3c4811ffac30f7e997a05b9ceee295f2152e816f26",
+    "reviewed-qualifiers.json": "c5cc77031fcdbcb52701598041c6370f6312f5263f81ca79fc66d15ea2accb84"
+  },
+  "previousFileHashes": {
+    "feed.mjs": "650c040606da8dfed164e29394cb98f51d379dbc3f5d22c309a17728d6d7236e",
+    "opendota.mjs": "890a2f95490bbef1e71c0e1304e97a494029b7d704f76136a53a38ed0d482d43"
+  },
+  "backup": {
+    "path": "/var/lib/dota-descriptive-bootstrap/blast-20389-20261223/before-apply.dump",
+    "sha256": "0c044081f3ef0c64db909a76e61e49f50c7ad7ca564cd4363403d6207a1b1479"
+  },
+  "first": {
+    "format": "descriptive-opendota-import-v1",
+    "checkedAt": "2026-12-23T13:31:44.880Z",
+    "sha256": "935ee3ed0c67b06919318d98babc0fb9d2a12a2d57d482a55b996e92f40bd12f",
+    "leagueId": "20389",
+    "qualifierReview": "4e2c7415cbfd04d33ed762f71a7bd0f64185601a979cb996dcd4deb175661b00",
+    "maps": 2,
+    "summaryMaps": 0,
+    "imported": 2,
+    "existing": 0,
+    "queued": 0,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false
+  },
+  "repeat": {
+    "format": "descriptive-opendota-import-v1",
+    "checkedAt": "2026-12-23T13:31:46.487Z",
+    "sha256": "935ee3ed0c67b06919318d98babc0fb9d2a12a2d57d482a55b996e92f40bd12f",
+    "leagueId": "20389",
+    "qualifierReview": "4e2c7415cbfd04d33ed762f71a7bd0f64185601a979cb996dcd4deb175661b00",
+    "maps": 2,
+    "summaryMaps": 0,
+    "imported": 0,
+    "existing": 2,
+    "queued": 0,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false
+  },
+  "players": 20,
+  "monetAndJtRows": 4,
+  "operatorReadOnly": true,
+  "providerTierPreserved": "excluded",
+  "researchChanged": false,
+  "feedTimer": "active",
+  "patchTimer": "active"
+}

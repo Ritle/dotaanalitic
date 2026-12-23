@@ -1,0 +1,48 @@
+{
+  "format": "reviewed-qualifier-server-trial-v1",
+  "checkedAt": "2026-12-23T13:31:33.056738+00:00",
+  "packetSha256": "935ee3ed0c67b06919318d98babc0fb9d2a12a2d57d482a55b996e92f40bd12f",
+  "fileHashes": {
+    "feed.mjs": "7f37f34f906d4e7923a6e86e2cb3b09d13214bbe4d34ae56a596bfa08518bbeb",
+    "opendota.mjs": "f65ac85586e5927312deb624237a2f03298e70e48631dcd431b5c6c1951b80cc",
+    "reviewed-qualifiers.mjs": "f411bc84fb0a2a1b98754d3c4811ffac30f7e997a05b9ceee295f2152e816f26",
+    "reviewed-qualifiers.json": "c5cc77031fcdbcb52701598041c6370f6312f5263f81ca79fc66d15ea2accb84"
+  },
+  "backup": {
+    "path": "/var/lib/dota-descriptive-bootstrap/blast-20389-20261223/before-trial.dump",
+    "sha256": "1d9a83ccfa07e6a79ae1e61a63ff0f6699aaca499d80f05ca57b7dc4be93ba00"
+  },
+  "first": {
+    "format": "descriptive-opendota-import-v1",
+    "checkedAt": "2026-12-23T13:31:30.643Z",
+    "sha256": "935ee3ed0c67b06919318d98babc0fb9d2a12a2d57d482a55b996e92f40bd12f",
+    "leagueId": "20389",
+    "qualifierReview": "4e2c7415cbfd04d33ed762f71a7bd0f64185601a979cb996dcd4deb175661b00",
+    "maps": 2,
+    "summaryMaps": 0,
+    "imported": 2,
+    "existing": 0,
+    "queued": 0,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false
+  },
+  "repeat": {
+    "format": "descriptive-opendota-import-v1",
+    "checkedAt": "2026-12-23T13:31:32.431Z",
+    "sha256": "935ee3ed0c67b06919318d98babc0fb9d2a12a2d57d482a55b996e92f40bd12f",
+    "leagueId": "20389",
+    "qualifierReview": "4e2c7415cbfd04d33ed762f71a7bd0f64185601a979cb996dcd4deb175661b00",
+    "maps": 2,
+    "summaryMaps": 0,
+    "imported": 0,
+    "existing": 2,
+    "queued": 0,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false
+  },
+  "restoredCopyVerified": true,
+  "temporaryDatabaseRemoved": true,
+  "productionImported": false
+}
