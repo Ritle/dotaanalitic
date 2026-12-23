@@ -29,8 +29,9 @@ export async function runStageSyncTrial(left,right,input){
   await from.query('SET SESSION AUTHORIZATION dota_operations_loader');
   await to.query('SET SESSION AUTHORIZATION dota_operations_sync');
   return await session(left,loader,source=>session(right,loader,destination=>
-    session(right,'dota_registry_pc1',sender=>session(right,'dota-preparation',worker=>
-      rehearseStageSync({source,destination,sender,worker,from,to},input)))));
+    session(right,'dota_registry_pc1',sender=>session(right,'dota_registry_pc2',reader=>
+     session(right,'dota-preparation',worker=>
+      rehearseStageSync({source,destination,sender,reader,worker,from,to},input))))));
  }finally{await Promise.allSettled([from.end(),to.end()])}
 }
 

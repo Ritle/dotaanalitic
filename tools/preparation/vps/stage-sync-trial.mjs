@@ -5,6 +5,8 @@ import {LineupTemplateRepository} from '../../../apps/api/dist/modules/catalog/l
 import {syncRosterEvidence,collectRosterEvidence} from '../../../apps/api/dist/modules/lineup-sync/evidence.js';
 import {syncTable} from '../../research/sync-operational-copy.mjs';
 import {prepareTeam} from './cycle.mjs';
+import {stageCheckKey} from '../../../apps/api/dist/modules/upcoming/stage-check.js';
+import {GeneralLineups} from '../../../apps/api/dist/modules/lineup-sync/general.js';
 import {RostersCacheDataSchema} from '../../../packages/contracts/dist/index.js';
 
 
@@ -13,13 +15,14 @@ const tables=['teams','provider_team_catalogue','expected_roster_catalogue_bindi
 const trial=/^prep_trial_[a-f0-9]{16}$/;
 
 // Connection setup belongs to the operator. Check *every* session before the first write.
-async function verifyCopies({source,destination,sender,worker,from,to}){
+async function verifyCopies({source,destination,sender,reader,worker,from,to}){
  const context='SELECT current_database() AS name,current_user AS actor';
  const check=async db=>(await sql.raw(context).execute(db)).rows[0];
  const a=await check(source),b=await check(destination);
  assert(trial.test(a.name)&&trial.test(b.name)&&a.name!==b.name,'wrong_trial');
  assert(a.actor==='dota_operations_loader'&&b.actor===a.actor,'wrong_loader');
  assert.deepEqual(await check(sender),{name:b.name,actor:'dota_registry_pc1'});
+ assert.deepEqual(await check(reader),{name:b.name,actor:'dota_registry_pc2'});
  assert.deepEqual(await check(worker),{name:b.name,actor:'dota-preparation'});
  assert.deepEqual((await from.query(context)).rows,[a]);
  assert.deepEqual((await to.query(context)).rows,[{name:b.name,actor:'dota_operations_sync'}]);
@@ -55,17 +58,27 @@ async function confirm(source,owner,scope,snap,current,list){
    source:{provider:'local',tournamentId:stage,fetchedAt:at,payloadSha256:sha(JSON.stringify(slots)),rosterFetchedAt:fetchedAt,rosterSha256:payloadSha256,
    team:{provider:'pandascore',externalTeamId:team,fetchedAt,payloadSha256}}});
   assert.equal(binding.usable,true);
-  await new LineupTemplateRepository(tx).save(owner,org.id,{scope:{...scope,bindingRevision:1},requestId:randomUUID(),confirmedByOwner:true,
+  const template=await new LineupTemplateRepository(tx).save(owner,org.id,{scope:{...scope,bindingRevision:binding.revision},requestId:request.requestId,confirmedByOwner:true,
     expectedRevision:0,lineup:list.map(p=>({playerId:p.playerId,rolePos:p.role}))});
-  return org.id;
+  return {teamId:org.id,key:stageCheckKey(scope,request.requestId,org.id,binding.revision,template.revision)};
  });
+}
+
+export function assertStageResult(results,scope,key,expected){
+ const rows=results.filter(r=>r.tournamentId===scope.tournamentId&&r.providerTeamId===scope.providerTeamId);
+ assert.equal(rows.length,1);
+ const [row]=rows;
+ assert(!row.failure&&!row.changed&&row.checked);
+ assert.equal(row.stageCheck,key);
+ assert.equal(row.status,expected.status);
+ assert.deepEqual(row.reasons,expected.reasons);
 }
 
 // Copies only. Both begin with the same catalogue. The source additionally holds
 // one or two reviewed primary accounts with their own local receipts.
 export async function rehearseStageSync(connections,{stage,team,manual,primary,otherStage,synthetic}){
  await verifyCopies(connections);
- const {source,destination,sender,worker,from,to}=connections;
+ const {source,destination,sender,reader,worker,from,to}=connections;
  assert([stage,team,otherStage].every(id=>typeof id==='string'&&/^[1-9]\d{0,18}$/.test(id))&&stage!==otherStage);
  assert([1,2].includes(primary.length)&&new Set(primary).size===primary.length&&primary.every(k=>/^[a-f0-9]{64}$/.test(k)));
  assert.equal(manual.length,5);
@@ -91,7 +104,15 @@ export async function rehearseStageSync(connections,{stage,team,manual,primary,o
  const all=(await sql`SELECT id::text,opendota_account_id::text AS account FROM players WHERE opendota_account_id=ANY(${manual.map(p=>p.accountId)}::bigint[])`.execute(source)).rows;
  assert.equal(all.length,5);
  const list=manual.map(p=>({...p,playerId:all.find(r=>r.account===p.accountId).id,name:current.players.find(m=>m.providerPlayerId===p.providerPlayerId).name}));
- const teamId=await confirm(source,owner,scope,snap,current,list);
+ const {teamId,key}=await confirm(source,owner,scope,snap,current,list);
+ const checks=[];
+ async function verifyResult(expected){
+  for(const db of [sender,reader]){
+   const results=await new GeneralLineups(fn=>fn(db)).pendingTeams();
+   assertStageResult(results,scope,key,expected);
+  }
+  checks.push(expected.status);
+ }
  const selected=await collectRosterEvidence(source);
  const previous=new Set(original.map(p=>p.digest));
  const added=selected.filter(p=>!previous.has(p.digest));
@@ -101,17 +122,20 @@ export async function rehearseStageSync(connections,{stage,team,manual,primary,o
  const run=()=>worker.transaction().execute(tx=>prepareTeam(tx,owner,scope,roster.id));
  const missing=await run();
  assert.deepEqual(missing,{status:'review',changed:false,reasons:['identity_unverified']});
+ await verifyResult(missing);
  const sent=await push();
  assert.equal(sent.delivered,primary.length);
  const first=await run();
  assert.deepEqual(first,{status:'ready',changed:true,reasons:[]});
+ await verifyResult(first);
  const copiedAgain=await transfer(from,to,true);
  const replay=await push();
  assert.equal(replay.delivered,0);
  const repeat=await run();
  assert.deepEqual(repeat,{status:'ready',changed:false,reasons:[]});
+ await verifyResult(repeat);
  const state=await verifyStage(destination,owner,teamId,scope,manual,primary,otherStage);
- return {receipt:roster.id,fetchedAt:snap.source.fetchedAt,synthetic,before,copied,missing,sent,first,copiedAgain,replay,repeat,state};
+ return {receipt:roster.id,fetchedAt:snap.source.fetchedAt,synthetic,before,copied,missing,sent,first,copiedAgain,replay,repeat,state,checks};
 }
 
 async function verifyStage(tx,owner,teamId,scope,manual,primary,otherStage){
