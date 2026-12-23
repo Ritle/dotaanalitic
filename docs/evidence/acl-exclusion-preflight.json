@@ -1,0 +1,77 @@
+{
+  "format": "acl-exclusion-preflight-v1",
+  "leagueId": "19575",
+  "observedAt": "2026-12-23T23:18:59.384Z",
+  "inputs": {
+    "preview": "752f044b50e20e8b3640ae3444aa6aebe5f91e0d4baf0fc131b190ba68d9314c",
+    "pc2Report": "2c0d2d4b3ee957a2f71bde3a12d3f57fd9f7da541eb5c46bbdfbb5198660103a",
+    "baseline": "68c7cba114900c641b9c3a3f576c593a9ab8364c9c26f09892d4609845efa25c",
+    "h2R4": "c176b2387e204ed47bcdb68d87493e1ed6676b54f70373083cc3c14f8005cae2",
+    "dl30Revision": "404e280d6de577a93cc7653e37da4579a6b9cdc749e83af346a111a64e78d7b4",
+    "adapter": "b1ec97f14cc4128a870ae86da50f944d14b0391f0145201ba92a69ac50b65b0f"
+  },
+  "revisions": 50,
+  "before": {
+    "mapIds": 18657,
+    "openDotaSeriesIds": 8416,
+    "pandaScoreMeetingIds": 624
+  },
+  "existing": {
+    "mapIds": [],
+    "openDotaSeriesIds": [
+      "1091063",
+      "1093357",
+      "1093773"
+    ],
+    "pandaScoreMeetingIds": []
+  },
+  "missing": {
+    "mapIds": [
+      "8774590801",
+      "8774642514",
+      "8775919432",
+      "8776058767",
+      "8777556612",
+      "8777647377",
+      "8777713189",
+      "8783774718",
+      "8783830999",
+      "8786692968",
+      "8786812458",
+      "8786888121",
+      "8793464883",
+      "8793585529",
+      "8794511950",
+      "8794593044",
+      "8794844055",
+      "8794924854",
+      "8796227220",
+      "8796321705"
+    ],
+    "openDotaSeriesIds": [
+      "1087283",
+      "1087294",
+      "1087634",
+      "1087701",
+      "1088222",
+      "1088281",
+      "1090027",
+      "1090034",
+      "1091097",
+      "1092981",
+      "1093258"
+    ],
+    "pandaScoreMeetingIds": [
+      "1467989"
+    ]
+  },
+  "h2": {
+    "r4MapHits": 24,
+    "r4OpenDotaHits": 14,
+    "r4PandaScoreHits": 0,
+    "dl30Hits": 0
+  },
+  "proposedSnapshotSha256": "ea5f6815affa6063ce95163c0097e2bb3d047e7e3d0434bbc4c05743be61cfd4",
+  "registrationPerformed": false,
+  "protocolsRead": false
+}
