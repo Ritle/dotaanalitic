@@ -1,0 +1,8 @@
+{
+  "format": "blast-classification-exposure-v1",
+  "snapshotSha256": "cbc5a0e10b9370627118cdc3c3eb376fdc2d8581bdd602a6666e91fe7275689c",
+  "reviewSha256": "56fa37312c62d21115ae612ce5440bee99b9003099da301e57dd571c6537a3cf",
+  "maps": 30,
+  "series": 22,
+  "observedAt": "2026-12-23T13:15:35.753Z"
+}

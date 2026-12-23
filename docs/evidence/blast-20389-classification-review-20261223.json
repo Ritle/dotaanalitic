@@ -1,0 +1,185 @@
+{
+  "format": "reviewed-qualifier-classification-v1",
+  "checkedAt": "2026-12-23T13:15:11.771Z",
+  "leagueId": "20389",
+  "providerClassification": {
+    "leagueid": 20389,
+    "ticket": null,
+    "banner": null,
+    "tier": "excluded",
+    "name": "BLAST Slam IX China Qualifier"
+  },
+  "providerClassificationReason": "not_supplied_by_provider",
+  "reviewedConclusion": "two_verified_maps_of_professional_event_qualifier",
+  "scope": "candidate_descriptive_history_only",
+  "active": false,
+  "maps": [
+    {
+      "id": "9046963442",
+      "seriesId": "1155167",
+      "startedAt": "2026-10-16T02:11:23.000Z",
+      "durationSeconds": 2812,
+      "teamIds": [
+        "9351740",
+        "10233176"
+      ],
+      "players": 10,
+      "verifiedAccounts": [
+        {
+          "id": "148215639",
+          "slot": 128
+        },
+        {
+          "id": "138857296",
+          "slot": 131
+        }
+      ],
+      "source": {
+        "provider": "opendota",
+        "endpoint": "/matches/9046963442",
+        "fetchedAt": "2026-12-23T13:14:11.439Z",
+        "payloadSha256": "fc3022312d751cfccfcf9371811c8d42ae4f2f484c7400238a7d5e2e0f039906",
+        "adapterVersion": "roster-source-audit-v1",
+        "knownAt": null
+      }
+    },
+    {
+      "id": "9047006372",
+      "seriesId": "1155167",
+      "startedAt": "2026-10-16T03:22:10.000Z",
+      "durationSeconds": 2396,
+      "teamIds": [
+        "9351740",
+        "10233176"
+      ],
+      "players": 10,
+      "verifiedAccounts": [
+        {
+          "id": "148215639",
+          "slot": 128
+        },
+        {
+          "id": "138857296",
+          "slot": 131
+        }
+      ],
+      "source": {
+        "provider": "opendota",
+        "endpoint": "/matches/9047006372",
+        "fetchedAt": "2026-12-23T13:14:09.135Z",
+        "payloadSha256": "d2aa16c4d8f5b3fc9665560fa66ebd4e99c7f8db7aa2505c8fe19a9e0f37bc6c",
+        "adapterVersion": "roster-source-audit-v1",
+        "knownAt": null
+      }
+    }
+  ],
+  "evidence": {
+    "valve": {
+      "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20389&delay_seconds=0",
+      "fetchedAt": "2026-12-23T13:14:06.877Z",
+      "payloadSha256": "db482013b81713c55cf056d52f4af8eb2f49b246c5f76e1fe6abc22120bc77cf",
+      "attempts": 1
+    },
+    "opendota": {
+      "provider": "opendota",
+      "endpoint": "/leagues/20389",
+      "fetchedAt": "2026-12-23T13:14:07.315Z",
+      "payloadSha256": "8fb9f43e917804e08e3a488285bb74a0faa8b6ea59bc484cc2f0b7bea468635e",
+      "adapterVersion": "roster-source-audit-v1",
+      "knownAt": null
+    },
+    "web": [
+      {
+        "url": "https://liquipedia.net/dota2/BLAST/SLAM/9/China",
+        "observation": "Novus versus Yakult Brothers on 16 October, closed qualifier, Monet and JT- in the Novus roster.",
+        "access": "search_index"
+      },
+      {
+        "url": "https://stats.ru.spectral.gg/lrg2/?league=blast_slam_s9_quali&mod=players-profiles-playerid185908355",
+        "observation": "The two exact map IDs are listed for YB versus Novus, games 1 and 2.",
+        "access": "search_index"
+      },
+      {
+        "url": "https://blast.tv/dota/tournaments/blast-slam-ix",
+        "observation": "Official event page matches the URL declared in the Valve league metadata.",
+        "access": "page"
+      },
+      {
+        "url": "https://github.com/odota/core/issues/2813",
+        "observation": "Maintainer explains tracked league selection and availability of individual match endpoints. Does not explain league 20389 specifically.",
+        "access": "page"
+      }
+    ]
+  },
+  "exposure": {
+    "mapIds": [
+      "9042686741",
+      "9042689719",
+      "9042690031",
+      "9042715735",
+      "9042722147",
+      "9042750648",
+      "9042761350",
+      "9042763667",
+      "9042845642",
+      "9044209740",
+      "9044221451",
+      "9044257134",
+      "9044264719",
+      "9044267996",
+      "9045023103",
+      "9045129838",
+      "9046963442",
+      "9047006372",
+      "9047054038",
+      "9047084261",
+      "9047186191",
+      "9047250021",
+      "9048581209",
+      "9048619481",
+      "9048685760",
+      "9048758065",
+      "9048812069",
+      "9049014116",
+      "9049118014",
+      "9049211969"
+    ],
+    "openDotaSeriesIds": [
+      "1154076",
+      "1154077",
+      "1154078",
+      "1154083",
+      "1154088",
+      "1154092",
+      "1154095",
+      "1154096",
+      "1154110",
+      "1154508",
+      "1154510",
+      "1154518",
+      "1154519",
+      "1154520",
+      "1154646",
+      "1155167",
+      "1155197",
+      "1155218",
+      "1155611",
+      "1155632",
+      "1155683",
+      "1155759"
+    ],
+    "pandaScoreMeetingIds": []
+  },
+  "nextImplementation": {
+    "preserveOriginalTier": true,
+    "explicitMapAdmission": true,
+    "proofs": [
+      "organizer_or_tournament_source",
+      "valve_series_and_team_binding",
+      "complete_verified_map_protocol"
+    ],
+    "unknownOrExcludedLeagueDefault": "unavailable",
+    "automaticLeagueWideUpgrade": false,
+    "trainingEligibilityGranted": false
+  }
+}
