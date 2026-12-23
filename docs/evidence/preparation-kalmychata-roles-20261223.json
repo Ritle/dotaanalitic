@@ -1,0 +1,39 @@
+{
+  "format": "recent-role-diagnostic-v1",
+  "series": 3,
+  "registryCheckedAt": "2026-12-23T16:41:31.043Z",
+  "revisions": 50,
+  "revisionsSha": "0dd53066444c54a8df6ba903c034dea17d407c0956daf16784a32b4702362239",
+  "claimsInstalled": false,
+  "monitorCheckedAt": "2026-12-23T16:41:29.051Z",
+  "monitorMeetings": 10,
+  "providerRecentRows": 35,
+  "conflicts": 0,
+  "eligibleForTrial": false,
+  "inputSha256": "b80a7390a4572758b2647654774604c4590288315c4c48456880a2ae29999cf5",
+  "checkedAt": "2026-12-23T16:41:55.453Z",
+  "maps": 7,
+  "firstRank": 1,
+  "lastRank": 15,
+  "recent": 7,
+  "complete": 7,
+  "usable": 7,
+  "stable": true,
+  "provenance": {
+    "cutoffAt": "2026-12-23T16:41:31.157Z",
+    "indexSha256": "431f48e367d3da0cb665b98614322ec9d62fb2e1e626caf3414765f02a389ea0",
+    "provider": "opendota",
+    "batches": [
+      {
+        "fetchedAt": "2026-12-23T16:41:51.973Z",
+        "payloadSha256": "4d441e5ea20d9040547bdc23d47438c4c7225414b48386e8fa69af553eb44b55",
+        "querySha256": "28507951eeec537de548d65d3e8ca4be5264b2e0a0bbaeb5fc4a5dc4cd2dd15f"
+      },
+      {
+        "fetchedAt": "2026-12-23T16:41:55.450Z",
+        "payloadSha256": "a9d089de40a98f66c1855bfddc0131797eeceed442265dcdd7813e9f1805456e",
+        "querySha256": "bd0a11d1cf2979ef5d06f9874d7a520859e557940223470ea41197dbbdce5bc9"
+      }
+    ]
+  }
+}
