@@ -14,7 +14,7 @@ import {AccountEvidenceSchema,type AccountEvidence,type AccountReviewTarget} fro
 
 const props=defineProps<{team:TournamentTeamRolesPreparation;path:string;name:string|null;combined?:boolean}>();
 type SaveScope='stage'|'general';
-const emit=defineEmits<{saved:[scope:SaveScope,binding:RosterCatalogueBinding,roleRevision?:number];reload:[];saving:[value:boolean]}>();
+const emit=defineEmits<{saved:[scope:SaveScope,binding:RosterCatalogueBinding,roleRevision?:number,stageCheck?:string];reload:[];saving:[value:boolean]}>();
 const players=props.team.players;
 const scopedDecision=Boolean(props.team.binding?.source.tournamentId||props.team.roleRevision);
 const saveScope=ref<SaveScope>(props.combined&&(scopedDecision||players.some(p=>p.stageConfirmation))?'stage':'general');
@@ -153,13 +153,16 @@ async function save(){
  const payload=props.combined?{...JSON.parse(body),catalogue:{...catalogue,requestId}}:{...catalogue,requestId};
  try{
   let roleRevision:number|undefined;
+  let stageCheck:string|undefined;
   const binding=await readCatalog(props.path+(props.combined?'/save-five':'/apply'),RosterCatalogueBindingSchema,controller.signal,
    {method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(payload)},
    headers=>{
     const raw=headers.get('x-lineup-role-revision');
     if(raw&&/^[1-9]\d*$/.test(raw)&&Number.isSafeInteger(Number(raw)))roleRevision=Number(raw);
+    const key=headers.get('x-lineup-stage-check');
+    if(key&&/^[0-9a-f]{64}$/.test(key))stageCheck=key;
    });
-  emit('saved',saveScope.value,binding,roleRevision);
+  emit('saved',saveScope.value,binding,roleRevision,stageCheck);
  }
  catch(e){error.value=e instanceof Error?e.message:'Не удалось сохранить пятёрку.';conflict.value=e instanceof CatalogRequestError&&e.status===409;}
  finally{saving.value=false;emit('saving',false);}

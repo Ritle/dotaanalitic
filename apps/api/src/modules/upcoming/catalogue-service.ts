@@ -60,14 +60,17 @@ export class RosterCatalogueService{
   private readonly rolesForReview?:Pick<import('../catalog/role-profile-service.js').RoleProfileService,'recentProfiles'>){this.repository=new RosterCatalogueRepository(db);}
  /** Shared cached registry refresh for descriptive cards; no match or identity writes. */
  async refreshRegistry(){return this.source('registry');}
- async inbox(owner:string){
+ async inbox(owner:string,includeChecks=false){
    if(!this.direct)throw new GeneralError(false);
    const [rows,options]=await Promise.all([this.direct.pendingTeams(),this.upcoming.tournaments()]);
    const waiting=new Set<string>(),issues=[];
+   const checks=[];
    let pendingChecks=0;
    for(const row of rows){
      if(row.failure||!row.checked||!row.providerTeamId){waiting.add(row.tournamentId);continue;}
      if(row.changed){pendingChecks++;continue;}
+     if(includeChecks&&row.stageCheck&&row.status)checks.push({tournamentId:row.tournamentId,providerTeamId:row.providerTeamId,
+       stageCheck:row.stageCheck,status:row.status,reasons:row.reasons??[],checkedAt:row.checked.toISOString()});
      if(row.status==='ready')continue;
      const option=options.find(t=>t.id===row.tournamentId);
      issues.push({tournamentId:row.tournamentId,label:option?.label??'Этап '+row.tournamentId,
@@ -90,7 +93,7 @@ export class RosterCatalogueService{
     for(const i of missing)i.name=labels.rows.find(r=>r.stage===i.tournamentId&&r.team===i.providerTeamId)?.name??null;
    }
    return InboxSchema.parse({checkedAt:new Date().toISOString(),activeStages:new Set(rows.map(r=>r.tournamentId)).size,
-     waitingStages:waiting.size,pendingChecks,issues});
+     waitingStages:waiting.size,pendingChecks,issues,...(includeChecks?{checks}:{})});
  }
  private async tournamentSource(scope:TournamentTeam){
    const cached=await this.upcoming.tournament(scope.tournamentId);

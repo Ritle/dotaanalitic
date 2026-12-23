@@ -16,7 +16,7 @@ const inbox=ref<Inbox>(),active=ref<Issue>(),editor=ref<ReturnType<typeof InboxE
 const loading=ref(false),opening=ref(false),saving=ref(false),error=ref(''),notice=ref(''),editError=ref('');
 const search=ref(''),reason=ref('');
 type Delivery={key:string;name:string;label:string;teamId:string;providerTeamId:string;tournamentId:string;
- bindingRevision:number;roleRevision?:number};
+ bindingRevision:number;roleRevision?:number;stageCheck?:string;delivered:boolean};
 const deliveries=ref<Delivery[]>([]);
 function dismiss(key:string){deliveries.value=deliveries.value.filter(row=>row.key!==key);}
 const filters=computed(()=>{
@@ -47,9 +47,24 @@ const reasons:Record<string,string>={
  account_link_conflict:'Есть несколько привязок аккаунта',saved_account_changed:'Изменился аккаунт игрока',
  shared_accounts_changed:'Пятёрка отличается от общей',organization_unresolved:'Уточните организацию',
  saved_five_changed:'Изменилась заявка',entrant_overlap:'Игрок указан у нескольких участников',
- manual_protected:'Есть отдельное решение владельца',source_stale:'Заявка устарела'
+ manual_protected:'Есть отдельное решение владельца',source_stale:'Заявка устарела',
+ identity_unverified:'Не подтверждена принадлежность аккаунта игроку',identity_conflict:'Данные аккаунта противоречат друг другу',
+ source_older_than_decision:'Заявка получена раньше последнего подтверждения',source_receipt_missing:'Нет свежей заявки турнира'
 };
 function reasonLabel(key:string){return reasons[key]??'Проверьте данные заявки';}
+function preparationResult(row:Delivery){
+ if(!row.stageCheck)return 'Нет данных для сверки с проверкой на VPS.';
+ if(error.value)return 'Результат проверки на VPS сейчас недоступен.';
+ const matches=inbox.value?.checks?.filter(check=>check.stageCheck===row.stageCheck&&
+  check.tournamentId===row.tournamentId&&check.providerTeamId===row.providerTeamId);
+ if(matches?.length!==1)return 'Ожидаем проверки этой версии заявки на VPS.';
+ const result=matches[0]!;
+ const time=' · '+dateLabel(result.checkedAt);
+ if(result.status==='ready'&&!result.reasons.length)return 'Заявка проверена. Состав и роли готовы'+time;
+ const reasons=[...new Set(result.reasons.map(reasonLabel))].join(' · ');
+ const state=result.status==='review'?'Требуется проверка владельца':'Проверка не завершена';
+ return [state,reasons].filter(Boolean).join(' · ')+time;
+}
 function explain(issue:Issue){return issue.reasons.map(reasonLabel).join(' · ')||'Проверьте заявку';}
 function path(issue:Issue){return 'upcoming/tournaments/'+issue.tournamentId+'/teams/'+issue.providerTeamId+'/catalogue';}
 const lifetime=new AbortController();
@@ -57,20 +72,27 @@ let pending=new AbortController();
 function close(){
  pending.abort();active.value=undefined;editor.value=undefined;editError.value='';opening.value=false;
 }
-onBeforeUnmount(()=>{lifetime.abort();pending.abort();});
+let timer:ReturnType<typeof setInterval>|undefined;
+onBeforeUnmount(()=>{clearInterval(timer);lifetime.abort();pending.abort();});
 async function load(){
  if(!owner.value||loading.value)return;
  loading.value=true;error.value='';
  try{
-  inbox.value=await readCatalog('upcoming/preparation-inbox',InboxSchema,lifetime.signal);
+  const checks=deliveries.value.some(row=>row.stageCheck);
+  inbox.value=await readCatalog('upcoming/preparation-inbox'+(checks?'?checks=1':''),InboxSchema,lifetime.signal);
   if(!filters.value.some(([key])=>key===reason.value))reason.value='';
  }
  catch{error.value='Список проверок на VPS недоступен. Проверьте подключение или откройте составы турниров.';}
  finally{loading.value=false;}
 }
-onMounted(load);
+onMounted(()=>{
+ void load();
+ timer=setInterval(()=>{
+  if(document.visibilityState==='visible'&&!active.value&&deliveries.value.some(row=>row.delivered&&row.stageCheck))void load();
+ },60000);
+});
 async function open(issue:Issue){
- if(saving.value)return;
+ if(saving.value||loading.value)return;
  close();notice.value='';pending=new AbortController();const {signal}=pending;
  active.value=issue;opening.value=true;
  try{
@@ -81,13 +103,13 @@ async function open(issue:Issue){
  }catch(e){if(!signal.aborted)editError.value=e instanceof Error?e.message:'Не удалось получить заявку.';}
  finally{if(!signal.aborted)opening.value=false;}
 }
-async function saved(scope:'stage'|'general',binding:RosterCatalogueBinding,roleRevision?:number){
+async function saved(scope:'stage'|'general',binding:RosterCatalogueBinding,roleRevision?:number,stageCheck?:string){
  const issue=active.value;
  if(scope==='stage'&&issue){
   const {providerTeamId,tournamentId,label}=issue;
   const key=tournamentId+':'+providerTeamId;
   dismiss(key);
-  deliveries.value.unshift({key,label,name:editor.value?.name??issue.name??binding.teamName,
+  deliveries.value.unshift({key,label,stageCheck,delivered:false,name:editor.value?.name??issue.name??binding.teamName,
    teamId:binding.teamId,providerTeamId,tournamentId,bindingRevision:binding.revision,
    roleRevision:binding.source.tournamentId===tournamentId&&binding.providerTeamId===providerTeamId?roleRevision:undefined});
  }
@@ -117,9 +139,11 @@ async function saved(scope:'stage'|'general',binding:RosterCatalogueBinding,role
      <div>
       <strong>{{row.name}} · {{row.label}}</strong>
       <span class="hint"> · Этап {{row.tournamentId}} · Состав №{{row.bindingRevision}}<template v-if="row.roleRevision"> · Роли №{{row.roleRevision}}</template></span>
-      <LineupSyncStatus v-if="row.roleRevision" :team-id="row.teamId" :provider-team-id="row.providerTeamId"
+      <LineupSyncStatus v-if="row.roleRevision" :key="row.bindingRevision" @delivered="row.delivered=$event"
+       :team-id="row.teamId" :provider-team-id="row.providerTeamId"
        :tournament-id="row.tournamentId" :binding-revision="row.bindingRevision" :role-revision="row.roleRevision"/>
       <p v-else class="warning" role="status">Не удалось сверить версию ролей. Проверьте передачу на странице турнира.</p>
+      <p v-if="row.delivered" role="status">{{preparationResult(row)}}</p>
      </div>
      <div class="summary">
       <RouterLink :to="'/tournament-rosters/'+row.tournamentId">Открыть турнир</RouterLink>
@@ -147,7 +171,7 @@ async function saved(scope:'stage'|'general',binding:RosterCatalogueBinding,role
      <h3>{{group.name}}</h3>
      <div v-for="issue in group.issues" :key="issue.tournamentId" class="issue">
       <div><strong>{{explain(issue)}}</strong><div class="hint">{{issue.label}} · {{dateLabel(issue.checkedAt)}}</div></div>
-      <button v-if="active!==issue" :disabled="!!active" @click="open(issue)">Проверить</button>
+      <button v-if="active!==issue" :disabled="!!active||loading" @click="open(issue)">Проверить</button>
       <button v-else :disabled="saving" @click="close">Закрыть</button>
       <div v-if="active===issue" class="editor">
        <p v-if="opening" role="status">Сверяем актуальную заявку…</p>

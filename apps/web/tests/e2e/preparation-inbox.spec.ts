@@ -33,7 +33,7 @@ async function synthetic(page:Page,owner=true,extra:Record<string,unknown>={},st
     return route.fulfill({status:503,json:{}});
    }
    expect(req.postData()).toBe(previous);
-   return route.fulfill({headers:stage&&roleHeader?{'x-lineup-role-revision':roleHeader}:{},
+   return route.fulfill({headers:stage&&roleHeader?{'x-lineup-role-revision':roleHeader,'x-lineup-stage-check':sha}:{},
     json:{providerTeamId:'75',teamId:'5',teamName:'Synthetic Five',revision:1,recordedAt:now,
     players:body.catalogue.players.map((p:object,i:number)=>({...p,name:'Player '+i,playerId:String(100+i),proMaps:0,identityStatus:'verified'})),
     usable:true,source:{...(stage?{tournamentId:'71'}:{}),provider:'local',fetchedAt:now,rosterFetchedAt:now,rosterSha256:sha,payloadSha256:sha}}});
@@ -109,13 +109,34 @@ for(const stage of [false,true])test('choose five, swap roles and retry the same
  await update({...synced,items:[{...item,state:'accounts'}]},'Подтвердите роли');
  await update({...synced,verifiedAt:null},'Ожидаем подтверждения VPS');
  await update(synced,'Передано в реестр VPS');
+ await expect(panel).toContainText('Ожидаем проверки этой версии');
+ const result={tournamentId:'71',providerTeamId:'75',stageCheck:sha,status:'ready',checkedAt:now,reasons:[]};
+ let checks:unknown[]=[{...result,stageCheck:'b'.repeat(64)},{...result,tournamentId:'72'},{...result,providerTeamId:'76'}];
+ let reads=0;
+ await page.route('**/preparation-inbox?checks=1',route=>{
+  reads++;
+  return route.fulfill({json:{checkedAt:now,activeStages:2,waitingStages:0,pendingChecks:0,issues:[],checks}});
+ });
  await page.getByRole('button',{name:'Обновить список'}).click();
+ await expect.poll(()=>reads).toBe(1);
+ await expect(page.getByRole('button',{name:'Обновить список'})).toBeEnabled();
  await expect(panel).toContainText('Передано в реестр VPS');
+ await expect(panel).toContainText('Ожидаем проверки этой версии');
+ checks=[{...result,status:'review',reasons:['identity_unverified']}];
+ await page.clock.fastForward(61000);
+ await expect(panel).toContainText('Не подтверждена принадлежность аккаунта игроку');
+ checks=[result];
+ await page.clock.fastForward(61000);
+ await expect(panel).toContainText('Заявка проверена. Состав и роли готовы');
+ await update({...synced,state:'conflict'},'Конфликт при синхронизации');
+ await expect(panel).not.toContainText('Состав и роли готовы');
  await panel.getByRole('button',{name:/Скрыть статус/}).click();
  await expect(panel).toHaveCount(0);
  const stopped=polls;
- await page.clock.fastForward(12000);
+ const readsBeforeClose=reads;
+ await page.clock.fastForward(61000);
  expect(polls).toBe(stopped);
+ expect(reads).toBe(readsBeforeClose);
 });
 test('a missing role revision never confirms stage delivery',async({page})=>{
  const calls=await synthetic(page,true,{},true,'');

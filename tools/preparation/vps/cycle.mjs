@@ -3,6 +3,7 @@ import {sql,canonicalContextJson,PreparationAuthority} from '../../../packages/d
 import {RostersCacheDataSchema} from '../../../packages/contracts/dist/index.js';
 import {firstPage,rememberStages} from './discovery.mjs';
 import {PreparationPreview} from '../../../apps/api/dist/modules/upcoming/preparation-preview.js';
+import {currentStageCheck} from '../../../apps/api/dist/modules/upcoming/stage-check.js';
 import {archiveRoles} from './history.mjs';
 
 const sha=text=>createHash('sha256').update(text).digest('hex');
@@ -44,6 +45,7 @@ export async function prepareTeam(tx,owner,scope,id,roleTrial){
   // before the snapshot or invalidates it through its newer general revision.
   await sql`SELECT pg_advisory_xact_lock(hashtextextended('general-team:'||${team}::text,0))`.execute(tx);
   const [general]=(await sql`SELECT revision FROM preparation_authority.current_general_lineups WHERE provider_team_id=${team}`.execute(tx)).rows;
+  const stageCheck=await currentStageCheck(tx,owner,scope);
   const preview=await new PreparationPreview(tx).inspect(owner,scope,id);
   let {selection,proofs}=preview;
   let {status,reasons}=preview,revision=null,changed=false;
@@ -72,9 +74,20 @@ export async function prepareTeam(tx,owner,scope,id,roleTrial){
       revision=saved.decision.revision;changed=saved.status==='saved';
     }
   }
-  await sql`INSERT INTO preparation_authority.worker_results(stage,receipt_id,provider_team_id,status,reasons,decision_revision,general_revision)
-    VALUES(${scope.tournamentId},${id},${team},${status},${reasons}::text[],${revision},${general?.revision??null})
+  // A review can stop at identity checks before inspecting roles. For a ready
+  // result require the actual scoped proofs too, never a fallback assignment.
+  const checked=stageCheck && (status!=='ready'||(
+    proofs?.binding?.source.tournamentId===scope.tournamentId &&
+    proofs.binding.revision===stageCheck.bindingRevision &&
+    proofs.roles?.scope?.bindingRevision===stageCheck.bindingRevision &&
+    proofs.roles.revision===stageCheck.roleRevision
+  )) && (await currentStageCheck(tx,owner,scope))?.key===stageCheck.key;
+  await sql`INSERT INTO preparation_authority.worker_results(stage,receipt_id,provider_team_id,status,reasons,decision_revision,general_revision,
+      stage_check_sha256,stage_check_receipt_id)
+    VALUES(${scope.tournamentId},${id},${team},${status},${reasons}::text[],${revision},${general?.revision??null},
+      ${checked?stageCheck.key:null},${checked?id:null})
     ON CONFLICT(stage,provider_team_id) DO UPDATE SET receipt_id=excluded.receipt_id,status=excluded.status,
+    stage_check_sha256=excluded.stage_check_sha256,stage_check_receipt_id=excluded.stage_check_receipt_id,
     reasons=excluded.reasons,decision_revision=excluded.decision_revision,general_revision=excluded.general_revision,checked_at=clock_timestamp()`.execute(tx);
   if(selection&&(status==='ready'||reasons.length===1&&reasons[0]==='roles_missing')){
     const accounts=JSON.stringify(selection.players.map(p=>p.accountId).sort());

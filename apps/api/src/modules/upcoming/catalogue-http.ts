@@ -9,13 +9,15 @@ import {RosterCatalogueService} from './catalogue-service.js';
 import {GeneralError} from '../lineup-sync/general.js';
 import {LineupTemplateError} from '../catalog/lineup-templates-repository.js';
 import {CombinedReviewSchema} from './inbox-contract.js';
+import {stageCheckKey} from './stage-check.js';
 import {archiveRosterSha,reviewedOrganizationStages,reviewedStageOrganization} from './reviewed-stage-organizations.js';
 import type {HistoryRefreshService} from '../history/service.js';
 const TournamentPreparationRequestSchema=TournamentTeamPrepareRequestSchema.extend({prepareHistory:z.literal(true).optional()});
 export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalogueService,history:HistoryRefreshService,archive?:Db){
  app.get('/api/v1/upcoming/preparation-inbox',async(req,reply)=>{
   if(req.ownerSession?.role!=='owner')return reply.code(403).send({error:{code:'OWNER_REQUIRED'}});
-  try{return await service.inbox(req.ownerSession.owner.id);}
+  const checks=z.object({checks:z.literal('1')}).safeParse(req.query).success;
+  try{return await service.inbox(req.ownerSession.owner.id,checks);}
   catch(e){
    if(!(e instanceof GeneralError))throw e;
    return reply.code(503).send({error:{code:'INBOX_UNAVAILABLE',requestId:req.id,message:'Список проверок на VPS сейчас недоступен.'}});
@@ -42,7 +44,11 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
      const binding=await service.apply(owner,scope,{...catalogue,review:{...review,tournamentId:id}});
      if(review.saveScope==='stage'){
       const revision=await service.savedStageRoleRevision(owner,catalogue.requestId,binding);
-      if(revision)reply.header('X-Lineup-Role-Revision',String(revision));
+      if(revision){
+       reply.header('X-Lineup-Role-Revision',String(revision));
+       reply.header('X-Lineup-Stage-Check',stageCheckKey({tournamentId:id,providerTeamId:binding.providerTeamId},
+        catalogue.requestId,binding.teamId,binding.revision,revision));
+      }
      }
      return binding;
     }

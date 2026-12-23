@@ -64,7 +64,9 @@ export class GeneralLineups{
       // A stage can lose entrants between snapshots. Exclude rows from earlier attempts.
       const {rows}=await sql`SELECT s.stage::text AS "tournamentId",s.failure,s.attempted_at AS attempted,
         w.provider_team_id::text AS "providerTeamId",w.checked_at AS checked,w.reasons,
-        w.status,coalesce(w.general_revision,0)<>coalesce(g.revision,0) AS changed
+        w.status,coalesce(w.general_revision,0)<>coalesce(g.revision,0) AS changed,
+        CASE WHEN to_jsonb(w)->>'stage_check_receipt_id'=w.receipt_id::text AND w.checked_at<=now() AND s.next_at>now()
+          THEN to_jsonb(w)->>'stage_check_sha256' END AS "stageCheck"
         FROM preparation_authority.stage_scope s
         LEFT JOIN preparation_authority.worker_results w ON w.stage=s.stage AND w.checked_at>=s.attempted_at
         LEFT JOIN preparation_authority.current_general_lineups g ON g.provider_team_id=w.provider_team_id
@@ -72,7 +74,7 @@ export class GeneralLineups{
       return z.array(z.object({tournamentId:CatalogIdSchema,providerTeamId:CatalogIdSchema.nullable(),
         attempted:z.date().nullable(),failure:z.string().nullable(),checked:z.date().nullable(),
         status:z.enum(['review','ready','unavailable']).nullable(),reasons:z.array(z.string()).nullable(),
-        changed:z.boolean()})).parse(rows);
+        stageCheck:z.string().regex(/^[0-9a-f]{64}$/).nullable(),changed:z.boolean()})).parse(rows);
     }).catch(()=>{throw new GeneralError(false);});
   }
 

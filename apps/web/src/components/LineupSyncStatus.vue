@@ -11,6 +11,7 @@ import {accountAccess} from '../auth';
 import {readCatalog,dateLabel} from '../catalog';
 
 const props=defineProps<{teamId:string;providerTeamId?:string;tournamentId?:string;roleRevision?:number;bindingRevision?:number}>();
+const emit=defineEmits<{delivered:[value:boolean]}>();
 const owner=computed(()=>accountAccess.value?.role==='owner');
 const cache=useQueryClient();
 const query=useQuery({queryKey:['lineup-sync'],enabled:owner,staleTime:1000,retry:false,
@@ -45,7 +46,8 @@ const message=computed(()=>{
   if(item.state==='roles')return 'Шаблон ролей передан в реестр VPS отдельно от заявок.';
   if(item.state==='separate')return 'Состав и роли для другой пятёрки переданы в реестр VPS раздельно.';
   if(item.state==='accounts')return 'Аккаунты переданы в реестр VPS. Подтвердите роли этой пятёрки.';
-  return 'Передано в реестр VPS · '+dateLabel(data.verifiedAt);
+  return null;
 });
+watch(()=>message.value===null,delivered=>emit('delivered',delivered),{immediate:true});
 </script>
-<template><p v-if="owner" class="hint" role="status">{{message}}</p></template>
+<template><p v-if="owner" class="hint" role="status">{{message??('Передано в реестр VPS · '+dateLabel(query.data.value?.verifiedAt??null))}}</p></template>

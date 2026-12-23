@@ -2,6 +2,7 @@ import {randomUUID} from 'node:crypto';
 import {expect,test,vi} from 'vitest';
 import {sql,RosterCatalogueRepository} from '@dota/db';
 import {collect} from '../src/modules/lineup-sync/snapshot';
+import {prepareTeam} from '../../../tools/preparation/vps/cycle.mjs';
 import {testDatabase} from '../../../tests/helpers/postgres';
 import {syntheticSchedule,syntheticRosters,scheduleToken} from '../../../tests/helpers/upcoming';
 import {syntheticCatalogue} from '../../../tests/helpers/roster-catalogue';
@@ -167,6 +168,8 @@ test('two owner APIs share revisions and recover a lost acknowledgement without 
   const replay=await save(stage);
   expect(replay.statusCode,replay.body).toBe(200);
   expect(replay.headers['x-lineup-role-revision']).toBe(scoped.headers['x-lineup-role-revision']);
+  expect(replay.headers['x-lineup-stage-check']).toBe(scoped.headers['x-lineup-stage-check']);
+  expect(edited.headers['x-lineup-stage-check']).not.toBe(scoped.headers['x-lineup-stage-check']);
   const owner=(await sql<{id:string}>`SELECT id FROM app_users WHERE account_role='owner'`.execute(first.db)).rows[0]!.id;
   const repo=new RosterCatalogueRepository(first.db);
   expect(await repo.latest(owner,'74001','71002')).toBeNull();
@@ -195,6 +198,42 @@ test('two owner APIs share revisions and recover a lost acknowledgement without 
   expect(await repo.latest(owner,'74002')).toBeNull();
   expect((await a.get(path(created.json().teamId))).json().current).toBeNull();
   expect((await sql`SELECT 1 FROM preparation_authority.general_lineups`.execute(server.db)).rows).toHaveLength(7);
+
+  // Use the operator's isolated DB as the worker's restored copy. Only a
+  // completed check of this exact save may be shown in the operator inbox.
+  vi.mocked(transport.withOperations).mockImplementation(async(_address,_dir,action)=>action(first.db));
+  const key=created.headers['x-lineup-stage-check'];
+  expect(key).toMatch(/^[a-f0-9]{64}$/);
+  const checks=async()=>{
+   const response=await a.get(inbox+'?checks=1');
+   expect(response.statusCode,response.body).toBe(200);
+   return response.json().checks;
+  };
+  await sql`INSERT INTO preparation_authority.worker_stages(stage,schedule_id,watch_until,attempted_at,next_at)
+    VALUES(71001,1,now()+interval '1 hour',now()-interval '1 minute',now()+interval '30 minutes')`.execute(first.db);
+  expect(await checks()).toEqual([]);
+  const run=async(changed:boolean)=>{
+   const now=new Date(Date.now()-1000).toISOString();
+   const body=JSON.stringify({data:[{providerTeamId:'74002',name:'Beta',players:members.map((p,i)=>({
+     providerPlayerId:i===0&&changed?'75999':p.providerPlayerId,name:'Synthetic '+i}))}],
+     source:{provider:'pandascore',adapterVersion:'synthetic-v1',endpoint:'/tournaments/71001/rosters',
+      fetchedAt:now,knownAt:null,payloadSha256:'c'.repeat(64),attempts:1,rateLimitRemaining:null}});
+   const [receipt]=(await sql<{id:string}>`INSERT INTO preparation_authority.worker_rosters(stage,schedule_id,origin,body,digest,fetched_at)
+    VALUES(71001,1,'pandascore',${body},encode(sha256(convert_to(${body},'UTF8')),'hex'),${now}) RETURNING id::text`.execute(first.db)).rows;
+   return first.db.transaction().execute(tx=>prepareTeam(tx,owner,{tournamentId:'71001',providerTeamId:'74002'},receipt!.id));
+  };
+  expect(await run(true)).toMatchObject({status:'review',reasons:['saved_five_changed']});
+  expect(await checks()).toMatchObject([{stageCheck:key,status:'review',reasons:['saved_five_changed']}]);
+  expect(await run(false)).toMatchObject({status:'ready',reasons:[]});
+  expect(await checks()).toMatchObject([{stageCheck:key,tournamentId:'71001',providerTeamId:'74002',status:'ready',reasons:[]}]);
+  expect((await a.get(inbox)).json()).not.toHaveProperty('checks');
+  await sql`UPDATE preparation_authority.worker_results SET stage_check_receipt_id=receipt_id+1`.execute(first.db);
+  expect(await checks()).toEqual([]);
+  await sql`UPDATE preparation_authority.worker_results SET stage_check_receipt_id=receipt_id`.execute(first.db);
+  await sql`UPDATE preparation_authority.worker_stages SET next_at=now()`.execute(first.db);
+  expect(await checks()).toEqual([]);
+  await sql`UPDATE preparation_authority.worker_stages SET attempted_at=clock_timestamp(),next_at=now()+interval '3 minutes'`.execute(first.db);
+  expect(await checks()).toEqual([]);
  }finally{
   vi.restoreAllMocks();
   for(const client of clients)await client.app.close();
