@@ -14,6 +14,7 @@ export const InboxEditorSchema=z.object({
   name:z.string().nullable(),fetchedAt:z.iso.datetime(),team:TournamentTeamRolesPreparationSchema
 }).strict();
 export const CombinedReviewSchema=z.object({
+  saveScope:z.enum(['general','stage']).optional(),
   catalogue:RosterCatalogueApplySchema,
   expectedRoleRevision:z.number().int().nonnegative().max(2147483646),
   roles:z.array(z.object({providerPlayerId:CatalogIdSchema,rolePos:z.number().int().min(1).max(5)}).strict()).length(5)

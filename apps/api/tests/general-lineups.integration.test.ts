@@ -1,6 +1,7 @@
 import {randomUUID} from 'node:crypto';
 import {expect,test,vi} from 'vitest';
-import {sql} from '@dota/db';
+import {sql,RosterCatalogueRepository} from '@dota/db';
+import {collect} from '../src/modules/lineup-sync/snapshot';
 import {testDatabase} from '../../../tests/helpers/postgres';
 import {syntheticSchedule,syntheticRosters,scheduleToken} from '../../../tests/helpers/upcoming';
 import {syntheticCatalogue} from '../../../tests/helpers/roster-catalogue';
@@ -17,8 +18,10 @@ async function operator(local:Database,device:string){
  const config=readConfig({DATABASE_URL:local.url,PANDASCORE_API_TOKEN:scheduleToken,
    RESEARCH_DATABASE_URL:'postgres://localhost/dota_registry',LINEUP_SYNC_ORIGIN:device,
    LINEUP_SYNC_DATABASE:new URL(local.url).pathname.slice(1)});
+ const [match]=syntheticSchedule();
+ const schedule=[match,{...match,id:70002,tournament:{id:71002,name:'Second stage'}}];
  const app=await buildApp(config,{logger:false,catalogueProvider:fixture.provider,
-   pandascoreFetch:async url=>Response.json(url.pathname.endsWith('/rosters')?syntheticRosters():syntheticSchedule())});
+   pandascoreFetch:async url=>Response.json(url.pathname.endsWith('/rosters')?syntheticRosters():schedule)});
  const origin='http://localhost:5173';
  const auth=await app.inject({method:'POST',url:'/api/v1/auth/login',headers:{origin},payload:{login,password}});
  const headers={origin,cookie:auth.cookies.map(c=>c.name+'='+c.value).join('; '),'x-csrf-token':auth.json().csrfToken};
@@ -121,6 +124,70 @@ test('two owner APIs share revisions and recover a lost acknowledgement without 
   expect(standby.json().issues).toMatchObject([{providerTeamId:'74999',name:null}]);
   expect((await b.get(urlB)).json().shared).toMatchObject({revision:7,roles:{lineup:roles(adopted.json().players).lineup}});
   expect((await a.post(reviewPath+'prepare',{})).json()).toMatchObject({roleReadiness:'confirmed'});
+
+  // The same five can have different roles on this stage without overwriting the shared template.
+  const stageRequest=async()=>{
+   const {team:next}=(await a.post(reviewPath+'review-five',{})).json();
+   return {saveScope:'stage',expectedRoleRevision:next.roleRevision??0,
+    catalogue:{...a.accounts(7),expectedRevision:next.revision,players:original.players.map(p=>({...p,
+     linkToken:next.players.find((u:{providerPlayerId:string})=>u.providerPlayerId===p.providerPlayerId).linkToken}))},
+    roles:original.players.map(({providerPlayerId},i)=>({providerPlayerId,rolePos:5-i}))};
+  };
+  const stage=await stageRequest();
+  expect((await save({...stage,tournamentId:'71002'})).statusCode).toBe(400);
+  expect((await save({...stage,saveScope:'unknown'})).statusCode).toBe(400);
+  expect((await save({...stage,expectedRoleRevision:999})).statusCode).toBe(409);
+  const swapped=stage.catalogue.players.map((p,i,all)=>({...p,accountId:all[4-i]!.accountId}));
+  expect((await save({...stage,catalogue:{...stage.catalogue,players:swapped}})).statusCode).toBe(409);
+  const scoped=await save(stage);
+  expect(scoped.statusCode,scoped.body).toBe(200);
+  expect(scoped.json()).toMatchObject({source:{tournamentId:'71001'},revision:stage.catalogue.expectedRevision+1});
+  expect((await save(stage)).json()).toEqual(scoped.json());
+  expect((await save({...stage,saveScope:'general'})).statusCode).toBe(409);
+  expect((await save({...stage,catalogue:{...stage.catalogue,requestId:randomUUID()}})).statusCode).toBe(409);
+  const secondStage=reviewPath.replace('71001','71002');
+  expect((await a.post('/api/v1/upcoming/tournaments/71002/refresh',{})).statusCode).toBe(200);
+  const other=await a.post(secondStage+'review-five',{});
+  expect(other.statusCode,other.body).toBe(200);
+  expect(other.json().team).toMatchObject({revision:scoped.json().revision,binding:{revision:retry.json().revision},
+    roleReadiness:'confirmed',confirmedRoles:firstWrite.lineup});
+  expect(other.json().team.roleRevision).toBeUndefined();
+  expect((await a.post(secondStage+'save-five',stage)).statusCode).toBe(409);
+  const current=(await a.post(reviewPath+'review-five',{})).json().team;
+  expect(current.confirmedRoles).toEqual(firstWrite.lineup.map(p=>({...p,rolePos:6-p.rolePos})));
+  const next=await stageRequest();
+  expect(next.expectedRoleRevision).toBeGreaterThan(0);
+  expect((await save({...next,expectedRoleRevision:0})).statusCode).toBe(409);
+  expect((await save({...next,saveScope:'general'})).statusCode).toBe(409);
+  const edited=await save({...next,roles:submission.roles});
+  expect(edited.statusCode,edited.body).toBe(200);
+  const owner=(await sql<{id:string}>`SELECT id FROM app_users WHERE account_role='owner'`.execute(first.db)).rows[0]!.id;
+  const repo=new RosterCatalogueRepository(first.db);
+  expect(await repo.latest(owner,'74001','71002')).toBeNull();
+  expect((await repo.latest(owner,'74001'))?.revision).toBe(retry.json().revision);
+  expect((await repo.latest(owner,'74001','71001'))?.revision).toBe(scoped.json().revision+1);
+  const items=await collect(first.db);
+  expect(items).toEqual(expect.arrayContaining([expect.objectContaining({tournamentId:'71001',
+   bindingRevision:edited.json().revision,lineup:expect.objectContaining({tournamentId:'71001'})})]));
+  expect((await a.get(urlA)).json().current.lineup).toEqual(firstWrite.lineup);
+  expect((await b.get(urlB)).json().shared.revision).toBe(7);
+
+  // First ever confirmation is stage-only. Reusable identities must not auto-publish the five.
+  const beta=reviewPath.replace('74001','74002');
+  const entry=(await a.post(beta+'review-five',{})).json().team;
+  const members=Array.from({length:5},(_,i)=>({providerPlayerId:String(75011+i),accountId:String(1007+i),
+    linkToken:entry.players.find((u:{providerPlayerId:string})=>u.providerPlayerId===String(75011+i)).linkToken}));
+  const created=await a.post(beta+'save-five',{saveScope:'stage',expectedRoleRevision:0,
+    catalogue:{...a.accounts(0),teamId:'72',providerTeamId:'74002',players:members,rosterSha256:entry.rosterSha256},
+    roles:members.map(({providerPlayerId},i)=>({providerPlayerId,rolePos:i+1}))});
+  expect(created.statusCode,created.body).toBe(200);
+  expect((await a.post(beta+'prepare',{})).json()).toMatchObject({roleReadiness:'confirmed',revision:1});
+  const elsewhere=await a.post(beta.replace('71001','71002')+'prepare',{});
+  expect(elsewhere.statusCode,elsewhere.body).toBe(200);
+  expect(elsewhere.json()).toMatchObject({binding:null,revision:1,status:'review'});
+  expect(await repo.latest(owner,'74002')).toBeNull();
+  expect((await a.get(path(created.json().teamId))).json().current).toBeNull();
+  expect((await sql`SELECT 1 FROM preparation_authority.general_lineups`.execute(server.db)).rows).toHaveLength(7);
  }finally{
   vi.restoreAllMocks();
   for(const client of clients)await client.app.close();

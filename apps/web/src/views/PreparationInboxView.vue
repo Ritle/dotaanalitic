@@ -75,8 +75,9 @@ async function open(issue:Issue){
  }catch(e){if(!signal.aborted)editError.value=e instanceof Error?e.message:'Не удалось получить заявку.';}
  finally{if(!signal.aborted)opening.value=false;}
 }
-async function saved(){
- notice.value='Пятёрка и роли сохранены. Сервер повторно проверит заявки в следующем цикле.';
+async function saved(scope:'stage'|'general'){
+ notice.value=scope==='stage'?'Пятёрка и роли сохранены только для этого этапа. Общий состав не изменён.'
+  :'Пятёрка и роли сохранены. Сервер повторно проверит заявки в следующем цикле.';
  close();
  await Promise.all([load(),...['roster-catalogue','roster-prepared','owner-lineup-template','compare'].map(key=>
    query.invalidateQueries({queryKey:[key]}))]);
@@ -122,12 +123,8 @@ async function saved(){
        <template v-if="editor">
         <p>{{editor.name??group.name}} · Заявка PandaScore от {{dateLabel(editor.fetchedAt)}}</p>
         <p v-if="editor.team.status==='incomplete'" class="warning">В заявке меньше пяти игроков. Дождитесь публикации полного состава.</p>
-        <p v-else-if="editor.team.binding?.source.tournamentId||editor.team.roleRevision" class="warning">Для этапа есть отдельное решение владельца. Измените его в составе турнира.</p>
-        <template v-else>
-         <p v-if="editor.team.sharedAccounts" class="warning">На VPS сохранены другие аккаунты. Проверьте замену общей пятёрки для будущих матчей.</p>
-         <TournamentTeamReview combined :team="editor.team" :path="path(issue)" :name="editor.name"
+         <TournamentTeamReview v-else combined :team="editor.team" :path="path(issue)" :name="editor.name"
           @saving="saving=$event" @reload="open(issue)" @saved="saved"/>
-        </template>
        </template>
        <RouterLink :to="'/tournament-rosters/'+issue.tournamentId">Открыть турнир и проверить организацию →</RouterLink>
       </div>

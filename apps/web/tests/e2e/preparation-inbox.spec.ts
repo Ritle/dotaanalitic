@@ -2,9 +2,10 @@ import {test,expect,type Page} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 
 const now='2026-12-21T19:00:00.000Z',sha='a'.repeat(64);
-async function synthetic(page:Page,owner=true,extra:Record<string,unknown>={}){
+async function synthetic(page:Page,owner=true,extra:Record<string,unknown>={},stage=false){
  await page.route('**/health',r=>r.fulfill({json:{status:'ok'}}));
  const players=Array.from({length:6},(_,i)=>({providerPlayerId:String(10+i),name:'Player '+i,linkToken:sha,status:'linked',
+   ...(stage&&i===0?{stageConfirmation:{tournamentId:'71',checkedAt:now,proofSha256:sha,mapIds:['9001','9002'],days:2}}:{}),
    candidates:[{id:String(1000+i),name:'Player '+i,teamId:null,teamName:null,localPlayerId:String(100+i)}]}));
  const calls:string[]=[];
  let writes=0,previous='';
@@ -22,6 +23,8 @@ async function synthetic(page:Page,owner=true,extra:Record<string,unknown>={}){
   if(path.endsWith('/save-five')){
    expect(req.headers()['x-csrf-token']).toBe('synthetic');
    const body=req.postDataJSON();
+   expect(body.saveScope).toBe(stage?'stage':undefined);
+   expect(body.expectedRoleRevision).toBe(stage?0:3);
    expect(body.roles.map((p:{rolePos:number})=>p.rolePos)).toEqual([2,1,3,4,5]);
    expect(body.catalogue.players).toHaveLength(5);
    expect(body.catalogue.sharedRevision).toBe(1);
@@ -32,15 +35,15 @@ async function synthetic(page:Page,owner=true,extra:Record<string,unknown>={}){
    expect(req.postData()).toBe(previous);
    return route.fulfill({json:{providerTeamId:'75',teamId:'5',teamName:'Synthetic Five',revision:1,recordedAt:now,
     players:body.catalogue.players.map((p:object,i:number)=>({...p,name:'Player '+i,playerId:String(100+i),proMaps:0,identityStatus:'verified'})),
-    usable:true,source:{provider:'local',fetchedAt:now,rosterFetchedAt:now,rosterSha256:sha,payloadSha256:sha}}});
+    usable:true,source:{...(stage?{tournamentId:'71'}:{}),provider:'local',fetchedAt:now,rosterFetchedAt:now,rosterSha256:sha,payloadSha256:sha}}});
   }
   return route.fulfill({status:404,json:{}});
  });
  return calls;
 }
 
-test('one team across two stages, choose five, swap roles and retry the same save',async({page})=>{
- const calls=await synthetic(page);
+for(const stage of [false,true])test('choose five, swap roles and retry the same save for '+(stage?'one stage':'future matches'),async({page})=>{
+ const calls=await synthetic(page,true,{generalRoleRevision:3},stage);
  await page.goto('/preparation');
  await expect(page.getByRole('heading',{name:'Synthetic Five'})).toHaveCount(1);
  await expect(page.getByRole('button',{name:'Проверить'})).toHaveCount(2);
@@ -51,6 +54,11 @@ test('one team across two stages, choose five, swap roles and retry the same sav
  expect(calls).toEqual(['/api/v1/upcoming/preparation-inbox']);
  await page.getByRole('button',{name:'Проверить'}).first().click();
  const save=page.getByRole('button',{name:'Сохранить пятёрку и роли'});
+ const scope=page.getByLabel('Где применять пятёрку и роли');
+ await expect(scope).toHaveValue(stage?'stage':'general');
+ await scope.selectOption(stage?'general':'stage');
+ await expect(page.getByText('Общая пятёрка и роли останутся прежними.',{exact:false})).toBeVisible({visible:!stage});
+ await scope.selectOption(stage?'stage':'general');
  await expect(save).toBeDisabled();
  for(let i=0;i<5;i++){
   await page.getByRole('checkbox',{name:'Player '+i}).check();
@@ -64,9 +72,17 @@ test('one team across two stages, choose five, swap roles and retry the same sav
  await save.click();
  await expect(page.getByRole('alert')).toContainText('Сохранение не подтверждено');
  await save.click();
- await expect(page.getByText('Пятёрка и роли сохранены.',{exact:false})).toBeVisible();
+ await expect(page.getByText(stage?'Пятёрка и роли сохранены только для этого этапа.':'Пятёрка и роли сохранены.',{exact:false})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Synthetic Five'})).toHaveCount(0);
  await expect(page.getByText(/ожидают проверки 2/)).toBeVisible();
+});
+test('a saved stage decision can only be edited within the stage',async({page})=>{
+ await synthetic(page,true,{roleRevision:2});
+ await page.goto('/preparation');
+ await page.getByRole('button',{name:'Проверить'}).first().click();
+ const scope=page.getByLabel('Где применять пятёрку и роли');
+ await expect(scope).toHaveValue('stage');
+ await expect(scope).toBeDisabled();
 });
 test('Steam refresh respects a pause, keeps roles on outages and stops on a changed registration',async({page})=>{
  await page.clock.install({time:new Date(now)});

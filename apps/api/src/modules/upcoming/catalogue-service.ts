@@ -109,7 +109,14 @@ export class RosterCatalogueService{
    if(!source||roster.status!=='ready'||!entrant)throw new RosterCatalogueError('source_changed');
    const team=await this.prepareTournamentTeam(owner,scope,true);
    if(team.rosterSha256!==source.source.payloadSha256)throw new RosterCatalogueError('source_changed');
-   const general=team.binding?await new LineupTemplateRepository(this.db).current(team.binding.teamId):null;
+   const templates=new LineupTemplateRepository(this.db);
+   const general=team.binding?await templates.current(team.binding.teamId):null;
+   // A changed registration hides the old roles, but replacing them still requires their revision.
+   if(team.binding&&!team.binding.usable){
+    const previous=await templates.current(team.binding.teamId,{tournamentId:scope.tournamentId,
+      providerTeamId:scope.teamId,bindingRevision:team.binding.revision});
+    if(previous)team.roleRevision=previous.revision;
+   }
    return InboxEditorSchema.parse({name:entrant.name,fetchedAt:source.source.fetchedAt,
      team:{...team,generalRoleRevision:general?.revision??0}});
  }
@@ -280,6 +287,8 @@ export class RosterCatalogueService{
   const {rosters}=await this.context(scope);
   if(!rosters?.snapshot || (editSaved && rosters.status!=='ready'))throw new RosterCatalogueError('source_changed');
   const team=rosters.snapshot.data.find(t=>t.providerTeamId===scope.teamId)!;
+  // The write cursor spans all stages, even when the visible binding is older.
+  const revision=await this.repository.revision(owner,scope.teamId);
   const state={...team,binding:await this.currentBinding(owner,scope.teamId,team.players,scope.tournamentId)};
   const rosterSha256=rosters.snapshot.source.payloadSha256;
   const conflict=rosterOverlaps(rosters.snapshot.data,team).length>0;
@@ -288,7 +297,7 @@ export class RosterCatalogueService{
   const proof=reviewedStageOrganization(scope.tournamentId,scope.teamId);
   const stageOrganization=savedStage??(proof?{...proof,decision:null}:undefined);
   const shared=await this.sharedState(scope.teamId,state.binding,editSaved);
-  const base={providerTeamId:scope.teamId,rosterSha256,revision:state.binding?.revision??0,registrySha256:null,players:[],binding:state.binding,stageOrganization,...shared};
+  const base={providerTeamId:scope.teamId,rosterSha256,revision,registrySha256:null,players:[],binding:state.binding,stageOrganization,...shared};
   if(rosters.status!=='ready'){
    const status=state.binding?.usable?'ready':team.players.length<5?'incomplete':'review';
    return TournamentTeamRolesPreparationSchema.parse({...base,status,...await this.savedRoles(owner,state.binding,scope.tournamentId,false)});
@@ -343,7 +352,7 @@ export class RosterCatalogueService{
   const pairs=linkedRosterAccounts(players);
   const {history,historyOrganization,overlaps}=await resolveHistory(pairs);
   const agrees=!shared.sharedAccounts||shared.sharedAccounts.every(a=>pairs.some(p=>a.providerPlayerId===p.providerPlayerId&&a.accountId===p.accountId));
-  if(!conflict&&agrees&&!editSaved&&!state.binding&&team.name?.trim()&&players.length===5&&pairs.length===5&&!overlaps&&new Set(pairs.map(p=>p.providerPlayerId)).size===5&&new Set(pairs.map(p=>p.accountId)).size===5){
+  if(!conflict&&agrees&&!editSaved&&!state.binding&&revision===0&&team.name?.trim()&&players.length===5&&pairs.length===5&&!overlaps&&new Set(pairs.map(p=>p.providerPlayerId)).size===5&&new Set(pairs.map(p=>p.accountId)).size===5){
    const historyComparison=await compareHistory(history,pairs,true);
    const binding=await this.apply(owner,scope,{providerTeamId:scope.teamId,teamId:scope.teamId,teamProvider:'pandascore',players:pairs,expectedRevision:0,
     rosterSha256,registrySha256:null,requestId:randomUUID(),confirmedByOwner:true},'previously_verified_player_links');
@@ -514,12 +523,13 @@ export class RosterCatalogueService{
   // explicit owner editor may resolve an overlapping registration.
   if((typeof matchId==='string'||selectionBasis||request.review)&&rosterOverlaps(rosters.snapshot.data,team).length)
    throw new RosterCatalogueError('conflict');
+  const stageOnly=request.review?.saveScope==='stage';
   if(request.review){
    if(typeof matchId==='string'||matchId.teamId!==request.providerTeamId||request.review.tournamentId!==tournamentId||
      overlapsOtherEntrant(rosters.snapshot.data,request.providerTeamId,request.players)||
      new Set(team.players.map(p=>p.providerPlayerId)).size!==team.players.length)throw new RosterCatalogueError('conflict');
    const current=await this.repository.latest(owner,request.providerTeamId,tournamentId);
-   if(current)throw new RosterCatalogueError('conflict');
+   if(current&&!stageOnly)throw new RosterCatalogueError('conflict');
   }
   if(await this.repository.revision(owner,request.providerTeamId)!==request.expectedRevision)throw new RosterCatalogueError('conflict');
   const local=new PlayerCatalogueRepository(this.db);await local.checkLinks(owner,request);
@@ -552,21 +562,36 @@ export class RosterCatalogueService{
   const persist=async(tx:Db)=>{
    if(request.review){
     if(await entrantOverlap(tx,owner,rosters!.snapshot!,request.providerTeamId,players))throw new RosterCatalogueError('conflict');
-    const binding=await new RosterCatalogueRepository(tx).latestSelection(owner,request.providerTeamId);
-    if(binding&&await new LineupTemplateRepository(tx).current(binding.teamId,{
+    const repo=new RosterCatalogueRepository(tx);
+    const binding=(stageOnly?await repo.latestSelection(owner,request.providerTeamId,tournamentId):null)
+      ??await repo.latestSelection(owner,request.providerTeamId);
+    if(binding)await sql`SELECT pg_advisory_xact_lock(hashtextextended(${'lineup-template-team:'+binding.teamId},0))`.execute(tx);
+    const existing=binding&&await new LineupTemplateRepository(tx).current(binding.teamId,{
       tournamentId,providerTeamId:binding.providerTeamId,bindingRevision:binding.revision
-    }))throw new RosterCatalogueError('conflict');
+    });
+    // Validate the old scope before creating a new binding with its own role revision.
+    if(stageOnly?(existing?.revision??0)!==request.review.expectedRoleRevision:!!existing)
+     throw new RosterCatalogueError('conflict');
    }
-   const roleRepo=new RoleProfileRepository(tx),old=await roleRepo.binding(owner,localTeam.id);
-   const roleBinding={...old.binding,pandaTournamentId:tournamentId,pandaTeamId:request.providerTeamId,
-    pandaPlayers:players.map(p=>({playerId:p.playerId,providerPlayerId:p.providerPlayerId}))};
-   if(JSON.stringify(old.binding)!==JSON.stringify(roleBinding))await roleRepo.saveBinding(owner,localTeam.id,{requestId:randomUUID(),expectedRevision:old.revision,binding:roleBinding,confirmedByOwner:true});
+   if(stageOnly){
+    // Provider identities are global. A stage decision cannot replace an existing link.
+    const links=new PlayerCatalogueRepository(tx);
+    for(const p of players){
+     const {rows}=await links.link(owner,p.providerPlayerId);
+     if(rows.some(r=>r.accountId!==p.accountId||r.playerId!==p.playerId))throw new RosterCatalogueError('conflict');
+    }
+   }else{
+    const roleRepo=new RoleProfileRepository(tx),old=await roleRepo.binding(owner,localTeam.id);
+    const roleBinding={...old.binding,pandaTournamentId:tournamentId,pandaTeamId:request.providerTeamId,
+     pandaPlayers:players.map(p=>({playerId:p.playerId,providerPlayerId:p.providerPlayerId}))};
+    if(JSON.stringify(old.binding)!==JSON.stringify(roleBinding))await roleRepo.saveBinding(owner,localTeam.id,{requestId:randomUUID(),expectedRevision:old.revision,binding:roleBinding,confirmedByOwner:true});
+   }
    const localSnapshot=localCards.map(c=>({...c,aliases:undefined}));
    const source=registry?.source??profiles[0]?.source??{fetchedAt:new Date().toISOString(),payloadSha256:createHash('sha256').update(JSON.stringify(localSnapshot)).digest('hex')};
    const saved=await new RosterCatalogueRepository(tx).save(owner,request,{providerTeamId:request.providerTeamId,teamId:localTeam.id,teamName:localTeam.name,
     revision:request.expectedRevision+1,recordedAt:new Date().toISOString(),players,usable:true,
     source:{provider:registry||profiles.length?'opendota':'local',fetchedAt:source.fetchedAt,payloadSha256:source.payloadSha256,
-     ...(selectionBasis?{selectionBasis}:{}),...(localSnapshot.length?{localCards:localSnapshot}:{}),
+     ...(stageOnly?{tournamentId}:{}),...(selectionBasis?{selectionBasis}:{}),...(localSnapshot.length?{localCards:localSnapshot}:{}),
      rosterFetchedAt:rosters.snapshot!.source.fetchedAt,rosterSha256:request.rosterSha256,
      ...(profiles.length?{profiles:profiles.map(p=>({accountId:p.source.endpoint.slice(9),fetchedAt:p.source.fetchedAt,payloadSha256:p.source.payloadSha256}))}:{}),
      team:reusedTeam?previousSource!:{provider:panda?'pandascore':'opendota',externalTeamId:request.teamId,fetchedAt:panda?rosters.snapshot!.source.fetchedAt:teamSource!.source.fetchedAt,
@@ -576,8 +601,9 @@ export class RosterCatalogueService{
     const {roles,expectedRoleRevision}=request.review;
     const lineup=saved.players.map(p=>({playerId:p.playerId,rolePos:roles.find(r=>r.providerPlayerId===p.providerPlayerId)!.rolePos}));
     await new LineupTemplateRepository(tx).save(owner,saved.teamId,{requestId:request.requestId,
-      expectedRevision:expectedRoleRevision,confirmedByOwner:true,lineup});
-    if(this.direct)await this.direct.write(saved,request.requestId,request.sharedRevision,lineup,true);
+      expectedRevision:stageOnly?0:expectedRoleRevision,confirmedByOwner:true,lineup,
+      ...(stageOnly?{scope:{tournamentId,providerTeamId:saved.providerTeamId,bindingRevision:saved.revision}}:{})});
+    if(this.direct&&!stageOnly)await this.direct.write(saved,request.requestId,request.sharedRevision,lineup,true);
    }else if(this.direct&&!selectionBasis)await this.direct.write(saved,request.requestId,request.sharedRevision);
    return saved;
   };

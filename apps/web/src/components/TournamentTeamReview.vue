@@ -13,8 +13,11 @@ import {readCatalog,CatalogRequestError,dateLabel} from '../catalog';
 import {AccountEvidenceSchema,type AccountEvidence,type AccountReviewTarget} from '../../../api/src/modules/upcoming/account-evidence-contract';
 
 const props=defineProps<{team:TournamentTeamRolesPreparation;path:string;name:string|null;combined?:boolean}>();
-const emit=defineEmits<{saved:[];reload:[];saving:[value:boolean]}>();
+type SaveScope='stage'|'general';
+const emit=defineEmits<{saved:[scope:SaveScope];reload:[];saving:[value:boolean]}>();
 const players=props.team.players;
+const scopedDecision=Boolean(props.team.binding?.source.tournamentId||props.team.roleRevision);
+const saveScope=ref<SaveScope>(props.combined&&(scopedDecision||players.some(p=>p.stageConfirmation))?'stage':'general');
 const saved=props.team.binding?.usable?props.team.binding:null;
 const editor=ref<HTMLFieldSetElement|null>(null);
 onMounted(()=>{if(saved)editor.value?.focus();});
@@ -142,11 +145,13 @@ async function save(){
  const catalogue={providerTeamId:props.team.providerTeamId,teamId:sourceTeam?.externalTeamId??organisation.value?.id??props.team.providerTeamId,
   teamProvider:sourceTeam?.provider??(organisation.value?'opendota':'pandascore'),expectedRevision:props.team.revision,sharedRevision:props.team.sharedRevision,rosterSha256:props.team.rosterSha256,
   registrySha256:registryNeeded?registry.value:null,players:pairs.value,confirmedByOwner:true};
- const body=JSON.stringify(props.combined?{catalogue,roles:positions.value,expectedRoleRevision:props.team.generalRoleRevision}:catalogue);
+ const body=JSON.stringify(props.combined?{catalogue,roles:positions.value,
+  ...(saveScope.value==='stage'?{saveScope:'stage',expectedRoleRevision:props.team.roleRevision??0}
+    :{expectedRoleRevision:props.team.generalRoleRevision})}:catalogue);
  if(lastBody!==body){lastBody=body;requestId=crypto.randomUUID();}
  saving.value=true;emit('saving',true);error.value='';
  const payload=props.combined?{...JSON.parse(body),catalogue:{...catalogue,requestId}}:{...catalogue,requestId};
- try{await readCatalog(props.path+(props.combined?'/save-five':'/apply'),RosterCatalogueBindingSchema,controller.signal,{method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(payload)});emit('saved');}
+ try{await readCatalog(props.path+(props.combined?'/save-five':'/apply'),RosterCatalogueBindingSchema,controller.signal,{method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(payload)});emit('saved',saveScope.value);}
  catch(e){error.value=e instanceof Error?e.message:'Не удалось сохранить пятёрку.';conflict.value=e instanceof CatalogRequestError&&e.status===409;}
  finally{saving.value=false;emit('saving',false);}
 }
@@ -251,7 +256,20 @@ async function save(){
   </div>
   <p>Игроков выбрано {{selected.length}} / 5 · разных аккаунтов {{new Set(pairs.map(p=>p.accountId)).size}} / 5</p>
   <p v-if="new Set(pairs.map(p=>p.accountId)).size<pairs.length" class="warning">Один аккаунт выбран для нескольких игроков. Проверьте их ID.</p>
-  <p v-if="combined" class="hint">Ролей назначено {{assigned}} / 5. Общая пятёрка и роли будут сохранены {{team.sharedRevision!==undefined?'на VPS для обоих ПК':'на этом ПК'}} для будущих матчей. Отдельные решения турнира имеют приоритет.</p>
+  <div v-if="combined">
+   <p>Ролей назначено {{assigned}} / 5</p>
+   <label>Где применять пятёрку и роли
+    <select v-model="saveScope" :disabled="scopedDecision">
+     <option value="stage">Только для этого этапа</option>
+     <option value="general">Для будущих матчей команды</option>
+    </select>
+   </label>
+   <p v-if="saveScope==='stage'" class="hint">Изменения действуют только на этом этапе. Общая пятёрка и роли останутся прежними.</p>
+   <template v-else>
+    <p v-if="team.sharedAccounts" class="warning">На VPS сохранены другие аккаунты. Проверьте замену общей пятёрки для будущих матчей.</p>
+    <p class="hint">Общая пятёрка и роли будут сохранены {{team.sharedRevision!==undefined?'на VPS для обоих ПК':'на этом ПК'}} для будущих матчей. Отдельные решения турнира имеют приоритет.</p>
+   </template>
+  </div>
   <button type="button" :disabled="!valid||!changed" @click="save">{{saving?'Сохраняем…':combined?'Сохранить пятёрку и роли':saved?'Сохранить изменения пятёрки':'Подтвердить пять аккаунтов'}}</button>
  </fieldset>
  <p v-if="error" role="alert">{{error}}</p>
