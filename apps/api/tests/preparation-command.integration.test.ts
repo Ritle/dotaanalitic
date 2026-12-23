@@ -294,7 +294,41 @@ test('outcome-free trial protects stale evidence, saves one proof, respects owne
   expect(await repeat()).toMatchObject({ready:0,saved:0,reasons:{manual_protected:1}});
   expect((await authority.current(f.owner,scope))?.origin).toBe('owner');
  }finally{await f.close();}
-});
+},60000);
+
+test('worker reuses shared operator accounts before catalogue replication, rejects changes and overlapping opponents',async()=>{
+ const f=await fixture(false),db=f.db;
+ try{
+  const snapshot=await seedSchedule(db);
+  await sql`DELETE FROM bo3_watch.rosters`.execute(db);
+  const pairs=players.map((p,i)=>({providerPlayerId:String(900+i),accountId:String(2005+i),role:p.rolePos}));
+  const team=snapshot.data[0]!;
+  team.providerTeamId='702';
+  team.players=pairs.map(p=>({providerPlayerId:p.providerPlayerId,name:null}));
+  const repeat=async()=>{
+   await sql`UPDATE preparation_authority.worker_stages SET next_at=now()`.execute(db);
+   return cycle(db,async()=>({...snapshot,source:{...snapshot.source,fetchedAt:new Date().toISOString()}}));
+  };
+  expect(await repeat()).toMatchObject({ready:0,reasons:{account_link_missing:1}});
+  await sql`SELECT preparation_authority.save_general_lineup(702,0,${randomUUID()},'roles',${JSON.stringify(pairs)})`.execute(db);
+  expect(await repeat()).toMatchObject({ready:1,saved:1});
+  expect(await repeat()).toMatchObject({ready:1,saved:0});
+  const saved=await new PreparationAuthority(db).current(f.owner,{...scope,providerTeamId:'702'});
+  expect(saved?.selection.players).toEqual(pairs.map(({role,...p})=>({...p,rolePos:role})));
+  team.players[0]!.providerPlayerId='999';
+  expect(await repeat()).toMatchObject({ready:0,reasons:{shared_accounts_changed:1}});
+  team.players[0]!.providerPlayerId='900';
+  const other=pairs.map((p,i)=>({...p,providerPlayerId:String(950+i)}));
+  await sql`SELECT preparation_authority.save_general_lineup(701,0,${randomUUID()},'roles',${JSON.stringify(other)})`.execute(db);
+  snapshot.data[1]!.players=other.map(p=>({providerPlayerId:p.providerPlayerId,name:null}));
+  expect(await repeat()).toMatchObject({ready:0,saved:0,reasons:{entrant_overlap:2}});
+  snapshot.data[1]!.players=[];
+  const conflict=pairs.map((p,i)=>({...p,accountId:players[i]!.accountId}));
+  await sql`SELECT preparation_authority.save_general_lineup(703,0,${randomUUID()},'roles',${JSON.stringify(conflict)})`.execute(db);
+  team.providerTeamId='703';
+  expect(await repeat()).toMatchObject({ready:0,saved:0,reasons:{account_link_conflict:1}});
+ }finally{await f.close();}
+},60000);
 
 test('VPS history consumes one subscription per five and uses only consistent same-side evidence on fresh validation',async()=>{
  const f=await fixture(false),db=f.db;
@@ -351,6 +385,13 @@ test('VPS history consumes one subscription per five and uses only consistent sa
     FROM preparation_authority.validation_receipts`.execute(db)).rows).toEqual([{n:3}]);
   await refresh();
   expect(await repeat()).toMatchObject({saved:0,ready:1});
+  // Same verified players at an unmapped new organization. No template or team ID is copied.
+  snapshot.data[0]!.providerTeamId='702';
+  expect(await repeat()).toMatchObject({saved:1,ready:1});
+  const transferred=await new PreparationAuthority(db).current(f.owner,{...scope,providerTeamId:'702'});
+  expect(transferred?.selection.policyVersion).toBe('archive-exact-five-roles-v1');
+  expect(transferred?.selection.players).toEqual(decision.selection.players);
+  snapshot.data[0]!.providerTeamId='700';
   await sql`UPDATE preparation_authority.history_coverage SET checked_at=now()-interval '16 minutes'`.execute(db);
   expect(await repeat()).toMatchObject({ready:0,reasons:{roles_missing:1}});
   await insert(9,'swap');

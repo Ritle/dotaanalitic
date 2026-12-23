@@ -110,17 +110,46 @@ export class PreparationPreview{
    const saved=binding?.success?binding.data:null;
    if(saved&&(row!.recorded_at>now||saved.recordedAt>checkedAt))return stop('saved_five_invalid');
    const general=archivedWorker?await new GeneralLineups(fn=>fn(tx)).current(scope.providerTeamId):undefined;
-   if(general&&!saved?.source.tournamentId&&(!saved||!matchesGeneral(saved.players,general)))return stop('shared_accounts_changed');
+   if(general&&saved&&!saved.source.tournamentId&&!matchesGeneral(saved.players,general))return stop('shared_accounts_changed');
+   // The operator's shared five may be newer than the local catalogue replica.
+   // Reuse only exact provider IDs; a nickname or four known players are insufficient.
+   const sharedOnly=general&&!saved?general:null;
+   const currentEvidence=async(accounts:string[])=>(await readAccountEvidence(tx,accounts)).filter(e=>e.fetchedAt<=checkedAt&&
+     (e.knownAt===null||e.knownAt<=checkedAt)&&(e.eventAt===null||e.eventAt<=checkedAt)).sort((a,b)=>a.observationId.localeCompare(b.observationId));
+   if(sharedOnly){
+    if(team.players.length!==5||!team.players.every(p=>sharedOnly.accounts.some(a=>a.providerPlayerId===p.providerPlayerId)))
+     return stop('shared_accounts_changed');
+    const shared=(await sql`SELECT 1 FROM preparation_authority.current_general_lineups
+      WHERE provider_team_id=${scope.providerTeamId} AND revision=${sharedOnly.revision} AND bound_at<=${now}`.execute(tx)).rows;
+    if(!shared.length)return stop('shared_accounts_changed');
+    const reverseConflict=await sql`WITH latest AS (
+      SELECT DISTINCT ON(external_player_id) external_player_id,account_id FROM provider_player_links
+      WHERE owner_user_id=${ownerId}::uuid ORDER BY external_player_id,id DESC)
+      SELECT 1 FROM latest WHERE account_id=ANY(${sharedOnly.accounts.map(p=>p.accountId)}::text[])
+       AND NOT (external_player_id=ANY(${team.players.map(p=>p.providerPlayerId)}::bigint[])) LIMIT 1`.execute(tx);
+    if(reverseConflict.rows.length)return stop('account_link_conflict');
+   }
    if(archivedWorker&&team.players.length!==5&&(!saved||saved.source.selectionBasis))return stop('five_requires_selection');
    const chosen=saved?.players.map(p=>p.providerPlayerId)??team.players.map(p=>p.providerPlayerId);
    if(chosen.length!==5||new Set(chosen).size!==5)return stop('five_requires_selection');
    if(chosen.some(id=>!team.players.some(p=>p.providerPlayerId===id)))return stop('saved_five_changed');
+   const sharedFacts=sharedOnly?await currentEvidence(sharedOnly.accounts.map(p=>p.accountId)):null;
    const links=new PlayerCatalogueRepository(tx),identities:Proofs['identities']=[];
    const selected:{providerPlayerId:string;accountId:string;playerId:string}[]=[];
    for(const providerPlayerId of [...chosen].sort()){
     const link=await links.link(ownerId,providerPlayerId);
+    const pair=sharedOnly?.accounts.find(p=>p.providerPlayerId===providerPlayerId);
+    if(!link.rows.length&&pair&&sharedOnly&&sharedFacts){
+     const identity=resolveIdentity(sharedFacts,pair.accountId,null);
+     if(identity.status!=='verified'||!identity.playerId)return stop(identity.status==='conflict'?'identity_conflict':'identity_unverified');
+     const row={accountId:pair.accountId,playerId:identity.playerId,decisionId:'general:'+scope.providerTeamId+':'+sharedOnly.revision};
+     identities.push({providerPlayerId,token:proofHash({providerPlayerId,row}),rows:[row]});
+     selected.push({providerPlayerId,accountId:row.accountId,playerId:row.playerId});
+     continue;
+    }
     if(link.rows.length!==1)return stop(link.rows.length?'account_link_conflict':'account_link_missing');
     const current=link.rows[0]!;
+    if(pair&&pair.accountId!==current.accountId)return stop('shared_accounts_changed');
     const old=saved?.players.find(p=>p.providerPlayerId===providerPlayerId);
     if(old&&(old.accountId!==current.accountId||old.playerId!==current.playerId))return stop('saved_account_changed');
     // Future imported decisions are not current confirmations.
@@ -132,21 +161,29 @@ export class PreparationPreview{
     selected.push({providerPlayerId,accountId:current.accountId,playerId:current.playerId});
    }
    if(new Set(selected.map(p=>p.accountId)).size!==5||new Set(selected.map(p=>p.playerId)).size!==5)return stop('duplicate_identity');
-   const evidence=(await readAccountEvidence(tx,selected.map(p=>p.accountId))).filter(e=>e.fetchedAt<=checkedAt&&
-    (e.knownAt===null||e.knownAt<=checkedAt)&&(e.eventAt===null||e.eventAt<=checkedAt)).sort((a,b)=>a.observationId.localeCompare(b.observationId));
+   const evidence=sharedFacts??await currentEvidence(selected.map(p=>p.accountId));
    for(const p of selected){
     const identity=resolveIdentity(evidence,p.accountId,null);
     if(identity.status!=='verified'||identity.playerId!==p.playerId)return stop(identity.status==='conflict'?'identity_conflict':'identity_unverified');
    }
    if(await entrantOverlap(tx,ownerId,snapshot,scope.providerTeamId,selected))return stop('entrant_overlap');
+   if(archivedWorker){
+    const others=snapshot.data.filter(t=>t.providerTeamId!==scope.providerTeamId).flatMap(t=>t.players.map(p=>p.providerPlayerId));
+    if(others.length&&(await sql`SELECT 1 FROM preparation_authority.current_general_lineups g
+      CROSS JOIN LATERAL jsonb_array_elements(g.accounts) p
+      WHERE p->>'providerPlayerId'=ANY(${others}::text[]) AND p->>'accountId'=ANY(${selected.map(p=>p.accountId)}::text[]) LIMIT 1`.execute(tx)).rows.length)
+     return stop('entrant_overlap');
+   }
    const mapped=(await sql<{team_id:string}>`SELECT team_id FROM provider_team_catalogue WHERE provider='pandascore' AND external_team_id=${scope.providerTeamId}`.execute(tx)).rows;
    const teamId=saved?.teamId??(mapped.length===1?mapped[0]!.team_id:null);
-   if(!teamId)return stop('organization_unresolved');
+   // The VPS can look up exact same-side pro maps by five accounts alone.
+   // Never manufacture a local team or borrow another organization's template.
+   if(!teamId&&(!archivedWorker||mapped.length!==0))return stop('organization_unresolved');
    result.teamId=teamId;result.basis=saved&&!saved.source.selectionBasis?'owner_selection':'verified_links';
-   const roles=(await sql<{id:string;revision:number;owner_user_id:string;lineup:unknown;request:unknown;confirmed_at:Date}>`
+   const roles=teamId?(await sql<{id:string;revision:number;owner_user_id:string;lineup:unknown;request:unknown;confirmed_at:Date}>`
     SELECT id::text,revision,owner_user_id,lineup,request,confirmed_at FROM owner_lineup_templates WHERE team_id=${teamId}
      AND (request->'scope' IS NULL OR (request#>>'{scope,tournamentId}'=${scope.tournamentId} AND request#>>'{scope,providerTeamId}'=${scope.providerTeamId}))
-    ORDER BY (request->'scope' IS NOT NULL) DESC,revision DESC LIMIT 1`.execute(tx)).rows[0];
+    ORDER BY (request->'scope' IS NOT NULL) DESC,revision DESC LIMIT 1`.execute(tx)).rows[0]:undefined;
    let roleProof:RoleProof|null=null;
    if(archivedWorker&&!(roles?.request as {scope?:unknown}|undefined)?.scope){
     if(!general?.lineup||!general.roles_confirmed_at)result.reasons.push('roles_missing');
