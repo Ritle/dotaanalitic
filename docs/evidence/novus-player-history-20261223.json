@@ -1,0 +1,229 @@
+{
+  "requests": {
+    "stratzDecember": {
+      "startDateTime": 1796083200,
+      "endDateTime": 1797984000,
+      "take": 100,
+      "skip": [
+        0
+      ],
+      "playerList": "SINGLE",
+      "lobbyFilter": null
+    },
+    "stratzSheepNextPage": {
+      "startDateTime": 1796083200,
+      "endDateTime": 1797984000,
+      "take": 100,
+      "skip": 100,
+      "playerList": "SINGLE",
+      "lobbyFilter": null
+    },
+    "stratzControl": {
+      "take": 5,
+      "skip": 0,
+      "lobbyTypeIds": [
+        1,
+        2
+      ],
+      "playerList": "SINGLE"
+    },
+    "openDotaDecember": {
+      "lobby_type": 1,
+      "date": 30,
+      "limit": 100,
+      "significant": 0
+    },
+    "openDotaControl": {
+      "lobby_type": 1,
+      "limit": 5
+    }
+  },
+  "purpose": "roster_history_coverage",
+  "checkedAt": "2026-12-23T12:17:11.743Z",
+  "window": {
+    "from": "2026-12-01T00:00:00.000Z",
+    "toExclusive": "2026-12-23T00:00:00.000Z"
+  },
+  "players": [
+    {
+      "accountId": "148215639",
+      "name": "Monet",
+      "december": {
+        "pageSizes": [
+          0
+        ],
+        "uniqueMaps": 0,
+        "mapsWithLeagueId": 0,
+        "lobbyTypes": [],
+        "completeWithinReturnedWindow": true
+      },
+      "openDotaLast30Days": {
+        "lobbyType": 1,
+        "count": 0
+      },
+      "latestReturnedLeagueMap": {
+        "id": "9047006372",
+        "leagueId": "20389",
+        "startDateTime": 1792120930,
+        "lobbyType": "PRACTICE"
+      },
+      "localLatestProMapAt": "2026-06-17T12:15:11.000Z"
+    },
+    {
+      "accountId": "138857296",
+      "name": "JT-",
+      "december": {
+        "pageSizes": [
+          55
+        ],
+        "uniqueMaps": 55,
+        "mapsWithLeagueId": 0,
+        "lobbyTypes": [
+          "DIRE_TIDE",
+          "RANKED"
+        ],
+        "completeWithinReturnedWindow": true
+      },
+      "openDotaLast30Days": {
+        "lobbyType": 1,
+        "count": 0
+      },
+      "latestReturnedLeagueMap": {
+        "id": "9047006372",
+        "leagueId": "20389",
+        "startDateTime": 1792120930,
+        "lobbyType": "PRACTICE"
+      },
+      "localLatestProMapAt": "2026-06-17T05:10:40.000Z"
+    },
+    {
+      "accountId": "195072449",
+      "name": "sheep",
+      "december": {
+        "pageSizes": [
+          100,
+          4
+        ],
+        "uniqueMaps": 104,
+        "mapsWithLeagueId": 0,
+        "lobbyTypes": [
+          "RANKED",
+          "DIRE_TIDE"
+        ],
+        "completeWithinReturnedWindow": true
+      },
+      "openDotaLast30Days": {
+        "lobbyType": 1,
+        "count": 0
+      },
+      "latestReturnedLeagueMap": {
+        "id": "9042638644",
+        "leagueId": "20359",
+        "startDateTime": 1791866627,
+        "lobbyType": "PRACTICE"
+      },
+      "localLatestProMapAt": "2026-06-15T07:45:37.000Z"
+    }
+  ],
+  "control": {
+    "accountId": "191597529",
+    "name": "Undyne_",
+    "leagueMaps": [
+      {
+        "id": "9160874240",
+        "leagueId": "20277",
+        "startDateTime": 1797920672,
+        "lobbyType": "PRACTICE"
+      },
+      {
+        "id": "9160811682",
+        "leagueId": "20277",
+        "startDateTime": 1797916403,
+        "lobbyType": "PRACTICE"
+      },
+      {
+        "id": "9160761362",
+        "leagueId": "20277",
+        "startDateTime": 1797913108,
+        "lobbyType": "PRACTICE"
+      },
+      {
+        "id": "9158765108",
+        "leagueId": "20277",
+        "startDateTime": 1797833821,
+        "lobbyType": "PRACTICE"
+      },
+      {
+        "id": "9158703461",
+        "leagueId": "20277",
+        "startDateTime": 1797829726,
+        "lobbyType": "PRACTICE"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "url": "https://api.opendota.com/api/players/148215639/matches?lobby_type=1&date=30&limit=100&significant=0",
+      "key": "od-148215639",
+      "status": 200,
+      "fetchedAt": "2026-12-23T12:16:27.952Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "url": "https://api.opendota.com/api/players/138857296/matches?lobby_type=1&date=30&limit=100&significant=0",
+      "key": "od-138857296",
+      "status": 200,
+      "fetchedAt": "2026-12-23T12:16:29.590Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "url": "https://api.opendota.com/api/players/195072449/matches?lobby_type=1&date=30&limit=100&significant=0",
+      "key": "od-195072449",
+      "status": 200,
+      "fetchedAt": "2026-12-23T12:16:31.132Z",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "url": "https://api.stratz.com/graphql",
+      "key": "stratz-all",
+      "status": 200,
+      "fetchedAt": "2026-12-23T12:16:33.434Z",
+      "sha256": "8610e6efc7deaf5f482507f1099222fdbfc178063ea9c11b59db5e1092c9716a"
+    },
+    {
+      "url": "https://api.stratz.com/graphql",
+      "key": "stratz-sheep-100",
+      "status": 200,
+      "fetchedAt": "2026-12-23T12:17:09.669Z",
+      "sha256": "a5aeb0e55f1999df668a109338f8d793a92eb005922859708c2169bb6ba5ff14"
+    },
+    {
+      "url": "https://api.stratz.com/graphql",
+      "key": "stratz-pro-control",
+      "status": 200,
+      "fetchedAt": "2026-12-23T12:17:09.990Z",
+      "sha256": "09fbcd5fe22bfbbf1d637721eca42dbc1949422c4c3ffdf6182421aed94abe58"
+    },
+    {
+      "url": "https://api.opendota.com/api/players/148215639/matches?lobby_type=1&limit=5",
+      "key": "od-control-148215639",
+      "status": 200,
+      "fetchedAt": "2026-12-23T12:17:10.415Z",
+      "sha256": "dd4c545f655c313e6a8854de6fb4c58b4000eea8bf13ab9026e90f5c97379484"
+    },
+    {
+      "url": "https://api.opendota.com/api/players/191597529/matches?lobby_type=1&limit=5",
+      "key": "od-control-191597529",
+      "status": 200,
+      "fetchedAt": "2026-12-23T12:17:11.743Z",
+      "sha256": "aa1c257767df82d4fa1eb405a23a4a3ef4d9c9358547551119764fcc56e0b49b"
+    }
+  ],
+  "limitations": [
+    "Provider-visible history only. Empty responses do not prove absence of play.",
+    "The 104 sheep maps are paginated without duplicates.",
+    "League IDs alone do not authorize professional statistics or training.",
+    "Candidate account identities and current lineups were not changed.",
+    "No automatic import or deployment."
+  ]
+}
