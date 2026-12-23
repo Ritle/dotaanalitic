@@ -597,6 +597,52 @@ runuser -u dota-preparation -- /opt/dota-dl30-runtime/bin/node trial.mjs "$trial
 postgres и двумя временными БД. Указать `DATABASE_URL` этого экземпляра
 и при необходимости путь к psql через `PSQL_BINARY`.
 
+### Повторное использование ролей на копии
+
+Режим `confirmed` пакета `trial.mjs` проверяет уже записанный общий
+шаблон владельца на свежей заявке этапа. Он не передаёт роли из
+диагностических отчётов. Для [проверки Kalmychata](AUTOMATIC_UPCOMING_PREPARATION.md#повторная-подготовка-kalmychata-после-подтверждения)
+начать с отдельной копии по инструкции выше. Остановиться после повтора
+импорта свидетельств, до проверки `manual`. Нужны один активный владелец,
+отсутствие общей пятёрки и отсутствие решения на выбранном этапе.
+
+В копии воспроизвести первое сохранение через штатную функцию ПК1.
+Параметр psql `lineup` содержит массив из пяти объектов с полями
+`providerPlayerId` и `accountId` в виде строк и числом `role` от 1 до 5.
+Сопоставить ID и позиции с подтверждением владельца. Использовать
+только тестовую копию, поскольку общий шаблон действует и за пределами этапа.
+Выполнить в отдельной сессии psql от postgres, передав имя копии
+через `-v target="$trial"` и массив через `-v lineup="$lineup"`.
+
+```sql
+\set ON_ERROR_STOP on
+SELECT current_database() = :'target' AND current_database() ~ '^prep_trial_[a-f0-9]{16}$' AS trial_ok \gset
+\if :trial_ok
+BEGIN;
+SET LOCAL SESSION AUTHORIZATION dota_registry_pc1;
+SELECT gen_random_uuid() AS token \gset
+SELECT preparation_authority.save_general_lineup(134208,0,:'token','roles',:'lineup'::jsonb);
+SELECT preparation_authority.save_general_lineup(134208,0,:'token','roles',:'lineup'::jsonb);
+COMMIT;
+\else
+\echo wrong_database
+\quit
+\endif
+```
+
+Оба вызова должны вернуть 1. Затем запустить в каталоге пакета
+
+```bash
+runuser -u dota-preparation -- /opt/dota-dl30-runtime/bin/node trial.mjs "$trial" 22677 134208 confirmed
+```
+
+Ожидаются два результата `ready`, изменение только на первом запуске
+и источник ролей `general:134208`. Перестановка участников и замена
+одного ID проверяются на синтетических заявках в отдельной транзакции.
+После отката проверить исходную квитанцию, одно решение и одну запись
+запроса. Удалить копию по шагу 5. При устаревании заявки повторить
+на свежей копии без изменения времени источника.
+
 ### Наблюдение за стадией
 
 На VPS установлена миграция 111. Для [автоматического обхода расписания](AUTOMATIC_UPCOMING_PREPARATION.md#охват-расписания)
