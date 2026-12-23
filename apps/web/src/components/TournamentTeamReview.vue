@@ -177,7 +177,8 @@ async function save(){
       <span v-if="label.source==='steam_alias'" class="hint"> · проверьте, кому принадлежит аккаунт</span>
       <span v-if="label.source==='stratz'"> · {{label.name}} · ID команды {{label.profileTeamId||'не указан'}}</span>
       <span v-if="label.aliasProof"> · <a :href="label.aliasProof.source" target="_blank" rel="noopener noreferrer">{{label.aliasProof.professionalName}} на CyberScore</a>
-       · <a href="https://liquipedia.net/dota2/Module:IngameID/data" target="_blank" rel="noopener noreferrer">ID по Liquipedia</a></span>
+       · <a v-if="label.aliasProof.valveTeamId" :href="'https://www.dota2.com/webapi/IDOTA2Teams/GetSingleTeamInfo/v001?team_id='+label.aliasProof.valveTeamId+'&get_dpc_info=true'" target="_blank" rel="noopener noreferrer">ID по Valve</a>
+       <a v-else href="https://liquipedia.net/dota2/Module:IngameID/data" target="_blank" rel="noopener noreferrer">ID по Liquipedia</a></span>
       <small v-if="label.priorAppearance"><br/>Играл за ID {{label.priorAppearance.teamId}} на последней карте и ранее ·
        <a :href="'https://stratz.com/matches/'+label.priorAppearance.mapId" target="_blank" rel="noopener noreferrer">карта {{label.priorAppearance.mapId}}</a>
        · {{dateLabel(label.priorAppearance.startedAt)}}. Проверьте выбор перед сохранением.</small>

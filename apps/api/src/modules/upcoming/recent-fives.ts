@@ -318,12 +318,20 @@ export function addProfessionalAliases(fives:RecentFive[],registration:Registrat
    const candidates=registration.filter(p=>p.name&&steamNameKey(p.name)===steamNameKey(a.name));
    if(candidates.length!==1||candidates[0]!.providerPlayerId!==providerPlayerId)continue;
    const hits=directory.find(professionalName);
-   if(hits.length!==1||hits[0]!.id!==accountId)continue;
+   if(hits.some(hit=>hit.id!==accountId))continue;
    const priorAppearance=prior(accountId,five.map.mapId);
    if(!priorAppearance||!five.map.sides.some(s=>s.side===five.side&&s.players?.some(p=>p.accountId===accountId)))continue;
-   const observedAt=a.checkedAt>directory.checkedAt?a.checkedAt:directory.checkedAt;
+   // A manually reviewed Valve roster entry is team-specific. Require
+   // independent spelling evidence on the actual side, not just the tag.
+   if(a.valveTeamId!==undefined){
+    if(a.valveTeamId!==priorAppearance.teamId)continue;
+    const matches=five.labels.filter(l=>['local','registry','map','detail','profile'].includes(l.source)&&
+     steamNameKey(l.name)===steamNameKey(professionalName));
+    if(!matches.length||matches.some(l=>l.accountId!==accountId))continue;
+   }else if(hits.length!==1)continue;
+   const observedAt=a.valveTeamId||a.checkedAt>directory.checkedAt?a.checkedAt:directory.checkedAt;
    labels.push({accountId,name:a.name,source:'professional_alias',observedAt,priorAppearance,
-    aliasProof:{providerPlayerId,professionalName,source,directorySha256:directory.sha256}});
+    aliasProof:{providerPlayerId,professionalName,source,...(a.valveTeamId?{valveTeamId:a.valveTeamId}:{directorySha256:directory.sha256})}});
   }
   if(labels.length===five.labels.length)return five;
   const parsed=RecentFiveSchema.safeParse({...five,labels,checkedAt});

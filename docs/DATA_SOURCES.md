@@ -60,6 +60,22 @@
 Cheng Jia Ying. Это ручная проверка источников. Автоматического сбора
 псевдонимов с сайтов нет. Профиль игрока и глобальные связи не меняются.
 
+### Cloud Rising, проверка 23 декабря 2026 года
+
+* В заявке PandaScore 22648 игрок 42443 — Li Qiancheng, Undyne.
+  [CyberScore](https://cyberscore.live/en/players/qc/) указывает то же имя,
+  команду и написание Undyne_. В [модуле Liquipedia](https://liquipedia.net/dota2/Module%3AIngameID/data)
+  этому написанию соответствует 191597529. Второй ID 136342177 для Undyne
+  не участвовал в найденной пятёрке. Принадлежность обоих ID одному человеку
+  не установлена.
+* Игрок 57770 — Zhang Wendi, N1nelie. [CyberScore](https://cyberscore.live/en/players/yumeyume/)
+  приводит также Yumeyume-. В [карточке Valve](https://www.dota2.com/webapi/IDOTA2Teams/GetSingleTeamInfo/v001?team_id=9886289&get_dpc_info=true)
+  и [OpenDota](https://api.opendota.com/api/players/373667079) этому нику
+  соответствует 373667079. Запись Valve проверена 23 декабря в 00:52 UTC.
+* Для 52541 (根性 Nanami) в заявке нет имени. [OpenDota](https://api.opendota.com/api/players/435460860)
+  подписывает оставшийся аккаунт как 根. [Профиль с тем же ником](https://esportsresults.com/player/nanami-52541)
+  упоминает 7AVAGE. Без связи с числовым аккаунтом этого недостаточно.
+
 При подготовке заявки и поиске по имени API сверяет ник с локальным
 индексом. Нормализация включает NFKC, регистр и крайние пробелы.
 Разные ID с одним ником остаются отдельными вариантами. Для точного

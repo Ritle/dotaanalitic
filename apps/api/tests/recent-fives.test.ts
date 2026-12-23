@@ -39,6 +39,28 @@ test('reviewed professional aliases require the exact registration, unique direc
   run([member],[],['201']),run([member],[],['200','201']),run([member],[],['200'],()=>undefined)])
   expect(rejected).toEqual(five);
 });
+test('a reviewed Valve alias needs the same team, dated maps and a unique spelling on the side',()=>{
+ const previous={...game('9303'),startedAt:'2026-12-19T10:00:00.000Z'};
+ const history=recentHistory([list(previous,game('9304'))],'Mock-Team',now);
+ const member={providerPlayerId:'400',name:'Mock'};
+ const alias={...member,professionalName:'Other-',accountId:'200',source:'https://cyberscore.live/en/players/mock/',checkedAt:now};
+ const run=(ids:string[],valveTeamId='200',directoryName='Unrelated')=>{
+  const directory=playerIdDirectory({source:playerIdSource,license:'CC-BY-SA-3.0',checkedAt:now,
+   players:[{name:directoryName,accountId:'201'}]},now);
+  const five=recentFive(history.groups[0]!,now,new Map(),ids.map(accountId=>({
+   accountId,name:'other-',source:'local',observedAt:now
+  })));
+  return addProfessionalAliases([five],[member],new Set(),history.priorAppearance,directory,[{...alias,valveTeamId}])[0]!;
+ };
+ const result=run(['200']),label=result.labels[1]!;
+ expect(label.aliasProof).toMatchObject({valveTeamId:'200',professionalName:'Other-'});
+ expect(label.aliasProof?.directorySha256).toBeUndefined();
+ for(const change of [{valveTeamId:'201'},{valveTeamId:undefined},{directorySha256:'c'.repeat(64)}]){
+  expect(RecentFiveSchema.safeParse({...result,labels:[{...label,aliasProof:{...label.aliasProof,...change}}]}).success).toBe(false);
+ }
+ for(const rejected of [run([]),run(['201']),run(['200','201']),run(['200'],'210'),run(['200'],'200','Other-')])
+  expect(rejected.labels.some(l=>l.source==='professional_alias')).toBe(false);
+});
 test('a dated appearance follows the account across five changes, never another team ID or a duplicate',()=>{
  const first={...game('9101','200',true),startedAt:'2026-12-18T10:00:00.000Z'};
  first.sides[0]!.players[4]!.accountId='888';
