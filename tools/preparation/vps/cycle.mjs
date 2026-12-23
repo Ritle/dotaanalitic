@@ -38,7 +38,7 @@ async function claim(tx){
   return next;
 }
 
-async function prepareTeam(tx,owner,scope,id,roleTrial){
+export async function prepareTeam(tx,owner,scope,id,roleTrial){
   const team=scope.providerTeamId;
   // Same serialization point as migration 108. A competing edit either wins
   // before the snapshot or invalidates it through its newer general revision.
