@@ -176,6 +176,9 @@ async function save(){
       {{member.name}} · ID {{label.accountId}} · {{labelSources[label.source]}} {{label.mapId}} · {{dateLabel(label.observedAt)}}
       <span v-if="label.source==='steam_alias'" class="hint"> · проверьте, кому принадлежит аккаунт</span>
       <span v-if="label.source==='stratz'"> · {{label.name}} · ID команды {{label.profileTeamId||'не указан'}}</span>
+      <small v-if="label.priorAppearance"><br/>Играл за ID {{label.priorAppearance.teamId}} на последней карте и ранее ·
+       <a :href="'https://stratz.com/matches/'+label.priorAppearance.mapId" target="_blank" rel="noopener noreferrer">карта {{label.priorAppearance.mapId}}</a>
+       · {{dateLabel(label.priorAppearance.startedAt)}}. Проверьте выбор перед сохранением.</small>
       <strong v-if="disputed" class="warning"> · спорное совпадение, проверьте аккаунт</strong>
      </li>
     </ul>

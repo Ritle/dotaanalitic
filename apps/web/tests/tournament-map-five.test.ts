@@ -21,6 +21,16 @@ test('STRATZ suggests a matching team and exact name only, showing similar names
   expect(result.matches).toMatchObject([{conflict:true}]);
  }
 });
+test('two dated maps may support an exact STRATZ spelling despite another profile team, never a near match',()=>{
+ const review=(name:string,teamId:string)=>recentMatches({
+  side:'dire',map:{sides:[{side:'dire',externalTeamId:'50',players:players().map(p=>({...p,name:null}))}]},
+  labels:[{accountId:'301',source:'stratz',profileTeamId:'51',name,observedAt:'2026-12-22T00:00:00.000Z',
+   priorAppearance:{teamId,mapId:'99',startedAt:'2026-12-16T00:00:00.000Z',observedAt:'2026-12-17T00:00:00.000Z'}}]
+ } as Parameters<typeof recentMatches>[0],members());
+ expect(review('P0','50').assignments).toEqual({301:'11'});
+ expect(review('P0_','50').assignments).toEqual({});
+ expect(review('P0','52').assignments).toEqual({});
+});
 test('a known account wins over an alias and a locked account cannot be moved',()=>{
  const side=players(),team=members();
  team[0]={...team[0]!,locked:true,current:{id:'301',name:'other',teamId:null,teamName:null}};

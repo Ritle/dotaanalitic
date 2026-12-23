@@ -23,17 +23,27 @@ type Hit={map:Ready;side:Ready['sides'][number];league:string};
 // A repeated stage or another receipt of a map is not another observation.
 // Contradictory league, time, team or slot evidence invalidates that map.
 export function recentGroups(lists:(TournamentReviewList|RecentLeagueList)[],name:string,now:string){
+ return recentHistory(lists,name,now).groups;
+}
+
+export function recentHistory(lists:(TournamentReviewList|RecentLeagueList)[],name:string,now:string){
  const key=teamLabel(name),seen=new Map<string,string>(),bad=new Set<string>(),hits=new Map<string,Hit>();
+ const other=new Map<string,string>();
  for(const list of lists){
   if(!key||Date.parse(list.checkedAt)>Date.parse(now))continue;
   for(const map of list.maps){
-   if(map.status!=='ready'||Date.parse(map.startedAt)>=Date.parse(now)||
+   if(map.status!=='ready'||map.source.fetchedAt>now||map.startedAt>=map.source.fetchedAt||Date.parse(map.startedAt)>=Date.parse(now)||
       Date.parse(map.startedAt)<Date.parse(now)-30*86400000)continue;
    const fingerprint=JSON.stringify([list.leagueId,map.startedAt,map.sides.map(s=>
     [s.externalTeamId,teamLabel(s.name),signature(s.players??[])])]);
    if(seen.has(map.mapId)&&seen.get(map.mapId)!==fingerprint)bad.add(map.mapId);
    seen.set(map.mapId,fingerprint);
    const matching=map.sides.filter(s=>teamLabel(s.name)===key);
+   // A later appearance elsewhere blocks the fallback, even when it is a
+   // single map that will not be displayed as a repeated five.
+   for(const s of map.sides)if(matching.length!==1||s!==matching[0]||!s.externalTeamId){
+    for(const p of s.players??[])if(map.startedAt>(other.get(p.accountId)??''))other.set(p.accountId,map.startedAt);
+   }
    const side=matching[0];
    if(matching.length!==1||!side?.players||!side.externalTeamId)continue;
    const prior=hits.get(map.mapId);
@@ -41,13 +51,28 @@ export function recentGroups(lists:(TournamentReviewList|RecentLeagueList)[],nam
   }
  }
  const groups=new Map<string,Hit[]>();
+ const byAccount=new Map<string,Hit[]>();
  for(const hit of [...hits.values()].sort((a,b)=>b.map.startedAt.localeCompare(a.map.startedAt)||b.map.mapId.localeCompare(a.map.mapId))){
   if(bad.has(hit.map.mapId))continue;
+  for(const p of hit.side.players!){
+   const history=byAccount.get(p.accountId)??[];
+   history.push(hit);byAccount.set(p.accountId,history);
+  }
   const five=signature(hit.side.players!);
   const group=groups.get(five)??[];
   group.push(hit);groups.set(five,group);
  }
- return [...groups.values()].filter(g=>g.length>=2).slice(0,3);
+ // Evidence of play, never a transfer date. A replacement elsewhere on
+ // the roster must not erase the individual account's earlier appearance.
+ function priorAppearance(accountId:string,mapId:string){
+  const history=byAccount.get(accountId),latest=history?.[0];
+  if(!history||!latest||latest.map.mapId!==mapId||!latest.side.externalTeamId)return;
+  const teamId=latest.side.externalTeamId;
+  const prior=history.find(h=>h.side.externalTeamId===teamId&&h.map.startedAt>(other.get(accountId)??'')&&
+    h.map.startedAt.slice(0,10)<latest.map.startedAt.slice(0,10));
+  if(prior)return {teamId,mapId:prior.map.mapId,startedAt:prior.map.startedAt,observedAt:prior.map.source.fetchedAt};
+ }
+ return {groups:[...groups.values()].filter(g=>g.length>=2).slice(0,3),priorAppearance};
 }
 
 type Label=RecentFive['labels'][number];
@@ -247,7 +272,8 @@ export async function addSteamAliases(fives:RecentFive[],roster:(string|null)[],
 }
 
 type ProLookup=(ids:string[])=>Promise<import('@dota/contracts').RoleProfileObservation[]>;
-export async function addProNames(fives:RecentFive[],roster:(string|null)[],linked:ReadonlySet<string>,lookup:ProLookup){
+export async function addProNames(fives:RecentFive[],roster:(string|null)[],linked:ReadonlySet<string>,lookup:ProLookup,
+ prior?:ReturnType<typeof recentHistory>['priorAppearance']){
  const names=new Set(roster.flatMap(n=>n?[steamNameKey(n)]:[]).filter(Boolean));
  if(!names.size)return fives;
  const targets=fives.map(five=>{
@@ -266,7 +292,9 @@ export async function addProNames(fives:RecentFive[],roster:(string|null)[],link
    if(observation.provider!=='stratz'||observation.players.length!==1||!p?.accountId||!p.name?.trim()||
       !ids.includes(p.accountId)||!targets[i]!.includes(p.accountId)||p.providerPlayerId!==p.accountId||
       observation.sourceKey!=='stratz:player:'+p.accountId||observation.fetchedAt>checkedAt)continue;
-   labels.push({accountId:p.accountId,name:p.name,source:'stratz',profileTeamId:p.providerTeamId,observedAt:observation.fetchedAt});
+   const priorAppearance=prior?.(p.accountId,five.map.mapId);
+   labels.push({accountId:p.accountId,name:p.name,source:'stratz',profileTeamId:p.providerTeamId,observedAt:observation.fetchedAt,
+    ...(priorAppearance&&Date.parse(priorAppearance.startedAt)>=Date.parse(checkedAt)-30*86400000?{priorAppearance}:{})});
   }
   if(labels.length===five.labels.length)return five;
   const result=RecentFiveSchema.safeParse({...five,labels,checkedAt});
@@ -282,13 +310,13 @@ export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLook
   const now=new Date().toISOString();
   // Filter on the authority before transferring bodies. Recheck labels and every
   // receipt locally. A miss never authorizes a provider refresh.
-  const {groups,warnings,ids,steam,steamProgress}=await withScheduleAuthority(url,async remote=>{
+  const {groups,priorAppearance,warnings,ids,steam,steamProgress}=await withScheduleAuthority(url,async remote=>{
    const {lists,...warnings}=await readRecentLists(remote,name,now);
-   const groups=recentGroups(lists,name,now);
+   const {groups,priorAppearance}=recentHistory(lists,name,now);
    const ids=[...new Set(groups.flatMap(g=>g[0]!.side.players!.map(p=>p.accountId)))];
    const steam=ids.length&&roster.length?await sharedSteamLookup(remote,ids,roster,now):undefined;
    const steamProgress=scope&&steam?await sharedSteamProgress(remote,scope,ids.filter(id=>!linked.has(id))):undefined;
-   return {groups,warnings,ids,steam,steamProgress};
+   return {groups,priorAppearance,warnings,ids,steam,steamProgress};
   });
   if(!groups.length)return warnings;
   const keys=['registry',...ids.map(id=>'player:'+id),...groups.flatMap(g=>g.slice(0,10).map(h=>'map:'+h.map.mapId))];
@@ -317,6 +345,6 @@ export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLook
   const named=await fillProfileNames(fives,profiles,blocked,lookup);
   const client=steam??fallback;
   const combined=client?await addSteamAliases(named,roster,linked,client):named;
-  return {...warnings,steamProgress,recentFives:proLookup?await addProNames(combined,roster,linked,proLookup):combined};
+  return {...warnings,steamProgress,recentFives:proLookup?await addProNames(combined,roster,linked,proLookup,priorAppearance):combined};
  }catch{return {recentFivesUnavailable:true as const};}
 }

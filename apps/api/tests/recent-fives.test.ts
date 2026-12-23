@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {expect,test} from 'vitest';
 import {TournamentReviewListSchema,RecentFiveSchema} from '@dota/contracts';
-import {recentGroups,recentFive,parseReviewList,parseLeagueList,fillProfileNames,addSteamAliases,addProNames} from '../src/modules/upcoming/recent-fives.js';
+import {recentGroups,recentHistory,recentFive,parseReviewList,parseLeagueList,fillProfileNames,addSteamAliases,addProNames} from '../src/modules/upcoming/recent-fives.js';
 
 const now='2026-12-22T11:00:00.000Z',startedAt='2026-12-21T11:00:00.000Z';
 const game=(mapId:string,team='200',swap=false)=>({
@@ -16,6 +16,37 @@ const game=(mapId:string,team='200',swap=false)=>({
 const list=(...maps:unknown[])=>TournamentReviewListSchema.parse({maps,tournamentId:'1',leagueId:'2',leagueName:'Mock',
  grid:{fetchedAt:now,payloadSha256:'a'.repeat(64)},checkedAt:now});
 const groups=(...maps:unknown[])=>recentGroups([list(...maps)],' Mock_team ',now);
+test('a dated appearance follows the account across five changes, never another team ID or a duplicate',()=>{
+ const first={...game('9101','200',true),startedAt:'2026-12-18T10:00:00.000Z'};
+ first.sides[0]!.players[4]!.accountId='888';
+ const current=game('9103'),sameDay={...game('9102'),startedAt:'2026-12-21T09:00:00.000Z'};
+ const history=recentHistory([list(first),list(first,current,sameDay)],'Mock Team',now);
+ const prior=history.priorAppearance('200','9103');
+ expect(prior).toEqual({teamId:'200',mapId:'9101',startedAt:first.startedAt,observedAt:now});
+ expect(history.priorAppearance('204','9103')).toBeUndefined();
+ expect(history.priorAppearance('200','9102')).toBeUndefined();
+ expect(history.groups[0]).toHaveLength(2);
+ const five=recentFive(history.groups[0]!,now,new Map(),[]);
+ const check=(priorAppearance:unknown)=>RecentFiveSchema.safeParse({...five,labels:[{
+  source:'stratz',name:'Mock',accountId:'200',profileTeamId:'301',observedAt:now,priorAppearance
+ }]}).success;
+ expect(check(prior)).toBe(true);
+ for(const change of [{teamId:'999'},{startedAt:sameDay.startedAt},{mapId:'9103'},{observedAt:'2027-01-01T00:00:00.000Z'}])
+  expect(check({...prior,...change})).toBe(false);
+ const conflict={...game('9101','999',true),startedAt:first.startedAt};
+ expect(recentHistory([list(first),list(conflict,current)],'Mock Team',now).priorAppearance('200','9103')).toBeUndefined();
+ expect(recentHistory([list(conflict,current)],'Mock Team',now).priorAppearance('200','9103')).toBeUndefined();
+});
+test('an intervening or newer appearance elsewhere blocks the suggestion even for a single map',()=>{
+ const prior={...game('9201'),startedAt:'2026-12-18T10:00:00.000Z'};
+ const other=game('9202','300');
+ other.sides[1]!.name='Another';
+ const check=(date:string)=>recentHistory([list(prior,{...other,startedAt:date},game('9203'))],'Mock-Team',now)
+  .priorAppearance('200','9203');
+ expect(check('2026-12-17T10:00:00.000Z')).toBeDefined();
+ expect(check('2026-12-20T10:00:00.000Z')).toBeUndefined();
+ expect(check('2026-12-22T10:00:00.000Z')).toBeUndefined();
+});
 test('STRATZ only checks unresolved side accounts once, rejects mismatches and preserves Steam hints on failure',async()=>{
  const five=recentFive(groups(game('9001'),game('9002'))[0]!,now,new Map(),[
   {source:'steam_alias',name:'Known',accountId:'200',observedAt:now}

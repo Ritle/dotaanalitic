@@ -251,7 +251,9 @@ async function transfer(){
       <strong>{{p.name||p.persona||accountLabels[p.accountId]?.name||spellings?.find(l=>l.accountId===p.accountId)?.name||'Без ника'}}</strong>{{p.name&&p.persona&&p.persona!==p.name?' · '+p.persona:''}}
       <small v-if="spellings?.some(l=>l.accountId===p.accountId&&l.source==='profile')"><br/>Профиль OpenDota · {{spellings.find(l=>l.accountId===p.accountId&&l.source==='profile')?.name}}</small>
       <small v-else-if="spellings?.some(l=>l.accountId===p.accountId&&l.source!=='steam_alias'&&l.source!=='stratz')"><br/>Известные ники · {{spellings.filter(l=>l.accountId===p.accountId&&l.source!=='steam_alias'&&l.source!=='stratz').map(l=>l.name).join(' · ')}}</small>
-      <small v-for="pro in spellings?.filter(l=>l.accountId===p.accountId&&l.source==='stratz')" :key="pro.accountId"><br/>STRATZ · {{pro.name}} · ID команды {{pro.profileTeamId||'не указан'}} · {{dateLabel(pro.observedAt)}}</small>
+      <small v-for="pro in spellings?.filter(l=>l.accountId===p.accountId&&l.source==='stratz')" :key="pro.accountId"><br/>STRATZ · {{pro.name}} · ID команды {{pro.profileTeamId||'не указан'}} · {{dateLabel(pro.observedAt)}}
+       <span v-if="pro.priorAppearance"><br/>Также играл за ID {{pro.priorAppearance.teamId}} · карта {{pro.priorAppearance.mapId}} · {{dateLabel(pro.priorAppearance.startedAt)}}</span>
+      </small>
       <small v-for="alias in spellings?.filter(l=>l.accountId===p.accountId&&l.source==='steam_alias')" :key="alias.name"><br/>История ников Steam · {{alias.name}} · проверено {{dateLabel(alias.observedAt)}}</small>
       <small v-if="!p.name&&!p.persona&&accountLabels[p.accountId]"><br/>{{accountLabels[p.accountId]?.source}}</small>
       <br/><a :href="'https://www.opendota.com/players/'+p.accountId" target="_blank" rel="noopener noreferrer">ID {{p.accountId}}</a></span>

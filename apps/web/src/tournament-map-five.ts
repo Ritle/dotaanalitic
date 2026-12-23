@@ -69,7 +69,7 @@ export function mapAssignments(players:TournamentMapAccount[],members:MapMember[
 
 export function assignmentLabels(five:RecentFive){
  const team=five.map.sides.find(s=>s.side===five.side)?.externalTeamId;
- return five.labels.filter(l=>l.source!=='stratz'||!!team&&l.profileTeamId===team);
+ return five.labels.filter(l=>l.source!=='stratz'||!!team&&(l.profileTeamId===team||l.priorAppearance?.teamId===team));
 }
 export function recentMatches(five:RecentFive,members:MapMember[]){
  const players=five.map.sides.find(s=>s.side===five.side)?.players??[];

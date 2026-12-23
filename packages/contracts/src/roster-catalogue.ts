@@ -136,15 +136,20 @@ export const RecentFiveSchema=z.object({
  checkedAt:Time,labels:z.array(z.object({
   accountId:MapSteam32Schema,name:z.string().trim().min(1).max(256),
   source:z.enum(['map','detail','local','registry','profile','steam_alias','stratz']),observedAt:Time,mapId:Id.optional(),
-  profileTeamId:Id.nullable().optional()
+  profileTeamId:Id.nullable().optional(),
+  priorAppearance:z.object({teamId:Id,mapId:Id,startedAt:Time,observedAt:Time}).strict().optional()
  }).strict()).max(250)
 }).strict().refine(r=>{
- const side=r.map.sides.find(s=>s.side===r.side);
- return r.map.status==='ready'&&r.map.startedAt<r.map.source.fetchedAt&&r.map.source.fetchedAt<=r.checkedAt&&
+ const map=r.map,side=map.sides.find(s=>s.side===r.side);
+ return map.status==='ready'&&map.startedAt<map.source.fetchedAt&&map.source.fetchedAt<=r.checkedAt&&
   !!side?.players&&!!side.externalTeamId&&r.teamIds.includes(side.externalTeamId)&&
-  (r.map.source.provider!=='valve'||r.leagueIds.includes(r.map.source.leagueId))&&
+  (map.source.provider!=='valve'||r.leagueIds.includes(map.source.leagueId))&&
   r.labels.every(l=>side.players!.some(p=>p.accountId===l.accountId)&&l.observedAt<=r.checkedAt&&
-    (!!l.mapId===(l.source==='map'||l.source==='detail'))&&((l.profileTeamId!==undefined)===(l.source==='stratz')));
+    (!!l.mapId===(l.source==='map'||l.source==='detail'))&&((l.profileTeamId!==undefined)===(l.source==='stratz'))&&
+    (!l.priorAppearance||(l.source==='stratz'&&l.priorAppearance.teamId===side.externalTeamId&&
+     l.priorAppearance.mapId!==map.mapId&&l.priorAppearance.startedAt.slice(0,10)<map.startedAt.slice(0,10)&&
+     l.priorAppearance.startedAt<l.priorAppearance.observedAt&&l.priorAppearance.observedAt<=r.checkedAt&&
+     Date.parse(l.priorAppearance.startedAt)>=Date.parse(r.checkedAt)-30*86400000)));
 });
 export type RecentFive=z.infer<typeof RecentFiveSchema>;
 export const TournamentMapSuggestionsSchema=z.object({
