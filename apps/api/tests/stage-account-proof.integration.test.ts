@@ -47,6 +47,36 @@ test('worker validates numeric evidence before requesting roles and never create
   expect(result.reasons).toEqual(['roles_missing']);
   expect(result.selection?.players.map(p=>p.accountId)).toEqual(five.map(p=>p.accountId));
   expect(result.proofs?.stageAccounts).toMatchObject({accounts:five.slice(3),receiptSha256:sha(body)});
+  // Even an exact map match cannot override an operator's organization decision.
+  await sql`INSERT INTO teams(id,name,opendota_team_id) VALUES(501,'Synthetic A',50),(502,'Synthetic B',51)`.execute(db);
+  for(const {organization,league,revoked,blocked} of [
+   {organization:50,league:5,revoked:false,blocked:false},
+   {organization:51,league:5,revoked:false,blocked:true},
+   {organization:50,league:6,revoked:false,blocked:true},
+   {organization:50,league:5,revoked:true,blocked:true},
+   {organization:50,league:null,revoked:false,blocked:false},
+   {organization:51,league:null,revoked:false,blocked:true},
+   {organization:50,league:null,revoked:true,blocked:true}
+  ]){
+   const rollback=new Error('discard synthetic decision');
+   await expect(db.transaction().execute(async tx=>{
+    if(league===null){
+     await sql`INSERT INTO tournament_history_organizations(owner_user_id,tournament_id,panda_team_id,
+      opendota_team_id,match_ids,roster_sha256,confirmed_at,revoked_at)
+      VALUES(${owner},${scope.tournamentId},${scope.providerTeamId},${organization},
+       ARRAY[9001,9002],${hash},${now},${revoked?now:null})`.execute(tx);
+    }else{
+     await sql`INSERT INTO stage_history_organizations(decision_id,owner_user_id,tournament_id,panda_team_id,
+      opendota_team_id,league_id,match_ids,evidence_sha256,reviewed_at,roster_sha256,confirmed_at,revoked_at)
+      VALUES(${randomUUID()},${owner},${scope.tournamentId},${scope.providerTeamId},${organization},${league},
+       ARRAY[9001,9002],${hash},${now},${hash},${now},${revoked?now:null})`.execute(tx);
+    }
+    const checked=await new PreparationPreview(tx).inspect(owner,scope,row.rows[0]!.id);
+    expect(checked.reasons).toEqual([blocked?'account_link_missing':'roles_missing']);
+    expect(checked.basis).toBe(blocked?null:'registered_five');
+    throw rollback;
+   })).rejects.toBe(rollback);
+  }
   await sql`UPDATE tournament_maps.fixture SET digest=${hash}`.execute(db);
   expect((await inspect()).reasons).toEqual(['account_link_missing']);
   const refreshed=JSON.stringify({...list,checkedAt:new Date().toISOString(),maps:[...list.maps].reverse()});

@@ -12415,3 +12415,32 @@ IMPLEMENTATION_PLAN, PROJECT_STATE и PROGRESS в docs. Секреты и рез
 Далее S2-01 / stage-account-proof-release — проверить на копии VPS
 пользу от доступа к картам для команд с неполными привязками.
 GPT-6 Astra · High.
+
+## 2026-12-23 · ПК1 · S2-01 / stage-account-proof-comparison
+
+Добавлены `tools/preparation/vps/stage-access-trial.mjs`, тест безопасности
+запуска и режим `pack-stage-evidence-trial.mjs --compare-access` без
+выгрузки свидетельств. В `apps/api/tests/stage-account-proof.integration.test.ts`
+проверены согласие, конфликт и отзыв решений об организации, другая лига.
+Обновлены OPERATIONS_RUNBOOK, AUTOMATIC_UPCOMING_PREPARATION, PROJECT_STATE
+и IMPLEMENTATION_PLAN. [Сводка](evidence/stage-account-access-20261223.json)
+не содержит Steam ID, приватных ключей или исходных снимков.
+
+На отдельных закрытых копиях проверены этапы 22704, 22707, 22708 и 22648.
+Одинаковые квитанции до и после выдачи прав роли службы, результат без
+изменений для всех 12 заявок. Автоматическая проверка разрешений отклонила
+новое создание копии и запуск для 22677, потребовав явного согласия
+на повторный тест. Только чтением подтверждено отсутствие совпавших
+сторон Dawn Bulls в доступном списке. В 20:29 UTC рабочие права не изменены,
+временных баз нет. На ПК1 проверено соответствие источников 14 записей
+правилам экспорта, без отправки данных и изменения привязок.
+
+Прошли `pnpm install --frozen-lockfile --offline`, `pnpm typecheck`,
+`pnpm build`, восемь пакетов Vitest (1222/1222), отдельно
+`stage-account-proof.test.ts` и `stage-account-proof.integration.test.ts`
+(3/3). Для Node-тестов первоначального импортёра локальная роль ПК1
+не подошла. На отдельном PostgreSQL 16 с пользователем postgres прошли
+`stage-evidence.integration.test.mjs` и `stage-access-trial.test.mjs` (3/3).
+
+Далее S2-01 / stage-account-proof-release — после разрешения на повторный
+тест сравнить Dawn Bulls на копии. Рекомендация GPT-6 Astra · High.
