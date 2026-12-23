@@ -79,7 +79,20 @@ export function recentMatches(five:RecentFive,members:MapMember[]){
  const matches=five.labels.flatMap(label=>members.filter(m=>(!label.aliasProof||label.aliasProof.providerPlayerId===m.id)&&normalize(m.name)===normalize(label.name)||
    label.source==='stratz'&&!!m.name&&normalize(label.name)?.replace(/_+$/,'')===normalize(m.name))
   .map(member=>({member,label,conflict:assignments[label.accountId]!==member.id})));
- return {assignments,matches};
+ const lastReview=matches.some(m=>m.conflict)?null:unpairedForReview(players,members,assignments);
+ return {assignments,matches,lastReview};
+}
+
+// Show the two gaps separately. A stand-in can occupy the unmatched slot.
+// Never add an account to the draft on the strength of the other four.
+function unpairedForReview(players:TournamentMapAccount[],members:MapMember[],assigned:Record<string,string>){
+ const ids=new Set(Object.values(assigned));
+ if(players.length!==5||members.length!==5||ids.size!==4||Object.keys(assigned).length!==4||
+    new Set(members.map(m=>m.id)).size!==5||new Set(players.map(p=>p.accountId)).size!==5||
+    members.some(m=>m.conflict||m.locked&&!m.current||m.current&&assigned[m.current.id]!==m.id))return null;
+ const member=members.find(m=>!ids.has(m.id)),account=players.find(p=>!assigned[p.accountId]);
+ if(!member||!account||members.some(m=>m.id!==member.id&&m.candidates?.some(c=>c.id===account.accountId)))return null;
+ return {member,accountId:account.accountId,name:account.name||account.persona};
 }
 
 // A confirmed account belongs to its player, even when that player sits out.

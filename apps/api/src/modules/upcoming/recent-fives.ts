@@ -74,7 +74,8 @@ export function recentHistory(lists:(TournamentReviewList|RecentLeagueList)[],na
     h.map.startedAt.slice(0,10)<latest.map.startedAt.slice(0,10));
   if(prior)return {teamId,mapId:prior.map.mapId,startedAt:prior.map.startedAt,observedAt:prior.map.source.fetchedAt};
  }
- return {groups:[...groups.values()].filter(g=>g.length>=2).slice(0,3),priorAppearance};
+ const all=[...groups.values()];
+ return {groups:all.filter(g=>g.length>=2).slice(0,3),eligibleMaps:all.reduce((n,g)=>n+g.length,0),priorAppearance};
 }
 
 type Label=RecentFive['labels'][number];
@@ -347,15 +348,15 @@ export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLook
   const now=new Date().toISOString();
   // Filter on the authority before transferring bodies. Recheck labels and every
   // receipt locally. A miss never authorizes a provider refresh.
-  const {groups,priorAppearance,warnings,ids,steam,steamProgress}=await withScheduleAuthority(url,async remote=>{
+  const {groups,eligibleMaps,priorAppearance,warnings,ids,steam,steamProgress}=await withScheduleAuthority(url,async remote=>{
    const {lists,...warnings}=await readRecentLists(remote,name,now);
-   const {groups,priorAppearance}=recentHistory(lists,name,now);
+   const {groups,eligibleMaps,priorAppearance}=recentHistory(lists,name,now);
    const ids=[...new Set(groups.flatMap(g=>g[0]!.side.players!.map(p=>p.accountId)))];
    const steam=ids.length&&roster.length?await sharedSteamLookup(remote,ids,roster,now):undefined;
    const steamProgress=scope&&steam?await sharedSteamProgress(remote,scope,ids.filter(id=>!linked.has(id))):undefined;
-   return {groups,priorAppearance,warnings,ids,steam,steamProgress};
+   return {groups,eligibleMaps,priorAppearance,warnings,ids,steam,steamProgress};
   });
-  if(!groups.length)return warnings;
+  if(!groups.length)return warnings.recentFivesUnavailable?warnings:{recentFiveSearch:{checkedAt:now,eligibleMaps}};
   const keys=['registry',...ids.map(id=>'player:'+id),...groups.flatMap(g=>g.slice(0,10).map(h=>'map:'+h.map.mapId))];
   const cache=await sql<{source_key:string;observation:unknown}>`SELECT source_key,
     CASE WHEN expires_at>now() THEN observation END AS observation FROM roster_catalogue_cache

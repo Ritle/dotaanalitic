@@ -419,6 +419,25 @@ test('Liquipedia lookup requires a numeric check before selecting a different pr
  expect(calls).toEqual(['registry','player:199222238']);
  expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
 });
+test('recent five search distinguishes empty coverage from a failed registry read',async({page})=>{
+ await page.route('**/catalogue/prepare',async route=>{
+  const response=await route.fetch(),data=await response.json();
+  if(data.players?.length===5)data.recentFiveSearch={eligibleMaps:0,checkedAt:'2026-01-03T00:00:00.000Z'};
+  else data.recentFivesUnavailable=true;
+  await route.fulfill({response,json:data});
+ });
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();
+ await page.getByRole('link',{name:'Составы турниров →'}).click();
+ for(const name of ['Beta','Alpha']){
+  const team=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая '+name})});
+  await team.getByRole('button',{name:'Проверить пятёрку'}).click();
+  const empty='найдено карт с полным составом 0',failed='Не удалось проверить недавние пятёрки';
+  await expect(team).toContainText(name==='Beta'?empty:failed);
+  await expect(team).not.toContainText(name==='Beta'?failed:empty);
+  await expect(team.getByRole('button',{name:'Подобрать по картам турнира'})).toBeEnabled();
+ }
+});
 test('recent five across team IDs uses cached aliases without fetching profiles until transfer',async({page})=>{
  missingProfile=true;
  await page.clock.install({time:new Date()});
@@ -476,12 +495,18 @@ test('recent five across team IDs uses cached aliases without fetching profiles 
  await expect(recent).toContainText('ID 1008 · Повтор после ошибки');
  await expect(recent).toContainText('История ников Steam');
  await expect(recent).toContainText('Ник не совпал с заявкой');
- await expect(recent.getByRole('link',{name:'ID 198'})).toHaveAttribute('href','https://www.opendota.com/players/198');
+ await expect(recent.getByRole('link',{name:'ID 198',exact:true})).toHaveAttribute('href','https://www.opendota.com/players/198');
+ await expect(recent.getByRole('link',{name:'STRATZ · ID 198'})).toHaveAttribute('href','https://stratz.com/players/198');
+ await expect(recent).toContainText('В заявке без аккаунта остался Synthetic Player 11');
  await recent.getByRole('button',{name:/Сверить пятёрку · сопоставлено 4 из 5/}).click();
  const panel=beta.getByRole('region',{name:'Подбор по карте'});
  await expect(panel).toContainText('Профиль OpenDota · Synthetic New Alias');
  await expect(panel.getByLabel('Игрок заявки для ID 198')).toHaveValue('');
  await expect(panel.getByRole('button',{name:'Перенести в черновик'})).toBeDisabled();
+ await panel.getByRole('button',{name:'Выбрать ID 198 для Synthetic Player 11'}).click();
+ await expect(panel.getByLabel('Игрок заявки для ID 198')).toHaveValue('75015');
+ await expect(panel.getByRole('button',{name:'Перенести в черновик'})).toBeEnabled();
+ await expect(panel.getByRole('button',{name:/Выбрать ID 198/})).toHaveCount(0);
  await panel.getByRole('button',{name:'Отменить подбор'}).click();
  await recent.getByRole('button',{name:/Сверить пятёрку · сопоставлено 5 из 5/}).click();
  await expect(panel).toContainText('Лига Valve 888 · серия 66. Карта без привязки к этапу PandaScore.');

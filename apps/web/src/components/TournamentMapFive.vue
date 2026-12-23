@@ -4,7 +4,7 @@ import {CatalogIdSchema,RosterCatalogueSearchResultSchema,TournamentMapOrganizat
  type RecentFive,type RosterCatalogueCandidate} from '@dota/contracts';
 import {ownerAuth} from '../auth';
 import {dateLabel,readCatalog} from '../catalog';
-import {assignmentLabels,completeAssignments,mapAssignments,reviewTargetAvailable,tournamentChoices,type MapMember} from '../tournament-map-five';
+import {assignmentLabels,completeAssignments,mapAssignments,recentMatches,reviewTargetAvailable,tournamentChoices,type MapMember} from '../tournament-map-five';
 import type {AccountReviewTarget} from '../../../api/src/modules/upcoming/account-evidence-contract';
 
 const props=defineProps<{path:string;members:MapMember[];registry:string|null;teamName:string|null;target?:AccountReviewTarget;recent?:RecentFive}>();
@@ -25,6 +25,11 @@ onBeforeUnmount(()=>controller.abort());
 const validId=computed(()=>CatalogIdSchema.safeParse(mapId.value.trim()).success);
 const players=computed(()=>result.value?.sides.find(s=>s.side===side.value)?.players??[]);
 const spellings=computed(()=>!mapId.value&&props.recent?.map.mapId===result.value?.mapId?props.recent?.labels:undefined);
+const lastReview=computed(()=>{
+ if(!props.recent||!spellings.value||props.recent.side!==side.value)return null;
+ const {lastReview,assignments}=recentMatches(props.recent,props.members);
+ return lastReview&&players.value.every(p=>selected.value[p.accountId]===assignments[p.accountId])?lastReview:null;
+});
 const accountLabels=computed(()=>Object.fromEntries(players.value.map(({accountId:id})=>{
  const member=props.members.find(m=>m.current?.id===id);
  const candidate=props.members.find(m=>m.id===selected.value[id])?.candidates?.find(c=>c.id===id);
@@ -114,8 +119,10 @@ function choose(value:'radiant'|'dire'){
  selected.value=mapAssignments(players.value,props.members,profiles.value,props.recent&&spellings.value?assignmentLabels(props.recent):[]);
 }
 function assign(account:string,event:Event){
+ selectMember(account,(event.target as HTMLSelectElement).value);
+}
+function selectMember(account:string,id:string){
  edited=true;
- const id=(event.target as HTMLSelectElement).value;
  for(const key of Object.keys(selected.value))if(selected.value[key]===id)delete selected.value[key];
  selected.value[account]=id;
 }
@@ -243,6 +250,10 @@ async function transfer(){
     <p v-if="differs" role="alert">Нет подтверждённого ID выбранного игрока. Выберите другую карту или проверьте замены в заявке.</p>
     <p v-else class="hint">Сверьте аккаунты и героев. Подтверждённые аккаунты закреплены. Остальные совпадения — подсказки. Позиции по карте не назначаются.</p>
     <p role="status">Сопоставлено игроков {{Object.values(selected).filter(Boolean).length}} из 5</p>
+    <div v-if="lastReview" class="controls">
+     <p>Проверьте, кому принадлежит <a :href="'https://stratz.com/players/'+lastReview.accountId" target="_blank" rel="noopener noreferrer">{{lastReview.name}} ID {{lastReview.accountId}}</a>. На карте могла быть замена.</p>
+     <button type="button" :disabled="!!busy" @click="selectMember(lastReview.accountId,lastReview.member.id)">Выбрать ID {{lastReview.accountId}} для {{lastReview.member.name||lastReview.member.id}}</button>
+    </div>
     <p v-if="members.length>5&&requiredMissing.length&&!differs" role="status">Нужно включить отмеченных игроков {{requiredMissing.map(m=>m.name??m.id).join(' · ')}}.</p>
     <p v-else-if="remaining.length&&!differs&&!ready" class="hint">Остались для сверки · {{remaining.map(m=>m.name??m.id).join(' · ')}}</p>
     <p v-if="!mapId&&teamId===cached?.suggested&&profileStatus" role="status">{{profileStatus}}</p>

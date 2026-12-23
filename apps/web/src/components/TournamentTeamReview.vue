@@ -163,12 +163,17 @@ async function save(){
   <p v-if="players.length>5">В заявке {{players.length}} игроков. Можно сразу подобрать пятёрку по карте. Отмеченные игроки останутся в составе.</p>
   <p v-if="selected.length>5" role="alert">Снимите лишние отметки, чтобы осталось не больше пяти игроков.</p>
   <p v-if="team.recentFivesUnavailable" class="warning">Не удалось проверить недавние пятёрки. Доступен подбор по карте.</p>
+  <p v-else-if="team.recentFiveSearch&&!recentOptions?.length" class="hint">
+   За 30 дней в общем реестре по названию команды найдено карт с полным составом {{team.recentFiveSearch.eligibleMaps}}.
+   Для подсказки нужны две карты с одной пятёркой. Можно подобрать состав по отдельной карте.
+   Проверено {{dateLabel(team.recentFiveSearch.checkedAt)}}.
+  </p>
   <section v-if="recentOptions?.length" aria-label="Недавние пятёрки">
    <strong>Повторяющиеся пятёрки за 30 дней</strong>
    <SteamCheckProgress v-if="progress" :progress="progress" :notice="notice"/>
    <p class="hint">По названию команды в доступных лигах. Сверьте участников с заявкой.</p>
    <p v-if="recentOptions.length>1" class="warning">Есть разные составы. Проверьте замены.</p>
-   <div v-for="{five,matches,assignments,unmatched} in recentOptions" :key="five.map.mapId">
+   <div v-for="{five,matches,assignments,unmatched,lastReview} in recentOptions" :key="five.map.mapId">
     <p v-if="five.map.status==='ready'">Карт вместе {{five.count}} · ID команды {{five.teamIds.join(', ')}} · лиги {{five.leagueIds.join(', ')}}<br/>
      Последняя карта {{five.map.mapId}} · {{dateLabel(five.map.startedAt)}} · {{five.map.source.provider==='valve'?'Valve':'OpenDota'}} · сверено {{dateLabel(five.checkedAt)}}</p>
     <ul v-if="matches.length">
@@ -188,6 +193,11 @@ async function save(){
     <p v-for="label in unmatched" :key="label.accountId+label.source" class="hint">
      {{label.name}} · <a :href="(label.source==='stratz'?'https://stratz.com/players/':'https://www.opendota.com/players/')+label.accountId" target="_blank" rel="noopener noreferrer">ID {{label.accountId}}</a>
      · {{labelSources[label.source]}} · {{dateLabel(label.observedAt)}}. Ник не совпал с заявкой. Сверьте игрока вручную.
+    </p>
+    <p v-if="lastReview" class="warning">
+     В заявке без аккаунта остался <strong>{{lastReview.member.name||lastReview.member.id}}</strong>.
+     На карте без привязки остался {{lastReview.name||'аккаунт'}} (<a :href="'https://stratz.com/players/'+lastReview.accountId" target="_blank" rel="noopener noreferrer">STRATZ · ID {{lastReview.accountId}}</a>).
+     Возможна замена. Проверьте профиль перед выбором.
     </p>
     <button type="button" :disabled="members.length<5||selected.length>5" @click="reviewRecent(five)">Сверить пятёрку · сопоставлено {{Object.keys(assignments).length}} из 5</button>
    </div>

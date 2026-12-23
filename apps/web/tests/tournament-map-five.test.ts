@@ -9,6 +9,34 @@ const members=():MapMember[]=>players().map((p,i)=>({
  id:String(11+i),name:p.name,locked:false,current:null
 }));
 
+test('four matches expose the remaining gaps only for review, never as an assignment',()=>{
+ const side=players(),team=members();
+ side[4]!.name='Other';
+ const review=()=>recentMatches({side:'dire',map:{sides:[{side:'dire',externalTeamId:'50',players:side}]},
+  labels:[]} as Parameters<typeof recentMatches>[0],team);
+ const result=review();
+ expect(result.lastReview).toMatchObject({accountId:'305',name:'Other',member:{id:'15'}});
+ expect(result.assignments).toEqual({301:'11',302:'12',303:'13',304:'14'});
+ expect(completeAssignments(side,team,result.assignments)).toBe(false);
+ expect(completeAssignments(side,team,{...result.assignments,305:'15'})).toBe(true);
+ expect(team[4]!.current).toBeNull();
+ const card={id:'305',name:'Other',teamId:null,teamName:null};
+ team[0]!.candidates=[card];
+ expect(review().lastReview).toBeNull();
+ team[0]!.candidates=[];
+ for(const change of [{locked:true},{conflict:true},{current:{...card,id:'999'}},{id:'12'}]){
+  team[4]={...members()[4]!,...change};
+  expect(review().lastReview).toBeNull();
+ }
+ team[4]=members()[4]!;
+ team.push({...team[4]!,id:'16',optional:true});
+ expect(review().lastReview).toBeNull();
+ team.pop();
+ side[4]!.accountId='301';
+ expect(review().lastReview).toBeNull();
+ side.pop();
+ expect(review().lastReview).toBeNull();
+});
 test('STRATZ suggests a matching team and exact name only, showing similar names separately',()=>{
  const side=players().map(p=>({...p,name:null}));
  const review=(name:string,profileTeamId:string|null)=>recentMatches({

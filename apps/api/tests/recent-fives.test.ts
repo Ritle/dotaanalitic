@@ -17,6 +17,16 @@ const game=(mapId:string,team='200',swap=false)=>({
 const list=(...maps:unknown[])=>TournamentReviewListSchema.parse({maps,tournamentId:'1',leagueId:'2',leagueName:'Mock',
  grid:{fetchedAt:now,payloadSha256:'a'.repeat(64)},checkedAt:now});
 const groups=(...maps:unknown[])=>recentGroups([list(...maps)],' Mock_team ',now);
+test('empty search counts distinct usable maps before requiring a repeated lineup',()=>{
+ const first=game('9201'),second=game('9202');
+ second.sides[1]!.players[0]!.accountId='998';
+ const history=recentHistory([list(first,second),list(first)],'Mock Team',now);
+ expect(history.eligibleMaps).toBe(2);
+ expect(history.groups).toHaveLength(0);
+ expect(recentHistory([list(first),list(first)],'Mock Team',now).eligibleMaps).toBe(1);
+ expect(recentHistory([list(first),list(game('9201','999'))],'Mock Team',now).eligibleMaps).toBe(0);
+ expect(recentHistory([list(first)],'Other',now).eligibleMaps).toBe(0);
+});
 test('reviewed professional aliases require the exact registration, unique directory ID and dated team evidence',()=>{
  const previous={...game('9301'),startedAt:'2026-12-19T10:00:00.000Z'};
  const history=recentHistory([list(previous,game('9302'))],'Mock-Team',now);
