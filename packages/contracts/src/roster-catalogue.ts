@@ -135,7 +135,8 @@ export const RecentFiveSchema=z.object({
  count:z.number().int().min(2),teamIds:z.array(Id).min(1),leagueIds:z.array(Id).min(1),
  checkedAt:Time,labels:z.array(z.object({
   accountId:MapSteam32Schema,name:z.string().trim().min(1).max(256),
-  source:z.enum(['map','detail','local','registry','profile','steam_alias']),observedAt:Time,mapId:Id.optional()
+  source:z.enum(['map','detail','local','registry','profile','steam_alias','stratz']),observedAt:Time,mapId:Id.optional(),
+  profileTeamId:Id.nullable().optional()
  }).strict()).max(250)
 }).strict().refine(r=>{
  const side=r.map.sides.find(s=>s.side===r.side);
@@ -143,7 +144,7 @@ export const RecentFiveSchema=z.object({
   !!side?.players&&!!side.externalTeamId&&r.teamIds.includes(side.externalTeamId)&&
   (r.map.source.provider!=='valve'||r.leagueIds.includes(r.map.source.leagueId))&&
   r.labels.every(l=>side.players!.some(p=>p.accountId===l.accountId)&&l.observedAt<=r.checkedAt&&
-    (!!l.mapId===(l.source==='map'||l.source==='detail')));
+    (!!l.mapId===(l.source==='map'||l.source==='detail'))&&((l.profileTeamId!==undefined)===(l.source==='stratz')));
 });
 export type RecentFive=z.infer<typeof RecentFiveSchema>;
 export const TournamentMapSuggestionsSchema=z.object({

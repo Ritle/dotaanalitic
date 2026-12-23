@@ -246,8 +246,36 @@ export async function addSteamAliases(fives:RecentFive[],roster:(string|null)[],
  });
 }
 
+type ProLookup=(ids:string[])=>Promise<import('@dota/contracts').RoleProfileObservation[]>;
+export async function addProNames(fives:RecentFive[],roster:(string|null)[],linked:ReadonlySet<string>,lookup:ProLookup){
+ const names=new Set(roster.flatMap(n=>n?[steamNameKey(n)]:[]).filter(Boolean));
+ if(!names.size)return fives;
+ const targets=fives.map(five=>{
+  const resolved=new Set(five.labels.filter(l=>names.has(steamNameKey(l.name))).map(l=>l.accountId));
+  const side=five.map.sides.find(s=>s.side===five.side);
+  return (side?.players??[]).map(p=>p.accountId).filter(id=>!linked.has(id)&&!resolved.has(id));
+ });
+ const ids=[...new Set(targets.flat())].slice(0,5);
+ if(!ids.length)return fives;
+ const observations=await lookup(ids).catch(()=>[]);
+ const checkedAt=new Date().toISOString();
+ return fives.map((five,i)=>{
+  const labels=[...five.labels];
+  for(const observation of observations){
+   const p=observation.players[0];
+   if(observation.provider!=='stratz'||observation.players.length!==1||!p?.accountId||!p.name?.trim()||
+      !ids.includes(p.accountId)||!targets[i]!.includes(p.accountId)||p.providerPlayerId!==p.accountId||
+      observation.sourceKey!=='stratz:player:'+p.accountId||observation.fetchedAt>checkedAt)continue;
+   labels.push({accountId:p.accountId,name:p.name,source:'stratz',profileTeamId:p.providerTeamId,observedAt:observation.fetchedAt});
+  }
+  if(labels.length===five.labels.length)return five;
+  const result=RecentFiveSchema.safeParse({...five,labels,checkedAt});
+  return result.success?result.data:five;
+ });
+}
+
 export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLookup,linked:ReadonlySet<string>=new Set(),
- roster:(string|null)[]=[],fallback?:Pick<SteamAliasClient,'lookup'>,scope?:string){
+ roster:(string|null)[]=[],fallback?:Pick<SteamAliasClient,'lookup'>,scope?:string,proLookup?:ProLookup){
  const url=configuredScheduleAuthority(db);
  if(!url||!name||!teamLabel(name))return {};
  try{
@@ -288,6 +316,7 @@ export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLook
   const fives=groups.map(g=>recentFive(g,now,details,labels));
   const named=await fillProfileNames(fives,profiles,blocked,lookup);
   const client=steam??fallback;
-  return {...warnings,steamProgress,recentFives:client?await addSteamAliases(named,roster,linked,client):named};
+  const combined=client?await addSteamAliases(named,roster,linked,client):named;
+  return {...warnings,steamProgress,recentFives:proLookup?await addProNames(combined,roster,linked,proLookup):combined};
  }catch{return {recentFivesUnavailable:true as const};}
 }

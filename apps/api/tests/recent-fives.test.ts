@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {expect,test} from 'vitest';
 import {TournamentReviewListSchema,RecentFiveSchema} from '@dota/contracts';
-import {recentGroups,recentFive,parseReviewList,parseLeagueList,fillProfileNames,addSteamAliases} from '../src/modules/upcoming/recent-fives.js';
+import {recentGroups,recentFive,parseReviewList,parseLeagueList,fillProfileNames,addSteamAliases,addProNames} from '../src/modules/upcoming/recent-fives.js';
 
 const now='2026-12-22T11:00:00.000Z',startedAt='2026-12-21T11:00:00.000Z';
 const game=(mapId:string,team='200',swap=false)=>({
@@ -16,6 +16,25 @@ const game=(mapId:string,team='200',swap=false)=>({
 const list=(...maps:unknown[])=>TournamentReviewListSchema.parse({maps,tournamentId:'1',leagueId:'2',leagueName:'Mock',
  grid:{fetchedAt:now,payloadSha256:'a'.repeat(64)},checkedAt:now});
 const groups=(...maps:unknown[])=>recentGroups([list(...maps)],' Mock_team ',now);
+test('STRATZ only checks unresolved side accounts once, rejects mismatches and preserves Steam hints on failure',async()=>{
+ const five=recentFive(groups(game('9001'),game('9002'))[0]!,now,new Map(),[
+  {source:'steam_alias',name:'Known',accountId:'200',observedAt:now}
+ ]);
+ const roster=['Known','Mock'],linked=new Set(['201']);
+ const profile=(id:string)=>({provider:'stratz' as const,sourceKey:'stratz:player:'+id,fetchedAt:now,
+  payloadSha256:'c'.repeat(64),knownAt:null,eventAt:null,
+  players:[{accountId:id,providerPlayerId:id,providerTeamId:'321',name:'Mock_',roles:[]}]});
+ let calls=0;
+ const results=await addProNames([five,five],roster,linked,async ids=>{
+  calls++;expect(ids).toEqual(['202','203','204']);
+  return [profile('100'),profile('201'),profile('202'),{...profile('203'),sourceKey:'stratz:player:202'},
+   {...profile('204'),fetchedAt:'2099-01-01T00:00:00.000Z'}];
+ });
+ expect(calls).toBe(1);
+ for(const result of results)expect(result.labels).toEqual([...five.labels,
+  {accountId:'202',source:'stratz',profileTeamId:'321',name:'Mock_',observedAt:now}]);
+ expect(await addProNames([five],roster,linked,async()=>{throw Error('offline');})).toEqual([five]);
+});
 test('Steam names only supplement unresolved accounts on the selected side and must match a roster nickname',async()=>{
  const group=groups(game('9001'),game('9002'))[0]!;
  const five=recentFive(group,now,new Map(),[

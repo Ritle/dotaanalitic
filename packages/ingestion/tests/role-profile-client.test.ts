@@ -55,3 +55,22 @@ test('429 honors retry-after budget observation without retry; 5xx, timeout and 
  await expect(new RoleProfileClient('stratz','synthetic-token',b,async(_input,init)=>new Promise((_resolve,reject)=>{init?.signal?.addEventListener('abort',()=>reject(Error('aborted')));}),5).read('1000'))
  .rejects.toMatchObject({code:'source_timeout'});
 });
+test('one budgeted STRATZ query validates each alias and records empty profiles',async()=>{
+ const b=budget();
+ const batch=(data:unknown)=>new RoleProfileClient('stratz','synthetic-token',b,async(_,init)=>{
+  expect(String(init?.body)).toContain('p1:player(steamAccountId:1001)');
+  return new Response(JSON.stringify({data}));
+ });
+ const data={p0:profile().data.player,p1:{steamAccountId:1001,steamAccount:{proSteamAccount:null}}};
+ const client=batch(data),results=await client.readFive(['1000','1001']);
+ expect(b.calls).toBe(1);
+ expect(results.map(r=>r.sourceKey)).toEqual(['stratz:player:1000','stratz:player:1001']);
+ expect(results[0]!.players[0]!.accountId).toBe('1000');
+ expect(results[1]!.players).toEqual([]);
+ expect(results[1]!.payloadSha256).toBe(results[0]!.payloadSha256);
+ await expect(client.readFive(['1000','1000'])).rejects.toMatchObject({code:'invalid_batch'});
+ await expect(client.readFive(['1','2','3','4','5','6'])).rejects.toMatchObject({code:'invalid_batch'});
+ expect(b.calls).toBe(1);
+ await expect(batch({p0:data.p0}).readFive(['1000','1001'])).rejects.toMatchObject({code:'source_schema_invalid'});
+ await expect(batch({...data,p1:data.p0}).readFive(['1000','1001'])).rejects.toMatchObject({code:'source_id_mismatch'});
+});

@@ -25,7 +25,7 @@ export function mergeSteamHints(team:TournamentTeamRolesPreparation,current:Read
   const side=five.map.sides.find(s=>s.side===five.side);
   const ids=new Set(side?.players?.map(p=>p.accountId));
   const labels=five.labels.filter(l=>l.source!=='steam_alias'||!states.has(l.accountId)||states.get(l.accountId)==='refresh');
-  const resolved=new Set(labels.filter(l=>names.has(key(l.name))).map(l=>l.accountId));
+  const resolved=new Set(labels.filter(l=>l.source!=='stratz'&&names.has(key(l.name))).map(l=>l.accountId));
   for(const alias of aliases){
    if(!ids.has(alias.accountId)||linked.has(alias.accountId)||resolved.has(alias.accountId)||!names.has(key(alias.name)))continue;
    labels.push({...alias,source:'steam_alias'});

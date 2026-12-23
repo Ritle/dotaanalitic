@@ -23,6 +23,32 @@ export class RoleProfileService{
       await this.repository.blockStratz(Math.max(status===429?retry??60000:status>=500?retry??10000:0,minute==='0'?60000:0,day==='0'?untilDay:0));
     }};
   }
+  async recentProfiles(ids:string[]){
+    const token=this.config.STRATZ_API_TOKEN;
+    if(!this.config.ROLE_PROFILES_ENABLED||!token)return [];
+    const leases=new Map<string,string>();
+    const keys=[...new Set(ids)].slice(0,5).map(id=>'stratz:player:'+id);
+    try{
+      for(const key of keys){
+        const lease=await this.repository.claim(key);
+        if(lease)leases.set(key,lease);
+      }
+      if(leases.size){
+        const client=new RoleProfileClient('stratz',token,this.budget('stratz'),this.fetcher);
+        const results=await client.readFive([...leases.keys()].map(k=>k.split(':')[2]!));
+        for(const result of results){
+          await this.repository.publish(result.sourceKey,leases.get(result.sourceKey)!,result);
+          leases.delete(result.sourceKey);
+        }
+      }
+    }catch(error){
+      for(const [key,lease] of leases)await this.repository.fail(key,lease,
+        error instanceof RoleProfileSourceError?error.code:'source_unavailable',error instanceof RoleProfileSourceError?error.retryMs:60000);
+    }
+    const cached=await Promise.all(keys.map(key=>this.repository.cache(key)));
+    return cached.flatMap(({fresh,observation})=>fresh&&observation&&
+      ![token,this.config.PANDASCORE_API_TOKEN].some(t=>t&&JSON.stringify(observation).includes(t))?[observation]:[]);
+  }
   async report(owner:string,input:RoleProfilesRequest):Promise<RoleProfilesReport>{
     const request=RoleProfilesRequestSchema.parse(input),cutoffAt=request.cutoffAt??new Date().toISOString();
     const [binding,identities,history,teamHistory]=await Promise.all([this.repository.binding(owner,request.teamId),this.repository.identities(request.playerIds),

@@ -44,11 +44,11 @@ const recent=ref<RecentFive>();
 const {progress,fives,notice}=useSteamChecks(props,computed(()=>pickingMap.value||saving.value||conflict.value));
 const recentOptions=computed(()=>fives.value?.map(five=>{
  const result=recentMatches(five,members.value);
- const unmatched=five.labels.filter(l=>l.source==='profile'&&!result.assignments[l.accountId]&&
+ const unmatched=five.labels.filter(l=>(l.source==='profile'||l.source==='stratz')&&!result.assignments[l.accountId]&&
   !result.matches.some(m=>m.label.accountId===l.accountId));
  return {five,...result,unmatched};
 }));
-const labelSources={local:'Локальный каталог',map:'Карта OpenDota',detail:'Подробная карта OpenDota',registry:'Справочник OpenDota',profile:'Профиль OpenDota',steam_alias:'История ников Steam'};
+const labelSources={local:'Локальный каталог',map:'Карта OpenDota',detail:'Подробная карта OpenDota',registry:'Справочник OpenDota',profile:'Профиль OpenDota',steam_alias:'История ников Steam',stratz:'Профессиональный профиль STRATZ'};
 function reviewRecent(five:RecentFive){
  returnFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
  recent.value=five;
@@ -175,12 +175,13 @@ async function save(){
      <li v-for="{member,label,conflict:disputed} in matches" :key="member.id+'-'+label.accountId+'-'+label.source">
       {{member.name}} · ID {{label.accountId}} · {{labelSources[label.source]}} {{label.mapId}} · {{dateLabel(label.observedAt)}}
       <span v-if="label.source==='steam_alias'" class="hint"> · проверьте, кому принадлежит аккаунт</span>
+      <span v-if="label.source==='stratz'"> · {{label.name}} · ID команды {{label.profileTeamId||'не указан'}}</span>
       <strong v-if="disputed" class="warning"> · спорное совпадение, проверьте аккаунт</strong>
      </li>
     </ul>
-    <p v-for="label in unmatched" :key="label.accountId" class="hint">
-     {{label.name}} · <a :href="'https://www.opendota.com/players/'+label.accountId" target="_blank" rel="noopener noreferrer">ID {{label.accountId}}</a>
-     · Профиль OpenDota · {{dateLabel(label.observedAt)}}. Ник не совпал с заявкой. Сверьте игрока вручную.
+    <p v-for="label in unmatched" :key="label.accountId+label.source" class="hint">
+     {{label.name}} · <a :href="(label.source==='stratz'?'https://stratz.com/players/':'https://www.opendota.com/players/')+label.accountId" target="_blank" rel="noopener noreferrer">ID {{label.accountId}}</a>
+     · {{labelSources[label.source]}} · {{dateLabel(label.observedAt)}}. Ник не совпал с заявкой. Сверьте игрока вручную.
     </p>
     <button type="button" :disabled="members.length<5||selected.length>5" @click="reviewRecent(five)">Сверить пятёрку · сопоставлено {{Object.keys(assignments).length}} из 5</button>
    </div>

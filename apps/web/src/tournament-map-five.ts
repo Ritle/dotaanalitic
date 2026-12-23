@@ -67,10 +67,15 @@ export function mapAssignments(players:TournamentMapAccount[],members:MapMember[
  return assigned;
 }
 
+export function assignmentLabels(five:RecentFive){
+ const team=five.map.sides.find(s=>s.side===five.side)?.externalTeamId;
+ return five.labels.filter(l=>l.source!=='stratz'||!!team&&l.profileTeamId===team);
+}
 export function recentMatches(five:RecentFive,members:MapMember[]){
  const players=five.map.sides.find(s=>s.side===five.side)?.players??[];
- const assignments=mapAssignments(players,members,{},five.labels);
- const matches=five.labels.flatMap(label=>members.filter(m=>normalize(m.name)===normalize(label.name))
+ const assignments=mapAssignments(players,members,{},assignmentLabels(five));
+ const matches=five.labels.flatMap(label=>members.filter(m=>normalize(m.name)===normalize(label.name)||
+   label.source==='stratz'&&!!m.name&&normalize(label.name)?.replace(/_+$/,'')===normalize(m.name))
   .map(member=>({member,label,conflict:assignments[label.accountId]!==member.id})));
  return {assignments,matches};
 }

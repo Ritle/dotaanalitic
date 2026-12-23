@@ -195,7 +195,7 @@ export async function buildApp(config = readConfig(), options: { db?: Db; logger
   const sharedOwnerRoles=!direct&&config.LINEUP_SYNC_ORIGIN&&config.LINEUP_SYNC_ORIGIN!=='pc1'&&registryAddress?
     new SharedOwnerRoles(()=>withRegistry(registryAddress,config.LINEUP_SYNC_SSH_DIR,readOwnerTemplates)):undefined;
   const steamAliases=!options.db&&!options.catalogueProvider&&config.NODE_ENV!=='test'?SteamAliasClient.forDatabase(db):undefined;
-  const rosterCatalogue=new RosterCatalogueService(db,upcomingService,options.catalogueProvider??liveCatalogueProvider(config.DATABASE_URL),automaticRoles,sharedCatalogue,sharedOwnerRoles,direct,steamAliases);
+  const rosterCatalogue=new RosterCatalogueService(db,upcomingService,options.catalogueProvider??liveCatalogueProvider(config.DATABASE_URL),automaticRoles,sharedCatalogue,sharedOwnerRoles,direct,steamAliases,roleProfiles);
   const history=new HistoryRefreshService(db,config.DATABASE_URL);
   registerRosterCatalogue(app,rosterCatalogue,history,descriptiveDb);
   registerRosterContext(app,new RosterContextService(db,()=>rosterCatalogue.refreshRegistry()));

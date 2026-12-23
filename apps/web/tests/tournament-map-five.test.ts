@@ -1,6 +1,6 @@
 import {expect,test} from 'vitest';
 import type {TournamentMapAccount,TournamentMapOrganizations} from '@dota/contracts';
-import {completeAssignments,mapAssignments,tournamentChoices,reviewTargetAvailable,type MapMember} from '../src/tournament-map-five';
+import {completeAssignments,mapAssignments,tournamentChoices,reviewTargetAvailable,recentMatches,type MapMember} from '../src/tournament-map-five';
 
 const players=():TournamentMapAccount[]=>Array.from({length:5},(_,i)=>({
  accountId:String(301+i),name:'P'+i,persona:null,heroId:null
@@ -9,6 +9,18 @@ const members=():MapMember[]=>players().map((p,i)=>({
  id:String(11+i),name:p.name,locked:false,current:null
 }));
 
+test('STRATZ suggests a matching team and exact name only, showing similar names separately',()=>{
+ const side=players().map(p=>({...p,name:null}));
+ const review=(name:string,profileTeamId:string|null)=>recentMatches({
+  side:'dire',map:{sides:[{side:'dire',externalTeamId:'50',players:side}]},
+  labels:[{accountId:'301',source:'stratz',profileTeamId,name,observedAt:'2026-12-22T00:00:00.000Z'}]
+ } as Parameters<typeof recentMatches>[0],members());
+ expect(review('P0','50').assignments).toEqual({301:'11'});
+ for(const result of [review('P0_','50'),review('P0','51'),review('P0',null)]){
+  expect(result.assignments).toEqual({});
+  expect(result.matches).toMatchObject([{conflict:true}]);
+ }
+});
 test('a known account wins over an alias and a locked account cannot be moved',()=>{
  const side=players(),team=members();
  team[0]={...team[0]!,locked:true,current:{id:'301',name:'other',teamId:null,teamName:null}};
