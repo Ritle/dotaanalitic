@@ -5,6 +5,7 @@ import {PreparationScopeSchema,PreparationSelectionSchema,RostersCacheDataSchema
 import {TemplateLineupSchema,LineupTemplateScopeSchema} from '../catalog/lineup-templates-contract.js';
 import type {AutomaticLineupRoles} from '../catalog/automatic-lineup-roles.js';
 import {GeneralLineups,matchesGeneral} from '../lineup-sync/general.js';
+import {stageReceipt,verifyStageAccounts} from './stage-account-proof.js';
 
 const POLICY='preparation-existing-evidence-v1';
 const MAX_SOURCE_AGE_MS=5*60*1000; // Same freshness boundary as the existing roster cache.
@@ -15,10 +16,11 @@ type Link=Awaited<ReturnType<PlayerCatalogueRepository['link']>>;
 type RoleProof={id:string;revision:number;ownerId:string;confirmedAt:string;scope:unknown;lineup:ReturnType<typeof TemplateLineupSchema.parse>};
 type AutomaticProof={kind:'automatic'}&NonNullable<Awaited<ReturnType<AutomaticLineupRoles['infer']>>>;
 type Proofs={roster:{observationId:string;snapshotSha256:string;snapshot:Snapshot};
+ stageAccounts?:NonNullable<Awaited<ReturnType<typeof verifyStageAccounts>>>;
  identities:{providerPlayerId:string;token:string;rows:Link['rows']}[];accountEvidence:StoredAccountEvidence[];
  roles:RoleProof|AutomaticProof|null;binding:ReturnType<typeof RosterCatalogueBindingSchema.parse>|null};
 export type PreparationPreviewResult={scope:PreparationScope;checkedAt:string;status:'ready'|'review'|'unavailable';reasons:string[];
- basis:'owner_selection'|'verified_links'|null;teamId:string|null;selection:PreparationWrite['selection']|null;proofs:Proofs|null};
+ basis:'owner_selection'|'verified_links'|'registered_five'|null;teamId:string|null;selection:PreparationWrite['selection']|null;proofs:Proofs|null};
 export class PreparationPreviewError extends Error{constructor(readonly code:'owner_unavailable'){super(code);}}
 
 export async function entrantOverlap(tx:Db,ownerId:string,snapshot:Snapshot,team:string,
@@ -136,6 +138,8 @@ export class PreparationPreview{
    const sharedFacts=sharedOnly?await currentEvidence(sharedOnly.accounts.map(p=>p.accountId)):null;
    const links=new PlayerCatalogueRepository(tx),identities:Proofs['identities']=[];
    const selected:{providerPlayerId:string;accountId:string;playerId:string}[]=[];
+   const unresolved=new Map<string,string>();
+   let stageAccounts:Proofs['stageAccounts'];
    for(const providerPlayerId of [...chosen].sort()){
     const link=await links.link(ownerId,providerPlayerId);
     const pair=sharedOnly?.accounts.find(p=>p.providerPlayerId===providerPlayerId);
@@ -145,6 +149,10 @@ export class PreparationPreview{
      const row={accountId:pair.accountId,playerId:identity.playerId,decisionId:'general:'+scope.providerTeamId+':'+sharedOnly.revision};
      identities.push({providerPlayerId,token:proofHash({providerPlayerId,row}),rows:[row]});
      selected.push({providerPlayerId,accountId:row.accountId,playerId:row.playerId});
+     continue;
+    }
+    if(!link.rows.length&&archivedWorker&&!saved&&!general){
+     unresolved.set(providerPlayerId,link.token);
      continue;
     }
     if(link.rows.length!==1)return stop(link.rows.length?'account_link_conflict':'account_link_missing');
@@ -159,6 +167,36 @@ export class PreparationPreview{
     if(!time||time.at>now)return stop('account_link_invalid');
     identities.push({providerPlayerId,token:link.token,rows:link.rows});
     selected.push({providerPlayerId,accountId:current.accountId,playerId:current.playerId});
+   }
+   if(unresolved.size){
+    if(selected.length<3)return stop('account_link_missing');
+    // Older installations can run without the optional read grant.
+    const access=await sql`SELECT 1 FROM pg_catalog.pg_class c JOIN pg_catalog.pg_namespace n ON n.oid=c.relnamespace
+     WHERE n.nspname='tournament_maps' AND c.relname='available' AND c.relkind='v'
+      AND has_schema_privilege(n.oid,'USAGE') AND has_table_privilege(c.oid,'SELECT')
+      AND has_column_privilege('public.stage_history_organizations','revoked_at','SELECT')
+      AND has_column_privilege('public.tournament_history_organizations','revoked_at','SELECT')`.execute(tx);
+    if(!access.rows.length)return stop('account_link_missing');
+    const receipt=await stageReceipt(tx,scope.tournamentId);
+    const proof=receipt&&await verifyStageAccounts(tx,ownerId,snapshot.data,team.providerTeamId,selected,receipt,checkedAt);
+    if(!proof)return stop('account_link_missing');
+    const reserved=await sql`SELECT 1 FROM preparation_authority.current_general_lineups g
+     CROSS JOIN LATERAL jsonb_array_elements(g.accounts) p
+     WHERE p->>'providerPlayerId'=ANY(${[...unresolved.keys()]}::text[])
+       OR p->>'accountId'=ANY(${proof.accounts.map(p=>p.accountId)}::text[]) LIMIT 1`.execute(tx);
+    if(reserved.rows.length)return stop('account_link_conflict');
+    stageAccounts=proof;
+    // Keep the full receipt for audit. Polling the same maps or adding an unrelated
+    // match to the league must not create another automatic lineup revision.
+    const decisionId='stage:'+scope.tournamentId+':'+proofHash({policy:proof.policy,league:proof.leagueId,
+     team:proof.externalTeamId,anchors:proof.anchors,maps:[...proof.maps].sort((a,b)=>a.mapId.localeCompare(b.mapId))});
+    for(const entry of proof.accounts){
+     const {providerPlayerId,accountId,playerId}=entry;
+     identities.push({providerPlayerId,token:unresolved.get(providerPlayerId)!,
+      rows:[{accountId,playerId,decisionId}]});
+     selected.push(entry);
+    }
+    selected.sort((a,b)=>a.providerPlayerId.localeCompare(b.providerPlayerId));
    }
    if(new Set(selected.map(p=>p.accountId)).size!==5||new Set(selected.map(p=>p.playerId)).size!==5)return stop('duplicate_identity');
    const evidence=sharedFacts??await currentEvidence(selected.map(p=>p.accountId));
@@ -179,7 +217,7 @@ export class PreparationPreview{
    // The VPS can look up exact same-side pro maps by five accounts alone.
    // Never manufacture a local team or borrow another organization's template.
    if(!teamId&&(!archivedWorker||mapped.length!==0))return stop('organization_unresolved');
-   result.teamId=teamId;result.basis=saved&&!saved.source.selectionBasis?'owner_selection':'verified_links';
+   result.teamId=teamId;result.basis=stageAccounts?'registered_five':saved&&!saved.source.selectionBasis?'owner_selection':'verified_links';
    const roles=teamId?(await sql<{id:string;revision:number;owner_user_id:string;lineup:unknown;request:unknown;confirmed_at:Date}>`
     SELECT id::text,revision,owner_user_id,lineup,request,confirmed_at FROM owner_lineup_templates WHERE team_id=${teamId}
      AND (request->'scope' IS NULL OR (request#>>'{scope,tournamentId}'=${scope.tournamentId} AND request#>>'{scope,providerTeamId}'=${scope.providerTeamId}))
@@ -197,7 +235,7 @@ export class PreparationPreview{
       (roleScope&&(!roleScope.success||!saved||roleScope.data.bindingRevision!==saved.revision)))result.reasons.push('saved_roles_changed');
     else roleProof={id:roles.id,revision:roles.revision,ownerId,confirmedAt:roles.confirmed_at.toISOString(),scope:roleScope?.success?roleScope.data:null,lineup:lineup.data};
    }else result.reasons.push('roles_missing');
-   const proofs:Proofs={roster:{observationId:archivedWorker?'worker:'+receipt.id:receipt.id,snapshotSha256:receipt.snapshot_sha256,snapshot},identities,accountEvidence:evidence,roles:roleProof,binding:saved};
+   const proofs:Proofs={roster:{observationId:archivedWorker?'worker:'+receipt.id:receipt.id,snapshotSha256:receipt.snapshot_sha256,snapshot},identities,accountEvidence:evidence,roles:roleProof,binding:saved,...(stageAccounts?{stageAccounts}:{})};
    result.selection=PreparationSelectionSchema.parse({players:selected.map(p=>({providerPlayerId:p.providerPlayerId,accountId:p.accountId,
     rolePos:roleProof?.lineup.find(r=>r.playerId===p.playerId)?.rolePos??null})),source:{rosterSha256:source.payloadSha256,
      identityProofSha256:proofHash({identities,accountEvidence:evidence}),roleProofSha256:roleProof?proofHash(roleProof):null,

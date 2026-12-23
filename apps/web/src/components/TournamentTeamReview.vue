@@ -220,6 +220,12 @@ async function save(){
    <button v-if="evidence.archive==='unavailable'||evidence.league.status==='unavailable'" type="button" @click="retry++">Повторить сверку</button>
   </div>
   <p v-if="draftMap" role="status">Аккаунты перенесены из карты {{draftMap}}. Проверьте выбор и подтвердите состав.</p>
+  <template v-for="p in players" :key="'stage-'+p.providerPlayerId">
+   <p v-if="p.stageConfirmation&&selected.includes(p.providerPlayerId)&&accounts[p.providerPlayerId]?.id===p.candidates[0]?.id" class="hint">
+    {{p.name}} · ID {{accounts[p.providerPlayerId]?.id}} подобран для этого турнира по картам OpenDota.
+    Карт {{p.stageConfirmation.mapIds.length}}, игровых дней {{p.stageConfirmation.days}}. Проверено {{dateLabel(p.stageConfirmation.checkedAt)}}.
+   </p>
+  </template>
   <RosterCataloguePicker v-if="!name&&!sourceTeam" v-model="organisation" :catalogue-path="path" label="Организация OpenDota" kind="teams" initial-query=""/>
   <label v-if="(combined||canHideLinked)&&players.some(p=>p.status==='linked')"><input v-model="showLinked" type="checkbox"/> {{combined?'Изменить подтверждённые аккаунты':'Показать подтверждённые аккаунты'}}</label>
   <div v-for="p in players" :key="p.providerPlayerId" v-show="showPlayer(p)" :class="{member:combined}">
@@ -229,6 +235,7 @@ async function save(){
     <option v-for="pos in 5" :key="pos" :value="pos">{{pos}} · {{roleName(pos)}}</option>
    </select>
    <span v-if="combined&&p.status==='linked'" class="hint">ID {{accounts[p.providerPlayerId]?.id??'не выбран'}}</span>
+   <span v-else-if="p.stageConfirmation"> · {{accounts[p.providerPlayerId]?.id===p.candidates[0]?.id?'Подобран по картам турнира':'Проверьте новый выбор'}}</span>
    <span v-else> · {{p.reason==='external_search_deferred'?'Нужна сверка по карте или расширенный поиск':statuses[p.status]}}</span>
    <details v-if="selected.includes(p.providerPlayerId)&&p.status!=='linked'&&mapOptions(p.providerPlayerId).length" :open="!accounts[p.providerPlayerId]">
     <summary>Аккаунты из недавних pro-карт</summary>

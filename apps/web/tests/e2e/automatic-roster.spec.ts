@@ -419,6 +419,32 @@ test('Liquipedia lookup requires a numeric check before selecting a different pr
  expect(calls).toEqual(['registry','player:199222238']);
  expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
 });
+test('stage account suggestions show the tournament scope and allow manual review without saving',async({page})=>{
+ await page.route('**/catalogue/prepare',async route=>{
+  const response=await route.fetch(),data=await response.json();
+  if(data.players?.length===5){
+   for(const p of data.players)p.status='linked';
+   data.players[0].stageConfirmation={tournamentId:'71001',checkedAt:'2026-01-03T00:00:00.000Z',
+    proofSha256:'a'.repeat(64),mapIds:['101','102','103'],days:2};
+  }
+  await route.fulfill({response,json:data});
+ });
+ await page.goto('/');await page.getByLabel('Логин').fill('synthetic-auto-roster');await page.getByLabel('Пароль').fill(password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();
+ await page.getByRole('link',{name:'Составы турниров →'}).click();
+ const beta=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Синтетическая Beta'})});
+ await expect(beta).toContainText('Все пять аккаунтов подобраны');
+ await beta.getByRole('button',{name:'Проверить пятёрку'}).click();
+ await expect(beta).toContainText('ID 1007 подобран для этого турнира');
+ await expect(beta).toContainText('Карт 3, игровых дней 2');
+ const picker=beta.getByRole('region',{name:'Аккаунт Synthetic Player 07'});
+ await expect(picker).toBeHidden();
+ const evidence=page.waitForResponse(r=>r.url().endsWith('/account-evidence'));
+ await beta.getByRole('checkbox',{name:/подтверждённые аккаунты/}).check();
+ await expect(picker).toBeVisible();
+ expect((await evidence).status()).toBe(200);
+ expect((await sql`SELECT id FROM provider_player_links`.execute(database.db)).rows).toHaveLength(0);
+});
 test('recent five search distinguishes empty coverage from a failed registry read',async({page})=>{
  await page.route('**/catalogue/prepare',async route=>{
   const response=await route.fetch(),data=await response.json();

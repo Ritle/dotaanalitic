@@ -13,6 +13,7 @@ import type {SharedCatalogueSearch} from './shared-catalogue.js';
 import {generalRoles,matchesGeneral,GeneralError,type GeneralLineups} from '../lineup-sync/general.js';
 import {InboxSchema,InboxEditorSchema,type CombinedReview} from './inbox-contract.js';
 import {entrantOverlap} from './preparation-preview.js';
+import {stageReceipt,verifyStageAccounts} from './stage-account-proof.js';
 import type {SharedOwnerRoles} from '../lineup-sync/shared-roles.js';
 import {reviewedStageOrganization} from './reviewed-stage-organizations.js';
 import {mergePlayerSuggestions,recentMapNameCandidates,rosterNameCandidates} from './roster-name-candidates.js';
@@ -38,7 +39,7 @@ type HistoryLink={providerPlayerId:string;accountId:string;localPlayerId:string}
 function linkedRosterAccounts(players:RosterCataloguePrepared['teams'][number]['players']){
  return players.flatMap(p=>{
   const candidate=p.candidates[0];
-  return p.status==='linked'&&candidate?.localPlayerId?[{providerPlayerId:p.providerPlayerId,accountId:candidate.id,localPlayerId:candidate.localPlayerId,linkToken:p.linkToken}]:[];
+  return p.status==='linked'&&!p.stageConfirmation&&candidate?.localPlayerId?[{providerPlayerId:p.providerPlayerId,accountId:candidate.id,localPlayerId:candidate.localPlayerId,linkToken:p.linkToken}]:[];
  });
 }
 function overlapsOtherEntrant(teams:ExpectedTeam[],teamId:string,links:Pick<HistoryLink,'providerPlayerId'>[]){
@@ -341,14 +342,38 @@ export class RosterCatalogueService{
   const players=teams[0]!.players;
   const pairs=linkedRosterAccounts(players);
   const {history,historyOrganization,overlaps}=await resolveHistory(pairs);
-  const historyComparison=await compareHistory(history,pairs,true);
   const agrees=!shared.sharedAccounts||shared.sharedAccounts.every(a=>pairs.some(p=>a.providerPlayerId===p.providerPlayerId&&a.accountId===p.accountId));
   if(!conflict&&agrees&&!editSaved&&!state.binding&&team.name?.trim()&&players.length===5&&pairs.length===5&&!overlaps&&new Set(pairs.map(p=>p.providerPlayerId)).size===5&&new Set(pairs.map(p=>p.accountId)).size===5){
+   const historyComparison=await compareHistory(history,pairs,true);
    const binding=await this.apply(owner,scope,{providerTeamId:scope.teamId,teamId:scope.teamId,teamProvider:'pandascore',players:pairs,expectedRevision:0,
     rosterSha256,registrySha256:null,requestId:randomUUID(),confirmedByOwner:true},'previously_verified_player_links');
    return TournamentTeamRolesPreparationSchema.parse({...base,sharedAccounts:undefined,binding,revision:binding.revision,status:'ready',historyOrganization,historyComparison,
     ...await this.savedRoles(owner,binding,scope.tournamentId)});
   }
+  // Only for the current registration. Never pass inferred links to the global catalogue writer above.
+  const historyLinks:HistoryLink[]=[...pairs];
+  const url=configuredScheduleAuthority(this.db);
+  if(url&&!conflict&&!overlaps&&!state.binding&&!shared.sharedAccounts&&!shared.sharedRevision&&players.length===5&&
+     pairs.length>=3&&pairs.length<5&&players.every(p=>p.status==='linked'||p.status==='suggested')){
+   const receipt=await withScheduleAuthority(url,remote=>stageReceipt(remote,scope.tournamentId)).catch(()=>null);
+   const anchors=pairs.map(p=>({providerPlayerId:p.providerPlayerId,playerId:p.localPlayerId,accountId:p.accountId}));
+   const proof=receipt&&await verifyStageAccounts(this.db,owner,rosters.snapshot.data,scope.teamId,anchors,receipt,new Date().toISOString());
+   if(proof&&(!organizationId||organizationId===proof.externalTeamId)&&
+      (!stageOrganization||stageOrganization.externalTeamId===proof.externalTeamId)&&
+      proof.accounts.every(a=>players.some(p=>p.providerPlayerId===a.providerPlayerId&&p.candidates.length===1&&
+       p.candidates[0]!.id===a.accountId&&p.candidates[0]!.localPlayerId===a.playerId&&!p.candidates[0]!.discovery))&&
+      !await entrantOverlap(this.db,owner,rosters.snapshot,scope.teamId,[...anchors,...proof.accounts])){
+    for(const a of proof.accounts){
+     historyLinks.push({...a,localPlayerId:a.playerId});
+     const player=players.find(p=>p.providerPlayerId===a.providerPlayerId)!;
+     player.status='linked';
+     player.stageConfirmation={tournamentId:scope.tournamentId,checkedAt:proof.checkedAt,proofSha256:proof.sha256,
+      mapIds:proof.maps.map(m=>m.mapId),days:proof.days};
+     delete player.reason;
+    }
+   }
+  }
+  const historyComparison=await compareHistory(history,historyLinks,true);
   const linked=new Set(players.filter(p=>p.status==='linked').flatMap(p=>p.candidates.map(c=>c.id)));
   const lookup=players.some(p=>p.status!=='linked')?(id:string)=>this.source('player:'+id):undefined;
   const names=players.filter(p=>p.status!=='linked').map(p=>p.name);

@@ -31,6 +31,8 @@ export type RosterCatalogueState=z.infer<typeof RosterCatalogueStateSchema>;
 export type RosterCatalogueBinding=z.infer<typeof RosterCatalogueBindingSchema>;
 export type RosterCatalogueCandidate=z.infer<typeof RosterCatalogueCandidateSchema>;
 export const RosterCataloguePreparedPlayerSchema=z.object({providerPlayerId:Id,name:z.string().nullable(),linkToken:Sha,
+ stageConfirmation:z.object({tournamentId:Id,checkedAt:Time,proofSha256:Sha,mapIds:z.array(Id).min(2).max(100),
+  days:z.number().int().min(2).max(31)}).strict().optional(),
  status:z.enum(['linked','suggested','ambiguous','not_found','source_unavailable','conflict']),reason:z.enum(['external_search_deferred','source_unavailable']).optional(),candidates:z.array(RosterCatalogueCandidateSchema).max(25)}).strict();
 export const RosterCataloguePreparedSchema=z.object({matchId:Id,rosterSha256:Sha.nullable(),registrySha256:Sha.nullable(),preparedAt:Time,
  teams:z.array(z.object({providerTeamId:Id,players:z.array(RosterCataloguePreparedPlayerSchema).max(30)})).max(2)}).strict();

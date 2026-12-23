@@ -185,6 +185,7 @@ function reviewMessage(team:TournamentTeamRolesPreparation){
  if(team.players.length>5)return `В заявке ${team.players.length} игроков. Выберите стартовую пятёрку.`;
  if(team.binding&&!team.binding.usable)return 'Сохранённая пятёрка или связи аккаунтов изменились.';
  const unlinked=team.players.filter(p=>p.status!=='linked').length;
+ if(!unlinked&&team.players.some(p=>p.stageConfirmation))return 'Все пять аккаунтов подобраны. Проверьте состав и роли перед сохранением.';
  return unlinked?`Аккаунтов для проверки: ${unlinked} из ${team.players.length}.`:'Проверьте участие пятерых игроков в этой команде.';
 }
 async function loadSavedEditor(id:string){
