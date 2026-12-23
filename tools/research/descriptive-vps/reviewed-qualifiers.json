@@ -67,5 +67,153 @@
         "direTeamId": "10233176"
       }
     ]
+  },
+  {
+    "format": "reviewed-qualifier-admission-v1",
+    "reviewer": "PC1 Codex",
+    "reviewedAt": "2026-12-23T13:40:33.152Z",
+    "scope": "descriptive-only",
+    "leagueId": "20389",
+    "providerTier": "excluded",
+    "reviewSha256": "da17d97f0ca1ffae246efb67bfda39bbc440f00e16199ca6d4b4fd1e455ab741",
+    "sources": {
+      "valve": {
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20389&delay_seconds=0",
+        "fetchedAt": "2026-12-23T13:14:06.877Z",
+        "payloadSha256": "db482013b81713c55cf056d52f4af8eb2f49b246c5f76e1fe6abc22120bc77cf",
+        "attempts": 1
+      },
+      "priorDualSourceReview": {
+        "sha256": "123da57941c402f4f0f97370ea07d142edadde49bd0a82607807e15e47912ebb",
+        "checkedAt": "2026-12-05T16:45:13.391Z"
+      },
+      "closedStage": {
+        "id": "22217",
+        "sha256": "cbc1382150116ad7d0312f9e47feb5aed32bccc6efdeab78f13e08ef86eb5ead"
+      },
+      "exposureSha256": "cbc5a0e10b9370627118cdc3c3eb376fdc2d8581bdd602a6666e91fe7275689c"
+    },
+    "maps": [
+      {
+        "id": "9047054038",
+        "sourceSha256": "614c3aae4166a3bbb31da57e2a12e58fe1bc5a5e80561bacd3f3f6c66f47c74e",
+        "seriesId": "1155197",
+        "startedAt": "2026-10-16T04:55:01.000Z",
+        "duration": 1470,
+        "radiantWin": false,
+        "radiantTeamId": "10252232",
+        "direTeamId": "5017210"
+      },
+      {
+        "id": "9047084261",
+        "sourceSha256": "e15ad42c3b12b08f77048af20152ba8bcc1d8ae825272062d901fb6d34eaafdf",
+        "seriesId": "1155197",
+        "startedAt": "2026-10-16T05:45:00.000Z",
+        "duration": 2655,
+        "radiantWin": true,
+        "radiantTeamId": "5017210",
+        "direTeamId": "10252232"
+      },
+      {
+        "id": "9047186191",
+        "sourceSha256": "fbf75d347d12aa96aedd4e9ba26701144c76f48a60ab7b5d59a6c4c2def97ec0",
+        "seriesId": "1155218",
+        "startedAt": "2026-10-16T08:28:51.000Z",
+        "duration": 2879,
+        "radiantWin": true,
+        "radiantTeamId": "8261500",
+        "direTeamId": "9894442"
+      },
+      {
+        "id": "9047250021",
+        "sourceSha256": "c196a3b4d38c1afbf867e341bdb392309ed5994c6559be79db7f5e895906e563",
+        "seriesId": "1155218",
+        "startedAt": "2026-10-16T09:44:28.000Z",
+        "duration": 2311,
+        "radiantWin": true,
+        "radiantTeamId": "8261500",
+        "direTeamId": "9894442"
+      },
+      {
+        "id": "9048685760",
+        "sourceSha256": "ae75a6ff167d3c3510fb3ca7a09608f176a7c213b0f3499509b21a467b1edba4",
+        "seriesId": "1155632",
+        "startedAt": "2026-10-17T07:17:20.000Z",
+        "duration": 2086,
+        "radiantWin": true,
+        "radiantTeamId": "9640842",
+        "direTeamId": "5017210"
+      },
+      {
+        "id": "9048758065",
+        "sourceSha256": "f7990ac102f79ab65373bcb3c35db49d953eca5a5a6c050e2bcfe9f512f2d903",
+        "seriesId": "1155632",
+        "startedAt": "2026-10-17T08:16:00.000Z",
+        "duration": 1908,
+        "radiantWin": true,
+        "radiantTeamId": "5017210",
+        "direTeamId": "9640842"
+      },
+      {
+        "id": "9048812069",
+        "sourceSha256": "ee081571473c243aad1abc25c854700d1535d85fc90b998ac37604b01f4253ca",
+        "seriesId": "1155683",
+        "startedAt": "2026-10-17T09:11:12.000Z",
+        "duration": 3623,
+        "radiantWin": true,
+        "radiantTeamId": "5017210",
+        "direTeamId": "9640842"
+      },
+      {
+        "id": "9048581209",
+        "sourceSha256": "44df495438d95b15a4106be12e82ebc6f4b55380f783e5870318d1b24c7bedb1",
+        "seriesId": "1155611",
+        "startedAt": "2026-10-17T05:04:34.000Z",
+        "duration": 1149,
+        "radiantWin": true,
+        "radiantTeamId": "8261500",
+        "direTeamId": "9351740"
+      },
+      {
+        "id": "9048619481",
+        "sourceSha256": "a9e22b997aa51d0e4f737f00ef5123750a5e430aa1dc1b358607eab6c0750f53",
+        "seriesId": "1155611",
+        "startedAt": "2026-10-17T05:45:35.000Z",
+        "duration": 2200,
+        "radiantWin": true,
+        "radiantTeamId": "8261500",
+        "direTeamId": "9351740"
+      },
+      {
+        "id": "9049014116",
+        "sourceSha256": "6384c500a1bf66529bcfdf74f4e110a929d0ec6c0fe67559f19438daa8a2637f",
+        "seriesId": "1155759",
+        "startedAt": "2026-10-17T11:47:06.000Z",
+        "duration": 2640,
+        "radiantWin": true,
+        "radiantTeamId": "8261500",
+        "direTeamId": "5017210"
+      },
+      {
+        "id": "9049118014",
+        "sourceSha256": "911ccb4c270ce4836ada82750576f6e90c81c60ec50733a3720b0307fbb173b1",
+        "seriesId": "1155759",
+        "startedAt": "2026-10-17T12:54:27.000Z",
+        "duration": 1820,
+        "radiantWin": true,
+        "radiantTeamId": "5017210",
+        "direTeamId": "8261500"
+      },
+      {
+        "id": "9049211969",
+        "sourceSha256": "f02b9373c63834767f7e07bde7df5b326d7d68824d21f933fc469fa70d2723d3",
+        "seriesId": "1155759",
+        "startedAt": "2026-10-17T13:50:59.000Z",
+        "duration": 2279,
+        "radiantWin": true,
+        "radiantTeamId": "8261500",
+        "direTeamId": "5017210"
+      }
+    ]
   }
 ]

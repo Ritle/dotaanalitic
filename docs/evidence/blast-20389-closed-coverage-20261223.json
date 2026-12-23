@@ -1,0 +1,450 @@
+{
+  "format": "blast-20389-closed-coverage-v1",
+  "checkedAt": "2026-12-23T13:40:33.151Z",
+  "scope": "descriptive-only",
+  "leagueId": "20389",
+  "stageId": "22217",
+  "exposureSha256": "cbc5a0e10b9370627118cdc3c3eb376fdc2d8581bdd602a6666e91fe7275689c",
+  "valveSha256": "db482013b81713c55cf056d52f4af8eb2f49b246c5f76e1fe6abc22120bc77cf",
+  "previousAuditSha256": "123da57941c402f4f0f97370ea07d142edadde49bd0a82607807e15e47912ebb",
+  "bracketSha256": "cbc1382150116ad7d0312f9e47feb5aed32bccc6efdeab78f13e08ef86eb5ead",
+  "gridMaps": 30,
+  "closedMaps": 14,
+  "meetings": 6,
+  "segments": 7,
+  "outsideClosedStage": [
+    "9042686741",
+    "9042689719",
+    "9042690031",
+    "9042715735",
+    "9042722147",
+    "9042750648",
+    "9042761350",
+    "9042763667",
+    "9042845642",
+    "9044209740",
+    "9044221451",
+    "9044257134",
+    "9044264719",
+    "9044267996",
+    "9045023103",
+    "9045129838"
+  ],
+  "novusTeamId": "10233176",
+  "novusMapIds": [
+    "9046963442",
+    "9047006372"
+  ],
+  "playerMaps": {
+    "138857296": [
+      "9046963442",
+      "9047006372"
+    ],
+    "148215639": [
+      "9046963442",
+      "9047006372"
+    ],
+    "195072449": []
+  },
+  "distinctPlayers": 35,
+  "archivedIds": [
+    "9046963442",
+    "9047006372"
+  ],
+  "pendingIds": [
+    "9047054038",
+    "9047084261",
+    "9047186191",
+    "9047250021",
+    "9048685760",
+    "9048758065",
+    "9048812069",
+    "9048581209",
+    "9048619481",
+    "9049014116",
+    "9049118014",
+    "9049211969"
+  ],
+  "maps": [
+    {
+      "id": "9047054038",
+      "meeting": "1749262",
+      "series": "1155197",
+      "teams": [
+        "10252232",
+        "5017210"
+      ],
+      "startedAt": "2026-10-16T04:55:01.000Z",
+      "archived": false,
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/9047054038",
+        "fetchedAt": "2026-12-23T13:39:13.643Z",
+        "knownAt": null,
+        "payloadSha256": "614c3aae4166a3bbb31da57e2a12e58fe1bc5a5e80561bacd3f3f6c66f47c74e",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 59,
+          "day": 2981,
+          "month": null
+        }
+      },
+      "projectionSha256": "73b0c8ab11b9f53adaf1c009aa2649a71e7ff038fcf0f58b642b9f20408536f5",
+      "stratzSha256": "899c222dd3f54e54c2fb621ff80b2b4ad5ce68735d2c330072c69fe5d4d1aa93",
+      "stratzFetchedAt": "2026-12-05T16:44:07.862Z"
+    },
+    {
+      "id": "9047084261",
+      "meeting": "1749262",
+      "series": "1155197",
+      "teams": [
+        "10252232",
+        "5017210"
+      ],
+      "startedAt": "2026-10-16T05:45:00.000Z",
+      "archived": false,
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/9047084261",
+        "fetchedAt": "2026-12-23T13:39:16.068Z",
+        "knownAt": null,
+        "payloadSha256": "e15ad42c3b12b08f77048af20152ba8bcc1d8ae825272062d901fb6d34eaafdf",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 58,
+          "day": 2980,
+          "month": null
+        }
+      },
+      "projectionSha256": "b7025f03f7fe932ab7468b71707c9b007deb8830a0ab88bad42f3f5b219498ed",
+      "stratzSha256": "793e3305b5f5d42f9112f8e070cc7538a4172ac001c550c2d87b71659af025e1",
+      "stratzFetchedAt": "2026-12-05T16:44:09.020Z"
+    },
+    {
+      "id": "9047186191",
+      "meeting": "1749263",
+      "series": "1155218",
+      "teams": [
+        "8261500",
+        "9894442"
+      ],
+      "startedAt": "2026-10-16T08:28:51.000Z",
+      "archived": false,
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/9047186191",
+        "fetchedAt": "2026-12-23T13:39:18.091Z",
+        "knownAt": null,
+        "payloadSha256": "fbf75d347d12aa96aedd4e9ba26701144c76f48a60ab7b5d59a6c4c2def97ec0",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 57,
+          "day": 2979,
+          "month": null
+        }
+      },
+      "projectionSha256": "503fdc58cec8a54143eb08b4bb02c694d140c91b13adc4676ab9232ade53651d",
+      "stratzSha256": "469c10fd00467940347556595288315b54378cea90a68e228846257b44b5ee44",
+      "stratzFetchedAt": "2026-12-05T16:44:10.183Z"
+    },
+    {
+      "id": "9047250021",
+      "meeting": "1749263",
+      "series": "1155218",
+      "teams": [
+        "8261500",
+        "9894442"
+      ],
+      "startedAt": "2026-10-16T09:44:28.000Z",
+      "archived": false,
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/9047250021",
+        "fetchedAt": "2026-12-23T13:39:20.766Z",
+        "knownAt": null,
+        "payloadSha256": "c196a3b4d38c1afbf867e341bdb392309ed5994c6559be79db7f5e895906e563",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 56,
+          "day": 2978,
+          "month": null
+        }
+      },
+      "projectionSha256": "8faf90cc3821ddb497107ff957bdf15862c6ea33067d7a006ccf904d5acd392c",
+      "stratzSha256": "007af5b110b8ea9b05ed2f1c96da6553a520a93887b1934298ab199d97de276e",
+      "stratzFetchedAt": "2026-12-05T16:44:11.639Z"
+    },
+    {
+      "id": "9046963442",
+      "meeting": "1749264",
+      "series": "1155167",
+      "teams": [
+        "10233176",
+        "9351740"
+      ],
+      "startedAt": "2026-10-16T02:11:23.000Z",
+      "archived": true,
+      "openDotaSource": {
+        "provider": "opendota",
+        "endpoint": "/matches/9046963442",
+        "fetchedAt": "2026-12-23T13:14:11.439Z",
+        "payloadSha256": "fc3022312d751cfccfcf9371811c8d42ae4f2f484c7400238a7d5e2e0f039906",
+        "adapterVersion": "roster-source-audit-v1",
+        "knownAt": null
+      },
+      "projectionSha256": "398af43abed1cd341d0bcb1054135ccedd5221db025c047eb992a0693a9aa445",
+      "stratzSha256": "3815b51dd77cc7fbbac2b3679f86391a928cdbd15ef126f81454a2cc8b31ad04",
+      "stratzFetchedAt": "2026-12-05T16:44:13.037Z"
+    },
+    {
+      "id": "9047006372",
+      "meeting": "1749264",
+      "series": "1155167",
+      "teams": [
+        "10233176",
+        "9351740"
+      ],
+      "startedAt": "2026-10-16T03:22:10.000Z",
+      "archived": true,
+      "openDotaSource": {
+        "provider": "opendota",
+        "endpoint": "/matches/9047006372",
+        "fetchedAt": "2026-12-23T13:14:09.135Z",
+        "payloadSha256": "d2aa16c4d8f5b3fc9665560fa66ebd4e99c7f8db7aa2505c8fe19a9e0f37bc6c",
+        "adapterVersion": "roster-source-audit-v1",
+        "knownAt": null
+      },
+      "projectionSha256": "8fccaeb51b326528e62aadaffff9ad937fbb495eefae60724654924be1c18f63",
+      "stratzSha256": "e19a6cb505191d2e6496771860cd7619d6979a25ade82e7e594c2723c1104774",
+      "stratzFetchedAt": "2026-12-05T16:44:35.515Z"
+    },
+    {
+      "id": "9048685760",
+      "meeting": "1749265",
+      "series": "1155632",
+      "teams": [
+        "5017210",
+        "9640842"
+      ],
+      "startedAt": "2026-10-17T07:17:20.000Z",
+      "archived": false,
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/9048685760",
+        "fetchedAt": "2026-12-23T13:39:23.036Z",
+        "knownAt": null,
+        "payloadSha256": "ae75a6ff167d3c3510fb3ca7a09608f176a7c213b0f3499509b21a467b1edba4",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 55,
+          "day": 2977,
+          "month": null
+        }
+      },
+      "projectionSha256": "65200959abcdd71d846138ba41a54dcb7b84ce9b7ed883f1d96036eec73faf2a",
+      "stratzSha256": "66f57c35fe6fdd58d1d75db6d2a90ee9ea745afc0f325f1c3be87fb358d50230",
+      "stratzFetchedAt": "2026-12-05T16:44:36.736Z"
+    },
+    {
+      "id": "9048758065",
+      "meeting": "1749265",
+      "series": "1155632",
+      "teams": [
+        "5017210",
+        "9640842"
+      ],
+      "startedAt": "2026-10-17T08:16:00.000Z",
+      "archived": false,
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/9048758065",
+        "fetchedAt": "2026-12-23T13:39:25.180Z",
+        "knownAt": null,
+        "payloadSha256": "f7990ac102f79ab65373bcb3c35db49d953eca5a5a6c050e2bcfe9f512f2d903",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 54,
+          "day": 2976,
+          "month": null
+        }
+      },
+      "projectionSha256": "793819a51545b6e471fcec43776c298e81367d06efe9fbdcf873eb9e2acfe95b",
+      "stratzSha256": "7e333c2cc6173d4260bfed5d01a91ddd81bf4667b1e973989aa464158fbcae8e",
+      "stratzFetchedAt": "2026-12-05T16:44:38.069Z"
+    },
+    {
+      "id": "9048812069",
+      "meeting": "1749265",
+      "series": "1155683",
+      "teams": [
+        "5017210",
+        "9640842"
+      ],
+      "startedAt": "2026-10-17T09:11:12.000Z",
+      "archived": false,
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/9048812069",
+        "fetchedAt": "2026-12-23T13:39:27.863Z",
+        "knownAt": null,
+        "payloadSha256": "ee081571473c243aad1abc25c854700d1535d85fc90b998ac37604b01f4253ca",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 53,
+          "day": 2975,
+          "month": null
+        }
+      },
+      "projectionSha256": "d15a7fb61c9397d545bfbe892eebaa6f3f7553c23730c07b3072b90e465aa25b",
+      "stratzSha256": "f7dcb63fbfa650b7bea2f90fb7d14ac447056484b9eb930a24c753e026355f0f",
+      "stratzFetchedAt": "2026-12-05T16:44:39.308Z"
+    },
+    {
+      "id": "9048581209",
+      "meeting": "1749266",
+      "series": "1155611",
+      "teams": [
+        "8261500",
+        "9351740"
+      ],
+      "startedAt": "2026-10-17T05:04:34.000Z",
+      "archived": false,
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/9048581209",
+        "fetchedAt": "2026-12-23T13:39:29.960Z",
+        "knownAt": null,
+        "payloadSha256": "44df495438d95b15a4106be12e82ebc6f4b55380f783e5870318d1b24c7bedb1",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 52,
+          "day": 2974,
+          "month": null
+        }
+      },
+      "projectionSha256": "7f8c35b83bdcfd20416e6c541df361b26ba1e117a9bc368898f67f3c0f91745e",
+      "stratzSha256": "f8eeea438d2488a39ff3522f5484e9296114aa6a8dc8dd586df71394b5fe83c0",
+      "stratzFetchedAt": "2026-12-05T16:44:40.571Z"
+    },
+    {
+      "id": "9048619481",
+      "meeting": "1749266",
+      "series": "1155611",
+      "teams": [
+        "8261500",
+        "9351740"
+      ],
+      "startedAt": "2026-10-17T05:45:35.000Z",
+      "archived": false,
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/9048619481",
+        "fetchedAt": "2026-12-23T13:39:32.018Z",
+        "knownAt": null,
+        "payloadSha256": "a9e22b997aa51d0e4f737f00ef5123750a5e430aa1dc1b358607eab6c0750f53",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 51,
+          "day": 2973,
+          "month": null
+        }
+      },
+      "projectionSha256": "f9e05d400f97be3df6ab029498040038b4d103fa931031924b91acc3c6e77175",
+      "stratzSha256": "5e0ae264f821d8fde6e9350855529b8138cb9c33cd5ee90b185f0a3b66259f7d",
+      "stratzFetchedAt": "2026-12-05T16:44:42.068Z"
+    },
+    {
+      "id": "9049014116",
+      "meeting": "1749267",
+      "series": "1155759",
+      "teams": [
+        "5017210",
+        "8261500"
+      ],
+      "startedAt": "2026-10-17T11:47:06.000Z",
+      "archived": false,
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/9049014116",
+        "fetchedAt": "2026-12-23T13:39:34.432Z",
+        "knownAt": null,
+        "payloadSha256": "6384c500a1bf66529bcfdf74f4e110a929d0ec6c0fe67559f19438daa8a2637f",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 50,
+          "day": 2972,
+          "month": null
+        }
+      },
+      "projectionSha256": "81683ec036619f7464e8a298ec72aeeadcebe27f769049d7a93fba03c013bb1b",
+      "stratzSha256": "e357b0ddf1d1ba0fc3bd24557b764de854bfb9a3fa880cfdf7b526b8ca7b87e6",
+      "stratzFetchedAt": "2026-12-05T16:44:43.601Z"
+    },
+    {
+      "id": "9049118014",
+      "meeting": "1749267",
+      "series": "1155759",
+      "teams": [
+        "5017210",
+        "8261500"
+      ],
+      "startedAt": "2026-10-17T12:54:27.000Z",
+      "archived": false,
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/9049118014",
+        "fetchedAt": "2026-12-23T13:39:36.508Z",
+        "knownAt": null,
+        "payloadSha256": "911ccb4c270ce4836ada82750576f6e90c81c60ec50733a3720b0307fbb173b1",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 49,
+          "day": 2971,
+          "month": null
+        }
+      },
+      "projectionSha256": "13f93e3e03aa499f03f327fb2599640fc1db3decf35cc1e412cb5a3a825ed611",
+      "stratzSha256": "9a88348ac46712e5533662c9bb21146716b8d1aa3608edef366fa9347b0c1bb5",
+      "stratzFetchedAt": "2026-12-05T16:44:44.887Z"
+    },
+    {
+      "id": "9049211969",
+      "meeting": "1749267",
+      "series": "1155759",
+      "teams": [
+        "5017210",
+        "8261500"
+      ],
+      "startedAt": "2026-10-17T13:50:59.000Z",
+      "archived": false,
+      "openDotaSource": {
+        "provider": "opendota",
+        "adapterVersion": "opendota-provider-v2",
+        "endpoint": "/matches/9049211969",
+        "fetchedAt": "2026-12-23T13:39:38.676Z",
+        "knownAt": null,
+        "payloadSha256": "f02b9373c63834767f7e07bde7df5b326d7d68824d21f933fc469fa70d2723d3",
+        "attempts": 1,
+        "rateLimitRemaining": {
+          "minute": 48,
+          "day": 2970,
+          "month": null
+        }
+      },
+      "projectionSha256": "ed55c3e706dcd808919d4c22e790580f422d3bd0960b5b43f008e1e91a3a530e",
+      "stratzSha256": "8710efd66fc4c0de9cf72a667036a18cc48a5786ade802d71091582821ce9f19",
+      "stratzFetchedAt": "2026-12-05T16:44:46.391Z"
+    }
+  ]
+}

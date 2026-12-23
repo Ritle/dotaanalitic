@@ -1,10 +1,43 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import decisions from './reviewed-qualifiers.json' with {type:'json'};
 import {digest} from './store.mjs';
 import {matchQualifierDecision,qualifierAdmission} from './reviewed-qualifiers.mjs';
 import {policy} from './feed.mjs';
 
 const now='2026-01-03T00:00:00.000Z';
+test('BLAST admissions preserve the original receipt and cover exactly the verified closed stage',async()=>{
+ const evidence=name=>readFile(new URL('../../../docs/evidence/'+name+'.json',import.meta.url));
+ const deployment=JSON.parse(await evidence('blast-20389-vps-deployment-20261223'));
+ const coverage=await evidence('blast-20389-closed-coverage-20261223');
+ const report=JSON.parse(coverage);
+ const bracket=await evidence('blast-ix-china-qualifier-brackets');
+ const prior=await evidence('blast-ix-china-player-history');
+ assert.equal(report.bracketSha256,digest(bracket));
+ assert.equal(report.previousAuditSha256,digest(prior));
+ assert.equal(report.exposureSha256,deployment.exposureSha256);
+ const original=decisions.find(r=>digest(JSON.stringify(r))===deployment.first.qualifierReview);
+ const additional=decisions.find(r=>r.reviewSha256===digest(coverage));
+ assert(original&&additional);
+ assert.deepEqual(original.maps.map(m=>m.id),report.archivedIds);
+ assert.deepEqual(additional.maps.map(m=>m.id),report.pendingIds);
+ const stage=JSON.parse(bracket).leagues.find(l=>String(l.leagueId)===report.leagueId);
+ const closed=stage.meetings.flatMap(x=>x.nativeMaps).sort();
+ const maps=[...original.maps,...additional.maps];
+ assert.deepEqual(maps.map(m=>m.id).sort(),closed);
+ assert.equal(new Set(closed).size,closed.length);
+ const previous=JSON.parse(prior);
+ for(const m of maps){
+  const row=report.maps.find(x=>x.id===m.id);
+  const source=previous.maps.find(x=>x.id===m.id);
+  assert.equal(row.openDotaSource.payloadSha256,m.sourceSha256);
+  assert.equal(row.stratzSha256,source.stratzSha256);
+  assert.equal(m.seriesId,source.series);
+  assert.deepEqual([m.radiantTeamId,m.direTeamId].sort(),row.teams);
+ }
+});
+
 function fixture(){
  const rawBody=JSON.stringify({match_id:9001,leagueid:2,series_id:3,start_time:1767225600,duration:60,
   radiant_win:true,radiant_team_id:11,dire_team_id:12});
