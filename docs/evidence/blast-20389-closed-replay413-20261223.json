@@ -1,0 +1,81 @@
+{
+  "format": "blast-20389-replay413-observations-v1",
+  "checkedAt": "2026-12-23T13:54:04.581Z",
+  "source": "OpenDota replay_url",
+  "host": "replay413.dota2.com.cn",
+  "scope": "descriptive-only",
+  "method": "VPS readReplayHeader, Range bytes=0-524287, redirects disabled",
+  "storedInPatchQueue": false,
+  "observations": [
+    {
+      "matchId": "9046963442",
+      "packetSha256": "935ee3ed0c67b06919318d98babc0fb9d2a12a2d57d482a55b996e92f40bd12f",
+      "sourceSha256": "fc3022312d751cfccfcf9371811c8d42ae4f2f484c7400238a7d5e2e0f039906",
+      "locatorSha256": "0e5d33741642dad4d57bc5bac45f25485412ae6fda6d9c07e173877884d54e52",
+      "requestStartedAt": "2026-12-23T13:52:35.356Z",
+      "requestFinishedAt": null,
+      "serverVersion": 6962,
+      "headerSha256": "8b539fc42ec9a26cc74994ad3365c9c6887c69d8e92c9ba38de4738c3053dc22"
+    },
+    {
+      "matchId": "9047006372",
+      "packetSha256": "935ee3ed0c67b06919318d98babc0fb9d2a12a2d57d482a55b996e92f40bd12f",
+      "sourceSha256": "d2aa16c4d8f5b3fc9665560fa66ebd4e99c7f8db7aa2505c8fe19a9e0f37bc6c",
+      "locatorSha256": "f2753433c412eef7ca103ef5c6fc03f180453002f7105cca2f77272dcb1ea9b8",
+      "requestStartedAt": "2026-12-23T13:52:40.408Z",
+      "requestFinishedAt": null,
+      "serverVersion": 6962,
+      "headerSha256": "238551ba09578fa414c4b18bb045718d33f03d4ea7041dfffe2aca15ccd439f9"
+    },
+    {
+      "matchId": "9047054038",
+      "packetSha256": "5bb3b05c43d00b7e62751de83316ea48edfbd7822c20a271e4651790d86a5c92",
+      "sourceSha256": "614c3aae4166a3bbb31da57e2a12e58fe1bc5a5e80561bacd3f3f6c66f47c74e",
+      "locatorSha256": "1db84712f729b0c5b8ab90a82e53caea0a65f33a76e9113f8840b59e783b66b4",
+      "requestStartedAt": "2026-12-23T13:53:06.736Z",
+      "requestFinishedAt": "2026-12-23T13:53:08.557Z",
+      "serverVersion": 6962,
+      "headerSha256": "580be418521028025b26d32ddc688ebb0f39c7a6762948e903f8bf012a017336"
+    },
+    {
+      "matchId": "9047084261",
+      "packetSha256": "5bb3b05c43d00b7e62751de83316ea48edfbd7822c20a271e4651790d86a5c92",
+      "sourceSha256": "e15ad42c3b12b08f77048af20152ba8bcc1d8ae825272062d901fb6d34eaafdf",
+      "locatorSha256": "4072325a31a3e1315bec9095f0f84a72b2aee90c9666e080eef9523955387c18",
+      "requestStartedAt": "2026-12-23T13:53:11.067Z",
+      "requestFinishedAt": "2026-12-23T13:53:11.446Z",
+      "serverVersion": 6962,
+      "headerSha256": "ca43939f527386a06a588169568b1c30c9165ca98589d65eca0a1035712f9005"
+    },
+    {
+      "matchId": "9048685760",
+      "packetSha256": "5bb3b05c43d00b7e62751de83316ea48edfbd7822c20a271e4651790d86a5c92",
+      "sourceSha256": "ae75a6ff167d3c3510fb3ca7a09608f176a7c213b0f3499509b21a467b1edba4",
+      "locatorSha256": "630461ff32cf5828b1305b6eaa7ba91f3bf78612800628bde37e2de8d7dc3d42",
+      "requestStartedAt": "2026-12-23T13:53:13.965Z",
+      "requestFinishedAt": "2026-12-23T13:53:14.281Z",
+      "serverVersion": 6962,
+      "headerSha256": "ed1c5ad293f5064d9d58c39f287234d496ddce1729d05bfef4d0508d18f4d7e4"
+    },
+    {
+      "matchId": "9048758065",
+      "packetSha256": "5bb3b05c43d00b7e62751de83316ea48edfbd7822c20a271e4651790d86a5c92",
+      "sourceSha256": "f7990ac102f79ab65373bcb3c35db49d953eca5a5a6c050e2bcfe9f512f2d903",
+      "locatorSha256": "c3f1ee7b55f78351b8e5f5ee9938c64dab826cdb87697627030557c6a4022c57",
+      "requestStartedAt": "2026-12-23T13:53:16.791Z",
+      "requestFinishedAt": "2026-12-23T13:53:17.843Z",
+      "serverVersion": 6962,
+      "headerSha256": "41a03b476650216e9d760cb85ff8d8ff50afd5b9e37b0e3cb3d0a57e6ac4ecf6"
+    },
+    {
+      "matchId": "9048812069",
+      "packetSha256": "5bb3b05c43d00b7e62751de83316ea48edfbd7822c20a271e4651790d86a5c92",
+      "sourceSha256": "ee081571473c243aad1abc25c854700d1535d85fc90b998ac37604b01f4253ca",
+      "locatorSha256": "6b6efdf6bd67cc9bf0274a33c0d2d7133da5ab410ca086b90032e5f9a0f3d4f6",
+      "requestStartedAt": "2026-12-23T13:53:20.357Z",
+      "requestFinishedAt": "2026-12-23T13:53:20.710Z",
+      "serverVersion": 6962,
+      "headerSha256": "1c24543f5fe9bd3ebb827fb8d09a37044f18ac121180f46aa240626bb71393ce"
+    }
+  ]
+}
