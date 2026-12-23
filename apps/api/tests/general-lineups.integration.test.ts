@@ -114,6 +114,7 @@ test('two owner APIs share revisions and recover a lost acknowledgement without 
   expect((await save(submission)).statusCode).toBe(503);
   const retry=await save(submission);
   expect(retry.statusCode,retry.body).toBe(200);
+  expect(retry.headers['x-lineup-role-revision']).toBeUndefined();
   expect((await save(submission)).json().revision).toBe(team.revision+1);
   expect((await a.get(inbox)).json()).toMatchObject({issues:[],pendingChecks:1});
   await sql`INSERT INTO preparation_authority.worker_results(stage,receipt_id,provider_team_id,status,reasons)
@@ -157,10 +158,15 @@ test('two owner APIs share revisions and recover a lost acknowledgement without 
   expect(current.confirmedRoles).toEqual(firstWrite.lineup.map(p=>({...p,rolePos:6-p.rolePos})));
   const next=await stageRequest();
   expect(next.expectedRoleRevision).toBeGreaterThan(0);
+  expect(scoped.headers['x-lineup-role-revision']).toBe(String(next.expectedRoleRevision));
   expect((await save({...next,expectedRoleRevision:0})).statusCode).toBe(409);
   expect((await save({...next,saveScope:'general'})).statusCode).toBe(409);
   const edited=await save({...next,roles:submission.roles});
   expect(edited.statusCode,edited.body).toBe(200);
+  expect(Number(edited.headers['x-lineup-role-revision'])).toBeGreaterThan(next.expectedRoleRevision);
+  const replay=await save(stage);
+  expect(replay.statusCode,replay.body).toBe(200);
+  expect(replay.headers['x-lineup-role-revision']).toBe(scoped.headers['x-lineup-role-revision']);
   const owner=(await sql<{id:string}>`SELECT id FROM app_users WHERE account_role='owner'`.execute(first.db)).rows[0]!.id;
   const repo=new RosterCatalogueRepository(first.db);
   expect(await repo.latest(owner,'74001','71002')).toBeNull();
@@ -168,7 +174,8 @@ test('two owner APIs share revisions and recover a lost acknowledgement without 
   expect((await repo.latest(owner,'74001','71001'))?.revision).toBe(scoped.json().revision+1);
   const items=await collect(first.db);
   expect(items).toEqual(expect.arrayContaining([expect.objectContaining({tournamentId:'71001',
-   bindingRevision:edited.json().revision,lineup:expect.objectContaining({tournamentId:'71001'})})]));
+   bindingRevision:edited.json().revision,roleRevision:Number(edited.headers['x-lineup-role-revision']),
+   lineup:expect.objectContaining({tournamentId:'71001'})})]));
   expect((await a.get(urlA)).json().current.lineup).toEqual(firstWrite.lineup);
   expect((await b.get(urlB)).json().shared.revision).toBe(7);
 

@@ -100,6 +100,14 @@ export class RosterCatalogueService{
    return rows.some(r=>r.tournamentId===scope.tournamentId&&r.providerTeamId===scope.teamId&&!r.failure)
      ?this.upcoming.cachedPreparationTournament(scope.tournamentId):null;
  }
+ async savedStageRoleRevision(owner:string,requestId:string,binding:RosterCatalogueBinding){
+   // A retry can arrive after a later edit. Only the original immutable write identifies these roles.
+   const scope={tournamentId:binding.source.tournamentId,providerTeamId:binding.providerTeamId,bindingRevision:binding.revision};
+   const {rows}=await sql<{revision:number}>`SELECT revision FROM owner_lineup_templates
+     WHERE owner_user_id=${owner}::uuid AND team_id=${binding.teamId}::bigint AND request_id=${requestId}::uuid
+       AND request->'scope'=${JSON.stringify(scope)}::jsonb`.execute(this.db);
+   return rows[0]?.revision;
+ }
  async openInboxTeam(owner:string,scope:TournamentTeam){
    let roster=await this.tournamentSource(scope);
    if(!roster)throw new RosterCatalogueError('source_unavailable');

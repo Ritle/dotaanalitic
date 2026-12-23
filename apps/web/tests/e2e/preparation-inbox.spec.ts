@@ -2,7 +2,7 @@ import {test,expect,type Page} from '@playwright/test';
 import {randomUUID} from 'node:crypto';
 
 const now='2026-12-21T19:00:00.000Z',sha='a'.repeat(64);
-async function synthetic(page:Page,owner=true,extra:Record<string,unknown>={},stage=false){
+async function synthetic(page:Page,owner=true,extra:Record<string,unknown>={},stage=false,roleHeader='9'){
  await page.route('**/health',r=>r.fulfill({json:{status:'ok'}}));
  const players=Array.from({length:6},(_,i)=>({providerPlayerId:String(10+i),name:'Player '+i,linkToken:sha,status:'linked',
    ...(stage&&i===0?{stageConfirmation:{tournamentId:'71',checkedAt:now,proofSha256:sha,mapIds:['9001','9002'],days:2}}:{}),
@@ -33,7 +33,8 @@ async function synthetic(page:Page,owner=true,extra:Record<string,unknown>={},st
     return route.fulfill({status:503,json:{}});
    }
    expect(req.postData()).toBe(previous);
-   return route.fulfill({json:{providerTeamId:'75',teamId:'5',teamName:'Synthetic Five',revision:1,recordedAt:now,
+   return route.fulfill({headers:stage&&roleHeader?{'x-lineup-role-revision':roleHeader}:{},
+    json:{providerTeamId:'75',teamId:'5',teamName:'Synthetic Five',revision:1,recordedAt:now,
     players:body.catalogue.players.map((p:object,i:number)=>({...p,name:'Player '+i,playerId:String(100+i),proMaps:0,identityStatus:'verified'})),
     usable:true,source:{...(stage?{tournamentId:'71'}:{}),provider:'local',fetchedAt:now,rosterFetchedAt:now,rosterSha256:sha,payloadSha256:sha}}});
   }
@@ -44,6 +45,14 @@ async function synthetic(page:Page,owner=true,extra:Record<string,unknown>={},st
 
 for(const stage of [false,true])test('choose five, swap roles and retry the same save for '+(stage?'one stage':'future matches'),async({page})=>{
  const calls=await synthetic(page,true,{generalRoleRevision:3},stage);
+ const item={teamId:'5',providerTeamId:'75',tournamentId:'71',bindingRevision:1,roleRevision:9,state:'full'};
+ let snapshot:unknown={state:'pending',verifiedAt:null,items:[]};
+ let polls=0;
+ await page.route('**/api/v1/lineup-sync',route=>{
+  polls++;
+  return route.fulfill({json:snapshot});
+ });
+ if(stage)await page.clock.install({time:new Date(now)});
  await page.goto('/preparation');
  await expect(page.getByRole('heading',{name:'Synthetic Five'})).toHaveCount(1);
  await expect(page.getByRole('button',{name:'Проверить'})).toHaveCount(2);
@@ -71,10 +80,58 @@ for(const stage of [false,true])test('choose five, swap roles and retry the same
  await page.getByRole('checkbox',{name:'Player 5'}).uncheck();
  await save.click();
  await expect(page.getByRole('alert')).toContainText('Сохранение не подтверждено');
+ expect(polls).toBe(0);
  await save.click();
  await expect(page.getByText(stage?'Пятёрка и роли сохранены только для этого этапа.':'Пятёрка и роли сохранены.',{exact:false})).toBeVisible();
  await expect(page.getByRole('heading',{name:'Synthetic Five'})).toHaveCount(0);
  await expect(page.getByText(/ожидают проверки 2/)).toBeVisible();
+ const panel=page.getByRole('region',{name:'Передача составов на VPS'});
+ if(!stage){
+  await expect(panel).toHaveCount(0);
+  expect(polls).toBe(0);
+  return;
+ }
+ await expect(panel).toContainText('Synthetic Five · Event 71');
+ await expect(panel).toContainText('Состав №1 · Роли №9');
+ await expect(panel).toContainText('Ожидаем подтверждения VPS');
+ const update=async(data:unknown,expected:string)=>{
+  snapshot=data;
+  await page.clock.fastForward(3100);
+  await expect(panel).toContainText(expected);
+ };
+ const synced={state:'synced',verifiedAt:now,items:[item]};
+ await update({...synced,items:[{...item,tournamentId:'72'},{...item,teamId:'6'},{...item,providerTeamId:'78'}]},
+  'ещё нет подтверждённой передачи');
+ await update({...synced,items:[{...item,roleRevision:8}]},'Редакции различаются');
+ await update({...synced,state:'conflict'},'Конфликт при синхронизации');
+ await update({...synced,state:'retry'},'повторится автоматически');
+ await update({...synced,items:[{...item,bindingRevision:2}]},'более новая версия');
+ await update({...synced,items:[{...item,state:'accounts'}]},'Подтвердите роли');
+ await update({...synced,verifiedAt:null},'Ожидаем подтверждения VPS');
+ await update(synced,'Передано в реестр VPS');
+ await page.getByRole('button',{name:'Обновить список'}).click();
+ await expect(panel).toContainText('Передано в реестр VPS');
+ await panel.getByRole('button',{name:/Скрыть статус/}).click();
+ await expect(panel).toHaveCount(0);
+ const stopped=polls;
+ await page.clock.fastForward(12000);
+ expect(polls).toBe(stopped);
+});
+test('a missing role revision never confirms stage delivery',async({page})=>{
+ const calls=await synthetic(page,true,{},true,'');
+ await page.goto('/preparation');
+ await page.getByRole('button',{name:'Проверить'}).first().click();
+ for(let i=0;i<5;i++){
+  await page.getByRole('checkbox',{name:'Player '+i}).check();
+  await page.getByRole('combobox',{name:'Роль Player '+i}).selectOption(String(i+1));
+ }
+ await page.getByRole('combobox',{name:'Роль Player 0'}).selectOption('2');
+ const save=page.getByRole('button',{name:'Сохранить пятёрку и роли'});
+ await save.click();
+ await expect(page.getByRole('alert')).toContainText('Сохранение не подтверждено');
+ await save.click();
+ await expect(page.getByText(/Не удалось сверить версию ролей/)).toBeVisible();
+ expect(calls.some(path=>path.endsWith('/lineup-sync'))).toBe(false);
 });
 test('a saved stage decision can only be edited within the stage',async({page})=>{
  await synthetic(page,true,{roleRevision:2});

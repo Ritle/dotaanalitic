@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import {computed,onBeforeUnmount,onMounted,ref} from 'vue';
 import {useQueryClient} from '@tanstack/vue-query';
+import type {RosterCatalogueBinding} from '@dota/contracts';
 import {InboxSchema,InboxEditorSchema} from '../../../api/src/modules/upcoming/inbox-contract';
 import {accountAccess,ownerAuth} from '../auth';
 import {readCatalog,dateLabel} from '../catalog';
 import TournamentTeamReview from '../components/TournamentTeamReview.vue';
+import LineupSyncStatus from '../components/LineupSyncStatus.vue';
 
 type Inbox=ReturnType<typeof InboxSchema.parse>;
 type Issue=Inbox['issues'][number];
@@ -13,6 +15,10 @@ const query=useQueryClient();
 const inbox=ref<Inbox>(),active=ref<Issue>(),editor=ref<ReturnType<typeof InboxEditorSchema.parse>>();
 const loading=ref(false),opening=ref(false),saving=ref(false),error=ref(''),notice=ref(''),editError=ref('');
 const search=ref(''),reason=ref('');
+type Delivery={key:string;name:string;label:string;teamId:string;providerTeamId:string;tournamentId:string;
+ bindingRevision:number;roleRevision?:number};
+const deliveries=ref<Delivery[]>([]);
+function dismiss(key:string){deliveries.value=deliveries.value.filter(row=>row.key!==key);}
 const filters=computed(()=>{
  const counts=new Map<string,number>();
  for(const issue of inbox.value?.issues??[])for(const label of new Set(issue.reasons.map(reasonLabel)))
@@ -75,7 +81,16 @@ async function open(issue:Issue){
  }catch(e){if(!signal.aborted)editError.value=e instanceof Error?e.message:'Не удалось получить заявку.';}
  finally{if(!signal.aborted)opening.value=false;}
 }
-async function saved(scope:'stage'|'general'){
+async function saved(scope:'stage'|'general',binding:RosterCatalogueBinding,roleRevision?:number){
+ const issue=active.value;
+ if(scope==='stage'&&issue){
+  const {providerTeamId,tournamentId,label}=issue;
+  const key=tournamentId+':'+providerTeamId;
+  dismiss(key);
+  deliveries.value.unshift({key,label,name:editor.value?.name??issue.name??binding.teamName,
+   teamId:binding.teamId,providerTeamId,tournamentId,bindingRevision:binding.revision,
+   roleRevision:binding.source.tournamentId===tournamentId&&binding.providerTeamId===providerTeamId?roleRevision:undefined});
+ }
  notice.value=scope==='stage'?'Пятёрка и роли сохранены только для этого этапа. Общий состав не изменён.'
   :'Пятёрка и роли сохранены. Сервер повторно проверит заявки в следующем цикле.';
  close();
@@ -95,6 +110,23 @@ async function saved(scope:'stage'|'general'){
     <button :disabled="loading||!!active" @click="load">Обновить список</button>
    </div>
    <p v-if="notice" role="status" class="success">{{notice}}</p>
+   <section v-if="deliveries.length" class="deliveries" aria-label="Передача составов на VPS">
+    <h3>Передача составов на VPS</h3>
+    <p class="hint">После передачи в реестр сервер отдельно проверяет готовность заявки.</p>
+    <div v-for="row in deliveries" :key="row.key" class="summary">
+     <div>
+      <strong>{{row.name}} · {{row.label}}</strong>
+      <span class="hint"> · Этап {{row.tournamentId}} · Состав №{{row.bindingRevision}}<template v-if="row.roleRevision"> · Роли №{{row.roleRevision}}</template></span>
+      <LineupSyncStatus v-if="row.roleRevision" :team-id="row.teamId" :provider-team-id="row.providerTeamId"
+       :tournament-id="row.tournamentId" :binding-revision="row.bindingRevision" :role-revision="row.roleRevision"/>
+      <p v-else class="warning" role="status">Не удалось сверить версию ролей. Проверьте передачу на странице турнира.</p>
+     </div>
+     <div class="summary">
+      <RouterLink :to="'/tournament-rosters/'+row.tournamentId">Открыть турнир</RouterLink>
+      <button type="button" :aria-label="'Скрыть статус передачи '+row.name+' · '+row.label" @click="dismiss(row.key)">Скрыть</button>
+     </div>
+    </div>
+   </section>
    <p v-if="loading" role="status">Получаем проверки с VPS…</p>
    <p v-if="error" role="alert">{{error}}</p>
    <template v-if="inbox">
@@ -144,6 +176,8 @@ h2,h3{margin:0}
 .issue{padding-block:var(--space-2)}
 .issue strong{color:var(--color-warning)}
 .editor{width:100%;min-width:0}
+.deliveries{background:var(--color-elevated);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:var(--space-4);margin-block:var(--space-3)}
+.deliveries>.summary{border-top:1px solid var(--color-border);padding-top:var(--space-3);overflow-wrap:anywhere}
 .editor>a{display:inline-block;margin-top:var(--space-3)}
 .success{color:var(--color-success)}
 </style>

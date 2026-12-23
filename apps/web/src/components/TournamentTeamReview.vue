@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {computed,ref,onBeforeUnmount,onMounted,nextTick,watch} from 'vue';
-import {RosterCatalogueBindingSchema,type RosterCatalogueCandidate,type RecentFive} from '@dota/contracts';
+import {RosterCatalogueBindingSchema,type RosterCatalogueBinding,type RosterCatalogueCandidate,type RecentFive} from '@dota/contracts';
 import type {TournamentTeamRolesPreparation} from '../../../api/src/modules/catalog/lineup-templates-contract';
 import {roleName} from '../role-suggestions';
 import RosterCataloguePicker from './RosterCataloguePicker.vue';
@@ -14,7 +14,7 @@ import {AccountEvidenceSchema,type AccountEvidence,type AccountReviewTarget} fro
 
 const props=defineProps<{team:TournamentTeamRolesPreparation;path:string;name:string|null;combined?:boolean}>();
 type SaveScope='stage'|'general';
-const emit=defineEmits<{saved:[scope:SaveScope];reload:[];saving:[value:boolean]}>();
+const emit=defineEmits<{saved:[scope:SaveScope,binding:RosterCatalogueBinding,roleRevision?:number];reload:[];saving:[value:boolean]}>();
 const players=props.team.players;
 const scopedDecision=Boolean(props.team.binding?.source.tournamentId||props.team.roleRevision);
 const saveScope=ref<SaveScope>(props.combined&&(scopedDecision||players.some(p=>p.stageConfirmation))?'stage':'general');
@@ -151,7 +151,16 @@ async function save(){
  if(lastBody!==body){lastBody=body;requestId=crypto.randomUUID();}
  saving.value=true;emit('saving',true);error.value='';
  const payload=props.combined?{...JSON.parse(body),catalogue:{...catalogue,requestId}}:{...catalogue,requestId};
- try{await readCatalog(props.path+(props.combined?'/save-five':'/apply'),RosterCatalogueBindingSchema,controller.signal,{method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(payload)});emit('saved',saveScope.value);}
+ try{
+  let roleRevision:number|undefined;
+  const binding=await readCatalog(props.path+(props.combined?'/save-five':'/apply'),RosterCatalogueBindingSchema,controller.signal,
+   {method:'POST',headers:{'content-type':'application/json','x-csrf-token':ownerAuth.value?.csrfToken??''},body:JSON.stringify(payload)},
+   headers=>{
+    const raw=headers.get('x-lineup-role-revision');
+    if(raw&&/^[1-9]\d*$/.test(raw)&&Number.isSafeInteger(Number(raw)))roleRevision=Number(raw);
+   });
+  emit('saved',saveScope.value,binding,roleRevision);
+ }
  catch(e){error.value=e instanceof Error?e.message:'Не удалось сохранить пятёрку.';conflict.value=e instanceof CatalogRequestError&&e.status===409;}
  finally{saving.value=false;emit('saving',false);}
 }

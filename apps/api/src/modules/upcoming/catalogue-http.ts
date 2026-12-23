@@ -39,7 +39,12 @@ export function registerRosterCatalogue(app:FastifyInstance,service:RosterCatalo
     if(action==='save-five'&&typeof scope!=='string'){
      const {catalogue,...review}=CombinedReviewSchema.parse(req.body);
      if(catalogue.providerTeamId!==scope.teamId)throw new RosterCatalogueError('invalid');
-     return await service.apply(owner,scope,{...catalogue,review:{...review,tournamentId:id}});
+     const binding=await service.apply(owner,scope,{...catalogue,review:{...review,tournamentId:id}});
+     if(review.saveScope==='stage'){
+      const revision=await service.savedStageRoleRevision(owner,catalogue.requestId,binding);
+      if(revision)reply.header('X-Lineup-Role-Revision',String(revision));
+     }
+     return binding;
     }
     if(action==='apply-archived-organization'&&typeof scope!=='string'){
      const body=ApplyStageOrganizationSchema.omit({rosterSha256:true}).parse(req.body);

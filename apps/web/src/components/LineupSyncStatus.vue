@@ -30,19 +30,22 @@ const message=computed(()=>{
   if(!data)return 'Проверяем передачу на VPS…';
   if(data.state==='disabled')return 'Автоотправка на VPS на этом ПК отключена.';
   if(data.state==='retry')return 'Сохранено локально. Отправка на VPS повторится автоматически.';
-  if(data.state==='conflict')return 'Версии расходятся. Сверьте составы на ПК и VPS.';
-  if(data.state!=='synced')return 'Ожидаем подтверждения VPS…';
+  if(data.state==='conflict')return 'Конфликт при синхронизации. Сверьте составы на ПК и VPS.';
+  if(data.state!=='synced'||!data.verifiedAt)return 'Ожидаем подтверждения VPS…';
   const matches=data.items.filter(i=>i.teamId===props.teamId&&i.tournamentId===props.tournamentId&&
     (!props.providerTeamId||props.providerTeamId===i.providerTeamId));
   const item=matches[0];
   if(!item||matches.length!==1)return props.tournamentId?'Для этой заявки ещё нет подтверждённой передачи в реестр VPS.':'Для отправки нужна однозначная привязка команды и игроков.';
+  if((props.bindingRevision&&item.bindingRevision&&item.bindingRevision>props.bindingRevision)||
+     (props.roleRevision&&item.roleRevision>props.roleRevision))
+    return 'В реестре уже есть более новая версия. Проверьте актуальные состав и роли.';
   if((props.roleRevision&&item.roleRevision!==props.roleRevision)||(props.bindingRevision&&item.bindingRevision!==props.bindingRevision))
     return 'Редакции различаются. Ожидаем обновления…';
   if(item.state==='unverified')return 'Проверьте аккаунты игроков. Пятёрка не отправлена.';
   if(item.state==='roles')return 'Шаблон ролей передан в реестр VPS отдельно от заявок.';
   if(item.state==='separate')return 'Состав и роли для другой пятёрки переданы в реестр VPS раздельно.';
   if(item.state==='accounts')return 'Аккаунты переданы в реестр VPS. Подтвердите роли этой пятёрки.';
-  return 'Передано в реестр VPS'+(data.verifiedAt?' · '+dateLabel(data.verifiedAt):'');
+  return 'Передано в реестр VPS · '+dateLabel(data.verifiedAt);
 });
 </script>
 <template><p v-if="owner" class="hint" role="status">{{message}}</p></template>

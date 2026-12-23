@@ -1,5 +1,23 @@
 # API контракт MVP — `/api/v1`
 
+## S2-01 · Передача решения по заявке
+
+Владелец отправляет `POST /upcoming/tournaments/{stage}/teams/{team}/catalogue/save-five`
+с CSRF и полями `catalogue`, `roles`, `expectedRoleRevision`, `saveScope`.
+По умолчанию действует `general`. В режиме `stage` этап задаёт URL.
+JSON ответа сохраняет формат `RosterCatalogueBindingSchema`. Поле `revision`
+обозначает версию пятёрки. Заголовок `X-Lineup-Role-Revision` для решения
+этапа содержит положительный номер версии ролей из того же запроса.
+При повторе с тем же UUID и тем же телом обе версии относятся к исходному
+сохранению. Если заголовок отсутствует, клиент не подтверждает доставку.
+
+Доступный владельцу `GET /lineup-sync` возвращает состояние отправителя
+на этом ПК. Для [подтверждения передачи](AUTOMATIC_UPCOMING_PREPARATION.md#статус-передачи-составов-на-vps)
+нужны `state=synced`, `verifiedAt` и одна строка `items` с `state=full` для
+тех же `teamId`, `providerTeamId`, `tournamentId`, `bindingRevision` и
+`roleRevision`. Состояния `retry` и `conflict` относятся ко всей отправке.
+Результат проверки турнирной заявки в этот ответ не входит.
+
 ## S4-02 · Текущие режимы прогнозирования
 
 Защищённый `GET /models/modes` возвращает [доступность установленной версии](S4_PREDICTION_MODE_STATUS.md) отдельно для предматчевой серии BO1/BO3/BO5 и карты после драфта. Строгий пустой query, `no-store`, лимит 20/мин. `checkedAt` в UTC, `series.targetUnit:series`, `postDraft.targetUnit:map`, оба статуса пока только `unavailable`. Причины `SERIES_MODEL_NOT_VALIDATED` и `POST_DRAFT_MODEL_NOT_RELEASED` не означают новую оценку качества. Полей вероятности нет. Нет внешних запросов, чтения старого реестра, записи БД или активации. Чтение доступно существующим владельцу и пользователю. Старый `GET /models/readiness` сохранён для совместимости, его допуск не относится к текущим режимам.
