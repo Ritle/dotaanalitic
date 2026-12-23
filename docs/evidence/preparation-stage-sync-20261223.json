@@ -1,0 +1,75 @@
+{
+  "format": "stage-evidence-sync-trial-v1",
+  "scope": {
+    "tournamentId": "22677",
+    "providerTeamId": "134208",
+    "otherStage": "22676"
+  },
+  "environment": "two_disposable_vps_restores",
+  "sourceSeed": "two_reviewed_pc1_primary_accounts",
+  "targetDelivery": "syncRosterEvidence",
+  "tables": [
+    "teams",
+    "provider_team_catalogue",
+    "expected_roster_catalogue_bindings",
+    "provider_player_links",
+    "owner_lineup_templates"
+  ],
+  "result": {
+    "receipt": "988",
+    "fetchedAt": "2026-12-23T17:17:20.354Z",
+    "synthetic": false,
+    "before": {
+      "checked": 191,
+      "delivered": 0
+    },
+    "copied": [
+      1,
+      1,
+      1,
+      5,
+      1
+    ],
+    "missing": {
+      "status": "review",
+      "changed": false,
+      "reasons": [
+        "identity_unverified"
+      ]
+    },
+    "sent": {
+      "checked": 193,
+      "delivered": 2
+    },
+    "first": {
+      "status": "ready",
+      "changed": true,
+      "reasons": []
+    },
+    "copiedAgain": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "replay": {
+      "checked": 193,
+      "delivered": 0
+    },
+    "repeat": {
+      "status": "ready",
+      "changed": false,
+      "reasons": []
+    },
+    "state": {
+      "decisions": 1,
+      "general": 0,
+      "receipts": 2,
+      "stage": "22677"
+    }
+  },
+  "earlyDelivery": "roster_numeric_mapping_pending",
+  "otherStageTemplateFound": false,
+  "operationalChanges": false
+}
