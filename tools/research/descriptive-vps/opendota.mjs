@@ -40,7 +40,7 @@ export function validateOpenDotaBatch(bytes,now=new Date().toISOString()){
  const page=b.finalPage;assert.equal(page.endpoint,'/leagues/'+b.leagueId+'/matches','summary_endpoint');
  assert.equal(digest(page.rawBody),page.payloadSha256,'summary_digest');assert(Date.parse(page.fetchedAt)<=Date.parse(now),'future_summary');
  const summaries=z.array(z.object({match_id:id,leagueid:id,start_time:z.number().int().positive(),duration:z.number().int().positive(),
-  radiant_win:z.boolean(),radiant_team_id:id,dire_team_id:id})).min(1).max(10000).parse(JSON.parse(page.rawBody));
+  radiant_win:z.boolean(),radiant_team_id:id.nullable(),dire_team_id:id.nullable()})).min(1).max(10000).parse(JSON.parse(page.rawBody));
  assert(summaries.every(m=>m.leagueid===b.leagueId),'summary_league');
  const index=new Map(summaries.map(m=>[m.match_id,m]));assert.equal(index.size,summaries.length,'duplicate_summary');
  const maps=b.maps.map(({id,observation:o})=>{

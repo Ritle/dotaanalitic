@@ -41,6 +41,19 @@ test('raw source preserves provenance, verifies catalogue/summary and uses only 
  const absent=fixture();rewrite(absent.maps[0].observation,x=>{delete x.cluster;delete x.replay_salt;delete x.replay_url;});
  assert.equal(validateOpenDotaBatch(encode(absent),now).maps[0].replay,null);
 });
+test('unknown organizations on other league maps do not block a verified map, while selected summary conflicts still fail',()=>{
+ const b=fixture(['9001']);
+ const summaries=JSON.parse(b.finalPage.rawBody);
+ summaries.push({...summaries[0],match_id:'9002',radiant_team_id:null,dire_team_id:null});
+ b.finalPage.rawBody=JSON.stringify(summaries);b.finalPage.payloadSha256=digest(b.finalPage.rawBody);
+ const result=validateOpenDotaBatch(encode(b),now);
+ assert.equal(result.maps.length,1);assert.equal(result.manifest.summaryMaps,2);
+ for(const field of ['radiant_team_id','dire_team_id']){
+  const changed=structuredClone(b),rows=JSON.parse(changed.finalPage.rawBody);rows[0][field]=null;
+  changed.finalPage.rawBody=JSON.stringify(rows);changed.finalPage.payloadSha256=digest(changed.finalPage.rawBody);
+  assert.throws(()=>validateOpenDotaBatch(encode(changed),now),/summary_conflict/);
+ }
+});
 test('raw batch import is atomic, exposure-gated and never resets an advancing replay queue',async()=>{
  const base=process.env.TEST_DATABASE_URL;assert(base,'TEST_DATABASE_URL required');
  const admin=createDatabase(base),name='codex_descriptive_'+randomBytes(8).toString('hex'),url=new URL(base);url.pathname='/'+name;let db;
