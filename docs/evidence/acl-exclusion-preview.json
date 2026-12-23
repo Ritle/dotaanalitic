@@ -1,0 +1,262 @@
+{
+  "format": "acl-exclusion-preview-v1",
+  "leagueId": "19575",
+  "listSha256": "e0872c2336e830763bd7a278c0fe0ef3596ee312bd446cfaaf182ca4fe8dde1b",
+  "proposed": {
+    "mapIds": [
+      "8774590801",
+      "8774642514",
+      "8775919432",
+      "8776058767",
+      "8777556612",
+      "8777647377",
+      "8777713189",
+      "8783774718",
+      "8783830999",
+      "8786692968",
+      "8786812458",
+      "8786888121",
+      "8793464883",
+      "8793585529",
+      "8794511950",
+      "8794593044",
+      "8794844055",
+      "8794924854",
+      "8796227220",
+      "8796321705"
+    ],
+    "openDotaSeriesIds": [
+      "1087283",
+      "1087294",
+      "1087634",
+      "1087701",
+      "1088222",
+      "1088281",
+      "1090027",
+      "1090034",
+      "1091063",
+      "1091097",
+      "1092981",
+      "1093258",
+      "1093357",
+      "1093773"
+    ],
+    "pandaScoreMeetingIds": [
+      "1467989"
+    ]
+  },
+  "siblings": [
+    "8786741092",
+    "8795015975",
+    "8796420980",
+    "8796537475"
+  ],
+  "checks": {
+    "bo3V2": {
+      "mapsChecked": 301,
+      "openDotaChecked": 150,
+      "pandaScoreChecked": 156,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "bo3V2History": {
+      "mapsChecked": 2452,
+      "openDotaChecked": 1102,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "bo3Screen2024": {
+      "mapsChecked": 0,
+      "openDotaChecked": 187,
+      "pandaScoreChecked": 193,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "bo3Candidates2026": {
+      "mapsChecked": 278,
+      "openDotaChecked": 121,
+      "pandaScoreChecked": 9,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "bo3FreshSeries": {
+      "mapsChecked": 0,
+      "openDotaChecked": 143,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "bo3FreshAllowed": {
+      "mapsChecked": 145,
+      "openDotaChecked": 0,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "draftR1": {
+      "mapsChecked": 2232,
+      "openDotaChecked": 1081,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [
+        "8786741092",
+        "8795015975",
+        "8796420980",
+        "8796537475"
+      ],
+      "openDota": [
+        "1091063",
+        "1093357",
+        "1093773"
+      ],
+      "pandaScore": []
+    },
+    "draftR2": {
+      "mapsChecked": 2260,
+      "openDotaChecked": 1096,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [
+        "8786741092",
+        "8795015975",
+        "8796420980",
+        "8796537475"
+      ],
+      "openDota": [
+        "1091063",
+        "1093357",
+        "1093773"
+      ],
+      "pandaScore": []
+    },
+    "h3BracketBatches": {
+      "mapsChecked": 41,
+      "openDotaChecked": 21,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [],
+      "openDota": [],
+      "pandaScore": []
+    },
+    "h3Profile": {
+      "mapsChecked": 1582,
+      "openDotaChecked": 763,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [
+        "8795015975"
+      ],
+      "openDota": [
+        "1093357"
+      ],
+      "pandaScore": []
+    },
+    "h3Expansion": {
+      "mapsChecked": 1657,
+      "openDotaChecked": 801,
+      "pandaScoreChecked": 0,
+      "direct": [],
+      "sibling": [
+        "8795015975"
+      ],
+      "openDota": [
+        "1093357"
+      ],
+      "pandaScore": []
+    }
+  },
+  "overlaps": [
+    "draftR1",
+    "draftR2",
+    "h3Profile",
+    "h3Expansion"
+  ],
+  "draftOriginalPartitions": [
+    {
+      "matchId": "8786741092",
+      "seriesKey": "[\"opendota\",\"1091063\"]",
+      "partition": "train"
+    },
+    {
+      "matchId": "8795015975",
+      "seriesKey": "[\"opendota\",\"1093357\"]",
+      "partition": "validation"
+    },
+    {
+      "matchId": "8796420980",
+      "seriesKey": "[\"opendota\",\"1093773\"]",
+      "partition": "validation"
+    },
+    {
+      "matchId": "8796537475",
+      "seriesKey": "[\"opendota\",\"1093773\"]",
+      "partition": "validation"
+    }
+  ],
+  "bo3Held": [
+    {
+      "id": "8794844055",
+      "reasons": [
+        "REGISTERED_SERIES",
+        "REGISTERED_MEMBER"
+      ]
+    },
+    {
+      "id": "8794924854",
+      "reasons": [
+        "REGISTERED_SERIES",
+        "REGISTERED_MEMBER"
+      ]
+    },
+    {
+      "id": "8796227220",
+      "reasons": [
+        "REGISTERED_SERIES",
+        "REGISTERED_MEMBER"
+      ]
+    },
+    {
+      "id": "8796321705",
+      "reasons": [
+        "REGISTERED_SERIES",
+        "REGISTERED_MEMBER"
+      ]
+    }
+  ],
+  "editionMatches": 0,
+  "sources": {
+    "acl-r5-pc1-package/reviewed-series": "352f7c871279fc9642eb2d650e94996e41db06cfb6ef4c0a353dce141224516e",
+    "s3-09-bo3-v2-registration": "212cb38ad0daa4b09534c07de90855e8888f4ccf6dc45c0ba4e8b30aad707e27",
+    "s3-09-bo3-v2-inventory": "669d2f7b43bdfa24ef62ff6631ca34a964b38b624167a0b3e1f4bb6cbe26c7de",
+    "s3-09-bo3-2024-screen": "76dcd42fff716ddc0ea5a42bda7904dda3901615275f1f76349d392cc5131703",
+    "s3-09-bo3-2026-candidates": "c3ac114260db137598e7af0578acec97080dc5c55961dcf7db4264de7d483904",
+    "s3-09-bo3-fresh-paired-gate": "46063ad8b8d2571c73ce224192dfc00ba640c630e98a4ff543577d0eaaab3404",
+    "s3-09-bo3-fresh-history-inventory": "c36e516b7b8974b761139eadc181e242d5bb20c4e091e3003ea78f3670b5ad43",
+    "s3-04-r2-protocol": "b0a7b34dd5d4caf88217e8d5a14310328f8368b52b94cd01727691ab50625efe",
+    "s3-04-conditional-protocol": "7f88a919de2bbd2cf3e61b95476c0bb7c435dd4d8f191aff2365838c2ef9eeab",
+    "s304-r2-metadata-r1": "24bd5a3261e755527e1111f9c9a32fe8b69676e6948551c7075e2eb5788a3ce7",
+    "s3-04-h3-bracket-request-plan": "36a082c5d45504ffbe1f372410f81c226ef8e43b62cfc0eb8bd49260b16f6cda",
+    "s3-04-h3-profile-comparison-plan": "dba52bc4f361ea33e024972020d9e5f029bb0ecbc2c3db29a0690eeece775513",
+    "s3-04-h3-expansion": "0f1d407b6f0806e8713ece0490829e6fda76fcca1455b33629173b0204899451",
+    "s3-04-h3-kill-rate-plan": "282048c0e80d473b9ec62564a9cd2be0f4aadb3a231c04b64c1e60471635af3b",
+    "s3-04-h3-role-practice-plan": "fbc1899ce930abf5a7f063d9ff6d60e527b24ffb3e476a44e1e48fd9d9cb837d",
+    "s3-04-h3-core-economy-plan": "417ff234a321217087e87ac00b58125321f9fb7df6a33ee04838e7d057c58178",
+    "s3-04-h3-mid-economy-plan": "b287e5380fca46c6fba3468e3ccad4d98b62c84c5948f94db7623467f7a68eba",
+    "s3-04-h3-first-tower-plan": "31af55eb7aaa3c9a8e7af0980ed9f8b86bb408ecbc61b9254d8e8ac68ab48fbe"
+  },
+  "registrationAllowed": false,
+  "publicationAllowed": false
+}
