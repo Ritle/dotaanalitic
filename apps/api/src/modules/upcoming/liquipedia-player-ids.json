@@ -1,7 +1,7 @@
 {
   "source": "https://liquipedia.net/dota2/Module:IngameID/data",
   "license": "CC-BY-SA-3.0",
-  "checkedAt": "2026-12-22T21:37:41.000Z",
+  "checkedAt": "2026-12-23T00:43:34.643Z",
   "players": [
     {"name":"poloson","accountId":"76904792"},
     {"name":"Juju","accountId":"97822451"},
@@ -17,6 +17,7 @@
     {"name":"天命","accountId":"158847773"},
     {"name":"Lou","accountId":"185908355"},
     {"name":"Undyne_","accountId":"191597529"},
+    {"name":"Jy","accountId":"303615577"},
     {"name":"Dust","accountId":"199222238"},
     {"name":"Emo","accountId":"202217968"},
     {"name":"Emo","accountId":"364481959"},

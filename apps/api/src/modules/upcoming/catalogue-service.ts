@@ -354,7 +354,7 @@ export class RosterCatalogueService{
   const names=players.filter(p=>p.status!=='linked').map(p=>p.name);
   const [recentAccounts,recent]=await Promise.all([local.historyAccounts(history),
    readRecentFives(this.db,team.name,lookup,linked,names,this.steam,steamScope(scope.tournamentId,team),
-    this.rolesForReview?.recentProfiles.bind(this.rolesForReview))]);
+    this.rolesForReview?.recentProfiles.bind(this.rolesForReview),players.filter(p=>p.status!=='linked'))]);
   for(const player of players){
    const hintsOnly=player.candidates.length>0&&player.candidates.every(c=>c.discovery&&c.liquipedia);
    if(!hintsOnly&&(player.candidates.length||!['not_found','source_unavailable'].includes(player.status)))continue;

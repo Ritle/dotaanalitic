@@ -255,6 +255,10 @@ async function transfer(){
        <span v-if="pro.priorAppearance"><br/>Также играл за ID {{pro.priorAppearance.teamId}} · карта {{pro.priorAppearance.mapId}} · {{dateLabel(pro.priorAppearance.startedAt)}}</span>
       </small>
       <small v-for="alias in spellings?.filter(l=>l.accountId===p.accountId&&l.source==='steam_alias')" :key="alias.name"><br/>История ников Steam · {{alias.name}} · проверено {{dateLabel(alias.observedAt)}}</small>
+      <small v-for="alias in spellings?.filter(l=>l.accountId===p.accountId&&l.aliasProof)" :key="alias.aliasProof?.providerPlayerId"><br/>
+       <a :href="alias.aliasProof?.source" target="_blank" rel="noopener noreferrer">{{alias.name}} · {{alias.aliasProof?.professionalName}}</a>
+       · ID по Liquipedia · предыдущая карта {{alias.priorAppearance?.mapId}}
+      </small>
       <small v-if="!p.name&&!p.persona&&accountLabels[p.accountId]"><br/>{{accountLabels[p.accountId]?.source}}</small>
       <br/><a :href="'https://www.opendota.com/players/'+p.accountId" target="_blank" rel="noopener noreferrer">ID {{p.accountId}}</a></span>
      <span>{{p.heroName??(p.heroId?'Герой №'+p.heroId:'Герой неизвестен')}}</span>

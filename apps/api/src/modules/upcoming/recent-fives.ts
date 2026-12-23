@@ -1,4 +1,6 @@
 import {createHash} from 'node:crypto';
+import {professionalNames} from './liquipedia-player-ids.js';
+import reviewedAliases from './reviewed-professional-aliases.json' with {type:'json'};
 import {RecentFiveSchema,RecentLeagueListSchema,TournamentReviewListSchema,type RecentFive,type RecentLeagueList,type TournamentReviewList} from '@dota/contracts';
 import {configuredScheduleAuthority,PlayerCatalogueRepository,sql,withScheduleAuthority,type Db} from '@dota/db';
 import {catalogueMapOrganizations,cataloguePlayerDirectory,catalogueProfileCandidate,CatalogueObservationSchema,discoveryQuery} from '@dota/ingestion';
@@ -302,8 +304,35 @@ export async function addProNames(fives:RecentFive[],roster:(string|null)[],link
  });
 }
 
+type Registration={providerPlayerId:string;name:string|null};
+// A reviewed alias is scoped to the PandaScore player. Neither an unclaimed
+// fifth slot nor a matching nickname alone establishes an account.
+export function addProfessionalAliases(fives:RecentFive[],registration:Registration[],linked:ReadonlySet<string>,
+ prior:ReturnType<typeof recentHistory>['priorAppearance'],directory=professionalNames,aliases=reviewedAliases){
+ return fives.map(five=>{
+  const checkedAt=five.checkedAt;
+  const labels=[...five.labels];
+  for(const a of aliases){
+   const {providerPlayerId,professionalName,source,accountId}=a;
+   if(linked.has(accountId)||a.checkedAt>checkedAt||directory.checkedAt>checkedAt)continue;
+   const candidates=registration.filter(p=>p.name&&steamNameKey(p.name)===steamNameKey(a.name));
+   if(candidates.length!==1||candidates[0]!.providerPlayerId!==providerPlayerId)continue;
+   const hits=directory.find(professionalName);
+   if(hits.length!==1||hits[0]!.id!==accountId)continue;
+   const priorAppearance=prior(accountId,five.map.mapId);
+   if(!priorAppearance||!five.map.sides.some(s=>s.side===five.side&&s.players?.some(p=>p.accountId===accountId)))continue;
+   const observedAt=a.checkedAt>directory.checkedAt?a.checkedAt:directory.checkedAt;
+   labels.push({accountId,name:a.name,source:'professional_alias',observedAt,priorAppearance,
+    aliasProof:{providerPlayerId,professionalName,source,directorySha256:directory.sha256}});
+  }
+  if(labels.length===five.labels.length)return five;
+  const parsed=RecentFiveSchema.safeParse({...five,labels,checkedAt});
+  return parsed.success?parsed.data:five;
+ });
+}
+
 export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLookup,linked:ReadonlySet<string>=new Set(),
- roster:(string|null)[]=[],fallback?:Pick<SteamAliasClient,'lookup'>,scope?:string,proLookup?:ProLookup){
+ roster:(string|null)[]=[],fallback?:Pick<SteamAliasClient,'lookup'>,scope?:string,proLookup?:ProLookup,registration:Registration[]=[]){
  const url=configuredScheduleAuthority(db);
  if(!url||!name||!teamLabel(name))return {};
  try{
@@ -345,6 +374,7 @@ export async function readRecentFives(db:Db,name:string|null,lookup?:ProfileLook
   const named=await fillProfileNames(fives,profiles,blocked,lookup);
   const client=steam??fallback;
   const combined=client?await addSteamAliases(named,roster,linked,client):named;
-  return {...warnings,steamProgress,recentFives:proLookup?await addProNames(combined,roster,linked,proLookup,priorAppearance):combined};
+  const reviewed=addProfessionalAliases(combined,registration,linked,priorAppearance);
+  return {...warnings,steamProgress,recentFives:proLookup?await addProNames(reviewed,roster,linked,proLookup,priorAppearance):reviewed};
  }catch{return {recentFivesUnavailable:true as const};}
 }

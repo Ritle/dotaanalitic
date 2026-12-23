@@ -51,10 +51,12 @@ export function mapAssignments(players:TournamentMapAccount[],members:MapMember[
    assigned[p.accountId]=known[0]!.id;
    continue;
   }
-  const labels=[normalize(p.name),normalize(p.persona),...aliases.filter(l=>l.accountId===p.accountId).map(l=>normalize(l.name))].filter(Boolean);
+  const hints=aliases.filter(l=>l.accountId===p.accountId);
+  const labels=[normalize(p.name),normalize(p.persona),...hints.filter(l=>!l.aliasProof).map(l=>normalize(l.name))].filter(Boolean);
   const profile=profiles[p.accountId];
   options.set(p.accountId,members.filter(m=>!m.locked&&!m.conflict&&!m.current&&(
    labels.includes(normalize(m.name))||
+   hints.some(l=>l.aliasProof?.providerPlayerId===m.id&&normalize(l.name)===normalize(m.name))||
    m.candidates?.some(c=>c.id===p.accountId&&matches(c,m.name))||
    profile?.id===p.accountId&&!profile.discovery&&matches(profile,m.name)
   )).map(m=>m.id));
@@ -74,7 +76,7 @@ export function assignmentLabels(five:RecentFive){
 export function recentMatches(five:RecentFive,members:MapMember[]){
  const players=five.map.sides.find(s=>s.side===five.side)?.players??[];
  const assignments=mapAssignments(players,members,{},assignmentLabels(five));
- const matches=five.labels.flatMap(label=>members.filter(m=>normalize(m.name)===normalize(label.name)||
+ const matches=five.labels.flatMap(label=>members.filter(m=>(!label.aliasProof||label.aliasProof.providerPlayerId===m.id)&&normalize(m.name)===normalize(label.name)||
    label.source==='stratz'&&!!m.name&&normalize(label.name)?.replace(/_+$/,'')===normalize(m.name))
   .map(member=>({member,label,conflict:assignments[label.accountId]!==member.id})));
  return {assignments,matches};

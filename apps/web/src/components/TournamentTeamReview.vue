@@ -48,7 +48,7 @@ const recentOptions=computed(()=>fives.value?.map(five=>{
   !result.matches.some(m=>m.label.accountId===l.accountId));
  return {five,...result,unmatched};
 }));
-const labelSources={local:'Локальный каталог',map:'Карта OpenDota',detail:'Подробная карта OpenDota',registry:'Справочник OpenDota',profile:'Профиль OpenDota',steam_alias:'История ников Steam',stratz:'Профессиональный профиль STRATZ'};
+const labelSources={local:'Локальный каталог',map:'Карта OpenDota',detail:'Подробная карта OpenDota',registry:'Справочник OpenDota',profile:'Профиль OpenDota',steam_alias:'История ников Steam',stratz:'Профессиональный профиль STRATZ',professional_alias:'Псевдоним игрока'};
 function reviewRecent(five:RecentFive){
  returnFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
  recent.value=five;
@@ -176,6 +176,8 @@ async function save(){
       {{member.name}} · ID {{label.accountId}} · {{labelSources[label.source]}} {{label.mapId}} · {{dateLabel(label.observedAt)}}
       <span v-if="label.source==='steam_alias'" class="hint"> · проверьте, кому принадлежит аккаунт</span>
       <span v-if="label.source==='stratz'"> · {{label.name}} · ID команды {{label.profileTeamId||'не указан'}}</span>
+      <span v-if="label.aliasProof"> · <a :href="label.aliasProof.source" target="_blank" rel="noopener noreferrer">{{label.aliasProof.professionalName}} на CyberScore</a>
+       · <a href="https://liquipedia.net/dota2/Module:IngameID/data" target="_blank" rel="noopener noreferrer">ID по Liquipedia</a></span>
       <small v-if="label.priorAppearance"><br/>Играл за ID {{label.priorAppearance.teamId}} на последней карте и ранее ·
        <a :href="'https://stratz.com/matches/'+label.priorAppearance.mapId" target="_blank" rel="noopener noreferrer">карта {{label.priorAppearance.mapId}}</a>
        · {{dateLabel(label.priorAppearance.startedAt)}}. Проверьте выбор перед сохранением.</small>

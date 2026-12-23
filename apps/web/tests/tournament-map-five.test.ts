@@ -31,6 +31,18 @@ test('two dated maps may support an exact STRATZ spelling despite another profil
  expect(review('P0_','50').assignments).toEqual({});
  expect(review('P0','52').assignments).toEqual({});
 });
+test('a reviewed alias targets one provider ID and cannot replace a choice or decide a competing match',()=>{
+ const side=players().map(p=>({...p,name:null}));
+ const team=members();
+ const alias={accountId:'301',source:'professional_alias' as const,name:'P0',observedAt:'2026-12-22T00:00:00.000Z',
+  priorAppearance:{teamId:'50',mapId:'90',startedAt:'2026-12-18T00:00:00.000Z',observedAt:'2026-12-20T00:00:00.000Z'},
+  aliasProof:{providerPlayerId:'11',professionalName:'Other',source:'https://cyberscore.live/en/players/mock/',directorySha256:'a'.repeat(64)}};
+ expect(mapAssignments(side,team,{},[alias])).toEqual({301:'11'});
+ for(const change of [{id:'99'},{name:'Different'},{locked:true},{conflict:true}]){
+  expect(mapAssignments(side,[{...team[0]!,...change}],{},[alias])).toEqual({});
+ }
+ expect(mapAssignments(side,team,{},[alias,{accountId:'302',name:'P0',source:'local',observedAt:alias.observedAt}])).toEqual({});
+});
 test('a known account wins over an alias and a locked account cannot be moved',()=>{
  const side=players(),team=members();
  team[0]={...team[0]!,locked:true,current:{id:'301',name:'other',teamId:null,teamName:null}};

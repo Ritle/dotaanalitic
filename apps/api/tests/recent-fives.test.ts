@@ -1,7 +1,8 @@
 import {createHash} from 'node:crypto';
 import {expect,test} from 'vitest';
 import {TournamentReviewListSchema,RecentFiveSchema} from '@dota/contracts';
-import {recentGroups,recentHistory,recentFive,parseReviewList,parseLeagueList,fillProfileNames,addSteamAliases,addProNames} from '../src/modules/upcoming/recent-fives.js';
+import {playerIdDirectory,playerIdSource} from '../src/modules/upcoming/liquipedia-player-ids.js';
+import {recentGroups,recentHistory,recentFive,parseReviewList,parseLeagueList,fillProfileNames,addSteamAliases,addProNames,addProfessionalAliases} from '../src/modules/upcoming/recent-fives.js';
 
 const now='2026-12-22T11:00:00.000Z',startedAt='2026-12-21T11:00:00.000Z';
 const game=(mapId:string,team='200',swap=false)=>({
@@ -16,6 +17,28 @@ const game=(mapId:string,team='200',swap=false)=>({
 const list=(...maps:unknown[])=>TournamentReviewListSchema.parse({maps,tournamentId:'1',leagueId:'2',leagueName:'Mock',
  grid:{fetchedAt:now,payloadSha256:'a'.repeat(64)},checkedAt:now});
 const groups=(...maps:unknown[])=>recentGroups([list(...maps)],' Mock_team ',now);
+test('reviewed professional aliases require the exact registration, unique directory ID and dated team evidence',()=>{
+ const previous={...game('9301'),startedAt:'2026-12-19T10:00:00.000Z'};
+ const history=recentHistory([list(previous,game('9302'))],'Mock-Team',now);
+ const five=recentFive(history.groups[0]!,now,new Map(),[]);
+ const member={providerPlayerId:'400',name:'Mock'};
+ const alias={...member,professionalName:'Other',accountId:'200',source:'https://cyberscore.live/en/players/mock/',checkedAt:now};
+ const directory=(...ids:string[])=>playerIdDirectory({source:playerIdSource,license:'CC-BY-SA-3.0',checkedAt:now,
+  players:ids.map(accountId=>({name:'Other',accountId}))},now);
+ const run=(members=[member],linked:string[]=[],ids=['200'],proof=history.priorAppearance)=>
+  addProfessionalAliases([five],members,new Set(linked),proof,directory(...ids),[alias])[0]!;
+ const result=run();
+ expect(result.labels).toMatchObject([{source:'professional_alias',name:'Mock',accountId:'200',
+  priorAppearance:{mapId:'9301'},aliasProof:{professionalName:'Other',providerPlayerId:'400'}}]);
+ expect(five.labels).toEqual([]);
+ for(const change of [{aliasProof:undefined},{priorAppearance:undefined},{source:'local'},
+  {aliasProof:{...result.labels[0]!.aliasProof,source:'https://invalid/'}}])
+  expect(RecentFiveSchema.safeParse({...result,labels:[{...result.labels[0],...change}]}).success).toBe(false);
+ const other={...member,providerPlayerId:'401'};
+ for(const rejected of [run([other]),run([member,other]),run([{...member,name:'Different'}]),run([member],['200']),
+  run([member],[],['201']),run([member],[],['200','201']),run([member],[],['200'],()=>undefined)])
+  expect(rejected).toEqual(five);
+});
 test('a dated appearance follows the account across five changes, never another team ID or a duplicate',()=>{
  const first={...game('9101','200',true),startedAt:'2026-12-18T10:00:00.000Z'};
  first.sides[0]!.players[4]!.accountId='888';

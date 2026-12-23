@@ -135,7 +135,10 @@ export const RecentFiveSchema=z.object({
  count:z.number().int().min(2),teamIds:z.array(Id).min(1),leagueIds:z.array(Id).min(1),
  checkedAt:Time,labels:z.array(z.object({
   accountId:MapSteam32Schema,name:z.string().trim().min(1).max(256),
-  source:z.enum(['map','detail','local','registry','profile','steam_alias','stratz']),observedAt:Time,mapId:Id.optional(),
+  source:z.enum(['map','detail','local','registry','profile','steam_alias','stratz','professional_alias']),observedAt:Time,mapId:Id.optional(),
+  aliasProof:z.object({providerPlayerId:Id,professionalName:z.string().trim().min(1).max(200),
+   source:z.string().regex(/^https:\/\/cyberscore\.live\/en\/players\/[a-z0-9_-]+\/$/),
+   directorySha256:z.string().regex(/^[a-f0-9]{64}$/)}).strict().optional(),
   profileTeamId:Id.nullable().optional(),
   priorAppearance:z.object({teamId:Id,mapId:Id,startedAt:Time,observedAt:Time}).strict().optional()
  }).strict()).max(250)
@@ -146,7 +149,8 @@ export const RecentFiveSchema=z.object({
   (map.source.provider!=='valve'||r.leagueIds.includes(map.source.leagueId))&&
   r.labels.every(l=>side.players!.some(p=>p.accountId===l.accountId)&&l.observedAt<=r.checkedAt&&
     (!!l.mapId===(l.source==='map'||l.source==='detail'))&&((l.profileTeamId!==undefined)===(l.source==='stratz'))&&
-    (!l.priorAppearance||(l.source==='stratz'&&l.priorAppearance.teamId===side.externalTeamId&&
+    ((l.aliasProof!==undefined)===(l.source==='professional_alias'))&&(!l.aliasProof||!!l.priorAppearance)&&
+    (!l.priorAppearance||((l.source==='stratz'||l.source==='professional_alias')&&l.priorAppearance.teamId===side.externalTeamId&&
      l.priorAppearance.mapId!==map.mapId&&l.priorAppearance.startedAt.slice(0,10)<map.startedAt.slice(0,10)&&
      l.priorAppearance.startedAt<l.priorAppearance.observedAt&&l.priorAppearance.observedAt<=r.checkedAt&&
      Date.parse(l.priorAppearance.startedAt)>=Date.parse(r.checkedAt)-30*86400000)));
