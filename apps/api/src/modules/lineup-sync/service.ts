@@ -2,7 +2,7 @@ import type {FastifyInstance} from 'fastify';
 import type {Db} from '@dota/db';
 import {version,type Item} from './snapshot.js';
 import {deliver,SyncConflict} from './registry.js';
-import {syncRosterEvidence} from './evidence.js';
+import {syncCatalogueEvidence,syncRosterEvidence} from './evidence.js';
 import {withOperations,withRegistry} from './transport.js';
 import type {SyncStatus} from './contract.js';
 
@@ -77,7 +77,13 @@ export function registerLineupSync(app:FastifyInstance,local:Db,config:Settings)
   const sender=origin&&address?new LineupSender(()=>version(local),async()=>{
     const [publication,evidence]=await Promise.allSettled([
       withRegistry(address,config.LINEUP_SYNC_SSH_DIR,remote=>deliver(local,remote,origin)),
-      origin==='pc1' ? withOperations(address,config.LINEUP_SYNC_SSH_DIR,remote=>syncRosterEvidence(local,remote)) : Promise.resolve(null)
+      origin==='pc1' ? withOperations(address,config.LINEUP_SYNC_SSH_DIR,async remote=>{
+        const roster=await syncRosterEvidence(local,remote);
+        // A missing catalogue card must not invalidate an unrelated saved lineup.
+        const catalogue=await syncCatalogueEvidence(local,remote).catch(()=>({state:'failed'}));
+        if(catalogue.state!=='synced')app.log.warn({event:'lineup_catalogue_sync_incomplete',catalogue});
+        return {...roster,catalogue};
+      }) : Promise.resolve(null)
     ]);
     if(publication.status==='rejected')throw publication.reason;
     if(evidence.status==='rejected')throw evidence.reason;

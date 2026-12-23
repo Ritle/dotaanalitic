@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import {randomUUID,randomBytes,createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import pg from 'pg';
-import {createDatabase,sql,IdentityRepository} from '../../../packages/db/dist/index.js';
+import {createDatabase,sql,IdentityRepository,readAccountEvidence,resolveIdentity,
+ appendAccountEvidenceInTransaction,observeLocalAccountEvidence} from '../../../packages/db/dist/index.js';
+import {collectCatalogueEvidence,syncCatalogueEvidence} from '../../../apps/api/dist/modules/lineup-sync/evidence.js';
 import {rehearseStageSync} from './stage-sync-trial.mjs';
 import {collectStageEvidence} from './stage-evidence-export.mjs';
 import {GeneralLineups} from '../../../apps/api/dist/modules/lineup-sync/general.js';
@@ -153,7 +155,60 @@ try{
   await sql`UPDATE preparation_authority.worker_stages SET next_at=now()-interval '1 minute'`.execute(con);
   await checkHidden(r);
  });
- console.log(JSON.stringify(result));
+ // PC1 must be able to publish reviewed account evidence even before there
+ // is a team decision. The receiver is installed from the actual SQL above.
+ for(const db of [l,r])await sql`INSERT INTO players(id,nickname,opendota_account_id)
+   VALUES(31,'same',301),(32,'same',302),(33,'same',${db===l?303:999})`.execute(db);
+ const catalogue=new IdentityRepository(l);
+ const proof=id=>({playerId:String(id-270),provider:'opendota',externalAccountId:String(id),
+   status:'verified',knownAt:'2026-01-02T00:00:00.000Z',eventAt:null,fetchedAt:'2026-01-02T00:00:00.000Z',
+   evidenceRef:'review-sha256:'+'1'.repeat(64)+';payload-sha256:'+'2'.repeat(64)+';account:'+id,
+   source:'reviewed-current-profile-v1:https://api.opendota.com/api/players/'+id});
+ for(const id of [301,302,303])await catalogue.appendAccountEvidence(proof(id));
+ const rows=await collectCatalogueEvidence(l);
+ assert.deepEqual(rows.map(x=>x.account),['301','302','303']);
+ const pc1=fn=>as(r,'dota_registry_pc1',fn);
+ const deliver=()=>pc1(con=>syncCatalogueEvidence(l,con));
+ const receive=(con,batch)=>sql`SELECT operations_sync.receive_catalogue_evidence(${JSON.stringify(batch)}::jsonb)`.execute(con);
+ await assert.rejects(as(r,'dota_registry_pc2',con=>receive(con,rows)),{code:'42501'});
+ await assert.rejects(pc1(con=>receive(con,[{...rows[0],primary:'302'}])),/invalid catalogue evidence/);
+ const body=JSON.stringify({...proof(301),source:proof(302).source});
+ await assert.rejects(pc1(con=>receive(con,[{...rows[0],body,digest:createHash('sha256').update(body).digest('hex')}])),/unreviewed/);
+ assert.deepEqual(await deliver(),{state:'pending',checked:3,delivered:2,deferred:1});
+ assert.equal((await deliver()).delivered,0);
+ const check=async id=>resolveIdentity(await readAccountEvidence(r,[id]),id,null).status;
+ assert.equal(await check('301'),'verified');
+ assert.equal(await check('302'),'verified');
+ assert.equal(await check('303'),'unknown');
+ assert.equal((await sql`SELECT 1 FROM provider_player_links WHERE player_id IN (31,32,33)`.execute(r)).rows.length,0);
+ assert.equal((await readAccountEvidence(r,['301'],'2026-01-03T00:00:00.000Z')).length,0);
+ await sql`UPDATE players SET opendota_account_id=303 WHERE id=33`.execute(r);
+ assert.deepEqual(await deliver(),{state:'synced',checked:3,delivered:1,deferred:0});
+ await catalogue.appendAccountEvidence({...proof(301),status:'rejected'});
+ assert.equal((await deliver()).delivered,1);
+ assert.equal(await check('301'),'conflict');
+ assert.equal((await deliver()).delivered,0);
+ // More than one transport batch, including a previous commit whose receipt
+ // was lost. All names are identical to exercise numeric matching only.
+ for(const db of [l,r])await sql`INSERT INTO players(id,nickname,opendota_account_id)
+   SELECT i-270,'same',i FROM generate_series(1001,1489) i`.execute(db);
+ await l.transaction().execute(async tx=>{
+   for(let id=1001;id<=1489;id++)await appendAccountEvidenceInTransaction(tx,proof(id));
+ });
+ assert.equal((await collectCatalogueEvidence(l)).length,4);
+ await observeLocalAccountEvidence(l);
+ const first=(await collectCatalogueEvidence(l)).find(entry=>entry.account==='1001');
+ assert.ok(first);
+ await pc1(con=>receive(con,[first]));
+ const bulk=await deliver();
+ assert.deepEqual(bulk,{state:'synced',checked:493,delivered:489,deferred:0});
+ assert.equal((await deliver()).delivered,0);
+ const counts=(await sql`SELECT count(*)::int AS proofs,count(r.evidence_id)::int AS receipts
+   FROM player_account_evidence e LEFT JOIN account_evidence_local_receipts r
+     ON r.evidence_id=e.id AND r.database_key=account_evidence_database_key()
+   WHERE e.player_id BETWEEN 731 AND 1219`.execute(r)).rows;
+ assert.deepEqual(counts,[{proofs:489,receipts:489}]);
+ console.log(JSON.stringify({...result,catalogue:'verified',bulk}));
 }catch(error){
  // Avoid printing child-process arguments, environment and connection strings.
  console.error('stage_check_test_failed',error.code??error.name,error.stderr?.toString().slice(-280)??error.message.slice(0,120));

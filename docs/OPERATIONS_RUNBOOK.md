@@ -1,5 +1,29 @@
 # Personal VPS deployment / emergency runbook
 
+## Приём подтверждений каталога с ПК1
+
+1. Собрать монорепозиторий и выполнить `node tools/preparation/vps/pack.mjs`.
+   Запустить `node tools/preparation/vps/rehearse-stage-check-release.mjs <pg16-bin>`.
+   Команда создаёт собственный локальный кластер с синтетическими данными.
+   Проверить завершение с кодом 0, поле `catalogue` со значением `verified`
+   и сводку `bulk`. Рабочий DATABASE_URL для этой команды не нужен.
+2. Перед согласованным выпуском проверить резервную копию и состав
+   изменений `tools/preparation/install-evidence-sync.sql`. Скрипт выполняется
+   администратором в `dota_operations_stage` через psql с ключами
+   `-X -v ON_ERROR_STOP=1 -f`. Он обновляет функции синхронизации в одной
+   транзакции. Проверить EXECUTE на `operations_sync.receive_catalogue_evidence(jsonb)`
+   для dota_registry_pc1 и отсутствие доступа для dota_registry_pc2.
+   Права на запись в таблицы и доступ к картам службе не требуются.
+3. Перезапустить собранный API ПК1 с настроенной синхронизацией.
+   У прежнего сервера отправка каталога пропускается с `receiver_unavailable`.
+   Сверить поле `evidence.catalogue` события `lineup_sync_verified` и предупреждения
+   `lineup_catalogue_sync_incomplete`. Счётчики checked, delivered, deferred
+   относятся к записям. При расхождении ID проверить карточки обеих баз.
+   Повтор без новых подтверждений должен дать delivered=0 и deferred=0.
+   Готовность заявок и число отсутствующих связей проверить отдельно после
+   нового цикла подготовки. Для остановки новой передачи отозвать EXECUTE
+   на функцию каталога у dota_registry_pc1. Сохранённые факты не удалять.
+
 ## Установка проверки версии заявки
 
 Сначала соберите проект и выполните `node tools/preparation/vps/pack.mjs`.

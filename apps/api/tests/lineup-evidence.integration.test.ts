@@ -1,9 +1,43 @@
 import {randomUUID} from 'node:crypto';
 import {test,expect} from 'vitest';
-import {IdentityRepository,sql} from '@dota/db';
-import {collectRosterEvidence,syncRosterEvidence} from '../src/modules/lineup-sync/evidence';
+import {IdentityRepository,PlayerCatalogueRepository,sql} from '@dota/db';
+import {collectCatalogueEvidence,collectRosterEvidence,syncCatalogueEvidence,syncRosterEvidence} from '../src/modules/lineup-sync/evidence';
 import {version} from '../src/modules/lineup-sync/snapshot';
 import {testDatabase} from '../../../tests/helpers/postgres';
+
+test('reviewed primary accounts without registrations are separate from roster exports and provider decisions',async()=>{
+  const temp=await testDatabase(),db=temp.db;
+  try{
+    const owner=randomUUID(),repo=new IdentityRepository(db),catalogue=new PlayerCatalogueRepository(db);
+    await sql`INSERT INTO app_users(id,login,password_hash) VALUES(${owner},'synthetic',repeat('x',40))`.execute(db);
+    await sql`INSERT INTO players(id,nickname,opendota_account_id)
+      SELECT i,'synthetic'||i,i+100 FROM generate_series(1,10) i`.execute(db);
+    const proof=(i:number)=>({playerId:String(i),provider:'opendota' as const,externalAccountId:String(100+i),
+      status:'verified' as const,knownAt:null,eventAt:null,fetchedAt:'2026-01-01T10:00:00.000Z',
+      source:'reviewed-current-accounts-v1:https://api.opendota.com/api/proPlayers',
+      evidenceRef:'review-sha256:'+'1'.repeat(64)+';payload-sha256:'+'2'.repeat(64)+';account:'+(100+i)});
+    await repo.appendAccountEvidence(proof(1));
+    await repo.appendAccountEvidence({...proof(2),source:'reviewed-current-profile-v1:https://api.opendota.com/api/players/102'});
+    await repo.appendAccountEvidence({...proof(3),source:'reviewed-current-catalogue-v1:https://api.opendota.com/api/proPlayers'});
+    await repo.appendAccountEvidence({...proof(4),source:'reviewed-single-account-v1:https://web.archive.org/web/20250101000000id_/https://api.opendota.com/api/proPlayers?'});
+    await repo.appendAccountEvidence({...proof(5),source:'reviewed-current-profile-v1:https://api.opendota.com/api/players/101'});
+    await repo.appendAccountEvidence({...proof(6),evidenceRef:proof(1).evidenceRef});
+    await repo.appendAccountEvidence({...proof(7),fetchedAt:'2099-01-01T00:00:00.000Z'});
+    await repo.appendAccountEvidence(proof(8));
+    await repo.appendAccountEvidence({...proof(8),playerId:'9'});
+    await repo.appendAccountEvidence({...proof(10),status:'provisional'});
+    await sql`INSERT INTO player_alias_history(player_id,alias,source) VALUES (2,'Synthetic1','synthetic')`.execute(db);
+    expect(await collectRosterEvidence(db)).toEqual([]);
+    expect((await collectCatalogueEvidence(db)).map(e=>e.account)).toEqual(['101','102','103','104']);
+    await sql`CREATE SCHEMA operations_sync`.execute(db);
+    expect(await syncCatalogueEvidence(db,db)).toEqual({state:'receiver_unavailable'});
+    expect((await catalogue.search('Synthetic1-')).map(c=>c.id)).toEqual(['101','102']);
+    expect((await catalogue.search('-'))).toEqual([]);
+    expect((await catalogue.link(owner,'101')).rows).toEqual([]);
+    await sql`UPDATE app_users SET is_active=false WHERE id=${owner}`.execute(db);
+    expect(await collectCatalogueEvidence(db)).toEqual([]);
+  }finally{await temp.close();}
+},90000);
 
 test('a saved registration without roles exports its proof history on an identity-only update',async()=>{
   const temp=await testDatabase(),db=temp.db;

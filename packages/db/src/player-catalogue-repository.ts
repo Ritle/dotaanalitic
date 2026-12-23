@@ -145,12 +145,16 @@ export class PlayerCatalogueRepository{
  }
  async search(query:string){
   const q=query.trim().normalize('NFKC').toLowerCase();if(!q)return [];
+  // A trailing dash in the registration may be absent from a recorded nickname.
+  // This only widens the suggestion list. link() still requires a provider ID.
+  const variant=/^[\p{L}\p{N}]{3,}-$/u.test(q)&&/\p{L}/u.test(q)?q.slice(0,-1):null;
   const ids=(await sql<{id:string}>`WITH names AS (
     SELECT id,lower(normalize(btrim(nickname),NFKC) COLLATE "und-x-icu") AS label FROM players
     UNION ALL SELECT player_id,lower(normalize(btrim(alias),NFKC) COLLATE "und-x-icu") FROM player_alias_history
       WHERE observed_at<=now() AND (known_at IS NULL OR known_at<=now())
    ), matches AS (
-    SELECT id,CASE WHEN label=${q} THEN 1 ELSE 2 END AS priority FROM names WHERE position(${q} in label)>0
+    SELECT id,CASE WHEN label=${q} THEN 1 WHEN label=${variant} THEN 2 ELSE 3 END AS priority
+      FROM names WHERE position(${q} in label)>0 OR label=${variant}
     UNION ALL SELECT id,0 FROM players WHERE opendota_account_id::text=${q}
     UNION ALL SELECT player_id,0 FROM player_account_evidence WHERE external_account_id=${q}
     UNION ALL SELECT player_id,0 FROM player_external_accounts WHERE external_account_id=${q}
