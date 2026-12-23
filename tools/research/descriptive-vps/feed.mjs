@@ -58,7 +58,7 @@ export function candidate(p,row,c,now){
  assert(!projection.picks_bans?.some(a=>Object.keys(a).some(k=>!['hero_id','is_pick','order','team'].includes(k))),'unexpected_draft_fields');
  assert(match.start_time*1000+match.duration*1000<Date.parse(p.fetchedAt),'unfinished_map');
  assert.deepEqual(match.players.map(p=>p.player_slot).sort((a,b)=>a-b),[0,1,2,3,4,128,129,130,131,132]);
- if(!c.leagues.some(l=>l.id===match.leagueid))return {status:'unclassified',reason:'league_not_in_verified_catalogue'};
+ if(!c.leagues.some(l=>l.id===match.leagueid)&&!c.reviewedMapIds?.includes(p.id))return {status:'unclassified',reason:'league_not_in_verified_catalogue'};
  if(!match.players.every(p=>c.heroIds.includes(p.hero_id)))return {status:'unclassified',reason:'hero_not_in_verified_catalogue'};
  // Player history follows verified accounts; absent organization IDs are not
  // absent player experience. A known same organization on both sides conflicts.

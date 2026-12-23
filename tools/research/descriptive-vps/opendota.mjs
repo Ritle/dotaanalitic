@@ -4,6 +4,7 @@ import {sql} from '../../../packages/db/dist/index.js';
 import {parseSource} from '../../../packages/ingestion/dist/index.js';
 import {assertDestination,digest} from './store.mjs';
 import {candidate,policy,applyMap} from './feed.mjs';
+import {qualifierAdmission} from './reviewed-qualifiers.mjs';
 const {z}=createRequire(new URL('../../../apps/worker/package.json',import.meta.url))('zod');
 const sha=z.string().regex(/^[0-9a-f]{64}$/),time=z.iso.datetime();
 const id=z.union([z.number().int().positive().safe(),z.string().regex(/^[1-9]\d{0,18}$/)])
@@ -26,21 +27,24 @@ function verifiedReplay(top,id){
 }
 export function validateOpenDotaBatch(bytes,now=new Date().toISOString()){
  assert(Buffer.isBuffer(bytes)&&bytes.length<=32*1024*1024,'batch_size');time.parse(now);
- const b=z.object({format:z.literal('descriptive-opendota-batch-v1'),leagueId:id,
+ const b=z.object({format:z.literal('descriptive-opendota-batch-v1'),leagueId:id,qualifierReview:sha.optional(),
   leagues:observation,heroes:observation,maps:z.array(z.object({id,observation}).strict()).min(1).max(200),
   finalPage:z.object({status:z.literal('captured'),endpoint:z.string(),fetchedAt:time,payloadSha256:sha,rawBody:z.string().max(4194304)}).passthrough()
  }).strict().parse(JSON.parse(bytes.toString('utf8')));
  assert.equal(new Set(b.maps.map(m=>m.id)).size,b.maps.length,'duplicate_map');
  const leagues=z.array(z.object({leagueid:id,tier:z.string().nullable()})).parse(observed(b.leagues,'/leagues',now));
  assert.equal(new Set(leagues.map(l=>l.leagueid)).size,leagues.length,'duplicate_league');
- const league=leagues.find(l=>l.leagueid===b.leagueId);assert(league&&['professional','premium'].includes(league.tier),'league_not_pro');
+ const league=leagues.find(l=>l.leagueid===b.leagueId),review=qualifierAdmission(b,league,now);
+ const listed=league&&['professional','premium'].includes(league.tier);
+ assert(listed||review,'league_not_pro');
  const heroIds=z.array(z.object({id:z.number().int().positive()})).parse(observed(b.heroes,'/heroes',now)).map(h=>h.id);
  const c=policy({format:'descriptive-feed-catalogue-v1',sourceArtifactSha256:digest(bytes),
-  leagueSource:b.leagues.source,heroSource:b.heroes.source,leagues:[{id:b.leagueId,tier:league.tier}],heroIds});
+  leagueSource:b.leagues.source,heroSource:b.heroes.source,leagues:listed?[{id:b.leagueId,tier:league.tier}]:[],heroIds});
+ if(review)c.reviewedMapIds=b.maps.map(m=>m.id);
  const page=b.finalPage;assert.equal(page.endpoint,'/leagues/'+b.leagueId+'/matches','summary_endpoint');
  assert.equal(digest(page.rawBody),page.payloadSha256,'summary_digest');assert(Date.parse(page.fetchedAt)<=Date.parse(now),'future_summary');
  const summaries=z.array(z.object({match_id:id,leagueid:id,start_time:z.number().int().positive(),duration:z.number().int().positive(),
-  radiant_win:z.boolean(),radiant_team_id:id.nullable(),dire_team_id:id.nullable()})).min(1).max(10000).parse(JSON.parse(page.rawBody));
+  radiant_win:z.boolean(),radiant_team_id:id.nullable(),dire_team_id:id.nullable()})).min(review?0:1).max(10000).parse(JSON.parse(page.rawBody));
  assert(summaries.every(m=>m.leagueid===b.leagueId),'summary_league');
  const index=new Map(summaries.map(m=>[m.match_id,m]));assert.equal(index.size,summaries.length,'duplicate_summary');
  const maps=b.maps.map(({id,observation:o})=>{
@@ -50,7 +54,9 @@ export function validateOpenDotaBatch(bytes,now=new Date().toISOString()){
    originalSha256:o.source.payloadSha256,projection:parsed.projection}));
   const p={id,fetchedAt:o.source.fetchedAt,artifact:digest(body)},data=candidate(p,{sha256:p.artifact,body},c,now);
   assert.equal(data.status,'valid','unclassified_map');
-  const m=data.match,s=index.get(id);
+  const m=data.match,approved=review?.maps.find(m=>m.id===id);
+  const s=index.get(id)??(approved?{start_time:Date.parse(approved.startedAt)/1000,duration:approved.duration,
+   radiant_win:approved.radiantWin,radiant_team_id:approved.radiantTeamId,dire_team_id:approved.direTeamId}:null);
   assert(s&&m.start_time===s.start_time&&m.duration===s.duration&&m.radiant_win===s.radiant_win
    &&m.radiant_team_id===s.radiant_team_id&&m.dire_team_id===s.dire_team_id,'summary_conflict');
   assert((m.start_time+m.duration)*1000<Date.parse(page.fetchedAt),'unfinished_summary');
@@ -60,6 +66,7 @@ export function validateOpenDotaBatch(bytes,now=new Date().toISOString()){
  // or profile fields are copied into the descriptive SQL manifest.
  const manifest={format:'descriptive-opendota-manifest-v1',packetSha256:digest(bytes),leagueId:b.leagueId,
   leagues:b.leagues.source,heroes:b.heroes.source,summary:{endpoint:page.endpoint,fetchedAt:page.fetchedAt,payloadSha256:page.payloadSha256},
+  ...(review?{qualifierAdmission:{sha256:b.qualifierReview,decision:review,providerTier:league.tier}}:{}),
   maps:maps.map(({p,data,replay})=>({id:p.id,fetchedAt:p.fetchedAt,payloadSha256:data.envelope.originalSha256,
    projectionSha256:digest(JSON.stringify(data.projection)),replay})),summaryMaps:summaries.length};
  return {maps,manifest,sha256:manifest.packetSha256};
@@ -87,6 +94,7 @@ export async function importOpenDotaBatch(db,bytes,{now=new Date().toISOString()
   }
   await sql`INSERT INTO descriptive_opendota_batches(sha256,map_count,manifest_text) VALUES(${batch.sha256},${batch.maps.length},${manifestText}) ON CONFLICT DO NOTHING`.execute(tx);
   return {format:'descriptive-opendota-import-v1',checkedAt:now,sha256:batch.sha256,leagueId:batch.manifest.leagueId,
+   ...(batch.manifest.qualifierAdmission?{qualifierReview:batch.manifest.qualifierAdmission.sha256}:{}),
    maps:batch.maps.length,summaryMaps:batch.manifest.summaryMaps,imported,existing,queued,providerRequests:0,workingHistoryChanged:false,researchChanged:false};
  });
 }

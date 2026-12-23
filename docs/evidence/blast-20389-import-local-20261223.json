@@ -1,0 +1,80 @@
+{
+  "format": "reviewed-qualifier-local-verification-v1",
+  "checkedAt": "2026-12-23T13:25:19.839Z",
+  "scope": "temporary-descriptive-database-only",
+  "packetSha256": "935ee3ed0c67b06919318d98babc0fb9d2a12a2d57d482a55b996e92f40bd12f",
+  "qualifierReview": "4e2c7415cbfd04d33ed762f71a7bd0f64185601a979cb996dcd4deb175661b00",
+  "mapIds": [
+    "9046963442",
+    "9047006372"
+  ],
+  "fileHashes": {
+    "opendota.mjs": "f65ac85586e5927312deb624237a2f03298e70e48631dcd431b5c6c1951b80cc",
+    "feed.mjs": "7f37f34f906d4e7923a6e86e2cb3b09d13214bbe4d34ae56a596bfa08518bbeb",
+    "reviewed-qualifiers.mjs": "f411bc84fb0a2a1b98754d3c4811ffac30f7e997a05b9ceee295f2152e816f26",
+    "reviewed-qualifiers.json": "c5cc77031fcdbcb52701598041c6370f6312f5263f81ca79fc66d15ea2accb84"
+  },
+  "negativeCases": [
+    "missing-review",
+    "unknown-review",
+    "extra-map",
+    "duplicate-map",
+    "changed-league",
+    "changed-provider-tier",
+    "changed-match_id",
+    "changed-leagueid",
+    "changed-series_id",
+    "changed-radiant_team_id",
+    "changed-dire_team_id",
+    "changed-start_time",
+    "changed-duration",
+    "changed-winner",
+    "incomplete-players",
+    "wrong-endpoint",
+    "future-observation",
+    "changed-summary"
+  ],
+  "unitAndIntegration": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0
+  },
+  "first": {
+    "format": "descriptive-opendota-import-v1",
+    "checkedAt": "2026-12-23T13:25:19.839Z",
+    "sha256": "935ee3ed0c67b06919318d98babc0fb9d2a12a2d57d482a55b996e92f40bd12f",
+    "leagueId": "20389",
+    "qualifierReview": "4e2c7415cbfd04d33ed762f71a7bd0f64185601a979cb996dcd4deb175661b00",
+    "maps": 2,
+    "summaryMaps": 0,
+    "imported": 2,
+    "existing": 0,
+    "queued": 0,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false
+  },
+  "repeat": {
+    "format": "descriptive-opendota-import-v1",
+    "checkedAt": "2026-12-23T13:25:19.839Z",
+    "sha256": "935ee3ed0c67b06919318d98babc0fb9d2a12a2d57d482a55b996e92f40bd12f",
+    "leagueId": "20389",
+    "qualifierReview": "4e2c7415cbfd04d33ed762f71a7bd0f64185601a979cb996dcd4deb175661b00",
+    "maps": 2,
+    "summaryMaps": 0,
+    "imported": 0,
+    "existing": 2,
+    "queued": 0,
+    "providerRequests": 0,
+    "workingHistoryChanged": false,
+    "researchChanged": false
+  },
+  "players": 20,
+  "providerTierPreserved": "excluded",
+  "exposureGateVerified": true,
+  "atomicRollbackVerified": true,
+  "sourceHashesPreserved": true,
+  "temporaryDatabaseRemoved": true,
+  "productionImported": false,
+  "researchChanged": false
+}

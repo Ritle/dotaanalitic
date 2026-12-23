@@ -1,0 +1,71 @@
+[
+  {
+    "format": "reviewed-qualifier-admission-v1",
+    "reviewer": "PC1 Codex",
+    "reviewedAt": "2026-12-23T13:19:30.666Z",
+    "scope": "descriptive-only",
+    "leagueId": "20389",
+    "providerTier": "excluded",
+    "reviewSha256": "56fa37312c62d21115ae612ce5440bee99b9003099da301e57dd571c6537a3cf",
+    "sources": {
+      "valve": {
+        "url": "https://www.dota2.com/webapi/IDOTA2League/GetLeagueData/v001?league_id=20389&delay_seconds=0",
+        "fetchedAt": "2026-12-23T13:14:06.877Z",
+        "payloadSha256": "db482013b81713c55cf056d52f4af8eb2f49b246c5f76e1fe6abc22120bc77cf",
+        "attempts": 1
+      },
+      "opendota": {
+        "provider": "opendota",
+        "endpoint": "/leagues/20389",
+        "fetchedAt": "2026-12-23T13:14:07.315Z",
+        "payloadSha256": "8fb9f43e917804e08e3a488285bb74a0faa8b6ea59bc484cc2f0b7bea468635e",
+        "adapterVersion": "roster-source-audit-v1",
+        "knownAt": null
+      },
+      "web": [
+        {
+          "url": "https://liquipedia.net/dota2/BLAST/SLAM/9/China",
+          "observation": "Novus versus Yakult Brothers on 16 October, closed qualifier, Monet and JT- in the Novus roster.",
+          "access": "search_index"
+        },
+        {
+          "url": "https://stats.ru.spectral.gg/lrg2/?league=blast_slam_s9_quali&mod=players-profiles-playerid185908355",
+          "observation": "The two exact map IDs are listed for YB versus Novus, games 1 and 2.",
+          "access": "search_index"
+        },
+        {
+          "url": "https://blast.tv/dota/tournaments/blast-slam-ix",
+          "observation": "Official event page matches the URL declared in the Valve league metadata.",
+          "access": "page"
+        },
+        {
+          "url": "https://github.com/odota/core/issues/2813",
+          "observation": "Maintainer explains tracked league selection and availability of individual match endpoints. Does not explain league 20389 specifically.",
+          "access": "page"
+        }
+      ]
+    },
+    "maps": [
+      {
+        "id": "9046963442",
+        "sourceSha256": "fc3022312d751cfccfcf9371811c8d42ae4f2f484c7400238a7d5e2e0f039906",
+        "seriesId": "1155167",
+        "startedAt": "2026-10-16T02:11:23.000Z",
+        "duration": 2812,
+        "radiantWin": true,
+        "radiantTeamId": "9351740",
+        "direTeamId": "10233176"
+      },
+      {
+        "id": "9047006372",
+        "sourceSha256": "d2aa16c4d8f5b3fc9665560fa66ebd4e99c7f8db7aa2505c8fe19a9e0f37bc6c",
+        "seriesId": "1155167",
+        "startedAt": "2026-10-16T03:22:10.000Z",
+        "duration": 2396,
+        "radiantWin": true,
+        "radiantTeamId": "9351740",
+        "direTeamId": "10233176"
+      }
+    ]
+  }
+]
