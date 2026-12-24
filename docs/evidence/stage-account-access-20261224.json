@@ -1,0 +1,844 @@
+{
+  "format": "stage-account-access-comparison-v2",
+  "environment": "temporary_restore",
+  "baseCommit": "6b9cc0b5",
+  "trialSha256": "24e4b95a5d5c15124b0d9df01cdec70ed0ff25111536937c3d97950490f4c7ec",
+  "trialGrantsSha256": "7a13b33017359342ed0b3dd8ca975a8a1bc3b1e98e748d81b6b9273fd4ef4ec1",
+  "grantsAppliedToProduction": false,
+  "runs": [
+    {
+      "stages": [
+        "22703"
+      ],
+      "finishedAt": "2026-12-24T18:22:06Z",
+      "removed": true,
+      "productionAccessUnchanged": true
+    },
+    {
+      "stages": [
+        "22704"
+      ],
+      "finishedAt": "2026-12-24T18:25:37Z",
+      "removed": true,
+      "productionAccessUnchanged": true
+    },
+    {
+      "stages": [
+        "22707",
+        "22708"
+      ],
+      "finishedAt": "2026-12-24T18:33:35Z",
+      "removed": true,
+      "productionAccessUnchanged": true
+    },
+    {
+      "stages": [
+        "22648"
+      ],
+      "finishedAt": "2026-12-24T18:37:41Z",
+      "removed": true,
+      "productionAccessUnchanged": true
+    }
+  ],
+  "summary": {
+    "registrations": 11,
+    "belowThreeLinks": 11,
+    "missingAccounts": 54,
+    "savedFiveControls": 2,
+    "additionalAccounts": 0,
+    "newReady": 0,
+    "changed": 0
+  },
+  "pairs": [
+    {
+      "stage": "22703",
+      "team": "136531",
+      "name": "Team Lynx",
+      "receipt": "1443",
+      "fetchedAt": "2026-12-24T18:21:20.687Z",
+      "links": 4,
+      "control": true,
+      "rosterSha256": "23f2bca3b1651faeae22699af111bbfa910cb1dd4a051e2ce14ee0f80a0ae395",
+      "mapSha256": "dbbb2308b97c170d553ae5be7d760fadefaa1dc83205932909cb9e4b6247d53a",
+      "source": "valve",
+      "teamMaps": 4,
+      "mapDays": 2,
+      "before": {
+        "status": "review",
+        "reasons": [
+          "saved_five_changed"
+        ],
+        "candidates": 0,
+        "verified": 0
+      },
+      "after": {
+        "status": "review",
+        "reasons": [
+          "saved_five_changed"
+        ],
+        "candidates": 0,
+        "verified": 0
+      }
+    },
+    {
+      "stage": "22704",
+      "team": "139663",
+      "name": "Troll Division",
+      "receipt": "1444",
+      "fetchedAt": "2026-12-24T18:25:20.497Z",
+      "links": 0,
+      "control": false,
+      "rosterSha256": "a0c296b195337d1ff0515d579df0d5139cf1b8b8168ff8e3044dba5f10294345",
+      "mapSha256": "91163e7272a4ca50b66ac15f24345dd569535bdaaecf5d3dbd57450083043d85",
+      "source": "valve",
+      "teamMaps": 8,
+      "mapDays": 3,
+      "before": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      },
+      "after": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      }
+    },
+    {
+      "stage": "22704",
+      "team": "139814",
+      "name": "Eclipse",
+      "receipt": "1444",
+      "fetchedAt": "2026-12-24T18:25:20.497Z",
+      "links": 0,
+      "control": false,
+      "rosterSha256": "a0c296b195337d1ff0515d579df0d5139cf1b8b8168ff8e3044dba5f10294345",
+      "mapSha256": "91163e7272a4ca50b66ac15f24345dd569535bdaaecf5d3dbd57450083043d85",
+      "source": "valve",
+      "teamMaps": 8,
+      "mapDays": 3,
+      "before": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      },
+      "after": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      }
+    },
+    {
+      "stage": "22707",
+      "team": "138721",
+      "name": "Rostikfacekid Club",
+      "receipt": "1445",
+      "fetchedAt": "2026-12-24T18:31:20.310Z",
+      "links": 1,
+      "control": false,
+      "rosterSha256": "bfa4a721c7c432364461bb2f6187fc942c9ea46b16719925242ce6bc0c270620",
+      "mapSha256": "bb66b1c76720dd4539b704ce3dae96d63225deccf9d822e5732fa0ce4c03855a",
+      "source": "opendota",
+      "teamMaps": 11,
+      "mapDays": 3,
+      "before": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      },
+      "after": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      }
+    },
+    {
+      "stage": "22707",
+      "team": "139232",
+      "name": "Recrent Club",
+      "receipt": "1445",
+      "fetchedAt": "2026-12-24T18:31:20.310Z",
+      "links": 0,
+      "control": false,
+      "rosterSha256": "bfa4a721c7c432364461bb2f6187fc942c9ea46b16719925242ce6bc0c270620",
+      "mapSha256": "bb66b1c76720dd4539b704ce3dae96d63225deccf9d822e5732fa0ce4c03855a",
+      "source": "opendota",
+      "teamMaps": 8,
+      "mapDays": 2,
+      "before": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      },
+      "after": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      }
+    },
+    {
+      "stage": "22707",
+      "team": "139810",
+      "name": "GPK Club",
+      "receipt": "1445",
+      "fetchedAt": "2026-12-24T18:31:20.310Z",
+      "links": 0,
+      "control": false,
+      "rosterSha256": "bfa4a721c7c432364461bb2f6187fc942c9ea46b16719925242ce6bc0c270620",
+      "mapSha256": "bb66b1c76720dd4539b704ce3dae96d63225deccf9d822e5732fa0ce4c03855a",
+      "source": "opendota",
+      "teamMaps": 8,
+      "mapDays": 2,
+      "before": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      },
+      "after": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      }
+    },
+    {
+      "stage": "22708",
+      "team": "138719",
+      "name": "Daxak Club",
+      "receipt": "1446",
+      "fetchedAt": "2026-12-24T18:33:20.605Z",
+      "links": 0,
+      "control": false,
+      "rosterSha256": "0d7b464fc08ed9afcf87a55f1573d5f3adb1ed7adbeadb544bac44befdc5c34c",
+      "mapSha256": "bb66b1c76720dd4539b704ce3dae96d63225deccf9d822e5732fa0ce4c03855a",
+      "source": "opendota",
+      "teamMaps": 10,
+      "mapDays": 3,
+      "before": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      },
+      "after": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      }
+    },
+    {
+      "stage": "22708",
+      "team": "139811",
+      "name": "Koma Club",
+      "receipt": "1446",
+      "fetchedAt": "2026-12-24T18:33:20.605Z",
+      "links": 0,
+      "control": false,
+      "rosterSha256": "0d7b464fc08ed9afcf87a55f1573d5f3adb1ed7adbeadb544bac44befdc5c34c",
+      "mapSha256": "bb66b1c76720dd4539b704ce3dae96d63225deccf9d822e5732fa0ce4c03855a",
+      "source": "opendota",
+      "teamMaps": 9,
+      "mapDays": 3,
+      "before": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      },
+      "after": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      }
+    },
+    {
+      "stage": "22648",
+      "team": "136140",
+      "name": "Team Tidebound",
+      "receipt": "1447",
+      "fetchedAt": "2026-12-24T18:37:20.516Z",
+      "links": 4,
+      "control": true,
+      "rosterSha256": "9fe372cbe7fbeff04f32e402cf5a0daeeab9ba0ac06efe3ca4d6988a1b973500",
+      "mapSha256": null,
+      "source": null,
+      "teamMaps": null,
+      "mapDays": null,
+      "before": {
+        "status": "review",
+        "reasons": [
+          "saved_five_changed"
+        ],
+        "candidates": 0,
+        "verified": 0
+      },
+      "after": {
+        "status": "review",
+        "reasons": [
+          "saved_five_changed"
+        ],
+        "candidates": 0,
+        "verified": 0
+      }
+    },
+    {
+      "stage": "22648",
+      "team": "137428",
+      "name": "Cloud Rising",
+      "receipt": "1447",
+      "fetchedAt": "2026-12-24T18:37:20.516Z",
+      "links": 0,
+      "control": false,
+      "rosterSha256": "9fe372cbe7fbeff04f32e402cf5a0daeeab9ba0ac06efe3ca4d6988a1b973500",
+      "mapSha256": null,
+      "source": null,
+      "teamMaps": null,
+      "mapDays": null,
+      "before": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      },
+      "after": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      }
+    },
+    {
+      "stage": "22648",
+      "team": "139152",
+      "name": "Novus Gaming",
+      "receipt": "1447",
+      "fetchedAt": "2026-12-24T18:37:20.516Z",
+      "links": 0,
+      "control": false,
+      "rosterSha256": "9fe372cbe7fbeff04f32e402cf5a0daeeab9ba0ac06efe3ca4d6988a1b973500",
+      "mapSha256": null,
+      "source": null,
+      "teamMaps": null,
+      "mapDays": null,
+      "before": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      },
+      "after": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      }
+    },
+    {
+      "stage": "22648",
+      "team": "139413",
+      "name": "Resp Gaming",
+      "receipt": "1447",
+      "fetchedAt": "2026-12-24T18:37:20.516Z",
+      "links": 0,
+      "control": false,
+      "rosterSha256": "9fe372cbe7fbeff04f32e402cf5a0daeeab9ba0ac06efe3ca4d6988a1b973500",
+      "mapSha256": null,
+      "source": null,
+      "teamMaps": null,
+      "mapDays": null,
+      "before": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      },
+      "after": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      }
+    },
+    {
+      "stage": "22648",
+      "team": "139694",
+      "name": "Yakult Brothers.QuestionMark",
+      "receipt": "1447",
+      "fetchedAt": "2026-12-24T18:37:20.516Z",
+      "links": 0,
+      "control": false,
+      "rosterSha256": "9fe372cbe7fbeff04f32e402cf5a0daeeab9ba0ac06efe3ca4d6988a1b973500",
+      "mapSha256": null,
+      "source": null,
+      "teamMaps": null,
+      "mapDays": null,
+      "before": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      },
+      "after": {
+        "status": "review",
+        "reasons": [
+          "account_link_missing"
+        ],
+        "candidates": 0,
+        "verified": 0
+      }
+    }
+  ],
+  "catalogueSideCheck": {
+    "capturedAt": "2026-12-24T18:37:52.185629+00:00",
+    "sharedSingles": 0,
+    "reservedSingles": 0,
+    "teams": [
+      {
+        "stage": "22648",
+        "team": "137428",
+        "name": "Cloud Rising",
+        "rosterSha256": "9fe372cbe7fbeff04f32e402cf5a0daeeab9ba0ac06efe3ca4d6988a1b973500",
+        "missing": 5,
+        "singles": 2,
+        "status": "no_list"
+      },
+      {
+        "stage": "22648",
+        "team": "139152",
+        "name": "Novus Gaming",
+        "rosterSha256": "9fe372cbe7fbeff04f32e402cf5a0daeeab9ba0ac06efe3ca4d6988a1b973500",
+        "missing": 5,
+        "singles": 3,
+        "status": "no_list"
+      },
+      {
+        "stage": "22648",
+        "team": "139413",
+        "name": "Resp Gaming",
+        "rosterSha256": "9fe372cbe7fbeff04f32e402cf5a0daeeab9ba0ac06efe3ca4d6988a1b973500",
+        "missing": 5,
+        "singles": 2,
+        "status": "no_list"
+      },
+      {
+        "stage": "22648",
+        "team": "139694",
+        "name": "Yakult Brothers.QuestionMark",
+        "rosterSha256": "9fe372cbe7fbeff04f32e402cf5a0daeeab9ba0ac06efe3ca4d6988a1b973500",
+        "missing": 5,
+        "singles": 3,
+        "status": "no_list"
+      },
+      {
+        "stage": "22704",
+        "team": "139663",
+        "name": "Troll Division",
+        "rosterSha256": "a0c296b195337d1ff0515d579df0d5139cf1b8b8168ff8e3044dba5f10294345",
+        "missing": 5,
+        "singles": 0,
+        "source": "valve",
+        "mapSha256": "91163e7272a4ca50b66ac15f24345dd569535bdaaecf5d3dbd57450083043d85",
+        "mapCheckedAt": "2026-12-24T17:42:28.326Z",
+        "status": "observed",
+        "maps": 8,
+        "distinctAccounts": 5,
+        "knownOnAll": 0,
+        "singlesOnAll": 0,
+        "singlesOnSome": 0,
+        "singlesAbsent": 0,
+        "singlesElsewhere": 0,
+        "namedAccounts": 0,
+        "namesSeen": 0
+      },
+      {
+        "stage": "22704",
+        "team": "139814",
+        "name": "Eclipse",
+        "rosterSha256": "a0c296b195337d1ff0515d579df0d5139cf1b8b8168ff8e3044dba5f10294345",
+        "missing": 5,
+        "singles": 1,
+        "source": "valve",
+        "mapSha256": "91163e7272a4ca50b66ac15f24345dd569535bdaaecf5d3dbd57450083043d85",
+        "mapCheckedAt": "2026-12-24T17:42:28.326Z",
+        "status": "observed",
+        "maps": 8,
+        "distinctAccounts": 5,
+        "knownOnAll": 0,
+        "singlesOnAll": 1,
+        "singlesOnSome": 0,
+        "singlesAbsent": 0,
+        "singlesElsewhere": 0,
+        "namedAccounts": 0,
+        "namesSeen": 0
+      },
+      {
+        "stage": "22707",
+        "team": "138721",
+        "name": "Rostikfacekid Club",
+        "rosterSha256": "bfa4a721c7c432364461bb2f6187fc942c9ea46b16719925242ce6bc0c270620",
+        "missing": 4,
+        "singles": 0,
+        "source": "opendota",
+        "mapSha256": "bb66b1c76720dd4539b704ce3dae96d63225deccf9d822e5732fa0ce4c03855a",
+        "mapCheckedAt": "2026-12-24T17:42:23.667Z",
+        "status": "observed",
+        "maps": 11,
+        "distinctAccounts": 5,
+        "knownOnAll": 1,
+        "singlesOnAll": 0,
+        "singlesOnSome": 0,
+        "singlesAbsent": 0,
+        "singlesElsewhere": 0,
+        "namedAccounts": 1,
+        "namesSeen": 0
+      },
+      {
+        "stage": "22707",
+        "team": "139232",
+        "name": "Recrent Club",
+        "rosterSha256": "bfa4a721c7c432364461bb2f6187fc942c9ea46b16719925242ce6bc0c270620",
+        "missing": 5,
+        "singles": 1,
+        "source": "opendota",
+        "mapSha256": "bb66b1c76720dd4539b704ce3dae96d63225deccf9d822e5732fa0ce4c03855a",
+        "mapCheckedAt": "2026-12-24T17:42:23.667Z",
+        "status": "observed",
+        "maps": 8,
+        "distinctAccounts": 5,
+        "knownOnAll": 0,
+        "singlesOnAll": 1,
+        "singlesOnSome": 0,
+        "singlesAbsent": 0,
+        "singlesElsewhere": 0,
+        "namedAccounts": 1,
+        "namesSeen": 1
+      },
+      {
+        "stage": "22707",
+        "team": "139810",
+        "name": "GPK Club",
+        "rosterSha256": "bfa4a721c7c432364461bb2f6187fc942c9ea46b16719925242ce6bc0c270620",
+        "missing": 5,
+        "singles": 1,
+        "source": "opendota",
+        "mapSha256": "bb66b1c76720dd4539b704ce3dae96d63225deccf9d822e5732fa0ce4c03855a",
+        "mapCheckedAt": "2026-12-24T17:42:23.667Z",
+        "status": "observed",
+        "maps": 8,
+        "distinctAccounts": 5,
+        "knownOnAll": 0,
+        "singlesOnAll": 1,
+        "singlesOnSome": 0,
+        "singlesAbsent": 0,
+        "singlesElsewhere": 0,
+        "namedAccounts": 1,
+        "namesSeen": 0
+      },
+      {
+        "stage": "22708",
+        "team": "138719",
+        "name": "Daxak Club",
+        "rosterSha256": "0d7b464fc08ed9afcf87a55f1573d5f3adb1ed7adbeadb544bac44befdc5c34c",
+        "missing": 5,
+        "singles": 1,
+        "source": "opendota",
+        "mapSha256": "bb66b1c76720dd4539b704ce3dae96d63225deccf9d822e5732fa0ce4c03855a",
+        "mapCheckedAt": "2026-12-24T17:42:23.667Z",
+        "status": "observed",
+        "maps": 10,
+        "distinctAccounts": 5,
+        "knownOnAll": 0,
+        "singlesOnAll": 1,
+        "singlesOnSome": 0,
+        "singlesAbsent": 0,
+        "singlesElsewhere": 0,
+        "namedAccounts": 2,
+        "namesSeen": 1
+      },
+      {
+        "stage": "22708",
+        "team": "139811",
+        "name": "Koma Club",
+        "rosterSha256": "0d7b464fc08ed9afcf87a55f1573d5f3adb1ed7adbeadb544bac44befdc5c34c",
+        "missing": 5,
+        "singles": 1,
+        "source": "opendota",
+        "mapSha256": "bb66b1c76720dd4539b704ce3dae96d63225deccf9d822e5732fa0ce4c03855a",
+        "mapCheckedAt": "2026-12-24T17:42:23.667Z",
+        "status": "observed",
+        "maps": 9,
+        "distinctAccounts": 5,
+        "knownOnAll": 0,
+        "singlesOnAll": 1,
+        "singlesOnSome": 0,
+        "singlesAbsent": 0,
+        "singlesElsewhere": 0,
+        "namedAccounts": 0,
+        "namesSeen": 0
+      }
+    ]
+  },
+  "maskedControls": {
+    "observedAt": "2026-12-24T18:43:24.230Z",
+    "controls": [
+      {
+        "stage": "22650",
+        "team": "139124",
+        "name": "Team Synapse",
+        "receipt": "1442",
+        "revision": 1,
+        "at": "2026-12-24T18:17:20.758Z",
+        "fetchedAt": "2026-12-24T18:17:20.545Z",
+        "rosterSha256": "09179e768e171aabfb685f9b306b41c86ea64bdcc352d8785d1c2f430d462b09",
+        "mapSha256": "8886cc21ae21083d86b84bbbb554f5c4b30cc9c49733f185cf0f333a3ef68fe4",
+        "mapCheckedAt": "2026-12-24T16:12:37.141Z",
+        "teamSides": 2,
+        "exactFive": 2,
+        "exactFiveDays": 1,
+        "nameCoverage": {
+          "stable": 4,
+          "absent": 1,
+          "partial": 0,
+          "different": 0
+        },
+        "groups": [
+          {
+            "known": 4,
+            "exact": 0,
+            "wrong": 0,
+            "abstained": 5
+          },
+          {
+            "known": 3,
+            "exact": 0,
+            "wrong": 0,
+            "abstained": 10
+          }
+        ]
+      },
+      {
+        "stage": "22650",
+        "team": "1931",
+        "name": "Yellow Submarine",
+        "receipt": "1442",
+        "revision": 4,
+        "at": "2026-12-24T18:17:20.841Z",
+        "fetchedAt": "2026-12-24T18:17:20.545Z",
+        "rosterSha256": "09179e768e171aabfb685f9b306b41c86ea64bdcc352d8785d1c2f430d462b09",
+        "mapSha256": "8886cc21ae21083d86b84bbbb554f5c4b30cc9c49733f185cf0f333a3ef68fe4",
+        "mapCheckedAt": "2026-12-24T16:12:37.141Z",
+        "teamSides": 13,
+        "exactFive": 13,
+        "exactFiveDays": 6,
+        "nameCoverage": {
+          "stable": 4,
+          "absent": 0,
+          "partial": 0,
+          "different": 1
+        },
+        "groups": [
+          {
+            "known": 4,
+            "exact": 4,
+            "wrong": 0,
+            "abstained": 1
+          },
+          {
+            "known": 3,
+            "exact": 6,
+            "wrong": 0,
+            "abstained": 4
+          }
+        ]
+      },
+      {
+        "stage": "22678",
+        "team": "139339",
+        "name": "CyberHero",
+        "receipt": "1449",
+        "revision": 1,
+        "at": "2026-12-24T18:43:20.599Z",
+        "fetchedAt": "2026-12-24T18:43:20.507Z",
+        "rosterSha256": "2404b5cc8e18261f4f9240c19a26c06a3d0e8f3d35b8031e2400788c5e64d842",
+        "mapSha256": "8b2d25f03064f893fb735d08d97b22a2ca4e10c2cc1a1da246ce87a2b28f1cc0",
+        "mapCheckedAt": "2026-12-24T18:12:27.290Z",
+        "teamSides": 9,
+        "exactFive": 9,
+        "exactFiveDays": 4,
+        "nameCoverage": {
+          "stable": 3,
+          "absent": 0,
+          "partial": 0,
+          "different": 2
+        },
+        "groups": [
+          {
+            "known": 4,
+            "exact": 3,
+            "wrong": 0,
+            "abstained": 2
+          },
+          {
+            "known": 3,
+            "exact": 3,
+            "wrong": 0,
+            "abstained": 7
+          }
+        ]
+      },
+      {
+        "stage": "22678",
+        "team": "139340",
+        "name": "LEGION",
+        "receipt": "1449",
+        "revision": 1,
+        "at": "2026-12-24T18:43:20.631Z",
+        "fetchedAt": "2026-12-24T18:43:20.507Z",
+        "rosterSha256": "2404b5cc8e18261f4f9240c19a26c06a3d0e8f3d35b8031e2400788c5e64d842",
+        "mapSha256": "8b2d25f03064f893fb735d08d97b22a2ca4e10c2cc1a1da246ce87a2b28f1cc0",
+        "mapCheckedAt": "2026-12-24T18:12:27.290Z",
+        "teamSides": 3,
+        "exactFive": 3,
+        "exactFiveDays": 1,
+        "nameCoverage": {
+          "stable": 3,
+          "absent": 0,
+          "partial": 0,
+          "different": 2
+        },
+        "groups": [
+          {
+            "known": 4,
+            "exact": 0,
+            "wrong": 0,
+            "abstained": 5
+          },
+          {
+            "known": 3,
+            "exact": 0,
+            "wrong": 0,
+            "abstained": 10
+          }
+        ]
+      },
+      {
+        "stage": "22678",
+        "team": "1699",
+        "name": "Natus Vincere",
+        "receipt": "1449",
+        "revision": 1,
+        "at": "2026-12-24T18:43:20.684Z",
+        "fetchedAt": "2026-12-24T18:43:20.507Z",
+        "rosterSha256": "2404b5cc8e18261f4f9240c19a26c06a3d0e8f3d35b8031e2400788c5e64d842",
+        "mapSha256": "8b2d25f03064f893fb735d08d97b22a2ca4e10c2cc1a1da246ce87a2b28f1cc0",
+        "mapCheckedAt": "2026-12-24T18:12:27.290Z",
+        "teamSides": 0,
+        "exactFive": 0,
+        "exactFiveDays": 0,
+        "nameCoverage": null,
+        "groups": [
+          {
+            "known": 4,
+            "exact": 0,
+            "wrong": 0,
+            "abstained": 5
+          },
+          {
+            "known": 3,
+            "exact": 0,
+            "wrong": 0,
+            "abstained": 10
+          }
+        ]
+      },
+      {
+        "stage": "22678",
+        "team": "1931",
+        "name": "Yellow Submarine",
+        "receipt": "1449",
+        "revision": 4,
+        "at": "2026-12-24T18:43:20.708Z",
+        "fetchedAt": "2026-12-24T18:43:20.507Z",
+        "rosterSha256": "2404b5cc8e18261f4f9240c19a26c06a3d0e8f3d35b8031e2400788c5e64d842",
+        "mapSha256": "8b2d25f03064f893fb735d08d97b22a2ca4e10c2cc1a1da246ce87a2b28f1cc0",
+        "mapCheckedAt": "2026-12-24T18:12:27.290Z",
+        "teamSides": 14,
+        "exactFive": 14,
+        "exactFiveDays": 6,
+        "nameCoverage": {
+          "stable": 4,
+          "absent": 0,
+          "partial": 0,
+          "different": 1
+        },
+        "groups": [
+          {
+            "known": 4,
+            "exact": 4,
+            "wrong": 0,
+            "abstained": 1
+          },
+          {
+            "known": 3,
+            "exact": 6,
+            "wrong": 0,
+            "abstained": 4
+          }
+        ]
+      }
+    ]
+  }
+}

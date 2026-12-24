@@ -21,7 +21,9 @@ test('access comparison packs no account import and refuses unsafe targets befor
   assert.match(await readFile(join(dir,'stage-accounts.sql'),'utf8'),/current_database\(\) !~ '\^prep_trial_/);
   const copy='prep_trial_0123456789abcdef';
   for(const args of [['dota_operations_stage','before','1'],[copy+'?host=localhost','after','1'],
-   [copy,'apply','1'],[copy,'before'],[copy,'after','1','1'],[copy,'after','0']]){
+   [copy,'apply','1'],[copy,'before'],[copy,'after','1','1'],[copy,'after','0'],
+   [copy,'before','--include-changed'],[copy,'after','--include-changed','1','1'],
+   ['dota_operations_stage','before','--include-changed','1']]){
    assert.throws(()=>node([join(dir,'compare.mjs'),...args]),e=>e.status===1&&e.stderr.includes('ERR_ASSERTION'));
   }
  }finally{

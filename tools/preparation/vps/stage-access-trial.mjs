@@ -8,7 +8,9 @@ import {stageReceipt,matchRegisteredFive} from '../../../apps/api/dist/modules/u
 import {teamLabel} from '../../../apps/api/dist/modules/upcoming/tournament-map-receipt.js';
 import {prepareTeam} from './cycle.mjs';
 
-const [name,mode,...stages]=process.argv.slice(2);
+const [name,mode,...args]=process.argv.slice(2);
+const includeChanged=args[0]==='--include-changed';
+const stages=includeChanged?args.slice(1):args;
 assert(/^prep_trial_[a-f0-9]{16}$/.test(name),'wrong_target');
 assert(['before','after'].includes(mode)&&stages.length&&new Set(stages).size===stages.length);
 assert(stages.every(id=>/^[1-9]\d{0,17}$/.test(id)));
@@ -33,12 +35,13 @@ async function inspect(tx){
   assert.equal(createHash('sha256').update(roster.body).digest('hex'),roster.digest);
   const {data,source}=RostersCacheDataSchema.parse(JSON.parse(roster.body));
   assert.equal(source.fetchedAt,roster.fetched_at.toISOString());
-  const targets=(await sql`SELECT provider_team_id::text AS team FROM preparation_authority.worker_results
+  const targets=(await sql`SELECT provider_team_id::text AS team,reasons FROM preparation_authority.worker_results
     WHERE stage=${stage} AND receipt_id=${roster.id} AND status='review'
-    AND 'account_link_missing'=ANY(reasons) ORDER BY provider_team_id`.execute(tx)).rows;
+    AND ('account_link_missing'=ANY(reasons) OR (${includeChanged} AND 'saved_five_changed'=ANY(reasons)))
+    ORDER BY provider_team_id`.execute(tx)).rows;
   assert(targets.length,'no_missing_links');
   const receipt=mode==='after'?await stageReceipt(tx,stage):null;
-  for(const {team} of targets){
+  for(const {team,reasons} of targets){
    const scope={tournamentId:stage,providerTeamId:team};
    const entry=data.find(t=>t.providerTeamId===team);
    assert(entry);
@@ -54,7 +57,11 @@ async function inspect(tx){
    const list=receipt?.list;
    const maps=list?.maps.filter(m=>m.status==='ready'&&m.sides.some(s=>teamLabel(s.name)===teamLabel(entry.name)));
    const candidate=list&&matchRegisteredFive(data,team,anchors,list,check.checkedAt);
+   const changed=reasons.includes('saved_five_changed');
+   if(changed)assert(outcome.status==='review'&&!outcome.changed&&outcome.reasons.includes('saved_five_changed'),
+     'saved_five_guard');
    results.push({stage,team,name:entry.name,receipt:roster.id,fetchedAt:source.fetchedAt,links:anchors.length,
+    ...(includeChanged?{control:changed,rosterSha256:roster.digest,mapSha256:receipt?.digest??null}:{}),
     source:!list?null:'grid' in list?'valve':'opendota',teamMaps:maps?.length??null,
     mapDays:maps?new Set(maps.map(m=>m.startedAt.slice(0,10))).size:null,
     candidates:candidate?.accounts.length??0,verified:check.proofs?.stageAccounts?.accounts.length??0,

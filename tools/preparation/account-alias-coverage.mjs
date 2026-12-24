@@ -9,16 +9,20 @@ import {discoveryQuery} from '../../packages/ingestion/dist/index.js';
 import {rosterNameCandidates} from '../../apps/api/dist/modules/upcoming/roster-name-candidates.js';
 import {coverageInventory} from './account-coverage.mjs';
 
-export async function auditSql(){
+export async function aliasSelect(){
   const read=async file=>(await readFile(new URL(file,import.meta.url),'utf8')).trim();
   const scope=await read('account-coverage.sql');
+  return `WITH scope(input) AS (
+${scope.replace(/;$/,'')}
+)
+${(await read('account-alias-coverage.sql')).replace(/;$/,'')}`;
+}
+
+export async function auditSql(){
   return `BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
 SET LOCAL TIME ZONE 'UTC';
 SET LOCAL statement_timeout='30s';
-WITH scope(input) AS (
-${scope.replace(/;$/,'')}
-)
-${await read('account-alias-coverage.sql')}
+${await aliasSelect()};
 ROLLBACK;
 `;
 }
@@ -43,7 +47,12 @@ function counts(sets){
     multiple:sets.filter(s=>s.length>1).length};
 }
 
+// Keep raw candidates inside the process. The public report never includes account IDs.
 export function compare(input){
+  return inspectAliases(input).report;
+}
+
+export function inspectAliases(input){
   const {scope,lookup,readOnly,ownerCount,catalogueOk,consistent,reviewed,entries,stages,
     accounts,aliasPairs,rawDifferences,differentNames,rostersPending}=input;
   assert(readOnly===true&&ownerCount===1&&catalogueOk===true,'unverified_catalogue');
@@ -56,7 +65,7 @@ export function compare(input){
     assert(!index.has(key),'duplicate_lookup');
     index.set(key,candidates(cards,q,history));
   }
-  const slots=[],teams=[];
+  const slots=[],teams=[],byTeam=new Map();
   for(const row of scope.rows){
     assert(row.players.every(p=>!p.overlap&&p.links<=1),'ambiguous_roster');
     const open=row.players.filter(p=>p.links===0);
@@ -74,13 +83,14 @@ export function compare(input){
       return {id:p.id,primary,history,hasName:!!q,found:extended.found,exact:extended.exact};
     });
     slots.push(...current);
+    byTeam.set(row.stage+':'+row.team,current);
     teams.push({stage:row.stage,team:row.teamName,fetchedAt:row.fetchedAt,missing:open.length,
       primary:counts(current.map(p=>p.primary)),history:counts(current.map(p=>p.history))});
   }
   const singles=slots.filter(p=>p.history.length===1);
   const reserved=p=>taken.has(p.history[0]);
   const shared=p=>claimed.get(p.history[0]).size>1;
-  return {format:'catalogue-alias-coverage-v1',capturedAt:scope.capturedAt,entries,stages,rostersPending,
+  const report={format:'catalogue-alias-coverage-v1',capturedAt:scope.capturedAt,entries,stages,rostersPending,
     accounts,aliasPairs,rawDifferences,differentNames,missingSlots:slots.length,distinctPlayers:missing.size,
     primary:counts(slots.map(p=>p.primary)),history:counts(slots.map(p=>p.history)),
     historyDetail:{
@@ -95,6 +105,7 @@ export function compare(input){
     reservedSingles:singles.filter(reserved).length,sharedSingles:singles.filter(shared).length,
     reviewableSingles:singles.filter(p=>!reserved(p)&&!shared(p)&&missing.get(p.id).names.size===1).length,
     teams,automaticLinks:0};
+  return {report,byTeam};
 }
 
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
